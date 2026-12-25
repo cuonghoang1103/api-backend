@@ -121,20 +121,20 @@ export default {
           ),
           options: [
             B(
-              'They are the same failure reported by two different layers — 134 by the process and 137 by the runner — so raising the heap limit fixes both and the difference is cosmetic',
-              'Chúng là cùng một cú hỏng do hai tầng khác nhau báo lên — 134 do tiến trình và 137 do runner — nên nâng trần heap chữa được cả hai và khác biệt chỉ là hình thức',
+              '134 and 137 are the same OOM failure reported by two layers — 134 by Node and 137 by the runner — so raising <code>--max-old-space-size</code> fixes both and the difference is cosmetic',
+              '134 và 137 là cùng một cú hết RAM do hai tầng báo — 134 do Node và 137 do runner — nên nâng <code>--max-old-space-size</code> chữa được cả hai và khác biệt chỉ là hình thức',
             ),
             B(
-              '134 is a disk problem and 137 is a memory problem, so one needs more free space on the runner and the other needs a larger machine',
-              '134 là vấn đề đĩa còn 137 là vấn đề bộ nhớ, nên một cái cần thêm chỗ trống trên runner còn cái kia cần một cỗ máy lớn hơn',
+              '134 is a disk-space failure during bundle writes and 137 is a memory failure, so 134 needs cleanup or a cache prune while 137 needs a larger runner',
+              '134 là lỗi đầy đĩa lúc ghi bản dựng còn 137 là lỗi thiếu bộ nhớ, nên 134 cần dọn đĩa hay xoá cache còn 137 cần chuyển sang một runner lớn hơn',
             ),
             B(
-              '134 is SIGABRT — the process hit a ceiling IT knows about and called <code>abort()</code>, so raising <code>--max-old-space-size</code> is the right lever. 137 is SIGKILL — something OUTSIDE killed it because the machine ran out of real memory, and raising V8\'s ceiling there makes it WORSE',
-              '134 là SIGABRT — tiến trình chạm một cái trần mà CHÍNH NÓ biết rồi gọi <code>abort()</code>, nên nâng <code>--max-old-space-size</code> là đúng đòn bẩy. 137 là SIGKILL — thứ BÊN NGOÀI giết nó vì máy cạn bộ nhớ thật, và nâng trần của V8 ở đó làm nó TỆ HƠN',
+              '134 is SIGABRT (V8 hit its own heap cap, so raising <code>--max-old-space-size</code> helps); 137 is SIGKILL (the OS ran out of RAM, where raising V8\'s cap hurts)',
+              '134 là SIGABRT (V8 chạm trần heap của nó, nên nâng <code>--max-old-space-size</code> giúp ích); 137 là SIGKILL (máy cạn RAM thật, nâng trần V8 ở đây lại làm tệ hơn)',
             ),
             B(
-              '134 means the job was cancelled by <code>fail-fast</code> and 137 means it hit <code>timeout-minutes</code>, so neither is a memory problem and the fix is a scheduling change',
-              '134 nghĩa là job bị <code>fail-fast</code> huỷ còn 137 nghĩa là nó chạm <code>timeout-minutes</code>, nên không cái nào là vấn đề bộ nhớ và cách chữa là một thay đổi về xếp lịch',
+              '134 is a job cancelled by <code>fail-fast</code> and 137 is one stopped by <code>timeout-minutes</code>, so neither is a memory limit and both need a workflow scheduling fix',
+              '134 là job bị <code>fail-fast</code> huỷ còn 137 là job chạm <code>timeout-minutes</code>, nên không cái nào là trần bộ nhớ và cả hai đều cần chỉnh lại cách xếp lịch workflow',
             ),
           ],
           correct: 2,
@@ -193,12 +193,12 @@ export default {
           ),
           options: [
             B(
-              '<code>2>&1</code> merges stderr into the pipe so the build\'s error output is lost, and <code>tee</code> buffers the stream so the log file is written after <code>$?</code> is read',
-              '<code>2>&1</code> gộp stderr vào đường ống nên đầu ra lỗi của bản dựng bị mất, và <code>tee</code> đệm luồng nên tệp log được ghi sau khi <code>$?</code> đã được đọc',
+              '<code>2>&1</code> redirects stderr into stdout so the build\'s error status is discarded, and <code>tee</code> buffers output so the log finishes writing after <code>$?</code> is checked',
+              '<code>2>&1</code> chuyển hướng stderr sang stdout nên mã lỗi của bản dựng bị bỏ đi, và <code>tee</code> đệm luồng nên tệp log chỉ ghi xong sau khi <code>$?</code> đã được kiểm tra',
             ),
             B(
-              'The pipe makes <code>$?</code> report <code>tee</code>, which almost always succeeds; and <code>$?</code> is read one line too late — the <code>echo</code> in between replaced it. Fix with <code>set -o pipefail</code> (or <code>${PIPESTATUS[@]}</code>) and by reading <code>$?</code> on the very NEXT line',
-              'Đường ống làm <code>$?</code> báo về <code>tee</code>, mà cái đó gần như luôn thành công; và <code>$?</code> bị đọc trễ một dòng — lệnh <code>echo</code> chen giữa đã thay thế nó. Chữa bằng <code>set -o pipefail</code> (hoặc <code>${PIPESTATUS[@]}</code>) và bằng cách đọc <code>$?</code> ở ngay dòng KẾ TIẾP',
+              'The pipe reports <code>tee</code>\'s exit code (almost always 0) instead of the build\'s, and the <code>echo</code> right after overwrites <code>$?</code> before <code>RC=$?</code> reads it',
+              'Đường ống báo mã thoát của <code>tee</code> (gần như luôn là 0) thay vì của bản dựng, và lệnh <code>echo</code> ngay sau đó ghi đè <code>$?</code> trước khi <code>RC=$?</code> kịp đọc',
             ),
             B(
               'Only one defect: <code>$?</code> is read too late. The pipe is harmless because bash propagates the highest exit code of any stage by default, so <code>tee</code> cannot mask a failure',
@@ -206,7 +206,7 @@ export default {
             ),
             B(
               'Only one defect: the pipe. <code>$?</code> survives any number of intervening commands because bash stores the last FAILING status, not the last status',
-              'Chỉ một khuyết tật: đường ống. <code>$?</code> sống sót qua bất kỳ số lệnh chen giữa nào vì bash lưu trạng thái HỎNG cuối cùng chứ không lưu trạng thái cuối cùng',
+              'Chỉ một khuyết tật: đường ống. <code>$?</code> giữ nguyên qua nhiều lệnh chen giữa vì bash lưu mã HỎNG gần nhất chứ không lưu mã của lệnh ngay trước',
             ),
           ],
           correct: 1,
@@ -240,26 +240,26 @@ export default {
           ),
           options: [
             B(
-              'It returns the LARGEST non-zero code in the pipeline, which is why the first line gives 5 and the second gives 4',
-              'Nó trả về mã khác không LỚN NHẤT trong đường ống, và đó là lý do dòng đầu ra 5 còn dòng thứ hai ra 4',
+              'It returns the LARGEST non-zero exit code across all stages, picking the highest status (5 on line one, 4 on line two, 2 on line three)',
+              'Nó trả về mã thoát khác-không LỚN NHẤT trong các chặng, chọn con số cao nhất (dòng một ra 5, dòng hai ra 4, dòng ba ra 2)',
             ),
             B(
-              'It returns the code of the FIRST stage that failed, so a failure early in the pipeline always wins over a later one',
-              'Nó trả về mã của chặng hỏng ĐẦU TIÊN, nên một cú hỏng sớm trong đường ống luôn thắng một cú hỏng sau',
+              'It returns the exit code of the FIRST failing stage, so an early error always wins over later stages',
+              'Nó trả về mã thoát của chặng hỏng ĐẦU TIÊN, nên một lỗi sớm luôn thắng các chặng phía sau',
             ),
             B(
-              'It returns 1 whenever any stage failed, and the specific numbers here come from bash 3.2 rather than from <code>pipefail</code> itself',
-              'Nó trả về 1 mỗi khi có chặng nào hỏng, còn những con số cụ thể ở đây tới từ bash 3.2 chứ không tới từ chính <code>pipefail</code>',
+              'It returns 1 whenever any stage fails; the specific numbers here come from GNU bash 3.2 rather than <code>pipefail</code> itself',
+              'Nó chỉ trả về 1 khi có chặng hỏng; những con số cụ thể ở đây tới từ GNU bash 3.2 chứ không tới từ chính <code>pipefail</code>',
             ),
             B(
-              'It returns the code of the RIGHTMOST stage that exited non-zero — line one gives 5 (not 3), line two gives 4, line three gives 2 — and without it the pipeline would report the last stage and give 0, 4 and 0',
-              'Nó trả về mã của chặng khác-không nằm BÊN PHẢI NHẤT — dòng một ra 5 (không phải 3), dòng hai ra 4, dòng ba ra 2 — và nếu không có nó thì đường ống báo về chặng cuối và cho 0, 4, 0',
+              'It returns the exit code of the RIGHTMOST stage that exited non-zero, or 0 only when every stage succeeded',
+              'Nó trả về mã thoát của chặng khác-không nằm BÊN PHẢI NHẤT, và chỉ trả về 0 khi mọi chặng đều thành công',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Line one settles it: the stages exit 3, 5 and 0, and the answer is 5 — not 3, so it is not the first failure, and not the largest by coincidence either, because line two gives 4 where the alternatives were 3 and 4. The rule is positional: the rightmost non-zero. Line three confirms it against a pipeline whose last stage succeeds. This matters because the reason to turn <code>pipefail</code> on is to stop a pipeline from swallowing a failure, and knowing WHICH code survives tells you what your diagnosis will be working from — a 137 that reaches your log through a pipe still reads as 137 under <code>pipefail</code>, and reads as 0 without it. In GitHub Actions you get this by writing <code>shell: bash</code>, which runs <code>bash --noprofile --norc -eo pipefail</code> instead of the default <code>bash -e</code>.',
-            'Dòng đầu phân xử luôn: các chặng thoát 3, 5 và 0, và đáp án là 5 — không phải 3, nên nó không phải cú hỏng đầu tiên, mà cũng không phải "lớn nhất" một cách tình cờ, vì dòng hai ra 4 trong khi hai ứng viên là 3 và 4. Luật là theo VỊ TRÍ: khác-không nằm bên phải nhất. Dòng ba xác nhận điều đó trên một đường ống mà chặng cuối thành công. Chuyện này quan trọng vì lý do bật <code>pipefail</code> là để một đường ống thôi nuốt mất một cú hỏng, và biết mã NÀO sống sót là biết phần chẩn đoán của bạn sẽ làm việc trên cái gì — một cú 137 đi tới log qua một đường ống thì dưới <code>pipefail</code> vẫn đọc ra 137, còn không có nó thì đọc ra 0. Trong GitHub Actions bạn có được chuyện đó bằng cách viết <code>shell: bash</code>, thứ chạy <code>bash --noprofile --norc -eo pipefail</code> thay cho mặc định <code>bash -e</code>.',
+            'Line one settles it: the stages exit 3, 5 and 0, and the answer is 5 — not 3, so it is not the first failure, and not the largest by coincidence either, because line two gives 4 where the alternatives were 3 and 4. The rule is positional: the rightmost non-zero. Line three confirms it against a pipeline whose last stage succeeds (without <code>pipefail</code>, the three pipelines would report only their last stages: 0, 4 and 0). This matters because the reason to turn <code>pipefail</code> on is to stop a pipeline from swallowing a failure, and knowing WHICH code survives tells you what your diagnosis will be working from — a 137 that reaches your log through a pipe still reads as 137 under <code>pipefail</code>, and reads as 0 without it. In GitHub Actions you get this by writing <code>shell: bash</code>, which runs <code>bash --noprofile --norc -eo pipefail</code> instead of the default <code>bash -e</code>.',
+            'Dòng đầu phân xử luôn: các chặng thoát 3, 5 và 0, và đáp án là 5 — không phải 3, nên nó không phải cú hỏng đầu tiên, mà cũng không phải "lớn nhất" một cách tình cờ, vì dòng hai ra 4 trong khi hai ứng viên là 3 và 4. Luật là theo VỊ TRÍ: khác-không nằm bên phải nhất. Dòng ba xác nhận điều đó trên một đường ống mà chặng cuối thành công (nếu thiếu <code>pipefail</code>, ba đường ống đó sẽ chỉ báo chặng cuối và cho ra 0, 4 và 0). Chuyện này quan trọng vì lý do bật <code>pipefail</code> là để một đường ống thôi nuốt mất một cú hỏng, và biết mã NÀO sống sót là biết phần chẩn đoán của bạn sẽ làm việc trên cái gì — một cú 137 đi tới log qua một đường ống thì dưới <code>pipefail</code> vẫn đọc ra 137, còn không có nó thì đọc ra 0. Trong GitHub Actions bạn có được chuyện đó bằng cách viết <code>shell: bash</code>, thứ chạy <code>bash --noprofile --norc -eo pipefail</code> thay cho mặc định <code>bash -e</code>.',
           ),
         }),
 
@@ -271,16 +271,16 @@ export default {
           ),
           options: [
             B(
-              'It is not flaky at all: it is ORDER-DEPENDENT, which is fully deterministic — it has a PRECONDITION, not a failure rate — and it looks random only because the order changes between runs',
-              'Nó chẳng chập chờn gì cả: nó PHỤ THUỘC THỨ TỰ, và chuyện đó hoàn toàn có tính quyết định — nó có một ĐIỀU KIỆN TIÊN QUYẾT chứ không có một tỉ lệ hỏng — và nó trông ngẫu nhiên chỉ vì thứ tự thay đổi giữa các lần chạy',
+              'It is ORDER-DEPENDENT, not flaky: it fails deterministically whenever its precondition is met and looks random only when run order changes between runs',
+              'Nó PHỤ THUỘC THỨ TỰ chứ không chập chờn: nó hỏng có tính quyết định mỗi khi điều kiện tiên quyết thoả, chỉ trông ngẫu nhiên khi thứ tự chạy đổi',
             ),
             B(
               'It is flaky with a rate near 50%, since it passes in one arrangement and fails in the other, and a retry is therefore the appropriate mitigation',
               'Nó chập chờn với tỉ lệ gần 50%, vì nó qua ở một cách sắp xếp và hỏng ở cách kia, nên thêm một lượt thử lại là biện pháp giảm nhẹ hợp lý',
             ),
             B(
-              'It is an infrastructure problem: running a test after another one only changes timing, so the failure must come from a slower machine under load',
-              'Đó là vấn đề hạ tầng: chạy một test sau một test khác chỉ đổi nhịp thời gian, nên cú hỏng phải tới từ một cỗ máy chậm hơn do đang tải nặng',
+              'It is an infrastructure problem: running after another test only shifts CPU and memory load, so the failure comes from a slower runner rather than shared state',
+              'Đó là vấn đề hạ tầng: chạy sau một bài test khác chỉ làm đổi tải CPU và bộ nhớ, nên cú hỏng tới từ một runner chậm hơn chứ không phải trạng thái dùng chung',
             ),
             B(
               'It is a real failure with a 100% rate, because a single green run cannot refute a real failure and the green run alone was therefore a false negative',
@@ -452,8 +452,8 @@ export default {
           ),
           options: [
             B(
-              'It RAISES the ceiling instead of RESTORING the margin. Both are legitimate moves, but mixing them is how the failure class comes back — the next dependency that adds 400 MB of peak usage puts you straight back where you were',
-              'Nó NÂNG cái trần thay vì KHÔI PHỤC cái lề. Cả hai đều là nước đi chính đáng, nhưng TRỘN chúng lại chính là cách lớp lỗi ấy quay về — cái phụ thuộc kế tiếp làm đỉnh bộ nhớ tăng thêm 400 MB sẽ đưa bạn về đúng chỗ cũ',
+              'It RAISES the ceiling without RESTORING the margin: mixing those two moves lets peak usage keep growing until the next dependency brings 134 back',
+              'Nó chỉ NÂNG trần mà không KHÔI PHỤC lề: trộn hai nước đi ấy khiến đỉnh bộ nhớ tiếp tục phình ra cho tới khi một phụ thuộc mới kéo lỗi 134 quay lại',
             ),
             B(
               'It is the wrong lever entirely: <code>NODE_OPTIONS</code> is ignored by build tools that spawn their own child processes, so the green run must be explained by something else',
@@ -489,12 +489,12 @@ export default {
               'Một khối <code>concurrency:</code> theo từng workflow bị bỏ qua khi trigger là <code>push</code>, vì các lần chạy push được xếp hàng theo ref chứ không theo tên nhóm',
             ),
             B(
-              'The two outages involved TWO DIFFERENT workflows, and a per-workflow block does not order them against each other unless they share a group — and queueing does not make a deploy idempotent in any case',
-              'Hai sự cố ấy dính TỚI HAI WORKFLOW KHÁC NHAU, và một khối theo từng workflow không sắp thứ tự chúng với nhau trừ khi chúng chung một nhóm — mà xếp hàng thì dù sao cũng không làm một cuộc deploy trở nên lũy đẳng',
+              'Per-workflow blocks do not order TWO workflows against each other unless they share a group, and queueing never makes a deploy idempotent',
+              'Khối riêng cho từng tệp không tuần tự hoá HAI workflow trừ khi chúng chung một nhóm, và xếp hàng cũng không làm deploy thành lũy đẳng',
             ),
             B(
-              'It is enough: sharing one group name across both files serialises them, which is exactly what the two outages needed, and no other change is required',
-              'Thế là đủ: cho hai tệp dùng chung một tên nhóm là tuần tự hoá chúng, và đó đúng là thứ hai sự cố ấy cần, không cần thay đổi nào khác',
+              'It is enough once both files share one group name with <code>cancel-in-progress: false</code>, which serializes every deploy and removes the race without touching the trigger',
+              'Thế là đủ nếu hai tệp dùng chung tên nhóm kèm <code>cancel-in-progress: false</code>, giúp tuần tự hoá mọi cuộc deploy và xoá cuộc đua mà không cần bỏ trigger push',
             ),
             B(
               '<code>concurrency:</code> only applies to jobs, not workflows, so the block has to be repeated on every job in both files before it has any effect',
@@ -528,14 +528,14 @@ export default {
               'Chỗ nào đã có sẵn cache ấm, vì một bản dựng lạnh là chi phí tránh được lớn nhất và tính cục bộ của cache quyết định mọi thứ còn lại',
             ),
             B(
-              '"What does this step need that exists in only ONE place?" — a specific Xcode, the production database, a signed certificate, a warm cache. Put that step THERE, and run everything else somewhere disposable',
-              '"Bước này cần cái gì mà chỉ tồn tại ở MỘT CHỖ?" — một bản Xcode cụ thể, cơ sở dữ liệu production, một chứng chỉ đã ký, một cache ấm. Đặt bước ấy Ở ĐÓ, và chạy mọi thứ khác ở chỗ dùng-một-lần',
+              '"What does this step need that exists in only ONE place?" — put that step THERE, and run everything else somewhere disposable',
+              '"Bước này cần cái gì mà chỉ tồn tại ở MỘT CHỖ?" — đặt bước ấy Ở ĐÓ, còn mọi thứ khác chạy ở chỗ dùng-một-lần',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'The question generalises past this repository\'s particular answer. Here the build machine wins on time — parallel builds at home take three to six minutes while the VPS is forced to build sequentially because parallel cold builds were OOM-killed — but the sentence that matters is about the VPS\'s DISK: the build cache once grew to 7.6 GB on the same disk that holds Postgres, and on one deploy the disk fell to 1.8 GB free in the middle of <code>next build</code>. That is not a speed problem. Meanwhile the target should be doing as little as possible, which is what <code>--no-build</code> is for: without it <code>docker compose up</code> is permitted to build, and the destination quietly becomes a build machine competing with its own disk.',
-            'Câu hỏi ấy khái quát vượt qua đáp án cụ thể của kho này. Ở đây cỗ máy dựng thắng về thời gian — dựng song song ở nhà mất ba tới sáu phút trong khi VPS buộc phải dựng tuần tự vì dựng song song lạnh từng bị OOM giết — nhưng câu đáng chú ý lại nói về cái ĐĨA của VPS: cache dựng từng phình lên 7,6 GB trên đúng cái đĩa chứa Postgres, và trong một lần deploy đĩa tụt xuống còn 1,8 GB trống giữa lúc <code>next build</code> đang chạy. Đó không phải một vấn đề tốc độ. Trong khi đó cái đích nên làm càng ít càng tốt, và đó là công dụng của <code>--no-build</code>: thiếu nó thì <code>docker compose up</code> được phép DỰNG, và cái đích âm thầm trở thành một máy dựng tranh đĩa với chính nó.',
+            'The question generalises past this repository\'s particular answer: whatever anchors a step to one host — a specific Xcode, the production database, a signed certificate, or a warm cache — decides where that step runs, while everything else belongs somewhere disposable. Here the build machine wins on time — parallel builds at home take three to six minutes while the VPS is forced to build sequentially because parallel cold builds were OOM-killed — but the sentence that matters is about the VPS\'s DISK: the build cache once grew to 7.6 GB on the same disk that holds Postgres, and on one deploy the disk fell to 1.8 GB free in the middle of <code>next build</code>. That is not a speed problem. Meanwhile the target should be doing as little as possible, which is what <code>--no-build</code> is for: without it <code>docker compose up</code> is permitted to build, and the destination quietly becomes a build machine competing with its own disk.',
+            'Câu hỏi ấy khái quát vượt qua đáp án cụ thể của kho này: thứ gì neo một bước vào một máy duy nhất — một bản Xcode cụ thể, cơ sở dữ liệu production, một chứng chỉ đã ký, hay một cache ấm — quyết định chỗ chạy bước ấy, còn mọi thứ khác thuộc về nơi dùng-một-lần. Ở đây cỗ máy dựng thắng về thời gian — dựng song song ở nhà mất ba tới sáu phút trong khi VPS buộc phải dựng tuần tự vì dựng song song lạnh từng bị OOM giết — nhưng câu đáng chú ý lại nói về cái ĐĨA của VPS: cache dựng từng phình lên 7,6 GB trên đúng cái đĩa chứa Postgres, và trong một lần deploy đĩa tụt xuống còn 1,8 GB trống giữa lúc <code>next build</code> đang chạy. Đó không phải một vấn đề tốc độ. Trong khi đó cái đích nên làm càng ít càng tốt, và đó là công dụng của <code>--no-build</code>: thiếu nó thì <code>docker compose up</code> được phép DỰNG, và cái đích âm thầm trở thành một máy dựng tranh đĩa với chính nó.',
           ),
         }),
 
@@ -619,16 +619,16 @@ export default {
           ),
           options: [
             B(
-              'A staging environment, a database replica, an on-call rota, and a post-mortem template',
-              'Một môi trường staging, một bản sao cơ sở dữ liệu, một lịch trực, và một khuôn bản khám nghiệm sự cố',
+              'A staging mirror of production, a read-only database replica, a documented on-call rotation, and a post-mortem template for incidents',
+              'Một môi trường staging giống production, một bản sao CSDL chỉ đọc, một lịch trực có phân công, và một mẫu bản khám nghiệm sự cố',
             ),
             B(
-              'The previous version still EXISTS (tag by SHA and keep several recent images), the schema change is backward compatible within one deploy, the runbook fits on ONE card, and the procedure has been REHEARSED',
-              'Phiên bản trước vẫn còn TỒN TẠI (gắn thẻ theo SHA và giữ vài ảnh gần nhất), thay đổi lược đồ tương thích ngược trong phạm vi một cuộc deploy, sổ tay vừa MỘT TẤM THẺ, và quy trình ĐÃ ĐƯỢC DIỄN TẬP',
+              'The previous version still EXISTS, the schema stays backward compatible across one deploy, the runbook fits on ONE card, and it was REHEARSED',
+              'Phiên bản trước vẫn còn TỒN TẠI, lược đồ tương thích ngược qua một lần deploy, sổ tay gọn trong MỘT TẤM THẺ, và quy trình ĐÃ ĐƯỢC DIỄN TẬP',
             ),
             B(
-              'Automated tests on the previous version, a feature flag around every change, a canary deployment, and a traffic-shifting proxy',
-              'Test tự động trên phiên bản trước, một cờ tính năng bọc quanh mọi thay đổi, một cuộc deploy canary, và một proxy dịch chuyển lưu lượng',
+              'Automated regression tests on the old tag, a feature flag wrapping every change, a canary rollout stage, and a load balancer that shifts traffic',
+              'Test hồi quy tự động cho thẻ cũ, một cờ tính năng bọc quanh mọi thay đổi, một chặng triển khai canary, và bộ cân bằng tải chuyển lưu lượng',
             ),
             B(
               'Monitoring, alerting, an incident channel, and a documented escalation path — rollback is an organisational capability rather than a technical one',
@@ -689,12 +689,12 @@ export default {
           ),
           options: [
             B(
-              'Because CI failing on <code>main</code> is a real signal while CI failing on a pull request is not — the PR is already the notification — so without the branch test every failed PR pings the whole channel',
-              'Vì CI đỏ trên <code>main</code> là một tín hiệu thật còn CI đỏ trên một pull request thì không — cái PR đã là thông báo rồi — nên thiếu phép kiểm nhánh thì mọi PR hỏng đều ping cả kênh',
+              'Because a red <code>main</code> is a team signal while a red PR already notifies its author, so skipping the branch check spams the whole channel',
+              'Vì <code>main</code> đỏ là tín hiệu cho cả nhóm còn PR đỏ đã tự báo cho tác giả, nên bỏ kiểm nhánh sẽ làm mọi PR hỏng spam cả kênh',
             ),
             B(
-              'Because <code>failure()</code> alone would also fire on a cancelled run, and the branch comparison is what excludes cancellations from the notification',
-              'Vì riêng <code>failure()</code> cũng nổ khi lần chạy bị huỷ, và phép so nhánh mới là thứ loại các cú huỷ ra khỏi thông báo',
+              'Because <code>failure()</code> alone also triggers on cancelled runs from <code>concurrency:</code>, and the branch comparison filters cancellations out',
+              'Vì riêng <code>failure()</code> cũng kích hoạt khi job bị <code>concurrency:</code> huỷ, và phép so sánh nhánh mới là thứ lọc các cú huỷ ra',
             ),
             B(
               'Because a status function on its own is not a valid <code>if:</code> expression — it must be combined with a comparison before the runner will evaluate it',
@@ -804,8 +804,8 @@ export default {
               'Bước nào tốn kém nhất, cái nào song song hoá được, cái nào cache được, và cái nào nhấc khỏi đường tới hạn được — bốn câu hỏi khiến một checklist đủ rẻ để giữ lại',
             ),
             B(
-              'What does the checklist LITERALLY include (read the <code>include</code> and <code>exclude</code> lines), what code is COPIED across a boundary, what code runs against production data at deploy time, and has anything ever actually RUN that file',
-              'Checklist bao gồm gì theo NGHĨA ĐEN (đọc các dòng <code>include</code> và <code>exclude</code>), mã nào bị CHÉP xuyên qua một ranh giới, mã nào chạy với dữ liệu production lúc deploy, và đã có gì thật sự CHẠY cái tệp đó bao giờ chưa',
+              'What <code>include</code>/<code>exclude</code> LITERALLY cover, what code is COPIED across a boundary, what runs on production data at deploy, and whether anything ever RAN that file',
+              '<code>include</code>/<code>exclude</code> theo NGHĨA ĐEN phủ những gì, mã nào bị CHÉP qua ranh giới, mã nào chạy trên dữ liệu production lúc deploy, và đã có gì thật sự CHẠY tệp đó chưa',
             ),
           ],
           correct: 3,
@@ -1046,20 +1046,20 @@ export default {
           ),
           options: [
             B(
-              '<code>::error::</code> is required for <code>if: failure()</code> to fire, and the explicit <code>exit 1</code> is what stops the remaining steps from running',
-              '<code>::error::</code> là bắt buộc để <code>if: failure()</code> nổ, còn lệnh <code>exit 1</code> tường minh là thứ chặn các bước còn lại chạy tiếp',
+              '<code>::error::</code> is what sets the job\'s failure flag so <code>if: failure()</code> can fire, and <code>exit 1</code> stops any later steps from running',
+              '<code>::error::</code> là lệnh bật cờ lỗi để <code>if: failure()</code> kích hoạt, còn <code>exit 1</code> là thứ chặn các bước phía sau chạy tiếp',
             ),
             B(
               'The two steps are split so the migration can be retried independently, and <code>if: failure()</code> makes the second step the retry trigger',
               'Hai bước được tách ra để migration có thể thử lại độc lập, và <code>if: failure()</code> biến bước thứ hai thành cái kích hoạt lượt thử lại',
             ),
             B(
-              '<code>exit 1</code> is redundant because the step already failed, and <code>if: failure()</code> is redundant because the implicit condition on every step is <code>always()</code>',
-              '<code>exit 1</code> là thừa vì bước ấy vốn đã hỏng, và <code>if: failure()</code> cũng thừa vì điều kiện ngầm định trên mọi bước là <code>always()</code>',
+              '<code>exit 1</code> is redundant because the prior step already failed, and <code>if: failure()</code> is only documentation since steps implicitly run under <code>always()</code>',
+              '<code>exit 1</code> là thừa vì bước trước vốn đã hỏng, còn <code>if: failure()</code> chỉ để ghi chú vì điều kiện ngầm định của mọi bước vốn là <code>always()</code>',
             ),
             B(
-              'The ABSENCE of <code>continue-on-error</code> on the migrate step — a tolerated migration failure would be exactly the wrong thing — and <code>::error::</code>, which lifts the message to the top of the run summary in red where a person will actually read it',
-              'Sự VẮNG MẶT của <code>continue-on-error</code> trên bước migrate — một cú hỏng migration được dung thứ đúng là thứ sai nhất có thể — và <code>::error::</code>, thứ đưa thông báo lên đầu trang tóm tắt lần chạy bằng màu đỏ, chỗ mà một con người thật sự sẽ đọc',
+              'Omitting <code>continue-on-error</code> so a failed migration halts the deploy, and <code>::error::</code> so the warning surfaces in red at the top of the run summary',
+              'Bỏ <code>continue-on-error</code> để migration hỏng phải dừng hẳn deploy, và dùng <code>::error::</code> để cảnh báo nổi đỏ ngay đầu trang tóm tắt',
             ),
           ],
           correct: 3,
@@ -1118,8 +1118,8 @@ export default {
               'Nó chỉ đúng khi <code>fail-fast</code> bị tắt, vì một nhánh bị huỷ phải làm lại và lượt làm lại triệt tiêu phần lợi từ chạy song song',
             ),
             B(
-              'It holds for work that parallelises cleanly, but legs that contend for a SHARED bottleneck — the npm registry, a docker layer upload — can be slower AND more expensive; measure WALL-CLOCK, not CPU time',
-              'Nó đúng với việc song song hoá sạch sẽ, nhưng những nhánh tranh nhau một NÚT THẮT CHUNG — registry npm, một lượt tải lên tầng docker — có thể vừa CHẬM HƠN vừa đắt hơn; hãy đo thời gian ĐỒNG HỒ, không đo thời gian CPU',
+              'It holds only when legs are independent; contending for a SHARED bottleneck can be slower AND costlier, so measure WALL-CLOCK over CPU time',
+              'Nó chỉ đúng khi các nhánh độc lập; nếu tranh một NÚT THẮT CHUNG thì có thể vừa CHẬM vừa đắt hơn, nên đo thời gian ĐỒNG HỒ thay vì CPU',
             ),
             B(
               'It is never true on GitHub-hosted runners, because the concurrency limit serialises the legs anyway and the apparent parallelism is an artefact of the run summary',
@@ -1128,8 +1128,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'The distinction column two keeps drawing is between a belief and a measurement of THIS repository. Parallel legs help when they are genuinely independent; when they queue behind the same external resource they add cost — every leg is billed — without buying back wall-clock. Which is why the unit matters: CPU time will happily say a matrix is efficient while a person is still waiting. The same column holds three more entries with the same shape, and the operating law behind all of them is worth stating on its own: <b>measure before believing, because most "obvious" optimisations turn out to be wrong on the specific repository in front of you</b> — and the measurement is usually one command.',
-            'Sự phân biệt mà cột hai cứ vạch ra là giữa một NIỀM TIN và một PHÉP ĐO trên CHÍNH cái kho này. Các nhánh song song giúp ích khi chúng thật sự độc lập; khi chúng xếp hàng sau cùng một tài nguyên bên ngoài thì chúng cộng thêm chi phí — mỗi nhánh đều bị tính tiền — mà không mua lại được thời gian đồng hồ. Và đó là lý do ĐƠN VỊ quan trọng: thời gian CPU sẽ vui vẻ nói rằng một ma trận là hiệu quả trong khi một con người vẫn đang ngồi chờ. Cùng cột ấy còn ba mục nữa cùng hình dạng, và cái luật vận hành đứng sau tất cả đáng phát biểu riêng ra: <b>hãy ĐO trước khi tin, vì hầu hết các phép tối ưu "hiển nhiên" đều hoá ra là SAI trên chính cái kho cụ thể trước mặt bạn</b> — và phép đo thường chỉ là một câu lệnh.',
+            'The distinction column two keeps drawing is between a belief and a measurement of THIS repository. Parallel legs help when they are genuinely independent; when they queue behind the same external resource (such as the npm registry or a Docker layer upload) they add cost — every leg is billed — without buying back wall-clock. Which is why the unit matters: CPU time will happily say a matrix is efficient while a person is still waiting. The same column holds three more entries with the same shape, and the operating law behind all of them is worth stating on its own: <b>measure before believing, because most "obvious" optimisations turn out to be wrong on the specific repository in front of you</b> — and the measurement is usually one command.',
+            'Sự phân biệt mà cột hai cứ vạch ra là giữa một NIỀM TIN và một PHÉP ĐO trên CHÍNH cái kho này. Các nhánh song song giúp ích khi chúng thật sự độc lập; khi chúng xếp hàng sau cùng một tài nguyên bên ngoài (chẳng hạn registry npm hay một lượt đẩy tầng Docker) thì chúng cộng thêm chi phí — mỗi nhánh đều bị tính tiền — mà không mua lại được thời gian đồng hồ. Và đó là lý do ĐƠN VỊ quan trọng: thời gian CPU sẽ vui vẻ nói rằng một ma trận là hiệu quả trong khi một con người vẫn đang ngồi chờ. Cùng cột ấy còn ba mục nữa cùng hình dạng, và cái luật vận hành đứng sau tất cả đáng phát biểu riêng ra: <b>hãy ĐO trước khi tin, vì hầu hết các phép tối ưu "hiển nhiên" đều hoá ra là SAI trên chính cái kho cụ thể trước mặt bạn</b> — và phép đo thường chỉ là một câu lệnh.',
           ),
         }),
 
@@ -1176,8 +1176,8 @@ export default {
               'Đọc README trước để biết quy trình dự kiến, rồi đối chiếu nó với các tệp workflow để tìm chỗ tài liệu và thực tế đã lệch nhau',
             ),
             B(
-              'Measure ONE build\'s cache hit rate by turning on <code>ACTIONS_STEP_DEBUG</code> for a single run and reading the REAL cache-miss lines — trust those, not what the YAML intended',
-              'Đo tỉ lệ trúng cache của MỘT bản dựng bằng cách bật <code>ACTIONS_STEP_DEBUG</code> cho một lần chạy rồi đọc các dòng cache-miss THẬT — hãy tin những dòng ấy, đừng tin ý định của cái YAML',
+              'Turn on <code>ACTIONS_STEP_DEBUG</code> for one run and read the REAL cache-miss lines to measure cache hit rate, rather than trusting what the YAML intended',
+              'Bật <code>ACTIONS_STEP_DEBUG</code> cho một lần chạy rồi đọc các dòng cache-miss THẬT để đo tỉ lệ trúng cache, thay vì tin vào ý định ghi trong YAML',
             ),
             B(
               'Count how many workflows declare <code>timeout-minutes</code>, since a repository below 50% on that measure will eventually bill six hours for a hung job',

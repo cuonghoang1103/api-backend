@@ -138,16 +138,16 @@ export default {
           ),
           options: [
             B(
-              '<code>${POSTGRES_PASSWORD:-set POSTGRES_PASSWORD in .env}</code> — the fallback text is used as the value and compose reports it as an error because it is not a valid password',
-              '<code>${POSTGRES_PASSWORD:-set POSTGRES_PASSWORD in .env}</code> — phần chữ dự phòng được lấy làm giá trị và compose báo lỗi vì nó không phải một mật khẩu hợp lệ',
+              '<code>${POSTGRES_PASSWORD:-set POSTGRES_PASSWORD in .env}</code> — substitutes the fallback string when unset, and Compose rejects that text because spaces are not allowed in a password value',
+              '<code>${POSTGRES_PASSWORD:-set POSTGRES_PASSWORD in .env}</code> — thay bằng chuỗi dự phòng khi biến chưa đặt, rồi Compose báo lỗi vì giá trị mật khẩu chứa khoảng trắng không hợp lệ',
             ),
             B(
-              '<code>${POSTGRES_PASSWORD}</code> alone — compose always fails on an unset variable, and the message after the colon comes from the service definition',
-              'Riêng <code>${POSTGRES_PASSWORD}</code> — compose luôn hỏng khi một biến chưa được đặt, còn phần chữ sau dấu hai chấm đến từ định nghĩa dịch vụ',
+              '<code>${POSTGRES_PASSWORD}</code> alone — Compose treats every unguarded variable as required during <code>config</code> and appends the hint from the service\'s <code>env_file</code> comment',
+              'Chỉ dùng <code>${POSTGRES_PASSWORD}</code> — Compose mặc định coi mọi biến không có giá trị dự phòng là bắt buộc lúc chạy <code>config</code> và lấy câu gợi ý từ chú thích của <code>env_file</code>',
             ),
             B(
-              '<code>${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}</code> — the <code>:?</code> form fails loudly with your own message when the variable is unset or empty, which beats a container that starts with a superuser whose password is the empty string',
-              '<code>${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}</code> — dạng <code>:?</code> hỏng thành tiếng kèm đúng thông báo của bạn khi biến chưa đặt hoặc rỗng, và như thế tốt hơn một container khởi động với siêu người dùng có mật khẩu là chuỗi rỗng',
+              '<code>${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}</code> — fails fast with your message when unset or empty, instead of starting the database with an empty password',
+              '<code>${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}</code> — báo lỗi ngay kèm thông báo của bạn khi biến trống hoặc chưa đặt, tránh chạy cơ sở dữ liệu với mật khẩu rỗng',
             ),
             B(
               '<code>${POSTGRES_PASSWORD:+set POSTGRES_PASSWORD in .env}</code> — the <code>:+</code> form substitutes the alternate text only when the variable IS set, so an unset variable is reported instead',
@@ -285,26 +285,26 @@ export default {
           ),
           options: [
             B(
-              'A file passed with <code>-f</code> is parsed in strict mode, and the override contains development-only keys that strict mode discards silently',
-              'Một file truyền bằng <code>-f</code> được phân tích ở chế độ nghiêm, và file ghi đè chứa những khoá chỉ dành cho môi trường phát triển mà chế độ nghiêm lặng lẽ vứt bỏ',
+              'Passing <code>-f</code> switches Compose into strict production parsing, so development-only keys inside <code>compose.override.yaml</code> are discarded before the final merge',
+              'Truyền <code>-f</code> chuyển Compose sang chế độ phân tích nghiêm cho production, nên các khoá chỉ dùng lúc phát triển trong <code>compose.override.yaml</code> bị loại trước khi hợp nhất',
             ),
             B(
-              '<code>compose.override.yaml</code> is loaded AUTOMATICALLY only when no <code>-f</code> is given; the moment you list files explicitly, you list every file you want — which is exactly what a deploy script needs, so a developer\'s local override can never reach the server',
-              '<code>compose.override.yaml</code> chỉ được nạp TỰ ĐỘNG khi không có <code>-f</code> nào; hễ bạn liệt kê file tường minh là bạn phải liệt kê mọi file bạn cần — và đó đúng là thứ một script deploy cần, để file ghi đè trên máy của một lập trình viên không bao giờ lên tới máy chủ',
+              '<code>compose.override.yaml</code> is loaded automatically only when no <code>-f</code> flag is passed; once you specify <code>-f</code>, Compose reads only the files you explicitly list',
+              '<code>compose.override.yaml</code> chỉ được tự động nạp khi không truyền cờ <code>-f</code>; hễ đã chỉ định <code>-f</code>, Compose chỉ đọc đúng những file bạn liệt kê tường minh',
             ),
             B(
-              'The override file is only read when the project name is taken from the directory, and passing <code>-f</code> makes compose derive the project name from the file path instead',
-              'File ghi đè chỉ được đọc khi tên dự án lấy từ tên thư mục, còn truyền <code>-f</code> khiến compose lấy tên dự án từ đường dẫn file',
+              '<code>compose.override.yaml</code> is matched by project name, and passing <code>-f</code> makes Compose derive that name from the file path instead of the working directory',
+              '<code>compose.override.yaml</code> chỉ được ghép khi tên dự án lấy theo thư mục hiện tại, còn cờ <code>-f</code> khiến Compose đổi sang lấy tên dự án theo đường dẫn của file',
             ),
             B(
-              'Overrides apply to <code>up</code> and <code>run</code> but never to <code>config</code>, which by design prints the base file so that a reviewer sees the committed version',
-              'File ghi đè có tác dụng với <code>up</code> và <code>run</code> nhưng không bao giờ với <code>config</code>, vì lệnh này cố ý in ra file nền để người duyệt thấy đúng bản đã commit',
+              'Override files apply to runtime commands like <code>up</code> and <code>run</code>, whereas <code>config -f</code> intentionally prints only the base file for review',
+              'File ghi đè chỉ áp dụng cho các lệnh chạy như <code>up</code> và <code>run</code>, còn <code>config -f</code> cố tình chỉ in file nền để tiện soát lại bản đã commit',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'That gives you the ideal split with no flags at all: <code>docker compose up</code> on a developer\'s machine picks up build, bind mounts, hot reload and a debugger port, while the deploy script runs <code>docker compose -f compose.yaml -f compose.prod.yaml up -d --no-build</code> and gets exactly the two files it named. Verify the combination the server will use before deploying it — <code>config</code> on that exact pair costs a second and shows you what will really run.',
-            'Cách đó cho bạn kiểu tách lý tưởng mà không cần cờ nào: <code>docker compose up</code> trên máy lập trình viên lấy phần dựng, bind mount, nạp nóng và cổng gỡ lỗi, còn script deploy chạy <code>docker compose -f compose.yaml -f compose.prod.yaml up -d --no-build</code> và nhận đúng hai file nó gọi tên. Hãy kiểm chính tổ hợp mà máy chủ sẽ dùng trước khi deploy — chạy <code>config</code> trên đúng cặp đó tốn một giây và cho thấy thứ sẽ thật sự chạy.',
+            'That gives you the ideal split with no flags at all: <code>docker compose up</code> on a developer\'s machine picks up build, bind mounts, hot reload and a debugger port, while the deploy script runs <code>docker compose -f compose.yaml -f compose.prod.yaml up -d --no-build</code> and gets exactly the two files it named, so a local override never reaches the server. Verify the combination the server will use before deploying it — <code>config</code> on that exact pair costs a second and shows you what will really run.',
+            'Cách đó cho bạn kiểu tách lý tưởng mà không cần cờ nào: <code>docker compose up</code> trên máy lập trình viên lấy phần dựng, bind mount, nạp nóng và cổng gỡ lỗi, còn script deploy chạy <code>docker compose -f compose.yaml -f compose.prod.yaml up -d --no-build</code> và nhận đúng hai file nó gọi tên, nhờ vậy file ghi đè cục bộ không bao giờ lọt lên máy chủ. Hãy kiểm chính tổ hợp mà máy chủ sẽ dùng trước khi deploy — chạy <code>config</code> trên đúng cặp đó tốn một giây và cho thấy thứ sẽ thật sự chạy.',
           ),
         }),
 
@@ -492,8 +492,8 @@ export default {
               'Compose không áp được chính sách khởi động lại cho một container có entrypoint thoát ra, nên API không bao giờ trở lại sau một lần sập; và output của migration bị vứt vì nó xảy ra trước khi việc ghi log bắt đầu',
             ),
             B(
-              'Every API replica races to apply the same migration (an advisory lock USUALLY saves you); and a failed migration becomes a crash-looping API rather than a clear stop — the container restarts, retries, fails again, and the deploy reports success while the logs fill with one repeated error',
-              'Mọi bản sao API đua nhau áp cùng một migration (một khoá tư vấn THƯỜNG thì cứu được bạn); và một migration hỏng biến thành một API quay vòng sập thay vì một điểm dừng rõ ràng — container khởi động lại, thử lại, hỏng tiếp, còn lượt deploy thì báo thành công trong khi log đầy một lỗi lặp đi lặp lại',
+              'Multiple API replicas race to apply the same migration at startup, and a failed migration puts the API into a restart crash loop instead of cleanly failing the deploy',
+              'Nhiều bản sao API đua nhau áp cùng một migration lúc khởi động, và một migration lỗi khiến API rơi vào vòng lặp khởi động lại thay vì làm lượt deploy dừng rõ ràng',
             ),
             B(
               'The migration inherits the API\'s memory limit and is OOM-killed on a large schema change; and Prisma refuses to run <code>migrate deploy</code> from a process that also opens an HTTP listener',
@@ -502,8 +502,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'A dedicated <code>migrate</code> service with <code>restart: "no"</code> and <code>condition: service_completed_successfully</code> gives you one run, one clear exit code, and a deploy that stops when the schema change fails. Note also which migration command belongs in a container: <code>migrate deploy</code> applies pending migrations and never creates or resets anything, while <code>migrate dev</code> needs a shadow database and is a developer command.',
-            'Một dịch vụ <code>migrate</code> riêng với <code>restart: "no"</code> và <code>condition: service_completed_successfully</code> cho bạn một lượt chạy, một mã thoát rõ ràng, và một lượt deploy dừng lại khi thay đổi schema hỏng. Cũng lưu ý lệnh migration nào mới thuộc về một container: <code>migrate deploy</code> áp những migration còn treo và không bao giờ tạo hay đặt lại thứ gì, còn <code>migrate dev</code> cần một cơ sở dữ liệu bóng và là lệnh dành cho lập trình viên.',
+            'Running migrations in the API entrypoint lets replicas race (an advisory lock usually saves you, until it does not) and turns a bad migration into a crash-looping API whose deploy looks successful while the logs repeat one error. A dedicated <code>migrate</code> service with <code>restart: "no"</code> and <code>condition: service_completed_successfully</code> gives you one run, one clear exit code, and a deploy that stops when the schema change fails. Note also which migration command belongs in a container: <code>migrate deploy</code> applies pending migrations and never creates or resets anything, while <code>migrate dev</code> needs a shadow database and is a developer command.',
+            'Chạy migration trong entrypoint của API khiến các bản sao đua nhau (khoá tư vấn thường cứu được, nhưng không phải lúc nào cũng vậy) và biến một migration hỏng thành API quay vòng sập mà lượt deploy vẫn báo thành công trong khi log đầy một lỗi lặp lại. Một dịch vụ <code>migrate</code> riêng với <code>restart: "no"</code> và <code>condition: service_completed_successfully</code> cho bạn một lượt chạy, một mã thoát rõ ràng, và một lượt deploy dừng lại khi thay đổi schema hỏng. Cũng lưu ý lệnh migration nào mới thuộc về một container: <code>migrate deploy</code> áp những migration còn treo và không bao giờ tạo hay đặt lại thứ gì, còn <code>migrate dev</code> cần một cơ sở dữ liệu bóng và là lệnh dành cho lập trình viên.',
           ),
         }),
 
@@ -576,26 +576,26 @@ export default {
           ),
           options: [
             B(
-              'Redis knows nothing about the container limit, so it keeps allocating until the cgroup OOM killer takes the process — you need BOTH <code>--maxmemory</code> and <code>--maxmemory-policy allkeys-lru</code>, which give you a degraded cache that evicts instead of a dead one that restarts',
-              'Redis không biết gì về trần của container nên nó cứ cấp phát tới khi kẻ giết OOM của cgroup lấy mất tiến trình — bạn cần CẢ <code>--maxmemory</code> lẫn <code>--maxmemory-policy allkeys-lru</code>, hai thứ đó cho bạn một bộ đệm suy giảm biết loại bớt khoá thay vì một bộ đệm chết rồi khởi động lại',
+              'Redis ignores the container cap and keeps allocating until the cgroup OOM killer terminates it; set both <code>--maxmemory</code> and an eviction policy like <code>allkeys-lru</code>',
+              'Redis không tự nhận trần container và cứ cấp phát tới khi bị cgroup OOM giết; cần đặt cả <code>--maxmemory</code> lẫn chính sách loại bỏ như <code>allkeys-lru</code>',
             ),
             B(
-              'Redis reads the cgroup limit at start-up and sets <code>maxmemory</code> to it automatically, so the container never OOMs and the only cost is a rising eviction rate',
-              'Redis đọc trần cgroup lúc khởi động và tự đặt <code>maxmemory</code> bằng đúng nó, nên container không bao giờ OOM và cái giá duy nhất là tỉ lệ loại bỏ tăng lên',
+              'Redis reads the cgroup memory limit at startup and sets <code>maxmemory</code> automatically to match it, so the container never hits OOM and only pays the cost of a rising eviction rate',
+              'Redis tự đọc trần bộ nhớ của cgroup lúc khởi động rồi đặt <code>maxmemory</code> khớp theo, nên container không bao giờ dính OOM và chỉ chịu tỉ lệ loại bỏ khoá tăng dần',
             ),
             B(
-              'The append-only file absorbs the overflow by writing keys to disk, so memory stays flat and the container is limited only by the size of the volume',
-              'File chỉ-ghi-thêm hấp thụ phần tràn bằng cách ghi khoá xuống đĩa, nên bộ nhớ giữ nguyên và container chỉ bị giới hạn bởi kích thước của volume',
+              'Because <code>--appendonly yes</code> is enabled, Redis spills cold keys to the AOF file on disk once RAM fills up, keeping memory flat until the mounted volume runs out of space',
+              'Vì đã bật <code>--appendonly yes</code>, Redis tự đẩy các khoá ít dùng xuống file AOF trên đĩa khi RAM đầy, giữ bộ nhớ đi ngang cho tới khi volume gắn vào hết dung lượng',
             ),
             B(
-              'Redis refuses new writes with an OOM error while continuing to serve reads, which is the default policy and the reason a policy is optional',
-              'Redis từ chối các phép ghi mới bằng một lỗi OOM trong khi vẫn phục vụ phép đọc, đó là chính sách mặc định và là lý do khai chính sách chỉ là tuỳ chọn',
+              'Redis defaults to <code>noeviction</code> at the container limit, rejecting new writes with an OOM error while continuing to serve reads',
+              'Redis mặc định <code>noeviction</code> tại trần container, từ chối các lệnh ghi mới bằng lỗi OOM trong khi vẫn phục vụ lệnh đọc cho khoá sẵn có',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'The persistence decision sits next to it and is separate: no persistence is correct only if Redis holds derived data you can recompute; RDB snapshots (<code>--save "300 10"</code>) lose everything written since the last dump; and <code>--appendonly yes</code> is the right choice when sessions or queues live there, because otherwise every user is logged out on a deploy. Pick the eviction policy from what the data is: <code>allkeys-lru</code> for a cache, <code>noeviction</code> for a queue where losing data is worse than an error.',
-            'Quyết định về tính bền vững nằm ngay cạnh và là chuyện riêng: không lưu gì chỉ đúng khi Redis giữ dữ liệu dẫn xuất mà bạn tính lại được; ảnh chụp RDB (<code>--save "300 10"</code>) mất hết những gì ghi từ lần chụp cuối; còn <code>--appendonly yes</code> là lựa chọn đúng khi phiên đăng nhập hay hàng đợi nằm ở đó, vì nếu không thì mỗi lần deploy là mọi người dùng bị đăng xuất. Hãy chọn chính sách loại bỏ theo bản chất dữ liệu: <code>allkeys-lru</code> cho một bộ đệm, <code>noeviction</code> cho một hàng đợi mà mất dữ liệu còn tệ hơn báo lỗi.',
+            'Because Redis does not auto-cap itself from the cgroup limit, pairing <code>--maxmemory</code> (below the container limit) with an eviction policy like <code>allkeys-lru</code> turns a hard OOM restart into graceful eviction. The persistence decision sits next to it and is separate: no persistence is correct only if Redis holds derived data you can recompute; RDB snapshots (<code>--save "300 10"</code>) lose everything written since the last dump; and <code>--appendonly yes</code> is the right choice when sessions or queues live there, because otherwise every user is logged out on a deploy. Pick the eviction policy from what the data is: <code>allkeys-lru</code> for a cache, <code>noeviction</code> for a queue where losing data is worse than an error.',
+            'Vì Redis không tự giới hạn bộ nhớ theo trần cgroup, việc đặt kèm <code>--maxmemory</code> (thấp hơn trần container) với chính sách như <code>allkeys-lru</code> sẽ biến một cú sập OOM thành việc loại bớt khoá êm ái. Quyết định về tính bền vững nằm ngay cạnh và là chuyện riêng: không lưu gì chỉ đúng khi Redis giữ dữ liệu dẫn xuất mà bạn tính lại được; ảnh chụp RDB (<code>--save "300 10"</code>) mất hết những gì ghi từ lần chụp cuối; còn <code>--appendonly yes</code> là lựa chọn đúng khi phiên đăng nhập hay hàng đợi nằm ở đó, vì nếu không thì mỗi lần deploy là mọi người dùng bị đăng xuất. Hãy chọn chính sách loại bỏ theo bản chất dữ liệu: <code>allkeys-lru</code> cho một bộ đệm, <code>noeviction</code> cho một hàng đợi mà mất dữ liệu còn tệ hơn báo lỗi.',
           ),
         }),
 
@@ -705,26 +705,26 @@ export default {
           ),
           options: [
             B(
-              '<code>Upgrade</code> and <code>Connection</code> — without them the proxy downgrades the connection to HTTP/1.0, which is what strips the scheme from redirects and collapses the client address',
-              '<code>Upgrade</code> và <code>Connection</code> — không có chúng thì proxy hạ kết nối xuống HTTP/1.0, và đó là thứ tước mất giao thức khỏi các lệnh chuyển hướng rồi gộp địa chỉ khách lại',
+              '<code>Upgrade</code> and <code>Connection</code> — without them, nginx falls back to HTTP/1.0 on upstream calls, which strips the TLS scheme from redirects and collapses all client addresses into one',
+              '<code>Upgrade</code> và <code>Connection</code> — thiếu chúng, nginx hạ kết nối tới upstream xuống HTTP/1.0, làm mất giao thức HTTPS ở lệnh chuyển hướng và gộp mọi địa chỉ khách thành một',
             ),
             B(
-              '<code>Accept-Encoding</code> and <code>Vary</code> — the backend cannot tell that the response passed through a compressing proxy, so it rewrites absolute URLs conservatively',
-              '<code>Accept-Encoding</code> và <code>Vary</code> — backend không nhận ra phản hồi đã đi qua một proxy có nén, nên nó viết lại các URL tuyệt đối một cách dè dặt',
+              '<code>Accept-Encoding</code> and <code>Vary</code> — without them, Express cannot detect that responses pass through a TLS-terminating proxy, so it skips secure cookies and writes plain HTTP URLs',
+              '<code>Accept-Encoding</code> và <code>Vary</code> — thiếu chúng, Express không nhận ra phản hồi đi qua proxy kết thúc TLS, nên nó bỏ qua cookie secure và viết lại các URL dạng HTTP trần',
             ),
             B(
-              '<code>X-Request-Id</code> and <code>X-Forwarded-Host</code> — without a request id the framework cannot correlate a redirect with its original request, and falls back to the proxy\'s own hostname',
-              '<code>X-Request-Id</code> và <code>X-Forwarded-Host</code> — không có mã yêu cầu thì framework không nối được một lệnh chuyển hướng với yêu cầu gốc của nó, và lùi về dùng tên máy của chính proxy',
+              '<code>X-Request-Id</code> and <code>X-Forwarded-Host</code> — without a request ID, Express cannot match redirects to the original request and falls back to the proxy hostname',
+              '<code>X-Request-Id</code> và <code>X-Forwarded-Host</code> — thiếu mã yêu cầu, Express không nối được lệnh chuyển hướng với yêu cầu gốc và lùi về tên máy của proxy',
             ),
             B(
-              '<code>X-Forwarded-Proto</code> and <code>X-Forwarded-For</code> — without the first the app believes every request is plain HTTP; without the second every client IP in your logs and your rate limiter is the proxy container\'s address, so one abusive user rate-limits everybody. Pair them with <code>app.set(\'trust proxy\', 1)</code>',
-              '<code>X-Forwarded-Proto</code> và <code>X-Forwarded-For</code> — thiếu cái đầu thì ứng dụng tin rằng mọi yêu cầu đều là HTTP trần; thiếu cái sau thì mọi IP khách trong log và trong bộ giới hạn tần suất đều là địa chỉ của container proxy, nên một người dùng phá phách sẽ giới hạn luôn tất cả mọi người. Hãy ghép chúng với <code>app.set(\'trust proxy\', 1)</code>',
+              '<code>X-Forwarded-Proto</code> and <code>X-Forwarded-For</code> — without them, Express treats requests as plain HTTP and logs the proxy\'s IP for every client (pair with <code>trust proxy</code>)',
+              '<code>X-Forwarded-Proto</code> và <code>X-Forwarded-For</code> — thiếu chúng, Express coi mọi yêu cầu là HTTP trần và ghi IP của proxy cho mọi khách (cần bật kèm <code>trust proxy</code>)',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Three neighbouring proxy settings are worth knowing before they bite. <code>client_max_body_size</code> defaults to 1MB, so nginx rejects a larger upload with a 413 before your app ever sees it — a confusing failure because the application\'s own limit was set correctly. <code>proxy_read_timeout</code> defaults to 60s and cuts streamed responses off mid-stream. And the trailing slash in <code>proxy_pass</code> silently rewrites the path: <code>http://api;</code> passes <code>/api/v1/posts</code> through unchanged, <code>http://api/;</code> strips the prefix and sends <code>/v1/posts</code>.',
-            'Ba thiết lập proxy hàng xóm đáng biết trước khi chúng cắn. <code>client_max_body_size</code> mặc định 1MB, nên nginx từ chối một lượt tải lên lớn hơn bằng mã 413 trước khi ứng dụng của bạn kịp thấy — một kiểu hỏng khó hiểu vì giới hạn của chính ứng dụng đã đặt đúng. <code>proxy_read_timeout</code> mặc định 60 giây và cắt ngang những phản hồi đang chảy dần. Còn dấu gạch chéo cuối trong <code>proxy_pass</code> âm thầm viết lại đường dẫn: <code>http://api;</code> chuyển <code>/api/v1/posts</code> qua nguyên vẹn, còn <code>http://api/;</code> bóc mất tiền tố và gửi đi <code>/v1/posts</code>.',
+            'Always pair <code>X-Forwarded-Proto</code> and <code>X-Forwarded-For</code> with <code>app.set(\'trust proxy\', 1)</code> in Express; otherwise every request shares the proxy container\'s IP and one abusive client can trigger your rate limiter for everyone. Three neighbouring proxy settings are worth knowing before they bite. <code>client_max_body_size</code> defaults to 1MB, so nginx rejects a larger upload with a 413 before your app ever sees it — a confusing failure because the application\'s own limit was set correctly. <code>proxy_read_timeout</code> defaults to 60s and cuts streamed responses off mid-stream. And the trailing slash in <code>proxy_pass</code> silently rewrites the path: <code>http://api;</code> passes <code>/api/v1/posts</code> through unchanged, <code>http://api/;</code> strips the prefix and sends <code>/v1/posts</code>.',
+            'Luôn ghép <code>X-Forwarded-Proto</code> và <code>X-Forwarded-For</code> với <code>app.set(\'trust proxy\', 1)</code> trong Express; nếu không mọi yêu cầu đều mang IP của container proxy và một người dùng phá phách có thể làm bộ giới hạn tần suất chặn cả toàn bộ hệ thống. Ba thiết lập proxy hàng xóm đáng biết trước khi chúng cắn. <code>client_max_body_size</code> mặc định 1MB, nên nginx từ chối một lượt tải lên lớn hơn bằng mã 413 trước khi ứng dụng của bạn kịp thấy — một kiểu hỏng khó hiểu vì giới hạn của chính ứng dụng đã đặt đúng. <code>proxy_read_timeout</code> mặc định 60 giây và cắt ngang những phản hồi đang chảy dần. Còn dấu gạch chéo cuối trong <code>proxy_pass</code> âm thầm viết lại đường dẫn: <code>http://api;</code> chuyển <code>/api/v1/posts</code> qua nguyên vẹn, còn <code>http://api/;</code> bóc mất tiền tố và gửi đi <code>/v1/posts</code>.',
           ),
         }),
 
@@ -758,8 +758,8 @@ export default {
               'Bất kỳ mã nào khác <code>200</code>, vì phép kiểm khói sau deploy chỉ hợp lệ khi mọi tuyến nó kiểm đều trả <code>200</code> mà không cần thông tin đăng nhập hay tham số',
             ),
             B(
-              'None of them, as long as <code>/health</code> returns <code>200</code> and <code>docker compose ps</code> reports every container healthy — route checks only repeat what the healthcheck already proved',
-              'Không mã nào cả, miễn là <code>/health</code> trả <code>200</code> và <code>docker compose ps</code> báo mọi container đều khoẻ — kiểm tuyến chỉ lặp lại điều healthcheck đã chứng minh',
+              'None of them, as long as <code>/health</code> returns <code>200</code> and <code>docker compose ps</code> reports every container healthy — checking feature routes only repeats what the healthcheck already proved',
+              'Không mã nào cả, miễn <code>/health</code> trả <code>200</code> và <code>docker compose ps</code> báo mọi container đều khoẻ — kiểm thêm từng tuyến tính năng chỉ lặp lại điều healthcheck đã chứng minh',
             ),
           ],
           correct: 0,
@@ -837,7 +837,7 @@ export default {
             ),
             B(
               'The daemon brings containers back, but <code>depends_on</code> has NO effect — it only orders <code>docker compose up</code>, not daemon restarts on boot. The API may start before the database accepts connections, so the app must retry on startup',
-              'Tiến trình nền đưa container trở lại, nhưng <code>depends_on</code> KHÔNG có tác dụng — nó chỉ sắp thứ tự cho <code>docker compose up</code> chứ không áp cho lần khởi động lại của tiến trình nền. API có thể chạy trước khi cơ sở dữ liệu nhận kết nối, nên ứng dụng phải tự thử lại lúc khởi động',
+              'Tiến trình nền khởi chạy lại các container, nhưng <code>depends_on</code> vô hiệu — nó chỉ sắp thứ tự lúc <code>docker compose up</code>, không áp khi máy khởi động lại. API có thể chạy trước cơ sở dữ liệu, nên ứng dụng phải tự thử lại lúc khởi động',
             ),
             B(
               'Only the services with a healthcheck come back, because the daemon uses the check to decide whether a container was healthy when the machine went down',
@@ -878,7 +878,7 @@ export default {
             ),
             B(
               'It means the container uses the <code>local</code> driver internally, which compresses on the fly — so the 4.1GB is already compressed and deleting it is the only way to reclaim anything',
-              'Nó nghĩa là container dùng trình <code>local</code> ở bên trong, thứ nén ngay khi ghi — nên 4,1GB đó đã là bản nén và xoá đi là cách duy nhất lấy lại được gì',
+              'Nó nghĩa là container đang dùng trình ghi <code>local</code> bên trong có nén ngay lúc ghi — nên 4,1GB đó đã là dữ liệu nén và xoá file đi là cách duy nhất để giải phóng dung lượng đĩa',
             ),
             B(
               'No rotation is set, so <code>json-file</code> never rotates. Reclaim space now with <code>truncate -s 0</code>, not <code>rm</code> — <code>dockerd</code> holds the log open, so <code>rm</code> frees nothing and breaks <code>docker logs</code>',
@@ -943,12 +943,12 @@ export default {
           ),
           options: [
             B(
-              'When the previous image is no longer on the host, because a rollback that has to pull from the registry is slower than fixing forward and should never be attempted',
-              'Khi cái ảnh trước không còn trên máy chủ nữa, vì một lượt quay lui phải kéo từ registry thì chậm hơn sửa tới và không bao giờ nên thử',
+              'When the previous image is no longer on the host, because a rollback that pulls layers back from the registry is slower than fixing forward and should never be attempted',
+              'Khi ảnh trước đó không còn trên máy chủ nữa, vì lượt quay lui phải kéo lại các tầng ảnh từ registry sẽ chậm hơn sửa tiếp và không bao giờ nên thử',
             ),
             B(
-              'When the release included a database migration — reverting the code does not revert the schema, and the old code may not run against the new one, so this needs a deliberate decision rather than a reflex',
-              'Khi bản phát hành có kèm một migration cơ sở dữ liệu — quay lui mã KHÔNG quay lui schema, và mã cũ có thể không chạy được trên schema mới, nên chuyện này cần một quyết định có chủ ý chứ không phải một phản xạ',
+              'When the release included a database migration — rolling back the image does not revert the schema, so older code may fail against the new schema',
+              'Khi bản phát hành có kèm migration cơ sở dữ liệu — quay lui ảnh không hoàn tác schema, nên mã cũ có thể không chạy được trên cấu trúc bảng mới',
             ),
             B(
               'When more than one service changed in the release, because <code>up -d</code> recreates only the service you name and the stack would end up with mismatched versions',
@@ -956,7 +956,7 @@ export default {
             ),
             B(
               'When the previous tag is more than twenty-four hours old, because a base image may have been patched since and redeploying it reintroduces the vulnerabilities that patch fixed',
-              'Khi cái tag trước cũ hơn hai mươi tư giờ, vì ảnh nền có thể đã được vá từ đó và deploy lại nó là đưa trở lại đúng những lỗ hổng bản vá ấy đã sửa',
+              'Khi tag trước đã cũ hơn hai mươi tư giờ, vì ảnh nền có thể đã có bản vá mới và deploy lại tag cũ sẽ mở lại đúng các lỗ hổng bảo mật đã được vá trong bản mới',
             ),
           ],
           correct: 1,
@@ -978,22 +978,22 @@ export default {
               'Đặt <code>restart: always</code> và rút ngắn <code>stop_grace_period</code>, để một container không chịu dừng bị giết sớm hơn rồi được thay ngay bằng một cái mới',
             ),
             B(
-              'Add a healthcheck with a short <code>interval</code> and set <code>stop_signal: SIGKILL</code>, so the proxy stops routing to the container before it is taken down',
-              'Thêm một healthcheck với <code>interval</code> ngắn và đặt <code>stop_signal: SIGKILL</code>, để proxy thôi định tuyến tới container trước khi nó bị hạ',
+              'Add a healthcheck with a short <code>interval</code> and set <code>stop_signal: SIGKILL</code> so the reverse proxy stops routing traffic before the container is forced to stop',
+              'Thêm healthcheck với <code>interval</code> ngắn và đặt <code>stop_signal: SIGKILL</code> để reverse proxy ngừng đẩy lưu lượng tới container trước khi nó bị buộc dừng hẳn',
             ),
             B(
-              'Handle SIGTERM in the application — stop accepting connections, let in-flight work finish, close the database pool, exit 0 — and set <code>stop_grace_period</code> longer than the application\'s own timeout. Also make sure the process really is PID 1, or the signal goes nowhere',
-              'Xử lý SIGTERM trong ứng dụng — thôi nhận kết nối mới, để phần việc đang dở chạy nốt, đóng bể kết nối cơ sở dữ liệu, thoát 0 — và đặt <code>stop_grace_period</code> dài hơn hạn giờ của chính ứng dụng. Cũng phải chắc rằng tiến trình đó thật sự là PID 1, không thì tín hiệu đi vào hư không',
+              'Handle <code>SIGTERM</code> in the app (as PID 1) to drain in-flight requests and exit 0, and set <code>stop_grace_period</code> longer than its shutdown timeout',
+              'Xử lý <code>SIGTERM</code> trong ứng dụng (ở PID 1) để chạy nốt yêu cầu đang dở rồi thoát 0, và đặt <code>stop_grace_period</code> dài hơn hạn giờ tắt của nó',
             ),
             B(
-              'Run two replicas and let compose stop them together, since the grace period only applies when a single container is the last one serving traffic',
-              'Chạy hai bản sao và để compose dừng chúng cùng lúc, vì thời gian ân hạn chỉ áp khi một container đơn độc là cái cuối cùng còn phục vụ lưu lượng',
+              'Run two replicas behind the reverse proxy and add <code>--remove-orphans</code>, because Docker skips the grace period wait only when another replica is still serving traffic',
+              'Chạy hai bản sao sau reverse proxy kèm cờ <code>--remove-orphans</code>, vì Docker chỉ bỏ qua bước chờ hết thời gian ân hạn khi vẫn còn một bản sao khác đang phục vụ lưu lượng',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'The grace period is a negotiation, not a delay: a process that exits during it ends the wait immediately. Measured in this project, the difference is 412ms instead of ten seconds, with no dropped requests. The PID 1 half is the part people miss — a shell-form <code>CMD</code> wraps your process in <code>/bin/sh -c</code> on some base images, and that shell neither forwards the signal nor exits, which is what <code>tini</code> and <code>init: true</code> fix. The remaining gap between the old container stopping and the new one being ready is real, and the two honest answers are to deploy when it is quiet or to run two replicas behind the proxy.',
-            'Thời gian ân hạn là một cuộc thương lượng chứ không phải một khoảng trễ: một tiến trình thoát ra trong khoảng đó là chấm dứt việc chờ ngay lập tức. Đo trong chính dự án này, khác biệt là 412ms thay vì mười giây, và không rơi yêu cầu nào. Nửa về PID 1 mới là chỗ người ta hay bỏ sót — một <code>CMD</code> dạng shell bọc tiến trình của bạn trong <code>/bin/sh -c</code> trên vài ảnh nền, mà cái shell đó không chuyển tiếp tín hiệu cũng không thoát, và đó là thứ <code>tini</code> với <code>init: true</code> chữa. Khoảng hở còn lại giữa lúc container cũ dừng và container mới sẵn sàng là có thật, và hai câu trả lời thật thà là deploy lúc vắng, hoặc chạy hai bản sao sau proxy.',
+            'A proper <code>SIGTERM</code> handler stops accepting new connections, finishes in-flight requests, closes the database pool, and exits 0 — paired with a <code>stop_grace_period</code> longer than the app\'s own shutdown timeout. The grace period is a negotiation, not a delay: a process that exits during it ends the wait immediately. Measured in this project, the difference is 412ms instead of ten seconds, with no dropped requests. The PID 1 half is the part people miss — a shell-form <code>CMD</code> wraps your process in <code>/bin/sh -c</code> on some base images, and that shell neither forwards the signal nor exits, which is what <code>tini</code> and <code>init: true</code> fix. The remaining gap between the old container stopping and the new one being ready is real, and the two honest answers are to deploy when it is quiet or to run two replicas behind the proxy.',
+            'Bộ xử lý <code>SIGTERM</code> đúng cách sẽ ngừng nhận kết nối mới, chạy nốt yêu cầu đang dở, đóng bể kết nối cơ sở dữ liệu rồi thoát 0 — đi kèm <code>stop_grace_period</code> dài hơn hạn giờ tắt của chính ứng dụng. Thời gian ân hạn là một cuộc thương lượng chứ không phải một khoảng trễ: một tiến trình thoát ra trong khoảng đó là chấm dứt việc chờ ngay lập tức. Đo trong chính dự án này, khác biệt là 412ms thay vì mười giây, và không rơi yêu cầu nào. Nửa về PID 1 mới là chỗ người ta hay bỏ sót — một <code>CMD</code> dạng shell bọc tiến trình của bạn trong <code>/bin/sh -c</code> trên vài ảnh nền, mà cái shell đó không chuyển tiếp tín hiệu cũng không thoát, và đó là thứ <code>tini</code> với <code>init: true</code> chữa. Khoảng hở còn lại giữa lúc container cũ dừng và container mới sẵn sàng là có thật, và hai câu trả lời thật thà là deploy lúc vắng, hoặc chạy hai bản sao sau proxy.',
           ),
         }),
 
@@ -1017,8 +1017,8 @@ export default {
           ),
           options: [
             B(
-              'Compose DIFFS the running state against the file and only touches containers whose image, environment, mounts or config differ — "Running" means unchanged and untouched, which is why an API deploy does not disturb the database',
-              'Compose SO SÁNH trạng thái đang chạy với file và chỉ đụng tới những container có ảnh, môi trường, phép gắn hay cấu hình khác đi — "Running" nghĩa là không đổi và không bị đụng, và vì thế một lượt deploy API không làm phiền cơ sở dữ liệu',
+              'Compose diffs running containers against the file and recreates only those whose image or config changed — "Running" means untouched, so an API deploy leaves the database alone',
+              'Compose so sánh container đang chạy với file và chỉ dựng lại những cái đổi ảnh hoặc cấu hình — "Running" nghĩa là không bị đụng tới, nên deploy API không làm gián đoạn cơ sở dữ liệu',
             ),
             B(
               'Compose restarts every container in dependency order but reports only the slowest one as recreated, so the other two lines are a summary rather than a statement about what happened',
@@ -1035,8 +1035,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'That idempotence is the point, and it also names the cost of the one service that did change: recreating means stopping one container and starting another, so there is a gap. During it requests fail — ten seconds of 502s per deploy unless the application handles SIGTERM and drains. Note that <code>--force-recreate</code> deliberately throws the diff away, and <code>--no-build</code> after a code change is how a stack ends up running an older image than you think.',
-            'Tính bất biến khi lặp lại đó chính là điểm mấu chốt, và nó cũng gọi tên cái giá của dịch vụ duy nhất đã đổi: dựng lại nghĩa là dừng một container rồi khởi chạy một cái khác, tức là có một khoảng hở. Trong khoảng đó các yêu cầu hỏng — mười giây 502 mỗi lượt deploy, trừ khi ứng dụng xử lý SIGTERM và rút lui có trật tự. Để ý <code>--force-recreate</code> cố ý vứt bỏ phép so sánh đó, còn <code>--no-build</code> sau khi đổi mã là cách một stack rốt cuộc chạy một cái ảnh cũ hơn thứ bạn nghĩ.',
+            'Compose compares each running container\'s image, environment, mounts, and settings against the file and recreates only what changed. That idempotence is the point, and it also names the cost of the one service that did change: recreating means stopping one container and starting another, so there is a gap. During it requests fail — ten seconds of 502s per deploy unless the application handles SIGTERM and drains. Note that <code>--force-recreate</code> deliberately throws the diff away, and <code>--no-build</code> after a code change is how a stack ends up running an older image than you think.',
+            'Compose đối chiếu ảnh, biến môi trường, phép gắn và cấu hình của từng container đang chạy với file rồi chỉ dựng lại những thứ đã đổi. Tính bất biến khi lặp lại đó chính là điểm mấu chốt, và nó cũng gọi tên cái giá của dịch vụ duy nhất đã đổi: dựng lại nghĩa là dừng một container rồi khởi chạy một cái khác, tức là có một khoảng hở. Trong khoảng đó các yêu cầu hỏng — mười giây 502 mỗi lượt deploy, trừ khi ứng dụng xử lý SIGTERM và rút lui có trật tự. Để ý <code>--force-recreate</code> cố ý vứt bỏ phép so sánh đó, còn <code>--no-build</code> sau khi đổi mã là cách một stack rốt cuộc chạy một cái ảnh cũ hơn thứ bạn nghĩ.',
           ),
         }),
 
@@ -1070,22 +1070,22 @@ export default {
               'Không có tham số thì nginx chạy một lượt kiểm cấu hình rồi thoát, và vì thế mã thoát là 0; dạng thứ hai mới là dạng thật sự khởi chạy máy chủ',
             ),
             B(
-              'It DAEMONISED: nginx forked into the background and PID 1 exited, so Docker considered the container finished. Foreground mode is mandatory in a container — the same applies to <code>postgres</code> rather than <code>pg_ctl start</code>, and <code>redis-server</code> without <code>--daemonize yes</code>',
-              'Nó TỰ CHẠY NỀN: nginx fork xuống nền và PID 1 thoát ra, nên Docker coi container đã xong việc. Chế độ chạy tiền cảnh là bắt buộc trong một container — điều đó cũng đúng với <code>postgres</code> thay vì <code>pg_ctl start</code>, và <code>redis-server</code> không kèm <code>--daemonize yes</code>',
+              'Nginx daemonized into the background and PID 1 exited 0, so Docker stopped the container — containers must keep their main process in the foreground',
+              'Nginx tự tách xuống chạy nền khiến PID 1 thoát 0 nên Docker coi container đã kết thúc — tiến trình chính trong container bắt buộc phải chạy tiền cảnh',
             ),
             B(
-              'The <code>-d</code> flag detached the container before nginx finished binding its listening socket, so the process was reaped as an orphan and reported a clean exit',
-              'Cờ <code>-d</code> tách container ra trước khi nginx kịp gắn xong socket nghe, nên tiến trình bị thu dọn như một đứa trẻ mồ côi và báo về một lần thoát sạch',
+              'The <code>-d</code> flag detached the session before nginx finished binding port 80, so the daemon reaped the master process as an orphan and recorded a clean exit',
+              'Cờ <code>-d</code> tách phiên chạy trước khi nginx kịp gắn xong cổng 80, nên tiến trình nền thu dọn tiến trình chủ như tiến trình mồ côi và ghi nhận mã thoát sạch',
             ),
             B(
-              'The image\'s entrypoint script requires at least one argument after the command name; with none it prints usage and exits 0 without ever invoking the server',
-              'Script entrypoint của ảnh đòi ít nhất một tham số sau tên câu lệnh; không có cái nào thì nó in hướng dẫn dùng rồi thoát 0 mà chưa hề gọi máy chủ',
+              'The official image\'s entrypoint script expects at least one flag after <code>nginx</code>; with none, it prints usage to stdout and exits 0 without starting the server',
+              'Script entrypoint của ảnh chính thức đòi ít nhất một cờ sau <code>nginx</code>; khi không có cờ nào, nó in hướng dẫn sử dụng rồi thoát 0 mà không khởi chạy máy chủ',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'Three other reasons a container exits 0 immediately are worth keeping next to this one. The command genuinely finished — <code>CMD ["npm","run","build"]</code> in a service definition, where exit 0 is correct behaviour and the mistake is calling it a service. It wanted a TTY and had none: <code>docker run -d alpine sh</code> exits instantly because stdin is closed. And a wrapper swallowed the real command, which <code>docker inspect -f \'{{ .Config.Entrypoint }} {{ .Config.Cmd }}\'</code> settles in one line.',
-            'Ba lý do khác khiến một container thoát 0 ngay lập tức cũng đáng để cạnh cái này. Câu lệnh thật sự đã chạy xong — <code>CMD ["npm","run","build"]</code> trong một định nghĩa dịch vụ, chỗ mà thoát 0 là hành vi đúng còn sai lầm là gọi nó là một dịch vụ. Nó cần một TTY mà không có: <code>docker run -d alpine sh</code> thoát tức thì vì stdin đã đóng. Và một lớp bọc nuốt mất câu lệnh thật, chuyện mà <code>docker inspect -f \'{{ .Config.Entrypoint }} {{ .Config.Cmd }}\'</code> dẹp gọn trong một dòng.',
+            'Foreground mode is mandatory for every service in a container — run <code>postgres</code> directly instead of <code>pg_ctl start</code>, and <code>redis-server</code> without <code>--daemonize yes</code>. Three other reasons a container exits 0 immediately are worth keeping next to this one. The command genuinely finished — <code>CMD ["npm","run","build"]</code> in a service definition, where exit 0 is correct behaviour and the mistake is calling it a service. It wanted a TTY and had none: <code>docker run -d alpine sh</code> exits instantly because stdin is closed. And a wrapper swallowed the real command, which <code>docker inspect -f \'{{ .Config.Entrypoint }} {{ .Config.Cmd }}\'</code> settles in one line.',
+            'Chế độ chạy tiền cảnh là bắt buộc với mọi dịch vụ trong container — chạy thẳng <code>postgres</code> thay vì <code>pg_ctl start</code>, và chạy <code>redis-server</code> không kèm <code>--daemonize yes</code>. Ba lý do khác khiến một container thoát 0 ngay lập tức cũng đáng để cạnh cái này. Câu lệnh thật sự đã chạy xong — <code>CMD ["npm","run","build"]</code> trong một định nghĩa dịch vụ, chỗ mà thoát 0 là hành vi đúng còn sai lầm là gọi nó là một dịch vụ. Nó cần một TTY mà không có: <code>docker run -d alpine sh</code> thoát tức thì vì stdin đã đóng. Và một lớp bọc nuốt mất câu lệnh thật, chuyện mà <code>docker inspect -f \'{{ .Config.Entrypoint }} {{ .Config.Cmd }}\'</code> dẹp gọn trong một dòng.',
           ),
         }),
 
@@ -1126,11 +1126,11 @@ export default {
             ),
             B(
               'The script has no interpreter at all — a shebang is only honoured for files under <code>/usr/bin</code>, so a script mounted at the root has to be invoked as <code>sh /s.sh</code>',
-              'Script hoàn toàn không có trình thông dịch — dòng shebang chỉ được tôn trọng với file nằm dưới <code>/usr/bin</code>, nên một script gắn ở thư mục gốc phải gọi bằng <code>sh /s.sh</code>',
+              'Script không có trình thông dịch hợp lệ — nhân Linux chỉ áp dụng dòng shebang cho file nằm dưới <code>/usr/bin</code>, nên script gắn ở thư mục gốc phải gọi bằng <code>sh /s.sh</code>',
             ),
             B(
-              'The missing thing is the INTERPRETER, not the script: with CRLF line endings the shebang reads <code>#!/bin/sh\\r</code>, so the kernel looks for a program literally named <code>sh\\r</code> and reports "no such file or directory" for a file that is plainly there',
-              'Thứ không tìm thấy là TRÌNH THÔNG DỊCH chứ không phải cái script: với ký tự xuống dòng kiểu CRLF thì dòng shebang đọc thành <code>#!/bin/sh\\r</code>, nên nhân đi tìm một chương trình tên đúng là <code>sh\\r</code> rồi báo "no such file or directory" cho một file rành rành đang ở đó',
+              'The missing file is the interpreter, not the script: CRLF endings make the shebang <code>#!/bin/sh\\r</code>, so the kernel cannot find a program named <code>sh\\r</code>',
+              'Thứ thiếu là trình thông dịch chứ không phải script: dòng CRLF biến shebang thành <code>#!/bin/sh\\r</code>, nên nhân không tìm thấy chương trình nào tên <code>sh\\r</code>',
             ),
           ],
           correct: 3,
@@ -1168,8 +1168,8 @@ export default {
           ),
           options: [
             B(
-              'The CHECK, not the service: it calls a binary this image does not ship, so it fails forever while the application answers perfectly. Inside a Node image use <code>node -e</code>; inside distroless use the app\'s own binary; and verify the check with <code>docker exec</code> before trusting its verdict',
-              'PHÉP KIỂM, không phải dịch vụ: nó gọi một chương trình mà cái ảnh này không giao, nên nó hỏng mãi mãi trong khi ứng dụng trả lời hoàn hảo. Trong một ảnh Node hãy dùng <code>node -e</code>; trong distroless hãy dùng chính chương trình của ứng dụng; và hãy kiểm phép kiểm bằng <code>docker exec</code> trước khi tin vào phán quyết của nó',
+              'The healthcheck itself, not the app: it invokes <code>curl</code>, which this image does not ship, so every probe fails even though the server answers normally',
+              'Chính phép kiểm chứ không phải ứng dụng: nó gọi <code>curl</code> vốn không có trong ảnh, nên mọi lần dò đều hỏng dù máy chủ vẫn trả lời bình thường',
             ),
             B(
               'The application: it answers on <code>127.0.0.1</code> but the healthcheck runs from outside the network namespace, so a check that works must use the container name instead of loopback',
@@ -1186,8 +1186,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'This project burned about 25 seconds on every deploy for months on exactly this — a frontend check calling <code>wget</code> inside a container whose Dockerfile deliberately installs neither <code>wget</code> nor <code>curl</code>. It failed every time, the loop ran all its retries, and nothing was ever checked. Note also what the status line proves: an unhealthy container keeps running and Docker never restarts it. Only something else acts on health — <code>depends_on: condition: service_healthy</code>, an orchestrator, a load balancer, or your deploy script.',
-            'Dự án này đốt khoảng 25 giây mỗi lượt deploy suốt nhiều tháng vì đúng chuyện này — một phép kiểm frontend gọi <code>wget</code> bên trong một container mà Dockerfile của nó cố ý không cài cả <code>wget</code> lẫn <code>curl</code>. Nó hỏng lần nào cũng hỏng, vòng lặp quay hết số lần thử, và chẳng có gì được kiểm cả. Cũng để ý dòng trạng thái chứng minh điều gì: một container không khoẻ vẫn chạy tiếp và Docker không bao giờ khởi động lại nó. Chỉ có thứ khác mới hành động dựa trên sức khoẻ — <code>depends_on: condition: service_healthy</code>, một bộ điều phối, một bộ cân bằng tải, hay script deploy của bạn.',
+            'Inside a Node image, write the probe with <code>node -e</code>; inside a distroless image, use a built-in subcommand of the app binary itself — and always test the check command via <code>docker exec</code> before trusting it. This project burned about 25 seconds on every deploy for months on exactly this — a frontend check calling <code>wget</code> inside a container whose Dockerfile deliberately installs neither <code>wget</code> nor <code>curl</code>. It failed every time, the loop ran all its retries, and nothing was ever checked. Note also what the status line proves: an unhealthy container keeps running and Docker never restarts it. Only something else acts on health — <code>depends_on: condition: service_healthy</code>, an orchestrator, a load balancer, or your deploy script.',
+            'Trong ảnh Node hãy viết phép dò bằng <code>node -e</code>; trong ảnh distroless hãy dùng chính tệp nhị phân của ứng dụng — và luôn chạy thử lệnh kiểm qua <code>docker exec</code> trước khi tin kết quả của nó. Dự án này đốt khoảng 25 giây mỗi lượt deploy suốt nhiều tháng vì đúng chuyện này — một phép kiểm frontend gọi <code>wget</code> bên trong một container mà Dockerfile của nó cố ý không cài cả <code>wget</code> lẫn <code>curl</code>. Nó hỏng lần nào cũng hỏng, vòng lặp quay hết số lần thử, và chẳng có gì được kiểm cả. Cũng để ý dòng trạng thái chứng minh điều gì: một container không khoẻ vẫn chạy tiếp và Docker không bao giờ khởi động lại nó. Chỉ có thứ khác mới hành động dựa trên sức khoẻ — <code>depends_on: condition: service_healthy</code>, một bộ điều phối, một bộ cân bằng tải, hay script deploy của bạn.',
           ),
         }),
 
@@ -1212,25 +1212,25 @@ export default {
           options: [
             B(
               'When the image is too large to pull in full: <code>create</code> fetches only the manifest, so <code>cp</code> streams the one layer that holds the file you asked for',
-              'Khi cái ảnh quá lớn để kéo trọn: <code>create</code> chỉ lấy manifest, nên <code>cp</code> chảy về đúng cái tầng chứa file bạn hỏi',
+              'Khi ảnh quá lớn để kéo trọn về máy: <code>create</code> chỉ tải manifest, nên <code>cp</code> chỉ cần kéo đúng một tầng chứa file bạn yêu cầu',
             ),
             B(
-              'When the ENTRYPOINT is the thing that is broken, or the image has no shell to <code>exec</code> into — <code>create</code> gives you a container filesystem you can copy from without ever running the entrypoint, and <code>docker cp</code> also works on a stopped container',
-              'Khi chính ENTRYPOINT là thứ đang hỏng, hoặc cái ảnh không có shell nào để <code>exec</code> vào — <code>create</code> cho bạn một hệ thống file container để chép ra mà không hề chạy entrypoint, và <code>docker cp</code> cũng chạy được với container đã dừng',
+              'When the entrypoint is broken or the image has no shell to <code>exec</code> into — <code>docker create</code> prepares the filesystem so you can copy files out without starting it',
+              'Khi entrypoint bị hỏng hoặc ảnh không có shell để <code>exec</code> vào — <code>docker create</code> tạo sẵn hệ thống file để bạn chép file ra mà không cần khởi chạy container',
             ),
             B(
               'When you need the file exactly as the running process would see it, including anything the entrypoint generates at start-up, which a plain <code>docker run</code> would overwrite',
-              'Khi bạn cần file đúng như tiến trình đang chạy nhìn thấy nó, kể cả thứ mà entrypoint sinh ra lúc khởi động, thứ mà một lệnh <code>docker run</code> thường sẽ ghi đè',
+              'Khi bạn cần lấy file đúng như tiến trình đang chạy nhìn thấy, kể cả những file cấu hình do entrypoint tự sinh lúc khởi động mà lệnh <code>docker run</code> thường sẽ ghi đè',
             ),
             B(
-              'When the container must not appear in <code>docker ps -a</code>, since a created-but-never-started container is not recorded in the daemon\'s state and leaves nothing to clean up',
+              'When the container must stay hidden from <code>docker ps -a</code>, since a created-but-never-started container is not recorded in daemon state and leaves nothing behind to remove',
               'Khi container không được xuất hiện trong <code>docker ps -a</code>, vì một container đã tạo mà chưa từng khởi chạy thì không được ghi vào trạng thái của tiến trình nền và chẳng để lại gì phải dọn',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'It is genuinely recorded — the STATUS line says <code>Created</code>, and you should <code>docker rm</code> it afterwards. Pair it with <code>--entrypoint sh</code> for images that do have a shell, and with a sidecar (<code>--pid container:X --network container:X</code>) reading <code>/proc/1/root/</code> for a running one that has none, and there is almost nothing you cannot inspect. The general habit it belongs to: when a container will not start, <code>docker ps -a</code> first — the STATUS column distinguishes <code>Created</code> (never started) from <code>Exited (1)</code> (ran and failed) from <code>Restarting</code> before you read a single log line.',
-            'Nó CÓ được ghi lại — dòng STATUS ghi <code>Created</code>, và sau đó bạn nên <code>docker rm</code> nó đi. Hãy ghép nó với <code>--entrypoint sh</code> cho những ảnh có shell, và với một container phụ trợ (<code>--pid container:X --network container:X</code>) đọc <code>/proc/1/root/</code> cho một container đang chạy mà không có shell, thế là gần như không còn gì bạn không soi được. Thói quen chung mà nó thuộc về: khi một container không khởi động, hãy <code>docker ps -a</code> trước — cột STATUS phân biệt <code>Created</code> (chưa từng khởi chạy) với <code>Exited (1)</code> (đã chạy rồi hỏng) với <code>Restarting</code> trước khi bạn đọc một dòng log nào.',
+            'Note that <code>docker cp</code> also works on a stopped container, not only a freshly created one. It is genuinely recorded — the STATUS line says <code>Created</code>, and you should <code>docker rm</code> it afterwards. Pair it with <code>--entrypoint sh</code> for images that do have a shell, and with a sidecar (<code>--pid container:X --network container:X</code>) reading <code>/proc/1/root/</code> for a running one that has none, and there is almost nothing you cannot inspect. The general habit it belongs to: when a container will not start, <code>docker ps -a</code> first — the STATUS column distinguishes <code>Created</code> (never started) from <code>Exited (1)</code> (ran and failed) from <code>Restarting</code> before you read a single log line.',
+            'Lưu ý <code>docker cp</code> cũng dùng được trên container đã dừng, không chỉ trên container mới tạo. Nó CÓ được ghi lại — dòng STATUS ghi <code>Created</code>, và sau đó bạn nên <code>docker rm</code> nó đi. Hãy ghép nó với <code>--entrypoint sh</code> cho những ảnh có shell, và với một container phụ trợ (<code>--pid container:X --network container:X</code>) đọc <code>/proc/1/root/</code> cho một container đang chạy mà không có shell, thế là gần như không còn gì bạn không soi được. Thói quen chung mà nó thuộc về: khi một container không khởi động, hãy <code>docker ps -a</code> trước — cột STATUS phân biệt <code>Created</code> (chưa từng khởi chạy) với <code>Exited (1)</code> (đã chạy rồi hỏng) với <code>Restarting</code> trước khi bạn đọc một dòng log nào.',
           ),
         }),
 
@@ -1370,26 +1370,26 @@ export default {
           ),
           options: [
             B(
-              'A container built from the base image without the project\'s configuration, which is what isolates a Dockerfile problem from a compose problem',
-              'Một container dựng từ ảnh nền mà không kèm cấu hình của dự án, và đó là thứ tách một vấn đề của Dockerfile khỏi một vấn đề của compose',
+              'A clean container started directly from the base image without the Compose file\'s environment or mounts, which isolates a Dockerfile bug from a Compose issue',
+              'Một container sạch khởi chạy thẳng từ ảnh nền mà không nạp biến môi trường hay phép gắn của Compose, giúp tách lỗi Dockerfile khỏi lỗi file Compose',
             ),
             B(
               'The logs of the failed container, recovered from the writable layer — <code>run</code> reattaches to the container that just died rather than creating a new one',
-              'Log của container đã hỏng, lấy lại từ tầng ghi được — <code>run</code> nối lại vào đúng cái container vừa chết chứ không tạo cái mới',
+              'Log của container vừa hỏng được khôi phục từ tầng ghi được — lệnh <code>run</code> gắn lại vào đúng container đã chết thay vì khởi tạo một container mới',
             ),
             B(
               'A dry run that reports what the service would do without starting anything, which is the only safe way to inspect a service on a production host',
-              'Một lượt chạy thử báo lại dịch vụ sẽ làm gì mà không khởi chạy thứ gì, và đó là cách an toàn duy nhất để soi một dịch vụ trên máy chủ production',
+              'Một lượt chạy thử báo lại dịch vụ sẽ làm gì mà không khởi chạy container nào, là cách an toàn duy nhất để soi dịch vụ trên production',
             ),
             B(
-              'The service\'s EXACT image, environment, networks and mounts — but with a shell instead of the failing command. From there you run the real command by hand and watch it fail with your hands on the keyboard, which is a completely different experience from reading its logs afterwards',
-              'ĐÚNG cái ảnh, đúng biến môi trường, đúng mạng và đúng phép gắn của dịch vụ — nhưng với một cái shell thay cho câu lệnh đang hỏng. Từ đó bạn chạy tay câu lệnh thật và nhìn nó hỏng khi tay đang đặt trên bàn phím, một trải nghiệm khác hẳn việc đọc log của nó sau khi mọi chuyện đã rồi',
+              'A live shell inside the service\'s exact image, environment, networks, and mounts, so you can inspect them and run the failing command interactively',
+              'Một shell trực tiếp trong đúng ảnh, biến môi trường, mạng và phép gắn của dịch vụ, để bạn kiểm tra ngay và chạy tay lại câu lệnh đang lỗi',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Note what <code>docker compose ps -a</code> already told you before any of this: <code>Created</code> means the container never started, so <code>docker logs</code> is empty by design and the real message is on stderr from the CLI. That is the layer-first method — image, container configuration, the process inside, or the environment around it — and naming the layer eliminates three quarters of the possibilities before you run a diagnostic. Under pressure, change one thing at a time, and treat a rollback that buys quiet time as a legitimate first move.',
-            'Để ý <code>docker compose ps -a</code> đã nói với bạn điều gì trước tất cả những thứ này: <code>Created</code> nghĩa là container chưa từng khởi chạy, nên <code>docker logs</code> rỗng theo đúng thiết kế và thông báo thật nằm ở stderr của CLI. Đó chính là phương pháp xác định TẦNG trước — cái ảnh, cấu hình container, tiến trình bên trong, hay môi trường xung quanh nó — và gọi tên được cái tầng là loại bỏ ba phần tư khả năng trước khi chạy một công cụ chẩn đoán nào. Dưới áp lực, hãy đổi một thứ mỗi lần, và coi một cú quay lui mua lấy chút thời gian yên tĩnh là một nước đi đầu tiên chính đáng.',
+            'Starting a shell with <code>docker compose run --rm --entrypoint sh</code> puts you inside the service\'s exact image, environment, networks, and mounts so you can run the real command by hand and see the failure live. Note what <code>docker compose ps -a</code> already told you before any of this: <code>Created</code> means the container never started, so <code>docker logs</code> is empty by design and the real message is on stderr from the CLI. That is the layer-first method — image, container configuration, the process inside, or the environment around it — and naming the layer eliminates three quarters of the possibilities before you run a diagnostic. Under pressure, change one thing at a time, and treat a rollback that buys quiet time as a legitimate first move.',
+            'Mở shell bằng <code>docker compose run --rm --entrypoint sh</code> đưa bạn vào đúng ảnh, biến môi trường, mạng và phép gắn của dịch vụ để tự tay chạy lại lệnh thật và quan sát lỗi trực tiếp. Để ý <code>docker compose ps -a</code> đã nói với bạn điều gì trước tất cả những thứ này: <code>Created</code> nghĩa là container chưa từng khởi chạy, nên <code>docker logs</code> rỗng theo đúng thiết kế và thông báo thật nằm ở stderr của CLI. Đó chính là phương pháp xác định TẦNG trước — cái ảnh, cấu hình container, tiến trình bên trong, hay môi trường xung quanh nó — và gọi tên được cái tầng là loại bỏ ba phần tư khả năng trước khi chạy một công cụ chẩn đoán nào. Dưới áp lực, hãy đổi một thứ mỗi lần, và coi một cú quay lui mua lấy chút thời gian yên tĩnh là một nước đi đầu tiên chính đáng.',
           ),
         }),
 

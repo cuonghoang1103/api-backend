@@ -80,10 +80,10 @@ export default {
             ),
           ),
           options: [
-            B('Because <code>cd</code> is too small to be worth a separate file, so the shell authors inlined it as an optimisation', 'Vì <code>cd</code> quá nhỏ, không đáng để thành một file riêng, nên tác giả shell nhét thẳng nó vào cho nhanh'),
+            B('Because <code>cd</code> is called so often that shell authors inlined it as a speed optimization to skip loading a separate binary', 'Vì <code>cd</code> được gọi quá thường xuyên nên tác giả shell gộp thẳng nó vào để đỡ tốn thời gian nạp một file thực thi riêng'),
             B('Because only a builtin is allowed to read the filesystem, and an external program would need root to look at a directory', 'Vì chỉ builtin mới được phép đọc hệ thống file, còn một chương trình bên ngoài thì phải là root mới nhìn được vào một thư mục'),
-            B('Because a program runs in a child process, and changing directory means changing the state of the shell itself — a child cannot reach into its parent to do that', 'Vì một chương trình chạy trong tiến trình con, mà đổi thư mục nghĩa là đổi trạng thái của chính shell — tiến trình con không với vào tiến trình cha để làm việc đó được'),
-            B('Because <code>/usr/bin</code> is read-only on most distributions, so no new command can be installed there', 'Vì <code>/usr/bin</code> chỉ đọc trên phần lớn bản phân phối, nên không cài thêm lệnh mới vào đó được'),
+            B('Because an external program runs in a child process and cannot change its parent shell\'s working directory', 'Vì một chương trình ngoài chạy trong tiến trình con nên không thể đổi thư mục làm việc của shell cha'),
+            B('Because <code>/usr/bin</code> is mounted read-only on most Linux systems, so new commands cannot live there', 'Vì <code>/usr/bin</code> được gắn chỉ đọc trên hầu hết máy Linux, nên không thể đặt thêm lệnh mới ở đó'),
           ],
           correct: 2,
           explanation: EX(
@@ -99,10 +99,10 @@ export default {
             'Bạn đang ở giao diện đồ hoạ, mở GNOME Terminal, rồi gõ <code>ls</code>. Mô tả nào về kernel, shell và terminal là đúng?',
           ),
           options: [
-            B('The terminal only draws characters and forwards keystrokes; <code>bash</code> is a normal program running inside it that parses the line and asks the kernel to start <code>ls</code>; the kernel is what actually creates the process and reads the disk', 'Terminal chỉ vẽ ký tự và chuyển tiếp phím bấm; <code>bash</code> là một chương trình bình thường chạy bên trong nó, có nhiệm vụ phân tích dòng lệnh rồi nhờ kernel khởi động <code>ls</code>; còn kernel mới là thứ thật sự tạo ra tiến trình và đọc đĩa'),
-            B('The terminal is the command interpreter; <code>bash</code> is the window that draws it; the kernel is the collection of programs in <code>/usr/bin</code>', 'Terminal là bộ thông dịch lệnh; <code>bash</code> là cửa sổ vẽ ra nó; còn kernel là tập hợp các chương trình nằm trong <code>/usr/bin</code>'),
-            B('The kernel parses the command line and hands the parsed result to the shell, which draws the result in the terminal', 'Kernel phân tích dòng lệnh rồi đưa kết quả đã phân tích cho shell, và shell vẽ kết quả ra terminal'),
-            B('They are three names for the same component, kept for historical reasons; on Linux <code>bash</code>, the kernel and the terminal are all part of one process', 'Chúng là ba tên gọi của cùng một thành phần, giữ lại vì lý do lịch sử; trên Linux thì <code>bash</code>, kernel và terminal đều nằm trong cùng một tiến trình'),
+            B('The terminal displays text and sends keystrokes; <code>bash</code> parses the line and asks the kernel to run <code>ls</code>; the kernel starts the process and reads the disk', 'Terminal hiển thị chữ và gửi phím bấm; <code>bash</code> phân tích lệnh rồi nhờ kernel chạy <code>ls</code>; còn kernel tạo tiến trình và đọc đĩa'),
+            B('The terminal parses your command line and expands arguments; <code>bash</code> is the graphical window that renders text; the kernel is the set of core utilities installed in <code>/usr/bin</code>', 'Terminal phân tích dòng lệnh và khai triển tham số; <code>bash</code> là cửa sổ đồ hoạ vẽ chữ ra màn hình; còn kernel là tập hợp các tiện ích cốt lõi cài trong <code>/usr/bin</code>'),
+            B('The kernel reads keystrokes, parses the command line, and hands the output to the shell, which draws it in the terminal window', 'Kernel đọc phím bấm, phân tích dòng lệnh rồi đưa kết quả cho shell, và shell tự vẽ nội dung đó lên cửa sổ terminal'),
+            B('They are three names for one combined component kept for historical reasons; on Linux <code>bash</code>, the kernel, and the terminal emulator all share a single system process', 'Chúng là ba tên gọi của cùng một thành phần gộp chung vì lý do lịch sử; trên Linux thì <code>bash</code>, kernel và trình giả lập terminal đều chạy chung trong một tiến trình hệ thống'),
           ],
           correct: 0,
           explanation: EX(
@@ -147,8 +147,8 @@ export default {
           ),
           options: [
             B('Because <code>PATH</code> can only hold absolute paths, and <code>.</code> is relative, so the shell would refuse to parse it', 'Vì <code>PATH</code> chỉ chứa được đường dẫn tuyệt đối, mà <code>.</code> là tương đối, nên shell sẽ không phân tích nổi'),
-            B('Because if <code>.</code> precedes <code>/usr/bin</code> in <code>PATH</code>, a rogue <code>ls</code> dropped in a directory you visit runs as you the moment you type <code>ls</code>', 'Vì nếu <code>.</code> đứng trước <code>/usr/bin</code> trong <code>PATH</code>, một file <code>ls</code> giả bị thả vào thư mục bạn ghé sẽ chạy với quyền của bạn ngay khi bạn gõ <code>ls</code>'),
-            B('Because the shell would then have to read the whole directory on every command, which is too slow on a large filesystem', 'Vì khi đó shell sẽ phải đọc cả thư mục mỗi lần gõ lệnh, quá chậm trên một hệ thống file lớn'),
+            B('Because if <code>.</code> is in <code>PATH</code> before <code>/usr/bin</code>, a rogue <code>ls</code> in a visited directory runs as you when you type <code>ls</code>', 'Vì nếu <code>.</code> đứng trước <code>/usr/bin</code> trong <code>PATH</code>, một file <code>ls</code> giả trong thư mục bạn vào sẽ chạy bằng quyền bạn khi bạn gõ <code>ls</code>'),
+            B('Because the shell would have to scan the entire current directory on every command, which is too slow on a large filesystem', 'Vì khi đó shell sẽ phải quét lại toàn bộ thư mục hiện tại mỗi lần bạn gõ lệnh, gây chậm rõ rệt trên các hệ thống file lớn'),
             B('Because scripts in the current directory have not been signed, and modern kernels refuse to execute unsigned binaries', 'Vì script trong thư mục hiện tại chưa được ký, mà kernel hiện đại thì từ chối chạy các file nhị phân chưa ký'),
           ],
           correct: 1,
@@ -212,10 +212,10 @@ export default {
             ),
           ),
           options: [
-            B('<code>processing [*.csv]</code> — an unmatched glob is passed through literally, so the loop runs once on a filename that does not exist', '<code>processing [*.csv]</code> — một glob không khớp được truyền qua nguyên văn, nên vòng lặp chạy đúng một lần với một tên file không tồn tại'),
-            B('Nothing — bash drops a glob that matches no file, so the loop body never runs', 'Không gì cả — bash bỏ đi một glob không khớp file nào, nên thân vòng lặp không chạy lần nào'),
-            B('<code>processing []</code> — the variable is set to the empty string', '<code>processing []</code> — biến được đặt thành chuỗi rỗng'),
-            B('An error, <code>bash: no match: *.csv</code>, and the script stops before the loop', 'Một lỗi, <code>bash: no match: *.csv</code>, và script dừng trước khi vào vòng lặp'),
+            B('<code>processing [*.csv]</code> — an unmatched glob stays literal, so the loop runs once with <code>*.csv</code>', '<code>processing [*.csv]</code> — glob không khớp được giữ nguyên văn, nên vòng lặp chạy một lần với <code>*.csv</code>'),
+            B('Nothing — bash drops an unmatched glob to an empty list by default, so the <code>for</code> loop skips its body completely', 'Không gì cả — bash mặc định xoá glob không khớp thành danh sách rỗng, nên vòng <code>for</code> bỏ qua hoàn toàn phần thân'),
+            B('<code>processing []</code> — bash expands an unmatched glob to an empty string, so the loop runs once with <code>f</code> empty', '<code>processing []</code> — bash khai triển glob không khớp thành chuỗi rỗng, nên vòng lặp chạy một lần với <code>f</code> rỗng'),
+            B('An error, <code>bash: no match: *.csv</code>, and the shell aborts before entering the loop', 'Một lỗi <code>bash: no match: *.csv</code>, và shell dừng hẳn trước khi bước vào vòng lặp'),
           ],
           correct: 0,
           explanation: EX(
@@ -247,10 +247,10 @@ export default {
             ),
           ),
           options: [
-            B('<code>\\;</code> runs the command once with every path; <code>+</code> runs it once per file, which is why it is slower', '<code>\\;</code> chạy lệnh một lần với mọi đường dẫn; <code>+</code> chạy mỗi file một lần, và vì thế nó chậm hơn'),
-            B('<code>\\;</code> starts one process per matched file; <code>+</code> batches as many paths as fit onto one command line, so on thousands of files it starts a handful of processes instead of thousands', '<code>\\;</code> khởi động một tiến trình cho mỗi file khớp; <code>+</code> gom được bao nhiêu đường dẫn vừa một dòng lệnh thì gom, nên với hàng nghìn file nó khởi động vài tiến trình thay vì hàng nghìn'),
-            B('They are identical; <code>+</code> is only newer syntax that avoids having to escape the semicolon', 'Chúng y hệt nhau; <code>+</code> chỉ là cú pháp mới hơn, tránh phải thoát dấu chấm phẩy'),
-            B('<code>+</code> only works together with <code>-delete</code>, and <code>\\;</code> only with external commands', '<code>+</code> chỉ chạy được cùng <code>-delete</code>, còn <code>\\;</code> chỉ chạy với lệnh bên ngoài'),
+            B('<code>\\;</code> passes every matched path into a single invocation; <code>+</code> spawns a separate process per file, making it slower', '<code>\\;</code> truyền mọi đường dẫn khớp vào một lượt chạy duy nhất; <code>+</code> tách một tiến trình riêng cho từng file nên chậm hơn'),
+            B('<code>\\;</code> runs the command once per file; <code>+</code> batches as many matched paths as fit into each invocation', '<code>\\;</code> chạy lệnh một lần cho mỗi file; <code>+</code> gom nhiều đường dẫn nhất có thể vào mỗi lượt chạy'),
+            B('They behave identically at runtime; <code>+</code> is just newer GNU syntax that saves you from escaping the semicolon in the shell', 'Chúng chạy y hệt nhau; <code>+</code> chỉ là cú pháp GNU mới hơn giúp bạn khỏi phải thoát dấu chấm phẩy trước shell'),
+            B('<code>+</code> only works alongside <code>-delete</code> or <code>-print0</code>, while <code>\\;</code> is required for external commands', '<code>+</code> chỉ dùng được cùng <code>-delete</code> hay <code>-print0</code>, còn <code>\\;</code> bắt buộc cho lệnh ngoài'),
           ],
           correct: 1,
           explanation: EX(
@@ -366,10 +366,10 @@ export default {
             ),
           ),
           options: [
-            B('A prints <code>0</code> while B and C print <code>3</code>: every stage of a pipeline runs in its own subshell, so the loop increments a copy of <code>count</code> that dies when the pipeline ends', 'A in ra <code>0</code> còn B và C in ra <code>3</code>: mỗi chặng của một ống dẫn chạy trong shell con của riêng nó, nên vòng lặp tăng một bản sao của <code>count</code>, và bản sao đó chết khi ống dẫn kết thúc'),
-            B('C prints <code>0</code> while A and B print <code>3</code>: process substitution runs the loop in a subshell', 'C in ra <code>0</code> còn A và B in ra <code>3</code>: process substitution làm vòng lặp chạy trong shell con'),
-            B('B prints <code>0</code> while A and C print <code>3</code>: input redirection closes stdin before the loop starts', 'B in ra <code>0</code> còn A và C in ra <code>3</code>: chuyển hướng đầu vào đóng stdin trước khi vòng lặp bắt đầu'),
-            B('All three print <code>3</code>; <code>read</code> always runs in the current shell', 'Cả ba đều in <code>3</code>; <code>read</code> luôn chạy trong shell hiện tại'),
+            B('A prints <code>0</code> while B and C print <code>3</code>: the piped <code>while</code> runs in a subshell, so its <code>count</code> is lost', 'A in <code>0</code> còn B và C in <code>3</code>: vòng <code>while</code> sau ống dẫn chạy trong shell con nên <code>count</code> bị mất'),
+            B('C prints <code>0</code> while A and B print <code>3</code>: <code>&lt;(cat lines.txt)</code> puts the <code>while</code> loop in a subshell, isolating <code>count</code>', 'C in <code>0</code> còn A và B in <code>3</code>: <code>&lt;(cat lines.txt)</code> đẩy vòng <code>while</code> vào shell con nên cô lập biến <code>count</code>'),
+            B('B prints <code>0</code> while A and C print <code>3</code>: placing <code>&lt; lines.txt</code> after <code>done</code> redirects only after the loop exits', 'B in <code>0</code> còn A và C in <code>3</code>: đặt <code>&lt; lines.txt</code> sau <code>done</code> chỉ chuyển hướng sau khi vòng lặp đã thoát'),
+            B('All three print <code>3</code>: <code>read</code> is a shell builtin, so bash always runs it inside the current shell', 'Cả ba đều in <code>3</code>: <code>read</code> là một builtin, nên bash luôn chạy nó ngay trong shell hiện tại'),
           ],
           correct: 0,
           explanation: EX(
@@ -403,10 +403,10 @@ export default {
             ) + '<p>Lời giải thích nào đúng?</p>',
           ),
           options: [
-            B('<code>-F</code> makes the search case-sensitive, and <code>1x2y3</code> only matched because the default is case-insensitive', '<code>-F</code> làm phép tìm phân biệt hoa thường, và <code>1x2y3</code> khớp chỉ vì mặc định là không phân biệt hoa thường'),
-            B('<code>-F</code> anchors the pattern to the start of the line, so <code>1x2y3</code> no longer qualifies', '<code>-F</code> neo cái mẫu vào đầu dòng, nên <code>1x2y3</code> không còn đủ điều kiện'),
-            B('Plain <code>grep</code> re-sorts its output, which is why the two lists differ in order rather than in content', '<code>grep</code> thường sắp xếp lại kết quả, nên hai danh sách khác nhau về thứ tự chứ không phải về nội dung'),
-            B('Without <code>-F</code> the pattern is a regular expression, where <code>.</code> matches any character — so <code>1x2y3</code> matches. <code>-F</code> treats the pattern as literal text, and is also faster', 'Không có <code>-F</code> thì cái mẫu là một biểu thức chính quy, trong đó <code>.</code> khớp mọi ký tự — nên <code>1x2y3</code> khớp. <code>-F</code> coi cái mẫu là chữ nguyên văn, và cũng nhanh hơn'),
+            B('Plain <code>grep</code> enables fuzzy matching on numeric strings by default, while <code>-F</code> enforces an exact byte-for-byte match', '<code>grep</code> thường mặc định bật tìm mờ với chuỗi số, còn <code>-F</code> ép so khớp chính xác từng byte một'),
+            B('<code>-F</code> anchors the search to whole-word boundaries, so <code>1x2y3</code> drops out while hyphenated <code>v1.2.3-beta</code> stays', '<code>-F</code> neo phép tìm vào ranh giới từ trọn vẹn, nên <code>1x2y3</code> bị loại còn <code>v1.2.3-beta</code> có dấu gạch nối vẫn ở lại'),
+            B('Plain <code>grep</code> re-sorts its output, so the two lists differ in order rather than content', '<code>grep</code> thường sắp lại kết quả, nên hai danh sách chỉ khác thứ tự chứ không khác nội dung'),
+            B('Without <code>-F</code>, <code>.</code> is a regex wildcard matching any character; <code>-F</code> searches for literal text', 'Không có <code>-F</code> thì <code>.</code> là ký tự đại diện regex khớp mọi ký tự; <code>-F</code> tìm đúng chuỗi nguyên văn'),
           ],
           correct: 3,
           explanation: EX(
@@ -428,10 +428,10 @@ export default {
             ),
           ),
           options: [
-            B('<code>2 9 10 100</code> then <code>2 9 10 100</code> — <code>sort</code> detects that the input is numeric', '<code>2 9 10 100</code> rồi <code>2 9 10 100</code> — <code>sort</code> tự nhận ra đầu vào là số'),
+            B('<code>2 9 10 100</code> then <code>2 9 10 100</code> — GNU <code>sort</code> detects numeric lines automatically', '<code>2 9 10 100</code> rồi <code>2 9 10 100</code> — GNU <code>sort</code> tự nhận diện các dòng toàn chữ số'),
             B('<code>100 10 2 9</code> then <code>100 10 9 2</code> — <code>sort</code> defaults to descending order', '<code>100 10 2 9</code> rồi <code>100 10 9 2</code> — <code>sort</code> mặc định sắp giảm dần'),
-            B('<code>10 100 2 9</code> then <code>2 9 10 100</code> — without <code>-n</code>, <code>sort</code> compares the lines as text, character by character', '<code>10 100 2 9</code> rồi <code>2 9 10 100</code> — không có <code>-n</code> thì <code>sort</code> so các dòng như chuỗi ký tự, từng ký tự một'),
-            B('<code>2 9 10 100</code> then an error, because <code>-n</code> needs a field selector such as <code>-k1,1n</code>', '<code>2 9 10 100</code> rồi một lỗi, vì <code>-n</code> cần một bộ chọn trường như <code>-k1,1n</code>'),
+            B('<code>10 100 2 9</code> then <code>2 9 10 100</code> — without <code>-n</code>, <code>sort</code> compares lines as text', '<code>10 100 2 9</code> rồi <code>2 9 10 100</code> — không có <code>-n</code> thì <code>sort</code> so từng dòng như chữ'),
+            B('<code>2 9 10 100</code> then an error — <code>-n</code> requires a key spec like <code>-k1,1n</code> to know which column to parse', '<code>2 9 10 100</code> rồi báo lỗi — <code>-n</code> đòi chỉ rõ cột như <code>-k1,1n</code> để biết cần đọc trường nào'),
           ],
           correct: 2,
           explanation: EX(
@@ -476,7 +476,7 @@ export default {
             'File đầu vào chứa, theo thứ tự: <code>b</code>, <code>a</code>, <code>b</code>, <code>c</code>, <code>a</code>. Lệnh <code>awk \'!seen[$0]++\' file</code> in ra gì, và nó hoạt động thế nào?',
           ),
           options: [
-            B('<code>b a c</code> — <code>seen[$0]++</code> returns the count <em>before</em> incrementing, so it is <code>0</code> (false) the first time a line appears; <code>!</code> makes that true, which triggers awk\'s implicit print. It is <code>sort -u</code> without the sorting, in one pass, keeping input order', '<code>b a c</code> — <code>seen[$0]++</code> trả về số đếm <em>trước khi</em> tăng, nên lần đầu một dòng xuất hiện thì nó là <code>0</code> (sai); dấu <code>!</code> biến cái đó thành đúng, và điều đó kích hoạt hành động in ngầm định của awk. Nó là <code>sort -u</code> mà không phải sắp xếp, chỉ một lượt đọc, giữ nguyên thứ tự đầu vào'),
+            B('<code>b a c</code> — <code>seen[$0]++</code> returns <code>0</code> before incrementing on a line\'s first appearance; <code>!</code> makes that true, triggering awk\'s implicit print while keeping input order', '<code>b a c</code> — <code>seen[$0]++</code> trả về <code>0</code> trước khi tăng ở lần đầu dòng xuất hiện; <code>!</code> đổi thành đúng để kích hoạt lệnh in ngầm định của awk và giữ thứ tự đầu vào'),
             B('<code>a b c</code> — awk keeps the keys of an associative array in sorted order internally, so anything driven by such an array comes out alphabetically no matter what order the input arrived in', '<code>a b c</code> — awk giữ các khoá của một mảng liên kết theo thứ tự đã sắp ở bên trong, nên mọi thứ chạy theo một mảng như vậy đều ra theo thứ tự chữ cái bất kể đầu vào tới theo trình tự nào'),
             B('<code>b b a a c</code> — the <code>!</code> inverts the test, so the rule fires on every line whose counter is already non-zero and it prints exactly the duplicates, in the order they were encountered', '<code>b b a a c</code> — dấu <code>!</code> đảo phép kiểm, nên luật kích hoạt trên mọi dòng có bộ đếm đã khác 0 và nó in ra đúng những dòng trùng lặp, theo thứ tự gặp phải'),
             B('Nothing — the program has a pattern but no action block in braces, and awk requires an explicit <code>{ print }</code> before it will emit anything, so this reads the whole file and produces no output', 'Không gì cả — chương trình có mẫu mà không có khối hành động trong ngoặc nhọn, và awk đòi phải có <code>{ print }</code> tường minh thì mới xuất ra gì, nên nó đọc hết file rồi không sinh ra output nào'),
@@ -508,10 +508,10 @@ export default {
             ) + '<p>Chuyện gì đã xảy ra?</p>',
           ),
           options: [
-            B('Both succeed — permissions are cumulative, and the <code>rwx</code> in the "other" class applies to everyone including the owner', 'Cả hai đều thành công — quyền cộng dồn, và chữ <code>rwx</code> ở lớp "other" áp dụng cho mọi người, kể cả chủ sở hữu'),
+            B('Both succeed — Unix permissions are cumulative, so the <code>rwx</code> in the "other" class grants write access to everyone, including the owner', 'Cả hai đều ghi được — quyền Unix cộng dồn, nên <code>rwx</code> ở lớp "other" cấp luôn quyền ghi cho tất cả mọi người, kể cả chủ sở hữu'),
             B('Both fail — the first class listed wins, and it says read-only for everybody', 'Cả hai đều hỏng — lớp đứng trước quyết định, và nó nói chỉ-đọc với tất cả'),
-            B('<code>alice</code> gets "Permission denied"; <code>bob</code> writes successfully — the kernel picks exactly one class (owner, else group, else other) and only that class decides', '<code>alice</code> nhận "Permission denied"; <code>bob</code> ghi được — kernel chọn đúng MỘT lớp (chủ sở hữu, không thì nhóm, không thì other) và chỉ lớp đó quyết định'),
-            B('<code>alice</code> writes successfully because she is the owner; <code>bob</code> gets "Permission denied"', '<code>alice</code> ghi được vì cô ấy là chủ sở hữu; <code>bob</code> nhận "Permission denied"'),
+            B('<code>alice</code> gets "Permission denied"; <code>bob</code> writes — the kernel checks only one matching class: owner, group, or other', '<code>alice</code> bị "Permission denied"; <code>bob</code> ghi được — kernel chỉ xét đúng một lớp khớp đầu tiên (chủ, nhóm, hay other)'),
+            B('<code>alice</code> writes because file owners always bypass read-only bits on their own files; <code>bob</code> gets "Permission denied"', '<code>alice</code> ghi được vì chủ sở hữu luôn vượt qua bit chỉ-đọc trên file của chính mình; <code>bob</code> nhận "Permission denied"'),
           ],
           correct: 2,
           explanation: EX(
@@ -557,8 +557,8 @@ export default {
           ),
           options: [
             B('<code>r</code> means "read the files inside" and <code>x</code> means "execute the files inside"; here the files happen to be readable through a different path', '<code>r</code> nghĩa là "đọc các file bên trong" và <code>x</code> nghĩa là "chạy các file bên trong"; ở đây các file tình cờ đọc được qua một đường khác'),
-            B('<code>r</code> is permission to LIST the names in the directory; <code>x</code> is permission to TRAVERSE it — to reach something inside whose name you already know. With <code>x</code> but no <code>r</code>, you can open <code>dx/known.txt</code> but cannot discover what else is there', '<code>r</code> là quyền LIỆT KÊ các tên trong thư mục; <code>x</code> là quyền ĐI XUYÊN qua nó — để với tới một thứ bên trong mà bạn đã biết tên. Có <code>x</code> mà không có <code>r</code> thì bạn mở được <code>dx/known.txt</code> nhưng không thể biết trong đó còn gì'),
-            B('<code>x</code> on a directory is meaningless and is ignored by the kernel; the <code>ls</code> failure comes from the missing <code>r</code> alone', '<code>x</code> trên thư mục là vô nghĩa và bị kernel bỏ qua; lỗi của <code>ls</code> chỉ đến từ việc thiếu <code>r</code>'),
+            B('<code>r</code> lets you list names in the directory; <code>x</code> lets you traverse it to open a file whose name you already know', '<code>r</code> cho phép liệt kê tên trong thư mục; <code>x</code> cho phép đi qua nó để mở một file mà bạn đã biết sẵn tên'),
+            B('<code>x</code> on a directory is ignored by the kernel; <code>cat</code> worked only because <code>known.txt</code> itself is world-readable, while <code>ls</code> failed from missing <code>r</code>', '<code>x</code> trên thư mục bị kernel bỏ qua; <code>cat</code> chạy được chỉ vì bản thân <code>known.txt</code> ai cũng đọc được, còn <code>ls</code> hỏng vì thiếu <code>r</code>'),
             B('<code>r</code> and <code>x</code> are equivalent on a directory; mode <code>711</code> is simply an unusual way to write <code>755</code>', '<code>r</code> và <code>x</code> tương đương nhau trên thư mục; mode <code>711</code> chỉ là một cách viết lạ của <code>755</code>'),
           ],
           correct: 1,
@@ -585,10 +585,10 @@ export default {
             ) + '<p><code>c</code> và <code>e</code> nhận mode nào?</p>',
           ),
           options: [
-            B('<code>-rw-r-----</code> (640) for the file and <code>drwxr-x---</code> (750) for the directory — umask bits are masked off from base 666 and 777', '<code>-rw-r-----</code> (640) cho file và <code>drwxr-x---</code> (750) cho thư mục — các bit trong umask bị tắt khỏi nền 666 và 777'),
+            B('<code>-rw-r-----</code> (640) for <code>c</code> and <code>drwxr-x---</code> (750) for <code>e</code> — <code>umask</code> masks bits off base 666 and 777', '<code>-rw-r-----</code> (640) cho <code>c</code> và <code>drwxr-x---</code> (750) cho <code>e</code> — <code>umask</code> tắt bit khỏi nền 666 và 777'),
             B('<code>-r-x-w--wx</code> (027) for both — <code>umask</code> sets the mode directly', '<code>-r-x-w--wx</code> (027) cho cả hai — <code>umask</code> đặt thẳng mode'),
-            B('<code>-rw-r-----</code> (640) for both, because <code>mkdir</code> and <code>touch</code> use the same base mode', '<code>-rw-r-----</code> (640) cho cả hai, vì <code>mkdir</code> và <code>touch</code> dùng chung một mode nền'),
-            B('<code>-rwxr-x---</code> (750) for both — the execute bit is always granted to the owner of a new file', '<code>-rwxr-x---</code> (750) cho cả hai — bit chạy luôn được cấp cho chủ của một file mới'),
+            B('<code>-rw-r-----</code> (640) for both — <code>touch</code> and <code>mkdir</code> share base mode 666, and you add <code>+x</code> to directories afterward', '<code>-rw-r-----</code> (640) cho cả hai — <code>touch</code> và <code>mkdir</code> dùng chung nền 666, còn thư mục phải tự thêm <code>+x</code> sau'),
+            B('<code>-rwxr-x---</code> (750) for both — new files and directories start from base 777 before <code>umask</code> strips 027', '<code>-rwxr-x---</code> (750) cho cả hai — cả file lẫn thư mục mới đều bắt đầu từ nền 777 rồi <code>umask</code> gỡ mặt nạ 027'),
           ],
           correct: 0,
           explanation: EX(
@@ -651,7 +651,7 @@ export default {
           ),
           options: [
             B('They are arbitrary values chosen by whichever program happened to exit, and bash simply passes them through; beyond the convention that zero means success and anything else means failure, the numbers carry no shared meaning across tools', 'Chúng là những giá trị tuỳ tiện do chương trình nào vừa thoát chọn ra, và bash chỉ chuyển tiếp lại; ngoài quy ước 0 là thành công còn khác 0 là thất bại, các con số không mang một ý nghĩa chung nào giữa các công cụ'),
-            B('A process killed by signal N exits with <code>128 + N</code>: SIGKILL is 9 so 137, SIGTERM is 15 so 143, SIGINT is 2 so 130. Separately, 127 means "command not found" and 126 means "found but not executable"', 'Một tiến trình bị giết bởi tín hiệu N thoát với mã <code>128 + N</code>: SIGKILL là 9 nên ra 137, SIGTERM là 15 nên ra 143, SIGINT là 2 nên ra 130. Riêng ra, 127 nghĩa là "không tìm thấy lệnh" và 126 nghĩa là "tìm thấy nhưng không chạy được"'),
+            B('A process killed by signal N exits with <code>128 + N</code>: SIGKILL (9) gives 137, SIGTERM (15) gives 143, SIGINT (2) gives 130. Separately, 127 is "not found" and 126 is "not executable"', 'Tiến trình bị giết bởi tín hiệu N thoát với <code>128 + N</code>: SIGKILL (9) ra 137, SIGTERM (15) ra 143, SIGINT (2) ra 130. Còn 127 là "không thấy lệnh" và 126 là "không chạy được"'),
             B('They are the signal numbers multiplied by fifteen, which is why they cluster in the 130s and 140s; dividing an unexplained exit code by 15 recovers the signal that caused it', 'Chúng là số hiệu tín hiệu nhân với mười lăm, và vì thế chúng túm tụm ở khoảng 130 và 140; chia một mã thoát khó hiểu cho 15 là ra được tín hiệu đã gây nên nó'),
             B('They are HTTP-style status codes reused by the shell: anything at or above 128 means the kernel refused the operation, and the remainder identifies which permission check failed', 'Chúng là các mã trạng thái kiểu HTTP được shell dùng lại: bất cứ số nào từ 128 trở lên nghĩa là kernel từ chối thao tác, còn phần dư cho biết phép kiểm quyền nào đã trượt'),
           ],
@@ -696,7 +696,7 @@ export default {
             ),
           ),
           options: [
-            B('No. <code>free</code> is low because Linux uses spare RAM as page cache, and most of that 5.5Gi can be reclaimed on demand. The honest number is <code>available</code> — 5.3Gi here — and swap is untouched, so the machine is using its memory correctly', 'Không. <code>free</code> thấp là vì Linux lấy RAM rỗi làm bộ nhớ đệm trang, và phần lớn 5,5Gi đó có thể được thu hồi khi tiến trình cần. Con số thành thật là <code>available</code> — ở đây là 5,3Gi — và swap còn nguyên, nên cái máy đang dùng bộ nhớ đúng cách'),
+            B('No. <code>free</code> is low because Linux uses spare RAM as page cache, and most of that 5.5Gi is reclaimable on demand. The real metric is <code>available</code> (5.3Gi) and swap is untouched, so memory is healthy', 'Không. <code>free</code> thấp vì Linux dùng RAM rỗi làm bộ đệm trang, và phần lớn 5,5Gi đó thu hồi được khi cần. Con số thực là <code>available</code> (5,3Gi) và swap còn nguyên, nên máy đang khoẻ mạnh'),
             B('Yes. Only 197Mi is free out of 7.8Gi, so the machine is 97% full; the next process that asks for memory will either be refused or push the box into swap, and the OOM killer is one traffic spike away', 'Có. Chỉ còn 197Mi rỗi trên 7,8Gi, nên máy đã đầy 97%; tiến trình tiếp theo xin bộ nhớ sẽ hoặc bị từ chối hoặc đẩy máy vào swap, và kẻ giết OOM chỉ còn cách một đợt tăng lưu lượng'),
             B('Yes, but for a different reason: <code>buff/cache</code> sitting at 5.5Gi is a leak in the page cache, which the kernel does not reclaim on its own once it has grown that large, so only <code>echo 3 > /proc/sys/vm/drop_caches</code> or a reboot will return the memory', 'Có, nhưng vì lý do khác: <code>buff/cache</code> nằm ở 5,5Gi là một chỗ rò trong bộ nhớ đệm trang, thứ mà kernel không tự thu hồi một khi nó đã phình tới mức ấy, nên chỉ <code>echo 3 > /proc/sys/vm/drop_caches</code> hoặc khởi động lại mới trả lại bộ nhớ'),
             B('Impossible to tell from <code>free</code>, whose columns overlap and double-count; the only reliable figure is the sum of the <code>RSS</code> column across every row of <code>ps aux</code>, compared against the physical memory installed', 'Không thể biết được từ <code>free</code>, thứ có các cột chồng lấn và đếm trùng; con số đáng tin duy nhất là tổng cột <code>RSS</code> qua mọi dòng của <code>ps aux</code>, đem so với dung lượng bộ nhớ vật lý đang lắp'),
@@ -718,7 +718,7 @@ export default {
             B('It keeps running: <code>&amp;</code> reparents the process to <code>init</code> and detaches it from the session completely, which is exactly what backgrounding is for, so nothing further is required', 'Nó vẫn chạy: dấu <code>&amp;</code> gán tiến trình sang làm con của <code>init</code> và tách hẳn nó khỏi phiên, và đó chính là mục đích của việc cho chạy nền, nên không cần làm gì thêm'),
             B('It keeps running but its output is lost once the terminal is gone, and that is the only downside; adding <code>> build.log 2>&amp;1</code> captures the output and makes the arrangement production-ready', 'Nó vẫn chạy nhưng mất phần output khi terminal biến mất, và đó là nhược điểm duy nhất; thêm <code>> build.log 2>&amp;1</code> là hứng được output và cách làm này đủ dùng cho production'),
             B('It is suspended rather than killed, and resumes automatically the next time you SSH in, because the shell writes its job table into the user\'s home directory and reloads it on the next login', 'Nó bị treo lại chứ không bị giết, và tự chạy tiếp ở lần bạn SSH vào sau, vì shell ghi bảng job của nó vào thư mục nhà của người dùng rồi nạp lại ở lần đăng nhập kế tiếp'),
-            B('It dies: closing the terminal sends SIGHUP to the session, and <code>&amp;</code> alone does not protect against that. Use <code>tmux</code> (or <code>nohup</code>, or <code>disown -h</code> after the fact) — and for anything that must survive a reboot, a systemd unit', 'Nó chết: đóng terminal là gửi SIGHUP cho cả phiên, và riêng dấu <code>&amp;</code> không chống được điều đó. Hãy dùng <code>tmux</code> (hoặc <code>nohup</code>, hoặc <code>disown -h</code> khi đã lỡ) — và với thứ phải sống qua một lần khởi động lại thì dùng một unit của systemd'),
+            B('It dies: closing the terminal sends SIGHUP to the session, which <code>&amp;</code> alone does not block. Use <code>tmux</code>, <code>nohup</code>, or <code>disown -h</code> — or a systemd unit for a real service', 'Nó chết: đóng terminal sẽ gửi SIGHUP cho cả phiên, điều mà riêng <code>&amp;</code> không chặn được. Hãy dùng <code>tmux</code>, <code>nohup</code>, <code>disown -h</code> — hoặc unit systemd cho dịch vụ thật'),
           ],
           correct: 3,
           explanation: EX(
@@ -747,10 +747,10 @@ export default {
             ),
           ),
           options: [
-            B('Bash rounds division to the nearest integer, and rejects any value with a leading zero as ambiguous', 'Bash làm tròn phép chia tới số nguyên gần nhất, và từ chối mọi giá trị có số 0 đứng đầu vì mơ hồ'),
+            B('Bash rounds division to the nearest integer, and rejects any zero-padded number as an invalid string unless you strip the prefix first', 'Bash làm tròn phép chia tới số nguyên gần nhất, và từ chối mọi số có số 0 đứng đầu như chuỗi không hợp lệ trừ khi bạn cắt tiền tố trước'),
             B('Both are locale problems: setting <code>LC_NUMERIC=C</code> makes division return <code>3.333</code> and accepts <code>08</code>', 'Cả hai là chuyện locale: đặt <code>LC_NUMERIC=C</code> thì phép chia trả về <code>3.333</code> và chấp nhận <code>08</code>'),
-            B('Bash arithmetic is integer only and <b>truncates</b> (so <code>10/3</code> is 3 and <code>1/2</code> is 0), and a leading zero means octal, in which <code>8</code> is not a valid digit — force base 10 with <code>$((10#$month))</code>', 'Số học của bash chỉ làm việc với số nguyên và <b>cắt phần lẻ</b> (nên <code>10/3</code> ra 3 và <code>1/2</code> ra 0), còn số 0 đứng đầu nghĩa là hệ bát phân, mà trong đó <code>8</code> không phải chữ số hợp lệ — hãy ép về hệ 10 bằng <code>$((10#$month))</code>'),
-            B('<code>$(( ))</code> only accepts literal numbers; a variable must be written <code>$month</code> inside it, and that also fixes the division', '<code>$(( ))</code> chỉ nhận số viết thẳng; bên trong nó biến phải viết là <code>$month</code>, và điều đó cũng sửa luôn phép chia'),
+            B('Bash arithmetic is integer-only (truncating decimals), and a leading <code>0</code> means octal, where <code>8</code> is invalid — use <code>$((10#$month))</code>', 'Số học bash chỉ tính số nguyên (cắt phần lẻ), còn số <code>0</code> đứng đầu là hệ bát phân nên <code>8</code> không hợp lệ — dùng <code>$((10#$month))</code>'),
+            B('<code>$(( ))</code> requires a leading <code>$</code> on variables (<code>$(($month))</code>) and defaults to integer mode until you enable floats with <code>shopt</code>', '<code>$(( ))</code> đòi có dấu <code>$</code> trước tên biến (<code>$(($month))</code>) và mặc định tính số nguyên cho tới khi bật số thực bằng <code>shopt</code>'),
           ],
           correct: 2,
           explanation: EX(
@@ -774,10 +774,10 @@ export default {
             ) + '<p>Mỗi dòng in ra gì?</p>',
           ),
           options: [
-            B('A printed <code>[one.txt][two.txt]</code> and B printed <code>[*]</code> — an unquoted expansion is word-split AND glob-expanded, so the star in the variable turned into the directory listing', 'A in ra <code>[one.txt][two.txt]</code> còn B in ra <code>[*]</code> — một phép khai triển không đặt trong nháy bị cắt từ VÀ bị khai triển glob, nên dấu sao trong biến biến thành danh sách thư mục'),
-            B('Both printed <code>[*]</code> — the single quotes at assignment time already made the value literal, permanently', 'Cả hai in ra <code>[*]</code> — dấu nháy đơn lúc gán đã làm giá trị thành chữ nguyên văn, vĩnh viễn'),
+            B('A printed <code>[one.txt][two.txt]</code> and B printed <code>[*]</code> — unquoted <code>$v</code> is word-split and glob-expanded', 'A in <code>[one.txt][two.txt]</code> còn B in <code>[*]</code> — <code>$v</code> không nháy bị cắt từ và khai triển thành glob'),
+            B('Both printed <code>[*]</code> — single quotes at assignment mark the value as literal permanently, so later expansions skip globbing', 'Cả hai in <code>[*]</code> — dấu nháy đơn lúc gán đánh dấu giá trị là chữ nguyên văn vĩnh viễn, nên về sau không bị khai triển glob'),
             B('Both printed <code>[one.txt][two.txt]</code> — double quotes stop word splitting but not globbing', 'Cả hai in ra <code>[one.txt][two.txt]</code> — nháy kép chặn phép cắt từ nhưng không chặn glob'),
-            B('A printed <code>[*]</code> and B printed <code>[one.txt][two.txt]</code>, because quoting is what asks the shell to expand a value', 'A in ra <code>[*]</code> còn B in ra <code>[one.txt][two.txt]</code>, vì chính dấu nháy mới là thứ yêu cầu shell khai triển giá trị'),
+            B('A printed <code>[*]</code> and B printed <code>[one.txt][two.txt]</code> — double quotes trigger variable and glob expansion while bare <code>$v</code> stays literal', 'A in <code>[*]</code> còn B in <code>[one.txt][two.txt]</code> — nháy kép kích hoạt khai triển biến và glob, còn <code>$v</code> không nháy giữ nguyên văn'),
           ],
           correct: 0,
           explanation: EX(
@@ -830,10 +830,10 @@ export default {
             ),
           ),
           options: [
-            B('<code>${p##*/}</code> — the double hash removes from the right, so it should give <code>/srv/app/current</code>', '<code>${p##*/}</code> — hai dấu thăng cắt từ bên phải, nên nó phải cho ra <code>/srv/app/current</code>'),
+            B('<code>${p##*/}</code> — double <code>#</code> strips greedily from the right side, so it should return <code>/srv/app/current</code> instead', '<code>${p##*/}</code> — hai dấu <code>#</code> cắt tham lam từ bên phải sang, nên dòng này phải cho ra <code>/srv/app/current</code> thay vì tên file'),
             B('<code>${p%/*}</code> — <code>%</code> and <code>#</code> both trim from the left, so this should give <code>config.yml</code>', '<code>${p%/*}</code> — cả <code>%</code> lẫn <code>#</code> đều xén từ bên trái, nên dòng này phải cho ra <code>config.yml</code>'),
-            B('<code>${p%%/*}</code> — an empty result is impossible; the greedy form always leaves at least the first component', '<code>${p%%/*}</code> — kết quả rỗng là không thể; dạng tham lam luôn để lại ít nhất thành phần đầu tiên'),
-            B('<code>${p#*/}</code> — a single <code>#</code> removes the <b>shortest</b> match from the left, which here is just the leading slash, so the real result is <code>srv/app/current/config.yml</code>', '<code>${p#*/}</code> — một dấu <code>#</code> cắt phần khớp <b>ngắn nhất</b> từ bên trái, mà ở đây chỉ là dấu gạch chéo đầu tiên, nên kết quả thật là <code>srv/app/current/config.yml</code>'),
+            B('<code>${p%%/*}</code> — greedy right-trimming never erases the whole value; it always preserves the leading component <code>/srv</code>', '<code>${p%%/*}</code> — cắt tham lam từ bên phải không bao giờ xoá hết chuỗi; nó luôn giữ lại thành phần đầu tiên <code>/srv</code>'),
+            B('<code>${p#*/}</code> — single <code>#</code> trims the shortest left match (just <code>/</code>), giving <code>srv/app/current/config.yml</code>', '<code>${p#*/}</code> — một dấu <code>#</code> cắt đoạn khớp ngắn nhất bên trái (chỉ dấu <code>/</code>), nên ra <code>srv/app/current/config.yml</code>'),
           ],
           correct: 3,
           explanation: EX(
@@ -887,8 +887,8 @@ export default {
           ),
           options: [
             B('Because <code>[[ ]]</code> requires the variables to be declared with <code>declare -i</code> before any comparison works', 'Vì <code>[[ ]]</code> đòi các biến phải được khai báo bằng <code>declare -i</code> thì mọi phép so sánh mới chạy'),
-            B('Inside <code>[[ ]]</code>, <code>&gt;</code> is a <b>string</b> comparison, so it sorts lexicographically and <code>"10"</code> comes before <code>"9"</code>. Use <code>-gt</code>, or better <code>(( ))</code>, for anything numeric', 'Bên trong <code>[[ ]]</code>, dấu <code>&gt;</code> là phép so sánh <b>chuỗi</b>, nên nó sắp theo thứ tự từ điển và <code>"10"</code> đứng trước <code>"9"</code>. Hãy dùng <code>-gt</code>, hoặc tốt hơn là <code>(( ))</code>, cho mọi thứ liên quan tới số'),
-            B('Because <code>&gt;</code> inside <code>[[ ]]</code> is a redirection, so the test created a file named <code>9</code> and returned its exit status', 'Vì dấu <code>&gt;</code> bên trong <code>[[ ]]</code> là một phép chuyển hướng, nên phép kiểm đã tạo ra một file tên <code>9</code> rồi trả về mã thoát của việc đó'),
+            B('Because <code>&gt;</code> inside <code>[[ ]]</code> compares <b>strings</b>, so <code>"10"</code> sorts before <code>"9"</code>; use <code>-gt</code> or <code>(( ))</code> for numbers', 'Vì <code>&gt;</code> trong <code>[[ ]]</code> so sánh <b>chuỗi</b> nên <code>"10"</code> đứng trước <code>"9"</code>; so số phải dùng <code>-gt</code> hay <code>(( ))</code>'),
+            B('Because <code>&gt;</code> inside <code>[[ ]]</code> is still a redirection operator, so it created an empty file named <code>9</code> and returned non-zero', 'Vì <code>&gt;</code> trong <code>[[ ]]</code> vẫn là toán tử chuyển hướng, nên phép kiểm tạo ra một file rỗng tên <code>9</code> rồi trả về mã thoát khác 0'),
             B('Because <code>$a</code> and <code>$b</code> are unquoted, so word splitting turned the test into a syntax error that bash reports as false', 'Vì <code>$a</code> và <code>$b</code> không đặt trong nháy, nên phép cắt từ biến phép kiểm thành một lỗi cú pháp mà bash báo về là sai'),
           ],
           correct: 1,
@@ -951,7 +951,7 @@ export default {
           options: [
             B('<code>set -e</code> never fires on the builtin <code>false</code> at all, because a builtin returns a status rather than exiting a process; the script stopped further down only because <code>set -u</code> found an unset variable inside the pipeline', '<code>set -e</code> hoàn toàn không kích hoạt với builtin <code>false</code>, bởi một builtin trả về mã thoát chứ không kết thúc một tiến trình; script dừng ở phía dưới chỉ vì <code>set -u</code> gặp một biến chưa đặt bên trong ống dẫn'),
             B('<code>set -e</code> fired on the very first <code>false</code> and the shell began shutting down there; A, B and C still appeared because bash had buffered those <code>echo</code> calls and flushed them on the way out', '<code>set -e</code> đã kích hoạt ngay ở chữ <code>false</code> đầu tiên và shell bắt đầu tắt từ đó; A, B, C vẫn hiện ra vì bash đã gom đệm các lệnh <code>echo</code> ấy rồi xả chúng ra lúc thoát'),
-            B('<code>set -e</code> deliberately ignores a failure used as a <b>condition</b>: inside an <code>if</code> test, and on the left of <code>||</code> or <code>&amp;&amp;</code>. It stopped at <code>false | true</code> because <code>pipefail</code> makes the pipeline\'s status the last non-zero one — without <code>pipefail</code> that line would have been survived too and D would have printed', '<code>set -e</code> cố ý bỏ qua một thất bại được dùng làm <b>điều kiện</b>: bên trong phép kiểm của <code>if</code>, và ở vế trái của <code>||</code> hay <code>&amp;&amp;</code>. Nó dừng ở <code>false | true</code> vì <code>pipefail</code> làm mã thoát của ống dẫn thành mã khác 0 cuối cùng — không có <code>pipefail</code> thì dòng đó cũng sống sót và D đã được in ra'),
+            B('<code>set -e</code> ignores failures used as conditions (<code>if</code>, left of <code>||</code> or <code>&amp;&amp;</code>); it stopped at <code>false | true</code> only because <code>pipefail</code> propagated <code>false</code>\'s non-zero status', '<code>set -e</code> bỏ qua lỗi dùng làm điều kiện (<code>if</code>, vế trái <code>||</code> hay <code>&amp;&amp;</code>); nó dừng ở <code>false | true</code> vì <code>pipefail</code> giữ lại mã thoát khác 0 của <code>false</code>'),
             B('The script stopped at <code>false &amp;&amp; echo never</code>, because the left side of <code>&amp;&amp;</code> is the one place <code>set -e</code> is strictest; the line printing C came from an exit trap installed by <code>set -e</code> itself', 'Script dừng ở <code>false &amp;&amp; echo never</code>, vì vế trái của <code>&amp;&amp;</code> là chỗ <code>set -e</code> nghiêm khắc nhất; dòng in ra C là do một bẫy exit mà chính <code>set -e</code> cài vào'),
           ],
           correct: 2,
@@ -974,10 +974,10 @@ export default {
             ) + '<p>Vì sao bản viết một dòng lại báo thành công?</p>',
           ),
           options: [
-            B('Because <code>local</code> is itself a command running <em>after</em> the substitution — so <code>$?</code> is <code>local</code>\'s status (0 since declaring <code>v</code> succeeded). Declare first, then assign', 'Vì bản thân <code>local</code> là một lệnh chạy <em>sau</em> phép thay thế — nên <code>$?</code> là mã thoát của chính <code>local</code> (bằng 0 vì khai báo <code>v</code> thành công). Hãy khai báo trước rồi mới gán'),
-            B('Because command substitution always swallows the exit status of the command inside it, in both forms; <code>f2</code> reports 7 only because of the semicolon', 'Vì phép thay thế lệnh luôn nuốt mã thoát của lệnh bên trong, ở cả hai dạng; <code>f2</code> báo 7 chỉ nhờ dấu chấm phẩy'),
+            B('Because <code>local</code> itself runs after the substitution and returns <code>0</code> for declaring <code>v</code>, overwriting <code>bad</code>\'s status', 'Vì chính <code>local</code> chạy sau phép thay thế và trả về <code>0</code> khi khai báo <code>v</code>, ghi đè mất mã thoát của <code>bad</code>'),
+            B('Because command substitution always swallows the exit status of the command inside it, in both forms; <code>f2</code> reports 7 only because of the semicolon', 'Vì phép thay thế lệnh luôn nuốt mã thoát của lệnh chạy bên trong ở cả hai dạng; <code>f2</code> báo 7 chỉ nhờ dấu chấm phẩy tách thành lệnh riêng'),
             B('Because <code>local</code> resets <code>$?</code> deliberately, as documented, to make functions idempotent', 'Vì <code>local</code> cố ý đặt lại <code>$?</code>, đúng như tài liệu, để làm cho các hàm trở nên bất biến khi chạy lại'),
-            B('Because a function\'s <code>return</code> value is only visible outside the function, never inside a substitution', 'Vì giá trị <code>return</code> của một hàm chỉ nhìn thấy được ở ngoài hàm, không bao giờ thấy được bên trong một phép thay thế'),
+            B('Because a function\'s <code>return</code> status only propagates to direct calls and is always discarded inside <code>$( )</code> command substitution', 'Vì mã <code>return</code> của một hàm chỉ truyền về lời gọi trực tiếp chứ luôn bị bỏ qua khi chạy bên trong phép thay thế <code>$( )</code>'),
           ],
           correct: 0,
           explanation: EX(
@@ -1001,7 +1001,7 @@ export default {
             ),
           ),
           options: [
-            B('Trap A — <code>EXIT</code> is a pseudo-signal bash runs whenever the shell exits: normal end, <code>exit 3</code>, a <code>set -e</code> abort, or termination by INT/TERM. One line covers normal and catchable exits (not SIGKILL or <code>exec</code> replacing the shell)', 'Bẫy A — <code>EXIT</code> là một tín hiệu giả mà bash chạy mỗi khi shell thoát: kết thúc bình thường, <code>exit 3</code>, dừng do <code>set -e</code>, hay bị kết thúc bởi INT/TERM. Một dòng phủ các lối thoát bình thường và bắt được (trừ SIGKILL hay khi <code>exec</code> thay thế shell)'),
+            B('Trap A — <code>EXIT</code> is a bash pseudo-signal that runs whenever the shell exits: normal end, <code>exit 3</code>, a <code>set -e</code> abort, or INT/TERM, covering every catchable exit except SIGKILL or <code>exec</code>', 'Bẫy A — <code>EXIT</code> là tín hiệu giả mà bash chạy khi shell thoát: hết script, <code>exit 3</code>, dừng do <code>set -e</code>, hay INT/TERM — phủ mọi lối thoát bắt được (trừ SIGKILL và <code>exec</code>)'),
             B('Trap B — <code>EXIT</code> only runs when the script reaches its last line or calls <code>exit 0</code>, so a script that dies on an interrupt or is aborted by <code>set -e</code> would leak the temp file; trapping the real signals is what covers those paths', 'Bẫy B — <code>EXIT</code> chỉ chạy khi script đi tới dòng cuối hoặc gọi <code>exit 0</code>, nên một script chết vì bị ngắt hoặc bị <code>set -e</code> dừng lại sẽ để rò file tạm; bẫy các tín hiệu thật mới là thứ phủ được những lối đó'),
             B('Trap C — only <code>KILL</code> is guaranteed to be delivered no matter what the process is doing, so it is the one trap that cannot be skipped, and a handler on it therefore covers every other termination path as well', 'Bẫy C — chỉ có <code>KILL</code> là chắc chắn được chuyển tới bất kể tiến trình đang làm gì, nên đó là cái bẫy duy nhất không thể bị bỏ qua, và một bộ xử lý trên nó vì thế cũng phủ luôn mọi lối kết thúc khác'),
             B('All three traps are needed together: <code>EXIT</code> covers the normal path, <code>INT TERM</code> covers interruption, and <code>KILL</code> covers a forced stop; none of them overlaps, which is why cleanup code is usually written once and registered three times', 'Cần cả ba bẫy cùng lúc: <code>EXIT</code> phủ lối bình thường, <code>INT TERM</code> phủ lúc bị ngắt, và <code>KILL</code> phủ lúc bị dừng cưỡng bức; chúng không chồng lấn nhau, và vì thế đoạn mã dọn dẹp thường được viết một lần rồi đăng ký ba lần'),
@@ -1058,9 +1058,9 @@ export default {
             ) + '<p>Vì sao lần gọi thứ hai không tự rơi xuống <code>/tmp/binB</code>?</p>',
           ),
           options: [
-            B('Because <code>PATH</code> is only read once when the shell starts, so the second entry was never available in this session', 'Vì <code>PATH</code> chỉ được đọc một lần lúc shell khởi động, nên mục thứ hai chưa từng khả dụng trong phiên này'),
+            B('Because bash reads <code>PATH</code> only once at startup and ignores any directory changes until you run <code>hash -r</code> to reload it', 'Vì bash chỉ đọc <code>PATH</code> một lần lúc khởi động và bỏ qua mọi thay đổi thư mục cho tới khi chạy <code>hash -r</code> để nạp lại'),
             B('Because deleting a file leaves a dangling directory entry that must be cleared with <code>sync</code>', 'Vì xoá một file để lại một mục thư mục treo lơ lửng, phải dọn bằng <code>sync</code>'),
-            B('Because bash caches the full path of every command it has resolved, in a hash table. The cached entry still pointed at the old path, so bash tried it directly and failed instead of searching again. <code>hash -r</code> clears that cache', 'Vì bash lưu sẵn đường dẫn đầy đủ của mọi lệnh nó đã tra ra, trong một bảng băm. Mục đã lưu vẫn trỏ vào đường dẫn cũ, nên bash thử thẳng đường đó rồi hỏng thay vì đi tra lại. <code>hash -r</code> xoá bộ nhớ đệm ấy'),
+            B('Because bash caches resolved command paths in a hash table and retried the deleted path until <code>hash -r</code> cleared it', 'Vì bash lưu đệm đường dẫn lệnh đã tra vào bảng băm và thử lại chỗ đã xoá cho tới khi <code>hash -r</code> xoá bộ đệm'),
             B('Because a removed executable stays visible to the shell until the inode is freed, and <code>hash -r</code> forces the kernel to release it', 'Vì một file chạy được vừa bị gỡ vẫn hiện với shell cho tới khi inode được giải phóng, và <code>hash -r</code> ép kernel nhả nó ra'),
           ],
           correct: 2,
@@ -1165,7 +1165,7 @@ export default {
           options: [
             B('It forces recursion; without it only the top-level files are copied, which is why <code>B1</code> has a nested directory', 'Nó ép đệ quy; không có nó thì chỉ file ở tầng trên cùng được chép, và vì thế <code>B1</code> có một thư mục lồng'),
             B('It marks the destination as a directory rather than a file, so the meaning belongs to the second argument, not the first', 'Nó đánh dấu đích là một thư mục chứ không phải một file, nên ý nghĩa thuộc về tham số thứ hai chứ không phải tham số đầu'),
-            B('Without it, rsync copies the directory <b>itself</b> into the destination; with it, rsync copies the <b>contents</b> of the directory. One character decides between <code>B/A/f.txt</code> and <code>B/f.txt</code>', 'Không có nó thì rsync chép <b>chính thư mục</b> vào bên trong đích; có nó thì rsync chép <b>nội dung</b> của thư mục. Một ký tự quyết định giữa <code>B/A/f.txt</code> và <code>B/f.txt</code>'),
+            B('Without it, rsync copies the directory <b>itself</b> into the destination; with it, rsync copies only its <b>contents</b>', 'Không có nó, rsync chép <b>chính thư mục</b> vào đích; có nó, rsync chỉ chép <b>nội dung</b> bên trong thư mục đó'),
             B('It is cosmetic on the source; only the trailing slash on the destination changes anything', 'Ở phía nguồn nó chỉ là hình thức; chỉ dấu gạch chéo cuối ở phía đích mới thay đổi được điều gì'),
           ],
           correct: 2,
@@ -1206,7 +1206,7 @@ export default {
           ),
           options: [
             B('Because agent forwarding is measurably slower: every signature operation makes a round trip back to your laptop over the first hop, so on a high-latency link each authentication takes noticeably longer and interactive keystrokes on the second hop feel sluggish', 'Vì chuyển tiếp agent chậm hơn thấy rõ: mỗi lần ký là một vòng quay ngược về laptop của bạn qua chặng đầu, nên trên một đường trễ cao thì mỗi lần xác thực lâu hơn hẳn và gõ phím tương tác ở chặng thứ hai cảm giác ì ạch'),
-            B('Because <code>-A</code> lets any process on the bastion use your keys while you are connected — root there, or anyone who has compromised it, can authenticate as you to every server your agent holds a key for, leaving no trace on your machine. <code>ProxyJump</code> tunnels <em>through</em> the bastion without exposing the agent to it', 'Vì <code>-A</code> cho phép bất kỳ tiến trình nào trên bastion dùng khoá của bạn trong lúc bạn còn kết nối — root ở đó, hoặc bất cứ ai đã chiếm được nó, đều xác thực được với danh nghĩa bạn tới mọi máy chủ mà agent của bạn giữ khoá, và không để lại dấu vết nào trên máy bạn. <code>ProxyJump</code> đào hầm <em>xuyên qua</em> bastion mà không phơi agent ra cho nó'),
+            B('Because <code>-A</code> lets root or an attacker on the bastion hijack your forwarded agent socket to authenticate as you to every server your agent holds a key for while connected; <code>ProxyJump</code> tunnels through the bastion without exposing your agent', 'Vì <code>-A</code> cho phép root hay kẻ chiếm quyền trên bastion lợi dụng socket agent để xác thực dưới danh nghĩa bạn tới mọi máy chủ trong lúc bạn kết nối; <code>ProxyJump</code> đào hầm xuyên qua bastion mà không phơi agent ra cho nó'),
             B('Because <code>-A</code> copies your private key file itself onto the bastion so the second hop can sign with it, and the copy is written under <code>/tmp</code> where it stays on disk after you disconnect unless the session shuts down cleanly', 'Vì <code>-A</code> chép chính file khoá riêng của bạn lên bastion để chặng thứ hai ký được bằng nó, và bản sao ấy được ghi dưới <code>/tmp</code>, nơi nó nằm lại trên đĩa sau khi bạn ngắt kết nối trừ khi phiên đóng lại một cách sạch sẽ'),
             B('Because <code>ProxyJump</code> wraps the second hop in its own encrypted channel, while agent forwarding relays that hop in clear text across the bastion\'s loopback interface, where anyone with <code>tcpdump</code> on that host can read the session', 'Vì <code>ProxyJump</code> bọc chặng thứ hai trong một kênh mã hoá riêng, còn chuyển tiếp agent thì tiếp sức chặng ấy dưới dạng rõ qua giao diện loopback của bastion, nơi bất cứ ai có <code>tcpdump</code> trên máy đó đều đọc được cả phiên'),
           ],
@@ -1235,7 +1235,7 @@ export default {
             ) + '<p>20 MB đĩa đã được thu hồi chưa, và lẽ ra nên làm gì?</p>',
           ),
           options: [
-            B('No. <code>rm</code> only removed the name; the inode survives while a process holds it open, so <code>df</code> still shows the space used while <code>du</code> cannot see the file at all. Truncate instead: <code>truncate -s 0 /tmp/t10/big.log</code> — or let <code>logrotate</code> handle it', 'Chưa. <code>rm</code> chỉ gỡ cái tên; inode vẫn sống chừng nào còn một tiến trình giữ nó mở, nên <code>df</code> vẫn báo phần dung lượng đó đang dùng trong khi <code>du</code> không còn nhìn thấy file nữa. Hãy cắt cụt thay vì xoá: <code>truncate -s 0 /tmp/t10/big.log</code> — hoặc để <code>logrotate</code> lo'),
+            B('No. <code>rm</code> only unlinked the name; the inode stays allocated while held open, so <code>df</code> still counts the space even though <code>du</code> hides it. Use <code>truncate -s 0</code> or <code>logrotate</code> instead', 'Chưa. <code>rm</code> chỉ gỡ tên; inode còn giữ dung lượng chừng nào tiến trình chưa đóng nó, nên <code>df</code> vẫn tính chỗ dù <code>du</code> không thấy. Nên dùng <code>truncate -s 0</code> hay <code>logrotate</code>'),
             B('Yes. <code>du</code> reporting 4.0K for the directory proves the blocks are back in the free list; the entry under <code>/proc</code> is only a stale symlink that the kernel garbage-collects lazily and it does not correspond to any allocated space', 'Rồi. Việc <code>du</code> báo thư mục còn 4,0K chứng tỏ các block đã trở lại danh sách rỗi; mục dưới <code>/proc</code> chỉ là một symlink cũ mà kernel dọn dần, và nó không ứng với phần dung lượng nào đang được cấp phát'),
             B('Yes, but only once <code>sync</code> has flushed the pending metadata; until that happens both <code>df</code> and <code>du</code> report numbers left over from before the deletion, which is why the two commands can disagree for a few seconds', 'Rồi, nhưng phải đợi <code>sync</code> xả xong phần metadata đang chờ; trước lúc đó cả <code>df</code> lẫn <code>du</code> đều báo những con số còn sót từ trước khi xoá, và vì thế hai lệnh có thể nói khác nhau trong vài giây'),
             B('No, and the only remedy is to reboot the machine, because an inode that has been unlinked while still open cannot be released by any means while the system is running — the kernel has no interface for forcing a descriptor closed', 'Chưa, và cách chữa duy nhất là khởi động lại máy, vì một inode đã bị gỡ liên kết trong lúc còn mở thì không cách nào giải phóng được khi hệ thống đang chạy — kernel không có giao diện nào để ép đóng một descriptor'),
@@ -1276,7 +1276,7 @@ export default {
             B('<code>logrotate</code> ran as the wrong user, so the fresh <code>app.log</code> it created is owned by root with no write permission for your application; the writes are being refused and the application is falling back to appending to the file it still has open', '<code>logrotate</code> chạy bằng sai người dùng, nên file <code>app.log</code> mới mà nó tạo ra thuộc về root và ứng dụng của bạn không có quyền ghi; các lệnh ghi bị từ chối và ứng dụng lùi về nối tiếp vào file nó vẫn còn mở'),
             B('The <code>compress</code> directive is missing from the rule, and without it logrotate never finalises the rotated file, so it stays open in append mode and the application keeps writing into it while the new file waits unused', 'Luật thiếu chỉ thị <code>compress</code>, và không có nó thì logrotate không bao giờ hoàn tất file đã xoay, nên file ấy vẫn mở ở chế độ nối thêm và ứng dụng cứ ghi vào đó trong khi file mới nằm không'),
             B('The rotation interval is shorter than the application\'s own log flush interval, so every buffered line is written after the rename has happened and lands in the previous file; lengthening the interval or shortening the flush would line them up again', 'Chu kỳ xoay vòng ngắn hơn chu kỳ xả đệm log của chính ứng dụng, nên mọi dòng trong bộ đệm đều được ghi sau khi việc đổi tên đã xảy ra và rơi vào file trước đó; kéo dài chu kỳ hoặc rút ngắn nhịp xả là chúng khớp lại'),
-            B('Rotation renames the file, and a process that already has it open keeps writing into the same <b>inode</b> — now called <code>app.log.1</code>. The rule needs a <code>postrotate</code> block that signals the app to reopen its log (or <code>copytruncate</code>, at the cost of a small race) — or the app should log to stdout and let journald handle it', 'Xoay vòng là đổi tên file, và một tiến trình đã mở sẵn file đó sẽ tiếp tục ghi vào đúng <b>inode</b> cũ — giờ mang tên <code>app.log.1</code>. Luật cần một khối <code>postrotate</code> ra tín hiệu cho ứng dụng mở lại file log của nó (hoặc dùng <code>copytruncate</code>, đổi lại là một khe hở nhỏ) — hoặc ứng dụng nên ghi log ra stdout và để journald lo'),
+            B('Rotation renames the file, so the app keeps writing to the same open <b>inode</b> (now <code>app.log.1</code>). Add a <code>postrotate</code> block to tell the app to reopen its log, or use <code>copytruncate</code> instead', 'Xoay vòng chỉ đổi tên file, nên ứng dụng vẫn ghi vào cùng <b>inode</b> đang mở (giờ là <code>app.log.1</code>). Hãy thêm khối <code>postrotate</code> để báo ứng dụng mở lại log, hoặc dùng <code>copytruncate</code>'),
           ],
           correct: 3,
           explanation: EX(
@@ -1293,7 +1293,7 @@ export default {
             'Bạn sửa <code>/etc/systemd/system/myapp.service</code> để thêm <code>Environment=NODE_ENV=production</code>, rồi chạy <code>systemctl restart myapp</code>. Dịch vụ lên với môi trường cũ. Bạn sửa lại, khởi động lại, vẫn thế. Thiếu cái gì?',
           ),
           options: [
-            B('<code>sudo systemctl daemon-reload</code>. systemd caches parsed unit files in memory, so <code>restart</code> keeps using the old definition until you reload — even though <code>systemctl</code> prints a warning that the unit changed on disk, it still exits 0', '<code>sudo systemctl daemon-reload</code>. systemd giữ bản phân tích file unit trong bộ nhớ đệm, nên <code>restart</code> vẫn dùng định nghĩa cũ cho tới khi bạn nạp lại — dù <code>systemctl</code> có in cảnh báo unit đã đổi trên đĩa, lệnh vẫn thoát mã 0'),
+            B('<code>sudo systemctl daemon-reload</code>. systemd caches parsed unit files in memory, so <code>restart</code> keeps using the old definition until you reload — it prints a warning that the unit changed on disk yet still exits 0', '<code>sudo systemctl daemon-reload</code>. systemd giữ bản phân tích file unit trong bộ nhớ đệm, nên <code>restart</code> vẫn dùng cấu hình cũ tới khi bạn nạp lại — dù có in cảnh báo unit đã đổi trên đĩa, lệnh vẫn thoát 0'),
             B('<code>systemctl enable myapp</code> — a unit that has never been enabled is started from the copy systemd snapshotted at boot rather than from the file on disk, and enabling it is what registers the current version with the manager', '<code>systemctl enable myapp</code> — một unit chưa từng được bật thì được khởi động từ bản mà systemd chụp lại lúc máy lên chứ không phải từ file trên đĩa, và bật nó chính là thao tác đăng ký phiên bản hiện tại với trình quản lý'),
             B('A reboot: <code>Environment=</code> directives are read by PID 1 only during early boot, before the filesystem is remounted read-write, so a value added afterwards cannot take effect until the machine starts again', 'Khởi động lại máy: các chỉ thị <code>Environment=</code> chỉ được PID 1 đọc trong giai đoạn khởi động sớm, trước khi hệ thống file được gắn lại ở chế độ đọc-ghi, nên một giá trị thêm vào sau đó không thể có hiệu lực cho tới lần máy lên kế tiếp'),
             B('Nothing is missing; <code>Environment=</code> is not a valid directive in a service unit and systemd ignores unknown keys silently, so the value has to be placed in <code>/etc/environment</code> or passed through an <code>EnvironmentFile=</code> instead', 'Không thiếu gì cả; <code>Environment=</code> không phải một chỉ thị hợp lệ trong unit dịch vụ và systemd lặng lẽ bỏ qua các khoá lạ, nên giá trị đó phải đặt vào <code>/etc/environment</code> hoặc truyền qua một dòng <code>EnvironmentFile=</code>'),
@@ -1318,10 +1318,10 @@ export default {
             ),
           ),
           options: [
-            B('A runs every 6 minutes, B runs 4 times a day — the fields are minute-last, so the leading <code>0</code> in A is the hour', 'A chạy mỗi 6 phút, B chạy 4 lần một ngày — các trường xếp phút ở cuối, nên số <code>0</code> đứng đầu ở A là giờ'),
+            B('A runs every 6 minutes during midnight and B runs 4 times a day — cron lists hour before minute, so the leading <code>0</code> in A sets the hour', 'A chạy mỗi 6 phút trong giờ nửa đêm còn B chạy 4 lần/ngày — cron xếp trường giờ trước phút, nên số <code>0</code> đầu ở A là giờ'),
             B('Both run four times a day; <code>*/6</code> means "every 6 hours" in either position', 'Cả hai chạy bốn lần một ngày; <code>*/6</code> nghĩa là "mỗi 6 tiếng" ở vị trí nào cũng vậy'),
-            B('A is "minute 0 of every 6th hour" — 4 times a day. B is "every 6th minute of every hour" — 240 times a day. The five fields are minute, hour, day-of-month, month, day-of-week', 'A là "phút 0 của mỗi 6 tiếng" — 4 lần một ngày. B là "mỗi phút thứ 6 của mọi giờ" — 240 lần một ngày. Năm trường lần lượt là phút, giờ, ngày trong tháng, tháng, thứ trong tuần'),
-            B('A is invalid — a step value is not allowed in the hour field — and B runs hourly', 'A không hợp lệ — trường giờ không cho phép giá trị bước nhảy — còn B chạy mỗi tiếng'),
+            B('A runs at minute 0 every 6 hours (4 times/day); B runs every 6 minutes (240 times/day) — fields start with minute, then hour', 'A chạy vào phút 0 mỗi 6 giờ (4 lần/ngày); B chạy mỗi 6 phút (240 lần/ngày) — hai trường đầu là phút rồi tới giờ'),
+            B('A is invalid because cron disallows <code>*/n</code> step values in the hour field, while B runs once every 6 hours starting at boot', 'A không hợp lệ vì cron cấm dùng bước nhảy <code>*/n</code> ở trường giờ, còn B chạy mỗi 6 tiếng tính từ lúc máy khởi động'),
           ],
           correct: 2,
           explanation: EX(

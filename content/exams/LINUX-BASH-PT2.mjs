@@ -153,16 +153,16 @@ export default {
               'PID 5233 là một xác sống còn sót lại của lần <code>tail</code> trước; mẫu có ngoặc vuông bỏ qua tiến trình trạng thái Z, và <code>pgrep</code> bỏ qua vì đúng lý do đó',
             ),
             B(
-              'The two sides of a pipe do not start at the same time: <code>ps</code> finishes before <code>grep</code> is created, so only a slow first run can catch the grep, and the other two forms simply ran faster',
-              'Hai vế của một ống dẫn không khởi động cùng lúc: <code>ps</code> chạy xong trước khi <code>grep</code> được tạo ra, nên chỉ lần chạy chậm mới bắt được cái grep, còn hai dạng kia đơn giản là chạy nhanh hơn',
+              'The two sides of a pipe start sequentially rather than concurrently: <code>ps</code> finishes walking <code>/proc</code> before <code>grep</code> forks, so only a slow first run catches grep, while the later two runs simply beat the race',
+              'Hai vế của ống dẫn khởi động tuần tự chứ không đồng thời: <code>ps</code> duyệt xong <code>/proc</code> trước khi <code>grep</code> được fork, nên chỉ lần chạy đầu bị chậm mới bắt dính grep, còn hai lệnh sau đơn giản là chạy nhanh hơn',
             ),
             B(
-              'Both sides of the pipe start together, so <code>ps</code> sees the <code>grep</code> process itself and its argument list contains the word <code>tail</code>; writing the pattern as <code>[t]ail</code> means grep\'s own command line no longer matches the pattern, and <code>pgrep</code> avoids the whole problem because it never appears in a process list of its own making',
-              'Cả hai vế của ống dẫn khởi động cùng lúc, nên <code>ps</code> nhìn thấy chính tiến trình <code>grep</code> và dòng tham số của nó có chứa chữ <code>tail</code>; viết mẫu thành <code>[t]ail</code> làm dòng lệnh của chính grep không còn khớp mẫu nữa, còn <code>pgrep</code> tránh hẳn vấn đề vì nó không bao giờ xuất hiện trong một danh sách tiến trình do chính nó tạo ra',
+              'Both pipe stages start together, so <code>ps</code> lists <code>grep tail</code> itself; <code>[t]ail</code> matches <code>tail</code> without matching grep\'s own command line, and <code>pgrep</code> skips itself',
+              'Hai vế ống dẫn chạy cùng lúc nên <code>ps</code> thấy cả tiến trình <code>grep tail</code>; mẫu <code>[t]ail</code> khớp <code>tail</code> chứ không khớp dòng lệnh của chính grep, còn <code>pgrep</code> tự bỏ qua mình',
             ),
             B(
-              'The square brackets turn the pattern into an extended regular expression, and extended mode makes <code>grep</code> match whole words only, so the partial match inside <code>grep tail</code> is discarded',
-              'Cặp ngoặc vuông biến cái mẫu thành một biểu thức chính quy mở rộng, và chế độ mở rộng làm <code>grep</code> chỉ khớp trọn từ, nên chỗ khớp một phần bên trong <code>grep tail</code> bị loại bỏ',
+              'The square brackets switch <code>grep</code> into extended regex mode like <code>-E</code>, which forces whole-word boundaries on the match, so the substring <code>tail</code> inside <code>grep tail</code> is rejected while <code>pgrep</code> applies the same rule',
+              'Cặp ngoặc vuông chuyển <code>grep</code> sang biểu thức chính quy mở rộng như cờ <code>-E</code> và ép khớp trọn từ, nên chuỗi <code>tail</code> nằm trong <code>grep tail</code> bị loại, còn <code>pgrep</code> áp dụng cùng quy tắc đó',
             ),
           ],
           correct: 2,
@@ -187,26 +187,26 @@ export default {
           ),
           options: [
             B(
-              '<code>VSZ</code> is everything the process has mapped into its address space — shared libraries and memory it has never touched included — so 289 MB here is mostly bookkeeping; <code>RSS</code> is the physical RAM actually resident, 4.4 MB, and that is the number to read. Summing RSS across processes still overcounts, because a shared library is charged to every process that maps it',
-              '<code>VSZ</code> là mọi thứ tiến trình đã ÁNH XẠ vào không gian địa chỉ — kể cả thư viện dùng chung và phần bộ nhớ nó chưa hề chạm tới — nên 289 MB ở đây phần lớn là sổ sách; <code>RSS</code> là RAM vật lý đang thật sự nằm trong máy, 4,4 MB, và đó mới là con số cần đọc. Cộng dồn RSS của nhiều tiến trình vẫn đếm thừa, vì một thư viện dùng chung bị tính cho mọi tiến trình có ánh xạ nó',
+              '<code>VSZ</code> is all mapped virtual address space (shared libraries and untouched pages included), while <code>RSS</code> is physical RAM actually resident — 4.4 MB here, not 289 MB',
+              '<code>VSZ</code> là toàn bộ không gian địa chỉ ảo đã ánh xạ (gồm thư viện dùng chung và trang chưa chạm tới), còn <code>RSS</code> là RAM vật lý đang thật sự chiếm giữ — 4,4 MB chứ không phải 289 MB',
             ),
             B(
-              '<code>VSZ</code> is the peak memory the process has ever reached and <code>RSS</code> is what it holds right now, so the gap says this <code>tail</code> once used 289 MB and has since released almost all of it back to the kernel',
-              '<code>VSZ</code> là đỉnh bộ nhớ tiến trình từng đạt tới còn <code>RSS</code> là phần nó đang giữ, nên khoảng cách đó nói rằng <code>tail</code> này từng dùng tới 289 MB rồi trả lại gần hết cho nhân',
+              '<code>VSZ</code> is the peak memory watermark the process has reached since startup and <code>RSS</code> is what it holds right now, so the gap means this <code>tail</code> once allocated 289 MB and later returned nearly all of it to the kernel',
+              '<code>VSZ</code> là mức đỉnh bộ nhớ tiến trình từng chạm tới từ lúc khởi chạy còn <code>RSS</code> là phần đang giữ hiện tại, nên độ lệch đó chứng tỏ <code>tail</code> từng cấp phát 289 MB rồi trả gần hết lại cho nhân Linux',
             ),
             B(
               '<code>VSZ</code> counts kilobytes and <code>RSS</code> counts pages of 4 kB, so the two numbers describe the same amount of memory expressed in different units and there is no real gap at all',
               '<code>VSZ</code> đếm theo kilobyte còn <code>RSS</code> đếm theo trang 4 kB, nên hai con số mô tả cùng một lượng bộ nhớ chỉ khác đơn vị, và thật ra chẳng có khoảng cách nào cả',
             ),
             B(
-              '<code>VSZ</code> is memory in RAM and <code>RSS</code> is memory that has been swapped out to disk, so a large VSZ with a small RSS means the machine is healthy and nothing has been swapped',
-              '<code>VSZ</code> là bộ nhớ nằm trong RAM còn <code>RSS</code> là phần đã bị tráo ra đĩa, nên VSZ lớn kèm RSS nhỏ nghĩa là máy đang khoẻ và chưa có gì bị tráo ra',
+              '<code>VSZ</code> is active memory held in physical RAM and <code>RSS</code> is cold pages swapped out to disk, so a large <code>VSZ</code> paired with a small <code>RSS</code> indicates the process is healthy and barely touching swap',
+              '<code>VSZ</code> là bộ nhớ đang hoạt động trong RAM vật lý còn <code>RSS</code> là các trang ít dùng đã bị tráo ra vùng swap trên đĩa, nên <code>VSZ</code> lớn kèm <code>RSS</code> nhỏ cho thấy máy khoẻ và hầu như không dùng swap',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'Measured. A <code>tail</code> doing nothing shows 289 MB of VSZ — address space it reserved and libraries it mapped — against 4.4 MB genuinely resident. That is why VSZ is almost always the wrong column to alert on. For honest per-process attribution the tool is <code>smem</code> and its <code>PSS</code> column, which divides each shared page among the processes mapping it, so the column really does sum to something meaningful. The <code>STAT</code> field is the other half of this line: <code>S</code> sleeping, <code>R</code> running, <code>D</code> uninterruptible, <code>T</code> stopped, <code>Z</code> zombie, with <code>s</code> for session leader and <code>+</code> for foreground.',
-            'Đã đo thật. Một <code>tail</code> không làm gì cả hiện 289 MB VSZ — không gian địa chỉ nó đặt chỗ cộng các thư viện nó ánh xạ — so với 4,4 MB thật sự nằm trong RAM. Đó là lý do VSZ gần như luôn là cột SAI để dựng cảnh báo. Muốn quy trách nhiệm bộ nhớ cho từng tiến trình một cách trung thực thì công cụ là <code>smem</code> với cột <code>PSS</code>, thứ chia mỗi trang dùng chung cho các tiến trình có ánh xạ nó, nên cột đó cộng lại mới ra một con số có nghĩa. Trường <code>STAT</code> là nửa còn lại của dòng này: <code>S</code> đang ngủ, <code>R</code> đang chạy, <code>D</code> ngủ không ngắt được, <code>T</code> đã dừng, <code>Z</code> xác sống, kèm <code>s</code> là trưởng phiên và <code>+</code> là ở tiền cảnh.',
+            'Measured. A <code>tail</code> doing nothing shows 289 MB of VSZ — address space it reserved and libraries it mapped — against 4.4 MB genuinely resident. That is why VSZ is almost always the wrong column to alert on. Summing RSS across processes still overcounts because a shared library is charged to every process that maps it; for honest per-process attribution the tool is <code>smem</code> and its <code>PSS</code> column, which divides each shared page among the processes mapping it, so the column really does sum to something meaningful. The <code>STAT</code> field is the other half of this line: <code>S</code> sleeping, <code>R</code> running, <code>D</code> uninterruptible, <code>T</code> stopped, <code>Z</code> zombie, with <code>s</code> for session leader and <code>+</code> for foreground.',
+            'Đã đo thật. Một <code>tail</code> không làm gì cả hiện 289 MB VSZ — không gian địa chỉ nó đặt chỗ cộng các thư viện nó ánh xạ — so với 4,4 MB thật sự nằm trong RAM. Đó là lý do VSZ gần như luôn là cột SAI để dựng cảnh báo. Cộng dồn RSS của nhiều tiến trình vẫn đếm thừa vì một thư viện dùng chung bị tính cho mọi tiến trình có ánh xạ nó; muốn quy trách nhiệm bộ nhớ cho từng tiến trình một cách trung thực thì công cụ là <code>smem</code> với cột <code>PSS</code>, thứ chia mỗi trang dùng chung cho các tiến trình có ánh xạ nó, nên cột đó cộng lại mới ra một con số có nghĩa. Trường <code>STAT</code> là nửa còn lại của dòng này: <code>S</code> đang ngủ, <code>R</code> đang chạy, <code>D</code> ngủ không ngắt được, <code>T</code> đã dừng, <code>Z</code> xác sống, kèm <code>s</code> là trưởng phiên và <code>+</code> là ở tiền cảnh.',
           ),
         }),
 
@@ -247,20 +247,20 @@ export default {
           ),
           options: [
             B(
-              'Because the handler body has to be in double quotes for <code>KILL</code>: single quotes stop <code>$</code> expanding, and an unexpanded handler is discarded by <code>trap</code> at registration time rather than at delivery time',
-              'Vì thân bộ xử lý bắt buộc phải nằm trong nháy kép với <code>KILL</code>: nháy đơn chặn <code>$</code> khai triển, và một bộ xử lý chưa khai triển sẽ bị <code>trap</code> vứt đi ngay lúc đăng ký chứ không phải lúc tín hiệu tới',
+              'The handler for <code>KILL</code> must be wrapped in double quotes rather than single quotes: bash evaluates <code>SIGKILL</code> traps at registration time, so an unexpanded handler body is silently discarded before the signal arrives',
+              'Thân bộ xử lý cho <code>KILL</code> phải đặt trong nháy kép thay vì nháy đơn: bash đánh giá trap của <code>SIGKILL</code> ngay lúc đăng ký, nên chuỗi lệnh chưa khai triển sẽ bị bỏ qua trong im lặng trước khi tín hiệu tới',
             ),
             B(
-              'Because a script can only register one trap at a time, and <code>kill -KILL $$</code> on the very next line replaces the handler with the default action before the signal is ever delivered',
-              'Vì một script chỉ đăng ký được một trap tại một thời điểm, và <code>kill -KILL $$</code> ngay dòng sau đã thay bộ xử lý bằng hành động mặc định trước khi tín hiệu kịp được gửi tới',
+              'A script can only register one trap at a time, and <code>kill -KILL $$</code> on the very next line replaces the handler with the default action before the signal is ever delivered',
+              'Một script chỉ đăng ký được một trap tại một thời điểm, và <code>kill -KILL $$</code> ngay dòng sau đã thay bộ xử lý bằng hành động mặc định trước khi tín hiệu kịp được gửi tới',
             ),
             B(
-              'Because <code>$$</code> inside a script expands to the PID of the parent shell rather than the script itself, so the signal went to the wrong process and the script was later killed by the terminal driver instead',
-              'Vì <code>$$</code> bên trong một script khai triển thành PID của shell cha chứ không phải chính script, nên tín hiệu đi nhầm tiến trình và script sau đó bị trình điều khiển terminal giết thay',
+              'Inside a non-interactive script, <code>$$</code> expands to the PID of the parent shell rather than the script itself, so <code>kill -KILL $$</code> terminated the caller and the terminal driver then killed the orphaned script',
+              'Trong một script không tương tác, <code>$$</code> khai triển thành PID của shell cha chứ không phải chính script, nên <code>kill -KILL $$</code> giết tiến trình gọi trước rồi trình điều khiển terminal mới giết script mồ côi',
             ),
             B(
-              '<code>SIGKILL</code> cannot be caught, blocked or ignored — the kernel destroys the process without ever running user code. <code>trap</code> accepts the line silently and returns 0, so nothing warns you; the process simply dies, the shell reports <code>Killed</code>, and the status is 137 because 128 + 9 = 137. <code>SIGTERM</code> is catchable, which is why the second script cleaned up and exited 0',
-              '<code>SIGKILL</code> không bắt được, không chặn được, không lờ được — nhân huỷ tiến trình mà không chạy một dòng mã nào của người dùng. <code>trap</code> nhận dòng lệnh đó trong im lặng và trả về 0, nên chẳng có gì cảnh báo bạn; tiến trình cứ thế chết, shell báo <code>Killed</code>, và mã thoát là 137 vì 128 + 9 = 137. <code>SIGTERM</code> thì bắt được, và đó là lý do script thứ hai dọn dẹp xong rồi thoát 0',
+              '<code>SIGKILL</code> cannot be caught, blocked, or ignored: the kernel kills the process immediately (exit 128 + 9 = 137), while <code>trap</code> accepts <code>KILL</code> silently; <code>SIGTERM</code> is catchable, so <code>t.sh</code> cleaned up and exited 0',
+              '<code>SIGKILL</code> không thể bắt, chặn hay lờ đi: nhân huỷ tiến trình ngay lập tức (mã 128 + 9 = 137) dù <code>trap</code> vẫn nhận <code>KILL</code> trong im lặng; <code>SIGTERM</code> bắt được nên <code>t.sh</code> kịp dọn dẹp và thoát 0',
             ),
           ],
           correct: 3,
@@ -295,20 +295,20 @@ export default {
           ),
           options: [
             B(
-              'A returns 0 because <code>wait</code> with no argument only waits for jobs started in the current line, and the job had already finished before <code>wait</code> ran, so there was nothing left to report',
-              'A trả 0 vì <code>wait</code> không tham số chỉ chờ những job khởi động trên chính dòng hiện tại, mà job đó đã xong trước khi <code>wait</code> chạy nên chẳng còn gì để báo',
+              'Form A returns 0 because bare <code>wait</code> only tracks jobs launched on the same command line, and this subshell had already exited before <code>wait</code> ran, leaving no status to report',
+              'Dạng A trả về 0 vì <code>wait</code> không tham số chỉ theo dõi job khởi chạy trên cùng dòng lệnh, mà shell con đó đã thoát trước khi <code>wait</code> kịp chạy nên không còn trạng thái để báo',
             ),
             B(
-              'A bare <code>wait</code> waits for <b>every</b> background job and then returns 0 regardless of what any of them did; only <code>wait &lt;pid&gt;</code> reports that job\'s real exit code. A parallel loop that ends with a bare <code>wait</code> therefore reports success even when every task failed — you have to collect each PID and wait on it individually',
-              'Một lệnh <code>wait</code> trơ trọi chờ <b>mọi</b> job nền rồi trả về 0 bất kể chúng làm gì; chỉ <code>wait &lt;pid&gt;</code> mới báo đúng mã thoát của job đó. Vì thế một vòng lặp song song kết thúc bằng <code>wait</code> trơ trọi vẫn báo thành công ngay cả khi mọi tác vụ đều hỏng — bạn phải hứng từng PID rồi chờ riêng từng cái',
+              'A bare <code>wait</code> waits for all background jobs and always returns 0 regardless of their failures; only <code>wait "$p"</code> returns that specific job\'s exit code',
+              'Lệnh <code>wait</code> không tham số chờ mọi job nền rồi luôn trả về 0 bất kể chúng hỏng hay không; chỉ <code>wait "$p"</code> mới trả đúng mã thoát của job đó',
             ),
             B(
-              'A returns 0 because <code>$!</code> was read into <code>p</code> first, and reading <code>$!</code> consumes the job\'s exit status, leaving nothing for the later <code>wait</code> to pick up',
-              'A trả 0 vì <code>$!</code> đã được đọc vào <code>p</code> trước, mà việc đọc <code>$!</code> tiêu mất trạng thái thoát của job, không còn gì cho lệnh <code>wait</code> phía sau nhặt lên',
+              'Form A returns 0 because saving <code>$!</code> into <code>p</code> clears the shell\'s cached exit status for that job, so a bare <code>wait</code> finds nothing left while <code>wait "$p"</code> queries the kernel directly',
+              'Dạng A trả về 0 vì việc gán <code>$!</code> vào <code>p</code> đã xoá trạng thái thoát lưu tạm trong shell, khiến <code>wait</code> trơ trọi không còn gì để lấy còn <code>wait "$p"</code> phải hỏi thẳng nhân',
             ),
             B(
-              'A returns 0 because exit codes above 5 are reserved for signals and get clamped to 0 when they cross a job-control boundary; B avoids the clamp by naming the PID explicitly',
-              'A trả 0 vì các mã thoát lớn hơn 5 được dành cho tín hiệu và bị kẹp về 0 khi đi qua ranh giới điều khiển job; B tránh được việc kẹp đó nhờ nêu đích danh PID',
+              'Form A returns 0 because exit codes above 5 are reserved for signals and get clamped to 0 across a job-control boundary; Form B avoids the clamp by naming the PID explicitly',
+              'Dạng A trả về 0 vì các mã thoát lớn hơn 5 được dành cho tín hiệu và bị kẹp về 0 khi qua ranh giới điều khiển job; dạng B tránh được việc kẹp đó nhờ nêu đích danh PID',
             ),
           ],
           correct: 1,
@@ -347,12 +347,12 @@ export default {
               'Tín hiệu 0 là <code>SIGHUP</code> dưới một cái tên khác, nên lời gọi đầu đã lặng lẽ bảo tiến trình nạp lại cấu hình, còn lời gọi sau thì thấy nó đã biến mất',
             ),
             B(
-              'Signal 0 resets the process\'s signal mask so that a later <code>kill -TERM</code> cannot be ignored; it is the standard preparation step before terminating a daemon',
-              'Tín hiệu 0 đặt lại mặt nạ tín hiệu của tiến trình để lệnh <code>kill -TERM</code> sau đó không thể bị lờ đi; đó là bước chuẩn bị chuẩn trước khi kết thúc một daemon',
+              'Signal 0 clears the process\'s blocked-signal mask and re-enables default handlers so a later <code>kill -TERM</code> cannot be ignored, which is the standard step before stopping a daemon',
+              'Tín hiệu 0 xoá mặt nạ chặn tín hiệu và khôi phục bộ xử lý mặc định để lệnh <code>kill -TERM</code> sau đó không bị lờ đi, là bước chuẩn bị chuẩn trước khi dừng một daemon',
             ),
             B(
-              'Signal 0 sends nothing at all. The kernel performs only the existence-and-permission check that any <code>kill</code> would do first, so the exit code answers "is this PID alive and may I signal it?" — 0 yes, 1 no. It is the safe way for a script to poll after a <code>SIGTERM</code> before escalating to <code>-9</code>',
-              'Tín hiệu 0 KHÔNG gửi gì cả. Nhân chỉ làm đúng phép kiểm tồn-tại-và-quyền mà mọi lệnh <code>kill</code> đều làm trước tiên, nên mã thoát trả lời câu "PID này còn sống và tôi có quyền gửi tín hiệu cho nó không?" — 0 là có, 1 là không. Đây là cách an toàn để một script thăm dò sau khi đã gửi <code>SIGTERM</code>, trước khi leo thang lên <code>-9</code>',
+              'Signal 0 delivers no signal at all: the kernel only runs its existence-and-permission check, returning 0 if the PID is alive and signalable and 1 otherwise',
+              'Tín hiệu 0 không gửi tín hiệu nào cả: nhân chỉ làm phép kiểm tồn tại và quyền gửi tín hiệu, trả về 0 nếu PID còn sống và bạn có quyền, còn lại trả về 1',
             ),
             B(
               'Signal 0 means "the default signal", so it behaves exactly like a bare <code>kill</code> and therefore sends <code>SIGTERM</code>; the process in the transcript died from that first call rather than from the explicit <code>-TERM</code>',
@@ -393,26 +393,26 @@ export default {
           ),
           options: [
             B(
-              'PID 5654 is now a zombie: its parent 5653 exited without calling <code>wait()</code>, so the kernel kept the entry and rewrote the parent to 1 as a placeholder. It uses no CPU and cannot be killed',
-              'PID 5654 giờ là một xác sống: tiến trình cha 5653 thoát mà không gọi <code>wait()</code>, nên nhân giữ lại cái mục đó và ghi cha thành 1 làm chỗ giữ chỗ. Nó không tốn CPU và không giết được',
+              'PID 5654 is now a zombie: because parent 5653 exited without calling <code>wait()</code>, the kernel kept its process-table slot with PPID 1 as a placeholder; it holds no RAM or CPU and cannot be killed',
+              'PID 5654 giờ là xác sống: do cha 5653 thoát mà không gọi <code>wait()</code> nên nhân giữ lại mục bảng tiến trình với PPID 1 làm chỗ giữ chỗ; nó không tốn RAM hay CPU và không thể giết được',
             ),
             B(
-              'It is an <b>orphan</b>: its parent died first, so the kernel immediately re-parented it to PID 1, which will reap it correctly when it eventually exits. State <code>S</code> means it is alive and sleeping, so it is still doing its job — this is exactly how a daemon is traditionally created, and it is harmless',
-              'Nó là một tiến trình <b>mồ côi</b>: cha nó chết trước, nên nhân lập tức nhận nó về làm con của PID 1, và PID 1 sẽ thu dọn nó đúng cách khi tới lúc nó thoát. Trạng thái <code>S</code> nghĩa là nó vẫn sống và đang ngủ, tức là vẫn đang làm việc của mình — đây đúng là cách truyền thống để tạo ra một daemon, và nó vô hại',
+              'PID 5654 is an <b>orphan</b>, not a zombie: its parent exited, so the kernel re-parented it to PID 1, which will reap it later; state <code>S</code> shows it is still alive and sleeping',
+              'PID 5654 là tiến trình <b>mồ côi</b>, không phải xác sống: cha nó thoát nên nhân chuyển nó về làm con của PID 1 để thu dọn sau; trạng thái <code>S</code> cho thấy nó vẫn sống và đang ngủ',
             ),
             B(
               'The shell forwarded <code>SIGHUP</code> to the job as it exited, so PID 5654 is in the middle of dying and PPID 1 is the transient state it passes through on its way out of the process table',
               'Shell đã chuyển tiếp <code>SIGHUP</code> tới job đó khi nó thoát, nên PID 5654 đang trong quá trình chết và PPID 1 là trạng thái thoáng qua mà nó đi ngang trên đường rời khỏi bảng tiến trình',
             ),
             B(
-              'PPID 1 proves the job was started with <code>setsid</code> semantics because of the redirections on the line; without <code>&gt;/dev/null</code> the job would have kept its original parent and died with the script',
-              'PPID 1 chứng tỏ job đó đã được khởi động theo ngữ nghĩa <code>setsid</code> nhờ các phép chuyển hướng trên dòng lệnh; không có <code>&gt;/dev/null</code> thì job sẽ giữ nguyên cha ban đầu và chết theo script',
+              'PPID 1 shows that redirecting stdout and stderr to <code>/dev/null</code> implicitly invokes <code>setsid</code> semantics; without those redirections the job would keep PPID 5653 and die with the script',
+              'PPID 1 cho thấy việc chuyển hướng stdout và stderr sang <code>/dev/null</code> tự động kích hoạt ngữ nghĩa <code>setsid</code>; thiếu các phép chuyển hướng đó thì job sẽ giữ nguyên PPID 5653 và chết theo script',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'Measured. Two things are worth separating here. An <b>orphan</b> is alive and re-parented to PID 1 — completely normal. A <b>zombie</b> (<code>Z</code>, <code>&lt;defunct&gt;</code>) has already exited and is waiting for a parent that never calls <code>wait()</code>; you cannot kill it because it is already dead, and the fix is to deal with the parent (<code>ps -o ppid= -p &lt;zombie&gt;</code>, then fix or restart it). Note also why this job survived at all: the script exited normally rather than the terminal closing, so no <code>SIGHUP</code> was ever sent. That is a different question from "will it survive me closing the SSH session".',
-            'Đã đo thật. Có hai thứ cần tách bạch ở đây. Tiến trình <b>mồ côi</b> thì còn sống và được nhận về làm con của PID 1 — hoàn toàn bình thường. Tiến trình <b>xác sống</b> (<code>Z</code>, <code>&lt;defunct&gt;</code>) thì đã thoát rồi và đang chờ một tiến trình cha không bao giờ gọi <code>wait()</code>; bạn không giết nó được vì nó chết rồi, và cách chữa là xử lý cái CHA (<code>ps -o ppid= -p &lt;pid-xác-sống&gt;</code>, rồi sửa hoặc khởi động lại nó). Cũng chú ý vì sao job này sống sót được: script thoát một cách bình thường chứ không phải terminal đóng lại, nên chẳng có <code>SIGHUP</code> nào được gửi cả. Đó là một câu hỏi khác với câu "nó có sống sót khi tôi đóng phiên SSH không".',
+            'Measured. Two things are worth separating here. An <b>orphan</b> is alive and re-parented to PID 1 — completely normal, and in fact how a daemon is traditionally created. A <b>zombie</b> (<code>Z</code>, <code>&lt;defunct&gt;</code>) has already exited and is waiting for a parent that never calls <code>wait()</code>; you cannot kill it because it is already dead, and the fix is to deal with the parent (<code>ps -o ppid= -p &lt;zombie&gt;</code>, then fix or restart it). Note also why this job survived at all: the script exited normally rather than the terminal closing, so no <code>SIGHUP</code> was ever sent. That is a different question from "will it survive me closing the SSH session".',
+            'Đã đo thật. Có hai thứ cần tách bạch ở đây. Tiến trình <b>mồ côi</b> thì còn sống và được nhận về làm con của PID 1 — hoàn toàn bình thường, và thực ra đó đúng là cách truyền thống để tạo ra một daemon. Tiến trình <b>xác sống</b> (<code>Z</code>, <code>&lt;defunct&gt;</code>) thì đã thoát rồi và đang chờ một tiến trình cha không bao giờ gọi <code>wait()</code>; bạn không giết nó được vì nó chết rồi, và cách chữa là xử lý cái CHA (<code>ps -o ppid= -p &lt;pid-xác-sống&gt;</code>, rồi sửa hoặc khởi động lại nó). Cũng chú ý vì sao job này sống sót được: script thoát một cách bình thường chứ không phải terminal đóng lại, nên chẳng có <code>SIGHUP</code> nào được gửi cả. Đó là một câu hỏi khác với câu "nó có sống sót khi tôi đóng phiên SSH không".',
           ),
         }),
 
@@ -466,22 +466,22 @@ export default {
               'Dòng 2 mất giá trị vì dấu gạch dưới là ký tự đặc biệt bên trong nháy kép và phải được thoát; cặp ngoặc nhọn ở dòng 1 và 3 tình cờ bảo vệ được nó như một tác dụng phụ',
             ),
             B(
-              'The shell reads a variable name as far as it legally can, and <code>_</code> is a legal name character — so line 2 looks up a variable called <code>name_backup</code>, finds nothing, and substitutes the empty string, leaving <code>.txt</code>. Line 3 needs no braces because <code>-</code> cannot be part of a name, so the name ends by itself',
-              'Shell đọc tên biến xa hết mức nó được phép, mà <code>_</code> là ký tự hợp lệ trong tên biến — nên dòng 2 đi tìm một biến tên <code>name_backup</code>, không thấy, thay vào chuỗi rỗng, còn lại <code>.txt</code>. Dòng 3 không cần ngoặc nhọn vì <code>-</code> không thể là một phần của tên, nên cái tên tự nó kết thúc',
+              'Because <code>_</code> is a valid variable-name character, bash reads <code>$name_backup</code> as one unset variable and expands it to empty, leaving <code>.txt</code>; line 3 works because <code>-</code> ends a name',
+              'Vì <code>_</code> là ký tự hợp lệ trong tên biến, bash đọc <code>$name_backup</code> thành một biến chưa đặt rồi khai triển thành chuỗi rỗng, còn lại <code>.txt</code>; dòng 3 không bị vì <code>-</code> tự ngắt tên biến',
             ),
             B(
-              'Line 2 printed <code>.txt</code> because bash strips everything before the last dot when a variable expansion is immediately followed by more text, which is the same greedy rule as <code>${var##*.}</code>',
-              'Dòng 2 in ra <code>.txt</code> vì bash cắt bỏ mọi thứ trước dấu chấm cuối cùng khi một phép khai triển biến bị nối liền ngay bởi văn bản khác, đúng cái luật tham lam của <code>${var##*.}</code>',
+              'When an unbraced variable is immediately followed by literal text, bash strips everything up to the last dot — applying the same greedy prefix-removal rule as <code>${var##*.}</code> so only <code>.txt</code> survives',
+              'Khi một biến không bọc ngoặc nhọn nối liền ngay với văn bản thường, bash tự cắt bỏ mọi thứ trước dấu chấm cuối theo đúng luật xén tiền tố tham lam của <code>${var##*.}</code> nên chỉ còn <code>.txt</code>',
             ),
             B(
-              'With <code>set -u</code> unset it silently, but without braces bash treats <code>$name_backup.txt</code> as a filename glob first, and since no such file exists the pattern collapses to its shortest literal suffix',
-              'Khi chưa bật <code>set -u</code> thì nó im lặng, còn không có ngoặc nhọn thì bash coi <code>$name_backup.txt</code> là một mẫu glob tên file trước đã, và vì không có file nào như vậy nên mẫu co lại thành hậu tố văn bản ngắn nhất của nó',
+              'Without <code>set -u</code> and without braces, bash parses <code>$name_backup.txt</code> as a filename glob before expanding variables, and when no file matches in the directory it collapses to its literal extension',
+              'Khi chưa bật <code>set -u</code> và không có ngoặc nhọn, bash phân tích <code>$name_backup.txt</code> như một mẫu glob tên file trước khi khai triển biến, rồi vì không khớp file nào nên co lại thành phần đuôi <code>.txt</code>',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'Measured. Variable names may contain letters, digits and underscores, so the parser cannot know you meant <code>${name}_backup</code> — it takes the longest legal name it can see. Nothing warns you: an unset variable expands to the empty string, so the bug is a filename quietly missing its prefix, and under <code>set -u</code> it becomes <code>name_backup: unbound variable</code> instead, which is far better. This is why the recommended default is to write <code>"${var}"</code> with both the braces and the quotes every time rather than deciding case by case.',
-            'Đã đo thật. Tên biến được phép chứa chữ cái, chữ số và dấu gạch dưới, nên bộ phân tích không thể biết bạn định viết <code>${name}_backup</code> — nó lấy cái tên hợp lệ DÀI NHẤT mà nó nhìn thấy. Không có gì cảnh báo cả: một biến chưa đặt khai triển thành chuỗi rỗng, nên lỗi ở đây là một cái tên file lặng lẽ mất phần đầu, còn nếu có <code>set -u</code> thì nó thành <code>name_backup: unbound variable</code>, tốt hơn hẳn. Đó là lý do mặc định được khuyên là luôn viết <code>"${var}"</code> với cả ngoặc nhọn lẫn dấu nháy, thay vì cân nhắc từng lần một.',
+            'Measured. Variable names may contain letters, digits and underscores (not <code>-</code>, which is why line 3 did not strictly need braces), so the parser cannot know you meant <code>${name}_backup</code> — it takes the longest legal name it can see. Nothing warns you: an unset variable expands to the empty string, so the bug is a filename quietly missing its prefix, and under <code>set -u</code> it becomes <code>name_backup: unbound variable</code> instead, which is far better. This is why the recommended default is to write <code>"${var}"</code> with both the braces and the quotes every time rather than deciding case by case.',
+            'Đã đo thật. Tên biến được phép chứa chữ cái, chữ số và dấu gạch dưới (không chứa <code>-</code>, nên dòng 3 thật ra không bắt buộc phải có ngoặc nhọn), vì thế bộ phân tích không thể biết bạn định viết <code>${name}_backup</code> — nó lấy cái tên hợp lệ DÀI NHẤT mà nó nhìn thấy. Không có gì cảnh báo cả: một biến chưa đặt khai triển thành chuỗi rỗng, nên lỗi ở đây là một cái tên file lặng lẽ mất phần đầu, còn nếu có <code>set -u</code> thì nó thành <code>name_backup: unbound variable</code>, tốt hơn hẳn. Đó là lý do mặc định được khuyên là luôn viết <code>"${var}"</code> với cả ngoặc nhọn lẫn dấu nháy, thay vì cân nhắc từng lần một.',
           ),
         }),
 
@@ -546,8 +546,8 @@ export default {
           ),
           options: [
             B(
-              'The colon widens the test from "unset" to "unset <b>or</b> empty". Without it, a variable that exists but holds an empty string is considered set, so the fallback is skipped — which is why <code>:-</code> is nearly always the form you want for configuration, where an empty value is just as useless as a missing one',
-              'Dấu hai chấm nới phép kiểm từ "chưa đặt" thành "chưa đặt <b>hoặc</b> rỗng". Không có nó thì một biến tồn tại nhưng giữ chuỗi rỗng vẫn được coi là đã đặt, nên phần dự phòng bị bỏ qua — và đó là lý do <code>:-</code> gần như luôn là dạng bạn cần khi xử lý cấu hình, nơi một giá trị rỗng cũng vô dụng y như một giá trị thiếu',
+              'The colon widens the check from "unset" to "unset <b>or</b> empty": without it, an existing variable holding an empty string counts as set, so line 2 skips the fallback',
+              'Dấu hai chấm mở rộng phép kiểm từ "chưa đặt" thành "chưa đặt <b>hoặc</b> rỗng": thiếu nó, biến đã tồn tại nhưng giữ chuỗi rỗng vẫn tính là đã đặt nên dòng 2 bỏ qua giá trị dự phòng',
             ),
             B(
               'The colon makes the expansion assign the fallback back into the variable, so line 1 also left <code>empty=fallback</code> behind while line 2 left the variable untouched',
@@ -558,14 +558,14 @@ export default {
               'Dấu hai chấm là bắt buộc mỗi khi giá trị dự phòng có chứa chữ cái; không có nó thì bash coi <code>fallback</code> là một lệnh cần chạy, và kết quả rỗng chính là thứ bạn nhận được khi lệnh đó không in ra gì',
             ),
             B(
-              'There is no difference between the two operators; lines 1 and 2 differ only because <code>empty=</code> and <code>empty=""</code> are stored differently, the first as unset and the second as a real empty value',
-              'Hai toán tử đó không khác gì nhau; dòng 1 và dòng 2 khác nhau chỉ vì <code>empty=</code> và <code>empty=""</code> được lưu khác nhau, cái đầu là chưa đặt còn cái sau là một giá trị rỗng thật sự',
+              'The two operators behave identically; lines 1 and 2 differ only because <code>empty=</code> and <code>empty=""</code> are stored differently, the first as an unset name and the second as a real empty string',
+              'Hai toán tử đó hành xử giống hệt nhau; dòng 1 và dòng 2 khác nhau chỉ vì <code>empty=</code> và <code>empty=""</code> được shell lưu theo hai kiểu, cái đầu là biến chưa đặt còn cái sau là chuỗi rỗng thật',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'Measured. The same colon rule runs through the whole family: <code>${var:=x}</code> assigns the default as a side effect (usually written <code>: "${var:=x}"</code> so it can stand as a statement), <code>${var:+x}</code> is the inverse and yields <code>x</code> only when the variable <em>is</em> set, and <code>${var:?msg}</code> aborts with that message on stderr and a non-zero status. Two lines of <code>: "${DATABASE_URL:?DATABASE_URL is required}"</code> at the top of a deploy script turn "it started and then failed strangely three minutes later" into "it refused to start and named the missing variable".',
-            'Đã đo thật. Cùng cái luật dấu hai chấm ấy chạy suốt cả họ toán tử: <code>${var:=x}</code> gán luôn giá trị mặc định như một tác dụng phụ (thường viết <code>: "${var:=x}"</code> để nó đứng được thành một câu lệnh), <code>${var:+x}</code> là chiều ngược lại và chỉ cho ra <code>x</code> khi biến ĐÃ được đặt, còn <code>${var:?msg}</code> thì dừng hẳn với thông điệp đó trên stderr và một mã thoát khác 0. Hai dòng <code>: "${DATABASE_URL:?DATABASE_URL là bắt buộc}"</code> ở đầu một script deploy biến "nó khởi động rồi ba phút sau hỏng một cách kỳ lạ" thành "nó từ chối khởi động và nêu đích danh biến còn thiếu".',
+            'Measured. For configuration values, <code>:-</code> is almost always what you want, because an empty string is just as useless as an unset variable. The same colon rule runs through the whole family: <code>${var:=x}</code> assigns the default as a side effect (usually written <code>: "${var:=x}"</code> so it can stand as a statement), <code>${var:+x}</code> is the inverse and yields <code>x</code> only when the variable <em>is</em> set, and <code>${var:?msg}</code> aborts with that message on stderr and a non-zero status. Two lines of <code>: "${DATABASE_URL:?DATABASE_URL is required}"</code> at the top of a deploy script turn "it started and then failed strangely three minutes later" into "it refused to start and named the missing variable".',
+            'Đã đo thật. Với biến cấu hình, <code>:-</code> gần như luôn là dạng bạn cần vì một giá trị rỗng cũng vô dụng y như một biến thiếu. Cùng cái luật dấu hai chấm ấy chạy suốt cả họ toán tử: <code>${var:=x}</code> gán luôn giá trị mặc định như một tác dụng phụ (thường viết <code>: "${var:=x}"</code> để nó đứng được thành một câu lệnh), <code>${var:+x}</code> là chiều ngược lại và chỉ cho ra <code>x</code> khi biến ĐÃ được đặt, còn <code>${var:?msg}</code> thì dừng hẳn với thông điệp đó trên stderr và một mã thoát khác 0. Hai dòng <code>: "${DATABASE_URL:?DATABASE_URL là bắt buộc}"</code> ở đầu một script deploy biến "nó khởi động rồi ba phút sau hỏng một cách kỳ lạ" thành "nó từ chối khởi động và nêu đích danh biến còn thiếu".',
           ),
         }),
 
@@ -594,22 +594,22 @@ export default {
               'Vì dấu <code>#</code> sau dấu gạch chéo nghĩa là "biến phần còn lại của phép khai triển thành chú thích", nên dòng 6 thật ra là <code>${s}</code> và phần văn bản thay thế bị bỏ qua hoàn toàn',
             ),
             B(
-              'Because <code>world</code> appears twice, and an anchored replacement refuses to act when the pattern is ambiguous; you would need <code>//#</code> to make it replace the first occurrence anyway',
-              'Vì chữ <code>world</code> xuất hiện hai lần, và một phép thay thế có neo sẽ từ chối hành động khi mẫu bị nhập nhằng; bạn sẽ phải dùng <code>//#</code> để nó vẫn thay chỗ đầu tiên',
+              'Because <code>world</code> appears twice in <code>$s</code>, an anchored replacement refuses to run on an ambiguous pattern; you need <code>//#world/HI</code> to force replacing the first occurrence',
+              'Vì chữ <code>world</code> xuất hiện hai lần trong <code>$s</code>, phép thay thế có neo từ chối chạy khi mẫu bị nhập nhằng; bạn phải viết <code>//#world/HI</code> để ép nó thay vị trí đầu tiên',
             ),
             B(
-              'Because <code>#</code> only strips prefixes and never substitutes, so line 4 also did nothing and the <code>HI</code> shown there came from the earlier assignment rather than from the expansion',
-              'Vì <code>#</code> chỉ xén tiền tố chứ không bao giờ thay thế, nên dòng 4 cũng chẳng làm gì và chữ <code>HI</code> hiện ở đó đến từ phép gán trước đó chứ không phải từ phép khai triển',
+              'Because <code>#</code> only strips prefixes like <code>${s#prefix}</code> and cannot substitute text, line 4 did nothing either and its <code>HI</code> output came from an earlier variable assignment',
+              'Vì <code>#</code> chỉ xén tiền tố như <code>${s#prefix}</code> chứ không thể thay thế chuỗi, dòng 4 thật ra cũng không chạy và chữ <code>HI</code> in ra đến từ một phép gán biến trước đó',
             ),
             B(
-              '<code>/#</code> anchors the pattern to the <b>start</b> of the string, and the string starts with <code>hello</code>, not <code>world</code> — so there is no match and the value comes back unchanged, with no error. <code>/%</code> anchors to the end, a single <code>/</code> replaces the first match anywhere, and a doubled <code>//</code> replaces every match',
-              '<code>/#</code> neo cái mẫu vào ĐẦU chuỗi, mà chuỗi thì bắt đầu bằng <code>hello</code> chứ không phải <code>world</code> — nên không khớp và giá trị trả về nguyên xi, không báo lỗi gì. <code>/%</code> neo vào cuối, một dấu <code>/</code> đơn thay chỗ khớp đầu tiên ở bất kỳ đâu, còn <code>//</code> đôi thì thay mọi chỗ khớp',
+              '<code>/#</code> anchors the match to the <b>start</b> of the string, which begins with <code>hello</code> rather than <code>world</code>, so nothing matches and bash returns <code>$s</code> unchanged without error',
+              '<code>/#</code> neo mẫu khớp vào <b>đầu</b> chuỗi, mà chuỗi bắt đầu bằng <code>hello</code> chứ không phải <code>world</code>, nên không khớp và bash trả về <code>$s</code> nguyên vẹn mà không báo lỗi',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Measured. The silent no-match is the real lesson: a parameter expansion that does not match simply returns the original value, so a broken pattern looks exactly like a working one that had nothing to do. The other half is that these patterns are <b>globs, not regexes</b> — <code>*</code>, <code>?</code> and <code>[…]</code> work, while <code>+</code>, <code>|</code> and <code>\\d</code> do not and quietly match nothing. A useful practical case is line 3\'s empty replacement for deletion, and normalising a branch into a Docker tag: <code>tag="${branch//\\//-}"</code>, where the slash in the pattern has to be escaped.',
-            'Đã đo thật. Chuyện không-khớp-trong-im-lặng mới là bài học thật: một phép khai triển tham số không khớp thì đơn giản trả về giá trị gốc, nên một cái mẫu viết sai trông y hệt một cái mẫu chạy đúng mà không có gì để làm. Nửa còn lại là những mẫu này là <b>glob, không phải regex</b> — <code>*</code>, <code>?</code> và <code>[…]</code> thì chạy, còn <code>+</code>, <code>|</code> và <code>\\d</code> thì không, và chúng lặng lẽ không khớp gì cả. Một ca dùng thật đáng chú ý là phần thay thế rỗng ở dòng 3 để XOÁ, và việc chuẩn hoá tên nhánh thành tag Docker: <code>tag="${branch//\\//-}"</code>, chỗ dấu gạch chéo trong mẫu phải được thoát.',
+            'Measured. Single <code>/</code> replaces the first match anywhere, <code>//</code> replaces every match, <code>/#</code> anchors to the start, and <code>/%</code> anchors to the end. The silent no-match is the real lesson: a parameter expansion that does not match simply returns the original value, so a broken pattern looks exactly like a working one that had nothing to do. The other half is that these patterns are <b>globs, not regexes</b> — <code>*</code>, <code>?</code> and <code>[…]</code> work, while <code>+</code>, <code>|</code> and <code>\\d</code> do not and quietly match nothing. A useful practical case is line 3\'s empty replacement for deletion, and normalising a branch into a Docker tag: <code>tag="${branch//\\//-}"</code>, where the slash in the pattern has to be escaped.',
+            'Đã đo thật. Một dấu <code>/</code> thay chỗ khớp đầu tiên ở bất kỳ đâu, <code>//</code> thay mọi chỗ khớp, <code>/#</code> neo vào đầu chuỗi, còn <code>/%</code> neo vào cuối chuỗi. Chuyện không-khớp-trong-im-lặng mới là bài học thật: một phép khai triển tham số không khớp thì đơn giản trả về giá trị gốc, nên một cái mẫu viết sai trông y hệt một cái mẫu chạy đúng mà không có gì để làm. Nửa còn lại là những mẫu này là <b>glob, không phải regex</b> — <code>*</code>, <code>?</code> và <code>[…]</code> thì chạy, còn <code>+</code>, <code>|</code> và <code>\\d</code> thì không, và chúng lặng lẽ không khớp gì cả. Một ca dùng thật đáng chú ý là phần thay thế rỗng ở dòng 3 để XOÁ, và việc chuẩn hoá tên nhánh thành tag Docker: <code>tag="${branch//\\//-}"</code>, chỗ dấu gạch chéo trong mẫu phải được thoát.',
           ),
         }),
 
@@ -684,26 +684,26 @@ export default {
           ),
           options: [
             B(
-              'Because <code>grep -q</code> suppresses its exit code along with its output, so <code>$?</code> is 0 until you ask for the status explicitly by assigning it to a variable',
-              'Vì <code>grep -q</code> chặn luôn cả mã thoát cùng với output của nó, nên <code>$?</code> là 0 cho tới khi bạn hỏi trạng thái một cách tường minh bằng cách gán nó vào một biến',
+              'Passing <code>-q</code> to <code>grep</code> suppresses both stdout and its non-zero exit code in bash, leaving <code>$?</code> at 0 unless you force evaluation by assigning it with <code>rc=$?</code>',
+              'Cờ <code>-q</code> của <code>grep</code> vừa chặn output vừa ém luôn mã thoát khác 0 trong bash, giữ <code>$?</code> ở mức 0 trừ khi bạn ép đọc trực tiếp bằng phép gán <code>rc=$?</code>',
             ),
             B(
-              'Because <code>[ ]</code> compares numbers as strings, so <code>-ne</code> saw "1" and "0" as equal-length text and took the else branch; <code>[[ ]]</code> would have got it right',
-              'Vì <code>[ ]</code> so sánh số như chuỗi, nên <code>-ne</code> thấy "1" và "0" là văn bản dài bằng nhau rồi rẽ vào nhánh else; <code>[[ ]]</code> thì đã làm đúng',
+              'Inside single brackets <code>[ ]</code>, <code>-ne</code> compares operands lexicographically as text, so single-digit <code>1</code> and <code>0</code> matched in length and took the else branch; <code>[[ ]]</code> avoids this',
+              'Bên trong ngoặc đơn <code>[ ]</code>, toán tử <code>-ne</code> so sánh chuỗi theo thứ tự từ điển, nên hai ký tự <code>1</code> và <code>0</code> cùng độ dài đã rẽ sang nhánh else; dùng <code>[[ ]]</code> sẽ không bị',
             ),
             B(
-              '<code>$?</code> holds the status of the <b>immediately preceding</b> command, and that command was <code>echo</code>, which always succeeds. The <code>grep</code> status was overwritten one line earlier. Either capture it at once with <code>rc=$?</code>, or — better — drop <code>$?</code> altogether and test the command directly: <code>if grep -q zzz f.txt; then …</code>',
-              '<code>$?</code> giữ trạng thái của lệnh <b>ngay liền trước</b>, mà lệnh đó là <code>echo</code>, thứ luôn thành công. Trạng thái của <code>grep</code> đã bị đè mất từ một dòng trước. Hoặc hứng nó ngay lập tức bằng <code>rc=$?</code>, hoặc — tốt hơn — bỏ hẳn <code>$?</code> đi và kiểm thẳng cái lệnh: <code>if grep -q zzz f.txt; then …</code>',
+              '<code>$?</code> always holds the exit status of the <b>immediately preceding</b> command, so <code>echo "done"</code> overwrote <code>grep</code>\'s status of 1 with 0 before the <code>if</code> ran',
+              '<code>$?</code> luôn giữ mã thoát của lệnh <b>ngay liền trước</b>, nên lệnh <code>echo "done"</code> đã ghi đè mã 1 của <code>grep</code> thành 0 trước khi câu lệnh <code>if</code> kịp chạy',
             ),
             B(
-              'Because a failed <code>grep</code> writes its status to stderr rather than to <code>$?</code>, and the redirection needed to capture it (<code>2&gt;&amp;1</code>) is missing from both blocks',
-              'Vì một lệnh <code>grep</code> thất bại ghi trạng thái của nó ra stderr chứ không phải vào <code>$?</code>, và phép chuyển hướng cần để hứng nó (<code>2&gt;&amp;1</code>) đang thiếu ở cả hai khối',
+              'When <code>grep -q</code> finds no match it reports its failure status on stderr rather than updating <code>$?</code>, so without <code>2&gt;&amp;1</code> the <code>if</code> test only sees the default 0',
+              'Khi <code>grep -q</code> không tìm thấy kết quả, nó ghi trạng thái lỗi ra stderr chứ không cập nhật <code>$?</code>, nên thiếu <code>2&gt;&amp;1</code> thì phép kiểm <code>if</code> chỉ thấy giá trị mặc định 0',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'Measured. Everything overwrites <code>$?</code> — <code>echo</code>, a <code>[</code> test, a log line, even a comment-looking <code>:</code> command. The second block shows the fix and also the honest value: <code>grep</code> really did exit 1. Note that 1 from <code>grep</code> means "no match found", which is a <em>result</em> rather than an error (an actual error is 2), so under <code>set -e</code> a bare <code>grep -q</code> would abort the script — which is what <code>|| true</code>, or better an <code>if</code>, is for.',
-            'Đã đo thật. Mọi thứ đều đè lên <code>$?</code> — <code>echo</code>, một phép kiểm <code>[</code>, một dòng ghi log, thậm chí một lệnh <code>:</code> trông như chú thích. Khối thứ hai cho thấy cách sửa và cả giá trị thật: <code>grep</code> đúng là đã thoát với mã 1. Lưu ý rằng mã 1 của <code>grep</code> nghĩa là "không tìm thấy chỗ nào khớp", một KẾT QUẢ chứ không phải lỗi (lỗi thật là mã 2), nên dưới <code>set -e</code> thì một lệnh <code>grep -q</code> trơ trọi sẽ làm dừng cả script — và đó là việc của <code>|| true</code>, hoặc tốt hơn là một câu <code>if</code>.',
+            'Measured. Everything overwrites <code>$?</code> — <code>echo</code>, a <code>[</code> test, a log line, even a comment-looking <code>:</code> command. The second block shows capturing it immediately with <code>rc=$?</code> (or better, drop <code>$?</code> and test the command directly: <code>if grep -q zzz f.txt; then …</code>), revealing the honest value: <code>grep</code> really did exit 1. Note that 1 from <code>grep</code> means "no match found", which is a <em>result</em> rather than an error (an actual error is 2), so under <code>set -e</code> a bare <code>grep -q</code> would abort the script — which is what <code>|| true</code>, or better an <code>if</code>, is for.',
+            'Đã đo thật. Mọi thứ đều đè lên <code>$?</code> — <code>echo</code>, một phép kiểm <code>[</code>, một dòng ghi log, thậm chí một lệnh <code>:</code> trông như chú thích. Khối thứ hai cho thấy cách hứng ngay bằng <code>rc=$?</code> (hoặc tốt hơn, bỏ hẳn <code>$?</code> và kiểm thẳng lệnh: <code>if grep -q zzz f.txt; then …</code>), lộ ra giá trị thật: <code>grep</code> đúng là đã thoát với mã 1. Lưu ý rằng mã 1 của <code>grep</code> nghĩa là "không tìm thấy chỗ nào khớp", một KẾT QUẢ chứ không phải lỗi (lỗi thật là mã 2), nên dưới <code>set -e</code> thì một lệnh <code>grep -q</code> trơ trọi sẽ làm dừng cả script — và đó là việc của <code>|| true</code>, hoặc tốt hơn là một câu <code>if</code>.',
           ),
         }),
 
@@ -925,8 +925,8 @@ export default {
           ),
           options: [
             B(
-              'The <code>-u</code> flag is doing the work: without it a misspelled variable expands to the empty string and the script carries on happily — which turns <code>rm -rf "$PREFX/data"</code> into <code>rm -rf "/data"</code>. Here it becomes a fatal error naming the exact variable and line, and the script stops before doing anything',
-              'Cờ <code>-u</code> mới là thứ đang làm việc: thiếu nó thì một biến gõ sai khai triển thành chuỗi rỗng và script vui vẻ chạy tiếp — biến <code>rm -rf "$PREFX/data"</code> thành <code>rm -rf "/data"</code>. Ở đây nó thành một lỗi chí mạng nêu đích danh biến và số dòng, và script dừng lại trước khi làm bất cứ việc gì',
+              'The <code>-u</code> flag caught it: instead of expanding the misspelled <code>$PREFX</code> to an empty string and running on, bash aborts immediately on line 4 with the offending variable name',
+              'Cờ <code>-u</code> đã chặn lỗi này: thay vì khai triển biến gõ sai <code>$PREFX</code> thành chuỗi rỗng rồi chạy tiếp, bash dừng ngay ở dòng 4 và nêu đích danh biến chưa đặt',
             ),
             B(
               'The <code>-e</code> flag is doing the work: <code>echo</code> returned non-zero because its argument could not be built, and <code>-e</code> stopped the script on that failure. With only <code>-u</code> the message would still appear but the script would continue to the last line',
@@ -943,8 +943,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Measured. Each of the three flags covers a different failure: <code>-e</code> stops on the first failing command, <code>-u</code> turns a typo into an error instead of an empty string, and <code>-o pipefail</code> stops a pipeline from reporting the status of its last stage only. The one thing to remember about <code>-u</code> is that it also fires on variables you legitimately expect to be missing — so inside a cleanup handler, write <code>${tmpdir:-}</code>, or the handler itself becomes a second error that hides the first.',
-            'Đã đo thật. Mỗi cờ trong ba cờ đó lo một kiểu hỏng khác nhau: <code>-e</code> dừng ở lệnh hỏng đầu tiên, <code>-u</code> biến một lỗi gõ nhầm thành lỗi thật thay vì thành chuỗi rỗng, và <code>-o pipefail</code> chặn một chuỗi ống chỉ báo trạng thái của chặng cuối. Điều duy nhất cần nhớ về <code>-u</code> là nó cũng nổ với những biến mà bạn hoàn toàn có lý do để chờ đợi chúng vắng mặt — nên bên trong một bộ xử lý dọn dẹp, hãy viết <code>${tmpdir:-}</code>, không thì chính bộ dọn dẹp trở thành lỗi thứ hai che mất lỗi thứ nhất.',
+            'Measured. Each of the three flags covers a different failure: <code>-e</code> stops on the first failing command, <code>-u</code> turns a typo into a fatal error instead of an empty string (stopping <code>rm -rf "$PREFX/data"</code> from becoming <code>rm -rf "/data"</code>), and <code>-o pipefail</code> stops a pipeline from reporting the status of its last stage only. The one thing to remember about <code>-u</code> is that it also fires on variables you legitimately expect to be missing — so inside a cleanup handler, write <code>${tmpdir:-}</code>, or the handler itself becomes a second error that hides the first.',
+            'Đã đo thật. Mỗi cờ trong ba cờ đó lo một kiểu hỏng khác nhau: <code>-e</code> dừng ở lệnh hỏng đầu tiên, <code>-u</code> biến một lỗi gõ nhầm thành lỗi chí mạng thay vì thành chuỗi rỗng (chặn <code>rm -rf "$PREFX/data"</code> biến thành <code>rm -rf "/data"</code>), và <code>-o pipefail</code> chặn một chuỗi ống chỉ báo trạng thái của chặng cuối. Điều duy nhất cần nhớ về <code>-u</code> là nó cũng nổ với những biến mà bạn hoàn toàn có lý do để chờ đợi chúng vắng mặt — nên bên trong một bộ xử lý dọn dẹp, hãy viết <code>${tmpdir:-}</code>, không thì chính bộ dọn dẹp trở thành lỗi thứ hai che mất lỗi thứ nhất.',
           ),
         }),
 
@@ -973,20 +973,20 @@ export default {
           ),
           options: [
             B(
-              '<code>pipefail</code> re-runs the pipeline so that the failing stage is executed last, which is how its status reaches <code>$?</code>; <code>PIPESTATUS</code> is unchanged because it records the original run',
-              '<code>pipefail</code> chạy lại chuỗi ống sao cho chặng hỏng được thực thi sau cùng, và đó là cách trạng thái của nó tới được <code>$?</code>; <code>PIPESTATUS</code> không đổi vì nó ghi lại lần chạy gốc',
+              'Enabling <code>pipefail</code> reorders the pipeline so the failing command runs last, allowing its exit code to reach <code>$?</code>, while <code>PIPESTATUS</code> stays <code>(1 0 0)</code> because it records the original order',
+              'Bật <code>pipefail</code> khiến bash chạy lại chuỗi ống sao cho lệnh hỏng đứng sau cùng để mã thoát lọt vào <code>$?</code>, còn <code>PIPESTATUS</code> vẫn là <code>(1 0 0)</code> vì mảng này giữ nguyên thứ tự lúc viết',
             ),
             B(
-              'By default a pipeline\'s status is the status of its <b>last</b> stage only, so a failure anywhere earlier is invisible in <code>$?</code>. <code>pipefail</code> changes that to "the rightmost non-zero status, or 0 if none". <code>PIPESTATUS</code> is unaffected by the option — it always holds one status per stage, and it is how you find out <em>which</em> stage failed',
-              'Mặc định thì trạng thái của một chuỗi ống là trạng thái của chặng <b>CUỐI</b> mà thôi, nên một thất bại ở bất kỳ chặng nào trước đó đều vô hình trong <code>$?</code>. <code>pipefail</code> đổi luật đó thành "trạng thái khác 0 nằm bên phải nhất, hoặc 0 nếu không có". <code>PIPESTATUS</code> không chịu ảnh hưởng của tuỳ chọn này — nó luôn giữ một trạng thái cho mỗi chặng, và đó là cách bạn tìm ra chặng NÀO đã hỏng',
+              'Without <code>pipefail</code>, <code>$?</code> reflects only the <b>last</b> stage; <code>pipefail</code> returns the rightmost non-zero exit code (or 0), while <code>PIPESTATUS</code> always records every stage\'s status',
+              'Không có <code>pipefail</code>, <code>$?</code> chỉ lấy mã của chặng <b>cuối</b>; <code>pipefail</code> trả về mã khác 0 ngoài cùng bên phải (hoặc 0), còn <code>PIPESTATUS</code> luôn ghi mã của từng chặng',
             ),
             B(
               '<code>PIPESTATUS</code> is only populated when <code>pipefail</code> is on; the first line printed <code>(1 0 0)</code> because the array still held the values from a previous pipeline in the same shell',
               '<code>PIPESTATUS</code> chỉ được điền khi <code>pipefail</code> bật; dòng đầu in ra <code>(1 0 0)</code> vì cái mảng vẫn còn giữ giá trị của một chuỗi ống trước đó trong cùng shell',
             ),
             B(
-              'Both lines report the same underlying value and the difference is cosmetic: <code>pipefail</code> makes <code>$?</code> print the count of failed stages, which happens to be 1 here because exactly one stage failed',
-              'Cả hai dòng đều báo cùng một giá trị nền và khác biệt chỉ là hình thức: <code>pipefail</code> làm <code>$?</code> in ra SỐ LƯỢNG chặng đã hỏng, ở đây tình cờ là 1 vì đúng một chặng hỏng',
+              'Both lines report the same pipeline outcome; <code>pipefail</code> simply changes <code>$?</code> to the <b>count</b> of failed stages rather than a boolean, which happens to be 1 here because only <code>false</code> failed',
+              'Cả hai dòng đều báo cùng một kết quả nền; <code>pipefail</code> chỉ đổi <code>$?</code> thành <b>số lượng</b> chặng bị lỗi thay vì cờ đúng/sai, và ở đây tình cờ bằng 1 vì chỉ có đúng một lệnh <code>false</code> hỏng',
             ),
           ],
           correct: 1,
@@ -1077,12 +1077,12 @@ export default {
           ),
           options: [
             B(
-              'The handler starts with <code>$?</code> holding the script\'s exit code, but <b>every</b> command inside it overwrites that value — here the <code>rm</code>, which succeeded. Capturing it on the very first line is the only way to still have it later, which is why a cleanup handler that reports "failed with code N" must begin with <code>local rc=$?</code>',
-              'Bộ xử lý bắt đầu với <code>$?</code> đang giữ mã thoát của script, nhưng <b>MỌI</b> lệnh bên trong nó đều đè lên giá trị đó — ở đây là lệnh <code>rm</code>, thứ đã chạy thành công. Hứng nó ngay ở dòng đầu tiên là cách duy nhất để về sau vẫn còn nó, và đó là lý do một bộ xử lý dọn dẹp muốn báo "hỏng với mã N" thì phải mở đầu bằng <code>local rc=$?</code>',
+              'An <code>EXIT</code> trap enters with <code>$?</code> set to the script\'s exit code, but <code>rm</code> immediately overwrites it with 0; capturing <code>$?</code> on the very first line (as in <code>local rc=$?</code>) is the only way to preserve it',
+              'Trap <code>EXIT</code> mở đầu với <code>$?</code> bằng mã thoát của script, nhưng lệnh <code>rm</code> lập tức ghi đè nó thành 0; hứng <code>$?</code> ngay dòng đầu tiên (như <code>local rc=$?</code>) là cách duy nhất để giữ lại mã gốc',
             ),
             B(
-              'The difference is <code>local</code>: without it <code>rc</code> would be global, and a global variable is reset to 0 when the EXIT trap fires. Writing <code>rc=$?</code> without <code>local</code> on the first line would print 0 just like c1',
-              'Khác biệt nằm ở <code>local</code>: thiếu nó thì <code>rc</code> là biến toàn cục, mà biến toàn cục bị đặt lại về 0 khi trap EXIT nổ. Viết <code>rc=$?</code> không có <code>local</code> ở dòng đầu thì vẫn in ra 0 y như c1',
+              'The key difference is <code>local</code>: without it <code>rc</code> is global, and bash resets global variables to 0 when an <code>EXIT</code> trap runs, so plain <code>rc=$?</code> on line one would still print 0',
+              'Khác biệt nằm ở từ khoá <code>local</code>: thiếu nó thì <code>rc</code> là biến toàn cục, mà bash tự đặt lại biến toàn cục về 0 khi trap <code>EXIT</code> chạy, nên viết <code>rc=$?</code> trơn ở dòng đầu vẫn in ra 0',
             ),
             B(
               'c1 printed 0 because <code>rm -f</code> never fails, and <code>-f</code> is what suppressed the real status; using plain <code>rm</code> with the error redirected would have let the 3 through unchanged',
@@ -1135,7 +1135,7 @@ export default {
           ),
           options: [
             B(
-              'The leading colon makes every option optional, which is why <code>-o</code> with no value reached the <code>:)</code> branch instead of aborting; the colon after <code>o</code> is what supplies the default value found in <code>$OPTARG</code>',
+              'The leading colon marks every listed flag as optional, which lets <code>-o</code> fall into the <code>:)</code> branch instead of aborting early, while the colon after <code>o</code> supplies the default value stored in <code>$OPTARG</code>',
               'Dấu hai chấm đứng đầu làm mọi tuỳ chọn thành không bắt buộc, và đó là lý do <code>-o</code> không kèm giá trị lại rẽ vào nhánh <code>:)</code> thay vì dừng hẳn; dấu hai chấm sau chữ <code>o</code> mới là thứ cung cấp giá trị mặc định tìm thấy trong <code>$OPTARG</code>',
             ),
             B(
@@ -1147,8 +1147,8 @@ export default {
               'Dấu hai chấm đứng đầu chỉ là dấu ngăn giữa các chữ cái tuỳ chọn và hoàn toàn không có tác dụng gì; hai nhánh đó chạy được vì <code>\\?</code> và <code>:</code> là những mẫu bình thường khớp với đúng ký tự tuỳ chọn mà người dùng gõ vào',
             ),
             B(
-              'The leading colon turns on <b>silent error handling</b>: instead of <code>getopts</code> printing its own message, it sets <code>opt</code> to <code>?</code> for an unknown option or <code>:</code> for a missing value, puts the offending letter in <code>OPTARG</code>, and leaves the wording and the exit code to you. The colon <em>after</em> a letter is separate — it declares that the option takes a value',
-              'Dấu hai chấm đứng đầu bật <b>chế độ báo lỗi im lặng</b>: thay vì <code>getopts</code> tự in thông báo của nó, nó đặt <code>opt</code> thành <code>?</code> khi gặp tuỳ chọn lạ hoặc thành <code>:</code> khi thiếu giá trị, bỏ chữ cái gây lỗi vào <code>OPTARG</code>, và để phần câu chữ lẫn mã thoát cho bạn quyết. Dấu hai chấm đứng SAU một chữ cái thì là chuyện khác — nó khai rằng tuỳ chọn đó nhận một giá trị',
+              'The leading colon enables <b>silent errors</b>: <code>getopts</code> sets <code>opt</code> to <code>?</code> (unknown) or <code>:</code> (missing value) and puts the flag in <code>OPTARG</code>; a trailing colon means that flag takes a value',
+              'Dấu hai chấm đầu bật <b>báo lỗi im lặng</b>: <code>getopts</code> gán <code>opt</code> là <code>?</code> (cờ lạ) hay <code>:</code> (thiếu giá trị) và đưa chữ cái vào <code>OPTARG</code>; dấu hai chấm sau cờ báo cờ đó nhận giá trị',
             ),
           ],
           correct: 3,
@@ -1189,8 +1189,8 @@ export default {
               'Đặt từ kết thúc trong nháy làm heredoc đọc từ một file tên là <code>EOF</code> thay vì từ các dòng phía sau, và khối thứ hai in ra đúng nguyên văn vì không có file nào như thế',
             ),
             B(
-              'An unquoted delimiter lets the body behave like a double-quoted string — <code>$var</code>, <code>$(cmd)</code> and <code>$((math))</code> all expand — while quoting the delimiter (<code>&lt;&lt;\'EOF\'</code>) makes every character literal, like single quotes. For a <code>usage()</code> function you want the unquoted form, so the help text always shows the name the script was really invoked as',
-              'Từ kết thúc KHÔNG đặt nháy cho phép phần thân hành xử như một chuỗi trong nháy kép — <code>$var</code>, <code>$(cmd)</code> và <code>$((math))</code> đều khai triển — còn đặt từ kết thúc trong nháy (<code>&lt;&lt;\'EOF\'</code>) làm mọi ký tự thành nguyên văn, giống nháy đơn. Với một hàm <code>usage()</code> thì bạn cần dạng KHÔNG nháy, để phần trợ giúp luôn hiện đúng cái tên mà script thật sự được gọi',
+              'An unquoted delimiter expands <code>$var</code>, <code>$(cmd)</code>, and <code>$((math))</code> inside the body like double quotes, while quoting it (<code>&lt;&lt;\'EOF\'</code>) keeps everything literal like single quotes',
+              'Từ kết thúc không nháy cho phép khai triển <code>$var</code>, <code>$(cmd)</code> và <code>$((math))</code> như nháy kép, còn bọc nháy (<code>&lt;&lt;\'EOF\'</code>) giữ nguyên văn mọi ký tự như nháy đơn',
             ),
             B(
               'The quotes change which command reads the block: an unquoted delimiter hands the text to <code>cat</code>, a quoted one hands it to the shell, and the shell prints variables by name rather than by value',
@@ -1254,15 +1254,15 @@ export default {
           options: [
             B(
               'The flat script survived further because bash validates a script fully before running it and only aborts at the first <em>unrecoverable</em> construct; the function form failed earlier because a function body is parsed more strictly than top-level code',
-              'Script phẳng đi được xa hơn vì bash kiểm tra toàn bộ script trước khi chạy và chỉ dừng ở cấu trúc KHÔNG CỨU VÃN được đầu tiên; dạng hàm hỏng sớm hơn vì thân hàm được phân tích chặt hơn mã ở cấp cao nhất',
+              'Script phẳng đi được xa hơn vì bash kiểm tra toàn bộ cú pháp file trước khi chạy và chỉ dừng ở cấu trúc không thể cứu vãn đầu tiên; bản bọc hàm hỏng sớm hơn vì thân hàm bắt buộc được phân tích nghiêm ngặt hơn mã ở cấp cao nhất',
             ),
             B(
               'Both behaved identically and the difference in output is only about buffering: <code>t2.sh</code> also ran the two echoes, but their output was still in the pipe when the shell aborted and was therefore discarded',
               'Cả hai hành xử y hệt nhau, khác biệt trong output chỉ là chuyện đệm: <code>t2.sh</code> cũng đã chạy hai lệnh echo, nhưng output của chúng vẫn còn nằm trong ống khi shell dừng lại nên bị vứt đi',
             ),
             B(
-              'Bash reads and executes a script <b>incrementally</b>, so the flat version had already run two commands before the parser hit the end of the file. In the wrapped version the whole body lives inside a function definition, and the <code>main "$@"</code> that would invoke it sits after the broken line — so the parse fails before anything is ever called, and the machine is left untouched',
-              'Bash đọc và chạy script <b>từng phần một</b>, nên bản phẳng đã kịp chạy hai câu lệnh trước khi bộ phân tích đụng phải chỗ cuối file. Ở bản bọc trong hàm thì cả thân nằm bên trong một định nghĩa hàm, và dòng <code>main "$@"</code> đáng lẽ gọi nó lại nằm sau dòng bị hỏng — nên việc phân tích hỏng trước khi có gì được gọi, và cái máy không hề bị đụng tới',
+              'Bash parses and runs scripts one command at a time, so <code>t1.sh</code> executed two echoes before hitting EOF; in <code>t2.sh</code>, the whole body sits inside <code>main()</code> and <code>main "$@"</code> is never reached, so parsing fails before anything runs and nothing is touched',
+              'Bash đọc và chạy script từng lệnh một, nên <code>t1.sh</code> kịp chạy hai lệnh echo trước khi gặp cuối file; ở <code>t2.sh</code>, cả thân nằm trong <code>main()</code> còn dòng gọi <code>main "$@"</code> chưa bao giờ được đọc tới, nên lỗi cú pháp dừng trước khi có gì chạy và hệ thống không bị đụng tới',
             ),
             B(
               'The wrapped version printed nothing because a function whose body contains a syntax error is silently defined as an empty function, so <code>main "$@"</code> ran and did nothing at all — which is why the exit code is 2 rather than 0',
@@ -1411,19 +1411,19 @@ export default {
           options: [
             B(
               'A <code>KEY=value</code> prefix sets the variable in the current shell first and then unsets it again once the command returns, which is why the parent momentarily had it; <code>env -u</code> does the same thing in the opposite direction',
-              'Một tiền tố <code>KEY=value</code> đặt biến vào shell hiện tại trước rồi bỏ đặt lại sau khi lệnh trả về, và đó là lý do shell cha đã từng có nó trong chốc lát; <code>env -u</code> làm đúng chuyện đó theo chiều ngược lại',
+              'Tiền tố <code>KEY=value</code> đặt biến vào shell hiện tại trước rồi tự bỏ đặt lại ngay sau khi lệnh trả về, nên shell cha đã từng giữ nó trong chốc lát; lệnh <code>env -u</code> cũng làm đúng quy trình đó theo chiều ngược lại',
             ),
             B(
               'The prefix works only because <code>bash -c</code> was the command; with any other program the assignment would be passed as a normal argument, and <code>env -u</code> exists precisely to cover that case',
               'Tiền tố đó chạy được chỉ vì câu lệnh là <code>bash -c</code>; với bất kỳ chương trình nào khác thì phép gán sẽ được truyền vào như một tham số bình thường, và <code>env -u</code> tồn tại chính là để lo trường hợp đó',
             ),
             B(
-              'A <code>KEY=value</code> prefix puts the variable into the environment of <b>that one command</b> and nothing else — the parent shell never had it, which makes it the safest way to try a setting. <code>env -u NAME</code> is the mirror image: it <em>removes</em> a variable for one command, leaving the parent\'s export intact, as the last line proves',
-              'Một tiền tố <code>KEY=value</code> đưa biến vào môi trường của <b>đúng một câu lệnh đó</b> và không gì khác — shell cha chưa bao giờ có nó, và đó là điều làm cho đây là cách an toàn nhất để thử một thiết lập. <code>env -u TÊN</code> là hình ảnh phản chiếu: nó GỠ một biến cho đúng một lệnh, còn phần export của shell cha vẫn nguyên vẹn, như dòng cuối chứng minh',
+              'A <code>KEY=value</code> prefix adds the variable to <b>that command\'s</b> environment only without touching the parent; <code>env -u NAME</code> is the reverse, removing an exported variable for just that single command',
+              'Tiền tố <code>KEY=value</code> chỉ đưa biến vào môi trường của <b>đúng một lệnh đó</b> mà không đụng tới shell cha; <code>env -u TÊN</code> làm chiều ngược lại, gỡ một biến đã export cho riêng lệnh đó mà giữ nguyên ở cha',
             ),
             B(
               'Both forms edit the parent\'s environment permanently; the parent appeared to be unset only because <code>${FOO:-&lt;unset&gt;}</code> substitutes the fallback whenever the value came from a prefix rather than from <code>export</code>',
-              'Cả hai dạng đều sửa môi trường của shell cha vĩnh viễn; shell cha có VẺ chưa đặt chỉ vì <code>${FOO:-&lt;unset&gt;}</code> thay giá trị dự phòng vào mỗi khi giá trị đó đến từ một tiền tố chứ không phải từ <code>export</code>',
+              'Cả hai dạng đều sửa môi trường của shell cha vĩnh viễn; ở đây shell cha có vẻ chưa đặt chỉ vì biểu thức <code>${FOO:-&lt;unset&gt;}</code> tự thay chuỗi dự phòng vào mỗi khi giá trị gốc đến từ tiền tố chứ không từ <code>export</code>',
             ),
           ],
           correct: 2,
@@ -1463,15 +1463,15 @@ export default {
           options: [
             B(
               'The alias failed because it used single quotes: <code>$1</code> never expanded, so <code>mkdir</code> received the literal two characters. Double quotes around the alias body would have made it work exactly like the function',
-              'Bí danh hỏng vì nó dùng nháy đơn: <code>$1</code> không bao giờ khai triển, nên <code>mkdir</code> nhận đúng hai ký tự nguyên văn. Đổi sang nháy kép quanh thân bí danh là nó chạy y hệt cái hàm',
+              'Bí danh hỏng vì nó dùng nháy đơn khiến <code>$1</code> không bao giờ được khai triển nên <code>mkdir</code> nhận đúng hai ký tự nguyên văn; chỉ cần đổi sang nháy kép quanh thân bí danh là nó chạy y hệt cái hàm',
             ),
             B(
-              'An alias is plain text substitution at the <b>start</b> of a command with no parameters: <code>$1</code> is empty, so <code>mkdir -p</code> got no operand and <code>newdir</code> landed at the very end. Anything that needs positional arguments like <code>$1</code> or arguments placed mid-command requires a function',
-              'Bí danh chỉ thay văn bản thuần ở <b>đầu</b> lệnh và không có tham số: <code>$1</code> rỗng, nên <code>mkdir -p</code> thiếu toán hạng còn <code>newdir</code> rơi xuống tận cuối dòng. Bất cứ thứ gì cần tham số vị trí như <code>$1</code> hay chèn tham số vào giữa lệnh đều phải viết thành hàm',
+              'Aliases only do plain text substitution at the start of a command and take no parameters: <code>$1</code> is empty and <code>newdir</code> lands at the end, so anything needing <code>$1</code> requires a function',
+              'Bí danh chỉ thay văn bản ở đầu lệnh chứ không nhận tham số: <code>$1</code> bị rỗng còn <code>newdir</code> rơi xuống tận cuối dòng, nên mọi thứ cần tham số vị trí như <code>$1</code> đều phải viết thành hàm',
             ),
             B(
-              'The alias failed because <code>&amp;&amp;</code> is not allowed inside an alias body — bash stops the substitution at the first control operator, so only <code>mkdir -p</code> survived and everything after it was dropped',
-              'Bí danh hỏng vì <code>&amp;&amp;</code> không được phép nằm trong thân bí danh — bash dừng phép thay thế ở toán tử điều khiển đầu tiên, nên chỉ <code>mkdir -p</code> sống sót còn mọi thứ sau nó bị bỏ',
+              'The alias failed because <code>&amp;&amp;</code> is forbidden inside an alias body: bash stops expanding at the first control operator, leaving only <code>mkdir -p</code> with no operand and discarding everything after it',
+              'Bí danh hỏng vì toán tử <code>&amp;&amp;</code> không được phép nằm trong thân bí danh: bash dừng khai triển ở toán tử điều khiển đầu tiên nên chỉ giữ lại <code>mkdir -p</code> thiếu toán hạng và bỏ toàn bộ phần sau',
             ),
             B(
               'Both forms are equivalent, and the alias only failed because it was defined and used in the same shell; sourcing it from <code>~/.bashrc</code> instead would have given the same result as the function',
@@ -1572,8 +1572,8 @@ export default {
               'Nó chỉ quan trọng với job chạy nền: một tiến trình ở tiền cảnh giữ môi trường của nó riêng tư vì <code>/proc/&lt;pid&gt;/environ</code> chỉ được ghi khi tiến trình bị tách khỏi terminal, và đó là lý do đoạn ghi phải đẩy job xuống nền bằng dấu <code>&amp;</code> thì mới đọc lại được bí mật',
             ),
             B(
-              '<code>/proc/&lt;pid&gt;/environ</code> is readable by the owner and root, and inherited by every child (crash reporters, build tools, postinstall scripts). Env vars hide secrets from <em>other users</em>, not from code running as the same user — still better than git, though dedicated service users, direct mode-600 secret files, or a secrets manager narrow exposure further',
-              '<code>/proc/&lt;pid&gt;/environ</code> đọc được bởi chủ tiến trình và root, lại được mọi tiến trình con (trình báo lỗi, công cụ dựng, script postinstall) thừa kế. Biến môi trường chỉ giấu bí mật khỏi <em>người dùng khác</em> chứ không khỏi mã chạy cùng tài khoản — vẫn hơn commit lên git, còn muốn thu hẹp hơn thì tách user riêng cho dịch vụ, đọc thẳng file mode 600, hoặc dùng trình quản lý bí mật',
+              '<code>/proc/&lt;pid&gt;/environ</code> is readable by the owner and root, and inherited by every child process (such as build tools); env vars hide secrets from <em>other users</em>, not same-user code — still better than git, though dedicated service users, mode-600 secret files, or a secrets manager narrow exposure further',
+              '<code>/proc/&lt;pid&gt;/environ</code> đọc được bởi chủ tiến trình và root, lại truyền xuống mọi tiến trình con (như công cụ dựng); biến môi trường chỉ giấu bí mật khỏi <em>người dùng khác</em> chứ không khỏi mã chạy cùng tài khoản — vẫn hơn đưa lên git, còn user dịch vụ riêng, file mode 600 hay trình quản lý bí mật sẽ thu hẹp hơn nữa',
             ),
           ],
           correct: 3,

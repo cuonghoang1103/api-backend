@@ -30,6 +30,8 @@
  * Vẫn CHƯA gắn dù đủ video: aws-devops-pro (59/60 bài chữ là đề cương), cloud-aws (25/98 bài chữ là đề cương), discrete-mathematics (31 bài chữ chưa có video).
  * 25/12/2026 lên XANH python và forward-deployed-engineer, đếm trên cây lượt 27: đủ video giọng mới, mọi chương nội dung có quiz và Code Lab
  * (Chương 11 của Python là dự án, không có quiz riêng), đủ đề PT1–3 / PE / FE (đề có lượt giải độc lập không thấy đáp án).
+ * 25/12/2026 (chiều): docker, github-actions, linux-bash, spring-boot lên XANH. Code Lab là bộ chung theo công nghệ (cách tính như khoá git). Đề thi được
+ * giải lại độc lập, sửa câu sai, cân độ dài phương án; spring-boot có thêm đủ đề PT1–3 / PE / FE.
  */
 export type MauDone = 'xanh' | 'do';
 
@@ -64,6 +66,10 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'operating-systems': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '94/94 bài có video giọng mới · OSG202 · Code Lab 56 bài, 208 đề · quiz 23 · 29 đề FE, 4 đề PE' },
   'python': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '77/77 bài có video giọng mới · Code Lab 63 bài, 110 đề · quiz 12 chương · đề FE/PE/PT' },
   'forward-deployed-engineer': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '93/93 bài có video giọng mới · Code Lab 48 bài, 68 đề · quiz 13 chương · đề FE/PE/PT' },
+  'docker': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '98/98 bài có video giọng mới · Code Lab 160 đề · quiz 17 chương · đề FE/PE/PT' },
+  'github-actions': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '89/89 bài có video giọng mới · Code Lab 130 đề · quiz 16 chương · đề FE/PE/PT' },
+  'linux-bash': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '97/97 bài giảng có video giọng mới · Code Lab 180 đề · quiz 19 chương · đề FE/PE/PT' },
+  'spring-boot': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '122/122 bài giảng có video giọng mới · Code Lab 169 đề · quiz 22 chương · đề FE/PE/PT' },
   // ── 🔴 Đủ video giọng mới + slide, còn bổ sung bài tập / đề (soát lại toàn bộ 23/12/2026 bằng kiem-done-khoa.mjs + kiểm bài chữ) ──
   'academic-skills-for-university-success': { mau: 'do', ngay: '23/12/2026', ghiChu: '30/30 bài giảng có video giọng mới' },
   'agile-teamwork': { mau: 'do', ngay: '23/12/2026', ghiChu: '71/71 bài giảng có video giọng mới (đề thi có giờ để sau)' },
@@ -73,8 +79,6 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'debug-co-phuong-phap': { mau: 'do', ngay: '23/12/2026', ghiChu: '63/63 bài giảng có video giọng mới' },
   'deploy-vps': { mau: 'do', ngay: '23/12/2026', ghiChu: '88/88 bài giảng có video giọng mới' },
   'doc-code-cu-va-refactor': { mau: 'do', ngay: '23/12/2026', ghiChu: '49/49 bài giảng có video giọng mới' },
-  'docker': { mau: 'do', ngay: '23/12/2026', ghiChu: '98/98 bài giảng có video giọng mới' },
-  'github-actions': { mau: 'do', ngay: '23/12/2026', ghiChu: '89/89 bài giảng có video giọng mới' },
   'internet-of-things': { mau: 'do', ngay: '23/12/2026', ghiChu: '37/37 bài giảng có video giọng mới' },
   'interview-prep': { mau: 'do', ngay: '23/12/2026', ghiChu: '55/55 bài giảng có video giọng mới' },
   'java-web-application-development': { mau: 'do', ngay: '23/12/2026', ghiChu: '104/104 bài giảng có video giọng mới' },
@@ -99,10 +103,8 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'redis': { mau: 'do', ngay: '23/12/2026', ghiChu: '65/65 bài giảng có video giọng mới' },
   'socket-io': { mau: 'do', ngay: '23/12/2026', ghiChu: '55/55 bài giảng có video giọng mới' },
   'software-architecture-and-design': { mau: 'do', ngay: '23/12/2026', ghiChu: '96/96 bài giảng có video giọng mới' },
-  'spring-boot': { mau: 'do', ngay: '23/12/2026', ghiChu: '122/122 bài giảng có video giọng mới' },
   'tailwind-css': { mau: 'do', ngay: '23/12/2026', ghiChu: '55/55 bài giảng có video giọng mới' },
   'huong-dan-ct-work': { mau: 'do', ngay: '24/12/2026', ghiChu: '12/12 bài có video giọng mới' },
-  'linux-bash': { mau: 'do', ngay: '24/12/2026', ghiChu: '97/97 bài giảng có video giọng mới' },
   'prn212-basis-cross-platform-application-programming-with-net': { mau: 'do', ngay: '24/12/2026', ghiChu: '22/22 bài giảng có video giọng mới' },
   'kubernetes': { mau: 'do', ngay: '24/12/2026', ghiChu: '52/52 bài giảng có video giọng mới' },
   'azure-devops': { mau: 'do', ngay: '24/12/2026', ghiChu: '53/53 bài giảng có video giọng mới' },

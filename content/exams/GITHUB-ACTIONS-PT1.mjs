@@ -138,7 +138,7 @@ export default {
           options: [
             B(
               'Nothing was missed: a local build and a CI build execute the same commands, so a green local build and a red CI build can only mean the runner image is faulty and should be pinned to an older version',
-              'Không bỏ sót gì: dựng ở máy và dựng trên CI chạy cùng những câu lệnh, nên máy xanh mà CI đỏ chỉ có thể nghĩa là ảnh runner bị lỗi và nên ghim về một bản cũ hơn',
+              'Không bỏ sót gì: bản dựng ở máy và bản dựng trên CI chạy cùng câu lệnh, nên khi máy chạy xanh mà CI đỏ thì chỉ có thể là ảnh runner bị lỗi và nên ghim về một bản cũ hơn',
             ),
             B(
               'Only the missing step: the local build skipped a step the workflow runs, and adding that step locally would reproduce every difference between the two environments',
@@ -211,14 +211,14 @@ export default {
               'Thứ hạng của các nền tảng, vì Windows luôn khoảng ba lần Linux và macOS luôn khoảng hai lần Linux, ở mọi bước của mọi workflow',
             ),
             B(
-              'The RELATIONS between the numbers — which step dominates, which job sits on the critical path, which cost grows by multiplication — plus the method for measuring them again on your own repository',
-              'Các QUAN HỆ giữa những con số — bước nào chiếm phần lớn, job nào nằm trên đường tới hạn, chi phí nào lớn lên bằng phép nhân — cộng với cách đo lại chúng trên chính kho của bạn',
+              'The RELATIONS between the numbers — which step dominates, and which cost grows by multiplication — plus the method for measuring them again on your own repository',
+              'Các QUAN HỆ giữa những con số — bước nào chiếm phần lớn, và chi phí nào lớn lên bằng phép nhân — cộng với cách đo lại chúng trên chính kho của riêng bạn',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Lesson 0.4 states the trap directly: the numbers belong to ONE repository, and what transfers is the RELATION, not the number. The course backs this up itself — the same platform is 3.2× Linux at <code>npm ci</code> and 1.1× at the build step, so "Windows is three times slower" is not even true within one workflow. The method transfers too: <code>GET /repos/{owner}/{repo}/actions/runs/{id}/jobs</code> returns per-step timestamps for any repository you can read.',
-            'Bài 0.4 nói thẳng cái bẫy: các con số thuộc về MỘT kho, và thứ chuyển được là QUAN HỆ, không phải con số. Chính khoá học tự chứng minh điều đó — cùng một nền tảng là 3,2× Linux ở <code>npm ci</code> nhưng 1,1× ở bước dựng, nên câu "Windows chậm gấp ba" thậm chí không đúng trong phạm vi một workflow. Phương pháp cũng chuyển được: <code>GET /repos/{owner}/{repo}/actions/runs/{id}/jobs</code> trả về dấu thời gian từng bước cho bất kỳ kho nào bạn đọc được.',
+            'Lesson 0.4 states the trap directly: the numbers belong to ONE repository, and what transfers is the RELATION, not the number (which step dominates, which job sits on the critical path, which cost grows by multiplication). The course backs this up itself — the same platform is 3.2× Linux at <code>npm ci</code> and 1.1× at the build step, so "Windows is three times slower" is not even true within one workflow. The method transfers too: <code>GET /repos/{owner}/{repo}/actions/runs/{id}/jobs</code> returns per-step timestamps for any repository you can read.',
+            'Bài 0.4 nói thẳng cái bẫy: các con số thuộc về MỘT kho, và thứ chuyển được là QUAN HỆ, không phải con số (bước nào chiếm phần lớn, job nào nằm trên đường tới hạn, chi phí nào lớn lên bằng phép nhân). Chính khoá học tự chứng minh điều đó — cùng một nền tảng là 3,2× Linux ở <code>npm ci</code> nhưng 1,1× ở bước dựng, nên câu "Windows chậm gấp ba" thậm chí không đúng trong phạm vi một workflow. Phương pháp cũng chuyển được: <code>GET /repos/{owner}/{repo}/actions/runs/{id}/jobs</code> trả về dấu thời gian từng bước cho bất kỳ kho nào bạn đọc được.',
           ),
         }),
 
@@ -392,8 +392,8 @@ export default {
               '<code>\'0 10 * * *\'</code> — cộng thêm độ lệch, vì runner được cấp ở vùng gần chủ kho nhất',
             ),
             B(
-              '<code>\'0 3 * * *\'</code> with a <code>TZ:</code> key beside it, which is how cron expressions carry a timezone in GitHub Actions',
-              '<code>\'0 3 * * *\'</code> kèm một khoá <code>TZ:</code> bên cạnh, đó là cách biểu thức cron mang theo múi giờ trong GitHub Actions',
+              '<code>\'0 3 * * *\'</code> — paired with a <code>TZ:</code> key in <code>schedule:</code>, which is how GitHub Actions sets a cron timezone',
+              '<code>\'0 3 * * *\'</code> — đặt kèm khoá <code>TZ:</code> trong <code>schedule:</code>, cách GitHub Actions khai báo múi giờ cho lịch cron',
             ),
             B(
               '<code>\'0 20 * * *\'</code> — without <code>timezone:</code>, cron defaults to UTC, so 03:00 in UTC+7 is 20:00 UTC on the PREVIOUS day',
@@ -473,7 +473,7 @@ export default {
           options: [
             B(
               '<code>src/*</code> matched once because only one file under <code>src/</code> has an extension the pattern accepts; adding <code>.ts</code> to the pattern would raise the count to three',
-              '<code>src/*</code> khớp một lần vì chỉ một tệp dưới <code>src/</code> có phần mở rộng mà mẫu chấp nhận; thêm <code>.ts</code> vào mẫu sẽ nâng số khớp lên ba',
+              '<code>src/*</code> khớp một lần vì chỉ một tệp dưới <code>src/</code> có phần mở rộng mà mẫu chấp nhận; thêm <code>.ts</code> vào mẫu sẽ nâng số đường dẫn khớp lên ba',
             ),
             B(
               '<code>*.json</code> matched two because minimatch caps a single-star pattern at two results; <code>**</code> removes the cap, which is why the row above it reads three',
@@ -513,8 +513,8 @@ export default {
               '<code>grep -l</code> chỉ liệt kê tệp ở lần khớp đầu tiên; lẽ ra phải dùng <code>grep -c</code> để thấy số đếm quá thấp để là một khối trigger thật',
             ),
             B(
-              'The match is a <code>tags:</code> key inside a <code>docker/build-push-action</code> step, where it names Docker image tags — the same key name is valid at several depths with different meanings',
-              'Chỗ khớp là một khoá <code>tags:</code> nằm trong một bước <code>docker/build-push-action</code>, ở đó nó đặt tên nhãn ảnh Docker — cùng một tên khoá hợp lệ ở nhiều độ sâu với nghĩa khác nhau',
+              'The match is <code>tags:</code> in a <code>docker/build-push-action</code> step for Docker image tags — the same key name works at several depths with different meanings',
+              'Chỗ khớp là <code>tags:</code> trong bước <code>docker/build-push-action</code> để đặt nhãn ảnh — cùng một tên khoá hợp lệ ở nhiều độ sâu với nghĩa khác nhau',
             ),
             B(
               'The file contains <code>tags-ignore:</code> and grep matched its prefix; searching for a key must always anchor the end of the word as well as the start',
@@ -540,8 +540,8 @@ export default {
           ),
           options: [
             B(
-              'The merge is conflicted, or a path/branch filter excluded this PR, or the required check names a workflow that no longer exists — all three are configuration and none of them produces a log',
-              'Bản gộp bị xung đột, hoặc một bộ lọc đường dẫn/nhánh đã loại PR này ra, hoặc required check gọi tên một workflow không còn tồn tại — cả ba đều là cấu hình và không cái nào đẻ ra log',
+              'The merge is conflicted, a path/branch filter excluded this PR, or the required check names a workflow that no longer exists — all three are configuration and none produces a log',
+              'Bản gộp bị xung đột, bộ lọc đường dẫn/nhánh loại PR này, hoặc required check gọi tên workflow không còn tồn tại — cả ba đều là cấu hình và không sinh ra log',
             ),
             B(
               'The runner pool is saturated, the workflow hit the 256-job cap, or the repository is over its Actions minutes — all three are quota problems and all three clear by themselves',
@@ -663,8 +663,8 @@ export default {
               'Ký tự xuống dòng được <code>actions/checkout</code> chuẩn hoá trên mọi nền tảng, nên một script không bao giờ tới nơi mang CRLF và lớp lỗi <code>\\r</code> không thể xảy ra trong Actions',
             ),
             B(
-              'The default shell on Windows is PowerShell, so <code>export FOO=1</code>, <code>$(...)</code> and single quotes behave differently there — the cure is <code>shell: bash</code> on the step or <code>defaults.run.shell: bash</code> on the job',
-              'Shell mặc định trên Windows là PowerShell, nên <code>export FOO=1</code>, <code>$(...)</code> và nháy đơn cư xử khác ở đó — cách chữa là <code>shell: bash</code> trên bước hoặc <code>defaults.run.shell: bash</code> trên job',
+              'The default shell on Windows is PowerShell, so <code>export FOO=1</code>, <code>$(...)</code> and single quotes behave differently — set <code>shell: bash</code> on the step or <code>defaults.run.shell: bash</code>',
+              'Shell mặc định trên Windows là PowerShell, nên <code>export FOO=1</code>, <code>$(...)</code> và nháy đơn cư xử khác đi — hãy đặt <code>shell: bash</code> ở bước hoặc <code>defaults.run.shell: bash</code> ở job',
             ),
           ],
           correct: 3,
@@ -744,7 +744,7 @@ export default {
             ),
             B(
               'The classification is declared in the NAME, so the run page shows which failures are tolerated on purpose — and a green tick keeps its meaning',
-              'Sự phân loại được KHAI BÁO NGAY TRONG TÊN, nên trang lần chạy cho thấy cú hỏng nào được dung thứ có chủ ý — và dấu tick xanh giữ được nghĩa của nó',
+              'Sự phân loại được KHAI BÁO NGAY TRONG TÊN, nên trang lần chạy cho thấy lỗi nào được dung thứ có chủ ý — và dấu tick xanh giữ được ý nghĩa',
             ),
             B(
               'Two tolerated steps out of a whole repository is below the recommended ratio, and the course suggests raising it so that fewer pull requests are blocked by style issues',
@@ -770,8 +770,8 @@ export default {
               '<code>if: failure()</code> phủ được cả hai trường hợp, vì nó chạy sau cú hỏng và vẫn chạy bình thường khi mọi bước trước đó đều qua',
             ),
             B(
-              '<code>if: always()</code> also runs after the run has been CANCELLED, which makes it right for collecting evidence and wrong for anything that acts on the outside world',
-              '<code>if: always()</code> chạy cả sau khi lần chạy đã bị HUỶ, điều đó làm nó đúng cho việc thu thập bằng chứng và sai cho bất cứ thứ gì tác động ra thế giới bên ngoài',
+              '<code>if: always()</code> runs even after a CANCELLATION — fine for collecting logs, but unsafe for steps that act on the outside world',
+              '<code>if: always()</code> chạy cả khi lần chạy bị HUỶ — ổn để gom log chẩn đoán, nhưng nguy hiểm cho mọi bước tác động ra bên ngoài',
             ),
             B(
               '<code>if: ${{ !cancelled() }}</code> runs after a failure but not after a cancellation, and is usually what people actually mean when they reach for <code>always()</code>',
@@ -779,7 +779,7 @@ export default {
             ),
             B(
               'With no <code>if:</code> at all the step still runs after a failure, because the implicit condition on a step is <code>always()</code> unless you write something else',
-              'Không có <code>if:</code> gì thì bước vẫn chạy sau một cú hỏng, vì điều kiện ngầm định trên một bước là <code>always()</code> trừ khi bạn viết thứ khác',
+              'Không cần viết <code>if:</code> nào cả bước vẫn chạy sau cú hỏng, vì điều kiện ngầm định trên mỗi bước là <code>always()</code> trừ khi bạn chỉ định khác',
             ),
           ],
           correct: [1, 2],
@@ -828,20 +828,20 @@ export default {
           ),
           options: [
             B(
-              'The job count goes from 6 to 7, and <code>max-parallel: 3</code> would cut the billed minutes in half by running fewer legs at once',
-              'Số job đi từ 6 lên 7, và <code>max-parallel: 3</code> sẽ cắt một nửa số phút tính tiền nhờ chạy ít nhánh cùng lúc hơn',
+              'The job count goes from 6 to 7; <code>max-parallel: 3</code> cuts billed minutes in half by running only three legs at a time instead of all at once',
+              'Số job tăng từ 6 lên 7; <code>max-parallel: 3</code> giảm nửa số phút tính tiền nhờ chỉ chạy ba nhánh một lúc thay vì chạy hết cùng lúc',
             ),
             B(
-              'The job count goes from 6 to 9, and <code>max-parallel</code> is the supported way to stay under the per-run job cap, which the docs put at 20',
-              'Số job đi từ 6 lên 9, và <code>max-parallel</code> là cách được hỗ trợ để nằm dưới trần số job mỗi lần chạy, mà tài liệu ghi là 20',
+              'The job count goes from 6 to 9; <code>max-parallel</code> is the required way to stay under GitHub\'s per-run matrix cap of 20 jobs without splitting the workflow',
+              'Số job tăng từ 6 lên 9; <code>max-parallel</code> là cách bắt buộc để không vượt giới hạn 20 job mỗi lần chạy ma trận của GitHub mà khỏi phải tách workflow',
             ),
             B(
               'The job count stays at 6 because a cross product only expands the FIRST key; the extra Node version needs an <code>include:</code> entry before it produces any job',
-              'Số job vẫn là 6 vì tích chéo chỉ nở theo khoá ĐẦU TIÊN; phiên bản Node thêm vào cần một mục <code>include:</code> mới sinh ra job',
+              'Số job vẫn là 6 vì tích chéo chỉ mở rộng theo khoá ĐẦU TIÊN; phiên bản Node thêm vào cần một mục <code>include:</code> riêng thì mới sinh ra thêm job',
             ),
             B(
-              'The job count goes from 6 to 9, and <code>max-parallel</code> caps how many legs run at once without changing the total work — the reason to use it is contention for a shared external resource',
-              'Số job đi từ 6 lên 9, và <code>max-parallel</code> chặn số nhánh chạy cùng lúc mà không đổi tổng khối lượng việc — lý do dùng nó là sự tranh chấp một tài nguyên bên ngoài dùng chung',
+              'The job count goes from 6 to 9; <code>max-parallel</code> caps concurrent legs without changing total work, mainly to avoid contention on a shared external resource',
+              'Số job tăng từ 6 lên 9; <code>max-parallel</code> chặn số nhánh chạy cùng lúc mà không đổi tổng việc, chủ yếu để tránh tranh chấp tài nguyên bên ngoài dùng chung',
             ),
           ],
           correct: 3,
@@ -972,20 +972,20 @@ export default {
           ),
           options: [
             B(
-              'True whenever lint succeeded, because the <code>needs</code> context exposes every job in the workflow and <code>needs:</code> only controls ORDER',
-              'Đúng bất cứ khi nào lint thành công, vì context <code>needs</code> phơi ra mọi job trong workflow còn <code>needs:</code> chỉ điều khiển THỨ TỰ',
+              'True whenever lint succeeded: the <code>needs</code> context exposes every job in the workflow, while the <code>needs:</code> key only controls execution ORDER',
+              'Đúng mỗi khi lint thành công: context <code>needs</code> phơi ra mọi job trong workflow, còn khoá <code>needs:</code> chỉ điều khiển THỨ TỰ chạy',
             ),
             B(
               'A workflow validation error at parse time: referencing a job that is not in <code>needs:</code> is rejected before the run is queued',
               'Một lỗi kiểm tra workflow lúc phân giải: tham chiếu một job không có trong <code>needs:</code> bị từ chối trước khi lần chạy được xếp hàng',
             ),
             B(
-              'True, because an unavailable context evaluates to an empty string and the comparison of an empty string with a non-empty one is loose enough to pass',
-              'Đúng, vì một context không dùng được sẽ tính ra chuỗi rỗng và phép so sánh chuỗi rỗng với một chuỗi khác rỗng đủ lỏng để qua',
+              'True: an unavailable context evaluates to an empty string, and loose comparison with a non-empty string passes unless both sides are checked strictly',
+              'Đúng: một context không dùng được sẽ tính ra chuỗi rỗng, và phép so sánh lỏng với một chuỗi khác rỗng vẫn qua nếu không kiểm tra kiểu nghiêm ngặt',
             ),
             B(
-              'Always false: the <code>needs</code> context holds only the jobs this job actually declared, so <code>needs.lint</code> is empty and <code>\'\' == \'success\'</code> is false — the deploy is skipped every time, silently',
-              'Luôn SAI: context <code>needs</code> chỉ chứa những job mà job này thật sự đã khai, nên <code>needs.lint</code> rỗng và <code>\'\' == \'success\'</code> là sai — cuộc deploy bị bỏ qua mọi lần, một cách âm thầm',
+              'Always false: the <code>needs</code> context only holds jobs this job declared, so <code>needs.lint</code> is empty, <code>\'\' == \'success\'</code> is false, and deploy is silently skipped',
+              'Luôn SAI: context <code>needs</code> chỉ chứa các job mà job này đã khai, nên <code>needs.lint</code> rỗng, <code>\'\' == \'success\'</code> sai, và deploy âm thầm bị bỏ qua',
             ),
           ],
           correct: 3,
@@ -1017,26 +1017,26 @@ export default {
           ),
           options: [
             B(
-              'When the two sides have different types both are coerced to NUMBER — null and empty string become 0, true becomes 1, a numeric-looking string becomes its number, and anything else becomes NaN, which never equals anything',
-              'Khi hai vế khác kiểu thì cả hai bị ép về SỐ — null và chuỗi rỗng thành 0, true thành 1, một chuỗi trông như số thành chính số đó, còn thứ khác thành NaN mà NaN thì không bằng gì cả',
+              'When types differ, both sides are coerced to NUMBER — <code>null</code> and <code>\'\'</code> become 0, <code>true</code> becomes 1, and non-numeric strings become <code>NaN</code>, which equals nothing',
+              'Khi hai vế khác kiểu, cả hai bị ép về SỐ — <code>null</code> và <code>\'\'</code> thành 0, <code>true</code> thành 1, còn chuỗi không phải số thành <code>NaN</code>, không bằng gì cả',
             ),
             B(
               'Both sides are coerced to STRING, so <code>true</code> becomes "true" and matches the first line, while <code>\'abc\'</code> and <code>0</code> differ as text on the fifth',
               'Cả hai vế bị ép về CHUỖI, nên <code>true</code> thành "true" và khớp ở dòng đầu, còn <code>\'abc\'</code> với <code>0</code> khác nhau về mặt chữ ở dòng thứ năm',
             ),
             B(
-              'The evaluator compares types first and only falls back to a value comparison when both sides are primitives of the same family, which is why the boolean lines behave differently from the numeric ones',
-              'Bộ máy so kiểu trước rồi mới lùi về so giá trị khi hai vế là nguyên thuỷ cùng họ, đó là lý do các dòng boolean cư xử khác các dòng số',
+              'The evaluator compares types first and only falls back to value comparison when both sides are primitives of the same family, which is why boolean lines behave differently from numeric ones',
+              'Bộ máy kiểm tra kiểu trước rồi mới lùi về so giá trị khi hai vế là kiểu nguyên thuỷ cùng họ, đó là lý do các dòng boolean cư xử khác hẳn với các dòng so sánh số',
             ),
             B(
-              'There is a strict-equality operator underneath: <code>==</code> is strict for booleans and loose for numbers, which produces exactly this mixture of results',
-              'Bên dưới có một toán tử so sánh nghiêm ngặt: <code>==</code> nghiêm ngặt với boolean và lỏng với số, và nó cho ra đúng cái hỗn hợp kết quả này',
+              'There is a strict-equality rule underneath: <code>==</code> is strict for booleans and loose for numbers and null, which is why <code>\'true\' == true</code> fails while <code>\'\' == 0</code> passes',
+              'Bên dưới có luật so sánh nghiêm ngặt: <code>==</code> nghiêm ngặt với boolean nhưng lỏng với số và null, nên <code>\'true\' == true</code> mới sai trong khi <code>\'\' == 0</code> vẫn đúng',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'There is no strict-equality operator in this language: <code>==</code> coerces whenever the two sides differ in type, and it coerces to NUMBER. That single rule produces every line. <code>\'true\'</code> is not numeric so it becomes NaN, and NaN equals nothing — which is why the most natural-looking comparison on the list is the one that is false, and why a condition written <code>inputs.flag == \'true\'</code> and a condition written <code>inputs.flag == true</code> are not the same test. Coercion only happens ACROSS types: <code>\'abc\' == \'abc\'</code> is a plain string comparison and is true. Lesson 3.3 published this table from the documentation; the six lines above are the same table re-measured on GitHub\'s evaluator, and it holds.',
-            'Ngôn ngữ này không có toán tử so sánh nghiêm ngặt: <code>==</code> ép kiểu bất cứ khi nào hai vế khác kiểu, và nó ép về SỐ. Chỉ một luật ấy sinh ra mọi dòng. <code>\'true\'</code> không phải dạng số nên nó thành NaN, mà NaN thì không bằng cái gì — đó là lý do phép so sánh trông tự nhiên nhất trong danh sách lại là cái SAI, và là lý do một điều kiện viết <code>inputs.flag == \'true\'</code> với một điều kiện viết <code>inputs.flag == true</code> không phải cùng một phép kiểm. Ép kiểu chỉ xảy ra khi KHÁC kiểu: <code>\'abc\' == \'abc\'</code> là so chuỗi thuần và ĐÚNG. Bài 3.3 công bố bảng này lấy từ tài liệu; sáu dòng trên là chính bảng ấy đo lại trên bộ máy của GitHub, và nó đứng vững.',
+            'There is no strict-equality operator in this language: <code>==</code> coerces whenever the two sides differ in type, and it coerces to NUMBER. Specifically, <code>null</code> and <code>\'\'</code> become 0, <code>true</code> becomes 1, numeric-looking strings like <code>\'1\'</code> and <code>\'0x1\'</code> become their numbers, and anything else becomes NaN. That single rule produces every line. <code>\'true\'</code> is not numeric so it becomes NaN, and NaN equals nothing — which is why the most natural-looking comparison on the list is the one that is false, and why a condition written <code>inputs.flag == \'true\'</code> and a condition written <code>inputs.flag == true</code> are not the same test. Coercion only happens ACROSS types: <code>\'abc\' == \'abc\'</code> is a plain string comparison and is true. Lesson 3.3 published this table from the documentation; the six lines above are the same table re-measured on GitHub\'s evaluator, and it holds.',
+            'Ngôn ngữ này không có toán tử so sánh nghiêm ngặt: <code>==</code> ép kiểu bất cứ khi nào hai vế khác kiểu, và nó ép về SỐ. Cụ thể, <code>null</code> và <code>\'\'</code> thành 0, <code>true</code> thành 1, các chuỗi trông như số như <code>\'1\'</code> hay <code>\'0x1\'</code> thành chính số đó, còn thứ khác thành NaN. Chỉ một luật ấy sinh ra mọi dòng. <code>\'true\'</code> không phải dạng số nên nó thành NaN, mà NaN thì không bằng cái gì — đó là lý do phép so sánh trông tự nhiên nhất trong danh sách lại là cái SAI, và là lý do một điều kiện viết <code>inputs.flag == \'true\'</code> với một điều kiện viết <code>inputs.flag == true</code> không phải cùng một phép kiểm. Ép kiểu chỉ xảy ra khi KHÁC kiểu: <code>\'abc\' == \'abc\'</code> là so chuỗi thuần và ĐÚNG. Bài 3.3 công bố bảng này lấy từ tài liệu; sáu dòng trên là chính bảng ấy đo lại trên bộ máy của GitHub, và nó đứng vững.',
           ),
         }),
 
@@ -1060,8 +1060,8 @@ export default {
               'Dòng đầu bị tràn: một chuỗi hai ký tự được so theo độ dài trước rồi mới tới nội dung, nên <code>\'10\'</code> thua <code>\'9\'</code> ngay ký tự đầu và kết quả được quyết ở đó',
             ),
             B(
-              'When BOTH sides are strings the evaluator compares them as text, so <code>\'10\'</code> sorts before <code>\'9\'</code>; only a MIXED pair is coerced to number, and a non-numeric string then becomes NaN so every comparison with it is false',
-              'Khi CẢ HAI vế là chuỗi thì bộ máy so chúng như văn bản, nên <code>\'10\'</code> đứng trước <code>\'9\'</code>; chỉ một cặp KHÁC kiểu mới bị ép về số, và khi đó một chuỗi không phải số thành NaN nên mọi phép so sánh với nó đều sai',
+              'When BOTH sides are strings, the evaluator compares them character by character as text so <code>\'10\'</code> sorts before <code>\'9\'</code>; only a MIXED pair like <code>\'2\' > 1</code> is coerced to number',
+              'Khi CẢ HAI vế là chuỗi, bộ máy so từng ký tự như văn bản nên <code>\'10\'</code> đứng trước <code>\'9\'</code>; chỉ cặp KHÁC kiểu như <code>\'2\' > 1</code> mới bị ép về số để so sánh',
             ),
             B(
               'The comparison operators never coerce at all; all three lines are text comparisons, and the second is true only because the character <code>\'2\'</code> sorts after the character <code>\'1\'</code>',

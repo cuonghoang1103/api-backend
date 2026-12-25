@@ -429,8 +429,8 @@ export default {
               'Rằng có người gõ nhầm địa chỉ vào <code>/etc/hosts</code>, và ứng dụng đọc thẳng file đó vì ứng dụng Linux tự mở file ấy trước khi làm bất cứ việc gì khác với tên.',
             ),
             B(
-              '<code>dig</code> asks a DNS server and nothing else, so it never sees <code>/etc/hosts</code>. An application resolves through the C library, which follows <code>/etc/nsswitch.conf</code> and reads <code>/etc/hosts</code> first — and <code>getent hosts</code> is the command that walks that same path.',
-              '<code>dig</code> hỏi thẳng một máy chủ DNS và chỉ thế thôi, nên nó không bao giờ thấy <code>/etc/hosts</code>. Ứng dụng phân giải qua thư viện C, thứ tuân theo <code>/etc/nsswitch.conf</code> và đọc <code>/etc/hosts</code> trước — và <code>getent hosts</code> chính là lệnh đi đúng con đường đó.',
+              'That <code>dig</code> queries a DNS server directly and ignores <code>/etc/hosts</code>, while applications use the C library (<code>/etc/nsswitch.conf</code>), which reads <code>/etc/hosts</code> first — the same path <code>getent hosts</code> follows.',
+              'Rằng <code>dig</code> chỉ hỏi máy chủ DNS và bỏ qua <code>/etc/hosts</code>, còn ứng dụng đi qua thư viện C (<code>/etc/nsswitch.conf</code>), đọc <code>/etc/hosts</code> trước — đúng con đường <code>getent hosts</code> dùng.',
             ),
           ],
           correct: 3,
@@ -552,12 +552,12 @@ export default {
               '<code>--connect-timeout</code> giới hạn cả yêu cầu còn <code>--max-time</code> chỉ giới hạn phần truyền thân, nên một máy chủ đứng im trước khi gửi byte nào sẽ bị cờ thứ nhất bắt chứ không phải cờ thứ hai.',
             ),
             B(
-              'Neither matters for a cron job, because cron kills any command that outlives its schedule interval — the next invocation replaces the previous one, so a hung curl can never accumulate.',
-              'Cả hai đều không quan trọng với cron job, vì cron giết mọi lệnh sống lâu hơn khoảng lịch của nó — lần chạy sau thay chỗ lần chạy trước, nên một curl bị treo không bao giờ dồn lại được.',
+              'Neither matters for a cron job, because cron sends <code>SIGTERM</code> to any command that outlives its five-minute interval — the next invocation replaces the previous one, so hung curl processes never accumulate.',
+              'Cả hai đều không quan trọng với cron job, vì cron gửi <code>SIGTERM</code> tới mọi lệnh chạy quá chu kỳ năm phút của nó — lần chạy sau thay chỗ lần trước, nên các tiến trình curl bị treo không bao giờ dồn lại.',
             ),
             B(
-              '<code>--connect-timeout</code> only bounds establishing the TCP connection, so it would not have caught this case at all: the connection succeeded and the stall came afterwards. <code>--max-time</code> is the ceiling on the whole request, and it is the one that stops a hung curl living until the next cron run starts another one.',
-              '<code>--connect-timeout</code> chỉ giới hạn việc thiết lập kết nối TCP, nên nó sẽ chẳng bắt được ca này: kết nối đã thành công và chỗ đứng im nằm sau đó. <code>--max-time</code> là trần cho toàn bộ yêu cầu, và nó mới là thứ ngăn một curl bị treo sống tới lúc lần cron kế tiếp khởi động thêm một cái nữa.',
+              '<code>--connect-timeout</code> only caps TCP connection setup, so it misses a server that accepts and then stalls; <code>--max-time</code> caps the entire request and keeps hung cron runs from piling up.',
+              '<code>--connect-timeout</code> chỉ giới hạn pha mở kết nối TCP, nên bỏ lọt máy chủ nhận kết nối rồi đứng im; <code>--max-time</code> giới hạn toàn bộ yêu cầu và ngăn các lần cron bị treo dồn lại.',
             ),
           ],
           correct: 3,
@@ -585,7 +585,7 @@ export default {
               'Vì <code>ssh</code> hiểu dấu nháy kép là yêu cầu chạy lệnh trong một shell đăng nhập ở đầu bên kia, thứ nạp <code>/etc/profile</code> và do đó đặt <code>HOSTNAME</code> thành máy cục bộ do trình khách SSH chuyển sang.',
             ),
             B(
-              'Double quotes let YOUR shell expand <code>$HOSTNAME</code> before <code>ssh</code> is even started, so the string sent over the wire is already <code>echo laptop</code>. Single quotes send the four characters <code>$HOS…</code> unchanged and the remote shell expands them.',
+              'Double quotes let YOUR shell expand <code>$HOSTNAME</code> before <code>ssh</code> is even started, so the string sent over the wire is already <code>echo laptop</code>. Single quotes send the literal text <code>$HOSTNAME</code> unchanged and the remote shell expands them.',
               'Dấu nháy kép để SHELL CỦA BẠN khai triển <code>$HOSTNAME</code> trước khi <code>ssh</code> kịp khởi động, nên chuỗi đi qua đường truyền đã là <code>echo laptop</code>. Dấu nháy đơn gửi nguyên xi mấy ký tự đó và shell ở xa mới khai triển.',
             ),
             B(
@@ -748,8 +748,8 @@ export default {
               '<code>sort -n</code> sắp theo cột thứ hai chứ không phải cột đầu, vì phép sắp theo số bỏ qua những trường không bắt đầu bằng chữ số rồi rơi sang trường kế tiếp, ở đây là đường dẫn.',
             ),
             B(
-              '<code>sort -n</code> reads only the leading number and ignores the unit letter, so it compares 1.1 against 2.3 against 45 against 900 and puts the two GIGABYTE entries FIRST in an ascending sort. <code>sort -h</code> understands the suffixes and is the one to use on human-readable sizes.',
-              '<code>sort -n</code> chỉ đọc con số ở đầu và bỏ qua chữ cái đơn vị, nên nó so 1,1 với 2,3 với 45 với 900 rồi đặt hai mục tính bằng GIGABYTE lên ĐẦU trong một phép sắp tăng dần. <code>sort -h</code> hiểu các hậu tố và nó mới là lệnh dùng cho cỡ đọc-được-bằng-mắt.',
+              '<code>sort -n</code> parses only the leading number and ignores the unit letter, putting 1.1G and 2.3G BEFORE 45M and 900M in an ascending sort; <code>sort -h</code> understands the suffixes and orders them properly.',
+              '<code>sort -n</code> chỉ đọc con số ở đầu và bỏ qua chữ đơn vị, nên đặt 1.1G và 2.3G lên TRƯỚC 45M và 900M khi sắp tăng dần; <code>sort -h</code> hiểu hậu tố đơn vị nên mới sắp đúng thứ tự dung lượng.',
             ),
             B(
               '<code>sort -n</code> is comparing the strings byte by byte because the file uses tabs rather than spaces as a separator, and a numeric sort silently degrades to a lexicographic one whenever it cannot find a field boundary.',
@@ -805,8 +805,8 @@ export default {
               'Gắn lại hệ thống file ở chế độ đọc-ghi. Lỗi <code>No space left on device</code> trên một hệ thống file mà <code>df -h</code> báo mới dùng 1% là cách nhân nói rằng ổ đã bị gắn lại ở chế độ chỉ-đọc sau một lỗi vào-ra, và <code>dmesg</code> sẽ cho thấy điều đó.',
             ),
             B(
-              'Deleting a LARGE NUMBER of files, or recreating the filesystem with more inodes. The inode table is fixed at <code>mkfs</code> time and is exhausted here; deleting a few huge files only frees a few inodes, so new-file creation runs out again right away.',
-              'Xoá THẬT NHIỀU file, hoặc dựng lại hệ thống file với nhiều inode hơn. Bảng inode được ấn định ngay lúc <code>mkfs</code> và ở đây đã cạn; xoá vài file khổng lồ chỉ trả lại vài inode, nên việc tạo file mới lại cạn ngay sau đó.',
+              'Deleting a LARGE NUMBER of files, or recreating the filesystem with more inodes. The inode table is fixed at <code>mkfs</code> time and is full here; deleting a few huge files frees only a few inodes, not enough to recover.',
+              'Xoá THẬT NHIỀU file, hoặc dựng lại hệ thống file với nhiều inode hơn. Bảng inode được ấn định cố định từ lúc <code>mkfs</code> và ở đây đã cạn; xoá vài file khổng lồ chỉ trả về vài inode, không đủ để phục hồi.',
             ),
           ],
           correct: 3,
@@ -875,8 +875,8 @@ export default {
               'Rằng gói này đang bị ghim. <code>Installed: (none)</code> mà vẫn có ứng viên là cách <code>apt</code> báo một gói đang nằm dưới <code>apt-mark hold</code>, và <code>apt-mark unhold nginx</code> sẽ cho phép cài tiếp.',
             ),
             B(
-              'That nothing is installed yet, that exactly ONE repository offers this package, and that <code>apt install nginx</code> would install 1.22.1-9+deb12u9 from Debian bookworm/main. The 500 is the priority of that source — when several sources list a package, the highest priority wins, and this listing is where an unexpected third-party repository would show itself.',
-              'Rằng chưa có gì được cài, rằng đúng MỘT kho phần mềm cung cấp gói này, và rằng <code>apt install nginx</code> sẽ cài bản 1.22.1-9+deb12u9 từ Debian bookworm/main. Con số 500 là độ ưu tiên của nguồn đó — khi nhiều nguồn cùng có một gói thì nguồn ưu tiên cao nhất thắng, và chính bảng này là chỗ một kho bên thứ ba bất ngờ sẽ tự lộ ra.',
+              'That <code>nginx</code> is not installed yet and only Debian bookworm/main (priority 500) offers it, so <code>apt install</code> picks 1.22.1-9+deb12u9; any competing repo with higher priority would also show up here.',
+              'Rằng <code>nginx</code> chưa được cài và chỉ kho Debian bookworm/main (ưu tiên 500) cung cấp nó, nên <code>apt install</code> sẽ chọn 1.22.1-9+deb12u9; bất kỳ kho cạnh tranh nào ưu tiên cao hơn cũng sẽ hiện trong bảng này.',
             ),
             B(
               'That the catalogue is stale. A single line in the version table means <code>apt update</code> has not been run since the last release, and the newer versions will appear once the package lists are refreshed.',
@@ -889,8 +889,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            '<code>apt policy</code> is the command that answers "why is it installing THAT version". It lists every repository offering the package with a priority number, and on a machine that keeps pulling something unexpected, a second line with a higher number names the culprit in five seconds. Two related habits from Lesson 10.2: <code>ls /etc/apt/sources.list.d/</code> lists every party that can install software as root on the next upgrade — worth reading on any server you inherit — and a held package shows up in <code>apt-mark showhold</code>, not as <code>Installed: (none)</code>.',
-            '<code>apt policy</code> chính là lệnh trả lời câu "vì sao nó lại cài ĐÚNG phiên bản đó". Nó liệt kê mọi kho có gói ấy kèm một con số ưu tiên, và trên một cái máy cứ kéo về thứ bất ngờ thì dòng thứ hai với số cao hơn sẽ gọi tên thủ phạm trong năm giây. Hai thói quen liên quan từ bài 10.2: <code>ls /etc/apt/sources.list.d/</code> liệt kê mọi bên có thể cài phần mềm với quyền root ở lần nâng cấp kế tiếp — đáng đọc trên bất kỳ máy chủ nào bạn tiếp quản — và một gói bị ghim thì hiện ra ở <code>apt-mark showhold</code>, chứ không phải ở dòng <code>Installed: (none)</code>.',
+            '<code>apt policy</code> is the command that answers "why is it installing THAT version". It lists every repository offering the package with a priority number (500 is the default for standard repos, and the highest priority wins), and on a machine that keeps pulling something unexpected, a second line with a higher number names the culprit in five seconds. Two related habits from Lesson 10.2: <code>ls /etc/apt/sources.list.d/</code> lists every party that can install software as root on the next upgrade — worth reading on any server you inherit — and a held package shows up in <code>apt-mark showhold</code>, not as <code>Installed: (none)</code>.',
+            '<code>apt policy</code> chính là lệnh trả lời câu "vì sao nó lại cài ĐÚNG phiên bản đó". Nó liệt kê mọi kho có gói ấy kèm một con số ưu tiên (500 là mức mặc định của kho chuẩn, và nguồn ưu tiên cao nhất sẽ thắng), và trên một cái máy cứ kéo về thứ bất ngờ thì dòng thứ hai với số cao hơn sẽ gọi tên thủ phạm trong năm giây. Hai thói quen liên quan từ bài 10.2: <code>ls /etc/apt/sources.list.d/</code> liệt kê mọi bên có thể cài phần mềm với quyền root ở lần nâng cấp kế tiếp — đáng đọc trên bất kỳ máy chủ nào bạn tiếp quản — và một gói bị ghim thì hiện ra ở <code>apt-mark showhold</code>, chứ không phải ở dòng <code>Installed: (none)</code>.',
           ),
         }),
 
@@ -1038,8 +1038,8 @@ export default {
               'Chỉ đường dẫn tuyệt đối mới hợp lệ, và ba trường hợp im lặng qua được chỉ vì <code>verify</code> ngừng kiểm sau chỉ thị đầu tiên nó không phân giải nổi — lúc chạy thật chúng vẫn hỏng với 203/EXEC.',
             ),
             B(
-              'A BARE command name is looked up, but in a fixed built-in list (<code>/usr/local/sbin</code>, <code>/usr/local/bin</code>, <code>/usr/sbin</code>, <code>/usr/bin</code>) and never in your <code>PATH</code> — which is why <code>othertool</code> in <code>/opt/x</code> is not found. A path CONTAINING a slash must be absolute, so <code>dist/index.js</code> and <code>./run.sh</code> are rejected when the unit is LOADED, not at runtime.',
-              'Một TÊN LỆNH TRẦN thì có được tra, nhưng tra trong một danh sách dựng sẵn cố định (<code>/usr/local/sbin</code>, <code>/usr/local/bin</code>, <code>/usr/sbin</code>, <code>/usr/bin</code>) chứ không bao giờ tra <code>PATH</code> của bạn — vì thế <code>othertool</code> nằm ở <code>/opt/x</code> thì không tìm thấy. Còn một đường dẫn CÓ dấu gạch chéo thì bắt buộc phải tuyệt đối, nên <code>dist/index.js</code> và <code>./run.sh</code> bị từ chối ngay lúc NẠP unit, chứ không phải lúc chạy.',
+              'A BARE command name is looked up in systemd\'s fixed built-in directory list (never your <code>PATH</code>), while any path CONTAINING a slash must be absolute — relative paths are rejected when the unit is LOADED, not at runtime.',
+              'Một TÊN LỆNH TRẦN được tra trong danh sách thư mục cố định của systemd (không tra <code>PATH</code> của bạn), còn đường dẫn CÓ dấu gạch chéo phải tuyệt đối — đường dẫn tương đối bị từ chối lúc NẠP unit, không phải lúc chạy.',
             ),
             B(
               'The difference is the file extension. systemd accepts a command with no extension because it can be exec\'d directly, and rejects <code>.js</code> and <code>.sh</code> because it would have to pick an interpreter, which only a shell can do.',
@@ -1048,8 +1048,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Measured on systemd 252, and worth pausing on because it is a place where the lesson text is only half right. "systemd does not use a shell" is true — there is no glob, no <code>&amp;&amp;</code>, no redirection, and no <code>PATH</code> from your environment. But since systemd 239 a bare NAME is resolved against a small fixed list of directories, which is why <code>ExecStart=sleep 60</code> is perfectly legal and why a tool you dropped in <code>/usr/local/bin</code> works. What still fails is anything with a slash that is not absolute — and note that <code>node</code> installed by nvm under <code>~/.nvm/versions/…</code> is in neither category, so it fails too. Absolute paths remain the rule worth following; this is just the reason the error message you get may not be the 203/EXEC you expected.',
-            'Đo trên systemd 252, và đáng dừng lại vì đây là chỗ chữ trong bài chỉ đúng một nửa. Câu "systemd không chạy shell" là đúng — không có glob, không có <code>&amp;&amp;</code>, không có chuyển hướng, và không có <code>PATH</code> từ môi trường của bạn. Nhưng từ systemd 239, một TÊN trần được phân giải theo một danh sách thư mục nhỏ cố định, và đó là lý do <code>ExecStart=sleep 60</code> hoàn toàn hợp lệ, cũng là lý do một công cụ bạn thả vào <code>/usr/local/bin</code> thì chạy được. Thứ vẫn hỏng là bất cứ đường dẫn nào có dấu gạch chéo mà không tuyệt đối — và để ý rằng <code>node</code> do nvm cài dưới <code>~/.nvm/versions/…</code> không thuộc nhóm nào trong hai nhóm đó, nên nó cũng hỏng. Đường dẫn tuyệt đối vẫn là quy tắc đáng theo; chỗ này chỉ giải thích vì sao thông báo lỗi bạn nhận được có thể không phải cái 203/EXEC mà bạn chờ đợi.',
+            'Measured on systemd 252, and worth pausing on because it is a place where the lesson text is only half right. "systemd does not use a shell" is true — there is no glob, no <code>&amp;&amp;</code>, no redirection, and no <code>PATH</code> from your environment. But since systemd 239 a bare NAME is resolved against a small fixed list of directories (<code>/usr/local/sbin</code>, <code>/usr/local/bin</code>, <code>/usr/sbin</code>, <code>/usr/bin</code>), which is why <code>ExecStart=sleep 60</code> is perfectly legal and why a tool you dropped in <code>/usr/local/bin</code> works while <code>othertool</code> in <code>/opt/x</code> does not. What still fails at unit load time is anything with a slash that is not absolute — and note that <code>node</code> installed by nvm under <code>~/.nvm/versions/…</code> is in neither category, so it fails too. Absolute paths remain the rule worth following; this is just the reason the error message you get may not be the 203/EXEC you expected.',
+            'Đo trên systemd 252, và đáng dừng lại vì đây là chỗ chữ trong bài chỉ đúng một nửa. Câu "systemd không chạy shell" là đúng — không có glob, không có <code>&amp;&amp;</code>, không có chuyển hướng, và không có <code>PATH</code> từ môi trường của bạn. Nhưng từ systemd 239, một TÊN trần được phân giải theo một danh sách thư mục nhỏ cố định (<code>/usr/local/sbin</code>, <code>/usr/local/bin</code>, <code>/usr/sbin</code>, <code>/usr/bin</code>), và đó là lý do <code>ExecStart=sleep 60</code> hoàn toàn hợp lệ, cũng là lý do một công cụ bạn thả vào <code>/usr/local/bin</code> thì chạy được còn <code>othertool</code> ở <code>/opt/x</code> thì không. Thứ vẫn hỏng ngay lúc nạp unit là bất cứ đường dẫn nào có dấu gạch chéo mà không tuyệt đối — và để ý rằng <code>node</code> do nvm cài dưới <code>~/.nvm/versions/…</code> không thuộc nhóm nào trong hai nhóm đó, nên nó cũng hỏng. Đường dẫn tuyệt đối vẫn là quy tắc đáng theo; chỗ này chỉ giải thích vì sao thông báo lỗi bạn nhận được có thể không phải cái 203/EXEC mà bạn chờ đợi.',
           ),
         }),
 
@@ -1177,8 +1177,8 @@ export default {
           ),
           options: [
             B(
-              '<code>backup.sh</code> and <code>old-job.bak</code> were skipped because their names contain a DOT, and <code>report</code> because it lacks the execute bit. The underscore in <code>log_rotate</code> is fine — <code>run-parts</code> accepts only <code>[A-Za-z0-9_-]</code> and prints no error for what it rejects.',
-              '<code>backup.sh</code> và <code>old-job.bak</code> bị bỏ vì tên có DẤU CHẤM, còn <code>report</code> vì thiếu bit thực thi. Dấu gạch dưới trong <code>log_rotate</code> thì không sao — <code>run-parts</code> chỉ nhận <code>[A-Za-z0-9_-]</code> và không in ra lỗi nào cho những thứ nó loại.',
+              '<code>backup.sh</code> and <code>old-job.bak</code> were skipped because their names contain a DOT, and <code>report</code> lacks the execute bit. <code>run-parts</code> accepts only <code>[A-Za-z0-9_-]</code> and skips the rest silently, so <code>log_rotate</code> is fine.',
+              '<code>backup.sh</code> và <code>old-job.bak</code> bị bỏ vì tên chứa DẤU CHẤM, còn <code>report</code> vì thiếu bit thực thi. <code>run-parts</code> chỉ nhận <code>[A-Za-z0-9_-]</code> và âm thầm bỏ qua phần còn lại, nên dấu gạch dưới trong <code>log_rotate</code> vẫn ổn.',
             ),
             B(
               'All three were skipped for the same reason: <code>run-parts --test</code> lists only files modified since the last run, and those three had already been executed in an earlier cycle, so they are correctly omitted this time.',
@@ -1236,8 +1236,8 @@ export default {
               'Chạy job dưới tài khoản của bạn thay vì root. Bản đổ cho thấy <code>HOME=/root</code>, nghĩa là cron đang dùng môi trường của root chứ không phải của bạn, và đổi chủ sở hữu crontab sẽ khôi phục cái <code>PATH</code> dài hơn.',
             ),
             B(
-              'Stop relying on <code>PATH</code>: cron\'s is <code>/usr/bin:/bin</code> and yours has four more directories, including <code>/usr/local/bin</code> and <code>/usr/local/sbin</code>. Use an absolute path, or set <code>PATH=</code> at the top of the crontab, or — best — let a wrapper script set its own environment and keep the cron line to one command.',
-              'Đừng trông cậy vào <code>PATH</code> nữa: <code>PATH</code> của cron là <code>/usr/bin:/bin</code> còn của bạn có thêm bốn thư mục, trong đó có <code>/usr/local/bin</code> và <code>/usr/local/sbin</code>. Hãy dùng đường dẫn tuyệt đối, hoặc đặt một dòng <code>PATH=</code> ở đầu crontab, hoặc — tốt nhất — để một script bọc tự lo môi trường của nó và giữ dòng cron chỉ còn một câu lệnh.',
+              'Stop relying on your login <code>PATH</code>: cron searches only <code>/usr/bin:/bin</code>, missing four directories like <code>/usr/local/bin</code>. Use absolute paths, set <code>PATH=</code> in the crontab, or set it in a wrapper script.',
+              'Đừng dựa vào <code>PATH</code> đăng nhập: cron chỉ tìm trong <code>/usr/bin:/bin</code>, thiếu bốn thư mục như <code>/usr/local/bin</code>. Hãy dùng đường dẫn tuyệt đối, đặt <code>PATH=</code> ở đầu crontab, hoặc tự thiết lập trong script bọc.',
             ),
             B(
               'Export the variables from <code>~/.bashrc</code> using <code>crontab -e</code>\'s <code>BASH_ENV</code> setting, which is the supported way to make cron read your startup files and is why the dump above is missing everything you set there.',
@@ -1246,8 +1246,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Measured by letting cron run <code>env</code> for one minute. Nine out of ten broken cron jobs are broken here, and the symptom is always the same sentence: "it works when I run it by hand". Cron reads no startup files at all — no <code>~/.bashrc</code>, no <code>~/.profile</code>, no <code>/etc/profile</code> — so nvm, pyenv, rbenv and anything in <code>~/.local/bin</code> are simply absent. Test the job the way cron will run it before you trust the clock: <code>env -i HOME="$HOME" LOGNAME="$LOGNAME" PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c \'/usr/local/bin/nightly\'</code>. If it passes there, it will pass at 03:30.',
-            'Đo bằng cách cho cron chạy <code>env</code> đúng một phút. Chín trên mười cron job hỏng là hỏng ở đây, và triệu chứng bao giờ cũng là đúng một câu: "tôi tự chạy tay thì được mà". Cron không đọc file khởi động nào cả — không <code>~/.bashrc</code>, không <code>~/.profile</code>, không <code>/etc/profile</code> — nên nvm, pyenv, rbenv và mọi thứ trong <code>~/.local/bin</code> đơn giản là không tồn tại. Hãy kiểm job theo đúng cách cron sẽ chạy nó, trước khi tin vào cái đồng hồ: <code>env -i HOME="$HOME" LOGNAME="$LOGNAME" PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c \'/usr/local/bin/nightly\'</code>. Qua được ở đó thì 03:30 cũng sẽ qua.',
+            'Measured by letting cron run <code>env</code> for one minute. Nine out of ten broken cron jobs are broken here, and the symptom is always the same sentence: "it works when I run it by hand". Cron reads no startup files at all — no <code>~/.bashrc</code>, no <code>~/.profile</code>, no <code>/etc/profile</code> — so nvm, pyenv, rbenv and anything in <code>~/.local/bin</code> or <code>/usr/local/sbin</code> are simply absent. Use absolute paths, declare <code>PATH=</code> at the top of the crontab, or — best — put the environment setup inside a wrapper script so the cron line stays one simple command. Test the job the way cron will run it before you trust the clock: <code>env -i HOME="$HOME" LOGNAME="$LOGNAME" PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c \'/usr/local/bin/nightly\'</code>. If it passes there, it will pass at 03:30.',
+            'Đo bằng cách cho cron chạy <code>env</code> đúng một phút. Chín trên mười cron job hỏng là hỏng ở đây, và triệu chứng bao giờ cũng là đúng một câu: "tôi tự chạy tay thì được mà". Cron không đọc file khởi động nào cả — không <code>~/.bashrc</code>, không <code>~/.profile</code>, không <code>/etc/profile</code> — nên nvm, pyenv, rbenv và mọi thứ trong <code>~/.local/bin</code> hay <code>/usr/local/sbin</code> đơn giản là không tồn tại. Hãy dùng đường dẫn tuyệt đối, khai báo <code>PATH=</code> ở đầu crontab, hoặc — tốt nhất — đưa phần thiết lập môi trường vào một script bọc để dòng cron chỉ còn một câu lệnh gọn gàng. Kiểm job theo đúng cách cron sẽ chạy nó, trước khi tin vào cái đồng hồ: <code>env -i HOME="$HOME" LOGNAME="$LOGNAME" PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c \'/usr/local/bin/nightly\'</code>. Qua được ở đó thì 03:30 cũng sẽ qua.',
           ),
         }),
 
@@ -1326,8 +1326,8 @@ export default {
           ),
           options: [
             B(
-              'In sshd configuration the FIRST occurrence of a keyword wins, and the drop-ins are read in filename order — so <code>50-…</code> beats <code>99-…</code>. Name yours so it sorts EARLIER, or remove the line from the cloud-init file, then confirm with <code>sudo sshd -T | grep -i passwordauthentication</code>, which prints the fully resolved value.',
-              'Trong cấu hình sshd thì lần xuất hiện ĐẦU TIÊN của một từ khoá là lần thắng, và các drop-in được đọc theo thứ tự tên file — nên <code>50-…</code> thắng <code>99-…</code>. Hãy đặt tên file của bạn sao cho nó xếp SỚM HƠN, hoặc xoá dòng đó khỏi file cloud-init, rồi xác nhận bằng <code>sudo sshd -T | grep -i passwordauthentication</code>, lệnh in ra giá trị đã phân giải xong.',
+              'Because in sshd the FIRST occurrence wins and drop-ins load in filename order, so <code>50-…</code> beats <code>99-…</code>. Name yours to sort EARLIER (or remove the cloud-init line), then confirm with <code>sudo sshd -T | grep -i passwordauthentication</code>.',
+              'Vì trong sshd giá trị xuất hiện ĐẦU TIÊN thắng và drop-in đọc theo thứ tự tên file, nên <code>50-…</code> thắng <code>99-…</code>. Đặt tên xếp SỚM HƠN (hoặc xoá dòng ở file cloud-init), rồi xác nhận bằng <code>sudo sshd -T | grep -i passwordauthentication</code>.',
             ),
             B(
               'Because <code>reload</code> does not re-read included files — only <code>restart</code> does. Run <code>sudo systemctl restart ssh</code> and the new drop-in takes effect, at the cost of dropping every existing session, which is why you keep a second terminal open.',
@@ -1621,8 +1621,8 @@ export default {
               'Dòng <code>app</code>: một thư mục phải cho nhóm ghi được thì script bên trong mới được một thành viên của nhóm ấy thực thi, mà <code>drwxr-xr-x</code> chỉ cho đọc và đi qua.',
             ),
             B(
-              'The <code>srv</code> line: <code>drwxr-x---</code> owned by <code>root:root</code> gives "other" no execute bit, so a user who is neither root nor in group <code>root</code> cannot TRAVERSE into it — and every directory in a path needs <code>x</code> for that. <code>ls -l</code> on the file shows one link of the chain; <code>namei -l</code> shows all of them at once.',
-              'Dòng <code>srv</code>: <code>drwxr-x---</code> thuộc <code>root:root</code> nên "người khác" không có bit thực thi, và một người dùng không phải root cũng không thuộc nhóm <code>root</code> thì không ĐI QUA được nó — mà mọi thư mục trên đường dẫn đều cần bit <code>x</code> để đi qua. <code>ls -l</code> trên file chỉ cho thấy một mắt xích; <code>namei -l</code> cho thấy toàn bộ chuỗi cùng lúc.',
+              'The <code>srv</code> line: <code>drwxr-x---</code> (<code>root:root</code>) denies "other" the <code>x</code> bit required to TRAVERSE a parent directory, while <code>ls -l</code> on the file only shows the final entry rather than the whole path.',
+              'Dòng <code>srv</code>: <code>drwxr-x---</code> (<code>root:root</code>) không cho "người khác" bit <code>x</code> cần để ĐI QUA thư mục cha, còn <code>ls -l</code> trên file chỉ hiện mục cuối cùng chứ không hiện toàn bộ đường dẫn.',
             ),
           ],
           correct: 3,

@@ -110,8 +110,8 @@ export default {
               'Khối đầu là phiên bản đang cài ở đây còn khối sau là bản mới nhất Docker đã phát hành, để bạn liếc một cái là biết có bản nâng cấp đang chờ hay không',
             ),
             B(
-              'They are two separate programs: <code>docker</code> is only a client that sends HTTP requests over a socket, and <code>dockerd</code> is the daemon that does the work — the two can even sit on different machines',
-              'Đó là HAI chương trình riêng: <code>docker</code> chỉ là máy khách gửi yêu cầu HTTP qua một socket, còn <code>dockerd</code> là tiến trình nền làm việc thật — hai thứ đó thậm chí nằm trên hai máy khác nhau được',
+              'They are two separate programs: <code>docker</code> is a CLI client that sends HTTP API requests over a socket, and <code>dockerd</code> is the daemon doing the work',
+              'Đó là hai chương trình riêng: <code>docker</code> là máy khách CLI gửi yêu cầu HTTP API qua socket, còn <code>dockerd</code> là tiến trình nền thực hiện công việc',
             ),
             B(
               'The first block lists the CLI plugins that are installed (buildx, compose) and the second lists the container runtimes the daemon is allowed to choose between at run time',
@@ -151,16 +151,16 @@ export default {
           ),
           options: [
             B(
-              'Docker permanently reserves about three quarters of host RAM for the image layer cache and reports only what is left over to the rest of the system',
-              'Docker giữ hẳn khoảng ba phần tư RAM của máy chủ cho bộ nhớ đệm tầng ảnh và chỉ báo cáo phần còn thừa cho phần còn lại của hệ thống',
+              'Docker permanently reserves about three quarters of host RAM for the image layer cache and build cache, so <code>docker info</code> reports only the remaining memory budget for containers',
+              'Docker giữ cố định khoảng ba phần tư RAM máy chủ cho bộ nhớ đệm tầng ảnh và bộ đệm dựng, nên lệnh <code>docker info</code> chỉ báo phần ngân sách bộ nhớ còn lại cho container',
             ),
             B(
-              'MemTotal reports the memory that happens to be free at the moment of the call, so the number drifts every time you run it on a busy machine',
-              'MemTotal báo phần bộ nhớ đang rảnh tại đúng thời điểm gọi lệnh, nên con số trôi đi mỗi lần chạy trên một máy đang bận',
+              '<code>MemTotal</code> reports only the free memory left on macOS after active apps and file caches take their share, so the value shifts each time you run the command',
+              '<code>MemTotal</code> chỉ báo phần bộ nhớ rảnh còn lại trên macOS sau khi các ứng dụng đang chạy và bộ đệm file chiếm chỗ, nên con số này trôi đi mỗi lần bạn gọi lệnh',
             ),
             B(
-              'Containers need Linux kernel features, so on macOS Docker Desktop runs a small Linux VM with Engine inside it — <code>docker info</code> is describing that VM, whose RAM allocation is a Desktop setting rather than the Mac total',
-              'Container cần các tính năng của nhân Linux, nên trên macOS Docker Desktop chạy một máy ảo Linux nhỏ có Engine bên trong — <code>docker info</code> đang mô tả cái máy ảo đó, và phần RAM cấp cho nó là một thiết lập của Desktop chứ không phải tổng RAM của Mac',
+              'Containers need a Linux kernel, so Docker Desktop runs Engine inside a Linux VM — <code>docker info</code> reports that VM\'s RAM limit, not the Mac\'s total',
+              'Container cần nhân Linux nên Docker Desktop chạy Engine trong máy ảo Linux — <code>docker info</code> báo mức RAM cấp cho máy ảo đó, không phải tổng RAM Mac',
             ),
             B(
               'MemTotal is measured in bits while <code>hw.memsize</code> is measured in bytes, so the two lines are the same quantity written in two different units',
@@ -169,8 +169,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            '34359738368 bytes is 32 GiB; 8321515520 is 7.75 GiB. The Mac has no Linux kernel, so Desktop boots one inside a VM and every container is a process in there. Two consequences you will meet again: the VM has its own CPU/memory/disk budget, and files shared from macOS cross a virtualisation boundary, which is why a <code>node_modules</code> bind mount is slow on a Mac and instant on a Linux server.',
-            '34359738368 byte là 32 GiB; 8321515520 là 7,75 GiB. Máy Mac không có nhân Linux, nên Desktop khởi động một cái bên trong máy ảo và mọi container là một tiến trình ở trong đó. Hai hệ quả bạn sẽ gặp lại: máy ảo có ngân sách CPU/bộ nhớ/đĩa riêng, và file chia sẻ từ macOS phải vượt một ranh giới ảo hoá — đó là lý do bind mount một <code>node_modules</code> chậm trên Mac mà tức thì trên máy chủ Linux.',
+            '34359738368 bytes is 32 GiB; 8321515520 is 7.75 GiB. The Mac has no Linux kernel, so Desktop boots one inside a VM and every container is a process in there. Two consequences you will meet again: the VM has its own CPU/memory/disk budget configured in Docker Desktop, and files shared from macOS cross a virtualisation boundary, which is why a <code>node_modules</code> bind mount is slow on a Mac and instant on a Linux server.',
+            '34359738368 byte là 32 GiB; 8321515520 là 7,75 GiB. Máy Mac không có nhân Linux, nên Desktop khởi động một cái bên trong máy ảo và mọi container là một tiến trình ở trong đó. Hai hệ quả bạn sẽ gặp lại: máy ảo có ngân sách CPU/bộ nhớ/đĩa riêng chỉnh trong Docker Desktop, và file chia sẻ từ macOS phải vượt một ranh giới ảo hoá — đó là lý do bind mount một <code>node_modules</code> chậm trên Mac mà tức thì trên máy chủ Linux.',
           ),
         }),
 
@@ -198,8 +198,8 @@ export default {
           ),
           options: [
             B(
-              'A container that has already exited: a stopped container keeps its name, its writable layer and its logs until something removes it — <code>docker ps -a</code> shows it, and <code>--rm</code> on the earlier run would have prevented this entirely',
-              'Một container đã thoát: container đã dừng vẫn giữ tên, tầng ghi được và log của nó cho tới khi có thứ gì xoá đi — <code>docker ps -a</code> cho thấy nó, và <code>--rm</code> ở lượt chạy trước đã ngăn được chuyện này',
+              'A container that already exited: stopped containers keep their name, writable layer, and logs until removed, which is why only <code>docker ps -a</code> lists it',
+              'Một container đã thoát: container đã dừng vẫn giữ tên, tầng ghi được và log cho tới khi bị xoá, nên chỉ lệnh <code>docker ps -a</code> mới liệt kê nó',
             ),
             B(
               'The daemon caches container names for sixty seconds after the process exits so that restarts stay fast, so simply waiting a minute and running the command again resolves it',
@@ -296,8 +296,8 @@ export default {
           ),
           options: [
             B(
-              'Copy-on-write: the file lives in a read-only image layer, so the FIRST write to it copies the whole file up into the writable layer — the cost is the size of the file, not the size of the change',
-              'Sao-chép-khi-ghi: file nằm ở một tầng ảnh chỉ-đọc, nên lần ghi ĐẦU TIÊN vào nó chép cả file lên tầng ghi được — cái giá là kích thước của file, không phải kích thước của thay đổi',
+              'Copy-on-write: the file lives in a read-only image layer, so the first write copies the whole file into the container\'s writable layer before appending',
+              'Sao-chép-khi-ghi: file nằm ở tầng ảnh chỉ-đọc, nên lần ghi đầu tiên chép toàn bộ file lên tầng ghi được của container trước khi ghi thêm',
             ),
             B(
               'The overlay filesystem rounds every write up to the nearest layer boundary, and on this storage driver that boundary happens to be eight megabytes',
@@ -549,16 +549,16 @@ export default {
           ),
           options: [
             B(
-              'That <code>jq</code> was installed with <code>apk</code>, because Docker records every command that was exec\'d into the container while it was running',
-              'Rằng <code>jq</code> được cài bằng <code>apk</code>, vì Docker ghi lại mọi câu lệnh đã exec vào container trong lúc nó chạy',
+              'That <code>jq</code> was installed with <code>apk</code>, because Docker logs every <code>docker exec</code> command run against a container into its history metadata before committing',
+              'Rằng <code>jq</code> được cài bằng <code>apk</code>, vì Docker ghi nhận mọi lệnh <code>docker exec</code> đã chạy vào siêu dữ liệu lịch sử của container trước khi bạn chạy lệnh commit',
             ),
             B(
-              'Nothing useful: it records the CONTAINER\'s command, <code>sleep 600</code>, not what you did inside it. Only the free-text comment hints at the truth, so nobody can review or reproduce this image — which is the whole argument for Dockerfiles',
-              'Không gì hữu ích: nó ghi câu lệnh CỦA CONTAINER, tức <code>sleep 600</code>, chứ không ghi thứ bạn làm bên trong. Chỉ có dòng chú thích tự do là hé lộ sự thật, nên không ai duyệt hay dựng lại được cái ảnh này — và đó chính là toàn bộ lý lẽ của Dockerfile',
+              'Nothing useful about the change: it records the container\'s command (<code>sleep 600</code>), not what you ran inside it, leaving only the comment as a clue',
+              'Không gì hữu ích về thay đổi: nó ghi lệnh của container (<code>sleep 600</code>) chứ không ghi thứ bạn chạy bên trong, chỉ còn dòng chú thích làm manh mối',
             ),
             B(
-              'That the layer weighs 1.36MB, which on Alpine is enough to identify the package that produced it without needing any other information',
-              'Rằng cái tầng nặng 1,36MB, và trên Alpine chừng đó đủ để nhận ra gói nào đã sinh ra nó mà không cần thông tin nào khác',
+              'That the added layer weighs 1.36MB, which on Alpine uniquely identifies the exact <code>apk</code> package and version installed without needing any build recipe',
+              'Rằng tầng mới nặng 1,36MB, và trên Alpine con số đó đủ xác định chính xác gói <code>apk</code> cùng phiên bản đã cài mà không cần giữ lại công thức dựng nào',
             ),
             B(
               'That the image was produced by BuildKit from a Dockerfile, exactly as the second row of the history output confirms with its comment',
@@ -653,20 +653,20 @@ export default {
           ),
           options: [
             B(
-              'Container <code>a</code> is published on host port 80; the short form just leaves out the host address because it is the default one',
-              'Container <code>a</code> đang công bố ở cổng 80 của máy chủ; dạng viết ngắn chỉ bỏ đi địa chỉ máy chủ vì đó là địa chỉ mặc định',
+              'Container <code>a</code> is published directly on host port 80; <code>docker ps</code> drops the <code>0.0.0.0:80-&gt;</code> prefix whenever host and container ports match',
+              'Container <code>a</code> đang công bố thẳng ở cổng 80 của máy chủ; <code>docker ps</code> bỏ tiền tố <code>0.0.0.0:80-&gt;</code> mỗi khi cổng máy chủ trùng cổng container',
             ),
             B(
               'It is a leftover line from container <code>b</code>, because <code>docker ps</code> groups the PORTS column by image rather than by container',
               'Đó là dòng còn sót của container <code>b</code>, vì <code>docker ps</code> gộp cột PORTS theo ảnh chứ không theo container',
             ),
             B(
-              'Container <code>a</code> is reachable from the host on port 80, but only from localhost, which is why the address is omitted from the listing',
-              'Container <code>a</code> tiếp cận được từ máy chủ ở cổng 80, nhưng chỉ từ localhost, nên địa chỉ bị bỏ khỏi bản liệt kê',
+              'Container <code>a</code> is published on port 80 for <code>127.0.0.1</code> only, so Docker hides the host address from <code>docker ps</code> and <code>docker port</code>',
+              'Container <code>a</code> chỉ công bố cổng 80 cho riêng <code>127.0.0.1</code>, nên Docker ẩn địa chỉ máy chủ khỏi cả <code>docker ps</code> lẫn <code>docker port</code>',
             ),
             B(
-              'It is the image\'s EXPOSE metadata with no host mapping behind it — nothing at all is published for <code>a</code>, which is why <code>docker port</code> prints nothing, and <code>-P</code> is what turns that metadata into a real random host port',
-              'Đó là siêu dữ liệu EXPOSE của ảnh, phía sau không có ánh xạ máy chủ nào — <code>a</code> chẳng công bố gì cả, vì thế <code>docker port</code> không in gì, và <code>-P</code> mới là thứ biến siêu dữ liệu đó thành một cổng máy chủ ngẫu nhiên có thật',
+              'Only the image\'s <code>EXPOSE</code> metadata with no host mapping — nothing is published for <code>a</code> until you pass <code>-p</code> or <code>-P</code>',
+              'Chỉ là siêu dữ liệu <code>EXPOSE</code> của ảnh mà không có ánh xạ máy chủ — <code>a</code> chẳng công bố cổng nào cho tới khi bạn truyền <code>-p</code> hoặc <code>-P</code>',
             ),
           ],
           correct: 3,
@@ -696,12 +696,12 @@ export default {
           ),
           options: [
             B(
-              'Without <code>-i</code> the container\'s stdin is closed immediately, so <code>cat</code> reads EOF at once and prints nothing. In pipes and scripts use <code>-i</code> alone; add <code>-t</code> only when a human is typing',
-              'Không có <code>-i</code> thì stdin của container bị đóng ngay, nên <code>cat</code> đọc được EOF tức thì và không in gì. Trong đường ống và script hãy dùng riêng <code>-i</code>; chỉ thêm <code>-t</code> khi có người đang gõ',
+              'Without <code>-i</code>, Docker does not attach stdin to the container, so <code>cat</code> reads EOF immediately and prints nothing',
+              'Không có <code>-i</code>, Docker không nối stdin vào container nên <code>cat</code> đọc thấy EOF ngay lập tức và không in gì',
             ),
             B(
-              'The <code>cat</code> in busybox insists on a pseudo-terminal before it will read anything, so <code>-t</code> is the flag that is actually missing here',
-              '<code>cat</code> của busybox đòi phải có pseudo-terminal thì mới chịu đọc, nên <code>-t</code> mới là cờ thật sự còn thiếu ở đây',
+              'Busybox <code>cat</code> checks for a pseudo-terminal before reading piped data, so adding <code>-t</code> (or <code>-it</code>) is what makes the pipe work',
+              '<code>cat</code> của busybox kiểm tra có pseudo-terminal rồi mới chịu đọc dữ liệu từ đường ống, nên thêm <code>-t</code> (hoặc <code>-it</code>) mới chạy được',
             ),
             B(
               'The shell consumed the pipe before <code>docker</code> was even started, so the data never reached the daemon; a here-string would have worked',
@@ -751,8 +751,8 @@ export default {
               'Tên file nào xếp sau theo bảng chữ cái thì thắng, và mọi cờ <code>-e</code> trên dòng lệnh đều được áp trước khi đọc bất cứ file nào',
             ),
             B(
-              'Later <code>--env-file</code> files override earlier ones, and <code>-e</code> on the command line beats every file — the order is image ENV, then env files, then <code>-e</code>, then whatever the entrypoint script sets',
-              'File <code>--env-file</code> đứng sau đè lên file đứng trước, và <code>-e</code> trên dòng lệnh thắng mọi file — thứ tự là ENV của ảnh, rồi file env, rồi <code>-e</code>, rồi thứ mà script entrypoint đặt',
+              'Later <code>--env-file</code> flags override earlier ones, and any <code>-e</code> flag on the command line overrides every env file',
+              'Cờ <code>--env-file</code> đứng sau ghi đè file đứng trước, và cờ <code>-e</code> trên dòng lệnh luôn thắng mọi file env',
             ),
             B(
               'Docker merges the files and, when two of them disagree about a key, keeps the shorter of the two values so that a truncated line never wins',
@@ -765,8 +765,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Both halves of the output confirm the chain: <code>SHARED</code> came from the second file, <code>MODE</code> from the flag even though a file also set it. The other thing worth remembering about env files is that Docker reads them literally — no quote stripping, no <code>${VAR}</code> expansion, no <code>export</code>. A password that arrives wrapped in quote characters is one of the most common "the credentials are right but authentication fails" causes.',
-            'Cả hai nửa của output đều xác nhận chuỗi ưu tiên: <code>SHARED</code> ra từ file thứ hai, <code>MODE</code> ra từ cái cờ dù trong file cũng có đặt. Thứ nữa đáng nhớ về file env là Docker đọc chúng theo nghĩa đen — không bóc dấu nháy, không khai triển <code>${VAR}</code>, không có <code>export</code>. Một mật khẩu tới nơi mà còn dính cặp dấu nháy là một trong những nguyên nhân phổ biến nhất của "thông tin đăng nhập đúng mà xác thực vẫn hỏng".',
+            'Both halves of the output confirm the chain: <code>SHARED</code> came from the second file, <code>MODE</code> from the flag even though a file also set it. The full order is image <code>ENV</code>, then env files in order, then <code>-e</code>, then whatever the entrypoint script sets. The other thing worth remembering about env files is that Docker reads them literally — no quote stripping, no <code>${VAR}</code> expansion, no <code>export</code>. A password that arrives wrapped in quote characters is one of the most common "the credentials are right but authentication fails" causes.',
+            'Cả hai nửa của output đều xác nhận chuỗi ưu tiên: <code>SHARED</code> ra từ file thứ hai, <code>MODE</code> ra từ cái cờ dù trong file cũng có đặt. Thứ tự đầy đủ là <code>ENV</code> của ảnh, rồi các file env theo thứ tự, rồi <code>-e</code>, rồi thứ mà script entrypoint đặt. Thứ nữa đáng nhớ về file env là Docker đọc chúng theo nghĩa đen — không bóc dấu nháy, không khai triển <code>${VAR}</code>, không có <code>export</code>. Một mật khẩu tới nơi mà còn dính cặp dấu nháy là một trong những nguyên nhân phổ biến nhất của "thông tin đăng nhập đúng mà xác thực vẫn hỏng".',
           ),
         }),
 
@@ -831,26 +831,26 @@ export default {
           ),
           options: [
             B(
-              '<code>always</code> would have given up after the same three attempts, because the <code>:N</code> attempt limit applies to both policies in exactly the same way',
-              '<code>always</code> cũng bỏ cuộc sau đúng ba lần thử, vì giới hạn <code>:N</code> áp cho cả hai chính sách y như nhau',
+              '<code>always</code> also stops after three attempts, because <code>:N</code> applies to every policy; use <code>on-failure</code> for services to prevent infinite loops',
+              '<code>always</code> cũng dừng sau ba lần thử, vì giới hạn <code>:N</code> áp cho mọi chính sách như nhau; với dịch vụ hãy dùng <code>on-failure</code> để tránh vòng lặp vô hạn',
             ),
             B(
-              '<code>always</code> would have refused to start the container at all, because it requires the image to declare a HEALTHCHECK it can act on',
-              '<code>always</code> sẽ không cho container khởi chạy chút nào, vì nó đòi ảnh phải khai một HEALTHCHECK để nó dựa vào mà xử lý',
+              '<code>always</code> refuses to start unless the image declares a <code>HEALTHCHECK</code> to trigger restarts; use <code>on-failure</code> for services without health checks',
+              '<code>always</code> từ chối khởi chạy nếu ảnh không khai báo <code>HEALTHCHECK</code> để kích hoạt khởi động lại; với dịch vụ không có nó hãy dùng <code>on-failure</code>',
             ),
             B(
-              '<code>always</code> is identical to <code>on-failure</code> with no count attached, and neither of the two survives a reboot of the host machine',
-              '<code>always</code> giống hệt <code>on-failure</code> không kèm số đếm, và cả hai đều không sống sót qua một lần khởi động lại máy chủ',
+              '<code>always</code> matches <code>on-failure</code> with no count and neither survives a host reboot; use <code>no</code> so Docker restarts only on crashes',
+              '<code>always</code> giống hệt <code>on-failure</code> không số đếm và cả hai đều không qua được lần khởi động lại máy chủ; hãy dùng <code>no</code> để Docker chỉ bật lại khi sập',
             ),
             B(
-              '<code>always</code> keeps restarting with no cap and starts the container again at the next daemon start even if you stopped it by hand — for a service prefer <code>unless-stopped</code>, which is the same thing except that it remembers a deliberate stop',
-              '<code>always</code> khởi động lại mãi không có trần và còn chạy lại container ở lần tiến trình nền khởi động kế tiếp dù bạn đã tự tay dừng nó — với một dịch vụ hãy chọn <code>unless-stopped</code>, y hệt nhưng nó nhớ rằng bạn đã cố ý dừng',
+              '<code>always</code> restarts indefinitely and even revives manually stopped containers on daemon restart; use <code>unless-stopped</code> for services',
+              '<code>always</code> khởi động lại vô hạn và bật lại cả container bạn đã tự dừng khi daemon khởi động lại; dịch vụ nên dùng <code>unless-stopped</code>',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Measured: three attempts, then <code>exited</code> with the application\'s own code 1. Two things to carry away. <code>RestartCount</code> is a triage signal — anything non-zero deserves a look and a growing one is a crash loop in progress. And a restart policy reacts only to the process exiting: a container that is running but wedged (deadlocked, event loop blocked, pool exhausted) stays <code>Up</code> forever as far as Docker is concerned.',
-            'Đo được: ba lần thử, rồi <code>exited</code> với mã 1 của chính ứng dụng. Hai thứ mang về. <code>RestartCount</code> là một tín hiệu phân loại — khác không là đáng nhìn, mà tăng dần là một vòng xoáy sập đang diễn ra. Và chính sách khởi động lại chỉ phản ứng với việc tiến trình thoát: một container đang chạy nhưng kẹt cứng (khoá chết, vòng lặp sự kiện tắc, cạn bể kết nối) thì với Docker vẫn là <code>Up</code> mãi mãi.',
+            'Measured: three attempts, then <code>exited</code> with the application\'s own code 1. Unlike <code>always</code>, <code>unless-stopped</code> remembers when you stopped a container by hand so it will not restart on the next daemon start. Two more things to carry away. <code>RestartCount</code> is a triage signal — anything non-zero deserves a look and a growing one is a crash loop in progress. And a restart policy reacts only to the process exiting: a container that is running but wedged (deadlocked, event loop blocked, pool exhausted) stays <code>Up</code> forever as far as Docker is concerned.',
+            'Đo được: ba lần thử, rồi <code>exited</code> với mã 1 của chính ứng dụng. Khác với <code>always</code>, <code>unless-stopped</code> nhớ việc bạn đã tự tay dừng container nên sẽ không tự bật lại ở lần tiến trình nền khởi động kế tiếp. Hai thứ nữa mang về. <code>RestartCount</code> là một tín hiệu phân loại — khác không là đáng nhìn, mà tăng dần là một vòng xoáy sập đang diễn ra. Và chính sách khởi động lại chỉ phản ứng với việc tiến trình thoát: một container đang chạy nhưng kẹt cứng (khoá chết, vòng lặp sự kiện tắc, cạn bể kết nối) thì với Docker vẫn là <code>Up</code> mãi mãi.',
           ),
         }),
 
@@ -876,16 +876,16 @@ export default {
           ),
           options: [
             B(
-              'A user NAME has to exist in the image\'s <code>/etc/passwd</code>, while a numeric UID:GID never does — which is why the numeric form is the portable one, at the cost of a process with no passwd entry, so <code>whoami</code> fails and <code>$HOME</code> may be <code>/</code>',
-              'Một TÊN người dùng phải có sẵn trong <code>/etc/passwd</code> của ảnh, còn cặp UID:GID bằng số thì không cần — vì thế dạng số mới là dạng đi được khắp nơi, đổi lại tiến trình không có mục trong passwd nên <code>whoami</code> hỏng và <code>$HOME</code> có thể là <code>/</code>',
+              'A user name must exist in the image\'s <code>/etc/passwd</code>, whereas a numeric <code>UID:GID</code> needs no passwd entry at all',
+              'Tên người dùng phải có sẵn trong <code>/etc/passwd</code> của ảnh, còn cặp <code>UID:GID</code> bằng số không cần mục nào trong passwd',
             ),
             B(
-              'Alpine images do not implement the short <code>-u</code> flag and need the long <code>--user</code> spelling instead, which accepts both names and numbers',
-              'Ảnh Alpine không cài đặt cờ ngắn <code>-u</code> mà cần dạng dài <code>--user</code>, dạng này nhận cả tên lẫn số',
+              'Alpine images do not support the short <code>-u</code> flag for account names and require the long <code>--user</code> flag whenever you pass a username instead of numeric IDs',
+              'Ảnh Alpine không hỗ trợ cờ ngắn <code>-u</code> cho tên tài khoản mà đòi viết đủ cờ dài <code>--user</code> mỗi khi bạn truyền tên người dùng thay vì cặp số UID:GID',
             ),
             B(
-              'The name form only works when the image also carries a <code>USER</code> instruction naming the same account, and Alpine\'s Dockerfile carries none',
-              'Dạng tên chỉ chạy khi ảnh còn có một chỉ thị <code>USER</code> gọi đúng tài khoản đó, mà Dockerfile của Alpine thì không có',
+              'The name form works only when the image defines a matching <code>USER</code> instruction in its Dockerfile, while numeric IDs bypass that check on bare images like Alpine',
+              'Dạng tên chỉ hoạt động khi Dockerfile của ảnh có sẵn chỉ thị <code>USER</code> trùng tên đó, còn dạng số thì bỏ qua bước kiểm tra này trên những ảnh tối giản như Alpine',
             ),
             B(
               'Docker resolves user names against the HOST\'s <code>/etc/passwd</code>, and this particular host simply has no account called <code>node</code>',
@@ -894,8 +894,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'The name is resolved inside the image, not on the host. Numeric IDs always work because they need no entry anywhere, which is what makes <code>-u "$(id -u):$(id -g)"</code> the portable development form. The catch is real though: with a bare numeric UID there is no home directory, so npm, pip and git misbehave — <code>-e HOME=/tmp</code> is the usual patch. The proper fix is a <code>USER</code> instruction with a fixed UID in the Dockerfile, so development and production agree.',
-            'Cái tên được phân giải bên trong ảnh, không phải trên máy chủ. ID bằng số thì luôn chạy vì chúng không cần mục nào ở đâu cả, và đó là điều khiến <code>-u "$(id -u):$(id -g)"</code> thành dạng đi được khi phát triển. Nhưng cái giá là thật: với một UID trần thì không có thư mục nhà, nên npm, pip và git giở chứng — <code>-e HOME=/tmp</code> là miếng vá quen thuộc. Cách chữa đúng là một chỉ thị <code>USER</code> với UID cố định trong Dockerfile, để lúc phát triển và lúc chạy thật khớp nhau.',
+            'The name is resolved inside the image, not on the host. Numeric IDs always work because they need no entry anywhere, which is what makes <code>-u "$(id -u):$(id -g)"</code> the portable development form. The catch is real though: with a bare numeric UID there is no passwd entry or home directory, so <code>whoami</code> fails, <code>$HOME</code> may default to <code>/</code>, and npm, pip and git misbehave — <code>-e HOME=/tmp</code> is the usual patch. The proper fix is a <code>USER</code> instruction with a fixed UID in the Dockerfile, so development and production agree.',
+            'Cái tên được phân giải bên trong ảnh, không phải trên máy chủ. ID bằng số thì luôn chạy vì chúng không cần mục nào ở đâu cả, và đó là điều khiến <code>-u "$(id -u):$(id -g)"</code> thành dạng đi được khi phát triển. Nhưng cái giá là thật: với một UID trần thì không có mục trong passwd hay thư mục nhà, nên <code>whoami</code> hỏng, <code>$HOME</code> có thể rơi về <code>/</code>, và npm, pip, git giở chứng — <code>-e HOME=/tmp</code> là miếng vá quen thuộc. Cách chữa đúng là một chỉ thị <code>USER</code> với UID cố định trong Dockerfile, để lúc phát triển và lúc chạy thật khớp nhau.',
           ),
         }),
 
@@ -929,8 +929,8 @@ export default {
               'Nó chạy script entrypoint của ảnh mà không kèm tham số nào, và script tình cờ liệt kê thư mục hook của chính nó trước khi bàn giao cho nginx',
             ),
             B(
-              'It cleared the image\'s ENTRYPOINT, so the words after the image name became the entire command — the escape hatch for when an entrypoint script stands between you and the shell you want',
-              'Nó xoá trắng ENTRYPOINT của ảnh, nên mấy chữ sau tên ảnh trở thành toàn bộ câu lệnh — đây là lối thoát khi một script entrypoint đứng chắn giữa bạn và cái shell bạn cần',
+              'It cleared the image\'s <code>ENTRYPOINT</code>, so the words after the image name ran directly as the entire command rather than as script arguments',
+              'Nó xoá trắng <code>ENTRYPOINT</code> của ảnh, nên mấy chữ sau tên ảnh chạy thẳng thành toàn bộ câu lệnh thay vì làm tham số cho script',
             ),
             B(
               'It replaced the entrypoint with <code>/bin/sh</code>, which is what Docker substitutes whenever the value passed to the flag is an empty string',
@@ -1064,8 +1064,8 @@ export default {
           ),
           options: [
             B(
-              '<code>docker builder prune</code> (add <code>-a</code> to reclaim all 19.26GB) — Build Cache has ACTIVE 0, nothing references it by name, and the trade-off is only a slower next build',
-              '<code>docker builder prune</code> (thêm <code>-a</code> để thu hồi trọn 19,26GB) — Build Cache có ACTIVE 0, không gì tham chiếu nó bằng tên, và đánh đổi duy nhất là lượt dựng sau chậm hơn',
+              '<code>docker builder prune</code> (or with <code>-a</code> for all 19.26GB) — Build Cache has 0 active items and clearing it only makes the next build slower',
+              '<code>docker builder prune</code> (thêm <code>-a</code> để lấy trọn 19,26GB) — Build Cache có 0 mục đang dùng và xoá nó chỉ làm lượt dựng sau chậm hơn',
             ),
             B(
               '<code>docker system prune -a --volumes</code>, because it is the only command that reaches all four rows in a single pass and therefore frees the most space per keystroke',
@@ -1113,12 +1113,12 @@ export default {
           ),
           options: [
             B(
-              'The official alpine image ships a universal binary that carries machine code for both instruction sets, so no translation of any kind is taking place here',
-              'Ảnh alpine chính thức giao một tệp nhị phân đa năng mang mã máy cho cả hai tập lệnh, nên ở đây chẳng có phép dịch nào diễn ra cả',
+              'The official Alpine image ships fat multi-architecture binaries containing machine code for both CPUs, so the ARM kernel runs them natively with zero translation cost',
+              'Ảnh Alpine chính thức giao các tệp nhị phân đa kiến trúc chứa mã máy cho cả hai CPU, nên nhân ARM chạy chúng nguyên bản mà không tốn chi phí dịch mã nào',
             ),
             B(
-              '<code>binfmt_misc</code> runs x86_64 binaries via emulation/translation (QEMU, or Rosetta on Apple Silicon) — CPU overhead (often many times slower on QEMU) slows heavy CI',
-              '<code>binfmt_misc</code> chạy nhị phân x86_64 qua giả lập/dịch mã (QEMU hay Rosetta trên Apple Silicon) — tốn thêm CPU (thường chậm nhiều lần với QEMU), làm chậm CI nặng',
+              '<code>binfmt_misc</code> runs x86_64 binaries through emulation or translation (QEMU, or Rosetta on Apple Silicon), adding CPU overhead that slows heavy CI',
+              '<code>binfmt_misc</code> chạy nhị phân x86_64 qua giả lập hoặc dịch mã (QEMU hay Rosetta trên Apple Silicon), tốn thêm CPU khiến các lượt CI nặng chậm đi',
             ),
             B(
               'Docker recompiled the layers for arm64 while pulling them, which is exactly why the <code>--platform</code> pull took noticeably longer than the plain one',
@@ -1144,26 +1144,26 @@ export default {
           ),
           options: [
             B(
-              'Retry the job, because the counting window is only a few seconds long and a second attempt almost always lands on a fresh budget',
-              'Chạy lại công việc, vì cửa sổ đếm chỉ dài vài giây và lần thử thứ hai gần như luôn rơi vào một hạn mức mới',
+              'Add an automatic retry with a short delay, because Docker Hub resets the pull counter every few seconds so the next attempt usually gets a fresh quota',
+              'Thêm bước thử lại tự động sau vài giây chờ, vì Docker Hub đặt lại bộ đếm lượt kéo sau mỗi vài giây nên lần thử kế tiếp gần như luôn nhận được hạn mức mới',
             ),
             B(
               'Switch every base image to <code>:latest</code>, since the default tag is served from the CDN rather than counted against the registry quota',
               'Đổi mọi ảnh nền sang <code>:latest</code>, vì tag mặc định được phục vụ từ CDN chứ không tính vào hạn mức registry',
             ),
             B(
-              'Authenticate in CI: anonymous pulls are counted per source IP, so a runner pool or an office NAT shares one budget. <code>docker login</code> moves the count onto your account, and hosting your own images on GHCR plus a pull-through mirror removes most of the rest',
-              'Xác thực trong CI: lượt kéo ẩn danh được đếm theo IP nguồn, nên một dàn runner hay một NAT văn phòng dùng chung một hạn mức. <code>docker login</code> chuyển phần đếm sang tài khoản của bạn, còn đưa ảnh của mình lên GHCR cộng một gương kéo-xuyên-qua thì gỡ nốt phần lớn còn lại',
+              'Authenticate with <code>docker login</code> in CI: anonymous pulls share one limit per source IP, whereas logged-in pulls count against your account',
+              'Đăng nhập bằng <code>docker login</code> trong CI: lượt kéo ẩn danh dùng chung hạn mức theo IP nguồn, còn khi xác thực thì đếm theo tài khoản của bạn',
             ),
             B(
-              'Add <code>--pull=always</code> so that every job downloads a fresh copy instead of reusing a stale one that has already been counted against the quota',
-              'Thêm <code>--pull=always</code> để mỗi công việc tải một bản mới thay vì dùng lại bản cũ vốn đã bị tính vào hạn mức',
+              'Pass <code>--pull=always</code> to every build step so each runner downloads a clean manifest instead of tripping the quota by revalidating cached layers',
+              'Truyền <code>--pull=always</code> cho mọi bước dựng để mỗi runner tải một manifest sạch thay vì làm cạn hạn mức do phải xác thực lại các tầng nằm trong cache',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'The counting is per source IP for anonymous pulls, which is exactly why a shared NAT or a cloud runner pool hits it while your laptop never does. Note the last option is the opposite of a fix — <code>--pull=always</code> increases the number of pulls. You can read the numbers that apply to you right now out of the registry\'s own response headers (<code>ratelimit-limit</code>, <code>ratelimit-remaining</code>) rather than trusting any documentation, including the course\'s.',
-            'Phép đếm tính theo IP nguồn cho các lượt kéo ẩn danh, và đó đúng là lý do một NAT dùng chung hay một dàn runner đám mây đụng trần trong khi laptop của bạn thì không bao giờ. Để ý lựa chọn cuối là ngược lại của một cách chữa — <code>--pull=always</code> làm tăng số lượt kéo. Bạn đọc được con số đang áp cho mình ngay lúc này từ chính header phản hồi của registry (<code>ratelimit-limit</code>, <code>ratelimit-remaining</code>) thay vì tin bất kỳ tài liệu nào, kể cả tài liệu của khoá này.',
+            'The counting is per source IP for anonymous pulls, which is exactly why a shared NAT or a cloud runner pool hits it while your laptop never does. Hosting your own images on a registry like GHCR and running a pull-through mirror remove most of the remaining Hub pulls. Note the last option is the opposite of a fix — <code>--pull=always</code> increases the number of pulls. You can read the numbers that apply to you right now out of the registry\'s own response headers (<code>ratelimit-limit</code>, <code>ratelimit-remaining</code>) rather than trusting any documentation, including the course\'s.',
+            'Phép đếm tính theo IP nguồn cho các lượt kéo ẩn danh, và đó đúng là lý do một NAT dùng chung hay một dàn runner đám mây đụng trần trong khi laptop của bạn thì không bao giờ. Đưa ảnh của riêng bạn lên một registry như GHCR kết hợp gương kéo-xuyên-qua sẽ gỡ nốt phần lớn lượt kéo còn lại về Docker Hub. Để ý lựa chọn cuối là ngược lại của một cách chữa — <code>--pull=always</code> làm tăng số lượt kéo. Bạn đọc được con số đang áp cho mình ngay lúc này từ chính header phản hồi của registry (<code>ratelimit-limit</code>, <code>ratelimit-remaining</code>) thay vì tin bất kỳ tài liệu nào, kể cả tài liệu của khoá này.',
           ),
         }),
 
@@ -1209,8 +1209,8 @@ export default {
               'BuildKit từ chối chuyển bất cứ file đơn nào lớn hơn mười sáu megabyte và lặng lẽ để nó ngoài ngữ cảnh, nên <code>big.bin</code> và các kho nén trong <code>node_modules</code> tự động bị bỏ qua ở A; B to hơn chỉ vì <code>COPY . .</code> tắt bộ lọc kích thước đó cho cả thư mục',
             ),
             B(
-              'BuildKit transfers only the paths a COPY actually asks for, so a selective COPY never pays for the rest of the directory. B says <code>COPY . .</code>, so everything travels — and lands in the image. <code>.dockerignore</code> is still worth writing: it is what protects B, and what keeps <code>.git</code> and <code>.env</code> out of a published image',
-              'BuildKit chỉ chuyển những đường dẫn mà một lệnh COPY thật sự hỏi tới, nên một lệnh COPY có chọn lọc không bao giờ phải trả giá cho phần còn lại của thư mục. B viết <code>COPY . .</code> nên mọi thứ đi qua — và nằm luôn trong ảnh. <code>.dockerignore</code> vẫn đáng viết: nó là thứ bảo vệ B, và là thứ giữ <code>.git</code> với <code>.env</code> ở ngoài một ảnh đã công bố',
+              'BuildKit transfers only the paths a <code>COPY</code> actually asks for, so a selective copy never pays for the rest of the directory; B\'s <code>COPY . .</code> sends everything and bakes it into the image, so <code>.dockerignore</code> is still needed to keep <code>.git</code> and <code>.env</code> out',
+              'BuildKit chỉ chuyển những đường dẫn mà <code>COPY</code> thật sự hỏi tới, nên A không phải trả giá cho phần còn lại của thư mục; B dùng <code>COPY . .</code> nên đưa mọi thứ vào ảnh, và <code>.dockerignore</code> vẫn cần để giữ <code>.git</code> với <code>.env</code> ở ngoài',
             ),
           ],
           correct: 3,
@@ -1246,8 +1246,8 @@ export default {
           ),
           options: [
             B(
-              'Every RUN is a fresh shell in its own layer, so the <code>cd</code> is discarded when that instruction ends and the next one starts in the previous working directory — <code>WORKDIR</code> is the stateful instruction, and <code>ENV</code> replaces <code>RUN export</code> the same way',
-              'Mỗi RUN là một shell mới trong tầng riêng của nó, nên lệnh <code>cd</code> bị vứt khi chỉ thị đó kết thúc và chỉ thị sau bắt đầu ở thư mục làm việc cũ — <code>WORKDIR</code> mới là chỉ thị có trạng thái, và <code>ENV</code> thay cho <code>RUN export</code> theo đúng kiểu ấy',
+              'Each <code>RUN</code> starts a fresh shell in its own layer, so <code>cd</code> ends with that step and the next <code>RUN</code> starts in <code>/</code>; use <code>WORKDIR</code> to persist the directory',
+              'Mỗi <code>RUN</code> mở một shell mới ở tầng riêng nên lệnh <code>cd</code> mất khi bước đó xong và <code>RUN</code> sau lại bắt đầu ở <code>/</code>; phải dùng <code>WORKDIR</code> để giữ thư mục',
             ),
             B(
               'BuildKit reorders independent RUN instructions to improve cache reuse, so the <code>echo</code> was executed before the <code>cd</code> had a chance to take effect',
@@ -1264,8 +1264,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'The dangerous part is that this does not fail. The build is green and the image quietly has its files in the wrong place, which you discover at run time. <code>WORKDIR /app</code> is stateful across instructions and creates the directory if it is missing; that is the instruction to use. Where two commands genuinely belong together — install and clean up, for instance — chain them inside one RUN with <code>&&</code> so they also share one layer.',
-            'Chỗ nguy hiểm là nó không hề báo hỏng. Lượt dựng vẫn xanh và cái ảnh lặng lẽ để file sai chỗ, tới lúc chạy bạn mới phát hiện. <code>WORKDIR /app</code> có trạng thái xuyên qua các chỉ thị và tự tạo thư mục nếu chưa có; đó là chỉ thị nên dùng. Chỗ nào hai câu lệnh thật sự thuộc về nhau — chẳng hạn cài đặt và dọn dẹp — thì nối chúng trong cùng một RUN bằng <code>&&</code> để chúng dùng chung một tầng.',
+            'The dangerous part is that this does not fail. The build is green and the image quietly has its files in the wrong place, which you discover at run time. <code>WORKDIR /app</code> is stateful across instructions and creates the directory if it is missing; that is the instruction to use. (Similarly, use <code>ENV</code> instead of <code>RUN export</code> so variables persist across layers.) Where two commands genuinely belong together — install and clean up, for instance — chain them inside one RUN with <code>&&</code> so they also share one layer.',
+            'Chỗ nguy hiểm là nó không hề báo hỏng. Lượt dựng vẫn xanh và cái ảnh lặng lẽ để file sai chỗ, tới lúc chạy bạn mới phát hiện. <code>WORKDIR /app</code> có trạng thái xuyên qua các chỉ thị và tự tạo thư mục nếu chưa có; đó là chỉ thị nên dùng. (Tương tự, hãy dùng <code>ENV</code> thay cho <code>RUN export</code> để biến môi trường giữ nguyên qua các tầng.) Chỗ nào hai câu lệnh thật sự thuộc về nhau — chẳng hạn cài đặt và dọn dẹp — thì nối chúng trong cùng một RUN bằng <code>&&</code> để chúng dùng chung một tầng.',
           ),
         }),
 
@@ -1295,8 +1295,8 @@ export default {
               'ADD không chép được cả kho nén thành một file nên lùi về việc giải nén những mục nào nó đọc được trước khi bỏ cuộc',
             ),
             B(
-              'ADD auto-extracts local tar archives while COPY copies the file as-is — that surprise, plus ADD\'s URL fetch verifying no checksum by default, is why COPY is the default choice',
-              'ADD tự giải nén kho tar cục bộ còn COPY chép nguyên file — cái bất ngờ đó, cộng với việc ADD tải URL mặc định không kiểm tổng, là lý do COPY là lựa chọn mặc định',
+              '<code>ADD</code> automatically unpacks local tar archives while <code>COPY</code> transfers the file untouched, which is why <code>COPY</code> is preferred unless you want extraction',
+              '<code>ADD</code> tự động giải nén các kho tar cục bộ còn <code>COPY</code> chép nguyên tệp, nên <code>COPY</code> là lựa chọn mặc định trừ khi bạn muốn giải nén',
             ),
             B(
               'COPY has no support for compressed files, so it stored only the file name as a placeholder and the real contents never entered the image at all',
@@ -1454,16 +1454,16 @@ export default {
           ),
           options: [
             B(
-              '<code>npm ci</code> saw NODE_ENV=production and skipped devDependencies, so <code>tsc</code> was never installed — set NODE_ENV=production after the build or only in the final stage',
-              '<code>npm ci</code> thấy NODE_ENV=production nên bỏ qua devDependencies khiến <code>tsc</code> chưa được cài — hãy đặt NODE_ENV=production sau khi dựng hoặc chỉ ở stage cuối',
+              '<code>npm ci</code> skipped <code>devDependencies</code> because <code>NODE_ENV=production</code> was set too early; move that <code>ENV</code> after the build or to the final stage',
+              '<code>npm ci</code> bỏ qua <code>devDependencies</code> vì <code>NODE_ENV=production</code> đặt quá sớm; hãy dời dòng <code>ENV</code> đó ra sau bước dựng hoặc sang stage cuối',
             ),
             B(
               'Inside a container <code>typescript</code> has to be a production dependency, because Docker installs from the lockfile rather than from <code>package.json</code>',
               'Bên trong container thì <code>typescript</code> phải là thư viện production, vì Docker cài từ lockfile chứ không từ <code>package.json</code>',
             ),
             B(
-              'The <code>node_modules</code> directory was excluded from the build context, so the packages that <code>npm ci</code> installed never reached the next layer',
-              'Thư mục <code>node_modules</code> bị loại khỏi ngữ cảnh dựng, nên các gói mà <code>npm ci</code> cài chưa từng tới được tầng kế tiếp',
+              'The <code>node_modules</code> folder was excluded by <code>.dockerignore</code>, so packages installed by <code>npm ci</code> never reached the next layer; remove that ignore rule',
+              'Thư mục <code>node_modules</code> bị <code>.dockerignore</code> loại khỏi ngữ cảnh nên gói mà <code>npm ci</code> cài không sang được tầng sau; hãy bỏ dòng đó khỏi file ignore',
             ),
             B(
               '<code>npm ci</code> does not link executables into <code>node_modules/.bin</code>, so a script that calls a binary by name has to spell out the full path instead',
@@ -1503,20 +1503,20 @@ export default {
           ),
           options: [
             B(
-              'Whatever appears last on the command line always wins, and <code>--entrypoint</code> is simply a way of renaming the program that ends up running',
-              'Thứ xuất hiện cuối cùng trên dòng lệnh luôn thắng, còn <code>--entrypoint</code> chỉ là một cách đổi tên chương trình rốt cuộc được chạy',
+              'Whatever comes last on the command line always overrides earlier tokens, and <code>--entrypoint</code> simply prefixes a program before whatever <code>CMD</code> the image defines',
+              'Thứ xuất hiện cuối trên dòng lệnh luôn ghi đè phần trước, còn <code>--entrypoint</code> chỉ ghép thêm một chương trình vào trước giá trị <code>CMD</code> có sẵn của ảnh',
             ),
             B(
-              'ENTRYPOINT is the program and CMD is its default arguments; anything after the image name REPLACES CMD and is appended to ENTRYPOINT — and <code>--entrypoint</code> replaces the program, so what follows the image name becomes the new CMD',
-              'ENTRYPOINT là chương trình còn CMD là tham số mặc định của nó; mọi thứ sau tên ảnh THAY THẾ CMD và được nối vào sau ENTRYPOINT — còn <code>--entrypoint</code> thay chính chương trình, nên phần sau tên ảnh trở thành CMD mới',
+              '<code>ENTRYPOINT</code> sets the command and <code>CMD</code> its default args; trailing args replace <code>CMD</code>, while <code>--entrypoint</code> swaps the command and clears <code>CMD</code>',
+              '<code>ENTRYPOINT</code> là lệnh chính còn <code>CMD</code> là tham số mặc định; phần sau tên ảnh thay <code>CMD</code>, còn <code>--entrypoint</code> đổi lệnh chính và xoá <code>CMD</code>',
             ),
             B(
               'CMD and ENTRYPOINT are concatenated only when neither of the two is written in exec form, and in exec form the later instruction silently wins',
               'CMD và ENTRYPOINT chỉ được nối lại khi cả hai đều không viết ở dạng exec, còn ở dạng exec thì chỉ thị đứng sau lặng lẽ thắng',
             ),
             B(
-              'Arguments after the image name replace ENTRYPOINT while CMD survives as the default, which is why the third run printed both of its words',
-              'Tham số sau tên ảnh thay thế ENTRYPOINT còn CMD sống sót làm giá trị mặc định, và đó là lý do lượt chạy thứ ba in ra cả hai chữ của nó',
+              'Trailing arguments replace <code>ENTRYPOINT</code> while <code>CMD</code> stays appended as a fallback, and <code>--entrypoint</code> is required whenever you pass flags like <code>-c</code>',
+              'Tham số sau tên ảnh thay thế <code>ENTRYPOINT</code> còn <code>CMD</code> vẫn được giữ làm dự phòng, và <code>--entrypoint</code> chỉ cần khi bạn muốn truyền thêm cờ như <code>-c</code>',
             ),
           ],
           correct: 1,

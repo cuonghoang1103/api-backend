@@ -1,0 +1,547 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-1-5-do-muc-hien-tai",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-1-5-do-muc-hien-tai"
+  },
+  "exercises": [
+    {
+      "title": "Does one hour hide a closing habit?",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "counting",
+        "integer math"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>At Co Trang, 72% of closed tickets were closed between 17:00 and 17:59 because the team clears the queue before going home. Before you trust a time column, check whether one hour holds too large a share. Given <code>hours</code> (each entry is an hour from 0 to 23) and an integer threshold <code>minSharePct</code> (from 1 to 100), find the hour with the most entries. If its share is <strong>at least</strong> <code>minSharePct</code>% of all entries, return that hour; otherwise return <code>-1</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>If <code>hours</code> is empty, return <code>-1</code>.</li>\n  <li>If two or more hours tie for the highest count, choose the <strong>earliest</strong> (smallest) hour.</li>\n  <li>Use exact integer math without rounding: count <code>c</code> out of <code>n</code> meets <code>minSharePct</code>% if and only if <code>c × 100 &gt;= n × minSharePct</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ở Cò Trắng, 72% số phiếu đã đóng rơi vào khung 17 giờ vì cả nhóm dọn hộp phiếu một lượt trước khi về. Trước khi tin một cột thời gian, hãy kiểm xem có giờ nào gom phần quá lớn không. Cho mảng <code>hours</code> (mỗi phần tử là một giờ từ 0 tới 23) và ngưỡng phần trăm nguyên <code>minSharePct</code> (từ 1 tới 100), tìm giờ xuất hiện nhiều nhất. Nếu tỉ lệ của giờ đó đạt <strong>ít nhất</strong> <code>minSharePct</code>% trên tổng số dòng, trả về giờ đó; ngược lại trả về <code>-1</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Nếu <code>hours</code> rỗng, trả về <code>-1</code>.</li>\n  <li>Nếu nhiều giờ có cùng số lượt cao nhất, chọn giờ <strong>sớm nhất</strong> (nhỏ nhất).</li>\n  <li>So sánh nguyên chính xác, không làm tròn: số đếm <code>c</code> trên tổng <code>n</code> đạt <code>minSharePct</code>% khi và chỉ khi <code>c × 100 &gt;= n × minSharePct</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "suspiciousHour([9,10,17,17,17,17,17], 50)",
+          "output": "17",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Use an array of 24 counters (0 through 23) to count how many tickets fall into each hour.|||Dùng một mảng 24 bộ đếm (từ 0 tới 23) để đếm số phiếu rơi vào từng giờ.",
+        "Scan hours from 0 to 23 and update the best hour only when <code>counts[h] &gt; bestCount</code> so ties stay with the earlier hour.|||Quét từ 0 tới 23 và chỉ cập nhật khi <code>counts[h] &gt; bestCount</code> để khi bằng nhau thì giữ giờ sớm hơn.",
+        "Check the threshold with cross-multiplication: <code>bestCount * 100 &gt;= hours.length * minSharePct</code>.|||Kiểm ngưỡng bằng cách nhân chéo: <code>bestCount * 100 &gt;= hours.length * minSharePct</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** hours: integers 0..23. Returns earliest peak hour if its share >= minSharePct%, else -1 */\nfunction suspiciousHour(hours, minSharePct) {\n  // Write your solution here\n  return -1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function suspiciousHour(hours, minSharePct) {\n  if (hours.length === 0) return -1;\n  const counts = new Array(24).fill(0);\n  for (let i = 0; i < hours.length; i++) counts[hours[i]]++;\n  let bestHour = 0;\n  let bestCount = counts[0];\n  for (let h = 1; h < 24; h++) {\n    if (counts[h] > bestCount) {\n      bestCount = counts[h];\n      bestHour = h;\n    }\n  }\n  return bestCount * 100 >= hours.length * minSharePct ? bestHour : -1;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Before building a baseline from a timestamp column, inspect its hourly bars. A single tall spike usually marks an end-of-day cleanup habit or a nightly batch job, not when problems were actually solved.</p>",
+      "solutionExplanationHtmlVi": "<p>Trước khi dựng mức ban đầu từ một cột thời gian, hãy xem cột giờ của nó. Một cột cao vọt thường là dấu của thói quen dọn phiếu cuối ngày hoặc tác vụ chạy đêm, chứ không phải lúc việc thật sự xong.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: suspiciousHour([9,10,17,17,17,17,17], 50)",
+              "vi": "Ca 1"
+            },
+            "goi": "suspiciousHour([9,10,17,17,17,17,17], 50)",
+            "mongDoi": 17,
+            "du": {
+              "args": [
+                [
+                  9,
+                  10,
+                  17,
+                  17,
+                  17,
+                  17,
+                  17
+                ],
+                50
+              ],
+              "mong": 17
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: suspiciousHour([9,10,11,14,15,16], 30)",
+              "vi": "Ca 2"
+            },
+            "goi": "suspiciousHour([9,10,11,14,15,16], 30)",
+            "mongDoi": -1,
+            "du": {
+              "args": [
+                [
+                  9,
+                  10,
+                  11,
+                  14,
+                  15,
+                  16
+                ],
+                30
+              ],
+              "mong": -1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: suspiciousHour([12,17,12,17], 50)",
+              "vi": "Ca 3"
+            },
+            "goi": "suspiciousHour([12,17,12,17], 50)",
+            "mongDoi": 12,
+            "du": {
+              "args": [
+                [
+                  12,
+                  17,
+                  12,
+                  17
+                ],
+                50
+              ],
+              "mong": 12
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "suspiciousHour([], 50)",
+            "mongDoi": -1,
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                50
+              ],
+              "mong": -1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "suspiciousHour([17,17,9], 67)",
+            "mongDoi": -1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  17,
+                  17,
+                  9
+                ],
+                67
+              ],
+              "mong": -1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "suspiciousHour([0,0,0], 100)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                100
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "suspiciousHour([17,10,17,10,17,10], 50)",
+            "mongDoi": 10,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  17,
+                  10,
+                  17,
+                  10,
+                  17,
+                  10
+                ],
+                50
+              ],
+              "mong": 10
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "suspiciousHour",
+          "kieu": "(int[] hours, int minSharePct) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int suspiciousHour(int[] hours, int minSharePct) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def suspiciousHour(self, hours: List[int], minSharePct: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Rounding percentages with <code>Math.round</code>: 2 out of 3 is 66.67%, which rounds up to 67% even though it is below 67%.|||Làm tròn phần trăm bằng <code>Math.round</code>: 2 trên 3 là 66,67%, bị làm tròn lên 67% dù thật ra nhỏ hơn 67%."
+        },
+        {
+          "loi": "Using <code>&gt;=</code> while scanning hours 0..23, which returns the latest tied hour instead of the earliest.|||Dùng <code>&gt;=</code> khi quét giờ 0..23, trả về giờ muộn nhất thay vì sớm nhất khi bằng nhau."
+        },
+        {
+          "loi": "Returning <code>0</code> instead of <code>-1</code> when no hour qualifies, or confusing hour <code>0</code> with \"none\".|||Trả về <code>0</code> thay vì <code>-1</code> khi không có giờ nào đạt, hoặc nhầm giờ <code>0</code> với \"không có\"."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "baseline",
+          "vi": "mức ban đầu"
+        },
+        {
+          "en": "hourly distribution",
+          "vi": "phân bố theo giờ"
+        }
+      ]
+    },
+    {
+      "title": "How many customers had to ask again?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [
+        "grouping",
+        "sorting",
+        "time windows"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>To measure how often Co Trang customers have to follow up, you count repeat tickets about the same order within a short window (for example, 6 hours = 360 minutes). Given parallel lists <code>orders</code> (order code, or <code>\"\"</code> if missing) and <code>openedAt</code> (minute each ticket opened), plus a non-negative integer <code>windowMins</code>, count how many tickets are <strong>repeat questions</strong>. Ticket <em>i</em> is a repeat question if <code>orders[i]</code> is not empty and there is an earlier ticket <em>j</em> for the same order — meaning <code>openedAt[j] &lt; openedAt[i]</code>, or <code>openedAt[j] === openedAt[i]</code> with <code>j &lt; i</code> — such that <code>openedAt[i] - openedAt[j] &lt;= windowMins</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return <code>0</code> if <code>orders</code> is empty.</li>\n  <li>Ignore tickets whose order code is <code>\"\"</code>.</li>\n  <li><code>openedAt</code> is <strong>not</strong> guaranteed to be sorted, and timestamps are non-negative integers.</li>\n  <li>Compare against the most recent earlier ticket for that order: with tickets at 100, 200, and 500 and <code>windowMins = 360</code>, both 200 and 500 count as repeats.</li>\n</ul>",
+      "problemHtmlVi": "<p>Để đo xem khách ở Cò Trắng phải hỏi lại nhiều tới đâu, bạn đếm những phiếu hỏi lặp về cùng một đơn trong một khoảng thời gian ngắn (ví dụ 6 giờ = 360 phút). Cho hai mảng song song <code>orders</code> (mã đơn, hoặc <code>\"\"</code> nếu để trống) và <code>openedAt</code> (phút mở từng phiếu), cùng số nguyên không âm <code>windowMins</code>, hãy đếm có bao nhiêu phiếu là <strong>phiếu hỏi lại</strong>. Phiếu <em>i</em> là phiếu hỏi lại nếu <code>orders[i]</code> khác rỗng và tồn tại một phiếu trước đó <em>j</em> của cùng đơn — tức <code>openedAt[j] &lt; openedAt[i]</code>, hoặc <code>openedAt[j] === openedAt[i]</code> với <code>j &lt; i</code> — sao cho <code>openedAt[i] - openedAt[j] &lt;= windowMins</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về <code>0</code> nếu <code>orders</code> rỗng.</li>\n  <li>Bỏ qua các phiếu có mã đơn là <code>\"\"</code>.</li>\n  <li><code>openedAt</code> <strong>không</strong> chắc đã sắp theo thời gian, và mọi mốc phút đều là số nguyên không âm.</li>\n  <li>So với phiếu gần nhất trước đó của cùng đơn: nếu có các phiếu ở phút 100, 200 và 500 với <code>windowMins = 360</code>, cả 200 lẫn 500 đều tính là hỏi lại.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "repeatQuestions([\"CT118002\",\"CT118004\",\"CT118002\",\"CT118002\"], [60,70,180,480], 360)",
+          "output": "2",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Group the <code>openedAt</code> times by non-empty order code.|||Gom các mốc <code>openedAt</code> theo từng mã đơn khác rỗng.",
+        "Sort each order’s times numerically with <code>(a, b) =&gt; a - b</code>. Ticket <code>k &gt;= 1</code> has an earlier ticket within <code>windowMins</code> if and only if <code>times[k] - times[k - 1] &lt;= windowMins</code>.|||Sắp các mốc của từng đơn tăng dần bằng <code>(a, b) =&gt; a - b</code>. Phiếu thứ <code>k &gt;= 1</code> có phiếu trước đó trong vòng <code>windowMins</code> khi và chỉ khi <code>times[k] - times[k - 1] &lt;= windowMins</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Counts non-empty-order tickets with an earlier same-order ticket within windowMins (inclusive) */\nfunction repeatQuestions(orders, openedAt, windowMins) {\n  // Write your solution here\n  return 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function repeatQuestions(orders, openedAt, windowMins) {\n  const byOrder = new Map();\n  for (let i = 0; i < orders.length; i++) {\n    if (orders[i] === '') continue;\n    if (!byOrder.has(orders[i])) byOrder.set(orders[i], []);\n    byOrder.get(orders[i]).push(openedAt[i]);\n  }\n  let repeats = 0;\n  for (const times of byOrder.values()) {\n    times.sort((a, b) => a - b);\n    for (let k = 1; k < times.length; k++) {\n      if (times[k] - times[k - 1] <= windowMins) repeats++;\n    }\n  }\n  return repeats;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Repeat questions show whether the first answer actually helped. Reporting this count together with the share of blank order codes (\"at least 81\") tells the customer both what you proved and which way the truth leans.</p>",
+      "solutionExplanationHtmlVi": "<p>Số phiếu hỏi lại cho biết câu trả lời đầu có thật sự giúp được khách không. Báo con số này kèm tỉ lệ phiếu thiếu mã (\"ít nhất 81\") giúp khách thấy cả điều bạn chứng minh được lẫn hướng lệch của thực tế.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: repeatQuestions([\"CT118002\",\"CT118004\",\"CT118002\",\"CT118002\"], [60,70,180,480], 360)",
+              "vi": "Ca 1"
+            },
+            "goi": "repeatQuestions([\"CT118002\",\"CT118004\",\"CT118002\",\"CT118002\"], [60,70,180,480], 360)",
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                [
+                  "CT118002",
+                  "CT118004",
+                  "CT118002",
+                  "CT118002"
+                ],
+                [
+                  60,
+                  70,
+                  180,
+                  480
+                ],
+                360
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: repeatQuestions([\"CT118001\",\"\",\"\",\"CT118001\"], [100,105,110,500], 360)",
+              "vi": "Ca 2"
+            },
+            "goi": "repeatQuestions([\"CT118001\",\"\",\"\",\"CT118001\"], [100,105,110,500], 360)",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  "CT118001",
+                  "",
+                  "",
+                  "CT118001"
+                ],
+                [
+                  100,
+                  105,
+                  110,
+                  500
+                ],
+                360
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: repeatQuestions([\"CT118005\",\"CT118005\"], [460,100], 360)",
+              "vi": "Ca 3"
+            },
+            "goi": "repeatQuestions([\"CT118005\",\"CT118005\"], [460,100], 360)",
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                [
+                  "CT118005",
+                  "CT118005"
+                ],
+                [
+                  460,
+                  100
+                ],
+                360
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "repeatQuestions([], [], 360)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [],
+                360
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "repeatQuestions([\"CT118007\",\"CT118007\",\"CT118007\"], [90,90,90], 0)",
+            "mongDoi": 2,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "CT118007",
+                  "CT118007",
+                  "CT118007"
+                ],
+                [
+                  90,
+                  90,
+                  90
+                ],
+                0
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "repeatQuestions([\"CT118008\",\"CT118008\",\"CT118008\"], [1000,90,1200], 250)",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "CT118008",
+                  "CT118008",
+                  "CT118008"
+                ],
+                [
+                  1000,
+                  90,
+                  1200
+                ],
+                250
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "repeatQuestions([\"CT118003\",\"CT118003\",\"CT118009\",\"CT118009\",\"CT118003\"], [500,100,300,300,460], 360)",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "CT118003",
+                  "CT118003",
+                  "CT118009",
+                  "CT118009",
+                  "CT118003"
+                ],
+                [
+                  500,
+                  100,
+                  300,
+                  300,
+                  460
+                ],
+                360
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "repeatQuestions([\"CT118006\",\"CT118006\",\"CT118010\",\"CT118010\",\"CT118010\"], [900,100,900,100,950], 200)",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "CT118006",
+                  "CT118006",
+                  "CT118010",
+                  "CT118010",
+                  "CT118010"
+                ],
+                [
+                  900,
+                  100,
+                  900,
+                  100,
+                  950
+                ],
+                200
+              ],
+              "mong": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "repeatQuestions",
+          "kieu": "(string[] orders, int[] openedAt, int windowMins) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int repeatQuestions(String[] orders, int[] openedAt, int windowMins) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def repeatQuestions(self, orders: List[str], openedAt: List[int], windowMins: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Comparing every ticket only to the first ticket of that order instead of the latest earlier one.|||Chỉ so mọi phiếu với phiếu đầu tiên của đơn đó thay vì phiếu gần nhất trước nó."
+        },
+        {
+          "loi": "Counting blank order codes <code>\"\"</code> as repeats of each other.|||Đếm các phiếu trống mã <code>\"\"</code> như thể chúng cùng một đơn."
+        },
+        {
+          "loi": "Assuming <code>openedAt</code> is already sorted, or using <code>&lt;</code> instead of <code>&lt;=</code> on <code>windowMins</code>.|||Tưởng <code>openedAt</code> đã sắp sẵn, hoặc dùng <code>&lt;</code> thay vì <code>&lt;=</code> với <code>windowMins</code>."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "lower bound",
+          "vi": "cận dưới"
+        },
+        {
+          "en": "follow-up ticket",
+          "vi": "phiếu hỏi lại"
+        }
+      ]
+    }
+  ]
+}

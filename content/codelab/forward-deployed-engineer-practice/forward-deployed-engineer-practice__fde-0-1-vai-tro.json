@@ -1,0 +1,619 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-0-1-vai-tro",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-0-1-vai-tro"
+  },
+  "exercises": [
+    {
+      "title": "How much time went to side favors?",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 9,
+      "points": 10,
+      "concepts": [
+        "filtering",
+        "set"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>At Co Trang Delivery, people ask you for small favors alongside your agreed project work: fixing a printer, tweaking a spreadsheet, or pulling a one-off report. You log each request in two lists of the same length: <code>requestTags[i]</code> is its category tag, and <code>minutes[i]</code> is how many minutes you spent on it. Any request whose tag is <strong>not</strong> in <code>scopeTags</code> is a side favor. Return <code>[favorCount, favorMinutes]</code>: how many requests were side favors, and the total minutes spent on them.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Tag matching is exact (case-sensitive).</li>\n  <li>If <code>requestTags</code> is empty, or every request is in scope, return <code>[0, 0]</code>.</li>\n  <li>A side favor with <code>0</code> minutes still counts toward <code>favorCount</code>. <code>scopeTags</code> may be empty or contain duplicates.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ở Chuyển phát Cò Trắng, mọi người nhờ bạn làm vài việc vặt xen giữa dự án đã thống nhất: sửa máy in, chỉnh bảng tính, hay xuất một báo cáo lẻ. Bạn ghi từng yêu cầu vào hai danh sách cùng độ dài: <code>requestTags[i]</code> là nhãn phân loại, còn <code>minutes[i]</code> là số phút bạn bỏ ra. Yêu cầu nào có nhãn <strong>không</strong> nằm trong <code>scopeTags</code> thì là việc vặt ngoài phạm vi. Trả về <code>[favorCount, favorMinutes]</code>: số yêu cầu ngoài phạm vi và tổng số phút bạn đã dành cho chúng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>So khớp nhãn chính xác (phân biệt chữ hoa, chữ thường).</li>\n  <li>Nếu <code>requestTags</code> rỗng, hoặc mọi yêu cầu đều nằm trong phạm vi, trả về <code>[0, 0]</code>.</li>\n  <li>Việc vặt tốn <code>0</code> phút vẫn được tính vào <code>favorCount</code>. <code>scopeTags</code> có thể rỗng hoặc có nhãn trùng nhau.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "countSideFavors([\"draft-fix\",\"printer\",\"scan-sync\",\"excel-report\"], [40,25,60,35], [\"draft-fix\",\"scan-sync\"])",
+          "output": "[2,60]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Put <code>scopeTags</code> into a set first so checking each request is fast and clear.|||Đưa <code>scopeTags</code> vào một tập hợp trước để kiểm tra từng yêu cầu cho gọn.",
+        "Loop through the requests once, and when a tag is not in the set, add 1 to the count and add <code>minutes[i]</code> to the total.|||Duyệt qua danh sách yêu cầu một lượt; khi nhãn không có trong tập hợp, cộng 1 vào số đếm và cộng <code>minutes[i]</code> vào tổng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns [favorCount, favorMinutes] for requests whose tag is not in scopeTags */\nfunction countSideFavors(requestTags, minutes, scopeTags) {\n  // Write your solution here\n  return [0, 0];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function countSideFavors(requestTags, minutes, scopeTags) {\n  const allowed = new Set(scopeTags);\n  let favorCount = 0;\n  let favorMinutes = 0;\n  for (let i = 0; i < requestTags.length; i++) {\n    if (!allowed.has(requestTags[i])) {\n      favorCount++;\n      favorMinutes += minutes[i];\n    }\n  }\n  return [favorCount, favorMinutes];\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>Saying yes to small favors feels polite until they quietly eat half your week. Logging every request against the agreed scope gives you plain numbers for a calm conversation.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Gật đầu với từng việc vặt nghe rất lịch sự cho tới khi chúng âm thầm ăn hết nửa tuần của bạn. Ghi lại mọi yêu cầu rồi so với phạm vi giúp bạn có con số rõ ràng để trao đổi nhẹ nhàng.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: countSideFavors([\"draft-fix\",\"printer\",\"scan-sync\",\"excel-report\"], [40,25,60,35], [\"dr...",
+              "vi": "Ca 1"
+            },
+            "goi": "countSideFavors([\"draft-fix\",\"printer\",\"scan-sync\",\"excel-report\"], [40,25,60,35], [\"draft-fix\",\"scan-sync\"])",
+            "mongDoi": [
+              2,
+              60
+            ],
+            "du": {
+              "args": [
+                [
+                  "draft-fix",
+                  "printer",
+                  "scan-sync",
+                  "excel-report"
+                ],
+                [
+                  40,
+                  25,
+                  60,
+                  35
+                ],
+                [
+                  "draft-fix",
+                  "scan-sync"
+                ]
+              ],
+              "mong": [
+                2,
+                60
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: countSideFavors([\"draft-fix\",\"scan-sync\"], [30,45], [\"draft-fix\",\"scan-sync\",\"runbook\"])",
+              "vi": "Ca 2"
+            },
+            "goi": "countSideFavors([\"draft-fix\",\"scan-sync\"], [30,45], [\"draft-fix\",\"scan-sync\",\"runbook\"])",
+            "mongDoi": [
+              0,
+              0
+            ],
+            "du": {
+              "args": [
+                [
+                  "draft-fix",
+                  "scan-sync"
+                ],
+                [
+                  30,
+                  45
+                ],
+                [
+                  "draft-fix",
+                  "scan-sync",
+                  "runbook"
+                ]
+              ],
+              "mong": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: countSideFavors([\"printer\",\"printer\",\"wifi\"], [15,20,10], [\"draft-fix\"])",
+              "vi": "Ca 3"
+            },
+            "goi": "countSideFavors([\"printer\",\"printer\",\"wifi\"], [15,20,10], [\"draft-fix\"])",
+            "mongDoi": [
+              3,
+              45
+            ],
+            "du": {
+              "args": [
+                [
+                  "printer",
+                  "printer",
+                  "wifi"
+                ],
+                [
+                  15,
+                  20,
+                  10
+                ],
+                [
+                  "draft-fix"
+                ]
+              ],
+              "mong": [
+                3,
+                45
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "countSideFavors([], [], [\"draft-fix\"])",
+            "mongDoi": [
+              0,
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [],
+                [
+                  "draft-fix"
+                ]
+              ],
+              "mong": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "countSideFavors([\"printer\",\"report\"], [0,25], [\"draft-fix\"])",
+            "mongDoi": [
+              2,
+              25
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "printer",
+                  "report"
+                ],
+                [
+                  0,
+                  25
+                ],
+                [
+                  "draft-fix"
+                ]
+              ],
+              "mong": [
+                2,
+                25
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "countSideFavors([\"Draft-Fix\",\"draft-fix\"], [20,30], [\"draft-fix\",\"draft-fix\"])",
+            "mongDoi": [
+              1,
+              20
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "Draft-Fix",
+                  "draft-fix"
+                ],
+                [
+                  20,
+                  30
+                ],
+                [
+                  "draft-fix",
+                  "draft-fix"
+                ]
+              ],
+              "mong": [
+                1,
+                20
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "countSideFavors([\"printer\",\"wifi\"], [12,18], [])",
+            "mongDoi": [
+              2,
+              30
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "printer",
+                  "wifi"
+                ],
+                [
+                  12,
+                  18
+                ],
+                []
+              ],
+              "mong": [
+                2,
+                30
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "countSideFavors",
+          "kieu": "(string[] requestTags, int[] minutes, string[] scopeTags) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] countSideFavors(String[] requestTags, int[] minutes, String[] scopeTags) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def countSideFavors(self, requestTags: List[str], minutes: List[int], scopeTags: List[str]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting requests that <em>are</em> in scope instead of the ones outside scope.|||Đếm nhầm các yêu cầu <em>nằm trong</em> phạm vi thay vì ngoài phạm vi."
+        },
+        {
+          "loi": "Skipping side favors with 0 minutes when incrementing <code>favorCount</code>, or counting unique out-of-scope tags instead of requests.|||Bỏ qua việc vặt tốn 0 phút khi cộng <code>favorCount</code>, hoặc chỉ đếm số nhãn khác nhau thay vì số yêu cầu."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "scope",
+          "vi": "phạm vi dự án"
+        },
+        {
+          "en": "side favor",
+          "vi": "việc vặt ngoài phạm vi"
+        }
+      ]
+    },
+    {
+      "title": "Which requests belong to the product team?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [
+        "grouping",
+        "distinct count",
+        "sorting"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>When one customer asks for something, an FDE handles it on site. When several customers ask for the same thing, it belongs to the product team. You collect requests from multiple customers in two lists of the same length: <code>customers[i]</code> asked for <code>needs[i]</code>. A customer may mention the same need many times, but that still counts as <strong>one</strong> customer. Return every need requested by at least <code>minCustomers</code> distinct customers.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Sort the result from most distinct customers to fewest. If two needs tie, sort them alphabetically (A to Z).</li>\n  <li>If the lists are empty or no need reaches <code>minCustomers</code>, return an empty list <code>[]</code>.</li>\n  <li><code>minCustomers</code> is at least 1. Customer names and need names are exact strings (case-sensitive); need names use lowercase letters and hyphens.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một khách hỏi thì FDE xử lý tại chỗ. Nhiều khách cùng hỏi một thứ thì việc đó thuộc về nhóm sản phẩm. Bạn gom yêu cầu từ nhiều khách vào hai danh sách cùng độ dài: <code>customers[i]</code> đã hỏi về <code>needs[i]</code>. Một khách có thể nhắc lại cùng một nhu cầu nhiều lần, nhưng vẫn chỉ tính là <strong>một</strong> khách. Trả về mọi nhu cầu được ít nhất <code>minCustomers</code> khách khác nhau yêu cầu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Sắp kết quả theo số khách khác nhau giảm dần. Hai nhu cầu bằng nhau thì xếp theo thứ tự chữ cái (A tới Z).</li>\n  <li>Nếu danh sách rỗng hoặc không có nhu cầu nào đạt <code>minCustomers</code>, trả về danh sách rỗng <code>[]</code>.</li>\n  <li><code>minCustomers</code> ít nhất là 1. Tên khách và tên nhu cầu so khớp chính xác (phân biệt hoa thường); tên nhu cầu dùng chữ thường và dấu gạch ngang.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "productPatterns([\"CoTrang\",\"AnKhang\",\"NamBooks\",\"CoTrang\",\"MinhBakery\",\"AnKhang\"], [\"excel-import\",\"excel-import\",\"excel-import\",\"cod-alert\",\"excel-import\",\"cod-alert\"], 2)",
+          "output": "[\"excel-import\",\"cod-alert\"]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Group by need: map each need to a set of customers who asked for it.|||Gom theo nhu cầu: ánh xạ mỗi nhu cầu tới một tập hợp các khách đã yêu cầu nó.",
+        "Keep only needs whose set size is at least <code>minCustomers</code>, then sort by size descending and name ascending.|||Chỉ giữ các nhu cầu có kích thước tập hợp từ <code>minCustomers</code> trở lên, rồi sắp theo kích thước giảm dần và tên tăng dần."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns needs requested by at least minCustomers distinct customers */\nfunction productPatterns(customers, needs, minCustomers) {\n  // Write your solution here\n  return [];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function productPatterns(customers, needs, minCustomers) {\n  const byNeed = new Map();\n  for (let i = 0; i < needs.length; i++) {\n    if (!byNeed.has(needs[i])) byNeed.set(needs[i], new Set());\n    byNeed.get(needs[i]).add(customers[i]);\n  }\n  const result = [];\n  for (const [need, set] of byNeed.entries()) {\n    if (set.size >= minCustomers) result.push([need, set.size]);\n  }\n  result.sort((a, b) => {\n    if (b[1] !== a[1]) return b[1] - a[1];\n    return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0;\n  });\n  return result.map((entry) => entry[0]);\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>Saying \"customers keep asking for Excel import\" sounds like a feeling. Handing the product team a clean list of distinct customers turns field notes into product evidence.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Nói \"khách hay hỏi nhập Excel lắm\" nghe chỉ như cảm giác. Đưa nhóm sản phẩm danh sách rõ từng khách khác nhau biến ghi chép hiện trường thành bằng chứng sản phẩm.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: productPatterns([\"CoTrang\",\"AnKhang\",\"NamBooks\",\"CoTrang\",\"MinhBakery\",\"AnKhang\"], [\"ex...",
+              "vi": "Ca 1"
+            },
+            "goi": "productPatterns([\"CoTrang\",\"AnKhang\",\"NamBooks\",\"CoTrang\",\"MinhBakery\",\"AnKhang\"], [\"excel-import\",\"excel-import\",\"excel-import\",\"cod-alert\",\"excel-import\",\"cod-alert\"], 2)",
+            "mongDoi": [
+              "excel-import",
+              "cod-alert"
+            ],
+            "du": {
+              "args": [
+                [
+                  "CoTrang",
+                  "AnKhang",
+                  "NamBooks",
+                  "CoTrang",
+                  "MinhBakery",
+                  "AnKhang"
+                ],
+                [
+                  "excel-import",
+                  "excel-import",
+                  "excel-import",
+                  "cod-alert",
+                  "excel-import",
+                  "cod-alert"
+                ],
+                2
+              ],
+              "mong": [
+                "excel-import",
+                "cod-alert"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: productPatterns([\"CoTrang\",\"CoTrang\",\"CoTrang\",\"CoTrang\"], [\"excel-import\",\"excel-impor...",
+              "vi": "Ca 2"
+            },
+            "goi": "productPatterns([\"CoTrang\",\"CoTrang\",\"CoTrang\",\"CoTrang\"], [\"excel-import\",\"excel-import\",\"excel-import\",\"excel-import\"], 2)",
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [
+                  "CoTrang",
+                  "CoTrang",
+                  "CoTrang",
+                  "CoTrang"
+                ],
+                [
+                  "excel-import",
+                  "excel-import",
+                  "excel-import",
+                  "excel-import"
+                ],
+                2
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: productPatterns([\"CoTrang\",\"VyShop\",\"CoTrang\",\"VyShop\"], [\"sms-alert\",\"sms-alert\",\"cod-...",
+              "vi": "Ca 3"
+            },
+            "goi": "productPatterns([\"CoTrang\",\"VyShop\",\"CoTrang\",\"VyShop\"], [\"sms-alert\",\"sms-alert\",\"cod-export\",\"cod-export\"], 2)",
+            "mongDoi": [
+              "cod-export",
+              "sms-alert"
+            ],
+            "du": {
+              "args": [
+                [
+                  "CoTrang",
+                  "VyShop",
+                  "CoTrang",
+                  "VyShop"
+                ],
+                [
+                  "sms-alert",
+                  "sms-alert",
+                  "cod-export",
+                  "cod-export"
+                ],
+                2
+              ],
+              "mong": [
+                "cod-export",
+                "sms-alert"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "productPatterns([], [], 1)",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [],
+                1
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "productPatterns([\"CoTrang\",\"AnKhang\",\"VyShop\",\"CoTrang\",\"NamBooks\",\"VyShop\"], [\"zebra-tag\",\"zebra-tag\",\"api-log\",\"api-log\",\"api-log\",\"zebra-tag\"], 3)",
+            "mongDoi": [
+              "api-log",
+              "zebra-tag"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "CoTrang",
+                  "AnKhang",
+                  "VyShop",
+                  "CoTrang",
+                  "NamBooks",
+                  "VyShop"
+                ],
+                [
+                  "zebra-tag",
+                  "zebra-tag",
+                  "api-log",
+                  "api-log",
+                  "api-log",
+                  "zebra-tag"
+                ],
+                3
+              ],
+              "mong": [
+                "api-log",
+                "zebra-tag"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "productPatterns([\"CoTrang\",\"AnKhang\",\"NamBooks\"], [\"excel-import\",\"cod-export\",\"sms-alert\"], 1)",
+            "mongDoi": [
+              "cod-export",
+              "excel-import",
+              "sms-alert"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "CoTrang",
+                  "AnKhang",
+                  "NamBooks"
+                ],
+                [
+                  "excel-import",
+                  "cod-export",
+                  "sms-alert"
+                ],
+                1
+              ],
+              "mong": [
+                "cod-export",
+                "excel-import",
+                "sms-alert"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "productPatterns([\"CoTrang\",\"coTrang\",\"CoTrang\"], [\"scan-fix\",\"scan-fix\",\"scan-fix\"], 2)",
+            "mongDoi": [
+              "scan-fix"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "CoTrang",
+                  "coTrang",
+                  "CoTrang"
+                ],
+                [
+                  "scan-fix",
+                  "scan-fix",
+                  "scan-fix"
+                ],
+                2
+              ],
+              "mong": [
+                "scan-fix"
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "productPatterns",
+          "kieu": "(string[] customers, string[] needs, int minCustomers) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] productPatterns(String[] customers, String[] needs, int minCustomers) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def productPatterns(self, customers: List[str], needs: List[str], minCustomers: int) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting total mentions instead of distinct customers: one customer asking four times looks like four customers.|||Đếm tổng số lần nhắc thay vì số khách khác nhau: một khách hỏi bốn lần bị tính thành bốn khách."
+        },
+        {
+          "loi": "Forgetting the alphabetical tie-breaker, or using <code>&gt;</code> instead of <code>&gt;=</code> when comparing with <code>minCustomers</code>.|||Quên quy tắc xếp chữ cái khi bằng nhau, hoặc dùng <code>&gt;</code> thay vì <code>&gt;=</code> khi so với <code>minCustomers</code>."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "product pattern",
+          "vi": "nhu cầu lặp lại thành tính năng sản phẩm"
+        }
+      ]
+    }
+  ]
+}

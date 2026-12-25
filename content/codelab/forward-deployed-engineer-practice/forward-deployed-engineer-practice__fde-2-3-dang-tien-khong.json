@@ -1,0 +1,648 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-2-3-dang-tien-khong",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-2-3-dang-tien-khong"
+  },
+  "exercises": [
+    {
+      "title": "Saved minutes on tickets with data",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "filtering",
+        "integer arithmetic"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>You timed Linh on \"where is my order\" tickets over <code>days</code> working days (<code>days &gt;= 1</code>). Ticket <em>i</em> took <code>seconds[i]</code> seconds, and <code>hasData[i]</code> is <code>true</code> if the database had scan data so our tool could help (<code>false</code> when she had to call a driver).</p><p>Assume the tool saves <code>savePct</code> percent (<code>0</code> to <code>100</code>) of Linh’s time on tickets where <code>hasData[i]</code> is <code>true</code>, and 0 on all other tickets. Return the whole number of <strong>minutes saved per day</strong>, rounded down:</p><p><code>floor(totalHelpSeconds * savePct / (days * 60 * 100))</code></p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>seconds</code> and <code>hasData</code> have the same length (up to 1000), with <code>0 &lt;= seconds[i] &lt;= 3600</code>.</li>\n  <li>If <code>seconds</code> is empty or no ticket has <code>hasData[i] === true</code>, return <code>0</code>.</li>\n  <li>Sum all eligible seconds first, then divide once at the end so rounding does not stack up.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn bấm giờ Linh xử lý phiếu \"đơn ở đâu\" trong <code>days</code> ngày làm việc (<code>days &gt;= 1</code>). Phiếu thứ <em>i</em> tốn <code>seconds[i]</code> giây, và <code>hasData[i]</code> là <code>true</code> nếu cơ sở dữ liệu có lượt quét để công cụ giúp được (<code>false</code> khi bạn ấy phải gọi tài xế).</p><p>Giả sử công cụ giảm được <code>savePct</code> phần trăm (từ <code>0</code> tới <code>100</code>) thời gian của Linh trên các phiếu có <code>hasData[i]</code> là <code>true</code>, và không giảm được gì trên các phiếu còn lại. Trả về số <strong>phút tiết kiệm mỗi ngày</strong> (làm tròn xuống số nguyên):</p><p><code>floor(totalHelpSeconds * savePct / (days * 60 * 100))</code></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>seconds</code> và <code>hasData</code> có cùng độ dài (tối đa 1000), với <code>0 &lt;= seconds[i] &lt;= 3600</code>.</li>\n  <li>Nếu <code>seconds</code> rỗng hoặc không phiếu nào có <code>hasData[i] === true</code>, trả về <code>0</code>.</li>\n  <li>Cộng hết số giây của các phiếu giúp được trước, rồi mới chia một lần ở cuối để không bị cộng dồn sai số làm tròn.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "savedMinutesPerDay([206,429,206,429,206,206], [true,false,true,false,true,true], 70, 1)",
+          "output": "9",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Keep a running sum <code>totalHelp</code> of <code>seconds[i]</code> only when <code>hasData[i]</code> is <code>true</code>.|||Cộng dồn <code>totalHelp</code> từ <code>seconds[i]</code> chỉ khi <code>hasData[i]</code> là <code>true</code>.",
+        "At the end, return <code>Math.floor((totalHelp * savePct) / (days * 6000))</code>.|||Cuối cùng, trả về <code>Math.floor((totalHelp * savePct) / (days * 6000))</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns whole minutes saved per day on tickets where hasData is true */\nfunction savedMinutesPerDay(seconds, hasData, savePct, days) {\n  // Write your solution here\n  return -1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function savedMinutesPerDay(seconds, hasData, savePct, days) {\n  let totalHelp = 0;\n  for (let i = 0; i < seconds.length; i++) {\n    if (hasData[i]) totalHelp += seconds[i];\n  }\n  return Math.floor((totalHelp * savePct) / (days * 6000));\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>When pitching ROI to a customer, only count the slice of cases your tool can actually touch. Separating 206-second scan tickets from 429-second driver calls kept the Co Trang estimate honest.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi tính giá trị để báo khách, chỉ được tính đúng phần công việc mà công cụ thật sự chạm tới. Tách phiếu 206 giây có lượt quét khỏi phiếu 429 giây gọi tài xế giúp bảng tính ở Cò Trắng trung thực.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: savedMinutesPerDay([206,429,206,429,206,206], [true,false,true,false,true,true], 70, 1)",
+              "vi": "Ca 1"
+            },
+            "goi": "savedMinutesPerDay([206,429,206,429,206,206], [true,false,true,false,true,true], 70, 1)",
+            "mongDoi": 9,
+            "du": {
+              "args": [
+                [
+                  206,
+                  429,
+                  206,
+                  429,
+                  206,
+                  206
+                ],
+                [
+                  true,
+                  false,
+                  true,
+                  false,
+                  true,
+                  true
+                ],
+                70,
+                1
+              ],
+              "mong": 9
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: savedMinutesPerDay([300,300,300,600], [true,true,true,false], 100, 1)",
+              "vi": "Ca 2"
+            },
+            "goi": "savedMinutesPerDay([300,300,300,600], [true,true,true,false], 100, 1)",
+            "mongDoi": 15,
+            "du": {
+              "args": [
+                [
+                  300,
+                  300,
+                  300,
+                  600
+                ],
+                [
+                  true,
+                  true,
+                  true,
+                  false
+                ],
+                100,
+                1
+              ],
+              "mong": 15
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: savedMinutesPerDay([429,500], [false,false], 70, 1)",
+              "vi": "Ca 3"
+            },
+            "goi": "savedMinutesPerDay([429,500], [false,false], 70, 1)",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  429,
+                  500
+                ],
+                [
+                  false,
+                  false
+                ],
+                70,
+                1
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "savedMinutesPerDay([], [], 70, 2)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [],
+                70,
+                2
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "savedMinutesPerDay([120,120,120], [true,true,true], 0, 1)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  120,
+                  120,
+                  120
+                ],
+                [
+                  true,
+                  true,
+                  true
+                ],
+                0,
+                1
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "savedMinutesPerDay([50,50,50,50], [true,true,true,true], 30, 1)",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  50,
+                  50,
+                  50,
+                  50
+                ],
+                [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                30,
+                1
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "savedMinutesPerDay([1800,1800,1800,900], [true,true,true,false], 50, 3)",
+            "mongDoi": 15,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1800,
+                  1800,
+                  1800,
+                  900
+                ],
+                [
+                  true,
+                  true,
+                  true,
+                  false
+                ],
+                50,
+                3
+              ],
+              "mong": 15
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "savedMinutesPerDay",
+          "kieu": "(int[] seconds, bool[] hasData, int savePct, int days) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int savedMinutesPerDay(int[] seconds, boolean[] hasData, int savePct, int days) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def savedMinutesPerDay(self, seconds: List[int], hasData: List[bool], savePct: int, days: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Including tickets where <code>hasData[i]</code> is <code>false</code>: driver-call tickets are twice as long, so the savings look far bigger than reality.|||Cộng cả phiếu có <code>hasData[i]</code> là <code>false</code>: phiếu gọi tài xế dài gấp đôi, làm số tiết kiệm đẹp giả."
+        },
+        {
+          "loi": "Rounding down each ticket before summing instead of dividing once at the end.|||Làm tròn xuống trên từng phiếu rồi mới cộng thay vì chia một lần ở cuối."
+        },
+        {
+          "loi": "Dividing by <code>days * 100</code> instead of <code>days * 60 * 100</code>, which returns seconds instead of minutes.|||Chia cho <code>days * 100</code> thay vì <code>days * 60 * 100</code>, trả về giây thay vì phút."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "ROI",
+          "vi": "tỷ suất sinh lời"
+        },
+        {
+          "en": "assumption",
+          "vi": "giả định"
+        }
+      ]
+    },
+    {
+      "title": "Which options pay back in time?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 16,
+      "points": 20,
+      "concepts": [
+        "profit calculation",
+        "sorting",
+        "exact arithmetic"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>You are comparing project options for Dung (all amounts in thousand VND). Option <em>i</em> has name <code>names[i]</code> and four non-negative integers in <code>options[i]</code>: <code>[buildCost, runCost, savedHours, protectedRevenue]</code>.</p><ul><li><code>buildCost</code>: one-time cost to build.</li><li><code>runCost</code>: monthly cost to run (server, AI calls, support).</li><li><code>savedHours</code>: monthly value of saved staff time.</li><li><code>protectedRevenue</code>: monthly revenue of shops kept from leaving.</li></ul><p>Revenue is not profit: only <code>marginPct</code> percent (<code>0</code> to <code>100</code>) of <code>protectedRevenue</code> is profit. So an option’s exact monthly net gain is:</p><p><code>savedHours + protectedRevenue * marginPct / 100 - runCost</code></p><p>An option qualifies if its total net profit after <code>maxMonths</code> months (<code>maxMonths &gt;= 1</code>) is at least <code>0</code> — that is, <code>monthlyNetGain * maxMonths &gt;= buildCost</code>. Return the names of all qualifying options, ordered by:</p><ul><li>Highest total net profit after <code>maxMonths</code> months first.</li><li>Tie-breaker 1: lowest <code>buildCost</code> first.</li><li>Tie-breaker 2: original input order.</li></ul>\n<h4>Requirements</h4>\n<ul>\n  <li>Keep exact arithmetic by scaling by 100: <code>gain100 = (savedHours - runCost) * 100 + protectedRevenue * marginPct</code>, and total profit scaled by 100 is <code>gain100 * maxMonths - buildCost * 100</code>.</li>\n  <li>Exact break-even (total net profit equal to 0) counts as qualifying.</li>\n  <li>All amounts are at most 50000 and <code>maxMonths</code> is at most 36. If no option qualifies or input is empty, return <code>[]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn đang so sánh các phương án cho anh Dũng (mọi số tiền tính bằng nghìn đồng). Phương án <em>i</em> có tên <code>names[i]</code> và bốn số nguyên không âm trong <code>options[i]</code>: <code>[buildCost, runCost, savedHours, protectedRevenue]</code>.</p><ul><li><code>buildCost</code>: chi phí dựng một lần.</li><li><code>runCost</code>: chi phí vận hành mỗi tháng (máy chủ, tiền gọi AI, trực hỗ trợ).</li><li><code>savedHours</code>: giá trị giờ công tiết kiệm mỗi tháng.</li><li><code>protectedRevenue</code>: doanh thu mỗi tháng của các shop giữ lại được.</li></ul><p>Doanh thu không phải lợi nhuận: chỉ <code>marginPct</code> phần trăm (từ <code>0</code> tới <code>100</code>) của <code>protectedRevenue</code> là lợi nhuận. Vậy lợi ích ròng chính xác mỗi tháng là:</p><p><code>savedHours + protectedRevenue * marginPct / 100 - runCost</code></p><p>Một phương án đạt yêu cầu nếu tổng lợi nhuận ròng sau <code>maxMonths</code> tháng (<code>maxMonths &gt;= 1</code>) ít nhất là <code>0</code> — tức là <code>monthlyNetGain * maxMonths &gt;= buildCost</code>. Trả về tên các phương án đạt yêu cầu, sắp theo thứ tự:</p><ul><li>Tổng lợi nhuận ròng sau <code>maxMonths</code> tháng cao hơn đứng trước.</li><li>Nếu bằng nhau: <code>buildCost</code> thấp hơn đứng trước.</li><li>Nếu vẫn bằng nhau: giữ nguyên thứ tự ban đầu.</li></ul>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Tính chính xác bằng cách nhân 100: <code>gain100 = (savedHours - runCost) * 100 + protectedRevenue * marginPct</code>, và tổng lợi nhuận nhân 100 là <code>gain100 * maxMonths - buildCost * 100</code>.</li>\n  <li>Hoà vốn đúng hạn (tổng lợi nhuận ròng bằng 0) vẫn tính là đạt.</li>\n  <li>Mọi số tiền không quá 50000 và <code>maxMonths</code> không quá 36. Nếu không phương án nào đạt hoặc mảng rỗng, trả về <code>[]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "paybackOptions([\"A: repair\",\"B: assist\",\"C: automate\"], [[8000,200,0,10000],[25000,900,700,21000],[45000,2000,1200,21000]], 20, 7)",
+          "output": "[\"A: repair\",\"B: assist\"]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Multiply every money term by 100 so you never divide by 100 or lose fractional profit.|||Nhân mọi khoản tiền với 100 để không bao giờ phải chia 100 hay mất phần lẻ của lợi nhuận.",
+        "For option <em>i</em>, compute <code>net100 = ((savedHours - runCost) * 100 + protectedRevenue * marginPct) * maxMonths - buildCost * 100</code>. Keep only options with <code>net100 &gt;= 0</code>.|||Với phương án <em>i</em>, tính <code>net100 = ((savedHours - runCost) * 100 + protectedRevenue * marginPct) * maxMonths - buildCost * 100</code>. Chỉ giữ những phương án có <code>net100 &gt;= 0</code>.",
+        "Sort the kept indices by <code>net100</code> descending, then <code>buildCost</code> ascending, then original index ascending.|||Sắp các chỉ số giữ lại theo <code>net100</code> giảm dần, rồi <code>buildCost</code> tăng dần, rồi chỉ số ban đầu tăng dần."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** options[i] = [buildCost, runCost, savedHours, protectedRevenue] in thousand VND */\nfunction paybackOptions(names, options, marginPct, maxMonths) {\n  // Write your solution here\n  return [];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function paybackOptions(names, options, marginPct, maxMonths) {\n  const kept = [];\n  for (let i = 0; i < names.length; i++) {\n    const [buildCost, runCost, savedHours, protectedRevenue] = options[i];\n    const gain100 = (savedHours - runCost) * 100 + protectedRevenue * marginPct;\n    const net100 = gain100 * maxMonths - buildCost * 100;\n    if (net100 >= 0) kept.push({ i, buildCost, net100 });\n  }\n  kept.sort((a, b) => (b.net100 - a.net100) || (a.buildCost - b.buildCost) || (a.i - b.i));\n  return kept.map((x) => names[x.i]);\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Presenting three options with clear payback math stops you from pitching a build that loses money once fuel, driver costs, and monthly upkeep are counted. It is the exact sheet Dung’s accountant will check.</p>",
+      "solutionExplanationHtmlVi": "<p>Đưa ra ba phương án kèm phép tính hoàn vốn rõ ràng giúp bạn không đề xuất dự án lỗ sau khi trừ chi phí vận hành và biên lợi nhuận. Đây chính là trang tính mà kế toán của anh Dũng sẽ hỏi lại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: paybackOptions([\"A: repair\",\"B: assist\",\"C: automate\"], [[8000,200,0,10000],[25000,900,...",
+              "vi": "Ca 1"
+            },
+            "goi": "paybackOptions([\"A: repair\",\"B: assist\",\"C: automate\"], [[8000,200,0,10000],[25000,900,700,21000],[45000,2000,1200,21000]], 20, 7)",
+            "mongDoi": [
+              "A: repair",
+              "B: assist"
+            ],
+            "du": {
+              "args": [
+                [
+                  "A: repair",
+                  "B: assist",
+                  "C: automate"
+                ],
+                [
+                  [
+                    8000,
+                    200,
+                    0,
+                    10000
+                  ],
+                  [
+                    25000,
+                    900,
+                    700,
+                    21000
+                  ],
+                  [
+                    45000,
+                    2000,
+                    1200,
+                    21000
+                  ]
+                ],
+                20,
+                7
+              ],
+              "mong": [
+                "A: repair",
+                "B: assist"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: paybackOptions([\"B: assist\",\"A: repair\"], [[28000,900,700,21000],[8000,200,0,10000]], 2...",
+              "vi": "Ca 2"
+            },
+            "goi": "paybackOptions([\"B: assist\",\"A: repair\"], [[28000,900,700,21000],[8000,200,0,10000]], 20, 7)",
+            "mongDoi": [
+              "A: repair",
+              "B: assist"
+            ],
+            "du": {
+              "args": [
+                [
+                  "B: assist",
+                  "A: repair"
+                ],
+                [
+                  [
+                    28000,
+                    900,
+                    700,
+                    21000
+                  ],
+                  [
+                    8000,
+                    200,
+                    0,
+                    10000
+                  ]
+                ],
+                20,
+                7
+              ],
+              "mong": [
+                "A: repair",
+                "B: assist"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: paybackOptions([\"Too costly\"], [[30000,1000,700,5000]], 20, 6)",
+              "vi": "Ca 3"
+            },
+            "goi": "paybackOptions([\"Too costly\"], [[30000,1000,700,5000]], 20, 6)",
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [
+                  "Too costly"
+                ],
+                [
+                  [
+                    30000,
+                    1000,
+                    700,
+                    5000
+                  ]
+                ],
+                20,
+                6
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "paybackOptions([], [], 20, 6)",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [],
+                20,
+                6
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "paybackOptions([\"Exact fraction\",\"Just short\"], [[2325,0,0,1550],[2326,0,0,1550]], 15, 10)",
+            "mongDoi": [
+              "Exact fraction"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "Exact fraction",
+                  "Just short"
+                ],
+                [
+                  [
+                    2325,
+                    0,
+                    0,
+                    1550
+                  ],
+                  [
+                    2326,
+                    0,
+                    0,
+                    1550
+                  ]
+                ],
+                15,
+                10
+              ],
+              "mong": [
+                "Exact fraction"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "paybackOptions([\"Free flat\",\"Free loss\",\"Tie low build\",\"Tie high build\"], [[0,500,500,0],[0,600,500,0],[1000,0,500,0],[3000,0,1000,0]], 20, 4)",
+            "mongDoi": [
+              "Tie low build",
+              "Tie high build",
+              "Free flat"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "Free flat",
+                  "Free loss",
+                  "Tie low build",
+                  "Tie high build"
+                ],
+                [
+                  [
+                    0,
+                    500,
+                    500,
+                    0
+                  ],
+                  [
+                    0,
+                    600,
+                    500,
+                    0
+                  ],
+                  [
+                    1000,
+                    0,
+                    500,
+                    0
+                  ],
+                  [
+                    3000,
+                    0,
+                    1000,
+                    0
+                  ]
+                ],
+                20,
+                4
+              ],
+              "mong": [
+                "Tie low build",
+                "Tie high build",
+                "Free flat"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "paybackOptions([\"First tie\",\"Second tie\"], [[2000,100,600,0],[2000,100,600,0]], 0, 4)",
+            "mongDoi": [
+              "First tie",
+              "Second tie"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "First tie",
+                  "Second tie"
+                ],
+                [
+                  [
+                    2000,
+                    100,
+                    600,
+                    0
+                  ],
+                  [
+                    2000,
+                    100,
+                    600,
+                    0
+                  ]
+                ],
+                0,
+                4
+              ],
+              "mong": [
+                "First tie",
+                "Second tie"
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "paybackOptions",
+          "kieu": "(string[] names, int[][] options, int marginPct, int maxMonths) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] paybackOptions(String[] names, int[][] options, int marginPct, int maxMonths) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def paybackOptions(self, names: List[str], options: List[List[int]], marginPct: int, maxMonths: int) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding full <code>protectedRevenue</code> instead of multiplying by <code>marginPct / 100</code>: revenue is money coming in, not money left after costs.|||Cộng nguyên <code>protectedRevenue</code> thay vì nhân <code>marginPct / 100</code>: doanh thu là tiền vào, chưa phải tiền còn lại sau chi phí."
+        },
+        {
+          "loi": "Using <code>Math.floor(protectedRevenue * marginPct / 100)</code> each month: dropping fractional profit makes an exact break-even option look unprofitable.|||Dùng <code>Math.floor(protectedRevenue * marginPct / 100)</code> mỗi tháng: bỏ phần lẻ làm phương án hoà vốn đúng hạn bị loại oan."
+        },
+        {
+          "loi": "Using <code>&gt; 0</code> instead of <code>&gt;= 0</code>, which drops an option that breaks even right on month <code>maxMonths</code>.|||Dùng <code>&gt; 0</code> thay vì <code>&gt;= 0</code>, làm rơi phương án hoà vốn đúng tháng <code>maxMonths</code>."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "profit margin",
+          "vi": "biên lợi nhuận"
+        },
+        {
+          "en": "payback period",
+          "vi": "thời gian hoàn vốn"
+        }
+      ]
+    }
+  ]
+}

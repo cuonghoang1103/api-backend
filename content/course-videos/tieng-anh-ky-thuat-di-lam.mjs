@@ -40,7 +40,7 @@ export default {
     'tak-7-4-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/07-tu-vung-phat-am/07-04-lab-5ea176d2.mp4' }, defaultVideoTrack: 'VI'},
     'tak-8-3-tu-cham': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/08-bai-test-capstone/08-03-tu-cham-42e0ab8b.mp4' }, defaultVideoTrack: 'VI'},
     'tak-8-5-phong-van-ojt': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/08-bai-test-capstone/08-05-phong-van-ojt-ea44e941.mp4' }, defaultVideoTrack: 'VI'},
-    'tak-7-2-phat-am': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/07-tu-vung-phat-am/07-02-phat-am-f89a7684.mp4' }, defaultVideoTrack: 'VI'},
+    'tak-7-2-phat-am': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/07-tu-vung-phat-am/07-02-phat-am-c16e514b.mp4' }, defaultVideoTrack: 'VI'},
     'tak-4-3-bao-tre': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/04-email-chat/04-03-bao-tre-e192ff63.mp4' }, defaultVideoTrack: 'VI'},
     'tak-6-3-hop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/06-standup-demo-hop/06-03-hop-84a4e7af.mp4' }, defaultVideoTrack: 'VI'},
     'tak-8-1-bai-test': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/08-bai-test-capstone/08-01-bai-test-e2505246.mp4' }, defaultVideoTrack: 'VI'},

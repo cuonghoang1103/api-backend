@@ -3237,7 +3237,7 @@
         {"t":2147.49,"vi":"Bài sau, Bài 10.4: Runbook, năm sự cố CI bạn sẽ gặp đầu tiên khi đi làm."}
       ]
     },
-    "jgc-10-4-su-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/10-van-hanh-nen-ci/10-04-su-co-2d93ba4e.mp4","durationSec":2541.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"81a9c0f57755390f","etag":"90518c249cfa3b81fff136980f3421ba","kichThuoc":484414787,"giay":2547,"goc":1797979615000,"noiDung":"7bb7fabc35e72fcc"},
+    "jgc-10-4-su-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/10-van-hanh-nen-ci/10-04-su-co-e322e33b.mp4","durationSec":2541.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"81a9c0f57755390f","etag":"2e214bac6e958225a26d91f4723c6b0e","kichThuoc":485293361,"giay":2547,"goc":1798162535401,"noiDung":"64263a5ef28d0e06"},
       "parts": [
         {"t":0,"den":122.47,"ten":"Ôn bài trước · hôm nay"},
         {"t":122.47,"den":261.95,"ten":"Liên tưởng phiếu cấp cứu ở phòng khám"},
@@ -4628,7 +4628,7 @@
         {"t":1950.78,"vi":"Hẹn gặp ở bài 11.4, Lab 11: sửa gói hồ sơ phỏng vấn từ không trên mười lên mười trên mười."}
       ]
     },
-    "jgc-11-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/11-phong-van/11-04-lab-sua-ho-so-phong-van-7d6ed4c7.mp4","durationSec":1414.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"012bfaced5b14331","etag":"9f0c796299bd8b9c373d4c7f3f0c0248","kichThuoc":96515026,"giay":1420,"goc":1798002022000,"noiDung":"15d2aad0888e0696"},
+    "jgc-11-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/11-phong-van/11-04-lab-sua-ho-so-phong-van-5a07beea.mp4","durationSec":1414.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"012bfaced5b14331","etag":"255fcf40d21ca14214bd31068a7978d7","kichThuoc":95773869,"giay":1420,"goc":1798160688000,"noiDung":"9fec5ad071759987"},
       "parts": [
         {"t":0,"den":108.16,"ten":"Ôn bài trước · hôm nay · Diễn tập chữa cháy · 4 bước lab"},
         {"t":108.16,"den":229.13,"ten":"Bản đồ chương 11 · Hồ sơ 4 tầng"},

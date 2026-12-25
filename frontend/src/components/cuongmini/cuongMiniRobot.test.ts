@@ -5,7 +5,7 @@ import { it } from 'node:test';
 import { DANG, KICH_BAN, TAM_VOI, TAY, TRANG_THAI, VAI_TRONG, canhTay, quaThan, daiKichBan, moiDang, vai } from './dang';
 import { chonMat, chonViec, huongNhin, nghiGiua, trangEm, viecKhiBam } from './dieuKhienRobot';
 import { NGU_SAU, laCamOn, laKhuya } from './giacQuan';
-import { GIAT_LIEN, cuonGiat, demGiat, quyetMuc } from './mucMay';
+import { quyetNac } from './mucMay';
 
 const css = fs.readFileSync(new URL('./cuongMiniRobot.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const hinh = fs.readFileSync(new URL('./hinhRobot.tsx', import.meta.url), 'utf8');
@@ -24,13 +24,9 @@ it('nhận ra lời cảm ơn và giờ khuya', () => {
   for (const s of ['cảm ơn bạn', 'Cám ơn nhé', 'cam on nha', 'ok thanks!', 'Thank you', 'tks']) assert.ok(laCamOn(s), s); for (const s of ['camera on hay off', 'Giải thích giúp mình', 'thankful là gì']) assert.ok(!laCamOn(s), s);
   const g = (h: number) => laKhuya(new Date(2026, 11, 24, h, 30)); assert.deepEqual([22, 23, 0, 4, 5, 12].map(g), [false, true, true, true, false, false]);
 });
-it('mặc định đủ hiệu ứng cho mọi máy; người dùng chọn thì theo họ, kể cả khi phiên này đã bị hạ', () => {
-  assert.equal(quyetMuc(null, null), 'du'); assert.equal(quyetMuc(null, 'nhe'), 'nhe'); assert.equal(quyetMuc('du', 'nhe'), 'du'); assert.equal(quyetMuc('nhe', null), 'nhe');
-  const ma = fs.readFileSync(new URL('./mucMay.ts', import.meta.url), 'utf8'); assert.doesNotMatch(ma, /hardwareConcurrency|deviceMemory|saveData/);
-});
-it('phao cứu: giật thật, nhiều đoạn cuộn liền nhau mới hạ; một đoạn êm là đếm lại', () => {
-  const em = Array(40).fill(16.7), giat = [...Array(30).fill(16.7), ...Array(8).fill(40)]; assert.ok(!cuonGiat(em)); assert.ok(!cuonGiat([...Array(37).fill(16.7), 33, 33, 33])); assert.ok(cuonGiat(giat)); assert.ok(!cuonGiat([40, 40]));
-  assert.equal([giat, giat, em, giat, giat].reduce(demGiat, 0), 2); assert.equal([giat, giat, [40], giat].reduce(demGiat, 0), GIAT_LIEN);
+it('mặc định đủ hiệu ứng cho mọi máy; người dùng chọn thì theo họ, kể cả khi phiên này đã bị hạ; không đoán theo cấu hình máy', () => {
+  assert.equal(quyetNac(null, 0), 0); assert.equal(quyetNac(null, 2), 2); assert.equal(quyetNac('du', 3), 0); assert.equal(quyetNac('nhe', 0), 3);
+  for (const t of ['./mucMay.ts', './luatMuot.ts']) assert.doesNotMatch(fs.readFileSync(new URL(t, import.meta.url), 'utf8'), /hardwareConcurrency|deviceMemory|saveData|setInterval/);
 });
 it('mắt nhìn theo chuột trong khoảng nhỏ, xa quá thì nhìn thẳng', () => { assert.deepEqual(huongNhin(2000, 0), [0, 0]); const [x, y] = huongNhin(300, -300); assert.ok(x > 0 && x <= 3 && y < 0 && y >= -2.1); });
 it('tay luôn với tới: từ vai tới bàn tay không quá tầm, mọi dáng; hình chỉ vẽ trong khung', () => {

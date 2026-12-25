@@ -6,6 +6,7 @@
  * lật đi lật lại không mất chữ đang gõ, bản ghi âm hay bài đang làm, và "Trải cả bài" chỉ là bỏ `hidden`.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import NenTran from '@/components/common/NenTran';
 import { isReady } from '../course';
 import type { Lesson } from '../types';
 import { Blocks, ChuBoSung, Inline } from '../Blocks';
@@ -143,7 +144,7 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
 
   return (
     <TutorCtx.Provider value={tutor}>
-    <div className={`${s.vo} ${ao.lop}`} data-vo-bai data-nen-tran="bai" data-canh={kc.canh ?? undefined}>
+    <div className={`${s.vo} ${ao.lop}`} data-vo-bai data-nen-tran="bai" data-canh={kc.canh ?? undefined}><NenTran />
       <NenKhungCanh kc={kc} kieu="bai" />
       <div className={s.khung}>
         <header className={s.dau}>

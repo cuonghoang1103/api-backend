@@ -95,11 +95,11 @@ export function useRobot({ bat, choi, chopMat, ranh }: { bat: boolean; choi: boo
   useEffect(() => { if (!hien || !choi || !ranh || giam() || !ref.current || window.matchMedia?.('(pointer: coarse)').matches) return undefined; return theoMat(ref.current); }, [hien, choi, ranh]);
 
   useEffect(() => {
-    if (!hien || !choi || !ranh || !thuc || nhe || giam()) return undefined;
+    if (!hien || !choi || !ranh || !thuc || giam()) return undefined;
     const toi = {}; let a = 0; let b = 0;
     const lap = () => { a = window.setTimeout(() => {
       if (dangDien || dangCuon()) { a = window.setTimeout(lap, 1500); return; }
-      const em = trangEm(window.location.pathname); const ngoai = !em && !nhac && ref.current?.closest('.cmr-fab') ? troNgoai : null;
+      const em = trangEm(window.location.pathname); const ngoai = !em && !nhac && !nhe && ref.current?.closest('.cmr-fab') ? troNgoai : null;
       const tro = ngoai ? troKeTiep(luot, ngoai.ds) : null; luot += 1;
       if (ngoai && tro) { dau.current = false; dangDien = toi; b = window.setTimeout(() => { dangDien = null; lap(); }, ngoai.choi(tro)); return; }
       const v = chonViec(truoc.current, { dong: document.documentElement.dataset.mua === 'dong', khuya: laKhuya(), nhac, em }); truoc.current = v; dau.current = false; dangDien = toi; datViec(v);

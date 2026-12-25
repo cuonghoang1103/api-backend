@@ -16,8 +16,9 @@ import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
 import type { Le, Mua } from '@/lib/chuDeMua/logic';
 import { batAmMua, type AmMua } from './amMua';
 import { muonSan, traSan } from '@/components/cuongmini/dieuKhienRobot';
-import { khiNgungCuon } from '@/components/cuongmini/giacQuan';
-import { doMay, docMuc, ngheMuc } from '@/components/cuongmini/mucMay';
+import { boCho, khiNgungCuon } from '@/components/cuongmini/giacQuan';
+import { doMay, docNac, ngheNac, type Nac } from '@/components/cuongmini/mucMay';
+import { CUON_NAC } from '@/components/cuongmini/luatMuot';
 import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
 import CuongMiniDong from './CuongMiniDong';
 import TroTrenNut from './TroTrenNut';
@@ -34,18 +35,20 @@ const docAm = () => { try { return localStorage.getItem(KHOA_AM) === '1'; } catc
 
 
 /** Tuyết rơi, vẽ ở luồng phụ. Đang cuộn hoặc ẩn tab thì nghỉ hẳn: trình duyệt chỉ còn trượt lớp có sẵn. */
-function TuyetRoi({ toi, cham }: { toi: boolean; cham: number }) {
-  const goc = useRef<HTMLDivElement>(null);
+function TuyetRoi({ toi, cham, nac }: { toi: boolean; cham: number; /** bộ điều tiết: bớt bông, thưa nhịp, đổi ngay không dựng lại */ nac: Nac }) {
+  const goc = useRef<HTMLDivElement>(null), nacRef = useRef(nac), doiNac = useRef<(n: Nac) => void>(() => undefined); nacRef.current = nac;
+  useEffect(() => { doiNac.current(nac); }, [nac]);
   useEffect(() => {
     const g = goc.current; if (!g) return undefined; const cv = document.createElement('canvas'); g.appendChild(cv); let hen: ReturnType<typeof setTimeout> | undefined, cuon: ReturnType<typeof setTimeout> | undefined, dang = false; let huy = () => undefined as void;
     let bong: BongCuon | null = null;
     /* Lúc cuộn: trao từng bông cho mẩu nhỏ của nó rồi mới giấu tấm vẽ kín màn; ngừng cuộn thì luồng vẽ nhận lại đúng chỗ, vẽ xong mới giấu các mẩu. Chi tiết ở bongCuon.ts. */
     const tho = chayRoiTho(cv, window.innerWidth, window.innerHeight, toi, cham, (t) => {
-      if (t.hinh) { bong?.huy(); bong = taoBongCuon(g, t.hinh, window.innerHeight, toi, cham); }
+      if (t.hinh) { bong?.huy(); bong = taoBongCuon(g, t.hinh, window.innerHeight, toi, cham, CUON_NAC[nacRef.current]); }
       if (t.cho && dang && bong) { bong.hien(t.cho); cv.style.visibility = 'hidden'; }
       if (t.san && !dang) requestAnimationFrame(() => { if (dang) return; cv.style.visibility = ''; requestAnimationFrame(() => { if (!dang) bong?.an(); }); });
     }); let anim: (() => void) | null = null;
     const dungCu = () => { anim?.(); veLopRoi(cv, window.innerWidth, window.innerHeight, 1, toi); anim = chayLopRoi(cv, window.innerHeight, 1, cham); }; if (tho) cv.style.cssText = 'left:0;width:100%;height:100%;will-change:auto'; else dungCu();
+    tho?.nac(nacRef.current); doiNac.current = (n) => tho?.nac(n);
     const nghi = (v: boolean) => { if (tho) tho.nghi(v); else for (const a of cv.getAnimations()) { if (v) a.pause(); else a.play(); } };
     const khiCuon = () => { if (!dang) { dang = true; if (tho) tho.trao(); else nghi(true); g.parentElement?.setAttribute('data-cuon', ''); } clearTimeout(cuon); cuon = setTimeout(() => { dang = false; g.parentElement?.removeAttribute('data-cuon'); if (tho && bong) tho.nhan(bong.daRoi()); else nghi(false); if (document.visibilityState === 'hidden') nghi(true); }, 220); };
     const khiAn = () => nghi(document.visibilityState === 'hidden'); const khiCo = () => { clearTimeout(hen); hen = setTimeout(() => { if (tho) tho.co(window.innerWidth, window.innerHeight); else dungCu(); }, 220); };
@@ -85,15 +88,15 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
 
   const duong = usePathname() || '/', duongRef = useRef(duong), may = useRef<AmMua | null>(null);
   useEffect(() => { duongRef.current = duong; }, [duong]);
-  /* Máy tự hạ xuống mức nhẹ giữa lúc cuộn: tuyết rơi tắt ngay bằng CSS (data-muc-may), còn việc dựng lại thì đợi trang ngừng. */
-  const mucMay = useSyncExternalStore(ngheMuc, docMuc, () => 'du' as const), [nhe, setNhe] = useState(() => docMuc() === 'nhe'), chuNhe = useRef({});
+  /* Bộ điều tiết đổi nấc giữa lúc cuộn thì đợi trang ngừng mới làm theo, trừ tuyết lúc cuộn đã thưa sẵn. Nấc 3: tuyết đọng nằm yên, vài bông vẫn rơi, xe và quà Noel vẫn có. */
+  const nacMoi = useSyncExternalStore(ngheNac, docNac, () => 0 as Nac), [nac, setNac] = useState<Nac>(docNac), nhe = nac === 3, chuNhe = useRef({});
   useEffect(() => { doMay(); }, []);
-  useEffect(() => { khiNgungCuon(chuNhe.current, () => setNhe(mucMay === 'nhe')); }, [mucMay]);
-  const dong = muaVe === 'dong', /* 3 = chỉ đống tuyết tĩnh */ bac = nhe ? 3 : 0, tinh = giam || dungYen || bac >= 3;
+  useEffect(() => { const c = chuNhe.current; khiNgungCuon(c, () => setNac(nacMoi)); return () => boCho(c); }, [nacMoi]);
+  const dong = muaVe === 'dong', tinh = giam || dungYen;
   useEffect(() => {
     if (!dong) return;
-    return chayTuyetDong({ le, toi, tinh, duongDan: () => duongRef.current, coNut: () => useGiaSuBaiStore.getState().robotSan || usePreferencesStore.getState().hienTroLy === false, nhacPhat: () => useMusicStore.getState().isPlaying, am: () => may.current, baoBien: setThanh, baoCho: setCho });
-  }, [dong, le, toi, tinh]);
+    return chayTuyetDong({ le, toi, tinh: tinh || nhe, duongDan: () => duongRef.current, coNut: () => useGiaSuBaiStore.getState().robotSan || usePreferencesStore.getState().hienTroLy === false, nhacPhat: () => useMusicStore.getState().isPlaying, am: () => may.current, baoBien: setThanh, baoCho: setCho });
+  }, [dong, le, toi, tinh, nhe]);
 
   /* Xe tuần lộc: lần đầu sau chừng hai mươi giây, rồi mỗi phút rưỡi. Xe mượn sân khấu của robot nên không bao giờ bay lúc robot đang diễn: hai thứ cùng cử động
      thì mỗi lần robot đổi hình kéo theo cả chùm khung thừa (đo 24/12/2026). Đang bay thì robot chỉ chớp mắt. */
@@ -101,10 +104,10 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
   /** Cảnh tặng quà kéo dài hơn chuyến bay: ai xong sau thì người đó trả sân khấu cho robot. */
   const giuSan = useCallback((v: boolean) => { dangGiu.current = v; if (v) muonSan(sanXe.current); else if (!dangBay.current) traSan(sanXe.current); }, []);
   useEffect(() => {
-    if (le !== 'noel' || tinh || bac >= 1) return;
+    if (le !== 'noel' || tinh) return;
     const chu = sanXe.current; let h: ReturnType<typeof setTimeout>; const bay = () => { if (document.visibilityState !== 'hidden' && muonSan(chu)) { dangBay.current = true; setXe(Date.now()); h = setTimeout(bay, 80_000 + Math.random() * 40_000); } else h = setTimeout(bay, 2500); };
     h = setTimeout(bay, 20_000); return () => { clearTimeout(h); dangBay.current = false; traSan(chu); };
-  }, [le, tinh, bac]);
+  }, [le, tinh]);
 
   // Âm thanh: mặc định tắt; nhớ lựa chọn; trình duyệt đòi một lần chạm trước khi phát.
   const [am, setAm] = useState(false);
@@ -126,10 +129,10 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
   const datTieng = useNutNoiStore((x) => x.datTieng), doiAmRef = useRef(doiAm); doiAmRef.current = doiAm;
   useEffect(() => { if (!dong) return undefined; datTieng({ bat: am, doi: () => doiAmRef.current() }); return () => datTieng(null); }, [dong, am, datTieng]);
 
-  const cheDo = dungYen ? 'yen' : giam || bac >= 2 ? 'cham' : 'chay', roi = !dungYen && bac < 2 && !nghi;
-  return <>{le === 'noel' && duong === '/' && coNut && !nhe && !nghi && <QuaNoel xe={xe} en={en} toi={toi} tinh={giam || dungYen} giu={giuSan} />}{dong && coNut && !coSan && !tinh && bac < 2 && mucMay === 'du' && <TroTrenNut duong={duong} />}{dong && !coNut && !coSan && !anRobot && <CuongMiniDong cho={cho} en={en} yen={tinh || bac >= 2} />}{createPortal(
+  const cheDo = dungYen ? 'yen' : giam ? 'cham' : 'chay', roi = !dungYen && !nghi;
+  return <>{le === 'noel' && duong === '/' && coNut && !nghi && <QuaNoel xe={xe} en={en} toi={toi} tinh={giam || dungYen} giu={giuSan} />}{dong && coNut && !coSan && !tinh && !nhe && <TroTrenNut duong={duong} />}{dong && !coNut && !coSan && !anRobot && <CuongMiniDong cho={cho} en={en} yen={tinh || nhe} />}{createPortal(
     <div className={s.goc} hidden={nghi} data-lop-mua={muaVe} data-le={le ?? ''} data-che-do={cheDo} style={{ '--thanh': `${thanh}px` } as React.CSSProperties}>
-      {dong && roi && <TuyetRoi toi={toi} cham={giam ? 2 : 1} />}
+      {dong && roi && <TuyetRoi toi={toi} cham={giam ? 2 : 1} nac={nac} />}
             {xe > 0 && <div key={xe} className={s.xe} data-xe-noel="" aria-hidden="true" onAnimationEnd={(e) => { if (e.target === e.currentTarget) { setXe(0); dangBay.current = false; if (!dangGiu.current) traSan(sanXe.current); } }}><div className={s.xeHinh}><XeTuanLoc /></div></div>}
     </div>, document.body)}</>;
 }

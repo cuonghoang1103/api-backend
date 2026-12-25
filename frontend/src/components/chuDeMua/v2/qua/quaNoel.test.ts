@@ -53,5 +53,5 @@ it('đồng hồ chung: mọi hẹn giờ rơi đúng vạch, không sớm hơn 
   /* lúc diễn không dùng hoạt hình của trình duyệt: mỗi cái là một nhịp riêng, luồng chính dựng khung tới 90 lần một giây */ const qn = doc('./QuaNoel.tsx'); assert.equal(qn.match(/\.animate\(/g)?.length, 1); assert.doesNotMatch(qn, /transition:/);
 });
 it('nhẹ máy: điện thoại ít hạt hơn, không hoạt hình lặp vô hạn, không setInterval; ngày Noel không ghi cứng ở đây', () => {
-  assert.ok(tranHat(390) <= 240 && tranHat(1440) <= 640); assert.ok(lichBan(390).length < lichBan(1440).length); assert.doesNotMatch(doc('./quaNoel.module.css'), /infinite|@keyframes/); for (const t of ['./QuaNoel.tsx', './MoQua.tsx', './phaoHoa.ts', './luatQua.ts']) assert.doesNotMatch(doc(t), /setInterval|getMonth|getDate|1224|1225/, t); assert.match(doc('../LopMuaV2.tsx'), /le === 'noel' && duong === '\/' && coNut && !nhe && !nghi && <QuaNoel/);
+  assert.ok(tranHat(390) <= 240 && tranHat(1440) <= 640); assert.ok(lichBan(390).length < lichBan(1440).length); assert.doesNotMatch(doc('./quaNoel.module.css'), /infinite|@keyframes/); for (const t of ['./QuaNoel.tsx', './MoQua.tsx', './phaoHoa.ts', './luatQua.ts']) assert.doesNotMatch(doc(t), /setInterval|getMonth|getDate|1224|1225/, t); assert.match(doc('../LopMuaV2.tsx'), /le === 'noel' && duong === '\/' && coNut && !nghi && <QuaNoel/);
 });

@@ -2,6 +2,7 @@
 
 /** Phòng thi › một môn (mẫu Mau-phong-thi/Mon.dc.html): đề theo loại và học kỳ, chương, tiến bộ, và ô tạo đề mới. */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import NenTran from '@/components/common/NenTran';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import toast from 'react-hot-toast';
@@ -135,7 +136,7 @@ export default function TrangMotMon({ ma, dau }: { ma: string; dau?: MonDau | nu
   };
 
   return (
-    <div className={`${g.goc} ${g.nenSau}`} data-nen-tran="trang" data-ml={L}>
+    <div className={`${g.goc} ${g.nenSau}`} data-nen-tran="trang" data-ml={L}><NenTran />
       <div className={s.bao}>
         <div className={s.tren}><Link className={g.lk} href={veMon}>{t('← Tất cả môn', '← All courses')}</Link></div>
         <header className={s.bia}>

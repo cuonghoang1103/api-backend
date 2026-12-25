@@ -2,6 +2,7 @@
 
 /** Kết quả một lượt: điểm, theo chương và chuẩn đầu ra, xem lại từng câu, lọc "Chỉ câu sai", đưa câu sai vào sổ tay. */
 import { useEffect, useMemo, useState } from 'react';
+import NenTran from '@/components/common/NenTran';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
@@ -93,7 +94,7 @@ export default function KetQuaThi({ luot }: { luot: number }) {
   };
 
   return (
-    <div className={`${g.goc} ${s.goc}`} data-nen-tran="trang" data-ml={L}>
+    <div className={`${g.goc} ${s.goc}`} data-nen-tran="trang" data-ml={L}><NenTran />
       <div className={s.bao}>
         <div className={s.tren}><Link className={g.lk} href={ma ? `/exam/${ma}` : '/exam'}>{ma && d.course?.courseCode ? t(`← Môn ${ma}`, `← ${ma}`) : t('← Trang môn', '← Course page')}</Link>
           <button type="button" className={g.lk} onClick={() => setL(L === 'vi' ? 'en' : 'vi')}>{L === 'vi' ? 'Read in English' : 'Đọc bằng tiếng Việt'}</button></div>

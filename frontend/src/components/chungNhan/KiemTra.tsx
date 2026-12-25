@@ -2,6 +2,7 @@
 
 import './chungNhan.css';
 import { useRouter } from 'next/navigation';
+import NenTran from '@/components/common/NenTran';
 import { useState, type FormEvent } from 'react';
 import { gonMa, mienTru, type NN } from './chu';
 import { useNN } from './dungNN';
@@ -27,7 +28,7 @@ export default function KiemTra({ ketQua, ma = '', nnDau }: { ketQua?: 'khong-co
     if (ketQua && m === gonMa(ma)) window.location.reload(); else router.push(`/certificates/${encodeURIComponent(m)}?nn=${nn}`);
   };
   return (
-    <div className="cn" data-nen-tran="trang" lang={nn}><div className="bao">
+    <div className="cn" data-nen-tran="trang" lang={nn}><NenTran /><div className="bao">
       <header className="dau"><span /><NutNN nn={nn} doi={doi} /></header>
       <div className="giua">
         <h1>{ketQua === 'khong-co' ? g.hKhong : ketQua === 'loi' ? g.hLoi : g.h}</h1>

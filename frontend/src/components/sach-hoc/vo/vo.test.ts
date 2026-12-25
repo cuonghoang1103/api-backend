@@ -184,8 +184,8 @@ test('thanh nhanh ở điện thoại đứng trên thanh web, thanh nhạc đ�
   assert.match(chung, /html\.chrome-hidden\.co-vo-bai body \.music-bar-fixed/);
   assert.match(readFileSync('frontend/src/components/sach-hoc/vo/VoBaiHoc.tsx', 'utf8'), /useLopHtml\('co-vo-bai'\)/);
   // Trang có nền tràn tự chừa chỗ trong nền của mình, không để dải trống dưới nền (WEB-57).
-  assert.match(chung, /\.app-main:has\(\[data-nen-tran\]\) \{ padding-bottom: 0 !important/);
-  for (const f of ['components/sach-hoc/vo/VoBaiHoc.tsx', 'app/language/[code]/ielts/dia/BanDia.tsx', 'app/language/[code]/ch/tu/TuChu.tsx']) assert.match(readFileSync(`frontend/src/${f}`, 'utf8'), /data-nen-tran/, f);
+  assert.match(chung, /html\.nen-tran \.app-main \{ padding-bottom: 0 !important/); assert.doesNotMatch(chung, /\.app-main:has\(\[/);
+  for (const f of ['components/sach-hoc/vo/VoBaiHoc.tsx', 'app/language/[code]/ielts/dia/BanDia.tsx', 'app/language/[code]/ch/tu/TuChu.tsx']) assert.match(readFileSync(`frontend/src/${f}`, 'utf8'), /data-nen-tran="\w+"[^>]*><NenTran \/>/, f);
 });
 
 test('đổi phong cách giữa bài: trang nào cũng có mốc ở Cổ điển (WEB-57)', () => {

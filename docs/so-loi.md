@@ -6207,3 +6207,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** bỏ mục lục web, địa chỉ trang và cụm "Claude Code" khỏi căn cứ; tên trần chỉ hợp lệ khi người hỏi, đề, bài học hay đoạn tìm riêng cho câu đó nêu; tên ghép không có thật thì luôn chặn. "ai nào…", AI vẽ tranh đi thẳng model GPT. `tenHang.test.ts` dựng lời dặn thật của khung chat, gia sư bài, gia sư thi, phòng lab.
 - **Ảnh hưởng:** khung chat mọi bậc, gia sư, phòng lab.
 - **Bài học:** thử một lớp lọc thì phải thử với đúng dữ liệu nó gặp ngoài đời; đầu vào rút gọn chỉ chứng minh được mã chạy.
+
+## 26/12/2026 — Gắn DONE cho Python và FDE mà CuongMini chưa có hỏi đáp về hai khoá đó
+- **Triệu chứng:** bộ kiểm lượt 27 đỏ ở `npm test`, một phép: "mọi khoá trong sổ DONE đều có hỏi đáp soạn sẵn".
+- **Nguyên nhân:** nhánh làm khoá chỉ chạy phép thử liên quan tới đề và khoá học, không chạy phép thử của CuongMini; `khoaDu100.ts` thêm hai khoá nhưng `hoiDapKhoa.ts` thì không.
+- **Cách sửa:** thêm hai mục trong `src/services/kienThucCuongThai/hoiDapKhoa.ts`, dữ kiện lấy từ tên chương và phần yêu cầu của chính khoá.
+- **Ảnh hưởng:** chưa lên web nên người học không gặp.
+- **Bài học:** thêm khoá vào `khoaDu100.ts` thì thêm luôn mục trong `hoiDapKhoa.ts` và chạy `src/services/kienThucCuongThai/*.test.ts`.

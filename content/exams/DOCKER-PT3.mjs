@@ -64,7 +64,7 @@ export default {
         // q1 · đáp án 1
         mcq({
           prompt: B(
-            'Real output on this machine. What does the <code>migrate</code> line guarantee that a plain <code>depends_on: [db]</code> cannot?' + code(
+            'Real output on this machine, where <code>api</code> depends on <code>migrate</code> with <code>condition: service_completed_successfully</code>. What does that condition guarantee that a plain <code>depends_on: [db, migrate]</code> cannot?' + code(
               '$ docker compose up -d\n' +
               ' Container pt3demo-db-1 Waiting\n' +
               ' Container pt3demo-migrate-1 Waiting\n' +
@@ -79,7 +79,7 @@ export default {
               'db        Up 6 seconds (healthy)\n' +
               'migrate   Exited (0) Less than a second ago',
             ),
-            'Output thật trên máy này. Dòng <code>migrate</code> bảo đảm được điều gì mà một <code>depends_on: [db]</code> trần không làm được?' + code(
+            'Output thật trên máy này, trong đó <code>api</code> phụ thuộc vào <code>migrate</code> với <code>condition: service_completed_successfully</code>. Điều kiện đó bảo đảm được điều gì mà một <code>depends_on: [db, migrate]</code> trần không làm được?' + code(
               '$ docker compose up -d\n' +
               ' Container pt3demo-db-1 Waiting\n' +
               ' Container pt3demo-migrate-1 Waiting\n' +
@@ -101,8 +101,8 @@ export default {
               'Rằng container migration được khởi động lại tới khi nó thành công, vì compose coi một công việc bị chốt kiểu này là thử-lại-được và cứ thử tới khi schema áp xong',
             ),
             B(
-              'That the API cannot start until the migration has EXITED WITH 0 — <code>service_completed_successfully</code> waits for a job to finish, not for a service to be ready, so a failed migration aborts the <code>up</code> instead of producing an API running against a half-migrated schema',
-              'Rằng API không thể khởi động cho tới khi migration đã THOÁT VỚI MÃ 0 — <code>service_completed_successfully</code> chờ một công việc CHẠY XONG chứ không chờ một dịch vụ sẵn sàng, nên một migration hỏng sẽ huỷ lệnh <code>up</code> thay vì sinh ra một API chạy trên schema mới di trú được một nửa',
+              'That <code>api</code> will not start until <code>migrate</code> exits with code 0 — Compose waits for the job to finish, so a failed migration aborts <code>up</code> instead of running on a half-migrated schema',
+              'Rằng <code>api</code> sẽ không khởi động cho tới khi <code>migrate</code> thoát với mã 0 — Compose chờ tác vụ chạy xong, nên một migration hỏng sẽ huỷ lệnh <code>up</code> thay vì chạy trên schema di trú dở',
             ),
             B(
               'That the migration runs inside the database container, which is why its status is <code>Exited (0)</code> while the database itself stays up and healthy',
@@ -195,14 +195,14 @@ export default {
               'Đó là tên của Docker context, và vì thế cùng một stack có tên tài nguyên khác nhau trên laptop và trên một engine ở xa nối qua SSH',
             ),
             B(
-              'It is the PROJECT NAME — the directory name unless a top-level <code>name:</code> says otherwise — and it namespaces every container, network and volume. Rename or move the directory without setting <code>name:</code> and compose starts a SECOND stack with new empty volumes, so the data appears to have vanished',
-              'Đó là TÊN DỰ ÁN — tên thư mục, trừ khi có khoá <code>name:</code> ở mức cao nhất — và nó gắn không gian tên cho mọi container, mạng và volume. Đổi tên hay dời thư mục mà không đặt <code>name:</code> thì compose dựng lên một stack THỨ HAI với volume mới còn rỗng, nên dữ liệu trông như đã bốc hơi',
+              'It is the project name (directory basename unless set via <code>name:</code>, <code>-p</code>, or <code>COMPOSE_PROJECT_NAME</code>); renaming the directory without pinning it starts a second stack with empty volumes',
+              'Tên dự án (mặc định theo tên thư mục nếu không đặt <code>name:</code>, <code>-p</code> hay <code>COMPOSE_PROJECT_NAME</code>); đổi tên thư mục mà không ghim sẽ dựng stack mới với các volume rỗng',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'The namespacing is what makes two copies of the same stack run side by side on one machine without touching each other, and it is also why <code>docker compose down -v</code> can find exactly the volumes belonging to this project and leave your other stacks alone. Set <code>name:</code> explicitly in any file that matters — the alternative is a stack whose identity depends on a directory name somebody may rename for tidiness.',
-            'Việc gắn không gian tên đó là thứ khiến hai bản của cùng một stack chạy cạnh nhau trên một máy mà không đụng nhau, và cũng là lý do <code>docker compose down -v</code> tìm được đúng những volume thuộc dự án này mà để yên các stack khác. Hãy đặt <code>name:</code> tường minh trong mọi file quan trọng — nếu không thì danh tính của cả stack phụ thuộc vào một cái tên thư mục mà ai đó có thể đổi cho gọn.',
+            'The project name namespaces every container, network, and volume so two copies of the same stack can run side by side without colliding, and <code>docker compose down -v</code> removes only this project\'s volumes. Because the default comes from the directory\'s basename (not its full path — moving <code>a/proj</code> to <code>b/proj</code> keeps <code>proj</code>, while renaming it changes the prefix), set <code>name:</code> explicitly (or pass <code>-p</code> / <code>COMPOSE_PROJECT_NAME</code>) so a tidy directory rename never makes your data appear to vanish.',
+            'Tên dự án gắn không gian tên cho mọi container, mạng và volume để hai bản của cùng một stack chạy cạnh nhau không đụng nhau, và <code>docker compose down -v</code> chỉ xoá đúng volume của dự án này. Vì tên mặc định lấy theo tên thư mục chứa file (không theo đường dẫn đầy đủ — dời <code>a/proj</code> sang <code>b/proj</code> vẫn ra <code>proj</code>, chỉ đổi tên thư mục mới đổi tiền tố), hãy đặt <code>name:</code> tường minh (hoặc dùng <code>-p</code> / <code>COMPOSE_PROJECT_NAME</code>) để việc đổi tên thư mục cho gọn không bao giờ làm dữ liệu trông như bốc hơi.',
           ),
         }),
 
@@ -238,8 +238,8 @@ export default {
           ),
           options: [
             B(
-              'Scalars are REPLACED (command), maps are MERGED key by key (environment, so KEEP_ME survives), and sequences are APPENDED (ports, so both mappings exist) — <code>!override</code> and <code>!reset</code> are the escape hatches when appending is wrong',
-              'Giá trị đơn thì bị THAY (command), map thì HỢP NHẤT theo từng khoá (environment, nên KEEP_ME sống sót), còn dãy thì NỐI THÊM (ports, nên cả hai ánh xạ đều tồn tại) — <code>!override</code> và <code>!reset</code> là lối thoát khi nối thêm là sai',
+              '<code>command</code> (and single-value fields) are replaced, maps merge key by key (<code>KEEP_ME</code> survives), and collections like <code>ports</code> combine unique entries — <code>!override</code> and <code>!reset</code> let you replace or clear them',
+              '<code>command</code> (cùng các trường giá trị đơn) bị thay thế, map hợp nhất theo từng khoá (<code>KEEP_ME</code> vẫn còn), còn các tập hợp như <code>ports</code> gộp theo mục duy nhất — dùng <code>!override</code> và <code>!reset</code> khi cần thay hẳn hoặc xoá sạch',
             ),
             B(
               'The later file always wins outright for every field type, and <code>KEEP_ME</code> survives only because the override happens not to declare an <code>environment</code> key with that exact name',
@@ -256,8 +256,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'The appending rule is the one that surprises people, and here it was harmless only because the two host ports differ. Publish the SAME host port in both layers and you get two identical mappings and a bind error at <code>up</code> — or worse, a second volume at the same target that silently shadows the first. Keep lists in exactly one layer where you can, and when a merged file surprises you, do not reason about it: run <code>docker compose -f a.yaml -f b.yaml config</code> and read what compose actually produced.',
-            'Quy tắc nối thêm mới là quy tắc làm người ta bất ngờ, và ở đây nó vô hại chỉ vì hai cổng máy chủ khác nhau. Hãy công bố CÙNG một cổng máy chủ ở cả hai lớp là bạn có hai ánh xạ y hệt nhau và một lỗi bind lúc <code>up</code> — hoặc tệ hơn, một volume thứ hai ở cùng một đích lặng lẽ che mất cái thứ nhất. Hãy giữ các danh sách ở đúng một lớp khi có thể, và khi một file hợp nhất làm bạn bất ngờ thì đừng ngồi suy luận: chạy <code>docker compose -f a.yaml -f b.yaml config</code> và đọc thứ compose thật sự sinh ra.',
+            'Even when written as a YAML list, <code>command</code> and <code>entrypoint</code> are replaced as a unit rather than appended. Collections like <code>ports</code> and <code>volumes</code> merge by unique key, which is what surprises people: here both <code>18201:3000</code> and <code>18202:3000</code> stay published instead of the override replacing the base port, and binding the same host port to a different container port fails at <code>up</code>. Keep lists in one layer when you can (or use <code>!override</code> / <code>!reset</code>), and always check with <code>docker compose -f a.yaml -f b.yaml config</code> instead of guessing.',
+            'Kể cả khi viết dạng danh sách YAML, <code>command</code> và <code>entrypoint</code> vẫn bị thay trọn gói chứ không nối thêm. Các tập hợp như <code>ports</code> và <code>volumes</code> gộp theo khoá duy nhất, và chính điểm này dễ gây bất ngờ: ở đây cả <code>18201:3000</code> lẫn <code>18202:3000</code> đều được công bố thay vì file ghi đè thay cổng nền, còn gắn cùng một cổng máy chủ vào hai cổng container khác nhau sẽ lỗi bind lúc <code>up</code>. Hãy giữ danh sách ở một lớp khi có thể (hoặc dùng <code>!override</code> / <code>!reset</code>), và luôn kiểm bằng <code>docker compose -f a.yaml -f b.yaml config</code> thay vì đoán.',
           ),
         }),
 
@@ -344,8 +344,8 @@ export default {
               'Profile là một lựa chọn thay cho file ghi đè: bật một profile là THAY bộ dịch vụ mặc định chứ không phải thêm vào, và vì thế <code>api</code> biến mất khỏi các profile khác',
             ),
             B(
-              'A service with no <code>profiles</code> key runs under every profile and is the core of the stack; a profiled one is off unless asked for — and <code>docker compose run --rm seed</code> starts a profiled service without enabling its profile at all, which is the natural way to invoke a one-off job',
-              'Một dịch vụ không có khoá <code>profiles</code> thì chạy dưới mọi profile và là phần lõi của stack; dịch vụ có profile thì tắt trừ khi được gọi — và <code>docker compose run --rm seed</code> khởi chạy một dịch vụ có profile mà không hề bật profile của nó, đó là cách tự nhiên để gọi một công việc chạy một lần',
+              'Unprofiled services like <code>api</code> always run, <code>--profile tools</code> adds <code>adminer</code> on top, and <code>config --profiles</code> lists all declared profiles (targeting <code>adminer</code> with <code>run</code> auto-enables its profile)',
+              'Dịch vụ không có profile như <code>api</code> luôn chạy, <code>--profile tools</code> thêm <code>adminer</code> vào cùng, còn <code>config --profiles</code> liệt kê mọi profile đã khai (gọi thẳng <code>adminer</code> bằng <code>run</code> sẽ tự bật profile của nó)',
             ),
             B(
               'The third command lists the profiles that are currently enabled in this shell, so <code>tools</code> is already active and the first command simply filtered it out by name',
@@ -354,15 +354,15 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'One file can then describe debug tools, a mail catcher, a metrics stack and a seed job alongside the core services, with only the core running by default — better than a second file that drifts out of sync. Two details: a service can list several profiles (<code>profiles: [debug, ci]</code>, or <code>COMPOSE_PROFILES=tools,debug</code>), and a non-profiled service that <code>depends_on</code> a profiled one fails unless that profile is on or the dependency is marked <code>required: false</code>.',
-            'Khi đó một file mô tả được cả công cụ gỡ lỗi, một cái bẫy thư, một bộ đo lường và một công việc seed nằm cạnh các dịch vụ lõi, mà mặc định chỉ phần lõi chạy — tốt hơn hẳn một file thứ hai rồi trôi dạt khỏi file kia. Hai chi tiết: một dịch vụ liệt kê được nhiều profile (<code>profiles: [debug, ci]</code>, hoặc <code>COMPOSE_PROFILES=tools,debug</code>), và một dịch vụ không có profile mà <code>depends_on</code> một dịch vụ có profile thì hỏng, trừ khi profile đó đang bật hoặc phụ thuộc đó được đánh dấu <code>required: false</code>.',
+            'One file can then describe optional tools, a mail catcher, or a one-off seed job alongside the core services, with only the core running by default — better than a second file that drifts out of sync. When you target a profiled service directly on the command line (such as <code>docker compose run --rm adminer ...</code>), Compose automatically enables that service\'s profile so you do not need to pass <code>--profile</code> manually. Two extra details: a service can list multiple profiles (<code>profiles: [debug, ci]</code>, or <code>COMPOSE_PROFILES=tools,debug</code>), and a non-profiled service that <code>depends_on</code> a profiled one fails unless that profile is active or the dependency sets <code>required: false</code>.',
+            'Nhờ vậy một file duy nhất mô tả được cả công cụ tuỳ chọn, bộ bắt mail hay tác vụ seed chạy một lần nằm cạnh các dịch vụ lõi, mà mặc định chỉ phần lõi chạy — tốt hơn hẳn việc tách file thứ hai rồi lệch nhau. Khi bạn gọi thẳng một dịch vụ có profile trên dòng lệnh (như <code>docker compose run --rm adminer ...</code>), Compose tự động bật profile của dịch vụ đó nên bạn không cần truyền tay cờ <code>--profile</code>. Hai chi tiết nữa: một dịch vụ khai được nhiều profile (<code>profiles: [debug, ci]</code>, hoặc <code>COMPOSE_PROFILES=tools,debug</code>), và một dịch vụ không có profile mà <code>depends_on</code> một dịch vụ có profile sẽ lỗi trừ khi profile đó đang bật hoặc phụ thuộc đặt <code>required: false</code>.',
           ),
         }),
 
         // q7 · đáp án 3
         mcq({
           prompt: B(
-            'Four healthcheck fields. Which one is most often omitted, and what does omitting it cost?' + code(
+            'Four timing and retry fields sit below <code>test</code>. Which statement accurately describes the cost of omitting one of them?' + code(
               'healthcheck:\n' +
               '  test: ["CMD-SHELL", "pg_isready -U postgres -d demo"]\n' +
               '  interval: 5s\n' +
@@ -370,7 +370,7 @@ export default {
               '  retries: 10\n' +
               '  start_period: 30s',
             ),
-            'Bốn trường của healthcheck. Trường nào hay bị bỏ sót nhất, và bỏ sót nó thì mất gì?' + code(
+            'Bốn trường thời gian và số lần thử nằm dưới <code>test</code>. Câu nào mô tả đúng cái giá khi bỏ sót một trong số chúng?' + code(
               'healthcheck:\n' +
               '  test: ["CMD-SHELL", "pg_isready -U postgres -d demo"]\n' +
               '  interval: 5s\n' +
@@ -393,27 +393,27 @@ export default {
               '<code>interval</code>. Không có nó thì phép kiểm chạy đúng một lần lúc khởi động rồi thôi, nên một dịch vụ chết về sau vẫn bị đánh dấu là khoẻ tới hết đời',
             ),
             B(
-              '<code>start_period</code>. It is a grace window during which failing checks do NOT count — without it a slow-starting service (a JVM, a database running <code>initdb</code>, a Next.js server) is marked unhealthy while it is still legitimately booting, and anything gated on it never starts',
-              '<code>start_period</code>. Đó là cửa sổ ân hạn mà trong đó phép kiểm hỏng KHÔNG bị tính — không có nó thì một dịch vụ khởi động chậm (một JVM, một cơ sở dữ liệu đang chạy <code>initdb</code>, một máy chủ Next.js) bị đánh dấu không khoẻ trong khi nó vẫn đang khởi động một cách chính đáng, và thứ nào bị chốt theo nó thì không bao giờ khởi chạy',
+              '<code>start_period</code> (default <code>0s</code>). Without this grace window, failing checks count immediately, so a slow-starting app or database can be marked unhealthy while still booting',
+              '<code>start_period</code> (mặc định <code>0s</code>). Không có khoảng ân hạn này thì các lần kiểm lỗi bị tính ngay, khiến một ứng dụng hay cơ sở dữ liệu khởi động chậm bị đánh dấu không khoẻ khi vẫn đang bật lên',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'The related habit is to check that the check can run at all inside that image — a healthcheck calling a binary the image does not ship fails forever while the application is perfectly fine. And a healthcheck is not a <code>sleep</code>: it polls, so it returns as soon as the service is genuinely ready and keeps waiting when it is not, and unlike a sleep it keeps reporting afterwards, which is the signal restart policies and monitoring are built on.',
-            'Thói quen đi kèm là kiểm xem phép kiểm có chạy nổi bên trong cái ảnh đó không — một healthcheck gọi một chương trình mà ảnh không giao thì hỏng mãi mãi trong khi ứng dụng hoàn toàn ổn. Và healthcheck không phải một lệnh <code>sleep</code>: nó dò liên tục nên trả về ngay khi dịch vụ thật sự sẵn sàng và cứ chờ tiếp khi chưa, còn khác với sleep là nó tiếp tục báo cáo về sau — đó chính là tín hiệu mà chính sách khởi động lại và giám sát dựa vào.',
+            'Docker gives <code>interval</code> (30s), <code>timeout</code> (30s), and <code>retries</code> (3) sensible non-zero defaults, whereas <code>start_period</code> defaults to <code>0s</code>. Without it, a slow-starting JVM, database running <code>initdb</code>, or Next.js server accumulates failures during boot and can block anything waiting on <code>service_healthy</code>. Also verify that the check binary actually exists inside the image — a check calling a missing tool fails forever while the app is healthy. Unlike a <code>sleep</code>, a healthcheck polls until ready and keeps reporting afterwards.',
+            'Docker đặt sẵn giá trị mặc định khác 0 cho <code>interval</code> (30s), <code>timeout</code> (30s) và <code>retries</code> (3), còn <code>start_period</code> mặc định là <code>0s</code>. Không có nó, một JVM, cơ sở dữ liệu đang chạy <code>initdb</code> hay máy chủ Next.js khởi động chậm sẽ bị tính lỗi ngay lúc bật lên và chặn mọi dịch vụ chờ <code>service_healthy</code>. Cũng nhớ kiểm tra xem chương trình dùng để kiểm có sẵn trong ảnh không — gọi một công cụ không tồn tại thì phép kiểm hỏng mãi dù ứng dụng vẫn ổn. Khác với <code>sleep</code>, healthcheck dò liên tục tới khi sẵn sàng và tiếp tục báo cáo về sau.',
           ),
         }),
 
         // q8 · đáp án 0
         mcq({
           prompt: B(
-            'A value in a running stack is not what the file appears to say. Which command settles it, and what is the one caution?',
-            'Một giá trị trong stack đang chạy không giống thứ file có vẻ nói. Lệnh nào dẹp được tranh cãi, và điều cần dè chừng duy nhất là gì?',
+            'With overrides and <code>.env</code> in play, you are not sure what final value Compose will pass to a service. Which command settles it, and what is the one caution?',
+            'Khi có cả file ghi đè lẫn <code>.env</code>, bạn không chắc Compose sẽ thật sự truyền giá trị cuối cùng nào cho một dịch vụ. Lệnh nào dẹp được tranh cãi, và điều cần dè chừng duy nhất là gì?',
           ),
           options: [
             B(
-              '<code>docker compose config</code> — it prints the fully merged, fully interpolated file that compose will actually act on, with every override applied and every short syntax expanded, and it validates the YAML while it is at it. The caution: it prints secrets in full',
-              '<code>docker compose config</code> — nó in ra file đã hợp nhất trọn vẹn và thay biến trọn vẹn, tức thứ compose sẽ thật sự dùng, với mọi phần ghi đè đã áp và mọi cú pháp ngắn đã khai triển, và tiện thể kiểm luôn tính hợp lệ của YAML. Điều cần dè chừng: nó in bí mật ra đầy đủ',
+              '<code>docker compose config</code> — it validates the YAML and prints the fully merged, interpolated configuration Compose will act on. The caution: it prints secrets in full',
+              '<code>docker compose config</code> — nó kiểm tra YAML và in ra trọn bộ cấu hình đã hợp nhất, đã thay biến mà Compose sẽ dùng. Điều cần dè chừng: nó in đầy đủ mọi bí mật',
             ),
             B(
               '<code>docker compose ps --format json</code> — it reports the effective configuration of each running container, which is the only view that accounts for values a container computed for itself at start-up',
@@ -430,8 +430,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'It answers three different questions at once: which override actually won, what a <code>${VAR}</code> resolved to, and whether the file is valid at all. <code>--no-interpolate</code> shows the file before substitution, <code>--services</code> and <code>--profiles</code> list what is defined, and <code>--format json</code> makes it scriptable. Because it prints secrets, treat its output the way you would treat <code>docker inspect</code> output — never paste it into a chat.',
-            'Nó trả lời ba câu hỏi khác nhau cùng lúc: phần ghi đè nào thật sự thắng, một <code>${VAR}</code> đã ra giá trị gì, và file có hợp lệ hay không. Cờ <code>--no-interpolate</code> cho thấy file trước khi thay biến, <code>--services</code> và <code>--profiles</code> liệt kê những gì đã định nghĩa, còn <code>--format json</code> khiến nó viết script được. Vì nó in cả bí mật, hãy đối xử với output của nó như với output của <code>docker inspect</code> — đừng bao giờ dán vào một khung chat.',
+            'It answers three questions at once: which override won, what each <code>${VAR}</code> resolved to, and whether the YAML is valid. Note that <code>config</code> resolves the current files and environment on disk — to inspect what an already-running container actually started with before later edits, use <code>docker inspect</code> or <code>docker compose exec</code>. Use <code>--no-interpolate</code> to see raw placeholders, <code>--services</code> or <code>--profiles</code> to list definitions, and never paste its output into chat because it exposes secrets.',
+            'Lệnh này trả lời cùng lúc ba câu hỏi: file ghi đè nào thắng, từng <code>${VAR}</code> phân giải ra gì, và YAML có hợp lệ không. Lưu ý <code>config</code> chỉ phân giải các file và biến môi trường hiện tại trên đĩa — muốn xem một container đang chạy thật sự đã khởi động với giá trị gì trước khi bạn sửa file, hãy dùng <code>docker inspect</code> hoặc <code>docker compose exec</code>. Dùng <code>--no-interpolate</code> để xem bản chưa thay biến, <code>--services</code> hay <code>--profiles</code> để liệt kê khai báo, và đừng bao giờ dán output này vào khung chat vì nó lộ bí mật.',
           ),
         }),
 
@@ -457,8 +457,8 @@ export default {
               'Compose khi đó khởi chạy được cả ba từ một container duy nhất, nên worker và migration dùng chung bảng tiến trình và các kết nối cơ sở dữ liệu đang mở của API',
             ),
             B(
-              'One build, one thing to scan and patch, and a guarantee that the worker cannot be running last week\'s code — only <code>command</code> differs, so the three roles cannot drift apart between deploys',
-              'Một lượt dựng, một thứ để quét và vá, và một bảo đảm rằng worker không thể đang chạy mã của tuần trước — chỉ <code>command</code> khác nhau, nên ba vai trò không thể trôi dạt khỏi nhau giữa các lượt deploy',
+              'One build and one artifact to scan and patch — when the stack deploys a shared <code>TAG</code> together, all three roles run the exact same code instead of drifting across separate builds',
+              'Một lượt dựng và một hiện vật để quét, vá — khi cả stack cùng deploy một <code>TAG</code> chung, cả ba vai trò chạy đúng cùng một bản mã thay vì trôi dạt giữa các bản dựng riêng',
             ),
             B(
               'The image layers are deduplicated on the host, which is the only way three services can be pulled in parallel without exhausting the registry rate limit',
@@ -471,8 +471,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'It is a correctness property, not an optimisation. Two images built at different moments from "the same" repository can differ — a dependency resolved differently, a base image that moved — and then the worker processes jobs with code the API does not have. One artifact, tagged by commit, removes the possibility. The same reasoning is why the seed job is the same image behind a profile rather than a separate script somebody runs from their laptop.',
-            'Đó là một tính chất về tính ĐÚNG chứ không phải một phép tối ưu. Hai cái ảnh dựng ở hai thời điểm khác nhau từ "cùng một" kho vẫn có thể khác nhau — một thư viện giải phụ thuộc khác đi, một ảnh nền đã dịch chuyển — và thế là worker xử lý công việc bằng mã mà API không có. Một hiện vật duy nhất, gắn tag theo commit, xoá bỏ khả năng đó. Cũng lý lẽ ấy là vì sao công việc seed dùng chính cái ảnh đó nấp sau một profile, thay vì là một script ai đó chạy từ laptop.',
+            'It is a correctness property, not just an optimization. Two images built at different moments from the same repo can still differ — a dependency resolved differently or a base image moved — leaving the worker running code the API does not have. One artifact tagged by commit removes build-to-build drift, as long as you recreate all services sharing <code>${TAG}</code> together (running <code>up -d api</code> alone can still leave <code>worker</code> on an older tag). The same idea applies to putting a seed job on that image behind a profile.',
+            'Đó là tính chất về độ đúng chứ không chỉ để tối ưu. Hai ảnh dựng ở hai thời điểm khác nhau từ cùng một kho vẫn có thể lệch nhau — thư viện phân giải khác đi hay ảnh nền đã đổi — khiến worker chạy mã mà API không có. Một hiện vật gắn tag theo commit loại bỏ sự trôi dạt giữa các bản dựng, miễn là bạn dựng lại đồng bộ mọi dịch vụ dùng chung <code>${TAG}</code> (chạy riêng <code>up -d api</code> vẫn có thể để <code>worker</code> ở tag cũ). Cùng lý lẽ đó, tác vụ seed cũng nên dùng chung ảnh này sau một profile.',
           ),
         }),
 
@@ -510,23 +510,23 @@ export default {
         // q11 · đáp án 3
         mcq({
           prompt: B(
-            'A new SQL file is added to the mounted init directory and the stack is redeployed. The extension never appears in the existing database. Why?' + code(
+            'A new statement is added to the SQL file in the mounted init directory and the stack is redeployed. The new extension never appears in the existing database. Why?' + code(
               'volumes:\n' +
               '  - pgdata:/var/lib/postgresql/data\n' +
               '  - ./ops/postgres-init:/docker-entrypoint-initdb.d:ro\n' +
               '\n' +
               '# ops/postgres-init/01-extensions.sql\n' +
               'CREATE EXTENSION IF NOT EXISTS pg_trgm;\n' +
-              'CREATE EXTENSION IF NOT EXISTS unaccent;    &lt;- added today',
+              'CREATE EXTENSION IF NOT EXISTS unaccent;    -- added today',
             ),
-            'Một file SQL mới được thêm vào thư mục khởi tạo đang gắn và stack được deploy lại. Extension đó chẳng bao giờ xuất hiện trong cơ sở dữ liệu đang có. Vì sao?' + code(
+            'Một câu lệnh mới được thêm vào file SQL trong thư mục khởi tạo đang gắn và stack được deploy lại. Extension mới chẳng bao giờ xuất hiện trong cơ sở dữ liệu đang có. Vì sao?' + code(
               'volumes:\n' +
               '  - pgdata:/var/lib/postgresql/data\n' +
               '  - ./ops/postgres-init:/docker-entrypoint-initdb.d:ro\n' +
               '\n' +
               '# ops/postgres-init/01-extensions.sql\n' +
               'CREATE EXTENSION IF NOT EXISTS pg_trgm;\n' +
-              'CREATE EXTENSION IF NOT EXISTS unaccent;    &lt;- thêm hôm nay',
+              'CREATE EXTENSION IF NOT EXISTS unaccent;    -- thêm hôm nay',
             ),
           ),
           options: [
@@ -543,8 +543,8 @@ export default {
               'Extension phải do siêu người dùng tạo, mà entrypoint hạ xuống vai <code>POSTGRES_USER</code> trước khi chạy bất cứ thứ gì trong thư mục đó',
             ),
             B(
-              'Scripts in <code>/docker-entrypoint-initdb.d</code> run ONLY when the data directory is empty. On an existing volume they are skipped entirely and silently — the same one-time rule that makes changing <code>POSTGRES_PASSWORD</code> in <code>.env</code> do nothing',
-              'Script trong <code>/docker-entrypoint-initdb.d</code> CHỈ chạy khi thư mục dữ liệu còn rỗng. Trên một volume đã có sẵn thì chúng bị bỏ qua hoàn toàn và lặng lẽ — cùng quy tắc một-lần khiến việc đổi <code>POSTGRES_PASSWORD</code> trong <code>.env</code> chẳng có tác dụng gì',
+              'Scripts in <code>/docker-entrypoint-initdb.d</code> run ONLY on an empty data directory; on an existing volume they are silently skipped, just like later edits to <code>POSTGRES_PASSWORD</code>',
+              'Script trong <code>/docker-entrypoint-initdb.d</code> CHỈ chạy khi thư mục dữ liệu còn rỗng; trên volume đã có dữ liệu chúng bị bỏ qua lặng lẽ, y như việc sửa <code>POSTGRES_PASSWORD</code> về sau',
             ),
           ],
           correct: 3,
@@ -670,8 +670,8 @@ export default {
               'Cả hai nên là <code>http://api:3000</code>, vì trình duyệt phân giải tên container qua chính bộ DNS nhúng đó khi trang được phục vụ từ cùng một nguồn gốc',
             ),
             B(
-              'Server-side: <code>http://api:3000</code> over the container network. Browser: a relative path, so nginx routes <code>/api</code> to the backend. The public URL from inside the container would leave the host, cross the internet and come back for a call between two containers on one machine — and <code>http://api:3000</code> does not resolve in a browser at all',
-              'Phía máy chủ: <code>http://api:3000</code> qua mạng container. Trình duyệt: một đường dẫn tương đối, để nginx định tuyến <code>/api</code> tới backend. Dùng URL công khai từ bên trong container thì gói tin rời máy chủ, vòng qua Internet rồi quay lại chỉ để gọi giữa hai container trên cùng một cái máy — còn <code>http://api:3000</code> thì trình duyệt hoàn toàn không phân giải được',
+              'Server-side: <code>http://api:3000</code> on the container network; browser: a relative path for nginx. The public URL adds needless DNS, TLS, and proxy or CDN hops inside the stack, and browsers cannot resolve <code>api</code>',
+              'Phía máy chủ: <code>http://api:3000</code> qua mạng container; trình duyệt: đường dẫn tương đối qua nginx. Dùng URL công khai từ container thêm bước DNS, TLS và proxy hay CDN thừa thãi, còn trình duyệt không phân giải được <code>api</code>',
             ),
             B(
               'Server-side: a relative path, because the Next server proxies it internally. Browser: the container name, because the browser inherits the page\'s network namespace from the server that rendered it',
@@ -731,45 +731,41 @@ export default {
         // q16 · đáp án 0
         mcq({
           prompt: B(
-            'Real codes measured against a running proxy. Which line should fail a deploy script, and why?' + code(
-              '$ for r in "" "missing-route" "50x.html"; do\n' +
-              '    printf \'%-16s %s\\n\' "/$r" "$(curl -s -o /dev/null -w \'%{http_code}\' http://localhost:18300/$r)"\n' +
-              '  done\n' +
-              '/                200\n' +
-              '/missing-route   404\n' +
-              '/50x.html        200',
+            'After <code>docker compose up -d</code> reports every container <code>Up (healthy)</code>, a deploy script runs this bare GET smoke test across public and auth-protected feature routes. Which result should fail the deploy, and why?' + code(
+              'for r in /health /api/posts /api/me /api/gifs; do\n' +
+              '  code=$(curl -s -o /dev/null -w \'%{http_code}\' "http://localhost:3000$r")\n' +
+              '  printf \'%-14s %s\\n\' "$r" "$code"\n' +
+              'done',
             ),
-            'Các mã đo thật với một proxy đang chạy. Dòng nào nên làm một script deploy đỏ, và vì sao?' + code(
-              '$ for r in "" "missing-route" "50x.html"; do\n' +
-              '    printf \'%-16s %s\\n\' "/$r" "$(curl -s -o /dev/null -w \'%{http_code}\' http://localhost:18300/$r)"\n' +
-              '  done\n' +
-              '/                200\n' +
-              '/missing-route   404\n' +
-              '/50x.html        200',
+            'Sau khi <code>docker compose up -d</code> báo mọi container đều <code>Up (healthy)</code>, một script deploy chạy vòng kiểm khói bằng GET trần qua các tuyến công khai lẫn tuyến cần xác thực. Kết quả nào nên làm lượt deploy đỏ, và vì sao?' + code(
+              'for r in /health /api/posts /api/me /api/gifs; do\n' +
+              '  code=$(curl -s -o /dev/null -w \'%{http_code}\' "http://localhost:3000$r")\n' +
+              '  printf \'%-14s %s\\n\' "$r" "$code"\n' +
+              'done',
             ),
           ),
           options: [
             B(
-              'A 404 on a route you know exists: 401 and 200 both mean the route is MOUNTED, while 404 means the running container is not the image you just built — a stale or partial deploy that leaves every container healthy and one feature silently dead',
-              'Mã 404 trên một tuyến mà bạn biết chắc là có: 401 và 200 đều nghĩa là tuyến đã được GẮN, còn 404 nghĩa là container đang chạy không phải cái ảnh bạn vừa dựng — một lượt deploy cũ hoặc dở dang khiến mọi container đều khoẻ mà một tính năng thì chết lặng',
+              'A <code>404</code> on a route the release should mount (like <code>/api/gifs</code>): <code>200</code> and <code>401</code> both prove the route is wired up, whereas <code>404</code> points to a stale image or partial deploy',
+              'Mã <code>404</code> trên một tuyến mà bản phát hành phải gắn (như <code>/api/gifs</code>): <code>200</code> và <code>401</code> đều chứng tỏ tuyến đã được nối, còn <code>404</code> chỉ ra ảnh cũ hoặc lượt deploy dở dang',
             ),
             B(
-              'A 200 on a route that should require authentication, because an unauthenticated success means the auth middleware was dropped from the build and the API is open',
-              'Mã 200 trên một tuyến lẽ ra phải xác thực, vì một lượt thành công không xác thực nghĩa là lớp trung gian xác thực đã rơi khỏi bản dựng và API đang mở toang',
+              'A <code>401</code> on <code>/api/me</code>, because an unauthorized status during a smoke test means the reverse proxy stripped backend credentials and real users will be locked out',
+              'Mã <code>401</code> trên <code>/api/me</code>, vì mã chưa xác thực lúc kiểm khói nghĩa là reverse proxy đã tước thông tin đăng nhập của backend và người dùng thật sẽ bị khoá ngoài',
             ),
             B(
-              'Any code other than 200, since a deploy is only complete when every route the smoke test names answers successfully without credentials',
-              'Bất cứ mã nào khác 200, vì một lượt deploy chỉ hoàn tất khi mọi tuyến mà phép kiểm khói gọi tên đều trả lời thành công mà không cần thông tin đăng nhập',
+              'Any status other than <code>200</code>, because a post-deploy smoke test is only valid when every route it checks answers <code>200</code> without credentials or query parameters',
+              'Bất kỳ mã nào khác <code>200</code>, vì phép kiểm khói sau deploy chỉ hợp lệ khi mọi tuyến nó kiểm đều trả <code>200</code> mà không cần thông tin đăng nhập hay tham số',
             ),
             B(
-              'The 200 on <code>/50x.html</code>, because an error page answering successfully means nginx is serving its own fallback instead of proxying to the application',
-              'Mã 200 trên <code>/50x.html</code>, vì một trang lỗi trả lời thành công nghĩa là nginx đang phục vụ trang dự phòng của chính nó thay vì chuyển tiếp tới ứng dụng',
+              'None of them, as long as <code>/health</code> returns <code>200</code> and <code>docker compose ps</code> reports every container healthy — route checks only repeat what the healthcheck already proved',
+              'Không mã nào cả, miễn là <code>/health</code> trả <code>200</code> và <code>docker compose ps</code> báo mọi container đều khoẻ — kiểm tuyến chỉ lặp lại điều healthcheck đã chứng minh',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'This exact shape has cost this project real downtime twice: a <code>--no-build</code> deploy left production running an old <code>dist/</code> that never mounted the GIF router, so the feature was dead, the container was healthy, and nothing in the logs said so. Put one param-less unauthenticated GET route per feature module in the list — and only routes that return non-404 on a bare GET, or every deploy false-fails. A deploy is not finished when the containers start; it is finished when the routes answer.',
-            'Đúng hình dạng này đã khiến dự án này chết thật hai lần: một lượt deploy <code>--no-build</code> để production chạy một thư mục <code>dist/</code> cũ chưa từng gắn router GIF, nên tính năng đó chết, container thì khoẻ, và log chẳng nói gì. Hãy bỏ vào danh sách mỗi module tính năng một tuyến GET không tham số, không xác thực — và chỉ những tuyến trả về khác 404 với một lệnh GET trần, không thì mọi lượt deploy đều đỏ oan. Một lượt deploy chưa xong khi container khởi động; nó xong khi các tuyến trả lời.',
+            'A <code>--no-build</code> or stale-tag deploy can leave production running an older build that never mounted a new router (such as <code>/api/gifs</code>): every container stays healthy and the logs stay quiet, yet the feature is dead. Checking one param-less GET route per feature module catches this — include only routes expected to return non-404 on a bare GET (such as <code>200</code> for public endpoints or <code>401</code> for auth-protected ones), or the script will false-fail. A deploy is finished when the routes answer, not when the containers start.',
+            'Một lượt deploy <code>--no-build</code> hoặc nhầm tag cũ có thể để production chạy bản dựng trước chưa từng gắn router mới (như <code>/api/gifs</code>): mọi container vẫn khoẻ, log vẫn êm, nhưng tính năng đó chết lặng. Kiểm một tuyến GET không tham số cho mỗi module tính năng sẽ bắt được lỗi này — chỉ chọn những tuyến dự kiến trả khác 404 với một lệnh GET trần (như <code>200</code> cho tuyến công khai hay <code>401</code> cho tuyến cần đăng nhập), nếu không script sẽ báo đỏ oan. Một lượt deploy xong khi các tuyến trả lời, chứ chưa xong lúc container vừa khởi chạy.',
           ),
         }),
 
@@ -778,7 +774,7 @@ export default {
         // q17 · đáp án 1
         mcq({
           prompt: B(
-            'Measured on this machine with Node v22.23.2. Which limit still leaves the container able to OOM, and why?' + code(
+            'Measured on this machine with Node v22.23.2. At which limit can the V8 heap alone still push the container into OOM before GC treats it as full, and why?' + code(
               "$ docker run --rm       node:22-alpine node -e \"…heap_size_limit…\"\n" +
               '2096MB\n' +
               "$ docker run --rm -m 2g   node:22-alpine node -e \"…heap_size_limit…\"\n" +
@@ -788,7 +784,7 @@ export default {
               "$ docker run --rm -m 256m node:22-alpine node -e \"…heap_size_limit…\"\n" +
               '259MB',
             ),
-            'Đo trên máy này với Node v22.23.2. Trần nào vẫn để container có thể chết OOM, và vì sao?' + code(
+            'Đo trên máy này với Node v22.23.2. Ở trần nào thì riêng heap của V8 vẫn đẩy container chết OOM trước khi bộ gom rác coi là đầy, và vì sao?' + code(
               "$ docker run --rm       node:22-alpine node -e \"…heap_size_limit…\"\n" +
               '2096MB\n' +
               "$ docker run --rm -m 2g   node:22-alpine node -e \"…heap_size_limit…\"\n" +
@@ -805,8 +801,8 @@ export default {
               '<code>-m 2g</code>, vì một heap 1048MB chỉ chừa lại nửa container cho mọi thứ còn lại — môi trường chạy, các module gốc và bộ đệm trang đều phải nhét vừa vào một gigabyte kia',
             ),
             B(
-              '<code>-m 256m</code>. Node 22 does read the cgroup limit — 512m gives 259MB, 2g gives 1048MB — but it stops scaling down at a floor, so at 256m the heap it plans for is LARGER than the whole container. Set <code>NODE_OPTIONS=--max-old-space-size</code> below the limit whenever the limit is small',
-              '<code>-m 256m</code>. Node 22 CÓ đọc trần cgroup — 512m ra 259MB, 2g ra 1048MB — nhưng nó ngừng thu nhỏ khi chạm một cái sàn, nên ở 256m cái heap nó dự tính LỚN HƠN cả container. Hãy đặt <code>NODE_OPTIONS=--max-old-space-size</code> thấp hơn trần mỗi khi trần nhỏ',
+              '<code>-m 256m</code>. Node 22 reads the cgroup limit down to a floor, so at 256m its planned 259MB heap exceeds the container; set <code>NODE_OPTIONS=--max-old-space-size</code> below the limit',
+              '<code>-m 256m</code>. Node 22 đọc trần cgroup nhưng dừng ở một mức sàn, nên ở 256m mức heap dự tính 259MB vượt cả container; cần đặt <code>NODE_OPTIONS=--max-old-space-size</code> thấp hơn trần',
             ),
             B(
               'The one with no limit at all, since 2096MB of heap on a machine whose Docker VM has under 8GB is the only figure here that exceeds what the host can actually provide',
@@ -819,8 +815,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'The course text describes an older Node that sized its heap from the host\'s RAM regardless of the cgroup; measured here, that is no longer true — but the conclusion survives in a narrower form. The symptom to recognise is a container that OOMs under load while its own logs show plenty of free heap: the garbage collector is not becoming aggressive because, by its arithmetic, there is room. The same shape applies to the JVM (<code>-XX:MaxRAMPercentage</code>) and to anything that sizes itself from what it believes the machine has.',
-            'Phần chữ trong giáo trình mô tả một bản Node đời cũ tính cỡ heap theo RAM của máy chủ bất kể cgroup; đo ở đây thì điều đó không còn đúng — nhưng kết luận vẫn sống sót ở dạng hẹp hơn. Triệu chứng cần nhận ra là một container chết OOM khi có tải trong khi log của chính nó cho thấy heap còn thừa: bộ gom rác không quyết liệt lên vì theo phép tính của nó thì vẫn còn chỗ. Cùng hình dạng ấy đúng với JVM (<code>-XX:MaxRAMPercentage</code>) và với mọi thứ tự định cỡ theo phần nó TIN là cỗ máy đang có.',
+            'Any memory-limited container can still OOM from off-heap or native allocations, but at <code>-m 256m</code> V8\'s own planned heap (259MB) already exceeds the container cap. The course text describes an older Node that sized its heap from the host\'s RAM regardless of the cgroup; measured here, that is no longer true — yet the conclusion survives at small limits. The symptom to recognize is a container that OOMs under load while its own logs show free heap: GC is not getting aggressive because, by its arithmetic, there is still room. The same applies to the JVM (<code>-XX:MaxRAMPercentage</code>).',
+            'Bất kỳ container nào có trần bộ nhớ vẫn có thể OOM do phần cấp phát ngoài heap hoặc module gốc, nhưng riêng ở <code>-m 256m</code> thì mức heap dự tính của V8 (259MB) đã vượt luôn trần container. Giáo trình mô tả bản Node cũ tính cỡ heap theo RAM máy chủ bất kể cgroup; đo ở đây thì điều đó không còn đúng — nhưng kết luận vẫn đúng ở các trần nhỏ. Triệu chứng cần nhận ra là container chết OOM khi có tải trong khi log vẫn báo còn trống heap: bộ gom rác chưa quyết liệt lên vì theo phép tính của nó vẫn còn chỗ. Cùng quy luật đó đúng với JVM (<code>-XX:MaxRAMPercentage</code>).',
           ),
         }),
 
@@ -840,8 +836,8 @@ export default {
               'Không gì trở lại cho tới khi có người chạy <code>up</code> lần nữa, vì chính sách khởi động lại chỉ áp cho một tiến trình sập trong lúc tiến trình nền đang chạy, chứ không bao giờ áp cho một lần khởi động lại máy chủ, nơi mọi container đều bị dừng có chủ đích lúc cỗ máy tắt đi',
             ),
             B(
-              'Containers come back but <code>depends_on</code> has NO effect — it orders <code>docker compose up</code> and nothing else, and the daemon restarting containers on boot knows nothing about it. The API may start before the database accepts connections, so the application must retry; a systemd unit that runs <code>compose up</code> is what restores the ordering',
-              'Container trở lại nhưng <code>depends_on</code> KHÔNG có tác dụng — nó sắp thứ tự cho lệnh <code>docker compose up</code> và chỉ thế thôi, còn tiến trình nền khi khởi động lại container lúc máy lên thì chẳng biết gì về nó. API có thể khởi động trước khi cơ sở dữ liệu nhận kết nối, nên ứng dụng phải tự thử lại; một unit systemd chạy <code>compose up</code> mới là thứ khôi phục lại thứ tự',
+              'The daemon brings containers back, but <code>depends_on</code> has NO effect — it only orders <code>docker compose up</code>, not daemon restarts on boot. The API may start before the database accepts connections, so the app must retry on startup',
+              'Tiến trình nền đưa container trở lại, nhưng <code>depends_on</code> KHÔNG có tác dụng — nó chỉ sắp thứ tự cho <code>docker compose up</code> chứ không áp cho lần khởi động lại của tiến trình nền. API có thể chạy trước khi cơ sở dữ liệu nhận kết nối, nên ứng dụng phải tự thử lại lúc khởi động',
             ),
             B(
               'Only the services with a healthcheck come back, because the daemon uses the check to decide whether a container was healthy when the machine went down',
@@ -850,8 +846,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Two more reboot facts worth having. Only <code>always</code> and <code>unless-stopped</code> bring a container back on daemon start — an <code>on-failure</code> worker quietly does not return. And the daemon itself must be enabled (<code>systemctl is-enabled docker</code>); most distributions do this on install, but a hand-installed daemon may not, and nothing tells you until the reboot. Test it once on a quiet afternoon; finding out during an unplanned reboot is the expensive version of the same experiment.',
-            'Hai sự thật nữa về khởi động lại đáng có. Chỉ <code>always</code> và <code>unless-stopped</code> mới đưa một container trở lại lúc tiến trình nền khởi động — một worker để <code>on-failure</code> thì lặng lẽ không quay về. Và bản thân tiến trình nền phải được bật (<code>systemctl is-enabled docker</code>); phần lớn bản phân phối làm việc đó lúc cài, nhưng một tiến trình nền cài tay thì có thể không, và chẳng ai báo cho bạn tới tận lần khởi động lại. Hãy thử một lần vào một buổi chiều yên tĩnh; phát hiện ra giữa một lần khởi động lại ngoài ý muốn là bản đắt tiền của cùng thí nghiệm đó.',
+            'If you want a systemd unit running <code>docker compose up</code> to enforce dependency order on boot, you must stop the stack cleanly on shutdown (or avoid <code>restart: unless-stopped</code> / <code>always</code>) — otherwise the daemon auto-starts those containers first, and <code>compose up -d</code> leaves already-running containers untouched without reordering them. Two more reboot facts: only <code>always</code> and <code>unless-stopped</code> bring containers back on daemon start (<code>on-failure</code> quietly stays down), and the daemon itself must be enabled (<code>systemctl is-enabled docker</code>). Test a reboot once on a quiet afternoon rather than discovering surprises during an outage.',
+            'Nếu bạn muốn một unit systemd chạy <code>docker compose up</code> giữ đúng thứ tự phụ thuộc khi máy bật lên, unit đó phải dừng stack gọn gàng lúc tắt máy (hoặc không dùng <code>restart: unless-stopped</code> / <code>always</code>) — nếu không, tiến trình nền sẽ tự khởi động các container đó trước, rồi <code>compose up -d</code> thấy chúng đã chạy nên giữ nguyên mà chẳng sắp lại thứ tự. Hai sự thật nữa về khởi động lại: chỉ <code>always</code> và <code>unless-stopped</code> mới đưa container trở lại khi tiến trình nền bật lên (<code>on-failure</code> thì lặng lẽ nằm im), và bản thân tiến trình nền phải được bật sẵn (<code>systemctl is-enabled docker</code>). Hãy thử khởi động lại một lần vào buổi chiều vắng thay vì chờ tới sự cố thật.',
           ),
         }),
 
@@ -885,14 +881,14 @@ export default {
               'Nó nghĩa là container dùng trình <code>local</code> ở bên trong, thứ nén ngay khi ghi — nên 4,1GB đó đã là bản nén và xoá đi là cách duy nhất lấy lại được gì',
             ),
             B(
-              'It means NO rotation options are configured, and the default <code>json-file</code> driver never rotates until you set <code>max-size</code>. Reclaim with <code>truncate -s 0</code>, not <code>rm</code> — the container holds the file open, so deleting it frees nothing until the process exits and breaks <code>docker logs</code> as well',
-              'Nó nghĩa là KHÔNG có tuỳ chọn xoay vòng nào được cấu hình, và trình <code>json-file</code> mặc định không bao giờ xoay vòng cho tới khi bạn đặt <code>max-size</code>. Hãy lấy lại chỗ bằng <code>truncate -s 0</code> chứ đừng <code>rm</code> — container vẫn giữ file đó mở, nên xoá nó chẳng giải phóng được gì cho tới khi tiến trình thoát, mà còn làm hỏng luôn <code>docker logs</code>',
+              'No rotation is set, so <code>json-file</code> never rotates. Reclaim space now with <code>truncate -s 0</code>, not <code>rm</code> — <code>dockerd</code> holds the log open, so <code>rm</code> frees nothing and breaks <code>docker logs</code>',
+              'Chưa đặt xoay vòng nên <code>json-file</code> không tự xoay. Giải cứu đĩa ngay bằng <code>truncate -s 0</code>, đừng <code>rm</code> — <code>dockerd</code> đang giữ file log mở nên <code>rm</code> không trả đĩa mà còn hỏng <code>docker logs</code>',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'These files live outside everything <code>docker system df</code> counts — they are not images, container layers or volumes — so a server can report plenty of Docker space and still be out of disk. Set <code>max-size</code> and <code>max-file</code> in <code>/etc/docker/daemon.json</code> AND in compose: the daemon default protects every container anyone starts on that host, the compose entry documents the intent where a reviewer sees it. A daemon-level change applies only to containers created after the reload, so recreate the existing ones.',
-            'Những file này nằm ngoài mọi thứ mà <code>docker system df</code> đếm — chúng không phải ảnh, không phải tầng container, không phải volume — nên một máy chủ có thể báo còn nhiều chỗ cho Docker mà vẫn hết đĩa. Hãy đặt <code>max-size</code> và <code>max-file</code> trong <code>/etc/docker/daemon.json</code> VÀ trong compose: giá trị mặc định của tiến trình nền bảo vệ mọi container mà bất kỳ ai khởi chạy trên máy đó, còn dòng trong compose ghi lại chủ ý ở chỗ người duyệt nhìn thấy. Thay đổi ở mức tiến trình nền chỉ áp cho container tạo sau lần nạp lại, nên hãy dựng lại những cái đang có.',
+            'These files live outside everything <code>docker system df</code> counts — they are not images, container layers, or volumes — so a server can report plenty of Docker space and still run out of disk. Treat <code>truncate -s 0</code> strictly as an emergency stopgap (Docker advises against external tools touching <code>json-file</code> logs routinely); the real fix is setting <code>max-size</code> and <code>max-file</code> in <code>/etc/docker/daemon.json</code> and in Compose, then recreating existing containers since daemon defaults only apply to newly created ones.',
+            'Những file này nằm ngoài mọi thứ mà <code>docker system df</code> đếm — chúng không phải ảnh, không phải tầng container, không phải volume — nên một máy chủ có thể báo còn nhiều chỗ cho Docker mà vẫn hết đĩa. Hãy coi <code>truncate -s 0</code> chỉ là giải pháp chữa cháy tức thời (tài liệu Docker khuyên không để công cụ ngoài tác động thường xuyên vào file <code>json-file</code>); cách xử lý dứt điểm là đặt <code>max-size</code> và <code>max-file</code> trong <code>/etc/docker/daemon.json</code> lẫn trong Compose, rồi dựng lại các container đang có vì cấu hình mặc định của tiến trình nền chỉ áp cho container tạo mới.',
           ),
         }),
 
@@ -904,8 +900,8 @@ export default {
           ),
           options: [
             B(
-              'The build competes for CPU and memory with the live site — parallel cold builds have been OOM-killed on a 6GB machine — and it fills the disk with build cache, on the same disk that holds the database; a build cache once grew to 7.6GB there and a deploy died with <code>no space left on device</code>',
-              'Lượt dựng tranh CPU và bộ nhớ với chính trang đang chạy — dựng nguội song song từng bị OOM giết trên một cỗ máy 6GB — và nó làm đầy đĩa bằng bộ đệm dựng, đúng cái đĩa chứa cơ sở dữ liệu; bộ đệm dựng có lần phình lên 7,6GB ở đó và một lượt deploy đã chết với <code>no space left on device</code>',
+              'The build competes for CPU and memory with the live site — risking slowdowns or OOM kills during heavy builds — and fills the production disk with build cache alongside the database until deploys hit <code>no space left on device</code>',
+              'Lượt dựng tranh CPU và bộ nhớ với trang đang chạy — dễ gây chậm hoặc bị OOM giết khi dựng nặng — và làm đầy đĩa production bằng bộ đệm dựng ngay cạnh cơ sở dữ liệu tới khi deploy lỗi <code>no space left on device</code>',
             ),
             B(
               'The daemon cannot build and serve containers at the same time, so every running service is paused for the duration; and the resulting image is tagged locally only, so a rollback has nothing to return to',
@@ -922,8 +918,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Build on a machine with headroom, push to a registry, and let the server do one thing: pull and swap. Seconds instead of minutes, no build cache on the production disk, and the artifact is byte-identical to the one you tested. Two habits go with it: only committed code goes out (building from a push rather than rsyncing a working tree means a half-edited file cannot reach production), and tag by commit SHA rather than a moving tag, so "what is running" is a fact you can check.',
-            'Hãy dựng trên một cỗ máy còn dư sức, đẩy lên registry, và để máy chủ làm đúng một việc: kéo về và tráo. Vài giây thay vì vài phút, không có bộ đệm dựng nào trên đĩa production, và hiện vật giống hệt từng byte với thứ bạn đã kiểm. Hai thói quen đi kèm: chỉ mã đã commit mới đi ra (dựng từ một lượt push thay vì rsync cây làm việc nghĩa là một file sửa dở không thể lên tới production), và gắn tag theo mã commit thay vì một tag di động, để "cái gì đang chạy" là một sự thật kiểm được.',
+            'In practice, parallel cold builds can OOM on a 6GB VPS, and an unpruned build cache can easily grow past 7.6GB on the same disk as the database until a deploy dies with <code>no space left on device</code>. Build on a machine with headroom, push to a registry, and let the server do one thing: pull and swap. Seconds instead of minutes, no build cache on the production disk, and an artifact byte-identical to the one you tested. Two habits go with it: only committed code goes out (building from a push rather than rsyncing a working tree keeps half-edited files off production), and tag by commit SHA rather than a moving tag.',
+            'Thực tế, dựng nguội song song từng bị OOM giết trên một VPS 6GB, còn bộ đệm dựng không dọn từng phình lên tới 7,6GB trên cùng ổ đĩa với cơ sở dữ liệu khiến một lượt deploy chết vì <code>no space left on device</code>. Hãy dựng trên một máy còn dư sức, đẩy lên registry, và để máy chủ làm đúng một việc: kéo về và tráo. Vài giây thay vì vài phút, không có bộ đệm dựng trên đĩa production, và hiện vật giống hệt từng byte với thứ bạn đã kiểm. Hai thói quen đi kèm: chỉ mã đã commit mới đi ra (dựng từ một lượt push thay vì rsync cây làm việc để file sửa dở không lên production), và gắn tag theo mã commit thay vì tag di động.',
           ),
         }),
 
@@ -1247,7 +1243,7 @@ export default {
               '--------------------\n' +
               '   3 |     FROM deps AS build\n' +
               '   4 |     COPY src /app/src\n' +
-              '   5 | &gt;&gt;&gt; RUN test -f /app/src/MISSING.txt\n' +
+              '   5 | >>> RUN test -f /app/src/MISSING.txt\n' +
               '   6 |     FROM alpine:3.20\n' +
               '--------------------\n' +
               'ERROR: failed to solve: process "/bin/sh -c test -f /app/src/MISSING.txt"\n' +
@@ -1256,6 +1252,7 @@ export default {
               '$ docker build --target deps -t app:dbg .\n' +
               "$ docker run --rm app:dbg sh -c 'ls -la /app'\n" +
               'total 12\n' +
+              '…\n' +
               '-rw-r--r--    1 root     root             4 Sep 10 00:06 dep.txt',
             ),
             'Output thật của BuildKit, rồi tới một kỹ thuật. Câu lệnh thứ hai cho bạn cái gì?' + code(
@@ -1264,7 +1261,7 @@ export default {
               '--------------------\n' +
               '   3 |     FROM deps AS build\n' +
               '   4 |     COPY src /app/src\n' +
-              '   5 | &gt;&gt;&gt; RUN test -f /app/src/MISSING.txt\n' +
+              '   5 | >>> RUN test -f /app/src/MISSING.txt\n' +
               '   6 |     FROM alpine:3.20\n' +
               '--------------------\n' +
               'ERROR: failed to solve: process "/bin/sh -c test -f /app/src/MISSING.txt"\n' +
@@ -1273,13 +1270,14 @@ export default {
               '$ docker build --target deps -t app:dbg .\n' +
               "$ docker run --rm app:dbg sh -c 'ls -la /app'\n" +
               'total 12\n' +
+              '…\n' +
               '-rw-r--r--    1 root     root             4 Sep 10 00:06 dep.txt',
             ),
           ),
           options: [
             B(
-              '<code>--target</code> stops the build at a named stage, so you get an image of the state just BEFORE the failure and can run the failing command by hand — listing files, checking variables and iterating in seconds instead of rebuilding each time',
-              '<code>--target</code> dừng lượt dựng ở một stage có tên, nên bạn có một cái ảnh của trạng thái ngay TRƯỚC chỗ hỏng và chạy tay được câu lệnh đang hỏng — liệt kê file, kiểm biến và lặp trong vài giây thay vì dựng lại mỗi lần',
+              '<code>--target</code> stops the build at the named <code>deps</code> stage (before the failing stage), giving you a runnable image to inspect its files and environment or test next steps interactively',
+              '<code>--target</code> dừng lượt dựng ở stage có tên <code>deps</code> (trước stage bị hỏng), cho bạn một cái ảnh chạy được để kiểm tra file và biến môi trường của stage đó hoặc thử các bước tiếp theo tương tác',
             ),
             B(
               '<code>--target</code> re-runs the build with the failing instruction skipped, which is how you confirm that the rest of the Dockerfile is correct before fixing the one line',
@@ -1296,21 +1294,21 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Read BuildKit output bottom-up: the last line names the failing command and its exit code, the block above it points at the exact Dockerfile line with two lines of context, and above that is the command\'s own output with elapsed-second prefixes. <code>--progress=plain</code> turns off the collapsing display when the interleaving hides something, and <code>buildx debug --invoke</code> drops you straight into a shell at the failing step with everything built so far still there.',
-            'Hãy đọc output của BuildKit từ dưới lên: dòng cuối gọi tên câu lệnh đang hỏng và mã thoát của nó, khối phía trên chỉ đúng dòng trong Dockerfile kèm hai dòng ngữ cảnh, và phía trên nữa là output của chính câu lệnh đó với tiền tố số giây đã trôi. Cờ <code>--progress=plain</code> tắt màn hình gom gọn khi phần đan xen giấu mất thứ gì đó, còn <code>buildx debug --invoke</code> thả bạn thẳng vào một shell tại bước đang hỏng với mọi thứ đã dựng được vẫn còn nguyên.',
+            'Read BuildKit output bottom-up: the last line names the failing command and its exit code, the block above points at the exact Dockerfile line with context, and above that is the command\'s own output with elapsed-second prefixes. Note that <code>--target deps</code> stops at the end of <code>deps</code> — before <code>COPY src /app/src</code> in <code>build</code> — so you inspect what <code>deps</code> produced (and can mount <code>src</code> to test manually). To drop straight into a shell right at the failing <code>RUN</code> step with <code>COPY src</code> already applied, use <code>docker buildx debug --invoke</code>; use <code>--progress=plain</code> when collapsed output hides details.',
+            'Hãy đọc output của BuildKit từ dưới lên: dòng cuối gọi tên câu lệnh hỏng và mã thoát, khối trên chỉ đúng dòng trong Dockerfile kèm ngữ cảnh, và phía trên nữa là output của chính lệnh đó kèm số giây đã trôi. Lưu ý <code>--target deps</code> dừng ở cuối stage <code>deps</code> — tức trước bước <code>COPY src /app/src</code> của stage <code>build</code> — nên bạn kiểm tra được những gì <code>deps</code> đã tạo (và có thể gắn <code>src</code> vào để thử tay). Muốn thả thẳng vào một shell ngay tại bước <code>RUN</code> đang hỏng khi <code>COPY src</code> đã chạy xong, hãy dùng <code>docker buildx debug --invoke</code>; dùng <code>--progress=plain</code> khi chế độ gom gọn che mất chi tiết.',
           ),
         }),
 
         // q29 · đáp án 2
         mcq({
           prompt: B(
-            'A build is green on a developer\'s Mac and red on the Linux runner, every time. Which four flags reproduce nearly all of these locally, and what is the classic cause?' + code(
+            'A build passes on a developer\'s Mac and fails on the Linux CI runner every time. Running this local CI-repro sequence surfaces the error below. What is the classic cause of this failure?' + code(
               '$ git stash -u\n' +
               '$ docker build --no-cache --pull --platform linux/amd64 -f Dockerfile.backend -t api:ci .\n' +
               '17.4 src/routes/index.ts(8,24): error TS2307: Cannot find module \'./Auth.routes\'\n' +
               '$ git stash pop',
             ),
-            'Một lượt dựng xanh trên máy Mac của lập trình viên và đỏ trên máy chạy Linux, lần nào cũng vậy. Bốn thứ nào tái hiện gần hết các ca đó ngay tại máy, và nguyên nhân kinh điển là gì?' + code(
+            'Một lượt dựng xanh trên máy Mac của lập trình viên nhưng đỏ trên máy chạy Linux CI, lần nào cũng vậy. Chạy chuỗi lệnh tái hiện CI tại máy dưới đây thì lộ ra lỗi bên dưới. Nguyên nhân kinh điển của lỗi này là gì?' + code(
               '$ git stash -u\n' +
               '$ docker build --no-cache --pull --platform linux/amd64 -f Dockerfile.backend -t api:ci .\n' +
               '17.4 src/routes/index.ts(8,24): error TS2307: Cannot find module \'./Auth.routes\'\n' +
@@ -1327,8 +1325,8 @@ export default {
               'Một phiên bản Node phụ khác trên máy chạy CI, thứ làm đổi cách TypeScript phân giải các lệnh import tương đối — ghim ảnh nền vào đúng một bản vá cụ thể là cách chữa',
             ),
             B(
-              '<code>--no-cache</code>, <code>--pull</code>, <code>--platform linux/amd64</code> and a stashed working tree. The cause here is CASE SENSITIVITY: <code>./Auth.routes</code> resolves on a case-insensitive macOS filesystem and fails on Linux, where the file is <code>auth.routes.ts</code>',
-              '<code>--no-cache</code>, <code>--pull</code>, <code>--platform linux/amd64</code> và một cây làm việc đã stash. Nguyên nhân ở đây là PHÂN BIỆT HOA THƯỜNG: <code>./Auth.routes</code> phân giải được trên hệ thống file macOS không phân biệt hoa thường và hỏng trên Linux, nơi file tên là <code>auth.routes.ts</code>',
+              'Case sensitivity: macOS filesystems are case-insensitive by default, so importing <code>./Auth.routes</code> passes on Mac when the file is <code>auth.routes.ts</code>, but fails on Linux inside Docker or CI',
+              'Phân biệt hoa thường: hệ thống file macOS mặc định không phân biệt hoa thường, nên import <code>./Auth.routes</code> chạy được trên Mac khi file tên <code>auth.routes.ts</code>, nhưng lỗi trên Linux trong Docker hay CI',
             ),
             B(
               'A <code>.dockerignore</code> in the wrong directory: it must sit next to the Dockerfile, and the runner reads the context root instead, which excludes the routes directory entirely',
@@ -1337,8 +1335,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'A CI-only failure is never random, and there are only about seven places it hides: a file excluded by <code>.dockerignore</code>, a stale local cache, uncommitted files, case sensitivity, architecture, memory on the runner, and secrets or network access one side has and the other does not. The four flags above cover the first five directly. Note the last option has the <code>.dockerignore</code> rule backwards: it must sit next to the build CONTEXT root, not next to the Dockerfile, when those differ.',
-            'Một lỗi chỉ xảy ra trong CI thì không bao giờ ngẫu nhiên, và nó chỉ trốn được ở khoảng bảy chỗ: một file bị <code>.dockerignore</code> loại ra, một bộ đệm cũ tại máy, file chưa commit, phân biệt hoa thường, kiến trúc, bộ nhớ của máy chạy CI, và bí mật hay quyền ra mạng mà bên này có bên kia không. Bốn thứ ở trên phủ trực tiếp năm cái đầu. Để ý lựa chọn cuối nói ngược quy tắc <code>.dockerignore</code>: nó phải nằm cạnh gốc NGỮ CẢNH dựng, không phải cạnh Dockerfile, khi hai chỗ đó khác nhau.',
+            'A CI-only failure is never random — the usual suspects are <code>.dockerignore</code>, stale build cache (<code>--no-cache</code>), stale base images (<code>--pull</code>), uncommitted files (<code>git stash -u</code>), CPU architecture (<code>--platform linux/amd64</code>), case sensitivity, runner memory, and secrets or network differences. One macOS caveat: if a file was case-renamed on disk (e.g., <code>Auth.routes.ts</code> locally while Git still tracks <code>auth.routes.ts</code>), <code>git stash -u</code> will not reset its casing under <code>core.ignorecase=true</code> — use a fresh clone to match CI. Note also that the last option reverses the <code>.dockerignore</code> rule: it belongs at the build context root, not next to the Dockerfile.',
+            'Một lỗi chỉ xảy ra trong CI không bao giờ ngẫu nhiên — các thủ phạm quen mặt là <code>.dockerignore</code>, bộ đệm dựng cũ (<code>--no-cache</code>), ảnh nền cũ (<code>--pull</code>), file chưa commit (<code>git stash -u</code>), kiến trúc CPU (<code>--platform linux/amd64</code>), phân biệt hoa thường, bộ nhớ máy chạy CI, và khác biệt về bí mật hay mạng. Một điểm cần lưu ý trên macOS: nếu file trên đĩa bị đổi chữ hoa thường so với bản Git đang theo dõi (ví dụ đĩa là <code>Auth.routes.ts</code> còn Git lưu <code>auth.routes.ts</code>), <code>git stash -u</code> sẽ không khôi phục lại tên hoa thường do <code>core.ignorecase=true</code> — khi đó cần clone mới để tái hiện đúng CI. Cũng để ý phương án cuối nói ngược quy tắc <code>.dockerignore</code>: nó phải nằm ở gốc ngữ cảnh dựng chứ không phải cạnh Dockerfile.',
           ),
         }),
 

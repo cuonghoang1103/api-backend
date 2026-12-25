@@ -224,7 +224,7 @@ export default {
         // q4 · đáp án 3
         mcq({
           prompt: B(
-            'Real transcript. Which change fixes the second container without touching nginx configuration at all?' + code(
+            'Real transcript. Keeping both containers on the default bridge network with a published port, which change fixes the second container without touching nginx configuration?' + code(
               '$ docker run -d --name a -p 18099:80 nginx:1.27-alpine\n' +
               '083375b8241c14c8fb47d4ff3a4c9fb6fb0f31176d3b88093c3a1a4f60044d55\n' +
               '\n' +
@@ -233,7 +233,7 @@ export default {
               'driver failed programming external connectivity on endpoint b (a54028685d3a...):\n' +
               'Bind for 0.0.0.0:18099 failed: port is already allocated',
             ),
-            'Đoạn terminal thật. Thay đổi nào chữa được container thứ hai mà không đụng gì tới cấu hình nginx?' + code(
+            'Đoạn terminal thật. Vẫn giữ cả hai container ở mạng bridge mặc định và công bố cổng, thay đổi nào chữa được container thứ hai mà không đụng tới cấu hình nginx?' + code(
               '$ docker run -d --name a -p 18099:80 nginx:1.27-alpine\n' +
               '083375b8241c14c8fb47d4ff3a4c9fb6fb0f31176d3b88093c3a1a4f60044d55\n' +
               '\n' +
@@ -245,8 +245,8 @@ export default {
           ),
           options: [
             B(
-              'Give the second container <code>--network host</code>, which removes the network namespace so no port mapping is needed and the collision cannot happen',
-              'Cho container thứ hai cờ <code>--network host</code>, cờ này bỏ hẳn namespace mạng nên không cần ánh xạ cổng và không thể va nhau',
+              'Add <code>--network host</code> to the second container, which drops the network namespace so ports can never collide with anything else on the host',
+              'Thêm <code>--network host</code> cho container thứ hai để bỏ namespace mạng, nhờ vậy các cổng sẽ không bao giờ va nhau với tiến trình nào trên máy chủ',
             ),
             B(
               'Change the second container to <code>-p 18099:8080</code> so that the two containers listen on two different ports and stop competing for one',
@@ -257,14 +257,14 @@ export default {
               'Dựng lại ảnh với <code>EXPOSE 18099</code> để tiến trình nền biết cổng đó thuộc về ảnh này và cấp cho mỗi container một ánh xạ riêng',
             ),
             B(
-              'Publish a different HOST port, for example <code>-p 18100:80</code>: the number on the left is the host side, and that is the only side two containers can collide on',
-              'Công bố một cổng MÁY CHỦ khác, ví dụ <code>-p 18100:80</code>: con số bên trái là phía máy chủ, và đó là phía duy nhất mà hai container có thể va nhau',
+              'Publish a different HOST port, such as <code>-p 18100:80</code>: on bridge networking, each container has its own port 80 and only the host side can collide',
+              'Công bố một cổng MÁY CHỦ khác, ví dụ <code>-p 18100:80</code>: trên mạng bridge, mỗi container có cổng 80 riêng và chỉ phía máy chủ mới va nhau',
             ),
           ],
           correct: 3,
           explanation: EX(
-            '<code>-p</code> is always <code>host:container</code>. Two containers may both listen on container port 80 with no conflict at all — each has its own network namespace — but only one process on the host can hold host port 18099. So the fix is on the left of the colon. <code>-p 18099:8080</code> would instead point the host port at a port nothing is listening on inside, giving you a working mapping to a dead socket.',
-            '<code>-p</code> luôn là <code>máy chủ:container</code>. Hai container có thể cùng nghe ở cổng 80 bên trong mà không xung đột chút nào — mỗi cái có namespace mạng riêng — nhưng trên máy chủ chỉ một tiến trình giữ được cổng 18099. Nên chỗ cần sửa nằm bên trái dấu hai chấm. Còn <code>-p 18099:8080</code> sẽ trỏ cổng máy chủ vào một cổng chẳng ai nghe bên trong, cho bạn một ánh xạ chạy được tới một socket đã chết.',
+            '<code>-p</code> is always <code>host:container</code>. On bridge networking, two containers can both listen on container port 80 with no conflict because each has its own network namespace, while only one process on the host can bind host port 18099. So the fix goes on the left of the colon. <code>--network host</code> drops bridge isolation (ignores <code>-p</code> and collides on host port 80 if anything else uses it), and <code>-p 18099:8080</code> maps the host port to a port nothing is listening on inside.',
+            '<code>-p</code> luôn là <code>máy chủ:container</code>. Trên mạng bridge, hai container có thể cùng nghe ở cổng 80 bên trong mà không xung đột vì mỗi cái có namespace mạng riêng, nhưng trên máy chủ chỉ một tiến trình giữ được cổng 18099. Nên chỗ cần sửa nằm bên trái dấu hai chấm. Còn <code>--network host</code> bỏ cô lập mạng bridge (bỏ qua <code>-p</code> và sẽ đụng cổng 80 nếu máy chủ đang dùng), còn <code>-p 18099:8080</code> trỏ cổng máy chủ vào một cổng chẳng ai nghe bên trong.',
           ),
         }),
 
@@ -322,7 +322,7 @@ export default {
         // q6 · đáp án 1
         mcq({
           prompt: B(
-            'The same container, continued. The writable layer went back to 4.1kB. What happened to the 8MB inside the image?' + code(
+            'The same container, continued. Before <code>rm</code>, <code>docker images pt-cow</code> also reported 30.4MB. The writable layer went back to 4.1kB — what happened to the 8MB inside the image?' + code(
               '$ docker exec c rm /data.bin\n' +
               '$ docker diff c\n' +
               'D /data.bin\n' +
@@ -331,7 +331,7 @@ export default {
               "$ docker images pt-cow --format '{{.Size}}'\n" +
               '30.4MB',
             ),
-            'Vẫn container đó, chạy tiếp. Tầng ghi được quay về 4,1kB. Còn 8MB nằm trong ảnh thì sao?' + code(
+            'Vẫn container đó, chạy tiếp. Trước lệnh <code>rm</code>, <code>docker images pt-cow</code> cũng báo 30,4MB. Tầng ghi được quay về 4,1kB — còn 8MB nằm trong ảnh thì sao?' + code(
               '$ docker exec c rm /data.bin\n' +
               '$ docker diff c\n' +
               'D /data.bin\n' +
@@ -347,8 +347,8 @@ export default {
               'Ảnh cũng mất luôn 8MB đó, vì một tầng được tính lại và đóng gói lại mỗi khi một file bên trong nó bị xoá từ một container đang chạy',
             ),
             B(
-              'Nothing: read-only layers are immutable. The <code>rm</code> dropped the copied-up copy from the writable layer and recorded a whiteout marker, so the original bytes are still in the image — which is why it is still 30.4MB',
-              'Không gì cả: tầng chỉ-đọc là bất biến. Lệnh <code>rm</code> bỏ bản đã chép lên khỏi tầng ghi được rồi ghi một dấu whiteout, nên những byte gốc vẫn nằm trong ảnh — vì thế nó vẫn 30,4MB',
+              'Nothing: read-only layers are immutable. <code>rm</code> removed the copied-up file and wrote a whiteout marker, so the original 8MB stays in the image',
+              'Không gì cả: tầng chỉ-đọc là bất biến. Lệnh <code>rm</code> bỏ bản đã chép lên rồi ghi một dấu whiteout, nên 8MB gốc vẫn nằm nguyên trong ảnh',
             ),
             B(
               'The 8MB moved into the build cache, where it is held for seven days and then reclaimed automatically by BuildKit\'s garbage collector',
@@ -361,8 +361,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Overlayfs records a deletion by writing a whiteout marker into the upper layer — a tiny special file meaning "pretend this is not there". Nothing below is ever touched, because read-only layers are immutable by definition. The operational consequence is the expensive one: a secret added in one Dockerfile layer and removed in a later one is still shipped to everyone who pulls the image, and <code>docker save img | tar -x</code> reads it back out.',
-            'Overlayfs ghi lại một phép xoá bằng cách viết một dấu whiteout vào tầng trên — một file đặc biệt tí hon mang nghĩa "coi như thứ này không có". Không có gì bên dưới bị đụng tới, vì tầng chỉ-đọc bất biến theo định nghĩa. Hệ quả vận hành mới là cái đắt giá: một bí mật thêm ở một tầng Dockerfile rồi xoá ở tầng sau vẫn được giao tới tay mọi người kéo ảnh về, và <code>docker save img | tar -x</code> moi nó ra lại.',
+            'Overlayfs records a deletion by writing a whiteout marker into the upper layer — a tiny special file meaning "pretend this is not there". Nothing below is touched, because read-only layers are immutable by definition. Note why <code>docker images</code> shows 30.4MB while <code>virtual</code> is 17.9MB: under the containerd image store, image size includes both compressed blobs and unpacked content on disk, while <code>virtual</code> reflects only the unpacked filesystem. The operational consequence is expensive: a secret added in one Dockerfile layer and deleted in a later one still ships to everyone who pulls the image, and <code>docker save img | tar -x</code> reads it back out.',
+            'Overlayfs ghi lại phép xoá bằng cách viết một dấu whiteout vào tầng trên — một file đặc biệt tí hon mang nghĩa "coi như thứ này không có". Không gì bên dưới bị đụng tới, vì tầng chỉ-đọc bất biến theo định nghĩa. Lưu ý lý do <code>docker images</code> báo 30,4MB trong khi <code>virtual</code> là 17,9MB: với containerd image store, kích thước ảnh tính cả blob nén lẫn bản giải nén trên đĩa, còn <code>virtual</code> chỉ phản ánh hệ thống file đã giải nén. Hệ quả vận hành mới là cái đắt giá: một bí mật thêm ở một tầng Dockerfile rồi xoá ở tầng sau vẫn được giao tới mọi người kéo ảnh về, và <code>docker save img | tar -x</code> moi nó ra lại.',
           ),
         }),
 
@@ -398,8 +398,8 @@ export default {
               '1 và 1 — một container không khởi động được thì luôn thoát bằng 1, và khác biệt giữa hai trường hợp chỉ nằm ở thông báo trên CLI',
             ),
             B(
-              '127 then 126 — 127 means the command was not found inside the image, and 126 means it was found but could not be executed (no execute bit, or a shebang with Windows line endings)',
-              '127 rồi 126 — 127 nghĩa là không tìm thấy câu lệnh trong ảnh, còn 126 nghĩa là tìm thấy nhưng không chạy được (thiếu bit thực thi, hoặc dòng shebang có ký tự xuống dòng kiểu Windows)',
+              '127 then 126 — 127 means the command was not found inside the image, and 126 means it was found but could not be executed (such as missing the execute bit)',
+              '127 rồi 126 — 127 nghĩa là không tìm thấy câu lệnh trong ảnh, còn 126 nghĩa là tìm thấy nhưng không thực thi được (chẳng hạn thiếu bit thực thi)',
             ),
             B(
               '126 then 127 — permission problems are detected first by the runtime, so the exit codes come out in the opposite order to the one the messages suggest',
@@ -408,15 +408,15 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Measured on this machine: <code>c1</code> exits 127, <code>c2</code> exits 126. Both are worth memorising because they are how a base-image change announces itself — 127 is "the binary you rely on is simply not in this image", and 126 is very often a script that lost its <code>+x</code> or came through Windows. Note also that neither message appears in <code>docker logs</code>: the container never started, so it never had a stdout.',
-            'Đo thật trên máy này: <code>c1</code> thoát 127, <code>c2</code> thoát 126. Cả hai đáng thuộc vì đó là cách một lần đổi ảnh nền tự giới thiệu — 127 là "chương trình bạn dựa vào đơn giản không có trong ảnh này", còn 126 rất hay là một script bị mất <code>+x</code> hoặc đi qua đường Windows. Cũng để ý: không thông báo nào hiện trong <code>docker logs</code> — container chưa từng khởi động nên chưa từng có stdout.',
+            'Measured on this machine: <code>c1</code> exits 127, <code>c2</code> exits 126. Both are worth memorizing because they are how a base-image change announces itself — 127 is "the binary you rely on is not in this image" (or a script whose shebang interpreter path does not exist, including Windows CRLF line endings), and 126 is a file that exists but cannot be executed, such as a script missing <code>+x</code> or a directory. Note also that neither message appears in <code>docker logs</code>: the container never started, so it never had a stdout.',
+            'Đo thật trên máy này: <code>c1</code> thoát 127, <code>c2</code> thoát 126. Cả hai đáng thuộc vì đó là cách một lần đổi ảnh nền tự báo hiệu — 127 là "chương trình bạn dựa vào không có trong ảnh này" (hoặc script có đường dẫn shebang không tồn tại, kể cả lỗi xuống dòng CRLF kiểu Windows), còn 126 là file có tồn tại nhưng không chạy được, như script thiếu <code>+x</code> hay một thư mục. Cũng để ý: không thông báo nào hiện trong <code>docker logs</code> — container chưa từng khởi động nên chưa từng có stdout.',
           ),
         }),
 
         // q8 · đáp án 3
         mcq({
           prompt: B(
-            'Three containers, all started in shell form, all measured on this machine. What explains three different PID 1s?' + code(
+            'Three containers, all started via <code>sh -c</code> (the same way Dockerfile shell form runs), all measured on this machine. What explains three different PID 1s?' + code(
               "$ docker run -d --name a alpine:3.20 sh -c 'sleep 600'\n" +
               '$ docker exec a ps -o pid,args\n' +
               'PID   COMMAND\n' +
@@ -434,7 +434,7 @@ export default {
               '    1 sh -c sleep 600; echo done\n' +
               '    7 sleep 600',
             ),
-            'Ba container, đều khởi chạy ở dạng shell, đều đo trên máy này. Điều gì giải thích ba PID 1 khác nhau?' + code(
+            'Ba container, đều khởi chạy qua <code>sh -c</code> (y như cách dạng shell của Dockerfile chạy), đều đo trên máy này. Điều gì giải thích ba PID 1 khác nhau?' + code(
               "$ docker run -d --name a alpine:3.20 sh -c 'sleep 600'\n" +
               '$ docker exec a ps -o pid,args\n' +
               'PID   COMMAND\n' +
@@ -467,13 +467,13 @@ export default {
               'Cờ <code>-d</code> khiến Docker bỏ qua cái shell bọc ngoài trên những ảnh có shell mặc định là busybox, và chạy <code>docker run</code> không có nó thì cả ba đều hiện một shell',
             ),
             B(
-              'When a shell has exactly ONE simple command left, busybox ash execs it in place instead of forking, so the shell disappears; dash on Ubuntu forks instead, and the moment a second command follows (container c) even busybox has to stay alive as PID 1',
-              'Khi shell chỉ còn đúng MỘT lệnh đơn, busybox ash exec thẳng nó tại chỗ thay vì fork, nên cái shell biến mất; dash trên Ubuntu thì fork, và hễ có lệnh thứ hai đi sau (container c) thì ngay cả busybox cũng phải ở lại làm PID 1',
+              'With one simple command left, busybox ash execs it in place so the shell disappears; Ubuntu\'s dash forks instead, and adding a second command forces even busybox to stay as PID 1',
+              'Khi chỉ còn một lệnh đơn, busybox ash exec thẳng tại chỗ nên shell biến mất; dash của Ubuntu thì fork, còn thêm lệnh thứ hai buộc cả busybox phải ở lại làm PID 1',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Measured here, and it is worth knowing because the courseware shows Ubuntu\'s behaviour with an Alpine image. The practical rule does not change: never rely on a shell in PID 1 to forward SIGTERM or reap zombies, because whether it is there at all depends on your base image and on how many commands you happened to chain. Write <code>CMD ["node","server.js"]</code>, or end an entrypoint script with <code>exec "$@"</code>, and the question stops mattering.',
+            'Measured here, and it is worth knowing because the courseware shows Ubuntu\'s behavior with an Alpine image. The practical rule does not change: never rely on a shell in PID 1 to forward SIGTERM or reap zombies, because whether it is there at all depends on your base image and on how many commands you happened to chain. Write <code>CMD ["node","server.js"]</code>, or end an entrypoint script with <code>exec "$@"</code>, and the question stops mattering.',
             'Đo thật ở đây, và đáng biết vì giáo trình dùng ảnh Alpine mà lại in ra hành vi của Ubuntu. Quy tắc thực hành thì không đổi: đừng bao giờ trông cậy một cái shell ở PID 1 để chuyển tiếp SIGTERM hay thu dọn tiến trình mồ côi, vì việc nó có ở đó hay không phụ thuộc vào ảnh nền và vào chuyện bạn tình cờ nối bao nhiêu lệnh. Cứ viết <code>CMD ["node","server.js"]</code>, hoặc kết thúc script entrypoint bằng <code>exec "$@"</code>, là câu hỏi này hết quan trọng.',
           ),
         }),
@@ -502,8 +502,8 @@ export default {
           ),
           options: [
             B(
-              'PID 1 is special: the kernel drops any signal PID 1 has no handler for, so <code>sleep</code> never sees SIGTERM, the grace period runs out and Docker sends SIGKILL (128+9 = 137); nginx installs a handler, shuts down and exits 0',
-              'PID 1 là ca đặc biệt: nhân vứt bỏ mọi tín hiệu mà PID 1 không có bộ xử lý, nên <code>sleep</code> chẳng bao giờ thấy SIGTERM, hết thời gian ân hạn thì Docker gửi SIGKILL (128+9 = 137); nginx có cài bộ xử lý, nó tắt gọn và thoát 0',
+              'PID 1 ignores catchable stop signals unless it installs a handler: <code>sleep</code> ignores SIGTERM until Docker sends SIGKILL (128+9 = 137), while nginx handles its SIGQUIT and exits 0',
+              'PID 1 bỏ qua tín hiệu dừng bắt được trừ khi tự cài bộ xử lý: <code>sleep</code> phớt lờ SIGTERM cho tới khi Docker gửi SIGKILL (128+9 = 137), còn nginx xử lý SIGQUIT và thoát 0',
             ),
             B(
               '<code>sleep 600</code> had not finished its six hundred seconds, so Docker reports the number of seconds still outstanding as a non-zero exit code',
@@ -520,8 +520,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Exec form gets your process to PID 1; it does not give it a signal handler. A program that ignores SIGTERM anywhere else merely stops slowly — as PID 1 the kernel will not kill it at all, so the only thing that ends it is SIGKILL. Read 137 as "something insisted", then use <code>.State.OOMKilled</code> to tell a timed-out stop from the OOM killer.',
-            'Dạng exec đưa tiến trình của bạn lên PID 1; nó không tặng kèm một bộ xử lý tín hiệu. Một chương trình bỏ qua SIGTERM ở chỗ khác thì chỉ dừng chậm — còn ở vị trí PID 1 thì nhân sẽ không giết nó chút nào, nên thứ duy nhất kết liễu nó là SIGKILL. Hãy đọc 137 là "có thứ gì đó đã ép", rồi dùng <code>.State.OOMKilled</code> để phân biệt một lệnh dừng hết giờ với kẻ giết OOM.',
+            'Exec form puts your process at PID 1, but it does not add a signal handler. Inside a PID namespace, the kernel ignores default-action signals (like <code>SIGTERM</code> or <code>SIGQUIT</code>) for PID 1 unless it installs a handler — though <code>SIGKILL</code> from the parent namespace still kills it when the grace period expires. The official nginx image also sets <code>STOPSIGNAL SIGQUIT</code> so <code>docker stop</code> triggers a graceful shutdown and exits 0. Read 137 as "killed by SIGKILL", then check <code>.State.OOMKilled</code> to tell a timed-out stop from the OOM killer.',
+            'Dạng exec đưa tiến trình của bạn lên PID 1, nhưng không tặng kèm bộ xử lý tín hiệu. Trong một PID namespace, nhân bỏ qua các tín hiệu hành động mặc định (như <code>SIGTERM</code> hay <code>SIGQUIT</code>) gửi tới PID 1 trừ khi nó tự cài bộ xử lý — dù <code>SIGKILL</code> từ namespace cha vẫn giết được nó khi hết thời gian ân hạn. Ảnh nginx chính thức còn đặt <code>STOPSIGNAL SIGQUIT</code> nên <code>docker stop</code> kích hoạt tắt êm và thoát 0. Hãy đọc 137 là "bị giết bằng SIGKILL", rồi kiểm <code>.State.OOMKilled</code> để phân biệt lệnh dừng hết giờ với kẻ giết OOM.',
           ),
         }),
 
@@ -602,8 +602,8 @@ export default {
               '<code>docker cp</code> đi qua kênh healthcheck của container, và kênh đó còn mở thêm một khoảng ân hạn sau khi tiến trình chính thoát',
             ),
             B(
-              '<code>docker cp</code> reads the container\'s writable layer straight off the disk rather than through the running process, so it works on a stopped container — which makes it the tool for getting evidence out of something that has already died',
-              '<code>docker cp</code> đọc thẳng tầng ghi được của container trên đĩa chứ không đi qua tiến trình đang chạy, nên nó chạy được với container đã dừng — và đó là thứ để lấy bằng chứng ra khỏi một thứ đã chết',
+              '<code>docker cp</code> reads the container\'s filesystem directly through the daemon without a running process, so it works on stopped containers to pull out logs and artifacts',
+              '<code>docker cp</code> đọc thẳng hệ thống file của container qua tiến trình nền mà không cần tiến trình đang chạy, nên dùng được với container đã dừng để lấy log và bằng chứng',
             ),
             B(
               '<code>docker exec</code> needs a pseudo-terminal and the stopped container released its own, so adding <code>-i</code> to the exec would have made it succeed',
@@ -612,8 +612,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'This is the rescue path: when a container crash-loops and you need the file it wrote just before dying, <code>docker cp</code> gets it while <code>docker exec</code> cannot. It is not a deployment mechanism, though — copying a file into a running container produces a machine whose state exists nowhere in version control and vanishes on the next deploy. If you do it twice for the same file, that file belongs in the image or on a volume.',
-            'Đây là đường cứu hộ: khi một container quay vòng chết đi sống lại và bạn cần đúng cái file nó ghi ngay trước lúc chết, <code>docker cp</code> lấy được còn <code>docker exec</code> thì không. Nhưng nó không phải cách deploy — chép một file vào container đang chạy tạo ra một cỗ máy có trạng thái không tồn tại ở đâu trong quản lý phiên bản và biến mất ở lần deploy sau. Nếu bạn làm thế hai lần cho cùng một file, file đó thuộc về cái ảnh hoặc một volume.',
+            'This is the rescue path: when a container crash-loops and you need a file it wrote before dying, <code>docker cp</code> reads the container\'s merged filesystem (image layers, writable layer, and mounted volumes) even when stopped, while <code>docker exec</code> requires a running process. It is not a deployment mechanism, though — copying a file into a running container leaves state outside version control that vanishes on the next deploy. If you do it twice for the same file, put it in the image or on a volume.',
+            'Đây là đường cứu hộ: khi một container sập liên tục và bạn cần đúng file nó ghi trước lúc chết, <code>docker cp</code> đọc được hệ thống file hợp nhất của container (tầng ảnh, tầng ghi được và volume gắn vào) ngay cả khi đã dừng, còn <code>docker exec</code> đòi tiến trình phải đang chạy. Nhưng nó không phải cách deploy — chép file vào container đang chạy tạo ra trạng thái nằm ngoài quản lý phiên bản và biến mất ở lần deploy sau. Nếu bạn làm thế hai lần cho cùng một file, hãy đưa nó vào ảnh hoặc vào volume.',
           ),
         }),
 
@@ -798,8 +798,8 @@ export default {
               'Nó khiến nhân nén các trang vượt trần thay vì cấp phát trang mới, nên một tiến trình rò bộ nhớ chỉ chậm lại chứ không ăn phần không phải của nó',
             ),
             B(
-              'Modern runtimes read the cgroup limit to size heaps and thread pools — with no limit a Node or JVM process here sizes itself for 7.75GiB and 10 CPUs while being allowed far less, so limits are a correctness fix as much as a safety one',
-              'Các môi trường chạy hiện đại đọc trần cgroup để định cỡ heap và bể luồng — không có trần thì một tiến trình Node hay JVM ở đây tự định cỡ cho 7,75GiB và 10 nhân trong khi được cấp ít hơn nhiều, nên đặt trần là sửa cho ĐÚNG chứ không chỉ cho an toàn',
+              'Modern runtimes (JVM, Node, .NET) read the cgroup memory limit to size heaps and GC thresholds — without it, a container sees all 7.75GiB and sizes itself as if it owned the whole host',
+              'Các runtime hiện đại (JVM, Node, .NET) đọc trần bộ nhớ cgroup để định cỡ heap và ngưỡng GC — không đặt trần, container thấy đủ 7,75GiB và tự định cỡ như thể sở hữu trọn máy chủ',
             ),
             B(
               'Without a limit <code>docker stats</code> cannot compute the MEM% column and simply leaves it blank, and nothing else about the container changes at all',
@@ -808,8 +808,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Notice what the LIMIT column says: with no <code>--memory</code> it reports the whole VM. Modern JVMs, Node 20+, .NET and Go with automaxprocs read the cgroup files instead of <code>/proc</code>, so an unlimited container builds thread pools for hardware it will never be allowed to use, producing context-switch thrash that looks like a mysterious latency problem. The safety argument is real too: one leaking process with no cap can take the database sharing the host down with it.',
-            'Hãy để ý cột LIMIT: không có <code>--memory</code> thì nó báo cả cái máy ảo. JVM đời mới, Node 20+, .NET và Go kèm automaxprocs đọc các file cgroup thay vì <code>/proc</code>, nên một container không trần dựng bể luồng cho phần cứng mà nó sẽ không bao giờ được dùng, sinh ra cảnh giành nhau chuyển ngữ cảnh trông y như một vấn đề độ trễ bí ẩn. Lý lẽ an toàn cũng thật: một tiến trình rò bộ nhớ không trần có thể kéo sập cả cơ sở dữ liệu đang ở chung máy.',
+            'Notice the LIMIT column: with no <code>--memory</code>, the container sees the entire VM. Modern JVMs, Node 20+, and .NET read memory cgroup files to size their heaps and garbage-collection thresholds, so an uncapped container behaves as if it owned all 7.75GiB instead of sharing the host with other containers — delaying GC, starving neighbors, or hitting host OOM. (<code>--cpus</code> plays the matching role for CPU-based thread pools.) The safety argument is real too: one leaking process with no cap can take down a database sharing the host.',
+            'Hãy để ý cột LIMIT: không đặt <code>--memory</code> thì container thấy trọn cả máy ảo. JVM đời mới, Node 20+ và .NET đọc file bộ nhớ cgroup để định cỡ heap và ngưỡng dọn rác, nên một container không trần hành xử như thể nó sở hữu cả 7,75GiB thay vì phải chia máy với các container khác — trì hoãn GC, làm đói hàng xóm hoặc chạm OOM cả máy. (Cờ <code>--cpus</code> đóng vai trò tương ứng cho các bể luồng theo số nhân CPU.) Lý lẽ an toàn cũng thật: một tiến trình rò bộ nhớ không trần có thể kéo sập cả cơ sở dữ liệu ở chung máy.',
           ),
         }),
 
@@ -982,11 +982,11 @@ export default {
               'Vì <code>docker login</code> gần nhất chạy với Docker Hub, và một lượt push luôn đi theo registry mà bạn xác thực gần nhất',
             ),
             B(
-              'Docker treats the first component as a registry HOST only when it contains a dot or a colon, or is exactly <code>localhost</code>. <code>myregistry</code> has none of those, so it is read as a Hub account name — and the push then fails with an authentication error for an account you do not own',
-              'Docker chỉ coi thành phần đầu là TÊN MÁY registry khi nó chứa dấu chấm hoặc dấu hai chấm, hoặc đúng bằng <code>localhost</code>. <code>myregistry</code> chẳng có thứ nào, nên nó bị đọc thành tên tài khoản trên Hub — và lượt push hỏng với lỗi xác thực cho một tài khoản không phải của bạn',
+              'Docker treats the first segment as a registry HOST only if it has a dot, a colon, an uppercase letter, or is <code>localhost</code>. <code>myregistry</code> has none, so it resolves as a Docker Hub account',
+              'Docker chỉ coi khúc đầu là TÊN MÁY registry khi nó có dấu chấm, dấu hai chấm, chữ hoa, hoặc là <code>localhost</code>. <code>myregistry</code> chẳng có thứ nào nên bị phân giải thành tài khoản Docker Hub',
             ),
             B(
-              'Only a registry listening on a port other than 443 is recognised as a host, so writing <code>myregistry:443/demo:1.0</code> is what makes Docker treat it as a real registry',
+              'Only a registry listening on a port other than 443 is recognized as a host, so writing <code>myregistry:443/demo:1.0</code> is what makes Docker treat it as a real registry',
               'Chỉ registry nghe ở một cổng khác 443 mới được nhận là tên máy, nên viết <code>myregistry:443/demo:1.0</code> mới khiến Docker coi nó là một registry thật',
             ),
           ],
@@ -1031,21 +1031,21 @@ export default {
               'Không cái nào, vì digest không xuất hiện được trong dòng <code>FROM</code> — bạn phải để một tag di động ở đó rồi ghim digest trong bản kê khai triển khai',
             ),
             B(
-              'The <code>d9e853e8…</code> one: it is the INDEX digest, which still resolves per platform on every machine. The <code>c64c687c…</code> value is one platform\'s manifest, and pinning that would make the ARM laptop pull an x86 image and fail with <code>exec format error</code>',
-              'Cái <code>d9e853e8…</code>: đó là digest của CHỈ MỤC, thứ vẫn phân giải theo nền tảng trên mọi máy. Giá trị <code>c64c687c…</code> là manifest của đúng một nền tảng, ghim nó thì laptop ARM sẽ kéo về ảnh x86 và hỏng với <code>exec format error</code>',
+              'The <code>d9e853e8…</code> index digest resolves natively on every platform; <code>c64c687c…</code> pins only amd64, forcing the ARM laptop onto x86 (emulation, or <code>exec format error</code> without it)',
+              'Digest chỉ mục <code>d9e853e8…</code> phân giải bản nguyên gốc theo nền tảng; <code>c64c687c…</code> chỉ ghim amd64, ép laptop ARM chạy x86 (qua giả lập, hoặc lỗi <code>exec format error</code>)',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'One tag can point at an index containing several per-platform images, which is why <code>docker pull alpine</code> gives different bytes on an ARM laptop and an x86 server. <code>RepoDigests</code> and <code>docker buildx imagetools inspect --format \'{{.Manifest.Digest}}\'</code> both give you the index digest — that is the one to paste. And remember pinning is a commitment: pair it with Renovate or a scheduled rebuild, or you have frozen your security patches along with your versions.',
-            'Một tag có thể trỏ vào một chỉ mục chứa nhiều ảnh theo nền tảng, và đó là lý do <code>docker pull alpine</code> cho ra byte khác nhau trên laptop ARM và máy chủ x86. Cả <code>RepoDigests</code> lẫn <code>docker buildx imagetools inspect --format \'{{.Manifest.Digest}}\'</code> đều trả về digest của chỉ mục — đó mới là cái đáng dán. Và nhớ rằng ghim là một cam kết: hãy kèm Renovate hay một lượt dựng lại định kỳ, không thì bạn đã đóng băng luôn cả các bản vá bảo mật cùng với phiên bản.',
+            'One tag can point at an index containing several per-platform images, which is why <code>docker pull alpine</code> gives different bytes on an ARM laptop and an x86 server. Pinning a single-platform amd64 manifest forces the ARM laptop onto x86 (running under emulation if configured, or failing with <code>exec format error</code> if not). <code>RepoDigests</code> and <code>docker buildx imagetools inspect --format \'{{.Manifest.Digest}}\'</code> both give you the index digest — that is the one to paste. And remember pinning is a commitment: pair it with Renovate or a scheduled rebuild, or you freeze security patches along with your versions.',
+            'Một tag có thể trỏ vào một chỉ mục chứa nhiều ảnh theo nền tảng, và đó là lý do <code>docker pull alpine</code> cho ra byte khác nhau trên laptop ARM và máy chủ x86. Ghim manifest của riêng amd64 sẽ ép laptop ARM kéo ảnh x86 (phải chạy qua giả lập nếu máy có cài, hoặc lỗi <code>exec format error</code> nếu không có). Cả <code>RepoDigests</code> lẫn <code>docker buildx imagetools inspect --format \'{{.Manifest.Digest}}\'</code> đều trả về digest của chỉ mục — đó mới là cái đáng dán. Và nhớ rằng ghim là một cam kết: hãy kèm Renovate hay một lượt dựng lại định kỳ, không thì bạn đóng băng luôn cả các bản vá bảo mật cùng với phiên bản.',
           ),
         }),
 
         // q21 · đáp án 0
         mcq({
           prompt: B(
-            'Real output from a machine that builds and deploys daily, now nearly out of disk. Which command comes first, and why?' + code(
+            'Real output from a machine that builds and deploys daily, now nearly out of disk. Which command is the safest first step to free substantial space, and why?' + code(
               '$ docker system df\n' +
               'TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE\n' +
               'Images          68        10        54.72GB   21.59GB (39%)\n' +
@@ -1053,7 +1053,7 @@ export default {
               'Local Volumes   28        20        6.529GB   2.198GB (33%)\n' +
               'Build Cache     398       0         33.31GB   19.26GB',
             ),
-            'Output thật từ một máy ngày nào cũng dựng và deploy, giờ sắp hết đĩa. Lệnh nào chạy trước, và vì sao?' + code(
+            'Output thật từ một máy ngày nào cũng dựng và deploy, giờ sắp hết đĩa. Lệnh nào là bước đầu an toàn nhất để giải phóng nhiều chỗ, và vì sao?' + code(
               '$ docker system df\n' +
               'TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE\n' +
               'Images          68        10        54.72GB   21.59GB (39%)\n' +
@@ -1064,8 +1064,8 @@ export default {
           ),
           options: [
             B(
-              '<code>docker builder prune</code> — 19.26GB reclaimable with ACTIVE 0, and the only cost is a slower next build; nothing can reference a cache entry by name, so the step needs no judgement at all',
-              '<code>docker builder prune</code> — 19,26GB thu hồi được với ACTIVE 0, và cái giá duy nhất là lượt dựng sau chậm hơn; không thứ gì tham chiếu tới một mục cache bằng tên, nên bước này chẳng cần cân nhắc gì',
+              '<code>docker builder prune</code> (add <code>-a</code> to reclaim all 19.26GB) — Build Cache has ACTIVE 0, nothing references it by name, and the trade-off is only a slower next build',
+              '<code>docker builder prune</code> (thêm <code>-a</code> để thu hồi trọn 19,26GB) — Build Cache có ACTIVE 0, không gì tham chiếu nó bằng tên, và đánh đổi duy nhất là lượt dựng sau chậm hơn',
             ),
             B(
               '<code>docker system prune -a --volumes</code>, because it is the only command that reaches all four rows in a single pass and therefore frees the most space per keystroke',
@@ -1082,8 +1082,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'The ladder goes build cache, then dangling images, then stopped containers, and only then anything that needs thought. <code>-a</code> removes every image no <em>running</em> container uses — on a server that includes the previous release you would redeploy to roll back, so a ten-second rollback becomes a registry pull at 3am. And never automate volume pruning: an anonymous volume with a random 64-character name is quite often somebody\'s database.',
-            'Cái thang đi theo thứ tự bộ đệm dựng, rồi ảnh mồ côi, rồi container đã dừng, và chỉ sau đó mới tới thứ cần suy nghĩ. Cờ <code>-a</code> gỡ mọi ảnh không được một container <em>đang chạy</em> dùng — trên máy chủ điều đó gồm cả bản phát hành trước mà bạn sẽ deploy lại để lùi, nên một cú lùi mười giây biến thành một lượt kéo từ registry lúc 3 giờ sáng. Và đừng bao giờ tự động hoá việc dọn volume: một volume vô danh mang cái tên ngẫu nhiên 64 ký tự rất hay là cơ sở dữ liệu của ai đó.',
+            'The safety ladder goes build cache, then dangling images, then stopped containers, and only then anything that needs case-by-case judgment. Plain <code>docker builder prune</code> clears dangling cache while <code>docker builder prune -a</code> reclaims all unused cache (the full 19.26GB here); you pay a slower next build, but you cannot break a running service or lose a rollback image. By contrast, <code>docker image prune -a</code> removes every image no <em>running</em> container uses — including the previous release you would redeploy to roll back, turning a ten-second rollback into a registry pull at 3am. And never automate volume pruning: an anonymous volume with a random 64-character name is often somebody\'s database.',
+            'Cái thang an toàn đi theo thứ tự bộ đệm dựng, rồi ảnh mồ côi, rồi container đã dừng, và chỉ sau đó mới tới những thứ cần cân nhắc từng trường hợp. Lệnh <code>docker builder prune</code> dọn cache mồ côi, còn thêm <code>-a</code> sẽ thu hồi toàn bộ cache chưa dùng (trọn 19,26GB ở đây); bạn chỉ đánh đổi lượt dựng sau chậm hơn, không làm hỏng dịch vụ đang chạy hay mất ảnh lùi bản. Ngược lại, <code>docker image prune -a</code> gỡ mọi ảnh không được container <em>đang chạy</em> dùng — gồm cả bản phát hành trước để lùi, biến cú lùi mười giây thành lượt kéo từ registry lúc 3 giờ sáng. Và đừng bao giờ tự động hoá việc dọn volume: một volume vô danh mang tên ngẫu nhiên 64 ký tự rất hay là cơ sở dữ liệu của ai đó.',
           ),
         }),
 
@@ -1117,8 +1117,8 @@ export default {
               'Ảnh alpine chính thức giao một tệp nhị phân đa năng mang mã máy cho cả hai tập lệnh, nên ở đây chẳng có phép dịch nào diễn ra cả',
             ),
             B(
-              'The foreign binaries are being routed through QEMU by <code>binfmt_misc</code>, so it genuinely executes — at roughly 5–20× the cost, which is fine for a quick check and unusable for a real build or a test suite',
-              'Các tệp nhị phân lạ đang được <code>binfmt_misc</code> dẫn qua QEMU, nên nó chạy thật — với cái giá cỡ 5–20 lần, chấp nhận được cho một phép kiểm nhanh và vô dụng cho một lượt dựng thật hay một bộ kiểm thử',
+              '<code>binfmt_misc</code> runs x86_64 binaries via emulation/translation (QEMU, or Rosetta on Apple Silicon) — CPU overhead (often many times slower on QEMU) slows heavy CI',
+              '<code>binfmt_misc</code> chạy nhị phân x86_64 qua giả lập/dịch mã (QEMU hay Rosetta trên Apple Silicon) — tốn thêm CPU (thường chậm nhiều lần với QEMU), làm chậm CI nặng',
             ),
             B(
               'Docker recompiled the layers for arm64 while pulling them, which is exactly why the <code>--platform</code> pull took noticeably longer than the plain one',
@@ -1131,8 +1131,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Emulation is for producing an image you cannot build natively, and for a quick check. It is not a way to develop or to run CI: JIT compilers, code that probes CPU features and anything with a build-time timeout simply fail under it. The real answers are native runners in parallel, or cross-compilation with the <code>TARGETOS</code>/<code>TARGETARCH</code> build args BuildKit gives you for free.',
-            'Mô phỏng là để tạo ra một ảnh mà bạn không dựng nguyên bản được, và để kiểm nhanh. Nó không phải cách để phát triển hay chạy CI: trình biên dịch JIT, mã dò tính năng CPU và bất cứ thứ gì có hạn giờ lúc dựng đều hỏng thẳng dưới nó. Đáp án thật là chạy máy dựng nguyên bản song song, hoặc biên dịch chéo bằng các tham số dựng <code>TARGETOS</code>/<code>TARGETARCH</code> mà BuildKit cho không.',
+            'The transcript does not tell you which <code>binfmt_misc</code> handler ran: Linux ARM hosts use QEMU (often roughly 5–20× slower on CPU-heavy work), while Docker Desktop on Apple Silicon often uses Rosetta for <code>linux/amd64</code> (much faster, though still translated). Emulation works for quick checks or light multi-arch CI builds, but it is a poor fit for heavy CI or production builds, where translation overhead, JIT compilers, or CPU-feature probes can slow down or break. Prefer native runners in parallel, or cross-compilation with BuildKit\'s <code>TARGETOS</code>/<code>TARGETARCH</code> build args.',
+            'Đoạn terminal không cho biết trình xử lý <code>binfmt_misc</code> nào đã chạy: máy chủ Linux ARM dùng QEMU (thường chậm khoảng 5–20 lần với tác vụ nặng CPU), còn Docker Desktop trên Apple Silicon thường dùng Rosetta cho <code>linux/amd64</code> (nhanh hơn nhiều nhưng vẫn là dịch mã). Giả lập dùng được cho kiểm nhanh hoặc dựng CI đa nền tảng nhẹ, nhưng không hợp với CI nặng hay dựng production, nơi chi phí dịch, trình biên dịch JIT hoặc mã dò tính năng CPU dễ gây chậm hay lỗi. Hãy ưu tiên runner nguyên bản song song, hoặc biên dịch chéo bằng biến <code>TARGETOS</code>/<code>TARGETARCH</code> của BuildKit.',
           ),
         }),
 
@@ -1215,8 +1215,8 @@ export default {
           ],
           correct: 3,
           explanation: EX(
-            'The course text describes the older behaviour, where the whole directory was tarred up and uploaded every time; measured here it is not. What did not change is the reason <code>.dockerignore</code> matters most: excluding <code>.env</code> and <code>.git</code> means a careless <code>COPY . .</code> cannot bake your credentials or your entire commit history into an image you publish. Write it before you write the Dockerfile, and start from your <code>.gitignore</code> plus <code>.git</code> itself.',
-            'Phần chữ trong giáo trình mô tả hành vi cũ, khi cả thư mục bị đóng gói và tải lên mỗi lượt; đo ở đây thì không phải vậy. Thứ không đổi là lý do <code>.dockerignore</code> quan trọng nhất: loại <code>.env</code> và <code>.git</code> ra nghĩa là một lệnh <code>COPY . .</code> cẩu thả không thể nướng thông tin đăng nhập hay toàn bộ lịch sử commit của bạn vào một cái ảnh đem công bố. Hãy viết nó trước khi viết Dockerfile, khởi đi từ <code>.gitignore</code> của bạn cộng thêm chính <code>.git</code>.',
+            'The course text describes the older behavior, where the whole directory was tarred up and uploaded every time; measured here it is not. (Why does image B show 114MB for ~50MB of files on a 13.6MB base? Under the containerd image store, image size counts both the compressed layer blob and its unpacked contents on disk.) What did not change is the reason <code>.dockerignore</code> matters most: excluding <code>.env</code> and <code>.git</code> means a careless <code>COPY . .</code> cannot bake your credentials or your entire commit history into an image you publish. Write it before you write the Dockerfile, and start from your <code>.gitignore</code> plus <code>.git</code> itself.',
+            'Phần chữ trong giáo trình mô tả hành vi cũ, khi cả thư mục bị đóng gói và tải lên mỗi lượt; đo ở đây thì không phải vậy. (Vì sao ảnh B hiện 114MB cho ~50MB file trên nền 13,6MB? Với containerd image store, kích thước ảnh tính cả blob tầng nén lẫn bản giải nén trên đĩa.) Thứ không đổi là lý do <code>.dockerignore</code> quan trọng nhất: loại <code>.env</code> và <code>.git</code> ra nghĩa là một lệnh <code>COPY . .</code> cẩu thả không thể nướng thông tin đăng nhập hay toàn bộ lịch sử commit của bạn vào một cái ảnh đem công bố. Hãy viết nó trước khi viết Dockerfile, khởi đi từ <code>.gitignore</code> của bạn cộng thêm chính <code>.git</code>.',
           ),
         }),
 
@@ -1295,8 +1295,8 @@ export default {
               'ADD không chép được cả kho nén thành một file nên lùi về việc giải nén những mục nào nó đọc được trước khi bỏ cuộc',
             ),
             B(
-              'ADD auto-extracts a local tar archive while COPY copies the file as-is — that surprise, plus ADD\'s URL download which verifies no checksum, is why COPY is the default choice and remote files go through <code>RUN curl</code> with a <code>sha256sum -c</code>',
-              'ADD tự giải nén một kho tar ở máy còn COPY chép nguyên file — cái bất ngờ đó, cộng với việc ADD tải URL mà không kiểm tổng nào, là lý do COPY là lựa chọn mặc định còn file ở xa thì đi qua <code>RUN curl</code> kèm <code>sha256sum -c</code>',
+              'ADD auto-extracts local tar archives while COPY copies the file as-is — that surprise, plus ADD\'s URL fetch verifying no checksum by default, is why COPY is the default choice',
+              'ADD tự giải nén kho tar cục bộ còn COPY chép nguyên file — cái bất ngờ đó, cộng với việc ADD tải URL mặc định không kiểm tổng, là lý do COPY là lựa chọn mặc định',
             ),
             B(
               'COPY has no support for compressed files, so it stored only the file name as a placeholder and the real contents never entered the image at all',
@@ -1309,15 +1309,15 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Both of ADD\'s extra behaviours are traps. Auto-extraction is surprising when you meant to ship the archive, and <code>ADD &lt;url&gt;</code> downloads without checksum verification and without invalidating the cache when the remote content changes — so a build can silently ship different bytes on two different days. Use COPY unless you specifically want extraction, and fetch remote files explicitly so the verification is visible in the file.',
-            'Cả hai hành vi phụ của ADD đều là bẫy. Tự giải nén gây bất ngờ khi bạn định giao chính cái kho nén, còn <code>ADD &lt;url&gt;</code> tải về mà không kiểm tổng và không làm mất hiệu lực cache khi nội dung ở xa đổi — nên một lượt dựng có thể lặng lẽ giao byte khác nhau vào hai ngày khác nhau. Hãy dùng COPY trừ khi bạn cố ý muốn giải nén, và tải file ở xa một cách tường minh để phép kiểm nhìn thấy được ngay trong file.',
+            'Both of ADD\'s extra behaviors are traps. Auto-extraction is surprising when you meant to ship the archive, and <code>ADD &lt;url&gt;</code> verifies no checksum by default (unless you explicitly pass <code>--checksum=sha256:...</code>) — so a build can silently ship different bytes on two different days if the remote file changes. Use COPY unless you specifically want extraction, and fetch remote files explicitly (e.g., <code>RUN curl</code> with <code>sha256sum -c</code>, or <code>ADD --checksum</code>) so verification is visible in the Dockerfile.',
+            'Cả hai hành vi phụ của ADD đều là bẫy. Tự giải nén gây bất ngờ khi bạn định giao chính kho nén, còn <code>ADD &lt;url&gt;</code> mặc định không kiểm tổng (trừ khi bạn truyền rõ <code>--checksum=sha256:...</code>) — nên một lượt dựng có thể lặng lẽ giao byte khác nhau vào hai ngày khác nhau nếu file ở xa đổi. Hãy dùng COPY trừ khi bạn cố ý muốn giải nén, và tải file ở xa một cách tường minh (ví dụ <code>RUN curl</code> kèm <code>sha256sum -c</code>, hoặc <code>ADD --checksum</code>) để phép kiểm nhìn thấy được ngay trong Dockerfile.',
           ),
         }),
 
         // q27 · đáp án 2
         mcq({
           prompt: B(
-            'Real transcript. The build succeeded with no warning at all. What happened?' + code(
+            'Real transcript. The build succeeded without error, and the container only failed at run time. What happened?' + code(
               'FROM alpine:3.20\n' +
               "CMD ['echo', 'hi']\n" +
               '\n' +
@@ -1328,7 +1328,7 @@ export default {
               "$ docker image inspect img --format '{{.Config.Cmd}}'\n" +
               "[/bin/sh -c ['echo', 'hi']]",
             ),
-            'Đoạn terminal thật. Lượt dựng thành công, không một lời cảnh báo. Chuyện gì đã xảy ra?' + code(
+            'Đoạn terminal thật. Lượt dựng vẫn thành công không báo lỗi, tới lúc chạy container mới hỏng. Chuyện gì đã xảy ra?' + code(
               'FROM alpine:3.20\n' +
               "CMD ['echo', 'hi']\n" +
               '\n' +
@@ -1350,8 +1350,8 @@ export default {
               'CMD ở dạng exec chỉ nhận nhiều nhất một phần tử, nên chuỗi thứ hai đã biến cả chỉ thị thành một dòng lệnh không hợp lệ',
             ),
             B(
-              'Single quotes are not valid JSON, so Docker silently treated the whole line as SHELL form and ran <code>/bin/sh -c</code> on the literal text — the inspect output shows exactly that, and it is how you check',
-              'Dấu nháy đơn không phải JSON hợp lệ, nên Docker lặng lẽ coi cả dòng là dạng SHELL rồi chạy <code>/bin/sh -c</code> trên đúng chuỗi chữ đó — output của inspect cho thấy y như vậy, và đó là cách để kiểm',
+              'Single quotes are not valid JSON, so Docker treated the line as SHELL form without failing the build and ran <code>/bin/sh -c</code> on the literal text',
+              'Dấu nháy đơn không phải JSON hợp lệ, nên Docker coi cả dòng là dạng SHELL mà không làm hỏng lượt dựng rồi chạy <code>/bin/sh -c</code> trên đúng chuỗi chữ đó',
             ),
             B(
               'The file is missing the <code>#</code> <code>syntax=docker/dockerfile:1</code> parser directive, without which exec form is not available to the frontend',
@@ -1360,15 +1360,15 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'There is no warning at build time, which is what makes this expensive: the image builds, pushes and deploys green and only dies when a container starts. Exec form means a JSON array with double quotes, and <code>docker image inspect img --format \'{{.Config.Cmd}}\'</code> is the check — exec form shows the array intact, shell form shows <code>[/bin/sh -c …]</code>. The same mistake in ENTRYPOINT is worse still, because a shell-form ENTRYPOINT makes CMD ignored entirely.',
-            'Lúc dựng không có cảnh báo nào, và đó là thứ khiến nó đắt: ảnh dựng xanh, đẩy xanh, deploy xanh, rồi chỉ chết khi một container khởi động. Dạng exec nghĩa là một mảng JSON với dấu nháy kép, và <code>docker image inspect img --format \'{{.Config.Cmd}}\'</code> là phép kiểm — dạng exec hiện nguyên mảng, dạng shell hiện <code>[/bin/sh -c …]</code>. Cũng lỗi đó ở ENTRYPOINT còn tệ hơn, vì ENTRYPOINT dạng shell làm CMD bị bỏ qua hoàn toàn.',
+            'The build still exits 0 — modern BuildKit emits a <code>JSONArgsRecommended</code> warning, but warnings do not fail the build unless <code>check=error=true</code> is set — so the image can still build, push, and deploy green and only die when a container starts. Exec form requires a JSON array with double quotes, and <code>docker image inspect img --format \'{{.Config.Cmd}}\'</code> is the check — exec form shows the array intact, shell form shows <code>[/bin/sh -c …]</code>. The same mistake in ENTRYPOINT is worse still, because a shell-form ENTRYPOINT makes CMD ignored entirely.',
+            'Lượt dựng vẫn thoát 0 — BuildKit đời mới có in cảnh báo <code>JSONArgsRecommended</code>, nhưng cảnh báo không làm hỏng lượt dựng trừ khi bật <code>check=error=true</code> — nên ảnh vẫn dựng xanh, đẩy xanh, deploy xanh rồi chỉ chết khi container khởi động. Dạng exec đòi một mảng JSON dùng dấu nháy kép, và <code>docker image inspect img --format \'{{.Config.Cmd}}\'</code> là phép kiểm — dạng exec hiện nguyên mảng, dạng shell hiện <code>[/bin/sh -c …]</code>. Cũng lỗi đó ở ENTRYPOINT còn tệ hơn, vì ENTRYPOINT dạng shell làm CMD bị bỏ qua hoàn toàn.',
           ),
         }),
 
         // q28 · đáp án 3
         mcq({
           prompt: B(
-            'Real measurement. <code>lib/</code> is 7.8MB on disk. Why does image A cost 16MB more than image B?' + code(
+            'Real measurement. <code>lib/</code> is 7.8MB on disk. Why does image A add a second 8.2MB layer (and show 16MB more in <code>docker images</code>) than image B?' + code(
               '# image A                          # image B\n' +
               'COPY lib ./lib                     COPY --chown=app:app lib ./lib\n' +
               'RUN chown -R app:app /app\n' +
@@ -1381,7 +1381,7 @@ export default {
               'RUN /bin/sh -c chown -R app:app /app …   8.2MB\n' +
               'COPY lib ./lib # buildkit                8.2MB',
             ),
-            'Số đo thật. <code>lib/</code> nặng 7,8MB trên đĩa. Vì sao ảnh A tốn hơn ảnh B tới 16MB?' + code(
+            'Số đo thật. <code>lib/</code> nặng 7,8MB trên đĩa. Vì sao ảnh A có thêm một tầng 8,2MB thứ hai (và hiện nặng hơn 16MB trong <code>docker images</code>) so với ảnh B?' + code(
               '# ảnh A                            # ảnh B\n' +
               'COPY lib ./lib                     COPY --chown=app:app lib ./lib\n' +
               'RUN chown -R app:app /app\n' +
@@ -1409,14 +1409,14 @@ export default {
               'Người dùng <code>app</code> chưa tồn tại lúc <code>COPY</code> chạy ở ảnh A, nên file được lưu hai lần, một lần cho root và một lần cho chủ sở hữu dạng số',
             ),
             B(
-              'Changing a file\'s metadata is a write, and a write copies the file up into the new layer — so <code>chown -R</code> duplicates every copied file into a second 8.2MB layer, while <code>COPY --chown</code> sets ownership as the bytes are written and costs nothing extra',
-              'Đổi siêu dữ liệu của một file cũng là ghi, và ghi thì chép file lên tầng mới — nên <code>chown -R</code> nhân đôi mọi file đã chép vào một tầng 8,2MB thứ hai, còn <code>COPY --chown</code> đặt quyền sở hữu ngay lúc ghi byte và không tốn thêm gì',
+              'Changing metadata is a write, so copy-on-write copies <code>lib/</code> into a second 8.2MB layer (counted as blob plus unpacked by containerd), while <code>COPY --chown</code> sets ownership in one pass',
+              'Đổi siêu dữ liệu cũng là ghi, nên sao-chép-khi-ghi chép <code>lib/</code> sang tầng 8,2MB thứ hai (containerd tính cả blob lẫn bản giải nén), còn <code>COPY --chown</code> đặt quyền ngay trong một lượt',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'This is copy-on-write again, seen from the build side: the two 8.2MB rows in the history are the same files stored twice. On a <code>node_modules</code> with 40,000 files the same mistake adds hundreds of megabytes for a permission change. The same applies to <code>RUN chmod -R</code>, where <code>COPY --chmod</code> is the free version. Note that the image sizes here also double-count shared layers, which is why the totals are larger than the layer arithmetic suggests.',
-            'Vẫn là sao-chép-khi-ghi, nhìn từ phía dựng ảnh: hai dòng 8,2MB trong lịch sử là cùng những file đó được lưu hai lần. Trên một <code>node_modules</code> bốn vạn file thì cũng lỗi ấy thêm hàng trăm megabyte chỉ để đổi quyền. Điều đó đúng luôn với <code>RUN chmod -R</code>, chỗ mà <code>COPY --chmod</code> là bản miễn phí. Cũng lưu ý kích thước ảnh ở đây còn đếm hai lần các tầng dùng chung, nên tổng lớn hơn phép cộng tầng gợi ra.',
+            'This is copy-on-write again, seen from the build side: the two 8.2MB rows in <code>docker history</code> are the same files stored twice. Why does one extra 8.2MB layer add ~16MB in <code>docker images</code>? Under the containerd image store, image size counts both the compressed layer blob and its unpacked contents on disk — roughly doubling an incompressible layer. On a <code>node_modules</code> with 40,000 files, the same mistake adds hundreds of megabytes for a permission change. The same applies to <code>RUN chmod -R</code>, where <code>COPY --chmod</code> is the free version.',
+            'Vẫn là sao-chép-khi-ghi, nhìn từ phía dựng ảnh: hai dòng 8,2MB trong <code>docker history</code> là cùng những file đó được lưu hai lần. Vì sao một tầng 8,2MB thừa lại làm <code>docker images</code> tăng thêm ~16MB? Với containerd image store, kích thước ảnh tính cả blob tầng nén lẫn bản giải nén trên đĩa — nên gần như gấp đôi với tầng khó nén. Trên một <code>node_modules</code> bốn vạn file thì cũng lỗi ấy thêm hàng trăm megabyte chỉ để đổi quyền. Điều đó đúng luôn với <code>RUN chmod -R</code>, chỗ mà <code>COPY --chmod</code> là bản miễn phí.',
           ),
         }),
 
@@ -1429,9 +1429,11 @@ export default {
               'WORKDIR /app\n' +
               'COPY package.json package-lock.json ./\n' +
               'RUN npm ci\n' +
+              'COPY tsconfig.json ./\n' +
+              'COPY src ./src\n' +
               'RUN npm run build\n' +
               '\n' +
-              '#8 0.223 sh: tsc: not found\n' +
+              'sh: tsc: not found\n' +
               'ERROR: failed to build: failed to solve: process "/bin/sh -c npm run build"\n' +
               'did not complete successfully: exit code: 127',
             ),
@@ -1441,17 +1443,19 @@ export default {
               'WORKDIR /app\n' +
               'COPY package.json package-lock.json ./\n' +
               'RUN npm ci\n' +
+              'COPY tsconfig.json ./\n' +
+              'COPY src ./src\n' +
               'RUN npm run build\n' +
               '\n' +
-              '#8 0.223 sh: tsc: not found\n' +
+              'sh: tsc: not found\n' +
               'ERROR: failed to build: failed to solve: process "/bin/sh -c npm run build"\n' +
               'did not complete successfully: exit code: 127',
             ),
           ),
           options: [
             B(
-              '<code>npm ci</code> reads NODE_ENV and omitted devDependencies, so <code>tsc</code> was never installed and 127 is "command not found" — set NODE_ENV=production after the build, or only in the final stage of a multi-stage build',
-              '<code>npm ci</code> đọc NODE_ENV rồi bỏ qua devDependencies, nên <code>tsc</code> chưa từng được cài và 127 là "không tìm thấy câu lệnh" — hãy đặt NODE_ENV=production sau khi dựng xong, hoặc chỉ ở stage cuối của một lượt dựng nhiều tầng',
+              '<code>npm ci</code> saw NODE_ENV=production and skipped devDependencies, so <code>tsc</code> was never installed — set NODE_ENV=production after the build or only in the final stage',
+              '<code>npm ci</code> thấy NODE_ENV=production nên bỏ qua devDependencies khiến <code>tsc</code> chưa được cài — hãy đặt NODE_ENV=production sau khi dựng hoặc chỉ ở stage cuối',
             ),
             B(
               'Inside a container <code>typescript</code> has to be a production dependency, because Docker installs from the lockfile rather than from <code>package.json</code>',
@@ -1468,8 +1472,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'An <code>ENV</code> line changes the behaviour of every RUN after it, which is easy to forget because nothing announces it — the install step succeeds and the failure surfaces two lines later with an exit code that names the wrong problem. Build with dev dependencies, ship without them. The same shape appears elsewhere: Python\'s <code>PIP_NO_DEPS</code>, Ruby\'s <code>BUNDLE_WITHOUT</code>, and any environment variable a package manager reads.',
-            'Một dòng <code>ENV</code> đổi hành vi của mọi RUN sau nó, và điều đó rất dễ quên vì chẳng có gì thông báo — bước cài chạy trót lọt còn chỗ hỏng nổi lên hai dòng sau với một mã thoát gọi tên sai vấn đề. Hãy dựng với thư viện phát triển, và giao đi mà không có chúng. Cùng hình dạng ấy còn ở chỗ khác: <code>PIP_NO_DEPS</code> của Python, <code>BUNDLE_WITHOUT</code> của Ruby, và bất kỳ biến môi trường nào mà một trình quản lý gói đọc tới.',
+            'An <code>ENV</code> line changes the behavior of every RUN after it, which is easy to forget because nothing announces it — the install step succeeds and the failure surfaces later with an exit code that names the wrong problem. Build with dev dependencies, ship without them. The same shape appears elsewhere: Python\'s <code>PIP_NO_DEPS</code>, Ruby\'s <code>BUNDLE_WITHOUT</code>, and any environment variable a package manager reads.',
+            'Một dòng <code>ENV</code> đổi hành vi của mọi RUN sau nó, và điều đó rất dễ quên vì chẳng có gì thông báo — bước cài chạy trót lọt còn chỗ hỏng nổi lên ở bước sau với một mã thoát gọi tên sai vấn đề. Hãy dựng với thư viện phát triển, và giao đi mà không có chúng. Cùng hình dạng ấy còn ở chỗ khác: <code>PIP_NO_DEPS</code> của Python, <code>BUNDLE_WITHOUT</code> của Ruby, và bất kỳ biến môi trường nào mà một trình quản lý gói đọc tới.',
           ),
         }),
 

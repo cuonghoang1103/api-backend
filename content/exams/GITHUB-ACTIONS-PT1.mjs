@@ -379,8 +379,8 @@ export default {
         // q8 · đáp án D (3)
         mcq({
           prompt: B(
-            'This repository is in Vietnam (UTC+7, no daylight saving). You want a scheduled job to start at 03:00 Vietnam time. Which cron expression is right, and why?',
-            'Kho này ở Việt Nam (UTC+7, không có giờ mùa hè). Bạn muốn một job theo lịch khởi động lúc 03:00 giờ Việt Nam. Biểu thức cron nào đúng, và vì sao?',
+            'This repository is in Vietnam (UTC+7, no daylight saving). You want a scheduled job to start at 03:00 Vietnam time. Which schedule entry is right, and why?',
+            'Kho này ở Việt Nam (UTC+7, không có giờ mùa hè). Bạn muốn một job theo lịch khởi động lúc 03:00 giờ Việt Nam. Cấu hình lịch nào đúng, và vì sao?',
           ),
           options: [
             B(
@@ -396,14 +396,14 @@ export default {
               '<code>\'0 3 * * *\'</code> kèm một khoá <code>TZ:</code> bên cạnh, đó là cách biểu thức cron mang theo múi giờ trong GitHub Actions',
             ),
             B(
-              '<code>\'0 20 * * *\'</code> — cron is evaluated in UTC only, so 03:00 in UTC+7 is 20:00 UTC on the PREVIOUS day',
-              '<code>\'0 20 * * *\'</code> — cron chỉ được tính theo UTC, nên 03:00 ở UTC+7 là 20:00 UTC của NGÀY HÔM TRƯỚC',
+              '<code>\'0 20 * * *\'</code> — without <code>timezone:</code>, cron defaults to UTC, so 03:00 in UTC+7 is 20:00 UTC on the PREVIOUS day',
+              '<code>\'0 20 * * *\'</code> — không khai <code>timezone:</code> thì cron mặc định tính theo UTC, nên 03:00 UTC+7 là 20:00 UTC HÔM TRƯỚC',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'GitHub evaluates <code>schedule:</code> in UTC — not the owner\'s timezone, not the runner\'s, and with no daylight-saving adjustment. Lesson 1.3 gives the conversions: <code>\'0 0 * * *\'</code> is 07:00 in Vietnam, <code>\'0 3 * * *\'</code> is 10:00, and <code>\'0 17 * * *\'</code> is midnight the NEXT day. Two more rules from the same lesson: the shortest interval GitHub accepts is 5 minutes, and a scheduled workflow in a public repository is disabled after 60 days with no activity.',
-            'GitHub tính <code>schedule:</code> theo UTC — không theo múi giờ của chủ kho, không theo runner, và không chỉnh theo giờ mùa hè. Bài 1.3 cho sẵn phép quy đổi: <code>\'0 0 * * *\'</code> là 07:00 giờ Việt Nam, <code>\'0 3 * * *\'</code> là 10:00, còn <code>\'0 17 * * *\'</code> là nửa đêm HÔM SAU. Hai luật nữa từ cùng bài: khoảng ngắn nhất GitHub nhận là 5 phút, và một workflow theo lịch ở kho công khai bị tắt sau 60 ngày không hoạt động.',
+            'By default (when you omit the optional IANA <code>timezone:</code> key), GitHub evaluates <code>schedule:</code> in UTC — not the owner\'s timezone, not the runner\'s, and with no daylight-saving adjustment (and <code>TZ:</code> is not a valid schedule key). Lesson 1.3 gives the UTC conversions: <code>\'0 0 * * *\'</code> is 07:00 in Vietnam, <code>\'0 3 * * *\'</code> is 10:00, and <code>\'0 17 * * *\'</code> is midnight the NEXT day. Two more rules from the same lesson: the shortest interval GitHub accepts is 5 minutes, and a scheduled workflow in a public repository is disabled after 60 days with no activity.',
+            'Mặc định (khi không khai khoá <code>timezone:</code> theo tên IANA), GitHub tính <code>schedule:</code> theo UTC — không theo múi giờ của chủ kho, không theo runner, và không chỉnh theo giờ mùa hè (và <code>TZ:</code> không phải khoá hợp lệ của <code>schedule:</code>). Bài 1.3 cho sẵn phép quy đổi UTC: <code>\'0 0 * * *\'</code> là 07:00 giờ Việt Nam, <code>\'0 3 * * *\'</code> là 10:00, còn <code>\'0 17 * * *\'</code> là nửa đêm HÔM SAU. Hai luật nữa từ cùng bài: khoảng ngắn nhất GitHub nhận là 5 phút, và một workflow theo lịch ở kho công khai bị tắt sau 60 ngày không hoạt động.',
           ),
         }),
 
@@ -620,8 +620,8 @@ export default {
           ),
           options: [
             B(
-              'All three are skipped: skipping propagates down the whole chain, and a conditional job in the middle disables everything behind it',
-              'Cả ba đều bị bỏ qua: việc bỏ qua LAN TRUYỀN xuống cả chuỗi, và một job có điều kiện nằm giữa vô hiệu hoá mọi thứ phía sau nó',
+              'All three are skipped: skipping propagates down the whole chain, so a conditional job upstream disables everything behind it',
+              'Cả ba đều bị bỏ qua: việc bỏ qua LAN TRUYỀN xuống cả chuỗi, nên một job có điều kiện ở thượng nguồn vô hiệu hoá mọi thứ phía sau nó',
             ),
             B(
               'build fails with a dependency error, and deploy and notify are skipped, because a job may not depend on a job that did not run',
@@ -761,13 +761,13 @@ export default {
         // q18 · đáp án [1, 2] — chọn HAI
         mcq({
           prompt: B(
-            'A job ends with a step that uploads diagnostic logs. Choose TWO statements that correctly describe the conditions available for it.',
-            'Một job kết thúc bằng một bước tải log chẩn đoán lên. Chọn HAI phát biểu mô tả ĐÚNG các điều kiện dùng được cho nó.',
+            'A job ends with a step that uploads diagnostic logs on both passing and failing runs. Choose TWO statements that correctly describe the conditions available for it.',
+            'Một job kết thúc bằng một bước tải log chẩn đoán lên cho cả lần chạy qua lẫn lần chạy hỏng. Chọn HAI phát biểu mô tả ĐÚNG các điều kiện dùng được cho nó.',
           ),
           options: [
             B(
-              '<code>if: failure()</code> is the right choice for collecting logs, because a successful run has nothing worth uploading',
-              '<code>if: failure()</code> là lựa chọn đúng để thu thập log, vì một lần chạy thành công thì chẳng có gì đáng tải lên',
+              '<code>if: failure()</code> covers both cases, because it runs after a failure and still runs normally when all earlier steps succeed',
+              '<code>if: failure()</code> phủ được cả hai trường hợp, vì nó chạy sau cú hỏng và vẫn chạy bình thường khi mọi bước trước đó đều qua',
             ),
             B(
               '<code>if: always()</code> also runs after the run has been CANCELLED, which makes it right for collecting evidence and wrong for anything that acts on the outside world',
@@ -784,39 +784,39 @@ export default {
           ],
           correct: [1, 2],
           explanation: EX(
-            'The implicit condition is <code>success()</code>, not <code>always()</code> — that is why every step after a failure is skipped by default, and it is the whole reason the log-upload step needs a condition at all. <code>failure()</code> is wrong here for a reason worth remembering: you want the logs in BOTH cases, and a step that only fires on failure gives you nothing to compare against. That leaves the pair the course draws a line between: <code>always()</code> is unconditional and survives a cancellation, while <code>!cancelled()</code> stops when a human stops the run. Collecting evidence is fine under either; anything that touches the outside world belongs under neither.',
-            'Điều kiện ngầm định là <code>success()</code> chứ không phải <code>always()</code> — đó là lý do mọi bước sau một cú hỏng đều bị bỏ qua theo mặc định, và cũng là toàn bộ lý do bước tải log cần một điều kiện. <code>failure()</code> sai ở đây vì một lẽ đáng nhớ: bạn muốn có log trong CẢ HAI trường hợp, và một bước chỉ nổ khi hỏng thì chẳng cho bạn cái gì để đối chiếu. Còn lại là cặp mà khoá học vạch một ranh giới giữa chúng: <code>always()</code> là vô điều kiện và sống sót qua một cú huỷ, còn <code>!cancelled()</code> thì dừng lại khi có người dừng lần chạy. Thu thập bằng chứng thì cái nào cũng được; thứ gì chạm ra thế giới bên ngoài thì không thuộc cái nào.',
+            'The implicit condition is <code>success()</code>, not <code>always()</code> — that is why every step after a failure is skipped by default, and why the log-upload step needs a condition at all. <code>failure()</code> is wrong here because it ONLY runs when an earlier step failed — on a passing run it skips the step, leaving you with nothing to compare against. That leaves the pair the course draws a line between: <code>always()</code> is unconditional and survives a cancellation, while <code>!cancelled()</code> stops when a human stops the run. Collecting evidence is fine under either; anything that touches the outside world belongs under neither.',
+            'Điều kiện ngầm định là <code>success()</code> chứ không phải <code>always()</code> — đó là lý do mọi bước sau một cú hỏng đều bị bỏ qua theo mặc định, và cũng là lý do bước tải log cần một điều kiện. <code>failure()</code> sai ở đây vì nó CHỈ chạy khi có bước trước đó hỏng — ở lần chạy qua thì nó bỏ qua bước này, không còn gì để đối chiếu. Còn lại là cặp mà khoá học vạch một ranh giới giữa chúng: <code>always()</code> là vô điều kiện và sống sót qua một cú huỷ, còn <code>!cancelled()</code> thì dừng lại khi có người dừng lần chạy. Thu thập bằng chứng thì cái nào cũng được; thứ gì chạm ra thế giới bên ngoài thì không thuộc cái nào.',
           ),
         }),
 
         // q19 · đáp án D (3)
         mcq({
           prompt: B(
-            'A three-leg build matrix (Linux 241 s, Windows 323 s, macOS 437 s) has <code>fail-fast</code> at its default. macOS fails 60 seconds in. You fix the bug and run the whole thing again. What did the DEFAULT cost you compared with <code>fail-fast: false</code>?',
-            'Một ma trận dựng ba nhánh (Linux 241 s, Windows 323 s, macOS 437 s) để <code>fail-fast</code> ở mặc định. macOS hỏng ở giây thứ 60. Bạn vá lỗi rồi chạy lại toàn bộ. So với <code>fail-fast: false</code>, MẶC ĐỊNH đã khiến bạn tốn thêm gì?',
+            'A three-leg build matrix (Linux 241 s, Windows 323 s, macOS 437 s) has <code>fail-fast</code> at its default. macOS hits a transient network error 60 seconds in, and you click <b>Re-run failed jobs</b>. What did the DEFAULT cost you compared with <code>fail-fast: false</code>?',
+            'Một ma trận dựng ba nhánh (Linux 241 s, Windows 323 s, macOS 437 s) để <code>fail-fast</code> ở mặc định. macOS dính lỗi mạng thoáng qua ở giây thứ 60, và bạn bấm <b>Re-run failed jobs</b>. So với <code>fail-fast: false</code>, MẶC ĐỊNH khiến bạn thiệt gì?',
           ),
           options: [
             B(
-              'Nothing measurable: cancelling the two healthy legs at 60 seconds saves machine time, and the rebuild costs the same either way because a fixed bug has to be verified on all three legs regardless',
-              'Không tốn gì đo được: huỷ hai nhánh khoẻ ở giây 60 là tiết kiệm thời gian máy, và lần dựng lại tốn như nhau vì một lỗi đã vá thì dù sao cũng phải kiểm trên cả ba nhánh',
+              'Nothing at all: cancelling the two healthy legs at 60 seconds saves machine time, and clicking Re-run failed jobs only re-runs macOS anyway',
+              'Chẳng thiệt gì: huỷ hai nhánh khoẻ ở giây 60 là tiết kiệm thời gian máy, và bấm Re-run failed jobs thì dù sao cũng chỉ chạy lại mỗi macOS',
             ),
             B(
-              'The whole run was marked cancelled rather than failed, so the failure did not appear in the run history and the bug went unnoticed for another release cycle',
-              'Cả lần chạy bị đánh dấu là bị huỷ chứ không phải hỏng, nên cú hỏng không hiện trong lịch sử lần chạy và cái lỗi trôi qua thêm một chu kỳ phát hành nữa',
+              'The whole run was marked cancelled rather than failed, so the failure did not appear in the run history and the Re-run failed jobs button was disabled',
+              'Cả lần chạy bị đánh dấu là bị huỷ chứ không phải hỏng, nên cú hỏng không hiện trong lịch sử lần chạy và nút Re-run failed jobs bị tắt',
             ),
             B(
               'The two healthy legs kept running to completion — the default only stops legs that have not started yet, so the cost is limited to the queue time of any leg still waiting',
               'Hai nhánh khoẻ vẫn chạy tới xong — mặc định chỉ chặn những nhánh chưa khởi động, nên cái giá chỉ giới hạn ở thời gian xếp hàng của nhánh nào còn đang chờ',
             ),
             B(
-              'The first run burned 180 machine-seconds and produced zero installers; the re-run then had to rebuild all three legs instead of only macOS, so about 564 machine-seconds went nowhere',
-              'Lần chạy đầu đốt 180 máy-giây và cho ra không bản cài nào; rồi lần chạy lại phải dựng lại cả ba nhánh thay vì chỉ macOS, nên khoảng 564 máy-giây đi vào hư không',
+              'Run 1 cancelled Linux and Windows at 60 s with zero installers, so re-running failed jobs rebuilt all three (1,181 s total vs 1,061 s — 120 s wasted)',
+              'Lần 1 huỷ Linux và Windows ở giây 60 và không ra bản cài nào, nên chạy lại job hỏng phải dựng lại cả ba (tổng 1.181 s thay vì 1.061 s — phí 120 s)',
             ),
           ],
           correct: 3,
           explanation: EX(
-            '<code>fail-fast</code> defaults to <b>true</b>: the moment any leg fails, GitHub cancels every leg still running. Lesson 2.5 works the arithmetic through. First run under the default: three legs × 60 seconds = 180 machine-seconds spent, zero installers produced. Under <code>fail-fast: false</code> the same run costs 60 + 241 + 323 = 624 machine-seconds and yields two of three installers. Then the re-run after the fix: the default forces all three again (1001 machine-seconds) while <code>false</code> needs only macOS (437) — a saving of 564. The default is right for a version matrix, where one red leg blocks release regardless; it is wrong for a build matrix, where each leg produces something useful on its own.',
-            '<code>fail-fast</code> mặc định là <b>true</b>: ngay khoảnh khắc bất kỳ nhánh nào hỏng, GitHub huỷ mọi nhánh còn đang chạy. Bài 2.5 tính hết phép tính. Lần chạy đầu dưới mặc định: ba nhánh × 60 giây = 180 máy-giây bỏ ra, không bản cài nào thu về. Dưới <code>fail-fast: false</code> cùng lần chạy ấy tốn 60 + 241 + 323 = 624 máy-giây và cho ra hai trên ba bản cài. Rồi lần chạy lại sau khi vá: mặc định bắt dựng lại cả ba (1001 máy-giây) trong khi <code>false</code> chỉ cần macOS (437) — tiết kiệm 564. Mặc định đúng cho một ma trận phiên bản, nơi một nhánh đỏ là không phát hành bất kể thế nào; nó sai cho một ma trận dựng, nơi mỗi nhánh tự nó cho ra một thứ hữu ích.',
+            '<code>fail-fast</code> defaults to <b>true</b>: the moment any leg fails, GitHub cancels every leg still running. And clicking <b>Re-run failed jobs</b> re-runs both failed AND cancelled jobs (only succeeded jobs are skipped). First run under the default: 3 × 60 = 180 machine-seconds spent, zero installers produced; the re-run then runs all three legs (241 + 323 + 437 = 1,001 s) for <b>1,181 s total</b>. Under <code>fail-fast: false</code>: run 1 finishes Linux and Windows (60 + 241 + 323 = 624 s) and already yields two installers; the re-run only runs macOS (437 s) for <b>1,061 s total</b> — saving the 120 machine-seconds wasted on the two cancelled legs and avoiding 564 s of duplicated work on the re-run. (By contrast, if you push a code fix and trigger a brand-new run of all three legs, both settings pay 1,001 s on run 2, so <code>fail-fast: false</code> trades extra run-1 compute for seeing whether Linux and Windows also fail.) The default fits a version matrix where one red leg blocks everything; <code>fail-fast: false</code> fits a build matrix where each leg produces an independent artifact.',
+            '<code>fail-fast</code> mặc định là <b>true</b>: ngay khoảnh khắc bất kỳ nhánh nào hỏng, GitHub huỷ mọi nhánh còn đang chạy. Và bấm <b>Re-run failed jobs</b> sẽ chạy lại cả job hỏng LẪN job bị huỷ (chỉ bỏ qua job đã thành công). Lần chạy đầu dưới mặc định: 3 × 60 = 180 máy-giây bỏ ra, không bản cài nào thu về; lần chạy lại phải dựng cả ba nhánh (241 + 323 + 437 = 1.001 s), tổng <b>1.181 s</b>. Dưới <code>fail-fast: false</code>: lần 1 cho Linux và Windows chạy xong (60 + 241 + 323 = 624 s) và có ngay hai bản cài; lần chạy lại chỉ chạy mỗi macOS (437 s), tổng <b>1.061 s</b> — tránh phí 120 máy-giây ở hai nhánh bị huỷ và khỏi lặp lại 564 s ở lần chạy lại. (Ngược lại, nếu bạn push commit vá lỗi và kích hoạt một lần chạy mới toàn bộ, cả hai bên đều tốn 1.001 s ở lần 2, nên <code>fail-fast: false</code> đánh đổi thêm giờ máy lần 1 để biết luôn Linux và Windows có lỗi hay không.) Mặc định hợp với ma trận phiên bản khi một nhánh đỏ là chặn hết; <code>fail-fast: false</code> hợp với ma trận dựng khi mỗi nhánh tạo ra sản phẩm riêng.',
           ),
         }),
 
@@ -859,12 +859,12 @@ export default {
           ),
           options: [
             B(
-              '360 minutes — six hours — and on a private repository the macOS multiplier of 10× turns that into 3,600 billed minutes for a job that produced nothing',
-              '360 phút — sáu tiếng — và ở một kho riêng tư thì hệ số macOS 10× biến nó thành 3.600 phút tính tiền cho một job chẳng tạo ra gì',
+              '360 minutes — six hours — and on a private repository macOS runners cost roughly 10× as much per minute as Linux, burning hours of budget for nothing',
+              '360 phút — sáu tiếng — và ở một kho riêng tư thì runner macOS đắt gấp khoảng 10× Linux mỗi phút, đốt sạch ngân sách hàng giờ cho một job chẳng ra gì',
             ),
             B(
-              '60 minutes, after which the job is cancelled with exit 143, and the macOS multiplier does not apply to cancelled jobs so the cost stops at one hour',
-              '60 phút, sau đó job bị huỷ với mã thoát 143, và hệ số macOS không áp cho job bị huỷ nên chi phí dừng ở một tiếng',
+              '60 minutes, after which the job is cancelled with exit 143, and the higher macOS rate does not apply to cancelled jobs so the cost stops at one hour',
+              '60 phút, sau đó job bị huỷ với mã thoát 143, và mức giá cao của macOS không áp cho job bị huỷ nên chi phí dừng ở một tiếng',
             ),
             B(
               'There is no default: a job with no <code>timeout-minutes</code> runs until the runner is reclaimed, which is why every workflow in this repository declares one',
@@ -877,8 +877,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            '<code>timeout-minutes</code> defaults to <b>360</b>, and lesson 0.3 calls it the least-used key in the file for a reason: nobody sets it until the day something hangs. The macOS multiplier is 10× against 1× for Linux and 2× for Windows, and GitHub rounds each job UP to the minute — which is why the same release run costs 5 Linux minutes, 12 Windows minutes and 80 macOS minutes, with macOS carrying 82% of the bill. Six hours of a hung macOS job is 3,600 billed minutes for nothing. Six of this repository\'s workflows declare a timeout explicitly; the matrix build job uses <code>timeout-minutes: 40</code>.',
-            '<code>timeout-minutes</code> mặc định là <b>360</b>, và bài 0.3 gọi nó là khoá ít được dùng nhất trong tệp vì một lẽ: chẳng ai đặt nó cho tới cái ngày có thứ gì đó treo. Hệ số macOS là 10× so với 1× của Linux và 2× của Windows, và GitHub làm tròn LÊN phút cho mỗi job — nên cùng một lần chạy phát hành tốn 5 phút Linux, 12 phút Windows và 80 phút macOS, với macOS gánh 82% hoá đơn. Sáu tiếng của một job macOS treo là 3.600 phút tính tiền cho hư không. Sáu workflow của kho này khai timeout tường minh; job dựng ma trận dùng <code>timeout-minutes: 40</code>.',
+            '<code>timeout-minutes</code> defaults to <b>360</b>, and lesson 0.3 calls it the least-used key in the file for a reason: nobody sets it until the day something hangs. On private repositories, macOS runners cost roughly 10× as much per minute as Linux — under the classic 1× / 2× / 10× included-minute model used in lesson 0.3 (with each job rounded UP to the minute), the same release run costs 5 Linux minutes, 12 Windows minutes and 80 macOS minutes (macOS carrying 82% of the bill), and six hung hours on macOS equals 3,600 Linux-equivalent minutes; under per-minute runner billing, macOS stays in that same ~10× range. Either way, leaving macOS without a timeout is the costliest mistake. Six of this repository\'s workflows declare a timeout explicitly; the matrix build job uses <code>timeout-minutes: 40</code>.',
+            '<code>timeout-minutes</code> mặc định là <b>360</b>, và bài 0.3 gọi nó là khoá ít được dùng nhất trong tệp vì một lẽ: chẳng ai đặt nó cho tới cái ngày có thứ gì đó treo. Ở kho riêng tư, runner macOS đắt gấp khoảng 10× Linux mỗi phút — theo mô hình hệ số phút 1× / 2× / 10× mà bài 0.3 dùng (với mỗi job làm tròn LÊN phút), cùng một lần chạy phát hành tốn 5 phút Linux, 12 phút Windows và 80 phút macOS (macOS gánh 82% hoá đơn), còn sáu tiếng treo trên macOS tương đương 3.600 phút quy đổi Linux; kể cả theo bảng giá từng phút riêng theo loại runner, macOS vẫn đắt quanh mức ~10× đó. Tính theo kiểu nào thì để macOS không có timeout vẫn là sai lầm tốn kém nhất. Sáu workflow của kho này khai timeout tường minh; job dựng ma trận dùng <code>timeout-minutes: 40</code>.',
           ),
         }),
 
@@ -900,8 +900,8 @@ export default {
               'Chỉ trong <code>run:</code> và <code>with:</code>; các khoá như <code>env:</code>, <code>name:</code>, <code>runs-on:</code> nhận giá trị nguyên văn vì chúng được đọc trước khi có job nào',
             ),
             B(
-              'In most places — <code>run:</code>, <code>with:</code>, <code>env:</code>, <code>name:</code>, <code>runs-on:</code>, a cache <code>key:</code> — but NOT inside the <code>on:</code> block, and <code>if:</code> is already an expression so the braces are optional there',
-              'Ở phần lớn các chỗ — <code>run:</code>, <code>with:</code>, <code>env:</code>, <code>name:</code>, <code>runs-on:</code>, <code>key:</code> của cache — nhưng KHÔNG trong khối <code>on:</code>, và <code>if:</code> vốn đã là một biểu thức nên ở đó ngoặc là tuỳ chọn',
+              'In most job/step keys (<code>run:</code>, <code>with:</code>, <code>env:</code>, <code>name:</code>, <code>runs-on:</code>), not in trigger filters or schedules; in <code>if:</code>, the braces are usually optional',
+              'Ở hầu hết khoá của job và bước (<code>run:</code>, <code>with:</code>, <code>env:</code>, <code>name:</code>, <code>runs-on:</code>), không trong bộ lọc hay lịch trigger; ở <code>if:</code>, ngoặc thường là tuỳ chọn',
             ),
             B(
               'Everywhere except <code>if:</code>, where a bare expression is required and the braces are a syntax error that <code>actionlint</code> reports as an unresolved template',
@@ -910,8 +910,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Lesson 3.1 draws the boundary in both directions. The <code>on:</code> block is read before there is an event, a job or a runner, so no context exists yet and no expression is allowed — you cannot compute a trigger, a branch filter or a cron schedule. In the other direction, <code>if:</code> IS an expression already: <code>if: github.event_name == \'push\'</code> works with no braces, and adding them is harmless but unnecessary. One more detail worth carrying: the expression language accepts SINGLE quotes only, so <code>if: github.ref == "refs/heads/main"</code> is a lexer error, and a literal single quote inside a string is doubled — <code>format(\'it\'\'s fine\')</code>.',
-            'Bài 3.1 vạch ranh giới theo cả hai chiều. Khối <code>on:</code> được đọc trước khi có sự kiện, job hay runner nào, nên chưa có context nào tồn tại và không biểu thức nào được phép — bạn không tính ra được một trigger, một bộ lọc nhánh hay một lịch cron. Chiều ngược lại, <code>if:</code> VỐN ĐÃ là một biểu thức: <code>if: github.event_name == \'push\'</code> chạy được không cần ngoặc, thêm vào thì vô hại nhưng không cần thiết. Thêm một chi tiết đáng mang theo: ngôn ngữ biểu thức chỉ nhận NHÁY ĐƠN, nên <code>if: github.ref == "refs/heads/main"</code> là một lỗi từ vựng, và một dấu nháy đơn nằm trong chuỗi thì viết đôi lên — <code>format(\'it\'\'s fine\')</code>.',
+            'Lesson 3.1 draws the boundary in both directions. Trigger definitions under <code>on:</code> — event filters, branch/path filters, and cron schedules — are read before there is a job or runner, so expressions are not allowed there; you cannot compute a branch filter or a cron schedule. (The main exception inside <code>on:</code> is <code>workflow_call</code>, where <code>outputs.*.value</code> and input defaults accept expressions.) In the other direction, <code>if:</code> IS an expression already: <code>if: github.event_name == \'push\'</code> works with no braces, and braces are only needed when the expression starts with a YAML-special character such as <code>!</code> (e.g. <code>if: ${{ !cancelled() }}</code>). One more detail worth carrying: the expression language accepts SINGLE quotes only, so <code>if: github.ref == "refs/heads/main"</code> is a lexer error, and a literal single quote inside a string is doubled — <code>format(\'it\'\'s fine\')</code>.',
+            'Bài 3.1 vạch ranh giới theo cả hai chiều. Phần định nghĩa trigger trong <code>on:</code> — bộ lọc sự kiện, bộ lọc nhánh/đường dẫn và lịch cron — được đọc trước khi có job hay runner nào, nên không được dùng biểu thức ở đó; bạn không tính ra được một bộ lọc nhánh hay một lịch cron. (Ngoại lệ chính nằm trong <code>on:</code> là <code>workflow_call</code>, nơi <code>outputs.*.value</code> và giá trị mặc định của input vẫn dùng được biểu thức.) Chiều ngược lại, <code>if:</code> VỐN ĐÃ là một biểu thức: <code>if: github.event_name == \'push\'</code> chạy được không cần ngoặc, và ngoặc chỉ cần khi biểu thức mở đầu bằng ký tự đặc biệt của YAML như <code>!</code> (ví dụ <code>if: ${{ !cancelled() }}</code>). Thêm một chi tiết đáng mang theo: ngôn ngữ biểu thức chỉ nhận NHÁY ĐƠN, nên <code>if: github.ref == "refs/heads/main"</code> là một lỗi từ vựng, và một dấu nháy đơn nằm trong chuỗi thì viết đôi lên — <code>format(\'it\'\'s fine\')</code>.',
           ),
         }),
 
@@ -919,34 +919,34 @@ export default {
         mcq({
           prompt: B(
             'Which of these four lines works, and which is the exception the course warns about?' + code(
-              'A.  runs-on: ${{ matrix.os }}\n' +
-              'B.  runs-on: ${{ env.RUNNER_LABEL }}\n' +
-              'C.  key: build-${{ runner.os }}\n' +
-              'D.  name: Dung ${{ matrix.ten }}',
+              '1.  runs-on: ${{ matrix.os }}\n' +
+              '2.  runs-on: ${{ env.RUNNER_LABEL }}\n' +
+              '3.  key: build-${{ runner.os }}\n' +
+              '4.  name: Dung ${{ matrix.ten }}',
             ),
             'Trong bốn dòng sau, dòng nào chạy được, và dòng nào là ngoại lệ mà khoá học cảnh báo?' + code(
-              'A.  runs-on: ${{ matrix.os }}\n' +
-              'B.  runs-on: ${{ env.RUNNER_LABEL }}\n' +
-              'C.  key: build-${{ runner.os }}\n' +
-              'D.  name: Dung ${{ matrix.ten }}',
+              '1.  runs-on: ${{ matrix.os }}\n' +
+              '2.  runs-on: ${{ env.RUNNER_LABEL }}\n' +
+              '3.  key: build-${{ runner.os }}\n' +
+              '4.  name: Dung ${{ matrix.ten }}',
             ),
           ),
           options: [
             B(
-              'C is the exception: <code>runner</code> is not available in a cache key because the key is computed before the runner is assigned',
-              'C là ngoại lệ: <code>runner</code> không dùng được trong khoá cache vì khoá được tính trước khi runner được cấp',
+              'Line 3 is the exception: <code>runner</code> is not available in a cache key because the key is computed before the runner is assigned',
+              'Dòng 3 là ngoại lệ: <code>runner</code> không dùng được trong khoá cache vì khoá được tính trước khi runner được cấp',
             ),
             B(
-              'B is the exception: <code>matrix</code> works in <code>runs-on:</code> at job level but <code>env</code> does not',
-              'B là ngoại lệ: <code>matrix</code> chạy được trong <code>runs-on:</code> ở mức job nhưng <code>env</code> thì không',
+              'Line 2 is the exception: <code>matrix</code> works in <code>runs-on:</code> at job level but <code>env</code> does not',
+              'Dòng 2 là ngoại lệ: <code>matrix</code> chạy được trong <code>runs-on:</code> ở mức job nhưng <code>env</code> thì không',
             ),
             B(
-              'D is the exception: <code>name:</code> is a display string read at parse time, so no context is available in it',
-              'D là ngoại lệ: <code>name:</code> là một chuỗi hiển thị đọc lúc phân giải, nên không context nào dùng được trong đó',
+              'Line 4 is the exception: <code>name:</code> is a display string read at parse time, so no context is available in it',
+              'Dòng 4 là ngoại lệ: <code>name:</code> là một chuỗi hiển thị đọc lúc phân giải, nên không context nào dùng được trong đó',
             ),
             B(
-              'A is the exception: <code>matrix</code> exists only inside steps, so <code>runs-on:</code> has to name a literal label or read a repository variable',
-              'A là ngoại lệ: <code>matrix</code> chỉ tồn tại bên trong các bước, nên <code>runs-on:</code> phải ghi thẳng một nhãn hoặc đọc một biến của kho',
+              'Line 1 is the exception: <code>matrix</code> exists only inside steps, so <code>runs-on:</code> has to name a literal label or read a repository variable',
+              'Dòng 1 là ngoại lệ: <code>matrix</code> chỉ tồn tại bên trong các bước, nên <code>runs-on:</code> phải ghi thẳng một nhãn hoặc đọc một biến của kho',
             ),
           ],
           correct: 1,
@@ -1156,57 +1156,57 @@ export default {
         // q29 · đáp án B (1)
         mcq({
           prompt: B(
-            'Two facts about <code>hashFiles()</code>, both verified by reimplementing the documented algorithm:' + code(
+            'Two facts about <code>hashFiles()</code> for two different lockfiles, from the runner\'s actual algorithm:' + code(
               "hashFiles('desktop/package-lock.json', 'frontend/package-lock.json')\n" +
               "hashFiles('frontend/package-lock.json', 'desktop/package-lock.json')\n" +
-              '   -> the two calls return the SAME hex string\n' +
-              '   -> the algorithm carries no repository-specific salt',
+              '   -> the two calls return DIFFERENT hex strings\n' +
+              '   -> the hash uses only file contents (no OS info, no repo salt)',
             ) + 'What follows for a cache key?',
-            'Hai sự thật về <code>hashFiles()</code>, cả hai đều được kiểm bằng cách hiện thực lại thuật toán đã tài liệu hoá:' + code(
+            'Hai sự thật về <code>hashFiles()</code> với hai tệp lockfile khác nhau, từ đúng thuật toán của runner:' + code(
               "hashFiles('desktop/package-lock.json', 'frontend/package-lock.json')\n" +
               "hashFiles('frontend/package-lock.json', 'desktop/package-lock.json')\n" +
-              '   -> hai loi goi tra ve CUNG mot chuoi hex\n' +
-              '   -> thuat toan khong mang muoi rieng theo kho',
+              '   -> hai loi goi tra ve hai chuoi hex KHAC NHAU\n' +
+              '   -> ban bam chi dung noi dung tep (khong co HDH, khong co muoi theo kho)',
             ) + 'Suy ra được gì cho một khoá cache?',
           ),
           options: [
             B(
-              'Argument order is significant elsewhere but not here, and the missing salt means a cache key is scoped to the repository automatically, so the platform never needs to appear in it',
-              'Thứ tự tham số quan trọng ở chỗ khác nhưng không ở đây, và việc thiếu muối nghĩa là một khoá cache tự động khoanh theo kho, nên nền tảng không bao giờ cần xuất hiện trong khoá',
+              'Argument order changes the key only because filenames are hashed alongside contents, and the cache service adds <code>runner.os</code> automatically so the key does not need it',
+              'Thứ tự tham số chỉ đổi khoá vì tên tệp được băm kèm nội dung, còn dịch vụ cache tự gắn <code>runner.os</code> vào nên khoá không cần ghi',
             ),
             B(
-              'The file list is SORTED before hashing, so argument order cannot change the key — and because there is no salt, identical file contents give an identical key, which is why the key must carry <code>runner.os</code> itself',
-              'Danh sách tệp được SẮP XẾP trước khi băm, nên thứ tự tham số không đổi được khoá — và vì không có muối, nội dung tệp giống nhau cho khoá giống nhau, nên chính khoá phải mang <code>runner.os</code> vào',
+              'Keep pattern order stable because the runner hashes in <code>@actions/glob</code> order without sorting — and put <code>runner.os</code> in the key yourself since the hash omits it',
+              'Giữ ổn định thứ tự mẫu vì runner băm theo thứ tự <code>@actions/glob</code> chứ không sắp xếp — và tự đưa <code>runner.os</code> vào khoá vì bản băm không chứa nó',
             ),
             B(
-              'Both calls hash the concatenated hex strings rather than the binary digests, which is why order does not matter; the salt is added later by the cache service using the branch name',
-              'Cả hai lời gọi băm các chuỗi hex nối lại chứ không băm các bản băm nhị phân, và đó là lý do thứ tự không quan trọng; muối được dịch vụ cache thêm vào sau bằng tên nhánh',
+              'The two calls differ because <code>hashFiles()</code> salts each invocation with the step\'s timestamp, so you must store the result in an output before using it in a cache key',
+              'Hai lời gọi khác nhau vì <code>hashFiles()</code> trộn dấu thời gian của bước vào mỗi lần chạy, nên bạn phải lưu kết quả vào output trước khi đưa vào khoá cache',
             ),
             B(
-              'Neither fact matters for a key, because <code>actions/cache</code> prefixes every key with the workflow name and the runner label before it stores anything',
-              'Không sự thật nào quan trọng với một khoá, vì <code>actions/cache</code> gắn tên workflow và nhãn runner vào đầu mọi khoá trước khi lưu bất cứ thứ gì',
+              'Neither fact matters for a cache key, because <code>actions/cache</code> normalizes pattern order and prefixes every key with the workflow name and runner label before storing it',
+              'Không sự thật nào ảnh hưởng tới khoá cache, vì <code>actions/cache</code> tự chuẩn hoá thứ tự mẫu và gắn tên workflow cùng nhãn runner vào đầu mọi khoá trước khi lưu',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'The documented algorithm is: SHA-256 each matching file, concatenate those digests <b>as binary</b> in SORTED path order, SHA-256 the result. Lesson 3.4 reimplemented it in six lines and got a 64-character hex string that matched a real cache key in a real run log, byte for byte — which establishes the sorting, the binary concatenation, and the absence of any repository-specific ingredient all at once. The last of those is what bites: two different repositories with the same lockfile produce the same hash, and so do a Linux runner and a macOS runner. That is why the recommended key is <code>&lt;prefix&gt;-${{ runner.os }}-&lt;name&gt;-${{ hashFiles(...) }}</code> — the platform has to be in the key, because the hash will not put it there.',
-            'Thuật toán đã tài liệu hoá là: SHA-256 từng tệp khớp mẫu, nối các bản băm ấy <b>dạng NHỊ PHÂN</b> theo thứ tự đường dẫn ĐÃ SẮP, rồi SHA-256 kết quả. Bài 3.4 hiện thực lại nó trong sáu dòng và ra một chuỗi hex 64 ký tự khớp với một khoá cache thật trong một log chạy thật, từng byte một — điều đó xác lập cùng lúc cả phép sắp xếp, phép nối nhị phân, lẫn sự vắng mặt của mọi thành phần riêng theo kho. Cái cuối mới là cái cắn: hai kho khác nhau có cùng lockfile cho ra cùng một bản băm, và một runner Linux với một runner macOS cũng vậy. Đó là lý do khoá khuyến nghị là <code>&lt;tiền tố&gt;-${{ runner.os }}-&lt;tên&gt;-${{ hashFiles(...) }}</code> — nền tảng PHẢI nằm trong khoá, vì bản băm sẽ không đặt nó vào đó hộ bạn.',
+            'The runner\'s actual algorithm (<code>hashFiles.ts</code>) iterates files yielded by <code>@actions/glob</code> without globally sorting them, computes the SHA-256 of each file\'s bytes, feeds those digests <b>as binary</b> into an outer SHA-256, and outputs a 64-character hex string (or <code>""</code> if nothing matches). For explicit path arguments, <code>@actions/glob</code> yields files in argument order, so swapping two different lockfiles changes the final hash — keep pattern order consistent to avoid unnecessary cache misses. And because only file contents enter the hash (no filenames, no OS, no repo salt), a Linux runner and a macOS runner with the same lockfile produce the exact same hash — which is why lesson 3.4 matched a real run log\'s cache key byte for byte, and why the recommended key is <code>&lt;prefix&gt;-${{ runner.os }}-&lt;name&gt;-${{ hashFiles(...) }}</code>: the platform has to be in the key, because the hash will not put it there.',
+            'Thuật toán thật của runner (<code>hashFiles.ts</code>) duyệt các tệp do <code>@actions/glob</code> trả về mà không sắp xếp lại toàn cục, băm SHA-256 nội dung từng tệp, đưa các bản băm ấy <b>dạng NHỊ PHÂN</b> vào một vòng SHA-256 ngoài, rồi xuất chuỗi hex 64 ký tự (hoặc <code>""</code> nếu không khớp tệp nào). Với các đường dẫn tường minh, <code>@actions/glob</code> trả tệp theo thứ tự tham số, nên đảo chỗ hai lockfile khác nhau sẽ làm đổi bản băm cuối — hãy giữ cố định thứ tự mẫu để tránh trượt cache oan. Và vì chỉ nội dung tệp đi vào bản băm (không tên tệp, không hệ điều hành, không muối theo kho), một runner Linux và một runner macOS có cùng lockfile sẽ ra đúng một bản băm giống hệt — đó cũng là lý do bài 3.4 tái tạo khớp từng byte với khoá cache trong một log chạy thật, và là lý do khoá khuyến nghị là <code>&lt;tiền tố&gt;-${{ runner.os }}-&lt;tên&gt;-${{ hashFiles(...) }}</code>: nền tảng PHẢI nằm trong khoá, vì bản băm sẽ không đặt nó vào đó hộ bạn.',
           ),
         }),
 
         // q30 · đáp án C (2)
         mcq({
           prompt: B(
-            'A step is written to notify only on the main branch:' + code(
+            'A step is meant to notify Slack only when a build on <code>main</code> succeeds:' + code(
               "- name: Bao Slack\n" +
               "  if: always() && github.ref == 'refs/heads/main'\n" +
               '  run: ./bao.sh',
-            ) + 'An earlier step in the same job has already failed. What does the notification step do, and what is the rule?',
-            'Một bước được viết để chỉ báo trên nhánh chính:' + code(
+            ) + 'During a run on <code>main</code>, an earlier step in the same job fails. What does the notification step do, and what is the rule?',
+            'Một bước nhằm báo lên Slack chỉ khi bản dựng trên nhánh <code>main</code> thành công:' + code(
               "- name: Bao Slack\n" +
               "  if: always() && github.ref == 'refs/heads/main'\n" +
               '  run: ./bao.sh',
-            ) + 'Một bước trước đó trong cùng job đã hỏng. Bước thông báo làm gì, và luật là gì?',
+            ) + 'Trong một lần chạy trên nhánh <code>main</code>, một bước trước đó trong cùng job bị hỏng. Bước thông báo làm gì, và luật là gì?',
           ),
           options: [
             B(
@@ -1218,8 +1218,8 @@ export default {
               'Nó chạy, nhưng chỉ vì <code>always()</code> và phép kiểm nhánh được nối bằng <code>&amp;&amp;</code>; nếu viết bằng <code>||</code> thì <code>success()</code> ngầm định sẽ quay lại và bỏ qua bước',
             ),
             B(
-              'It runs, because ANY status function in a condition REPLACES the implicit <code>success()</code> — which is usually not what the author wanted, and dropping <code>always()</code> gives the intended behaviour',
-              'Nó CHẠY, vì BẤT KỲ hàm trạng thái nào trong một điều kiện đều THAY THẾ <code>success()</code> ngầm định — thường không phải điều tác giả muốn, và bỏ <code>always()</code> đi thì được đúng hành vi mong đợi',
+              'It runs, because ANY status function in a condition REPLACES the implicit <code>success()</code> — so it fires even on a failed build, and dropping <code>always()</code> fixes it',
+              'Nó CHẠY, vì BẤT KỲ hàm trạng thái nào trong một điều kiện đều THAY THẾ <code>success()</code> ngầm định — nên nó báo cả khi bản dựng hỏng, và bỏ <code>always()</code> đi là đúng ý',
             ),
             B(
               'It runs on every branch, because <code>always()</code> short-circuits the whole condition and the branch comparison after it is never evaluated',
@@ -1228,8 +1228,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Every step and every job carries an implicit <code>success()</code>, and lesson 3.3 states the rule that follows: <b>any status function you write REPLACES it</b>. So <code>always() && github.ref == \'refs/heads/main\'</code> reads as "on main, whatever happened" — including after a failure, and including after a cancellation. For "on main, and only if everything is fine", the condition is just <code>github.ref == \'refs/heads/main\'</code> and nothing else. For a notification you actually want the opposite: <code>failure() && github.ref == \'refs/heads/main\'</code>, two conditions, because without the second one every failed pull request pings the channel. These four functions are supplied by the runner rather than by the expression language itself, so they cannot be evaluated outside a run — this answer rests on the documented rule, not on a measurement.',
-            'Mọi bước và mọi job đều mang một <code>success()</code> ngầm định, và bài 3.3 phát biểu cái luật đi theo: <b>bất kỳ hàm trạng thái nào bạn viết ra đều THAY THẾ nó</b>. Nên <code>always() && github.ref == \'refs/heads/main\'</code> đọc thành "trên main, chuyện gì cũng mặc" — kể cả sau một cú hỏng, và kể cả sau một cú huỷ. Muốn "trên main, và chỉ khi mọi thứ ổn" thì điều kiện chỉ là <code>github.ref == \'refs/heads/main\'</code>, không gì thêm. Còn với một thông báo thì bạn muốn điều ngược lại: <code>failure() && github.ref == \'refs/heads/main\'</code>, hai điều kiện, vì thiếu cái thứ hai thì mọi pull request hỏng đều ping cả kênh. Bốn hàm này do runner cấp chứ không thuộc chính ngôn ngữ biểu thức, nên không đánh giá được ở ngoài một lần chạy — đáp án này dựa trên luật đã tài liệu hoá, không dựa trên một phép đo.',
+            'Every step and every job carries an implicit <code>success()</code>, and lesson 3.3 states the rule that follows: <b>any status function you write REPLACES it</b>. So <code>always() &amp;&amp; github.ref == \'refs/heads/main\'</code> reads as "on main, whatever happened" — including after a failure, and including after a cancellation. For "on main, and only if everything succeeded", the condition is just <code>github.ref == \'refs/heads/main\'</code> and nothing else (letting the implicit <code>success()</code> stay in place). Conversely, if you want a failure alert on <code>main</code> only, use <code>failure() &amp;&amp; github.ref == \'refs/heads/main\'</code> so failed pull requests do not ping the channel. These four functions are supplied by the runner rather than by the expression language itself, so they cannot be evaluated outside a run — this answer rests on the documented rule, not on a measurement.',
+            'Mọi bước và mọi job đều mang một <code>success()</code> ngầm định, và bài 3.3 phát biểu cái luật đi theo: <b>bất kỳ hàm trạng thái nào bạn viết ra đều THAY THẾ nó</b>. Nên <code>always() &amp;&amp; github.ref == \'refs/heads/main\'</code> đọc thành "trên main, chuyện gì cũng mặc" — kể cả sau một cú hỏng, và kể cả sau một cú huỷ. Muốn "trên main, và chỉ khi mọi thứ thành công" thì điều kiện chỉ là <code>github.ref == \'refs/heads/main\'</code>, không gì thêm (để <code>success()</code> ngầm định ở nguyên đó). Ngược lại, nếu muốn báo lỗi chỉ trên <code>main</code> thì dùng <code>failure() &amp;&amp; github.ref == \'refs/heads/main\'</code> để các pull request hỏng không ping cả kênh. Bốn hàm này do runner cấp chứ không thuộc chính ngôn ngữ biểu thức, nên không đánh giá được ở ngoài một lần chạy — đáp án này dựa trên luật đã tài liệu hoá, không dựa trên một phép đo.',
           ),
         }),
 

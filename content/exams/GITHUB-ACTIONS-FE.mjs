@@ -273,8 +273,8 @@ export default {
               'Câu lệnh thứ hai chạy trong một subshell riêng, nên mã thoát của nó bị vứt đi và chỉ câu lệnh đầu mới làm hỏng được bước',
             ),
             B(
-              'The newline is folded into a space, so the shell receives ONE command with four arguments; the second command never runs and the step still exits 0',
-              'Dấu xuống dòng bị gấp thành một dấu cách, nên shell nhận MỘT câu lệnh với bốn tham số; câu lệnh thứ hai KHÔNG BAO GIỜ chạy và bước vẫn thoát 0',
+              'The newline is folded into a space, so the shell receives ONE command with three arguments; the second command never runs and the step still exits 0',
+              'Dấu xuống dòng bị gấp thành một dấu cách, nên shell nhận MỘT câu lệnh với ba tham số; câu lệnh thứ hai KHÔNG BAO GIỜ chạy và bước vẫn thoát 0',
             ),
             B(
               'Both commands run, but the second one sees a corrupted environment because folding strips the trailing newline that separates the two shell statements',
@@ -287,8 +287,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'The measurement is the whole answer: the folded scalar produced the literal string <code>echo mot echo hai</code>, and <code>echo</code> happily printed its four arguments. One command where the author wrote two, exit 0, and CI goes green. Nothing anywhere reports it — no warning, no missing-output error, just a step that silently did half its job. Option 1 describes a subshell that does not exist; there is only one command. Option 3 is invented — folding replaces the newline with a space, it does not corrupt anything. Option 4 is refuted by the two script strings printed above, which differ. For a <code>run:</code> block you almost always want <code>|</code>; <code>&gt;</code> is for prose you want wrapped in the file and joined in the value.',
-            'Phép đo chính là toàn bộ câu trả lời: chuỗi gấp dòng sinh ra đúng chữ <code>echo mot echo hai</code>, và <code>echo</code> vui vẻ in ra bốn tham số của nó. Một câu lệnh trong khi tác giả viết hai, thoát 0, và CI xanh. Chẳng có chỗ nào báo — không cảnh báo, không lỗi thiếu output, chỉ là một bước âm thầm làm nửa việc. Phương án 1 mô tả một subshell không hề tồn tại; ở đây chỉ có một câu lệnh. Phương án 3 là bịa — phép gấp dòng thay dấu xuống dòng bằng một dấu cách chứ không làm hỏng gì. Phương án 4 bị chính hai chuỗi script in ở trên bác bỏ, vì chúng khác nhau. Với một khối <code>run:</code> thì gần như lúc nào bạn cũng muốn <code>|</code>; còn <code>&gt;</code> dành cho văn xuôi mà bạn muốn ngắt dòng trong tệp nhưng nối lại trong giá trị.',
+            'The measurement is the whole answer: the folded scalar produced the literal string <code>echo mot echo hai</code>, and <code>echo</code> happily printed its three arguments (<code>mot</code>, <code>echo</code>, and <code>hai</code>). One command where the author wrote two, exit 0, and CI goes green. Nothing anywhere reports it — no warning, no missing-output error, just a step that silently did half its job. Option 1 describes a subshell that does not exist; there is only one command. Option 3 is invented — folding replaces the newline with a space, it does not corrupt anything. Option 4 is refuted by the two script strings printed above, which differ. For a <code>run:</code> block you almost always want <code>|</code>; <code>&gt;</code> is for prose you want wrapped in the file and joined in the value.',
+            'Phép đo chính là toàn bộ câu trả lời: chuỗi gấp dòng sinh ra đúng chữ <code>echo mot echo hai</code>, và <code>echo</code> vui vẻ in ra ba tham số của nó (<code>mot</code>, <code>echo</code> và <code>hai</code>). Một câu lệnh trong khi tác giả viết hai, thoát 0, và CI xanh. Chẳng có chỗ nào báo — không cảnh báo, không lỗi thiếu output, chỉ là một bước âm thầm làm nửa việc. Phương án 1 mô tả một subshell không hề tồn tại; ở đây chỉ có một câu lệnh. Phương án 3 là bịa — phép gấp dòng thay dấu xuống dòng bằng một dấu cách chứ không làm hỏng gì. Phương án 4 bị chính hai chuỗi script in ở trên bác bỏ, vì chúng khác nhau. Với một khối <code>run:</code> thì gần như lúc nào bạn cũng muốn <code>|</code>; còn <code>&gt;</code> dành cho văn xuôi mà bạn muốn ngắt dòng trong tệp nhưng nối lại trong giá trị.',
           ),
         }),
 
@@ -300,8 +300,8 @@ export default {
           ),
           options: [
             B(
-              'It loses <code>synchronize</code>, so the PR is checked on its first commit and never again — every later push goes unchecked while the green tick from run one still shows',
-              'Nó MẤT <code>synchronize</code>, nên PR chỉ được kiểm ở commit đầu tiên rồi thôi — mọi cú push sau đó không được kiểm trong khi dấu tích xanh của lần chạy một vẫn hiện',
+              'It drops <code>synchronize</code> and <code>reopened</code>, so new pushes stop running the workflow — later commits get no check unless labeled, while the first commit stays green',
+              'Nó MẤT <code>synchronize</code> và <code>reopened</code>, nên push mới không chạy workflow — commit sau không có check trừ khi gắn nhãn, còn commit đầu vẫn giữ tích xanh',
             ),
             B(
               'Nothing is lost — an explicit <code>types:</code> list is added to the three default activity types rather than replacing them, so the workflow now fires on five',
@@ -318,16 +318,16 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Writing an explicit <code>types:</code> list takes responsibility for the <em>whole</em> list. The defaults for <code>pull_request</code> are <code>opened</code>, <code>synchronize</code> and <code>reopened</code>; <code>synchronize</code> is the one that fires on every new commit pushed to the branch. Drop it while reaching for <code>labeled</code> and you get a workflow that checks the first commit of a PR and then never looks again — with the PR page still showing the tick from that first run. This is one of the quietest ways to lose CI coverage, because nothing is red and nothing is missing; the check simply stops being re-computed. Options 2 and 3 both invent an additive behaviour that does not exist. Option 4 is wrong on the facts: <code>labeled</code> is a valid <code>pull_request</code> activity type, it is just not one of the defaults.',
-            'Viết một danh sách <code>types:</code> tường minh là nhận trách nhiệm về TOÀN BỘ danh sách. Mặc định của <code>pull_request</code> là <code>opened</code>, <code>synchronize</code> và <code>reopened</code>; <code>synchronize</code> chính là cái nổ mỗi khi có commit mới đẩy lên nhánh. Bỏ nó đi trong lúc với tay lấy <code>labeled</code> thì bạn có một workflow kiểm commit đầu tiên của PR rồi không nhìn lại lần nào nữa — trong khi trang PR vẫn hiện dấu tích của lần chạy đầu ấy. Đây là một trong những cách im lặng nhất để mất độ phủ CI, vì không có gì đỏ và không có gì thiếu; phép kiểm chỉ đơn giản là thôi được tính lại. Phương án 2 và 3 đều bịa ra một hành vi cộng dồn không hề tồn tại. Phương án 4 sai về dữ kiện: <code>labeled</code> là một loại hoạt động hợp lệ của <code>pull_request</code>, nó chỉ không nằm trong nhóm mặc định.',
+            'Writing an explicit <code>types:</code> list takes responsibility for the <em>whole</em> list. The defaults for <code>pull_request</code> are <code>opened</code>, <code>synchronize</code>, and <code>reopened</code>; <code>synchronize</code> is the one that fires on every new commit pushed to the branch. Drop it while reaching for <code>labeled</code> and you lose both <code>synchronize</code> and <code>reopened</code>: the workflow checks the first commit of a PR and stops re-running on new pushes (it only runs again if someone adds a label), while the earlier commit still shows the green check from run one (and the new commit has no check at all). This is one of the quietest ways to lose CI coverage, because nothing is red and nothing is missing; the check simply stops being recomputed on pushes. Options 2 and 3 both invent an additive behavior that does not exist. Option 4 is wrong on the facts: <code>labeled</code> is a valid <code>pull_request</code> activity type, it is just not one of the defaults.',
+            'Viết một danh sách <code>types:</code> tường minh là nhận trách nhiệm về TOÀN BỘ danh sách. Mặc định của <code>pull_request</code> là <code>opened</code>, <code>synchronize</code> và <code>reopened</code>; <code>synchronize</code> chính là cái nổ mỗi khi có commit mới đẩy lên nhánh. Bỏ nó đi trong lúc với tay lấy <code>labeled</code> thì bạn mất cả <code>synchronize</code> lẫn <code>reopened</code>: workflow kiểm commit đầu tiên của PR rồi thôi không chạy lại ở các cú push mới nữa (chỉ chạy lại nếu có ai gắn thêm nhãn), trong khi commit cũ vẫn hiện dấu tích xanh của lần chạy đầu (còn commit mới không có check nào). Đây là một trong những cách im lặng nhất để mất độ phủ CI, vì không có gì đỏ và không có gì thiếu; phép kiểm chỉ đơn giản là không tự tính lại khi có push mới. Phương án 2 và 3 đều bịa ra một hành vi cộng dồn không hề tồn tại. Phương án 4 sai về dữ kiện: <code>labeled</code> là một loại hoạt động hợp lệ của <code>pull_request</code>, nó chỉ không nằm trong nhóm mặc định.',
           ),
         }),
 
         // q6 · đáp án 2
         mcq({
           prompt: B(
-            'Ten real runs of <code>cron: \'0 3 * * 0\'</code> in this repository, read back through the API over two months, started at 03:42, 03:40, 04:11, 05:48, 05:52, 05:43, 05:48, 06:33, 06:57 and 07:28 UTC. What should that change about how you use <code>schedule:</code>?',
-            'Mười lần chạy THẬT của <code>cron: \'0 3 * * 0\'</code> trong kho này, đọc ngược qua API suốt hai tháng, khởi động lúc 03:42, 03:40, 04:11, 05:48, 05:52, 05:43, 05:48, 06:33, 06:57 và 07:28 UTC. Điều đó nên thay đổi cách bạn dùng <code>schedule:</code> ra sao?',
+            'Ten real runs of <code>cron: \'0 3 * * 0\'</code> in this repository, read back through the API over ten weeks, started at 03:42, 03:40, 04:11, 05:48, 05:52, 05:43, 05:48, 06:33, 06:57 and 07:28 UTC. What should that change about how you use <code>schedule:</code>?',
+            'Mười lần chạy THẬT của <code>cron: \'0 3 * * 0\'</code> trong kho này, đọc ngược qua API qua mười tuần, khởi động lúc 03:42, 03:40, 04:11, 05:48, 05:52, 05:43, 05:48, 06:33, 06:57 và 07:28 UTC. Điều đó nên thay đổi cách bạn dùng <code>schedule:</code> ra sao?',
           ),
           options: [
             B(
@@ -335,8 +335,8 @@ export default {
               'Siết cron thành <code>*/5</code> để vào hàng đợi thường xuyên hơn, nhờ vậy một lần chạy khởi động sát giờ dự định kể cả khi lần đầu bị trễ',
             ),
             B(
-              'Treat the delays as a two-month incident: the mean recovered from 4h28m to about 40 minutes, so a cron scheduled today can be relied on to fire within a minute',
-              'Coi các cú trễ là một sự cố kéo dài hai tháng: mức trung bình đã hồi từ 4h28m về khoảng 40 phút, nên một cron đặt hôm nay có thể tin là sẽ nổ trong vòng một phút',
+              'Treat the delays as a multi-week incident: the lag dropped from 4h28m to about 40 minutes, so a cron scheduled today can be relied on to fire within a minute',
+              'Coi các cú trễ là một sự cố kéo dài nhiều tuần: độ trễ đã giảm từ 4h28m về khoảng 40 phút, nên một cron đặt hôm nay có thể tin là sẽ nổ trong vòng một phút',
             ),
             B(
               'Stop expressing requirements that contain a clock time, and alert on absence — "has not run in more than 8 days" — rather than on "did not finish by 04:00"',
@@ -349,8 +349,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Zero of ten started on time — the best was 41 minutes late and the worst four and a half hours. A cron on GitHub is a request to enter a queue, serviced when there is capacity, and the delay is not something you control or can predict. So <code>schedule:</code> answers "roughly weekly" well and answers "at 03:00" not at all. The practical consequence is the alert shape: an alarm on "has not finished by 04:00" would have fired on eight of these ten Sundays for a reason that had nothing to do with the job. A dead-man\'s switch on absence fires only when the job genuinely stopped happening. Option 1 makes it worse — <code>*/5</code> is a five-minute <em>minimum</em>, not a guarantee. Option 2 reads a trend as a fix; the improvement is a measurement of GitHub\'s queue and has a shelf life. Option 4 is the silent-death case: a <code>schedule:</code> on a non-default branch schedules nothing at all, with no warning.',
-            'Không lần nào trong mười lần khởi động đúng giờ — tốt nhất là trễ 41 phút và tệ nhất là bốn tiếng rưỡi. Một cron trên GitHub là một LỜI XIN vào hàng đợi, được phục vụ khi có năng lực, và độ trễ không phải thứ bạn điều khiển hay đoán trước được. Nên <code>schedule:</code> trả lời tốt câu "đại khái mỗi tuần" và hoàn toàn không trả lời được câu "lúc 03:00". Hệ quả thực tiễn nằm ở hình dạng cảnh báo: một cái chuông kêu khi "chưa xong trước 04:00" hẳn đã réo tám trên mười Chủ nhật ấy vì một lý do chẳng liên quan gì tới công việc. Một cái chốt tử-nhân dựa trên sự VẮNG MẶT chỉ kêu khi công việc thật sự ngừng xảy ra. Phương án 1 làm mọi thứ tệ hơn — <code>*/5</code> là mức TỐI THIỂU năm phút chứ không phải một lời hứa. Phương án 2 đọc một xu hướng thành một cách chữa; sự cải thiện ấy là phép đo hàng đợi của GitHub và có hạn dùng. Phương án 4 là ca chết-câm: một <code>schedule:</code> trên nhánh không phải mặc định thì không lên lịch cho thứ gì cả, và không có cảnh báo nào.',
+            'Zero of ten started on time — the best was 40 minutes late and the worst four and a half hours. A cron on GitHub is a request to enter a queue, serviced when there is capacity, and the delay is not something you control or can predict. So <code>schedule:</code> answers "roughly weekly" well and answers "at 03:00" not at all. The practical consequence is the alert shape: an alarm on "has not finished by 04:00" would have fired on eight of these ten Sundays for a reason that had nothing to do with the job. A dead-man\'s switch on absence fires only when the job genuinely stopped happening. Option 1 makes it worse — <code>*/5</code> is a five-minute <em>minimum</em>, not a guarantee. Option 2 reads a trend as a fix; the improvement is a measurement of GitHub\'s queue and has a shelf life. Option 4 is the silent-death case: a <code>schedule:</code> on a non-default branch schedules nothing at all, with no warning.',
+            'Không lần nào trong mười lần khởi động đúng giờ — tốt nhất là trễ 40 phút và tệ nhất là bốn tiếng rưỡi. Một cron trên GitHub là một LỜI XIN vào hàng đợi, được phục vụ khi có năng lực, và độ trễ không phải thứ bạn điều khiển hay đoán trước được. Nên <code>schedule:</code> trả lời tốt câu "đại khái mỗi tuần" và hoàn toàn không trả lời được câu "lúc 03:00". Hệ quả thực tiễn nằm ở hình dạng cảnh báo: một cái chuông kêu khi "chưa xong trước 04:00" hẳn đã réo tám trên mười Chủ nhật ấy vì một lý do chẳng liên quan gì tới công việc. Một cái chốt tử-nhân dựa trên sự VẮNG MẶT chỉ kêu khi công việc thật sự ngừng xảy ra. Phương án 1 làm mọi thứ tệ hơn — <code>*/5</code> là mức TỐI THIỂU năm phút chứ không phải một lời hứa. Phương án 2 đọc một xu hướng thành một cách chữa; sự cải thiện ấy là phép đo hàng đợi của GitHub và có hạn dùng. Phương án 4 là ca chết-câm: một <code>schedule:</code> trên nhánh không phải mặc định thì không lên lịch cho thứ gì cả, và không có cảnh báo nào.',
           ),
         }),
 
@@ -483,8 +483,8 @@ export default {
           ),
           options: [
             B(
-              'Every job gets its own machine — asking for the same label means the same KIND of machine, never the same one, and there is no syntax that puts two jobs on one runner',
-              'Mỗi job được một cỗ máy riêng — xin cùng một nhãn nghĩa là cùng LOẠI máy, không bao giờ là cùng MỘT máy, và không có cú pháp nào đặt được hai job lên một runner',
+              'On GitHub-hosted runners, every job gets a fresh VM — asking for the same label means the same KIND of machine, not the same host, and no syntax puts two jobs on one runner',
+              'Trên runner do GitHub cấp, mỗi job nhận một máy ảo mới — xin cùng nhãn nghĩa là cùng LOẠI máy chứ không phải cùng một máy, và không có cú pháp nào đặt hai job lên một runner',
             ),
             B(
               'The five ids are lease numbers rather than machines: the three <code>ubuntu-latest</code> jobs shared one host and were issued separate leases for accounting purposes',
@@ -501,8 +501,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Five jobs, five machines, measured rather than assumed. Almost everything confusing about Actions follows from this one fact: a job is a virtual machine booted for that job and destroyed when it ends. So the checked-out repository, <code>node_modules</code>, files your steps wrote, exported environment variables, background processes and anything installed with a package manager are all gone at the job boundary. What survives is deliberately narrow — artifacts, caches, declared job outputs, and whatever you pushed to a real external system. Options 2 and 4 both invent a sharing mechanism; there is no arrangement of workflow syntax that gets two jobs onto one runner. Option 3 is refuted by the queue column of the same run: all five jobs waited 2 to 3 seconds, which is what an unloaded pool looks like.',
-            'Năm job, năm cỗ máy, đo được chứ không phải phỏng đoán. Gần như mọi thứ gây rối trong Actions đều chảy ra từ đúng sự thật này: một job là một máy ảo được khởi động cho riêng job đó và bị huỷ khi nó kết thúc. Nên bản mã đã lấy về, <code>node_modules</code>, các tệp mà bước của bạn ghi ra, biến môi trường đã export, tiến trình chạy nền và mọi thứ cài bằng trình quản lý gói — tất cả đều biến mất ở ranh giới job. Thứ sống sót được khoanh hẹp một cách có chủ đích: artifact, cache, output của job đã khai báo, và thứ bạn đã đẩy sang một hệ thống bên ngoài thật sự. Phương án 2 và 4 đều bịa ra một cơ chế dùng chung; không có cách sắp đặt cú pháp nào đưa được hai job lên một runner. Phương án 3 bị chính cột xếp hàng của lần chạy ấy bác bỏ: cả năm job chờ 2–3 giây, đúng dáng vẻ của một bể máy đang rảnh.',
+            'Five jobs, five machines, measured rather than assumed. Almost everything confusing about Actions follows from this one fact: on GitHub-hosted runners, a job is a fresh virtual machine booted for that job and destroyed when it ends (persistent self-hosted runners can run sequential jobs on the same host, though you still cannot bind two jobs together through workflow syntax). So the checked-out repository, <code>node_modules</code>, files your steps wrote, exported environment variables, background processes and anything installed with a package manager are all gone at the job boundary. What survives is deliberately narrow — artifacts, caches, declared job outputs, and whatever you pushed to a real external system. Options 2 and 4 both invent a sharing mechanism; there is no arrangement of workflow syntax that gets two jobs onto one GitHub-hosted runner. Option 3 is refuted by the queue column of the same run: all five jobs waited 2 to 3 seconds, which is what an unloaded pool looks like.',
+            'Năm job, năm cỗ máy, đo được chứ không phải phỏng đoán. Gần như mọi thứ gây rối trong Actions đều chảy ra từ đúng sự thật này: trên runner do GitHub cấp, một job là một máy ảo mới được khởi động cho riêng job đó và bị huỷ khi nó kết thúc (runner tự host không dùng một lần có thể chạy lần lượt nhiều job trên cùng một máy, nhưng bạn vẫn không có cú pháp workflow nào để gộp hai job vào chung một runner). Nên bản mã đã lấy về, <code>node_modules</code>, các tệp mà bước của bạn ghi ra, biến môi trường đã export, tiến trình chạy nền và mọi thứ cài bằng trình quản lý gói — tất cả đều biến mất ở ranh giới job. Thứ sống sót được khoanh hẹp một cách có chủ đích: artifact, cache, output của job đã khai báo, và thứ bạn đã đẩy sang một hệ thống bên ngoài thật sự. Phương án 2 và 4 đều bịa ra một cơ chế dùng chung; không có cách sắp đặt cú pháp nào đưa được hai job lên một runner do GitHub cấp. Phương án 3 bị chính cột xếp hàng của lần chạy ấy bác bỏ: cả năm job chờ 2–3 giây, đúng dáng vẻ của một bể máy đang rảnh.',
           ),
         }),
 
@@ -540,13 +540,13 @@ export default {
         // q12 · đáp án 3
         mcq({
           prompt: B(
-            'Three build jobs started together at 19:50:48; a publish job declared <code>needs: dung</code> on the matrix that produced them.' + code(
+            'Three build jobs started together at 19:50:48; a publish job declared <code>needs: dung</code> on the matrix that produced them (wait times measured until the publish job was queued at 19:58:06, two seconds before it started):' + code(
               'Linux xong   19:54:49 -> NGOI CHO 197s = 3m17s\n' +
               'Windows xong 19:56:11 -> NGOI CHO 115s = 1m55s\n' +
               'macOS xong   19:58:05 -> KE DINH NHIP, cho 1s\n' +
               'tong may DUNG XONG ma khong dung duoc: 312s = 5m12s',
             ) + 'What does that measurement say about <code>needs:</code>?',
-            'Ba job dựng cùng khởi động lúc 19:50:48; một job công bố khai <code>needs: dung</code> lên đúng cái ma trận đã đẻ ra chúng.' + code(
+            'Ba job dựng cùng khởi động lúc 19:50:48; một job công bố khai <code>needs: dung</code> lên đúng cái ma trận đã đẻ ra chúng (thời gian chờ tính tới lúc job công bố vào hàng đợi lúc 19:58:06, hai giây trước khi nó bắt đầu chạy):' + code(
               'Linux xong   19:54:49 -> NGOI CHO 197s = 3m17s\n' +
               'Windows xong 19:56:11 -> NGOI CHO 115s = 1m55s\n' +
               'macOS xong   19:58:05 -> KE DINH NHIP, cho 1s\n' +
@@ -657,7 +657,7 @@ export default {
         // q15 · đáp án 1
         mcq({
           prompt: B(
-            'The same two-line script was run under the two shells GitHub uses. Measured on GNU bash 3.2.57:' + code(
+            'The same script was run under the two bash invocations GitHub uses on Linux and macOS runners. Measured on GNU bash 3.2.57:' + code(
               '$ cat pipe.sh\n' +
               'lenh-khong-ton-tai | tail -1\n' +
               '\n' +
@@ -668,8 +668,8 @@ export default {
               '$ bash --noprofile --norc -eo pipefail pipe.sh     (shell: bash)\n' +
               'pipe.sh: line 1: lenh-khong-ton-tai: command not found\n' +
               '>>> exit=127',
-            ) + 'What does writing <code>shell: bash</code> on a step buy?',
-            'Cùng một script hai dòng được chạy dưới hai cái shell mà GitHub dùng. Đo trên GNU bash 3.2.57:' + code(
+            ) + 'What does writing <code>shell: bash</code> on a Linux or macOS step buy?',
+            'Cùng một script được chạy dưới hai cách gọi bash mà GitHub dùng trên runner Linux và macOS. Đo trên GNU bash 3.2.57:' + code(
               '$ cat pipe.sh\n' +
               'lenh-khong-ton-tai | tail -1\n' +
               '\n' +
@@ -680,7 +680,7 @@ export default {
               '$ bash --noprofile --norc -eo pipefail pipe.sh     (shell: bash)\n' +
               'pipe.sh: line 1: lenh-khong-ton-tai: command not found\n' +
               '>>> exit=127',
-            ) + 'Viết <code>shell: bash</code> trên một bước thì mua được gì?',
+            ) + 'Viết <code>shell: bash</code> trên một bước Linux hay macOS thì mua được gì?',
           ),
           options: [
             B(
@@ -702,8 +702,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Same script, two exit codes: 0 and 127. Under the default <code>bash -e</code>, the exit status of a pipeline is the status of its last command, and <code>tail</code> succeeded at reading nothing — so the step is green while "command not found" sits in the log where nobody looks at a passing job. Writing <code>shell: bash</code> changes the invocation to <code>bash --noprofile --norc -eo pipefail</code>, and the same run reports 127. This is the highest-value one-line change in most workflow files, and this course caught the identical trap three separate times in its own measurements — once through <code>grep</code>, once through <code>grep -c</code>, and once turning an exit 134 into an exit 0. Option 1 has it backwards: <code>--noprofile --norc</code> means <em>less</em> profile, not more. Option 3 is contradicted by the two command lines printed above. Option 4 names a flag that is not there — the form is <code>-eo pipefail</code>, not <code>-euo pipefail</code>.',
-            'Cùng một script, hai mã thoát: 0 và 127. Dưới <code>bash -e</code> mặc định, trạng thái thoát của một đường ống là trạng thái của lệnh CUỐI, và <code>tail</code> đã đọc thành công cái không có gì — nên bước ấy xanh trong khi dòng "command not found" nằm ngay trong log, chỗ chẳng ai mở khi job đang đạt. Viết <code>shell: bash</code> đổi lời gọi thành <code>bash --noprofile --norc -eo pipefail</code>, và cùng lần chạy ấy báo 127. Đây là thay đổi một dòng có giá trị cao nhất trong phần lớn tệp workflow, và chính khoá học này đã bị đúng cái bẫy ấy cắn ba lần trong các phép đo của nó — một lần qua <code>grep</code>, một lần qua <code>grep -c</code>, và một lần biến exit 134 thành exit 0. Phương án 1 nói ngược: <code>--noprofile --norc</code> nghĩa là ÍT profile hơn chứ không phải nhiều hơn. Phương án 3 bị chính hai dòng lệnh in ở trên bác bỏ. Phương án 4 nêu một cờ không có ở đó — dạng ấy là <code>-eo pipefail</code>, không phải <code>-euo pipefail</code>.',
+            'Same script, two exit codes: 0 and 127. On Linux and macOS (Windows defaults to <code>pwsh</code>), the default <code>bash -e</code> reports the exit status of a pipeline\'s last command, and <code>tail</code> succeeded at reading nothing — so the step is green while "command not found" sits in the log where nobody looks at a passing job. Writing <code>shell: bash</code> changes the invocation to <code>bash --noprofile --norc -eo pipefail</code>, and the same run reports 127. This is the highest-value one-line change in most workflow files, and this course caught the identical trap three separate times in its own measurements — once through <code>grep</code>, once through <code>grep -c</code>, and once turning an exit 134 into an exit 0. Option 1 has it backwards: <code>--noprofile --norc</code> means <em>less</em> profile, not more. Option 3 is contradicted by the two command lines printed above. Option 4 names a flag that is not there — the form is <code>-eo pipefail</code>, not <code>-euo pipefail</code>.',
+            'Cùng một script, hai mã thoát: 0 và 127. Trên Linux và macOS (Windows mặc định dùng <code>pwsh</code>), <code>bash -e</code> mặc định báo trạng thái thoát của lệnh CUỐI trong đường ống, và <code>tail</code> đã đọc thành công cái không có gì — nên bước ấy xanh trong khi dòng "command not found" nằm ngay trong log, chỗ chẳng ai mở khi job đang đạt. Viết <code>shell: bash</code> đổi lời gọi thành <code>bash --noprofile --norc -eo pipefail</code>, và cùng lần chạy ấy báo 127. Đây là thay đổi một dòng có giá trị cao nhất trong phần lớn tệp workflow, và chính khoá học này đã bị đúng cái bẫy ấy cắn ba lần trong các phép đo của nó — một lần qua <code>grep</code>, một lần qua <code>grep -c</code>, và một lần biến exit 134 thành exit 0. Phương án 1 nói ngược: <code>--noprofile --norc</code> nghĩa là ÍT profile hơn chứ không phải nhiều hơn. Phương án 3 bị chính hai dòng lệnh in ở trên bác bỏ. Phương án 4 nêu một cờ không có ở đó — dạng ấy là <code>-eo pipefail</code>, không phải <code>-euo pipefail</code>.',
           ),
         }),
 
@@ -805,19 +805,21 @@ export default {
         // q19 · đáp án 1
         mcq({
           prompt: B(
-            'Evaluated with GitHub\'s own expression evaluator, then compared with a real YAML parse of the same lines:' + code(
-              "if: false      -> YAML doc ra boolean false  -> truthy=false\n" +
-              "if: 'false'    -> YAML doc ra chuoi \"false\"  -> truthy=TRUE\n" +
-              "if: '0'        -> chuoi \"0\"                  -> truthy=TRUE\n" +
-              "if: 0          -> so 0                        -> truthy=false\n" +
-              "if: ''         -> chuoi rong                  -> truthy=false",
+            'A step writes <code>echo "should_deploy=false" &gt;&gt; $GITHUB_OUTPUT</code>, and a later deploy step guards itself with <code>if: steps.check.outputs.should_deploy</code>. In GitHub\'s expression language:' + code(
+              'if: steps.check.outputs.should_deploy\n' +
+              "  value 'false' (non-empty string) -> truthy = TRUE\n" +
+              "  value '0'     (non-empty string) -> truthy = TRUE\n" +
+              "  value ''      (empty string)     -> truthy = false\n" +
+              "if: steps.check.outputs.should_deploy == 'true'\n" +
+              "  value 'false'                    -> boolean false",
             ) + 'Why does this particular mistake deserve its own habit?',
-            'Đánh giá bằng chính bộ máy biểu thức của GitHub, rồi đối chiếu với một lượt đọc YAML thật của cùng những dòng ấy:' + code(
-              "if: false      -> YAML doc ra boolean false  -> truthy=false\n" +
-              "if: 'false'    -> YAML doc ra chuoi \"false\"  -> truthy=TRUE\n" +
-              "if: '0'        -> chuoi \"0\"                  -> truthy=TRUE\n" +
-              "if: 0          -> so 0                        -> truthy=false\n" +
-              "if: ''         -> chuoi rong                  -> truthy=false",
+            'Một bước ghi <code>echo "should_deploy=false" &gt;&gt; $GITHUB_OUTPUT</code>, và bước deploy phía sau tự chặn mình bằng <code>if: steps.check.outputs.should_deploy</code>. Trong ngôn ngữ biểu thức của GitHub:' + code(
+              'if: steps.check.outputs.should_deploy\n' +
+              "  gia tri 'false' (chuoi khac rong) -> truthy = TRUE\n" +
+              "  gia tri '0'     (chuoi khac rong) -> truthy = TRUE\n" +
+              "  gia tri ''      (chuoi rong)      -> truthy = false\n" +
+              "if: steps.check.outputs.should_deploy == 'true'\n" +
+              "  gia tri 'false'                   -> boolean false",
             ) + 'Vì sao đúng cái lỗi này xứng đáng có một thói quen riêng?',
           ),
           options: [
@@ -826,22 +828,22 @@ export default {
               'Vì đó là lỗi biểu thức duy nhất mà bộ đọc workflow không báo được, mọi lỗi khác đều bị bắt lúc phân giải và hiện ra như một chú thích trên trang lần chạy',
             ),
             B(
-              'Because it fails OPEN: most configuration mistakes mean something does not happen, but this one means something happens that you wrote the condition to prevent',
-              'Vì nó hỏng theo hướng MỞ: phần lớn lỗi cấu hình khiến một thứ KHÔNG xảy ra, còn cái này khiến một thứ XẢY RA đúng cái thứ mà bạn viết điều kiện để ngăn',
+              'Because it fails OPEN: most configuration mistakes stop a step from running, whereas a non-empty string like <code>"false"</code> is truthy and runs the step you meant to block',
+              'Vì nó hỏng theo hướng MỞ: phần lớn lỗi cấu hình khiến bước KHÔNG chạy, còn một chuỗi khác rỗng như <code>"false"</code> lại là truthy và CHẠY đúng bước bạn viết điều kiện để chặn',
             ),
             B(
-              'Because the quoted form is evaluated by YAML rather than by the expression engine, so the step is skipped on some runner images and run on others',
-              'Vì dạng có nháy được YAML tính chứ không phải bộ máy biểu thức tính, nên bước ấy bị bỏ qua trên vài ảnh runner và lại chạy trên các ảnh khác',
+              'Because step outputs are parsed by YAML rather than by the expression engine, so <code>"false"</code> turns into a boolean on some runner images and stays a string on others',
+              'Vì output của bước được YAML phân giải chứ không phải bộ máy biểu thức, nên <code>"false"</code> biến thành boolean trên vài ảnh runner và vẫn là chuỗi trên các ảnh khác',
             ),
             B(
-              'Because a quoted scalar is passed through to the shell verbatim, so <code>if: \'false\'</code> ends up as a literal argument to the step\'s command rather than as a condition',
-              'Vì một scalar có nháy được chuyển thẳng tới shell nguyên văn, nên <code>if: \'false\'</code> rốt cuộc thành một tham số nguyên văn cho câu lệnh của bước chứ không phải một điều kiện',
+              'Because a step output is passed to the shell before the condition runs, so the shell evaluates the text <code>"false"</code> as a non-zero exit code instead of a boolean',
+              'Vì output của bước được đưa sang shell trước khi điều kiện chạy, nên shell tính chữ <code>"false"</code> thành một mã thoát khác 0 thay vì một giá trị boolean',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'The type of an <code>if:</code> value is decided by the YAML parser before the expression engine ever sees it. <code>false</code> arrives as a boolean and the step is skipped; <code>\'false\'</code> arrives as the non-empty string <code>false</code>, and in this language every non-empty string is true — so the step runs. One pair of quotes turns a disabled step back on, and it does it silently: the step succeeds, the job is green, and nothing in the log says a condition was misread. That asymmetry is the whole argument for the habit: any <code>if:</code> meant to disable something should be confirmed by looking at whether the step was <em>skipped</em> in a real run, not by reading the YAML. The run page shows skipped steps explicitly; the file cannot tell you. Note the same rule reaches step outputs and dispatch inputs, which are always strings: <code>if: steps.doi.outputs.co</code> is true for both <code>\'true\'</code> and <code>\'false\'</code>, so compare explicitly.',
-            'Kiểu của một giá trị <code>if:</code> do bộ đọc YAML quyết định TRƯỚC khi bộ máy biểu thức kịp nhìn thấy nó. <code>false</code> tới nơi dưới dạng boolean và bước bị bỏ qua; <code>\'false\'</code> tới nơi dưới dạng chuỗi <code>false</code> khác rỗng, và trong ngôn ngữ này mọi chuỗi khác rỗng đều là ĐÚNG — nên bước ấy CHẠY. Một cặp nháy bật lại một bước vốn đã tắt, và nó làm chuyện đó trong im lặng: bước thành công, job xanh, và không dòng log nào nói rằng một điều kiện đã bị đọc nhầm. Chính cái bất đối xứng ấy là toàn bộ lý lẽ cho thói quen này: mọi <code>if:</code> viết ra để TẮT một thứ gì đó đều phải được xác nhận bằng cách nhìn xem bước ấy có BỊ BỎ QUA trong một lần chạy thật hay không, chứ không phải bằng cách đọc YAML. Trang lần chạy hiện rõ các bước bị bỏ qua; tệp thì không nói được. Lưu ý cũng luật ấy với ra tới output của bước và input của dispatch, vốn LUÔN là chuỗi: <code>if: steps.doi.outputs.co</code> đúng cho cả <code>\'true\'</code> lẫn <code>\'false\'</code>, nên phải so sánh tường minh.',
+            'Step outputs written to <code>$GITHUB_OUTPUT</code> (and string inputs on <code>workflow_dispatch</code>) are always strings, never booleans. In GitHub\'s expression language, every non-empty string — including <code>"false"</code> and <code>"0"</code> — is truthy; only <code>""</code>, <code>0</code>, <code>false</code>, and <code>null</code> are falsy. So <code>if: steps.check.outputs.should_deploy</code> runs the deploy step even when <code>should_deploy</code> is <code>"false"</code>, and it does so silently while the job stays green. The same fail-open trap hits whenever a string literal like <code>${{ \'false\' }}</code> or stray text/spaces outside <code>${{ }}</code> (such as <code>if: "${{ false }} "</code>) produces a non-empty string. Note that bare YAML quotes like <code>if: \'false\'</code> are stripped by YAML first, so GitHub parses the expression <code>false</code> and skips the step — the real danger is string <em>values</em> inside expressions or templates. Fix: compare explicitly (<code>if: steps.check.outputs.should_deploy == \'true\'</code>), and confirm in a real run that the step actually shows as <em>skipped</em>.',
+            'Output của bước ghi vào <code>$GITHUB_OUTPUT</code> (và các input dạng chuỗi của <code>workflow_dispatch</code>) LUÔN là chuỗi chứ không bao giờ là boolean. Trong ngôn ngữ biểu thức của GitHub, mọi chuỗi khác rỗng — kể cả <code>"false"</code> và <code>"0"</code> — đều là truthy; chỉ <code>""</code>, <code>0</code>, <code>false</code> và <code>null</code> mới là falsy. Vì thế <code>if: steps.check.outputs.should_deploy</code> vẫn chạy bước deploy ngay cả khi <code>should_deploy</code> là <code>"false"</code>, và nó làm chuyện đó trong im lặng trong khi job vẫn xanh. Cũng cái bẫy hỏng-MỞ ấy xảy ra khi một chuỗi hằng bên trong biểu thức như <code>${{ \'false\' }}</code> hay chữ/dấu cách lạc ngoài <code>${{ }}</code> (như <code>if: "${{ false }} "</code>) tạo ra một chuỗi khác rỗng. Lưu ý rằng dấu nháy YAML trần kiểu <code>if: \'false\'</code> được YAML bóc đi trước, nên GitHub phân tích thành biểu thức <code>false</code> và vẫn bỏ qua bước — cái bẫy thật nằm ở GIÁ TRỊ chuỗi bên trong biểu thức hoặc mẫu chuỗi. Cách chữa: luôn so sánh tường minh (<code>if: steps.check.outputs.should_deploy == \'true\'</code>), và xác nhận trong một lần chạy thật rằng bước đó hiện rõ là <em>skipped</em>.',
           ),
         }),
 
@@ -871,8 +873,8 @@ export default {
           ],
           correct: 3,
           explanation: EX(
-            'The two fields are defined precisely and in opposite directions: <code>outcome</code> is the result <em>before</em> <code>continue-on-error</code> is applied, and <code>conclusion</code> is the result <em>after</em>. So for a tolerated step that failed, <code>outcome</code> is <code>failure</code> and <code>conclusion</code> is <code>success</code>. Reading <code>conclusion</code> therefore gives you a condition that can never be true — and the step you added specifically to surface tolerated failures is the one step that can never run. This is one of four common conditions in this chapter that never fire; the others are <code>if: github.ref == \'main\'</code> (the value is <code>refs/heads/main</code>, and on a PR it is <code>refs/pull/N/merge</code>), <code>if: needs.x.result == \'success\'</code> where <code>x</code> is not in <code>needs:</code>, and the quoted <code>if: \'false\'</code>, which is the one that fails open instead. All four fail silently, and the only reliable detection is to look at a real run and check that the steps you expected to be skipped were skipped.',
-            'Hai trường này được định nghĩa chính xác và theo hai chiều ngược nhau: <code>outcome</code> là kết quả TRƯỚC khi áp <code>continue-on-error</code>, còn <code>conclusion</code> là kết quả SAU. Nên với một bước được dung thứ mà đã hỏng thì <code>outcome</code> là <code>failure</code> còn <code>conclusion</code> là <code>success</code>. Đọc <code>conclusion</code> vì thế cho bạn một điều kiện không bao giờ đúng được — và cái bước bạn thêm vào chỉ để phơi bày các cú hỏng được dung thứ lại là bước duy nhất không bao giờ chạy. Đây là một trong bốn điều kiện phổ biến của chương này không bao giờ nổ; ba cái kia là <code>if: github.ref == \'main\'</code> (giá trị thật là <code>refs/heads/main</code>, và trên một PR thì là <code>refs/pull/N/merge</code>), <code>if: needs.x.result == \'success\'</code> khi <code>x</code> không nằm trong <code>needs:</code>, và cái <code>if: \'false\'</code> có nháy, vốn là cái hỏng theo hướng MỞ thay vì đóng. Cả bốn đều hỏng trong im lặng, và cách phát hiện đáng tin duy nhất là nhìn một lần chạy thật rồi kiểm xem những bước bạn tưởng sẽ bị bỏ qua có thật sự bị bỏ qua không.',
+            'The two fields are defined precisely and in opposite directions: <code>outcome</code> is the result <em>before</em> <code>continue-on-error</code> is applied, and <code>conclusion</code> is the result <em>after</em>. So for a tolerated step that failed, <code>outcome</code> is <code>failure</code> and <code>conclusion</code> is <code>success</code>. Reading <code>conclusion</code> therefore gives you a condition that can never be true — and the step you added specifically to surface tolerated failures is the one step that can never run. This is one of four common conditions in this chapter that misbehave silently; the others are <code>if: github.ref == \'main\'</code> (the value is <code>refs/heads/main</code>, and on a PR it is <code>refs/pull/N/merge</code>), <code>if: needs.x.result == \'success\'</code> where <code>x</code> is not in <code>needs:</code>, and checking a string output directly like <code>if: steps.check.outputs.should_deploy</code> (truthy even for <code>"false"</code>), which fails open instead. All four fail silently, and the only reliable detection is to look at a real run and check that the steps you expected to be skipped were skipped.',
+            'Hai trường này được định nghĩa chính xác và theo hai chiều ngược nhau: <code>outcome</code> là kết quả TRƯỚC khi áp <code>continue-on-error</code>, còn <code>conclusion</code> là kết quả SAU. Nên với một bước được dung thứ mà đã hỏng thì <code>outcome</code> là <code>failure</code> còn <code>conclusion</code> là <code>success</code>. Đọc <code>conclusion</code> vì thế cho bạn một điều kiện không bao giờ đúng được — và cái bước bạn thêm vào chỉ để phơi bày các cú hỏng được dung thứ lại là bước duy nhất không bao giờ chạy. Đây là một trong bốn điều kiện phổ biến của chương này hỏng trong im lặng; ba cái kia là <code>if: github.ref == \'main\'</code> (giá trị thật là <code>refs/heads/main</code>, và trên một PR thì là <code>refs/pull/N/merge</code>), <code>if: needs.x.result == \'success\'</code> khi <code>x</code> không nằm trong <code>needs:</code>, và kiểm thẳng một output chuỗi kiểu <code>if: steps.check.outputs.should_deploy</code> (vẫn truthy kể cả khi là <code>"false"</code>), vốn là cái hỏng theo hướng MỞ thay vì đóng. Cả bốn đều hỏng trong im lặng, và cách phát hiện đáng tin duy nhất là nhìn một lần chạy thật rồi kiểm xem những bước bạn tưởng sẽ bị bỏ qua có thật sự bị bỏ qua không.',
           ),
         }),
 
@@ -896,8 +898,8 @@ export default {
           ),
           options: [
             B(
-              'The key collapses to a constant ending in a dash, so run one saves an entry and every run afterwards restores that same entry forever — a cache that never invalidates',
-              'Khoá co lại thành một hằng số kết thúc bằng dấu gạch, nên lần chạy một lưu một mục và mọi lần chạy sau phục hồi đúng mục ấy mãi mãi — một cái cache không bao giờ mất hiệu lực',
+              'The key collapses to a constant ending in a dash, so run one saves an entry and later runs keep restoring that stale entry until evicted — lockfile changes never refresh it',
+              'Khoá co lại thành một hằng số kết thúc bằng dấu gạch, nên lần một lưu một mục rồi các lần sau cứ lấy lại đúng mục cũ đó tới khi bị thu hồi',
             ),
             B(
               'The step fails with a glob error, which is why a typo in a <code>hashFiles</code> argument is one of the cheapest workflow mistakes to catch before merging',
@@ -914,8 +916,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Two properties of <code>hashFiles()</code> matter here, and both are reproducible in six lines: it SHA-256s each matched file, concatenates those digests <em>as binary</em>, and SHA-256s the result over a <em>sorted</em> file list — which is why swapping the two arguments above gives the identical hash. And when nothing matches, it returns the empty string. No error, no warning. So a typo in the glob turns the key into the constant <code>be-cache-Linux-</code>, and a cache entry cannot be overwritten: whatever was stored on run one is what every future run gets, forever. The workflow gets fast, stays fast, and quietly serves a dependency tree from months ago. The tell is visible in any log — if a cache key ends in a dash, that is what happened. The same constant-key failure arrives deliberately whenever somebody writes <code>key: node-modules</code> with no hash at all.',
-            'Hai tính chất của <code>hashFiles()</code> quan trọng ở đây, và cả hai đều tái lập được trong sáu dòng: nó SHA-256 từng tệp khớp được, nối các bản băm ấy DƯỚI DẠNG NHỊ PHÂN, rồi SHA-256 kết quả trên một danh sách tệp ĐÃ SẮP — và đó là lý do đảo hai tham số ở trên vẫn cho ra hash y hệt. Còn khi không khớp gì, nó trả về chuỗi RỖNG. Không lỗi, không cảnh báo. Nên một lỗi gõ trong glob biến khoá thành hằng số <code>be-cache-Linux-</code>, mà một mục cache thì KHÔNG ghi đè được: thứ được lưu ở lần chạy một chính là thứ mọi lần chạy tương lai nhận về, mãi mãi. Workflow nhanh lên, cứ nhanh mãi, và âm thầm phục vụ một cây phụ thuộc của mấy tháng trước. Dấu vết hiện ra trong bất kỳ log nào — nếu một khoá cache kết thúc bằng dấu gạch thì đó là chuyện đã xảy ra. Cũng cú hỏng khoá-hằng ấy tới một cách CỐ Ý mỗi khi ai đó viết <code>key: node-modules</code> mà không có hash nào cả.',
+            'Two properties of <code>hashFiles()</code> matter here, and both are reproducible in six lines: it SHA-256s each matched file, concatenates those digests <em>as binary</em>, and SHA-256s the result over a <em>sorted</em> file list — which is why swapping the two arguments above gives the identical hash. And when nothing matches, it returns the empty string. No error, no warning. So a typo in the glob turns the key into the constant <code>be-cache-Linux-</code>, and a cache entry cannot be overwritten: whatever was stored on run one is what later runs keep restoring until the entry is evicted (after 7 days without access or when the repository\'s 10 GB cache limit forces eviction — and on an active repo, each hit resets the 7-day clock). The workflow gets fast, stays fast, and quietly serves a dependency tree from months ago. The tell is visible in any log — if a cache key ends in a dash, that is what happened. The same constant-key failure arrives deliberately whenever somebody writes <code>key: node-modules</code> with no hash at all.',
+            'Hai tính chất của <code>hashFiles()</code> quan trọng ở đây, và cả hai đều tái lập được trong sáu dòng: nó SHA-256 từng tệp khớp được, nối các bản băm ấy DƯỚI DẠNG NHỊ PHÂN, rồi SHA-256 kết quả trên một danh sách tệp ĐÃ SẮP — và đó là lý do đảo hai tham số ở trên vẫn cho ra hash y hệt. Còn khi không khớp gì, nó trả về chuỗi RỖNG. Không lỗi, không cảnh báo. Nên một lỗi gõ trong glob biến khoá thành hằng số <code>be-cache-Linux-</code>, mà một mục cache thì KHÔNG ghi đè được: thứ được lưu ở lần chạy một sẽ tiếp tục được các lần chạy sau phục hồi cho tới khi bị thu hồi (sau 7 ngày không truy cập hoặc khi vượt hạn mức 10 GB của kho — mà trên kho chạy đều đặn, mỗi lần trúng lại đặt lại đồng hồ 7 ngày). Workflow nhanh lên, cứ nhanh mãi, và âm thầm phục vụ một cây phụ thuộc của mấy tháng trước. Dấu vết hiện ra trong bất kỳ log nào — nếu một khoá cache kết thúc bằng dấu gạch thì đó là chuyện đã xảy ra. Cũng cú hỏng khoá-hằng ấy tới một cách CỐ Ý mỗi khi ai đó viết <code>key: node-modules</code> mà không có hash nào cả.',
           ),
         }),
 
@@ -996,47 +998,31 @@ export default {
         // q24 · đáp án 1
         mcq({
           prompt: B(
-            'Two facts about one workflow file in this repository:' + code(
-              "$ git log -S'actions/checkout@v4' -- .github/workflows/deploy-ghcr.yml\n" +
-              '2026-06-18  c4d54ecf   <- lan cuoi cung dong uses: doi\n' +
-              '\n' +
-              '--- log run ngay 06/07/2026, TEP KHONG DOI ---\n' +
-              'Node.js 20 is deprecated. The following actions target Node.js 20\n' +
-              'but are being forced to run on Node.js 24: actions/cache@v4,\n' +
-              'actions/checkout@v4, actions/setup-node@v4, ... (6 action)',
-            ) + 'What does that pair establish?',
-            'Hai dữ kiện về một tệp workflow trong kho này:' + code(
-              "$ git log -S'actions/checkout@v4' -- .github/workflows/deploy-ghcr.yml\n" +
-              '2026-06-18  c4d54ecf   <- lan cuoi cung dong uses: doi\n' +
-              '\n' +
-              '--- log run ngay 06/07/2026, TEP KHONG DOI ---\n' +
-              'Node.js 20 is deprecated. The following actions target Node.js 20\n' +
-              'but are being forced to run on Node.js 24: actions/cache@v4,\n' +
-              'actions/checkout@v4, actions/setup-node@v4, ... (6 action)',
-            ) + 'Cặp dữ kiện ấy xác lập điều gì?',
+            'Measured across this repository\'s workflows, all 21 <code>uses:</code> references (across 8 actions) pin a major tag such as <code>actions/checkout@v4</code>, and 0 pin a commit SHA. Compare pinning an action with <code>@v4</code>, with a full tag like <code>@v4.2.1</code>, and with a 40-character commit SHA. What is true about <code>@v4</code>?',
+            'Đo trên toàn bộ workflow của kho này, cả 21 lượt <code>uses:</code> (của 8 action) đều ghim bằng thẻ major như <code>actions/checkout@v4</code>, và 0 lượt ghim bằng SHA commit. So sánh việc ghim action bằng <code>@v4</code>, bằng thẻ đầy đủ như <code>@v4.2.1</code>, và bằng SHA commit 40 ký tự. Điều gì đúng về <code>@v4</code>?',
           ),
           options: [
             B(
-              'That the runner image changed underneath the job, which has nothing to do with the actions — the same six warnings would appear for any action on any pin',
-              'Rằng ảnh runner đã đổi bên dưới job, chuyện chẳng liên quan gì tới các action — đúng sáu cảnh báo ấy sẽ hiện ra với bất kỳ action nào ở bất kỳ kiểu ghim nào',
+              'Once a workflow pins <code>@v4</code>, the action\'s code is frozen until you edit the workflow file — only runner-image updates can change what executes underneath it',
+              'Một khi workflow đã ghim <code>@v4</code>, mã của action bị đóng băng cho tới khi bạn sửa tệp workflow — chỉ các bản cập nhật ảnh runner mới làm đổi thứ chạy bên dưới nó',
             ),
             B(
-              '<code>@v4</code> is a MUTABLE tag the maintainer re-points, so the code under a pin changed over eighteen days without a single commit of yours',
-              '<code>@v4</code> là một cái thẻ SỬA ĐƯỢC mà người bảo trì trỏ lại, nên mã nằm dưới cái ghim ấy đã đổi suốt mười tám ngày mà không cần một commit nào của bạn',
+              '<code>@v4</code> is a MUTABLE git tag maintainers re-point to newer v4.x commits, so the action\'s code can change with no commits from you — a 40-hex SHA pins exact commit content',
+              '<code>@v4</code> là thẻ git SỬA ĐƯỢC mà người bảo trì trỏ sang các commit v4.x mới, nên mã action vẫn đổi dù bạn không commit — còn SHA 40 ký tự ghim thẳng nội dung commit',
             ),
             B(
-              'That the warning is spurious: a pinned major tag resolves to a frozen release, so the six actions were in fact running the same code they ran on 18 June',
-              'Rằng cảnh báo ấy là giả: một thẻ major đã ghim phân giải về một bản phát hành đóng băng, nên sáu action ấy thật ra vẫn chạy đúng đoạn mã chúng đã chạy hôm 18/06',
+              'A major tag like <code>@v4</code> moves automatically, whereas a full tag like <code>@v4.2.1</code> is enforced by Git as permanently immutable and gives the same guarantee as a commit SHA',
+              'Thẻ major như <code>@v4</code> dịch chuyển tự động, còn thẻ đầy đủ như <code>@v4.2.1</code> được Git cưỡng chế bất biến vĩnh viễn và cho cùng bảo đảm như một SHA commit',
             ),
             B(
-              'That GitHub rewrote the workflow file automatically to keep it current, which is why <code>git log</code> shows no commit while the behaviour changed',
-              'Rằng GitHub đã tự động viết lại tệp workflow để giữ nó cập nhật, và đó là lý do <code>git log</code> không hiện commit nào trong khi hành vi thì đổi',
+              'Switching from <code>@v4</code> to a 40-character commit SHA removes maintenance overhead completely, because GitHub automatically applies security patches underneath a SHA pin',
+              'Chuyển từ <code>@v4</code> sang SHA commit 40 ký tự gỡ bỏ hoàn toàn gánh nặng bảo trì, vì GitHub tự động áp các bản vá bảo mật bên dưới một cái ghim SHA',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'Everybody writes <code>actions/checkout@v4</code> and reads it as a version number. It is a git tag, tags are mutable, and the maintainers re-point them at every new v4.x release deliberately. Eighteen days, no commit, six actions on a different Node runtime — that is a workflow going from green to red with a diff of zero lines. There are three pins and each buys something different: a major tag gets you fixes and behaviour changes for free; a full tag <code>@v4.2.1</code> is immutable by convention but is still a tag and can be force-moved; only a full 40-hex commit SHA names content that no operation can reassign. The honest trade is worth stating: a SHA pin with nobody updating it ages into an unpatched dependency, so SHA pinning plus an updater bot is the workable answer, and pinning without an update mechanism swaps one risk for another. This repository measures 21 of 21 uses on major tags and 0 on SHAs, and the ones to pin first are the nine workflows that read the SSH key.',
-            'Ai cũng viết <code>actions/checkout@v4</code> rồi đọc nó như một số phiên bản. Nó là một cái thẻ git, mà thẻ thì SỬA ĐƯỢC, và người bảo trì cố ý trỏ lại chúng ở mỗi bản v4.x mới. Mười tám ngày, không commit nào, sáu action chạy trên một runtime Node khác — đó là một workflow đi từ xanh sang đỏ với một diff dài KHÔNG dòng. Có ba kiểu ghim và mỗi kiểu mua một thứ khác nhau: thẻ major cho bạn các bản vá lẫn các thay đổi hành vi một cách miễn phí; thẻ đầy đủ <code>@v4.2.1</code> bất biến theo quy ước nhưng vẫn là một cái thẻ và vẫn bị đẩy dời được; chỉ một SHA commit 40 ký tự hex mới đặt tên cho NỘI DUNG mà không thao tác nào gán lại được. Sự đánh đổi trung thực đáng nói thẳng: một cái ghim SHA mà chẳng ai cập nhật sẽ già đi thành một phụ thuộc không được vá, nên ghim SHA CỘNG một con bot cập nhật mới là câu trả lời dùng được, còn ghim mà không có cơ chế cập nhật thì chỉ đổi rủi ro này lấy rủi ro kia. Kho này đo được 21 trên 21 lượt dùng ghim bằng thẻ major và 0 ghim bằng SHA, và những cái nên ghim trước là chín workflow đọc tới khoá SSH.',
+            'Everybody writes <code>actions/checkout@v4</code> and reads it as a version number. It is a git tag, tags are mutable, and maintainers deliberately re-point major tags at every new v4.x release — so the code your workflow runs can change with a diff of zero lines in your repository. There are three pins and each buys something different: a major tag gets you fixes and behavior changes automatically; a full tag <code>@v4.2.1</code> is mutable in Git by default and can be force-moved unless the repo enables GitHub immutable releases; a full 40-hex commit SHA pins the exact commit content directly without relying on upstream tag policy. (Note separately that GitHub\'s runner can also change its own runtime underneath an unchanged action — for example forcing <code>node20</code> actions onto Node 24 — which happens regardless of tag vs SHA.) The honest trade is worth stating: a SHA pin with nobody updating it ages into an unpatched dependency, so SHA pinning plus an updater bot is the workable answer. This repository measures 21 of 21 uses on major tags and 0 on SHAs, and the ones to pin first are the nine workflows that read the SSH key.',
+            'Ai cũng viết <code>actions/checkout@v4</code> rồi đọc nó như một số phiên bản. Nó là một cái thẻ git, mà thẻ thì SỬA ĐƯỢC, và người bảo trì cố ý trỏ lại thẻ major ở mỗi bản v4.x mới — nên mã mà workflow của bạn chạy có thể đổi với một diff dài KHÔNG dòng trong kho của bạn. Có ba kiểu ghim và mỗi kiểu mua một thứ khác nhau: thẻ major cho bạn các bản vá lẫn thay đổi hành vi một cách tự động; thẻ đầy đủ <code>@v4.2.1</code> mặc định vẫn sửa và đẩy dời được trong Git trừ khi kho bật tính năng immutable releases của GitHub; còn SHA commit 40 ký tự hex ghim thẳng nội dung commit mà không phụ thuộc chính sách thẻ của kho nguồn. (Lưu ý riêng rằng runner của GitHub cũng có thể tự đổi runtime bên dưới một action không đổi — ví dụ ép các action <code>node20</code> chạy trên Node 24 — chuyện đó xảy ra bất kể ghim thẻ hay ghim SHA.) Sự đánh đổi trung thực đáng nói thẳng: một cái ghim SHA mà chẳng ai cập nhật sẽ già đi thành một phụ thuộc không được vá, nên ghim SHA CỘNG một con bot cập nhật mới là câu trả lời dùng được. Kho này đo được 21 trên 21 lượt dùng ghim bằng thẻ major và 0 ghim bằng SHA, và những cái nên ghim trước là chín workflow đọc tới khoá SSH.',
           ),
         }),
 
@@ -1086,14 +1072,14 @@ export default {
         // q26 · đáp án 0
         mcq({
           prompt: B(
-            'These lines appear in the cleanup phase of every real run that used <code>actions/checkout</code>:' + code(
+            'These lines appear in the cleanup phase of every real run in this repository that used <code>actions/checkout@v4</code>:' + code(
               '[command]/usr/bin/git config --local --name-only --get-regexp\n' +
               '         http\\.https\\:\\/\\/github\\.com\\/\\.extraheader\n' +
               'http.https://github.com/.extraheader\n' +
               '[command]/usr/bin/git config --local --unset-all\n' +
               '         http.https://github.com/.extraheader',
             ) + 'What are those lines removing, and what is the exposure they imply?',
-            'Những dòng này xuất hiện trong pha dọn dẹp của MỌI lần chạy thật có dùng <code>actions/checkout</code>:' + code(
+            'Những dòng này xuất hiện trong pha dọn dẹp của MỌI lần chạy thật trong kho này có dùng <code>actions/checkout@v4</code>:' + code(
               '[command]/usr/bin/git config --local --name-only --get-regexp\n' +
               '         http\\.https\\:\\/\\/github\\.com\\/\\.extraheader\n' +
               'http.https://github.com/.extraheader\n' +
@@ -1103,8 +1089,8 @@ export default {
           ),
           options: [
             B(
-              'An authentication header that checkout wrote into <code>.git/config</code>: for the whole job every step, and anything those steps invoke, can read it — <code>persist-credentials: false</code> stops it being written',
-              'Một header xác thực mà checkout đã ghi vào <code>.git/config</code>: suốt cả job thì mọi bước, và mọi thứ các bước ấy gọi tới, đều đọc được nó — <code>persist-credentials: false</code> ngăn nó được ghi ra',
+              'An auth header checkout leaves in <code>.git/config</code>, readable by every later step and anything they invoke — <code>persist-credentials: false</code> clears it before checkout ends',
+              'Header xác thực checkout để lại trong <code>.git/config</code>, mọi bước sau và tiến trình con đều đọc được — <code>persist-credentials: false</code> không giữ nó sau bước checkout',
             ),
             B(
               'A cached credential belonging to the runner image rather than to your job, which is removed after every job so the next tenant of the machine cannot reuse it',
@@ -1121,8 +1107,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'To fetch the repository, checkout has to authenticate, and the way it does that is by writing an <code>extraheader</code> into the local <code>.git/config</code> of your workspace. The post-step removes it — those two commands are the removal — but for the whole duration of the job the header is on disk and readable by every step in between, and by anything those steps invoke: a build script, a test, a postinstall hook, another action. That is the concrete version of the point that there is no boundary between a step and the rest of the job. Two mitigations exist and both are one line: <code>persist-credentials: false</code> stops the header being written at all, which is correct whenever no later step needs to talk to git, and narrowing <code>permissions:</code> shrinks what the token could do if it were read. Option 3 gets the lifetime argument backwards: "it expires with the job" is exactly the window in which every other step of the job runs.',
-            'Để lấy được kho mã, checkout phải xác thực, và cách nó làm việc đó là ghi một <code>extraheader</code> vào tệp <code>.git/config</code> cục bộ trong thư mục làm việc của bạn. Bước post gỡ nó đi — hai câu lệnh ấy chính là phần gỡ — nhưng suốt cả thời lượng của job thì cái header ấy nằm trên đĩa và MỌI bước ở giữa đọc được, cùng với mọi thứ mà các bước ấy gọi tới: một script dựng, một bài test, một hook postinstall, một action khác. Đó là phiên bản cụ thể của luận điểm rằng KHÔNG có ranh giới nào giữa một bước và phần còn lại của job. Hai cách giảm thiểu tồn tại và cả hai dài một dòng: <code>persist-credentials: false</code> ngăn hẳn việc ghi header, đúng đắn mỗi khi không bước nào về sau cần nói chuyện với git, còn siết <code>permissions:</code> thì thu nhỏ thứ mà token làm được nếu nó bị đọc. Phương án 3 lập luận ngược về vòng đời: "dù sao nó cũng hết hạn cùng job" đúng là CÁI CỬA SỔ mà mọi bước khác của job chạy trong đó.',
+            'To fetch the repository, <code>actions/checkout@v4</code> authenticates by writing an <code>extraheader</code> into the local <code>.git/config</code> of your workspace (newer releases like <code>v6+</code> move persisted credentials out of <code>.git/config</code> into a file under <code>$RUNNER_TEMP</code>, though the in-job exposure stays the same). The post-step removes it — those two commands are the removal — but for the whole duration of the job the credential is on disk and readable by every step in between, and by anything those steps invoke: a build script, a test, a postinstall hook, another action. That is the concrete version of the point that there is no boundary between a step and the rest of the job. Two mitigations exist and both are one line: <code>persist-credentials: false</code> removes the header before the checkout step ends so it is not persisted for later steps, which is correct whenever no later step needs to talk to git, and narrowing <code>permissions:</code> shrinks what the token could do if it were read. Option 3 gets the lifetime argument backwards: "it expires with the job" is exactly the window in which every other step of the job runs.',
+            'Để lấy được kho mã, <code>actions/checkout@v4</code> xác thực bằng cách ghi một <code>extraheader</code> vào tệp <code>.git/config</code> cục bộ trong thư mục làm việc của bạn (các bản mới hơn như <code>v6+</code> dời thông tin xác thực sang một tệp riêng trong <code>$RUNNER_TEMP</code> thay vì <code>.git/config</code>, nhưng mức phơi bày trong suốt job vẫn y nguyên). Bước post gỡ nó đi — hai câu lệnh ấy chính là phần gỡ — nhưng suốt cả thời lượng của job thì thông tin xác thực ấy nằm trên đĩa và MỌI bước ở giữa đọc được, cùng với mọi thứ mà các bước ấy gọi tới: một script dựng, một bài test, một hook postinstall, một action khác. Đó là phiên bản cụ thể của luận điểm rằng KHÔNG có ranh giới nào giữa một bước và phần còn lại của job. Hai cách giảm thiểu tồn tại và cả hai dài một dòng: <code>persist-credentials: false</code> gỡ header ngay khi bước checkout kết thúc để không để nó tồn tại cho các bước sau, đúng đắn mỗi khi không bước nào về sau cần nói chuyện với git, còn siết <code>permissions:</code> thì thu nhỏ thứ mà token làm được nếu nó bị đọc. Phương án 3 lập luận ngược về vòng đời: "dù sao nó cũng hết hạn cùng job" đúng là CÁI CỬA SỔ mà mọi bước khác của job chạy trong đó.',
           ),
         }),
 
@@ -1138,8 +1124,8 @@ export default {
               'Mọi <code>run:</code> được phép bỏ <code>shell:</code> vì <code>defaults</code> của job gọi tới sẽ áp dụng, và <code>secrets.*</code> được thừa hưởng tự động từ workflow nào đã gọi nó',
             ),
             B(
-              'Every <code>run:</code> inside it MUST name a <code>shell:</code>, and it cannot read <code>secrets.*</code> at all — the secrets must arrive as declared <code>inputs:</code>',
-              'Mọi <code>run:</code> bên trong nó BẮT BUỘC phải nêu <code>shell:</code>, và nó hoàn toàn không đọc được <code>secrets.*</code> — các bí mật phải tới dưới dạng <code>inputs:</code> đã khai báo',
+              'Every <code>run:</code> inside it MUST name a <code>shell:</code>, and it cannot read <code>secrets.*</code> directly — the caller must pass secrets in explicitly (via <code>inputs:</code> or step <code>env:</code>)',
+              'Mọi <code>run:</code> bên trong nó BẮT BUỘC phải nêu <code>shell:</code>, và nó không đọc thẳng được <code>secrets.*</code> — bên gọi phải truyền bí mật vào tường minh (qua <code>inputs:</code> hoặc <code>env:</code> của bước gọi)',
             ),
             B(
               'It must be called at job level with <code>uses:</code> under <code>jobs.&lt;id&gt;</code>, and it gets its own runner, so the calling job needs an artifact to hand it the workspace',
@@ -1152,8 +1138,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Two rules bite immediately when steps are moved into a composite action, and both are the first thing that fails. <code>shell:</code> is mandatory on every <code>run:</code> — omitting it is an error, not a default. And a composite action cannot read the <code>secrets</code> context at all, so secrets have to be passed as inputs; that is better anyway, because the action then declares what it needs. Two more restrictions are worth knowing: a step output inside the action is not automatically an action output (declare it under <code>outputs:</code> referencing the inner step\'s id), and a local <code>uses: ./.github/actions/x</code> requires the repository to be checked out first, so a composite action cannot be the step that runs before checkout. Option 3 describes a reusable workflow, which is the right tool when the repetition is <em>jobs</em> rather than steps — and where the surprise is that without <code>secrets: inherit</code> the called workflow gets empty strings rather than errors.',
-            'Hai luật cắn ngay lập tức khi các bước được chuyển vào một composite action, và cả hai đều là thứ hỏng đầu tiên. <code>shell:</code> là BẮT BUỘC trên mọi <code>run:</code> — bỏ nó là một lỗi chứ không phải một mặc định. Và một composite action hoàn toàn không đọc được context <code>secrets</code>, nên bí mật phải được truyền vào dưới dạng input; dù sao thế cũng tốt hơn, vì khi đó action tự KHAI ra thứ nó cần. Hai ràng buộc nữa đáng biết: một output của bước bên trong action không tự động thành output của action (phải khai dưới <code>outputs:</code> có tham chiếu tới id của bước bên trong), và một lời gọi cục bộ <code>uses: ./.github/actions/x</code> đòi kho phải được lấy về trước, nên một composite action không thể là bước chạy TRƯỚC checkout. Phương án 3 mô tả một reusable workflow, thứ mới là công cụ đúng khi phần lặp lại là các JOB chứ không phải các bước — và ở đó điều bất ngờ là thiếu <code>secrets: inherit</code> thì workflow được gọi nhận về các chuỗi RỖNG chứ không phải lỗi.',
+            'Two rules bite immediately when steps are moved into a composite action, and both are the first thing that fails. <code>shell:</code> is mandatory on every <code>run:</code> — omitting it is an error, not a default. And a composite action cannot read the <code>secrets</code> context directly, so the caller has to pass secrets in explicitly — either as declared <code>inputs:</code> (preferred, because the action then declares what it needs) or via <code>env:</code> on the calling step. Two more restrictions are worth knowing: a step output inside the action is not automatically an action output (declare it under <code>outputs:</code> referencing the inner step\'s id), and a local <code>uses: ./.github/actions/x</code> requires the repository to be checked out first, so a composite action cannot be the step that runs before checkout. Option 3 describes a reusable workflow, which is the right tool when the repetition is <em>jobs</em> rather than steps — and where the surprise is that without <code>secrets: inherit</code> the called workflow gets empty strings rather than errors.',
+            'Hai luật cắn ngay lập tức khi các bước được chuyển vào một composite action, và cả hai đều là thứ hỏng đầu tiên. <code>shell:</code> là BẮT BUỘC trên mọi <code>run:</code> — bỏ nó là một lỗi chứ không phải một mặc định. Và một composite action không đọc thẳng được context <code>secrets</code>, nên bên gọi phải truyền bí mật vào tường minh — qua <code>inputs:</code> đã khai báo (nên dùng, vì khi đó action tự khai ra thứ nó cần) hoặc qua <code>env:</code> của bước gọi. Hai ràng buộc nữa đáng biết: một output của bước bên trong action không tự động thành output của action (phải khai dưới <code>outputs:</code> có tham chiếu tới id của bước bên trong), và một lời gọi cục bộ <code>uses: ./.github/actions/x</code> đòi kho phải được lấy về trước, nên một composite action không thể là bước chạy TRƯỚC checkout. Phương án 3 mô tả một reusable workflow, thứ mới là công cụ đúng khi phần lặp lại là các JOB chứ không phải các bước — và ở đó điều bất ngờ là thiếu <code>secrets: inherit</code> thì workflow được gọi nhận về các chuỗi RỖNG chứ không phải lỗi.',
           ),
         }),
 
@@ -1212,8 +1198,8 @@ export default {
               'GitHub từ chối một khoá không có biểu thức nào trong đó, vì một mục cache không bao giờ mất hiệu lực được sẽ phình vô hạn so với hạn mức 10 GB của kho',
             ),
             B(
-              'Run one saves, and every run after that restores that same entry forever — cache entries CANNOT be overwritten, so a constant key freezes on run one',
-              'Lần chạy một LƯU, và mọi lần chạy sau phục hồi đúng mục ấy mãi mãi — mục cache KHÔNG ghi đè được, nên một khoá hằng ĐÔNG CỨNG ở lần chạy một',
+              'Run one saves, and later runs keep restoring that same entry until it is evicted — cache entries CANNOT be overwritten, so a constant key freezes on run one',
+              'Lần chạy một LƯU, và các lần chạy sau cứ phục hồi đúng mục ấy cho tới khi bị thu hồi — mục cache KHÔNG ghi đè được, nên một khoá hằng ĐÔNG CỨNG ở lần chạy một',
             ),
             B(
               'The entry is evicted after every run because a key with no unique component collides with itself, so the workflow pays the upload cost and never gets a hit',
@@ -1222,8 +1208,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'There is exactly one rule that makes cache design non-obvious, and it is not written prominently anywhere: <b>a cache entry cannot be overwritten.</b> Once a key has been written, that key is closed — the log even says so, "Cache hit occurred on the primary key …, not saving cache". Every other design decision follows from it. A key that never changes gives you a cache that never updates: the workflow gets fast, stays fast, and quietly serves the dependency tree from whenever the cache was first written. The design question, stated once, is that a key should change exactly when the cached content should change and not otherwise — too stable and you serve stale content forever, too volatile and every run misses and saves, paying the upload and collecting nothing. A working key names its contents, includes <code>runner.os</code> so a macOS job cannot restore a Linux tree, and includes a <code>hashFiles</code> over the lockfile.',
-            'Có đúng MỘT luật khiến việc thiết kế cache không hiển nhiên, và nó không được viết nổi bật ở đâu cả: <b>một mục cache KHÔNG ghi đè được.</b> Một khi khoá đã được ghi thì khoá ấy đóng lại — chính log cũng nói vậy: "Cache hit occurred on the primary key …, not saving cache". Mọi quyết định thiết kế khác đều chảy ra từ đó. Một cái khoá không bao giờ đổi cho bạn một cái cache không bao giờ cập nhật: workflow nhanh lên, cứ nhanh mãi, và âm thầm phục vụ cái cây phụ thuộc của thời điểm cache được ghi lần đầu. Câu hỏi thiết kế, nói một lần cho xong, là khoá phải đổi ĐÚNG LÚC nội dung được cache cần đổi và không lúc nào khác — quá ổn định thì bạn phục vụ đồ cũ mãi mãi, quá bay biến thì lần chạy nào cũng trượt rồi lại lưu, trả tiền tải lên mà chẳng thu về gì. Một cái khoá chạy được sẽ gọi tên nội dung của nó, có <code>runner.os</code> để một job macOS không phục hồi được cây của Linux, và có một <code>hashFiles</code> trên tệp khoá.',
+            'There is exactly one rule that makes cache design non-obvious, and it is not written prominently anywhere: <b>a cache entry cannot be overwritten.</b> Once a key has been written, that key is closed — the log even says so, "Cache hit occurred on the primary key …, not saving cache". Every other design decision follows from it. A key that never changes gives you a cache that never updates until it is evicted (after 7 days without access or when the repository\'s 10 GB cache limit pushes it out — and on an active repo, hitting the key keeps resetting the 7-day clock): the workflow gets fast, stays fast, and quietly serves the dependency tree from whenever the cache was first written. The design question, stated once, is that a key should change exactly when the cached content should change and not otherwise — too stable and you serve stale content until eviction, too volatile and every run misses and saves, paying the upload and collecting nothing. A working key names its contents, includes <code>runner.os</code> so a macOS job cannot restore a Linux tree, and includes a <code>hashFiles</code> over the lockfile.',
+            'Có đúng MỘT luật khiến việc thiết kế cache không hiển nhiên, và nó không được viết nổi bật ở đâu cả: <b>một mục cache KHÔNG ghi đè được.</b> Một khi khoá đã được ghi thì khoá ấy đóng lại — chính log cũng nói vậy: "Cache hit occurred on the primary key …, not saving cache". Mọi quyết định thiết kế khác đều chảy ra từ đó. Một cái khoá không bao giờ đổi cho bạn một cái cache không tự cập nhật cho tới khi bị thu hồi (sau 7 ngày không truy cập hoặc khi vượt hạn mức 10 GB của kho — mà trên kho chạy đều đặn, mỗi lần trúng lại đặt lại đồng hồ 7 ngày): workflow nhanh lên, cứ nhanh mãi, và âm thầm phục vụ cái cây phụ thuộc của thời điểm cache được ghi lần đầu. Câu hỏi thiết kế, nói một lần cho xong, là khoá phải đổi ĐÚNG LÚC nội dung được cache cần đổi và không lúc nào khác — quá ổn định thì bạn phục vụ đồ cũ cho tới lúc bị thu hồi, quá bay biến thì lần chạy nào cũng trượt rồi lại lưu, trả tiền tải lên mà chẳng thu về gì. Một cái khoá chạy được sẽ gọi tên nội dung của nó, có <code>runner.os</code> để một job macOS không phục hồi được cây của Linux, và có một <code>hashFiles</code> trên tệp khoá.',
           ),
         }),
 
@@ -1308,14 +1294,14 @@ export default {
         // q32 · đáp án 0
         mcq({
           prompt: B(
-            'The same byte count was packed two ways with the zip that <code>upload-artifact</code> uses. The first attempt used 5,000 identical copies and reported a 64× size ratio; the measurement was redone with partially-similar content:' + code(
+            'The same byte count was packed two ways in zip — the format <code>upload-artifact</code> uses — measured here at level 1 (<code>zip -1</code>). The first attempt used 5,000 identical copies and reported a 64× size ratio; the measurement was redone with partially-similar content:' + code(
               '--- luot 2: noi dung GIONG MOT PHAN, 31.44 MB ---\n' +
               'dang          nen (zip -1)   kich thuoc     giai nen\n' +
               '5,000 file          539 ms       7.7 MB       476 ms\n' +
               '1 file              233 ms       6.2 MB       163 ms\n' +
               'ti le                 2.3x        1.24x         2.9x',
             ) + 'What are the two lessons here?',
-            'Cùng một số byte được đóng gói theo hai cách bằng đúng loại zip mà <code>upload-artifact</code> dùng. Lượt đo đầu dùng 5.000 bản chép giống hệt nhau và báo tỉ lệ kích thước 64 lần; phép đo được làm lại với nội dung giống nhau MỘT PHẦN:' + code(
+            'Cùng một số byte được đóng gói theo hai cách ở định dạng zip mà <code>upload-artifact</code> dùng (đo ở mức nén <code>zip -1</code>). Lượt đo đầu dùng 5.000 bản chép giống hệt nhau và báo tỉ lệ kích thước 64 lần; phép đo được làm lại với nội dung giống nhau MỘT PHẦN:' + code(
               '--- luot 2: noi dung GIONG MOT PHAN, 31,44 MB ---\n' +
               'dang          nen (zip -1)   kich thuoc     giai nen\n' +
               '5.000 file          539 ms       7,7 MB       476 ms\n' +
@@ -1325,8 +1311,8 @@ export default {
           ),
           options: [
             B(
-              'Zip compresses each entry independently, so the SHAPE of an upload costs 2.3–2.9× — and a measurement can be arithmetically correct while answering a question about the test data',
-              'Zip nén TỪNG mục một cách độc lập, nên HÌNH DẠNG của một lượt tải lên tốn 2,3–2,9 lần — và một phép đo có thể đúng về số học mà lại trả lời một câu hỏi về DỮ LIỆU THỬ',
+              'Zip compresses each entry independently, so upload SHAPE costs 2.3–2.9× in time — and a measurement can be arithmetically correct while answering a question about the test data',
+              'Zip nén TỪNG mục một cách độc lập, nên HÌNH DẠNG lượt tải lên tốn 2,3–2,9 lần thời gian — và một phép đo có thể đúng số học mà lại trả lời câu hỏi về DỮ LIỆU THỬ',
             ),
             B(
               'The first measurement was simply wrong and should be discarded; the second one supersedes it, and publishing both would only confuse a reader who wanted a single number',
@@ -1343,8 +1329,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'The technical lesson is a property of the format: a zip compresses each entry independently, so it cannot share a dictionary across files the way a compressed tar can. That is why <code>path: dist/</code> on a 40,000-file tree costs 2.3× to pack and 2.9× to unpack against the same bytes in one file — and why the fix, when the next job needs one deliverable, is to tar first and upload the tarball. The exception is when a human needs to browse the artifact in the UI; then the file listing is the point, and the cost is what you are paying for. The methodological lesson is the reason both runs are kept: 5,000 identical copies compressed almost perfectly as one concatenated file and could not share anything as 5,000 entries, so the 64× was an upper bound produced by the rig rather than by the phenomenon. Publishing it would have been quoting the test data. Option 4 is refuted by the real runner timings from the same course — 8s, 6s and 27s to upload one installer on three platforms.',
-            'Bài học kỹ thuật là một tính chất của định dạng: zip nén TỪNG mục một cách độc lập, nên nó không dùng chung được từ điển nén giữa các tệp như một bản tar đã nén. Vì thế <code>path: dist/</code> trên một cây 40.000 tệp tốn 2,3 lần để đóng và 2,9 lần để mở so với đúng chừng ấy byte nằm trong một tệp — và vì thế cách chữa, khi job sau chỉ cần một sản phẩm, là gộp tar trước rồi tải cái tarball lên. Ngoại lệ là khi một con người cần duyệt artifact ấy trên giao diện; khi đó danh sách tệp mới là điểm chính, và cái giá ấy là thứ bạn đang trả tiền để mua. Bài học phương pháp là lý do cả HAI lượt đo đều được giữ lại: 5.000 bản chép giống hệt nhau nén gần như hoàn hảo khi thành một tệp nối liền và chẳng chia sẻ được gì khi là 5.000 mục, nên con số 64 lần là một CẬN TRÊN do bộ rig đẻ ra chứ không phải do hiện tượng. Công bố nó là trích dẫn dữ liệu thử. Phương án 4 bị chính các số đo runner thật của cùng khoá học bác bỏ — 8s, 6s và 27s để tải một bản cài lên trên ba nền tảng.',
+            'The technical lesson is a property of the format (regardless of compression level — <code>upload-artifact</code> defaults to level 6 while this test used <code>zip -1</code>): a zip compresses each entry independently, so it cannot share a dictionary across files the way a compressed tar can. That is why <code>path: dist/</code> on a 40,000-file tree costs 2.3× to pack and 2.9× to unpack against the same bytes in one file — and why the fix, when the next job needs one deliverable, is to tar first and upload the tarball. The exception is when a human needs to browse the artifact in the UI; then the file listing is the point, and the cost is what you are paying for. The methodological lesson is the reason both runs are kept: 5,000 identical copies compressed almost perfectly as one concatenated file and could not share anything as 5,000 entries, so the 64× was an upper bound produced by the rig rather than by the phenomenon. Publishing it would have been quoting the test data. Option 4 is refuted by the real runner timings from the same course — 8s, 6s and 27s to upload one installer on three platforms.',
+            'Bài học kỹ thuật là một tính chất của bản thân định dạng (bất kể mức nén — <code>upload-artifact</code> mặc định mức 6 còn phép đo này dùng <code>zip -1</code>): zip nén TỪNG mục một cách độc lập, nên nó không dùng chung được từ điển nén giữa các tệp như một bản tar đã nén. Vì thế <code>path: dist/</code> trên một cây 40.000 tệp tốn 2,3 lần để đóng và 2,9 lần để mở so với đúng chừng ấy byte nằm trong một tệp — và vì thế cách chữa, khi job sau chỉ cần một sản phẩm, là gộp tar trước rồi tải cái tarball lên. Ngoại lệ là khi một con người cần duyệt artifact ấy trên giao diện; khi đó danh sách tệp mới là điểm chính, và cái giá ấy là thứ bạn đang trả tiền để mua. Bài học phương pháp là lý do cả HAI lượt đo đều được giữ lại: 5.000 bản chép giống hệt nhau nén gần như hoàn hảo khi thành một tệp nối liền và chẳng chia sẻ được gì khi là 5.000 mục, nên con số 64 lần là một CẬN TRÊN do bộ rig đẻ ra chứ không phải do hiện tượng. Công bố nó là trích dẫn dữ liệu thử. Phương án 4 bị chính các số đo runner thật của cùng khoá học bác bỏ — 8s, 6s và 27s để tải một bản cài lên trên ba nền tảng.',
           ),
         }),
 
@@ -1354,15 +1340,15 @@ export default {
         mcq({
           prompt: B(
             'This repository stores its SSH key base64-encoded and decodes it inside the step. Measured on a freshly generated ed25519 key:' + code(
-              'GitHub LUU (va che) ban base64:  LS0tLS1CRUdJTiBPUEVOU1NIIFBSSV...\n' +
-              'Sau `base64 -d`, gia tri THAT: -----BEGIN OPENSSH PRIVATE KEY-----\n' +
+              'GitHub LUU (va che) ban base64:  LS0tLS1CRUdJTiBPUEVO... (da cat)\n' +
+              'Sau `base64 -d`, gia tri THAT: -----BEGIN OPENSSH ... (da cat)\n' +
               '\n' +
               'so chuoi con CHUNG giua hai ban:  9 ky tu -> 0\n' +
               '                                  6 ky tu -> 0',
             ) + 'A later step runs <code>cat ~/.ssh/deploy_key</code>. What appears in the log?',
             'Kho này lưu khoá SSH dạng base64 rồi giải mã ngay trong bước. Đo trên một khoá ed25519 vừa sinh ra:' + code(
-              'GitHub LUU (va che) ban base64:  LS0tLS1CRUdJTiBPUEVOU1NIIFBSSV...\n' +
-              'Sau `base64 -d`, gia tri THAT: -----BEGIN OPENSSH PRIVATE KEY-----\n' +
+              'GitHub LUU (va che) ban base64:  LS0tLS1CRUdJTiBPUEVO... (da cat)\n' +
+              'Sau `base64 -d`, gia tri THAT: -----BEGIN OPENSSH ... (da cat)\n' +
               '\n' +
               'so chuoi con CHUNG giua hai ban:  9 ky tu -> 0\n' +
               '                                  6 ky tu -> 0',
@@ -1438,8 +1424,8 @@ export default {
           ),
           options: [
             B(
-              'Every unnamed scope becomes <code>none</code>, so the commenting step now fails with a 403 buried in an action\'s output while the rest of the job carries on looking fine',
-              'Mọi phạm vi không được nêu tên đều thành <code>none</code>, nên bước đăng bình luận giờ hỏng với một lỗi 403 chôn trong đầu ra của một action, trong khi phần còn lại của job vẫn trông ổn',
+              'Every other configurable scope (except the always-read <code>metadata</code>) becomes <code>none</code>, so the commenting step now fails with a 403 while the rest of the job may look fine',
+              'Mọi phạm vi cấu hình được không nêu tên (trừ <code>metadata: read</code> luôn được cấp) đều thành <code>none</code>, nên bước đăng bình luận giờ hỏng với lỗi 403 trong khi phần còn lại của job có thể vẫn trông ổn',
             ),
             B(
               'The unnamed scopes keep the repository default, so only <code>packages</code> is raised and the commenting step continues to work exactly as it did before',
@@ -1456,15 +1442,15 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Naming any scope sets every unnamed one to <code>none</code>. That is the mechanism, and it is what makes the minimal-permissions version of a workflow the <em>easy</em> version to write — but it also means adding the block can silently break a step that quietly relied on something. The safe order is therefore: add the block with the scopes you know about, run it once, and read the log for permission errors, rather than adding it and assuming green means complete. This is the one change where "it still passes" is weak evidence. The reason to declare the block at all is that a workflow without one has a token whose power depends on a repository setting somebody chose years ago and nobody remembers — newer repositories default to restricted, older ones may still be permissive, and there is no way to tell from the workflow file. Declaring it makes the workflow\'s needs a property of the workflow, readable in the diff. Note also that a job-level block <em>replaces</em> the workflow-level one rather than adding to it.',
-            'Nêu tên bất kỳ phạm vi nào là đưa MỌI phạm vi không nêu về <code>none</code>. Đó là cơ chế, và chính nó khiến phiên bản quyền-tối-thiểu của một workflow trở thành phiên bản DỄ VIẾT nhất — nhưng nó cũng có nghĩa là thêm khối ấy vào có thể âm thầm làm vỡ một bước vốn lặng lẽ dựa vào một thứ gì đó. Vì thế thứ tự an toàn là: thêm khối với những phạm vi bạn BIẾT, chạy một lần, rồi đọc log tìm lỗi quyền, chứ đừng thêm vào rồi cho rằng xanh nghĩa là đủ. Đây đúng là thay đổi mà câu "nó vẫn đạt mà" là bằng chứng yếu. Lý do phải khai khối ấy ngay từ đầu là: một workflow không có khối nào sẽ mang một token mà sức mạnh của nó phụ thuộc vào một thiết lập của kho do ai đó chọn từ nhiều năm trước và chẳng ai còn nhớ — kho mới mặc định là hạn chế, kho cũ có thể vẫn rộng rãi, và không có cách nào biết được bằng cách nhìn tệp workflow. Khai nó ra biến nhu cầu của workflow thành một tính chất CỦA workflow, đọc được ngay trong diff. Cũng lưu ý rằng khối ở mức job THAY THẾ khối ở mức workflow chứ không cộng vào.',
+            'Naming any scope sets every other configurable scope to <code>none</code> (with the sole built-in exception of <code>metadata: read</code>, which is always granted). That is the mechanism, and it is what makes the minimal-permissions version of a workflow the <em>easy</em> version to write — but it also means adding the block can silently break a step that quietly relied on something like <code>pull-requests: write</code>. The safe order is therefore: add the block with the scopes you know about, run it once, and read the log for permission errors, rather than adding it and assuming green means complete. This is the one change where "it still passes" is weak evidence. The reason to declare the block at all is that a workflow without one has a token whose power depends on a repository setting somebody chose years ago and nobody remembers — newer repositories default to restricted, older ones may still be permissive, and there is no way to tell from the workflow file. Declaring it makes the workflow\'s needs a property of the workflow, readable in the diff. Note also that a job-level block <em>replaces</em> the workflow-level one rather than adding to it.',
+            'Nêu tên bất kỳ phạm vi nào là đưa MỌI phạm vi cấu hình được không nêu tên về <code>none</code> (ngoại lệ mặc định duy nhất là <code>metadata: read</code> luôn được cấp). Đó là cơ chế, và chính nó khiến phiên bản quyền-tối-thiểu của một workflow trở thành phiên bản DỄ VIẾT nhất — nhưng nó cũng có nghĩa là thêm khối ấy vào có thể âm thầm làm vỡ một bước vốn lặng lẽ dựa vào thứ gì đó như <code>pull-requests: write</code>. Vì thế thứ tự an toàn là: thêm khối với những phạm vi bạn BIẾT, chạy một lần, rồi đọc log tìm lỗi quyền, chứ đừng thêm vào rồi cho rằng xanh nghĩa là đủ. Đây đúng là thay đổi mà câu "nó vẫn đạt mà" là bằng chứng yếu. Lý do phải khai khối ấy ngay từ đầu là: một workflow không có khối nào sẽ mang một token mà sức mạnh của nó phụ thuộc vào một thiết lập của kho do ai đó chọn từ nhiều năm trước và chẳng ai còn nhớ — kho mới mặc định là hạn chế, kho cũ có thể vẫn rộng rãi, và không có cách nào biết được bằng cách nhìn tệp workflow. Khai nó ra biến nhu cầu của workflow thành một tính chất CỦA workflow, đọc được ngay trong diff. Cũng lưu ý rằng khối ở mức job THAY THẾ khối ở mức workflow chứ không cộng vào.',
           ),
         }),
 
         // q36 · đáp án 3
         mcq({
           prompt: B(
-            'A rig was built where the base branch has a harmless <code>postinstall</code> script and the PR branch rewrites that same script to print a secret. Three configurations were run:' + code(
+            'A rig was built with a PR from a fork: the base branch has a harmless <code>postinstall</code> script and the fork PR rewrites that same script to print a secret. Three configurations were run:' + code(
               '1. pull_request (checkout mac dinh)\n' +
               '   [pr]   sau-cai: DEPLOY_KEY = (khong thay)\n' +
               '2. pull_request_target (checkout mac dinh)\n' +
@@ -1472,7 +1458,7 @@ export default {
               '3. pull_request_target + checkout ref: head.sha\n' +
               '   [pr]   sau-cai: DEPLOY_KEY = sk-that-su-cua-production-9f2a',
             ) + 'What makes configuration 3 the dangerous one?',
-            'Một bộ rig được dựng: nhánh gốc có một script <code>postinstall</code> vô hại còn nhánh PR viết lại đúng script ấy để in ra một bí mật. Ba cấu hình được chạy:' + code(
+            'Một bộ rig được dựng với PR đến từ một fork: nhánh gốc có một script <code>postinstall</code> vô hại còn nhánh PR trên fork viết lại đúng script ấy để in ra một bí mật. Ba cấu hình được chạy:' + code(
               '1. pull_request (checkout mac dinh)\n' +
               '   [pr]   sau-cai: DEPLOY_KEY = (khong thay)\n' +
               '2. pull_request_target (checkout mac dinh)\n' +
@@ -1495,31 +1481,31 @@ export default {
               'Việc checkout <code>head.sha</code> chính là thứ cấp quyền ghi vào kho gốc; còn checkout mặc định dưới <code>pull_request_target</code> chạy với một token chỉ đọc',
             ),
             B(
-              'It combines the two halves: <code>pull_request_target</code> supplies full secrets, and <code>ref: head.sha</code> supplies a stranger\'s code — either alone is safe, and the second is one obvious line',
-              'Nó ghép hai nửa lại: <code>pull_request_target</code> cấp đầy đủ bí mật, còn <code>ref: head.sha</code> cấp mã của một người lạ — mỗi nửa đứng riêng đều an toàn, và nửa thứ hai chỉ là một dòng rất hiển nhiên',
+              'It combines the two halves: <code>pull_request_target</code> supplies secrets, and <code>ref: head.sha</code> checks out the fork\'s code — neither half alone runs fork code with secrets',
+              'Nó ghép hai nửa lại: <code>pull_request_target</code> cấp bí mật, còn <code>ref: head.sha</code> lấy về mã từ fork — chỉ một nửa thì chưa vừa chạy mã fork vừa có bí mật',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Read the three rows as a matrix of two properties. Configuration 1 runs the PR\'s code with <em>no</em> secrets — that is the safe default, and it is why the default exists. Configuration 2 runs the <em>base\'s</em> code with secrets — also safe, because <code>checkout</code> took the base tree and the attacker\'s script never executed. Configuration 3 has both, and hands an arbitrary stranger a shell with production credentials in the environment. The trap is that configuration 2 is useless for most real jobs: you wanted <code>pull_request_target</code> so you could build the PR, and the base checkout does not contain the PR — so the obvious next step is to add <code>ref: ${{ github.event.pull_request.head.sha }}</code>, which produces configuration 3. Note also that nothing here required a malicious workflow: the workflow file came from the base branch, untouched, and editing one already-trusted script was enough. The recommended split is to have <code>pull_request</code> upload a report as an artifact and a separate <code>workflow_run</code> workflow post it.',
-            'Hãy đọc ba dòng ấy như một ma trận của hai tính chất. Cấu hình 1 chạy mã của PR mà KHÔNG có bí mật — đó là mặc định an toàn, và đó là lý do cái mặc định ấy tồn tại. Cấu hình 2 chạy mã của NHÁNH GỐC kèm bí mật — cũng an toàn, vì <code>checkout</code> đã lấy cây của nhánh gốc và script của kẻ tấn công chưa từng chạy. Cấu hình 3 có CẢ HAI, và trao cho một người lạ bất kỳ một cái shell với thông tin đăng nhập production nằm sẵn trong môi trường. Cái bẫy nằm ở chỗ cấu hình 2 vô dụng với phần lớn công việc thật: bạn muốn <code>pull_request_target</code> là để DỰNG cái PR, mà bản checkout nhánh gốc thì không chứa PR — nên bước tiếp theo hiển nhiên là thêm <code>ref: ${{ github.event.pull_request.head.sha }}</code>, và nó đẻ ra cấu hình 3. Cũng lưu ý rằng ở đây chẳng cần một workflow độc hại nào: tệp workflow tới từ nhánh gốc, nguyên vẹn, và sửa một script vốn đã được tin cậy là đủ. Cách tách được khuyến nghị là để <code>pull_request</code> tải một bản báo cáo lên làm artifact rồi một workflow <code>workflow_run</code> riêng đăng nó.',
+            'Read the three rows as a matrix of two properties. Configuration 1 runs the fork PR\'s code with <em>no</em> secrets — that is the safe default for fork PRs (same-repo PRs still receive secrets), and it is why the default exists. Configuration 2 runs the <em>base\'s</em> code with secrets — so the attacker\'s rewritten script never executes (though <code>pull_request_target</code> is still vulnerable if the workflow interpolates untrusted PR metadata like titles into <code>run:</code>). Configuration 3 has both, and hands an arbitrary stranger a shell with production credentials in the environment. The trap is that configuration 2 is useless for most real jobs: you wanted <code>pull_request_target</code> so you could build the PR, and the base checkout does not contain the PR — so the tempting next step is to add <code>ref: ${{ github.event.pull_request.head.sha }}</code>, which produces configuration 3. Note also that nothing here required a malicious workflow: the workflow file came from the base branch, untouched, and editing one already-trusted script was enough. The recommended split is to have <code>pull_request</code> upload a report as an artifact and a separate <code>workflow_run</code> workflow post it.',
+            'Hãy đọc ba dòng ấy như một ma trận của hai tính chất. Cấu hình 1 chạy mã của PR từ fork mà KHÔNG có bí mật — đó là mặc định an toàn cho PR từ fork (PR từ nhánh trong cùng kho vẫn nhận bí mật), và đó là lý do cái mặc định ấy tồn tại. Cấu hình 2 chạy mã của NHÁNH GỐC kèm bí mật — nên script bị kẻ tấn công viết lại chưa từng chạy (dù <code>pull_request_target</code> vẫn có rủi ro nếu workflow nội suy thẳng siêu dữ liệu PR như tiêu đề vào <code>run:</code>). Cấu hình 3 có CẢ HAI, và trao cho một người lạ bất kỳ một cái shell với thông tin đăng nhập production nằm sẵn trong môi trường. Cái bẫy nằm ở chỗ cấu hình 2 vô dụng với phần lớn công việc thật: bạn muốn <code>pull_request_target</code> là để DỰNG cái PR, mà bản checkout nhánh gốc thì không chứa PR — nên bước tiếp theo dễ bị cám dỗ là thêm <code>ref: ${{ github.event.pull_request.head.sha }}</code>, và nó đẻ ra cấu hình 3. Cũng lưu ý rằng ở đây chẳng cần một workflow độc hại nào: tệp workflow tới từ nhánh gốc, nguyên vẹn, và sửa một script vốn đã được tin cậy là đủ. Cách tách được khuyến nghị là để <code>pull_request</code> tải một bản báo cáo lên làm artifact rồi một workflow <code>workflow_run</code> riêng đăng nó.',
           ),
         }),
 
         // q37 · đáp án 1
         mcq({
           prompt: B(
-            'A workflow is converted to OIDC: the AWS credentials secrets are deleted and replaced with <code>role-to-assume</code>. The job now fails with a credentials error reported by the cloud provider, and the role ARN and trust policy both check out. What is the most likely cause?',
-            'Một workflow được chuyển sang OIDC: các bí mật thông tin đăng nhập AWS bị xoá và thay bằng <code>role-to-assume</code>. Job giờ hỏng với một lỗi thông tin đăng nhập do phía nhà cung cấp đám mây báo về, mà cả ARN của role lẫn chính sách tin cậy đều đúng. Nguyên nhân khả dĩ nhất là gì?',
+            'A workflow is converted to OIDC: the AWS credentials secrets are deleted and replaced with <code>role-to-assume</code>. The AWS credential step now fails on the runner saying it could not load credentials, while the role ARN and trust policy both check out. What is the most likely cause?',
+            'Một workflow được chuyển sang OIDC: các bí mật thông tin đăng nhập AWS bị xoá và thay bằng <code>role-to-assume</code>. Bước cấu hình thông tin đăng nhập AWS giờ hỏng ngay trên runner với lỗi không nạp được thông tin xác thực, trong khi cả ARN của role lẫn chính sách tin cậy đều đúng. Nguyên nhân khả dĩ nhất là gì?',
           ),
           options: [
             B(
-              'The runner\'s outbound network cannot reach the provider\'s token endpoint, which is why the failure is reported on the cloud side rather than by the requesting step',
-              'Mạng ra ngoài của runner không tới được điểm cuối cấp token của nhà cung cấp, và đó là lý do cú hỏng được báo ở phía đám mây chứ không phải bởi bước đi xin',
+              'The runner\'s outbound network cannot reach AWS STS, so the credential-setup step times out before the role assumption request can be sent',
+              'Mạng ra ngoài của runner không tới được AWS STS, nên bước cấu hình xác thực bị quá giờ trước khi kịp gửi yêu cầu đảm nhận role',
             ),
             B(
-              'Missing <code>id-token: write</code> in <code>permissions:</code> — without it the job cannot request a token at all, so the failure surfaces on the provider side and sends people to check the role',
-              'Thiếu <code>id-token: write</code> trong <code>permissions:</code> — không có nó thì job hoàn toàn không xin được token, nên cú hỏng lòi ra ở phía nhà cung cấp và đẩy người ta đi kiểm cái role',
+              'Missing <code>id-token: write</code> in <code>permissions:</code> — without it the step cannot request an OIDC token from GitHub at all, so it fails on the runner before ever calling AWS',
+              'Thiếu <code>id-token: write</code> trong <code>permissions:</code> — không có nó thì bước ấy không xin được OIDC token từ GitHub, nên nó hỏng ngay trên runner trước khi kịp gọi tới AWS',
             ),
             B(
               'OIDC requires the workflow to run on the default branch, and the <code>sub</code> claim of a token issued from any other ref is rejected before the provider ever sees it',
@@ -1532,8 +1518,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Without <code>id-token: write</code> the job cannot ask GitHub for a token in the first place, and because the visible failure happens at the cloud provider, it sends people to check their role ARN and their trust policy — both of which are fine. It is one line in <code>permissions:</code>, and per the rule that naming any scope zeroes the rest, <code>contents: read</code> has to be listed alongside it or the checkout breaks too. The idea underneath is what makes OIDC worth the setup: instead of storing a credential and handing it to a job, the job proves who it is and receives a credential valid for minutes — so there is nothing stored to leak. The security then lives in the provider\'s trust policy, and specifically in the <code>sub</code> claim it matches: <code>repo:org/name:*</code> accepts a token from any branch including one a contributor pushed, while <code>repo:org/name:ref:refs/heads/main</code> accepts only the default branch. The permissive version is the one that gets copied from a blog post.',
-            'Không có <code>id-token: write</code> thì job không thể xin GitHub một cái token ngay từ đầu, và vì cú hỏng NHÌN THẤY ĐƯỢC lại xảy ra ở phía nhà cung cấp đám mây, nó đẩy người ta đi kiểm ARN của role và chính sách tin cậy — mà cả hai đều ổn. Nó là MỘT dòng trong <code>permissions:</code>, và theo đúng luật nêu tên một phạm vi là đưa phần còn lại về không, phải liệt kê <code>contents: read</code> bên cạnh nó không thì cú checkout cũng vỡ theo. Ý tưởng nằm bên dưới mới là thứ khiến OIDC đáng công cài đặt: thay vì LƯU một thông tin đăng nhập rồi trao cho job, job tự CHỨNG MINH nó là ai rồi nhận về một thông tin đăng nhập có hiệu lực vài phút — nên chẳng còn gì được lưu để mà rò. Khi ấy phần bảo mật chuyển sang sống trong chính sách tin cậy của nhà cung cấp, cụ thể là ở claim <code>sub</code> mà nó khớp: <code>repo:org/name:*</code> nhận token từ BẤT KỲ nhánh nào kể cả nhánh một cộng tác viên vừa đẩy lên, còn <code>repo:org/name:ref:refs/heads/main</code> thì chỉ nhận nhánh mặc định. Bản rộng rãi mới là bản hay bị chép từ một bài blog.',
+            'Without <code>id-token: write</code>, GitHub never injects the OIDC request URL and token into the runner, so <code>configure-aws-credentials</code> fails locally with a credentials-loading error before ever contacting AWS — yet the generic error wording still sends people to check their role ARN and trust policy, both of which are fine. It is one line in <code>permissions:</code>, and per the rule that naming any scope zeroes the rest, <code>contents: read</code> has to be listed alongside it or the checkout breaks too. The idea underneath is what makes OIDC worth the setup: instead of storing a credential and handing it to a job, the job proves who it is and receives a credential valid for minutes — so there is nothing stored to leak. The security then lives in the provider\'s trust policy, and specifically in the <code>sub</code> claim it matches: <code>repo:org/name:*</code> accepts a token from any branch including one a contributor pushed, while <code>repo:org/name:ref:refs/heads/main</code> accepts only the default branch. The permissive version is the one that gets copied from a blog post.',
+            'Không có <code>id-token: write</code> thì GitHub không cấp URL và token xin OIDC cho runner, nên bước <code>configure-aws-credentials</code> hỏng ngay tại chỗ với lỗi không nạp được thông tin xác thực trước khi kịp liên lạc với AWS — nhưng câu lỗi chung chung ấy vẫn đẩy người ta đi kiểm ARN của role và chính sách tin cậy, mà cả hai đều ổn. Nó là MỘT dòng trong <code>permissions:</code>, và theo đúng luật nêu tên một phạm vi là đưa phần còn lại về không, phải liệt kê <code>contents: read</code> bên cạnh nó không thì cú checkout cũng vỡ theo. Ý tưởng nằm bên dưới mới là thứ khiến OIDC đáng công cài đặt: thay vì LƯU một thông tin đăng nhập rồi trao cho job, job tự CHỨNG MINH nó là ai rồi nhận về một thông tin đăng nhập có hiệu lực vài phút — nên chẳng còn gì được lưu để mà rò. Khi ấy phần bảo mật chuyển sang sống trong chính sách tin cậy của nhà cung cấp, cụ thể là ở claim <code>sub</code> mà nó khớp: <code>repo:org/name:*</code> nhận token từ BẤT KỲ nhánh nào kể cả nhánh một cộng tác viên vừa đẩy lên, còn <code>repo:org/name:ref:refs/heads/main</code> thì chỉ nhận nhánh mặc định. Bản rộng rãi mới là bản hay bị chép từ một bài blog.',
           ),
         }),
 
@@ -1585,26 +1571,26 @@ export default {
         // q39 · đáp án 3
         mcq({
           prompt: B(
-            'Two workflows in this repository set the same key to opposite values:' + code(
-              '# deploy-ghcr.yml\n' +
+            'Two workflows set the same key to opposite values:' + code(
+              '# ci-check.yml\n' +
               'concurrency:\n' +
-              '  group: deploy-ghcr\n' +
+              '  group: ci-check-${{ github.ref }}\n' +
               '  cancel-in-progress: true\n' +
               '\n' +
-              '# desktop-release.yml\n' +
+              '# release-deploy.yml\n' +
               'concurrency:\n' +
-              '  group: desktop-release\n' +
+              '  group: release-deploy\n' +
               '  cancel-in-progress: false',
             ) + 'Which single question decides the value, and does it decide it the same way every time?',
-            'Hai workflow trong kho này đặt cùng một khoá thành hai giá trị ngược nhau:' + code(
-              '# deploy-ghcr.yml\n' +
+            'Hai workflow đặt cùng một khoá thành hai giá trị ngược nhau:' + code(
+              '# ci-check.yml\n' +
               'concurrency:\n' +
-              '  group: deploy-ghcr\n' +
+              '  group: ci-check-${{ github.ref }}\n' +
               '  cancel-in-progress: true\n' +
               '\n' +
-              '# desktop-release.yml\n' +
+              '# release-deploy.yml\n' +
               'concurrency:\n' +
-              '  group: desktop-release\n' +
+              '  group: release-deploy\n' +
               '  cancel-in-progress: false',
             ) + 'Đúng MỘT câu hỏi nào quyết định giá trị ấy, và nó có quyết định theo cùng một cách mỗi lần không?',
           ),
@@ -1614,22 +1600,22 @@ export default {
               'Workflow kích hoạt theo push hay theo dispatch: một cú push có thể bị cú push sau vượt mặt, còn một lần dispatch do con người chọn nên phải được cho chạy xong',
             ),
             B(
-              'Whether the workflow uses a matrix: cancelling a matrix leaves some legs done and some not, so <code>cancel-in-progress</code> must be false whenever <code>strategy</code> is present',
+              'Whether the workflow uses a matrix: canceling a matrix leaves some legs done and some not, so <code>cancel-in-progress</code> must be false whenever <code>strategy</code> is present',
               'Workflow có dùng ma trận hay không: huỷ một ma trận sẽ để lại nhánh xong nhánh chưa, nên <code>cancel-in-progress</code> phải là false mỗi khi có <code>strategy</code>',
             ),
             B(
-              'Neither — it is an inconsistency left by two authors, and the repository should pick one value and apply it to both files for predictability',
-              'Không cái nào — đó là một chỗ thiếu nhất quán do hai tác giả để lại, và kho này nên chọn một giá trị rồi áp cho cả hai tệp cho dễ đoán',
+              'Neither — it is an inconsistency left by two authors, and a repository should pick one value and apply it to both files for predictability',
+              'Không cái nào — đó là một chỗ thiếu nhất quán do hai tác giả để lại, và một kho nên chọn một giá trị rồi áp cho cả hai tệp cho dễ đoán',
             ),
             B(
-              'Whether the run has SIDE EFFECTS that must complete: a superseded deploy should die, but a release halfway through uploading assets must not — and yes, it decides it the same way every time',
-              'Lần chạy ấy có TÁC DỤNG PHỤ bắt buộc phải hoàn tất hay không: một cuộc deploy bị vượt mặt thì nên chết, nhưng một cuộc phát hành đang tải tệp dở thì KHÔNG được — và đúng, nó quyết định theo cùng một cách mỗi lần',
+              'Whether the run has SIDE EFFECTS that must finish: a superseded CI check should be canceled, while a deploy or release mid-flight must not — and it decides the same way every time',
+              'Lần chạy có TÁC DỤNG PHỤ phải hoàn tất không: kiểm CI bị vượt mặt thì huỷ, còn deploy hay phát hành đang chạy thì không — và luật đó luôn áp như nhau',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Same key, opposite values, both correct — which is unusual enough to be worth noticing, because most configuration has a right answer and a wrong one. The deploy case is straightforward: without cancelling, pushing three commits in ten minutes queues three deploys and the only one anybody wants starts twenty minutes late. The release case is the opposite: a cancelled job stops between two steps, wherever it happened to be, and for a release that can mean three of five assets uploaded and a release page that looks complete. So the rule is the side-effect question, and getting the value from a template rather than from that question is how a release gets killed mid-publish. Worth pairing with the group name, which is the other half: a constant group serialises the whole repository and is right for something singular such as a production server; <code>${{ github.workflow }}-${{ github.ref }}</code> is the safest general form; and a group that is too broad reads to everybody as "CI keeps randomly cancelling".',
-            'Cùng một khoá, hai giá trị ngược nhau, cả hai đều ĐÚNG — chuyện đủ lạ để đáng chú ý, vì phần lớn cấu hình chỉ có một đáp án đúng và một đáp án sai. Ca deploy thì thẳng thắn: không huỷ thì đẩy ba commit trong mười phút sẽ xếp hàng ba cuộc deploy và cái duy nhất ai cũng muốn lại khởi động muộn hai mươi phút. Ca phát hành thì ngược lại: một job bị huỷ sẽ dừng GIỮA hai bước, ở đúng chỗ nó đang đứng, và với một cuộc phát hành thì điều đó có thể nghĩa là ba trên năm tệp đã tải lên và một trang phát hành trông như đã đủ. Nên cái luật ở đây là câu hỏi về tác dụng phụ, và lấy giá trị ấy từ một cái mẫu thay vì từ câu hỏi ấy chính là cách một cuộc phát hành bị giết giữa chừng. Đáng ghép cùng với TÊN NHÓM, tức nửa còn lại: một nhóm hằng số tuần tự hoá cả kho và đúng cho thứ gì đó đơn nhất như một máy chủ production; <code>${{ github.workflow }}-${{ github.ref }}</code> là dạng tổng quát an toàn nhất; còn một cái nhóm quá rộng thì với mọi người nó đọc thành "CI cứ tự dưng huỷ lung tung".',
+            'Same key, opposite values, both correct — which is unusual enough to be worth noticing, because most configuration has a right answer and a wrong one. The stateless CI-check case is straightforward: without canceling, pushing three commits to a PR in ten minutes queues three lint/test runs and the only one anybody wants starts late. The deploy or release case is the opposite: a canceled job stops between two steps, wherever it happened to be, which can mean half-applied migrations, a half-swapped container, or three of five release assets uploaded on a page that looks complete. So the rule is the side-effect question, and copying the value from a template rather than asking that question is how a deploy or release gets killed mid-flight. Worth pairing with the group name, which is the other half: a constant group serializes the whole repository and fits a singular target such as production; <code>${{ github.workflow }}-${{ github.ref }}</code> is the safest general form for per-branch CI; and a group that is too broad reads to everybody as "CI keeps randomly canceling".',
+            'Cùng một khoá, hai giá trị ngược nhau, cả hai đều ĐÚNG — chuyện đủ lạ để đáng chú ý, vì phần lớn cấu hình chỉ có một đáp án đúng và một đáp án sai. Ca kiểm CI không trạng thái thì thẳng thắn: không huỷ thì đẩy ba commit lên PR trong mười phút sẽ xếp hàng ba lần lint/test và cái duy nhất ai cũng muốn lại khởi động muộn. Ca deploy hay phát hành thì ngược lại: một job bị huỷ sẽ dừng GIỮA hai bước, ở đúng chỗ nó đang đứng, và điều đó có thể nghĩa là migration áp dở, container tráo dở, hoặc ba trên năm tệp phát hành đã tải lên trên một trang trông như đã đủ. Nên cái luật ở đây là câu hỏi về tác dụng phụ, và chép giá trị từ một cái mẫu thay vì hỏi câu hỏi ấy chính là cách một cuộc deploy hay phát hành bị giết giữa chừng. Đáng ghép cùng với TÊN NHÓM, tức nửa còn lại: một nhóm hằng số tuần tự hoá cả kho và hợp với đích đơn nhất như production; <code>${{ github.workflow }}-${{ github.ref }}</code> là dạng tổng quát an toàn nhất cho CI theo nhánh; còn một cái nhóm quá rộng thì với mọi người nó đọc thành "CI cứ tự dưng huỷ lung tung".',
           ),
         }),
 
@@ -1753,8 +1739,8 @@ export default {
               '134 là một cú hỏng chung của công cụ với một mã phi chuẩn, nên con số ấy không mang thông tin gì và chỉ đầu ra của chính công cụ mới gọi tên được nguyên nhân',
             ),
             B(
-              '134 = 128 + 6 = SIGABRT — the process ABORTED ITSELF, which for Node means V8 hit its heap ceiling; 137 = 128 + 9 = SIGKILL, something killed it from outside',
-              '134 = 128 + 6 = SIGABRT — tiến trình TỰ BỎ CUỘC, mà với Node nghĩa là V8 đụng trần heap; 137 = 128 + 9 = SIGKILL, tức thứ khác giết nó từ bên ngoài',
+              '134 = 128 + 6 = SIGABRT — the process ABORTED ITSELF, which for Node usually means V8 hit its heap ceiling; 137 = 128 + 9 = SIGKILL, something killed it from outside',
+              '134 = 128 + 6 = SIGABRT — tiến trình TỰ BỎ CUỘC, mà với Node thường là V8 đụng trần heap; 137 = 128 + 9 = SIGKILL, tức thứ khác giết nó từ bên ngoài',
             ),
             B(
               '134 means the runner cancelled the job after <code>timeout-minutes</code> expired, and 137 means the six-hour ceiling was reached instead, which is why the two look similar',
@@ -1763,8 +1749,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'The 128 + n family is the one worth recognising on sight: subtract 128 and you have the signal number. Measured above, <code>kill -ABRT</code> gives 134 and <code>kill -KILL</code> gives 137, and squeezing a Node process with <code>--max-old-space-size=40</code> reproduces the 134 exactly, printing <code>FATAL ERROR: Reached heap limit</code>. So the chain is established rather than assumed: V8 cannot allocate, V8 calls <code>abort()</code>, SIGABRT, 128 + 6. The distinction from 137 matters because they need opposite fixes. 134 is the process hitting a limit it knows about, raised with <code>--max-old-space-size</code> or removed by reducing peak heap use; 137 is the machine running out of real memory, and raising the V8 limit makes that <em>worse</em>. Two more are worth memorising from the same table: 127 means the shell never found the command, and 126 means it found it and could not execute it — almost always a missing <code>chmod +x</code>. Neither is a bug in your program, because your program never ran.',
-            'Họ 128 + n mới là họ đáng nhận ra ngay từ cái nhìn đầu: trừ 128 đi là ra số hiệu tín hiệu. Đo ở trên, <code>kill -ABRT</code> cho 134 còn <code>kill -KILL</code> cho 137, và bóp một tiến trình Node bằng <code>--max-old-space-size=40</code> tái lập chính xác con số 134, kèm dòng <code>FATAL ERROR: Reached heap limit</code>. Nên chuỗi nhân quả được XÁC LẬP chứ không phải phỏng đoán: V8 không cấp phát được, V8 gọi <code>abort()</code>, SIGABRT, 128 + 6. Sự phân biệt với 137 quan trọng vì hai cái cần hai cách chữa NGƯỢC nhau. 134 là tiến trình đụng một cái trần mà nó BIẾT, nâng lên bằng <code>--max-old-space-size</code> hoặc gỡ bỏ bằng cách giảm đỉnh dùng heap; 137 là cái MÁY hết bộ nhớ thật, và nâng trần V8 lên chỉ làm chuyện đó TỆ HƠN. Hai con số nữa trong cùng bảng đáng thuộc: 127 nghĩa là shell chưa bao giờ TÌM THẤY câu lệnh, còn 126 nghĩa là nó tìm thấy mà không chạy được — gần như luôn là thiếu một cú <code>chmod +x</code>. Cả hai đều không phải lỗi trong chương trình của bạn, vì chương trình của bạn chưa hề chạy.',
+            'The 128 + n family is the one worth recognizing on sight: subtract 128 and you have the signal number. Measured above, <code>kill -ABRT</code> gives 134 and <code>kill -KILL</code> gives 137, and squeezing a Node process with <code>--max-old-space-size=40</code> reproduces the 134 exactly, printing <code>FATAL ERROR: Reached heap limit</code>. In Node builds, 134 is most often V8 calling <code>abort()</code> after hitting its heap ceiling (though a failed native assertion or C++ abort can also raise SIGABRT). The distinction from 137 matters because they need opposite fixes. 134 is the process hitting a limit it knows about, raised with <code>--max-old-space-size</code> or removed by reducing peak heap use; 137 is the machine running out of real memory, and raising the V8 limit makes that <em>worse</em>. Two more are worth memorizing from the same table: 127 means the shell never found the command, and 126 means it found it and could not execute it — almost always a missing <code>chmod +x</code>. Neither is a bug in your program, because your program never ran.',
+            'Họ 128 + n mới là họ đáng nhận ra ngay từ cái nhìn đầu: trừ 128 đi là ra số hiệu tín hiệu. Đo ở trên, <code>kill -ABRT</code> cho 134 còn <code>kill -KILL</code> cho 137, và bóp một tiến trình Node bằng <code>--max-old-space-size=40</code> tái lập chính xác con số 134, kèm dòng <code>FATAL ERROR: Reached heap limit</code>. Trong các bản dựng Node, 134 thường nhất là do V8 gọi <code>abort()</code> khi đụng trần heap (dù một assertion hay lệnh abort trong mã native cũng có thể phát SIGABRT). Sự phân biệt với 137 quan trọng vì hai cái cần hai cách chữa NGƯỢC nhau. 134 là tiến trình đụng một cái trần mà nó BIẾT, nâng lên bằng <code>--max-old-space-size</code> hoặc gỡ bỏ bằng cách giảm đỉnh dùng heap; 137 là cái MÁY hết bộ nhớ thật, và nâng trần V8 lên chỉ làm chuyện đó TỆ HƠN. Hai con số nữa trong cùng bảng đáng thuộc: 127 nghĩa là shell chưa bao giờ TÌM THẤY câu lệnh, còn 126 nghĩa là nó tìm thấy mà không chạy được — gần như luôn là thiếu một cú <code>chmod +x</code>. Cả hai đều không phải lỗi trong chương trình của bạn, vì chương trình của bạn chưa hề chạy.',
           ),
         }),
 
@@ -1788,8 +1774,8 @@ export default {
           ),
           options: [
             B(
-              'A pipeline reports the exit code of its LAST command, so any measurement or gate piped into anything loses the code — capture it with <code>RC=$?</code> on the very next line, or use <code>pipefail</code>',
-              'Một đường ống báo mã thoát của lệnh CUỐI, nên mọi phép đo hay chốt chặn đưa qua ống đều mất mã ấy — hãy bắt nó bằng <code>RC=$?</code> ngay ở dòng kế tiếp, hoặc dùng <code>pipefail</code>',
+              'A pipeline reports the exit code of its LAST command, so piping a gate loses the failure — enable <code>pipefail</code> (e.g. <code>shell: bash</code>), read <code>${PIPESTATUS[0]}</code>, or avoid the pipe',
+              'Một đường ống báo mã thoát của lệnh CUỐI, nên đưa chốt chặn qua ống sẽ mất mã lỗi — hãy bật <code>pipefail</code> (như <code>shell: bash</code>), đọc <code>${PIPESTATUS[0]}</code>, hoặc bỏ ống',
             ),
             B(
               'Tools that write to stderr lose their exit code when stdout is redirected, which is why the fix is <code>2&gt;&amp;1</code> before the pipe rather than a shell option',
@@ -1806,8 +1792,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Same command, two answers: 134 and 0. The shell reports the status of the last command in a pipeline, and <code>tail</code> almost always succeeds. That is a default, not a quirk of any particular tool, which is why it caught this course three times in three unrelated measurements — <code>bash -e</code> through a <code>grep</code> reported 0 and made <code>set -e</code> look broken; <code>grep -c</code> counted matching <em>lines</em> and undercounted by nine; and here a <code>tail</code> turned a heap crash into a success. It is also why <code>shell: bash</code>, which adds <code>pipefail</code>, is the highest-value one-line change in most workflow files, and why a step that gates on something must never end in a pipe. Three ways to keep the code: <code>shell: bash</code> for the whole step, <code>RC=$?</code> on the line immediately after the command, or <code>${PIPESTATUS[@]}</code>, which holds every stage\'s status and is the manual version of what <code>pipefail</code> automates.',
-            'Cùng một câu lệnh, hai câu trả lời: 134 và 0. Shell báo trạng thái của lệnh CUỐI trong một đường ống, mà <code>tail</code> thì gần như luôn thành công. Đó là một MẶC ĐỊNH chứ không phải nét lạ của riêng công cụ nào, và vì thế nó đã cắn khoá học này ba lần trong ba phép đo chẳng liên quan gì tới nhau — <code>bash -e</code> đi qua một <code>grep</code> báo 0 và làm <code>set -e</code> trông như hỏng; <code>grep -c</code> đếm DÒNG khớp nên thiếu mất chín; và ở đây một cú <code>tail</code> biến một cú sập heap thành một cú thành công. Đó cũng là lý do <code>shell: bash</code>, thứ thêm <code>pipefail</code> vào, là thay đổi một dòng có giá trị cao nhất trong phần lớn tệp workflow, và là lý do một bước đóng vai chốt chặn thì tuyệt đối không được kết thúc bằng một dấu ống. Ba cách giữ lại mã thoát: <code>shell: bash</code> cho cả bước, <code>RC=$?</code> ở dòng NGAY SAU câu lệnh, hoặc <code>${PIPESTATUS[@]}</code> vốn giữ trạng thái của mọi chặng và là bản làm tay của thứ <code>pipefail</code> tự động hoá.',
+            'Same command, two answers: 134 and 0. The shell reports the status of the last command in a pipeline, and <code>tail</code> almost always succeeds. That is a default, not a quirk of any particular tool, which is why it caught this course three times in three unrelated measurements — <code>bash -e</code> through a <code>grep</code> reported 0 and made <code>set -e</code> look broken; <code>grep -c</code> counted matching <em>lines</em> and undercounted by nine; and here a <code>tail</code> turned a heap crash into a success. Note that writing <code>RC=$?</code> on the line right after a pipeline still captures <code>tail</code>\'s 0, not <code>node</code>\'s 134. Three ways that actually preserve the code: <code>shell: bash</code> (which turns on <code>pipefail</code>) for the whole step, reading <code>${PIPESTATUS[0]}</code> right after the pipeline, or avoiding the pipe altogether (redirect to a file, capture <code>RC=$?</code> on the next line, then inspect the file).',
+            'Cùng một câu lệnh, hai câu trả lời: 134 và 0. Shell báo trạng thái của lệnh CUỐI trong một đường ống, mà <code>tail</code> thì gần như luôn thành công. Đó là một MẶC ĐỊNH chứ không phải nét lạ của riêng công cụ nào, và vì thế nó đã cắn khoá học này ba lần trong ba phép đo chẳng liên quan gì tới nhau — <code>bash -e</code> đi qua một <code>grep</code> báo 0 và làm <code>set -e</code> trông như hỏng; <code>grep -c</code> đếm DÒNG khớp nên thiếu mất chín; và ở đây một cú <code>tail</code> biến một cú sập heap thành một cú thành công. Lưu ý rằng viết <code>RC=$?</code> ở dòng ngay sau đường ống vẫn chỉ bắt mã 0 của <code>tail</code> chứ không bắt được 134 của <code>node</code>. Ba cách thật sự giữ lại được mã thoát: <code>shell: bash</code> (bật <code>pipefail</code>) cho cả bước, đọc <code>${PIPESTATUS[0]}</code> ngay sau đường ống, hoặc bỏ hẳn dấu ống (ghi đầu ra ra tệp, bắt <code>RC=$?</code> ở dòng kế tiếp rồi mới đọc tệp).',
           ),
         }),
 
@@ -1857,16 +1843,16 @@ export default {
           prompt: B(
             'A release run went red. Applying the triage order without opening a log:' + code(
               '1. thoi luong: 334s (TB thanh cong 458s) -> hong GIUA CHUNG\n' +
-              '2. khong hong: kiem tra ma, dung Linux, dung Windows -> ba job xanh\n' +
+              '2. khong hong: kiem tra ma, dung Linux, dung Windows xanh; cong bo BI BO QUA\n' +
               '3. ma tran: CHI macOS do -> khac biet NEN TANG\n' +
               '4. ma thoat: 134 -> V8 het heap',
-            ) + 'What is the value of doing steps 1–4 before step 6, "read the failing step\'s log"?',
+            ) + 'What is the value of doing steps 1–4 before opening the failing step\'s log?',
             'Một lần chạy phát hành bị đỏ. Áp dụng thứ tự phân loại mà chưa mở log nào:' + code(
               '1. thoi luong: 334s (TB thanh cong 458s) -> hong GIUA CHUNG\n' +
-              '2. khong hong: kiem tra ma, dung Linux, dung Windows -> ba job xanh\n' +
+              '2. khong hong: kiem tra ma, dung Linux, dung Windows xanh; cong bo BI BO QUA\n' +
               '3. ma tran: CHI macOS do -> khac biet NEN TANG\n' +
               '4. ma thoat: 134 -> V8 het heap',
-            ) + 'Làm các bước 1–4 trước bước 6 là "đọc log của bước hỏng" thì có giá trị gì?',
+            ) + 'Làm các bước 1–4 trước khi mở log của bước hỏng thì có giá trị gì?',
           ),
           options: [
             B(
@@ -1888,8 +1874,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Steps 1 through 4 arrived at "the macOS build ran out of memory in V8" without opening a log, and step 6 confirmed it in one line. That is the shape triage should take, because each earlier step costs seconds and rules out a whole category. Duration says <em>how</em> it failed — much shorter than usual means something bailed early, much longer means something hung, and this repository\'s failed release runs took 80 and 334 seconds against a 458-second success average. The list of jobs that did <em>not</em> fail tells you how far the failure spread, and it is where the most common waste happens: a red publish job with three red builds upstream has one failure, not four, and reading a skipped job\'s log is fifteen minutes on something that never ran. The matrix column is a fingerprint that names the axis. And the exit code often names the fix by itself. The two shortcuts that break the order are opening the log first and re-running before reading — the button is a repair, not a diagnosis.',
-            'Các bước 1 tới 4 đã đi tới kết luận "bản dựng macOS hết bộ nhớ trong V8" mà chưa mở log nào, còn bước 6 chỉ xác nhận nó trong một dòng. Đó là hình dạng mà việc phân loại nên có, vì mỗi bước sớm hơn tốn vài giây và loại bỏ được cả một nhóm khả năng. Thời lượng nói CÁCH nó hỏng — ngắn hơn thường lệ nhiều nghĩa là có thứ bỏ cuộc sớm, dài hơn nhiều nghĩa là có thứ bị treo, và các lần chạy phát hành hỏng của kho này mất 80 và 334 giây so với mức trung bình thành công 458 giây. Danh sách những job KHÔNG hỏng cho bạn biết cú hỏng lan tới đâu, và đó là chỗ lãng phí phổ biến nhất: một job công bố đỏ với ba job dựng đỏ phía trên chỉ có MỘT cú hỏng chứ không phải bốn, và đọc log của một job bị bỏ qua là mười lăm phút dành cho thứ chưa từng chạy. Cột ma trận là một dấu vân tay gọi tên cái TRỤC khác biệt. Còn mã thoát thì thường tự nó đã gọi tên cách vá. Hai lối tắt phá vỡ thứ tự này là mở log trước và chạy lại trước khi đọc — cái nút ấy là công cụ SỬA CHỮA chứ không phải công cụ chẩn đoán.',
+            'Steps 1 through 4 arrived at "the macOS build ran out of memory in V8" without opening a log, and opening the log confirmed it in one line. That is the shape triage should take, because each earlier step costs seconds and rules out a whole category. Duration says <em>how</em> it failed — much shorter than usual means something bailed early, much longer means something hung, and this repository\'s failed release runs took 80 and 334 seconds against a 458-second success average. The list of jobs that did <em>not</em> fail tells you how far the failure spread, and it is where the most common waste happens: a red publish job with three red builds upstream has one failure, not four, and reading a skipped job\'s log is fifteen minutes on something that never ran. The matrix column is a fingerprint that names the axis. And the exit code often names the fix by itself. The two shortcuts that break the order are opening the log first and re-running before reading — the button is a repair, not a diagnosis.',
+            'Các bước 1 tới 4 đã đi tới kết luận "bản dựng macOS hết bộ nhớ trong V8" mà chưa mở log nào, còn việc mở log chỉ xác nhận nó trong một dòng. Đó là hình dạng mà việc phân loại nên có, vì mỗi bước sớm hơn tốn vài giây và loại bỏ được cả một nhóm khả năng. Thời lượng nói CÁCH nó hỏng — ngắn hơn thường lệ nhiều nghĩa là có thứ bỏ cuộc sớm, dài hơn nhiều nghĩa là có thứ bị treo, và các lần chạy phát hành hỏng của kho này mất 80 và 334 giây so với mức trung bình thành công 458 giây. Danh sách những job KHÔNG hỏng cho bạn biết cú hỏng lan tới đâu, và đó là chỗ lãng phí phổ biến nhất: một job công bố đỏ với ba job dựng đỏ phía trên chỉ có MỘT cú hỏng chứ không phải bốn, và đọc log của một job bị bỏ qua là mười lăm phút dành cho thứ chưa từng chạy. Cột ma trận là một dấu vân tay gọi tên cái TRỤC khác biệt. Còn mã thoát thì thường tự nó đã gọi tên cách vá. Hai lối tắt phá vỡ thứ tự này là mở log trước và chạy lại trước khi đọc — cái nút ấy là công cụ SỬA CHỮA chứ không phải công cụ chẩn đoán.',
           ),
         }),
 
@@ -1954,8 +1940,8 @@ export default {
           ),
           options: [
             B(
-              'That the swap should have been gated on a health check — the outage lasted seven minutes because nothing verified the container after the swap, and a health check is the fix',
-              'Rằng cú tráo lẽ ra phải bị chặn bởi một phép kiểm sức khoẻ — sự cố kéo dài bảy phút vì chẳng có gì xác minh container sau khi tráo, và một health check là cách chữa',
+              'That the check belongs ONLY after the swap on production — a build pipeline cannot test whether an image boots, so only a live health check on the server can catch a libc mismatch',
+              'Rằng phép kiểm CHỈ thuộc về chỗ sau khi tráo trên production — pipeline dựng không kiểm được ảnh có khởi động không, nên chỉ health check trực tiếp trên máy chủ mới bắt được lỗi lệch libc',
             ),
             B(
               'That the base image should never be Alpine in production, because musl-linked images cannot run prebuilt native binaries and the mismatch is unavoidable rather than accidental',
@@ -1972,8 +1958,8 @@ export default {
           ],
           correct: 3,
           explanation: EX(
-            'Three separate stages reported success and the artifact ran nowhere. The build machine and the deploy machine agreed the image was valid; the runtime disagreed. That is why the check that was added is a libc-versus-engine assertion placed <em>before the push</em> — a different place buys a different guarantee, and catching it at deploy time means the bad image already exists and somebody is already waiting. The same chapter carries two neighbouring rules from the same reasoning. <code>--no-build</code> on the compose command at the target is one word that removes an entire failure mode: without it, compose is allowed to build if it thinks it needs to, and the moment that happens the production host is a build server competing with its own database for disk — which is how a deploy once failed with <code>no space left on device</code> at 1.8 GB free. And a deploy that only hits <code>/health</code> proves the router mounted, not that a route this deploy changed still works; the smoke test that catches that is an unauthenticated curl of core routes, failing on any 404.',
-            'Ba chặng riêng biệt cùng báo thành công và cái hiện vật thì chẳng chạy được ở đâu. Máy dựng và máy deploy đồng ý rằng ảnh hợp lệ; môi trường chạy thì không đồng ý. Vì thế phép kiểm được thêm vào là một khẳng định libc-đối-engine đặt ở chỗ TRƯỚC KHI ĐẨY — chỗ khác nhau mua một bảo đảm khác nhau, và bắt được nó lúc deploy thì cái ảnh xấu đã tồn tại rồi và đã có người đang chờ. Cũng chương ấy mang theo hai luật hàng xóm rút ra từ cùng một lý lẽ. <code>--no-build</code> trên câu lệnh compose ở máy đích là MỘT chữ gỡ bỏ được cả một kiểu hỏng: không có nó thì compose được PHÉP dựng nếu nó nghĩ nó cần, và ngay khoảnh khắc đó máy chủ production trở thành một máy dựng tranh đĩa với chính cơ sở dữ liệu của nó — và đó là cách một cuộc deploy từng hỏng với <code>no space left on device</code> khi đĩa còn 1,8 GB. Còn một cuộc deploy chỉ gõ vào <code>/health</code> thì chứng minh được router đã mount chứ không chứng minh được một route mà chính cuộc deploy ấy vừa đổi còn chạy; phép kiểm bắt được chuyện đó là một cú curl KHÔNG xác thực lên các route lõi, và hỏng ngay khi gặp bất kỳ 404 nào.',
+            'Three separate stages reported success and the artifact ran nowhere. The build machine and the deploy machine agreed the image was valid; the runtime disagreed. That is why the check that was added is a libc-versus-engine assertion placed <em>before the push</em> — a different place buys a different guarantee, and waiting for a post-swap health check (Option 1) means the broken image has already been pushed and deployed to production before anything notices. The same chapter carries two neighboring rules from the same reasoning. <code>--no-build</code> on the compose command at the target is one word that removes an entire failure mode: without it, compose is allowed to build if it thinks it needs to, and the moment that happens the production host is a build server competing with its own database for disk — which is how a deploy once failed with <code>no space left on device</code> at 1.8 GB free. And a deploy that only hits <code>/health</code> proves the router mounted, not that a route this deploy changed still works; the smoke test that catches that is an unauthenticated curl of core routes, failing on any 404.',
+            'Ba chặng riêng biệt cùng báo thành công và cái hiện vật thì chẳng chạy được ở đâu. Máy dựng và máy deploy đồng ý rằng ảnh hợp lệ; môi trường chạy thì không đồng ý. Vì thế phép kiểm được thêm vào là một khẳng định libc-đối-engine đặt ở chỗ TRƯỚC KHI ĐẨY — chỗ khác nhau mua một bảo đảm khác nhau, còn đợi tới health check sau khi tráo (phương án 1) nghĩa là cái ảnh hỏng đã bị đẩy lên registry và đổ ra production rồi mới phát hiện. Cũng chương ấy mang theo hai luật hàng xóm rút ra từ cùng một lý lẽ. <code>--no-build</code> trên câu lệnh compose ở máy đích là MỘT chữ gỡ bỏ được cả một kiểu hỏng: không có nó thì compose được PHÉP dựng nếu nó nghĩ nó cần, và ngay khoảnh khắc đó máy chủ production trở thành một máy dựng tranh đĩa với chính cơ sở dữ liệu của nó — và đó là cách một cuộc deploy từng hỏng với <code>no space left on device</code> khi đĩa còn 1,8 GB. Còn một cuộc deploy chỉ gõ vào <code>/health</code> thì chứng minh được router đã mount chứ không chứng minh được một route mà chính cuộc deploy ấy vừa đổi còn chạy; phép kiểm bắt được chuyện đó là một cú curl KHÔNG xác thực lên các route lõi, và hỏng ngay khi gặp bất kỳ 404 nào.',
           ),
         }),
 
@@ -1982,14 +1968,14 @@ export default {
         // q48 · đáp án 0
         mcq({
           prompt: B(
-            'On 2026-07-02 two features broke at once and both survived a fresh login, which made a shared auth bug the obvious hypothesis. Two unauthenticated requests settled it:' + code(
+            'On 2026-07-02 two features (both with a <code>GET</code>/<code>HEAD</code> route at the exact paths below in source) broke at once and survived a fresh login, making a shared auth bug the obvious hypothesis. Two unauthenticated requests settled it:' + code(
               '$ curl -sI https://api.cuongthai.com/api/v1/gifs\n' +
               'HTTP/1.1 404 Not Found\n' +
               '\n' +
               '$ curl -sI https://api.cuongthai.com/api/v1/messages/threads\n' +
               'HTTP/1.1 401 Unauthorized',
             ) + 'What did those two numbers establish?',
-            'Ngày 02/07/2026 hai chức năng chết cùng lúc và cả hai sống sót qua một lần đăng nhập lại, khiến một con bọ xác thực dùng chung thành giả thuyết hiển nhiên. Hai yêu cầu KHÔNG xác thực đã dứt điểm chuyện đó:' + code(
+            'Ngày 02/07/2026 hai chức năng (mã nguồn đều có route <code>GET</code>/<code>HEAD</code> ở đúng hai đường dẫn dưới đây) chết cùng lúc và sống sót qua một lần đăng nhập lại, khiến một con bọ xác thực dùng chung thành giả thuyết hiển nhiên. Hai yêu cầu KHÔNG xác thực đã dứt điểm chuyện đó:' + code(
               '$ curl -sI https://api.cuongthai.com/api/v1/gifs\n' +
               'HTTP/1.1 404 Not Found\n' +
               '\n' +
@@ -1999,8 +1985,8 @@ export default {
           ),
           options: [
             B(
-              'That the two symptoms are unrelated: 401 means the route is MOUNTED and needs auth, 404 means it is NOT mounted — the fingerprint of a stale build, and the auth theory died in one command',
-              'Rằng hai triệu chứng KHÔNG liên quan tới nhau: 401 nghĩa là route ĐÃ MOUNT và cần xác thực, 404 nghĩa là nó CHƯA mount — dấu vân tay của một bản dựng CŨ, và giả thuyết xác thực chết trong một câu lệnh',
+              'That the two symptoms are unrelated: on this <code>/api/v1</code> prefix, 404 shows <code>/gifs</code> is NOT mounted (a stale build) while 401 shows <code>/messages/threads</code> reached auth — killing the shared-auth theory',
+              'Rằng hai triệu chứng KHÔNG liên quan tới nhau: trên cùng tiền tố <code>/api/v1</code> này, 404 cho thấy <code>/gifs</code> CHƯA mount (bản dựng cũ) còn 401 cho thấy <code>/messages/threads</code> đã chạm tầng xác thực — bác bỏ giả thuyết lỗi auth chung',
             ),
             B(
               'That both routes are broken in the same way and the difference in code is a middleware ordering detail, so a single fix to the auth layer would restore both features',
@@ -2017,8 +2003,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Two failures with a plausible shared cause is a hypothesis, not a fact, and one measurement per symptom is enough to test it. The GIF endpoint answered 404 — the router had no handler for that path, because the image on the server did not contain the compiled route file. The messages endpoint answered 401 — mounted, just requiring auth, and the "disappearing" chats turned out to be a per-viewer <code>deletedAt</code> filter working exactly as designed. Two symptoms, one theory, and a single command showed they were unrelated. The reading rule is worth memorising: 200 means mounted and public, 401 means mounted and needs auth, 403 means mounted and you are refused, and 404 means <em>not mounted</em> — the specific fingerprint of a stale or partial build. This repository codified it as a post-deploy smoke test that fails the deploy on any 404. Note also what is <em>not</em> a diagnostic tool: a browser retries, follows redirects, applies cookies and runs JavaScript, so it is the worst possible instrument for isolating a fault and the default one for reporting it.',
-            'Hai cú hỏng có một nguyên nhân chung nghe hợp lý là một GIẢ THUYẾT chứ không phải một sự thật, và mỗi triệu chứng một phép đo là đủ để kiểm nó. Điểm cuối GIF trả 404 — router không có bộ xử lý nào cho đường dẫn ấy, vì cái ảnh trên máy chủ không chứa tệp route đã biên dịch. Điểm cuối tin nhắn trả 401 — đã mount, chỉ là đòi xác thực, và mấy cuộc trò chuyện "biến mất" hoá ra là một bộ lọc <code>deletedAt</code> theo từng người xem đang chạy đúng như thiết kế. Hai triệu chứng, một giả thuyết, và một câu lệnh duy nhất cho thấy chúng chẳng liên quan gì tới nhau. Luật đọc số đáng thuộc lòng: 200 là đã mount và công khai, 401 là đã mount và cần xác thực, 403 là đã mount và bạn bị từ chối, còn 404 là CHƯA MOUNT — dấu vân tay riêng của một bản dựng cũ hoặc dở dang. Kho này đã mã hoá nó thành một smoke test sau deploy, và cuộc deploy hỏng ngay khi gặp bất kỳ 404 nào. Cũng lưu ý thứ KHÔNG phải công cụ chẩn đoán: một trình duyệt tự thử lại, đi theo chuyển hướng, áp cookie và chạy JavaScript, nên nó là dụng cụ tệ nhất có thể để cô lập một lỗi và lại là dụng cụ mặc định để báo cáo lỗi ấy.',
+            'Two failures with a plausible shared cause is a hypothesis, not a fact, and one measurement per symptom is enough to test it. The GIF endpoint answered 404 — the router had no handler for that path, because the image on the server did not contain the compiled route file. That 404 on <code>/api/v1/gifs</code> also rules out a global prefix-level auth middleware (which would return 401 even for missing paths), so the 401 on <code>/api/v1/messages/threads</code> confirms that route is mounted and simply requires auth; the "disappearing" chats turned out to be a per-viewer <code>deletedAt</code> filter working as designed. Two symptoms, one theory, and a single pair of curls showed they were unrelated. With per-route auth, the reading rule is: 200 means mounted and public, 401 means mounted and needs auth, 403 means mounted and refused, and 404 means <em>not mounted</em> — the fingerprint of a stale or partial build. This repository codified it as a post-deploy smoke test that fails the deploy on any 404. Note also what is <em>not</em> a diagnostic tool: a browser retries, follows redirects, applies cookies and runs JavaScript, so it is the worst possible instrument for isolating a fault and the default one for reporting it.',
+            'Hai cú hỏng có một nguyên nhân chung nghe hợp lý là một GIẢ THUYẾT chứ không phải một sự thật, và mỗi triệu chứng một phép đo là đủ để kiểm nó. Điểm cuối GIF trả 404 — router không có bộ xử lý nào cho đường dẫn ấy, vì cái ảnh trên máy chủ không chứa tệp route đã biên dịch. Chính kết quả 404 trên <code>/api/v1/gifs</code> cũng loại trừ khả năng có middleware xác thực gắn toàn cục theo tiền tố (vốn sẽ trả 401 cho cả đường dẫn không tồn tại), nên mã 401 ở <code>/api/v1/messages/threads</code> xác nhận route ấy đã mount và chỉ đòi xác thực; mấy cuộc trò chuyện "biến mất" hoá ra là bộ lọc <code>deletedAt</code> theo từng người xem đang chạy đúng thiết kế. Hai triệu chứng, một giả thuyết, và một cặp lệnh curl cho thấy chúng chẳng liên quan tới nhau. Khi xác thực gắn theo route, luật đọc là: 200 là đã mount và công khai, 401 là đã mount và cần xác thực, 403 là đã mount và bị từ chối, còn 404 là CHƯA MOUNT — dấu vân tay của một bản dựng cũ hoặc dở dang. Kho này đã mã hoá nó thành một smoke test sau deploy, và cuộc deploy hỏng ngay khi gặp bất kỳ 404 nào. Cũng lưu ý thứ KHÔNG phải công cụ chẩn đoán: một trình duyệt tự thử lại, đi theo chuyển hướng, áp cookie và chạy JavaScript, nên nó là dụng cụ tệ nhất có thể để cô lập một lỗi và lại là dụng cụ mặc định để báo cáo lỗi ấy.',
           ),
         }),
 
@@ -2027,41 +2013,43 @@ export default {
           prompt: B(
             'On 2026-08-08 a Prisma enum value was renamed. The whole pre-push checklist passed and the seed broke on production:' + code(
               'Thay doi: enum ContentType.CODE -> CODE_REVIEW\n' +
-              '  npx tsc --noEmit                -> XANH\n' +
+              '  npx tsc --noEmit                -> XANH  (tsconfig.json exclude prisma/)\n' +
               '  (cd frontend && tsc && build)   -> XANH\n' +
               '  npx prisma format / generate    -> XANH\n' +
+              'prisma/seed.ts: tu viet `type ContentType = \'CODE\' | ...` (khong import @prisma/client), chen qua $executeRaw\n' +
               'Deploy production -> npx prisma db seed HONG',
-            ) + 'Which pair of decisions produced the hole, and what does the fix have to be?',
+            ) + 'Why did the hole stay invisible to the checklist, and what does the fix have to cover?',
             'Ngày 08/08/2026 một giá trị enum của Prisma được đổi tên. Toàn bộ pre-push checklist đều qua và seed vỡ trên production:' + code(
               'Thay doi: enum ContentType.CODE -> CODE_REVIEW\n' +
-              '  npx tsc --noEmit                -> XANH\n' +
+              '  npx tsc --noEmit                -> XANH  (tsconfig.json exclude prisma/)\n' +
               '  (cd frontend && tsc && build)   -> XANH\n' +
               '  npx prisma format / generate    -> XANH\n' +
+              'prisma/seed.ts: tu viet `type ContentType = \'CODE\' | ...` (khong import @prisma/client), chen qua $executeRaw\n' +
               'Deploy production -> npx prisma db seed HONG',
-            ) + 'Cặp quyết định nào đã đẻ ra cái lỗ hổng, và bản vá bắt buộc phải là gì?',
+            ) + 'Vì sao lỗ hổng lọt qua checklist, và bản vá bắt buộc phải sửa những gì?',
           ),
           options: [
             B(
-              '<code>prisma generate</code> was run before the schema was saved, so the client was stale; regenerating and re-running the checklist in the right order closes it',
-              '<code>prisma generate</code> chạy trước khi lược đồ được lưu, nên client bị cũ; sinh lại rồi chạy lại checklist theo đúng thứ tự là bịt được',
+              'Only add a <code>tsconfig.seed.json</code> that covers <code>prisma/</code> — once TypeScript opens <code>seed.ts</code>, it will catch the renamed enum value against the generated client automatically',
+              'Chỉ cần thêm <code>tsconfig.seed.json</code> phủ thư mục <code>prisma/</code> — một khi TypeScript mở <code>seed.ts</code>, nó sẽ tự bắt được giá trị enum đổi tên so với client mới sinh',
             ),
             B(
-              '<code>tsconfig.json</code> excluded <code>prisma/</code> AND the seed hand-wrote its own copy of the enum union, so it type-checked against itself — and BOTH have to change, either alone leaves the hole open',
-              '<code>tsconfig.json</code> loại trừ <code>prisma/</code> VÀ tệp seed tự chép tay một bản union của enum, nên nó tự kiểm với chính nó — và PHẢI sửa CẢ HAI, sửa một cái thôi thì cái lỗ vẫn còn',
+              'Change BOTH: type-check <code>prisma/</code> AND import the enum from <code>@prisma/client</code> — either change alone still lets the stale value slip past the checklist',
+              'Phải sửa CẢ HAI: đưa <code>prisma/</code> vào diện kiểm kiểu VÀ import enum từ <code>@prisma/client</code> — chỉ sửa một vế thì giá trị cũ vẫn lọt qua checklist',
             ),
             B(
-              'The rename belonged in a migration that failed to deploy, so the database still carried the old enum value while the code carried the new one — the seed is a symptom rather than the cause',
-              'Cú đổi tên thuộc về một migration deploy hỏng, nên cơ sở dữ liệu vẫn mang giá trị enum cũ trong khi mã mang giá trị mới — tệp seed chỉ là triệu chứng chứ không phải nguyên nhân',
+              'Only replace the hand-written union in <code>seed.ts</code> with the Prisma import — once the types point to the schema, <code>npx prisma generate</code> will reject the stale seed before push',
+              'Chỉ cần thay union viết tay trong <code>seed.ts</code> bằng import từ Prisma — một khi kiểu đã nối vào lược đồ, <code>npx prisma generate</code> sẽ chặn tệp seed cũ trước khi push',
             ),
             B(
-              'The seed script was not marked as ESM, so Node resolved a stale compiled copy from <code>dist/</code>; setting the module type makes the checklist cover it automatically',
-              'Script seed không được đánh dấu là ESM, nên Node phân giải nhầm một bản đã biên dịch cũ trong <code>dist/</code>; đặt kiểu module là checklist tự động phủ tới nó',
+              'Reorder the checklist so <code>prisma generate</code> runs before <code>tsc --noEmit</code> — the checks only passed because TypeScript read an outdated generated client',
+              'Đổi thứ tự checklist để <code>prisma generate</code> chạy trước <code>tsc --noEmit</code> — các phép kiểm qua được chỉ vì TypeScript đọc nhầm bản client sinh từ trước',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'Two decisions that each make sense alone combine into a hole. The main <code>tsconfig.json</code> has <code>rootDir: ./src</code> and the seed lives under <code>prisma/</code>, so including it would force unrelated compilation — into <code>exclude</code> it went, and <code>tsc --noEmit</code> literally never opened the file. And the seed carried a hand-written copy of the enum union, so it type-checked against itself: rename <code>CODE</code> in the schema and the string literals in the seed stayed perfectly consistent with the union in the seed. The fix is necessarily both. Adding a <code>tsconfig.seed.json</code> without removing the duplicated union just type-checks the false type in two places instead of one; removing the union without adding the check leaves the error to surface at runtime, exactly as it did. The generalisable statement is that a checklist has <em>coverage</em> — the set of files it actually examines — and a codebase has <em>surface</em>, and every file in the gap can break without the checklist noticing. A green checklist is evidence about the files it opened, and nothing else. Type-checking is also not running, which is why <code>prisma db seed</code> against a local database joined the list.',
-            'Hai quyết định mà xét riêng thì cái nào cũng hợp lý, gộp lại thành một cái lỗ. Tệp <code>tsconfig.json</code> chính có <code>rootDir: ./src</code> còn seed thì nằm dưới <code>prisma/</code>, nên đưa nó vào sẽ kéo theo cả đống biên dịch chẳng liên quan — thế là nó rơi vào <code>exclude</code>, và <code>tsc --noEmit</code> theo đúng nghĩa đen chưa bao giờ mở tệp ấy ra. Còn tệp seed thì mang một bản chép tay của union enum, nên nó TỰ kiểm với CHÍNH NÓ: đổi tên <code>CODE</code> trong lược đồ thì các hằng chuỗi trong seed vẫn nhất quán hoàn hảo với cái union nằm trong seed. Bản vá bắt buộc phải là CẢ HAI. Thêm một <code>tsconfig.seed.json</code> mà không gỡ cái union chép tay thì chỉ là đem kiểu SAI đi kiểm ở hai chỗ thay vì một; gỡ cái union mà không thêm phép kiểm thì để lỗi lòi ra lúc chạy, đúng như đã xảy ra. Phát biểu tổng quát là: một checklist có ĐỘ PHỦ — tập tệp nó thật sự mở ra — còn một kho mã có BỀ MẶT, và mọi tệp nằm trong khe hở giữa hai thứ ấy đều có thể vỡ mà checklist không hay biết. Một checklist xanh là bằng chứng về những tệp nó đã mở, và không gì khác. Kiểm kiểu cũng không phải là CHẠY, và vì thế <code>prisma db seed</code> trên một cơ sở dữ liệu cục bộ đã được thêm vào danh sách.',
+            'Two decisions that each make sense alone combine into a hole. The main <code>tsconfig.json</code> has <code>rootDir: ./src</code> and excludes <code>prisma/</code>, so <code>tsc --noEmit</code> literally never opened <code>seed.ts</code>. Meanwhile, <code>seed.ts</code> carried a hand-written copy of the enum union and inserted rows via <code>$executeRaw</code>, so it only type-checked against itself and never touched the generated enum: rename <code>CODE</code> in the schema and the seed stayed internally consistent. The fix is necessarily both. Adding and running a <code>tsconfig.seed.json</code> without replacing the hand-written union (Option 1) still passes cleanly because <code>$executeRaw</code> does not validate SQL enum literals against the generated client; removing the union without adding a type-check for <code>prisma/</code> (Option 3) leaves the error for runtime because <code>prisma generate</code> generates the client and does not type-check <code>seed.ts</code>. Reordering the steps (Option 4) changes nothing while <code>prisma/</code> is excluded and unlinked. The generalizable rule is that a checklist has <em>coverage</em> — the files it actually inspects — and a codebase has <em>surface</em>, and anything in the gap can break unseen.',
+            'Hai quyết định mà xét riêng thì cái nào cũng hợp lý, gộp lại thành một cái lỗ. Tệp <code>tsconfig.json</code> chính có <code>rootDir: ./src</code> và loại trừ <code>prisma/</code>, nên <code>tsc --noEmit</code> theo đúng nghĩa đen chưa bao giờ mở <code>seed.ts</code> ra. Đồng thời, <code>seed.ts</code> tự viết lại bản sao union của enum rồi chèn dữ liệu qua <code>$executeRaw</code>, nên nó chỉ TỰ kiểm với chính nó chứ chưa bao giờ chạm tới kiểu enum mới sinh: đổi tên <code>CODE</code> trong lược đồ thì seed vẫn tự khớp nội bộ. Bản vá bắt buộc phải sửa CẢ HAI. Chỉ thêm và chạy <code>tsconfig.seed.json</code> mà không thay cái union viết tay (phương án 1) vẫn qua êm vì <code>$executeRaw</code> không đối chiếu hằng enum với client sinh ra; gỡ union mà không đưa <code>prisma/</code> vào diện kiểm kiểu (phương án 3) vẫn để lỗi lòi ra lúc chạy vì <code>prisma generate</code> chỉ sinh client chứ không kiểm kiểu <code>seed.ts</code>. Đổi thứ tự lệnh (phương án 4) chẳng đổi được gì khi <code>prisma/</code> vẫn bị loại trừ và chưa nối vào client. Phát biểu tổng quát là: một checklist có ĐỘ PHỦ — tập tệp nó thật sự mở ra — còn một kho mã có BỀ MẶT, và mọi tệp nằm trong khe hở giữa hai thứ ấy đều có thể vỡ mà checklist không hay biết.',
           ),
         }),
 

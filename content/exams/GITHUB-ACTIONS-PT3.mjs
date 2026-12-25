@@ -326,8 +326,8 @@ export default {
               'Mười bốn lượt chạy lại là quy trình xác nhận được khuyến nghị, và những nhóm bỏ qua nó chính là những nhóm có test chập chờn không bao giờ được vá',
             ),
             B(
-              'Confirming a fix BY RE-RUNNING is not feasible: at a true 20% rate a re-run passes 80% of the time, and 14 consecutive greens would be needed for 95% confidence — the button is a REPAIR tool, not a measurement',
-              'Xác nhận một bản vá BẰNG CÁCH CHẠY LẠI là KHÔNG khả thi: với tỉ lệ thật 20% thì một lượt chạy lại qua 80% số lần, và cần 14 lần xanh liên tiếp mới tin được 95% — cái nút ấy là công cụ SỬA CHỮA chứ không phải một phép ĐO',
+              'Confirming a fix by re-running is impractical: at a 20% flake rate a re-run passes 80% of the time, and 95% confidence takes 14 straight greens — it is a recovery tool, not a measurement',
+              'Xác nhận bản vá bằng cách chạy lại là không thực tế: với tỉ lệ hỏng 20%, chạy lại vẫn qua 80% số lần và cần 14 lần xanh liên tiếp để tin 95% — nút đó để chữa cháy, không phải phép đo',
             ),
             B(
               'A 20% flake and a 5% flake can be told apart in two runs, because their "failed then passed" probabilities differ by more than three times',
@@ -336,8 +336,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'The number that does the work is 80%: at a true rate of 20%, the single most likely thing to happen when you press re-run is that it goes green — and it goes green whether or not anything was fixed. That is why the conclusion is not "re-run fourteen times" but "you cannot confirm a fix this way at all". Note the compound cost the same lesson computes: a 20% test across 100 CI runs is 20 red builds, each of which re-runs green 80% of the time, so each individual decision to shrug is locally reasonable and the defect is never fixed — while being a REAL defect that surfaces once a year. The wrap-up chapter contains a line that reads the other way ("re-run once to confirm; the second failure is real"); the chapter with the arithmetic in it is the one to trust.',
-            'Con số làm hết việc ở đây là 80%: với tỉ lệ thật 20%, thứ nhiều khả năng xảy ra nhất khi bạn bấm chạy lại là nó xanh — và nó xanh bất kể có vá được gì hay không. Đó là lý do kết luận KHÔNG phải "chạy lại mười bốn lần" mà là "bạn không xác nhận được một bản vá theo cách này". Để ý cái giá cộng dồn mà chính bài học tính ra: một bài test 20% qua 100 lần chạy CI là 20 bản dựng đỏ, mỗi cái chạy lại thấy xanh 80% số lần, nên từng quyết định nhún vai một là hợp lý cục bộ và khuyết tật thì không bao giờ được vá — trong khi nó là một khuyết tật THẬT, lộ ra một lần trong năm. Bài ôn tổng có một dòng đọc theo chiều ngược ("chạy lại một lần để xác nhận; cú hỏng lần hai là thật"); cái chương có phép tính trong đó mới là cái đáng tin.',
+            'The number that does the work is 80%: at a true rate of 20%, the single most likely thing to happen when you press re-run is that it goes green — and it goes green whether or not anything was fixed. That is why the conclusion is not "re-run fourteen times" but "re-running is not a practical way to confirm a fix". Note the compound cost the same lesson computes: a 20% test across 100 CI runs is 20 red builds, each of which re-runs green 80% of the time, so each individual decision to shrug is locally reasonable and the defect is never fixed — while being a REAL defect that surfaces once a year. The wrap-up chapter contains a line that reads the other way ("re-run once to confirm; the second failure is real"); the chapter with the arithmetic in it is the one to trust.',
+            'Con số làm hết việc ở đây là 80%: với tỉ lệ thật 20%, thứ nhiều khả năng xảy ra nhất khi bạn bấm chạy lại là nó xanh — và nó xanh bất kể có vá được gì hay không. Đó là lý do kết luận KHÔNG phải "chạy lại mười bốn lần" mà là "chạy lại không phải cách thực tế để xác nhận một bản vá". Để ý cái giá cộng dồn mà chính bài học tính ra: một bài test 20% qua 100 lần chạy CI là 20 bản dựng đỏ, mỗi cái chạy lại thấy xanh 80% số lần, nên từng quyết định nhún vai một là hợp lý cục bộ và khuyết tật thì không bao giờ được vá — trong khi nó là một khuyết tật THẬT, lộ ra một lần trong năm. Bài ôn tổng có một dòng đọc theo chiều ngược ("chạy lại một lần để xác nhận; cú hỏng lần hai là thật"); cái chương có phép tính trong đó mới là cái đáng tin.',
           ),
         }),
 
@@ -349,16 +349,16 @@ export default {
           ),
           options: [
             B(
-              '<code>node --max-old-space-size=1600</code> reproduces a <b>134</b>, because the process hits a limit it set for itself and aborts',
-              '<code>node --max-old-space-size=1600</code> tái lập một cú <b>134</b>, vì tiến trình chạm một giới hạn do chính nó đặt ra rồi tự bỏ cuộc',
+              '<code>node --max-old-space-size=1600</code> reproduces a <b>134</b> on a build needing over 1600 MB of JS heap, because V8 hits its own ceiling and calls <code>abort()</code>',
+              '<code>node --max-old-space-size=1600</code> tái lập mã <b>134</b> với bản dựng cần hơn 1600 MB heap JS, vì V8 chạm giới hạn của chính nó rồi gọi <code>abort()</code>',
             ),
             B(
-              '<code>docker run -m 512m</code> reproduces a <b>134</b> as well, because a container memory limit is enforced by the same mechanism as the V8 heap ceiling',
-              '<code>docker run -m 512m</code> cũng tái lập một cú <b>134</b>, vì giới hạn bộ nhớ của container được cưỡng chế bằng đúng cơ chế của trần heap V8',
+              '<code>docker run -m 512m --memory-swap=512m</code> enforces the container ceiling through V8\'s garbage collector, so any process that exceeds 512 MB inside it always exits <b>134</b>',
+              '<code>docker run -m 512m --memory-swap=512m</code> cưỡng chế trần bộ nhớ container bằng bộ thu gom rác của V8, nên mọi tiến trình vượt 512 MB trong đó đều thoát <b>134</b>',
             ),
             B(
-              '<code>docker run -m 512m</code> reproduces a <b>137</b>, because the kernel\'s OOM killer ends the process from outside',
-              '<code>docker run -m 512m</code> tái lập một cú <b>137</b>, vì OOM killer của nhân kết liễu tiến trình từ bên ngoài',
+              '<code>docker run -m 512m --memory-swap=512m</code> reproduces a <b>137</b> when off-heap usage or a raised heap cap pushes the process past 512 MB, so the kernel OOM killer kills it',
+              '<code>docker run -m 512m --memory-swap=512m</code> tái lập mã <b>137</b> khi bộ nhớ ngoài heap hoặc trần heap đặt cao đẩy tiến trình vượt 512 MB, khiến OOM killer của nhân giết nó',
             ),
             B(
               'A Linux container reproduces a macOS-only failure, since the runner images share a base layer and differ only in the installed toolchain',
@@ -367,8 +367,8 @@ export default {
           ],
           correct: [0, 2],
           explanation: EX(
-            'The technique is to name the difference between the two machines and then squeeze your own until it matches: memory, cores, disk, OS, tool versions. Which one it is shows up in the exit code — 134 is the process\'s own ceiling, 137 is the machine\'s, 139 is a native binary. So the two levers are different tools deliberately: <code>--max-old-space-size</code> squeezes V8 and gives you a 134, while a container memory limit squeezes the whole process and gives you a 137. The OS is the one thing on the list you cannot fake, which is why a macOS-only failure is not reproducible in a Linux container — and why <code>act</code> is useful for workflow SYNTAX and useless for this chapter\'s failures. The alternative — adding log lines to CI and pushing — costs a full run each time and CHANGES the thing being debugged.',
-            'Kỹ thuật ở đây là gọi tên khác biệt giữa hai cỗ máy rồi bóp cái máy của bạn cho tới khi nó khớp: bộ nhớ, số nhân, đĩa, hệ điều hành, phiên bản công cụ. Là cái nào thì mã thoát chỉ ra — 134 là cái trần của chính tiến trình, 137 là cái trần của cỗ máy, 139 là một bản nhị phân gốc. Nên hai cái đòn bẩy là hai công cụ khác nhau một cách có chủ ý: <code>--max-old-space-size</code> bóp V8 và cho bạn một cú 134, còn một giới hạn bộ nhớ container bóp cả tiến trình và cho bạn một cú 137. Hệ điều hành là thứ DUY NHẤT trong danh sách mà bạn không giả được, và đó là lý do một cú hỏng chỉ-có-trên-macOS không tái lập được trong một container Linux — cũng là lý do <code>act</code> hữu ích cho CÚ PHÁP workflow và vô dụng với những cú hỏng của chương này. Cách còn lại — thêm dòng log vào CI rồi đẩy — tốn một lần chạy đầy đủ mỗi vòng và LÀM THAY ĐỔI chính cái thứ đang được gỡ lỗi.',
+            'The technique is to name the difference between the two machines and then squeeze your own until it matches: memory, cores, disk, OS, tool versions. Which one it is shows up in the exit code — 134 is the process\'s own ceiling, 137 is the machine\'s, 139 is a native binary. So the two levers are different tools deliberately: <code>--max-old-space-size</code> squeezes V8 (giving a 134 whenever a build needs more JS heap than that cap), while <code>docker run -m 512m --memory-swap=512m</code> squeezes the container and disables swap (by default Docker sets memory-swap to 2× <code>-m</code>, which would let the process spill into swap instead of hitting OOM at 512 MB), giving a 137 once the workload pushes past 512 MB (note that Node 22 also reads cgroup limits when sizing its default heap, so forcing a 137 in Node requires off-heap/native memory, child processes, or a heap cap set above 512 MB). The OS is the one thing on the list you cannot fake, which is why a macOS-only failure is not reproducible in a Linux container — and why <code>act</code> is useful for workflow SYNTAX and useless for this chapter\'s failures. The alternative — adding log lines to CI and pushing — costs a full run each time and CHANGES the thing being debugged.',
+            'Kỹ thuật ở đây là gọi tên khác biệt giữa hai cỗ máy rồi bóp cái máy của bạn cho tới khi nó khớp: bộ nhớ, số nhân, đĩa, hệ điều hành, phiên bản công cụ. Là cái nào thì mã thoát chỉ ra — 134 là cái trần của chính tiến trình, 137 là cái trần của cỗ máy, 139 là một bản nhị phân gốc. Nên hai cái đòn bẩy là hai công cụ khác nhau một cách có chủ ý: <code>--max-old-space-size</code> bóp V8 (cho ra mã 134 khi bản dựng cần nhiều heap JS hơn mức trần đó), còn <code>docker run -m 512m --memory-swap=512m</code> bóp cả container và tắt swap (mặc định Docker đặt memory-swap bằng 2× <code>-m</code> nên tiến trình có thể tràn sang swap thay vì bị OOM ở 512 MB), cho ra mã 137 khi tiến trình vượt qua 512 MB (lưu ý Node 22 cũng đọc giới hạn cgroup khi định cỡ heap mặc định, nên muốn ép ra 137 với Node cần bộ nhớ ngoài heap/native, nhiều tiến trình con, hoặc đặt trần heap cao hơn 512 MB). Hệ điều hành là thứ DUY NHẤT trong danh sách mà bạn không giả được, và đó là lý do một cú hỏng chỉ-có-trên-macOS không tái lập được trong một container Linux — cũng là lý do <code>act</code> hữu ích cho CÚ PHÁP workflow và vô dụng với những cú hỏng của chương này. Cách còn lại — thêm dòng log vào CI rồi đẩy — tốn một lần chạy đầy đủ mỗi vòng và LÀM THAY ĐỔI chính cái thứ đang được gỡ lỗi.',
           ),
         }),
 
@@ -376,14 +376,14 @@ export default {
         mcq({
           prompt: B(
             'The course measured V8\'s default heap ceiling on the machine the lessons were written on:' + code(
-              "$ node -e 'console.log(require(\"v8\").getHeapStatistics().heap_size_limit)'\n" +
-              'heap_size_limit = 8,240 MB\n' +
+              '$ node -e \'console.log("heap_size_limit =", Math.round(require("v8").getHeapStatistics().heap_size_limit / 1048576), "MB")\'\n' +
+              'heap_size_limit = 8240 MB\n' +
               '\n' +
               'may do: 4 nhan · RAM 15Gi · node v22.22.2',
             ) + 'How should that number be used?',
             'Khoá học đã đo trần heap mặc định của V8 trên chính cỗ máy soạn bài:' + code(
-              "$ node -e 'console.log(require(\"v8\").getHeapStatistics().heap_size_limit)'\n" +
-              'heap_size_limit = 8.240 MB\n' +
+              '$ node -e \'console.log("heap_size_limit =", Math.round(require("v8").getHeapStatistics().heap_size_limit / 1048576), "MB")\'\n' +
+              'heap_size_limit = 8240 MB\n' +
               '\n' +
               'may do: 4 nhan · RAM 15Gi · node v22.22.2',
             ) + 'Con số đó nên được dùng thế nào?',
@@ -394,8 +394,8 @@ export default {
               'Như một hằng số của Node 22: con số 4 GB cũ thuộc về Node 16 trở về trước, còn giờ mọi tiến trình Node 22 ở bất cứ đâu đều nhận khoảng 8 GB',
             ),
             B(
-              'As a measurement OF THAT MACHINE: V8 sizes the ceiling from the machine\'s memory and the Node build, so it moves — the transferable part is the diagnostic step that PRINTS it, which then answers "did the ceiling move, or did the build grow?" on the day something exits 134',
-              'Như một phép đo CỦA CHÍNH CỖ MÁY ẤY: V8 định cỡ cái trần theo bộ nhớ của máy và bản Node, nên nó dịch chuyển — phần chuyển được là cái BƯỚC CHẨN ĐOÁN IN nó ra, và bước ấy trả lời được "cái trần đã dịch, hay bản dựng đã phình?" vào cái ngày có thứ gì thoát 134',
+              'As a measurement of THAT machine: V8 sizes the ceiling from host RAM and Node build, so what transfers is a diagnostic step that prints it when a build exits 134',
+              'Như phép đo của CHÍNH máy ấy: V8 tính trần theo RAM và bản Node nên số sẽ đổi — thứ mang đi được là bước chẩn đoán in nó ra khi có bản dựng thoát 134',
             ),
             B(
               'As an upper bound for CI: a job that needs more than 8,240 MB cannot run on a GitHub-hosted runner, so the number is the budget every build has to fit inside',
@@ -490,7 +490,7 @@ export default {
             ),
             B(
               'The two outages involved TWO DIFFERENT workflows, and a per-workflow block does not order them against each other unless they share a group — and queueing does not make a deploy idempotent in any case',
-              'Hai sự cố ấy dính TỚI HAI WORKFLOW KHÁC NHAU, và một khối theo từng workflow không sắp thứ tự chúng với nhau trừ khi chúng chung một nhóm — mà xếp hàng thì dù sao cũng không làm một cuộc deploy trở nên bất biến',
+              'Hai sự cố ấy dính TỚI HAI WORKFLOW KHÁC NHAU, và một khối theo từng workflow không sắp thứ tự chúng với nhau trừ khi chúng chung một nhóm — mà xếp hàng thì dù sao cũng không làm một cuộc deploy trở nên lũy đẳng',
             ),
             B(
               'It is enough: sharing one group name across both files serialises them, which is exactly what the two outages needed, and no other change is required',
@@ -504,7 +504,7 @@ export default {
           correct: 1,
           explanation: EX(
             'Chapter 9 lists three properties push-to-deploy demands, and this repository had none of them in July. First, exactly ONE deploy workflow — not one per environment, because two workflows deploying to the same place are two workflows racing. Second, a deploy that is IDEMPOTENT, not one that "usually converges"; <code>concurrency:</code> serialises, and serialising two operations that fight over the same container name just moves the collision. Third, rollback ON the deploy path and automatic, or else every failed deploy is an incident. The obvious measures were tried. What actually worked was removing the automatic trigger — <code>deploy stays a script you run, never a side effect of pushing</code> — and today ten of eleven workflows are dispatch-only, with only <code>ci-lint.yml</code> running on push.',
-            'Chương 9 liệt kê ba tính chất mà push-để-deploy ĐÒI, và kho này hồi tháng Bảy không có cái nào. Một, đúng MỘT workflow deploy — không phải một cái cho mỗi môi trường, vì hai workflow deploy vào cùng một chỗ là hai workflow đua nhau. Hai, một cuộc deploy BẤT BIẾN, không phải một cuộc "thường thì hội tụ"; <code>concurrency:</code> tuần tự hoá, và tuần tự hoá hai thao tác tranh nhau cùng một tên container thì chỉ dời chỗ va chạm đi. Ba, rollback nằm TRÊN đường deploy và tự động, nếu không thì mọi cuộc deploy hỏng đều là một sự cố. Các biện pháp hiển nhiên đã được thử. Thứ THẬT SỰ có tác dụng là gỡ cái trigger tự động — <code>deploy vẫn là một script BẠN chạy, không bao giờ là tác dụng phụ của việc push</code> — và hôm nay mười trên mười một workflow chỉ chạy tay, chỉ còn <code>ci-lint.yml</code> chạy theo push.',
+            'Chương 9 liệt kê ba tính chất mà push-để-deploy ĐÒI, và kho này hồi tháng Bảy không có cái nào. Một, đúng MỘT workflow deploy — không phải một cái cho mỗi môi trường, vì hai workflow deploy vào cùng một chỗ là hai workflow đua nhau. Hai, một cuộc deploy LŨY ĐẲNG (idempotent), không phải một cuộc "thường thì hội tụ"; <code>concurrency:</code> tuần tự hoá, và tuần tự hoá hai thao tác tranh nhau cùng một tên container thì chỉ dời chỗ va chạm đi. Ba, rollback nằm TRÊN đường deploy và tự động, nếu không thì mọi cuộc deploy hỏng đều là một sự cố. Các biện pháp hiển nhiên đã được thử. Thứ THẬT SỰ có tác dụng là gỡ cái trigger tự động — <code>deploy vẫn là một script BẠN chạy, không bao giờ là tác dụng phụ của việc push</code> — và hôm nay mười trên mười một workflow chỉ chạy tay, chỉ còn <code>ci-lint.yml</code> chạy theo push.',
           ),
         }),
 
@@ -542,13 +542,13 @@ export default {
         // q13 · đáp án A (0)
         mcq({
           prompt: B(
-            'A deploy script ends with these lines. Which flag is doing real work, and what class of failure does it remove?' + code(
+            'A deploy script ends with these lines. Which option accurately names a flag and the class of failure it removes?' + code(
               'docker pull ghcr.io/<owner>/backend:$SHA\n' +
               'docker compose up -d --no-deps --no-build backend frontend\n' +
               'docker exec backend npx prisma migrate deploy\n' +
               'curl -f https://api/health || rollback',
             ),
-            'Một script deploy kết thúc bằng những dòng sau. Cái cờ nào đang làm việc thật, và nó gỡ bỏ lớp lỗi nào?' + code(
+            'Một script deploy kết thúc bằng những dòng sau. Phương án nào gọi tên ĐÚNG một cái cờ cùng lớp lỗi mà nó gỡ bỏ?' + code(
               'docker pull ghcr.io/<owner>/backend:$SHA\n' +
               'docker compose up -d --no-deps --no-build backend frontend\n' +
               'docker exec backend npx prisma migrate deploy\n' +
@@ -557,26 +557,26 @@ export default {
           ),
           options: [
             B(
-              '<code>--no-build</code>: without it <code>docker compose up</code> is allowed to BUILD, so the deployment target turns into a build machine competing with its own disk — one word that removes an entire class of failure',
-              '<code>--no-build</code>: thiếu nó thì <code>docker compose up</code> được phép DỰNG, nên cái đích deploy biến thành một máy dựng tranh đĩa với chính nó — một từ gỡ bỏ trọn một lớp lỗi',
+              '<code>--no-build</code>: without it <code>docker compose up</code> can BUILD on the VPS, turning the deploy target into a build machine competing for its own disk',
+              '<code>--no-build</code>: thiếu nó thì <code>docker compose up</code> được phép DỰNG trên VPS, biến đích deploy thành máy dựng tranh đĩa với chính nó',
             ),
             B(
-              '<code>--no-deps</code>: without it compose would restart the database alongside the application, which is what causes the connection storms after a deploy',
-              '<code>--no-deps</code>: thiếu nó thì compose sẽ khởi động lại cơ sở dữ liệu cùng với ứng dụng, và đó là thứ gây ra bão kết nối sau một cuộc deploy',
+              '<code>--no-deps</code>: without it compose stops and restarts the database alongside the application on every deploy, causing connection storms',
+              '<code>--no-deps</code>: thiếu nó thì compose dừng và khởi động lại cơ sở dữ liệu cùng ứng dụng ở mọi lần deploy, gây ra bão kết nối',
             ),
             B(
-              '<code>-f</code> on <code>curl</code>: without it a 500 response still exits 0, so the rollback branch would never fire and a broken deploy would be reported as successful',
-              '<code>-f</code> của <code>curl</code>: thiếu nó thì một phản hồi 500 vẫn thoát 0, nên nhánh rollback không bao giờ nổ và một cuộc deploy hỏng sẽ được báo là thành công',
+              '<code>-f</code> on <code>curl</code>: it tells <code>curl</code> to follow redirects and retry until startup finishes, removing race conditions and proving every route works',
+              '<code>-f</code> của <code>curl</code>: nó bảo <code>curl</code> theo redirect và thử lại tới khi khởi động xong, gỡ bỏ lỗi đua thời điểm và chứng minh mọi route đều chạy',
             ),
             B(
-              '<code>-d</code>: without it compose runs in the foreground and the SSH session holds the containers, so they die when the deploy script disconnects',
-              '<code>-d</code>: thiếu nó thì compose chạy ở tiền cảnh và phiên SSH giữ các container, nên chúng chết khi script deploy ngắt kết nối',
+              '<code>-d</code>: it deletes stale images and build cache right after startup so the VPS disk never fills up over repeated deploys',
+              '<code>-d</code>: nó xoá ảnh cũ và cache dựng ngay sau khi khởi động để đĩa của VPS không bao giờ đầy qua nhiều lần deploy',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'All four flags are doing something, and the <code>curl -f</code> point in option C is genuinely true — but the chapter singles out <code>--no-build</code> because of what it prevents rather than what it does: it stops the deployment target from ever becoming a build machine. That is the difference between a VPS that pulls an image in seconds and a VPS that fills the disk holding Postgres. The health check has its own limit worth remembering: <code>/health</code> returning 200 proves the ROUTER mounted, not that the route this deploy changed works. On 2026-07-02 an entire router was missing from the shipped image while <code>/health</code> answered fine — which is why the smoke test checks core routes for a non-404 rather than checking one endpoint for a 200.',
-            'Cả bốn cái cờ đều đang làm việc gì đó, và ý về <code>curl -f</code> ở phương án C thì đúng thật — nhưng chương này chỉ đích danh <code>--no-build</code> vì thứ nó NGĂN chứ không vì thứ nó làm: nó ngăn cái đích deploy trở thành một cỗ máy dựng. Đó là khác biệt giữa một VPS kéo ảnh về trong vài giây và một VPS làm đầy cái đĩa đang chứa Postgres. Phép kiểm sức khoẻ có giới hạn riêng đáng nhớ: <code>/health</code> trả 200 chứng minh ROUTER đã mount, không chứng minh cái route mà cuộc deploy này vừa đổi là chạy được. Ngày 02/07/2026 nguyên một router vắng mặt khỏi ảnh đã ship trong khi <code>/health</code> vẫn trả lời ngon lành — và đó là lý do bộ smoke test kiểm các route lõi xem có KHÁC 404 không, thay vì kiểm một endpoint xem có 200 không.',
+            'All four flags have real jobs, so the question turns on matching the flag to what it actually prevents. <code>--no-build</code> stops <code>docker compose up</code> from building on the target host — the difference between a VPS that pulls an image in seconds and a VPS that fills the disk holding Postgres. The other three descriptions are wrong: without <code>--no-deps</code>, compose does not restart an already-running, unchanged database; <code>curl -f</code> is <code>--fail</code> (exiting non-zero on HTTP 4xx/5xx so <code>|| rollback</code> can fire), not follow/retry, and <code>/health</code> returning 200 proves the router mounted, not that every route works; and <code>-d</code> means detached mode, not image cleanup. On 2026-07-02 an entire router was missing from the shipped image while <code>/health</code> answered fine — which is why the smoke test checks core routes for a non-404 rather than checking one endpoint for a 200.',
+            'Cả bốn cái cờ đều có việc thật, nên câu hỏi ăn thua ở chỗ ghép đúng cờ với thứ nó thật sự ngăn chặn. <code>--no-build</code> ngăn <code>docker compose up</code> dựng ảnh ngay trên máy đích — đó là khác biệt giữa một VPS kéo ảnh về trong vài giây và một VPS làm đầy cái đĩa đang chứa Postgres. Ba mô tả còn lại đều sai: thiếu <code>--no-deps</code> thì compose không khởi động lại một cơ sở dữ liệu đang chạy và không đổi cấu hình; <code>curl -f</code> là <code>--fail</code> (thoát khác 0 khi gặp HTTP 4xx/5xx để nhánh <code>|| rollback</code> chạy), không phải theo redirect hay thử lại, và <code>/health</code> trả 200 chỉ chứng minh router đã mount chứ không chứng minh mọi route đều chạy; còn <code>-d</code> là chế độ chạy nền (detached), không phải dọn ảnh. Ngày 02/07/2026 nguyên một router vắng mặt khỏi ảnh đã ship trong khi <code>/health</code> vẫn trả lời ngon lành — đó là lý do bộ smoke test kiểm các route lõi xem có KHÁC 404 không, thay vì chỉ kiểm một endpoint xem có 200 không.',
           ),
         }),
 
@@ -596,8 +596,8 @@ export default {
               '<code>git revert</code> commit deploy: hoàn tác mã là hoàn tác luôn migration, vì tệp migration nằm trong cùng commit ấy',
             ),
             B(
-              'Only a snapshot restore, because reverting the code does not revert the database — which is why a rename inside ONE deploy is a one-way door, and why the two-migration shape exists',
-              'Chỉ có khôi phục snapshot, vì hoàn tác mã KHÔNG hoàn tác cơ sở dữ liệu — đó là lý do một cú đổi tên gói trong MỘT cuộc deploy là một cánh cửa MỘT CHIỀU, và là lý do khuôn mẫu hai-migration tồn tại',
+              'Database recovery (a snapshot restore or a reverse migration), because reverting code does not undo the schema — which is why a safe rename uses the two-migration shape',
+              'Khôi phục ở tầng CSDL (snapshot hoặc migration đảo ngược), vì hoàn tác mã KHÔNG hoàn tác lược đồ — đó là lý do muốn đổi tên an toàn phải dùng khuôn mẫu hai-migration',
             ),
             B(
               'Any of the three: rollback shape is a matter of team preference, and the three options differ only in how long they take rather than in what they can undo',
@@ -606,8 +606,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'The three shapes undo different things. Re-tagging an image undoes CODE and is fast — the course documents a forty-second recovery using a dangling image against fifteen minutes to rebuild. <code>git revert</code> also undoes code, and works when code is the only thing that broke. Neither touches state, so a schema change that is not backward compatible within one deploy leaves only the snapshot, which is slow and lossy. The two-migration shape is what keeps the door two-way: add a nullable column, deploy code that writes it, backfill, make it not-null, deploy code that reads it, and drop the old column in a SEPARATE deploy. Every intermediate state is a valid code-plus-schema pair, so every step\'s rollback is just "deploy the previous code".',
-            'Ba hình dạng ấy hoàn tác ba thứ khác nhau. Gắn lại thẻ cho một cái ảnh thì hoàn tác MÃ và nhanh — khoá học ghi lại một lượt khôi phục bốn mươi giây bằng một ảnh mồ côi, so với mười lăm phút để dựng lại. <code>git revert</code> cũng hoàn tác mã, và chạy được khi mã là thứ duy nhất hỏng. Không cái nào đụng tới TRẠNG THÁI, nên một thay đổi lược đồ không tương thích ngược trong phạm vi một cuộc deploy chỉ còn đường snapshot, mà cái đó thì chậm và mất mát. Khuôn mẫu hai-migration mới là thứ giữ cho cánh cửa hai chiều: thêm một cột nullable, deploy mã ghi vào nó, backfill, bật not-null, deploy mã đọc nó, rồi bỏ cột cũ ở một cuộc deploy RIÊNG. Mọi trạng thái trung gian đều là một CẶP mã-cộng-lược-đồ hợp lệ, nên rollback ở mỗi bước chỉ là "deploy lại mã trước đó".',
+            'The three shapes undo different things. Re-tagging an image undoes CODE and is fast — the course documents a forty-second recovery using a dangling image against fifteen minutes to rebuild. <code>git revert</code> also undoes code, and works when code is the only thing that broke. Neither touches state, so a schema change that is not backward compatible within one deploy forces database-level recovery alongside reverting the code — either a compensating reverse migration (when no data was dropped) or a slow, lossy snapshot restore (when data was lost). The two-migration shape is what keeps the door two-way: add a nullable column, deploy code that writes it, backfill, make it not-null, deploy code that reads it, and drop the old column in a SEPARATE deploy. Every intermediate state is a valid code-plus-schema pair, so every step\'s rollback is just "deploy the previous code".',
+            'Ba hình dạng ấy hoàn tác những thứ khác nhau. Gắn lại thẻ cho một cái ảnh thì hoàn tác MÃ và nhanh — khoá học ghi lại một lượt khôi phục bốn mươi giây bằng một ảnh mồ côi, so với mười lăm phút để dựng lại. <code>git revert</code> cũng hoàn tác mã, và chạy được khi mã là thứ duy nhất hỏng. Không cái nào đụng tới TRẠNG THÁI, nên một thay đổi lược đồ không tương thích ngược trong phạm vi một cuộc deploy buộc phải khôi phục ở tầng CSDL cùng lúc với hoàn tác mã — chạy một migration đảo ngược (khi chưa mất dữ liệu) hoặc khôi phục snapshot vừa chậm vừa mất mát (khi dữ liệu đã bị xoá). Khuôn mẫu hai-migration mới là thứ giữ cho cánh cửa hai chiều: thêm một cột nullable, deploy mã ghi vào nó, backfill, bật not-null, deploy mã đọc nó, rồi bỏ cột cũ ở một cuộc deploy RIÊNG. Mọi trạng thái trung gian đều là một CẶP mã-cộng-lược-đồ hợp lệ, nên rollback ở mỗi bước chỉ là "deploy lại mã trước đó".',
           ),
         }),
 
@@ -662,27 +662,27 @@ export default {
               'Người duyệt bắt buộc, vì một con người phê duyệt từng cuộc deploy là biện pháp mạnh nhất sẵn có và mọi thiết lập khác chỉ là một xấp xỉ yếu hơn của nó',
             ),
             B(
-              'The deployment BRANCH policy. Without it the dispatch UI shows a branch dropdown, someone picks a feature branch and presses Run, and production gets a feature branch. With it, the same click FAILS at the gate — no deploy, no rollback needed',
-              'Chính sách NHÁNH deploy. Không có nó thì giao diện dispatch hiện một dropdown nhánh, ai đó chọn một nhánh tính năng rồi bấm Run, và production nhận một nhánh tính năng. Có nó thì đúng cú click ấy HỎNG ở cổng — không deploy, không cần rollback',
+              'The deployment BRANCH policy: without it, picking a feature branch in dispatch deploys it to production; with it, a feature branch keeping <code>environment:</code> fails right at the gate',
+              'Chính sách NHÁNH deploy: thiếu nó, chọn nhầm nhánh tính năng lúc dispatch sẽ deploy lên production; có nó, nhánh tính năng giữ khối <code>environment:</code> sẽ bị chặn ngay ở cổng',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'The branch policy is first because it removes a whole failure mode with no ongoing human cost, while a reviewer requirement only helps if reviewers actually review. The chapter is blunt about that: <b>an approver who always approves produces paperwork, not a gate</b> — and if the workflow does not surface the commit range, the changed files and the migrations, they are approving something they cannot see, which is worse than no approval at all. The other properties an environment brings are worth knowing: a wait timer from 5 to 43,200 minutes, environment-scoped secrets, and the reviewer requirement itself. And the argument that makes it worth doing today, while the trigger is still manual: the gate SURVIVES the day someone changes <code>workflow_dispatch</code> to <code>push</code>, whereas "a human presses the button" does not.',
-            'Chính sách nhánh đứng đầu vì nó gỡ bỏ trọn một kiểu hỏng mà không tốn chi phí con người thường trực, trong khi việc bắt có người duyệt chỉ giúp ích nếu người duyệt THẬT SỰ duyệt. Chương này nói thẳng chuyện đó: <b>một người duyệt LUÔN LUÔN duyệt thì đẻ ra giấy tờ, không đẻ ra một cái cổng</b> — và nếu workflow không phơi ra khoảng commit, các tệp đã đổi và các migration thì họ đang duyệt một thứ họ không nhìn thấy, và như thế còn tệ hơn là không có phê duyệt. Các tính chất khác mà một environment mang lại cũng đáng biết: một bộ hẹn chờ từ 5 tới 43.200 phút, bí mật khoanh theo environment, và chính cái yêu cầu người duyệt. Còn lập luận khiến việc này đáng làm ngay hôm nay, trong khi trigger vẫn còn thủ công: cái cổng ấy SỐNG SÓT được cái ngày có người đổi <code>workflow_dispatch</code> thành <code>push</code>, còn "một con người bấm nút" thì không.',
+            'The branch policy is first because it removes a whole failure mode with no ongoing human cost, while a reviewer requirement only helps if reviewers actually review. The chapter is blunt about that: <b>an approver who always approves produces paperwork, not a gate</b> — and if the workflow does not surface the commit range, the changed files and the migrations, they are approving something they cannot see, which is worse than no approval at all. Pair the branch policy with environment-scoped deploy secrets if you also need to guard against someone editing the workflow on a feature branch to strip the <code>environment:</code> block (secrets alone without a branch policy or reviewer still do not stop a feature branch that keeps <code>environment:</code>). The other properties an environment brings are worth knowing: a wait timer from 5 to 43,200 minutes, environment-scoped secrets, and the reviewer requirement itself. And the argument that makes it worth doing today, while the trigger is still manual: the gate SURVIVES the day someone changes <code>workflow_dispatch</code> to <code>push</code>, whereas "a human presses the button" does not.',
+            'Chính sách nhánh đứng đầu vì nó gỡ bỏ trọn một kiểu hỏng mà không tốn chi phí con người thường trực, trong khi việc bắt có người duyệt chỉ giúp ích nếu người duyệt THẬT SỰ duyệt. Chương này nói thẳng chuyện đó: <b>một người duyệt LUÔN LUÔN duyệt thì đẻ ra giấy tờ, không đẻ ra một cái cổng</b> — và nếu workflow không phơi ra khoảng commit, các tệp đã đổi và các migration thì họ đang duyệt một thứ họ không nhìn thấy, và như thế còn tệ hơn là không có phê duyệt. Hãy kết hợp chính sách nhánh với bí mật deploy khoanh theo environment nếu cần chặn cả trường hợp ai đó sửa tệp workflow trên nhánh tính năng để xoá khối <code>environment:</code> (riêng bí mật mà không có chính sách nhánh hay người duyệt vẫn không chặn được nhánh tính năng giữ nguyên <code>environment:</code>). Các tính chất khác mà một environment mang lại cũng đáng biết: một bộ hẹn chờ từ 5 tới 43.200 phút, bí mật khoanh theo environment, và chính cái yêu cầu người duyệt. Còn lập luận khiến việc này đáng làm ngay hôm nay, trong khi trigger vẫn còn thủ công: cái cổng ấy SỐNG SÓT được cái ngày có người đổi <code>workflow_dispatch</code> thành <code>push</code>, còn "một con người bấm nút" thì không.',
           ),
         }),
 
         // q17 · đáp án A (0)
         mcq({
           prompt: B(
-            'A notification step is added to a deploy workflow:' + code(
-              "- name: Bao Slack neu deploy hong\n" +
+            'A notification step is added to a CI workflow that runs on <code>push</code> and <code>pull_request</code>:' + code(
+              '- name: Notify Slack if CI fails\n' +
               "  if: failure() && github.ref == 'refs/heads/main'\n" +
               '  uses: rtCamp/action-slack-notify@v2',
             ) + 'Why are there TWO conditions rather than one?',
-            'Một bước thông báo được thêm vào một workflow deploy:' + code(
-              "- name: Bao Slack neu deploy hong\n" +
+            'Một bước thông báo được thêm vào một workflow CI chạy trên <code>push</code> và <code>pull_request</code>:' + code(
+              '- name: Bao Slack neu CI hong\n' +
               "  if: failure() && github.ref == 'refs/heads/main'\n" +
               '  uses: rtCamp/action-slack-notify@v2',
             ) + 'Vì sao có HAI điều kiện chứ không phải một?',
@@ -715,8 +715,8 @@ export default {
         // q18 · đáp án C (2)
         mcq({
           prompt: B(
-            'This repository sends no notifications at all — a grep for SLACK, DISCORD, EMAIL and notif across its workflows returns nothing. Is that defensible?',
-            'Kho này không gửi thông báo nào cả — grep SLACK, DISCORD, EMAIL và notif trên các workflow của nó trả về không kết quả. Có bảo vệ được không?',
+            'A repository whose deploys are all manually triggered (<code>workflow_dispatch</code>, run by an operator watching the output) sends no notifications at all — a grep for SLACK, DISCORD, EMAIL, and notif across its workflows returns nothing. Is that defensible?',
+            'Một kho mà mọi cuộc deploy đều chạy tay (<code>workflow_dispatch</code>, do người vận hành bấm chạy và theo dõi trực tiếp đầu ra) không gửi thông báo nào cả — grep SLACK, DISCORD, EMAIL và notif trên các workflow trả về không kết quả. Có bảo vệ được không?',
           ),
           options: [
             B(
@@ -728,8 +728,8 @@ export default {
               'Được, và vĩnh viễn: người vận hành đọc đầu ra của script deploy, và một script in ra kết quả của nó thì tốt hơn hẳn một cái kênh vì nó không bị tắt tiếng được',
             ),
             B(
-              'Yes, but CONDITIONALLY: it holds while no workflow deploys automatically, because the deploy script IS the notification channel — and it stops holding the day a schedule fires a deploy at 3 a.m., or two people deploy at once',
-              'Được, nhưng CÓ ĐIỀU KIỆN: nó đứng vững chừng nào không workflow nào deploy tự động, vì chính script deploy LÀ kênh thông báo — và nó thôi đứng vững vào cái ngày một cái lịch nổ một cuộc deploy lúc 3 giờ sáng, hay hai người cùng deploy một lúc',
+              'Yes, CONDITIONALLY: it holds while deploys stay manual and watched by the operator, and breaks the day a schedule runs at 3 a.m. or two people deploy at once',
+              'Được, nhưng CÓ ĐIỀU KIỆN: nó đứng vững chừng nào deploy còn chạy tay dưới mắt người vận hành, và vỡ vào ngày có lịch chạy lúc 3 giờ sáng hoặc hai người cùng deploy',
             ),
             B(
               'The question is moot: GitHub already emails the actor on every failed run, so an explicit notification step would only duplicate a notification that already exists',
@@ -738,8 +738,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'The shape of this answer is the same one the course keeps arriving at: a control that is really a PRECONDITION in disguise. Ten of eleven workflows are dispatch-only, so a human started every deploy and is watching its output — the script is the channel, and it cannot be missed because the person is already looking at it. That reasoning is sound and it is also fragile: it depends entirely on "a human started it", which is the assumption that dies the moment a schedule, a second operator or a push trigger enters the picture. Note that one workflow in this repository already carries both a cron and a dispatch trigger, so a scheduled run and a manual run genuinely can overlap. The honest formulation is not "we do not need notifications" but "we do not need them YET, and here is the condition".',
-            'Hình dạng của đáp án này chính là hình dạng mà khoá học cứ đi tới: một biện pháp thật ra là một ĐIỀU KIỆN TIÊN QUYẾT trá hình. Mười trên mười một workflow chỉ chạy tay, nên một con người đã khởi động mọi cuộc deploy và đang xem đầu ra của nó — script chính là cái kênh, và nó không thể bị bỏ lỡ vì người ta vốn đã đang nhìn vào đó. Lập luận ấy vững, và nó cũng mong manh: nó phụ thuộc hoàn toàn vào vế "một con người đã khởi động nó", đúng cái giả định chết đi ngay khoảnh khắc một cái lịch, một người vận hành thứ hai hay một trigger push bước vào khung hình. Để ý rằng một workflow của kho này vốn đã mang cả cron lẫn dispatch, nên một lượt chạy theo lịch và một lượt chạy tay THẬT SỰ chồng lên nhau được. Cách phát biểu trung thực không phải "chúng ta không cần thông báo" mà là "chúng ta CHƯA cần, và đây là điều kiện".',
+            'The shape of this answer is the same one the course keeps arriving at: a control that is really a PRECONDITION in disguise. In the course repository, ten of eleven workflows are dispatch-only, so a human started every deploy and is watching its output — the deploy output is the channel, and it cannot be missed because the person is already looking at it. That reasoning is sound and it is also fragile: it depends entirely on "a human started it", which is the assumption that dies the moment a schedule, a second operator or a push trigger enters the picture. Note that one workflow in that repository already carries both a cron and a dispatch trigger, so a scheduled run and a manual run genuinely can overlap. The honest formulation is not "we do not need notifications" but "we do not need them YET, and here is the condition".',
+            'Hình dạng của đáp án này chính là hình dạng mà khoá học cứ đi tới: một biện pháp thật ra là một ĐIỀU KIỆN TIÊN QUYẾT trá hình. Trong kho của khoá học, mười trên mười một workflow chỉ chạy tay, nên một con người đã khởi động mọi cuộc deploy và đang xem đầu ra của nó — đầu ra của cuộc deploy chính là cái kênh, và nó không thể bị bỏ lỡ vì người ta vốn đã đang nhìn vào đó. Lập luận ấy vững, và nó cũng mong manh: nó phụ thuộc hoàn toàn vào vế "một con người đã khởi động nó", đúng cái giả định chết đi ngay khoảnh khắc một cái lịch, một người vận hành thứ hai hay một trigger push bước vào khung hình. Để ý rằng một workflow của kho ấy vốn đã mang cả cron lẫn dispatch, nên một lượt chạy theo lịch và một lượt chạy tay THẬT SỰ chồng lên nhau được. Cách phát biểu trung thực không phải "chúng ta không cần thông báo" mà là "chúng ta CHƯA cần, và đây là điều kiện".',
           ),
         }),
 
@@ -748,15 +748,15 @@ export default {
         // q19 · đáp án B (1)
         mcq({
           prompt: B(
-            'After a deploy, three routes are probed with an UNAUTHENTICATED <code>curl</code>:' + code(
-              '/api/v1/gifs      -> 404\n' +
-              '/api/v1/messages  -> 401\n' +
-              '/api/v1/admin     -> 403',
+            'After a deploy, three known collection/router endpoints are probed with <code>curl</code>:' + code(
+              '/api/v1/gifs      (no token)            -> 404\n' +
+              '/api/v1/messages  (no token)            -> 401\n' +
+              '/api/v1/admin     (regular user token)  -> 403',
             ) + 'What does each answer establish?',
-            'Sau một cuộc deploy, ba route được thăm dò bằng <code>curl</code> KHÔNG XÁC THỰC:' + code(
-              '/api/v1/gifs      -> 404\n' +
-              '/api/v1/messages  -> 401\n' +
-              '/api/v1/admin     -> 403',
+            'Sau một cuộc deploy, ba endpoint dạng tập hợp/router đã biết được thăm dò bằng <code>curl</code>:' + code(
+              '/api/v1/gifs      (không token)             -> 404\n' +
+              '/api/v1/messages  (không token)             -> 401\n' +
+              '/api/v1/admin     (token người dùng thường) -> 403',
             ) + 'Mỗi câu trả lời xác lập điều gì?',
           ),
           options: [
@@ -765,8 +765,8 @@ export default {
               '404 và 403 đều nghĩa là route vắng mặt — một cái giấu sự vắng mặt sau một phép kiểm quyền — còn 401 là câu trả lời duy nhất chứng minh có thứ gì đó đã được deploy',
             ),
             B(
-              '404 = the route is NOT mounted, the fingerprint of a stale build. 401 = mounted and demanding auth, so this deploy DID ship it. 403 = mounted, you are authenticated, and you were refused — a PERMISSIONS problem, not a deploy problem',
-              '404 = route CHƯA mount, dấu vân tay của một bản dựng cũ. 401 = đã mount và đang đòi xác thực, nên cuộc deploy này CÓ ship nó. 403 = đã mount, bạn đã xác thực, và bị từ chối — một vấn đề QUYỀN, không phải vấn đề deploy',
+              '404 on a known collection route = not mounted (stale build). 401 = mounted and demanding auth. 403 = mounted, authenticated, and refused (permissions, not deploy)',
+              '404 trên một route tập hợp đã biết = chưa mount (bản dựng cũ). 401 = đã mount và đòi xác thực. 403 = đã mount, đã xác thực nhưng bị từ chối (vấn đề quyền, không phải deploy)',
             ),
             B(
               'All three prove the deploy succeeded, since any HTTP response at all means the container is running and serving; only a connection refusal would indicate a bad deploy',
@@ -779,8 +779,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'On 2026-07-02 two features broke at once, both survived a fresh login, and the obvious hypothesis was a shared auth bug — two hours went into the auth code and found nothing wrong with it. Two unauthenticated requests settled it in seconds: one route answered 404 and the other 401, which are two DIFFERENT failures wearing the same costume. The 404 was a stale image that never mounted <code>/api/v1/gifs</code>; the other was a per-viewer <code>deletedAt</code> filter working exactly as designed. That is why <code>deploy.sh</code> now smoke-tests core routes and FAILS the deploy on any 404. And note the tool: a browser retries, follows redirects, applies cookies, runs JavaScript and shows an error page for everything — the worst possible instrument for isolating a break, and the default one for reporting it.',
-            'Ngày 02/07/2026 hai tính năng cùng hỏng, cả hai đều sống sót qua một lần đăng nhập lại, và giả thuyết hiển nhiên là một lỗi auth dùng chung — hai tiếng đồng hồ đổ vào mã auth và chẳng tìm ra gì sai. Hai request không xác thực phân xử chuyện đó trong vài giây: một route trả 404 còn cái kia trả 401, tức HAI cú hỏng KHÁC NHAU mặc cùng một bộ đồ. Cú 404 là một cái ảnh cũ chưa từng mount <code>/api/v1/gifs</code>; cú kia là bộ lọc <code>deletedAt</code> theo từng người xem chạy đúng như thiết kế. Đó là lý do <code>deploy.sh</code> bây giờ smoke-test các route lõi và LÀM HỎNG cuộc deploy nếu có bất kỳ cú 404 nào. Và để ý cái công cụ: một trình duyệt thì thử lại, đi theo redirect, áp cookie, chạy JavaScript và hiện một trang lỗi cho mọi thứ — công cụ tệ nhất có thể để cô lập một cú vỡ, và là công cụ mặc định để BÁO CÁO một cú vỡ.',
+            'On 2026-07-02 two features broke at once, both survived a fresh login, and the obvious hypothesis was a shared auth bug — two hours went into the auth code and found nothing wrong with it. Two unauthenticated requests to known collection endpoints settled it in seconds: one route answered 404 and the other 401, which are two DIFFERENT failures wearing the same costume. The 404 on <code>/api/v1/gifs</code> was a stale image that never mounted that router (whereas on an item URL like <code>/items/123</code> a 404 can mean a missing record, which is why smoke tests probe collection routes); the 401 proved <code>/api/v1/messages</code> was mounted and enforcing auth; and a 403 with a regular user token on <code>/api/v1/admin</code> proves the route is mounted and accepted the credentials, so the refusal is an authorization/permissions rule. That is why <code>deploy.sh</code> now smoke-tests core routes and FAILS the deploy on any 404. And note the tool: a browser retries, follows redirects, applies cookies, runs JavaScript and shows an error page for everything — the worst possible instrument for isolating a break, and the default one for reporting it.',
+            'Ngày 02/07/2026 hai tính năng cùng hỏng, cả hai đều sống sót qua một lần đăng nhập lại, và giả thuyết hiển nhiên là một lỗi auth dùng chung — hai tiếng đồng hồ đổ vào mã auth và chẳng tìm ra gì sai. Hai request không xác thực tới các endpoint tập hợp đã biết phân xử chuyện đó trong vài giây: một route trả 404 còn cái kia trả 401, tức HAI cú hỏng KHÁC NHAU mặc cùng một bộ đồ. Cú 404 trên <code>/api/v1/gifs</code> là dấu vân tay của ảnh cũ chưa mount router đó (còn trên URL tài nguyên đơn lẻ như <code>/items/123</code> thì 404 có thể do bản ghi không tồn tại, nên smoke test thăm dò các route tập hợp); cú 401 chứng minh <code>/api/v1/messages</code> đã mount và đang đòi xác thực; còn cú 403 khi gửi token người dùng thường tới <code>/api/v1/admin</code> chứng minh route đã mount và chấp nhận thông tin đăng nhập, nên việc từ chối là lỗi phân quyền. Đó là lý do <code>deploy.sh</code> bây giờ smoke-test các route lõi và LÀM HỎNG cuộc deploy nếu có bất kỳ cú 404 nào. Và để ý cái công cụ: một trình duyệt thì thử lại, đi theo redirect, áp cookie, chạy JavaScript và hiện một trang lỗi cho mọi thứ — công cụ tệ nhất có thể để cô lập một cú vỡ, và là công cụ mặc định để BÁO CÁO một cú vỡ.',
           ),
         }),
 
@@ -819,15 +819,15 @@ export default {
         mcq({
           prompt: B(
             'A deploy script has carried this frontend health check for weeks:' + code(
-              'for i in 1..6; do\n' +
+              'for i in {1..6}; do\n' +
               '  docker exec frontend wget -q -O - localhost:3000/ || sleep 5\n' +
               'done',
             ) + 'The frontend image deliberately ships neither <code>wget</code> nor <code>curl</code>. What was actually happening, and what is the meta-fix?',
             'Một script deploy đã mang phép kiểm sức khoẻ frontend này suốt nhiều tuần:' + code(
-              'for i in 1..6; do\n' +
+              'for i in {1..6}; do\n' +
               '  docker exec frontend wget -q -O - localhost:3000/ || sleep 5\n' +
               'done',
-            ) + 'Chuyện gì thật sự đang xảy ra, và bản vá META là gì?',
+            ) + 'Ảnh frontend cố ý không cài cả <code>wget</code> lẫn <code>curl</code>. Chuyện gì thật sự đang xảy ra, và bản vá META là gì?',
           ),
           options: [
             B(
@@ -843,14 +843,14 @@ export default {
               'Phép kiểm chạy đúng ý: <code>|| sleep 5</code> là lối viết thử-lại chuẩn, và sáu lượt cách nhau năm giây là một phép thăm dò sẵn-sàng hợp lý cho một máy chủ Next.js',
             ),
             B(
-              'The check RAN, FAILED every iteration, and did not fail the deploy — <code>|| sleep 5</code> swallowed it, so it burned about 25 seconds per deploy while being unable to catch anything. The meta-fix is to verify the CHECKER before trusting it: deploy a commit that breaks the smoke path and confirm the check goes RED',
-              'Phép kiểm CÓ chạy, CÓ hỏng ở mọi vòng lặp, và KHÔNG làm hỏng cuộc deploy — <code>|| sleep 5</code> đã nuốt nó, nên nó đốt khoảng 25 giây mỗi lần deploy trong khi không bắt được gì. Bản vá META là kiểm BỘ KIỂM trước khi tin nó: deploy một commit làm hỏng đường smoke rồi xác nhận phép kiểm chuyển ĐỎ',
+              'It ran, failed all six iterations, and <code>|| sleep 5</code> swallowed every error — burning ~30s per deploy without catching anything. Meta-fix: break the smoke path and verify the check goes RED',
+              'Nó có chạy, hỏng cả sáu vòng, và <code>|| sleep 5</code> nuốt mọi lỗi — đốt ~30 giây mỗi lần deploy mà không bắt được gì. Bản vá meta: làm hỏng đường smoke và xác nhận phép kiểm chuyển ĐỎ',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'The Dockerfile leaves both tools out on purpose — compose\'s healthcheck uses Node\'s own <code>http</code> module — so <code>wget: not found</code> was the outcome every single time. The concrete fix is to use what the image definitely has: <code>docker exec frontend node -e "require(\'http\').get(...)"</code>. The meta-fix is the one that generalises, and the chapter shows the same shape four more times in this course: a cache pointed at a directory that never existed, a <code>grep -c</code> that counted lines instead of matches, an exit code destroyed by a pipe three separate times, nine drifted copies of a block with nothing asserting they matched. Four rules follow — test the check with FAILING input, make it fail LOUDLY (never <code>|| sleep</code> or <code>|| true</code> on evidence), refuse a check whose absence is invisible, and watch three consecutive runs before believing it.',
-            'Dockerfile cố ý bỏ cả hai công cụ — healthcheck của compose dùng chính module <code>http</code> của Node — nên <code>wget: not found</code> là kết cục ở mọi lần, không sót lần nào. Bản vá cụ thể là dùng thứ mà cái ảnh chắc chắn có: <code>docker exec frontend node -e "require(\'http\').get(...)"</code>. Bản vá META mới là cái khái quát được, và chương này chỉ ra cùng hình dạng ấy thêm bốn lần nữa trong khoá: một cái cache trỏ vào một thư mục chưa từng tồn tại, một lệnh <code>grep -c</code> đếm dòng thay vì đếm chỗ khớp, một mã thoát bị đường ống xoá sạch ba lần riêng biệt, chín bản chép đã trôi dạt của một khối mà không có gì khẳng định chúng giống nhau. Bốn quy tắc đi theo — kiểm phép kiểm bằng đầu vào HỎNG, bắt nó hỏng TO (đừng bao giờ <code>|| sleep</code> hay <code>|| true</code> trên một bằng chứng), từ chối một phép kiểm mà sự vắng mặt của nó vô hình, và xem ba lần chạy liên tiếp trước khi tin nó.',
+            'The Dockerfile leaves both tools out on purpose — compose\'s healthcheck uses Node\'s own <code>http</code> module — so <code>wget: not found</code> was the outcome on all six iterations (6 × 5s = ~30s wasted per deploy, exiting 0 every time because <code>sleep 5</code> succeeds). The concrete fix is to use what the image definitely has: <code>docker exec frontend node -e "require(\'http\').get(...)"</code>. The meta-fix is the one that generalises, and the chapter shows the same shape four more times in this course: a cache pointed at a directory that never existed, a <code>grep -c</code> that counted lines instead of matches, an exit code destroyed by a pipe three separate times, nine drifted copies of a block with nothing asserting they matched. Four rules follow — test the check with FAILING input, make it fail LOUDLY (never <code>|| sleep</code> or <code>|| true</code> on evidence), refuse a check whose absence is invisible, and watch three consecutive runs before believing it.',
+            'Dockerfile cố ý bỏ cả hai công cụ — healthcheck của compose dùng chính module <code>http</code> của Node — nên <code>wget: not found</code> là kết cục ở cả sáu vòng lặp (6 × 5 giây = ~30 giây bị đốt mỗi lần deploy, và luôn thoát 0 vì <code>sleep 5</code> thành công). Bản vá cụ thể là dùng thứ mà cái ảnh chắc chắn có: <code>docker exec frontend node -e "require(\'http\').get(...)"</code>. Bản vá META mới là cái khái quát được, và chương này chỉ ra cùng hình dạng ấy thêm bốn lần nữa trong khoá: một cái cache trỏ vào một thư mục chưa từng tồn tại, một lệnh <code>grep -c</code> đếm dòng thay vì đếm chỗ khớp, một mã thoát bị đường ống xoá sạch ba lần riêng biệt, chín bản chép đã trôi dạt của một khối mà không có gì khẳng định chúng giống nhau. Bốn quy tắc đi theo — kiểm phép kiểm bằng đầu vào HỎNG, bắt nó hỏng TO (đừng bao giờ <code>|| sleep</code> hay <code>|| true</code> trên một bằng chứng), từ chối một phép kiểm mà sự vắng mặt của nó vô hình, và xem ba lần chạy liên tiếp trước khi tin nó.',
           ),
         }),
 
@@ -862,6 +862,9 @@ export default {
               'exit: 0\n' +
               '$ lsof -ti:3000\n' +
               '14905\n' +
+              '$ ps -p 14905 -o pid,ppid,args\n' +
+              '  PID  PPID COMMAND\n' +
+              '14905     1 next-server (v15.3.4)\n' +
               '$ npm start\n' +
               'Error: listen EADDRINUSE: address already in use :::3000',
             ) + 'Why did a command that exited 0 leave the port busy?',
@@ -870,6 +873,9 @@ export default {
               'exit: 0\n' +
               '$ lsof -ti:3000\n' +
               '14905\n' +
+              '$ ps -p 14905 -o pid,ppid,args\n' +
+              '  PID  PPID COMMAND\n' +
+              '14905     1 next-server (v15.3.4)\n' +
               '$ npm start\n' +
               'Error: listen EADDRINUSE: address already in use :::3000',
             ) + 'Vì sao một câu lệnh thoát 0 lại để cổng vẫn bận?',
@@ -884,8 +890,8 @@ export default {
               'Cổng bị một socket ở trạng thái TIME_WAIT giữ sau khi tiến trình chết, nên chẳng có gì còn chạy và cách chữa là chờ hoặc đặt <code>SO_REUSEADDR</code>',
             ),
             B(
-              'Node renamed the real server process to <code>next-server</code>, so the pattern matched only the LAUNCHER — that died, the server was reparented to init and kept the port, and <code>pkill</code> exited 0 because it did match something',
-              'Node đã đổi tên tiến trình máy chủ thật thành <code>next-server</code>, nên mẫu chỉ khớp BỘ KHỞI ĐỘNG — cái đó chết, máy chủ được init nhận nuôi và vẫn giữ cổng, còn <code>pkill</code> thoát 0 vì nó CÓ khớp một thứ gì đó',
+              'Next.js sets <code>process.title</code> on the real server to <code>next-server</code>, so the pattern matched only the launcher — it died, the server kept the port, and <code>pkill</code> exited 0',
+              'Next.js đặt <code>process.title</code> của máy chủ thật thành <code>next-server</code>, nên mẫu chỉ khớp bộ khởi động — cái đó chết, máy chủ giữ cổng, còn <code>pkill</code> vẫn thoát 0',
             ),
             B(
               '<code>lsof -ti:3000</code> reports the PID of the process that most recently bound the port, including one that has already exited, so 14905 is a stale entry and the real problem is elsewhere',
@@ -894,26 +900,26 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Three processes were involved — <code>npm start</code>, the <code>next</code> binary, and the actual server, whose <code>comm</code> Node had overwritten to <code>next-server (v15.3.4)</code>. A pattern written against the command line the human typed matches the launcher and nothing else. Kill it and the child is reparented and carries on holding the port, and <code>pkill</code> reports 0 because "at least one process was matched and signalled" is all a 0 ever meant. The trap generalises past this one command: <b>exit 0 is not a post-condition</b>. The right post-condition here is that <code>lsof -ti:3000</code> prints nothing, and the right way to kill is by the INVARIANT — the port for a daemon, the container name for a service, a PID for a supervised process. In production none of this bites, because a restart there REPLACES the container rather than killing a process by name.',
-            'Có ba tiến trình dính vào — <code>npm start</code>, tệp nhị phân <code>next</code>, và cái máy chủ thật, mà Node đã ghi đè <code>comm</code> của nó thành <code>next-server (v15.3.4)</code>. Một mẫu viết theo dòng lệnh mà con người gõ ra thì khớp bộ khởi động và không khớp gì khác. Giết nó thì đứa con được nhận nuôi và tiếp tục giữ cổng, còn <code>pkill</code> báo 0 vì "ít nhất một tiến trình đã được khớp và được gửi tín hiệu" là tất cả những gì một số 0 từng có nghĩa. Cái bẫy ấy khái quát vượt qua một câu lệnh: <b>thoát 0 KHÔNG phải một hậu-điều-kiện</b>. Hậu-điều-kiện đúng ở đây là <code>lsof -ti:3000</code> không in gì, và cách giết đúng là giết theo BẤT BIẾN — cổng cho một daemon, tên container cho một service, một PID cho một tiến trình được theo dõi. Trên production thì chẳng cái nào cắn, vì một cú khởi động lại ở đó THAY container chứ không giết một tiến trình theo tên.',
+            'Three processes were involved — <code>npm start</code>, the <code>next</code> binary, and the actual server, whose <code>process.title</code> Next.js overwrote to <code>next-server (v15.3.4)</code> (replacing the command line that <code>pkill -f</code> searches). A pattern written against the command line the human typed matches the launcher and nothing else — which is why <code>ps</code> shows PID 14905 still running with PPID 1 and command <code>next-server (v15.3.4)</code>, ruling out "it ignored SIGTERM" (<code>pkill -9 -f "next start"</code> would still miss it). Kill the launcher and the child is reparented and carries on holding the port, while <code>pkill</code> reports 0 because "at least one process was matched and signaled" is all a 0 ever meant. The trap generalizes past this one command: <b>exit 0 is not a post-condition</b>. The right post-condition here is that <code>lsof -ti:3000</code> prints nothing, and the right way to kill is by the INVARIANT — the port for a daemon, the container name for a service, a PID for a supervised process. In production none of this bites, because a restart there REPLACES the container rather than killing a process by name.',
+            'Có ba tiến trình dính vào — <code>npm start</code>, tệp nhị phân <code>next</code>, và cái máy chủ thật, mà Next.js đã ghi đè <code>process.title</code> thành <code>next-server (v15.3.4)</code> (thay luôn dòng lệnh mà <code>pkill -f</code> tìm khớp). Một mẫu viết theo dòng lệnh con người gõ ra chỉ khớp bộ khởi động chứ không khớp máy chủ — đó là lý do <code>ps</code> cho thấy PID 14905 vẫn chạy với PPID 1 và tên lệnh <code>next-server (v15.3.4)</code>, loại luôn giả thuyết "bỏ qua SIGTERM" (kể cả <code>pkill -9 -f "next start"</code> cũng vẫn trượt). Giết bộ khởi động thì tiến trình con được init nhận nuôi và tiếp tục giữ cổng, còn <code>pkill</code> báo 0 vì "ít nhất một tiến trình đã khớp và nhận tín hiệu" là tất cả những gì mã 0 có nghĩa. Cái bẫy ấy khái quát vượt qua một câu lệnh: <b>thoát 0 KHÔNG phải một hậu-điều-kiện</b>. Hậu-điều-kiện đúng ở đây là <code>lsof -ti:3000</code> không in gì, và cách giết đúng là giết theo BẤT BIẾN — cổng cho một daemon, tên container cho một service, một PID cho một tiến trình được theo dõi. Trên production thì chẳng cái nào cắn, vì một cú khởi động lại ở đó THAY container chứ không giết một tiến trình theo tên.',
           ),
         }),
 
         // q23 · đáp án B (1)
         mcq({
           prompt: B(
-            'A page shows a loading spinner forever with no error anywhere. Its JavaScript bundle 404s, but the file is on disk:' + code(
-              '$ curl -sI localhost:3000/_next/static/chunks/app/playground-a7c8f2.js\n' +
+            'After a rebuild while the Next.js server stayed running (serving from <code>frontend/</code>), a page shows a loading spinner forever with no error anywhere. Its new static JavaScript bundle 404s, even though the file is on disk:' + code(
+              '$ curl -sI localhost:3000/assets/playground-a7c8f2.js\n' +
               'HTTP/1.1 404 Not Found\n' +
-              '$ ls -la frontend/public/_next/static/chunks/app/playground-a7c8f2.js\n' +
+              '$ ls -la frontend/public/assets/playground-a7c8f2.js\n' +
               '-rw-r--r--  187294  Jul 30 14:22  playground-a7c8f2.js',
-            ) + 'What does that pair of observations prove, as a general rule?',
-            'Một trang quay vòng tải mãi mà không có lỗi nào ở đâu cả. Gói JavaScript của nó trả 404, nhưng tệp thì nằm trên đĩa:' + code(
-              '$ curl -sI localhost:3000/_next/static/chunks/app/playground-a7c8f2.js\n' +
+            ) + 'What is the most likely explanation here, and what is the rule of thumb?',
+            'Sau một lượt dựng lại trong khi máy chủ Next.js vẫn chạy liên tục (phục vụ từ <code>frontend/</code>), một trang quay vòng tải mãi mà không có lỗi nào ở đâu cả. Gói JavaScript tĩnh mới của nó trả 404 dù tệp đã nằm trên đĩa:' + code(
+              '$ curl -sI localhost:3000/assets/playground-a7c8f2.js\n' +
               'HTTP/1.1 404 Not Found\n' +
-              '$ ls -la frontend/public/_next/static/chunks/app/playground-a7c8f2.js\n' +
+              '$ ls -la frontend/public/assets/playground-a7c8f2.js\n' +
               '-rw-r--r--  187294  Jul 30 14:22  playground-a7c8f2.js',
-            ) + 'Cặp quan sát ấy chứng minh điều gì, dưới dạng một quy tắc chung?',
+            ) + 'Lời giải thích hợp lý nhất ở đây là gì, và quy tắc kinh nghiệm rút ra là gì?',
           ),
           options: [
             B(
@@ -921,8 +927,8 @@ export default {
               'Trình duyệt đã cache một cú 404 từ một request trước đó, nên tệp vẫn đang được phục vụ đúng và cách chữa là một lượt tải lại cứng hoặc một chuỗi truy vấn phá cache',
             ),
             B(
-              'The process serving the file is answering from a SNAPSHOT taken before the file existed — Next reads the list of files in <code>public/</code> once at server START — so the cure is to restart the server, not to investigate further',
-              'Tiến trình phục vụ tệp ấy đang trả lời từ một ẢNH CHỤP lấy trước khi tệp tồn tại — Next đọc danh sách tệp trong <code>public/</code> MỘT LẦN lúc server KHỞI ĐỘNG — nên cách chữa là khởi động lại server, chứ không phải điều tra tiếp',
+              'The server is answering from a SNAPSHOT taken before the file existed — Next reads <code>public/</code> once at startup — so restart the server rather than debugging further',
+              'Server đang trả lời từ một ẢNH CHỤP lấy trước khi tệp tồn tại — Next đọc <code>public/</code> một lần lúc khởi động — nên hãy khởi động lại server thay vì điều tra tiếp',
             ),
             B(
               'File permissions are wrong: the server process cannot read a file the shell can, which is the only way a 404 and a successful <code>ls</code> can coexist',
@@ -935,22 +941,22 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Two false trails ate ninety minutes across two sessions, and both were fed by 200 OK responses: the HTML returned 200, and a preloaded <code>.ktx</code> asset returned 200 too, because its filename is fixed in source and does not change between builds. The bundle name, being content-hashed, DID change — and the running server was answering from a file list it built at startup, so a file created afterwards is on disk and not on the map. The rule is worth memorising in that shape: <b>a static asset 404s while <code>ls</code> shows it exists ⇒ the serving process holds a snapshot from before the file was created</b>. Nginx does the same thing with a <code>root</code> or <code>alias</code> resolved once. Production is immune here for a structural reason: the Dockerfile does <code>COPY . .</code> and only then <code>next build</code>, and every deploy is a fresh container.',
-            'Hai lối mòn sai ăn mất chín mươi phút qua hai phiên, và cả hai đều được nuôi bằng những phản hồi 200 OK: HTML trả 200, và một tài sản <code>.ktx</code> được preload cũng trả 200, vì tên tệp của nó cố định trong mã nguồn và không đổi qua các lần dựng. Tên gói JS thì có mã băm nội dung nên nó CÓ đổi — và cái server đang chạy trả lời từ một danh sách tệp nó dựng lúc khởi động, nên một tệp tạo ra sau đó thì có trên đĩa mà không có trên bản đồ. Quy tắc đáng thuộc theo đúng hình dạng ấy: <b>một tài sản tĩnh trả 404 trong khi <code>ls</code> cho thấy nó tồn tại ⇒ tiến trình phục vụ nó đang giữ một ảnh chụp từ TRƯỚC khi tệp được tạo</b>. Nginx làm y hệt với một <code>root</code> hay <code>alias</code> đã phân giải một lần. Production miễn nhiễm ở đây vì một lý do cấu trúc: Dockerfile chạy <code>COPY . .</code> rồi mới <code>next build</code>, và mỗi cuộc deploy là một container mới tinh.',
+            'Two false trails ate ninety minutes across two sessions, and both were fed by 200 OK responses: the HTML returned 200, and a preloaded <code>.ktx</code> asset returned 200 too, because its filename is fixed in source and does not change between builds. The bundle name, being content-hashed, DID change — and the running Next.js server was answering from the <code>public/</code> file list it built at startup, so a file created afterwards is on disk (and world-readable, <code>-rw-r--r--</code>) yet missing from the server\'s map. The rule of thumb is worth remembering in that shape: <b>a static asset 404s right after a rebuild while <code>ls</code> shows it is readable on disk ⇒ suspect the serving process holds a snapshot from before the file was created</b>. Production is immune here for a structural reason: the Dockerfile does <code>COPY . .</code> and only then <code>next build</code>, and every deploy is a fresh container.',
+            'Hai lối mòn sai ăn mất chín mươi phút qua hai phiên, và cả hai đều được nuôi bằng những phản hồi 200 OK: HTML trả 200, và một tài sản <code>.ktx</code> được preload cũng trả 200, vì tên tệp của nó cố định trong mã nguồn và không đổi qua các lần dựng. Tên gói JS thì có mã băm nội dung nên nó CÓ đổi — và máy chủ Next.js đang chạy trả lời từ danh sách tệp trong <code>public/</code> mà nó dựng lúc khởi động, nên một tệp tạo ra sau đó thì có trên đĩa (và đọc được bình thường, <code>-rw-r--r--</code>) nhưng không có trên bản đồ của server. Quy tắc kinh nghiệm đáng nhớ theo hình dạng ấy: <b>một tài sản tĩnh trả 404 ngay sau khi dựng lại trong khi <code>ls</code> cho thấy tệp tồn tại và đọc được trên đĩa ⇒ nhiều khả năng tiến trình phục vụ đang giữ một ảnh chụp từ TRƯỚC khi tệp được tạo</b>. Production miễn nhiễm ở đây vì một lý do cấu trúc: Dockerfile chạy <code>COPY . .</code> rồi mới <code>next build</code>, và mỗi cuộc deploy là một container mới tinh.',
           ),
         }),
 
         // q24 · đáp án A (0)
         mcq({
           prompt: B(
-            'A migration failed part-way through on production and every subsequent deploy now exits with <code>P3009</code>:' + code(
+            'A migration failed part-way through on production (non-transactional DDL, so steps 1 and 2 stayed committed) and every subsequent deploy now exits with <code>P3009</code>:' + code(
               'STEP 1 (CREATE TABLE):  OK\n' +
               'STEP 2 (CREATE UNIQUE): OK\n' +
               'STEP 3 (ALTER TABLE):   ERROR — column already exists\n' +
               'STEP 4 (CREATE INDEX):  not run\n' +
               'STEP 5 (INSERT):        not run',
             ) + 'Which <code>prisma migrate resolve</code> flag is safe here?',
-            'Một migration hỏng giữa chừng trên production và giờ mọi cuộc deploy tiếp theo đều thoát với <code>P3009</code>:' + code(
+            'Một migration hỏng giữa chừng trên production (DDL không gói trong một transaction duy nhất nên bước 1 và 2 đã ghi vào CSDL) và giờ mọi cuộc deploy tiếp theo đều thoát với <code>P3009</code>:' + code(
               'STEP 1 (CREATE TABLE):  OK\n' +
               'STEP 2 (CREATE UNIQUE): OK\n' +
               'STEP 3 (ALTER TABLE):   ERROR — column already exists\n' +
@@ -960,16 +966,16 @@ export default {
           ),
           options: [
             B(
-              'NEITHER. <code>--rolled-back</code> is correct only if the database is in its state BEFORE step 1, and <code>--applied</code> only if it is in its state AFTER step 5; a 3-of-5 state satisfies neither, so the first move is <code>prisma migrate diff</code> to MEASURE the drift',
-              'KHÔNG CÁI NÀO. <code>--rolled-back</code> chỉ đúng nếu cơ sở dữ liệu đang ở trạng thái TRƯỚC bước 1, còn <code>--applied</code> chỉ đúng nếu nó ở trạng thái SAU bước 5; một trạng thái 3-trên-5 chẳng thoả cái nào, nên nước đi đầu tiên là <code>prisma migrate diff</code> để ĐO độ lệch',
+              'NEITHER. <code>--rolled-back</code> fits only before step 1 and <code>--applied</code> only after step 5; a 2-of-5 state fits neither, so run <code>prisma migrate diff</code> first to measure the drift',
+              'KHÔNG CÁI NÀO. <code>--rolled-back</code> chỉ khớp trước bước 1, <code>--applied</code> chỉ khớp sau bước 5; trạng thái 2-trên-5 chẳng khớp bên nào, nên chạy <code>prisma migrate diff</code> trước để đo độ lệch',
             ),
             B(
               '<code>--rolled-back</code>, because the migration is recorded as failed and marking it rolled back lets the next deploy replay it from a clean slate',
               '<code>--rolled-back</code>, vì migration được ghi nhận là hỏng và đánh dấu nó đã hoàn tác sẽ cho cuộc deploy kế phát lại nó từ một tờ giấy trắng',
             ),
             B(
-              '<code>--applied</code>, because three of the five statements succeeded and the remaining two are additive, so recording it as applied is the least destructive option',
-              '<code>--applied</code>, vì ba trên năm câu lệnh đã thành công và hai câu còn lại chỉ là thêm vào, nên ghi nhận nó đã áp dụng là lựa chọn ít phá huỷ nhất',
+              '<code>--applied</code>, because steps 1 and 2 already succeeded and the remaining steps are additive, so recording it as applied is the least destructive option',
+              '<code>--applied</code>, vì bước 1 và 2 đã thành công còn các bước sau chỉ là thêm vào, nên ghi nhận nó đã áp dụng là lựa chọn ít phá huỷ nhất',
             ),
             B(
               'Either one, as long as it is followed by <code>prisma migrate deploy</code> — the flag only edits the migration history table, and the next deploy reconciles the schema either way',
@@ -978,16 +984,16 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Each flag asserts a STATE, and each is correct in exactly one. Mark it rolled back when steps 1 and 2 already ran and the replay hits <code>CREATE TABLE</code> on a table that exists — a shorter loop of the same P3009. Mark it applied when steps 3 to 5 never ran and the schema now disagrees with the code, first quietly and then loudly as later migrations pile onto it. The measurement is one command and it decides between them: <code>prisma migrate diff --from-migrations ./prisma/migrations --to-database-url "$DATABASE_URL" --script</code> printed exactly two statements in the real case, which says steps 1 and 2 ran and 3 to 5 did not. Both repairs are then defensible; what is not defensible is choosing without measuring. And <code>P3009</code> is not a bug — it is Prisma refusing to make things worse.',
-            'Mỗi cái cờ KHẲNG ĐỊNH một TRẠNG THÁI, và mỗi cái đúng ở đúng một trạng thái. Đánh dấu đã hoàn tác khi bước 1 và 2 vốn đã chạy thì lượt phát lại sẽ đâm vào <code>CREATE TABLE</code> trên một bảng đã tồn tại — một vòng lặp NGẮN HƠN của cùng cái P3009. Đánh dấu đã áp dụng khi bước 3 tới 5 chưa từng chạy thì lược đồ giờ không khớp mã, âm thầm trước rồi ồn ào sau khi các migration kế chồng lên. Phép đo chỉ là MỘT câu lệnh và nó phân xử giữa hai đường: <code>prisma migrate diff --from-migrations ./prisma/migrations --to-database-url "$DATABASE_URL" --script</code> in ra đúng HAI câu lệnh trong ca thật, và điều đó nói rằng bước 1 với 2 đã chạy còn 3 tới 5 thì chưa. Khi ấy cả hai cách vá đều biện hộ được; thứ KHÔNG biện hộ được là chọn mà không đo. Và <code>P3009</code> không phải một cái lỗi — nó là Prisma từ chối làm mọi thứ tệ hơn.',
+            'Each flag asserts a STATE, and each is correct in exactly one. Mark it rolled back when steps 1 and 2 already committed and the replay hits <code>CREATE TABLE</code> on a table that exists — a shorter loop of the same P3009. Mark it applied when steps 3 to 5 never ran and the schema now disagrees with the code, first quietly and then loudly as later migrations pile onto it. (Note that PostgreSQL normally rolls back a single migration file atomically, so a half-applied state happens on MySQL — where DDL auto-commits — or when statements run outside one transaction.) The measurement is one command and it decides between them: <code>prisma migrate diff --from-migrations ./prisma/migrations --to-database-url "$DATABASE_URL" --script</code> printed exactly two statements in the real case, which says steps 1 and 2 ran and 3 to 5 did not. Both repairs are then defensible; what is not defensible is choosing without measuring. And <code>P3009</code> is not a bug — it is Prisma refusing to make things worse.',
+            'Mỗi cái cờ KHẲNG ĐỊNH một TRẠNG THÁI, và mỗi cái đúng ở đúng một trạng thái. Đánh dấu đã hoàn tác khi bước 1 và 2 đã ghi vào CSDL thì lượt phát lại sẽ đâm vào <code>CREATE TABLE</code> trên một bảng đã tồn tại — một vòng lặp NGẮN HƠN của cùng cái P3009. Đánh dấu đã áp dụng khi bước 3 tới 5 chưa từng chạy thì lược đồ giờ không khớp mã, âm thầm trước rồi ồn ào sau khi các migration kế chồng lên. (Lưu ý PostgreSQL thường rollback trọn một tệp migration trong một transaction, nên trạng thái áp dở dang xảy ra trên MySQL — nơi DDL tự commit — hoặc khi các lệnh chạy ngoài một transaction duy nhất.) Phép đo chỉ là MỘT câu lệnh và nó phân xử giữa hai đường: <code>prisma migrate diff --from-migrations ./prisma/migrations --to-database-url "$DATABASE_URL" --script</code> in ra đúng HAI câu lệnh trong ca thật, và điều đó nói rằng bước 1 với 2 đã chạy còn 3 tới 5 thì chưa. Khi ấy cả hai cách vá đều biện hộ được; thứ KHÔNG biện hộ được là chọn mà không đo. Và <code>P3009</code> không phải một cái lỗi — nó là Prisma từ chối làm mọi thứ tệ hơn.',
           ),
         }),
 
         // q25 · đáp án C (2)
         mcq({
           prompt: B(
-            'To get past a blocked deploy, someone rewrites the failed migration\'s SQL with <code>CREATE TABLE IF NOT EXISTS</code> and re-deploys. The deploy completes and CI goes green. Why is this the silently-wrong fix?',
-            'Để đi qua một cuộc deploy đang bị chặn, có người viết lại SQL của migration hỏng bằng <code>CREATE TABLE IF NOT EXISTS</code> rồi deploy lại. Cuộc deploy hoàn thành và CI chuyển xanh. Vì sao đây là bản vá SAI-ÂM-THẦM?',
+            'To get past a deploy blocked by a failed migration (<code>P3009</code>), someone runs <code>prisma migrate resolve --rolled-back</code>, rewrites the migration\'s SQL with <code>CREATE TABLE IF NOT EXISTS</code> (skipping failing edits), and re-deploys. The deploy completes and CI goes green. Why is this the silently-wrong fix?',
+            'Để đi qua một cuộc deploy đang bị chặn bởi migration hỏng (<code>P3009</code>), có người chạy <code>prisma migrate resolve --rolled-back</code>, viết lại SQL của migration đó bằng <code>CREATE TABLE IF NOT EXISTS</code> (bỏ qua các lệnh sửa bị lỗi) rồi deploy lại. Cuộc deploy hoàn thành và CI chuyển xanh. Vì sao đây là bản vá SAI-ÂM-THẦM?',
           ),
           options: [
             B(
@@ -996,11 +1002,11 @@ export default {
             ),
             B(
               'Because idempotent DDL runs more slowly, and on a large table the extra existence check turns a fast migration into a long lock that blocks writes',
-              'Vì DDL bất biến chạy chậm hơn, và trên một bảng lớn thì phép kiểm tồn tại thêm vào biến một migration nhanh thành một cú khoá dài chặn mọi lượt ghi',
+              'Vì DDL lũy đẳng chạy chậm hơn, và trên một bảng lớn thì phép kiểm tồn tại thêm vào biến một migration nhanh thành một cú khoá dài chặn mọi lượt ghi',
             ),
             B(
-              'Because the migration FILE in git now differs from the SQL that Prisma has already marked applied in other environments — so an environment rebuilt from scratch or restored from a backup applies the NEW file and ends up with a DIFFERENT schema from production',
-              'Vì TỆP migration trong git giờ khác với cái SQL mà Prisma đã đánh dấu là đã áp dụng ở các môi trường khác — nên một môi trường dựng lại từ đầu hoặc phục hồi từ backup sẽ áp tệp MỚI và kết thúc với một lược đồ KHÁC production',
+              'Because the edited migration in git no longer matches what ran elsewhere — a fresh database or new environment runs the NEW SQL and drifts into a DIFFERENT schema',
+              'Vì tệp migration đã sửa trong git không còn khớp phần SQL đã chạy ở nơi khác — một CSDL mới hay môi trường dựng mới sẽ chạy tệp MỚI và lệch lược đồ',
             ),
             B(
               'Because rewriting a migration invalidates its checksum, so Prisma refuses to run any later migration and the block simply moves to the next deploy',
@@ -1009,8 +1015,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'The reason it is dangerous is precisely that it WORKS: the deploy finishes, CI is green, and everybody moves on. What has changed is the relationship between the file and the history — production carries a record saying "this migration was applied" that now points at SQL nobody ran there, and a staging environment rebuilt next month applies the edited file instead. You have introduced an ENVIRONMENT-DEPENDENT schema without noticing. The other tempting shortcut is worse and has a rule of its own: <code>prisma migrate reset</code> works on a laptop and means losing all the data on production. The six-step procedure in its place starts with STOP and ends with running the repair under approval, and the reason it belongs to CI at all is that a step running <code>prisma migrate deploy</code> re-runs on every subsequent deploy — which is how one failure becomes a lasting block.',
-            'Lý do nó nguy hiểm chính là ở chỗ nó CHẠY ĐƯỢC: cuộc deploy hoàn thành, CI xanh, và mọi người đi tiếp. Thứ đã thay đổi là quan hệ giữa tệp và lịch sử — production mang một bản ghi nói "migration này đã được áp dụng" mà giờ nó trỏ vào một đoạn SQL chưa từng ai chạy ở đó, còn một môi trường staging dựng lại vào tháng sau sẽ áp cái tệp đã sửa. Bạn vừa đưa vào một lược đồ PHỤ THUỘC MÔI TRƯỜNG mà không nhận ra. Lối tắt cám dỗ còn lại thì tệ hơn và có luật riêng của nó: <code>prisma migrate reset</code> chạy tốt trên một cái laptop và nghĩa là MẤT SẠCH dữ liệu trên production. Quy trình sáu bước thay thế bắt đầu bằng DỪNG và kết thúc bằng việc chạy bản vá dưới sự phê duyệt, còn lý do chuyện này thuộc về CI là vì một bước chạy <code>prisma migrate deploy</code> sẽ chạy lại ở MỌI cuộc deploy sau — và đó là cách một cú hỏng trở thành một cái chặn kéo dài.',
+            'The reason it is dangerous is precisely that it WORKS: once <code>migrate resolve --rolled-back</code> clears the <code>P3009</code> block, <code>prisma migrate deploy</code> applies the rewritten file (and does not fail on checksum drift of already-applied migrations), CI turns green, and everybody moves on. What has changed is the relationship between the file and the history — other environments carry a record saying "this migration was applied" that now points at SQL they never ran, while a staging environment rebuilt next month applies the edited file instead. You have introduced an ENVIRONMENT-DEPENDENT schema without noticing. The other tempting shortcut is worse and has a rule of its own: <code>prisma migrate reset</code> works on a laptop and means losing all the data on production. The six-step procedure in its place starts with STOP and ends with running the repair under approval, and the reason it belongs to CI at all is that a step running <code>prisma migrate deploy</code> re-runs on every subsequent deploy — which is how one failure becomes a lasting block.',
+            'Lý do nó nguy hiểm chính là ở chỗ nó CHẠY ĐƯỢC: sau khi <code>migrate resolve --rolled-back</code> gỡ chốt <code>P3009</code>, <code>prisma migrate deploy</code> chạy tệp đã viết lại (và không chặn khi checksum của migration đã áp bị đổi), CI chuyển xanh, và mọi người đi tiếp. Thứ đã thay đổi là quan hệ giữa tệp và lịch sử — các môi trường khác mang một bản ghi nói "migration này đã được áp dụng" mà giờ nó trỏ vào đoạn SQL chưa từng chạy ở đó, còn một môi trường staging dựng lại vào tháng sau sẽ áp cái tệp đã sửa. Bạn vừa đưa vào một lược đồ PHỤ THUỘC MÔI TRƯỜNG mà không nhận ra. Lối tắt cám dỗ còn lại thì tệ hơn và có luật riêng của nó: <code>prisma migrate reset</code> chạy tốt trên một cái laptop và nghĩa là MẤT SẠCH dữ liệu trên production. Quy trình sáu bước thay thế bắt đầu bằng DỪNG và kết thúc bằng việc chạy bản vá dưới sự phê duyệt, còn lý do chuyện này thuộc về CI là vì một bước chạy <code>prisma migrate deploy</code> sẽ chạy lại ở MỌI cuộc deploy sau — và đó là cách một cú hỏng trở thành một cái chặn kéo dài.',
           ),
         }),
 
@@ -1073,8 +1079,8 @@ export default {
           ),
           options: [
             B(
-              '"A check that has never been RED is not a check" — evidenced by a smoke test that ran for weeks, failed every time, and could not fail the deploy because its failure was swallowed',
-              '"Một phép kiểm CHƯA TỪNG ĐỎ thì không phải một phép kiểm" — bằng chứng là một smoke test chạy suốt nhiều tuần, hỏng mọi lần, và không làm hỏng nổi cuộc deploy vì cú hỏng của nó bị nuốt mất',
+              '"A check that has never been RED is not a check" — evidenced by a smoke test that failed for weeks while swallowing every error',
+              '"Một phép kiểm CHƯA TỪNG ĐỎ không phải phép kiểm" — bằng chứng là một smoke test hỏng suốt nhiều tuần mà nuốt sạch mọi lỗi',
             ),
             B(
               '"A cache hit saves time" — evidenced by the 40% reduction measured on a cold versus warm <code>npm ci</code> in this repository',
@@ -1135,8 +1141,8 @@ export default {
           ),
           options: [
             B(
-              'Stale asset: the code you are looking at is not the code that ran — diagnose by reading the deploy log for the image digest',
-              'Tài sản cũ: mã bạn đang nhìn không phải mã đã chạy — chẩn bằng cách đọc log deploy tìm mã băm của ảnh',
+              'Stale asset: the code you are looking at is not the code that ran — diagnose by checking that <code>/health</code> returns 200 and inspecting the page in a browser',
+              'Tài sản cũ: mã bạn đang nhìn không phải mã đã chạy — chẩn bằng cách kiểm tra <code>/health</code> có trả 200 không và mở trang trên trình duyệt để xem',
             ),
             B(
               'A name-based signal in a process that renames itself: match on an INVARIANT instead — the port for a daemon, the container name for a service, a PID for a supervised process',
@@ -1153,8 +1159,8 @@ export default {
           ],
           correct: [1, 3],
           explanation: EX(
-            'Five classes, five handles. Stale asset — the code you see is not the code that ran; diagnose with an UNAUTHENTICATED <code>curl</code>, because a 404 where the file exists on disk is the fingerprint, and an image digest in a deploy log tells you which image shipped but not whether it contains the route. Checklist gap — the checklist runs what it is CONFIGURED to run and the failure is in what it excludes; read the <code>include</code> and <code>exclude</code> lines literally. A check that cannot fail — the handle is to BREAK the thing it checks and watch it go red, not to count past failures, because a check that failed for the wrong reason is still not a check. Name-based signal in a renaming process — match on the invariant. State error read as a command error — measure the drift first. The second operating law sits underneath two of these: <b>the self-fix that MATCHES the error message is usually wrong</b>, because the tool printed a solution that assumes it understood the problem, and it did not.',
-            'Năm lớp, năm cái tay nắm. Tài sản cũ — mã bạn thấy không phải mã đã chạy; chẩn bằng một lệnh <code>curl</code> KHÔNG XÁC THỰC, vì một cú 404 ở chỗ tệp có thật trên đĩa mới là dấu vân tay, còn một mã băm ảnh trong log deploy chỉ cho biết ảnh nào đã ship chứ không cho biết nó có chứa cái route hay không. Lỗ hổng checklist — checklist chạy đúng thứ nó ĐƯỢC CẤU HÌNH chạy và cú hỏng nằm ở thứ nó loại trừ; hãy đọc các dòng <code>include</code> và <code>exclude</code> theo nghĩa đen. Một phép kiểm không thể hỏng — cái tay nắm là LÀM HỎNG thứ nó kiểm rồi xem nó có đỏ không, chứ không phải đếm những lần hỏng đã qua, vì một phép kiểm hỏng vì lý do sai thì vẫn không phải một phép kiểm. Tín hiệu theo tên trong một tiến trình tự đổi tên — khớp bằng bất biến. Lỗi trạng thái bị đọc thành lỗi lệnh — đo độ lệch trước. Luật vận hành thứ hai nằm dưới hai trong số đó: <b>cú TỰ-VÁ KHỚP với thông báo lỗi thường là SAI</b>, vì công cụ vừa in ra một giải pháp giả định rằng nó đã HIỂU vấn đề, mà nó thì không.',
+            'Five classes, five handles. Stale asset — the code you see is not the code that ran; diagnose with an UNAUTHENTICATED <code>curl</code> to the target route (not <code>/health</code> or a browser, because <code>/health</code> still answers 200 when a router or static asset is missing, and a browser hides status codes behind retries, cache, and error pages). Checklist gap — the checklist runs what it is CONFIGURED to run and the failure is in what it excludes; read the <code>include</code> and <code>exclude</code> lines literally. A check that cannot fail — the handle is to BREAK the thing it checks and watch it go red, not to count past failures, because a check that failed for the wrong reason is still not a check. Name-based signal in a renaming process — match on the invariant. State error read as a command error — measure the drift first. The second operating law sits underneath two of these: <b>the self-fix that MATCHES the error message is usually wrong</b>, because the tool printed a solution that assumes it understood the problem, and it did not.',
+            'Năm lớp, năm cái tay nắm. Tài sản cũ — mã bạn thấy không phải mã đã chạy; chẩn bằng một lệnh <code>curl</code> KHÔNG XÁC THỰC vào đúng route đang nghi ngờ (chứ không phải <code>/health</code> hay trình duyệt, vì <code>/health</code> vẫn trả 200 ngay cả khi thiếu hẳn một router hay tệp tĩnh, còn trình duyệt che mã trạng thái sau cache, redirect và trang lỗi). Lỗ hổng checklist — checklist chạy đúng thứ nó ĐƯỢC CẤU HÌNH chạy và cú hỏng nằm ở thứ nó loại trừ; hãy đọc các dòng <code>include</code> và <code>exclude</code> theo nghĩa đen. Một phép kiểm không thể hỏng — cái tay nắm là LÀM HỎNG thứ nó kiểm rồi xem nó có đỏ không, chứ không phải đếm những lần hỏng đã qua, vì một phép kiểm hỏng vì lý do sai thì vẫn không phải một phép kiểm. Tín hiệu theo tên trong một tiến trình tự đổi tên — khớp bằng bất biến. Lỗi trạng thái bị đọc thành lỗi lệnh — đo độ lệch trước. Luật vận hành thứ hai nằm dưới hai trong số đó: <b>cú TỰ-VÁ KHỚP với thông báo lỗi thường là SAI</b>, vì công cụ vừa in ra một giải pháp giả định rằng nó đã HIỂU vấn đề, mà nó thì không.',
           ),
         }),
 

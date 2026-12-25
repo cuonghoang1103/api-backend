@@ -8,14 +8,14 @@ import { CUA, mocVaoCua, nenDien } from '../pho/vaoCua';
 test('câu CuongMini nói: ngắn, đủ hai thứ tiếng, không có số phải đọc', () => {
   assert.equal(new Set(CAU_NOI.map((c) => c.id)).size, CAU_NOI.length);
   for (const c of CAU_NOI) { assert.ok(c.en.split(/\s+/).length <= 13, c.en); assert.doesNotMatch(c.en + chuTron(c.chu), /\d/, c.en); assert.doesNotMatch(c.en, c.tieng === 'en' ? /[À-ỹ]/ : /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệọỏốồổỗộớờởỡợụủứừửữựỳỷỹỵ]/i, c.en); assert.ok(c.vi.length > 4 && !/gấu|bear/i.test(c.vi + c.en), c.id); }
-  for (const n of ['moi', 'quayLai', 'nho', 'nhoLam', 'on', 'chuoi', 'tiep', 'en', 'ja', 'zh', 'vao', 'vaoJa', 'vaoZh', 'chaoJa', 'chaoZh', 'bam', 'ranh', 'ranhJa', 'ranhZh'] as NhomCau[]) assert.ok(CAU_NOI.filter((c) => c.nhom === n).length >= 2, n);
-  for (const t of ['en', 'ja', 'zh'] as TiengNoi[]) assert.equal(CAU_NOI.filter((c) => c.tieng === t).length, t === 'en' ? 65 : 45); assert.equal(chonCau('chaoEn', undefined, 0).tieng, 'en');
-  assert.ok(CAU_NOI.every((c) => c.tieng === (/^(ja|vaoJa|chaoJa|ranhJa)$/.test(c.nhom) ? 'ja' : /^(zh|vaoZh|chaoZh|ranhZh)$/.test(c.nhom) ? 'zh' : 'en')));
+  for (const n of ['moi', 'quayLai', 'nho', 'nhoLam', 'on', 'chuoi', 'tiep', 'en', 'ja', 'zh', 'vao', 'vaoJa', 'vaoZh', 'chaoJa', 'chaoZh', 'bam', 'ranh', 'ranhJa', 'ranhZh', 'lai', 'laiJa', 'laiZh'] as NhomCau[]) assert.ok(CAU_NOI.filter((c) => c.nhom === n).length >= 2, n);
+  for (const t of ['en', 'ja', 'zh'] as TiengNoi[]) assert.equal(CAU_NOI.filter((c) => c.tieng === t).length, { en: 85, ja: 65, zh: 62 }[t]); assert.equal(chonCau('chaoEn', undefined, 0).tieng, 'en');
+  assert.ok(CAU_NOI.every((c) => c.tieng === (/^(ja|vaoJa|chaoJa|ranhJa|laiJa)$/.test(c.nhom) ? 'ja' : /^(zh|vaoZh|chaoZh|ranhZh|laiZh)$/.test(c.nhom) ? 'zh' : 'en')));
 });
 test('tiếng Nhật: chữ Hán nào cũng có cách đọc; tiếng Trung: mỗi chữ một âm pinyin', () => {
   assert.deepEqual(tachDoc('{日本語|にほんご}は'), [['日本語', 'にほんご'], ['は']]);
   for (const c of CAU_NHAT_TRUNG) {
-    if (c.tieng === 'ja') { for (const [x, doc] of tachDoc(c.chu)) { if (/\p{Script=Han}/u.test(x)) assert.match(doc ?? '', /^[\p{Script=Hiragana}ー]+$/u, c.chu); } assert.match(c.latin ?? '', /^[A-Za-zāīūēō ,.!?]+$/, c.latin); continue; }
+    if (c.tieng === 'ja') { for (const [x, doc] of tachDoc(c.chu)) { if (/\p{Script=Han}/u.test(x)) assert.match(doc ?? '', /^[\p{Script=Hiragana}ー]+$/u, c.chu); } assert.match(c.latin ?? '', /^[A-Za-zāīūēō ',.!?]+$/, c.latin); continue; }
     const chu = [...c.chu].filter((x) => /\p{Script=Han}/u.test(x)).length - (c.latin?.includes('diǎnr') ? 1 : 0); const am = (c.latin ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[aeiou]+/gi)?.length; // mỗi âm tiết một cụm nguyên âm
     assert.equal(am, chu, `${c.chu} ${c.latin}`);
   }
@@ -44,7 +44,7 @@ test('chỉ diễn khi bấm thường; tab mới, bàn phím, giảm chuyển �
 });
 test('tiếng thu sẵn: câu nào cũng có tệp, nhẹ', () => {
   const d = 'frontend/public/sounds/cuongmini/'; assert.ok(existsSync(d)); const co = new Set(readdirSync(d)); let tong = 0;
-  for (const id of [...CAU_NOI.filter((c) => CO_TIENG[c.tieng]).map((c) => c.id), 'cua-en', 'cua-ja', 'cua-zh']) { assert.ok(co.has(`${id}.mp3`), `thiếu ${id}.mp3`); tong += statSync(`${d}${id}.mp3`).size; } assert.ok(tong < 3_200_000, `${tong}`);
+  for (const id of [...CAU_NOI.filter((c) => CO_TIENG[c.tieng]).map((c) => c.id), 'cua-en', 'cua-ja', 'cua-zh']) { assert.ok(co.has(`${id}.mp3`), `thiếu ${id}.mp3`); tong += statSync(`${d}${id}.mp3`).size; } assert.ok(tong < 4_600_000, `${tong}`);
 });
 test('phát giọng Nhật ở đâu thì ở đó có dòng ghi nguồn VOICEVOX', () => {
   const D = 'frontend/src/app/language/'; assert.match(readFileSync(D + 'linh-vat-sanh/NguonGiong.tsx', 'utf8'), /VOICEVOX:春歌ナナ/); if (CO_TIENG.ja) for (const f of ['pho/ConPho.tsx', 'CoDienNgoaiNgu.tsx', '[code]/dekiru/layout.tsx']) assert.match(readFileSync(D + f, 'utf8'), /<NguonGiong/, f); assert.match(readFileSync(D + 'linh-vat-sanh/NguonGiong.tsx', 'utf8'), /Kokoro-82M/); // giọng Trung

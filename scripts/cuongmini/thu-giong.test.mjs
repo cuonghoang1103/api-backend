@@ -11,7 +11,7 @@ test('kế hoạch: bốn câu mẫu mỗi câu hai giọng, đủ câu thì m�
   assert.ok(het.reduce((a, v) => a + v.kyTu, 0) <= TRAN_KY_TU); assert.equal(new Set(het.map((v) => v.tep)).size, het.length); assert.ok(het.every((v) => v.tep.startsWith('cuongmini/giong-goc/')));
 });
 test('--chi=zh chỉ thu tiếng Trung', () => {
-  const m = lapViec(cau, docThamSo(['--thu', '--chi=zh'])); assert.equal(m.length, 4); assert.ok(m.every((v) => v.tieng === 'zh')); const h = lapViec(cau, docThamSo(['--het', '--chi=zh'])); assert.equal(h.length, 45); assert.ok(h.every((v) => v.giong === 'zh-xiaoshuang')); assert.throws(() => docThamSo(['--het', '--chi=en']));
+  const m = lapViec(cau, docThamSo(['--thu', '--chi=zh'])); assert.equal(m.length, 4); assert.ok(m.every((v) => v.tieng === 'zh')); const h = lapViec(cau, docThamSo(['--het', '--chi=zh'])); assert.equal(h.length, 62); assert.ok(h.every((v) => v.giong === 'zh-xiaoshuang')); assert.throws(() => docThamSo(['--het', '--chi=en']));
 });
 test('đổi chữ hay đổi giọng thì sang tệp khác; chữ Hán tính hai ký tự', () => { assert.notEqual(tenTep('ja-aoi', 'x', 'a'), tenTep('ja-aoi', 'x', 'b')); assert.notEqual(tenTep('ja-aoi', 'x', 'a'), tenTep('ja-mayu', 'x', 'a')); assert.equal(soKyTu('日本語だよ'), 8); });
 test('tham số lạ, thiếu, hay giọng ngoài danh sách thì báo lỗi', () => { for (const a of [[], ['--thu', '--het'], ['--xoa'], ['--het', '--ja=ja-keita']]) assert.throws(() => docThamSo(a)); });

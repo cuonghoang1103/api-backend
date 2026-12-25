@@ -1,0 +1,722 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-2-2-chon-cong-cu",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-2-2-chon-cong-cu"
+  },
+  "exercises": [
+    {
+      "title": "Pick the tool for each step",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "decision tree",
+        "conditionals"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>You are choosing the tool for each step of Co Trang’s ticket flow. For step <em>i</em>, you know:</p><ul><li><code>stored[i]</code>: <code>true</code> if the answer is already stored in a database or table.</li><li><code>ruleLines[i]</code>: how many lines an exact rule would take, or <code>0</code> if no fixed rule can cover it.</li><li><code>mistakeCaught[i]</code>: <code>true</code> if a mistake is cheap or caught by a person before anything goes out.</li><li><code>monthlyCount[i]</code>: how many times a month this step happens (at least 0).</li></ul><p>Check the questions in this exact order and return <code>\"QUERY\"</code>, <code>\"RULE\"</code>, <code>\"AI\"</code>, or <code>\"PERSON\"</code> for each step:</p><ul><li>If <code>stored[i]</code> is <code>true</code>, return <code>\"QUERY\"</code>.</li><li>Else if <code>ruleLines[i]</code> is between <code>1</code> and <code>5</code> inclusive, return <code>\"RULE\"</code>.</li><li>Else if <code>mistakeCaught[i]</code> is <code>true</code> and <code>monthlyCount[i] &gt; 5</code>, return <code>\"AI\"</code>.</li><li>Otherwise, return <code>\"PERSON\"</code>.</li></ul>\n<h4>Requirements</h4>\n<ul>\n  <li>All four arrays have the same length. If they are empty, return <code>[]</code>.</li>\n  <li>A <code>ruleLines[i]</code> of 0 means no fixed rule works, so it must NOT pick <code>\"RULE\"</code>.</li>\n  <li>Something happening 5 times a month or fewer is too rare for AI, so it falls back to <code>\"PERSON\"</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn đang chọn công cụ cho từng bước trong luồng xử lý phiếu của Cò Trắng. Với bước <em>i</em>, bạn biết:</p><ul><li><code>stored[i]</code>: <code>true</code> nếu câu trả lời đã lưu sẵn trong cơ sở dữ liệu hay bảng.</li><li><code>ruleLines[i]</code>: số dòng cần để viết thành luật chính xác, hoặc <code>0</code> nếu không viết thành luật cố định được.</li><li><code>mistakeCaught[i]</code>: <code>true</code> nếu sai thì rẻ hoặc có người bắt lỗi trước khi gửi ra ngoài.</li><li><code>monthlyCount[i]</code>: số lần bước này xảy ra mỗi tháng (ít nhất là 0).</li></ul><p>Xét các câu hỏi theo đúng thứ tự sau và trả về <code>\"QUERY\"</code>, <code>\"RULE\"</code>, <code>\"AI\"</code> hoặc <code>\"PERSON\"</code> cho từng bước:</p><ul><li>Nếu <code>stored[i]</code> là <code>true</code>, trả về <code>\"QUERY\"</code>.</li><li>Nếu không, và <code>ruleLines[i]</code> nằm từ <code>1</code> tới <code>5</code> (tính cả 1 và 5), trả về <code>\"RULE\"</code>.</li><li>Nếu không, và <code>mistakeCaught[i]</code> là <code>true</code> đồng thời <code>monthlyCount[i] &gt; 5</code>, trả về <code>\"AI\"</code>.</li><li>Còn lại, trả về <code>\"PERSON\"</code>.</li></ul>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Cả bốn mảng có cùng độ dài. Nếu rỗng, trả về <code>[]</code>.</li>\n  <li><code>ruleLines[i]</code> bằng 0 nghĩa là không viết luật cố định được, nên KHÔNG chọn <code>\"RULE\"</code>.</li>\n  <li>Việc xảy ra từ 5 lần một tháng trở xuống thì quá hiếm để dùng AI, nên giao cho <code>\"PERSON\"</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "chooseTool([false,true,false,false], [2,1,0,0], [true,false,true,false], [1300,1300,700,700])",
+          "output": "[\"RULE\",\"QUERY\",\"AI\",\"PERSON\"]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Translate the four bullet points directly into an <code>if / else if / else</code> chain in the exact order stated.|||Chuyển thẳng bốn gạch đầu dòng thành chuỗi <code>if / else if / else</code> theo đúng thứ tự trong đề.",
+        "Be sure to check <code>ruleLines[i] &gt;= 1 &amp;&amp; ruleLines[i] &lt;= 5</code>, not just <code>&lt;= 5</code>.|||Nhớ kiểm <code>ruleLines[i] &gt;= 1 &amp;&amp; ruleLines[i] &lt;= 5</code>, đừng chỉ kiểm <code>&lt;= 5</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns \"QUERY\", \"RULE\", \"AI\", or \"PERSON\" for each step */\nfunction chooseTool(stored, ruleLines, mistakeCaught, monthlyCount) {\n  // Write your solution here\n  return [];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function chooseTool(stored, ruleLines, mistakeCaught, monthlyCount) {\n  const out = [];\n  for (let i = 0; i < stored.length; i++) {\n    if (stored[i]) out.push('QUERY');\n    else if (ruleLines[i] >= 1 && ruleLines[i] <= 5) out.push('RULE');\n    else if (mistakeCaught[i] && monthlyCount[i] > 5) out.push('AI');\n    else out.push('PERSON');\n  }\n  return out;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Walking through these three questions in a workshop shows the customer why only one or two of seven steps need a language model. Saying \"we do not need AI here\" builds trust for the step where you do.</p>",
+      "solutionExplanationHtmlVi": "<p>Đi qua ba câu hỏi này ngay trong buổi họp giúp khách thấy vì sao trong bảy bước chỉ có một hai bước cần mô hình ngôn ngữ. Một lần nói \"chỗ này không cần AI\" sẽ giúp lần sau bạn nói cần, khách sẽ tin.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: chooseTool([false,true,false,false], [2,1,0,0], [true,false,true,false], [1300,1300,700...",
+              "vi": "Ca 1"
+            },
+            "goi": "chooseTool([false,true,false,false], [2,1,0,0], [true,false,true,false], [1300,1300,700,700])",
+            "mongDoi": [
+              "RULE",
+              "QUERY",
+              "AI",
+              "PERSON"
+            ],
+            "du": {
+              "args": [
+                [
+                  false,
+                  true,
+                  false,
+                  false
+                ],
+                [
+                  2,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  true,
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  1300,
+                  1300,
+                  700,
+                  700
+                ]
+              ],
+              "mong": [
+                "RULE",
+                "QUERY",
+                "AI",
+                "PERSON"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: chooseTool([false,false,false], [5,6,300], [true,true,false], [200,200,200])",
+              "vi": "Ca 2"
+            },
+            "goi": "chooseTool([false,false,false], [5,6,300], [true,true,false], [200,200,200])",
+            "mongDoi": [
+              "RULE",
+              "AI",
+              "PERSON"
+            ],
+            "du": {
+              "args": [
+                [
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  5,
+                  6,
+                  300
+                ],
+                [
+                  true,
+                  true,
+                  false
+                ],
+                [
+                  200,
+                  200,
+                  200
+                ]
+              ],
+              "mong": [
+                "RULE",
+                "AI",
+                "PERSON"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: chooseTool([false,false], [0,0], [true,true], [5,6])",
+              "vi": "Ca 3"
+            },
+            "goi": "chooseTool([false,false], [0,0], [true,true], [5,6])",
+            "mongDoi": [
+              "PERSON",
+              "AI"
+            ],
+            "du": {
+              "args": [
+                [
+                  false,
+                  false
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  true,
+                  true
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "mong": [
+                "PERSON",
+                "AI"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "chooseTool([], [], [], [])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [],
+                [],
+                []
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "chooseTool([true,true,false], [0,3,1], [false,true,false], [1,2,0])",
+            "mongDoi": [
+              "QUERY",
+              "QUERY",
+              "RULE"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  true,
+                  true,
+                  false
+                ],
+                [
+                  0,
+                  3,
+                  1
+                ],
+                [
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  1,
+                  2,
+                  0
+                ]
+              ],
+              "mong": [
+                "QUERY",
+                "QUERY",
+                "RULE"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "chooseTool([false,false,false], [0,5,6], [false,false,true], [100,3,5])",
+            "mongDoi": [
+              "PERSON",
+              "RULE",
+              "PERSON"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  false,
+                  false,
+                  false
+                ],
+                [
+                  0,
+                  5,
+                  6
+                ],
+                [
+                  false,
+                  false,
+                  true
+                ],
+                [
+                  100,
+                  3,
+                  5
+                ]
+              ],
+              "mong": [
+                "PERSON",
+                "RULE",
+                "PERSON"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "chooseTool([false,true,false,false], [1,5,0,10], [true,false,true,true], [0,0,10,6])",
+            "mongDoi": [
+              "RULE",
+              "QUERY",
+              "AI",
+              "AI"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  false,
+                  true,
+                  false,
+                  false
+                ],
+                [
+                  1,
+                  5,
+                  0,
+                  10
+                ],
+                [
+                  true,
+                  false,
+                  true,
+                  true
+                ],
+                [
+                  0,
+                  0,
+                  10,
+                  6
+                ]
+              ],
+              "mong": [
+                "RULE",
+                "QUERY",
+                "AI",
+                "AI"
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "chooseTool",
+          "kieu": "(bool[] stored, int[] ruleLines, bool[] mistakeCaught, int[] monthlyCount) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] chooseTool(boolean[] stored, int[] ruleLines, boolean[] mistakeCaught, int[] monthlyCount) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def chooseTool(self, stored: List[bool], ruleLines: List[int], mistakeCaught: List[bool], monthlyCount: List[int]) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Writing <code>ruleLines[i] &lt;= 5</code> without checking <code>&gt;= 1</code>: steps with <code>0</code> (no rule possible) wrongly get <code>\"RULE\"</code>.|||Viết <code>ruleLines[i] &lt;= 5</code> mà quên <code>&gt;= 1</code>: bước ghi <code>0</code> (không viết luật được) bị chọn nhầm thành <code>\"RULE\"</code>."
+        },
+        {
+          "loi": "Forgetting <code>monthlyCount[i] &gt; 5</code>: building an AI step for four requests a month costs more than a phone call.|||Quên điều kiện <code>monthlyCount[i] &gt; 5</code>: dựng AI cho bốn ca một tháng tốn hơn gọi một cuộc điện thoại."
+        },
+        {
+          "loi": "Checking <code>\"RULE\"</code> before <code>\"QUERY\"</code> when a fact is already stored in the database.|||Xét <code>\"RULE\"</code> trước <code>\"QUERY\"</code> khi sự thật vốn đã nằm sẵn trong cơ sở dữ liệu."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "human in the loop",
+          "vi": "con người duyệt trước"
+        },
+        {
+          "en": "decision tree",
+          "vi": "cây quyết định"
+        }
+      ]
+    },
+    {
+      "title": "Match keyword rules on whole words",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 16,
+      "points": 20,
+      "concepts": [
+        "tokenization",
+        "subarray match"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>You stripped accents from Co Trang’s tickets and want to test a cheap keyword table before paying for a model. Each rule <em>r</em> has a label <code>labels[r]</code> and a list of ASCII keyword phrases <code>keywords[r]</code>.</p><p>Turn each message and each keyword phrase into a list of lowercase <strong>words</strong> (unbroken runs of ASCII letters <code>a-z</code> and digits <code>0-9</code>). A non-empty phrase matches a message if and only if its words appear in the same order, right next to each other, inside the message’s words. That way <code>\"huy\"</code> does not match inside <code>\"chuyen\"</code>, and <code>\"o kho\"</code> does not match inside <code>\"o do khong\"</code>.</p><p>For each message, check rules from index <code>0</code> upwards and return the label of the <strong>first</strong> rule that has at least one matching phrase, or <code>\"KHAC\"</code> if no rule matches.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Matching is case-insensitive: <code>\"COD\"</code> matches <code>\"cod\"</code>.</li>\n  <li>Punctuation and extra spaces separate words: <code>\"dau, roi?\"</code> becomes <code>[\"dau\", \"roi\"]</code>.</li>\n  <li>If <code>messages</code> is empty, return <code>[]</code>. If <code>labels</code> is empty or a message has no words, return <code>\"KHAC\"</code> for that message.</li>\n  <li>Ignore empty keyword phrases (phrases with no words).</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn đã bỏ dấu các phiếu ở Cò Trắng và muốn thử bộ luật từ khoá miễn phí trước khi trả tiền gọi mô hình. Mỗi luật <em>r</em> có nhãn <code>labels[r]</code> và danh sách cụm từ khoá ASCII <code>keywords[r]</code>.</p><p>Đổi mỗi lời nhắn và mỗi cụm từ khoá thành danh sách <strong>từ</strong> viết thường (các chuỗi chữ cái ASCII <code>a-z</code> và chữ số <code>0-9</code> liền nhau). Một cụm từ khoá khác rỗng khớp với lời nhắn khi và chỉ khi các từ của nó xuất hiện theo đúng thứ tự, nằm sát nhau trong danh sách từ của lời nhắn. Nhờ vậy <code>\"huy\"</code> không khớp nhầm vào <code>\"chuyen\"</code>, và <code>\"o kho\"</code> không khớp nhầm vào <code>\"o do khong\"</code>.</p><p>Với mỗi lời nhắn, xét các luật từ chỉ số <code>0</code> trở đi và trả về nhãn của luật <strong>đầu tiên</strong> có ít nhất một cụm từ khoá khớp, hoặc <code>\"KHAC\"</code> nếu không luật nào khớp.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Khớp không phân biệt hoa thường: <code>\"COD\"</code> khớp <code>\"cod\"</code>.</li>\n  <li>Dấu câu và nhiều dấu cách tách từ: <code>\"dau, roi?\"</code> thành <code>[\"dau\", \"roi\"]</code>.</li>\n  <li>Nếu <code>messages</code> rỗng, trả về <code>[]</code>. Nếu <code>labels</code> rỗng hoặc lời nhắn không có từ nào, trả về <code>\"KHAC\"</code> cho lời nhắn đó.</li>\n  <li>Bỏ qua cụm từ khoá rỗng (không có từ nào).</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "classifyByKeywords([\"Tai xe noi chuyen tho lo qua, don CT111845\",\"tien COD don CT113291 chua ve tai khoan?\",\"CT112708 co ai o do khong vay?\"], [\"HUY_HOAN\",\"COD\",\"DON_O_DAU\"], [[\"huy\",\"hoan\"],[\"cod\",\"tien\",\"thu ho\"],[\"dau roi\",\"o kho\"]])",
+          "output": "[\"KHAC\",\"COD\",\"KHAC\"]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Write a small helper <code>words(s)</code> that lowercases <code>s</code> and extracts all runs of <code>[a-z0-9]+</code>.|||Viết hàm nhỏ <code>words(s)</code> chuyển <code>s</code> về chữ thường rồi tách mọi dãy <code>[a-z0-9]+</code>.",
+        "To check if word list <code>pat</code> appears contiguously inside <code>msg</code>, loop over every starting index <code>i</code> from <code>0</code> to <code>msg.length - pat.length</code> and compare word by word.|||Để kiểm danh sách từ <code>pat</code> có nằm liền nhau trong <code>msg</code> không, duyệt mọi vị trí bắt đầu <code>i</code> từ <code>0</code> tới <code>msg.length - pat.length</code> rồi so từng từ.",
+        "Stop as soon as the first rule matches a message, so later rules cannot overwrite an earlier priority label.|||Dừng ngay khi luật đầu tiên khớp lời nhắn, để luật phía sau không ghi đè nhãn ưu tiên hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Classifies each message using whole-word phrase matching in rule order, fallback \"KHAC\" */\nfunction classifyByKeywords(messages, labels, keywords) {\n  // Write your solution here\n  return [];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function classifyByKeywords(messages, labels, keywords) {\n  const toWords = (s) => s.toLowerCase().match(/[a-z0-9]+/g) || [];\n  const parsed = keywords.map((list) => list.map(toWords).filter((w) => w.length > 0));\n  const hasSeq = (arr, pat) => {\n    for (let i = 0; i + pat.length <= arr.length; i++) {\n      let ok = true;\n      for (let j = 0; j < pat.length; j++) {\n        if (arr[i + j] !== pat[j]) { ok = false; break; }\n      }\n      if (ok) return true;\n    }\n    return false;\n  };\n  const out = [];\n  for (const msg of messages) {\n    const mw = toWords(msg);\n    let label = 'KHAC';\n    for (let r = 0; r < labels.length; r++) {\n      if (parsed[r].some((pat) => hasSeq(mw, pat))) {\n        label = labels[r];\n        break;\n      }\n    }\n    out.push(label);\n  }\n  return out;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Always test a cheap rule baseline on your labeled sample and inspect every mistake before paying for an LLM. Fixing whole-word matching turned 37/50 into 40/50 at Co Trang in two minutes.</p>",
+      "solutionExplanationHtmlVi": "<p>Luôn thử trước một bộ luật rẻ trên bộ mẫu có nhãn và đọc từng câu sai trước khi trả tiền gọi LLM. Chỉ riêng sửa lỗi khớp nguyên chữ đã kéo bộ luật ở Cò Trắng từ 37/50 lên 40/50 trong hai phút.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: classifyByKeywords([\"Tai xe noi chuyen tho lo qua, don CT111845\",\"tien COD don CT113291...",
+              "vi": "Ca 1"
+            },
+            "goi": "classifyByKeywords([\"Tai xe noi chuyen tho lo qua, don CT111845\",\"tien COD don CT113291 chua ve tai khoan?\",\"CT112708 co ai o do khong vay?\"], [\"HUY_HOAN\",\"COD\",\"DON_O_DAU\"], [[\"huy\",\"hoan\"],[\"cod\",\"tien\",\"thu ho\"],[\"dau roi\",\"o kho\"]])",
+            "mongDoi": [
+              "KHAC",
+              "COD",
+              "KHAC"
+            ],
+            "du": {
+              "args": [
+                [
+                  "Tai xe noi chuyen tho lo qua, don CT111845",
+                  "tien COD don CT113291 chua ve tai khoan?",
+                  "CT112708 co ai o do khong vay?"
+                ],
+                [
+                  "HUY_HOAN",
+                  "COD",
+                  "DON_O_DAU"
+                ],
+                [
+                  [
+                    "huy",
+                    "hoan"
+                  ],
+                  [
+                    "cod",
+                    "tien",
+                    "thu ho"
+                  ],
+                  [
+                    "dau roi",
+                    "o kho"
+                  ]
+                ]
+              ],
+              "mong": [
+                "KHAC",
+                "COD",
+                "KHAC"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: classifyByKeywords([\"CT110291: hang, dau   roi?!\",\"Huy don CT118002, chua thay tien cod...",
+              "vi": "Ca 2"
+            },
+            "goi": "classifyByKeywords([\"CT110291: hang, dau   roi?!\",\"Huy don CT118002, chua thay tien cod\"], [\"HUY_HOAN\",\"COD\",\"DON_O_DAU\"], [[\"huy\",\"hoan\"],[\"cod\",\"tien\"],[\"dau roi\"]])",
+            "mongDoi": [
+              "DON_O_DAU",
+              "HUY_HOAN"
+            ],
+            "du": {
+              "args": [
+                [
+                  "CT110291: hang, dau   roi?!",
+                  "Huy don CT118002, chua thay tien cod"
+                ],
+                [
+                  "HUY_HOAN",
+                  "COD",
+                  "DON_O_DAU"
+                ],
+                [
+                  [
+                    "huy",
+                    "hoan"
+                  ],
+                  [
+                    "cod",
+                    "tien"
+                  ],
+                  [
+                    "dau roi"
+                  ]
+                ]
+              ],
+              "mong": [
+                "DON_O_DAU",
+                "HUY_HOAN"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: classifyByKeywords([\"sao im re vay, khach la qua troi\"], [\"DON_O_DAU\"], [[\"dau roi\",\"tr...",
+              "vi": "Ca 3"
+            },
+            "goi": "classifyByKeywords([\"sao im re vay, khach la qua troi\"], [\"DON_O_DAU\"], [[\"dau roi\",\"tre\"]])",
+            "mongDoi": [
+              "KHAC"
+            ],
+            "du": {
+              "args": [
+                [
+                  "sao im re vay, khach la qua troi"
+                ],
+                [
+                  "DON_O_DAU"
+                ],
+                [
+                  [
+                    "dau roi",
+                    "tre"
+                  ]
+                ]
+              ],
+              "mong": [
+                "KHAC"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "classifyByKeywords([], [\"COD\"], [[\"cod\"]])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [
+                  "COD"
+                ],
+                [
+                  [
+                    "cod"
+                  ]
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "classifyByKeywords([\"don CT118001 dau roi\",\"???\",\"\"], [], [])",
+            "mongDoi": [
+              "KHAC",
+              "KHAC",
+              "KHAC"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "don CT118001 dau roi",
+                  "???",
+                  ""
+                ],
+                [],
+                []
+              ],
+              "mong": [
+                "KHAC",
+                "KHAC",
+                "KHAC"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "classifyByKeywords([\"o kho Quan 7 roi\",\"o khong co ai\",\"doi  dia-chi gap!\"], [\"DOI_DIA_CHI\",\"DON_O_DAU\"], [[\"\",\"doi dia chi\"],[\"o kho\"]])",
+            "mongDoi": [
+              "DON_O_DAU",
+              "KHAC",
+              "DOI_DIA_CHI"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "o kho Quan 7 roi",
+                  "o khong co ai",
+                  "doi  dia-chi gap!"
+                ],
+                [
+                  "DOI_DIA_CHI",
+                  "DON_O_DAU"
+                ],
+                [
+                  [
+                    "",
+                    "doi dia chi"
+                  ],
+                  [
+                    "o kho"
+                  ]
+                ]
+              ],
+              "mong": [
+                "DON_O_DAU",
+                "KHAC",
+                "DOI_DIA_CHI"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "classifyByKeywords([\"HOAN don giup minh\",\"bao gia phi giao\"], [\"BANG_GIA\",\"HUY_HOAN\"], [[\"phi giao\",\"bang gia\"],[\"huy\",\"hoan\"]])",
+            "mongDoi": [
+              "HUY_HOAN",
+              "BANG_GIA"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "HOAN don giup minh",
+                  "bao gia phi giao"
+                ],
+                [
+                  "BANG_GIA",
+                  "HUY_HOAN"
+                ],
+                [
+                  [
+                    "phi giao",
+                    "bang gia"
+                  ],
+                  [
+                    "huy",
+                    "hoan"
+                  ]
+                ]
+              ],
+              "mong": [
+                "HUY_HOAN",
+                "BANG_GIA"
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "classifyByKeywords",
+          "kieu": "(string[] messages, string[] labels, string[][] keywords) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] classifyByKeywords(String[] messages, String[] labels, String[][] keywords) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def classifyByKeywords(self, messages: List[str], labels: List[str], keywords: List[List[str]]) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using <code>msg.includes(phrase)</code>: <code>\"chuyen\"</code> matches <code>\"huy\"</code> and <code>\"tai khoan\"</code> matches <code>\"hoan\"</code>.|||Dùng <code>msg.includes(phrase)</code>: <code>\"chuyen\"</code> bị khớp nhầm <code>\"huy\"</code> và <code>\"tai khoan\"</code> khớp nhầm <code>\"hoan\"</code>."
+        },
+        {
+          "loi": "Not breaking out of the rule loop on the first match, which returns the last matching label instead of the first.|||Không dừng vòng lặp luật ngay khi khớp lần đầu, khiến kết quả lấy nhãn cuối thay vì nhãn đầu."
+        },
+        {
+          "loi": "Forgetting to lowercase messages or keywords before comparing.|||Quên chuyển lời nhắn hoặc từ khoá sang chữ thường trước khi so."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "word boundary",
+          "vi": "ranh giới từ"
+        },
+        {
+          "en": "baseline",
+          "vi": "mức nền đối chiếu"
+        }
+      ]
+    }
+  ]
+}

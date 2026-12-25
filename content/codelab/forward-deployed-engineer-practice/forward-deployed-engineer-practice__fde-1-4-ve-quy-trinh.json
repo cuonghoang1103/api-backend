@@ -1,0 +1,646 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-1-4-ve-quy-trinh",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-1-4-ve-quy-trinh"
+  },
+  "exercises": [
+    {
+      "title": "Counting handoffs and the wait they add",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "adjacent comparison",
+        "aggregation"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>When you map one real ticket at Co Trang, work passes between people — from Linh to a driver, or from an agent to Tam and back. Step <em>i</em> is done by <code>owners[i]</code> after the ticket waited <code>waits[i]</code> minutes right before step <em>i</em> began. A <strong>handoff</strong> occurs at step <em>i</em> (<code>i &gt;= 1</code>) whenever <code>owners[i]</code> differs from <code>owners[i - 1]</code>. Return <code>[handoffs, handoffWait]</code>: how many handoffs occurred and the total minutes waited at those handoff steps.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>owners</code> and <code>waits</code> have the same length, and every wait is 0 or greater.</li>\n  <li>With fewer than 2 steps, return <code>[0, 0]</code>.</li>\n  <li>Compare names exactly (case-sensitive). Waits before step 0 or between consecutive steps by the same person do not count.</li>\n  <li>A handoff with <code>waits[i] === 0</code> still counts as 1 handoff.</li>\n</ul>",
+      "problemHtmlVi": "<p>Khi vẽ một phiếu thật ở Cò Trắng, công việc chuyển qua lại giữa nhiều người — từ Linh sang tài xế, hay từ nhân viên sang chị Tâm rồi quay lại. Bước <em>i</em> do <code>owners[i]</code> làm sau khi phiếu nằm chờ <code>waits[i]</code> phút ngay trước khi bước <em>i</em> bắt đầu. Một lần <strong>chuyển giao</strong> xảy ra ở bước <em>i</em> (<code>i &gt;= 1</code>) khi <code>owners[i]</code> khác <code>owners[i - 1]</code>. Trả về <code>[handoffs, handoffWait]</code>: số lần chuyển giao và tổng số phút chờ ở đúng các bước chuyển giao đó.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>owners</code> và <code>waits</code> cùng độ dài, và mọi thời gian chờ đều từ 0 trở lên.</li>\n  <li>Ít hơn 2 bước thì trả về <code>[0, 0]</code>.</li>\n  <li>So tên chính xác (phân biệt hoa thường). Giờ chờ trước bước 0 hoặc giữa hai bước liền nhau của cùng một người không tính.</li>\n  <li>Một lần chuyển giao có <code>waits[i] === 0</code> vẫn tính là 1 lần chuyển giao.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "handoffStats([\"Linh\",\"Linh\",\"Driver\",\"Linh\"], [0,2,18,4])",
+          "output": "[2,22]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Start your loop at <code>i = 1</code> and compare <code>owners[i]</code> to <code>owners[i - 1]</code>.|||Bắt đầu vòng lặp từ <code>i = 1</code> và so <code>owners[i]</code> với <code>owners[i - 1]</code>.",
+        "Whenever they differ, add 1 to the count and add <code>waits[i]</code> (the wait right before the new owner starts) to the wait total.|||Mỗi khi hai tên khác nhau, cộng 1 vào số lần chuyển giao và cộng <code>waits[i]</code> (khoảng chờ ngay trước khi người mới nhận việc) vào tổng phút chờ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** owners[i]: who does step i; waits[i]: minutes waited before step i. Returns [handoffs, handoffWait] */\nfunction handoffStats(owners, waits) {\n  // Write your solution here\n  return [0, 0];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function handoffStats(owners, waits) {\n  let handoffs = 0;\n  let handoffWait = 0;\n  for (let i = 1; i < owners.length; i++) {\n    if (owners[i] !== owners[i - 1]) {\n      handoffs++;\n      handoffWait += waits[i];\n    }\n  }\n  return [handoffs, handoffWait];\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>On an as-is process map, handoffs are where tickets sit idle and context gets lost. Splitting handoff wait from same-person wait shows whether to speed up a task or remove a handoff.</p>",
+      "solutionExplanationHtmlVi": "<p>Trên bản đồ quy trình hiện tại, chỗ chuyển giao là nơi phiếu nằm yên và thông tin rơi vãi. Tách giờ chờ chuyển giao khỏi giờ chờ cùng một người cho biết nên tăng tốc thao tác hay bỏ bớt một bước chuyển tay.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: handoffStats([\"Linh\",\"Linh\",\"Driver\",\"Linh\"], [0,2,18,4])",
+              "vi": "Ca 1"
+            },
+            "goi": "handoffStats([\"Linh\",\"Linh\",\"Driver\",\"Linh\"], [0,2,18,4])",
+            "mongDoi": [
+              2,
+              22
+            ],
+            "du": {
+              "args": [
+                [
+                  "Linh",
+                  "Linh",
+                  "Driver",
+                  "Linh"
+                ],
+                [
+                  0,
+                  2,
+                  18,
+                  4
+                ]
+              ],
+              "mong": [
+                2,
+                22
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: handoffStats([\"Linh\",\"Tam\",\"Tam\",\"Linh\"], [5,25,3,10])",
+              "vi": "Ca 2"
+            },
+            "goi": "handoffStats([\"Linh\",\"Tam\",\"Tam\",\"Linh\"], [5,25,3,10])",
+            "mongDoi": [
+              2,
+              35
+            ],
+            "du": {
+              "args": [
+                [
+                  "Linh",
+                  "Tam",
+                  "Tam",
+                  "Linh"
+                ],
+                [
+                  5,
+                  25,
+                  3,
+                  10
+                ]
+              ],
+              "mong": [
+                2,
+                35
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: handoffStats([\"Mai\",\"Mai\",\"Mai\"], [10,15,20])",
+              "vi": "Ca 3"
+            },
+            "goi": "handoffStats([\"Mai\",\"Mai\",\"Mai\"], [10,15,20])",
+            "mongDoi": [
+              0,
+              0
+            ],
+            "du": {
+              "args": [
+                [
+                  "Mai",
+                  "Mai",
+                  "Mai"
+                ],
+                [
+                  10,
+                  15,
+                  20
+                ]
+              ],
+              "mong": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "handoffStats([], [])",
+            "mongDoi": [
+              0,
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                []
+              ],
+              "mong": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "handoffStats([\"Linh\"], [30])",
+            "mongDoi": [
+              0,
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "Linh"
+                ],
+                [
+                  30
+                ]
+              ],
+              "mong": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "handoffStats([\"Linh\",\"Phuc\",\"Linh\",\"Tam\"], [4,0,7,0])",
+            "mongDoi": [
+              3,
+              7
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "Linh",
+                  "Phuc",
+                  "Linh",
+                  "Tam"
+                ],
+                [
+                  4,
+                  0,
+                  7,
+                  0
+                ]
+              ],
+              "mong": [
+                3,
+                7
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "handoffStats([\"Linh\",\"linh\",\"Linh\"], [1,8,9])",
+            "mongDoi": [
+              2,
+              17
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "Linh",
+                  "linh",
+                  "Linh"
+                ],
+                [
+                  1,
+                  8,
+                  9
+                ]
+              ],
+              "mong": [
+                2,
+                17
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "handoffStats",
+          "kieu": "(string[] owners, int[] waits) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] handoffStats(String[] owners, int[] waits) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def handoffStats(self, owners: List[str], waits: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding <code>waits[i - 1]</code> instead of <code>waits[i]</code>, which grabs the wait before the previous step.|||Cộng <code>waits[i - 1]</code> thay vì <code>waits[i]</code>, tức lấy nhầm khoảng chờ của bước trước."
+        },
+        {
+          "loi": "Summing every number in <code>waits</code>, which mixes same-person pauses with handoff delays.|||Cộng hết mọi số trong <code>waits</code>, làm lẫn khoảng nghỉ của cùng một người với giờ chờ chuyển giao."
+        },
+        {
+          "loi": "Counting distinct people minus 1: <code>Linh -&gt; Tam -&gt; Linh</code> is 2 handoffs, not 1.|||Đếm số người khác nhau rồi trừ 1: <code>Linh -&gt; Tam -&gt; Linh</code> có 2 lần chuyển giao chứ không phải 1."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "handoff",
+          "vi": "chuyển giao công việc"
+        },
+        {
+          "en": "as-is process",
+          "vi": "quy trình hiện tại"
+        }
+      ]
+    },
+    {
+      "title": "One order, two agents at the same time",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "intervals",
+        "grouping",
+        "sorting"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>At Co Trang, Vy messaged Linh on Zalo about order <code>CT120750</code> and then called Phuc by phone about the same order while Linh’s ticket was still open. Neither agent could see the other’s ticket, so Vy got two answers. Given parallel lists <code>orders</code> (order code, or <code>\"\"</code> if blank), <code>agents</code> (agent name), <code>start</code> (minute opened), and <code>end</code> (minute closed), return every order code that had at least one pair of overlapping tickets handled by <strong>different</strong> agents.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return each colliding order code once, sorted in ascending alphabetical (code-unit) order. Return <code>[]</code> if none collide or the input is empty.</li>\n  <li>Ignore tickets with an empty order code (<code>\"\"</code>).</li>\n  <li>Every ticket has <code>0 &lt;= start[i] &lt; end[i]</code>. Two tickets overlap if and only if <code>start[i] &lt; end[j]</code> and <code>start[j] &lt; end[i]</code> (closing at the exact minute another opens is <strong>not</strong> an overlap).</li>\n</ul>",
+      "problemHtmlVi": "<p>Ở Cò Trắng, chị Vy nhắn Zalo cho Linh hỏi đơn <code>CT120750</code>, rồi trong lúc phiếu của Linh vẫn mở lại gọi điện cho Phúc hỏi đúng đơn đó. Hai nhân viên không thấy phiếu của nhau nên chị Vy nhận hai câu trả lời. Cho bốn mảng song song <code>orders</code> (mã đơn, hoặc <code>\"\"</code> nếu bỏ trống), <code>agents</code> (tên nhân viên), <code>start</code> (phút mở phiếu) và <code>end</code> (phút đóng phiếu), trả về mọi mã đơn có ít nhất một cặp phiếu chồng thời gian do hai nhân viên <strong>khác nhau</strong> xử lý.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về mỗi mã đơn bị trùng một lần, sắp tăng dần theo bảng chữ cái. Trả về <code>[]</code> nếu không có đơn nào hoặc danh sách rỗng.</li>\n  <li>Bỏ qua các phiếu có mã đơn rỗng (<code>\"\"</code>).</li>\n  <li>Mọi phiếu đều có <code>0 &lt;= start[i] &lt; end[i]</code>. Hai phiếu chồng nhau khi và chỉ khi <code>start[i] &lt; end[j]</code> và <code>start[j] &lt; end[i]</code> (một phiếu đóng đúng phút phiếu kia mở thì <strong>không</strong> tính là chồng).</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "doubleHandledOrders([\"CT120750\",\"CT120750\",\"CT118001\"], [\"Linh\",\"Phuc\",\"Mai\"], [10,42,15], [55,70,30])",
+          "output": "[\"CT120750\"]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Group tickets by non-empty order code first so you only compare tickets on the same order.|||Gom các phiếu có mã khác rỗng theo từng mã đơn trước, để chỉ so sánh phiếu của cùng một đơn.",
+        "For each order, sort its tickets by <code>start</code> and keep track of the largest <code>end</code> seen so far (plus the largest <code>end</code> from a second agent), or check pairs directly.|||Với mỗi đơn, sắp các phiếu theo <code>start</code> rồi giữ mốc <code>end</code> lớn nhất đã gặp (cùng mốc <code>end</code> lớn nhất của một nhân viên khác), hoặc kiểm từng cặp trực tiếp.",
+        "Collect matching order codes without duplicates and sort the final list alphabetically.|||Gom các mã đơn trùng lắp không lặp lại rồi sắp xếp danh sách kết quả theo thứ tự chữ cái."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns sorted unique order codes handled by two different agents at overlapping times */\nfunction doubleHandledOrders(orders, agents, start, end) {\n  // Write your solution here\n  return [];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function doubleHandledOrders(orders, agents, start, end) {\n  const byOrder = new Map();\n  for (let i = 0; i < orders.length; i++) {\n    if (orders[i] === '') continue;\n    if (!byOrder.has(orders[i])) byOrder.set(orders[i], []);\n    byOrder.get(orders[i]).push([start[i], end[i], agents[i]]);\n  }\n  const hits = [];\n  for (const [code, list] of byOrder) {\n    list.sort((a, b) => a[0] - b[0]);\n    let end1 = -1;\n    let ag1 = null;\n    let end2 = -1;\n    let collided = false;\n    for (const [s, e, ag] of list) {\n      const otherEnd = ag === ag1 ? end2 : end1;\n      if (otherEnd > s) {\n        collided = true;\n        break;\n      }\n      if (ag === ag1) {\n        if (e > end1) end1 = e;\n      } else if (e > end1) {\n        end2 = end1;\n        end1 = e;\n        ag1 = ag;\n      } else if (e > end2) {\n        end2 = e;\n      }\n    }\n    if (collided) hits.push(code);\n  }\n  return hits.sort();\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A sequence diagram turns a vague complaint like \"customers get mixed answers\" into a countable defect. Running this check on the ticket log gives you real order codes where two desks worked blind at the same time.</p>",
+      "solutionExplanationHtmlVi": "<p>Sơ đồ tuần tự biến lời phàn nàn chung chung kiểu \"khách nhận hai câu trả lời\" thành một lỗi đếm được. Chạy phép sàng này trên nhật ký phiếu giúp bạn có đúng các mã đơn mà hai bàn làm việc cùng lúc mà không thấy nhau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: doubleHandledOrders([\"CT120750\",\"CT120750\",\"CT118001\"], [\"Linh\",\"Phuc\",\"Mai\"], [10,42,1...",
+              "vi": "Ca 1"
+            },
+            "goi": "doubleHandledOrders([\"CT120750\",\"CT120750\",\"CT118001\"], [\"Linh\",\"Phuc\",\"Mai\"], [10,42,15], [55,70,30])",
+            "mongDoi": [
+              "CT120750"
+            ],
+            "du": {
+              "args": [
+                [
+                  "CT120750",
+                  "CT120750",
+                  "CT118001"
+                ],
+                [
+                  "Linh",
+                  "Phuc",
+                  "Mai"
+                ],
+                [
+                  10,
+                  42,
+                  15
+                ],
+                [
+                  55,
+                  70,
+                  30
+                ]
+              ],
+              "mong": [
+                "CT120750"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: doubleHandledOrders([\"CT118009\",\"CT118009\",\"CT118002\",\"CT118002\"], [\"Linh\",\"Mai\",\"Phuc\"...",
+              "vi": "Ca 2"
+            },
+            "goi": "doubleHandledOrders([\"CT118009\",\"CT118009\",\"CT118002\",\"CT118002\"], [\"Linh\",\"Mai\",\"Phuc\",\"Linh\"], [10,40,20,25], [40,60,50,35])",
+            "mongDoi": [
+              "CT118002"
+            ],
+            "du": {
+              "args": [
+                [
+                  "CT118009",
+                  "CT118009",
+                  "CT118002",
+                  "CT118002"
+                ],
+                [
+                  "Linh",
+                  "Mai",
+                  "Phuc",
+                  "Linh"
+                ],
+                [
+                  10,
+                  40,
+                  20,
+                  25
+                ],
+                [
+                  40,
+                  60,
+                  50,
+                  35
+                ]
+              ],
+              "mong": [
+                "CT118002"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: doubleHandledOrders([\"CT118005\",\"CT118005\"], [\"Linh\",\"Linh\"], [10,20], [50,60])",
+              "vi": "Ca 3"
+            },
+            "goi": "doubleHandledOrders([\"CT118005\",\"CT118005\"], [\"Linh\",\"Linh\"], [10,20], [50,60])",
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [
+                  "CT118005",
+                  "CT118005"
+                ],
+                [
+                  "Linh",
+                  "Linh"
+                ],
+                [
+                  10,
+                  20
+                ],
+                [
+                  50,
+                  60
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "doubleHandledOrders([\"\",\"\"], [\"Linh\",\"Phuc\"], [10,15], [40,45])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "",
+                  ""
+                ],
+                [
+                  "Linh",
+                  "Phuc"
+                ],
+                [
+                  10,
+                  15
+                ],
+                [
+                  40,
+                  45
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "doubleHandledOrders([], [], [], [])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [],
+                [],
+                []
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "doubleHandledOrders([\"CT120003\",\"CT120001\",\"CT120003\",\"CT120001\",\"CT120003\"], [\"Linh\",\"Mai\",\"Phuc\",\"Linh\",\"Mai\"], [50,10,10,20,55], [80,40,60,30,90])",
+            "mongDoi": [
+              "CT120001",
+              "CT120003"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "CT120003",
+                  "CT120001",
+                  "CT120003",
+                  "CT120001",
+                  "CT120003"
+                ],
+                [
+                  "Linh",
+                  "Mai",
+                  "Phuc",
+                  "Linh",
+                  "Mai"
+                ],
+                [
+                  50,
+                  10,
+                  10,
+                  20,
+                  55
+                ],
+                [
+                  80,
+                  40,
+                  60,
+                  30,
+                  90
+                ]
+              ],
+              "mong": [
+                "CT120001",
+                "CT120003"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "doubleHandledOrders([\"CT118010\",\"CT118010\",\"CT118010\"], [\"Linh\",\"Linh\",\"Phuc\"], [0,5,45], [50,20,60])",
+            "mongDoi": [
+              "CT118010"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "CT118010",
+                  "CT118010",
+                  "CT118010"
+                ],
+                [
+                  "Linh",
+                  "Linh",
+                  "Phuc"
+                ],
+                [
+                  0,
+                  5,
+                  45
+                ],
+                [
+                  50,
+                  20,
+                  60
+                ]
+              ],
+              "mong": [
+                "CT118010"
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "doubleHandledOrders",
+          "kieu": "(string[] orders, string[] agents, int[] start, int[] end) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] doubleHandledOrders(String[] orders, String[] agents, int[] start, int[] end) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def doubleHandledOrders(self, orders: List[str], agents: List[str], start: List[int], end: List[int]) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Forgetting to skip empty order codes <code>\"\"</code>, which treats every blank ticket as the same order.|||Quên bỏ qua mã đơn rỗng <code>\"\"</code>, coi mọi phiếu trống mã là cùng một đơn."
+        },
+        {
+          "loi": "Flagging two overlapping tickets worked by the <strong>same</strong> agent.|||Báo trùng khi hai phiếu chồng giờ nhưng do <strong>cùng một</strong> nhân viên xử lý."
+        },
+        {
+          "loi": "Using <code>&lt;=</code> instead of <code>&lt;</code> for overlap, which falsely flags back-to-back tickets.|||Dùng <code>&lt;=</code> thay vì <code>&lt;</code> khi kiểm chồng giờ, làm báo nhầm hai phiếu nối tiếp nhau."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "sequence diagram",
+          "vi": "sơ đồ tuần tự"
+        },
+        {
+          "en": "overlap",
+          "vi": "chồng thời gian"
+        }
+      ]
+    }
+  ]
+}

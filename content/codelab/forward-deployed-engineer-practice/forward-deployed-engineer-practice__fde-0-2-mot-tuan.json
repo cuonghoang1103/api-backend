@@ -1,0 +1,555 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-0-2-mot-tuan",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-0-2-mot-tuan"
+  },
+  "exercises": [
+    {
+      "title": "Check the five-line Friday update",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "string parsing",
+        "validation"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>Every Friday you send Co Trang Delivery a five-line update with five required sections: <code>Done</code>, <code>Number</code>, <code>Problem</code>, <code>Need</code>, and <code>Next</code>. Given the <code>lines</code> of your draft message, return the names of the sections that are still missing or empty, in that fixed order. A line fills section <em>S</em> if, after trimming leading and trailing spaces, it starts with <code>S:</code> (exact capitalization, no space before the colon) and has at least one non-space character after that colon.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Other lines (such as <code>Subject: Co Trang assistant, week 3</code> or blank lines) are ignored.</li>\n  <li>Text after the label may contain colons, such as <code>Next: Demo on Wednesday, 10:00.</code></li>\n  <li>If a section appears more than once, it counts as filled if at least one line fills it. If all five are filled, return <code>[]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi chiều thứ Sáu, bạn gửi Chuyển phát Cò Trắng bản cập nhật năm dòng gồm đủ năm mục: <code>Done</code>, <code>Number</code>, <code>Problem</code>, <code>Need</code> và <code>Next</code>. Cho danh sách các dòng <code>lines</code> của bản nháp, trả về tên những mục còn thiếu hoặc còn trống, đúng theo thứ tự cố định đó. Một dòng được tính là đã điền mục <em>S</em> nếu sau khi bỏ khoảng trắng đầu và cuối dòng, nó bắt đầu bằng <code>S:</code> (đúng chữ hoa thường, không có khoảng trắng trước dấu hai chấm) và có ít nhất một ký tự khác khoảng trắng sau dấu hai chấm đó.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Các dòng khác (như <code>Subject: Co Trang assistant, week 3</code> hay dòng trống) được bỏ qua.</li>\n  <li>Nội dung sau nhãn có thể chứa thêm dấu hai chấm, ví dụ <code>Next: Demo on Wednesday, 10:00.</code></li>\n  <li>Nếu một mục xuất hiện nhiều lần, chỉ cần ít nhất một dòng điền đủ là được tính. Nếu đủ cả năm mục, trả về <code>[]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "missingUpdateLines([\"Subject: Co Trang assistant, week 3\",\"Done: Added North and South scan times.\",\"Number: 61 of 100 drafts sent unchanged.\",\"Next: Demo on Wednesday, 10:00.\"])",
+          "output": "[\"Problem\",\"Need\"]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Store the five required labels in an array in fixed order: <code>[\"Done\", \"Number\", \"Problem\", \"Need\", \"Next\"]</code>.|||Lưu năm nhãn bắt buộc vào mảng theo đúng thứ tự: <code>[\"Done\", \"Number\", \"Problem\", \"Need\", \"Next\"]</code>.",
+        "For each line, trim it, check whether it starts with <code>label + \":\"</code>, and verify the text after the colon is not empty after trimming.|||Với mỗi dòng, cắt khoảng trắng hai đầu, kiểm xem có bắt đầu bằng <code>label + \":\"</code> không, rồi kiểm phần sau dấu hai chấm sau khi cắt khoảng trắng có khác rỗng không."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns missing or empty sections from ['Done', 'Number', 'Problem', 'Need', 'Next'] */\nfunction missingUpdateLines(lines) {\n  // Write your solution here\n  return [];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function missingUpdateLines(lines) {\n  const required = ['Done', 'Number', 'Problem', 'Need', 'Next'];\n  const filled = new Set();\n  for (const raw of lines) {\n    const line = raw.trim();\n    for (const label of required) {\n      const prefix = label + ':';\n      if (line.startsWith(prefix) && line.slice(prefix.length).trim().length > 0) {\n        filled.add(label);\n      }\n    }\n  }\n  return required.filter((label) => !filled.has(label));\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>When a week goes badly, it is tempting to drop the Problem or Need line. Checking all five lines before sending keeps trust steady every Friday.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Gặp tuần trục trặc, ta rất dễ bỏ quên dòng Vướng hoặc dòng Cần. Kiểm đủ năm dòng trước khi gửi giúp giữ lòng tin ổn định mỗi thứ Sáu.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: missingUpdateLines([\"Subject: Co Trang assistant, week 3\",\"Done: Added North and South ...",
+              "vi": "Ca 1"
+            },
+            "goi": "missingUpdateLines([\"Subject: Co Trang assistant, week 3\",\"Done: Added North and South scan times.\",\"Number: 61 of 100 drafts sent unchanged.\",\"Next: Demo on Wednesday, 10:00.\"])",
+            "mongDoi": [
+              "Problem",
+              "Need"
+            ],
+            "du": {
+              "args": [
+                [
+                  "Subject: Co Trang assistant, week 3",
+                  "Done: Added North and South scan times.",
+                  "Number: 61 of 100 drafts sent unchanged.",
+                  "Next: Demo on Wednesday, 10:00."
+                ]
+              ],
+              "mong": [
+                "Problem",
+                "Need"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: missingUpdateLines([\"Done: Removed unused button for Linh and Mai.\",\"Number: 61 of 100 ...",
+              "vi": "Ca 2"
+            },
+            "goi": "missingUpdateLines([\"Done: Removed unused button for Linh and Mai.\",\"Number: 61 of 100 drafts unchanged.\",\"Problem: East depot has few scans.\",\"Need: Khoa, read-only account by Tuesday.\",\"Next: Address change drafts, demo 10:00.\"])",
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [
+                  "Done: Removed unused button for Linh and Mai.",
+                  "Number: 61 of 100 drafts unchanged.",
+                  "Problem: East depot has few scans.",
+                  "Need: Khoa, read-only account by Tuesday.",
+                  "Next: Address change drafts, demo 10:00."
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: missingUpdateLines([\"Done: Fixed scan lookup.\",\"Number:   \",\"Problem: East depot missin...",
+              "vi": "Ca 3"
+            },
+            "goi": "missingUpdateLines([\"Done: Fixed scan lookup.\",\"Number:   \",\"Problem: East depot missing scans.\",\"Need:\",\"Next: Demo 10:00.\"])",
+            "mongDoi": [
+              "Number",
+              "Need"
+            ],
+            "du": {
+              "args": [
+                [
+                  "Done: Fixed scan lookup.",
+                  "Number:   ",
+                  "Problem: East depot missing scans.",
+                  "Need:",
+                  "Next: Demo 10:00."
+                ]
+              ],
+              "mong": [
+                "Number",
+                "Need"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "missingUpdateLines([])",
+            "mongDoi": [
+              "Done",
+              "Number",
+              "Problem",
+              "Need",
+              "Next"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": [
+                "Done",
+                "Number",
+                "Problem",
+                "Need",
+                "Next"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "missingUpdateLines([\"  Done:   Ready  \",\"number: 48 of 100\",\"Problem : Slow reply\",\"Need:   \",\"Need: Khoa account by Tuesday\",\"Next: Demo at 10:00:00\"])",
+            "mongDoi": [
+              "Number",
+              "Problem"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "  Done:   Ready  ",
+                  "number: 48 of 100",
+                  "Problem : Slow reply",
+                  "Need:   ",
+                  "Need: Khoa account by Tuesday",
+                  "Next: Demo at 10:00:00"
+                ]
+              ],
+              "mong": [
+                "Number",
+                "Problem"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "missingUpdateLines([\"Next: Demo 10:00\",\"Need: Khoa access\",\"Problem: East scans\",\"Number: 61/100\",\"Done: North/South\"])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "Next: Demo 10:00",
+                  "Need: Khoa access",
+                  "Problem: East scans",
+                  "Number: 61/100",
+                  "Done: North/South"
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "missingUpdateLines([\"Done:Yes\",\"Number: 0\",\"Problem:None yet\",\"Need:   \",\"Next:   \"])",
+            "mongDoi": [
+              "Need",
+              "Next"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "Done:Yes",
+                  "Number: 0",
+                  "Problem:None yet",
+                  "Need:   ",
+                  "Next:   "
+                ]
+              ],
+              "mong": [
+                "Need",
+                "Next"
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "missingUpdateLines",
+          "kieu": "(string[] lines) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] missingUpdateLines(String[] lines) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def missingUpdateLines(self, lines: List[str]) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Splitting by <code>:</code> and requiring only two parts: that breaks on times like <code>10:00</code>.|||Tách chuỗi bằng <code>:</code> rồi đòi chỉ có hai mảnh: cách này hỏng ngay khi có giờ như <code>10:00</code>."
+        },
+        {
+          "loi": "Accepting <code>Need:   </code> as filled without checking that there is real text after the colon.|||Tính nhầm <code>Need:   </code> là đã điền mà không kiểm có chữ thật sau dấu hai chấm hay không."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "weekly update",
+          "vi": "bản cập nhật cuối tuần"
+        }
+      ]
+    },
+    {
+      "title": "Use waiting windows for backup tasks",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [
+        "greedy simulation",
+        "state tracking"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>At Co Trang Delivery, you often wait for an account from Khoa, a reply, or a depot call. You keep a list of waiting windows <code>waitSlots</code> (in minutes, in order through the week) and a priority-ordered list of independent backup tasks <code>taskMinutes</code> (minutes needed for each task, with task 0 highest priority). Go through each waiting window in order. Inside a window, repeatedly pick the <strong>first</strong> unfinished task that fits in the remaining minutes of that window, complete it, and subtract its duration, until no unfinished task fits. Return the indices of the completed tasks in the exact order you completed them.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>A task cannot be split across two waiting windows, and each task can be completed at most once.</li>\n  <li>Multiple tasks can fit inside a single waiting window if enough minutes remain.</li>\n  <li>Every duration in <code>taskMinutes</code> is at least 1, and every window in <code>waitSlots</code> is at least 0. If no task can be completed (or either list is empty), return <code>[]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ở Chuyển phát Cò Trắng, bạn hay phải chờ anh Khoa cấp tài khoản, chờ câu trả lời, hay chờ cuộc gọi từ kho. Bạn có danh sách các khoảng thời gian chờ <code>waitSlots</code> (tính bằng phút, theo thứ tự trong tuần) và danh sách các việc dự phòng độc lập <code>taskMinutes</code> xếp theo độ ưu tiên (số phút cần cho từng việc, việc 0 ưu tiên nhất). Hãy đi qua từng khoảng chờ theo thứ tự. Trong mỗi khoảng chờ, lặp lại bước chọn việc chưa làm <strong>đầu tiên</strong> vừa với số phút còn lại của khoảng đó, làm xong nó và trừ thời lượng đi, cho tới khi không còn việc chưa làm nào vừa nữa. Trả về chỉ số các việc đã hoàn thành đúng theo thứ tự bạn làm xong.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Một việc không được chia đôi qua hai khoảng chờ, và mỗi việc chỉ làm nhiều nhất một lần.</li>\n  <li>Một khoảng chờ có thể chứa nhiều việc nếu còn đủ phút.</li>\n  <li>Mỗi thời lượng trong <code>taskMinutes</code> ít nhất là 1, và mỗi khoảng chờ trong <code>waitSlots</code> ít nhất là 0. Nếu không làm được việc nào (hoặc một trong hai danh sách rỗng), trả về <code>[]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "fillWaitSlots([45,25], [50,20,30,15])",
+          "output": "[1,3]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Keep a boolean array <code>done</code> of length <code>taskMinutes.length</code>, all initially <code>false</code>.|||Dùng một mảng boolean <code>done</code> dài bằng <code>taskMinutes.length</code>, ban đầu đều là <code>false</code>.",
+        "For each waiting window, track <code>left = waitSlots[w]</code>. Scan tasks from index 0 to the end; whenever <code>!done[t]</code> and <code>taskMinutes[t] &lt;= left</code>, mark it done, push <code>t</code>, and subtract from <code>left</code>.|||Với từng khoảng chờ, giữ biến <code>left = waitSlots[w]</code>. Duyệt các việc từ chỉ số 0 tới cuối; hễ <code>!done[t]</code> và <code>taskMinutes[t] &lt;= left</code> thì đánh dấu đã xong, thêm <code>t</code> vào kết quả và trừ khỏi <code>left</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns indices of completed backup tasks in the order completed */\nfunction fillWaitSlots(waitSlots, taskMinutes) {\n  // Write your solution here\n  return [];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function fillWaitSlots(waitSlots, taskMinutes) {\n  const done = new Array(taskMinutes.length).fill(false);\n  const order = [];\n  for (let w = 0; w < waitSlots.length; w++) {\n    let left = waitSlots[w];\n    for (let t = 0; t < taskMinutes.length; t++) {\n      if (!done[t] && taskMinutes[t] <= left) {\n        done[t] = true;\n        left -= taskMinutes[t];\n        order.push(t);\n      }\n    }\n  }\n  return order;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>Waiting for access is normal in field work, not wasted time. Keeping small independent tasks ready turns dead gaps between calls into shipped tests and cleaner notes.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Chờ cấp quyền là chuyện bình thường khi làm tại chỗ khách, không phải giờ chết. Có sẵn vài việc nhỏ độc lập giúp bạn biến khoảng trống giữa các cuộc gọi thành bộ test và ghi chép gọn gàng.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: fillWaitSlots([45,25], [50,20,30,15])",
+              "vi": "Ca 1"
+            },
+            "goi": "fillWaitSlots([45,25], [50,20,30,15])",
+            "mongDoi": [
+              1,
+              3
+            ],
+            "du": {
+              "args": [
+                [
+                  45,
+                  25
+                ],
+                [
+                  50,
+                  20,
+                  30,
+                  15
+                ]
+              ],
+              "mong": [
+                1,
+                3
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: fillWaitSlots([30,50], [45,20,10,5])",
+              "vi": "Ca 2"
+            },
+            "goi": "fillWaitSlots([30,50], [45,20,10,5])",
+            "mongDoi": [
+              1,
+              2,
+              0,
+              3
+            ],
+            "du": {
+              "args": [
+                [
+                  30,
+                  50
+                ],
+                [
+                  45,
+                  20,
+                  10,
+                  5
+                ]
+              ],
+              "mong": [
+                1,
+                2,
+                0,
+                3
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: fillWaitSlots([15,15], [20,30])",
+              "vi": "Ca 3"
+            },
+            "goi": "fillWaitSlots([15,15], [20,30])",
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [
+                  15,
+                  15
+                ],
+                [
+                  20,
+                  30
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "fillWaitSlots([], [10,20])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [
+                  10,
+                  20
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "fillWaitSlots([30,20], [])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  30,
+                  20
+                ],
+                []
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "fillWaitSlots([0,25,0,25], [25,10,15,25])",
+            "mongDoi": [
+              0,
+              1,
+              2
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  25,
+                  0,
+                  25
+                ],
+                [
+                  25,
+                  10,
+                  15,
+                  25
+                ]
+              ],
+              "mong": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "fillWaitSlots([40,40], [35,20,20,5])",
+            "mongDoi": [
+              0,
+              3,
+              1,
+              2
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  40,
+                  40
+                ],
+                [
+                  35,
+                  20,
+                  20,
+                  5
+                ]
+              ],
+              "mong": [
+                0,
+                3,
+                1,
+                2
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "fillWaitSlots",
+          "kieu": "(int[] waitSlots, int[] taskMinutes) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] fillWaitSlots(int[] waitSlots, int[] taskMinutes) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def fillWaitSlots(self, waitSlots: List[int], taskMinutes: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Stopping after one task per waiting window instead of checking if smaller tasks also fit in the remaining minutes.|||Dừng lại sau một việc mỗi khoảng chờ thay vì kiểm xem việc nhỏ hơn có vừa phần phút còn lại không."
+        },
+        {
+          "loi": "Adding all waiting windows into one total time, which falsely allows splitting a long task across two short waits.|||Cộng gộp mọi khoảng chờ thành một tổng, làm sai vì cho phép cắt đôi một việc dài qua hai khoảng chờ ngắn."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "blocked time",
+          "vi": "thời gian bị kẹt chờ"
+        },
+        {
+          "en": "backup task",
+          "vi": "việc dự phòng độc lập"
+        }
+      ]
+    }
+  ]
+}

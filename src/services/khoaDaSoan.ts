@@ -8,9 +8,15 @@
  * Luật "bài đã soạn": nội dung ≥ NGUONG_BYTE byte (bài thật ngắn nhất ~1.700 ký tự là bài Mục 0; bài thật thường
  * 10–90 nghìn) HOẶC có video. Khoá "đang soạn" khi bài đã soạn < 20% số bài — một hai bài mẫu không đủ gọi là xong.
  *
+ * Khoá TỰ KHAI (25/12/2026): soạn dần từng chương thì quá 20% từ sớm, nhãn mất khi phần lớn khoá còn là đề cương. Khoá đó ghi
+ * tên vào `content/courses/_dang-soan.json` ({ slug: phần còn thiếu }); còn tên ở đó thì còn "đang soạn", bất kể tỉ lệ. Soạn xong thì xoá
+ * dòng: khoaDaSoan.khai.test.ts đỏ khi khai mà đã soạn đủ, và khi khoá còn chương đề cương mà quá 20% lại không khai.
+ *
  * ⚠️ Dùng `octet_length`, không `length`: với cột TOAST, `octet_length` đọc kích thước sẵn có, không phải giải nén
  * cả nội dung bài (≈100 MB cho cả chương trình) mỗi lần /courses/chuong-trinh chạy.
  */
+import fs from 'node:fs';
+import path from 'node:path';
 import { Prisma } from '@prisma/client';
 import { prisma } from '../config/database.js';
 import { practiceTrackSlugFor } from './codeLab.practice.js';
@@ -23,33 +29,45 @@ export const TI_LE_DA_SOAN = 0.2;
 export interface SoLieuSoan {
   soBai: number;
   soBaiDaSoan: number;
+  /** Khoá tự khai còn đang soạn (content/courses/_dang-soan.json). */
+  khai?: boolean;
+}
+
+let khai: Readonly<Record<string, string>> | null = null;
+/** Đọc một lần rồi giữ (tệp chỉ đổi khi deploy ảnh mới). Thiếu tệp ⇒ không khoá nào khai. */
+export function khaiDangSoan(slug: string): boolean {
+  if (!khai) {
+    try { khai = JSON.parse(fs.readFileSync(path.resolve('content/courses/_dang-soan.json'), 'utf8')) as Record<string, string>; } catch { khai = {}; }
+  }
+  return Object.hasOwn(khai, slug);
 }
 
 export function laBaiDaSoan(bai: { content?: string | null; videoDurationSeconds?: number | null }): boolean {
   return Buffer.byteLength(bai.content ?? '', 'utf8') >= NGUONG_BYTE || (bai.videoDurationSeconds ?? 0) > 0;
 }
 
-/** Khoá có bài mà bài đã soạn < 20% ⇒ đang soạn. Không có số liệu / không có bài ⇒ KHÔNG gắn nhãn (không đoán). */
+/** Khoá tự khai, hoặc có bài mà bài đã soạn < 20% ⇒ đang soạn. Không có số liệu / không có bài ⇒ KHÔNG gắn nhãn (không đoán). */
 export function laDangSoan(s: SoLieuSoan | undefined): boolean {
   if (!s || s.soBai <= 0) return false;
-  return s.soBaiDaSoan < s.soBai * TI_LE_DA_SOAN;
+  return s.khai === true || s.soBaiDaSoan < s.soBai * TI_LE_DA_SOAN;
 }
 
 /** Một truy vấn cho cả danh sách khoá: số bài xuất bản + số bài đã soạn, theo khoá. */
 export async function demBaiDaSoan(courseIds: number[]): Promise<Map<number, SoLieuSoan>> {
   const kq = new Map<number, SoLieuSoan>();
   if (courseIds.length === 0) return kq;
-  const rows = await prisma.$queryRaw<Array<{ courseId: number; soBai: number; soBaiDaSoan: number }>>`
-    SELECT cs.course_id AS "courseId",
+  const rows = await prisma.$queryRaw<Array<{ courseId: number; slug: string; soBai: number; soBaiDaSoan: number }>>`
+    SELECT cs.course_id AS "courseId", c.slug,
            COUNT(*)::int AS "soBai",
            COUNT(*) FILTER (
              WHERE COALESCE(octet_length(l.content), 0) >= ${NGUONG_BYTE} OR l.video_duration_seconds > 0
            )::int AS "soBaiDaSoan"
     FROM lessons l
     JOIN course_sections cs ON cs.id = l.section_id
+    JOIN courses c ON c.id = cs.course_id
     WHERE l.is_published = true AND l.lesson_type <> ${LOAI_BAI_KHONG_TINH} AND cs.course_id IN (${Prisma.join(courseIds)})
-    GROUP BY cs.course_id`;
-  for (const r of rows) kq.set(Number(r.courseId), { soBai: Number(r.soBai), soBaiDaSoan: Number(r.soBaiDaSoan) });
+    GROUP BY cs.course_id, c.slug`;
+  for (const r of rows) kq.set(Number(r.courseId), { soBai: Number(r.soBai), soBaiDaSoan: Number(r.soBaiDaSoan), khai: khaiDangSoan(r.slug) });
   return kq;
 }
 
@@ -97,7 +115,7 @@ export async function tinhBaoGom(
     soChuong: sections.length,
     soBai: bai.length,
     soBaiDaSoan,
-    dangSoan: laDangSoan({ soBai: bai.length, soBaiDaSoan }),
+    dangSoan: laDangSoan({ soBai: bai.length, soBaiDaSoan, khai: khaiDangSoan(course.slug) }),
     soQuiz: bai.filter((b) => b.lessonType === 'QUIZ').length,
     soBaiVideo: bai.filter((b) => coVideo(b)).length,
     giayVideo: thoiLuong.giay,

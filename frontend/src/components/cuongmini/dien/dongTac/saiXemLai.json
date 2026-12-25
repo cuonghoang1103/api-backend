@@ -1,0 +1,28 @@
+{
+  "ten": "saiXemLai",
+  "phien": 1,
+  "moTa": "Sai rồi, cùng xem lại: nghiêng đầu nghĩ, bật đèn pin rọi vào chỗ cần đọc, ngước lên động viên",
+  "dai": 5.0,
+  "ket": "nghi",
+  "nhom": "Kết quả",
+  "tieng": [[0.34, "tiec"]],
+  "nguc": [[0.08, "hoi"], [0.95, "dau"]],
+  "vat": [{"ten": "denPin", "tay": "P", "vao": 0.86, "ra": 4.3}],
+  "chop": [0.45, 2.95, 3.95],
+  "tinh": {"r": 5, "q": 0.4, "hr": 5, "ly": 3, "lx": 2, "tP": [147, 117], "wP": 20, "den": 0.9, "mat": "lim"},
+  "moc": [
+    {"t": 0, "dai": 0.3, "den": {"s": 0.98, "hr": 6, "hy": 1, "mat": ["to", "ngo"], "mieng": "m", "lx": 1}},
+    {"t": 0.7, "dai": 0.24, "den": {"s": 0.95, "hr": 0, "mat": "nham", "mieng": "khong", "tP": [126, 138]}},
+    {"t": 0.9, "dai": 0.46, "nay": 0.24, "den": {"s": 1, "x": 4, "r": 6, "q": 0.46, "hr": 5, "hy": 1, "lx": 2.6, "ly": 2, "mat": "cui"}},
+    {"t": 0.9, "dai": 0.46, "den": {"tT": [46, 134], "eT": 1.1}, "nay": 0.14},
+    {"t": 0.9, "dai": 0.46, "den": {"tP": [147, 117], "eP": 0.8, "wP": 20}, "nay": 0.14},
+    {"t": 1.12, "dai": 0.22, "den": {"den": 1}},
+    {"t": 1.45, "dai": 0.8, "kieu": "deu", "den": {"wP": 32, "ly": 3, "lx": 2}},
+    {"t": 2.25, "dai": 0.7, "kieu": "deu", "den": {"wP": 12, "ly": 1, "lx": 3.4}},
+    {"t": 3.0, "dai": 0.4, "nay": 0.12, "den": {"q": 0.06, "lx": 0, "ly": 0, "hr": -5, "hy": 0, "r": 3, "mat": "lim", "mieng": "cuoi", "wP": 20}},
+    {"t": 3.5, "dai": 0.2, "den": {"hy": 3.2}},
+    {"t": 3.68, "dai": 0.34, "nay": 0.2, "den": {"hy": 0}},
+    {"t": 4.1, "dai": 0.2, "den": {"den": 0}},
+    {"t": 4.2, "dai": 0.5, "den": {"mieng": "khong"}}
+  ]
+}

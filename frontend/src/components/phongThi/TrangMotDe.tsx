@@ -2,6 +2,7 @@
 
 /** Trang của MỘT đề (/exam/<id>): thông tin đề, lần trước, chọn cách làm. Liên kết cũ tới từng đề vẫn mở đúng ở đây. */
 import { useEffect, useState } from 'react';
+import NenTran from '@/components/common/NenTran';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
 import { useNgonNguDe } from '@/app/exam/useNgonNguDe';
@@ -39,7 +40,7 @@ export default function TrangMotDe({ id }: { id: number }) {
   if (!d) return <div className={g.goc}><div className={s.bao}><p className={g.mo} role="status" style={{ paddingTop: 30 }}>{t('Đang tải đề', 'Loading the paper')}</p></div></div>;
   const loai = d.loai ?? d.kind; const my = d.my; const doDang = my?.inProgressId;
   return (
-    <div className={`${g.goc} ${s.goc}`} data-nen-tran="trang" data-ml={L}>
+    <div className={`${g.goc} ${s.goc}`} data-nen-tran="trang" data-ml={L}><NenTran />
       <div className={`${s.bao} ${s.the}`}>
         <div className={s.tren}><Link className={g.lk} href={ma ? `/exam/${ma}` : '/exam'}>{d.course?.courseCode ? t(`← Môn ${ma}`, `← ${ma}`) : t('← Trang môn', '← Course page')}</Link></div>
         <div className={s.cau} style={{ marginTop: 8 }}>

@@ -2,6 +2,9 @@
  * Pháo hoa toàn trang: MỘT canvas, tạo lúc mở quà và gỡ khi xong. Giới hạn số hạt và độ nét theo cỡ màn; khung hình chậm thì tự bớt hạt, chậm nữa thì hạ độ nét.
  * Mỗi hạt là một vệt ngắn ngược hướng bay, gom theo màu và độ đậm nên mỗi khung chỉ vài chục lần tô dù có mấy trăm hạt. Xong là không còn gì chạy.
  */
+import { docNac } from '../../../cuongmini/mucMay';
+import { TUYET_NAC } from '../../../cuongmini/luatMuot';
+
 export interface TuyChon { /** điểm hộp quà, toạ độ màn */ x: number; y: number; toi: boolean; xong: () => void }
 const BANG = [['#ffcf5c', '#fff3cf'], ['#ff5f7a', '#ffd3da'], ['#5fe3b0', '#dcfff1'], ['#8ea2ff', '#e4e9ff'], ['#ff9a4d', '#ffe6cd'], ['#c98bff', '#f2e2ff']] as const;
 type Kieu = 'doi' | 'sao' | 'tim' | 'lieu' | 'vong';
@@ -25,7 +28,7 @@ export function banPhaoHoa({ x: qx, y: qy, toi, xong }: TuyChon): () => void {
   const cv = document.createElement('canvas'); let W = window.innerWidth, H = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, W < 700 ? 1.5 : 1.25);
   cv.setAttribute('aria-hidden', 'true'); cv.dataset.phaoHoa = ''; cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:104;pointer-events:none;contain:strict'; const c = cv.getContext('2d'); if (!c) { xong(); return () => undefined; }
   const co = () => { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.lineCap = 'round'; c.globalCompositeOperation = toi ? 'lighter' : 'source-over'; }; co(); document.body.appendChild(cv);
-  const lich = lichBan(W).map((l) => ({ ...l, x: l.x * W, y: l.y * H, no: 0 })), hat: Hat[] = [], tran = tranHat(W); let ti = 1, raf = 0, truoc = 0, dau = 0, cham = 0, het = false;
+  const lich = lichBan(W).map((l) => ({ ...l, x: l.x * W, y: l.y * H, no: 0 })), hat: Hat[] = [], tran = tranHat(W); let ti: number = TUYET_NAC[docNac()], raf = 0, truoc = 0, dau = 0, cham = 0, het = false;
   const them = (h: Hat) => { if (hat.length < tran * ti) hat.push(h); };
   const no = (l: Phat) => {
     const n = Math.round(soHat(W) * ti), V = 500 * l.k, can = l.kieu === 'lieu' ? 1.7 : 2.3;

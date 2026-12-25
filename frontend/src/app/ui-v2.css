@@ -320,7 +320,7 @@ html.theme-dark {
   padding-bottom: calc(var(--app-bottom-nav-h, 0px) + env(safe-area-inset-bottom, 0px) + 72px);
 }
 /* Trang có nền tràn riêng (mặt bàn gỗ, tủ chữ ở khoá ngoại ngữ): khoảng chừa nằm TRONG nền đó, không để một dải trống dưới nền. */
-.app-main:has([data-nen-tran]) { padding-bottom: 0 !important; }
+html.nen-tran .app-main { padding-bottom: 0 !important; } /* lớp do components/common/NenTran.tsx gắn, đừng viết lại bằng :has() */
 [data-nen-tran='trang'] { padding-bottom: calc(var(--app-bottom-nav-h, 0px) + env(safe-area-inset-bottom, 0px) + 72px) !important; }
 /* ── Nhường chỗ giữa robot, thanh nhạc và thanh đáy của từng loại trang ──────────────────────────────────────────
    Trước 24/12/2026 các luật này nằm trong CSS module, viết `body:has(.thanhDuoi) .ai-robot-fab`. `:has()` ở html hoặc body làm
@@ -885,3 +885,6 @@ html.ui-v2 .ct-the-hs__dong {
 /* /code-lab (.cl-root): đã có thiết kế riêng — chỉ gộp màu phụ về tím chính + bo nhỏ lại */
 :root.ui-v2 .cl-root { --cl-accent-2: var(--c-accent); }
 :root.ui-v2 .cl-hero { border-radius: 14px; }
+
+/* Bộ điều tiết (cuongmini/mucMay.ts) thấy trang giật thì thôi lớp mờ của nút phát phủ trên khung video bài học: nền nút đã là đen 40%. */
+html[data-nac]:not([data-nac='0']) .app-main .backdrop-blur-sm.bg-black\/40 { backdrop-filter: none; -webkit-backdrop-filter: none; }

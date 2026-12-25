@@ -14,7 +14,7 @@
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { LinkThe } from '@/components/common/LinkThe';
-import { docMuc } from '@/components/cuongmini/mucMay';
+import { docNac } from '@/components/cuongmini/mucMay';
 import { AGENTS } from '../agentWorld/agents';
 import '../agentWorld/agentWorld.css';
 import type { BoChuTC, NgonNguTC } from './chuTrangChuV2';
@@ -52,7 +52,7 @@ export default function LangPixelV2({ c, nn }: { c: BoChuTC; nn: NgonNguTC }) {
     const hoi = () => { window.clearTimeout(hen); if (!xong && ganDay) hen = window.setTimeout(() => (yen() ? dung() : hoi()), 240); };
     const khiCuon = () => { cuoi = performance.now(); hoi(); };
     const io = new IntersectionObserver(([e]) => { ganDay = !!e?.isIntersecting; hoi(); }, { rootMargin: '400px 0px' }); io.observe(el);
-    window.addEventListener('scroll', khiCuon, { passive: true }); const som = window.setTimeout(() => { if (docMuc() === 'du' && !document.hidden && yen()) dung(); }, 4500);
+    window.addEventListener('scroll', khiCuon, { passive: true }); const som = window.setTimeout(() => { if (docNac() === 0 && !document.hidden && yen()) dung(); }, 4500);
     return () => { xong = true; io.disconnect(); window.clearTimeout(hen); window.clearTimeout(som); window.removeEventListener('scroll', khiCuon); if (cho) w.cancelIdleCallback?.(cho); };
   }, [gan]);
 

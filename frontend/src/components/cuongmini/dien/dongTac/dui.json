@@ -1,0 +1,26 @@
+{
+  "ten": "dui",
+  "phien": 1,
+  "moTa": "Dụi mắt: nắm tay dụi một bên, chớp chớp cho tỉnh",
+  "dai": 2.8,
+  "ket": "nghi",
+  "nhom": "Nghỉ",
+  "nguc": [[0.2, "trang"], [2.3, "dau"]],
+  "tinh": {"hy": 2, "hr": -5, "mat": ["nham", "ngu"], "tT": [59, 84], "eT": 1.1},
+  "moc": [
+    {"t": 0, "dai": 0.34, "den": {"hy": 3, "hr": -4, "mat": "ngu", "mieng": "m"}},
+    {"t": 0.2, "dai": 0.42, "den": {"tT": [59, 84], "eT": 1.1, "mat": ["nham", "ngu"]}},
+    {"t": 0.66, "dai": 0.15, "kieu": "deu", "den": {"tT": [56, 83], "hr": -4}},
+    {"t": 0.81, "dai": 0.15, "kieu": "deu", "den": {"tT": [62, 87], "hr": -6}},
+    {"t": 0.96, "dai": 0.15, "kieu": "deu", "den": {"tT": [56, 83], "hr": -4}},
+    {"t": 1.11, "dai": 0.15, "kieu": "deu", "den": {"tT": [62, 87], "hr": -6}},
+    {"t": 1.26, "dai": 0.15, "kieu": "deu", "den": {"tT": [56, 83], "hr": -4}},
+    {"t": 1.41, "dai": 0.15, "kieu": "deu", "den": {"tT": [62, 87], "hr": -6}},
+    {"t": 1.56, "dai": 0.15, "kieu": "deu", "den": {"tT": [56, 83], "hr": -4}},
+    {"t": 1.78, "dai": 0.44, "den": {"tT": [42, 136], "eT": 0.5, "hr": 2, "hy": 1, "mat": "lim", "mieng": "khong"}},
+    {"t": 2.1, "dai": 0.08, "den": {"mat": "nham"}},
+    {"t": 2.2, "dai": 0.12, "den": {"mat": "to"}},
+    {"t": 2.34, "dai": 0.08, "den": {"mat": "nham"}},
+    {"t": 2.44, "dai": 0.2, "den": {"mat": "lim", "hy": 0, "hr": 0}}
+  ]
+}

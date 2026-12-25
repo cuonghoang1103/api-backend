@@ -21,6 +21,7 @@ import { chaoVaKhoe, coHinh, emoteRanh, troLang, xepCanh, xepNhan, type CanhLang
 import { LopDo } from '@/components/cuongmini/ban/CanhNhom';
 import { daiKichBan } from '@/components/cuongmini/dang';
 import { VACH, toiVach } from '@/components/cuongmini/kichBan';
+import { baoKhung, docNac } from '@/components/cuongmini/mucMay';
 import { muonSan, traSan } from '@/components/cuongmini/dieuKhienRobot';
 import CodeBubble, { SNIPPETS_NARROW, SNIPPETS_WIDE, type CodeBubbleHandle } from './CodeBubble';
 import { BALLOON, BUSH, CABIN, FIRE_BASE, FLAME_A, FLAME_B, LAMP, MOON, PINE, Pix, SHED, SIGN, type PixelArt } from './pixel';
@@ -797,8 +798,10 @@ export default function AgentScene({ vi }: { vi: boolean }) {
     const san = {};
     let coSan = false;
     let hoiSan = 0;
+    let han = Infinity;
     const loop = () => {
       const now = performance.now();
+      const tre = now - han;
       if (!coSan && now >= hoiSan) {
         hoiSan = now + 1000;
         coSan = muonSan(san);
@@ -808,7 +811,10 @@ export default function AgentScene({ vi }: { vi: boolean }) {
       codeRef.current?.tick(now);
       anhSang(now);
       draw(now);
-      hen = window.setTimeout(loop, toiVach(12, dispatch ? 30 : VACH));
+      const cho = toiVach(12, (dispatch ? 30 : VACH) * [1, 1, 2, 2][docNac()]);
+      baoKhung(tre, performance.now() - now);
+      han = performance.now() + cho;
+      hen = window.setTimeout(loop, cho);
     };
     // Khinh khí cầu: một animation compositor. Màn rộng chỉ lượn qua lại ở nửa phải (nửa trái là chữ);
     // màn hẹp bay ngang hẳn qua phía dưới chữ rồi vòng lại.

@@ -58,6 +58,8 @@
   backdrop-filter: blur(10px);
   container: thanhkhoa / inline-size; /* nhãn các nút ẩn theo bề ngang THẬT của thanh (khối cuối tệp) */
 }
+/* Trang giật (bộ điều tiết, cuongmini/mucMay.ts) thì thôi lớp mờ, như thanh trên cùng của web. */
+:global(html[data-nac]:not([data-nac='0'])) .bar { backdrop-filter: none; background: var(--lh-bg); }
 .barInner {
   max-width: 88rem;
   margin: 0 auto;

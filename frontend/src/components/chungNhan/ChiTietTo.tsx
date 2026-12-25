@@ -2,6 +2,7 @@
 
 import './chungNhan.css';
 import Link from 'next/link';
+import NenTran from '@/components/common/NenTran';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { useSession } from 'next-auth/react';
@@ -60,7 +61,7 @@ export default function ChiTietTo({ dau, nnDau }: { dau: ToTra; nnDau: NN }) {
   const chu = coNoiDung(t) && t.laChu === true;
   const luu = async (d: Parameters<typeof cnApi.sua>[1]) => { if (ban) return; setBan(true); setLoi(false); try { setT(await cnApi.sua(ma, d)); } catch { setLoi(true); } finally { setBan(false); } };
   const khung = (than: React.ReactNode, giay?: React.ReactNode) => (
-    <div className="cn" data-nen-tran="trang" lang={nn}>
+    <div className="cn" data-nen-tran="trang" lang={nn}><NenTran />
       <div className="bao" style={{ paddingBottom: 0 }}><header className="dau"><Link className="nut" href={chu ? '/certificates/my' : '/kiem-tra'}>{chu ? g.ve : g.veKhach}</Link><NutNN nn={nn} doi={doi} /></header></div>
       {giay}<div className="bao">{than}</div>
     </div>

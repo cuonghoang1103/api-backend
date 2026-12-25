@@ -1,7 +1,6 @@
 /* Lớp mùa của giao diện mới. z 38: trên nội dung, dưới thanh trên (40), menu, hộp thoại. */
 .goc { position: fixed; inset: 0; z-index: 38; overflow: hidden; pointer-events: none; contain: layout style paint; }
 /* Tuyết rơi: canvas trôi bằng transform, bước 20 lần/giây */
-:global(html[data-muc-may='nhe']) .roi { display: none; }
 .roi canvas { position: absolute; top: 0; will-change: transform; }
 
 

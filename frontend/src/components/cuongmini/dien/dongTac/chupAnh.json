@@ -1,0 +1,27 @@
+{
+  "ten": "chupAnh",
+  "phien": 1,
+  "moTa": "Chụp ảnh: nâng máy, nheo mắt ngắm, giơ ba ngón đếm, bấm sáng loá rồi xem lại",
+  "dai": 5.4,
+  "ket": "nghi",
+  "nhom": "Giải trí",
+  "goi": "doi",
+  "tieng": [[3.1, "tuHao"]],
+  "nguc": [[0.9, "cham"], [2.32, "sao"], [4.9, "dau"]],
+  "vat": [{"ten": "mayAnh", "tay": "giua", "vao": 0.16, "ra": 4.86, "truoc": true, "y": 0}, {"ten": "chopSang", "tay": "giua", "vao": 2.3, "ra": 2.42, "truoc": true, "y": 0, "ngay": true}],
+  "chop": [3.06],
+  "tinh": {"tT": [60, 128], "tP": [108, 128], "eT": 1, "eP": 1, "hy": 2, "ly": 4, "mat": "lim", "mieng": "cuoi"},
+  "moc": [
+    {"t": 0, "dai": 0.22, "den": {"s": 0.96, "hy": 2, "mat": "nham", "tT": [62, 134], "tP": [106, 134]}},
+    {"t": 0.18, "dai": 0.4, "nay": 0.2, "den": {"s": 1, "hy": 2, "hr": 3, "ly": 4, "mat": "cui", "tT": [60, 128], "tP": [108, 128], "eT": 1, "eP": 1}},
+    {"t": 0.9, "dai": 0.4, "nay": 0.14, "den": {"r": 3, "hr": -4, "hy": 0, "ly": 0, "tT": [62, 99], "tP": [110, 97], "eT": 1, "eP": 1, "mat": ["cuoi", "to"], "mieng": "lech", "s": 0.99}},
+    {"t": 1.5, "dai": 0.3, "den": {"r": -2, "hr": -1}},
+    {"t": 1.9, "dai": 0.3, "den": {"r": 1, "hr": -4, "mieng": "o"}},
+    {"t": 2.3, "dai": 0.08, "den": {"s": 0.97}},
+    {"t": 2.4, "dai": 0.26, "nay": 0.2, "den": {"s": 1.01, "mat": "nham"}},
+    {"t": 2.75, "dai": 0.42, "nay": 0.12, "den": {"r": 0, "hr": 4, "hy": 2, "ly": 5, "mat": "cui", "mieng": "khong", "tT": [60, 126], "tP": [108, 126]}},
+    {"t": 3.1, "dai": 0.34, "nay": 0.2, "den": {"mat": "cuoi", "mieng": "to", "hy": -1, "hr": -3, "ma": 0.3, "ly": 0}},
+    {"t": 3.7, "dai": 0.4, "den": {"mieng": "cuoi", "s": 1}},
+    {"t": 4.5, "dai": 0.3, "den": {"ma": 0}}
+  ]
+}

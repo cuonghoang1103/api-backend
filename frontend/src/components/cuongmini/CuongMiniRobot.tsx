@@ -6,11 +6,13 @@
  * Số liệu dáng và kịch bản ở dang.ts, bản vẽ ở hinhRobot.tsx, máy chuyển dáng ở RobotKhop.tsx, đồ đội ở doDoi.tsx, nhịp sống ở dieuKhienRobot.ts và giacQuan.ts.
  * NHẸ MÁY: đứng yên thì không có vòng lặp nào; chỉ lúc đổi dáng mới ghi vài thuộc tính, chừng 25 lần một giây. SVG nội tuyến, không ảnh, không Lottie.
  */
-import { memo, useEffect, useId, useMemo, useState, useSyncExternalStore } from 'react';
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import './cuongMiniRobot.css';
 import { DANG, KICH_BAN, LAP, MUNG, TRANG_THAI, VUI, type Dang, type DangRobot, type KieuMat, type ViecRobot } from './dang';
-import { useRobot } from './dieuKhienRobot';
+import { datNhanNhin, useRobot } from './dieuKhienRobot';
 import { CAM_DO, NGU_DO, useDo, type DoRobot } from './doDoi';
+import { ChanLoi, useLopMoi } from './gan/lop';
+import { TINH_HUONG, useTinhHuong, type TinhHuong } from './gan/tinhHuong';
 import { khungChinh, layGiam, ngheGiam, toiVach, useKichBan, type Nguon } from './kichBan';
 import { RobotKhop } from './RobotKhop';
 
@@ -55,12 +57,15 @@ export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuo
 }) {
   const theoTrang = useDo(doEp); const mac = theoTrang ?? (mu && doEp === undefined ? 'noel' : null); const giam = useSyncExternalStore(ngheGiam, layGiam, () => false);
   const u = `cmr${useId().replace(/:/g, '')}`; const yen = tinh || !!dang;
-  const { ref, viec, nhay, liec, bam, su, phanXa, hien } = useRobot({ bat: !yen, choi: !yen && !viecEp && (choi ?? size >= 40), chopMat, ranh: mood0 === 'thuong' && !hover });
+  const lop0 = useLopMoi(); /* biểu tượng nhỏ trong nút, trong dòng chữ: bản cũ */ const lop = size >= 28 ? lop0 : null; const chinh = !yen && !viecEp && (choi ?? size >= 40); const th = useTinhHuong(!!lop && chinh && mood0 === 'thuong');
+  const { ref, viec, nhay, liec, bam, su, phanXa, hien } = useRobot({ bat: !yen, choi: chinh, chopMat, ranh: mood0 === 'thuong' && !hover && !th });
   const bamVao = viec && CHOC.has(viec) ? viec : null;
   const v = dang ? null : viecEp ?? su ?? (mood0 === 'thuong' ? bamVao ?? phanXa ?? (hover ? 'vay' : viec) : null);
   /** Đang diễn chuyện vừa xảy ra thì mặt mũi theo chuyện đó, không theo trạng thái trả lời. */
   const mood: CamXucCuongMini = su && !dang ? 'thuong' : mood0; const n = dang ? null : nguonCua(mood, v); const dungYen = tinh || giam;
-  const { b, i } = useKichBan(dungYen ? null : n, hien); const dangNgu = !dang && (v === 'ngu' || (!v && mood === 'ngu'));
+  /* đích cho máy mới: chuyện của trang trước, rồi tới việc và cảm xúc như bản cũ */ const dich = useMemo(() => (!lop || tinh || dang || net ? null : th ? { dongTac: (TINH_HUONG[th.ma] as TinhHuong).dongTac, net: (TINH_HUONG[th.ma] as TinhHuong).net } : lop.anhXa({ mood, viec: v, tuGiuNhip: !!dang || !!net })), [lop, tinh, th, mood, v, dang, net]); const [canCu, datCanCu] = useState(true); const hienCu = useCallback((co: boolean) => datCanCu(co), []); /* nơi gọi tự giữ dáng, hoặc biểu tượng đứng yên: cũng máy mới, đứng đúng dáng cũ (gan/DangMoi.tsx) */ const truc = !!lop && !dich; const veCu = !lop || canCu; const nhinRef = useRef<((x: number, y: number, nghieng?: number) => void) | null>(null);
+  useEffect(() => { const el = ref.current; if (!el || !dich) return undefined; datNhanNhin(el, (x, y) => nhinRef.current?.(x, y)); return () => datNhanNhin(el, null); }, [dich, ref]); useEffect(() => { if (!lop) datCanCu(true); }, [lop]); const xongTruc = useCallback(() => datCanCu(false), []);
+  const { b, i } = useKichBan(dungYen || (!veCu && !!dich) ? null : n, hien); const dangNgu = !dang && (v === 'ngu' || (!v && mood === 'ngu'));
   const goc: Dang = dang ? DANG[dang][Math.min(khung, DANG[dang].length - 1)] : b ? b.d : n ? (tinh && (mood === 'vui' || mood === 'vay' || mood === 'mung') ? VUI_YEN : khungChinh(n.ds)) : TRANG_THAI[mood as keyof typeof TRANG_THAI] ?? TRANG_THAI.thuong;
   const ranh = !dang && !n && mood === 'thuong'; const cam = (mac && (ranh ? CAM_DO[mac] : dangNgu ? NGU_DO[mac]?.cam : undefined)) || undefined; const mat2 = ranh && liec ? LIEC[liec] : null;
   const d = useMemo<Dang>(() => (cam || mat2 ? { ...goc, ...cam?.the, ...mat2 } : goc), [goc, cam, mat2]);
@@ -69,7 +74,9 @@ export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuo
   return (
     <span ref={ref} className={`cmr ${className}`} data-mood={dang ? undefined : mood} data-viec={v ?? undefined} data-khung={n ? i : undefined} data-tinh={yen || undefined} data-mac={mac ?? undefined} style={{ width: size, height: Math.round(size * 0.98) }}
       onPointerDown={bam} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
-      <RobotKhop d={d} net={hien2} ms={giam ? 0 : ms} u={u} mac={mac} tinh={tinh || (!!dang && chuyen === 0)} phu={dangNgu && mac ? NGU_DO[mac]?.phu : undefined} cam={cam} dem={dem} nho={size < 100} />
+      {dich && lop && <ChanLoi><lop.ThanMoi key={size} u={u} dich={dich} mood={mood} size={size} mac={mac} liec={liec} chop={chopMat} coTieng={!!th && !!(TINH_HUONG[th.ma] as TinhHuong).tieng} chinh={chinh} hienCu={hienCu} nhinRef={nhinRef} /></ChanLoi>}
+      {truc && lop && <ChanLoi><lop.DangMoi key={size} u={u} d={d} net={hien2} ms={giam || tinh ? 0 : ms} mac={mac} cam={cam} size={size} veXong={xongTruc} /></ChanLoi>}
+      {veCu && <RobotKhop d={d} net={hien2} ms={giam ? 0 : ms} u={u} mac={mac} tinh={tinh || (!!dang && chuyen === 0)} phu={dangNgu && mac ? NGU_DO[mac]?.phu : undefined} cam={cam} dem={dem} nho={size < 100} />}
     </span>
   );
 });

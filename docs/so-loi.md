@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 25/12/2026 — Cả web — máy không dùng card đồ hoạ thì cuộn giật, dù tuyết và robot rất nhẹ (LOPMO2512)
+- **Triệu chứng:** chủ web lướt trên máy khác thấy "lag lag giật giật". Giả lập Chrome vẽ bằng phần mềm: 12 tới 35% khung trên 25 ms khi cuộn; mọi loại máy có card đồ hoạ, kể cả CPU chậm 4 lần, đều gần 0%.
+- **Nguyên nhân:** `backdrop-filter: blur()` của thanh trên cùng (`layout/nav/nav.module.css`) và tám nhãn tên ở làng (`agentWorld.css`): lớp mờ phải tính lại ở mỗi khung khi trang trượt. Tuyết hay robot chỉ làm nặng thêm vì nằm phía sau lớp đó.
+- **Cách sửa:** bộ điều tiết chung bốn nấc (`cuongmini/mucMay.ts`, `luatMuot.ts`); từ nấc 1 bỏ lớp mờ, thay nền đặc cùng màu. Máy vẽ bằng phần mềm nhận ra từ tên bộ vẽ WebGL nên vào nấc 1 ngay. Kèm: thay `.app-main:has([data-nen-tran])` bằng lớp trên `<html>`.
+- **Ảnh hưởng:** người dùng máy ảo, máy cũ, trình duyệt tắt tăng tốc phần cứng, ở mọi trang.
+- **Bài học:** đo cả khi không có card đồ hoạ (`scripts/do-muot.mjs`), chậm CPU thôi không lộ ra loại lỗi này. Giấu từng thứ một rồi đo, đừng đoán: thứ ai cũng nghi là tuyết, thủ phạm lại là thanh menu.
+
 ### 25/12/2026 — CuongMini ở sảnh ngoại ngữ mất tiếng khi đi qua lại giữa các tiệm
 - **Triệu chứng:** chủ web báo đang nói dễ thương bỗng im. Trên iPhone, iPad có thể câm từ đầu.
 - **Nguyên nhân:** (1) `pho/ConPho.tsx` cố ý chỉ phát tiếng lần đầu ở mỗi tiệm, lần sau chỉ đổi chữ; (2) `tiengCuongMini.ts` mở khoá thẻ audio bằng `data:audio/wav`, bị `media-src` của CSP chặn; (3) biểu tượng loa đọc trạng thái một lần lúc mở trang nên có thể hiện "đang bật" khi loa chung đã tắt; (4) câu Trung chưa có tệp tiếng.
@@ -18,6 +25,20 @@
 - **Cách sửa:** `chuDeMua/v2/qua/nhipCanh.ts`, một đồng hồ chung: mọi thứ nhích trên cùng vạch, vạch trùng bước của xe (vẫy 12, chụp quà 24, quà rơi 36 lần một giây). Xe được giữ lại lúc diễn rồi trả cho CSS. Sao còn 9, gắn một lần.
 - **Ảnh hưởng:** trang chủ dịp Noel. Trang thử, ba cặp xen kẽ: thêm 1,44 xuống 1,07; ô 5 giây nặng nhất từ 6,6 tới 7,4% xuống 4,1 tới 4,3%.
 - **Bài học:** nhiều thứ cùng động thì đếm số khung mỗi giây trước, rồi cho chúng chung nhịp; tối ưu từng thứ một không giảm được số khung.
+
+### 24/12/2026 — CuongMini — tay như dán vào người, đồ như dán vào tay (KHOPTAY2412)
+- **Triệu chứng:** phóng to thấy vòng viền tròn ở vai đè lên ngực, tay giơ lên thì đầu vai phình ra; bút, lọ nằm dưới hình tròn bàn tay; vệt sáng trên đầu lòi khỏi viền mây; nghiêng đầu hở cổ.
+- **Nguyên nhân:** `dang.ts › vai` đặt khớp vai ngoài mép thân 3 px, `RobotKhop.tsx` viền đều cả ống tay kể cả đầu vai, và vẽ bàn tay đè lên đồ mà không có ngón.
+- **Cách sửa:** khớp vai vào trong thân 5,5 px, màu tay chuyển từ màu thân, viền tan dần về vai; thêm lớp ngón nắm đè lên đồ; cắt vệt sáng theo viền mây; thêm miếng cổ. Bảy bạn ở làng giữ nguyên.
+- **Ảnh hưởng:** mọi nơi có CuongMini, thấy rõ nhất ở cỡ lớn.
+- **Bài học:** soát hình phải phóng 6 lần và xếp hết các dáng vào một trang; ở cỡ 84 px những lỗi này không ai thấy.
+
+### 25/12/2026 — Máy Mac — thử bộ chấm Lab 3 của khoá FastAPI làm máy giật khi chủ máy đang dùng (GIATMAC2512)
+- **Triệu chứng:** sáu tiến trình Python chiếm hơn 200 % CPU, chủ máy thấy giật; phải dừng giữa chừng.
+- **Nguyên nhân:** `_du-lieu/thu-lab.py` chạy ba lỗi cùng lúc; hai lượt thử và một lượt chạy khối chồng lên nhau, không qua `khoa.sh`. Mỗi lượt lại đọc tệp CSV sự kiện hàng nghìn lần vì `desk.py` không giữ lại.
+- **Cách sửa:** `thu-lab.py` mặc định từng lỗi một (`SONG=3` mới song song); `desk.py` đọc sự kiện một lần lúc mở; việc dài đi qua `khoa.sh` với `nice -n 15`.
+- **Ảnh hưởng:** máy Mac chừng mười phút đêm 24/12.
+- **Bài học:** việc chạy dài trên máy người khác đang dùng thì xếp hàng và nhường, kể cả khi từng tiến trình trông nhẹ. Trước khi bật lượt mới, xem lượt cũ đã xong chưa.
 
 ### 24/12/2026 — /courses — cuộn ở máy yếu có khung 60 tới 80 ms, kể cả khi tắt hiệu ứng (CUONKY2412)
 - **Triệu chứng:** web thật bản 23, CPU chậm 4 lần: 4,34% khung trên 25 ms khi bật hiệu ứng, 2,70% khi tắt.

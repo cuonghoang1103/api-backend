@@ -1,0 +1,32 @@
+{
+  "ten": "vietBai",
+  "phien": 1,
+  "moTa": "Viết bài: ngồi bệt, vở mở trước mặt, viết từng dòng, ngước lên nghĩ rồi viết tiếp",
+  "dai": 7.0,
+  "ket": "giu",
+  "nhom": "Học",
+  "tieng": [[6.0, "tuHao"]],
+  "lap": [0.8, 7.0],
+  "vat": [{"ten": "vo", "tay": "san", "vao": 0.26, "x": 88, "y": 150}, {"ten": "but", "tay": "P", "vao": 0.3}],
+  "chop": [1.72, 3.7, 4.7],
+  "tinh": {"y": 5, "ngoi": 1, "hy": 4, "hr": 4, "q": 0.12, "ly": 4, "tT": [52, 138], "tP": [112, 126], "eT": 0.8, "eP": 0.9, "mat": "cui", "viet": 0.66},
+  "moc": [
+    {"t": 0, "dai": 0.2, "den": {"s": 1.03, "mat": "lim", "tP": [124, 132]}},
+    {"t": 0.16, "dai": 0.34, "nay": 0.3, "den": {"y": 5, "ngoi": 1, "s": 0.95, "hy": 2, "mat": "nham"}},
+    {"t": 0.44, "dai": 0.36, "den": {"s": 1, "hy": 4, "hr": 4, "q": 0.12, "lx": 1, "ly": 4, "mat": "cui", "tT": [52, 138], "eT": 0.8, "tP": [106, 124], "eP": 0.9}},
+    {"t": 0.8, "dai": 0.2, "den": {"tP": [106, 124]}},
+    {"t": 1.0, "dai": 0.62, "kieu": "deu", "den": {"tP": [122, 121.5], "viet": 0.333}},
+    {"t": 1.8, "dai": 0.2, "den": {"tP": [106, 127.6]}},
+    {"t": 2.0, "dai": 0.62, "kieu": "deu", "den": {"tP": [122, 125.1], "viet": 0.667}},
+    {"t": 2.75, "dai": 0.42, "nay": 0.14, "den": {"tP": [121, 110], "eP": 1.2, "wP": -20, "hy": 0, "hr": -6, "mat": ["to", "lim"], "lx": 3.6, "ly": -5, "q": 0.1}},
+    {"t": 3.0, "dai": 0.3, "den": {"mieng": "lech"}},
+    {"t": 3.75, "dai": 0.3, "den": {"hr": -3, "lx": -3.6}},
+    {"t": 4.4, "dai": 0.3, "den": {"mieng": "cuoi", "mat": "to", "lx": 0, "ly": -2, "hy": -1}},
+    {"t": 4.75, "dai": 0.36, "den": {"mat": "cui", "mieng": "khong", "hy": 4, "hr": 4, "lx": 1, "ly": 5, "wP": 0, "eP": 0.9}},
+    {"t": 4.9, "dai": 0.2, "den": {"tP": [106, 131]}},
+    {"t": 5.1000000000000005, "dai": 0.62, "kieu": "deu", "den": {"tP": [122, 128.5], "viet": 1.0}},
+    {"t": 5.9, "dai": 0.36, "den": {"tP": [124, 130], "hy": 2, "hr": -2, "mat": "cuoi", "mieng": "cuoi"}},
+    {"t": 6.55, "dai": 0.3, "den": {"mat": "cui", "mieng": "khong", "hy": 4, "hr": 4}},
+    {"t": 6.6, "dai": 0.3, "kieu": "deu", "den": {"viet": 0}}
+  ]
+}

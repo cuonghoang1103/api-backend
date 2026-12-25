@@ -21,10 +21,10 @@ export const vongRoi = (h: number) => h + LE * 2;
 export const roiThem = (y: number, d: number, h: number) => { const v = vongRoi(h); return ((((y + LE + d) % v) + v) % v) - LE; };
 
 export interface BongCuon { hien: (cho: ReadonlyArray<readonly [number, number]>) => void; /** đã rơi thêm bao nhiêu ở mỗi nhóm */ daRoi: () => [number, number]; an: () => void; huy: () => void }
-export function taoBongCuon(goc: HTMLElement, hinh: readonly HinhBong[], h: number, toi: boolean, cham: number): BongCuon {
+export function taoBongCuon(goc: HTMLElement, hinh: readonly HinhBong[], h: number, toi: boolean, cham: number, so = SO_CUON): BongCuon {
   const V = vongRoi(h); const mau = toi ? '230,238,252' : '127,159,216'; const lop = document.createElement('div'); lop.dataset.bongCuon = ''; lop.style.cssText = 'position:absolute;inset:0;opacity:0;will-change:opacity';
   const nhom = document.createElement('div'); nhom.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;will-change:transform'; lop.appendChild(nhom);
-  const mau2 = chonBong(hinh).map((goc0) => {
+  const mau2 = chonBong(hinh, so).map((goc0) => {
     const [r, a, hoa, goc2] = hinh[goc0];
     const ban = hoa ? 6 + r : r; const e = document.createElement('i'); e.style.cssText = `position:absolute;left:0;top:0;width:${(ban * 2).toFixed(1)}px;height:${(ban * 2).toFixed(1)}px;will-change:transform;` + (hoa ? '' : `border-radius:50%;background:rgba(${mau},${a.toFixed(2)})`);
     if (hoa) { let d = ''; for (let i = 0; i < 6; i += 1) { const q = i * 1.0472 + goc2; d += `M${ban.toFixed(1)} ${ban.toFixed(1)}l${(Math.cos(q) * (5 + r)).toFixed(1)} ${(Math.sin(q) * (5 + r)).toFixed(1)}`; } e.innerHTML = `<svg width="${(ban * 2).toFixed(1)}" height="${(ban * 2).toFixed(1)}" style="display:block"><path d="${d}" stroke="rgba(${mau},${a.toFixed(2)})" fill="none"/></svg>`; }

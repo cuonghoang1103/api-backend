@@ -30,6 +30,8 @@ export function imVi(ten: TenTieng, c: CanhTieng): LyDoIm | null {
   if (!c.bat) return 'tat'; if (!c.daCham) return 'chuaCham'; if (trangCam(c.duong)) return 'cam'; if (c.an) return 'an'; if (c.ghiAm) return 'ghiAm'; if (c.video) return 'video'; if (c.nhac) return 'nhac'; if (c.dangNoi) return 'dangNoi';
   if (c.tuTruoc !== null && c.tuTruoc < GIAN_CACH) return 'day'; if (c.tuCung !== null && c.tuCung < LAP_LAI) return 'lap'; if (TIENG_CHAT.includes(ten) && c.tuChat !== null && c.tuChat < GIAN_CHAT) return 'chat'; return null;
 }
+/** Tiếng bật ra sau lúc gọi bao lâu (giây): xong bài thường kèm tiếng chuông nhỏ của thông báo, nói sau chuông. */
+export const treCua = (t: TenTieng): number => (t === 'xongBai' ? 0.28 : 0);
 export const laTiengChat = (t: TenTieng) => TIENG_CHAT.includes(t);
 /** Từ 22 giờ tới trước 6 giờ sáng, theo giờ máy, nhỏ còn một nửa. */
 export const heSoDem = (gio: number): number => (gio >= 22 || gio < 6 ? 0.5 : 1);

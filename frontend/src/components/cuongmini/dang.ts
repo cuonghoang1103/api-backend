@@ -26,17 +26,18 @@ const d = (o: Partial<Dang>): Dang => ({ ...NEN, ...o });
 const rad = Math.PI / 180;
 /** Điểm trên thân sau khi nhún, nghiêng quanh (84,150), dời. */
 export function quaThan(t: Pick<The, 'x' | 'y' | 'r' | 's'>, [px, py]: Diem): [number, number] { const y = 150 + (py - 150) * t.s; const c = Math.cos(t.r * rad); const s = Math.sin(t.r * rad); const dx = px - 84; const dy = y - 150; return [84 + dx * c - dy * s + t.x, 150 + dx * s + dy * c + t.y]; }
-/** Vai: quay người thì vai gần đi vào giữa, vai xa khuất ra sau. */
-export function vai(t: The, ben: 'T' | 'P'): [number, number] { const q = t.q; const x = ben === 'T' ? 47 + (q > 0 ? 44 : -11) * q : 121 + (q < 0 ? 44 : -11) * q; return quaThan(t, [x, 113]); }
+/** Vai: quay người thì vai gần đi vào giữa, vai xa khuất ra sau. `trong` = đặt khớp vai vào trong thân bao nhiêu px cho liền khối (CuongMini; các bạn khác có thân khác nên để 0). */
+export const VAI_TRONG = 5.5;
+export function vai(t: The, ben: 'T' | 'P', trong = 0): [number, number] { const q = t.q; const gan = trong ? 14 : 44; const xa = trong ? -3 : 11; const x = ben === 'T' ? 47 + trong + (q > 0 ? gan : -xa) * q : 121 - trong + (q < 0 ? gan : -xa) * q; return quaThan(t, [x, 113]); }
 const DAI = 37;
 /** Tầm với: vai tới bàn tay xa nhất cho phép. */
 export const TAM_VOI = 52;
 /** Đường cánh tay: cung mềm từ vai tới bàn tay, khuỷu gập ra ngoài và xuống dưới; tay với xa thì duỗi thẳng dần. */
-export function canhTay(t: The, ben: 'T' | 'P'): { d: string; tay: Diem } {
-  const [sx, sy] = vai(t, ben); const [hx, hy] = ben === 'T' ? t.tT : t.tP; const e = ben === 'T' ? t.eT : t.eP; const dx = hx - sx; const dy = hy - sy; const dai = Math.hypot(dx, dy) || 1;
+export function canhTay(t: The, ben: 'T' | 'P', trong = 0): { d: string; tay: Diem; vai: Diem } {
+  const [sx, sy] = vai(t, ben, trong); const [hx, hy] = ben === 'T' ? t.tT : t.tP; const e = ben === 'T' ? t.eT : t.eP; const dx = hx - sx; const dy = hy - sy; const dai = Math.hypot(dx, dy) || 1;
   const cong = Math.max(2.5, dai < DAI ? Math.sqrt(DAI * DAI - dai * dai) * 0.62 : 2.5) * e; let nx = -dy / dai; let ny = dx / dai;
   const ngoai = (ben === 'T' ? -1 : 1) * nx * 1.1 + ny * 0.8; if (ngoai < 0) { nx = -nx; ny = -ny; }
-  const n = (v: number) => Math.round(v * 10) / 10; return { d: `M${n(sx)} ${n(sy)} Q${n(sx + dx / 2 + nx * cong * 1.25)} ${n(sy + dy / 2 + ny * cong * 1.25)} ${n(hx)} ${n(hy)}`, tay: [hx, hy] };
+  const n = (v: number) => Math.round(v * 10) / 10; return { d: `M${n(sx)} ${n(sy)} Q${n(sx + dx / 2 + nx * cong * 1.25)} ${n(sy + dy / 2 + ny * cong * 1.25)} ${n(hx)} ${n(hy)}`, tay: [hx, hy], vai: [sx, sy] };
 }
 /** Ống chân: từ hông tới cổ chân, để chân nhấc cao hay duỗi xa vẫn liền với thân. */
 export function ongChan(t: The, ben: 'T' | 'P'): string { const [a, b] = quaThan(t, [84 + (ben === 'T' ? -12 : 12) * (1 - Math.abs(t.q) * 0.35), 136]); const c = ben === 'T' ? t.cT : t.cP; const n = (v: number) => Math.round(v * 10) / 10; return `M${n(a)} ${n(b)} L${n(c[0])} ${n(c[1])}`; }
@@ -102,8 +103,8 @@ export const DANG = {
   ],
   /* Đứng nói chuyện (cuộc gọi gia sư, màn chào), nơi gọi tự nhép miệng qua `net`: 0 hai tay hờ trước bụng · 1 xoè tay phải · 2 xoè tay trái · 3 chỉ lên, nhấn ý */
   noiChuyen: [
-    d({ hr: 1, tT: [66, 129], tP: [102, 129], eT: 1, eP: 1, mat: 'lim', mieng: 'nho' }), d({ r: 2, hr: 4, q: 0.14, lx: 1, tT: [60, 131], tP: [144, 112], eP: 0.8, mat: 'lim', mieng: 'nho' }),
-    d({ r: -2, hr: -4, q: -0.14, lx: -1, tT: [24, 112], tP: [108, 131], eT: 0.8, mat: 'lim', mieng: 'nho' }), d({ y: -2, r: 1, hr: -3, q: 0.08, tT: [58, 130], tP: [139, 92], eP: 0.7, mat: 'mo', mieng: 'nho' }),
+    d({ hr: 1, tT: [55, 136], tP: [113, 136], eT: 1, eP: 1, mat: 'lim', mieng: 'nho' }), d({ r: 2, hr: 4, q: 0.14, lx: 1, tT: [54, 135], tP: [144, 112], eP: 0.8, mat: 'lim', mieng: 'nho' }),
+    d({ r: -2, hr: -4, q: -0.14, lx: -1, tT: [24, 112], tP: [114, 135], eT: 0.8, mat: 'lim', mieng: 'nho' }), d({ y: -2, r: 1, hr: -3, q: 0.08, tT: [53, 134], tP: [139, 92], eP: 0.7, mat: 'mo', mieng: 'nho' }),
   ],
   /* Lắng nghe người học nói: 0 nghiêng đầu, tay để sau tai · 1 nghe rõ, gật · 2 đổi bên, tay chắp */
   langNghe: [
@@ -133,7 +134,7 @@ export interface Khung { d: Dang; ms: number; giu: number }
 const k = (ms: number, giu: number, o: Partial<Dang>): Khung => ({ d: d(o), ms, giu });
 const VE = k(420, 0, {});
 const COC = [{ ten: 'coc', neo: 'giua' }] as const; const SACH = [{ ten: 'sach', neo: 'giua', y: 3 }] as const; const GOI = [{ ten: 'goi', neo: 'giua' }] as const; const MAY = [{ ten: 'may', neo: 'giua' }] as const;
-const VO = (x: number, y: number, but = true): readonly Vat[] => [{ ten: 'vo', neo: 'dat', x: 84, y: 148 }, ...(but ? [{ ten: 'but', neo: 'P', x, y } as Vat] : [])];
+const VO = (x: number, y: number, but = true): readonly Vat[] => [{ ten: 'vo', neo: 'dat', x: 84, y: 148 }, ...(but ? [{ ten: 'but', neo: 'P', x, y, truoc: true } as Vat] : [])];
 const viet = (px: number, py: number, o: Partial<Dang> = {}): Partial<Dang> => ({ y: 6, hy: 4, hr: 4, q: 0.1, lx: (px - 104) / 6, ly: 4, tT: [54, 143], tP: [px, py], ngoi: true, ...cui, vat: VO(-4, 6), ...o });
 export const KICH_BAN = {
   vay: [k(200, 60, { y: 2, s: 0.97, tP: [134, 126] }), k(260, 60, { r: -3, hr: -5, tP: [146, 88], eP: 0.6, mat: 'cuoi', mieng: 'cuoi' }), k(170, 20, { r: -3, hr: -6, tP: [151, 96], eP: 0.6, mat: 'cuoi', mieng: 'cuoi' }), k(170, 20, { r: -3, hr: -5, tP: [141, 86], eP: 0.6, mat: 'cuoi', mieng: 'cuoi' }), k(170, 20, { r: -3, hr: -6, tP: [151, 96], eP: 0.6, mat: 'cuoi', mieng: 'cuoi' }), k(170, 160, { r: -3, hr: -5, tP: [142, 87], eP: 0.6, mat: 'cuoi', mieng: 'cuoi' }), VE],
@@ -145,7 +146,7 @@ export const KICH_BAN = {
   ngap: [k(420, 60, { hr: -2, tP: [126, 124], mat: 'lim' }), k(620, 900, { r: -3, s: 1.03, hy: -2, hr: -8, tT: [34, 118], tP: [100, 104], mat: 'ngap', mieng: 'ngap' }), k(500, 300, { y: 2, s: 0.97, hy: 3, hr: 3, tP: [122, 126], mat: 'lim' }), VE],
   nhayMat: [k(220, 60, { y: 2, s: 0.97, tP: [130, 122] }), k(260, 900, { x: 2, r: 4, hr: -8, tP: [138, 88], eP: 0.7, mat: 'nhay', mieng: 'cuoi', vat: [{ ten: 'ngonV', neo: 'P', truoc: true }] }), VE],
   chupAnh: [k(380, 260, { hy: 2, hr: 2, ly: 4, tT: [64, 128], tP: [104, 128], ...cui, vat: MAY }), k(420, 500, { y: 2, r: 3, s: 0.98, hr: -4, tT: [74, 92], tP: [118, 90], mat: 'nhay', vat: MAY }), k(90, 200, { y: 3, r: 3, s: 0.97, hr: -4, tT: [74, 93], tP: [118, 91], mat: 'nhay', vat: [...MAY, { ten: 'chop', neo: 'giua', truoc: true }] }), k(460, 1000, { hy: 3, hr: 4, ly: 4, tT: [64, 126], tP: [104, 126], ...cui, mieng: 'cuoi', vat: MAY }), VE],
-  bongBong: [k(380, 200, { hy: 2, hr: 4, lx: -2, ly: 4, tT: [58, 128], tP: [112, 122], ...cui, vat: [{ ten: 'lo', neo: 'T', y: -4 }, { ten: 'que', neo: 'P' }] }), k(420, 300, { hr: 2, tT: [54, 130], tP: [110, 106], mat: 'lim', vat: [{ ten: 'lo', neo: 'T', y: -4 }, { ten: 'que', neo: 'P' }] }), k(300, 700, { r: 1, hr: 3, tT: [54, 130], tP: [110, 106], mat: 'lim', mieng: 'phung', vat: [{ ten: 'lo', neo: 'T', y: -4 }, { ten: 'que', neo: 'P' }, { ten: 'bong1', neo: 'dat' }] }), k(300, 800, { r: 2, hr: 4, tT: [54, 130], tP: [110, 106], mat: 'lim', mieng: 'phung', vat: [{ ten: 'lo', neo: 'T', y: -4 }, { ten: 'que', neo: 'P' }, { ten: 'bong2', neo: 'dat' }] }), k(420, 1200, { hy: -2, hr: -6, lx: -3, ly: -4, tT: [54, 130], tP: [124, 124], mat: 'lim', mieng: 'cuoi', vat: [{ ten: 'lo', neo: 'T', y: -4 }, { ten: 'que', neo: 'P' }, { ten: 'bong3', neo: 'dat' }] }), VE],
+  bongBong: [k(380, 200, { hy: 2, hr: 4, lx: -2, ly: 4, tT: [58, 128], tP: [112, 122], ...cui, vat: [{ ten: 'lo', neo: 'T', y: -8, truoc: true }, { ten: 'que', neo: 'P' }] }), k(420, 300, { hr: 2, tT: [54, 130], tP: [110, 106], mat: 'lim', vat: [{ ten: 'lo', neo: 'T', y: -8, truoc: true }, { ten: 'que', neo: 'P' }] }), k(300, 700, { r: 1, hr: 3, tT: [54, 130], tP: [110, 106], mat: 'lim', mieng: 'phung', vat: [{ ten: 'lo', neo: 'T', y: -8, truoc: true }, { ten: 'que', neo: 'P' }, { ten: 'bong1', neo: 'dat' }] }), k(300, 800, { r: 2, hr: 4, tT: [54, 130], tP: [110, 106], mat: 'lim', mieng: 'phung', vat: [{ ten: 'lo', neo: 'T', y: -8, truoc: true }, { ten: 'que', neo: 'P' }, { ten: 'bong2', neo: 'dat' }] }), k(420, 1200, { hy: -2, hr: -6, lx: -3, ly: -4, tT: [54, 130], tP: [124, 124], mat: 'lim', mieng: 'cuoi', vat: [{ ten: 'lo', neo: 'T', y: -8, truoc: true }, { ten: 'que', neo: 'P' }, { ten: 'bong3', neo: 'dat' }] }), VE],
   tuyet: [k(360, 300, { hy: -2, hr: -6, ly: -4, tT: [34, 114], tP: [134, 114], eT: 0.7, eP: 0.7, mat: 'lim' }), k(500, 500, { r: 2, hy: -1, hr: 5, lx: 3, ly: -1, tT: [40, 124], tP: [142, 104], eP: 0.6, mat: 'lim', vat: [{ ten: 'bongTuyet', neo: 'P', y: -14 }] }), k(500, 1100, { hy: 2, hr: 6, q: 0.3, lx: 2, ly: 3, tT: [90, 127], tP: [116, 123], ...cui, mieng: 'cuoi', vat: [{ ten: 'bongTuyet', neo: 'P', y: -12, x: -2 }] }), VE],
   khuya: [k(420, 500, { hy: 1, tT: [62, 131], tP: [106, 131], mat: 'lim', vat: GOI }), k(1100, 300, { y: 1, hy: 6, hr: 7, tT: [62, 133], tP: [106, 133], mat: 'nham', vat: GOI }), k(240, 300, { hy: -1, hr: -1, tT: [62, 131], tP: [106, 131], mat: 'lim', vat: GOI }), k(1200, 1100, { y: 1, hy: 7, hr: 8, tT: [62, 133], tP: [106, 133], mat: 'nham', vat: GOI }), VE],
   nhot: [k(90, 0, { x: -3, r: -5, y: 2, hr: 4, tT: [72, 126], tP: [100, 124], mat: 'nheo', mieng: 'to' }), k(100, 0, { x: 3, r: 5, y: 1, hr: -4, tT: [70, 124], tP: [98, 126], mat: 'nheo', mieng: 'to' }), k(100, 0, { x: -3, r: -5, y: 2, hr: 4, tT: [72, 126], tP: [100, 124], mat: 'nheo', mieng: 'to' }), k(100, 0, { x: 3, r: 5, y: 1, hr: -4, tT: [70, 124], tP: [98, 126], mat: 'nheo', mieng: 'to' }), k(120, 120, { r: 0, y: 2, tT: [71, 125], tP: [99, 125], mat: 'cuoi', mieng: 'cuoi' }), k(240, 0, {})],

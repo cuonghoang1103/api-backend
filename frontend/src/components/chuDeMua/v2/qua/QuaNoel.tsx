@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { createPortal, flushSync } from 'react-dom';
-import { RobotKhop } from '@/components/cuongmini/RobotKhop';
+import { RobotDang } from '@/components/cuongmini/RobotDang';
 import { dangCuon } from '@/components/cuongmini/giacQuan';
 import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
 import { coHopThoai, dangSoan, dangXem, timCho, timRobot } from '@/components/cuongmini/loiNhan/timCho';
@@ -126,7 +126,7 @@ export default function QuaNoel({ xe, en, toi, tinh, giu }: { /** khÃ¡c 0 = xe Ä
   return <>
     {createPortal(
       <div ref={goc} className={s.goc} data-qua-noel={pha} data-ket={pha === 'ket' || undefined} style={{ left: cho.trai, top: cho.tren, width: cho.rong, height: Math.round(cho.rong * 0.98) }}>
-        {robot && <div ref={diRef} className={s.di} aria-hidden="true"><span className="cmr" style={{ width: cho.rong, height: Math.round(cho.rong * 0.98) }}><RobotKhop d={DQ[b.ten]} ms={b.ms} vach={nhip.current ? vach : undefined} u={u} mac="noel" nho={pha === 'om' && CHO_NHE.has(b.ten)} tinh={tinh} cam={coQua && (pha !== 'ket' || daBat) ? (daBat ? CAM_MO : CAM_QUA) : undefined} /></span></div>}
+        {robot && <div ref={diRef} className={s.di} aria-hidden="true"><span className="cmr" style={{ width: cho.rong, height: Math.round(cho.rong * 0.98) }}><RobotDang size={cho.rong} d={DQ[b.ten]} ms={b.ms} vach={nhip.current ? vach : undefined} u={u} mac="noel" nho={pha === 'om' && CHO_NHE.has(b.ten)} tinh={tinh} cam={coQua && (pha !== 'ket' || daBat) ? (daBat ? CAM_MO : CAM_QUA) : undefined} /></span></div>}
         {pha === 'roi' && <span ref={hopRef} className={`${s.hop} ${s.roi}`} aria-hidden="true" style={{ margin: `${KHUNG_QUA.y * k}px 0 0 ${KHUNG_QUA.x * k}px`, transformOrigin: goc0 }}><Hinh k={k} /></span>}
         {pha === 'chan' && <span className={s.hop} aria-hidden="true" style={{ transform: `translate(${(cx + KHUNG_QUA.x) * k}px, ${(cy + KHUNG_QUA.y) * k}px)` }}><Hinh k={k} /></span>}
         {daBat && !tinh && <span ref={napRef} className={s.nap} aria-hidden="true" style={{ margin: `${KHUNG_QUA.y * k}px 0 0 ${KHUNG_QUA.x * k}px`, transformOrigin: goc0, opacity: 0 }}><Hinh k={k} nap /></span>}

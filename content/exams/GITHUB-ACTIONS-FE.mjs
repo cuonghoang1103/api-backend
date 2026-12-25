@@ -386,8 +386,8 @@ export default {
               'Cả hai đầu nhánh chạy lần lượt, và lần chạy đỏ vì lượt thứ hai tìm thấy một tệp mà lượt thứ nhất đã ghi đè tại chỗ',
             ),
             B(
-              'A merge commit that exists on no branch — <code>refs/pull/N/merge</code>, with the base and your tip as its two parents — and that commit is what <code>github.sha</code> holds',
-              'Một merge commit không nằm trên nhánh nào — <code>refs/pull/N/merge</code>, với nhánh gốc và đầu nhánh của bạn là hai cha của nó — và commit đó chính là thứ <code>github.sha</code> đang giữ',
+              'A merge commit GitHub computed at <code>refs/pull/N/merge</code> — on no branch — with the base branch and your PR tip as its two parents',
+              'Một merge commit do GitHub tạo ở <code>refs/pull/N/merge</code> — không nằm trên nhánh nào — có nhánh gốc và đầu nhánh PR làm hai cha',
             ),
           ],
           correct: 3,
@@ -518,8 +518,8 @@ export default {
               'Nó in ra <code>1.2.3</code>, vì hai bước dùng chung một hệ tệp nên cũng chung một phiên shell; giá trị chỉ mất khi vượt qua ranh giới job',
             ),
             B(
-              'It prints nothing — each step is its own shell process, and the supported channel is <code>echo "VERSION=1.2.3" &gt;&gt; $GITHUB_ENV</code>, which the writing step still cannot read',
-              'Nó in ra chuỗi rỗng — mỗi bước là một tiến trình shell riêng, và kênh được hỗ trợ là <code>echo "VERSION=1.2.3" &gt;&gt; $GITHUB_ENV</code>, mà chính bước ghi ra nó vẫn không đọc lại được',
+              'It prints nothing — each step runs in its own shell process, so later steps read variables written via <code>echo "VERSION=1.2.3" &gt;&gt; $GITHUB_ENV</code>',
+              'Nó in ra chuỗi rỗng — mỗi bước là một tiến trình shell riêng, nên phải truyền biến cho bước sau qua <code>echo "VERSION=1.2.3" &gt;&gt; $GITHUB_ENV</code>',
             ),
             B(
               'It prints <code>1.2.3</code> only when both steps declare the same <code>shell:</code> value, since the runner reuses one interpreter per shell dialect within a job',
@@ -586,8 +586,8 @@ export default {
           ),
           options: [
             B(
-              'An artifact: upload it explicitly and download it explicitly. A cache is best-effort and may be evicted, a job output is a small declared string, and the filesystem does not survive the job',
-              'Một artifact: tải lên tường minh rồi tải về tường minh. Cache là nỗ-lực-tốt-nhất và có thể bị thu hồi, job output là một chuỗi nhỏ đã khai báo, còn hệ tệp thì không sống sót qua job',
+              'An artifact, uploaded and downloaded explicitly — caches can be evicted, job outputs carry small strings, and the filesystem ends with the job',
+              'Một artifact, tải lên và tải về tường minh — cache có thể bị thu hồi, job output chỉ mang chuỗi nhỏ, còn hệ tệp biến mất khi job kết thúc',
             ),
             B(
               'A cache keyed on the commit SHA, because a cache entry written in one job of a run is guaranteed to be readable by every later job of that same run',
@@ -639,8 +639,8 @@ export default {
               'Các dòng không so sánh được vì mỗi nền tảng cache những bước khác nhau, nên nên bỏ số liệu từng bước mà dùng số tổng của job',
             ),
             B(
-              'A platform has a PROFILE, not a speed: Windows loses on work counted in file creations, macOS on sustained CPU and upload — and macOS beats Linux at checkout',
-              'Một nền tảng có một HỒ SƠ chứ không có một tốc độ: Windows thua ở việc đếm bằng số lần tạo tệp, macOS thua ở CPU chạy dài và ở tải lên — và macOS còn NHANH HƠN Linux ở checkout',
+              'A platform has a PROFILE, not a single speed: Windows slows down on file-creation work, while macOS slows down on sustained CPU and artifact uploads',
+              'Mỗi nền tảng có một HỒ SƠ chứ không có một tốc độ chung: Windows chậm ở việc tạo nhiều tệp, còn macOS chậm ở CPU chạy dài và tải artifact lên',
             ),
             B(
               'Windows is the platform to avoid: it is slowest on three of the four rows, and the artifact upload row confirms that its network path is the weakest of the three',
@@ -756,8 +756,8 @@ export default {
               'Nó không chạy — GitHub thoát các ký tự đặc biệt của shell trong mọi giá trị context trước khi thay thế, và tiêu đề sẽ tới nơi như một tham số nguyên văn duy nhất',
             ),
             B(
-              'The expression is replaced with raw text BEFORE the runner writes the script file, so the quote and the semicolons become part of the script itself rather than part of a string in it',
-              'Biểu thức bị thay bằng chữ THÔ TRƯỚC khi runner ghi tệp script, nên dấu nháy và các dấu chấm phẩy trở thành một phần của CHÍNH script chứ không phải một phần của chuỗi trong script',
+              'The expression is substituted as raw text BEFORE the runner writes the script file, so the quote and semicolons become syntax in the script itself',
+              'Biểu thức được thay bằng chữ THÔ TRƯỚC khi runner ghi tệp script, nên dấu nháy và các dấu chấm phẩy trở thành cú pháp của CHÍNH tệp script đó',
             ),
             B(
               'Only under <code>pull_request_target</code>: on an ordinary <code>pull_request</code> run the event payload is redacted, so <code>github.event.pull_request.title</code> is empty for fork PRs',
@@ -779,8 +779,8 @@ export default {
           ),
           options: [
             B(
-              'The step runs with a blank argument and often succeeds at doing nothing — contexts fail by being ABSENT, not by being wrong, so there is no error to find in the log',
-              'Bước ấy chạy với một tham số trống và thường THÀNH CÔNG trong việc chẳng làm gì — context hỏng theo kiểu VẮNG MẶT chứ không phải theo kiểu sai, nên không có lỗi nào để tìm trong log',
+              'The step runs with a blank argument and often exits 0 doing nothing — missing contexts fail silently by being ABSENT, leaving no error in the log',
+              'Bước ấy chạy với tham số trống và thường thoát 0 mà chẳng làm gì — context thiếu hỏng trong im lặng vì VẮNG MẶT, không để lại lỗi trong log',
             ),
             B(
               'The workflow fails to parse and the run never starts, because every context reference is resolved against the job graph at the moment the file is read',
@@ -1046,16 +1046,16 @@ export default {
           ),
           options: [
             B(
-              'Keeping the default and fetching the base branch in a later step, which costs nothing because the objects are already in the shallow pack',
-              'Giữ mặc định rồi fetch nhánh gốc ở một bước sau, cách đó không tốn gì vì các đối tượng vốn đã nằm trong gói nông rồi',
+              'Keeping <code>fetch-depth: 1</code> and running <code>git fetch origin main</code> in a later step, which costs almost nothing because the commit graph is already in the shallow pack',
+              'Giữ <code>fetch-depth: 1</code> rồi chạy <code>git fetch origin main</code> ở bước sau, gần như không tốn gì vì đồ thị commit vốn đã nằm sẵn trong gói nông rồi',
             ),
             B(
               'Keeping the default, because the diff can be computed from the single commit that <code>--depth 1</code> fetches once the merge base is passed explicitly',
               'Giữ mặc định, vì phép diff tính được từ một commit duy nhất mà <code>--depth 1</code> lấy về, chỉ cần truyền merge base một cách tường minh',
             ),
             B(
-              'A partial clone — <code>--filter=blob:none</code> buys all 2,515 commits for one second and 4 MB over the shallow default, because content dominates and history is cheap here',
-              'Một bản clone TỪNG PHẦN — <code>--filter=blob:none</code> mua trọn 2.515 commit với một giây và 4 MB nhiều hơn mặc định nông, vì nội dung áp đảo còn lịch sử thì rẻ ở kho này',
+              'A partial clone (<code>--filter=blob:none</code>), which fetches the full 2,515-commit history for just 1 second and 4 MB over the shallow default',
+              'Một bản clone TỪNG PHẦN (<code>--filter=blob:none</code>), lấy trọn lịch sử 2.515 commit chỉ tốn thêm 1 giây và 4 MB so với mặc định nông',
             ),
             B(
               '<code>sparse-checkout</code>, which is the only option here that fetches the commit graph while leaving the 440 MB working tree on the server',
@@ -1364,8 +1364,8 @@ export default {
               'Không gì cả — GitHub chặn mọi bước đọc một tệp vốn được ghi ra từ một bí mật, và đó là lý do khuôn mẫu giải-mã-ra-tệp dùng được một cách an toàn',
             ),
             B(
-              'The private key in plain text — masking is an exact-string search over log output, and the decoded form shares no substring with the stored one',
-              'Khoá riêng tư dưới dạng chữ thường — che bí mật là một phép tìm CHUỖI CHÍNH XÁC trên đầu ra log, và bản đã giải mã không chung một chuỗi con nào với bản đã lưu',
+              'The private key in plain text — log masking searches for the exact stored string, which shares no substring with the decoded key',
+              'Khoá riêng tư ở dạng chữ thường — bộ che log chỉ tìm ĐÚNG chuỗi đã lưu, vốn không chung chuỗi con nào với bản khoá sau giải mã',
             ),
             B(
               '<code>***</code>, but only in the step that declared the secret in its own <code>env:</code> block; steps that did not declare it print the key unmasked',
@@ -1391,8 +1391,8 @@ export default {
               'Vì <code>GITHUB_TOKEN</code> không tạo được bản phát hành hay tải tệp phát hành lên ở bất kỳ mức quyền nào, và <code>contents: write</code> sinh ra để lách chỗ đó',
             ),
             B(
-              'Because <code>GITHUB_TOKEN</code> is minted for the repository running the workflow and is not valid anywhere else — no <code>permissions:</code> setting extends it past that boundary',
-              'Vì <code>GITHUB_TOKEN</code> được đúc riêng cho cái kho ĐANG CHẠY workflow và không có hiệu lực ở đâu khác — không thiết lập <code>permissions:</code> nào nới nó qua khỏi ranh giới ấy',
+              'Because <code>GITHUB_TOKEN</code> is minted strictly for the repository running the workflow and nowhere else — no <code>permissions:</code> setting extends it past that repository',
+              'Vì <code>GITHUB_TOKEN</code> chỉ được cấp riêng cho kho ĐANG CHẠY workflow và không dùng ở đâu khác — không thiết lập <code>permissions:</code> nào nới nó ra khỏi kho ấy',
             ),
             B(
               'Because the target repository is public, and <code>GITHUB_TOKEN</code> is restricted to private repositories where the audit trail can be attributed to a workflow run',
@@ -1424,8 +1424,8 @@ export default {
           ),
           options: [
             B(
-              'Every other configurable scope (except the always-read <code>metadata</code>) becomes <code>none</code>, so the commenting step now fails with a 403 while the rest of the job may look fine',
-              'Mọi phạm vi cấu hình được không nêu tên (trừ <code>metadata: read</code> luôn được cấp) đều thành <code>none</code>, nên bước đăng bình luận giờ hỏng với lỗi 403 trong khi phần còn lại của job có thể vẫn trông ổn',
+              'Every other configurable scope not listed (except <code>metadata: read</code>) becomes <code>none</code>, so the commenting step fails with 403 while the rest of the job may look fine',
+              'Mọi phạm vi cấu hình được không nêu tên (trừ <code>metadata: read</code>) đều về <code>none</code>, nên bước đăng bình luận giờ hỏng lỗi 403 trong khi phần còn lại của job có thể vẫn ổn',
             ),
             B(
               'The unnamed scopes keep the repository default, so only <code>packages</code> is raised and the commenting step continues to work exactly as it did before',
@@ -1641,8 +1641,8 @@ export default {
           ),
           options: [
             B(
-              'It queues rather than blocks — ordering is not idempotency, so the fix was a state check: refuse to build over an already-published version, and refuse to start while a build is running',
-              'Nó XẾP HÀNG chứ không CHẶN — thứ tự không phải là tính bất biến, nên cách chữa là một phép kiểm TRẠNG THÁI: từ chối dựng đè lên một phiên bản đã công bố, và từ chối khởi động khi đang có một lượt dựng chạy',
+              'It queues runs rather than deduplicating them — ordering is not idempotency, so the fix is a state check that refuses to rebuild an already-published version',
+              'Nó XẾP HÀNG lượt chạy chứ không chống trùng — thứ tự không phải tính bất biến, nên cách chữa là phép kiểm TRẠNG THÁI từ chối dựng đè lên bản đã công bố',
             ),
             B(
               'The two runs used different group names, so they never shared a queue; naming the group after the workflow rather than after the release would have serialised them',
@@ -1686,8 +1686,8 @@ export default {
               'Lấy giá trị NHỎ NHẤT của vài lần chạy làm chi phí thật, vì 100 giây là workflow khi chẳng có gì trục trặc còn các số cao hơn là nhiễu bẩn cần loại bỏ',
             ),
             B(
-              'Anything saving less than about thirty seconds cannot be told from noise in a single run — measure the STEP across a few runs, or compare medians, never last-run against remembered-normal',
-              'Mọi thứ tiết kiệm dưới khoảng ba mươi giây đều không phân biệt được với nhiễu trong một lần chạy — hãy đo BƯỚC qua vài lần chạy, hoặc so trung vị, đừng bao giờ so lần-chạy-cuối với cái-bình-thường-nhớ-được',
+              'Anything saving under ~30 seconds is hidden in single-run noise — measure the target STEP across several runs, or compare medians instead of a single sample',
+              'Mọi khoản tiết kiệm dưới khoảng 30 giây đều chìm trong nhiễu một lần chạy — hãy đo riêng BƯỚC mục tiêu qua vài lần chạy, hoặc so trung vị thay vì một mẫu',
             ),
             B(
               'The spread is a queueing effect, so the fix is to measure only runs that started immediately; queue time was measured at 41 to 268 minutes and dominates everything else here',
@@ -1864,8 +1864,8 @@ export default {
               'Nó khiến chẳng cần tới log nữa, vì bốn tín hiệu rẻ tiền ấy đã đầy đủ và mọi chi tiết còn lại thuộc về việc VÁ chứ không thuộc về việc chẩn đoán',
             ),
             B(
-              'Each earlier signal is cheaper and eliminates a category, so by the time the log is open you already know which twenty lines to read — and skipped jobs have been ruled out as noise',
-              'Mỗi tín hiệu trước đó rẻ hơn và loại bỏ được một nhóm khả năng, nên tới lúc mở log thì bạn đã biết phải đọc HAI MƯƠI DÒNG NÀO — và các job bị bỏ qua đã bị loại ra như nhiễu',
+              'Each earlier signal is cheaper and rules out a whole category, so when the log opens you already know which twenty lines to read — and skipped jobs are ruled out as noise',
+              'Mỗi tín hiệu trước đó rẻ hơn và loại bỏ được cả một nhóm khả năng, nên lúc mở log bạn đã biết phải đọc HAI MƯƠI DÒNG NÀO — và các job bị bỏ qua đã bị loại ra như nhiễu',
             ),
             B(
               'It ensures the failure is reproducible before anybody investigates, since a run whose duration is near the median has by definition not hit a timeout or bailed early',
@@ -1901,8 +1901,8 @@ export default {
               'Một môi trường staging, một cuộc triển khai canary, và hạ tầng blue-green — bậc thang chuẩn khiến một kích hoạt tự động trở nên an toàn ở mọi quy mô',
             ),
             B(
-              'Exactly ONE workflow that deploys, deploys that are genuinely idempotent, and rollback on the deploy path so a red run leaves the previous known-good state',
-              'ĐÚNG MỘT workflow deploy, các cuộc deploy thật sự bất biến theo số lần chạy, và rollback nằm TRÊN đường deploy để một lần chạy đỏ để lại trạng thái tốt đã biết trước đó',
+              'Exactly ONE deploying workflow, genuinely idempotent deploys, and rollback built into the deploy path so a failed run restores the last known-good state',
+              'ĐÚNG MỘT workflow deploy, các lượt deploy thật sự bất biến, và rollback nằm sẵn TRÊN đường deploy để khi hỏng khôi phục trạng thái tốt trước đó',
             ),
             B(
               'Test coverage above 90%, mandatory code review, and a security scanner on every merge — the three gates that stop a bad commit reaching the deploy in the first place',
@@ -1985,8 +1985,8 @@ export default {
           ),
           options: [
             B(
-              'That the two symptoms are unrelated: on this <code>/api/v1</code> prefix, 404 shows <code>/gifs</code> is NOT mounted (a stale build) while 401 shows <code>/messages/threads</code> reached auth — killing the shared-auth theory',
-              'Rằng hai triệu chứng KHÔNG liên quan tới nhau: trên cùng tiền tố <code>/api/v1</code> này, 404 cho thấy <code>/gifs</code> CHƯA mount (bản dựng cũ) còn 401 cho thấy <code>/messages/threads</code> đã chạm tầng xác thực — bác bỏ giả thuyết lỗi auth chung',
+              'That the two symptoms are unrelated: 404 shows <code>/gifs</code> is NOT mounted (stale build) while 401 shows <code>/messages/threads</code> reached auth, ruling out one shared auth bug',
+              'Rằng hai triệu chứng KHÔNG liên quan nhau: 404 cho thấy <code>/gifs</code> CHƯA mount (bản dựng cũ) còn 401 là <code>/messages/threads</code> đã tới tầng auth, bác bỏ lỗi auth chung',
             ),
             B(
               'That both routes are broken in the same way and the difference in code is a middleware ordering detail, so a single fix to the auth layer would restore both features',
@@ -2071,8 +2071,8 @@ export default {
               '"Một bài test chập chờn là nhiễu hạ tầng" — đôi khi đúng, nhưng thường hơn là một cuộc đua mà bộ chạy test làm lộ ra không đều, nên nó thuộc cột các khẳng định cần ĐO trước đã',
             ),
             B(
-              '"Exit code 0 means success" — <code>pkill</code> returned 0 with the wrong process alive, <code>grep -c</code> counted lines not matches, and a pipe-fed <code>set -e</code> lost the status: exit codes need a POST-CONDITION check',
-              '"Mã thoát 0 nghĩa là thành công" — <code>pkill</code> trả 0 trong khi tiến trình sai vẫn sống, <code>grep -c</code> đếm DÒNG chứ không đếm LẦN, và một <code>set -e</code> đi qua ống thì mất trạng thái: mã thoát cần một phép kiểm HẬU ĐIỀU KIỆN',
+              '"Exit code 0 means success" — zero only says a process exited cleanly, not that the intended effect happened, so critical steps need a POST-CONDITION check',
+              '"Mã thoát 0 nghĩa là thành công" — số 0 chỉ báo tiến trình thoát êm chứ không bảo đảm kết quả mong muốn đã xảy ra, nên bước quan trọng cần một phép kiểm HẬU ĐIỀU KIỆN',
             ),
             B(
               '"An action pinned to a moving ref is a supply-chain surface you do not own" — true by default rather than sometimes, which is why it anchors the first column instead',
@@ -2081,8 +2081,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'The three columns are: true by default, true only when you have measured, and comfortable to believe and always wrong. Options 1, 2 and 4 all name real rules from this course — but the first two belong in column two, because each is <em>sometimes</em> true and the measurement decides which time this is, and the fourth is stated as an unconditional property and therefore anchors column one. "Exit code 0 means success" is the one that is always wrong, because a zero is a claim about a process, not about an outcome, and this course collected three independent cases where the two came apart. The remedy that generalises is to check a post-condition rather than a status: after a kill, confirm the port is free; after adding a check, break the thing it checks and watch it turn red; after adding a cache, read three consecutive runs. Above the columns sit two operating rules the wrap-up states plainly: measure before you believe, and remember that the auto-fix which fits the error message is usually wrong, because it assumes the tool understood the problem.',
-            'Ba cột là: ĐÚNG theo mặc định, chỉ đúng KHI ĐÃ ĐO, và thoải mái tin mà LUÔN SAI. Phương án 1, 2 và 4 đều nêu tên những luật có thật của khoá này — nhưng hai cái đầu thuộc cột hai, vì mỗi cái chỉ ĐÔI KHI đúng và phép đo mới quyết định lần này là lần nào, còn cái thứ tư được phát biểu như một tính chất vô điều kiện nên nó neo ở cột một. "Mã thoát 0 nghĩa là thành công" mới là cái LUÔN SAI, vì con số không là một lời khẳng định về một TIẾN TRÌNH chứ không phải về một KẾT QUẢ, và khoá này đã gom được ba ca độc lập trong đó hai thứ ấy rời nhau ra. Cách chữa tổng quát hoá được là kiểm một HẬU ĐIỀU KIỆN thay vì kiểm một trạng thái: sau khi diệt tiến trình, hãy xác nhận cổng đã trống; sau khi thêm một phép kiểm, hãy làm hỏng thứ nó kiểm rồi xem nó có chuyển đỏ không; sau khi thêm một cái cache, hãy đọc ba lần chạy liên tiếp. Nằm trên các cột ấy là hai luật vận hành mà bài ôn tổng nói thẳng: ĐO trước khi tin, và nhớ rằng cái bản vá tự động vừa khít với thông báo lỗi thường là bản vá SAI, vì nó giả định rằng công cụ đã hiểu vấn đề.',
+            'The three columns are: true by default, true only when you have measured, and comfortable to believe and always wrong. Options 1, 2 and 4 all name real rules from this course — but the first two belong in column two, because each is <em>sometimes</em> true and the measurement decides which time this is, and the fourth is stated as an unconditional property and therefore anchors column one. "Exit code 0 means success" is the one that is always wrong, because a zero is a claim about a process, not about an outcome, and this course collected three independent cases where the two came apart (<code>pkill</code> returning 0 while the wrong process stayed alive, <code>grep -c</code> counting lines instead of matches, and a piped <code>set -e</code> losing the upstream exit code). The remedy that generalises is to check a post-condition rather than a status: after a kill, confirm the port is free; after adding a check, break the thing it checks and watch it turn red; after adding a cache, read three consecutive runs. Above the columns sit two operating rules the wrap-up states plainly: measure before you believe, and remember that the auto-fix which fits the error message is usually wrong, because it assumes the tool understood the problem.',
+            'Ba cột là: ĐÚNG theo mặc định, chỉ đúng KHI ĐÃ ĐO, và thoải mái tin mà LUÔN SAI. Phương án 1, 2 và 4 đều nêu tên những luật có thật của khoá này — nhưng hai cái đầu thuộc cột hai, vì mỗi cái chỉ ĐÔI KHI đúng và phép đo mới quyết định lần này là lần nào, còn cái thứ tư được phát biểu như một tính chất vô điều kiện nên nó neo ở cột một. "Mã thoát 0 nghĩa là thành công" mới là cái LUÔN SAI, vì con số không là một lời khẳng định về một TIẾN TRÌNH chứ không phải về một KẾT QUẢ, và khoá này đã gom được ba ca độc lập trong đó hai thứ ấy rời nhau ra (<code>pkill</code> trả 0 khi tiến trình sai vẫn sống, <code>grep -c</code> đếm dòng thay vì số lần khớp, và <code>set -e</code> đi qua ống làm mất mã thoát phía trước). Cách chữa tổng quát hoá được là kiểm một HẬU ĐIỀU KIỆN thay vì kiểm một trạng thái: sau khi diệt tiến trình, hãy xác nhận cổng đã trống; sau khi thêm một phép kiểm, hãy làm hỏng thứ nó kiểm rồi xem nó có chuyển đỏ không; sau khi thêm một cái cache, hãy đọc ba lần chạy liên tiếp. Nằm trên các cột ấy là hai luật vận hành mà bài ôn tổng nói thẳng: ĐO trước khi tin, và nhớ rằng cái bản vá tự động vừa khít với thông báo lỗi thường là bản vá SAI, vì nó giả định rằng công cụ đã hiểu vấn đề.',
           ),
         }),
 

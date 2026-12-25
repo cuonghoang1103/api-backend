@@ -138,26 +138,26 @@ export default {
           ),
           options: [
             B(
-              'A metadata instruction such as WORKDIR is never invalidated by anything, so it is always CACHED regardless of what happens above or below it in the file',
-              'Một chỉ thị siêu dữ liệu như WORKDIR không bao giờ bị thứ gì làm mất hiệu lực, nên nó luôn CACHED bất kể điều gì xảy ra phía trên hay phía dưới nó trong file',
+              'A metadata instruction such as WORKDIR produces no filesystem layer and is never invalidated, so it stays CACHED regardless of what changes above or below it in the Dockerfile',
+              'Chỉ thị siêu dữ liệu như WORKDIR không tạo tầng hệ thống file nên không bao giờ mất hiệu lực, vì vậy nó luôn CACHED bất kể phía trên hay phía dưới nó trong Dockerfile đổi gì',
             ),
             B(
-              'The RUN command writes to <code>/marker</code>, which lives outside <code>/app</code>, and BuildKit re-runs any step whose output path is not under the current WORKDIR',
-              'Câu lệnh RUN ghi vào <code>/marker</code>, nằm ngoài <code>/app</code>, và BuildKit chạy lại mọi bước có đường dẫn đầu ra không nằm dưới WORKDIR hiện tại',
+              'The RUN command writes to <code>/marker</code>, outside <code>/app</code>, and BuildKit invalidates any step that touches a path outside the active WORKDIR on every build',
+              'Lệnh RUN ghi vào <code>/marker</code> nằm ngoài <code>/app</code>, và BuildKit làm mất hiệu lực mọi bước có đụng tới đường dẫn ngoài WORKDIR hiện tại ở mỗi lượt dựng',
             ),
             B(
               'The RUN command string contains a quoted argument, and BuildKit cannot compute a stable key for a quoted string, so such a step is re-run on every build',
               'Chuỗi câu lệnh RUN có một tham số trong dấu nháy, mà BuildKit không tính được khoá ổn định cho chuỗi có dấu nháy, nên bước kiểu đó chạy lại ở mỗi lượt dựng',
             ),
             B(
-              'The key of step N includes the key of step N−1, so invalidation only ever cascades DOWNWARD: everything above the changed COPY is untouched, and everything below it re-runs even though its own inputs did not change',
-              'Khoá của bước N chứa cả khoá của bước N−1, nên việc mất hiệu lực chỉ lan XUỐNG DƯỚI: mọi thứ phía trên lệnh COPY đã đổi thì nguyên vẹn, còn mọi thứ phía dưới nó chạy lại dù đầu vào của riêng chúng không đổi',
+              'Each step\'s cache key includes its parent layer\'s key, so invalidation only cascades DOWNWARD: steps above the changed COPY stay cached, and every step below re-runs',
+              'Khoá cache của mỗi bước chứa cả khoá tầng cha, nên việc mất hiệu lực chỉ lan XUỐNG DƯỚI: mọi bước phía trên COPY đã đổi vẫn CACHED, còn mọi bước phía dưới đều chạy lại',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'That one sentence is the whole of build performance. It is why ordering beats every other optimisation: put what changes rarely at the top (base image, system packages, dependency manifests and the install) and what changes hourly at the bottom (your source), so a source edit throws away as little as possible. The classic failure is <code>COPY . .</code> above the dependency install, where editing a README reinstalls nine hundred packages.',
-            'Đúng một câu đó là toàn bộ chuyện hiệu năng lúc dựng. Nó là lý do thứ tự thắng mọi tối ưu khác: đặt thứ hiếm khi đổi lên trên (ảnh nền, gói hệ thống, file kê khai thư viện và bước cài) và thứ đổi từng giờ xuống dưới (mã nguồn của bạn), để một lần sửa mã vứt đi ít nhất có thể. Kiểu hỏng kinh điển là <code>COPY . .</code> nằm trên bước cài thư viện, khiến sửa một cái README lại cài lại chín trăm gói.',
+            'That one sentence is the whole of build performance. Once a layer misses, every instruction below it misses too, even when its own command or files did not change. It is why ordering beats every other optimisation: put what changes rarely at the top (base image, system packages, dependency manifests and the install) and what changes hourly at the bottom (your source), so a source edit throws away as little as possible. The classic failure is <code>COPY . .</code> above the dependency install, where editing a README reinstalls nine hundred packages.',
+            'Đúng một câu đó là toàn bộ chuyện hiệu năng lúc dựng. Một khi một tầng trượt cache, mọi chỉ thị phía dưới nó cũng trượt theo dù câu lệnh hay file của riêng chúng không hề đổi. Nó là lý do thứ tự thắng mọi tối ưu khác: đặt thứ hiếm khi đổi lên trên (ảnh nền, gói hệ thống, file kê khai thư viện và bước cài) và thứ đổi từng giờ xuống dưới (mã nguồn của bạn), để một lần sửa mã vứt đi ít nhất có thể. Kiểu hỏng kinh điển là <code>COPY . .</code> nằm trên bước cài thư viện, khiến sửa một cái README lại cài lại chín trăm gói.',
           ),
         }),
 
@@ -187,20 +187,20 @@ export default {
           ),
           options: [
             B(
-              'Changing an ARG misses the cache from its first use downward — and every later <code>RUN</code> implicitly uses it — so a new <code>BUILD_DATE</code> near the top invalidates the steps below',
-              'Đổi giá trị một ARG làm trượt cache từ lần dùng đầu tiên trở xuống — và mọi lệnh <code>RUN</code> sau đó đều ngầm dùng nó — nên đổi <code>BUILD_DATE</code> ở gần đầu file làm mất hiệu lực các bước bên dưới',
+              'Changing an <code>ARG</code> breaks the cache from its first use downward, so a new <code>BUILD_DATE</code> near the top invalidates the <code>RUN</code> and steps below',
+              'Đổi giá trị <code>ARG</code> làm trượt cache từ lần dùng đầu trở xuống, nên <code>BUILD_DATE</code> mới ở gần đầu file làm mất hiệu lực <code>RUN</code> và các bước dưới',
             ),
             B(
-              'Passing any <code>--build-arg</code> at all switches BuildKit into a no-cache mode for the whole build, whatever the value is and wherever the ARG is declared',
-              'Chỉ cần truyền bất kỳ <code>--build-arg</code> nào là BuildKit chuyển sang chế độ không dùng cache cho cả lượt dựng, bất kể giá trị là gì và ARG khai ở đâu',
+              'Passing any <code>--build-arg</code> flag forces BuildKit into a no-cache mode for the whole build, regardless of the value passed or where the <code>ARG</code> is declared',
+              'Chỉ cần truyền bất kỳ cờ <code>--build-arg</code> nào là BuildKit chuyển sang chế độ bỏ cache cho cả lượt dựng, bất kể giá trị ra sao và <code>ARG</code> khai ở dòng nào',
             ),
             B(
               'The <code>RUN echo</code> writes a different file, and BuildKit compares the OUTPUT of each step rather than its inputs, so a differing output invalidates the step retroactively',
-              'Lệnh <code>RUN echo</code> ghi ra một file khác, và BuildKit so KẾT QUẢ của từng bước chứ không so đầu vào, nên kết quả khác nhau làm bước đó mất hiệu lực ngược lại',
+              'Lệnh <code>RUN echo</code> ghi ra nội dung file khác, và BuildKit so KẾT QUẢ đầu ra của từng bước thay vì đầu vào, nên kết quả khác làm bước đó mất hiệu lực ngược lại',
             ),
             B(
               'The <code>ARG</code> line has a default value, and a default that is overridden on the command line forces BuildKit to re-evaluate every instruction that mentions any variable',
-              'Dòng <code>ARG</code> có giá trị mặc định, và một giá trị mặc định bị ghi đè trên dòng lệnh buộc BuildKit tính lại mọi chỉ thị có nhắc tới bất kỳ biến nào',
+              'Dòng <code>ARG</code> có giá trị mặc định, và việc ghi đè mặc định đó trên dòng lệnh buộc BuildKit chạy lại mọi chỉ thị có nhắc tới bất kỳ biến môi trường nào',
             ),
           ],
           correct: 0,
@@ -276,19 +276,19 @@ export default {
           options: [
             B(
               'The registry caches the resulting layer by its digest, and a layer already present in the registry is never rebuilt by any client that has previously pushed it',
-              'Registry lưu đệm tầng kết quả theo digest của nó, và một tầng đã có sẵn trên registry thì không client nào từng đẩy nó lên còn dựng lại nữa',
+              'Registry lưu đệm tầng kết quả theo digest của nó, nên một tầng đã có sẵn trên registry sẽ không bao giờ bị client nào từng đẩy nó lên dựng lại nữa',
             ),
             B(
               'Git clones the default branch, which stays pinned to whatever the remote HEAD pointed at when the repository was first read by this machine',
-              'Git clone nhánh mặc định, và nhánh đó bị ghim vào thứ mà HEAD ở phía xa trỏ tới lúc kho được máy này đọc lần đầu',
+              'Git mặc định clone nhánh chính, và nhánh đó bị ghim vào commit mà HEAD ở phía xa trỏ tới lúc kho được máy này đọc lần đầu',
             ),
             B(
-              'Given the same parent layer and env, a RUN step is keyed on its command STRING — BuildKit never checks the remote repo, so the key stays identical and the cached layer is reused',
-              'Khi tầng cha và môi trường không đổi, một bước RUN lấy khoá theo CHUỖI câu lệnh — BuildKit không kiểm tra kho ở xa, nên khoá giữ nguyên và tầng đã đệm được dùng lại mãi',
+              'With the same parent layer and environment, a <code>RUN</code> step is keyed only on its command STRING, so BuildKit never checks the remote repo',
+              'Khi tầng cha và môi trường không đổi, bước <code>RUN</code> chỉ lấy khoá theo CHUỖI lệnh, nên BuildKit không bao giờ kiểm tra kho ở xa',
             ),
             B(
-              'The clone writes into <code>/opt</code>, which is outside the build context, and BuildKit does not track changes to paths that no COPY instruction mentions',
-              'Lệnh clone ghi vào <code>/opt</code>, nằm ngoài ngữ cảnh dựng, và BuildKit không theo dõi thay đổi ở những đường dẫn mà không lệnh COPY nào nhắc tới',
+              'The clone writes into <code>/opt/lib</code>, outside the build context, so BuildKit ignores changes there because no <code>COPY</code> instruction tracks that path',
+              'Lệnh clone ghi vào <code>/opt/lib</code>, nằm ngoài ngữ cảnh dựng, nên BuildKit bỏ qua thay đổi ở đó vì không có chỉ thị <code>COPY</code> nào theo dõi đường dẫn này',
             ),
           ],
           correct: 2,
@@ -328,26 +328,26 @@ export default {
           ),
           options: [
             B(
-              'A vulnerability scan of the base image, which belongs in a nightly job because it needs to download a vulnerability database before it can say anything',
-              'Một lượt quét lỗ hổng của ảnh nền, nên đặt vào một công việc chạy đêm vì nó phải tải cơ sở dữ liệu lỗ hổng về rồi mới nói được gì',
+              'A vulnerability scan of the base image, which belongs in a nightly CI job because it must download a CVE database before it can evaluate any packages',
+              'Một lượt quét lỗ hổng của ảnh nền, nên đặt trong tác vụ CI chạy hằng đêm vì nó phải tải cơ sở dữ liệu CVE mới nhất về rồi mới đánh giá được các gói',
             ),
             B(
-              'A dry run of the build that stops before the first RUN, so it reports only problems that would have surfaced in the first two instructions of the file',
-              'Một lượt dựng thử dừng lại trước lệnh RUN đầu tiên, nên nó chỉ báo những vấn đề lẽ ra sẽ lộ ra ở hai chỉ thị đầu của file',
+              'A dry run of the build that stops before the first <code>RUN</code>, so it only catches problems that would have failed in the first two instructions of the file',
+              'Một lượt dựng thử dừng ngay trước lệnh <code>RUN</code> đầu tiên, nên nó chỉ bắt được những vấn đề lẽ ra sẽ làm hỏng hai chỉ thị đầu tiên của Dockerfile',
             ),
             B(
               'A report on the layer sizes of the previous build, useful for spotting an instruction that added more bytes to the image than the author intended',
               'Một báo cáo về kích thước các tầng của lượt dựng trước, hữu ích để phát hiện một chỉ thị thêm vào ảnh nhiều byte hơn tác giả định',
             ),
             B(
-              'BuildKit\'s linter: it checks the Dockerfile without running steps, flagging legacy syntax, undefined vars, ignored COPY files, or duplicate stages — ideal in CI',
-              'Bộ soi lỗi của BuildKit: kiểm Dockerfile không cần chạy, báo cú pháp cũ, biến chưa khai, file COPY bị loại hay stage trùng tên — rất hợp cho CI',
+              'BuildKit\'s built-in linter: it checks the Dockerfile without running steps, catching syntax issues, ignored COPY files, and bad vars — ideal in CI',
+              'Bộ soi lỗi tích hợp của BuildKit: kiểm Dockerfile mà không chạy bước nào, bắt lỗi cú pháp, file COPY bị loại và biến sai — rất hợp cho CI',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'The second warning is the interesting one: <code>COPY nothere.txt /x</code> would have failed the build, and the linter says so in half a second instead of after the dependency install. This is the class of mistake that otherwise produces a working build with a subtly wrong image — an ignored file that silently never arrives, a variable that expands to an empty string.',
-            'Cảnh báo thứ hai mới là cái thú vị: <code>COPY nothere.txt /x</code> lẽ ra làm hỏng lượt dựng, và bộ soi lỗi nói ra điều đó trong nửa giây thay vì sau khi đã cài xong thư viện. Đây đúng là loại lỗi mà nếu không có nó thì sinh ra một lượt dựng chạy được với một cái ảnh sai một cách khó thấy — một file bị loại ra rồi lặng lẽ không bao giờ tới, một biến khai triển thành chuỗi rỗng.',
+            'The second warning is the interesting one: <code>COPY nothere.txt /x</code> would have failed the build, and the linter says so in half a second instead of after the dependency install. This is the class of mistake that otherwise produces a working build with a subtly wrong image — legacy syntax, duplicate stage names, an ignored file that silently never arrives, or a variable that expands to an empty string.',
+            'Cảnh báo thứ hai mới là cái thú vị: <code>COPY nothere.txt /x</code> lẽ ra làm hỏng lượt dựng, và bộ soi lỗi nói ra điều đó trong nửa giây thay vì sau khi đã cài xong thư viện. Đây đúng là loại lỗi mà nếu không có nó thì sinh ra một lượt dựng chạy được với một cái ảnh sai một cách khó thấy — cú pháp cũ, tên stage trùng lặp, một file bị loại ra rồi lặng lẽ không bao giờ tới, hay một biến khai triển thành chuỗi rỗng.',
           ),
         }),
 
@@ -411,11 +411,11 @@ export default {
           options: [
             B(
               'The exported cache stores only the final image\'s layers, so a step that is re-run cannot read anything the previous run downloaded, whatever mode was used',
-              'Cache đã xuất chỉ chứa các tầng của ảnh cuối, nên một bước phải chạy lại thì không đọc được thứ gì lượt trước đã tải về, dù dùng mode nào',
+              'Cache đã xuất chỉ chứa các tầng của ảnh cuối, nên một bước phải chạy lại thì không đọc được thứ gì lượt trước đã tải về, dù dùng <code>mode</code> nào',
             ),
             B(
-              'A <code>RUN --mount=type=cache</code> directory is builder-local and is NOT included in <code>--cache-to</code>: the layer cache travels between runs, the npm download cache does not, so a layer miss in CI is still a full download',
-              'Thư mục của <code>RUN --mount=type=cache</code> nằm cục bộ ở bộ dựng và KHÔNG nằm trong <code>--cache-to</code>: cache tầng đi được giữa các lượt, còn cache tải về của npm thì không, nên một cú trượt tầng trong CI vẫn là tải lại toàn bộ',
+              'A <code>--mount=type=cache</code> directory is builder-local and excluded from <code>--cache-to</code>, so a layer miss in CI starts with an empty download cache',
+              'Thư mục <code>--mount=type=cache</code> nằm cục bộ ở bộ dựng và không đi theo <code>--cache-to</code>, nên lượt trượt tầng trong CI gặp cache tải về rỗng',
             ),
             B(
               'CI runners always pass <code>--no-cache</code> to guarantee reproducibility, which silently defeats any cache mount while leaving the exported layer cache usable',
@@ -423,7 +423,7 @@ export default {
             ),
             B(
               'The registry that holds the exported cache garbage-collects package tarballs after each run because they are not referenced by any manifest in the image index',
-              'Registry giữ cache đã xuất sẽ thu gom rác các gói tarball sau mỗi lượt vì chúng không được manifest nào trong chỉ mục ảnh tham chiếu tới',
+              'Registry giữ cache đã xuất sẽ thu gom rác các gói tarball tải về sau mỗi lượt dựng vì chúng không được manifest nào trong chỉ mục ảnh tham chiếu tới',
             ),
           ],
           correct: 1,
@@ -535,26 +535,26 @@ export default {
           ),
           options: [
             B(
-              '<code>COPY --from</code> can name an external image, not just a stage, so you take one static binary out of an image that already has it — no package index, no dependency resolution, no package manager involved, and it works even in a final stage that has none',
-              '<code>COPY --from</code> gọi tên được một ảnh bên ngoài chứ không chỉ một stage, nên bạn lấy đúng một tệp nhị phân tĩnh ra khỏi một cái ảnh vốn đã có nó — không cần danh mục gói, không cần giải phụ thuộc, không dính tới trình quản lý gói nào, và nó chạy được cả ở một stage cuối chẳng có trình quản lý gói',
+              'B uses <code>COPY --from</code> to take a static binary straight from an external image, needing no package manager or dependencies — even in a minimal final stage',
+              'B dùng <code>COPY --from</code> lấy thẳng tệp nhị phân tĩnh từ ảnh ngoài mà không cần trình quản lý gói hay phụ thuộc — chạy được ở cả stage cuối tối giản',
             ),
             B(
-              'B pulls the binary at container start rather than at build time, so the image stays smaller and the tool is always the newest published version',
-              'B kéo tệp nhị phân về lúc container khởi động chứ không phải lúc dựng, nên ảnh nhỏ hơn và công cụ luôn là bản mới nhất được phát hành',
+              'B fetches the binary from the registry at container startup instead of build time, keeping the image smaller and always running the latest release',
+              'B kéo tệp nhị phân từ registry lúc container khởi động thay vì lúc dựng, nên ảnh nhỏ hơn và công cụ luôn là bản phát hành mới nhất',
             ),
             B(
-              'B is the only form that works when the final stage is Alpine, because <code>apk</code> cannot install into a stage that already has a <code>USER</code> instruction',
-              'B là dạng duy nhất chạy được khi stage cuối là Alpine, vì <code>apk</code> không cài được vào một stage đã có chỉ thị <code>USER</code>',
+              'B is the only form that works in a multi-stage Dockerfile, because <code>apk add --no-cache</code> cannot fetch packages over the network inside a final stage',
+              'B là cách duy nhất chạy được trong Dockerfile nhiều tầng, vì <code>apk add --no-cache</code> không tải gói qua mạng được khi nằm ở stage cuối cùng',
             ),
             B(
-              'B makes the tool part of the build cache rather than the image, so it is available to later RUN steps but does not increase the published image size at all',
-              'B biến công cụ đó thành một phần của bộ đệm dựng chứ không phải của ảnh, nên các bước RUN sau dùng được nó mà kích thước ảnh công bố không tăng chút nào',
+              'B mounts the binary from the BuildKit cache instead of committing a new layer, so later <code>RUN</code> steps can call <code>jq</code> without growing the final image size',
+              'B gắn tệp nhị phân từ bộ đệm BuildKit thay vì ghi thành tầng mới, nên các bước <code>RUN</code> sau vẫn gọi được <code>jq</code> mà kích thước ảnh cuối không hề tăng',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'It works for anything statically linked: jq, dockerize, grpc_health_probe, migrate, tini. Two lines and a few megabytes instead of a package index and its dependency closure. The same syntax reaches a named stage (<code>COPY --from=build /app/dist ./dist</code>) and a named build context (<code>--build-context assets=./shared</code>), which is what makes multi-stage builds composable rather than merely smaller.',
-            'Nó chạy được với mọi thứ liên kết tĩnh: jq, dockerize, grpc_health_probe, migrate, tini. Hai dòng và vài megabyte thay cho một danh mục gói cùng toàn bộ cây phụ thuộc của nó. Cũng cú pháp ấy với tới được một stage có tên (<code>COPY --from=build /app/dist ./dist</code>) và một ngữ cảnh dựng có tên (<code>--build-context assets=./shared</code>), và đó là thứ khiến dựng nhiều tầng ghép được với nhau chứ không chỉ nhỏ hơn.',
+            'It works for anything statically linked: jq, dockerize, grpc_health_probe, migrate, tini. Two lines and a few megabytes instead of a package index and its dependency closure — and it works even in a distroless or <code>scratch</code> final stage that has no package manager at all. The same syntax reaches a named stage (<code>COPY --from=build /app/dist ./dist</code>) and a named build context (<code>--build-context assets=./shared</code>), which is what makes multi-stage builds composable rather than merely smaller.',
+            'Nó chạy được với mọi thứ liên kết tĩnh: jq, dockerize, grpc_health_probe, migrate, tini. Hai dòng và vài megabyte thay cho một danh mục gói cùng toàn bộ cây phụ thuộc của nó — và nó chạy được cả ở stage cuối dùng distroless hay <code>scratch</code> vốn không có trình quản lý gói nào. Cũng cú pháp ấy với tới được một stage có tên (<code>COPY --from=build /app/dist ./dist</code>) và một ngữ cảnh dựng có tên (<code>--build-context assets=./shared</code>), và đó là thứ khiến dựng nhiều tầng ghép được với nhau chứ không chỉ nhỏ hơn.',
           ),
         }),
 
@@ -592,8 +592,8 @@ export default {
               '<code>--target</code> chọn stage nào được gắn tag nhưng mọi stage vẫn chạy, nên ba lượt dựng mất thời gian như nhau và các stage phụ tốn thêm một lượt kiểm thử mỗi cái',
             ),
             B(
-              'It stops the build at a named stage, and BuildKit only executes what that target DEPENDS on — so <code>--target dev</code> never runs the build or test stages, and extra stages cost nothing when you do not ask for them',
-              'Nó dừng lượt dựng ở một stage có tên, và BuildKit chỉ chạy những gì cái đích đó PHỤ THUỘC vào — nên <code>--target dev</code> không hề chạy stage dựng hay stage kiểm thử, và stage phụ chẳng tốn gì khi bạn không gọi tới',
+              'It builds up to the named stage and runs only what that target depends on, so unused stages like <code>test</code> or <code>build</code> are skipped and cost nothing',
+              'Nó dựng tới stage được gọi tên và chỉ chạy những gì đích đó phụ thuộc, nên các stage không dùng như <code>test</code> hay <code>build</code> bị bỏ qua, không tốn gì',
             ),
             B(
               'It reorders the stages so that the named one becomes last, which is why the production build must always be written at the bottom of the file to remain reachable',
@@ -647,8 +647,8 @@ export default {
               'Stage cuối nên chép <code>node_modules</code> kèm <code>--link</code>, cách đó lưu thư mục thành một tầng độc lập và để registry khử trùng lặp mấy gói trình biên dịch với stage dựng',
             ),
             B(
-              'The build stage installed everything, so copying <code>node_modules</code> wholesale ships 223MB of compilers — run <code>npm prune --omit=dev</code> first, or copy from a separate stage that ran <code>npm ci --omit=dev</code>',
-              'Stage dựng đã cài tất cả, nên chép nguyên <code>node_modules</code> mang 223MB trình biên dịch vào production — chạy <code>npm prune --omit=dev</code> trước, hoặc chép từ stage riêng chỉ chạy <code>npm ci --omit=dev</code>',
+              'Copying <code>node_modules</code> from the build stage ships dev compilers too — run <code>npm prune --omit=dev</code> first, or copy from a stage that ran <code>npm ci --omit=dev</code>',
+              'Chép nguyên <code>node_modules</code> từ stage dựng mang theo cả trình biên dịch — hãy chạy <code>npm prune --omit=dev</code> trước, hoặc chép từ stage chỉ chạy <code>npm ci --omit=dev</code>',
             ),
             B(
               'The <code>prisma</code> and <code>@prisma</code> directories are duplicates of one another, and removing the duplicate is where the missing saving is hiding',
@@ -700,8 +700,8 @@ export default {
               'Cả hai bị <code>--cap-drop=ALL</code> vô hiệu, cờ này tước đi những capability mà nếu không thì đám thiết bị thêm và cái socket của tiến trình nền sẽ cho một tiến trình dùng tới — vì thế bỏ bớt capability là bước gia cố đầu tiên nên làm và là bước duy nhất có ý nghĩa ở đây',
             ),
             B(
-              'Each is root on the host with extra steps: <code>--privileged</code> hands over every capability and every device (167 entries under <code>/dev</code> here, including the raw disk), and anything that can talk to the daemon socket can start a container that mounts <code>/</code> and give itself a root shell — as the second transcript does',
-              'Mỗi cái là quyền root trên máy chủ, chỉ thêm vài bước: <code>--privileged</code> trao đi mọi capability và mọi thiết bị (ở đây có 167 mục trong <code>/dev</code>, kể cả đĩa thô), còn thứ gì nói chuyện được với socket của tiến trình nền thì khởi chạy được một container gắn <code>/</code> vào rồi tự cho mình một shell root — đúng như đoạn thứ hai làm',
+              'Each is effectively root on the host: <code>--privileged</code> grants every capability and every host device (including raw disks), while <code>docker.sock</code> access lets a container start another container that mounts <code>/</code> for a root shell',
+              'Cả hai đều tương đương quyền root trên máy chủ: <code>--privileged</code> trao mọi capability cùng toàn bộ thiết bị máy chủ (kể cả đĩa thô), còn quyền gọi <code>docker.sock</code> cho phép mở container mới gắn <code>/</code> để lấy shell root',
             ),
           ],
           correct: 3,
@@ -733,12 +733,12 @@ export default {
           ),
           options: [
             B(
-              '<code>user=10001:10001</code>. There is no user namespace by default, so UID 0 inside is UID 0 on the host — an escape from a root process lands on the host as root, and from 10001 it lands as a user that owns nothing',
-              '<code>user=10001:10001</code>. Mặc định không có user namespace, nên UID 0 bên trong chính là UID 0 trên máy chủ — thoát ra từ một tiến trình root là rơi xuống máy chủ với quyền root, còn từ 10001 là rơi xuống thành một người dùng chẳng sở hữu gì',
+              '<code>user=10001:10001</code>. Without user namespaces enabled, UID 0 inside is host root — escaping as 10001 lands on the host as an unprivileged user instead',
+              '<code>user=10001:10001</code>. Mặc định không có user namespace nên UID 0 bên trong là root máy chủ — thoát ra từ 10001 chỉ thành người dùng không đặc quyền',
             ),
             B(
               '<code>pids=200</code>. A process limit is what prevents a compromised container from spawning a shell at all, since every escalation technique needs to fork at least once',
-              '<code>pids=200</code>. Trần số tiến trình mới là thứ ngăn một container bị chiếm khởi chạy nổi một cái shell, vì mọi kỹ thuật leo thang đều phải fork ít nhất một lần',
+              '<code>pids=200</code>. Trần số tiến trình mới là thứ ngăn container bị chiếm khởi chạy nổi một cái shell, vì mọi kỹ thuật leo thang đặc quyền đều phải fork ít nhất một lần',
             ),
             B(
               '<code>caps=[ALL]</code>. Dropping every capability also removes the container\'s ability to open network sockets, which is what actually stops a payload being downloaded',
@@ -751,8 +751,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'The order that matters is: drop root, make the root filesystem read-only, drop capabilities to what is used, then check what you left open — because <code>--privileged</code>, a mounted <code>docker.sock</code> or <code>--network host</code> each undo everything above in one flag. Two practical notes on the user: use a NUMERIC uid, because Kubernetes\' <code>runAsNonRoot</code> reads the number and rejects a name it cannot resolve; and pick a high one (above 10000) so it does not collide with a host user on a bind mount.',
-            'Thứ tự đáng nhớ là: bỏ root trước, cho hệ thống file gốc thành chỉ-đọc, hạ capability xuống đúng thứ đang dùng, rồi kiểm lại xem còn để hở gì — vì <code>--privileged</code>, một <code>docker.sock</code> đã gắn hay <code>--network host</code> mỗi cái đều xoá sạch mọi thứ ở trên chỉ bằng một cờ. Hai ghi chú thực dụng về người dùng: hãy dùng uid dạng SỐ, vì <code>runAsNonRoot</code> của Kubernetes đọc con số và từ chối một cái tên nó không phân giải được; và hãy chọn số lớn (trên 10000) để nó không đụng một người dùng của máy chủ trên một bind mount.',
+            'Because there is no user namespace by default, UID 0 inside the container is UID 0 on the host, while UID 10001 owns nothing there. The order that matters is: drop root, make the root filesystem read-only, drop capabilities to what is used, then check what you left open — because <code>--privileged</code>, a mounted <code>docker.sock</code> or <code>--network host</code> each undo everything above in one flag. Two practical notes on the user: use a NUMERIC uid, because Kubernetes\' <code>runAsNonRoot</code> reads the number and rejects a name it cannot resolve; and pick a high one (above 10000) so it does not collide with a host user on a bind mount.',
+            'Vì mặc định không có user namespace, UID 0 bên trong container chính là UID 0 trên máy chủ, còn UID 10001 thì chẳng sở hữu gì ở đó. Thứ tự đáng nhớ là: bỏ root trước, cho hệ thống file gốc thành chỉ-đọc, hạ capability xuống đúng thứ đang dùng, rồi kiểm lại xem còn để hở gì — vì <code>--privileged</code>, một <code>docker.sock</code> đã gắn hay <code>--network host</code> mỗi cái đều xoá sạch mọi thứ ở trên chỉ bằng một cờ. Hai ghi chú thực dụng về người dùng: hãy dùng uid dạng SỐ, vì <code>runAsNonRoot</code> của Kubernetes đọc con số và từ chối một cái tên nó không phân giải được; và hãy chọn số lớn (trên 10000) để nó không đụng một người dùng của máy chủ trên một bind mount.',
           ),
         }),
 
@@ -768,16 +768,16 @@ export default {
               'Ảnh không còn lỗ hổng nào, vì một cổng không bao giờ xanh buộc cả nhóm phải giải quyết hết mọi phát hiện trước khi bất cứ thứ gì được gộp vào',
             ),
             B(
-              'The gate has been disabled or blanket-ignored, so nothing is checked at all — a gate that fires on findings nobody can act on today teaches people to route around it, and the three findings that mattered are now invisible too',
-              'Cổng đó đã bị tắt hoặc bị bỏ qua hàng loạt, nên chẳng còn gì được kiểm — một cổng nổ vì những phát hiện mà hôm nay không ai xử lý được thì dạy người ta cách đi vòng qua nó, và ba phát hiện thật sự quan trọng giờ cũng tàng hình luôn',
+              'The gate has been disabled or blanket-ignored — blocking every merge on unfixable noise trains teams to bypass it, hiding critical issues too',
+              'Cổng đó đã bị tắt hoặc bỏ qua hàng loạt — chặn mọi lượt gộp vì nhiễu không vá được khiến cả nhóm đi vòng qua nó, làm khuất luôn lỗi thật',
             ),
             B(
               'The scanner has narrowed its database to the packages this image actually loads, so the noise falls away on its own after a few weeks of use',
-              'Bộ quét đã thu hẹp cơ sở dữ liệu của nó về đúng những gói mà cái ảnh này thật sự nạp, nên nhiễu tự rụng đi sau vài tuần dùng',
+              'Bộ quét tự thu hẹp cơ sở dữ liệu về đúng những gói mà ảnh này thực sự nạp lúc chạy, nên cảnh báo nhiễu tự rụng đi sau vài tuần sử dụng',
             ),
             B(
-              'The team has moved to a base image with fewer packages, which is the correct outcome and the reason strict gates are recommended',
-              'Cả nhóm đã chuyển sang một ảnh nền ít gói hơn, đó là kết quả đúng và là lý do người ta khuyến nghị đặt cổng nghiêm',
+              'The team has migrated to a distroless base image with zero CVEs, which is the intended outcome and why strict zero-tolerance gates are standard',
+              'Cả nhóm đã chuyển sang ảnh nền distroless không còn CVE nào, đúng như mục đích ban đầu và là lý do người ta khuyến nghị cổng chặn tuyệt đối',
             ),
           ],
           correct: 1,
@@ -817,26 +817,26 @@ export default {
           ),
           options: [
             B(
-              'A bind mount NEVER copies and the host always wins, so the second run sees the host directory (no <code>node_modules</code>). The third adds an anonymous VOLUME at the deeper path — mounts apply by path depth, and a new volume copies the image\'s files in on first use',
-              'Bind mount KHÔNG BAO GIỜ chép và máy chủ luôn thắng, nên lượt thứ hai thấy thư mục máy chủ (không có <code>node_modules</code>). Lượt thứ ba thêm một VOLUME vô danh ở đường dẫn sâu hơn — phép gắn áp theo độ sâu đường dẫn, và volume mới chép file của ảnh vào ở lần dùng đầu',
+              'A bind mount never copies, so the host directory hides the image\'s <code>node_modules</code> in run 2; run 3 mounts a new anonymous volume at the deeper path, which initializes from the image',
+              'Bind mount không bao giờ chép nên thư mục máy chủ che mất <code>node_modules</code> ở lượt 2; lượt 3 gắn volume vô danh mới ở đường dẫn sâu hơn, và volume mới khởi tạo bằng dữ liệu của ảnh',
             ),
             B(
-              'The second run deleted the directory because the bind mount is read-write and the host directory lacked it, so the container synchronised the deletion back into the image layer',
-              'Lượt thứ hai đã xoá thư mục vì bind mount là đọc-ghi còn thư mục máy chủ không có nó, nên container đồng bộ phép xoá đó ngược vào tầng ảnh',
+              'The second run deleted the directory because the bind mount is read-write and the host directory lacked it, so the container synchronized the deletion back into the image layer',
+              'Lượt thứ hai đã xoá thư mục đó vì bind mount mở ở chế độ đọc-ghi còn thư mục máy chủ thì thiếu nó, nên container đồng bộ phép xoá ấy ngược trở lại vào tầng ảnh',
             ),
             B(
-              'The third run works because a second <code>-v</code> flag disables the first one for any path underneath it, leaving the image\'s own filesystem visible again at every level',
-              'Lượt thứ ba chạy được vì một cờ <code>-v</code> thứ hai vô hiệu hoá cờ thứ nhất ở mọi đường dẫn nằm dưới nó, làm hệ thống file của chính cái ảnh hiện lại ở mọi tầng',
+              'The third run works because a second <code>-v</code> flag overrides the first mount for every path below <code>/app</code>, exposing the image\'s read-only layer again instead of the host directory',
+              'Lượt thứ ba chạy được vì cờ <code>-v</code> thứ hai vô hiệu hoá phép gắn đầu tiên cho mọi đường dẫn dưới <code>/app</code>, làm hiện lại tầng chỉ-đọc của ảnh thay vì thư mục máy chủ',
             ),
             B(
-              'The difference is the trailing path: <code>/app</code> is a WORKDIR and Docker refuses to bind-mount over a WORKDIR unless a deeper mount is declared as well',
-              'Khác biệt nằm ở đường dẫn cuối: <code>/app</code> là một WORKDIR và Docker từ chối bind mount đè lên một WORKDIR trừ khi có khai thêm một phép gắn sâu hơn',
+              'The difference is the target path: <code>/app</code> is the image\'s <code>WORKDIR</code>, and Docker hides subdirectories under a bind-mounted <code>WORKDIR</code> unless a deeper mount is declared',
+              'Khác biệt nằm ở đường dẫn đích: <code>/app</code> là <code>WORKDIR</code> của ảnh, và Docker ẩn các thư mục con dưới một <code>WORKDIR</code> được bind mount trừ khi có khai thêm phép gắn sâu hơn',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'In compose the same trick reads much better: <code>- .:/app</code> for your live source and a bare <code>- /app/node_modules</code> to keep the image\'s copy. The same pattern applies to <code>.next/</code>, <code>target/</code>, <code>__pycache__/</code> and <code>vendor/</code> — anything the image builds that the host should not overwrite. On macOS and Windows it is doubly worthwhile, because the dependency tree then lives in the VM\'s own filesystem at native speed instead of crossing the file-sharing boundary on every stat.',
-            'Trong compose thì mẹo đó đọc dễ hơn hẳn: <code>- .:/app</code> cho mã nguồn sống của bạn và một dòng trần <code>- /app/node_modules</code> để giữ bản của ảnh. Cùng khuôn đó áp cho <code>.next/</code>, <code>target/</code>, <code>__pycache__/</code> và <code>vendor/</code> — mọi thứ do ảnh dựng ra mà máy chủ không nên ghi đè. Trên macOS và Windows nó còn đáng gấp đôi, vì khi đó cây phụ thuộc nằm trong hệ thống file của chính máy ảo với tốc độ nguyên bản thay vì phải vượt ranh giới chia sẻ file ở mỗi lần stat.',
+            'Mounts apply by path depth, and a new empty volume copies the image\'s files in on first use (whereas a bind mount always shows the host). In compose the same trick reads much better: <code>- .:/app</code> for your live source and a bare <code>- /app/node_modules</code> to keep the image\'s copy. The same pattern applies to <code>.next/</code>, <code>target/</code>, <code>__pycache__/</code> and <code>vendor/</code> — anything the image builds that the host should not overwrite. On macOS and Windows it is doubly worthwhile, because the dependency tree then lives in the VM\'s own filesystem at native speed instead of crossing the file-sharing boundary on every stat.',
+            'Phép gắn áp theo độ sâu đường dẫn, và một volume rỗng mới sẽ chép các file của ảnh vào ở lần dùng đầu (trong khi bind mount luôn hiện nội dung máy chủ). Trong compose thì mẹo đó đọc dễ hơn hẳn: <code>- .:/app</code> cho mã nguồn sống của bạn và một dòng trần <code>- /app/node_modules</code> để giữ bản của ảnh. Cùng khuôn đó áp cho <code>.next/</code>, <code>target/</code>, <code>__pycache__/</code> và <code>vendor/</code> — mọi thứ do ảnh dựng ra mà máy chủ không nên ghi đè. Trên macOS và Windows nó còn đáng gấp đôi, vì khi đó cây phụ thuộc nằm trong hệ thống file của chính máy ảo với tốc độ nguyên bản thay vì phải vượt ranh giới chia sẻ file ở mỗi lần stat.',
           ),
         }),
 
@@ -868,12 +868,12 @@ export default {
           ),
           options: [
             B(
-              '<code>--mount</code> refuses because it only accepts named volumes, so a bind source has to be declared with <code>-v</code> and the difference is syntactic rather than behavioural',
-              '<code>--mount</code> từ chối vì nó chỉ nhận volume có tên, nên nguồn bind phải khai bằng <code>-v</code> và khác biệt là ở cú pháp chứ không phải ở hành vi',
+              '<code>--mount</code> refuses because it only accepts Docker-managed named volumes, so a host bind source must use <code>-v</code> and the difference is purely syntactic',
+              '<code>--mount</code> từ chối vì nó chỉ hỗ trợ volume có tên do Docker quản lý, nên nguồn bind từ máy chủ phải khai bằng <code>-v</code> và khác biệt chỉ là cú pháp',
             ),
             B(
-              'They do the same thing, but <code>-v</code> guesses and <code>--mount</code> is explicit: a host path that does not exist is silently created as an empty directory by <code>-v</code>, so a typo in a config path gives you an empty directory instead of an error',
-              'Chúng làm cùng một việc, nhưng <code>-v</code> thì đoán còn <code>--mount</code> thì tường minh: một đường dẫn máy chủ không tồn tại sẽ bị <code>-v</code> lặng lẽ tạo thành thư mục rỗng, nên một lỗi gõ trong đường dẫn cấu hình cho bạn một thư mục rỗng thay vì một thông báo lỗi',
+              '<code>-v</code> silently creates a missing host path as an empty directory, while <code>--mount</code> requires the source to exist and fails fast on a typo',
+              '<code>-v</code> lặng lẽ tạo thư mục rỗng trên máy chủ nếu đường dẫn chưa có, còn <code>--mount</code> bắt nguồn phải tồn tại nên báo lỗi ngay khi gõ sai',
             ),
             B(
               '<code>-v</code> creates a named volume whenever the source has no leading slash, and the directory that appeared on the host is that volume\'s mount point rather than a new directory',
@@ -881,7 +881,7 @@ export default {
             ),
             B(
               '<code>--mount</code> validates the path only because <code>type=bind</code> was stated; leaving the type out makes it behave exactly like <code>-v</code> and create the directory too',
-              '<code>--mount</code> chỉ kiểm đường dẫn vì đã ghi <code>type=bind</code>; bỏ phần type đi thì nó hành xử y hệt <code>-v</code> và cũng tạo thư mục',
+              '<code>--mount</code> chỉ kiểm đường dẫn vì đã ghi rõ <code>type=bind</code>; nếu bỏ phần <code>type</code> đi thì nó sẽ hành xử y hệt <code>-v</code> và tự tạo thư mục',
             ),
           ],
           correct: 1,
@@ -913,16 +913,16 @@ export default {
           ),
           options: [
             B(
-              'A lock file that the last writer left behind inside the volume; removing it by hand from the mount point releases the volume immediately',
-              'Một file khoá mà người ghi cuối cùng để lại bên trong volume; xoá nó bằng tay ở điểm gắn là volume được giải phóng ngay',
+              'A lock file that the last writer left behind inside the volume; removing it from the mount point with a helper container releases the volume immediately',
+              'Một file khoá mà tiến trình ghi cuối cùng để lại bên trong volume; chỉ cần mở container phụ xoá file đó tại điểm gắn là gỡ được volume ngay',
             ),
             B(
               'A grace period after the last write, during which the daemon keeps the volume so that a container restarted quickly does not lose an unflushed page cache',
               'Một khoảng ân hạn sau lần ghi cuối, trong đó tiến trình nền giữ volume lại để một container khởi động lại nhanh không mất phần bộ đệm chưa xả',
             ),
             B(
-              'The reference is the CONTAINER, not the process: a stopped container still references its volumes, so the volume is only removable once the container itself is removed. The hex string is the container id, and <code>docker ps -a --filter volume=&lt;name&gt;</code> names it',
-              'Thứ tham chiếu là CONTAINER chứ không phải tiến trình: một container đã dừng vẫn tham chiếu tới volume của nó, nên volume chỉ xoá được khi chính container bị xoá đi. Chuỗi hex đó là id container, và <code>docker ps -a --filter volume=&lt;tên&gt;</code> gọi tên nó ra',
+              'Stopped containers still reference their volumes: Docker tracks the container object, not the running process, so you must remove the container first',
+              'Container đã dừng vẫn tham chiếu tới volume: Docker bám theo đối tượng container chứ không theo tiến trình, nên phải xoá container trước',
             ),
             B(
               'The volume has a label that marks it as belonging to a compose project, and project-scoped volumes can only be removed with <code>docker compose down -v</code>',
@@ -931,8 +931,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'This asymmetry is deliberate and it saves you far more often than it hurts: named volumes survive <code>docker rm</code>, <code>docker compose down</code> and a full <code>docker system prune</code>. You have to ask specifically — <code>docker volume prune</code>, or <code>docker compose down -v</code>, where the flag is one character. It also means "I removed everything and the old data came back" is a normal Tuesday rather than a bug.',
-            'Sự bất đối xứng này là cố ý và nó cứu bạn nhiều hơn hẳn số lần nó làm phiền: volume có tên sống sót qua <code>docker rm</code>, <code>docker compose down</code> và cả một lượt <code>docker system prune</code> đầy đủ. Bạn phải hỏi thẳng — <code>docker volume prune</code>, hoặc <code>docker compose down -v</code>, chỗ mà cái cờ chỉ dài một ký tự. Nó cũng có nghĩa là "tôi xoá sạch rồi mà dữ liệu cũ vẫn quay lại" là một ngày thứ Ba bình thường chứ không phải lỗi.',
+            'The hex string in the error is that container\'s ID, and <code>docker ps -a --filter volume=&lt;name&gt;</code> lists every container referencing it. This asymmetry is deliberate and it saves you far more often than it hurts: named volumes survive <code>docker rm</code>, <code>docker compose down</code> and a full <code>docker system prune</code>. You have to ask specifically — <code>docker volume prune</code>, or <code>docker compose down -v</code>, where the flag is one character. It also means "I removed everything and the old data came back" is a normal Tuesday rather than a bug.',
+            'Chuỗi hex trong thông báo lỗi chính là ID của container đó, và <code>docker ps -a --filter volume=&lt;tên&gt;</code> liệt kê mọi container đang tham chiếu tới nó. Sự bất đối xứng này là cố ý và nó cứu bạn nhiều hơn hẳn số lần nó làm phiền: volume có tên sống sót qua <code>docker rm</code>, <code>docker compose down</code> và cả một lượt <code>docker system prune</code> đầy đủ. Bạn phải hỏi thẳng — <code>docker volume prune</code>, hoặc <code>docker compose down -v</code>, chỗ mà cái cờ chỉ dài một ký tự. Nó cũng có nghĩa là "tôi xoá sạch rồi mà dữ liệu cũ vẫn quay lại" là một ngày thứ Ba bình thường chứ không phải lỗi.',
           ),
         }),
 
@@ -978,14 +978,14 @@ export default {
               'Rằng volume là vô danh, vì chỉ volume vô danh mới bị báo là dangling còn volume có tên thì bị bộ lọc loại ra theo thiết kế',
             ),
             B(
-              'Only that no container references it RIGHT NOW — which is not the same as unused: recreating the service from a compose file puts it back in use with all twenty files intact, and that is the normal upgrade path rather than an accident',
-              'Chỉ là NGAY LÚC NÀY không container nào tham chiếu tới nó — điều đó khác với "không dùng nữa": dựng lại dịch vụ từ file compose là nó quay lại được dùng với đủ hai mươi file, và đó là đường nâng cấp bình thường chứ không phải tai nạn',
+              'Only that no container references the volume right now — its data is intact, and the next container or compose recreation will simply reattach it',
+              'Chỉ là hiện tại không container nào tham chiếu tới nó — dữ liệu vẫn nguyên vẹn và lượt dựng lại container hay compose sẽ gắn lại bình thường',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Reading <code>dangling=true</code> as "safe to delete" is how a development database disappears. The volumes that are genuinely garbage have three properties together: no links, an anonymous 64-hex name, and a creation date you can trace to an experiment. Before pruning on a server with real data, list them, read the names, and confirm each one — Docker\'s prompt shows a count, not the names, and there is no undo.',
-            'Đọc <code>dangling=true</code> thành "xoá được rồi" chính là cách một cơ sở dữ liệu phát triển biến mất. Những volume thật sự là rác có đủ ba tính chất cùng lúc: không liên kết nào, một cái tên vô danh 64 ký tự hex, và một ngày tạo mà bạn truy được về một lần thử nghiệm. Trước khi dọn trên một máy chủ có dữ liệu thật, hãy liệt kê ra, đọc từng cái tên, và xác nhận từng cái — lời nhắc của Docker chỉ hiện số lượng chứ không hiện tên, và không có nút hoàn tác.',
+            'Reading <code>dangling=true</code> as "safe to delete" is how a development database disappears. During a normal service upgrade or compose recreation, a volume is briefly dangling between removing the old container and starting the new one. The volumes that are genuinely garbage have three properties together: no links, an anonymous 64-hex name, and a creation date you can trace to an experiment. Before pruning on a server with real data, list them, read the names, and confirm each one — Docker\'s prompt shows a count, not the names, and there is no undo.',
+            'Đọc <code>dangling=true</code> thành "xoá được rồi" chính là cách một cơ sở dữ liệu phát triển biến mất. Trong một lượt nâng cấp dịch vụ hay dựng lại compose bình thường, volume sẽ tạm thời ở trạng thái dangling giữa lúc xoá container cũ và khởi chạy container mới. Những volume thật sự là rác có đủ ba tính chất cùng lúc: không liên kết nào, một cái tên vô danh 64 ký tự hex, và một ngày tạo mà bạn truy được về một lần thử nghiệm. Trước khi dọn trên một máy chủ có dữ liệu thật, hãy liệt kê ra, đọc từng cái tên, và xác nhận từng cái — lời nhắc của Docker chỉ hiện số lượng chứ không hiện tên, và không có nút hoàn tác.',
           ),
         }),
 
@@ -1021,20 +1021,20 @@ export default {
           ),
           options: [
             B(
-              'It costs disk and nothing else, and it turns "restore the backup" from a terrifying one-way operation into something you can verify before it matters — point a container at the restored volume, check the data, and only then stop the service and re-point it',
-              'Nó chỉ tốn đĩa chứ không tốn gì khác, và nó biến "khôi phục bản sao lưu" từ một thao tác một chiều đáng sợ thành thứ bạn kiểm tra được trước khi nó thành chuyện — chĩa một container vào volume đã khôi phục, xem dữ liệu, rồi mới dừng dịch vụ và chĩa nó sang',
+              'It lets you verify the restored data in a test container before stopping the live service or overwriting the original volume, costing only extra disk space',
+              'Nó cho phép kiểm tra dữ liệu đã khôi phục bằng container thử trước khi dừng dịch vụ thật hay ghi đè volume gốc, chỉ tốn thêm ít dung lượng đĩa',
             ),
             B(
               'Docker refuses to extract a tar archive into a volume that already contains files, so restoring in place would fail with a "destination not empty" error',
-              'Docker từ chối giải nén một kho tar vào một volume vốn đã có file, nên khôi phục tại chỗ sẽ hỏng với lỗi "đích không rỗng"',
+              'Docker từ chối giải nén một kho tar vào volume vốn đã có sẵn dữ liệu, nên khôi phục đè tại chỗ sẽ hỏng ngay với lỗi "destination not empty"',
             ),
             B(
               'A volume can only be mounted read-write by one container at a time, and the original is still held read-only by the backup container until the archive is closed',
               'Một volume chỉ được một container gắn ở chế độ đọc-ghi tại một thời điểm, và bản gốc vẫn bị container sao lưu giữ ở chế độ chỉ-đọc cho tới khi kho nén được đóng',
             ),
             B(
-              'The <code>:ro</code> flag on the source is inherited by anything created from that archive, so extracting into the original volume would leave it permanently read-only',
-              'Cờ <code>:ro</code> trên nguồn được thừa hưởng bởi mọi thứ tạo ra từ kho nén đó, nên giải nén vào volume gốc sẽ khiến nó thành chỉ-đọc vĩnh viễn',
+              'The <code>:ro</code> flag on the source is stored in the tar archive\'s metadata, so extracting back into the original volume would lock it permanently read-only',
+              'Cờ <code>:ro</code> trên nguồn được lưu vào siêu dữ liệu của kho nén tar, nên giải nén ngược vào volume gốc sẽ khoá nó ở chế độ chỉ-đọc vĩnh viễn',
             ),
           ],
           correct: 0,
@@ -1068,8 +1068,8 @@ export default {
               'Nâng trần bộ nhớ của container bằng <code>--memory 2g</code>: <code>/dev/shm</code> được định cỡ theo một tỉ lệ cố định của trần đó, nên vùng bộ nhớ dùng chung to lên theo',
             ),
             B(
-              'Docker gives every container a 64MB <code>/dev/shm</code>, and Chromium uses shared memory for its renderer processes — <code>--shm-size=1g</code> (or <code>shm_size: 1gb</code> in compose) is the fix, and the reason to know it is that nothing in the error mentions shared memory',
-              'Docker cấp cho mọi container một <code>/dev/shm</code> 64MB, còn Chromium dùng bộ nhớ chia sẻ cho các tiến trình render — <code>--shm-size=1g</code> (hoặc <code>shm_size: 1gb</code> trong compose) là cách chữa, và lý do phải biết là vì thông báo lỗi không hề nhắc tới bộ nhớ chia sẻ',
+              'Pass <code>--shm-size=1g</code> (or <code>shm_size: 1gb</code> in Compose): Docker caps <code>/dev/shm</code> at 64MB by default, which is too small for Chromium\'s renderers',
+              'Truyền <code>--shm-size=1g</code> (<code>shm_size: 1gb</code> trong Compose): Docker mặc định cấp <code>/dev/shm</code> có 64MB, quá nhỏ cho tiến trình render của Chromium',
             ),
             B(
               'Mount a tmpfs over <code>/dev/shm</code> with <code>--tmpfs /dev/shm:rw,size=1g</code>, because <code>--shm-size</code> only affects containers started with <code>--ipc=host</code>',
@@ -1082,8 +1082,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'The IPC namespace gets its own shared memory (Lesson 1.1), and 64MB is the default. It is fine for most things and far too small for a browser. The neighbouring rule is worth pairing with it: always give a <code>--tmpfs</code> an explicit <code>size=</code>, because an uncapped one spends the container\'s memory budget and the OOM killer then takes the main process rather than the files — a cap turns a slow mystery into an immediate <code>No space left on device</code>.',
-            'Namespace IPC có vùng bộ nhớ chia sẻ riêng của nó (bài 1.1), và 64MB là mặc định. Chừng đó ổn với hầu hết mọi thứ và quá nhỏ với một trình duyệt. Quy tắc hàng xóm đáng ghép chung: luôn cho một <code>--tmpfs</code> một giá trị <code>size=</code> tường minh, vì cái không có trần sẽ tiêu vào ngân sách bộ nhớ của container rồi kẻ giết OOM lấy mất tiến trình chính chứ không lấy đám file — đặt trần biến một bí ẩn chậm chạp thành một lỗi <code>No space left on device</code> tức thì.',
+            'The IPC namespace gets its own shared memory (Lesson 1.1), and 64MB is the default. It is fine for most things and far too small for a browser — and because nothing in the crash message mentions <code>/dev/shm</code>, it is easy to waste hours chasing the wrong cause. The neighbouring rule is worth pairing with it: always give a <code>--tmpfs</code> an explicit <code>size=</code>, because an uncapped one spends the container\'s memory budget and the OOM killer then takes the main process rather than the files — a cap turns a slow mystery into an immediate <code>No space left on device</code>.',
+            'Namespace IPC có vùng bộ nhớ chia sẻ riêng của nó (bài 1.1), và 64MB là mặc định. Chừng đó ổn với hầu hết mọi thứ và quá nhỏ với một trình duyệt — và vì thông báo lỗi sập không hề nhắc tới <code>/dev/shm</code>, rất dễ mất nhiều giờ tìm sai hướng. Quy tắc hàng xóm đáng ghép chung: luôn cho một <code>--tmpfs</code> một giá trị <code>size=</code> tường minh, vì cái không có trần sẽ tiêu vào ngân sách bộ nhớ của container rồi kẻ giết OOM lấy mất tiến trình chính chứ không lấy đám file — đặt trần biến một bí ẩn chậm chạp thành một lỗi <code>No space left on device</code> tức thì.',
           ),
         }),
 
@@ -1163,25 +1163,25 @@ export default {
           options: [
             B(
               'They are reverse-DNS entries generated from the container id, and they exist so that a packet capture can show a readable name instead of an address',
-              'Đó là các mục DNS ngược sinh ra từ id container, và chúng tồn tại để một lượt bắt gói tin hiện ra một cái tên đọc được thay vì một địa chỉ',
+              'Chúng là các mục DNS ngược sinh ra từ id container, và chúng tồn tại để một lượt bắt gói tin hiện ra một cái tên đọc được thay vì một địa chỉ',
             ),
             B(
-              'They are written into the container\'s <code>/etc/hosts</code> at start-up, which is why they survive a restart even after the address changes',
-              'Chúng được ghi vào <code>/etc/hosts</code> của container lúc khởi động, và vì thế chúng sống sót qua một lần khởi động lại kể cả sau khi địa chỉ đổi',
+              'They are static entries appended to every peer\'s <code>/etc/hosts</code> at startup, so containers can keep reaching each other even if the embedded DNS fails',
+              'Chúng là các dòng tĩnh được chép vào <code>/etc/hosts</code> của mọi container cùng mạng lúc khởi động, để chúng vẫn gọi nhau được ngay cả khi DNS nhúng lỗi',
             ),
             B(
-              'They are a compatibility layer for the deprecated <code>--link</code> flag, and Docker will stop honouring them in a future release',
-              'Chúng là lớp tương thích cho cờ <code>--link</code> đã bị khai tử, và Docker sẽ thôi tôn trọng chúng ở một bản phát hành tương lai',
+              'They are a legacy compatibility layer for the deprecated <code>--link</code> flag, kept only so older Compose v1 files keep parsing before removal',
+              'Chúng là lớp tương thích cũ cho cờ <code>--link</code> đã bị khai tử, chỉ giữ lại để các file Compose v1 cũ còn đọc được trước khi bị gỡ hẳn',
             ),
             B(
-              'They are network aliases: extra DNS names, scoped to one network, served by Docker\'s embedded resolver at 127.0.0.11. They exist for when a config file hard-codes a hostname you cannot change, or when <code>db</code> should mean different containers in staging and production',
-              'Đó là network alias: những tên DNS thêm, chỉ có hiệu lực trên một mạng, do bộ phân giải nhúng của Docker ở 127.0.0.11 phục vụ. Chúng có để dùng khi một file cấu hình ghi cứng một tên máy mà bạn không đổi được, hoặc khi <code>db</code> cần trỏ vào những container khác nhau ở môi trường thử và production',
+              'They are network-scoped DNS aliases served by Docker\'s embedded resolver, used to match hard-coded hostnames or swap targets across environments',
+              'Chúng là alias DNS riêng của mạng do bộ phân giải nhúng phục vụ, giúp khớp tên máy ghi cứng hoặc đổi container đích theo môi trường',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'The resolver is real DNS, re-resolved on every lookup, which is why it never goes stale after a restart — unlike the old <code>--link</code>, which wrote <code>/etc/hosts</code> entries once and kept a dead address. Two more properties worth knowing: several containers may share one alias, and Docker then returns all their addresses for crude round-robin; and any name the resolver does not know is forwarded upstream, so public DNS still works from inside a container.',
-            'Bộ phân giải đó là DNS thật, tra lại ở mỗi lượt tra, và vì thế nó không bao giờ cũ đi sau một lần khởi động lại — khác với cờ <code>--link</code> ngày xưa, thứ ghi các dòng <code>/etc/hosts</code> đúng một lần rồi giữ lại một địa chỉ đã chết. Hai tính chất nữa đáng biết: nhiều container dùng chung được một alias, và khi đó Docker trả về hết địa chỉ của chúng để chia tải thô; và cái tên nào bộ phân giải không biết thì được chuyển tiếp lên trên, nên DNS công cộng vẫn chạy được từ bên trong container.',
+            'Docker\'s embedded resolver at <code>127.0.0.11</code> serves these network-scoped aliases — for example, letting <code>db</code> point to different containers in staging and production. The resolver is real DNS, re-resolved on every lookup, which is why it never goes stale after a restart — unlike the old <code>--link</code>, which wrote <code>/etc/hosts</code> entries once and kept a dead address. Two more properties worth knowing: several containers may share one alias, and Docker then returns all their addresses for crude round-robin; and any name the resolver does not know is forwarded upstream, so public DNS still works from inside a container.',
+            'Bộ phân giải nhúng của Docker ở <code>127.0.0.11</code> phục vụ các alias theo phạm vi từng mạng — ví dụ giúp tên <code>db</code> trỏ vào những container khác nhau ở môi trường thử và production. Bộ phân giải đó là DNS thật, tra lại ở mỗi lượt tra, và vì thế nó không bao giờ cũ đi sau một lần khởi động lại — khác với cờ <code>--link</code> ngày xưa, thứ ghi các dòng <code>/etc/hosts</code> đúng một lần rồi giữ lại một địa chỉ đã chết. Hai tính chất nữa đáng biết: nhiều container dùng chung được một alias, và khi đó Docker trả về hết địa chỉ của chúng để chia tải thô; và cái tên nào bộ phân giải không biết thì được chuyển tiếp lên trên, nên DNS công cộng vẫn chạy được từ bên trong container.',
           ),
         }),
 
@@ -1201,8 +1201,8 @@ export default {
           ),
           options: [
             B(
-              'In host mode the container shares the host\'s network namespace instead of getting its own, so port mapping is meaningless: it binds host ports directly, two containers cannot both take 8080, and a compromised one sits on the host\'s interfaces',
-              'Ở chế độ host, container dùng chung network namespace của máy chủ thay vì có namespace riêng, nên ánh xạ cổng vô nghĩa: nó gắn thẳng vào cổng máy chủ, hai container không cùng lấy được 8080, và một container bị chiếm nằm ngay trên các giao diện của máy chủ',
+              'The container shares the host\'s network namespace, so <code>-p</code> does nothing: it binds host ports directly and shares the host\'s interfaces and port space',
+              'Container dùng chung network namespace máy chủ nên <code>-p</code> vô nghĩa: nó gắn thẳng vào cổng máy chủ và dùng chung luôn giao diện mạng máy chủ',
             ),
             B(
               'The mapping is deferred until the container publishes something itself, so <code>-p</code> takes effect only after the process inside calls <code>listen()</code> on the matching port',
@@ -1219,8 +1219,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Host mode is occasionally right — a monitoring agent that must see the host\'s interfaces, software needing broadcast or multicast, a load balancer where NAT is measurable. It is much more often reached for to "fix" a connection problem, which is exactly what makes it dangerous: the immediate error goes away, the real bug (a service bound to 127.0.0.1, two containers on different networks, a reversed port map) is still there and now hidden. On Docker Desktop it also behaves differently from Linux, because "the host" there is the Linux VM.',
-            'Chế độ host thỉnh thoảng là đúng — một tác nhân giám sát phải nhìn thấy giao diện của máy chủ, phần mềm cần broadcast hay multicast, một bộ cân bằng tải nơi NAT đo được. Nhưng nó bị vớ lấy để "chữa" một trục trặc kết nối nhiều hơn hẳn, và đó đúng là điều làm nó nguy hiểm: thông báo lỗi trước mắt biến mất, còn lỗi thật (một dịch vụ gắn vào 127.0.0.1, hai container ở hai mạng khác nhau, một ánh xạ cổng viết ngược) vẫn nằm đó và giờ thì bị che đi. Trên Docker Desktop nó còn hành xử khác Linux, vì "máy chủ" ở đó là cái máy ảo Linux.',
+            'Because the container shares the host\'s port space and interfaces, two containers cannot both bind 8080, and a compromised container sits directly on the host\'s network interfaces. Host mode is occasionally right — a monitoring agent that must see the host\'s interfaces, software needing broadcast or multicast, a load balancer where NAT is measurable. It is much more often reached for to "fix" a connection problem, which is exactly what makes it dangerous: the immediate error goes away, the real bug (a service bound to 127.0.0.1, two containers on different networks, a reversed port map) is still there and now hidden. On Docker Desktop it also behaves differently from Linux, because "the host" there is the Linux VM.',
+            'Vì container dùng chung không gian cổng và giao diện của máy chủ, hai container không thể cùng gắn vào cổng 8080, và một container bị chiếm nằm thẳng trên các giao diện mạng của máy chủ. Chế độ host thỉnh thoảng là đúng — một tác nhân giám sát phải nhìn thấy giao diện của máy chủ, phần mềm cần broadcast hay multicast, một bộ cân bằng tải nơi NAT đo được. Nhưng nó bị vớ lấy để "chữa" một trục trặc kết nối nhiều hơn hẳn, và đó đúng là điều làm nó nguy hiểm: thông báo lỗi trước mắt biến mất, còn lỗi thật (một dịch vụ gắn vào 127.0.0.1, hai container ở hai mạng khác nhau, một ánh xạ cổng viết ngược) vẫn nằm đó và giờ thì bị che đi. Trên Docker Desktop nó còn hành xử khác Linux, vì "máy chủ" ở đó là cái máy ảo Linux.',
           ),
         }),
 
@@ -1295,20 +1295,20 @@ export default {
           ),
           options: [
             B(
-              'It made the network read-only, so containers on it can accept connections but cannot open new ones in either direction',
-              'Nó làm mạng đó thành chỉ-đọc, nên container trên mạng ấy nhận được kết nối tới nhưng không mở được kết nối mới theo cả hai chiều',
+              'It put the bridge into inbound-only mode, so containers on it can answer incoming requests from other networks but cannot open outbound connections',
+              'Nó chuyển bridge sang chế độ chỉ nhận vào, nên container trên đó trả lời được yêu cầu từ mạng khác nhưng không tự mở được kết nối đi ra',
             ),
             B(
               'It disabled Docker\'s embedded resolver on that network, which is why the name did not resolve — connectivity itself is unchanged and a raw IP address would still work',
               'Nó tắt bộ phân giải nhúng của Docker trên mạng đó, và vì thế cái tên không phân giải được — còn khả năng kết nối thì không đổi và một địa chỉ IP trần vẫn chạy',
             ),
             B(
-              'It created a bridge with no default route, so there is no path out at all: containers on it still reach each other by name, and a database on such a network physically cannot reach the internet — free security, and one flag',
-              'Nó tạo một bridge không có tuyến mặc định, nên hoàn toàn không có đường ra: container trên đó vẫn gọi nhau bằng tên, còn một cơ sở dữ liệu nằm trên mạng như thế thì về mặt vật lý không với tới Internet được — an toàn miễn phí, chỉ tốn một cái cờ',
+              'It created a bridge with no default route: containers on it still reach each other by name, but have no path out to the internet or external networks',
+              'Nó tạo một bridge không có tuyến mặc định: các container trên đó vẫn gọi nhau bằng tên, nhưng hoàn toàn không có đường ra Internet hay mạng ngoài',
             ),
             B(
-              'It moved the network into the host namespace, where outbound traffic is governed by the host firewall rather than by Docker\'s own NAT rules',
-              'Nó dời cái mạng vào namespace của máy chủ, nơi lưu lượng đi ra do tường lửa của máy chủ quản chứ không do luật NAT của chính Docker',
+              'It attached the bridge to the host network namespace, handing all outbound routing to the host firewall instead of Docker\'s built-in masquerade NAT rules',
+              'Nó đưa cái bridge vào namespace mạng của máy chủ, giao toàn bộ định tuyến đi ra cho tường lửa máy chủ quản thay vì luật NAT mặc định của Docker',
             ),
           ],
           correct: 2,
@@ -1362,8 +1362,8 @@ export default {
               'Phép thử từ máy chủ dùng <code>localhost</code>, mà trên cỗ máy này Docker chạy trong một máy ảo, nên loopback của máy chủ và mạng container đơn giản là hai không gian địa chỉ khác nhau bất kể có công bố hay không',
             ),
             B(
-              'Publishing is only about the HOST boundary. Container-to-container traffic never crosses it, so a peer on the same network reaches 6379 with nothing published — and between containers you always use the CONTAINER\'s port, never the published host port',
-              'Công bố cổng chỉ liên quan tới ranh giới với MÁY CHỦ. Lưu lượng giữa các container không bao giờ vượt qua ranh giới đó, nên một hàng xóm trên cùng mạng tới được 6379 mà chẳng cần công bố gì — và giữa các container thì luôn dùng cổng CỦA CONTAINER, không bao giờ dùng cổng máy chủ đã công bố',
+              'Publishing only exposes ports across the host boundary: container-to-container traffic on the same network reaches 6379 with no <code>-p</code>, and always uses the container\'s port rather than a published host port',
+              'Công bố cổng chỉ áp cho ranh giới với máy chủ: lưu lượng giữa các container trên cùng mạng vẫn tới được cổng 6379 mà không cần <code>-p</code>, và luôn dùng cổng của container chứ không dùng cổng máy chủ đã công bố',
             ),
           ],
           correct: 3,

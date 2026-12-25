@@ -243,8 +243,8 @@ export default {
               'Nó cũng đóng băng luôn thứ action tải về, và đó là điểm chính: <code>setup-node</code> ghim bằng SHA sẽ dùng lại đúng bản Node nó đã kéo về ở lần chạy đầu',
             ),
             B(
-              'It freezes the CODE that runs, and nothing else: <code>setup-node</code> still fetches a Node distribution over the network and <code>checkout</code> still fetches the repository, so pinning must be paired with an update mechanism such as Dependabot',
-              'Nó đóng băng MÃ đang chạy, và không gì khác: <code>setup-node</code> vẫn kéo một bản phân phối Node qua mạng và <code>checkout</code> vẫn kéo kho về, nên ghim phải đi kèm một cơ chế cập nhật, chẳng hạn Dependabot',
+              'It freezes the action\'s code, not what that code downloads: <code>setup-node</code> still fetches Node over the network, and you still need an update bot like Dependabot',
+              'Nó chỉ đóng băng mã của chính action, không khoá thứ nó tải về: <code>setup-node</code> vẫn tải Node qua mạng, nên vẫn cần bot cập nhật như Dependabot',
             ),
             B(
               'A full version tag such as <code>@v4.2.1</code> gives the same guarantee at lower maintenance cost, because a released tag cannot be moved once it has been published',
@@ -416,8 +416,8 @@ export default {
               'Cache được khoanh theo WORKFLOW chứ không theo nhánh, nên cú trượt nghĩa là hai nhánh chạy hai tệp workflow khác nhau và vì thế khoá khác nhau',
             ),
             B(
-              'A branch reads its own caches and those of its BASE branch, but two feature branches cannot read each other\'s — so the way to help every PR is to warm the DEFAULT branch, and note that a cache written during a <code>pull_request</code> run does NOT warm main',
-              'Một nhánh đọc được cache của chính nó và của nhánh GỐC, nhưng hai nhánh tính năng không đọc được của nhau — nên cách giúp mọi PR là hâm nóng nhánh MẶC ĐỊNH, và lưu ý một cache ghi trong một lần chạy <code>pull_request</code> KHÔNG hâm nóng main',
+              'A branch reads its own caches and those of its base or default branch, never a sibling branch — so warm the default branch itself, not from a PR',
+              'Một nhánh đọc được cache của chính nó và của nhánh gốc hay nhánh mặc định, không đọc được nhánh anh em — nên phải hâm nóng trực tiếp nhánh mặc định, không phải từ PR',
             ),
             B(
               'Caches are global to the repository and any branch can read any of them; a miss between two branches can only be an eviction under the 10 GB limit',
@@ -484,8 +484,8 @@ export default {
           ),
           options: [
             B(
-              'B is worse than C in one respect: a key that changes every run (e.g. a commit SHA or timestamp) pays to UPLOAD a new entry every time and never restores one, with no warning in the log',
-              'B tệ hơn C ở một điểm: khoá đổi ở mỗi lần chạy (như dính mã commit hay dấu thời gian) nên job trả chi phí TẢI LÊN mục mới mỗi lần mà chẳng bao giờ khôi phục được, và log không có cảnh báo nào',
+              'B is worse than C in one respect: a key that changes every run pays to upload a new entry each time without ever restoring one, and logs no warning',
+              'B tệ hơn C ở một chỗ: khoá đổi ở mỗi lần chạy khiến job tốn công tải lên mục mới mỗi lần mà không bao giờ khôi phục được, và không có cảnh báo nào',
             ),
             B(
               'B is normal and self-correcting: a miss on run N is always followed by a hit on run N+1, so a run of misses only means the workflow has not been triggered twice on the same branch yet',
@@ -527,14 +527,14 @@ export default {
               'Cả ba thành công và artifact được đánh phiên bản tự động thành <code>ban-cai</code>, <code>ban-cai-1</code>, <code>ban-cai-2</code>, và đó là lý do bước tải về cần một mẫu ký tự đại diện',
             ),
             B(
-              'From v4 an artifact name may be written only ONCE per run, so the second and third uploads fail — the fix is a distinct name per leg, such as <code>ban-cai-${{ matrix.ten }}</code>',
-              'Từ v4 một tên artifact chỉ được ghi MỘT lần trong mỗi lần chạy, nên lượt tải lên thứ hai và thứ ba hỏng — cách sửa là mỗi nhánh một tên riêng, chẳng hạn <code>ban-cai-${{ matrix.ten }}</code>',
+              'From v4, artifact names are immutable and can be written only once per run, so the first upload succeeds while the other two fail with a conflict error',
+              'Từ v4, tên artifact là bất biến và chỉ được ghi một lần trong mỗi lần chạy, nên lượt tải lên đầu thành công còn hai lượt sau hỏng vì trùng tên',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Immutability is the change v4 makes that breaks existing workflows: a name is written once, and the old pattern of several matrix legs appending into one shared artifact stops working outright. This repository names its uploads <code>ban-cai-macOS</code>, <code>ban-cai-Windows</code>, <code>ban-cai-Linux</code>, one per leg, and the publish job downloads all of them. Worth pairing with the check that job runs afterwards: it counts the files it received, because a missing <code>latest-mac.yml</code> leaves a release page that looks complete while auto-update quietly stops working.',
-            'Tính bất biến là thay đổi mà v4 mang lại và nó làm vỡ các workflow có sẵn: một cái tên chỉ được ghi một lần, và khuôn mẫu cũ "nhiều nhánh ma trận cùng nối thêm vào một artifact chung" hỏng thẳng. Kho này đặt tên các lượt tải lên là <code>ban-cai-macOS</code>, <code>ban-cai-Windows</code>, <code>ban-cai-Linux</code>, mỗi nhánh một cái, và job công bố tải cả ba về. Đáng ghép với phép kiểm mà job ấy chạy ngay sau đó: nó ĐẾM số tệp nhận được, vì thiếu một <code>latest-mac.yml</code> sẽ để lại một trang phát hành trông vẫn đầy đủ trong khi tự-cập-nhật âm thầm thôi hoạt động.',
+            'Immutability is the change v4 makes that breaks existing workflows: a name is written once, and the old pattern of several matrix legs appending into one shared artifact stops working outright. The fix is a distinct name per leg (such as <code>ban-cai-${{ matrix.ten }}</code>): this repository names its uploads <code>ban-cai-macOS</code>, <code>ban-cai-Windows</code>, <code>ban-cai-Linux</code>, one per leg, and the publish job downloads all of them. Worth pairing with the check that job runs afterwards: it counts the files it received, because a missing <code>latest-mac.yml</code> leaves a release page that looks complete while auto-update quietly stops working.',
+            'Tính bất biến là thay đổi mà v4 mang lại và nó làm vỡ các workflow có sẵn: một cái tên chỉ được ghi một lần, và khuôn mẫu cũ "nhiều nhánh ma trận cùng nối thêm vào một artifact chung" hỏng thẳng. Cách sửa là đặt tên riêng cho từng nhánh (như <code>ban-cai-${{ matrix.ten }}</code>): kho này đặt tên các lượt tải lên là <code>ban-cai-macOS</code>, <code>ban-cai-Windows</code>, <code>ban-cai-Linux</code>, mỗi nhánh một cái, và job công bố tải cả ba về. Đáng ghép với phép kiểm mà job ấy chạy ngay sau đó: nó ĐẾM số tệp nhận được, vì thiếu một <code>latest-mac.yml</code> sẽ để lại một trang phát hành trông vẫn đầy đủ trong khi tự-cập-nhật âm thầm thôi hoạt động.',
           ),
         }),
 
@@ -566,8 +566,8 @@ export default {
               '<code>if: always()</code> là bắt buộc với <code>upload-artifact@v4</code>, và <code>retention-days</code> bắt buộc vì v4 đã bỏ giá trị mặc định ở mức kho',
             ),
             B(
-              '<code>if: always()</code> uploads the partial output even when the build failed, which is exactly when you want to look at it — the implicit <code>success()</code> would skip the step; and <code>retention-days: 5</code> overrides the 90-day default, because artifacts count against the repository\'s storage',
-              '<code>if: always()</code> tải phần đầu ra dở dang lên cả khi bản dựng hỏng, mà đó đúng là lúc bạn muốn xem nó — <code>success()</code> ngầm định sẽ bỏ qua bước; còn <code>retention-days: 5</code> ghi đè mặc định 90 ngày, vì artifact tính vào dung lượng lưu trữ của kho',
+              '<code>if: always()</code> uploads partial output even when the build fails, and <code>retention-days: 5</code> overrides the 90-day default because artifacts count against repo storage',
+              '<code>if: always()</code> tải đầu ra dở dang lên ngay cả khi bản dựng hỏng, và <code>retention-days: 5</code> ghi đè mặc định 90 ngày vì artifact tính vào dung lượng lưu trữ của kho',
             ),
             B(
               '<code>if: always()</code> makes the step survive a cancellation, which is the only scenario it changes; and <code>retention-days: 5</code> is what makes the artifact restorable by a later run, since anything longer is treated as a cache',
@@ -691,8 +691,8 @@ export default {
               'Câu kết luận đúng và cột khôi phục xác nhận nó: 14.712 ms cho một kho nén nhỏ hơn là thông lượng tốt hơn 13.076 ms cho một kho lớn hơn, nên zstd cũng nhanh hơn ở đó',
             ),
             B(
-              'The sentence holds only for the COMPRESS column and the size column. On RESTORE, zstd is measurably SLOWER — 14,712 ms against 13,076 ms — so "faster and smaller" is true where it was measured and not true across the board',
-              'Câu kết luận chỉ đúng ở cột NÉN và cột dung lượng. Ở lượt KHÔI PHỤC, zstd chậm hơn thấy rõ — 14.712 ms so với 13.076 ms — nên "nhanh hơn và nhỏ hơn" đúng ở chỗ nó được đo và không đúng trên toàn bảng',
+              'The sentence holds only for compression and size: on restore, zstd is actually slower (14,712 ms vs. 13,076 ms), so the claim does not hold across the board',
+              'Câu kết luận chỉ đúng cho cột nén và dung lượng: ở lượt khôi phục, zstd thật ra chậm hơn (14.712 ms so với 13.076 ms), nên kết luận không đúng trên cả bảng',
             ),
           ],
           correct: 3,
@@ -788,12 +788,12 @@ export default {
           ),
           options: [
             B(
-              'No — injection depends on CONTROL, not secrecy: never interpolate values SOMEBODY ELSE controls. Owner-set hosts are trusted (<code>env:</code> avoids quoting bugs); PR titles are not',
-              'Không — luật dựa trên QUYỀN KIỂM SOÁT, không phải bí mật: đừng nội suy thứ NGƯỜI KHÁC kiểm soát. Host chủ kho nhập đáng tin (<code>env:</code> tránh lỗi dấu nháy); tiêu đề PR thì không',
+              'No — injection depends on who controls the value, not whether it is secret: never interpolate untrusted inputs like PR titles; owner-set hosts are trusted',
+              'Không — tiêm lệnh tuỳ thuộc ai kiểm soát giá trị chứ không phải bí mật: đừng nội suy đầu vào lạ như tiêu đề PR; host do chủ kho đặt là đáng tin',
             ),
             B(
-              'Yes, in all 27 cases: any <code>secrets.*</code> reference inside <code>run:</code> is spliced into the script as text and can therefore be read out of the expanded command in the log',
-              'Có, ở cả 27 chỗ: bất kỳ tham chiếu <code>secrets.*</code> nào bên trong <code>run:</code> đều bị ghép vào script dưới dạng chữ nên đọc ra được từ câu lệnh đã nở trong log',
+              'Yes, in all 27 cases: any <code>secrets.*</code> reference inside <code>run:</code> is spliced into the script as plaintext and can be read in the log header, since masking only covers stdout',
+              'Có, ở cả 27 chỗ: mọi tham chiếu <code>secrets.*</code> trong <code>run:</code> đều bị ghép nguyên văn vào script nên đọc ra được trong tiêu đề log, vì phép che chỉ phủ stdout',
             ),
             B(
               'Only for the 9 references inside a <code>printf</code>, because a format string is re-parsed by the shell and a secret containing a percent sign would be reinterpreted',
@@ -862,8 +862,8 @@ export default {
               '<code>permissions: {}</code> hợp lệ và nó cũng chính là thứ bảo vệ workflow trước một người đóng góp từ fork, và đó là lý do chính để thêm nó vào một workflow <code>pull_request</code>',
             ),
             B(
-              '<code>permissions: {}</code> is valid — no scopes at all — and checkout still works because the repository is public; and a fork pull request is read-only ALREADY, so the block protects you from your own actions rather than from the contributor',
-              '<code>permissions: {}</code> hợp lệ — không phạm vi nào cả — và checkout vẫn chạy được vì kho là công khai; còn một pull request từ fork thì VỐN ĐÃ chỉ-đọc, nên khối ấy bảo vệ bạn trước chính các action của bạn chứ không phải trước người đóng góp',
+              '<code>permissions: {}</code> is valid (all scopes set to <code>none</code>) and checkout still works on a public repo; fork PRs are already read-only, so it limits your own actions',
+              '<code>permissions: {}</code> hợp lệ (mọi phạm vi về <code>none</code>) và checkout vẫn chạy trên kho công khai; PR từ fork vốn đã chỉ-đọc, nên khối này giới hạn chính các action của bạn',
             ),
           ],
           correct: 3,
@@ -985,11 +985,11 @@ export default {
             ),
             B(
               'Whether the upstream job is faster than the downstream one: an edge from a short job to a long job is free, since the long job dominates the critical path either way',
-              'Job thượng nguồn có nhanh hơn job hạ nguồn không: một cạnh đi từ một job ngắn tới một job dài là miễn phí, vì job dài dù sao cũng át đường tới hạn',
+              'Job thượng nguồn có nhanh hơn job hạ nguồn không: một cạnh nối từ job ngắn sang job dài là miễn phí, vì job dài dù sao cũng chi phối toàn bộ đường tới hạn',
             ),
             B(
-              'Whether B needs A\'s output or an intentional pass gate (like deploy); otherwise the edge needlessly delays B and adds all of A whenever that chain sits on the critical path',
-              'Job B có cần đầu ra của A hay một cổng chặn có chủ ý (như deploy) không; nếu không, cạnh đó chỉ làm chậm B vô ích và cộng trọn A mỗi khi chuỗi ấy nằm trên đường tới hạn',
+              'Whether B needs A\'s output or an intentional pass gate (like before deploy); otherwise the edge delays B for nothing and can extend the critical path',
+              'B có cần đầu ra của A hay cổng chặn có chủ ý (như trước deploy) không; nếu không, cạnh đó chỉ làm chậm B vô ích và có thể kéo dài đường tới hạn',
             ),
             B(
               'Whether the downstream job reads an artifact: if it does not download anything, the edge is free because GitHub schedules the two jobs concurrently anyway',
@@ -1031,8 +1031,8 @@ export default {
               'Cái nhóm không sai gì; các cú huỷ tới từ <code>fail-fast</code> của một ma trận ở chỗ khác trong cùng workflow, và hai tính năng này hay bị lẫn với nhau',
             ),
             B(
-              'A constant group name means ONE run at a time across the whole repository, so every pull request cancels every other pull request\'s checks — the standard form for PR checks is <code>group: ${{ github.workflow }}-${{ github.ref }}</code>',
-              'Một tên nhóm HẰNG nghĩa là một lần chạy tại một thời điểm trên TOÀN kho, nên mọi pull request huỷ phép kiểm của mọi pull request khác — dạng chuẩn cho phép kiểm PR là <code>group: ${{ github.workflow }}-${{ github.ref }}</code>',
+              'A constant group shares one slot across the whole repo, so PRs cancel each other; the safe form for PRs is <code>group: ${{ github.workflow }}-${{ github.ref }}</code>',
+              'Tên nhóm hằng dùng chung một suất cho toàn kho, nên các PR huỷ lẫn nhau; dạng an toàn cho PR là <code>group: ${{ github.workflow }}-${{ github.ref }}</code>',
             ),
           ],
           correct: 3,
@@ -1170,7 +1170,7 @@ export default {
           options: [
             B(
               'The 100 minutes is the wall-clock duration of the run rounded up, and the total can be compared directly against a monthly included-minutes allowance to see whether the repository would fit',
-              '100 phút là thời lượng đồng hồ của lần chạy làm tròn lên, và con số tổng so trực tiếp được với hạn mức phút hằng tháng để xem kho này có vừa không',
+              '100 phút là thời lượng đồng hồ của lần chạy làm tròn lên, và con số tổng có thể so trực tiếp với hạn mức phút kèm gói hằng tháng để xem kho này có vừa không',
             ),
             B(
               'It is the sum of the five jobs in machine-minutes, 1,107 seconds rounded to 19 minutes and then multiplied by the number of platforms in the matrix',
@@ -1181,8 +1181,8 @@ export default {
               'Hệ số macOS áp cho cả lần chạy chứ không cho một job, nên lần chạy 555 giây thành 10 phút ở mức 10× — các job khác đã được tính bên trong đó rồi',
             ),
             B(
-              'Each JOB rounds up to the minute at its own factor (macOS: 8×10 = 80; rest add 20), and the total covers full history, not one month — showing a SHAPE (76%), not a bill',
-              'MỖI JOB làm tròn lên phút và nhân hệ số riêng (macOS 8×10 = 80; phần còn lại +20), còn tổng là trọn lịch sử chứ không theo tháng — cho thấy HÌNH DẠNG (76%), không phải hoá đơn',
+              'Each job rounds up to the minute at its own platform factor, and the total spans the repo\'s full history rather than one month — showing a shape (76%), not a bill',
+              'Mỗi job làm tròn lên phút theo hệ số nền tảng riêng, còn tổng trải trọn lịch sử kho chứ không theo tháng — nó chỉ ra hình dạng (76%), không phải hoá đơn',
             ),
           ],
           correct: 3,

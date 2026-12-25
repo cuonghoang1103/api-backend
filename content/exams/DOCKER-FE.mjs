@@ -199,8 +199,8 @@ export default {
               'Container Ubuntu khởi động hỏng rồi âm thầm lùi về ảnh Alpine, và đó là lý do hai dòng giống hệt nhau',
             ),
             B(
-              'There is exactly one kernel — the host\'s — and containers only supply the userland above it, which is why two different distributions report the same release',
-              'Chỉ có đúng MỘT cái nhân — của máy chủ — và container chỉ cung cấp phần userland nằm trên nó, và đó là lý do hai bản phân phối khác nhau lại báo cùng một phiên bản',
+              'There is only one kernel — the host\'s — and containers supply only the userland above it, so any distro reports that release',
+              'Chỉ có một cái nhân của máy chủ và container chỉ cung cấp phần userland bên trên, nên bản phân phối nào cũng báo cùng phiên bản',
             ),
           ],
           correct: 3,
@@ -287,8 +287,8 @@ export default {
               'Container đã chạy xong và thoát bình thường — log rỗng chỉ vì <code>sleep</code> không in gì, còn <code>Created</code> nghĩa là nó đã kết thúc với mã 0',
             ),
             B(
-              'Nothing is broken: <code>docker create</code> only makes the container, it never starts it — the status <code>Created</code> means no process has run, so there is nothing to log',
-              'Không có gì hỏng cả: <code>docker create</code> chỉ tạo ra container chứ không khởi chạy nó — trạng thái <code>Created</code> nghĩa là chưa tiến trình nào chạy, nên không có gì để ghi log',
+              'Nothing is broken: <code>docker create</code> makes the container without starting it, so <code>Created</code> means no process has run and there is nothing to log',
+              'Không có gì hỏng: <code>docker create</code> chỉ tạo container chứ không chạy, nên <code>Created</code> nghĩa là chưa có tiến trình nào để ghi log',
             ),
             B(
               'The container exited immediately because <code>sleep 60</code> needs a TTY, and <code>docker logs</code> discards output from containers started without <code>-t</code>',
@@ -359,8 +359,8 @@ export default {
               'Shell busybox của Alpine không cấp phát được terminal giả, nên <code>-it</code> phải đổi thành <code>--tty --interactive</code> với ảnh nền đó',
             ),
             B(
-              'Everything after the image name is the command for the container, so Docker tried to execute a program literally named <code>-it</code>; Docker\'s own flags must come BEFORE the image',
-              'Mọi thứ sau tên ảnh là câu lệnh CHO container, nên Docker đã cố chạy một chương trình tên đúng là <code>-it</code>; cờ của chính Docker phải đứng TRƯỚC tên ảnh',
+              'Docker flags must come before the image; everything after it is the container command, so runc tried to run <code>-it</code>',
+              'Cờ của Docker phải đứng trước tên ảnh; mọi thứ sau nó là lệnh của container, nên runc đã thử chạy <code>-it</code>',
             ),
             B(
               'The image has no <code>ENTRYPOINT</code>, and <code>-it</code> only works on images that define one for the flags to attach to',
@@ -402,8 +402,8 @@ export default {
               'Đổi container sang trình ghi log <code>journald</code>, trình duy nhất nhặt được những file log ghi bên trong container',
             ),
             B(
-              'Make the application write to stdout and stderr instead — those two streams are the only thing Docker captures, and a log file inside the container dies with it',
-              'Hãy bắt ứng dụng ghi ra stdout và stderr — hai luồng đó là thứ duy nhất Docker ghi lại, còn một file log bên trong container thì chết theo nó',
+              'Configure the application to write logs to stdout and stderr instead, since those are the only streams Docker captures for <code>docker logs</code>',
+              'Cấu hình ứng dụng ghi log ra stdout và stderr thay vì file, vì đó là hai luồng duy nhất Docker thu lại cho <code>docker logs</code>',
             ),
             B(
               'Restart the container with <code>--log-opt max-size=10m</code>, because a container with no rotation configured buffers its output instead of writing it',
@@ -425,20 +425,20 @@ export default {
           ),
           options: [
             B(
-              '<code>exec</code> starts a NEW process in the container\'s namespaces, so leaving it is harmless; <code>attach</code> connects your terminal to PID 1\'s own stdio, so Ctrl-C signals the application and usually stops the container',
-              '<code>exec</code> khởi chạy một tiến trình MỚI trong namespace của container, nên thoát ra là vô hại; <code>attach</code> nối terminal của bạn vào stdio của chính PID 1, nên Ctrl-C gửi tín hiệu cho ứng dụng và thường là dừng container',
+              '<code>exec</code> starts a new process so exiting is safe; <code>attach</code> wires your terminal to PID 1\'s stdio, where Ctrl-C can stop the app',
+              '<code>exec</code> mở tiến trình mới nên thoát ra vô hại; <code>attach</code> nối vào stdio của PID 1 nên Ctrl-C có thể dừng ứng dụng',
             ),
             B(
               'They do the same thing; <code>attach</code> is the older spelling kept for scripts written before <code>exec</code> existed',
               'Hai lệnh làm cùng một việc; <code>attach</code> là cách viết cũ giữ lại cho những script viết từ trước khi có <code>exec</code>',
             ),
             B(
-              '<code>attach</code> works on stopped containers and <code>exec</code> does not, which is why <code>attach</code> is the right tool for reading a crashed container',
-              '<code>attach</code> chạy được với container đã dừng còn <code>exec</code> thì không, và đó là lý do <code>attach</code> mới là công cụ đúng để đọc một container đã sập',
+              '<code>attach</code> can reconnect to stopped containers while <code>exec</code> needs a running one, which is why <code>attach</code> is used to inspect a crashed container',
+              '<code>attach</code> nối lại được vào container đã dừng còn <code>exec</code> đòi container đang chạy, nên <code>attach</code> dùng để kiểm tra container vừa sập',
             ),
             B(
-              '<code>exec</code> requires the image to ship bash; <code>attach</code> works on any image because it reuses the shell PID 1 already has',
-              '<code>exec</code> đòi cái ảnh phải có bash; <code>attach</code> chạy được với mọi ảnh vì nó dùng lại cái shell mà PID 1 vốn đã có',
+              '<code>exec</code> requires bash inside the image to allocate a TTY; <code>attach</code> works on any image because it reuses PID 1\'s shell',
+              '<code>exec</code> đòi ảnh phải có bash mới cấp phát được TTY; <code>attach</code> chạy với mọi ảnh vì nó dùng lại shell của PID 1',
             ),
           ],
           correct: 0,
@@ -490,8 +490,8 @@ export default {
               'File được <code>/bin/sh</code> bên trong container nạp bằng source, nên luật shell có hiệu lực nhưng biến <code>$USER</code> rỗng của chính container mới là thứ được thay vào',
             ),
             B(
-              'Docker reads the file literally: no quote stripping, no variable expansion, no shell at all — everything after the first <code>=</code> is the value, spaces included',
-              'Docker đọc file theo nghĩa đen: không bóc nháy, không khai triển biến, không có shell nào cả — mọi thứ sau dấu <code>=</code> đầu tiên là giá trị, kể cả dấu cách',
+              'Docker reads lines literally without a shell: no quote stripping or expansion, and text after the first <code>=</code> stays verbatim',
+              'Docker đọc từng dòng nguyên văn không qua shell: không bóc nháy hay khai triển biến, mọi thứ sau dấu <code>=</code> đầu tiên giữ nguyên',
             ),
           ],
           correct: 3,
@@ -527,16 +527,16 @@ export default {
               'Nó khởi động lại container sau đúng số lần thử đã cấu hình, và đó là thứ <code>--health-retries</code> đếm ngược tới',
             ),
             B(
-              'Nothing — it only reports the status; something else has to act on it: Compose <code>depends_on: service_healthy</code>, an orchestrator, a proxy, or your deploy script',
-              'Không gì cả — nó chỉ BÁO CÁO trạng thái; phải có thứ khác hành động theo: Compose <code>depends_on: service_healthy</code>, một bộ điều phối, một proxy, hoặc script deploy của bạn',
+              'Nothing — Docker only records and reports the status; a separate orchestrator, proxy, or script has to act on it',
+              'Không làm gì — Docker chỉ ghi nhận và báo trạng thái; bộ điều phối, proxy, hay script của bạn phải tự hành động',
             ),
             B(
               'It stops the container and marks it <code>dead</code>, so that a restart policy can bring a clean replacement up',
               'Nó dừng container và đánh dấu <code>dead</code>, để một chính sách restart có thể dựng lên một bản thay thế sạch',
             ),
             B(
-              'It removes the container from any published port mappings, so traffic stops reaching it while the process keeps running',
-              'Nó gỡ container khỏi mọi ánh xạ cổng đã công bố, nên lưu lượng ngừng tới nó trong khi tiến trình vẫn chạy',
+              'It drops the container from published port mappings and embedded DNS, so traffic stops reaching it while the process keeps running',
+              'Nó rút container khỏi các ánh xạ cổng đã công bố và DNS nội bộ, nên lưu lượng ngừng tới nó trong khi tiến trình vẫn chạy',
             ),
           ],
           correct: 1,
@@ -654,8 +654,8 @@ export default {
               '<code>ls -l</code> và <code>chmod +x</code> trên tệp nhị phân — thông báo đó nghĩa là bit quyền thực thi đã bị tước mất trong lúc dựng',
             ),
             B(
-              '<code>docker image inspect --format \'{{.Os}}/{{.Architecture}}\'</code> and host <code>uname -m</code> — for a binary like <code>node</code>, this points to a CPU architecture mismatch',
-              '<code>docker image inspect --format \'{{.Os}}/{{.Architecture}}\'</code> và <code>uname -m</code> trên máy chủ — với tệp nhị phân như <code>node</code>, lỗi này chỉ về sai kiến trúc CPU',
+              '<code>docker image inspect</code> (Architecture) and host <code>uname -m</code> — for <code>node</code>, this points to a CPU architecture mismatch',
+              '<code>docker image inspect</code> (Architecture) và <code>uname -m</code> trên máy chủ — với <code>node</code>, lỗi này chỉ ra sai kiến trúc CPU',
             ),
           ],
           correct: 3,
@@ -847,8 +847,8 @@ export default {
               '<code>ARG</code> mà không có <code>--build-arg</code> tường minh thì bị coi là chưa đặt, nên giá trị mặc định chỉ tới được <code>RUN</code> nhờ may mắn kế thừa của shell',
             ),
             B(
-              '<code>ARG</code> exists only during the build and is gone from the finished image, while <code>ENV</code> is stored in the image config — but the ARG value is still recorded in <code>docker history</code>, so neither is private',
-              '<code>ARG</code> chỉ sống trong lúc dựng và biến mất khỏi ảnh hoàn chỉnh, còn <code>ENV</code> được lưu trong cấu hình ảnh — nhưng giá trị của ARG vẫn được ghi vào <code>docker history</code>, nên chẳng cái nào là riêng tư',
+              '<code>ARG</code> is build-only and absent at runtime, while <code>ENV</code> persists in image config — yet <code>docker history</code> still records the ARG value',
+              '<code>ARG</code> chỉ tồn tại lúc dựng và mất khi chạy, còn <code>ENV</code> lưu trong cấu hình ảnh — nhưng <code>docker history</code> vẫn ghi lại giá trị ARG',
             ),
             B(
               '<code>ARG</code> is scoped to the instruction that follows it, so it was consumed by the <code>RUN</code> and unavailable to anything after that line',
@@ -902,8 +902,8 @@ export default {
               'Bạn phải truyền <code>--build-arg BASE_TAG=3.20</code> trên dòng lệnh; giá trị mặc định viết trong file chỉ là phương án dự phòng cho các dòng <code>FROM</code>, không bao giờ cho <code>RUN</code>',
             ),
             B(
-              'An <code>ARG</code> declared before the first <code>FROM</code> lives outside every stage: it is usable in <code>FROM</code> lines, and each stage that wants it must re-declare <code>ARG BASE_TAG</code> — which stage 1 did and stage 2 did not',
-              'Một <code>ARG</code> khai báo trước <code>FROM</code> đầu tiên sống NGOÀI mọi stage: nó dùng được trong các dòng <code>FROM</code>, và mỗi stage muốn dùng phải khai báo lại <code>ARG BASE_TAG</code> — điều mà stage 1 đã làm còn stage 2 thì không',
+              'An <code>ARG</code> declared before the first <code>FROM</code> lives outside all stages: <code>FROM</code> lines see it, but each stage must re-declare <code>ARG BASE_TAG</code> to use it',
+              'Một <code>ARG</code> khai báo trước <code>FROM</code> đầu tiên nằm ngoài mọi stage: các dòng <code>FROM</code> dùng được, nhưng mỗi stage phải khai báo lại <code>ARG BASE_TAG</code> mới thấy',
             ),
             B(
               'Only the last stage of a multi-stage build inherits build arguments, and this <code>ARG</code> was shadowed by the redeclaration inside the <code>build</code> stage',
@@ -933,8 +933,8 @@ export default {
           ),
           options: [
             B(
-              'A <code>RUN</code> is keyed on its command STRING, so editing only the install line left the six-week-old <code>apt-get update</code> cached, and the install now asks for versions the index no longer lists',
-              'Một <code>RUN</code> lấy khoá cache từ chính CHUỖI câu lệnh, nên chỉ sửa dòng install thì lệnh <code>apt-get update</code> sáu tuần tuổi vẫn nằm trong cache, và lượt install giờ đòi những phiên bản mà danh mục không còn liệt kê',
+              '<code>RUN</code> is cached by its command string, so <code>apt-get update</code> stayed cached with a stale index pointing to removed package versions',
+              '<code>RUN</code> được cache theo chuỗi lệnh, nên <code>apt-get update</code> giữ nguyên danh mục cũ trỏ tới các phiên bản gói đã bị gỡ khỏi kho',
             ),
             B(
               'The mirror has genuinely dropped those packages; pinning the Debian release in the base image tag is the only reliable fix',
@@ -945,8 +945,8 @@ export default {
               '<code>--no-install-recommends</code> loại mất một phụ thuộc gián tiếp của gói mới, và apt báo phụ thuộc thiếu đó thành lỗi 404',
             ),
             B(
-              'apt holds a lock between the two instructions, and the second <code>RUN</code> runs in a fresh container that cannot see the lock it needs',
-              'apt giữ một cái khoá giữa hai chỉ thị, và lệnh <code>RUN</code> thứ hai chạy trong một container mới toanh không thấy được cái khoá nó cần',
+              'apt holds a lock file in <code>/var/lib/apt/lists/lock</code> between instructions, and the second <code>RUN</code> runs in a fresh container that cannot see it',
+              'apt giữ một tệp khoá trong <code>/var/lib/apt/lists/lock</code> giữa hai chỉ thị, và lệnh <code>RUN</code> thứ hai chạy trong container mới không thấy nó',
             ),
           ],
           correct: 0,
@@ -986,8 +986,8 @@ export default {
               'Bản chậm chuyển một ngữ cảnh lớn hơn, và mấy giây thừa là phần tải lên chứ không phải bước cài chạy lại',
             ),
             B(
-              '<code>COPY . .</code> hashes every file in the context, so editing anything — even the README — changes that step\'s key, and invalidation cascades to every step below it',
-              '<code>COPY . .</code> băm mọi file trong ngữ cảnh, nên sửa bất cứ thứ gì — kể cả README — cũng đổi khoá của bước đó, và việc mất hiệu lực lan xuống mọi bước bên dưới',
+              '<code>COPY . .</code> hashes every file in the context, so editing even the README invalidates that step and every step below it',
+              '<code>COPY . .</code> băm mọi file trong ngữ cảnh, nên sửa dù chỉ README cũng làm hỏng cache bước này và mọi bước bên dưới',
             ),
             B(
               'The fast version has one more instruction, and BuildKit parallelises instructions, so more instructions means more concurrency',
@@ -1033,8 +1033,8 @@ export default {
               'Việc file có nằm trong <code>.dockerignore</code> hay không; <code>touch</code> áp lại các luật bỏ qua còn một phép ghi thì đi vòng qua chúng',
             ),
             B(
-              'A checksum of the file contents together with its path and mode — BuildKit ignores mtime, so <code>touch</code> costs nothing and one appended byte costs a rebuild',
-              'Một mã kiểm nội dung file cùng với đường dẫn và quyền của nó — BuildKit bỏ qua mtime, nên <code>touch</code> chẳng tốn gì còn thêm đúng một byte thì phải dựng lại',
+              'A checksum of file contents, path, and mode — BuildKit ignores mtime, so <code>touch</code> stays cached while a byte change does not',
+              'Mã kiểm nội dung, đường dẫn và quyền file — BuildKit bỏ qua mtime, nên <code>touch</code> không phá cache còn thêm byte thì có',
             ),
           ],
           correct: 3,
@@ -1191,8 +1191,8 @@ export default {
               'Alpine mặc định chặn việc nạp mô-đun native chưa ký, và tệp engine phải được thêm vào danh sách cho phép thì mới nạp được',
             ),
             B(
-              'Alpine uses musl libc while Debian-based images use glibc; a prebuilt binary compiled for one cannot load on the other, which is why a green build does not mean a runnable image',
-              'Alpine dùng musl libc còn các ảnh nền Debian dùng glibc; một tệp nhị phân dựng sẵn cho bên này không nạp được ở bên kia, và đó là lý do build xanh không có nghĩa là ảnh chạy được',
+              'Alpine uses musl libc while Debian uses glibc, so a native binary built for Debian cannot load on Alpine even after a green build',
+              'Alpine dùng musl libc còn Debian dùng glibc, nên tệp nhị phân dựng cho Debian không nạp được trên Alpine dù build xanh',
             ),
           ],
           correct: 3,
@@ -1230,8 +1230,8 @@ export default {
               'Container giờ chạy dưới một người dùng không đặc quyền, vì bỏ hết capability đồng nghĩa với việc rời khỏi UID 0',
             ),
             B(
-              'The container holds no Linux capabilities at all — and since most web applications need none, <code>--cap-drop=ALL</code> is a sensible starting point you add back from',
-              'Container không giữ một capability Linux nào — và vì phần lớn ứng dụng web chẳng cần cái nào, <code>--cap-drop=ALL</code> là điểm khởi đầu hợp lý để từ đó thêm lại',
+              'The container holds zero Linux capabilities, and because most web apps need none, <code>--cap-drop=ALL</code> is a safe default to build from',
+              'Container không còn capability Linux nào, và vì hầu hết ứng dụng web chẳng cần cái nào, <code>--cap-drop=ALL</code> là mức nền an toàn',
             ),
             B(
               'Capability reporting is disabled inside the container, so the empty list means the information is hidden rather than absent',
@@ -1361,20 +1361,20 @@ export default {
           ),
           options: [
             B(
-              '<code>read_only: true</code> on the service, so the host copy cannot overwrite the image\'s directory during startup',
-              '<code>read_only: true</code> trên dịch vụ, để bản trên máy chủ không ghi đè được thư mục của ảnh trong lúc khởi động',
+              '<code>read_only: true</code> on the service — locks the container\'s root filesystem so the host bind mount cannot replace the image\'s directory at start',
+              '<code>read_only: true</code> trên dịch vụ — khoá hệ thống file gốc của container để bind mount từ máy chủ không thay thế được thư mục của ảnh lúc khởi động',
             ),
             B(
-              '<code>- ./node_modules:/app/node_modules</code>, binding the host copy in so both sides agree on one directory',
-              '<code>- ./node_modules:/app/node_modules</code>, bind bản trên máy chủ vào để hai phía thống nhất một thư mục',
+              '<code>- ./node_modules:/app/node_modules</code> — mounts the host folder explicitly so Docker merges both trees and keeps packages visible inside the container',
+              '<code>- ./node_modules:/app/node_modules</code> — gắn tường minh thư mục máy chủ để Docker gộp hai cây thư mục và giữ các gói hiện ra trong container',
             ),
             B(
               'Nothing in Compose can fix it; the dependencies must be reinstalled inside the container on every start',
               'Không có gì trong Compose chữa được; phải cài lại thư viện bên trong container ở mỗi lần khởi động',
             ),
             B(
-              '<code>- /app/node_modules</code> — an anonymous VOLUME mounted deeper than the bind, so it wins at that path and, being a volume, receives the image\'s copy on first use',
-              '<code>- /app/node_modules</code> — một VOLUME vô danh gắn sâu hơn cái bind, nên nó thắng ở đường dẫn đó và, vì là volume, được chép bản của ảnh vào ở lần dùng đầu',
+              '<code>- /app/node_modules</code> — a deeper anonymous volume that overrides that path and copies the image\'s files in on first use',
+              '<code>- /app/node_modules</code> — một volume vô danh gắn sâu hơn, ghi đè đường dẫn đó và nhận bản chép từ ảnh ở lần dùng đầu',
             ),
           ],
           correct: 3,
@@ -1439,8 +1439,8 @@ export default {
               'Hợp lệ — <code>tar</code> mở mỗi file một lần và đọc nguyên tử, nên kho lưu là một bản chụp nhất quán tại một thời điểm',
             ),
             B(
-              'Likely a torn snapshot: files were copied while the engine was writing them, so it may restore, may restore wrong, or may refuse to start — use <code>pg_dump</code> on a live database, or stop the engine first',
-              'Nhiều khả năng là một ảnh chụp rách: file bị chép trong lúc engine đang ghi vào chúng, nên nó có thể khôi phục được, khôi phục sai, hoặc không chịu khởi động — hãy dùng <code>pg_dump</code> trên cơ sở dữ liệu đang sống, hoặc dừng engine trước',
+              'Likely a torn snapshot: files were copied while Postgres was writing them, so it may restore wrong or refuse to start',
+              'Có thể là ảnh chụp rách: file bị chép lúc Postgres đang ghi, nên nó có thể khôi phục sai hoặc không khởi động nổi',
             ),
             B(
               'Valid, because PostgreSQL is crash-safe: restoring the archive is equivalent to recovering from a power cut, which the WAL handles',
@@ -1486,8 +1486,8 @@ export default {
           ),
           options: [
             B(
-              'The first pair is on the DEFAULT bridge, which has no embedded DNS; a user-defined network runs a resolver at <code>127.0.0.11</code> that maps container names to current addresses',
-              'Cặp đầu nằm trên bridge MẶC ĐỊNH, vốn không có DNS nhúng; một mạng tự tạo thì chạy một bộ phân giải ở <code>127.0.0.11</code> ánh xạ tên container sang địa chỉ hiện tại',
+              'The default bridge has no embedded DNS, whereas a user-defined network runs Docker\'s internal resolver for container names',
+              'Mạng bridge mặc định không có DNS nhúng, còn mạng tự tạo chạy bộ phân giải nội bộ của Docker cho tên container',
             ),
             B(
               'Container <code>a</code> published no port, and a name only becomes resolvable once at least one port is published',
@@ -1619,8 +1619,8 @@ export default {
               'Cổng 8000 được công bố ra máy chủ nhưng không mở cho mạng container, nên các container cùng mạng phải dùng cổng đã công bố trên máy chủ',
             ),
             B(
-              'The service is bound to <code>127.0.0.1</code> inside its own network namespace, and loopback there is reachable only from that namespace — it must listen on <code>0.0.0.0</code>',
-              'Dịch vụ đang gắn vào <code>127.0.0.1</code> bên trong network namespace của chính nó, và loopback ở đó chỉ với tới được từ chính namespace ấy — nó phải nghe trên <code>0.0.0.0</code>',
+              'The service listens on <code>127.0.0.1</code>, which is private to its own container namespace; it must bind to <code>0.0.0.0</code> instead',
+              'Dịch vụ đang nghe trên <code>127.0.0.1</code>, chỉ riêng tư trong namespace của container đó; nó cần gắn vào <code>0.0.0.0</code> thay vào đó',
             ),
             B(
               'A firewall between the two containers is dropping the packets, which is why the connection fails rather than timing out',
@@ -1642,8 +1642,8 @@ export default {
           ),
           options: [
             B(
-              'Refused is an answer — the packet arrived and something actively said no, so you have the right host and the wrong port or a dead process; timeout is silence, so a firewall dropped it or the address does not route',
-              'Refused là một câu trả lời — gói tin đã tới nơi và có thứ gì chủ động nói không, nên bạn đúng máy chủ mà sai cổng hoặc tiến trình đã chết; timeout là im lặng, nên hoặc tường lửa đã vứt gói hoặc địa chỉ đó không có đường tới',
+              'Refused means the host replied that nothing listens on that port; timeout means silence from a firewall drop or a missing route',
+              'Refused nghĩa là máy đích đã trả lời nhưng không có gì nghe ở cổng đó; timeout là im lặng do tường lửa vứt gói hay sai tuyến',
             ),
             B(
               'Refused means DNS returned no record, while timeout means DNS returned a record that no longer points at a running container',
@@ -1703,8 +1703,8 @@ export default {
               'Dịch vụ <code>db</code> cần <code>restart: always</code>; không có nó thì lần thử kết nối đầu tiên nhắm vào một container mà Compose đã bỏ cuộc',
             ),
             B(
-              'Plain <code>depends_on</code> orders the container STARTS, not readiness — Postgres takes seconds to accept connections, and only a healthcheck plus <code>condition: service_healthy</code> makes Compose wait for it',
-              '<code>depends_on</code> trần chỉ sắp thứ tự KHỞI ĐỘNG container chứ không sắp mức sẵn sàng — Postgres mất vài giây mới nhận kết nối, và chỉ một healthcheck cộng <code>condition: service_healthy</code> mới khiến Compose chờ nó',
+              'Plain <code>depends_on</code> waits only for container start, not readiness — Compose needs a healthcheck and <code>service_healthy</code> to wait for Postgres',
+              '<code>depends_on</code> trần chỉ chờ container khởi chạy chứ không chờ sẵn sàng — Compose cần healthcheck và <code>service_healthy</code> để chờ Postgres',
             ),
           ],
           correct: 3,
@@ -1919,8 +1919,8 @@ export default {
               'Trình duyệt đang phục vụ một gói JS trong bộ đệm; một lần tải lại cứng hoặc một tham số truy vấn phá đệm là giá trị mới có hiệu lực',
             ),
             B(
-              '<code>NEXT_PUBLIC_*</code> values are substituted into the JavaScript bundle at BUILD time, so they are string literals inside the image and a restart cannot change them — pass it as a build arg, or use a same-origin relative URL',
-              'Giá trị <code>NEXT_PUBLIC_*</code> được thay vào gói JavaScript ngay lúc DỰNG, nên chúng là chuỗi hằng nằm bên trong cái ảnh và khởi động lại không đổi được — hãy truyền nó làm build arg, hoặc dùng một URL tương đối cùng origin',
+              '<code>NEXT_PUBLIC_*</code> values are baked into the JS bundle at build time as static strings, so restarting the container cannot change them',
+              'Giá trị <code>NEXT_PUBLIC_*</code> được nhúng thẳng thành chuỗi tĩnh vào gói JS lúc dựng, nên khởi động lại container không đổi được',
             ),
             B(
               'Compose ignores <code>environment:</code> for any service that also declares a <code>build:</code> section, so the variable never reached the container at all',
@@ -1962,16 +1962,16 @@ export default {
               '137 là mã thoát do chính worker chọn; <code>OOMKilled</code> sẽ là <code>false</code> nếu nó gọi <code>process.exit(0)</code> thay vào đó',
             ),
             B(
-              '137 always means the memory limit, so <code>false</code> would indicate the inspect data was collected before the kernel finished recording the kill',
-              '137 luôn nghĩa là trần bộ nhớ, nên <code>false</code> sẽ cho thấy dữ liệu inspect được thu thập trước khi nhân kịp ghi lại cú giết',
+              '137 always means the memory limit, so <code>false</code> would indicate <code>docker inspect</code> ran before the kernel finished recording the kill',
+              '137 luôn nghĩa là vượt trần bộ nhớ, nên <code>false</code> cho thấy dữ liệu <code>docker inspect</code> được lấy trước khi nhân kịp ghi nhận cú giết',
             ),
             B(
               '137 is a failed healthcheck after three retries; <code>false</code> would mean the healthcheck passed and something else stopped the container',
               '137 là một healthcheck hỏng sau ba lần thử; <code>false</code> sẽ nghĩa là healthcheck đã qua và có thứ khác dừng container',
             ),
             B(
-              '137 is 128+9, so SIGKILL; <code>true</code> pins it on the container\'s own cgroup memory limit, while <code>false</code> would point at something else sending SIGKILL — a <code>docker kill</code>, or a <code>stop</code> that outlasted its grace period',
-              '137 là 128+9, tức SIGKILL; <code>true</code> chốt nguyên nhân là chính trần bộ nhớ cgroup của container, còn <code>false</code> sẽ chỉ sang một thứ khác đã gửi SIGKILL — một lệnh <code>docker kill</code>, hoặc một lệnh <code>stop</code> hết thời gian ân hạn',
+              '137 is SIGKILL (128+9); <code>true</code> means cgroup OOM killed it, while <code>false</code> means another SIGKILL such as <code>docker kill</code> or stop timeout',
+              '137 là SIGKILL (128+9); <code>true</code> do chạm trần RAM cgroup, còn <code>false</code> là SIGKILL khác như <code>docker kill</code> hay hết ân hạn <code>stop</code>',
             ),
           ],
           correct: 3,
@@ -1999,8 +1999,8 @@ export default {
           ),
           options: [
             B(
-              'Container log files are not images, layers or volumes, so they appear in none of <code>system df</code>\'s categories, and <code>map[]</code> means no rotation is configured — reclaim it with <code>truncate -s 0</code>, not <code>rm</code>',
-              'File log của container không phải ảnh, tầng hay volume, nên chúng không nằm trong hạng mục nào của <code>system df</code>, và <code>map[]</code> nghĩa là chưa cấu hình xoay vòng — hãy lấy lại chỗ bằng <code>truncate -s 0</code>, không phải <code>rm</code>',
+              'Container logs are absent from <code>system df</code> and <code>map[]</code> means no rotation is configured — reclaim the space with <code>truncate -s 0</code>, not <code>rm</code>',
+              'Log container không nằm trong <code>system df</code> và <code>map[]</code> nghĩa là chưa đặt xoay vòng — giải phóng chỗ bằng <code>truncate -s 0</code>, không dùng <code>rm</code>',
             ),
             B(
               'The <code>json-file</code> driver rotates at 100MB by default, so a 4.1GB file means the driver has crashed and the container must be recreated to restore logging',
@@ -2079,8 +2079,8 @@ export default {
               'Rằng cái ảnh sẽ khởi động và phục vụ được, vì mọi chỉ thị có thể hỏng đều đã được thực thi bên trong một container thật',
             ),
             B(
-              'Only that the instructions ran without error — architecture, libc compatibility and whether the process starts at all are unverified, so add one <code>docker run</code> smoke check before pushing',
-              'Chỉ rằng các chỉ thị đã chạy mà không lỗi — kiến trúc, tương thích libc và việc tiến trình có khởi động nổi hay không đều CHƯA được kiểm, nên hãy thêm một lệnh <code>docker run</code> chốt kiểm trước khi đẩy',
+              'Only that the build instructions succeeded — target architecture, libc compatibility, and whether the app even starts remain unverified',
+              'Chỉ rằng các bước dựng đã chạy không lỗi — kiến trúc đích, tương thích libc và khả năng khởi chạy của ứng dụng đều chưa được kiểm',
             ),
             B(
               'That the image matches the deployment target\'s architecture, because BuildKit refuses to export a platform the local daemon cannot execute',

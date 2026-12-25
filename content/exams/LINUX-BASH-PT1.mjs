@@ -336,8 +336,8 @@ export default {
           ),
           options: [
             B(
-              'Nothing under <code>/proc</code> exists on disk: the kernel generates the content at the moment you read it, so there is no stored length for <code>ls</code> to report and it prints 0, while <code>wc</code> counts the bytes actually produced',
-              'Không thứ gì dưới <code>/proc</code> nằm trên đĩa: kernel sinh ra nội dung ngay lúc bạn đọc, nên không có độ dài nào được lưu để <code>ls</code> báo và nó in 0, còn <code>wc</code> đếm đúng số byte thật sự được sinh ra',
+              'Files under <code>/proc</code> do not exist on disk: the kernel generates the content on each read, so <code>ls</code> has no stored length to report and shows 0, while <code>wc</code> counts the bytes produced',
+              'Các file dưới <code>/proc</code> không nằm trên đĩa: kernel sinh nội dung mỗi lần đọc, nên <code>ls</code> không có độ dài lưu trữ để báo và hiện 0, còn <code>wc</code> đếm số byte được sinh ra',
             ),
             B(
               'The file is compressed on disk, so <code>ls -l</code> reports the compressed size (which rounds to 0 for a file this small) while <code>wc -c</code> reports the size after the kernel has transparently decompressed it for the reader',
@@ -392,8 +392,8 @@ export default {
               'GNU sed hiểu <code>-i</code> cùng chuỗi rỗng là yêu cầu sửa tại chỗ không sao lưu, rồi hỏng chỉ vì <code>f.txt</code> đã bị mở để ghi bởi phép chuyển hướng mà <code>-i</code> tự dựng bên trong',
             ),
             B(
-              'On GNU sed the backup suffix must be glued to the flag (<code>-i.bak</code>), so the empty string became the <em>script</em>, <code>s/alpha/beta/</code> became a filename it could not open, and <code>f.txt</code> was processed by an empty script — left byte for byte unchanged',
-              'Với GNU sed, hậu tố sao lưu phải dính liền vào cờ (<code>-i.bak</code>), nên chuỗi rỗng trở thành <em>chương trình sed</em>, còn <code>s/alpha/beta/</code> thành một tên file mà nó không mở được, và <code>f.txt</code> bị xử lý bởi một chương trình rỗng — giữ nguyên từng byte',
+              'GNU sed requires any backup suffix to attach to <code>-i</code> (<code>-i.bak</code>), so the empty string became the <em>script</em>, <code>s/alpha/beta/</code> became a file it could not open, and <code>f.txt</code> stayed unchanged',
+              'GNU sed đòi hậu tố sao lưu phải dính liền vào cờ <code>-i</code> (<code>-i.bak</code>), nên chuỗi rỗng trở thành <em>chương trình sed</em>, <code>s/alpha/beta/</code> thành tên file không mở được, và <code>f.txt</code> giữ nguyên',
             ),
             B(
               'GNU sed silently created a backup file named <code>s/alpha/beta/</code> in the current directory and then could not reopen it, leaving the original untouched but the directory polluted with a stray backup',
@@ -507,8 +507,8 @@ export default {
               'Vì <code>cd</code> là lệnh dựng sẵn của shell chứ không phải chương trình trong <code>/usr/bin</code>, và lệnh dựng sẵn nhận nguyên dòng chưa cắt, thứ mà nó từ chối mỗi khi có khoảng trắng',
             ),
             B(
-              'Because the shell splits the line on whitespace <em>before</em> <code>cd</code> runs, so <code>cd</code> is handed two separate arguments, <code>My</code> and <code>Documents</code>. Quote it — <code>cd "My Documents"</code> — and it is one argument again',
-              'Vì shell cắt dòng lệnh theo khoảng trắng TRƯỚC khi <code>cd</code> chạy, nên <code>cd</code> nhận được hai tham số tách rời là <code>My</code> và <code>Documents</code>. Bọc nháy — <code>cd "My Documents"</code> — thì nó lại là một tham số',
+              'Because the shell splits unquoted words on whitespace <em>before</em> <code>cd</code> runs, handing it <code>My</code> and <code>Documents</code> as two separate arguments; quoting keeps it as one path',
+              'Vì shell cắt các từ không bọc nháy theo khoảng trắng TRƯỚC khi <code>cd</code> chạy, truyền cho nó hai tham số tách rời <code>My</code> và <code>Documents</code>; bọc nháy sẽ giữ thành một đường dẫn',
             ),
           ],
           correct: 3,
@@ -592,7 +592,7 @@ export default {
             ),
             B(
               '<code>/sbin</code> — it is reserved for locally added administrative commands, which is what a deploy or maintenance script is, and its symlink target inherits root-only permissions automatically',
-              '<code>/sbin</code> — nó dành riêng cho các lệnh quản trị thêm vào tại chỗ, đúng loại của một script deploy hay bảo trì, và đích liên kết của nó tự thừa kế quyền chỉ-root',
+              '<code>/sbin</code> — nó dành riêng cho các lệnh quản trị thêm vào tại chỗ, đúng loại của một script deploy hay bảo trì, và thư mục đích của liên kết đó tự động thừa kế quyền chỉ dành cho root',
             ),
           ],
           correct: 0,
@@ -718,8 +718,8 @@ export default {
               'Vì <code>mkdir</code> trơ trọi tạo thư mục với chế độ 000 khi nó đã tồn tại, nên các lệnh ghi sau đó hỏng với Permission denied trừ khi <code>-p</code> sửa lại chế độ',
             ),
             B(
-              'Because <code>-p</code> succeeds with exit status 0 when the directory already exists. The script therefore runs correctly the second time — and with <code>set -e</code>, plain <code>mkdir</code> would abort the whole run on its non-zero status',
-              'Vì <code>-p</code> trả về mã thoát 0 khi thư mục đã tồn tại. Nhờ vậy script chạy đúng ở lần thứ hai — còn với <code>set -e</code> thì <code>mkdir</code> trơ trọi sẽ làm cả lượt chạy dừng lại vì mã thoát khác 0',
+              'Because <code>-p</code> succeeds with exit status 0 when the directory already exists, so re-running the script works — whereas plain <code>mkdir</code> returns 1 and aborts a <code>set -e</code> script',
+              'Vì <code>-p</code> trả về mã thoát 0 khi thư mục đã tồn tại, nên chạy lại script vẫn ổn — còn <code>mkdir</code> trơ trọi trả về mã 1 và làm dừng hẳn script khi bật <code>set -e</code>',
             ),
           ],
           correct: 3,
@@ -750,8 +750,8 @@ export default {
           ),
           options: [
             B(
-              'Braces are pure text generation and never look at the disk, so they produce three names that do not exist; a glob is matched against real files, and in default bash a glob matching nothing is passed through literally',
-              'Ngoặc nhọn là phép sinh văn bản thuần và không bao giờ nhìn vào đĩa, nên nó cho ra ba cái tên không hề tồn tại; còn glob thì được đối chiếu với file thật, và trong bash mặc định, một glob không khớp gì sẽ được truyền qua nguyên văn',
+              'Braces generate text without checking the disk, so those names need not exist; a glob matches real files and passes through literally in default bash when none match',
+              'Ngoặc nhọn sinh chữ mà không nhìn đĩa nên các tên đó không cần tồn tại; còn glob đối chiếu file thật và truyền qua nguyên văn trong bash mặc định khi không khớp gì',
             ),
             B(
               'Both forms read the directory, but braces fall back to generating text when the directory is empty while globs do not, which is why only the brace form produced output here',
@@ -852,8 +852,8 @@ export default {
               'Hai lượt chạy hành xử khác nhau vì shell không tương tác đặt <code>POSIXLY_CORRECT</code>, và dưới đó <code>-maxdepth</code> trở thành có vị trí và chỉ lọc những phép thử viết sau nó',
             ),
             B(
-              'The option still applies to the whole expression in both runs — only the <em>warning</em> is suppressed when stdin is not a terminal. So the safety net you rely on while typing disappears in scripts and in CI, exactly where nobody is watching',
-              'Tuỳ chọn vẫn áp dụng cho toàn bộ biểu thức ở cả hai lượt — chỉ có CẢNH BÁO bị chặn khi stdin không phải terminal. Nghĩa là cái lưới an toàn bạn dựa vào lúc gõ tay sẽ biến mất trong script và trong CI, đúng chỗ không ai đang nhìn',
+              'The option still applies to the whole expression in both runs — only the <em>warning</em> is suppressed without a TTY on stdin, so warnings you see interactively vanish in scripts and CI',
+              'Tuỳ chọn vẫn áp dụng cho toàn bộ biểu thức ở cả hai lượt — chỉ CẢNH BÁO bị tắt khi stdin không có TTY, nên cảnh báo thấy lúc gõ tay sẽ biến mất trong script và CI',
             ),
             B(
               'find only emits warnings when it can colour them, so redirecting output removes them; piping through <code>cat -v</code> or <code>less -R</code> brings the warning back without changing what the command does',
@@ -904,8 +904,8 @@ export default {
               'Vì <code>-print0</code> thoát dấu cách thành <code>\\040</code> còn <code>-0</code> giải thoát lại, một cách mã hoá cũng bao luôn xuống dòng, tab và mọi ký tự phân tách khác mà tên file có thể chứa',
             ),
             B(
-              'Because the default separator is a newline and a space is a word break, both of which are legal inside a filename. <code>-print0</code> ends each path with a NUL byte and <code>-0</code> splits on that — the one byte a filename can never contain',
-              'Vì dấu phân tách mặc định là ký tự xuống dòng còn dấu cách thì ngắt từ, mà cả hai đều hợp lệ bên trong một tên file. <code>-print0</code> kết thúc mỗi đường dẫn bằng một byte NUL và <code>-0</code> cắt theo byte đó — byte duy nhất tên file không bao giờ chứa được',
+              'Because <code>xargs</code> normally splits on spaces and newlines, both legal in filenames, while <code>-print0</code> and <code>-0</code> separate paths with NUL — the only byte a path cannot contain',
+              'Vì <code>xargs</code> mặc định cắt theo dấu cách và xuống dòng, vốn đều hợp lệ trong tên file, còn <code>-print0</code> và <code>-0</code> ngăn đường dẫn bằng byte NUL — byte duy nhất đường dẫn không thể chứa',
             ),
           ],
           correct: 3,
@@ -938,8 +938,8 @@ export default {
           ),
           options: [
             B(
-              'Because a symlink has its own inode whose entire content is the target <em>path string</em>, and <code>report.txt</code> is ten characters long. The hard link is not a second file at all: it shares inode 988540, which is why both entries show the same number, the same size and a link count of 2',
-              'Vì liên kết tượng trưng có inode riêng mà toàn bộ nội dung là CHUỖI ĐƯỜNG DẪN đích, và <code>report.txt</code> dài đúng mười ký tự. Còn liên kết cứng thì không phải file thứ hai chút nào: nó dùng chung inode 988540, nên hai mục hiện cùng một con số, cùng kích thước, và số liên kết bằng 2',
+              'Because a symlink has its own inode whose entire content is the target <em>path string</em>, and <code>report.txt</code> is ten bytes long — unrelated to the six bytes of data inside the target file',
+              'Vì liên kết tượng trưng có một inode riêng mà toàn bộ nội dung chỉ là CHUỖI ĐƯỜNG DẪN đích, và <code>report.txt</code> dài đúng mười byte — không phụ thuộc vào sáu byte dữ liệu trong file đích',
             ),
             B(
               'Because a symlink stores the target path plus a four-byte header identifying it as a link, so its size is always the length of the name it points at plus four, regardless of the target\'s own size',
@@ -956,8 +956,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Measured. Count the characters in <code>report.txt</code> — ten. Lesson 2.4 makes the model explicit: a filename is a pointer to an inode, a hard link is a second pointer to the <em>same</em> inode (so neither name is "the original" and removing one only decrements the count), and a symlink is a tiny separate file whose data is a path resolved at open time. That single model also explains why a deleted-but-open log still consumes disk (lesson 1.4) and why <code>mv</code> within one filesystem is instant (lesson 2.1).',
-            'Đã đo. Đếm số ký tự trong <code>report.txt</code> — mười. Bài 2.4 nói thẳng mô hình: tên file là con trỏ tới một inode, liên kết cứng là con trỏ thứ hai tới CÙNG inode đó (nên không cái tên nào là "bản gốc", và xoá một cái chỉ làm giảm số đếm), còn liên kết tượng trưng là một file nhỏ riêng biệt mà dữ liệu chính là một đường dẫn, được phân giải vào lúc mở. Đúng mô hình đó cũng giải thích vì sao một file log đã xoá mà còn đang mở vẫn ngốn đĩa (bài 1.4), và vì sao <code>mv</code> trong cùng một hệ thống file lại tức thì (bài 2.1).',
+            'Measured. Count the characters in <code>report.txt</code> — ten. Lesson 2.4 makes the model explicit: a filename is a pointer to an inode, a hard link is a second pointer to the <em>same</em> inode (here both <code>backup.txt</code> and <code>report.txt</code> share inode 988540 with the same size and a link count of 2, so neither name is "the original" and removing one only decrements the count), and a symlink is a tiny separate file whose data is a path resolved at open time. That single model also explains why a deleted-but-open log still consumes disk (lesson 1.4) and why <code>mv</code> within one filesystem is instant (lesson 2.1).',
+            'Đã đo. Đếm số ký tự trong <code>report.txt</code> — mười. Bài 2.4 nói thẳng mô hình: tên file là con trỏ tới một inode, liên kết cứng là con trỏ thứ hai tới CÙNG inode đó (ở đây cả <code>backup.txt</code> và <code>report.txt</code> dùng chung inode 988540 với cùng kích thước và số liên kết bằng 2, nên không cái tên nào là "bản gốc", và xoá một cái chỉ làm giảm số đếm), còn liên kết tượng trưng là một file nhỏ riêng biệt mà dữ liệu chính là một đường dẫn, được phân giải vào lúc mở. Đúng mô hình đó cũng giải thích vì sao một file log đã xoá mà còn đang mở vẫn ngốn đĩa (bài 1.4), và vì sao <code>mv</code> trong cùng một hệ thống file lại tức thì (bài 2.1).',
           ),
         }),
 
@@ -1091,8 +1091,8 @@ export default {
               'Phép khai triển số học <code>$(( ))</code> không dùng được bên trong vòng <code>while</code> đọc từ ống dẫn, nên mỗi phép gán cho ra chuỗi rỗng và bash đặt lại biến về 0',
             ),
             B(
-              'Every stage of a pipeline runs in its own subshell. The loop really did count to 4 — in a forked child process, whose memory vanished when it exited. The parent\'s <code>count</code> was never touched',
-              'Mỗi khâu của chuỗi ống chạy trong một shell con riêng. Vòng lặp có đếm tới 4 thật — nhưng trong một tiến trình con đã fork ra, và bộ nhớ của nó biến mất khi nó thoát. Biến <code>count</code> của tiến trình cha chưa hề bị đụng tới',
+              'Each pipeline stage runs in its own subshell, so the loop incremented <code>count</code> to 4 inside a child process that vanished on exit, leaving the parent\'s <code>count</code> untouched',
+              'Mỗi khâu ống dẫn chạy trong shell con riêng, nên vòng lặp tăng <code>count</code> lên 4 ở tiến trình con rồi mất khi thoát, không chạm tới <code>count</code> của shell cha',
             ),
           ],
           correct: 3,
@@ -1173,8 +1173,8 @@ export default {
               '<code>grep</code> trơ trọi vô hiệu hoá lượng từ đó vì cái mẫu được bọc trong nháy kép; nháy đơn sẽ giữ lại nó và khi đó hai lệnh cho ra cùng hai dòng',
             ),
             B(
-              'Plain <code>grep</code> speaks BRE, in which <code>?</code> is an ordinary character with no special meaning — so it searched for the seven-character text <code>colou?r</code> and found the one line that contains it. <code>-E</code> switches to ERE, where <code>?</code> means "optional"',
-              '<code>grep</code> trơ trọi nói phương ngữ BRE, trong đó <code>?</code> là một ký tự thường không mang nghĩa đặc biệt — nên nó đi tìm đúng đoạn chữ bảy ký tự <code>colou?r</code> và thấy đúng cái dòng chứa nó. Còn <code>-E</code> chuyển sang ERE, nơi <code>?</code> nghĩa là "có hoặc không"',
+              'Plain <code>grep</code> uses BRE, where an unescaped <code>?</code> is an ordinary character, so it searched for the literal text <code>colou?r</code> and found only that line; <code>-E</code> switches to ERE, where <code>?</code> makes the preceding <code>u</code> optional',
+              '<code>grep</code> trơ trọi dùng BRE, coi <code>?</code> chưa thoát là ký tự thường nên nó đi tìm đúng chuỗi <code>colou?r</code> nguyên văn và chỉ khớp dòng đó; <code>-E</code> chuyển sang ERE, nơi <code>?</code> làm chữ <code>u</code> đứng trước thành tuỳ chọn',
             ),
             B(
               'Plain <code>grep</code> anchors every pattern to the whole line unless <code>-E</code> is given, so only an exact whole-line match can succeed and <code>color</code> is too short to qualify',
@@ -1227,8 +1227,8 @@ export default {
               '<code>cut</code> đếm trường từ 0 còn <code>awk</code> đếm từ 1, nên hai lệnh đang hỏi hai cột khác nhau và dòng trống chỉ là cột 2 của hàng đầu tiên',
             ),
             B(
-              '<code>cut</code> treats <em>every single</em> delimiter as a separator, so two consecutive spaces mean an empty field between them; <code>awk</code>\'s default splitting collapses runs of whitespace, which is why it lands on the column a human would call the third',
-              '<code>cut</code> coi TỪNG dấu phân tách một là một chỗ ngắt, nên hai dấu cách liền nhau nghĩa là có một trường rỗng ở giữa; còn phép cắt mặc định của <code>awk</code> gộp các dãy khoảng trắng lại, nên nó rơi đúng vào cái cột mà con người gọi là cột thứ ba',
+              '<code>cut</code> treats <em>every</em> space as a delimiter, so adjacent spaces create empty fields between them; <code>awk</code>\'s default splitting collapses runs of whitespace into one separator and lands on the third column',
+              '<code>cut</code> coi TỪNG dấu cách một là một dấu phân tách, nên hai dấu cách liền nhau tạo ra một trường rỗng ở giữa; còn <code>awk</code> mặc định gộp các dãy khoảng trắng thành một chỗ ngắt nên rơi đúng vào cột thứ ba',
             ),
             B(
               '<code>cut</code> reads the file in binary mode and stops at the first byte it cannot classify, so the alignment padding truncates the first line and shifts every field on the lines that follow',
@@ -1299,8 +1299,8 @@ export default {
           ),
           options: [
             B(
-              'The default separator collapses runs of whitespace into one break, so four spaces still yield three fields — but setting <code>-F,</code> switches to a strict single-character separator, where two commas in a row really do mean an empty field 2',
-              'Dấu phân tách mặc định gộp các dãy khoảng trắng thành một chỗ ngắt, nên bốn dấu cách vẫn cho ba trường — nhưng đặt <code>-F,</code> là chuyển sang dấu phân tách một ký tự nghiêm ngặt, nơi hai dấu phẩy liền nhau thật sự nghĩa là trường 2 rỗng',
+              'The default separator collapses runs of whitespace into one break, while <code>-F,</code> switches to a strict single-character split, so two commas in a row produce an empty field 2',
+              'Dấu phân tách mặc định gộp cả dãy khoảng trắng thành một chỗ ngắt, còn <code>-F,</code> chuyển sang cắt đúng từng ký tự, nên hai dấu phẩy liền nhau tạo ra trường 2 rỗng',
             ),
             B(
               '<code>NF</code> always reports the number of separators plus one regardless of content, so both lines report 3 by coincidence; the empty field 2 in the first case comes from awk trimming a trailing separator',
@@ -1424,8 +1424,8 @@ export default {
               'Chữ <code>X</code> hoa đẩy quyết định sang cho <code>umask</code>, nên kết quả phụ thuộc vào shell đã chạy lệnh; ở đây <code>umask 022</code> tình cờ bóc bit chạy khỏi file JSON và giữ lại cho script',
             ),
             B(
-              'Capital <code>X</code> grants execute <em>only</em> to directories and to files that already have some execute bit set. Directories get their traversal bit, existing scripts keep theirs, and plain data files are left alone — in one command that is safe to re-run',
-              'Chữ <code>X</code> hoa CHỈ cấp quyền chạy cho thư mục và cho những file vốn đã có ít nhất một bit chạy. Thư mục nhận bit đi xuyên, script cũ giữ nguyên bit của mình, còn file dữ liệu thuần thì để yên — gói trong một câu lệnh chạy lại nhiều lần vẫn an toàn',
+              'Capital <code>X</code> grants execute <em>only</em> to directories and to files that already have an execute bit set, so directories get their traversal bit, existing scripts keep theirs, and plain data files stay untouched',
+              'Chữ <code>X</code> hoa CHỈ cấp quyền chạy cho thư mục và những file vốn đã có ít nhất một bit chạy, nên thư mục nhận bit đi xuyên, script cũ giữ nguyên bit của mình, còn file dữ liệu thuần được để nguyên',
             ),
             B(
               'Capital <code>X</code> is the symbolic spelling of the setgid bit, so it replaces the leading digit in a four-digit <code>chmod</code>; the executable bits in the output come from the <code>rw</code> and <code>r</code> clauses instead',
@@ -1558,8 +1558,8 @@ export default {
               'Cái script quá nhỏ để được nạp với đặc quyền nâng cao: kernel chỉ áp dụng setuid cho file lớn hơn một ngưỡng kích thước, thứ mà file nhị phân 48 KB vượt qua còn script 61 byte thì không',
             ),
             B(
-              'Linux <b>ignores</b> the setuid bit on interpreted scripts entirely — <code>chmod</code> reports no error and <code>ls -l</code> shows the <code>s</code>, but the script simply runs with the caller\'s own privileges. The reason is an unclosable race between the kernel checking the file and the interpreter opening it',
-              'Linux BỎ QUA hoàn toàn bit setuid trên script được thông dịch — <code>chmod</code> không báo lỗi nào và <code>ls -l</code> vẫn hiện chữ <code>s</code>, nhưng script đơn giản là chạy với đặc quyền của chính người gọi. Lý do là một điều kiện tranh chấp không thể đóng được giữa lúc kernel kiểm tra file và lúc trình thông dịch mở nó',
+              'Linux <b>ignores</b> the setuid bit on interpreted scripts due to an open-time race condition — <code>chmod</code> reports no error and <code>ls -l</code> still shows <code>s</code>, yet the script runs with the caller\'s own privileges',
+              'Linux BỎ QUA bit setuid trên script được thông dịch để tránh điều kiện tranh chấp lúc mở file — <code>chmod</code> không báo lỗi và <code>ls -l</code> vẫn hiện <code>s</code>, nhưng script chạy với đặc quyền của chính người gọi',
             ),
             B(
               'The script needs the setuid bit on its interpreter, not on itself: running <code>chmod 4755 /bin/bash</code> would make it behave like the binary, which is the documented way to write privileged scripts',
@@ -1572,8 +1572,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Measured with both files side by side, run as a real unprivileged user: the copied binary reported uid 0 and the script reported 1000. Lesson 4.3 makes the point that the bit here is not a subtle risk — it is inert, which is worse in one specific way: it looks like it worked. If a user genuinely needs one privileged action, the answer is a narrow <code>sudo</code> rule (<code>deploy ALL = (root) NOPASSWD: /bin/systemctl restart myapp</code>), which is auditable, revocable and appears in the logs. A setuid binary is none of those things, which is also why <code>find / -perm -4000 -type f 2&gt;/dev/null</code> is worth running once on any server you inherit.',
-            'Đo với cả hai file đặt cạnh nhau, chạy bằng một người dùng thường thật: bản nhị phân sao chép báo uid 0 còn script báo 1000. Bài 4.3 nêu rõ rằng bit ở đây không phải một rủi ro tinh vi — nó VÔ TÁC DỤNG, và điều đó tệ hơn ở đúng một điểm: nó trông như đã ăn. Nếu một người dùng thật sự cần đúng một hành động có đặc quyền thì câu trả lời là một luật <code>sudo</code> hẹp (<code>deploy ALL = (root) NOPASSWD: /bin/systemctl restart myapp</code>), thứ kiểm toán được, thu hồi được và có ghi vào log. Một file nhị phân setuid thì không có gì trong số đó, và đó cũng là lý do nên chạy <code>find / -perm -4000 -type f 2&gt;/dev/null</code> một lần trên mọi máy chủ bạn tiếp quản.',
+            'Measured with both files side by side, run as a real unprivileged user: the copied binary reported uid 0 and the script reported 1000. The kernel ignores setuid on <code>#!</code> scripts because of an unclosable race condition between the kernel checking the script and the interpreter reopening it. Lesson 4.3 makes the point that the bit here is not a subtle risk — it is inert, which is worse in one specific way: it looks like it worked. If a user genuinely needs one privileged action, the answer is a narrow <code>sudo</code> rule (<code>deploy ALL = (root) NOPASSWD: /bin/systemctl restart myapp</code>), which is auditable, revocable and appears in the logs. A setuid binary is none of those things, which is also why <code>find / -perm -4000 -type f 2&gt;/dev/null</code> is worth running once on any server you inherit.',
+            'Đo với cả hai file đặt cạnh nhau, chạy bằng một người dùng thường thật: bản nhị phân sao chép báo uid 0 còn script báo 1000. Kernel bỏ qua setuid trên script <code>#!</code> vì có một điều kiện tranh chấp không thể đóng được giữa lúc kernel kiểm tra script và lúc trình thông dịch mở lại nó. Bài 4.3 nêu rõ rằng bit ở đây không phải một rủi ro tinh vi — nó VÔ TÁC DỤNG, và điều đó tệ hơn ở đúng một điểm: nó trông như đã ăn. Nếu một người dùng thật sự cần đúng một hành động có đặc quyền thì câu trả lời là một luật <code>sudo</code> hẹp (<code>deploy ALL = (root) NOPASSWD: /bin/systemctl restart myapp</code>), thứ kiểm toán được, thu hồi được và có ghi vào log. Một file nhị phân setuid thì không có gì trong số đó, và đó cũng là lý do nên chạy <code>find / -perm -4000 -type f 2&gt;/dev/null</code> một lần trên mọi máy chủ bạn tiếp quản.',
           ),
         }),
 
@@ -1614,8 +1614,8 @@ export default {
               'Nó đánh dấu thư mục là tạm thời, nên nội dung bị xoá khi khởi động lại và trong lúc chờ thì mọi lệnh xoá lẻ bị từ chối để giữ việc dọn dẹp nhất quán',
             ),
             B(
-              'It keeps the directory world-writable but restricts <em>removal</em>: you may remove or rename an entry only if you own the entry, own the directory, or are root. Any directory you make world-writable should have it',
-              'Nó giữ thư mục vẫn cả thế giới ghi được nhưng hạn chế việc XOÁ: bạn chỉ được xoá hay đổi tên một mục nếu bạn sở hữu mục đó, sở hữu thư mục đó, hoặc là root. Mọi thư mục bạn để cả thế giới ghi được đều nên có bit này',
+              'It keeps the directory world-writable for creating files, but restricts <em>removal</em>: you may delete or rename an entry only if you own the entry, own the directory, or are root',
+              'Nó giữ thư mục cho mọi người tạo file, nhưng hạn chế việc XOÁ: bạn chỉ được xoá hay đổi tên một mục nếu bạn sở hữu mục đó, sở hữu thư mục đó, hoặc là root',
             ),
             B(
               'It turns off the <code>w</code> bit for the "other" class at delete time only, so writes to existing files still work but creating and deleting entries requires membership in the directory\'s group',
@@ -1676,8 +1676,8 @@ export default {
               'Cả hai file đều ổn và hỏng hóc đến từ việc hệ thống file được gắn kết với <code>noexec</code>; hai mã thoát khác nhau chỉ là hai thông báo khác nhau mà tuỳ chọn gắn kết đó sinh ra cho script và cho file nhị phân',
             ),
             B(
-              '<code>noexec.sh</code> lacks the execute bit, so the kernel refuses to run it (126) — fix with <code>chmod +x</code>. <code>crlf.sh</code> has the bit but its shebang ends in a carriage return, so the kernel looks for an interpreter literally named <code>/bin/bash\\r</code> and finds none (127) — fix with <code>dos2unix</code> or <code>tr -d</code>',
-              '<code>noexec.sh</code> thiếu bit chạy nên kernel từ chối chạy nó (126) — chữa bằng <code>chmod +x</code>. Còn <code>crlf.sh</code> có bit đó nhưng dòng shebang của nó kết thúc bằng một ký tự về đầu dòng, nên kernel đi tìm một trình thông dịch tên đúng là <code>/bin/bash\\r</code> và không thấy (127) — chữa bằng <code>dos2unix</code> hoặc <code>tr -d</code>',
+              '<code>noexec.sh</code> lacks the execute bit (126) — fix with <code>chmod +x</code>. <code>crlf.sh</code> has a trailing <code>\\r</code> on its shebang, so the kernel looks for <code>/bin/bash\\r</code> and fails (127) — fix with <code>dos2unix</code> or <code>tr -d</code>',
+              '<code>noexec.sh</code> thiếu bit chạy (126) — sửa bằng <code>chmod +x</code>. Còn <code>crlf.sh</code> dính ký tự <code>\\r</code> ở cuối dòng shebang nên kernel tìm <code>/bin/bash\\r</code> và báo thiếu (127) — sửa bằng <code>dos2unix</code> hoặc <code>tr -d</code>',
             ),
           ],
           correct: 3,

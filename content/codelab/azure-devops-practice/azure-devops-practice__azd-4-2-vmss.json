@@ -1,0 +1,755 @@
+{
+  "trackSlug": "azure-devops-practice",
+  "moduleSlug": "azd-4-2-vmss",
+  "lesson": {
+    "course": "azure-devops",
+    "slug": "azd-4-2-vmss"
+  },
+  "exercises": [
+    {
+      "title": "Which scale sets cannot survive a zone outage?",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "arrays",
+        "worst-case analysis"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>Before peak lab-booking week, you audit LabFlow's Azure VM Scale Sets to verify single-zone fault tolerance. For scale set <em>i</em>, <code>names[i]</code> is its name, <code>zoneCounts[i]</code> lists how many VMs currently run in each availability zone it uses, and <code>requiredVms[i]</code> is the minimum number of VMs needed to serve peak traffic.</p><p>In this simplified model of Azure availability zones (ignoring shared single points of failure such as a single database, bad release, or region-wide outage), a scale set survives a single-zone outage if losing the <strong>one</strong> zone with the most VMs still leaves <strong>at least</strong> <code>requiredVms[i]</code> VMs running. Return the names of all scale sets that are <strong>at risk</strong> (do not survive losing their largest zone), keeping their original input order.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>names</code>, <code>zoneCounts</code>, and <code>requiredVms</code> have the same length. If they are empty, return <code>[]</code>.</li>\n  <li>Every count in <code>zoneCounts[i]</code> and every <code>requiredVms[i]</code> is a non-negative integer. If <code>zoneCounts[i]</code> is empty, surviving VMs is <code>0</code>.</li>\n  <li>Only <strong>one</strong> zone fails at a time: if two zones tie for the largest count (such as <code>[3, 3, 1]</code>), losing one of them still leaves <code>4</code> VMs.</li>\n  <li>A scale set with surviving VMs <strong>equal</strong> to <code>requiredVms[i]</code> is safe, not at risk.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trước tuần cao điểm đặt phòng lab, bạn rà soát các Azure VM Scale Set của LabFlow để kiểm tra khả năng chịu mất một vùng sẵn sàng. Với scale set thứ <em>i</em>, <code>names[i]</code> là tên, <code>zoneCounts[i]</code> là số VM đang chạy ở từng availability zone mà scale set đó dùng, và <code>requiredVms[i]</code> là số VM tối thiểu cần để chịu tải cao điểm.</p><p>Trong mô hình rút gọn này của Azure availability zone (bỏ qua các điểm chết chung như một cơ sở dữ liệu duy nhất, bản phát hành lỗi hay sự cố cả vùng), một scale set trụ được khi mất <strong>một</strong> zone đông VM nhất mà vẫn còn <strong>ít nhất</strong> <code>requiredVms[i]</code> VM chạy. Trả về tên mọi scale set đang <strong>gặp rủi ro</strong> (không trụ được khi mất zone đông nhất), giữ nguyên thứ tự ban đầu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>names</code>, <code>zoneCounts</code> và <code>requiredVms</code> có cùng độ dài. Nếu rỗng, trả về <code>[]</code>.</li>\n  <li>Mọi số trong <code>zoneCounts[i]</code> và <code>requiredVms[i]</code> đều là số nguyên không âm. Nếu <code>zoneCounts[i]</code> rỗng, số VM còn lại là <code>0</code>.</li>\n  <li>Chỉ <strong>một</strong> zone hỏng cùng lúc: nếu hai zone cùng đông nhất (ví dụ <code>[3, 3, 1]</code>), mất một zone vẫn còn <code>4</code> VM.</li>\n  <li>Scale set có số VM còn lại <strong>bằng đúng</strong> <code>requiredVms[i]</code> là an toàn, không tính là rủi ro.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "atRiskScaleSets([\"vmss-labflow-api\",\"vmss-labflow-web\",\"vmss-labflow-worker\"], [[2,2,2],[2,2],[4]], [4,4,2])",
+          "output": "[\"vmss-labflow-web\",\"vmss-labflow-worker\"]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "For each scale set, find both the sum of <code>zoneCounts[i]</code> and the largest single entry <code>maxZone</code> (<code>0</code> if the list is empty).|||Với từng scale set, tìm cả tổng của <code>zoneCounts[i]</code> lẫn phần tử lớn nhất <code>maxZone</code> (là <code>0</code> nếu danh sách rỗng).",
+        "After losing the largest zone, the surviving count is <code>total - maxZone</code>. Add <code>names[i]</code> to the result only when <code>total - maxZone &lt; requiredVms[i]</code>.|||Sau khi mất zone đông nhất, số VM còn lại là <code>total - maxZone</code>. Chỉ thêm <code>names[i]</code> vào kết quả khi <code>total - maxZone &lt; requiredVms[i]</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns names of scale sets where losing the largest zone leaves fewer than requiredVms */\nfunction atRiskScaleSets(names, zoneCounts, requiredVms) {\n  // Write your solution here\n  return [];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function atRiskScaleSets(names, zoneCounts, requiredVms) {\n  const atRisk = [];\n  for (let i = 0; i < names.length; i++) {\n    const counts = zoneCounts[i];\n    let total = 0;\n    let maxZone = 0;\n    for (let j = 0; j < counts.length; j++) {\n      total += counts[j];\n      if (counts[j] > maxZone) maxZone = counts[j];\n    }\n    if (total - maxZone < requiredVms[i]) atRisk.push(names[i]);\n  }\n  return atRisk;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Use this check during capacity reviews before major events: spreading VMs across three zones only protects traffic if the remaining two zones can still carry peak load.</p>",
+      "solutionExplanationHtmlVi": "<p>Dùng phép kiểm này khi rà năng lực trước các đợt cao điểm: rải VM qua ba zone chỉ giữ được dịch vụ khi hai zone còn lại vẫn đủ gánh tải.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: atRiskScaleSets([\"vmss-labflow-api\",\"vmss-labflow-web\",\"vmss-labflow-worker\"], [[2,2,2]...",
+              "vi": "Ca 1"
+            },
+            "goi": "atRiskScaleSets([\"vmss-labflow-api\",\"vmss-labflow-web\",\"vmss-labflow-worker\"], [[2,2,2],[2,2],[4]], [4,4,2])",
+            "mongDoi": [
+              "vmss-labflow-web",
+              "vmss-labflow-worker"
+            ],
+            "du": {
+              "args": [
+                [
+                  "vmss-labflow-api",
+                  "vmss-labflow-web",
+                  "vmss-labflow-worker"
+                ],
+                [
+                  [
+                    2,
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    4
+                  ]
+                ],
+                [
+                  4,
+                  4,
+                  2
+                ]
+              ],
+              "mong": [
+                "vmss-labflow-web",
+                "vmss-labflow-worker"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: atRiskScaleSets([\"vmss-booking\",\"vmss-search\"], [[3,2,2],[4,2,1]], [4,4])",
+              "vi": "Ca 2"
+            },
+            "goi": "atRiskScaleSets([\"vmss-booking\",\"vmss-search\"], [[3,2,2],[4,2,1]], [4,4])",
+            "mongDoi": [
+              "vmss-search"
+            ],
+            "du": {
+              "args": [
+                [
+                  "vmss-booking",
+                  "vmss-search"
+                ],
+                [
+                  [
+                    3,
+                    2,
+                    2
+                  ],
+                  [
+                    4,
+                    2,
+                    1
+                  ]
+                ],
+                [
+                  4,
+                  4
+                ]
+              ],
+              "mong": [
+                "vmss-search"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: atRiskScaleSets([\"vmss-auth\",\"vmss-notify\"], [[3,3,1],[1,1,1]], [4,2])",
+              "vi": "Ca 3"
+            },
+            "goi": "atRiskScaleSets([\"vmss-auth\",\"vmss-notify\"], [[3,3,1],[1,1,1]], [4,2])",
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [
+                  "vmss-auth",
+                  "vmss-notify"
+                ],
+                [
+                  [
+                    3,
+                    3,
+                    1
+                  ],
+                  [
+                    1,
+                    1,
+                    1
+                  ]
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "atRiskScaleSets([], [], [])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [],
+                []
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "atRiskScaleSets([\"vmss-idle\",\"vmss-empty\"], [[],[]], [0,1])",
+            "mongDoi": [
+              "vmss-empty"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "vmss-idle",
+                  "vmss-empty"
+                ],
+                [
+                  [],
+                  []
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "mong": [
+                "vmss-empty"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "atRiskScaleSets([\"vmss-one-zone-zero\",\"vmss-unbalanced\",\"vmss-exact\"], [[5],[5,1,1],[3,3]], [0,3,3])",
+            "mongDoi": [
+              "vmss-unbalanced"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "vmss-one-zone-zero",
+                  "vmss-unbalanced",
+                  "vmss-exact"
+                ],
+                [
+                  [
+                    5
+                  ],
+                  [
+                    5,
+                    1,
+                    1
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                [
+                  0,
+                  3,
+                  3
+                ]
+              ],
+              "mong": [
+                "vmss-unbalanced"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "atRiskScaleSets([\"vmss-zero-zone\",\"vmss-tied-high\"], [[0,4,0],[4,4,0]], [1,4])",
+            "mongDoi": [
+              "vmss-zero-zone"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "vmss-zero-zone",
+                  "vmss-tied-high"
+                ],
+                [
+                  [
+                    0,
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    4,
+                    0
+                  ]
+                ],
+                [
+                  1,
+                  4
+                ]
+              ],
+              "mong": [
+                "vmss-zero-zone"
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "atRiskScaleSets",
+          "kieu": "(string[] names, int[][] zoneCounts, int[] requiredVms) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] atRiskScaleSets(String[] names, int[][] zoneCounts, int[] requiredVms) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def atRiskScaleSets(self, names: List[str], zoneCounts: List[List[int]], requiredVms: List[int]) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking only <code>total &lt; requiredVms[i]</code>: 4 VMs in one zone look enough for a requirement of 4, until that zone goes down and 0 remain.|||Chỉ kiểm <code>total &lt; requiredVms[i]</code>: 4 VM trong một zone trông như đủ cho nhu cầu 4, cho tới khi zone đó sập và còn 0 máy."
+        },
+        {
+          "loi": "Subtracting every zone tied for the maximum instead of only one zone: <code>[3, 3, 1]</code> loses 3 VMs in a single-zone outage, not 6.|||Trừ hết mọi zone cùng đạt mức lớn nhất thay vì chỉ trừ một zone: <code>[3, 3, 1]</code> chỉ mất 3 VM khi sập một zone, không phải 6."
+        },
+        {
+          "loi": "Using <code>&lt;=</code> instead of <code>&lt;</code>, which marks a scale set like <code>[2, 2, 2]</code> needing <code>4</code> VMs as at risk even though 4 survive.|||Dùng <code>&lt;=</code> thay vì <code>&lt;</code>, khiến scale set như <code>[2, 2, 2]</code> cần <code>4</code> VM bị báo rủi ro dù vẫn còn đúng 4 máy."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "availability zone",
+          "vi": "vùng sẵn sàng"
+        },
+        {
+          "en": "VM Scale Set",
+          "vi": "bộ máy ảo co giãn"
+        }
+      ]
+    },
+    {
+      "title": "Simulate VMSS autoscale with cooldown and flapping protection",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 16,
+      "points": 20,
+      "concepts": [
+        "simulation",
+        "integer math",
+        "state machine"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>You are tuning the Azure Monitor autoscale rules for LabFlow's API VM Scale Set before registration opens. Each minute <em>t</em>, the incoming traffic produces a combined CPU load <code>totalLoads[t]</code> across the scale set, so with <code>vms</code> running VMs the average CPU percentage per VM is <code>totalLoads[t] / vms</code>.</p><p>The array <code>policy</code> holds 6 integers: <code>[startVms, minVms, maxVms, outThreshold, inThreshold, cooldownMins]</code>. Starting from <code>vms = startVms</code> with no active cooldown, process each minute <em>t</em> in order and record the resulting VM count at the end of minute <em>t</em>:</p><ul><li>If cooldown is still active (<code>wait &gt; 0</code>), keep <code>vms</code> unchanged and decrease <code>wait</code> by 1.</li><li>Otherwise, check <strong>scale out</strong> first: if average CPU is strictly greater than <code>outThreshold</code> (<code>totalLoads[t] &gt; outThreshold * vms</code>) and <code>vms &lt; maxVms</code>, increase <code>vms</code> by 1 and set <code>wait = cooldownMins</code>.</li><li>Otherwise, check <strong>scale in</strong>: if average CPU is strictly less than <code>inThreshold</code> (<code>totalLoads[t] &lt; inThreshold * vms</code>) and <code>vms &gt; minVms</code>, run Azure's <strong>flapping check</strong> first — estimate average CPU after removing 1 VM. If <code>totalLoads[t] &gt; outThreshold * (vms - 1)</code> (removing 1 VM would immediately trigger scale out), skip scaling in and leave <code>wait = 0</code>. Otherwise, decrease <code>vms</code> by 1 and set <code>wait = cooldownMins</code>.</li><li>If capacity does not change (already at <code>minVms</code> or <code>maxVms</code>, within thresholds, or skipped for flapping), <code>wait</code> stays <code>0</code>.</li></ul><p>This is a simplified model of Azure Monitor autoscale: real Azure aggregates metrics over a lookback window, tracks cooldown per rule, accounts for VM boot time, and runs its own load estimator, while keeping the same core principles (scale out by 1, scale in by 1, cooldown after actual changes, and flapping protection on scale in only).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>If <code>totalLoads</code> is empty, return <code>[]</code>.</li>\n  <li>Valid bounds are guaranteed: <code>1 &lt;= minVms &lt;= startVms &lt;= maxVms &lt;= 100</code>, <code>0 &lt;= inThreshold &lt; outThreshold &lt;= 100</code>, <code>0 &lt;= cooldownMins &lt;= 60</code>, and <code>0 &lt;= totalLoads[t] &lt;= 100000</code>.</li>\n  <li>Use exact integer cross-multiplication (<code>totalLoads[t] &gt; outThreshold * vms</code>, <code>totalLoads[t] &lt; inThreshold * vms</code>, and <code>totalLoads[t] &gt; outThreshold * (vms - 1)</code>) so there is no floating-point rounding error.</li>\n  <li>A cooldown of <code>cooldownMins</code> skips the next <code>cooldownMins</code> minutes after a scaling change; when <code>cooldownMins === 0</code>, consecutive minutes can both scale.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn đang chỉnh luật tự co giãn (Azure Monitor autoscale) cho VM Scale Set chạy API của LabFlow trước giờ mở đăng ký phòng. Ở mỗi phút <em>t</em>, lưu lượng tạo ra tổng tải CPU <code>totalLoads[t]</code> cho cả scale set, nên khi có <code>vms</code> máy đang chạy thì CPU trung bình mỗi máy là <code>totalLoads[t] / vms</code>.</p><p>Mảng <code>policy</code> gồm 6 số nguyên: <code>[startVms, minVms, maxVms, outThreshold, inThreshold, cooldownMins]</code>. Bắt đầu với <code>vms = startVms</code> và chưa có cooldown, xử lý từng phút <em>t</em> theo thứ tự rồi ghi lại số VM ở cuối phút <em>t</em>:</p><ul><li>Nếu đang trong cooldown (<code>wait &gt; 0</code>), giữ nguyên <code>vms</code> và giảm <code>wait</code> đi 1.</li><li>Ngược lại, xét <strong>thêm máy (scale out)</strong> trước: nếu CPU trung bình lớn hơn hẳn <code>outThreshold</code> (<code>totalLoads[t] &gt; outThreshold * vms</code>) và <code>vms &lt; maxVms</code>, tăng <code>vms</code> thêm 1 và đặt <code>wait = cooldownMins</code>.</li><li>Ngược lại, xét <strong>bớt máy (scale in)</strong>: nếu CPU trung bình nhỏ hơn hẳn <code>inThreshold</code> (<code>totalLoads[t] &lt; inThreshold * vms</code>) và <code>vms &gt; minVms</code>, chạy bước <strong>kiểm flapping</strong> của Azure — ước lượng CPU trung bình sau khi bớt 1 máy. Nếu <code>totalLoads[t] &gt; outThreshold * (vms - 1)</code> (bớt xong sẽ bật lại luật thêm máy), bỏ qua lần bớt này và giữ <code>wait = 0</code>. Ngược lại, giảm <code>vms</code> đi 1 và đặt <code>wait = cooldownMins</code>.</li><li>Nếu số máy không đổi (đã chạm <code>minVms</code> hoặc <code>maxVms</code>, tải ở giữa hai ngưỡng, hoặc bị bỏ qua vì flapping), <code>wait</code> giữ nguyên <code>0</code>.</li></ul><p>Đây là mô hình rút gọn của Azure Monitor autoscale: Azure thật gộp số liệu theo cửa sổ thời gian, tính cooldown riêng từng rule, có thời gian khởi động máy và cách ước lượng tải riêng, nhưng giữ đúng các nguyên tắc lõi (thêm/bớt từng máy, cooldown sau mỗi lần đổi thật sự, và kiểm flapping trước khi bớt máy).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Nếu <code>totalLoads</code> rỗng, trả về <code>[]</code>.</li>\n  <li>Đầu vào luôn thoả: <code>1 &lt;= minVms &lt;= startVms &lt;= maxVms &lt;= 100</code>, <code>0 &lt;= inThreshold &lt; outThreshold &lt;= 100</code>, <code>0 &lt;= cooldownMins &lt;= 60</code> và <code>0 &lt;= totalLoads[t] &lt;= 100000</code>.</li>\n  <li>Dùng nhân chéo nguyên chính xác (<code>totalLoads[t] &gt; outThreshold * vms</code>, <code>totalLoads[t] &lt; inThreshold * vms</code> và <code>totalLoads[t] &gt; outThreshold * (vms - 1)</code>) để không bị sai số dấu phẩy động.</li>\n  <li>Cooldown bằng <code>cooldownMins</code> bỏ qua đúng <code>cooldownMins</code> phút kế tiếp sau khi đổi số máy; khi <code>cooldownMins === 0</code>, hai phút liền nhau đều có thể đổi số máy.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "simulateVmssAutoscale([40,80,170,180,177,159,150,120,99,69,50], [2,2,6,70,30,5])",
+          "output": "[2,2,3,3,3,3,3,3,3,2,2]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Keep two state variables: <code>vms = startVms</code> and <code>wait = 0</code>. Push <code>vms</code> to the result array at the end of every minute.|||Giữ hai biến trạng thái: <code>vms = startVms</code> và <code>wait = 0</code>. Đẩy <code>vms</code> vào mảng kết quả ở cuối mỗi phút.",
+        "Compare with cross-multiplication instead of division: average CPU <code>&gt; outThreshold</code> is identical to <code>load &gt; outThreshold * vms</code>.|||So sánh bằng nhân chéo thay vì chia: CPU trung bình <code>&gt; outThreshold</code> tương đương <code>load &gt; outThreshold * vms</code>.",
+        "Set <code>wait = cooldownMins</code> only inside the branches that actually increment or decrement <code>vms</code>.|||Chỉ gán <code>wait = cooldownMins</code> bên trong các nhánh thật sự tăng hoặc giảm <code>vms</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** policy = [startVms, minVms, maxVms, outThreshold, inThreshold, cooldownMins] */\nfunction simulateVmssAutoscale(totalLoads, policy) {\n  // Write your solution here\n  return [];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function simulateVmssAutoscale(totalLoads, policy) {\n  const [startVms, minVms, maxVms, outThreshold, inThreshold, cooldownMins] = policy;\n  let vms = startVms;\n  let wait = 0;\n  const history = [];\n  for (let i = 0; i < totalLoads.length; i++) {\n    const load = totalLoads[i];\n    if (wait > 0) {\n      wait--;\n    } else if (load > outThreshold * vms && vms < maxVms) {\n      vms++;\n      wait = cooldownMins;\n    } else if (load < inThreshold * vms && vms > minVms) {\n      if (load <= outThreshold * (vms - 1)) {\n        vms--;\n        wait = cooldownMins;\n      }\n    }\n    history.push(vms);\n  }\n  return history;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Before deploying new autoscale thresholds to production, test them against a recorded traffic trace so you catch flapping and cooldown blind spots without burning budget or starving users.</p>",
+      "solutionExplanationHtmlVi": "<p>Trước khi đẩy ngưỡng autoscale mới lên production, hãy chạy thử trên dữ liệu tải thật để phát hiện flapping và khoảng mù cooldown mà không làm tăng hoá đơn hay thiếu máy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: simulateVmssAutoscale([40,80,170,180,177,159,150,120,99,69,50], [2,2,6,70,30,5])",
+              "vi": "Ca 1"
+            },
+            "goi": "simulateVmssAutoscale([40,80,170,180,177,159,150,120,99,69,50], [2,2,6,70,30,5])",
+            "mongDoi": [
+              2,
+              2,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              2,
+              2
+            ],
+            "du": {
+              "args": [
+                [
+                  40,
+                  80,
+                  170,
+                  180,
+                  177,
+                  159,
+                  150,
+                  120,
+                  99,
+                  69,
+                  50
+                ],
+                [
+                  2,
+                  2,
+                  6,
+                  70,
+                  30,
+                  5
+                ]
+              ],
+              "mong": [
+                2,
+                2,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                2,
+                2
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: simulateVmssAutoscale([150,150,150,150], [3,2,6,70,68,2])",
+              "vi": "Ca 2"
+            },
+            "goi": "simulateVmssAutoscale([150,150,150,150], [3,2,6,70,68,2])",
+            "mongDoi": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "du": {
+              "args": [
+                [
+                  150,
+                  150,
+                  150,
+                  150
+                ],
+                [
+                  3,
+                  2,
+                  6,
+                  70,
+                  68,
+                  2
+                ]
+              ],
+              "mong": [
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: simulateVmssAutoscale([210,220,230,240], [2,2,3,70,30,1])",
+              "vi": "Ca 3"
+            },
+            "goi": "simulateVmssAutoscale([210,220,230,240], [2,2,3,70,30,1])",
+            "mongDoi": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "du": {
+              "args": [
+                [
+                  210,
+                  220,
+                  230,
+                  240
+                ],
+                [
+                  2,
+                  2,
+                  3,
+                  70,
+                  30,
+                  1
+                ]
+              ],
+              "mong": [
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "simulateVmssAutoscale([], [2,2,6,70,30,5])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [
+                  2,
+                  2,
+                  6,
+                  70,
+                  30,
+                  5
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "simulateVmssAutoscale([140,140,140], [3,2,6,70,68,1])",
+            "mongDoi": [
+              2,
+              2,
+              2
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  140,
+                  140,
+                  140
+                ],
+                [
+                  3,
+                  2,
+                  6,
+                  70,
+                  68,
+                  1
+                ]
+              ],
+              "mong": [
+                2,
+                2,
+                2
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "simulateVmssAutoscale([140,60,141,89], [2,1,4,70,30,0])",
+            "mongDoi": [
+              2,
+              2,
+              3,
+              2
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  140,
+                  60,
+                  141,
+                  89
+                ],
+                [
+                  2,
+                  1,
+                  4,
+                  70,
+                  30,
+                  0
+                ]
+              ],
+              "mong": [
+                2,
+                2,
+                3,
+                2
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "simulateVmssAutoscale([150,500,500,10,10], [3,2,4,70,68,1])",
+            "mongDoi": [
+              3,
+              4,
+              4,
+              3,
+              3
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  150,
+                  500,
+                  500,
+                  10,
+                  10
+                ],
+                [
+                  3,
+                  2,
+                  4,
+                  70,
+                  68,
+                  1
+                ]
+              ],
+              "mong": [
+                3,
+                4,
+                4,
+                3,
+                3
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "simulateVmssAutoscale([300,300,10,10], [2,2,2,70,30,2])",
+            "mongDoi": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  300,
+                  300,
+                  10,
+                  10
+                ],
+                [
+                  2,
+                  2,
+                  2,
+                  70,
+                  30,
+                  2
+                ]
+              ],
+              "mong": [
+                2,
+                2,
+                2,
+                2
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "simulateVmssAutoscale",
+          "kieu": "(int[] totalLoads, int[] policy) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] simulateVmssAutoscale(int[] totalLoads, int[] policy) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def simulateVmssAutoscale(self, totalLoads: List[int], policy: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Skipping the flapping check before scaling in, which causes the scale set to bounce back and forth when <code>inThreshold</code> is close to <code>outThreshold</code>.|||Quên bước kiểm flapping trước khi bớt máy, khiến scale set thêm rồi bớt liên tục khi <code>inThreshold</code> sát <code>outThreshold</code>."
+        },
+        {
+          "loi": "Using <code>&gt;=</code> or <code>&lt;=</code> on thresholds or the flapping check: an estimated post-scale-in CPU of exactly <code>outThreshold</code> does <em>not</em> trigger the strict <code>&gt;</code> scale-out rule.|||Dùng <code>&gt;=</code> hoặc <code>&lt;=</code> cho ngưỡng hoặc bước kiểm flapping: CPU ước lượng sau khi bớt bằng đúng <code>outThreshold</code> <em>không</em> kích hoạt rule thêm máy dạng <code>&gt;</code>."
+        },
+        {
+          "loi": "Starting cooldown even when scaling was blocked at <code>minVms</code>/<code>maxVms</code> or skipped due to flapping.|||Bật cooldown ngay cả khi không đổi được số máy (đã chạm <code>minVms</code>/<code>maxVms</code> hoặc bị chặn do flapping)."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "autoscale",
+          "vi": "tự co giãn"
+        },
+        {
+          "en": "flapping",
+          "vi": "dao động thêm–bớt"
+        },
+        {
+          "en": "cooldown",
+          "vi": "thời gian chờ giữa hai lần co giãn"
+        }
+      ]
+    }
+  ]
+}

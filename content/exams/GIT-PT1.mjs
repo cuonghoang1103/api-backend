@@ -126,21 +126,21 @@ export default {
             'Bạn vừa tạo khoá SSH bằng <code>ssh-keygen -t ed25519</code> và giờ có hai file trong <code>~/.ssh/</code>: <code>id_ed25519</code> và <code>id_ed25519.pub</code>. Bạn dán file nào lên GitHub, và file còn lại là gì?',
           ),
           options: [
-            B('Paste <code>id_ed25519.pub</code>; the file with no extension is the PRIVATE key and is effectively a password — if it leaks, delete the key on GitHub and generate a new pair', 'Dán <code>id_ed25519.pub</code>; file không có phần mở rộng là khoá RIÊNG TƯ và thực chất là một mật khẩu — lộ thì xoá khoá trên GitHub và tạo cặp mới'),
-            B('Paste <code>id_ed25519</code>; the <code>.pub</code> file is only a local checksum that Git uses to detect a corrupted key file on disk', 'Dán <code>id_ed25519</code>; file <code>.pub</code> chỉ là một mã kiểm tra cục bộ để Git phát hiện file khoá bị hỏng trên đĩa'),
-            B('Paste both, in that order — GitHub needs the pair to be able to verify a signature and to encrypt the session', 'Dán cả hai, theo đúng thứ tự đó — GitHub cần cả cặp mới xác minh được chữ ký và mã hoá phiên'),
+            B('Paste <code>id_ed25519.pub</code>; the extensionless file is your private key and stays on your machine like a password', 'Dán <code>id_ed25519.pub</code>; file không có phần mở rộng là khoá riêng tư và ở lại máy bạn như một mật khẩu'),
+            B('Paste <code>id_ed25519</code>; the <code>.pub</code> file is only a local checksum that Git uses to verify key integrity on disk', 'Dán <code>id_ed25519</code>; file <code>.pub</code> chỉ là mã kiểm tra cục bộ để Git xác minh file khoá không bị hỏng trên đĩa'),
+            B('Paste both files in order — GitHub needs the full key pair to verify your signatures and encrypt each SSH session', 'Dán cả hai file theo đúng thứ tự — GitHub cần đủ cả cặp khoá mới xác minh được chữ ký và mã hoá phiên SSH'),
             B('Neither: GitHub reads the key straight from <code>ssh-agent</code> the first time you run <code>git push</code> over SSH', 'Không dán cái nào: GitHub đọc thẳng khoá từ <code>ssh-agent</code> ngay lần đầu bạn chạy <code>git push</code> qua SSH'),
           ],
           correct: 0,
           explanation: EX(
-            'The <code>.pub</code> half is public by design — pasting it into a GitHub settings page, a wiki or a chat is harmless. The file with no extension never leaves your machine. And note the reply that reads like a failure but is a success: <code>ssh -T git@github.com</code> answering <i>"Hi &lt;you&gt;! You\'ve successfully authenticated, but GitHub does not provide shell access."</i> is exactly what a working key looks like — GitHub simply has no shell to give you.',
-            'Nửa <code>.pub</code> vốn dĩ là công khai — dán nó vào trang cài đặt GitHub, một wiki hay một khung chat đều vô hại. File không có phần mở rộng thì không bao giờ rời khỏi máy bạn. Và để ý câu trả lời đọc lên như thất bại nhưng thật ra là thành công: <code>ssh -T git@github.com</code> trả về <i>"Hi &lt;bạn&gt;! You\'ve successfully authenticated, but GitHub does not provide shell access."</i> chính là dấu hiệu khoá đang chạy tốt — GitHub đơn giản là không có shell nào để đưa cho bạn.',
+            'The <code>.pub</code> half is public by design — pasting it into a GitHub settings page, a wiki or a chat is harmless. The file with no extension is your private key and never leaves your machine; if it ever leaks, delete the key on GitHub right away and generate a new pair. And note the reply that reads like a failure but is a success: <code>ssh -T git@github.com</code> answering <i>"Hi &lt;you&gt;! You\'ve successfully authenticated, but GitHub does not provide shell access."</i> is exactly what a working key looks like — GitHub simply has no shell to give you.',
+            'Nửa <code>.pub</code> vốn dĩ là công khai — dán nó vào trang cài đặt GitHub, một wiki hay một khung chat đều vô hại. File không có phần mở rộng là khoá riêng tư và không bao giờ rời khỏi máy bạn; nếu lỡ lộ thì xoá ngay khoá trên GitHub và tạo cặp mới. Và để ý câu trả lời đọc lên như thất bại nhưng thật ra là thành công: <code>ssh -T git@github.com</code> trả về <i>"Hi &lt;bạn&gt;! You\'ve successfully authenticated, but GitHub does not provide shell access."</i> chính là dấu hiệu khoá đang chạy tốt — GitHub đơn giản là không có shell nào để đưa cho bạn.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'On a machine whose global Git config is EMPTY, <code>git init</code> is run in a new folder. What is the name of the branch that is created?' + code(
+            'On Git 2.x with no system or global Git config set, <code>git init</code> is run in a new folder. What is the name of the branch that is created?' + code(
               '$ git init\n' +
               "hint: Using '???' as the name for the initial branch. This default branch name\n" +
               'hint: is subject to change. To configure the initial branch name to use in all\n' +
@@ -151,7 +151,7 @@ export default {
               '$ git symbolic-ref --short HEAD\n' +
               '???',
             ),
-            'Trên một máy có cấu hình Git toàn cục RỖNG, <code>git init</code> được chạy trong một thư mục mới. Nhánh được tạo ra tên là gì?' + code(
+            'Trên Git 2.x khi không có cấu hình Git cấp hệ thống hay toàn cục nào được đặt, <code>git init</code> được chạy trong một thư mục mới. Nhánh được tạo ra tên là gì?' + code(
               '$ git init\n' +
               "hint: Using '???' as the name for the initial branch. This default branch name\n" +
               'hint: is subject to change. To configure the initial branch name to use in all\n' +
@@ -164,15 +164,15 @@ export default {
             ),
           ),
           options: [
-            B('<code>main</code> — modern Git switched the built-in default years ago, and the hint block above is only left over for scripts that still expect the old name', '<code>main</code> — Git đời mới đã đổi mặc định cài sẵn từ nhiều năm trước, khối hint ở trên chỉ còn sót lại cho các script vẫn chờ tên cũ'),
+            B('<code>main</code> — Git 2.x switched the built-in default years ago, and the hint block above is only left over for scripts that still expect the old name', '<code>main</code> — Git 2.x đã đổi mặc định cài sẵn từ nhiều năm trước, khối hint ở trên chỉ còn sót lại cho các script vẫn chờ tên cũ'),
             B('<code>trunk</code> — the neutral name Git falls back to whenever <code>init.defaultBranch</code> is unset, which is why the hint offers it as an alternative', '<code>trunk</code> — cái tên trung tính Git rơi về khi <code>init.defaultBranch</code> chưa được đặt, và đó là lý do khối hint nêu nó ra như một lựa chọn'),
             B('There is no branch yet: <code>git symbolic-ref</code> fails until the first commit creates one, so nothing is printed at all', 'Chưa có nhánh nào cả: <code>git symbolic-ref</code> báo lỗi cho tới khi commit đầu tiên tạo ra một nhánh, nên không có gì được in ra'),
-            B('<code>master</code> — the built-in default has never changed; <code>main</code> only appears once you set <code>init.defaultBranch</code> yourself', '<code>master</code> — mặc định cài sẵn chưa hề đổi; <code>main</code> chỉ xuất hiện khi chính bạn đặt <code>init.defaultBranch</code>'),
+            B('<code>master</code> — in Git 2.x, the built-in default is still <code>master</code>; <code>main</code> only appears once you set <code>init.defaultBranch</code>', '<code>master</code> — trên Git 2.x, mặc định cài sẵn vẫn là <code>master</code>; <code>main</code> chỉ xuất hiện khi bạn đặt <code>init.defaultBranch</code>'),
           ],
           correct: 3,
           explanation: EX(
-            'Measured on git 2.51.1 with an empty global config: <code>git init</code> printed the nine-line hint and <code>git symbolic-ref --short HEAD</code> answered <code>master</code>. GitHub renamed the default for NEW REPOSITORIES CREATED ON GITHUB; the <code>git</code> binary on your laptop did not follow. Every <code>main</code> in this course exists because lesson 0.3 told you to run <code>git config --global init.defaultBranch main</code> — that is a setting, not a default. The same release also changed the "how to silence me" line to the new subcommand form, <code>git config set advice.defaultBranchName false</code>.',
-            'Đo trên git 2.51.1 với cấu hình toàn cục rỗng: <code>git init</code> in ra khối hint chín dòng và <code>git symbolic-ref --short HEAD</code> trả lời <code>master</code>. GitHub đổi mặc định cho KHO MỚI TẠO TRÊN GITHUB; còn cái <code>git</code> trên máy bạn thì không đi theo. Mọi chữ <code>main</code> trong khoá này có được là nhờ bài 0.3 bảo bạn chạy <code>git config --global init.defaultBranch main</code> — đó là một thiết lập, không phải mặc định. Cũng bản đó đổi luôn dòng "tắt lời khuyên này" sang dạng tiểu lệnh mới: <code>git config set advice.defaultBranchName false</code>.',
+            'Measured on git 2.51.1 with both system and global configs empty: <code>git init</code> printed the nine-line hint and <code>git symbolic-ref --short HEAD</code> answered <code>master</code>. GitHub renamed the default for NEW REPOSITORIES CREATED ON GITHUB; Git 2.x on your laptop kept <code>master</code> (Git 3.0 plans to switch the built-in default to <code>main</code>). Every <code>main</code> in this course exists because lesson 0.3 told you to run <code>git config --global init.defaultBranch main</code> — that is a setting, not a Git 2.x default. The same release also changed the "how to silence me" line to the new subcommand form, <code>git config set advice.defaultBranchName false</code>.',
+            'Đo trên git 2.51.1 khi cả cấu hình cấp hệ thống lẫn toàn cục đều rỗng: <code>git init</code> in ra khối hint chín dòng và <code>git symbolic-ref --short HEAD</code> trả lời <code>master</code>. GitHub đổi mặc định cho KHO MỚI TẠO TRÊN GITHUB; còn Git 2.x trên máy bạn vẫn giữ <code>master</code> (Git 3.0 dự kiến mới đổi mặc định sang <code>main</code>). Mọi chữ <code>main</code> trong khoá này có được là nhờ bài 0.3 bảo bạn chạy <code>git config --global init.defaultBranch main</code> — đó là một thiết lập, không phải mặc định của Git 2.x. Cũng bản đó đổi luôn dòng "tắt lời khuyên này" sang dạng tiểu lệnh mới: <code>git config set advice.defaultBranchName false</code>.',
           ),
         }),
 
@@ -213,7 +213,7 @@ export default {
           options: [
             B('Git truncated the message at 72 characters when it wrote the commit object, so the rest of your explanation is simply not stored anywhere', 'Git đã cắt lời nhắn ở ký tự thứ 72 khi ghi đối tượng commit, nên phần còn lại của lời giải thích không được lưu ở đâu cả'),
             B('Nothing went wrong; <code>git log --oneline</code> wraps long subjects automatically and GitHub shows the whole thing in the pull request list', 'Không sai gì cả; <code>git log --oneline</code> tự xuống dòng với tiêu đề dài và GitHub hiện đủ cả câu trong danh sách pull request'),
-            B('With no blank line there is no body: the whole paragraph became the SUBJECT, so <code>git log --oneline</code> is unreadable — pass <code>-m</code> twice, and the second one becomes the body', 'Không có dòng trống thì không có thân bài: cả đoạn văn trở thành TIÊU ĐỀ, nên <code>git log --oneline</code> hết đọc nổi — hãy truyền <code>-m</code> hai lần, cái thứ hai thành thân bài'),
+            B('With no blank line, the whole text became the subject (breaking <code>--oneline</code>) — pass a second <code>-m</code> for the body', 'Không có dòng trống nên cả đoạn thành tiêu đề (làm <code>--oneline</code> khó đọc) — truyền thêm một cờ <code>-m</code> cho thân bài'),
             B('The commit was rejected because Git enforces the 50/72 rule and refuses any subject longer than 50 characters', 'Commit bị từ chối vì Git áp luật 50/72 và không nhận tiêu đề dài quá 50 ký tự'),
           ],
           correct: 2,
@@ -295,13 +295,13 @@ export default {
           options: [
             B('Nothing bad — npm regenerates an identical lockfile from package.json on every machine, so committing it is pure duplication', 'Không sao cả — npm sinh lại một lockfile y hệt từ package.json trên mọi máy, nên commit nó chỉ là trùng lặp'),
             B('Git refuses the commit, because a lockfile is one of the paths Git treats as mandatory content in a Node project', 'Git từ chối commit, vì lockfile là một trong những đường dẫn Git coi là nội dung bắt buộc trong một dự án Node'),
-            B('Installs stop being reproducible: CI and production resolve different versions than your laptop, which is exactly the "but it works on my machine" bug — ignore <code>node_modules/</code>, COMMIT the lockfile', 'Việc cài đặt hết tái lập được: CI và production phân giải ra phiên bản khác máy bạn, đúng con lỗi "máy tôi chạy được mà" — hãy ignore <code>node_modules/</code>, và COMMIT lockfile'),
-            B('Only the deployment breaks; local development is unaffected because a developer machine always has a lockfile left over from an earlier install', 'Chỉ deploy hỏng; phát triển ở máy không bị ảnh hưởng vì máy lập trình viên lúc nào cũng còn lockfile sót lại từ lần cài trước'),
+            B('Installs stop being reproducible: CI and production can resolve different versions than your laptop ("works on my machine")', 'Việc cài đặt hết tái lập được: CI và production có thể phân giải ra phiên bản khác máy bạn (lỗi "máy tôi chạy được mà")'),
+            B('Only the deployment breaks; local development is unaffected because a developer machine always has a lockfile left over from an earlier install', 'Chỉ deploy bị hỏng; phát triển ở máy không sao vì máy lập trình viên lúc nào cũng giữ sẵn lockfile sót lại từ lần cài trước đó'),
           ],
           correct: 2,
           explanation: EX(
-            'The lockfile is not a build artifact — it is the record of which exact versions were resolved, and it is the only thing that makes an install reproducible. Without it a caret range like <code>^4.18.0</code> quietly resolves to different code on different days, and you spend three days on a bug that nobody introduced. The four categories that genuinely never belong in Git are secrets, dependencies, build output and machine noise; a lockfile is none of them.',
-            'Lockfile không phải sản phẩm build — nó là bản ghi những phiên bản chính xác đã được phân giải, và là thứ duy nhất làm cho một lần cài đặt tái lập được. Thiếu nó thì một phạm vi dấu mũ như <code>^4.18.0</code> âm thầm ra mã khác nhau vào những ngày khác nhau, và bạn mất ba ngày cho một con lỗi chẳng ai tạo ra. Bốn nhóm thật sự không bao giờ thuộc về Git là bí mật, thư viện phụ thuộc, sản phẩm build và rác của máy; lockfile không thuộc nhóm nào.',
+            'The lockfile is not a build artifact — it is the record of which exact versions were resolved, and it is the only thing that makes an install reproducible (ignore <code>node_modules/</code>, but always commit the lockfile). Without it a caret range like <code>^4.18.0</code> quietly resolves to different code on different days, and you spend three days on a bug that nobody introduced. The four categories that genuinely never belong in Git are secrets, dependencies, build output and machine noise; a lockfile is none of them.',
+            'Lockfile không phải sản phẩm build — nó là bản ghi những phiên bản chính xác đã được phân giải, và là thứ duy nhất làm cho một lần cài đặt tái lập được (hãy ignore <code>node_modules/</code> nhưng luôn commit lockfile). Thiếu nó thì một phạm vi dấu mũ như <code>^4.18.0</code> âm thầm ra mã khác nhau vào những ngày khác nhau, và bạn mất ba ngày cho một con lỗi chẳng ai tạo ra. Bốn nhóm thật sự không bao giờ thuộc về Git là bí mật, thư viện phụ thuộc, sản phẩm build và rác của máy; lockfile không thuộc nhóm nào.',
           ),
         }),
 
@@ -312,15 +312,15 @@ export default {
             'Một kho có commit của <b>An Nguyen</b> và <b>Binh Tran</b>. Chạy <code>git log --author=An --oneline</code> chỉ ra ba commit của An. Vì sao kết quả đó KHÔNG đáng tin cậy?',
           ),
           options: [
-            B('<code>--author</code> matches a SUBSTRING of "Name &lt;email&gt;", so it happened to work here — with a colleague named Tran Van An or a bot, it would over-match; anchor it with the email or a regex such as <code>--author="^Nguyen"</code>', '<code>--author</code> khớp CHUỖI CON của "Tên &lt;email&gt;", nên ở đây nó chỉ tình cờ đúng — có thêm một đồng nghiệp tên Tran Van An hay một con bot là nó khớp thừa; hãy neo bằng email hoặc regex kiểu <code>--author="^Nguyen"</code>'),
+            B('<code>--author</code> matches anywhere in "Name &lt;email&gt;", so names like Tran Van An over-match; anchor with <code>^An Nguyen</code> or email', '<code>--author</code> khớp mọi chỗ trong "Tên &lt;email&gt;", nên tên như Tran Van An sẽ khớp thừa; hãy neo bằng <code>^An Nguyen</code> hoặc email'),
             B('<code>--author</code> reads the COMMITTER field, not the author field, so a rebase by someone else silently reassigns every commit to the person who rebased', '<code>--author</code> đọc trường COMMITTER chứ không phải trường author, nên một lần rebase của người khác âm thầm gán lại mọi commit cho người đã rebase'),
             B('<code>--author</code> is case-insensitive, so it also matched every commit whose message happens to contain the letters "an"', '<code>--author</code> không phân biệt hoa thường, nên nó khớp luôn mọi commit có lời nhắn chứa hai chữ cái "an"'),
             B('<code>--author</code> only looks at the most recent 100 commits unless you also pass <code>--all</code>, so older commits by An are missing from the list', '<code>--author</code> chỉ nhìn 100 commit gần nhất trừ khi bạn truyền thêm <code>--all</code>, nên các commit cũ hơn của An bị thiếu trong danh sách'),
           ],
           correct: 0,
           explanation: EX(
-            'Measured: with authors <code>An Nguyen</code> and <code>Binh Tran</code>, <code>--author=An</code> returned exactly An\'s commits — "Binh Tran" contains no capital-A "An". Change one name and the answer changes. The filter is a case-sensitive substring match against the whole author field, which is why <code>--author=an</code> in a real repository happily matches "Hoang", "Tran" and "dependabot". Anchor on something unique: <code>--author=an@example.com</code>.',
-            'Đã đo: với tác giả <code>An Nguyen</code> và <code>Binh Tran</code>, <code>--author=An</code> trả về đúng các commit của An — chuỗi "Binh Tran" không chứa "An" viết hoa. Đổi một cái tên là kết quả đổi theo. Bộ lọc này khớp chuỗi con có phân biệt hoa thường trên toàn bộ trường tác giả, và đó là lý do <code>--author=an</code> trong kho thật vui vẻ khớp cả "Hoang", "Tran" lẫn "dependabot". Hãy neo vào thứ duy nhất: <code>--author=an@example.com</code>.',
+            'Measured: with authors <code>An Nguyen</code> and <code>Binh Tran</code>, <code>--author=An</code> returned exactly An\'s commits — "Binh Tran" contains no capital-A "An". Change one name and the answer changes. The filter runs an unanchored, case-sensitive regex against the whole <code>Name &lt;email&gt;</code> field, which acts like a substring match — so <code>--author=an</code> in a real repository happily matches "Hoang", "Tran" and "dependabot". Anchor on something specific: <code>--author="^An Nguyen"</code> or, even better, the email address <code>--author=an@example.com</code>.',
+            'Đã đo: với tác giả <code>An Nguyen</code> và <code>Binh Tran</code>, <code>--author=An</code> trả về đúng các commit của An — chuỗi "Binh Tran" không chứa "An" viết hoa. Đổi một cái tên là kết quả đổi theo. Bộ lọc này khớp regex không neo, có phân biệt hoa thường trên toàn bộ trường <code>Tên &lt;email&gt;</code> (nên hành xử như tìm chuỗi con), và đó là lý do <code>--author=an</code> trong kho thật vui vẻ khớp cả "Hoang", "Tran" lẫn "dependabot". Hãy neo vào thứ cụ thể: <code>--author="^An Nguyen"</code> hoặc tốt hơn nữa là địa chỉ email <code>--author=an@example.com</code>.',
           ),
         }),
 
@@ -389,8 +389,8 @@ export default {
           ),
           options: [
             B('Good for billing by contribution; not good for release notes, because the counts include merge commits that nobody wrote by hand', 'Tốt cho việc tính tiền theo đóng góp; không tốt cho ghi chú phát hành, vì các con số gồm cả commit hợp nhất chẳng ai gõ tay'),
-            B('Good for detecting force-pushes, because a rewritten branch changes the counts; not good for finding who introduced a specific bug', 'Tốt để phát hiện force-push, vì một nhánh bị viết lại làm đổi các con số; không tốt để tìm ai đã tạo ra một con lỗi cụ thể'),
-            B('Good for the question "who knows this part of the codebase?" before you ask someone for a review; useless as a productivity metric — a commit is not a unit of value', 'Tốt cho câu hỏi "ai hiểu phần này của kho mã?" trước khi bạn nhờ ai đó review; vô dụng như một thước đo năng suất — một commit không phải một đơn vị giá trị'),
+            B('Good for detecting force-pushes, because a rewritten branch changes the commit counts; not good for finding who introduced a specific bug', 'Tốt để phát hiện force-push, vì một nhánh bị viết lại sẽ làm đổi số commit; không tốt để tìm ai đã tạo ra một con lỗi cụ thể'),
+            B('Good for finding who knows an area before asking for a review; useless as a productivity metric since commits are not units of value', 'Tốt để tìm người hiểu một mảng trước khi nhờ review; vô dụng làm thước đo năng suất vì mỗi commit không phải đơn vị giá trị'),
             B('Good for both, as long as you exclude bot accounts first; the numbers are then a fair comparison between people on the same team', 'Tốt cho cả hai, miễn là loại các tài khoản bot ra trước; các con số khi đó là phép so sánh công bằng giữa những người trong cùng một nhóm'),
           ],
           correct: 2,
@@ -410,7 +410,7 @@ export default {
             ),
           ),
           options: [
-            B('It tells Git that everything after it is a PATH, not a revision; without it <code>auth</code> is ambiguous and Git cannot know whether you meant the branch or the directory', 'Nó nói với Git rằng mọi thứ phía sau là ĐƯỜNG DẪN, không phải một tham chiếu; thiếu nó thì <code>auth</code> nhập nhằng và Git không biết bạn muốn nói nhánh hay thư mục'),
+            B('It marks everything after it as a path, not a revision; without it, <code>auth</code> is ambiguous between the branch and directory', 'Nó đánh dấu mọi thứ phía sau là đường dẫn, không phải tham chiếu; thiếu nó, <code>auth</code> bị nhập nhằng giữa nhánh và thư mục'),
             B('It marks the end of the options list, exactly like in <code>rm -- -file</code>; Git treats a bare name as a path either way, so the result is identical', 'Nó đánh dấu hết danh sách tuỳ chọn, y như trong <code>rm -- -file</code>; Git luôn coi một cái tên trần là đường dẫn nên kết quả vẫn y hệt'),
             B('It asks for a diff against the previous revision of that path, which is why <code>git log --</code> with no path after it prints nothing at all', 'Nó yêu cầu so sánh với phiên bản trước của đường dẫn đó, và vì thế <code>git log --</code> không kèm đường dẫn nào thì không in ra gì'),
             B('It disables rename detection for the paths that follow, so the log stops at the commit where the directory was created', 'Nó tắt phát hiện đổi tên cho các đường dẫn phía sau, nên log dừng lại ở commit tạo ra thư mục đó'),
@@ -431,7 +431,7 @@ export default {
             B('The bisect corrupted HEAD; recover it with <code>git symbolic-ref HEAD refs/heads/main</code> written by hand', 'Bisect đã làm hỏng HEAD; khôi phục bằng cách tự viết <code>git symbolic-ref HEAD refs/heads/main</code>'),
             B('The first bad commit is automatically checked out and becomes your new branch tip; run <code>git switch -c fix/…</code> to give it a name', 'Commit hỏng đầu tiên tự động được checkout và trở thành đầu nhánh mới của bạn; chạy <code>git switch -c fix/…</code> để đặt tên cho nó'),
             B('Nothing is wrong: detached HEAD after a bisect is permanent by design, and committing from there is the intended way to write the fix', 'Không sai gì cả: HEAD lìa cành sau bisect là trạng thái cố ý và vĩnh viễn, commit từ đó chính là cách viết bản vá đúng ý đồ'),
-            B('Bisect deliberately parks you on a detached HEAD while it searches, and you forgot <code>git bisect reset</code> — that command is always safe and returns you to the branch you started on', 'Bisect cố tình đặt bạn ở HEAD lìa cành trong lúc tìm, và bạn quên <code>git bisect reset</code> — lệnh đó lúc nào cũng an toàn và đưa bạn về đúng nhánh lúc bắt đầu'),
+            B('Bisect puts you on a detached HEAD while searching, and you forgot <code>git bisect reset</code> to return to your original branch', 'Bisect đặt bạn ở HEAD lìa cành trong lúc tìm, và bạn quên chạy <code>git bisect reset</code> để quay về nhánh ban đầu'),
           ],
           correct: 3,
           explanation: EX(
@@ -443,39 +443,39 @@ export default {
         // ── Chương 3 — Nhánh & hợp nhất ─────────────────────────────────
         mcq({
           prompt: B(
-            'Branch <code>feat</code> has two commits that <code>main</code> does not have. You try to delete it:' + code(
+            'You are on <code>main</code>, and local branch <code>feat</code> (with no upstream) has two commits that <code>main</code> does not have. You try to delete it:' + code(
               '$ git branch -d feat\n' +
               "error: the branch 'feat' is not fully merged\n" +
               "hint: If you are sure you want to delete it, run 'git branch -D feat'",
-            ) + 'What exactly is Git checking, and what is <code>-D</code>?',
-            'Nhánh <code>feat</code> có hai commit mà <code>main</code> chưa có. Bạn thử xoá nó:' + code(
+            ) + 'What is Git checking with <code>-d</code>, and what does <code>-D</code> do?',
+            'Bạn đang đứng ở <code>main</code>, và nhánh cục bộ <code>feat</code> (không có upstream) có hai commit mà <code>main</code> chưa có. Bạn thử xoá nó:' + code(
               '$ git branch -d feat\n' +
               "error: the branch 'feat' is not fully merged\n" +
               "hint: If you are sure you want to delete it, run 'git branch -D feat'",
-            ) + 'Git đang kiểm chính xác điều gì, và <code>-D</code> là gì?',
+            ) + 'Git đang kiểm điều gì với <code>-d</code>, và <code>-D</code> làm gì?',
           ),
           options: [
-            B('It is checking whether the branch was pushed; <code>-D</code> deletes it locally and on <code>origin</code> at the same time so the two stay in sync', 'Nó kiểm nhánh đã được push chưa; <code>-D</code> xoá nó ở cục bộ và trên <code>origin</code> cùng lúc để hai bên đồng bộ'),
-            B('It is checking whether the tip of <code>feat</code> is reachable from the current branch; <code>-D</code> forces the deletion, and the commits survive in the reflog for at least 30 days', 'Nó kiểm đầu nhánh <code>feat</code> có với tới được từ nhánh hiện tại không; <code>-D</code> ép xoá, và các commit vẫn sống trong reflog ít nhất 30 ngày'),
-            B('It is checking for uncommitted changes in the working directory; <code>-D</code> deletes the branch and discards those changes as well', 'Nó kiểm có thay đổi chưa commit trong thư mục làm việc không; <code>-D</code> xoá nhánh và vứt luôn cả những thay đổi đó'),
-            B('It is checking whether a pull request is open for the branch; <code>-D</code> deletes it anyway and closes the pull request', 'Nó kiểm có pull request nào đang mở cho nhánh đó không; <code>-D</code> vẫn xoá và đóng luôn pull request'),
+            B('It checks whether the branch was pushed to a remote; <code>-D</code> deletes it locally and on <code>origin</code> at the same time to keep both in sync', 'Nó kiểm nhánh đã được push lên remote chưa; <code>-D</code> xoá nhánh ở cục bộ lẫn trên <code>origin</code> cùng lúc để hai bên đồng bộ'),
+            B('Whether <code>feat</code> is merged into its upstream (or <code>HEAD</code> if none); <code>-D</code> forces deletion without immediately erasing commits', 'Nhánh <code>feat</code> đã gộp vào upstream (hoặc <code>HEAD</code> nếu không có) chưa; <code>-D</code> ép xoá nhưng không lập tức xoá mất commit'),
+            B('It checks for uncommitted changes in the working directory; <code>-D</code> deletes the branch and discards those changes as well', 'Nó kiểm có thay đổi chưa commit trong thư mục làm việc không; <code>-D</code> xoá nhánh và vứt luôn cả những thay đổi đó'),
+            B('It checks whether a pull request is open for the branch; <code>-D</code> deletes it anyway and closes the pull request', 'Nó kiểm có pull request nào đang mở cho nhánh đó không; <code>-D</code> vẫn xoá và đóng luôn pull request'),
           ],
           correct: 1,
           explanation: EX(
-            'Copied verbatim from git 2.51.1 — note that the wording is lowercase and has no trailing full stop, unlike the version most documentation quotes. <code>-d</code> refuses when the branch holds commits that are not reachable from where you are standing, which is the whole safety value of the flag; use it as the default. <code>-D</code> is the override, and even then the commits are not gone: deleting a branch deletes a 41-byte file, and <code>git reflog</code> still names the tip. Measured in the same repository: after a merge, <code>git branch -d feat</code> succeeded with <code>Deleted branch feat (was 5b1e8fe).</code>',
-            'Chép nguyên văn từ git 2.51.1 — để ý chữ thường và không có dấu chấm cuối, khác với bản mà đa số tài liệu trích. <code>-d</code> từ chối khi nhánh còn giữ những commit không với tới được từ chỗ bạn đang đứng, và đó là toàn bộ giá trị an toàn của cái cờ này; hãy dùng nó làm mặc định. <code>-D</code> là cách ghi đè, và kể cả thế thì các commit cũng chưa mất: xoá một nhánh là xoá một file 41 byte, và <code>git reflog</code> vẫn còn gọi tên cái đầu nhánh ấy. Đo trong cùng kho đó: sau khi merge, <code>git branch -d feat</code> thành công với <code>Deleted branch feat (was 5b1e8fe).</code>',
+            'Copied verbatim from git 2.51.1 — note that the wording is lowercase and has no trailing full stop, unlike the version most documentation quotes. <code>-d</code> checks whether the tip of <code>feat</code> is reachable from its upstream branch, or from <code>HEAD</code> (<code>main</code> here) when no upstream is configured; use it as your default. <code>-D</code> overrides that check and removes the 41-byte branch ref, without immediately deleting the commit objects. Note a subtle reflog detail: deleting <code>feat</code> also deletes <code>feat</code>\'s own reflog, so recovery via <code>git reflog</code> relies on <code>HEAD</code>\'s reflog (as long as <code>HEAD</code> visited the tip) until reflog expiry and garbage collection (30 days by default for unreachable entries). Measured in the same repository: after a merge, <code>git branch -d feat</code> succeeded with <code>Deleted branch feat (was 5b1e8fe).</code>',
+            'Chép nguyên văn từ git 2.51.1 — để ý chữ thường và không có dấu chấm cuối, khác với bản mà đa số tài liệu trích. <code>-d</code> kiểm đầu nhánh <code>feat</code> có với tới được từ nhánh upstream của nó không, hoặc từ <code>HEAD</code> (ở đây là <code>main</code>) khi chưa đặt upstream; hãy dùng nó làm mặc định. <code>-D</code> ghi đè kiểm tra đó và xoá file ref 41 byte của nhánh, chứ không lập tức xoá các đối tượng commit. Lưu ý một chi tiết về reflog: xoá <code>feat</code> sẽ xoá luôn reflog riêng của nhánh <code>feat</code>, nên việc khôi phục qua <code>git reflog</code> dựa vào reflog của <code>HEAD</code> (nếu <code>HEAD</code> từng đứng ở đó) cho tới khi reflog hết hạn và bị thu gom rác (mặc định 30 ngày cho mục không với tới được). Đo trong cùng kho đó: sau khi merge, <code>git branch -d feat</code> thành công với <code>Deleted branch feat (was 5b1e8fe).</code>',
           ),
         }),
 
         mcq({
           prompt: B(
-            'Branch <code>feat</code> has 2 commits on top of <code>main</code>, and <code>main</code> has moved nowhere. You run <code>git merge --no-ff feat</code> and Git answers:' + code(
+            'Branch <code>main</code> has 1 commit, branch <code>feat</code> adds 2 commits on top of it, and <code>main</code> has not moved. From <code>main</code>, you run <code>git merge --no-ff feat</code> and Git answers:' + code(
               "Merge made by the 'ort' strategy.\n" +
               ' b.txt | 1 +\n' +
               ' c.txt | 1 +\n' +
               ' 2 files changed, 2 insertions(+)',
             ) + 'What does <code>git rev-list --count HEAD</code> print afterwards, and what did <code>--no-ff</code> buy you?',
-            'Nhánh <code>feat</code> có 2 commit nằm trên <code>main</code>, còn <code>main</code> không đi đâu cả. Bạn chạy <code>git merge --no-ff feat</code> và Git trả lời:' + code(
+            'Nhánh <code>main</code> đang có 1 commit, nhánh <code>feat</code> thêm 2 commit lên trên đó và <code>main</code> chưa đi đâu cả. Từ <code>main</code>, bạn chạy <code>git merge --no-ff feat</code> và Git trả lời:' + code(
               "Merge made by the 'ort' strategy.\n" +
               ' b.txt | 1 +\n' +
               ' c.txt | 1 +\n' +
@@ -485,13 +485,13 @@ export default {
           options: [
             B('3 — <code>--no-ff</code> replays the branch commits instead of joining them, so the count is unchanged and only the hashes differ', '3 — <code>--no-ff</code> phát lại các commit của nhánh thay vì nhập chúng vào, nên số lượng không đổi mà chỉ mã băm khác'),
             B('3 — <code>--no-ff</code> squashes the two branch commits into one and adds it on top, which is what the GitHub button of the same name does', '3 — <code>--no-ff</code> gộp hai commit của nhánh thành một rồi thêm lên trên, đúng như cái nút cùng tên trên GitHub'),
-            B('4 — <code>--no-ff</code> forces a merge commit even though a fast-forward was possible, so the branch stays visible in the graph and <code>revert -m 1</code> can undo the whole feature at once', '4 — <code>--no-ff</code> ép tạo commit hợp nhất dù hoàn toàn fast-forward được, nên cái nhánh vẫn hiện ra trong đồ thị và <code>revert -m 1</code> hoàn tác được cả tính năng bằng một lệnh'),
+            B('4 — <code>--no-ff</code> forces a merge commit even when fast-forward is possible, keeping the branch visible in the commit graph', '4 — <code>--no-ff</code> ép tạo commit hợp nhất dù fast-forward được, giúp giữ hình nhánh rõ ràng trong đồ thị'),
             B('4 — <code>--no-ff</code> is required whenever the branches have diverged; on a branch that could fast-forward the flag is silently ignored', '4 — <code>--no-ff</code> là bắt buộc khi hai nhánh đã phân ly; với nhánh có thể fast-forward thì cờ này bị bỏ qua trong im lặng'),
           ],
           correct: 2,
           explanation: EX(
-            'Measured: 1 base commit + 2 branch commits + 1 merge commit = 4, and <code>git log --oneline --graph</code> showed the fork and the join. Without the flag Git would have slid the pointer forward, created no commit at all, and afterwards nothing would show that a branch had ever existed. Note the strategy name: <code>ort</code> has been the default since Git 2.34 — older books and blog posts say <code>recursive</code>, which is the previous implementation, not a different result.',
-            'Đã đo: 1 commit gốc + 2 commit của nhánh + 1 commit hợp nhất = 4, và <code>git log --oneline --graph</code> hiện rõ chỗ rẽ và chỗ nhập lại. Không có cờ đó thì Git chỉ trượt con trỏ lên, không tạo commit nào, và về sau chẳng còn gì cho thấy từng có một cái nhánh. Để ý tên chiến lược: <code>ort</code> là mặc định từ Git 2.34 — sách vở và bài blog cũ ghi <code>recursive</code>, đó là bản cài đặt trước đó chứ không phải một kết quả khác.',
+            'Measured: 1 base commit + 2 branch commits + 1 merge commit = 4, and <code>git log --oneline --graph</code> showed the fork and the join (and because there is a single merge commit, <code>git revert -m 1</code> can undo the whole feature in one command). Without the flag Git would have slid the pointer forward, created no commit at all, and afterwards nothing would show that a branch had ever existed. Note the strategy name: <code>ort</code> has been the default since Git 2.34 — older books and blog posts say <code>recursive</code>, which is the previous implementation, not a different result.',
+            'Đã đo: 1 commit gốc + 2 commit của nhánh + 1 commit hợp nhất = 4, và <code>git log --oneline --graph</code> hiện rõ chỗ rẽ và chỗ nhập lại (và nhờ có một commit hợp nhất duy nhất, <code>git revert -m 1</code> hoàn tác được cả tính năng bằng một lệnh). Không có cờ đó thì Git chỉ trượt con trỏ lên, không tạo commit nào, và về sau chẳng còn gì cho thấy từng có một cái nhánh. Để ý tên chiến lược: <code>ort</code> là mặc định từ Git 2.34 — sách vở và bài blog cũ ghi <code>recursive</code>, đó là bản cài đặt trước đó chứ không phải một kết quả khác.',
           ),
         }),
 
@@ -515,19 +515,19 @@ export default {
 
         mcq({
           prompt: B(
-            'Not every conflict is two versions of the same lines. Which set of conflict types does the course list as the ones that do NOT have content markers to edit?',
-            'Không phải xung đột nào cũng là hai phiên bản của cùng vài dòng. Bài học liệt kê nhóm xung đột nào là những loại KHÔNG có ký hiệu nội dung để sửa?',
+            'Not every merge conflict is two versions of the same lines. Which set of conflict types has NO <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> content markers to edit?',
+            'Không phải xung đột hợp nhất nào cũng là hai phiên bản của cùng vài dòng. Nhóm loại xung đột nào KHÔNG có ký hiệu nội dung <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> để sửa?',
           ),
           options: [
             B('whitespace, encoding, line-ending and permission conflicts — all four are settled by <code>git config</code> rather than by editing anything', 'xung đột khoảng trắng, bảng mã, ký tự xuống dòng và quyền — cả bốn đều được xử lý bằng <code>git config</code> chứ không phải sửa gì'),
             B('branch/branch, tag/tag, remote/remote and stash/stash — conflicts between two refs that name the same thing', 'nhánh/nhánh, tag/tag, remote/remote và stash/stash — xung đột giữa hai ref cùng gọi tên một thứ'),
             B('index/HEAD, index/worktree, HEAD/worktree and detached/attached — the four pairwise disagreements between the three trees', 'index/HEAD, index/cây làm việc, HEAD/cây làm việc và lìa cành/gắn cành — bốn cặp bất đồng giữa ba cái cây'),
-            B('modify/delete, rename/rename, add/add and binary — you settle these by choosing a whole file (<code>git rm</code>, <code>git add</code>, or <code>--ours</code>/<code>--theirs</code>), not by editing markers', 'modify/delete, rename/rename, add/add và nhị phân — bạn giải chúng bằng cách chọn nguyên một file (<code>git rm</code>, <code>git add</code>, hoặc <code>--ours</code>/<code>--theirs</code>), không phải bằng cách sửa ký hiệu'),
+            B('modify/delete, rename/rename, file/directory, and binary — resolved by choosing files or paths rather than editing markers', 'modify/delete, rename/rename, file/directory và nhị phân — giải bằng cách chọn file hoặc đường dẫn thay vì sửa ký hiệu'),
           ],
           correct: 3,
           explanation: EX(
-            'A modify/delete conflict is Git asking a real question — one side thought the file should still exist and the other deleted it, and only a human knows which is right. rename/rename means both sides moved the same file to different names: pick one, remove the other, and move the content across. add/add is two people creating the same path independently. A binary file cannot be merged line by line at all, so the answer is always a whole file. Knowing these four stops the panic when <code>git status</code> shows a conflicted path that contains no <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> anywhere.',
-            'Xung đột modify/delete là Git đang hỏi một câu thật — một bên cho rằng file vẫn nên tồn tại, bên kia đã xoá nó, và chỉ con người mới biết bên nào đúng. rename/rename nghĩa là cả hai bên đổi tên cùng một file thành hai tên khác: chọn một, xoá cái kia, chuyển nội dung sang. add/add là hai người cùng tạo một đường dẫn một cách độc lập. File nhị phân thì không hợp nhất theo dòng được, nên câu trả lời luôn là nguyên một file. Biết bốn loại này là hết hoảng khi <code>git status</code> báo một đường dẫn xung đột mà mở ra chẳng thấy <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> ở đâu.',
+            'A modify/delete conflict is Git asking a real question — one side kept and edited the file while the other deleted it, so you pick with <code>git add</code> or <code>git rm</code>. rename/rename means both sides renamed the same file to different paths: pick a path and remove the other. file/directory means one branch created a file at the same path where the other created a directory. A binary file cannot be merged line by line at all, so you choose a whole file (<code>--ours</code>/<code>--theirs</code>). Note that an <code>add/add</code> conflict on text files <i>does</i> write <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> markers into the file, unlike these four.',
+            'Xung đột modify/delete là Git đang hỏi một câu thật — một bên giữ và sửa file còn bên kia xoá nó, nên bạn chọn bằng <code>git add</code> hoặc <code>git rm</code>. rename/rename nghĩa là cả hai bên đổi tên cùng một file sang hai đường dẫn khác: chọn một đường dẫn và bỏ cái kia. file/directory là một nhánh tạo file trùng tên với thư mục của nhánh kia. File nhị phân thì không hợp nhất theo dòng được, nên bạn chọn nguyên một file (<code>--ours</code>/<code>--theirs</code>). Lưu ý là xung đột <code>add/add</code> ở file văn bản <i>có</i> chèn ký hiệu <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> vào file, khác với bốn loại trên.',
           ),
         }),
 
@@ -577,7 +577,7 @@ export default {
             ),
           ),
           options: [
-            B('It replays the commits in the range <code>feature/base..feature/child</code> onto <code>main</code>, so the child branch keeps its own commits and loses the base branch underneath it', 'Nó phát lại các commit trong khoảng <code>feature/base..feature/child</code> lên trên <code>main</code>, nên nhánh con giữ commit của chính nó và mất phần nền bên dưới'),
+            B('Replays commits in <code>feature/base..feature/child</code> onto <code>main</code>, keeping the child\'s commits without the base', 'Phát lại các commit trong <code>feature/base..feature/child</code> lên <code>main</code>, bỏ lại nhánh nền bên dưới'),
             B('It replays <code>main</code> onto <code>feature/base</code> and then merges the result into <code>feature/child</code>, which is why three names are needed', 'Nó phát lại <code>main</code> lên trên <code>feature/base</code> rồi merge kết quả vào <code>feature/child</code>, và đó là lý do phải có ba cái tên'),
             B('It renames <code>feature/base</code> to <code>main</code> and moves <code>feature/child</code> along with it, leaving the commits untouched', 'Nó đổi tên <code>feature/base</code> thành <code>main</code> và kéo <code>feature/child</code> theo, giữ nguyên các commit'),
             B('It rebases all three branches onto their common ancestor so that the whole stack becomes linear in one operation', 'Nó rebase cả ba nhánh lên tổ tiên chung của chúng để toàn bộ chồng nhánh thành tuyến tính trong một thao tác'),
@@ -634,8 +634,8 @@ export default {
             ),
           ),
           options: [
-            B('They are identical except that the second only prints output for one file; both move the branch pointer back one commit', 'Chúng y hệt nhau, chỉ khác là cái thứ hai chỉ in output cho một file; cả hai đều dời con trỏ nhánh lùi một commit'),
-            B('The first moves the branch AND resets the index; the second, because it names a path, NEVER moves the branch — it only stages that one file as it was in <code>HEAD~1</code>', 'Cái đầu dời nhánh VÀ đặt lại index; cái thứ hai, vì có gọi tên một đường dẫn, KHÔNG BAO GIỜ dời nhánh — nó chỉ staging đúng file đó đúng như nó có ở <code>HEAD~1</code>'),
+            B('They are identical except that the second limits terminal output to one file; both move the current branch pointer back one commit', 'Chúng y hệt nhau, chỉ khác lệnh thứ hai giới hạn output cho một file; cả hai đều dời con trỏ nhánh hiện tại lùi về một commit'),
+            B('The first moves the branch and resets the index; the second keeps the branch in place and only stages that file from <code>HEAD~1</code>', 'Lệnh đầu dời nhánh và đặt lại index; lệnh sau không dời nhánh mà chỉ staging đúng file đó theo trạng thái ở <code>HEAD~1</code>'),
             B('The first is safe and the second is destructive, because naming a path implies <code>--hard</code> for that path only', 'Cái đầu an toàn còn cái sau phá huỷ, vì gọi tên một đường dẫn là ngầm định <code>--hard</code> cho riêng đường dẫn đó'),
             B('The second is rejected: <code>git reset</code> does not accept a pathspec, which is what <code>git restore</code> was introduced for', 'Cái thứ hai bị từ chối: <code>git reset</code> không nhận pathspec, và đó chính là lý do <code>git restore</code> ra đời'),
           ],
@@ -654,7 +654,7 @@ export default {
           options: [
             B('Nothing — <code>--hard</code> makes the working directory identical to HEAD, which by definition means removing anything HEAD does not contain', 'Không còn gì — <code>--hard</code> làm thư mục làm việc giống hệt HEAD, mà theo định nghĩa nghĩa là gỡ bỏ mọi thứ HEAD không có'),
             B('Everything — <code>--hard</code> with no commit argument is a no-op, so both the modifications and the untracked files survive', 'Còn nguyên tất cả — <code>--hard</code> không kèm tham số commit là lệnh không làm gì, nên cả sửa đổi lẫn file chưa theo dõi đều sống sót'),
-            B('The untracked files survive: <code>git status --short</code> still shows <code>?? debug.log</code> and <code>?? scratch/</code>; <code>--hard</code> only resets TRACKED files, and removing the rest is <code>git clean</code>', 'File chưa theo dõi sống sót: <code>git status --short</code> vẫn hiện <code>?? debug.log</code> và <code>?? scratch/</code>; <code>--hard</code> chỉ đặt lại file ĐƯỢC THEO DÕI, còn dọn phần kia là việc của <code>git clean</code>'),
+            B('Untracked files survive (<code>?? debug.log</code> and <code>?? scratch/</code>) — <code>--hard</code> only resets tracked files, not untracked ones', 'Các file chưa theo dõi vẫn sống sót (<code>?? debug.log</code> và <code>?? scratch/</code>) — <code>--hard</code> chỉ đặt lại file được theo dõi'),
             B('The files survive but the directory does not, because Git can only leave individual untracked files in place, never untracked directories', 'File thì còn nhưng thư mục thì không, vì Git chỉ giữ lại được file chưa theo dõi lẻ chứ không giữ được thư mục chưa theo dõi'),
           ],
           correct: 2,
@@ -670,7 +670,7 @@ export default {
             'Bạn muốn hoàn tác ba commit cuối trên một nhánh DÙNG CHUNG. Điều nào ĐÚNG về <code>git revert HEAD~3..HEAD</code>?',
           ),
           options: [
-            B('Git applies the inverses newest-first and creates one revert commit per commit; <code>--no-commit</code> stages all the inverses so you can finish with a single commit', 'Git áp các nghịch đảo theo thứ tự mới-nhất-trước và tạo một commit revert cho MỖI commit; <code>--no-commit</code> staging hết các nghịch đảo để bạn kết thúc bằng một commit duy nhất'),
+            B('Applies inverses newest-first with one revert commit per commit; add <code>--no-commit</code> to stage all changes for one commit', 'Áp nghịch đảo từ mới đến cũ và tạo mỗi commit một lần revert; thêm <code>--no-commit</code> để gom tất cả vào một commit duy nhất'),
             B('Git applies the inverses oldest-first, which is why a range revert conflicts far more often than reverting the three hashes by hand', 'Git áp các nghịch đảo theo thứ tự cũ-nhất-trước, và vì thế revert theo khoảng hay xung đột hơn hẳn so với tự revert ba mã băm bằng tay'),
             B('Git creates exactly one commit for the whole range, which is why <code>--no-commit</code> exists only for reverting a merge', 'Git tạo đúng một commit cho cả khoảng, và vì thế <code>--no-commit</code> chỉ tồn tại để phục vụ việc revert một commit hợp nhất'),
             B('Git refuses ranges entirely: <code>revert</code> takes a single commit, and a range must be undone with <code>git reset --hard</code> followed by a force-push', 'Git từ chối hẳn dạng khoảng: <code>revert</code> chỉ nhận một commit, và muốn hoàn tác cả khoảng thì phải <code>git reset --hard</code> rồi force-push'),
@@ -684,14 +684,14 @@ export default {
 
         mcq({
           prompt: B(
-            'Feature branch <code>feat</code> was merged into <code>main</code> as merge commit M. The feature broke production, so you ran <code>git revert -m 1 M</code>. Two weeks later the feature is fixed and you merge <code>feat</code> into <code>main</code> again. What arrives on main?',
-            'Nhánh tính năng <code>feat</code> đã được merge vào <code>main</code> bằng commit hợp nhất M. Tính năng làm hỏng production nên bạn chạy <code>git revert -m 1 M</code>. Hai tuần sau tính năng đã được sửa và bạn merge <code>feat</code> vào <code>main</code> lần nữa. Cái gì tới được main?',
+            'Feature branch <code>feat</code> was merged into <code>main</code> as merge commit M. The feature broke production, so you ran <code>git revert -m 1 M</code>. Two weeks later you add new fix commits on <code>feat</code> and merge <code>feat</code> into <code>main</code> again. What arrives on <code>main</code>?',
+            'Nhánh tính năng <code>feat</code> đã được merge vào <code>main</code> bằng commit hợp nhất M. Tính năng làm hỏng production nên bạn chạy <code>git revert -m 1 M</code>. Hai tuần sau bạn thêm commit sửa lỗi mới lên <code>feat</code> rồi merge <code>feat</code> vào <code>main</code> lần nữa. Cái gì tới được <code>main</code>?',
           ),
           options: [
             B('Everything, plus a conflict on every file the revert touched — Git replays the whole branch because the revert removed its commits from main', 'Mọi thứ, kèm xung đột ở mọi file mà lệnh revert đã đụng tới — Git phát lại cả nhánh vì lệnh revert đã gỡ các commit của nó khỏi main'),
             B('Nothing at all: Git reports "Already up to date" because M is still an ancestor of main, and the only way forward is to recreate the branch from scratch', 'Không gì cả: Git báo "Already up to date" vì M vẫn là tổ tiên của main, và lối thoát duy nhất là dựng lại nhánh từ đầu'),
             B('Everything, correctly — reverting a merge only undoes the content, and Git treats the branch as unmerged again as soon as the revert lands', 'Mọi thứ, đúng đắn — revert một merge chỉ hoàn tác phần nội dung, và Git coi nhánh đó là chưa merge trở lại ngay khi commit revert xuất hiện'),
-            B('Only the NEW commits: by ancestry the old ones already count as "in main" even though the revert removed their effect, so half the feature ships missing — the fix is to revert the revert first', 'Chỉ các commit MỚI: theo luật tổ tiên thì các commit cũ vẫn được tính là "đã có trong main" dù lệnh revert đã xoá tác dụng của chúng, nên tính năng lên production thiếu mất một nửa — cách sửa là revert chính cái revert trước đã'),
+            B('Only the new fix commits: older commits still count as merged by ancestry, so the earlier code stays missing unless you revert the revert first', 'Chỉ các commit sửa lỗi mới: các commit cũ vẫn tính là đã merge theo tổ tiên nên phần cũ bị thiếu, trừ khi bạn revert chính cái revert'),
           ],
           correct: 3,
           explanation: EX(
@@ -763,8 +763,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Copied verbatim from the scratch repository, and then verified: <code>git reset --hard HEAD@{1}</code> answered <code>HEAD is now at 7a6a15f Revert "B add b.txt"</code> and the four commits were back. The line reads "after this action, HEAD was here", which is why the recovery recipe is always <b>the line above the destructive one</b>. Line 0 and line 4 share a hash simply because the reset landed back on the initial commit. Two limits worth remembering: the reflog is local (it lives in <code>.git/logs/</code> and is never pushed or cloned), and it expires — 90 days for reachable entries, 30 for unreachable ones.',
-            'Chép nguyên văn từ kho nháp, và đã kiểm lại: <code>git reset --hard HEAD@{1}</code> trả lời <code>HEAD is now at 7a6a15f Revert "B add b.txt"</code> và bốn commit đã quay về. Dòng đó đọc là "sau hành động này, HEAD đứng ở đây", nên công thức cứu hộ luôn là <b>dòng nằm ngay trên cái lệnh phá huỷ</b>. Dòng 0 và dòng 4 trùng mã băm đơn giản vì lệnh reset đáp trúng commit đầu tiên. Hai giới hạn đáng nhớ: reflog là cục bộ (nó nằm ở <code>.git/logs/</code> và không bao giờ được push hay clone), và nó hết hạn — 90 ngày với dòng còn với tới được, 30 ngày với dòng không với tới được.',
+            'Copied verbatim from the scratch repository, and then verified: <code>git reset --hard HEAD@{1}</code> answered <code>HEAD is now at 7a6a15f Revert "B add b.txt"</code> and the four commits were back. The line reads "after this action, HEAD was here", which is why the recovery recipe is always <b>the line right below the destructive one</b>. Line 0 and line 4 share a hash simply because the reset landed back on the initial commit. Two limits worth remembering: the reflog is local (it lives in <code>.git/logs/</code> and is never pushed or cloned), and it expires — 90 days for reachable entries, 30 for unreachable ones.',
+            'Chép nguyên văn từ kho nháp, và đã kiểm lại: <code>git reset --hard HEAD@{1}</code> trả lời <code>HEAD is now at 7a6a15f Revert "B add b.txt"</code> và bốn commit đã quay về. Dòng đó đọc là "sau hành động này, HEAD đứng ở đây", nên công thức cứu hộ luôn là <b>dòng nằm ngay dưới cái lệnh phá huỷ</b>. Dòng 0 và dòng 4 trùng mã băm đơn giản vì lệnh reset đáp trúng commit đầu tiên. Hai giới hạn đáng nhớ: reflog là cục bộ (nó nằm ở <code>.git/logs/</code> và không bao giờ được push hay clone), và nó hết hạn — 90 ngày với dòng còn với tới được, 30 ngày với dòng không với tới được.',
           ),
         }),
 

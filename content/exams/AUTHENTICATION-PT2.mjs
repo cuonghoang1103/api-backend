@@ -94,20 +94,20 @@ export default {
           ),
           options: [
             B(
-              'Nothing, as long as the token is still stored as a hash and still rotated on every exchange',
-              'Chẳng mất gì, miễn là token vẫn cất dạng băm và vẫn xoay vòng ở mỗi lượt đổi',
+              'Nothing, as long as the server still stores only a SHA-256 hash of the token and rotates it on every refresh exchange',
+              'Chẳng mất gì, miễn là máy chủ vẫn chỉ cất bản băm SHA-256 của token và vẫn xoay vòng nó ở mỗi lượt đổi',
             ),
             B(
-              'The entire point of the split: a stolen refresh token is now a thirty-day access token, so the fifteen-minute revocation window protects nothing',
-              'Đúng toàn bộ ý nghĩa của việc tách đôi: một refresh token bị cắp giờ là một access token ba mươi ngày, nên cửa sổ thu hồi mười lăm phút chẳng bảo vệ được gì',
+              'The point of splitting tokens: a stolen refresh token now acts as a thirty-day access token',
+              'Ý nghĩa của việc tách đôi: refresh token bị cắp giờ dùng như một access token ba mươi ngày',
             ),
             B(
-              'Only performance: every request now performs the refresh-token database lookup instead of verifying a signature',
-              'Chỉ tốn hiệu năng: giờ mỗi request đều phải tra cơ sở dữ liệu tìm refresh token thay vì kiểm một chữ ký',
+              'Only latency: every request now hits the refresh-token table instead of checking a JWT',
+              'Chỉ tốn độ trễ: mỗi request giờ phải tra bảng refresh token thay vì kiểm chữ ký JWT',
             ),
             B(
-              'CSRF protection, because a token in the <code>Authorization</code> header is attached automatically by the browser',
-              'Khả năng chống CSRF, vì token nằm trong header <code>Authorization</code> được trình duyệt tự động đính vào',
+              'CSRF protection, since browsers send the <code>Authorization</code> header automatically',
+              'Chống CSRF, vì trình duyệt tự động gửi kèm header <code>Authorization</code>',
             ),
           ],
           correct: 1,
@@ -124,20 +124,20 @@ export default {
           ),
           options: [
             B(
-              'Sliding expiry: an active family never ends, so a stolen lineage kept warm is valid forever — the absolute ceiling exists exactly to prevent that',
-              'Hạn trôi: một họ token còn hoạt động thì không bao giờ kết thúc, nên một dòng token bị cắp mà cứ được hâm nóng sẽ sống mãi — cái trần tuyệt đối sinh ra đúng để ngăn điều đó',
+              'Sliding expiry: an active family never expires, so a stolen lineage kept active stays valid forever',
+              'Hạn trôi: một họ token còn hoạt động sẽ không bao giờ hết hạn, nên dòng bị cắp giữ ấm sẽ sống mãi',
             ),
             B(
-              'Nothing meaningful, because reuse detection ends the family the moment a copy is used a second time',
-              'Chẳng thành cái gì đáng kể, vì phép phát hiện tái dùng sẽ kết thúc cả họ ngay khi một bản sao bị dùng lần thứ hai',
+              'Nothing harmful, because reuse detection revokes the entire token family the moment either side presents an older token',
+              'Không có hại gì, vì phát hiện tái dùng sẽ thu hồi cả họ token ngay khi một trong hai bên trình lại bản cũ',
             ),
             B(
-              'A performance problem: the index on <code>expiresAt</code> is rewritten on every refresh instead of staying stable',
-              'Một vấn đề hiệu năng: chỉ mục trên <code>expiresAt</code> bị viết lại ở mỗi lượt refresh thay vì đứng yên',
+              'A database write issue: the index on <code>expiresAt</code> must be updated on every refresh',
+              'Một lỗi ghi dữ liệu: chỉ mục trên <code>expiresAt</code> bị cập nhật lại ở mỗi lượt refresh',
             ),
             B(
-              'A correctness problem only for users who never sign out, since everyone else re-authenticates and resets the clock anyway',
-              'Một lỗi đúng đắn chỉ với người không bao giờ đăng xuất, vì ai khác cũng đăng nhập lại và đặt lại đồng hồ rồi',
+              'A minor issue only for users who never log out, since signing in again creates a new family and resets the clock anyway',
+              'Một lỗi nhỏ chỉ ảnh hưởng người không bao giờ đăng xuất, vì đăng nhập lại sẽ tạo họ mới và đặt lại đồng hồ',
             ),
           ],
           correct: 0,
@@ -154,20 +154,20 @@ export default {
           ),
           options: [
             B(
-              'The absolute ceiling, because the successor has no row to inherit <code>expiresAt</code> from',
-              'Cái trần tuyệt đối, vì cái kế nhiệm không còn hàng nào để kế thừa <code>expiresAt</code>',
+              'The absolute ceiling, because once the old row is deleted the successor has no record left to inherit <code>expiresAt</code> from',
+              'Cái trần tuyệt đối, vì khi hàng cũ bị xoá thì hàng kế nhiệm không còn bản ghi nào trong bảng để kế thừa <code>expiresAt</code>',
             ),
             B(
-              'Nothing — a deleted row is strictly safer than a row marked used, and the family id still ties the lineage together',
-              'Chẳng hỏng gì — một hàng đã xoá thì an toàn hơn hẳn một hàng đóng dấu đã dùng, và mã họ vẫn buộc cả dòng lại với nhau',
+              'Nothing — deleting spent rows is strictly safer than keeping them marked used, and the family id still ties the lineage together',
+              'Chẳng hỏng gì — xoá hẳn hàng đã tiêu an toàn hơn giữ lại đánh dấu đã dùng, và mã họ vẫn buộc cả dòng phiên lại với nhau',
             ),
             B(
-              'The detector: a replayed copy now looks like "token not found", which is indistinguishable from an expired session, so the reuse alarm never fires and the family is never revoked',
-              'Chính cái cảm biến: một bản sao phát lại giờ trông y như "không tìm thấy token", thứ không phân biệt được với một phiên đã hết hạn, nên chuông báo tái dùng không bao giờ kêu và cả họ không bao giờ bị thu hồi',
+              'Reuse detection: a replayed token now looks like "not found", so no alarm fires and the family stays live',
+              'Phát hiện tái dùng: token phát lại trông như "không tồn tại", nên chuông không kêu và cả họ vẫn sống',
             ),
             B(
-              'The device list, because "last active" is read from the deleted row rather than from the live one',
-              'Danh sách thiết bị, vì mốc "hoạt động lần cuối" được đọc từ hàng đã xoá chứ không phải từ hàng đang sống',
+              'The device list, because "last active" is read from the timestamp on the deleted row rather than the newly created one',
+              'Danh sách thiết bị, vì mốc "hoạt động lần cuối" đọc từ dấu thời gian của hàng đã xoá thay vì hàng mới tạo',
             ),
           ],
           correct: 2,
@@ -179,25 +179,25 @@ export default {
 
         mcq({
           prompt: B(
-            'An admin lowers a user from ADMIN to MEMBER at 09:00. Access tokens live fifteen minutes and the refresh endpoint re-reads the user row on every exchange. When does the demotion take effect, and what would make it immediate?',
-            'Lúc 09:00 quản trị viên hạ một người dùng từ ADMIN xuống MEMBER. Access token sống mười lăm phút, và endpoint refresh đọc lại hàng người dùng ở mỗi lượt đổi. Việc hạ quyền có hiệu lực khi nào, và làm sao để nó có hiệu lực ngay?',
+            'An admin lowers a user from ADMIN to MEMBER at 09:00. Stateless access tokens carry the user\'s <code>role</code> claim and live fifteen minutes, and the refresh endpoint re-reads the user row on every exchange. When does the demotion take effect, and what would make it immediate?',
+            'Lúc 09:00 quản trị viên hạ một người dùng từ ADMIN xuống MEMBER. Access token không trạng thái mang claim <code>role</code> và sống mười lăm phút, còn endpoint refresh đọc lại hàng người dùng ở mỗi lượt đổi. Việc hạ quyền có hiệu lực khi nào, và làm sao để nó có hiệu lực ngay?',
           ),
           options: [
             B(
-              'At 09:00, because the role is read from the database on every request and the token only carries the subject id',
-              'Lúc 09:00, vì vai trò được đọc từ cơ sở dữ liệu ở mọi request còn token chỉ mang mã chủ thể',
+              'Immediately at 09:00, because JWT verification middleware re-reads the user\'s role from the database on every request anyway',
+              'Ngay lúc 09:00, vì middleware kiểm tra JWT dù sao cũng đọc lại vai trò của người dùng từ cơ sở dữ liệu ở mọi request',
             ),
             B(
-              'At the next sign-in, because a role change is only applied when a completely new token family is created',
-              'Ở lần đăng nhập kế tiếp, vì thay đổi vai trò chỉ được áp dụng khi một họ token hoàn toàn mới được tạo ra',
+              'At the next sign-in, because role changes only take effect when a brand-new token family is created',
+              'Ở lần đăng nhập tới, vì thay đổi vai trò chỉ có hiệu lực khi một họ token hoàn toàn mới được tạo ra',
             ),
             B(
-              'Never for the current token family, since a refresh copies the claims of the token it replaces',
-              'Không bao giờ, với họ token hiện tại, vì một lượt refresh chép lại các claim của token nó thay thế',
+              'Never for the current family, because refresh endpoints copy claims directly from the old token',
+              'Không bao giờ với họ hiện tại, vì endpoint refresh chỉ chép lại các claim từ token cũ sang mới',
             ),
             B(
-              'At the next refresh, so within fifteen minutes — a small denylist keyed by user with a TTL equal to the access lifetime makes it immediate',
-              'Ở lượt refresh kế tiếp, tức trong vòng mười lăm phút — một danh sách chặn nhỏ khoá theo người dùng với TTL bằng đúng vòng đời access token sẽ làm nó có hiệu lực ngay',
+              'At the next refresh (within fifteen minutes); a user-keyed denylist with a fifteen-minute TTL makes it immediate',
+              'Ở lượt refresh tới (trong mười lăm phút); thêm danh sách chặn theo người dùng có TTL mười lăm phút để áp dụng ngay',
             ),
           ],
           correct: 3,
@@ -214,8 +214,8 @@ export default {
           ),
           options: [
             B(
-              'Group by <code>hoId</code> and take <code>max(createdAt)</code>; last active is that maximum, which needs a window function on every render',
-              'Gom nhóm theo <code>hoId</code> rồi lấy <code>max(createdAt)</code>; hoạt động lần cuối là cái giá trị lớn nhất đó, và mỗi lần dựng danh sách phải chạy một hàm cửa sổ',
+              'Group all rows by <code>hoId</code> and take <code>max(createdAt)</code>; that always lists only currently signed-in devices',
+              'Gom mọi hàng theo <code>hoId</code> rồi lấy <code>max(createdAt)</code>; kết quả luôn chỉ gồm các thiết bị đang đăng nhập',
             ),
             B(
               'Keep only rows whose <code>revokedAt</code> is null and deduplicate by user agent, since one device produces one user-agent string',
@@ -226,14 +226,14 @@ export default {
               'Lọc lấy hàng mới nhất của mỗi người dùng và thêm một cột <code>activeAt</code> cập nhật ở mọi request API',
             ),
             B(
-              'Filter on <code>usedAt: null</code> — exactly one live link per family — and last active is that row\'s <code>createdAt</code>, because it was created at the most recent refresh',
-              'Lọc theo <code>usedAt: null</code> — đúng một mắt xích đang sống cho mỗi họ — và hoạt động lần cuối chính là <code>createdAt</code> của hàng đó, vì nó được tạo ra ở lượt refresh gần nhất',
+              'Filter <code>usedAt: null</code>, <code>revokedAt: null</code>, and ' + c('expiresAt > now') + '; last active is that row\'s <code>createdAt</code>',
+              'Lọc <code>usedAt: null</code>, <code>revokedAt: null</code> và ' + c('expiresAt > now') + '; hoạt động lần cuối là <code>createdAt</code> của hàng đó',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Rotation gives you the timestamp for free. Every exchange marks the old row used and creates a new one, so the single row with <code>usedAt: null</code> in each family is the live credential, and its <code>createdAt</code> is by definition the moment of the last refresh — accurate to the access-token lifetime, with no extra column and no per-request write. A window function would compute the same thing at a cost, and an <code>activeAt</code> column reintroduces exactly the write-per-request that Chapter 3 worked to avoid. Deduplicating by user agent is worse than useless: the string is frozen by modern browsers, rewritten by privacy tools and trivially copied by an attacker, so two devices routinely share one and the row a user most needs to see — the one they do not recognise — is the one that gets merged away. Use it as a human-readable label, never as a key and never as a security check.',
-            'Chính cơ chế xoay vòng tặng bạn cái dấu thời gian đó. Mỗi lượt đổi đóng dấu hàng cũ là đã dùng rồi tạo một hàng mới, nên hàng DUY NHẤT có <code>usedAt: null</code> trong mỗi họ chính là tín vật đang sống, và <code>createdAt</code> của nó, theo định nghĩa, là thời điểm refresh gần nhất — chính xác tới cỡ vòng đời access token, không cần cột thêm, không cần ghi ở mỗi request. Một hàm cửa sổ cũng tính ra đúng thứ ấy nhưng phải trả tiền, còn thêm cột <code>activeAt</code> là kéo về đúng cái ghi-mỗi-request mà chương 3 đã cố tránh. Khử trùng lặp theo user agent thì tệ hơn cả vô ích: chuỗi ấy bị trình duyệt hiện đại đóng băng, bị công cụ riêng tư viết lại, và kẻ tấn công chép lại dễ như bỡn, nên hai thiết bị thường xuyên dùng chung một chuỗi và đúng cái hàng người dùng cần thấy nhất — cái họ KHÔNG nhận ra — lại là cái bị gộp mất. Hãy dùng nó làm nhãn cho người đọc, đừng bao giờ làm khoá và đừng bao giờ làm phép kiểm bảo mật.',
+            'Rotation gives you the timestamp for free. Every exchange marks the old row used and creates a new one, so each family has at most one unused link — and filtering for <code>usedAt: null</code>, <code>revokedAt: null</code>, and ' + c('expiresAt > now') + ' keeps only currently logged-in devices (signed-out, revoked, or expired sessions still have a final row whose <code>usedAt</code> is null). That live row\'s <code>createdAt</code> is the moment of the most recent refresh — accurate to the access-token lifetime, with no extra column and no per-request write. Grouping all rows by <code>hoId</code> and taking <code>max(createdAt)</code> still pulls in revoked and expired families while scanning rotated history unnecessarily, and an <code>activeAt</code> column reintroduces the write-per-request that Chapter 3 worked to avoid. Deduplicating by user agent is worse than useless: the string is frozen by modern browsers, rewritten by privacy tools, and trivially copied by an attacker, so two devices routinely share one and the row a user most needs to see — the one they do not recognize — is the one that gets merged away. Use it as a human-readable label, never as a key and never as a security check.',
+            'Chính cơ chế xoay vòng tặng bạn cái dấu thời gian đó. Mỗi lượt đổi đóng dấu hàng cũ là đã dùng rồi tạo một hàng mới, nên mỗi họ có tối đa một mắt xích chưa dùng — và lọc đủ <code>usedAt: null</code>, <code>revokedAt: null</code> cùng ' + c('expiresAt > now') + ' mới chỉ giữ đúng các thiết bị ĐANG đăng nhập (phiên đã đăng xuất, bị thu hồi hay hết hạn vẫn còn hàng cuối với <code>usedAt</code> rỗng). Mốc <code>createdAt</code> của hàng sống đó chính là thời điểm refresh gần nhất — chính xác tới cỡ vòng đời access token, không cần cột thêm, không cần ghi ở mỗi request. Gom mọi hàng theo <code>hoId</code> rồi lấy <code>max(createdAt)</code> vẫn kéo cả họ đã thu hồi hay hết hạn vào danh sách và quét dư lịch sử xoay vòng, còn thêm cột <code>activeAt</code> là kéo về đúng kiểu ghi-mỗi-request mà chương 3 đã cố tránh. Khử trùng lặp theo user agent thì tệ hơn cả vô ích: chuỗi ấy bị trình duyệt hiện đại đóng băng, bị công cụ riêng tư viết lại, và kẻ tấn công chép lại dễ như bỡn, nên hai thiết bị thường xuyên dùng chung một chuỗi và đúng cái hàng người dùng cần thấy nhất — cái họ KHÔNG nhận ra — lại là cái bị gộp mất. Hãy dùng nó làm nhãn cho người đọc, đừng bao giờ làm khoá và đừng bao giờ làm phép kiểm bảo mật.',
           ),
         }),
 
@@ -244,20 +244,20 @@ export default {
           ),
           options: [
             B(
-              'Because Redis keys shorter than a minute are stored in memory while longer ones are written to disk, which would slow the refresh path',
-              'Vì khoá Redis dưới một phút thì nằm trong bộ nhớ còn dài hơn thì bị ghi xuống đĩa, làm chậm đường refresh',
+              'Because Redis keeps sub-minute TTL keys purely in RAM while multi-minute keys are flushed to disk persistence, slowing every refresh lookup',
+              'Vì Redis giữ các khoá có TTL dưới một phút hoàn toàn trên RAM còn khoá dài vài phút bị đẩy xuống ổ đĩa, làm chậm hẳn mọi lượt tra cứu refresh',
             ),
             B(
-              'Because the successor is stored in plaintext, and a five-minute window would exceed the access token lifetime',
-              'Vì cái kế nhiệm được cất ở dạng trần, mà cửa sổ năm phút thì vượt quá vòng đời của access token',
+              'Because the cached successor is stored in plaintext, and a five-minute TTL would outlive the access token',
+              'Vì cái kế nhiệm lưu đệm nằm ở dạng trần, mà cửa sổ năm phút sẽ dài hơn vòng đời của access token',
             ),
             B(
-              'Because during that window a real thief also receives a working session with no alarm, so the window is a deliberate weakening sized to the longest legitimate race and no longer',
-              'Vì trong đúng cửa sổ đó một kẻ cắp thật cũng nhận được một phiên chạy được mà không có chuông nào, nên cửa sổ này là một chỗ tự làm yếu có chủ đích, đo vừa đúng cuộc đua hợp lệ dài nhất và không dài hơn',
+              'Because a thief also gets a working session without an alarm during that window, so it must stay barely wider than real races',
+              'Vì trong cửa sổ đó kẻ cắp cũng nhận được phiên chạy được mà không nổ chuông, nên nó chỉ được rộng vừa đủ cho các cuộc đua hợp lệ',
             ),
             B(
-              'Because clock skew between application servers is bounded at thirty seconds, so a longer window could not be compared reliably',
-              'Vì độ lệch đồng hồ giữa các máy chủ ứng dụng bị chặn ở ba mươi giây, nên một cửa sổ dài hơn sẽ không so sánh đáng tin được',
+              'Because NTP clock skew across application servers is capped at thirty seconds, so a longer grace window would produce inconsistent expiry checks',
+              'Vì độ lệch đồng hồ NTP giữa các máy chủ ứng dụng bị giới hạn ở ba mươi giây, nên cửa sổ dài hơn sẽ khiến phép kiểm tra hạn cho kết quả lệch nhau',
             ),
           ],
           correct: 2,
@@ -269,25 +269,25 @@ export default {
 
         mcq({
           prompt: B(
-            'A client refreshes proactively at 80% of the access token lifetime with <code>setTimeout</code>. A reviewer says the per-call check <code>if (Date.now() > expiresAt - 30_000) await refresh()</code> is now redundant. Who is right?',
-            'Một client refresh chủ động ở mốc 80% vòng đời access token bằng <code>setTimeout</code>. Người review bảo rằng phép kiểm ở mỗi lời gọi <code>if (Date.now() > expiresAt - 30_000) await refresh()</code> giờ là thừa. Ai đúng?',
+            'An author adds proactive refresh at 80% of the access token lifetime with <code>setTimeout</code> while keeping the per-call check ' + c('if (Date.now() > expiresAt - 30_000) await refresh()') + '. A reviewer says that per-call check is now redundant. Who is right?',
+            'Tác giả thêm cơ chế refresh chủ động ở mốc 80% vòng đời access token bằng <code>setTimeout</code> nhưng vẫn giữ phép kiểm ở mỗi lời gọi ' + c('if (Date.now() > expiresAt - 30_000) await refresh()') + '. Người review bảo phép kiểm đó giờ là thừa. Ai đúng?',
           ),
           options: [
             B(
-              'The reviewer: once a timer is scheduled the token can never expire unnoticed, so the check only adds a comparison to every call',
-              'Người review đúng: đã hẹn giờ rồi thì token không bao giờ hết hạn mà không ai biết, nên phép kiểm chỉ thêm một lần so sánh vào mọi lời gọi',
+              'The reviewer: once <code>setTimeout</code> is scheduled on login, the timer always fires at 80% lifetime, so checking on every call only adds wasted work',
+              'Người review đúng: đã đặt <code>setTimeout</code> lúc đăng nhập thì nó luôn nổ ở mốc 80% vòng đời, nên kiểm tra ở mỗi lời gọi chỉ thừa công',
             ),
             B(
-              'The author: browsers throttle or suspend <code>setTimeout</code> in a backgrounded tab and a sleeping phone runs nothing at all, so the timer is the optimisation and the per-call check is the guarantee',
-              'Tác giả đúng: trình duyệt bóp hoặc treo hẳn <code>setTimeout</code> trong tab chạy nền và một cái điện thoại đang ngủ thì chẳng chạy gì, nên cái hẹn giờ là phần tối ưu còn phép kiểm ở mỗi lời gọi mới là phần bảo đảm',
+              'The author: background tabs throttle <code>setTimeout</code> and sleeping devices pause it completely, so only the per-call check is a guarantee',
+              'Tác giả đúng: tab nền bóp <code>setTimeout</code> còn thiết bị ngủ thì dừng hẳn nó, nên chỉ phép kiểm ở mỗi lời gọi mới là bảo đảm',
             ),
             B(
               'The reviewer, provided the timer is rescheduled inside the refresh response handler rather than at call time',
-              'Người review đúng, miễn là cái hẹn giờ được đặt lại bên trong chỗ xử lý phản hồi refresh chứ không phải lúc gọi',
+              'Người review đúng, miễn là hẹn giờ được đặt lại bên trong hàm xử lý phản hồi refresh chứ không phải lúc gọi',
             ),
             B(
-              'Neither: proactive refresh should be removed entirely, because refreshing before a 401 doubles the number of refresh calls',
-              'Không ai đúng: nên bỏ hẳn refresh chủ động, vì refresh trước khi có 401 làm số lời gọi refresh tăng gấp đôi',
+              'Neither: proactive refresh should be dropped, because refreshing before a 401 doubles total refresh traffic',
+              'Không ai đúng: nên bỏ hẳn refresh chủ động, vì refresh trước khi gặp 401 làm tổng số lượt refresh tăng gấp đôi',
             ),
           ],
           correct: 1,
@@ -304,12 +304,12 @@ export default {
           ),
           options: [
             B(
-              'The <code>Max-Age=0</code> attribute, which <code>clearCookie</code> does not set on a <code>__Host-</code> cookie',
-              'Thuộc tính <code>Max-Age=0</code>, thứ mà <code>clearCookie</code> không đặt cho cookie <code>__Host-</code>',
+              'Explicitly passing <code>maxAge: 0</code>, because Express <code>clearCookie</code> omits expiry attributes on <code>__Host-</code> cookies',
+              'Truyền thêm <code>maxAge: 0</code>, vì <code>clearCookie</code> của Express bỏ qua thuộc tính hết hạn trên cookie <code>__Host-</code>',
             ),
             B(
-              'The <code>UPDATE</code> that revokes the row: anyone who captured that token from a log, a shared machine or a proxy can still use it for thirty days',
-              'Lệnh <code>UPDATE</code> thu hồi hàng dữ liệu: ai đã kịp chộp được token đó từ một dòng log, một máy dùng chung hay một proxy thì vẫn dùng tiếp được ba mươi ngày',
+              'Revoking the database row: without an <code>UPDATE</code> setting <code>revokedAt</code>, any copied token keeps working until expiry',
+              'Thu hồi hàng trong cơ sở dữ liệu: thiếu lệnh <code>UPDATE</code> đặt <code>revokedAt</code>, bản sao token vẫn dùng được tới khi hết hạn',
             ),
             B(
               'A redirect to the login page, without which the browser re-sends the cleared cookie on the next navigation',
@@ -335,8 +335,8 @@ export default {
           ),
           options: [
             B(
-              'Send to the typed form, because a handful of providers really do distinguish case in the local part; look up and enforce uniqueness on the normalised one, always',
-              'Gửi thư tới dạng người ta gõ, vì có một số ít nhà cung cấp thật sự phân biệt hoa thường ở phần trước dấu @; còn tra cứu và bảo đảm tính duy nhất thì luôn dùng cột đã chuẩn hoá',
+              'Display and mail the typed form for case-sensitive mailboxes, while looking up and enforcing uniqueness on the normalized column',
+              'Hiển thị và gửi thư theo dạng người dùng gõ, còn tra cứu và ép tính duy nhất thì luôn dựa vào cột đã chuẩn hoá',
             ),
             B(
               'The typed form is the primary key for foreign keys, and the normalised one exists only to make the index smaller',
@@ -365,20 +365,20 @@ export default {
           ),
           options: [
             B(
-              'Normalisation is misconfigured: NFKC is defined to fold visually identical characters, so NFKD should be used instead',
-              'Phần chuẩn hoá bị cấu hình sai: NFKC vốn được định nghĩa để gộp các ký tự trông giống hệt nhau, nên phải dùng NFKD mới đúng',
+              'The wrong normalization form was used: NFKC preserves cross-script lookalikes, whereas switching to NFKD decomposes Cyrillic letters into ASCII',
+              'Cấu hình chuẩn hoá sai dạng: NFKC giữ nguyên các chữ giống nhau khác bảng chữ, còn đổi sang NFKD sẽ tách chữ Kirin về dạng ký tự ASCII tương ứng',
             ),
             B(
-              'Unicode normalisation does not touch confusables — they are genuinely different letters — so the defence is a conservative character set for domains you control plus a mixed-script marker wherever an operator reads an address',
-              'Chuẩn hoá Unicode không đụng tới các ký tự nhìn giống nhau — chúng là những chữ cái thật sự khác nhau — nên lá chắn là một tập ký tự dè dặt cho các tên miền bạn kiểm soát, cộng thêm một dấu hiệu cảnh báo trộn hệ chữ ở mọi chỗ có người vận hành đọc địa chỉ',
+              'Normalization does not fold cross-script lookalikes, so restrict characters on your own domains and flag mixed scripts in operator views',
+              'Chuẩn hoá không gộp chữ giống nhau khác hệ chữ, nên hãy giới hạn ký tự trên tên miền mình và cảnh báo trộn hệ chữ cho vận hành',
             ),
             B(
-              'The unique index will reject the second registration anyway, because PostgreSQL compares text after Unicode folding',
-              'Chỉ mục duy nhất sẽ từ chối lượt đăng ký thứ hai, vì PostgreSQL so sánh văn bản sau khi gộp Unicode',
+              'The unique index will still block the duplicate signup, because PostgreSQL UTF-8 collations fold visually identical letters during comparison',
+              'Chỉ mục duy nhất vẫn sẽ chặn lượt đăng ký trùng lặp đó, vì bộ đối chiếu UTF-8 của PostgreSQL tự gộp các chữ cái trông giống nhau khi so sánh',
             ),
             B(
-              'The address is invalid and the loose validation regex from the lesson already rejects it, since it is not ASCII',
-              'Địa chỉ đó không hợp lệ và cái regex kiểm tra lỏng lẻo của bài học đã loại nó rồi, vì nó không phải ASCII',
+              'The address is malformed and the lesson\'s loose email regex already rejects any non-ASCII local part',
+              'Địa chỉ đó không hợp lệ và cái regex kiểm tra email lỏng của bài học đã loại mọi phần tên ngoài bảng ASCII',
             ),
           ],
           correct: 1,
@@ -407,8 +407,8 @@ export default {
               'Lệnh chèn thứ hai âm thầm ghi đè lên cái thứ nhất, vì chèn-hoặc-cập-nhật trên một cột duy nhất là hành vi mặc định của driver',
             ),
             B(
-              'Both see "not taken" and both insert; only the database\'s unique constraint stops the second, so drop the SELECT and catch <code>P2002</code> instead',
-              'Cả hai đều thấy "chưa có ai dùng" và cùng chèn; chỉ ràng buộc duy nhất của CƠ SỞ DỮ LIỆU chặn được cái thứ hai, nên hãy bỏ hẳn lệnh SELECT và bắt lỗi <code>P2002</code>',
+              'Both pass the check and race to insert; rely on the unique constraint, skip the <code>SELECT</code>, and catch <code>P2002</code>',
+              'Cả hai đều qua bước kiểm và cùng chèn; dựa vào ràng buộc duy nhất, bỏ lệnh <code>SELECT</code> rồi bắt lỗi <code>P2002</code>',
             ),
           ],
           correct: 3,
@@ -450,25 +450,25 @@ export default {
 
         mcq({
           prompt: B(
-            'Product asks that the verification link sign the user straight in, "because the funnel improves measurably". What has that changed about the security model?',
-            'Bên sản phẩm đề nghị đường dẫn xác minh đăng nhập luôn cho người dùng, "vì phễu chuyển đổi cải thiện thấy rõ". Điều đó đổi cái gì trong mô hình an toàn?',
+            'The verification link opens a landing page with a POST confirmation button. Product asks that submitting it sign the user straight in, "because the funnel improves measurably". What has that changed about the security model?',
+            'Đường dẫn xác minh mở ra một trang có nút xác nhận gửi POST. Bên sản phẩm đề nghị bấm xác nhận ở đó sẽ đăng nhập luôn cho người dùng, "vì phễu chuyển đổi cải thiện thấy rõ". Điều đó đổi cái gì trong mô hình an toàn?',
           ),
           options: [
             B(
-              'Nothing, because the token was single-use and 256 bits, so possession of it already proves as much as a password would',
-              'Chẳng đổi gì, vì token đó dùng một lần và dài 256 bit, nên cầm được nó đã chứng minh được đúng bằng mức một mật khẩu chứng minh',
+              'Nothing changes, because a single-use 256-bit verification token has higher entropy than most passwords and proves the same identity',
+              'Không đổi gì cả, vì một token xác minh 256 bit dùng một lần có độ ngẫu nhiên cao hơn hầu hết mật khẩu và chứng minh cùng một danh tính',
             ),
             B(
-              'It weakens only the first session, because the account still has a password that must be typed on every later device',
-              'Nó chỉ làm yếu đúng phiên đầu tiên, vì tài khoản vẫn có mật khẩu phải gõ ở mọi thiết bị về sau',
+              'It weakens only the initial session, because the user still needs their password on every later device',
+              'Nó chỉ làm yếu đúng phiên đầu tiên, vì người dùng vẫn phải gõ mật khẩu ở mọi thiết bị về sau',
             ),
             B(
-              'It breaks the scanner defence, because a mail gateway that fetches the link would now be signed in as the user',
-              'Nó phá lá chắn chống máy quét, vì một cổng bảo mật thư mà tải đường dẫn đó thì giờ sẽ được đăng nhập với tư cách người dùng',
+              'It breaks the scanner defense, because a mail gateway pre-fetching the link with GET would now be signed in as the user',
+              'Nó phá lá chắn chống máy quét, vì cổng bảo mật thư tải trước đường dẫn bằng GET giờ sẽ được đăng nhập luôn',
             ),
             B(
-              'It makes the mailbox a login credential — the magic-link design — so a forwarding rule, a shared team inbox or an old mail archive signs somebody else in',
-              'Nó biến hộp thư thành một tín vật đăng nhập — đúng thiết kế đường dẫn thần kỳ — nên một quy tắc chuyển tiếp, một hộp thư dùng chung của cả nhóm hay một kho thư cũ là đủ để đăng nhập cho một người khác',
+              'It turns the mailbox into a login credential: a forwarding rule, shared inbox, or old mail archive can now sign someone in',
+              'Nó biến hộp thư thành tín vật đăng nhập: một quy tắc chuyển tiếp, hộp thư chung hay kho thư cũ đều đăng nhập được',
             ),
           ],
           correct: 3,
@@ -481,28 +481,28 @@ export default {
         mcq({
           prompt: B(
             'A reset token row stores the account\'s credential version at the moment it was issued, and redemption compares it with the account\'s current version. Which attack does that close?' + code(
-              'if (r.materializedVersion !== r.user.materializedVersion) return res.status(410).json(…);',
+              'if (r.credentialVersion !== r.user.credentialVersion) return res.status(410).json(…);',
             ),
             'Hàng token đặt lại mật khẩu lưu lại số phiên bản tín vật của tài khoản tại thời điểm phát, và lúc dùng thì so nó với số phiên bản hiện tại. Phép so đó chặn cú tấn công nào?' + code(
-              'if (r.materializedVersion !== r.user.materializedVersion) return res.status(410).json(…);',
+              'if (r.credentialVersion !== r.user.credentialVersion) return res.status(410).json(…);',
             ),
           ),
           options: [
             B(
-              'A replay of the same link twice, which the <code>usedAt</code> column cannot detect on its own',
-              'Việc phát lại chính đường dẫn đó hai lần, thứ mà cột <code>usedAt</code> tự nó không phát hiện nổi',
+              'Replaying the exact same reset link twice in parallel, which a single <code>usedAt</code> timestamp column cannot prevent reliably',
+              'Phát lại đúng một đường dẫn đặt lại hai lần song song, thứ mà riêng cột dấu thời gian <code>usedAt</code> không chặn chắc chắn được',
             ),
             B(
-              'The saved link: an attacker requests a reset for a victim today and redeems it weeks later, after the victim has already changed their password or enrolled a factor',
-              'Cái đường dẫn để dành: kẻ tấn công xin một lượt đặt lại cho nạn nhân hôm nay rồi mấy tuần sau mới dùng, sau khi nạn nhân đã đổi mật khẩu hoặc đã đăng ký một yếu tố thứ hai',
+              'The saved-link attack: using an older reset token after the victim already changed a password or added MFA',
+              'Đòn để dành đường dẫn: dùng token đặt lại xin từ trước sau khi nạn nhân đã đổi mật khẩu hoặc bật MFA',
             ),
             B(
-              'Host header poisoning, because the version is derived from the configured public URL',
-              'Cú đầu độc header Host, vì số phiên bản được suy ra từ địa chỉ công khai đã cấu hình',
+              'Host header poisoning on password reset links, because the version value is derived from the configured public URL',
+              'Đầu độc header Host trên đường dẫn đặt lại, vì số phiên bản được suy ra từ địa chỉ công khai đã cấu hình',
             ),
             B(
-              'Enumeration, because a version mismatch and an unknown token both return 410 with the same body',
-              'Việc dò tài khoản, vì lệch phiên bản và token lạ đều trả về 410 với cùng một thân phản hồi',
+              'Account enumeration, because comparing the version lets unknown tokens and stale tokens return the exact same 410 JSON payload',
+              'Dò tài khoản, vì phép so phiên bản giúp token không tồn tại và token cũ trả về cùng một thân JSON 410 giống hệt nhau',
             ),
           ],
           correct: 1,
@@ -544,8 +544,8 @@ export default {
 
         mcq({
           prompt: B(
-            'A team unifies the login wording, unifies the status code, and adds a dummy Argon2id hash so both branches take the same time. Enumeration still works in one request. Where is the leak?',
-            'Một nhóm đã đồng nhất câu chữ ở màn đăng nhập, đồng nhất mã trạng thái, và thêm một chuỗi băm Argon2id giả để hai nhánh tốn thời gian như nhau. Việc dò tài khoản vẫn thành công trong đúng một request. Chỗ rò nằm ở đâu?',
+            'A team unifies the login wording, unifies the status code, and adds a dummy Argon2id hash so both branches take the same time. Account enumeration still succeeds reliably with no timing analysis. Where is the leak?',
+            'Một nhóm đã đồng nhất câu chữ ở màn đăng nhập, đồng nhất mã trạng thái, và thêm một chuỗi băm Argon2id giả để hai nhánh tốn thời gian như nhau. Việc dò tài khoản vẫn thành công chắc chắn mà không cần đo thời gian. Chỗ rò nằm ở đâu?',
           ),
           options: [
             B(
@@ -557,8 +557,8 @@ export default {
               'Ở header <code>WWW-Authenticate</code>, thứ mà Express chỉ gửi khi tìm thấy hàng người dùng',
             ),
             B(
-              'In the per-account rate limiter, which answers 429 only for addresses it recognises — a perfect oracle needing no timing at all',
-              'Ở bộ giới hạn tần suất theo tài khoản, thứ chỉ trả 429 với những địa chỉ nó nhận ra — một cỗ máy đoán hoàn hảo, chẳng cần đo thời gian gì cả',
+              'In the per-account rate limiter, which returns 429 only for recognized addresses after a few failed tries',
+              'Ở bộ giới hạn tần suất theo tài khoản, chỉ trả 429 cho địa chỉ có thật sau vài lần thử sai',
             ),
             B(
               'In the Argon2 parameters, which differ between old and new rows and therefore identify accounts created before the last upgrade',
@@ -567,8 +567,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'A limiter that counts only against accounts it can find reports existence perfectly, on the first request, with no statistics required — and it is the leak that survives every careful fix upstream, because the limiter is usually written by someone else and reviewed as a performance feature. Count against the submitted address whether or not an account exists. The parameter difference is real and is the grain of truth in the answer about Argon2 parameters, but it distinguishes <em>old accounts from new ones</em> rather than existing from non-existing; if that matters to you, rehash on login and finish the migration. And remember the fourth leak from the lesson: registration, resend and password reset are three more doors that must answer identically, or fixing the login was decorative.',
-            'Một bộ giới hạn chỉ đếm cho những tài khoản nó tìm thấy sẽ khai báo sự tồn tại một cách hoàn hảo, ngay ở request đầu tiên, không cần thống kê gì — và đó là chỗ rò sống sót qua mọi lần vá cẩn thận ở phía trên, vì bộ giới hạn thường do người khác viết và được review như một tính năng hiệu năng. Hãy đếm theo địa chỉ được gửi lên, bất kể có tài khoản hay không. Khác biệt tham số là chuyện có thật và là hạt nhân đúng của phương án nói về tham số Argon2, nhưng nó phân biệt TÀI KHOẢN CŨ với TÀI KHOẢN MỚI chứ không phân biệt có với không; nếu điều đó quan trọng với bạn thì hãy băm lại lúc đăng nhập và hoàn tất cuộc chuyển đổi. Và nhớ chỗ rò thứ tư của bài học: đăng ký, gửi lại thư xác minh và đặt lại mật khẩu là ba cánh cửa nữa phải trả lời y hệt nhau, không thì việc sửa màn đăng nhập chỉ là trang trí.',
+            'A limiter that counts only against accounts it can find reports existence cleanly as soon as the attempt threshold is reached, with no timing statistics required — and it is the leak that survives every careful fix upstream, because the limiter is usually written by someone else and reviewed as a performance feature. Count against the submitted address whether or not an account exists. The parameter difference is real and is the grain of truth in the answer about Argon2 parameters, but it distinguishes <em>old accounts from new ones</em> rather than existing from non-existing; if that matters to you, rehash on login and finish the migration. And remember the fourth leak from the lesson: registration, resend and password reset are three more doors that must answer identically, or fixing the login was decorative.',
+            'Một bộ giới hạn chỉ đếm cho những tài khoản nó tìm thấy sẽ khai báo sự tồn tại một cách rõ ràng ngay khi vượt ngưỡng thử sai, chẳng cần thống kê thời gian gì — và đó là chỗ rò sống sót qua mọi lần vá cẩn thận ở phía trên, vì bộ giới hạn thường do người khác viết và được review như một tính năng hiệu năng. Hãy đếm theo địa chỉ được gửi lên, bất kể có tài khoản hay không. Khác biệt tham số là chuyện có thật và là hạt nhân đúng của phương án nói về tham số Argon2, nhưng nó phân biệt TÀI KHOẢN CŨ với TÀI KHOẢN MỚI chứ không phân biệt có với không; nếu điều đó quan trọng với bạn thì hãy băm lại lúc đăng nhập và hoàn tất cuộc chuyển đổi. Và nhớ chỗ rò thứ tư của bài học: đăng ký, gửi lại thư xác minh và đặt lại mật khẩu là ba cánh cửa nữa phải trả lời y hệt nhau, không thì việc sửa màn đăng nhập chỉ là trang trí.',
           ),
         }),
 
@@ -610,16 +610,16 @@ export default {
           ),
           options: [
             B(
-              'Nothing goes wrong; asking every time is strictly safer, and the only cost is a few seconds per session',
-              'Chẳng có gì hỏng cả; hỏi mỗi lần là an toàn hơn hẳn, và cái giá duy nhất là vài giây mỗi phiên',
+              'Nothing goes wrong in security terms: prompting on every sign-in is strictly stronger, and the only trade-off is a few extra seconds per login',
+              'Về mặt bảo mật chẳng có gì hỏng: hỏi ở mỗi lần đăng nhập là chặt hơn hẳn, và đánh đổi duy nhất chỉ là mất thêm vài giây mỗi lượt vào',
             ),
             B(
-              'Codes get reused across sessions, so the <code>lastStep</code> check starts rejecting legitimate logins',
-              'Mã bị dùng lại giữa các phiên, nên phép kiểm <code>lastStep</code> bắt đầu từ chối cả những lượt đăng nhập hợp lệ',
+              'TOTP codes collide across overlapping sessions, so the <code>lastStep</code> guard starts blocking real logins',
+              'Mã TOTP trùng bước giữa các phiên gối nhau, khiến phép kiểm <code>lastStep</code> bắt đầu chặn người dùng thật',
             ),
             B(
-              'Users switch it off or pick the weakest option, and the value is in step-up before sensitive actions — the only control that still bites once an attacker is already inside a session',
-              'Người dùng tắt nó đi hoặc chọn lựa chọn yếu nhất, còn giá trị thật nằm ở việc xác thực lại trước các hành động nhạy cảm — lớp duy nhất còn cắn được khi kẻ tấn công đã ở BÊN TRONG một phiên',
+              'Users disable it or choose weaker methods; the real value is step-up auth before sensitive actions, even inside a live session',
+              'Người dùng sẽ tắt đi hoặc chọn cách yếu hơn; giá trị thật là xác thực lại trước việc nhạy cảm, kể cả khi đã ở trong phiên',
             ),
             B(
               'The rate limiter starts blocking real users, so the ten-attempts-per-hour cap has to be raised for everyone',
@@ -640,20 +640,20 @@ export default {
           ),
           options: [
             B(
-              'Because the secret is only 160 bits, which is below the minimum input length Argon2id accepts',
-              'Vì bí mật đó chỉ dài 160 bit, dưới độ dài đầu vào tối thiểu mà Argon2id chấp nhận',
+              'Because a 160-bit TOTP secret is too short for Argon2id\'s minimum input block, so hashing it with a slow KDF would weaken its effective entropy',
+              'Vì bí mật TOTP dài 160 bit là quá ngắn so với khối đầu vào tối thiểu của Argon2id, nên băm nó bằng KDF chậm sẽ làm giảm độ ngẫu nhiên hiệu dụng',
             ),
             B(
-              'Because hashing it would break the base32 encoding the authenticator app expects to read back',
-              'Vì băm nó sẽ phá mất phần mã hoá base32 mà ứng dụng xác thực cần đọc lại',
+              'Because hashing the secret breaks the base32 format that the authenticator app expects to read back',
+              'Vì băm bí mật sẽ làm hỏng định dạng base32 mà ứng dụng xác thực cần đọc lại từ máy chủ',
             ),
             B(
-              'Because the server must recompute the expected code from the original bytes on every verification, so it needs a reversible form; encryption keeps a database dump alone from handing over every second factor',
-              'Vì máy chủ phải tính lại mã mong đợi từ chính những byte gốc ở mỗi lượt kiểm, nên nó cần một dạng đảo ngược được; mã hoá giữ cho một bản dump cơ sở dữ liệu, tự nó, không trao ra mọi yếu tố thứ hai',
+              'Because the server needs the raw bytes to compute each expected code, while encryption keeps a bare database dump from exposing them',
+              'Vì máy chủ cần lại chính những byte gốc để tự tính mã mong đợi, còn mã hoá giữ cho bản dump cơ sở dữ liệu không làm lộ chúng',
             ),
             B(
-              'Because RFC 6238 forbids storing a derived form of the shared secret, in order to keep implementations interoperable',
-              'Vì RFC 6238 cấm lưu một dạng dẫn xuất của bí mật chung, để các bản cài đặt còn tương thích được với nhau',
+              'Because RFC 6238 explicitly forbids storing derived keys on the server so that every compliant authenticator app remains interoperable',
+              'Vì RFC 6238 cấm rõ việc lưu dạng dẫn xuất của bí mật trên máy chủ để mọi ứng dụng xác thực tuân chuẩn đều tương thích được với nhau',
             ),
           ],
           correct: 2,
@@ -674,8 +674,8 @@ export default {
               'Chẳng có gì sai, miễn là mã khôi phục hiện ở màn hình kế tiếp, thứ khôi phục được quyền truy cập nếu ứng dụng chưa từng được thêm vào',
             ),
             B(
-              'A user whose camera failed, whose app crashed, or who simply closed the tab is now locked out of the account they were trying to protect: store the secret disabled with a short expiry, enable it only after one code verifies, and issue the recovery codes in that same response',
-              'Người dùng bị hỏng camera, ứng dụng sập, hay đơn giản là đóng tab, giờ bị khoá ra khỏi chính cái tài khoản họ đang cố bảo vệ: hãy cất bí mật ở trạng thái CHƯA BẬT kèm một hạn ngắn, chỉ bật khi một mã kiểm qua, và phát mã khôi phục ngay trong đúng phản hồi đó',
+              'Users who fail to scan or close the tab get locked out; store the secret pending, enable it only after one code verifies, then return recovery codes',
+              'Người quét lỗi hoặc đóng tab sẽ bị khoá tài khoản; hãy lưu bí mật ở trạng thái chờ, chỉ bật khi một mã kiểm qua rồi trả mã khôi phục ngay lúc đó',
             ),
             B(
               'The QR code contains the secret, so rendering it before enabling means the secret exists in a page that was never authenticated, and any browser extension on that page can read it out of the DOM',
@@ -688,8 +688,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Proving that one code works is the whole reason the confirm step exists: it is the only evidence that the user actually has a working authenticator, and turning the factor on without it produces a lockout for somebody in the middle of improving their security. The recovery codes belong in that same response, not behind a later click, because this is the only moment their plaintext exists — put them on another screen and most users never see them, and then lose the phone. The QR is rendered from a URI you generated over an authenticated, re-authenticated request, so there is nothing anomalous about showing it; and <code>lastStep</code> is set from the confirming code, so the first real code is exactly what enables the factor. Removing a factor must cost the same ceremony — re-authentication plus a mail to the account — or an attacker with a session simply switches it off.',
-            'Chứng minh rằng MỘT cái mã chạy được chính là toàn bộ lý do bước xác nhận tồn tại: đó là bằng chứng duy nhất rằng người dùng thật sự có một cái ứng dụng xác thực chạy được, và bật yếu tố lên mà thiếu nó là tạo ra một cú khoá cửa cho đúng người đang giữa chừng nâng cấp an toàn cho mình. Mã khôi phục thuộc về đúng phản hồi ấy chứ không phải sau một cú bấm nữa, vì đây là khoảnh khắc DUY NHẤT bản rõ của chúng tồn tại — đẩy sang màn hình khác thì phần lớn người dùng không bao giờ nhìn thấy, rồi mất điện thoại. Mã QR được dựng từ một URI do chính bạn sinh ra trong một request đã xác thực và đã xác thực lại, nên chẳng có gì bất thường khi hiện nó; còn <code>lastStep</code> thì được đặt từ chính cái mã xác nhận, nên mã thật đầu tiên đúng là thứ bật yếu tố lên. Gỡ một yếu tố phải tốn đúng chừng ấy nghi thức — xác thực lại cộng một lá thư gửi về tài khoản — nếu không thì kẻ tấn công đang cầm phiên chỉ việc tắt nó đi.',
+            'Proving that one code works is the whole reason the confirm step exists: store the pending secret disabled with a short expiry so abandoned setups clean themselves up, and enable it only once a code verifies — that is the only evidence that the user actually has a working authenticator, and turning the factor on without it produces a lockout for somebody in the middle of improving their security. The recovery codes belong in that same response, not behind a later click, because this is the only moment their plaintext exists — put them on another screen and most users never see them, and then lose the phone. The QR is rendered from a URI you generated over an authenticated, re-authenticated request, so there is nothing anomalous about showing it; and <code>lastStep</code> is set from the confirming code, so the first real code is exactly what enables the factor. Removing a factor must cost the same ceremony — re-authentication plus a mail to the account — or an attacker with a session simply switches it off.',
+            'Chứng minh rằng MỘT cái mã chạy được chính là toàn bộ lý do bước xác nhận tồn tại: hãy cất bí mật đang chờ ở trạng thái chưa bật kèm một hạn ngắn để lượt thiết lập bỏ dở tự dọn đi, và chỉ bật khi một mã kiểm qua — đó là bằng chứng duy nhất rằng người dùng thật sự có một cái ứng dụng xác thực chạy được, còn bật yếu tố lên mà thiếu nó là tạo ra một cú khoá cửa cho đúng người đang giữa chừng nâng cấp an toàn cho mình. Mã khôi phục thuộc về đúng phản hồi ấy chứ không phải sau một cú bấm nữa, vì đây là khoảnh khắc DUY NHẤT bản rõ của chúng tồn tại — đẩy sang màn hình khác thì phần lớn người dùng không bao giờ nhìn thấy, rồi mất điện thoại. Mã QR được dựng từ một URI do chính bạn sinh ra trong một request đã xác thực và đã xác thực lại, nên chẳng có gì bất thường khi hiện nó; còn <code>lastStep</code> thì được đặt từ chính cái mã xác nhận, nên mã thật đầu tiên đúng là thứ bật yếu tố lên. Gỡ một yếu tố phải tốn đúng chừng ấy nghi thức — xác thực lại cộng một lá thư gửi về tài khoản — nếu không thì kẻ tấn công đang cầm phiên chỉ việc tắt nó đi.',
           ),
         }),
 
@@ -700,20 +700,20 @@ export default {
           ),
           options: [
             B(
-              'Count failures per account in a rolling hourly window and throttle; do not lock the account permanently, because that hands an attacker a denial of service against any account whose password they know',
-              'Đếm số lần sai theo TÀI KHOẢN trong một cửa sổ trượt một giờ rồi bóp lại; đừng khoá vĩnh viễn, vì làm vậy là trao cho kẻ tấn công một cú từ chối dịch vụ nhắm vào bất kỳ tài khoản nào mà chúng biết mật khẩu',
+              'Throttle per account in a rolling hourly window; avoid permanent lockouts, which let attackers DoS accounts whose passwords they know',
+              'Bóp tần suất theo tài khoản trong cửa sổ trượt một giờ; tránh khoá vĩnh viễn vì nó cho kẻ tấn công gây DoS tài khoản đã lộ mật khẩu',
             ),
             B(
-              'Count failures per IP address, because an attacker guessing codes has to come from somewhere and the address is the cheapest key to store',
-              'Đếm số lần sai theo địa chỉ IP, vì kẻ đoán mã thì phải xuất phát từ đâu đó, mà địa chỉ lại là khoá rẻ nhất để lưu',
+              'Count failures per source IP address in a rolling window, because guessing bots must connect from somewhere and IP keys avoid touching the user table',
+              'Đếm số lần sai theo địa chỉ IP nguồn trong cửa sổ trượt, vì máy đoán mã luôn phải kết nối từ đâu đó và khoá theo IP tránh chạm vào bảng người dùng',
             ),
             B(
-              'Widen the drift window to ±5 so users with wrong clocks stop failing, which removes most of the attempts the limiter has to count',
-              'Nới cửa sổ trôi lên ±5 để người dùng có đồng hồ sai thôi bị trượt, nhờ đó bớt hẳn số lượt mà bộ giới hạn phải đếm',
+              'Widen the drift window to ±5 steps so users with skewed clocks stop failing and the limiter sees far fewer attempts',
+              'Nới cửa sổ trôi lên ±5 bước để người dùng lệch đồng hồ thôi bị trượt, giúp giảm hẳn số lượt bộ giới hạn phải đếm',
             ),
             B(
-              'Lock the account after three failures and require a support ticket, since somebody guessing codes has already proven malicious intent',
-              'Khoá tài khoản sau ba lần sai và bắt mở phiếu hỗ trợ, vì kẻ đang đoán mã thì đã chứng minh ý đồ xấu rồi',
+              'Lock the account permanently after three misses and require a support ticket, since guessing already proves hostile intent',
+              'Khoá tài khoản vĩnh viễn sau ba lần sai và bắt mở phiếu hỗ trợ, vì hành vi đoán mã đã chứng tỏ ý đồ xấu',
             ),
           ],
           correct: 0,
@@ -725,31 +725,31 @@ export default {
 
         mcq({
           prompt: B(
-            'A team ships passkeys for <code>app.cuongthai.com</code> and registers credentials with <code>rpId: "app.cuongthai.com"</code>. Next year the product moves to <code>cuongthai.com</code>. What happens, and what should they have done?',
-            'Một nhóm đưa passkey lên <code>app.cuongthai.com</code> và đăng ký tín vật với <code>rpId: "app.cuongthai.com"</code>. Sang năm sau sản phẩm chuyển về <code>cuongthai.com</code>. Chuyện gì xảy ra, và đáng lẽ họ phải làm gì?',
+            'A team ships passkeys for <code>app.cuongthai.com</code> with <code>rpId: "app.cuongthai.com"</code>. Next year they move to <code>cuongthai.com</code>, switch <code>rpId</code> to <code>"cuongthai.com"</code>, and do not set up Related Origin Requests. What happens, and what should they have done?',
+            'Một nhóm đưa passkey lên <code>app.cuongthai.com</code> với <code>rpId: "app.cuongthai.com"</code>. Sang năm sau họ chuyển về <code>cuongthai.com</code>, đổi <code>rpId</code> sang <code>"cuongthai.com"</code> và không dựng Related Origin Requests. Chuyện gì xảy ra, và đáng lẽ họ phải làm gì?',
           ),
           options: [
             B(
-              'Nothing breaks: an RP ID may always be widened to a registrable parent, so credentials keep working at the shorter domain',
-              'Chẳng hỏng gì: một RP ID luôn có thể nới rộng lên tên miền cha đăng ký được, nên tín vật vẫn chạy ở tên miền ngắn hơn',
+              'Nothing breaks: browsers allow widening an RP ID up to any registrable parent domain, so existing passkeys keep signing in at the apex',
+              'Chẳng gì hỏng: trình duyệt cho phép nới RP ID lên tên miền cha đăng ký được, nên các passkey cũ vẫn đăng nhập bình thường ở tên miền gốc',
             ),
             B(
-              'Only the discoverable credentials break, because the user handle is scoped to the subdomain while the key pair is not',
-              'Chỉ các tín vật tự khám phá được là hỏng, vì mã người dùng bị giới hạn theo tên miền con còn cặp khoá thì không',
+              'Only discoverable passkeys stop working, because the browser scopes the user handle to the subdomain while the key pair still matches the parent',
+              'Chỉ passkey tự khám phá được là hỏng, vì trình duyệt khoá mã người dùng theo tên miền con còn cặp khoá vẫn khớp được với tên miền cha',
             ),
             B(
-              'The credentials keep working but user verification is downgraded, so every login needs a second factor again',
-              'Tín vật vẫn chạy nhưng phần kiểm chứng người dùng bị hạ cấp, nên mọi lượt đăng nhập lại cần thêm một yếu tố thứ hai',
+              'The passkeys keep verifying, but user verification is downgraded so every login at the apex domain falls back to requiring a second factor',
+              'Passkey vẫn xác minh được, nhưng phần kiểm chứng người dùng bị hạ cấp nên mọi lượt đăng nhập ở tên miền gốc đều phải quay lại đòi yếu tố thứ hai',
             ),
             B(
-              'Every existing passkey stops working, because credentials are permanently bound to the RP ID chosen at registration; pick the broadest domain you will ever legitimately serve from, and write down why',
-              'Mọi passkey đang có ngừng hoạt động, vì tín vật bị buộc VĨNH VIỄN vào cái RP ID đã chọn lúc đăng ký; hãy chọn tên miền RỘNG NHẤT mà bạn sẽ còn phục vụ hợp pháp từ đó, và ghi lại lý do',
+              'Existing passkeys stop matching, since credentials stay bound to their original RP ID; choose the broadest domain up front',
+              'Các passkey cũ không còn khớp nữa, vì tín vật bị buộc vĩnh viễn vào RP ID ban đầu; cần chọn tên miền rộng nhất ngay từ đầu',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'The relationship only runs one way. A page on <code>app.cuongthai.com</code> may register a credential under the RP ID <code>cuongthai.com</code>, because that is a registrable parent of the page\'s own domain — but a page on <code>cuongthai.com</code> can never use a credential bound to <code>app.cuongthai.com</code>, and there is no migration for it. Keep the two concepts apart while you are here: the origin is <code>https://app.cuongthai.com</code>, scheme and host and port, and it is what the browser writes into the signed client data; the RP ID is the bare domain, and its SHA-256 is what appears in <code>authenticatorData</code>. Verification checks both, and both are what make a relayed signature from a phishing page fail.',
-            'Quan hệ này chỉ chạy một chiều. Một trang ở <code>app.cuongthai.com</code> ĐƯỢC phép đăng ký tín vật dưới RP ID <code>cuongthai.com</code>, vì đó là tên miền cha đăng ký được của chính tên miền trang đó — nhưng một trang ở <code>cuongthai.com</code> thì KHÔNG bao giờ dùng được một tín vật buộc vào <code>app.cuongthai.com</code>, và cũng chẳng có đường chuyển đổi nào. Tiện đây hãy tách hẳn hai khái niệm: ORIGIN là <code>https://app.cuongthai.com</code>, gồm giao thức, host và cổng, và đó là thứ trình duyệt tự ghi vào khối dữ liệu client được ký; còn RP ID là tên miền trần, và SHA-256 của nó là thứ xuất hiện trong <code>authenticatorData</code>. Phép kiểm soát cả hai, và cả hai là thứ làm cho một chữ ký bị chuyển tiếp từ trang lừa đảo phải trượt.',
+            'The relationship only runs one way. A page on <code>app.cuongthai.com</code> may register a credential under the RP ID <code>cuongthai.com</code>, because that is a registrable parent of the page\'s own domain — but a page on <code>cuongthai.com</code> asking for <code>rpId: "cuongthai.com"</code> cannot match credentials bound to <code>app.cuongthai.com</code>, and credentials can never be migrated to a new RP ID. WebAuthn Related Origin Requests (serving <code>/.well-known/webauthn</code> from the old subdomain) can let supporting browsers keep using the old RP ID if you keep hosting it, but picking the broadest domain you will ever legitimately serve from up front avoids that dependency completely. Keep the two concepts apart while you are here: the origin is <code>https://app.cuongthai.com</code>, scheme and host and port, and it is what the browser writes into the signed client data; the RP ID is the bare domain, and its SHA-256 is what appears in <code>authenticatorData</code>. Verification checks both, and both are what make a relayed signature from a phishing page fail.',
+            'Quan hệ này chỉ chạy một chiều. Một trang ở <code>app.cuongthai.com</code> ĐƯỢC phép đăng ký tín vật dưới RP ID <code>cuongthai.com</code>, vì đó là tên miền cha đăng ký được của chính tên miền trang đó — nhưng một trang ở <code>cuongthai.com</code> yêu cầu <code>rpId: "cuongthai.com"</code> sẽ không khớp được các tín vật buộc vào <code>app.cuongthai.com</code>, và tín vật cũng không thể chuyển sang RP ID mới. Cơ chế WebAuthn Related Origin Requests (đặt <code>/.well-known/webauthn</code> trên tên miền con cũ) có thể giúp trình duyệt có hỗ trợ tiếp tục dùng RP ID cũ nếu bạn vẫn duy trì tên miền cũ, nhưng chọn tên miền rộng nhất ngay từ đầu sẽ tránh hẳn sự lệ thuộc đó. Tiện đây hãy tách hẳn hai khái niệm: ORIGIN là <code>https://app.cuongthai.com</code>, gồm giao thức, host và cổng, và đó là thứ trình duyệt tự ghi vào khối dữ liệu client được ký; còn RP ID là tên miền trần, và SHA-256 của nó là thứ xuất hiện trong <code>authenticatorData</code>. Phép kiểm soát cả hai, và cả hai là thứ làm cho một chữ ký bị chuyển tiếp từ trang lừa đảo phải trượt.',
           ),
         }),
 
@@ -768,8 +768,8 @@ export default {
               'Tín vật được đăng ký với <code>residentKey: \'preferred\'</code> chứ không phải <code>\'required\'</code>, khiến nó vô hình với mọi luồng tự điền',
             ),
             B(
-              'The input is missing <code>webauthn</code> in its <code>autocomplete</code> attribute, without which conditional mediation does nothing at all and reports no error',
-              'Ô nhập thiếu chữ <code>webauthn</code> trong thuộc tính <code>autocomplete</code>, thiếu nó thì phần điều phối có điều kiện KHÔNG làm gì cả và cũng không báo lỗi nào',
+              'The input is missing <code>webauthn</code> in its <code>autocomplete</code> attribute, so conditional mediation stays silent',
+              'Ô nhập thiếu từ khoá <code>webauthn</code> trong thuộc tính <code>autocomplete</code>, nên điều phối có điều kiện im lặng',
             ),
             B(
               'Conditional mediation requires <code>attestation: \'direct\'</code>, and the registration used <code>\'none\'</code>',
@@ -786,31 +786,31 @@ export default {
         // ── Chương 8 — OAuth 2.1 và OpenID Connect ──────────────────────
         mcq({
           prompt: B(
-            'Measured today: ' + c('GET https://accounts.google.com/.well-known/openid-configuration') + ' answers 200 and names the authorization, token, userinfo and JWKS endpoints, the supported PKCE methods and the ID token signing algorithms. ' + c('GitHub') + ' answers 403 and has no such document. What does that difference mean in practice?',
-            'Đo hôm nay: ' + c('GET https://accounts.google.com/.well-known/openid-configuration') + ' trả 200 và nêu ra các endpoint authorization, token, userinfo và JWKS, các phương thức PKCE hỗ trợ và thuật toán ký ID token. ' + c('GitHub') + ' trả 403 và không có tài liệu nào như vậy. Khác biệt đó có nghĩa gì trên thực tế?',
+            'Google\'s user sign-in exposes a full OpenID Connect discovery document at ' + c('https://accounts.google.com/.well-known/openid-configuration') + ' (authorization, token, userinfo, JWKS, PKCE, and signing algorithms). GitHub\'s OAuth App user sign-in does not implement OpenID Connect for end-user login. What does that difference mean in practice?',
+            'Luồng đăng nhập người dùng của Google có đầy đủ tài liệu discovery OpenID Connect tại ' + c('https://accounts.google.com/.well-known/openid-configuration') + ' (các endpoint authorization, token, userinfo, JWKS, PKCE và thuật toán ký). Còn luồng OAuth App đăng nhập người dùng của GitHub không triển khai OpenID Connect. Khác biệt đó có nghĩa gì trên thực tế?',
           ),
           options: [
             B(
-              'GitHub is plain OAuth 2.0 and issues no ID token, so identity has to come from an API call and the verified address needs a separate request',
-              'GitHub là OAuth 2.0 thuần và không phát ID token, nên danh tính phải lấy bằng một lời gọi API và địa chỉ đã xác minh thì phải xin bằng một request riêng',
+              'GitHub issues no <code>id_token</code> for user login, so you call its user API and fetch verified emails separately',
+              'GitHub không phát <code>id_token</code> lúc đăng nhập, nên phải gọi API hồ sơ và xin riêng danh sách email đã xác minh',
             ),
             B(
-              'GitHub requires authentication before serving discovery, so the same document is available once a client id is presented',
-              'GitHub bắt xác thực trước khi phục vụ tài liệu discovery, nên vẫn lấy được đúng tài liệu ấy khi đã trình client id',
+              'GitHub still issues signed ID tokens, but requires sending your client secret before its discovery endpoint returns the JWKS URL',
+              'GitHub vẫn phát ID token có chữ ký, nhưng bắt gửi client secret trước khi endpoint discovery trả về đường dẫn JWKS',
             ),
             B(
-              'GitHub publishes discovery under a different path, so the integration only needs the correct URL',
-              'GitHub công bố tài liệu discovery ở một đường dẫn khác, nên phần tích hợp chỉ cần đúng URL là xong',
+              'You just swap in an alternate GitHub OIDC discovery URL and the same ID-token login code works without calling user APIs',
+              'Chỉ cần đổi sang một URL discovery khác của GitHub là chạy nguyên mã đăng nhập bằng ID token mà không cần gọi API hồ sơ',
             ),
             B(
-              'The document is optional metadata, so both providers behave identically and the ID token arrives either way',
-              'Tài liệu đó chỉ là siêu dữ liệu không bắt buộc, nên hai nhà cung cấp hành xử y hệt nhau và ID token vẫn tới ở cả hai đường',
+              'Discovery is optional metadata, so adding <code>scope=openid</code> still makes GitHub return an ID token in the token response',
+              'Discovery chỉ là siêu dữ liệu tuỳ chọn, nên thêm <code>scope=openid</code> vẫn khiến GitHub trả về ID token trong phản hồi đổi mã',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'The discovery document is what makes an OIDC provider self-describing: one URL gives you every endpoint, the JWKS location for key rotation, and the algorithms you should pin. GitHub never joined that layer — it is OAuth 2.0 for delegation, with no <code>id_token</code> at all — so a "sign in with GitHub" integration reads identity from an API call and must request the verified email addresses separately, because the profile endpoint may return none. Microsoft is a third shape worth knowing: it does publish discovery, but its issuer contains a tenant id, so a naive string comparison against a hard-coded issuer breaks the moment a second tenant signs in. Read each provider\'s own documentation on top of the specification, write an integration test per provider, and keep the deviations in a comment next to the code.',
-            'Tài liệu discovery chính là thứ làm cho một nhà cung cấp OIDC tự mô tả được: một URL cho bạn mọi endpoint, chỗ đặt JWKS để xoay khoá, và các thuật toán cần ghim. GitHub chưa bao giờ tham gia tầng đó — nó là OAuth 2.0 để uỷ quyền, không có <code>id_token</code> nào — nên một tích hợp "đăng nhập bằng GitHub" phải đọc danh tính từ một lời gọi API và phải xin RIÊNG danh sách địa chỉ đã xác minh, vì endpoint hồ sơ có thể chẳng trả về cái nào. Microsoft là hình dạng thứ ba đáng biết: nó CÓ công bố discovery, nhưng issuer của nó chứa mã tenant, nên một phép so chuỗi ngây thơ với một issuer viết cứng sẽ vỡ ngay khi có tenant thứ hai đăng nhập. Hãy đọc tài liệu của từng nhà cung cấp CHỒNG LÊN đặc tả, viết một bài kiểm tích hợp cho mỗi nhà cung cấp, và giữ các chỗ lệch chuẩn trong một khối chú thích ngay cạnh mã.',
+            'A full OIDC discovery document makes an identity provider self-describing: one URL gives you every endpoint, the JWKS location for key rotation, and the algorithms you should pin. GitHub\'s OAuth App user sign-in is plain OAuth 2.0 rather than OIDC — it issues no <code>id_token</code> and exposes no OIDC userinfo endpoint for user login — so "Sign in with GitHub" reads identity from REST API calls (<code>/user</code>) and must request verified email addresses separately (<code>/user/emails</code>), because the profile endpoint may omit private emails. Microsoft is a third shape worth knowing: it does publish discovery, but its issuer contains a tenant id, so a naive string comparison against a hard-coded issuer breaks the moment a second tenant signs in. Read each provider\'s own documentation on top of the specification, write an integration test per provider, and keep the deviations in a comment next to the code.',
+            'Một tài liệu discovery OIDC đầy đủ giúp nhà cung cấp danh tính tự mô tả được: một URL cho bạn mọi endpoint, chỗ đặt JWKS để xoay khoá, và các thuật toán cần ghim. Luồng OAuth App đăng nhập người dùng của GitHub là OAuth 2.0 thuần chứ không phải OIDC — nó không phát <code>id_token</code> và không có endpoint userinfo OIDC cho đăng nhập người dùng — nên tích hợp "đăng nhập bằng GitHub" phải gọi REST API (<code>/user</code>) để lấy danh tính và xin RIÊNG danh sách địa chỉ đã xác minh (<code>/user/emails</code>), vì endpoint hồ sơ có thể không trả về email riêng tư. Microsoft là hình dạng thứ ba đáng biết: nó CÓ công bố discovery, nhưng issuer của nó chứa mã tenant, nên một phép so chuỗi ngây thơ với một issuer viết cứng sẽ vỡ ngay khi có tenant thứ hai đăng nhập. Hãy đọc tài liệu của từng nhà cung cấp CHỒNG LÊN đặc tả, viết một bài kiểm tích hợp cho mỗi nhà cung cấp, và giữ các chỗ lệch chuẩn trong một khối chú thích ngay cạnh mã.',
           ),
         }),
 
@@ -821,26 +821,26 @@ export default {
           ),
           options: [
             B(
-              'Both are still permitted for public clients that cannot hold a secret, which is exactly what a single-page app is',
-              'Cả hai vẫn được phép với các client công khai không giữ nổi bí mật, mà ứng dụng một trang thì đúng là như vậy',
+              'Both flows remain valid under current OAuth guidance for public clients that cannot safely hold a client secret, such as a browser SPA',
+              'Cả hai luồng vẫn hợp lệ theo hướng dẫn OAuth hiện hành cho client công khai không giữ nổi client secret, như ứng dụng một trang trên trình duyệt',
             ),
             B(
-              'The implicit flow is fine over HTTPS; only the password grant was removed, because it cannot support MFA',
-              'Luồng implicit thì không sao khi chạy trên HTTPS; chỉ có phần trao đổi bằng mật khẩu bị bỏ, vì nó không hỗ trợ nổi MFA',
+              'The implicit flow is still allowed over HTTPS with short token lifetimes; only the password grant was dropped because it cannot carry MFA',
+              'Luồng implicit vẫn được phép khi chạy HTTPS với token ngắn hạn; chỉ luồng gửi mật khẩu bị loại vì không thể đi kèm MFA hay passkey',
             ),
             B(
-              'OAuth 2.1 removes both — the implicit flow puts a token in the URL fragment, and the password grant recreates the very problem OAuth existed to remove — and it requires PKCE for every client, with exact redirect URI matching',
-              'OAuth 2.1 bỏ cả hai — luồng implicit đặt token vào phần fragment của URL, còn trao đổi bằng mật khẩu thì dựng lại đúng cái vấn đề mà OAuth sinh ra để xoá bỏ — và nó bắt buộc PKCE với MỌI client, kèm khớp redirect URI chính xác',
+              'RFC 9700 and the OAuth 2.1 draft drop both flows in favor of authorization code with PKCE and exact redirect URI matching',
+              'RFC 9700 và bản nháp OAuth 2.1 bỏ cả hai luồng, chuyển sang authorization code kèm PKCE và khớp redirect URI chính xác',
             ),
             B(
-              'Both were replaced by the device code flow, which is now the single flow for every client type',
-              'Cả hai được thay bằng luồng device code, thứ nay là luồng duy nhất cho mọi loại client',
+              'Both were replaced by the device authorization flow, now the single standard flow for all clients',
+              'Cả hai được thay bằng luồng device code, thứ nay trở thành luồng chuẩn duy nhất cho mọi loại client',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'A token in the fragment lands in browser history, in the <code>Referer</code> and in reach of every script on the page, and no amount of TLS changes that — the transport was never the weakness. The password grant hands a third party the user\'s provider credentials, which is precisely what OAuth was invented to stop, and it cannot carry MFA or a passkey. One flow now covers every client: authorization code with PKCE, with the verifier held server-side. The device code flow is real and useful, but it is for input-constrained devices such as a television, not a replacement for everything. If a guide tells you to use <code>response_type=token</code> or to post a password to a token endpoint, it is describing 2012.',
-            'Một token nằm trong fragment sẽ rơi vào lịch sử trình duyệt, vào header <code>Referer</code> và vào tầm với của mọi script trên trang, và TLS nhiều đến mấy cũng không đổi được điều đó — chỗ yếu chưa bao giờ nằm ở đường truyền. Trao đổi bằng mật khẩu là đưa tín vật nhà cung cấp của người dùng cho một bên thứ ba, đúng thứ mà OAuth được phát minh ra để chặn, và nó cũng không cõng nổi MFA hay passkey. Giờ chỉ còn một luồng cho mọi client: authorization code kèm PKCE, với verifier giữ ở phía máy chủ. Luồng device code là có thật và hữu ích, nhưng nó dành cho thiết bị khó nhập liệu như cái tivi, không phải thứ thay thế cho tất cả. Nếu một bài hướng dẫn bảo bạn dùng <code>response_type=token</code> hay POST mật khẩu tới endpoint token, thì nó đang mô tả năm 2012.',
+            'A token in the fragment lands in browser history, in the <code>Referer</code>, and in reach of every script on the page, and no amount of TLS changes that — the transport was never the weakness. The password grant hands a third party the user\'s provider credentials, which is precisely what OAuth was invented to stop, and it cannot carry MFA or a passkey. RFC 9700 (the OAuth 2.0 Security Best Current Practice) and the OAuth 2.1 draft both deprecate or remove these flows in favor of authorization code with PKCE and exact redirect URI matching across user-facing clients. The device code flow is real and useful, but it is for input-constrained devices such as a television, not a replacement for everything. If a guide tells you to use <code>response_type=token</code> or to post a password to a token endpoint, it is describing 2012.',
+            'Một token nằm trong fragment sẽ rơi vào lịch sử trình duyệt, vào header <code>Referer</code> và vào tầm với của mọi script trên trang, và TLS nhiều đến mấy cũng không đổi được điều đó — chỗ yếu chưa bao giờ nằm ở đường truyền. Trao đổi bằng mật khẩu là đưa tín vật nhà cung cấp của người dùng cho một bên thứ ba, đúng thứ mà OAuth được phát minh ra để chặn, và nó cũng không cõng nổi MFA hay passkey. Cả RFC 9700 (Khuyến nghị thực hành bảo mật OAuth 2.0) lẫn bản nháp OAuth 2.1 đều loại bỏ hai luồng này để chuyển sang authorization code kèm PKCE và khớp redirect URI chính xác cho mọi client hướng người dùng. Luồng device code là có thật và hữu ích, nhưng nó dành cho thiết bị khó nhập liệu như cái tivi, không phải thứ thay thế cho tất cả. Nếu một bài hướng dẫn bảo bạn dùng <code>response_type=token</code> hay POST mật khẩu tới endpoint token, thì nó đang mô tả năm 2012.',
           ),
         }),
 
@@ -851,26 +851,26 @@ export default {
           ),
           options: [
             B(
-              'Because <code>plain</code> sends the verifier itself as the challenge, so anyone who sees the authorization request can replay it — the binding disappears entirely',
-              'Vì <code>plain</code> gửi chính cái verifier làm challenge, nên ai nhìn thấy request authorization là phát lại được — mối buộc biến mất hoàn toàn',
+              '<code>plain</code> sends the raw verifier as the challenge, so anyone who also intercepts the code can exchange it',
+              '<code>plain</code> gửi thẳng verifier làm challenge, nên ai chặn được mã authorization cũng có sẵn verifier để đổi',
             ),
             B(
-              'Because <code>plain</code> is limited to 43 characters while <code>S256</code> allows up to 128, so long verifiers are silently truncated',
-              'Vì <code>plain</code> bị giới hạn 43 ký tự còn <code>S256</code> cho tới 128, nên các verifier dài bị cắt cụt trong im lặng',
+              '<code>plain</code> caps the verifier at 43 characters while <code>S256</code> accepts up to 128, so longer random verifiers get silently truncated',
+              '<code>plain</code> giới hạn verifier tối đa 43 ký tự còn <code>S256</code> nhận tới 128, nên verifier ngẫu nhiên dài hơn bị cắt cụt trong im lặng',
             ),
             B(
-              'Because <code>plain</code> uses standard base64, whose <code>+</code> and <code>/</code> characters break the authorization URL',
-              'Vì <code>plain</code> dùng base64 chuẩn, mà các ký tự <code>+</code> và <code>/</code> của nó làm hỏng URL authorization',
+              '<code>plain</code> uses standard base64, whose <code>+</code> and <code>/</code> characters break the authorization URL',
+              '<code>plain</code> dùng base64 chuẩn, nên các ký tự <code>+</code> và <code>/</code> của nó làm hỏng URL authorization',
             ),
             B(
-              'Because <code>plain</code> requires the client secret at the exchange, which a single-page app does not have',
-              'Vì <code>plain</code> đòi client secret ở bước đổi mã, thứ mà ứng dụng một trang không có',
+              '<code>plain</code> requires the client secret at the exchange, which a single-page app does not have',
+              '<code>plain</code> đòi client secret ở bước đổi mã, thứ mà ứng dụng một trang không có',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'PKCE works because the front channel carries only a value derived from a secret, and the back channel carries the secret itself. With <code>S256</code> the authorization request reveals <code>sha256(verifier)</code>, which nobody can invert, so an intercepted authorization code cannot be exchanged without the value that never left your server. With <code>plain</code> the challenge <em>is</em> the verifier, so the front channel now carries the secret and anybody who reads that URL — a mobile app registering the same custom scheme, a proxy log, browser history — has everything. The verifier lives server-side keyed by session, for the same reason the WebAuthn challenge does: a verifier in <code>sessionStorage</code> is readable by any script on the page, and one round-tripped through a URL is not a secret at all.',
-            'PKCE hoạt động được vì kênh trước chỉ mang một giá trị DẪN XUẤT từ một bí mật, còn kênh sau mới mang chính cái bí mật. Với <code>S256</code>, request authorization lộ ra <code>sha256(verifier)</code>, thứ không ai đảo ngược được, nên một mã authorization bị chặn cũng không đổi được nếu thiếu cái giá trị chưa từng rời máy chủ của bạn. Với <code>plain</code> thì challenge CHÍNH LÀ verifier, nên kênh trước giờ mang luôn bí mật, và ai đọc được cái URL ấy — một ứng dụng di động đăng ký cùng một lược đồ URL tự chế, một dòng log của proxy, lịch sử trình duyệt — là có đủ mọi thứ. Verifier sống ở phía máy chủ, khoá theo phiên, cùng lý do với thử thách của WebAuthn: một verifier nằm trong <code>sessionStorage</code> thì mọi script trên trang đọc được, còn một cái đi vòng qua URL rồi quay lại thì chẳng còn là bí mật nữa.',
+            'PKCE works because the front channel carries only a value derived from a secret, and the back channel carries the secret itself. With <code>S256</code> the authorization request reveals <code>sha256(verifier)</code>, which nobody can invert, so an intercepted authorization code cannot be exchanged without the value that never left your server. With <code>plain</code> the challenge <em>is</em> the verifier, so the front channel now carries the secret itself — meaning an attacker who captures both the front-channel request (e.g., via a proxy log or browser history) and the authorization code (e.g., via a hijacked custom URL scheme) has everything needed to exchange it. The verifier lives server-side keyed by session, for the same reason the WebAuthn challenge does: a verifier in <code>sessionStorage</code> is readable by any script on the page, and one round-tripped through a URL is not a secret at all.',
+            'PKCE hoạt động được vì kênh trước chỉ mang một giá trị DẪN XUẤT từ một bí mật, còn kênh sau mới mang chính cái bí mật. Với <code>S256</code>, request authorization lộ ra <code>sha256(verifier)</code>, thứ không ai đảo ngược được, nên một mã authorization bị chặn cũng không đổi được nếu thiếu cái giá trị chưa từng rời máy chủ của bạn. Với <code>plain</code> thì challenge CHÍNH LÀ verifier, nên kênh trước mang luôn bí mật — kẻ tấn công chặn được cả request kênh trước (qua log proxy hay lịch sử trình duyệt) lẫn mã authorization (qua lược đồ URL bị cướp) sẽ có đủ mọi thứ để đổi mã. Verifier sống ở phía máy chủ, khoá theo phiên, cùng lý do với thử thách của WebAuthn: một verifier nằm trong <code>sessionStorage</code> thì mọi script trên trang đọc được, còn một cái đi vòng qua URL rồi quay lại thì chẳng còn là bí mật nữa.',
           ),
         }),
 
@@ -881,20 +881,20 @@ export default {
           ),
           options: [
             B(
-              'Clock skew: the development machine is ahead of the provider, so the code appears to be issued in the future',
-              'Lệch đồng hồ: máy phát triển chạy nhanh hơn nhà cung cấp, nên cái mã trông như được phát ra ở tương lai',
+              'Clock skew: the local dev machine is ahead of the provider\'s clock, so the authorization code looks issued in the future and fails validation',
+              'Lệch đồng hồ: máy phát triển chạy nhanh hơn đồng hồ của nhà cung cấp, nên mã authorization trông như được phát ở tương lai và trượt kiểm tra',
             ),
             B(
-              'The code is single use, and the handler ran twice — a page refresh, a link prefetcher, or a client-side router mounting the component twice in development',
-              'Cái mã chỉ dùng được một lần, và handler đã chạy HAI lượt — do tải lại trang, do một bộ tải trước đường dẫn, hoặc do bộ định tuyến phía client gắn component hai lần ở chế độ phát triển',
+              'The code is single-use and the callback ran twice — from a reload, a prefetcher, or a dev-mode double mount',
+              'Mã chỉ dùng một lần mà callback lại chạy hai lượt — do tải lại trang, bộ tải trước hoặc gắn kép ở chế độ dev',
             ),
             B(
-              'The development client id is missing the <code>offline_access</code> scope, without which a code cannot be exchanged at all',
-              'Client id ở môi trường phát triển thiếu scope <code>offline_access</code>, thiếu nó thì không đổi mã được',
+              'The development OAuth client is missing the <code>offline_access</code> scope, without which the provider intermittently refuses code exchanges',
+              'Client OAuth ở môi trường phát triển thiếu scope <code>offline_access</code>, khiến nhà cung cấp thỉnh thoảng từ chối bước đổi mã',
             ),
             B(
-              'PKCE is enabled in production and disabled locally, and a provider that expects a verifier rejects a request without one',
-              'PKCE bật ở production và tắt ở máy local, mà một nhà cung cấp đang chờ verifier thì từ chối request không có nó',
+              'PKCE is enforced in production but disabled locally, so providers configured for S256 reject callbacks arriving without a verifier',
+              'PKCE được bật trên production nhưng tắt ở máy local, nên nhà cung cấp cấu hình S256 từ chối các lượt quay về thiếu verifier',
             ),
           ],
           correct: 1,
@@ -906,31 +906,31 @@ export default {
 
         mcq({
           prompt: B(
-            'The registered redirect URI is matched exactly and the callback route is correct. The page it renders then does <code>302 /bang-dieu-khien?next=https://evil.example</code> and the dashboard forwards the browser onward. Why is that an OAuth vulnerability?',
-            'Địa chỉ redirect đã đăng ký được khớp CHÍNH XÁC và route quay về cũng đúng. Trang nó dựng ra sau đó chạy <code>302 /bang-dieu-khien?next=https://evil.example</code> và trang bảng điều khiển đẩy trình duyệt đi tiếp. Vì sao đó lại là một lỗ hổng OAuth?',
+            'The registered redirect URI is matched exactly, and the site sets <code>Referrer-Policy: no-referrer-when-downgrade</code>. On the SPA callback page at ' + c('https://cuongthai.com/callback?code=…&state=…') + ', third-party analytics load and a script can follow an unvalidated <code>next=https://evil.example</code> before the code exchange completes. Why is that an OAuth vulnerability?',
+            'Địa chỉ redirect đã đăng ký được khớp CHÍNH XÁC, và trang đặt <code>Referrer-Policy: no-referrer-when-downgrade</code>. Trên trang callback của SPA tại ' + c('https://cuongthai.com/callback?code=…&state=…') + ', script thống kê bên thứ ba được tải và mã trang có thể chuyển hướng theo tham số <code>next=https://evil.example</code> chưa kiểm duyệt trước khi đổi mã xong. Vì sao đó là một lỗ hổng OAuth?',
           ),
           options: [
             B(
-              'It is not one: the code was already exchanged by the callback, so anything after that point is an ordinary open redirect with no OAuth consequence',
-              'Không phải: cái mã đã được callback đổi xong rồi, nên mọi thứ sau điểm đó chỉ là một cú chuyển hướng mở bình thường, không dính dáng gì tới OAuth',
+              'It is not one: once the provider enforces exact <code>redirect_uri</code> matching, nothing on the callback page can leak the authorization code',
+              'Không phải: khi nhà cung cấp đã khớp chính xác <code>redirect_uri</code>, mọi thứ trên trang callback đều không thể làm lộ mã authorization',
             ),
             B(
-              'The authorization code rides along in the <code>Referer</code> when the browser leaves your domain, so an open redirect anywhere on the site hands it to the attacker',
-              'Mã authorization đi theo trong header <code>Referer</code> lúc trình duyệt rời khỏi tên miền của bạn, nên một cú chuyển hướng mở ở BẤT KỲ đâu trên trang là trao nó cho kẻ tấn công',
+              'The full callback URL with <code>?code=…</code> is sent in the <code>Referer</code> header to external hosts while the code is still unredeemed',
+              'Toàn bộ URL callback kèm <code>?code=…</code> bị gửi trong header <code>Referer</code> sang máy chủ ngoài khi mã vẫn chưa được đổi',
             ),
             B(
-              'The provider validates the final landing page as well as the registered URI, so the flow is rejected on the next attempt',
-              'Nhà cung cấp kiểm cả trang đích cuối cùng chứ không chỉ địa chỉ đã đăng ký, nên luồng sẽ bị từ chối ở lần thử kế tiếp',
+              'The provider tracks every downstream navigation from the callback page and revokes the OAuth client when it sees an external domain',
+              'Nhà cung cấp theo dõi mọi lượt chuyển hướng tiếp theo từ trang callback và thu hồi client OAuth khi thấy tên miền ngoài',
             ),
             B(
-              'The <code>state</code> parameter is consumed by the first redirect, so the second one arrives without it and the CSRF check silently passes',
-              'Tham số <code>state</code> bị lượt chuyển hướng đầu tiên tiêu thụ mất, nên lượt thứ hai tới mà không có nó và phép kiểm CSRF âm thầm cho qua',
+              'The browser strips <code>state</code> before cross-origin requests, so the CSRF check on the callback page silently passes',
+              'Trình duyệt tự cắt <code>state</code> trước các request khác origin, khiến phép kiểm CSRF trên trang callback âm thầm cho qua',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'The registered URI is honoured, your own server then forwards the browser outward, and the URL it is leaving still carries <code>?code=…</code> — which arrives at the attacker in the <code>Referer</code> header of that outbound request, and lands in their access log. Whether the code has already been redeemed is a race you do not control, and with PKCE the code alone is less useful, which is a mitigation rather than a fix. So the audit is wider than the auth module: every <code>next</code>, <code>return_to</code> and <code>continue</code> parameter in the whole product is part of the OAuth attack surface. Keep the return path server-side alongside the state, validate it against an allow-list of internal paths, and set <code>Referrer-Policy: no-referrer</code> on the callback route — the same reasoning as the reset link in Chapter 6.',
-            'Địa chỉ đã đăng ký được tôn trọng, rồi chính máy chủ của bạn đẩy trình duyệt ra ngoài, và cái URL nó vừa rời đi vẫn còn mang <code>?code=…</code> — thứ tới tay kẻ tấn công trong header <code>Referer</code> của đúng request đi ra ấy, rồi nằm lại trong log truy cập của họ. Chuyện cái mã đã kịp bị tiêu hay chưa là một cuộc đua bạn không kiểm soát, còn PKCE thì làm cho riêng cái mã bớt hữu dụng — đó là giảm nhẹ chứ không phải cách sửa. Vậy nên phạm vi phải rà rộng hơn mô-đun xác thực: mọi tham số <code>next</code>, <code>return_to</code>, <code>continue</code> trong cả sản phẩm đều là một phần bề mặt tấn công của OAuth. Hãy giữ đường quay về ở phía máy chủ, ngay cạnh state, đối chiếu nó với một danh sách CHO PHÉP các đường dẫn nội bộ, và đặt <code>Referrer-Policy: no-referrer</code> cho route quay về — đúng lối lập luận của đường dẫn đặt lại mật khẩu ở chương 6.',
+            'Under <code>Referrer-Policy: no-referrer-when-downgrade</code>, every HTTPS-to-HTTPS subresource load or navigation leaving <code>https://cuongthai.com/callback?code=…</code> sends the full URL — query string included — in the <code>Referer</code> header. If third-party assets fire or the page navigates to an attacker-controlled <code>next</code> URL before the code is exchanged, the live authorization code lands straight in the external host\'s access logs. PKCE makes a leaked code alone harder to redeem, which is defense in depth rather than a reason to leak it. Keep the callback route free of third-party assets, set <code>Referrer-Policy: no-referrer</code>, strip the query string with <code>history.replaceState</code>, exchange the code server-side or before any navigation, and keep the return path server-side against an allow-list of internal paths instead of trusting an unvalidated <code>next</code> parameter.',
+            'Với <code>Referrer-Policy: no-referrer-when-downgrade</code>, mọi tài nguyên hay lượt điều hướng HTTPS-sang-HTTPS rời khỏi <code>https://cuongthai.com/callback?code=…</code> đều gửi trọn URL — gồm cả query string — trong header <code>Referer</code>. Nếu tài nguyên bên thứ ba kịp chạy hoặc trang chuyển hướng tới URL <code>next</code> do kẻ tấn công kiểm soát trước khi mã được đổi, mã authorization đang sống sẽ rơi thẳng vào log truy cập của máy chủ ngoài. PKCE chỉ làm riêng cái mã khó đổi hơn — đó là phòng thủ nhiều lớp chứ không phải lý do để làm lộ nó. Hãy giữ route quay về sạch tài nguyên bên thứ ba, đặt <code>Referrer-Policy: no-referrer</code>, xoá query string bằng <code>history.replaceState</code>, đổi mã ở phía máy chủ hoặc trước mọi lượt chuyển hướng, và giữ đường quay về ở phía máy chủ theo danh sách cho phép các đường dẫn nội bộ thay vì tin tham số <code>next</code> chưa kiểm duyệt.',
           ),
         }),
 
@@ -941,20 +941,20 @@ export default {
           ),
           options: [
             B(
-              'The pair <code>(provider, sub)</code>, because <code>sub</code> is stable for the lifetime of that provider account and is only unique within one provider; the address is a display attribute kept as a snapshot',
-              'Cặp <code>(provider, sub)</code>, vì <code>sub</code> ổn định suốt vòng đời của tài khoản ở nhà cung cấp đó và chỉ duy nhất TRONG PHẠM VI một nhà cung cấp; địa chỉ chỉ là thuộc tính hiển thị, giữ lại làm ảnh chụp',
+              'The pair <code>(provider, sub)</code>, since <code>sub</code> is stable per provider account while the email is just a mutable snapshot',
+              'Cặp <code>(provider, sub)</code>, vì <code>sub</code> cố định theo từng tài khoản nhà cung cấp còn email chỉ là ảnh chụp có thể đổi',
             ),
             B(
-              'The <code>sub</code> claim alone, which is a globally unique identifier issued from one namespace shared by all OIDC providers',
-              'Riêng claim <code>sub</code>, vốn là một định danh duy nhất toàn cầu phát ra từ một không gian tên dùng chung cho mọi nhà cung cấp OIDC',
+              'The <code>sub</code> claim alone, because every OIDC provider draws subject IDs from one global namespace',
+              'Riêng claim <code>sub</code>, vì mọi nhà cung cấp OIDC đều cấp mã chủ thể từ một không gian tên toàn cầu',
             ),
             B(
-              'The pair <code>(provider, email)</code>, which resolves the reassignment case because the provider name disambiguates it',
-              'Cặp <code>(provider, email)</code>, thứ giải quyết được ca cấp lại hộp thư vì tên nhà cung cấp đã phân biệt giúp rồi',
+              'The pair <code>(provider, email)</code>, which avoids mailbox-reassignment bugs by scoping addresses to each provider',
+              'Cặp <code>(provider, email)</code>, tránh lỗi cấp lại hộp thư nhờ gắn tên nhà cung cấp vào địa chỉ',
             ),
             B(
-              'The <code>email_verified</code> claim combined with the address, since a re-verification at the provider would have produced a new value',
-              'Claim <code>email_verified</code> ghép với địa chỉ, vì một lượt xác minh lại ở nhà cung cấp sẽ sinh ra một giá trị mới',
+              'The pair <code>(email, email_verified)</code>, because reassigning a Workspace mailbox resets the provider\'s verification flag and creates a new key',
+              'Cặp <code>(email, email_verified)</code>, vì việc cấp lại hộp thư Workspace sẽ đặt lại cờ xác minh của nhà cung cấp và tạo thành khoá mới',
             ),
           ],
           correct: 0,
@@ -971,20 +971,20 @@ export default {
           ),
           options: [
             B(
-              'Sign them in and create the link, because the provider verified the address and therefore the person owns that mailbox',
-              'Đăng nhập cho họ và tạo liên kết, vì nhà cung cấp đã xác minh địa chỉ nên người này sở hữu hộp thư đó',
+              'Sign them in and create the link automatically, because Google verified the address and therefore proved ownership of that account',
+              'Đăng nhập luôn và tự động tạo liên kết, vì Google đã xác minh địa chỉ đó nên đã chứng minh được quyền sở hữu tài khoản',
             ),
             B(
-              'Refuse the login entirely and tell the user to disable their password before using a provider',
-              'Từ chối hẳn lượt đăng nhập và bảo người dùng gỡ mật khẩu đi trước khi dùng nhà cung cấp',
+              'Block the sign-in and tell the user to remove their password before adding a social provider',
+              'Từ chối hẳn lượt đăng nhập và yêu cầu người dùng gỡ mật khẩu đi trước khi gắn nhà cung cấp',
             ),
             B(
-              'Store a pending link request and ask the side that can already prove ownership to authenticate — automatic linking is only safe when the existing account has no other way in',
-              'Lưu một yêu cầu liên kết đang chờ và bắt phía vốn đã chứng minh được quyền sở hữu xác thực trước — nối tự động chỉ an toàn khi tài khoản đang có KHÔNG còn đường nào khác để vào',
+              'Save a pending link request and require the user to sign in with their existing password or passkey before linking',
+              'Lưu yêu cầu liên kết đang chờ và bắt người dùng xác thực bằng mật khẩu hoặc passkey đang có rồi mới nối',
             ),
             B(
-              'Create a second account for the provider identity and offer to merge them later from the settings page',
-              'Tạo một tài khoản thứ hai cho danh tính từ nhà cung cấp rồi mời họ gộp lại sau từ trang cài đặt',
+              'Create a separate second account for the Google identity and offer an automatic merge button later on the settings page',
+              'Tạo một tài khoản thứ hai riêng biệt cho danh tính Google rồi mời họ dùng nút gộp tài khoản sau trên trang cài đặt',
             ),
           ],
           correct: 2,

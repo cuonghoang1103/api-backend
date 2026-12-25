@@ -99,20 +99,20 @@ export default {
           ),
           options: [
             B(
-              'TS2345 "Argument of type &#39;number&#39; is not assignable to parameter of type &#39;string&#39;" — you pinned <code>T</code> and then contradicted it',
-              'TS2345 "Argument of type &#39;number&#39; is not assignable to parameter of type &#39;string&#39;" — bạn ghim <code>T</code> rồi tự mâu thuẫn với nó',
+              'TS2345 — pinning <code>&lt;string&gt;</code> locks <code>T</code>, so passing <code>42</code> is a type error',
+              'TS2345 — ghim <code>&lt;string&gt;</code> khoá chặt <code>T</code>, nên truyền <code>42</code> là lỗi kiểu',
             ),
             B(
-              'Nothing — an explicit type argument is only a hint, and inference from the value <code>42</code> wins',
-              'Không lỗi — tham số kiểu tường minh chỉ là gợi ý, suy luận từ giá trị <code>42</code> thắng',
+              'No error — an explicit type argument is only a fallback hint, so inference from <code>42</code> overrides it',
+              'Không lỗi — tham số kiểu tường minh chỉ là gợi ý dự phòng, nên suy luận từ <code>42</code> sẽ ghi đè nó',
             ),
             B(
-              'TS2558 "Expected 0 type arguments, but got 1", because <code>T</code> was already solved by inference',
-              'TS2558 "Expected 0 type arguments, but got 1", vì <code>T</code> đã được suy luận giải xong',
+              'TS2558 "Expected 0 type arguments, but got 1", because <code>T</code> is solved by argument inference first',
+              'TS2558 "Expected 0 type arguments, but got 1", vì <code>T</code> đã được suy luận từ đối số trước',
             ),
             B(
-              'Nothing at compile time, but <code>a</code> is typed <code>string</code> while holding the number 42 at runtime',
-              'Không lỗi lúc biên dịch, nhưng <code>a</code> mang kiểu <code>string</code> trong khi lúc chạy giữ số 42',
+              'No compile error, and <code>a</code> is typed <code>string</code> while holding 42 at runtime',
+              'Không lỗi biên dịch, còn <code>a</code> mang kiểu <code>string</code> dù lúc chạy giữ số 42',
             ),
           ],
           correct: 0,
@@ -137,20 +137,20 @@ export default {
           ),
           options: [
             B(
-              'One error on the whole line, TS2571, because a bare <code>T</code> behaves exactly like <code>unknown</code> inside the body',
-              'Một lỗi cho cả dòng, TS2571, vì <code>T</code> trơ hành xử y hệt <code>unknown</code> bên trong thân hàm',
+              'One TS2571 error on the return line, because an unconstrained <code>T</code> behaves just like <code>unknown</code>',
+              'Một lỗi TS2571 trên dòng return, vì <code>T</code> không ràng buộc hành xử y hệt <code>unknown</code>',
             ),
             B(
-              'Two errors, one per <code>.length</code>: TS2339 "Property &#39;length&#39; does not exist on type &#39;T&#39;" — nothing has promised that <code>T</code> has a length',
-              'Hai lỗi, mỗi <code>.length</code> một lỗi: TS2339 "Property &#39;length&#39; does not exist on type &#39;T&#39;" — chưa có gì hứa rằng <code>T</code> có length',
+              'Two TS2339 errors, one per <code>.length</code> — unconstrained <code>T</code> has no guaranteed <code>length</code>',
+              'Hai lỗi TS2339, mỗi <code>.length</code> một lỗi — <code>T</code> không ràng buộc chưa bảo đảm có <code>length</code>',
             ),
             B(
-              'None — the body is only checked once <code>T</code> is known, that is, at each call site',
-              'Không lỗi — thân hàm chỉ được kiểm khi đã biết <code>T</code>, tức là tại từng chỗ gọi',
+              'No error on the definition — a generic body is only type-checked at each call site once <code>T</code> is known',
+              'Không lỗi ở định nghĩa — thân hàm generic chỉ được kiểm kiểu tại từng chỗ gọi khi đã biết <code>T</code>',
             ),
             B(
-              'One error, on the return statement, because the two branches of the ternary have different types',
-              'Một lỗi, ở câu lệnh return, vì hai nhánh của toán tử ba ngôi mang kiểu khác nhau',
+              'One error on the return, because the ternary branches have mismatched types',
+              'Một lỗi ở câu return, vì hai nhánh của toán tử ba ngôi có kiểu lệch nhau',
             ),
           ],
           correct: 1,
@@ -191,20 +191,20 @@ export default {
           ),
           options: [
             B(
-              '<code>number</code>, inferred from the <code>loose.push(1)</code> on the next line, so the last line compiles',
-              '<code>number</code>, suy ra từ <code>loose.push(1)</code> ở dòng kế tiếp, nên dòng cuối biên dịch được',
+              '<code>number</code>, inferred from <code>loose.push(1)</code> on the next line, so the last line compiles cleanly',
+              '<code>number</code>, suy ra từ <code>loose.push(1)</code> ở dòng tiếp theo, nên dòng cuối biên dịch sạch',
             ),
             B(
-              '<code>never</code>, so <code>loose.push(1)</code> is itself an error and the last line never gets checked',
-              '<code>never</code>, nên chính <code>loose.push(1)</code> đã là lỗi và dòng cuối không được kiểm tới',
+              '<code>never</code>, so <code>loose.push(1)</code> fails immediately and the last line is never checked',
+              '<code>never</code>, nên <code>loose.push(1)</code> hỏng ngay lập tức và dòng cuối không được kiểm tới',
             ),
             B(
-              '<code>unknown</code> — <code>loose.push(1)</code> is accepted (everything is assignable to unknown) and the error surfaces later, on the last line',
-              '<code>unknown</code> — <code>loose.push(1)</code> được chấp nhận (mọi thứ đều gán được vào unknown) và lỗi chỉ lộ ra sau, ở dòng cuối',
+              '<code>unknown</code> — <code>loose.push(1)</code> is accepted, and the type error shows up on the last line',
+              '<code>unknown</code> — <code>loose.push(1)</code> được chấp nhận, còn lỗi kiểu chỉ lộ ra ở dòng cuối',
             ),
             B(
-              '<code>any</code>, because a class type parameter with no argument falls back to the implicit-any rule',
-              '<code>any</code>, vì tham số kiểu của class không có đối số thì rơi về quy tắc implicit any',
+              '<code>any</code>, because omitting a class type argument falls back to implicit any',
+              '<code>any</code>, vì bỏ qua tham số kiểu của class thì rơi về implicit any',
             ),
           ],
           correct: 2,
@@ -233,20 +233,20 @@ export default {
           ),
           options: [
             B(
-              'TS2322 — <code>data: 123</code> on line 3 is the real error, and the last line only reports the fallout',
-              'TS2322 — <code>data: 123</code> ở dòng 3 mới là lỗi thật, dòng cuối chỉ là hệ quả',
+              'TS2322 — <code>data: 123</code> on line 3 is the real error, and the last line only shows fallout',
+              'TS2322 — <code>data: 123</code> ở dòng 3 mới là lỗi thật, còn dòng cuối chỉ là hệ quả kéo theo',
             ),
             B(
-              'TS2314 "Generic type &#39;ApiResult&#39; requires 1 type argument" — a default cannot be used at an annotation site',
-              'TS2314 "Generic type &#39;ApiResult&#39; requires 1 type argument" — giá trị mặc định không dùng được ở chỗ chú thích kiểu',
+              'TS2314 "Generic type &#39;ApiResult&#39; requires 1 type argument" — defaults do not apply on annotations',
+              'TS2314 "Generic type &#39;ApiResult&#39; requires 1 type argument" — mặc định không dùng ở chỗ chú thích',
             ),
             B(
-              'TS2339 — writing <code>ApiResult</code> bare makes <code>data</code> an empty object type with no members at all',
-              'TS2339 — viết <code>ApiResult</code> trơ khiến <code>data</code> thành kiểu object rỗng, không có thành viên nào',
+              'TS2339 — bare <code>ApiResult</code> defaults <code>data</code> to an empty object type with no methods',
+              'TS2339 — <code>ApiResult</code> trơ đặt mặc định <code>data</code> thành kiểu object rỗng không có phương thức',
             ),
             B(
-              'TS18046 "&#39;a.data&#39; is of type &#39;unknown&#39;" — the bare <code>ApiResult</code> used the default, and <code>unknown</code> forces a narrowing check before any use',
-              'TS18046 "&#39;a.data&#39; is of type &#39;unknown&#39;" — <code>ApiResult</code> trơ đã dùng giá trị mặc định, và <code>unknown</code> bắt phải thu hẹp kiểu trước khi dùng',
+              'TS18046 on <code>a.data</code> — bare <code>ApiResult</code> uses the <code>unknown</code> default, requiring narrowing first',
+              'TS18046 trên <code>a.data</code> — <code>ApiResult</code> trơ dùng mặc định <code>unknown</code>, bắt thu hẹp kiểu trước khi dùng',
             ),
           ],
           correct: 3,
@@ -264,7 +264,7 @@ export default {
               "const user = { id: 1, name: 'Ada' };\n" +
               "get(user, 'email');              // A\n" +
               '\n' +
-              'type Bag = Record&lt;string, number&gt;;\n' +
+              'type Bag = Record<string, number>;\n' +
               'declare const bag: Bag;\n' +
               "const v = get(bag, 'typoed');    // B",
             ),
@@ -274,33 +274,33 @@ export default {
               "const user = { id: 1, name: 'Ada' };\n" +
               "get(user, 'email');              // A\n" +
               '\n' +
-              'type Bag = Record&lt;string, number&gt;;\n' +
+              'type Bag = Record<string, number>;\n' +
               'declare const bag: Bag;\n' +
               "const v = get(bag, 'typoed');    // B",
             ),
           ),
           options: [
             B(
-              'A fails with TS2345 (&#39;email&#39; is not assignable to &#39;name&#39; | &#39;id&#39;). B compiles, and <code>v</code> is <code>number</code> — because an index signature makes <code>keyof Bag</code> be <code>string | number</code>',
-              'A hỏng với TS2345 (&#39;email&#39; không gán được cho &#39;name&#39; | &#39;id&#39;). B biên dịch được, và <code>v</code> là <code>number</code> — vì index signature làm <code>keyof Bag</code> thành <code>string | number</code>',
+              'Call A fails with TS2345; B compiles with <code>v: number</code> because <code>keyof Bag</code> is <code>string</code>',
+              'Lời gọi A lỗi TS2345; B biên dịch với <code>v: number</code> vì <code>keyof Bag</code> là <code>string</code>',
             ),
             B(
-              'B fails, because <code>Record</code> has no keys at all until something is written into it at runtime',
-              'B hỏng, vì <code>Record</code> chưa có khoá nào cho tới khi có gì đó được ghi vào lúc chạy',
+              'Call B fails, because <code>Record</code> has no known keys until properties are assigned at runtime',
+              'Lời gọi B hỏng, vì <code>Record</code> chưa có khoá xác định nào cho tới khi gán thuộc tính lúc chạy',
             ),
             B(
-              'A fails with TS2536 (&#39;email&#39; cannot be used to index the type), and B fails with the same code',
-              'A hỏng với TS2536 (&#39;email&#39; không dùng để lập chỉ mục kiểu được), và B hỏng với đúng mã đó',
+              'Both A and B fail with TS2536, because neither literal key can safely index a generic type <code>T</code>',
+              'Cả A và B đều lỗi TS2536, vì cả hai khoá literal đều không thể lập chỉ mục an toàn cho kiểu generic <code>T</code>',
             ),
             B(
-              'Neither fails: the constraint <code>K extends keyof T</code> is only checked when the return value is actually used',
-              'Không cái nào hỏng: ràng buộc <code>K extends keyof T</code> chỉ được kiểm khi giá trị trả về thật sự được dùng',
+              'Neither fails — <code>K extends keyof T</code> is checked only when <code>v</code> is used',
+              'Không cái nào lỗi — <code>K extends keyof T</code> chỉ được kiểm khi dùng giá trị trả về',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'Measured: exactly one error, <code>TS2345: Argument of type &#39;&quot;email&quot;&#39; is not assignable to parameter of type &#39;&quot;name&quot; | &quot;id&quot;&#39;.</code> on line A. B is the trap. For <code>Record&lt;string, number&gt;</code> the key set is not a list of names — an index signature says "any key at all", so <code>keyof Bag</code> is <code>string | number</code> and <code>&#39;typoed&#39;</code> satisfies the constraint. <code>v</code> comes back typed <code>number</code> at a key that does not exist, and the <code>NaN</code> arrives later. The type never lied; the index signature genuinely promises every key. If you need the key checked, close the set (<code>Record&lt;&#39;a&#39; | &#39;b&#39;, number&gt;</code>) or declare the properties instead.',
-            'Đo được: đúng một lỗi, <code>TS2345: Argument of type &#39;&quot;email&quot;&#39; is not assignable to parameter of type &#39;&quot;name&quot; | &quot;id&quot;&#39;.</code> ở dòng A. B mới là cái bẫy. Với <code>Record&lt;string, number&gt;</code> thì tập khoá không phải một danh sách tên — index signature nói "khoá nào cũng được", nên <code>keyof Bag</code> là <code>string | number</code> và <code>&#39;typoed&#39;</code> thoả ràng buộc. <code>v</code> trở về mang kiểu <code>number</code> ở một khoá không tồn tại, còn <code>NaN</code> thì đến sau. Kiểu không hề nói dối; chính index signature đã hứa là có mọi khoá. Cần kiểm khoá thì hãy đóng tập khoá lại (<code>Record&lt;&#39;a&#39; | &#39;b&#39;, number&gt;</code>) hoặc khai báo thẳng các thuộc tính.',
+            'Measured: exactly one error, <code>TS2345: Argument of type &#39;&quot;email&quot;&#39; is not assignable to parameter of type &#39;&quot;name&quot; | &quot;id&quot;&#39;.</code> on line A. B is the trap. For <code>Record&lt;string, number&gt;</code> — a mapped type over <code>string</code> — the key set is not a closed list of names: <code>keyof Bag</code> is <code>string</code>, so <code>&#39;typoed&#39;</code> satisfies <code>K extends keyof Bag</code>. <code>v</code> comes back typed <code>number</code> at a key that may not exist, and <code>undefined</code> (or <code>NaN</code> in arithmetic) arrives later. If you need the key checked, close the key set (<code>Record&lt;&#39;a&#39; | &#39;b&#39;, number&gt;</code>) or declare the properties explicitly.',
+            'Đo được: đúng một lỗi, <code>TS2345: Argument of type &#39;&quot;email&quot;&#39; is not assignable to parameter of type &#39;&quot;name&quot; | &quot;id&quot;&#39;.</code> ở dòng A. B mới là cái bẫy. Với <code>Record&lt;string, number&gt;</code> — một mapped type trên <code>string</code> — tập khoá không phải danh sách tên đóng: <code>keyof Bag</code> là <code>string</code>, nên <code>&#39;typoed&#39;</code> thoả ràng buộc <code>K extends keyof Bag</code>. <code>v</code> trở về mang kiểu <code>number</code> ở một khoá có thể không tồn tại, còn <code>undefined</code> (hoặc <code>NaN</code> khi tính toán) thì đến sau. Cần kiểm khoá thì hãy đóng tập khoá lại (<code>Record&lt;&#39;a&#39; | &#39;b&#39;, number&gt;</code>) hoặc khai báo thẳng các thuộc tính.',
           ),
         }),
 
@@ -325,10 +325,10 @@ export default {
             ),
           ),
           options: [
-            B('Both — the mapped type walks the whole object tree and freezes every level', 'Cả hai — mapped type đi khắp cây object và đóng băng mọi tầng'),
-            B('Only A, with TS2540 — the mapping rewrote the top-level members only, so <code>meta</code>\'s own type was copied through untouched', 'Chỉ A, với TS2540 — phép ánh xạ chỉ viết lại các thành viên tầng ngoài cùng, nên kiểu riêng của <code>meta</code> được chép qua nguyên vẹn'),
-            B('Only B — a nested property is the deeper claim, so that is the one <code>readonly</code> guards', 'Chỉ B — thuộc tính lồng bên trong là điều khẳng định sâu hơn nên đó mới là chỗ <code>readonly</code> canh giữ'),
-            B('Neither — <code>readonly</code> is erased at compile time, so no assignment is ever blocked', 'Không dòng nào — <code>readonly</code> bị xoá lúc biên dịch nên không phép gán nào bị chặn'),
+            B('Both lines — a mapped type walks the whole object tree and marks every nested level readonly', 'Cả hai dòng — mapped type duyệt toàn bộ cây object và đánh dấu readonly cho mọi tầng lồng nhau'),
+            B('Only A (TS2540) — <code>readonly</code> applies only at the top level, not inside <code>meta</code>', 'Chỉ A (TS2540) — <code>readonly</code> chỉ áp cho tầng ngoài cùng, không đi vào bên trong <code>meta</code>'),
+            B('Only B — a nested write mutates shared state deeper in the tree, so <code>readonly</code> blocks it first', 'Chỉ B — ghi vào trường lồng nhau làm biến đổi trạng thái sâu hơn nên <code>readonly</code> chặn nó trước'),
+            B('Neither — <code>readonly</code> is erased during build, so no assignment errors', 'Không dòng nào — <code>readonly</code> bị xoá lúc biên dịch nên không chặn phép gán nào'),
           ],
           correct: 1,
           explanation: EX(
@@ -355,10 +355,10 @@ export default {
             ),
           ),
           options: [
-            B('A — omitting <code>id</code> is still a missing required property, because <code>?</code> only affects reads', 'A — bỏ <code>id</code> vẫn là thiếu thuộc tính bắt buộc, vì <code>?</code> chỉ ảnh hưởng tới việc ĐỌC'),
-            B('Both — once every key is optional the object type accepts nothing but an empty literal', 'Cả hai — hễ mọi khoá thành tuỳ chọn thì kiểu object chỉ còn nhận đúng một literal rỗng'),
-            B('B, with TS2322 "Type &#39;number&#39; is not assignable to type &#39;string&#39;" — optional means "may be absent", never "may be wrong"', 'B, với TS2322 "Type &#39;number&#39; is not assignable to type &#39;string&#39;" — tuỳ chọn nghĩa là "có thể vắng mặt", không bao giờ là "có thể sai"'),
-            B('Neither — the <code>?</code> modifier widens each member to <code>T[K] | undefined | unknown</code>, which accepts any value', 'Không cái nào — bổ ngữ <code>?</code> nới mỗi thành viên thành <code>T[K] | undefined | unknown</code>, thứ nhận mọi giá trị'),
+            B('Line A — omitting <code>id</code> still violates the interface because <code>?</code> only relaxes property reads', 'Dòng A — bỏ <code>id</code> vẫn vi phạm interface vì dấu <code>?</code> chỉ nới lỏng ở thao tác đọc thuộc tính'),
+            B('Both — once every key becomes optional, the mapped type accepts only an empty object literal', 'Cả hai — khi mọi khoá thành tuỳ chọn thì mapped type chỉ còn chấp nhận một object literal rỗng'),
+            B('Line B (TS2322) — optional lets a key be absent, never the wrong type', 'Dòng B (TS2322) — tuỳ chọn cho phép vắng khoá, không cho phép sai kiểu'),
+            B('Neither — adding <code>?</code> widens every member to <code>T[K] | undefined | unknown</code>, accepting any value', 'Không dòng nào — thêm <code>?</code> nới mỗi trường thành <code>T[K] | undefined | unknown</code>, nhận mọi giá trị'),
           ],
           correct: 2,
           explanation: EX(
@@ -381,10 +381,10 @@ export default {
             ),
           ),
           options: [
-            B('It removes the key entirely when the value is <code>undefined</code>, so <code>Complete&lt;Draft&gt;</code> ends up with no members and TS2353 fires', 'Nó xoá hẳn khoá khi giá trị là <code>undefined</code>, nên <code>Complete&lt;Draft&gt;</code> không còn thành viên nào và TS2353 nổ'),
-            B('It subtracts <code>readonly</code>, not <code>?</code> — so the type is unchanged and the only error is TS2540 on a later assignment', 'Nó trừ đi <code>readonly</code> chứ không phải <code>?</code> — nên kiểu không đổi và lỗi duy nhất là TS2540 ở một phép gán sau đó'),
-            B('Nothing at all: <code>-?</code> is a no-op that TypeScript accepts for symmetry with <code>-readonly</code>', 'Chẳng làm gì cả: <code>-?</code> là lệnh rỗng mà TypeScript chấp nhận cho đối xứng với <code>-readonly</code>'),
-            B('It strips the optionality, making every member required — so TS2741 "Property &#39;body&#39; is missing in type &#39;{ title: string; }&#39; but required in type &#39;Complete&lt;Draft&gt;&#39;"', 'Nó gỡ bỏ tính tuỳ chọn, làm mọi thành viên thành bắt buộc — nên ra TS2741 "Property &#39;body&#39; is missing in type &#39;{ title: string; }&#39; but required in type &#39;Complete&lt;Draft&gt;&#39;"'),
+            B('It drops keys whose value is <code>undefined</code>, leaving <code>Complete&lt;Draft&gt;</code> empty and triggering TS2353', 'Nó xoá các khoá có giá trị <code>undefined</code>, khiến <code>Complete&lt;Draft&gt;</code> rỗng và nổ TS2353'),
+            B('It strips <code>readonly</code> instead of <code>?</code>, so the declaration passes and only a later write gives TS2540', 'Nó gỡ <code>readonly</code> thay vì <code>?</code>, nên khai báo qua được và chỉ phép gán sau đó mới ra TS2540'),
+            B('Nothing — <code>-?</code> is a no-op accepted only for symmetry with <code>-readonly</code>', 'Không làm gì — <code>-?</code> chỉ là cú pháp rỗng cho đối xứng với <code>-readonly</code>'),
+            B('It removes optionality from every key, causing TS2741 because <code>body</code> is missing', 'Nó gỡ tính tuỳ chọn ở mọi khoá, gây lỗi TS2741 vì đang thiếu thuộc tính <code>body</code>'),
           ],
           correct: 3,
           explanation: EX(
@@ -416,20 +416,20 @@ export default {
           ),
           options: [
             B(
-              '<code>a</code> is <code>string</code> (the array pattern matched, so <code>U</code> bound to the element type) and <code>b</code> is <code>number</code> (not an array, so it falls through unchanged)',
-              '<code>a</code> là <code>string</code> (khuôn mảng khớp nên <code>U</code> bám vào kiểu phần tử) còn <code>b</code> là <code>number</code> (không phải mảng nên rơi xuống nhánh else, giữ nguyên)',
+              '<code>a</code> is <code>string</code> (unwrapped from the array) and <code>b</code> is <code>number</code> (unchanged by the else branch)',
+              '<code>a</code> là <code>string</code> (bóc ra từ mảng) còn <code>b</code> là <code>number</code> (giữ nguyên qua nhánh else)',
             ),
             B(
-              '<code>a</code> is <code>string[]</code> and <code>b</code> is <code>never</code> — <code>infer</code> keeps the matched type whole and the else branch collapses',
-              '<code>a</code> là <code>string[]</code> còn <code>b</code> là <code>never</code> — <code>infer</code> giữ nguyên cả kiểu đã khớp và nhánh else sập về rỗng',
+              '<code>a</code> is <code>string[]</code> and <code>b</code> is <code>never</code> — <code>infer</code> keeps the matched array and the else branch collapses',
+              '<code>a</code> là <code>string[]</code> còn <code>b</code> là <code>never</code> — <code>infer</code> giữ cả mảng đã khớp và nhánh else sập về rỗng',
             ),
             B(
-              '<code>a</code> is <code>unknown</code> and <code>b</code> is <code>unknown</code>, because <code>infer</code> only works inside a function signature pattern',
-              '<code>a</code> là <code>unknown</code> và <code>b</code> cũng <code>unknown</code>, vì <code>infer</code> chỉ chạy được bên trong khuôn chữ ký hàm',
+              'Both resolve to <code>unknown</code>, because <code>infer</code> only works inside function signature patterns',
+              'Cả hai giải ra <code>unknown</code>, vì <code>infer</code> chỉ hoạt động bên trong khuôn chữ ký hàm',
             ),
             B(
-              'Both are <code>string | number</code>: a conditional type distributes and then unions the two branches back together',
-              'Cả hai đều là <code>string | number</code>: conditional type phân phối rồi hợp hai nhánh lại với nhau',
+              'Both are <code>string | number</code>, since the conditional merges both branches',
+              'Cả hai là <code>string | number</code> vì conditional gộp hai nhánh lại',
             ),
           ],
           correct: 0,
@@ -450,20 +450,20 @@ export default {
           ),
           options: [
             B(
-              'TS2589 "Type instantiation is excessively deep" — a template literal over an unbounded <code>T</code> recurses forever; the fix is a depth limit',
-              'TS2589 "Type instantiation is excessively deep" — template literal trên một <code>T</code> không chặn sẽ đệ quy vô hạn; cách sửa là đặt giới hạn độ sâu',
+              'TS2589 "Type instantiation is excessively deep" — a template literal over unbounded <code>T</code> recurses forever',
+              'TS2589 "Type instantiation is excessively deep" — template literal trên <code>T</code> không chặn sẽ đệ quy vô hạn',
             ),
             B(
-              'TS2344 "Type &#39;K&#39; does not satisfy the constraint &#39;string&#39;" — <code>keyof T</code> is <code>string | number | symbol</code>, so you write <code>Capitalize&lt;K &amp; string&gt;</code>',
-              'TS2344 "Type &#39;K&#39; does not satisfy the constraint &#39;string&#39;" — <code>keyof T</code> là <code>string | number | symbol</code>, nên phải viết <code>Capitalize&lt;K &amp; string&gt;</code>',
+              'TS2344 — <code>keyof T</code> is <code>string | number | symbol</code>, which fails <code>Capitalize</code>; fix with <code>Capitalize&lt;K &amp; string&gt;</code>',
+              'TS2344 — <code>keyof T</code> là <code>string | number | symbol</code>, không khớp <code>Capitalize</code>; sửa bằng <code>Capitalize&lt;K &amp; string&gt;</code>',
             ),
             B(
-              'TS1005 — the <code>as</code> clause is not valid syntax in a mapped type; renaming keys needs a conditional type instead',
-              'TS1005 — mệnh đề <code>as</code> không phải cú pháp hợp lệ trong mapped type; muốn đổi tên khoá thì phải dùng conditional type',
+              'TS1005 — the <code>as</code> clause is invalid in a mapped type; key renaming requires a conditional type instead',
+              'TS1005 — mệnh đề <code>as</code> không hợp lệ trong mapped type; muốn đổi tên khoá phải dùng conditional type',
             ),
             B(
-              'TS2322 — <code>Capitalize</code> returns a value, not a type, so it may not appear inside a template literal type',
-              'TS2322 — <code>Capitalize</code> trả về một giá trị chứ không phải một kiểu, nên không được xuất hiện trong template literal type',
+              'TS2322 — <code>Capitalize</code> is a runtime helper, not a type, so it cannot appear in a template literal type',
+              'TS2322 — <code>Capitalize</code> là hàm lúc chạy chứ không phải kiểu, nên không đặt được trong template literal type',
             ),
           ],
           correct: 1,
@@ -492,10 +492,10 @@ export default {
             ),
           ),
           options: [
-            B('A — <code>Partial</code> makes fields optional but <code>id</code> and <code>email</code> are still structurally required', 'A — <code>Partial</code> làm các trường thành tuỳ chọn nhưng <code>id</code> và <code>email</code> vẫn bắt buộc về mặt cấu trúc'),
-            B('Both, for the same reason: an object literal never satisfies a mapped type without an explicit annotation', 'Cả hai, cùng một lý do: object literal không bao giờ thoả một mapped type nếu không có chú thích kiểu tường minh'),
-            B('B, with TS2353 "Object literal may only specify known properties, and &#39;role&#39; does not exist in type &#39;Partial&lt;User&gt;&#39;" — optional keys, but still exactly <code>User</code>\'s keys', 'B, với TS2353 "Object literal may only specify known properties, and &#39;role&#39; does not exist in type &#39;Partial&lt;User&gt;&#39;" — khoá thành tuỳ chọn, nhưng vẫn đúng bộ khoá của <code>User</code>'),
-            B('B, but only with TS2345 pointing at the whole argument rather than the offending key', 'B, nhưng chỉ với TS2345 chỉ vào toàn bộ đối số chứ không phải khoá gây lỗi'),
+            B('Call A — <code>Partial</code> makes fields optional on reads, but <code>id</code> and <code>email</code> remain required on writes', 'Lời gọi A — <code>Partial</code> làm các trường tuỳ chọn khi đọc, nhưng <code>id</code> và <code>email</code> vẫn bắt buộc khi ghi'),
+            B('Both calls — an object literal never satisfies a mapped type unless it has an explicit type annotation', 'Cả hai lời gọi — object literal không thoả một mapped type trừ khi có chú thích kiểu tường minh đi kèm'),
+            B('Call B (TS2353) — keys become optional, but unknown properties like <code>role</code> are still rejected', 'Lời gọi B (TS2353) — các khoá thành tuỳ chọn, nhưng thuộc tính lạ như <code>role</code> vẫn bị từ chối'),
+            B('Call B, with TS2345 on the whole object rather than an excess-property error on <code>role</code>', 'Lời gọi B, nhưng báo TS2345 cho cả object thay vì lỗi dư thuộc tính ngay tại <code>role</code>'),
           ],
           correct: 2,
           explanation: EX(
@@ -518,10 +518,10 @@ export default {
             ),
           ),
           options: [
-            B('<code>Active</code> is <code>&#39;archived&#39;</code> — <code>Exclude</code> KEEPS what matches; its twin <code>Extract</code> is the one that removes', '<code>Active</code> là <code>&#39;archived&#39;</code> — <code>Exclude</code> GIỮ lại thứ khớp; anh em của nó là <code>Extract</code> mới là cái loại bỏ'),
-            B('<code>Active</code> is <code>string</code>, because removing a member from a literal union widens the result', '<code>Active</code> là <code>string</code>, vì bỏ một thành viên khỏi union literal thì kết quả bị nới rộng'),
-            B('<code>Active</code> is <code>never</code>: <code>Exclude</code> distributes and each member fails the test, so all three drop out', '<code>Active</code> là <code>never</code>: <code>Exclude</code> phân phối và từng thành viên đều trượt phép thử nên cả ba rụng hết'),
-            B('<code>Active</code> is <code>&#39;draft&#39; | &#39;published&#39;</code>, and the last line is TS2322 "Type &#39;&quot;archived&quot;&#39; is not assignable to type &#39;Active&#39;"', '<code>Active</code> là <code>&#39;draft&#39; | &#39;published&#39;</code>, và dòng cuối ra TS2322 "Type &#39;&quot;archived&quot;&#39; is not assignable to type &#39;Active&#39;"'),
+            B('<code>Active</code> is <code>&#39;archived&#39;</code> — <code>Exclude</code> keeps matching members, while <code>Extract</code> removes them', '<code>Active</code> là <code>&#39;archived&#39;</code> — <code>Exclude</code> giữ thành viên khớp, còn <code>Extract</code> mới loại bỏ'),
+            B('<code>Active</code> widens to <code>string</code>, because removing a member from a literal union drops the literals', '<code>Active</code> nới thành <code>string</code>, vì bỏ một thành viên khỏi union literal làm mất các literal'),
+            B('<code>Active</code> is <code>never</code> — <code>Exclude</code> distributes over the union and filters out all three members', '<code>Active</code> là <code>never</code> — <code>Exclude</code> phân phối trên union và lọc bỏ sạch cả ba thành viên'),
+            B('<code>Active</code> is <code>&#39;draft&#39; | &#39;published&#39;</code>, so the last line fails with TS2322', '<code>Active</code> là <code>&#39;draft&#39; | &#39;published&#39;</code>, nên dòng cuối báo lỗi TS2322'),
           ],
           correct: 3,
           explanation: EX(
@@ -545,20 +545,20 @@ export default {
           ),
           options: [
             B(
-              '<code>Name</code> is <code>string</code> — TS2322 "Type &#39;null&#39; is not assignable to type &#39;string&#39;"; the message quotes <code>string</code>, not <code>Name</code>, because the alias resolved',
-              '<code>Name</code> là <code>string</code> — TS2322 "Type &#39;null&#39; is not assignable to type &#39;string&#39;"; thông báo trích <code>string</code> chứ không phải <code>Name</code>, vì alias đã được giải',
+              '<code>Name</code> resolves to <code>string</code>, so assigning <code>null</code> triggers TS2322 against <code>string</code>',
+              '<code>Name</code> giải ra <code>string</code>, nên gán <code>null</code> gây lỗi TS2322 với kiểu <code>string</code>',
             ),
             B(
-              '<code>Name</code> is <code>string | undefined</code> — <code>NonNullable</code> only removes <code>null</code>, and the error is TS18048',
-              '<code>Name</code> là <code>string | undefined</code> — <code>NonNullable</code> chỉ gỡ <code>null</code>, và lỗi là TS18048',
+              '<code>Name</code> is <code>string | undefined</code> — <code>NonNullable</code> strips only <code>null</code>, and the error is TS18048',
+              '<code>Name</code> là <code>string | undefined</code> — <code>NonNullable</code> chỉ gỡ <code>null</code>, nên lỗi là TS18048',
             ),
             B(
-              '<code>Name</code> is <code>NonNullable&lt;MaybeName&gt;</code>, an opaque type; the error is TS2739 about missing members',
-              '<code>Name</code> là <code>NonNullable&lt;MaybeName&gt;</code>, một kiểu mờ; lỗi là TS2739 về các thành viên bị thiếu',
+              '<code>Name</code> stays an opaque wrapper type, so assigning <code>null</code> raises TS2739 for missing properties',
+              '<code>Name</code> giữ nguyên là kiểu mờ bọc ngoài, nên gán <code>null</code> báo TS2739 vì thiếu thuộc tính',
             ),
             B(
-              '<code>Name</code> is <code>never</code>, because a union that contains <code>null</code> cannot survive the transformation',
-              '<code>Name</code> là <code>never</code>, vì một union có chứa <code>null</code> không thể sống sót qua phép biến đổi',
+              '<code>Name</code> collapses to <code>never</code> whenever the input union contains <code>null</code>',
+              '<code>Name</code> sập về <code>never</code> hễ union đầu vào có chứa <code>null</code>',
             ),
           ],
           correct: 0,
@@ -590,10 +590,10 @@ export default {
             ),
           ),
           options: [
-            B('A and B — both objects are missing <code>archived</code>, and <code>Partial</code> does not change that', 'A và B — cả hai object đều thiếu <code>archived</code>, và <code>Partial</code> không thay đổi điều đó'),
-            B('A: TS2741 "Property &#39;archived&#39; is missing…" · C: TS2322 "Type &#39;string | undefined&#39; is not assignable to type &#39;string&#39;". B compiles — <code>Partial</code> threw the exhaustiveness away', 'A: TS2741 "Property &#39;archived&#39; is missing…" · C: TS2322 "Type &#39;string | undefined&#39; is not assignable to type &#39;string&#39;". B biên dịch được — <code>Partial</code> đã vứt bỏ tính đầy đủ'),
-            B('B and C — the strict <code>Record</code> is fine because a literal union key set is only checked on read', 'B và C — bản <code>Record</code> nghiêm ngặt không sao vì tập khoá union literal chỉ được kiểm lúc ĐỌC'),
-            B('A and C, but C is TS7053 about an implicit any index expression rather than a possibly-undefined value', 'A và C, nhưng C là TS7053 về biểu thức chỉ mục any ngầm chứ không phải giá trị có thể undefined'),
+            B('A and B — both literals omit <code>archived</code>, and wrapping in <code>Partial</code> does not relax a <code>Record</code>', 'A và B — cả hai đều thiếu <code>archived</code>, và bọc trong <code>Partial</code> không làm nới lỏng <code>Record</code>'),
+            B('A (TS2741 missing <code>archived</code>) and C (TS2322 <code>string | undefined</code>); B compiles without exhaustiveness', 'A (TS2741 thiếu <code>archived</code>) và C (TS2322 <code>string | undefined</code>); B qua được nhưng mất tính đầy đủ'),
+            B('B and C — the strict <code>Record</code> compiles because literal union keys are checked only when read', 'B và C — <code>Record</code> nghiêm ngặt vẫn qua vì tập khoá union literal chỉ được kiểm lúc đọc'),
+            B('A and C, with C failing as TS7053 for an implicit-any index expression rather than <code>undefined</code>', 'A và C, nhưng C báo TS7053 vì chỉ mục any ngầm chứ không phải do giá trị có thể <code>undefined</code>'),
           ],
           correct: 1,
           explanation: EX(
@@ -626,52 +626,52 @@ export default {
             ),
           ),
           options: [
-            B('<code>P</code> is an object <code>{ page: number; size: string; deep?: boolean }</code>, so all three array literals fail', '<code>P</code> là một object <code>{ page: number; size: string; deep?: boolean }</code>, nên cả ba literal mảng đều hỏng'),
-            B('<code>P</code> is <code>(number | string | boolean)[]</code>, so nothing fails — the element types are unioned', '<code>P</code> là <code>(number | string | boolean)[]</code> nên không cái nào hỏng — kiểu các phần tử được hợp lại'),
-            B('<code>P</code> is the tuple <code>[page: number, size: string, deep?: boolean]</code>. Only B fails, with TS2322 at the <code>20</code>; C compiles because the third element is optional', '<code>P</code> là tuple <code>[page: number, size: string, deep?: boolean]</code>. Chỉ B hỏng, với TS2322 ngay tại số <code>20</code>; C biên dịch được vì phần tử thứ ba là tuỳ chọn'),
-            B('<code>P</code> is that tuple, and B and C both fail — a tuple always pins its length exactly', '<code>P</code> là tuple đó, và cả B lẫn C đều hỏng — tuple luôn ghim đúng độ dài'),
+            B('<code>P</code> is an object <code>{ page: number; size: string; deep?: boolean }</code>, so all three array literals fail', '<code>P</code> là object <code>{ page: number; size: string; deep?: boolean }</code>, nên cả ba literal mảng đều hỏng'),
+            B('<code>P</code> is <code>(number | string | boolean)[]</code>, so all three pass because the types are unioned', '<code>P</code> là <code>(number | string | boolean)[]</code>, nên cả ba đều qua vì kiểu phần tử được hợp lại'),
+            B('<code>P</code> is a tuple with an optional third slot; only B fails (TS2322), while C compiles', '<code>P</code> là tuple có phần tử thứ ba tuỳ chọn; chỉ B lỗi (TS2322), còn C biên dịch được'),
+            B('<code>P</code> is a fixed tuple, so B and C both fail on length or type', '<code>P</code> là tuple cố định độ dài, nên cả B lẫn C đều báo lỗi'),
           ],
           correct: 2,
           explanation: EX(
-            'Measured: one error, <code>TS2322: Type &#39;number&#39; is not assignable to type &#39;string&#39;.</code> at the <code>20</code> in B. C is the detail worth remembering: <code>deep?</code> is optional in the signature, so the tuple carries that optionality too and a two-element literal fits. <code>Parameters</code>, like <code>ReturnType</code> and <code>Awaited</code>, is a conditional-plus-<code>infer</code> type that reads a type straight out of an existing declaration — derive rather than re-declare, and the two can never drift apart. The counterweight is worth knowing: deriving a type from an implementation quietly makes that implementation your public API, so keep it for local glue and declare the types that cross a module boundary.',
-            'Đo được: một lỗi, <code>TS2322: Type &#39;number&#39; is not assignable to type &#39;string&#39;.</code> tại số <code>20</code> ở B. C mới là chi tiết đáng nhớ: <code>deep?</code> là tuỳ chọn trong chữ ký, nên tuple mang theo luôn tính tuỳ chọn ấy và một literal hai phần tử vẫn vừa. <code>Parameters</code>, giống <code>ReturnType</code> và <code>Awaited</code>, là một conditional type kèm <code>infer</code> đọc kiểu thẳng ra từ một khai báo có sẵn — hãy SUY RA thay vì khai lại, và hai bên không bao giờ lệch nhau. Cái giá đối trọng cũng nên biết: suy kiểu ra từ phần cài đặt tức là âm thầm biến phần cài đặt ấy thành API công khai của bạn, nên hãy giữ cách này cho phần keo dán cục bộ và khai tường minh những kiểu đi qua ranh giới module.',
+            'Measured: <code>P</code> is the labeled tuple <code>[page: number, size: string, deep?: boolean]</code>, and there is one error, <code>TS2322: Type &#39;number&#39; is not assignable to type &#39;string&#39;.</code> at the <code>20</code> in B. C is the detail worth remembering: <code>deep?</code> is optional in the signature, so the tuple carries that optionality too and a two-element literal fits. <code>Parameters</code>, like <code>ReturnType</code> and <code>Awaited</code>, is a conditional-plus-<code>infer</code> type that reads a type straight out of an existing declaration — derive rather than re-declare, and the two can never drift apart. The counterweight is worth knowing: deriving a type from an implementation quietly makes that implementation your public API, so keep it for local glue and declare the types that cross a module boundary.',
+            'Đo được: <code>P</code> là tuple có nhãn <code>[page: number, size: string, deep?: boolean]</code>, và có đúng một lỗi, <code>TS2322: Type &#39;number&#39; is not assignable to type &#39;string&#39;.</code> tại số <code>20</code> ở B. C mới là chi tiết đáng nhớ: <code>deep?</code> là tuỳ chọn trong chữ ký, nên tuple mang theo luôn tính tuỳ chọn ấy và một literal hai phần tử vẫn vừa. <code>Parameters</code>, giống <code>ReturnType</code> và <code>Awaited</code>, là một conditional type kèm <code>infer</code> đọc kiểu thẳng ra từ một khai báo có sẵn — hãy SUY RA thay vì khai lại, và hai bên không bao giờ lệch nhau. Cái giá đối trọng cũng nên biết: suy kiểu ra từ phần cài đặt tức là âm thầm biến phần cài đặt ấy thành API công khai của bạn, nên hãy giữ cách này cho phần keo dán cục bộ và khai tường minh những kiểu đi qua ranh giới module.',
           ),
         }),
 
         // ── Chương 9 — tsconfig & trình biên dịch ───────────────────────
         mcq({
           prompt: B(
-            'A project has a <code>tsconfig.json</code> with <code>strict: true</code>. A developer runs the two commands below and gets different results from the SAME file. Why?' + code(
+            'A project on <code>tsc 5.9.3</code> has a <code>tsconfig.json</code> with <code>strict: true</code>. A developer runs the two commands below and gets different results from the SAME file. Why?' + code(
               '$ npx tsc --noEmit            # uses the project config\n' +
               '$ npx tsc --noEmit src/x.ts   # names a file explicitly',
             ),
-            'Một dự án có <code>tsconfig.json</code> đặt <code>strict: true</code>. Lập trình viên chạy hai lệnh dưới đây và nhận kết quả KHÁC NHAU trên cùng một file. Vì sao?' + code(
+            'Một dự án dùng <code>tsc 5.9.3</code> có <code>tsconfig.json</code> đặt <code>strict: true</code>. Lập trình viên chạy hai lệnh dưới đây và nhận kết quả KHÁC NHAU trên cùng một file. Vì sao?' + code(
               '$ npx tsc --noEmit            # dùng cấu hình của dự án\n' +
               '$ npx tsc --noEmit src/x.ts   # nêu tên file tường minh',
             ),
           ),
           options: [
             B(
-              'The second form runs an incremental build and reuses a stale <code>.tsbuildinfo</code>; delete it and the two agree',
-              'Dạng thứ hai chạy build tăng dần và tái dùng một <code>.tsbuildinfo</code> cũ; xoá nó đi là hai bên khớp',
+              'The second command triggers an incremental build and reuses a stale <code>.tsbuildinfo</code> cache until deleted',
+              'Lệnh thứ hai chạy build tăng dần và tái dùng bộ đệm <code>.tsbuildinfo</code> cũ cho tới khi xoá đi',
             ),
             B(
-              'The second form only checks that one file, but with the same options — the difference must come from an <code>// @ts-nocheck</code> comment',
-              'Dạng thứ hai chỉ kiểm đúng file đó nhưng vẫn cùng bộ tuỳ chọn — khác biệt hẳn phải đến từ một chú thích <code>// @ts-nocheck</code>',
+              'The second command checks only that file with the same config, so an <code>@ts-nocheck</code> directive must differ',
+              'Lệnh thứ hai kiểm riêng file đó với cùng cấu hình, nên khác biệt hẳn đến từ chỉ thị <code>@ts-nocheck</code>',
             ),
             B(
-              'The second form runs the compiler twice, once per module system, and reports only the errors common to both',
-              'Dạng thứ hai chạy trình biên dịch hai lượt, mỗi lượt một hệ module, rồi chỉ báo những lỗi chung của cả hai',
+              'The second command compiles twice across module modes and prints only shared errors',
+              'Lệnh thứ hai biên dịch hai lượt theo hai hệ module rồi chỉ in ra các lỗi chung',
             ),
             B(
-              'Passing a filename makes <code>tsc</code> ignore <code>tsconfig.json</code> entirely and fall back to compiler defaults — so <code>strict</code> is off in the second run',
-              'Truyền tên file khiến <code>tsc</code> bỏ qua <code>tsconfig.json</code> hoàn toàn và rơi về giá trị mặc định — nên lượt thứ hai <code>strict</code> đang TẮT',
+              'Naming a file makes <code>tsc</code> ignore <code>tsconfig.json</code> and use default flags, turning <code>strict</code> off',
+              'Nêu tên file khiến <code>tsc</code> bỏ qua <code>tsconfig.json</code> và dùng cờ mặc định, làm tắt <code>strict</code>',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'This is the classic "it works in the editor, not on the command line" (and its mirror image). Running bare <code>tsc</code> walks up from the current directory looking for <code>tsconfig.json</code> and builds a program from <code>include</code>/<code>exclude</code> plus everything those files import. Passing a filename skips that search completely: no <code>strict</code>, no <code>paths</code>, no <code>lib</code> — just defaults. Two related facts from the same lesson: a file that nothing imports and <code>include</code> does not cover is simply never checked, and <code>tsc</code> writes JavaScript even when the check failed, which is why a pipeline must never swallow its exit code.',
-            'Đây chính là chuyện kinh điển "trong editor thì chạy, ngoài dòng lệnh thì không" (và cả chiều ngược lại). Chạy <code>tsc</code> trơ thì nó đi ngược lên từ thư mục hiện tại để tìm <code>tsconfig.json</code> rồi dựng chương trình từ <code>include</code>/<code>exclude</code> cộng với mọi thứ các file ấy import. Truyền tên file là bỏ qua hẳn bước tìm đó: không <code>strict</code>, không <code>paths</code>, không <code>lib</code> — chỉ có mặc định. Hai sự thật liên quan từ cùng bài học: một file không ai import và <code>include</code> không phủ tới thì đơn giản là KHÔNG BAO GIỜ được kiểm, và <code>tsc</code> vẫn ghi ra JavaScript ngay cả khi phép kiểm thất bại — nên một pipeline tuyệt đối không được nuốt mã thoát của nó.',
+            'On TypeScript 5.x (such as <code>tsc 5.9.3</code>), this is the classic "it works in the editor, not on the command line" trap. Running bare <code>tsc</code> walks up from the current directory looking for <code>tsconfig.json</code> and builds a program from <code>include</code>/<code>exclude</code> plus everything those files import. Passing a filename skips <code>tsconfig.json</code> completely: no <code>strict</code>, no <code>paths</code>, no <code>lib</code> — just defaults (where <code>strict</code> is off). (Note: TypeScript 6.0+ changed this by defaulting <code>strict</code> to <code>true</code> and rejecting file arguments when a <code>tsconfig.json</code> is present.) Two related facts: a file not covered by <code>include</code> or imports is never checked, and <code>tsc</code> still emits JavaScript on type errors unless <code>noEmitOnError</code> is set.',
+            'Trên TypeScript 5.x (như <code>tsc 5.9.3</code>), đây là bẫy kinh điển "trong editor thì chạy, ngoài dòng lệnh thì không". Chạy <code>tsc</code> trơ thì nó đi ngược lên từ thư mục hiện tại để tìm <code>tsconfig.json</code> rồi dựng chương trình từ <code>include</code>/<code>exclude</code> cộng mọi thứ các file ấy import. Truyền tên file là bỏ qua hẳn <code>tsconfig.json</code>: không <code>strict</code>, không <code>paths</code>, không <code>lib</code> — chỉ còn mặc định (khi đó <code>strict</code> đang tắt). (Lưu ý: từ TypeScript 6.0 trở đi hành vi này đã đổi, <code>strict</code> mặc định bật và truyền tên file khi có <code>tsconfig.json</code> sẽ báo lỗi.) Hai sự thật liên quan: file không nằm trong <code>include</code> hay chuỗi import sẽ không bao giờ được kiểm, và <code>tsc</code> vẫn xuất JavaScript khi có lỗi kiểu trừ khi bật <code>noEmitOnError</code>.',
           ),
         }),
 
@@ -702,20 +702,20 @@ export default {
           ),
           options: [
             B(
-              'A is TS2366 under <code>--strict</code> ALONE ("Function lacks ending return statement…"); B is silent under strict and becomes TS7030 "Not all code paths return a value" only once <code>--noImplicitReturns</code> is on',
-              'A ra TS2366 dưới <code>--strict</code> KHÔNG THÔI ("Function lacks ending return statement…"); B im lặng dưới strict và chỉ thành TS7030 "Not all code paths return a value" khi bật <code>--noImplicitReturns</code>',
+              'A is TS2366 under <code>--strict</code> alone; B is TS7030 only with <code>--noImplicitReturns</code>',
+              'A báo TS2366 ngay dưới <code>--strict</code>; B chỉ báo TS7030 khi thêm <code>--noImplicitReturns</code>',
             ),
             B(
-              'Both are TS7030, and both need <code>--noImplicitReturns</code> — the annotation makes no difference',
-              'Cả hai đều là TS7030, và cả hai đều cần <code>--noImplicitReturns</code> — chú thích kiểu trả về không tạo khác biệt nào',
+              'Both give TS7030 only with <code>--noImplicitReturns</code> — the return annotation makes no difference',
+              'Cả hai chỉ báo TS7030 khi bật <code>--noImplicitReturns</code> — chú thích kiểu trả về không ảnh hưởng',
             ),
             B(
-              'A is TS7030 and B is silent in both runs, because a function with no annotation infers <code>string | undefined</code> and is therefore consistent',
-              'A ra TS7030 còn B im lặng ở cả hai lượt, vì hàm không chú thích suy ra <code>string | undefined</code> nên tự nó nhất quán',
+              'A gives TS7030 while B stays silent in both runs, since B infers <code>string | undefined</code>',
+              'A báo TS7030 còn B im lặng ở cả hai lượt, vì B tự suy ra kiểu <code>string | undefined</code>',
             ),
             B(
-              'Neither reports anything: falling off the end of a function is legal JavaScript, and TypeScript only warns about it in a linter rule',
-              'Không hàm nào bị báo: rơi hết thân hàm mà không return là JavaScript hợp lệ, và TypeScript chỉ cảnh báo bằng một luật của linter',
+              'Neither errors — missing returns are valid JavaScript and left to linters',
+              'Cả hai đều không lỗi — thiếu return là JavaScript hợp lệ và do linter xử lý',
             ),
           ],
           correct: 0,
@@ -727,28 +727,28 @@ export default {
 
         mcq({
           prompt: B(
-            'Compiled with <code>--strict --noUnusedLocals --noUnusedParameters</code> on tsc 5.9.3. Which of these four is NOT reported?' + code(
+            'Compiled with <code>--strict --noUnusedLocals --noUnusedParameters</code> on tsc 5.9.3. Which of the four marked items below go unreported?' + code(
               "import { other as _other } from './lib.js';   // A — unused import, underscored\n" +
               'const scratch = 42;                           // B — unused local\n' +
               'const _ignored = 7;                           // C — unused local, underscored\n' +
-              'function h(_req: string, res: string) {       // D — unused parameter, underscored\n' +
+              'export function h(_req: string, res: string) { // D — unused parameter, underscored\n' +
               '  return res;\n' +
               '}',
             ),
-            'Biên dịch với <code>--strict --noUnusedLocals --noUnusedParameters</code> trên tsc 5.9.3. Cái nào trong bốn cái sau KHÔNG bị báo?' + code(
+            'Biên dịch với <code>--strict --noUnusedLocals --noUnusedParameters</code> trên tsc 5.9.3. Những mục nào trong bốn mục đánh dấu dưới đây không bị báo lỗi?' + code(
               "import { other as _other } from './lib.js';   // A — import không dùng, có gạch dưới\n" +
               'const scratch = 42;                           // B — biến cục bộ không dùng\n' +
               'const _ignored = 7;                           // C — biến cục bộ không dùng, có gạch dưới\n' +
-              'function h(_req: string, res: string) {       // D — tham số không dùng, có gạch dưới\n' +
+              'export function h(_req: string, res: string) { // D — tham số không dùng, có gạch dưới\n' +
               '  return res;\n' +
               '}',
             ),
           ),
           options: [
-            B('Only B — the underscore exempts A, C and D alike', 'Chỉ B — dấu gạch dưới miễn cho cả A, C và D'),
-            B('A and D. B and C are both TS6133 — the underscore convention does NOT exempt an unused local variable', 'A và D. B và C đều là TS6133 — quy ước gạch dưới KHÔNG miễn cho một biến cục bộ không dùng'),
-            B('C and D. The unused import A is TS6133 too, because imports are governed by a separate rule', 'C và D. Import không dùng ở A cũng là TS6133, vì import chịu một luật riêng'),
-            B('Only D — the underscore convention applies to function parameters and to nothing else at all', 'Chỉ D — quy ước gạch dưới chỉ áp dụng cho tham số hàm chứ không cho bất cứ thứ gì khác'),
+            B('A, C, and D — leading underscores exempt all three alike', 'A, C và D — dấu gạch dưới đầu tên miễn cho cả ba như nhau'),
+            B('A and D — B and C hit TS6133 since underscores do not exempt locals', 'A và D — B và C báo TS6133 vì gạch dưới không miễn cho biến cục bộ'),
+            B('C and D — the unused import in A still triggers TS6133 under a separate rule', 'C và D — import không dùng ở A vẫn báo TS6133 theo luật riêng cho import'),
+            B('Only D — the underscore exemption applies strictly to function parameters', 'Chỉ D — quy ước miễn trừ gạch dưới chỉ áp dụng riêng cho tham số hàm'),
           ],
           correct: 1,
           explanation: EX(
@@ -759,13 +759,13 @@ export default {
 
         mcq({
           prompt: B(
-            'The same file is compiled with <code>--target ES5</code>. Which description of the emitted JavaScript is right?' + code(
+            'This file is compiled with <code>tsc 5.9.3</code> using <code>--target ES5</code>. Which description of the emitted JavaScript is right?' + code(
               "const msg: string = 'hello';\n" +
               'const shout = (s: string): string => s.toUpperCase();\n' +
               'class Greeter { constructor(public who: string) {} }\n' +
               "console.log(shout(msg), new Greeter('x').who);",
             ),
-            'Cùng file đó biên dịch với <code>--target ES5</code>. Mô tả nào về JavaScript sinh ra là ĐÚNG?' + code(
+            'File sau được biên dịch bằng <code>tsc 5.9.3</code> với <code>--target ES5</code>. Mô tả nào về JavaScript sinh ra là ĐÚNG?' + code(
               "const msg: string = 'hello';\n" +
               'const shout = (s: string): string => s.toUpperCase();\n' +
               'class Greeter { constructor(public who: string) {} }\n' +
@@ -773,15 +773,15 @@ export default {
             ),
           ),
           options: [
-            B('The types are erased but the syntax is untouched — <code>target</code> only decides which runtime APIs the checker believes in', 'Kiểu bị xoá nhưng cú pháp giữ nguyên — <code>target</code> chỉ quyết định bộ trình biên dịch tin là có API nào lúc chạy'),
-            B('Nothing is emitted, because <code>public who: string</code> is not valid under an ES5 target', 'Không sinh ra gì cả, vì <code>public who: string</code> không hợp lệ dưới target ES5'),
-            B('Types erased, <code>const</code> becomes <code>var</code>, the arrow becomes a <code>function</code> expression, and the <code>class</code> becomes an IIFE returning a constructor function', 'Kiểu bị xoá, <code>const</code> thành <code>var</code>, hàm mũi tên thành biểu thức <code>function</code>, còn <code>class</code> thành một IIFE trả về hàm khởi tạo'),
-            B('Types erased and <code>const</code> becomes <code>var</code>, but the arrow and the class are kept — ES5 supports both', 'Kiểu bị xoá và <code>const</code> thành <code>var</code>, nhưng hàm mũi tên và class được giữ lại — ES5 hỗ trợ cả hai'),
+            B('Types are erased while syntax stays intact — <code>target</code> only sets which runtime APIs exist', 'Kiểu bị xoá còn cú pháp giữ nguyên — <code>target</code> chỉ quyết định những API nào có lúc chạy'),
+            B('No JS is emitted, because <code>public who: string</code> is rejected under an ES5 target', 'Không sinh ra JS nào, vì <code>public who: string</code> bị từ chối dưới target ES5'),
+            B('Types are erased, <code>const</code> becomes <code>var</code>, arrows become functions, and <code>class</code> becomes an IIFE', 'Xoá kiểu, <code>const</code> thành <code>var</code>, hàm mũi tên thành biểu thức <code>function</code>, và <code>class</code> thành một IIFE'),
+            B('Types are erased and <code>const</code> becomes <code>var</code>, while arrow functions and classes stay as-is', 'Xoá kiểu và đổi <code>const</code> thành <code>var</code>, nhưng hàm mũi tên và <code>class</code> vẫn giữ nguyên'),
           ],
           correct: 2,
           explanation: EX(
-            'Compiled for real. The output is <code>var msg = &#39;hello&#39;;</code>, <code>var shout = function (s) { return s.toUpperCase(); };</code>, and <code>var Greeter = /** @class */ (function () { function Greeter(who) { this.who = who; } return Greeter; }());</code>. Those are <code>tsc</code>\'s three jobs on display: type-check, erase types, downlevel syntax. Keep <code>target</code> and <code>lib</code> apart in your head — <code>target</code> decides which SYNTAX is emitted, <code>lib</code> decides which runtime APIs the checker believes exist, and raising <code>target</code> quietly raises the default <code>lib</code> too. <code>lib</code> never polyfills: <code>&quot;lib&quot;: [&quot;ES2023&quot;]</code> makes <code>arr.findLast()</code> type-check and still throws on a runtime that lacks it.',
-            'Đã biên dịch thật. Kết quả là <code>var msg = &#39;hello&#39;;</code>, <code>var shout = function (s) { return s.toUpperCase(); };</code>, và <code>var Greeter = /** @class */ (function () { function Greeter(who) { this.who = who; } return Greeter; }());</code>. Đó chính là ba việc của <code>tsc</code> bày ra trước mắt: kiểm kiểu, xoá kiểu, hạ cấp cú pháp. Hãy tách <code>target</code> và <code>lib</code> trong đầu — <code>target</code> quyết định CÚ PHÁP nào được sinh ra, <code>lib</code> quyết định bộ kiểm tin là lúc chạy có API nào, và nâng <code>target</code> thì âm thầm nâng luôn <code>lib</code> mặc định. <code>lib</code> không bao giờ vá thiếu: <code>&quot;lib&quot;: [&quot;ES2023&quot;]</code> làm <code>arr.findLast()</code> qua kiểm kiểu và vẫn ném lỗi trên một runtime không có nó.',
+            'Compiled on <code>tsc 5.9.3</code> (note that <code>--target ES5</code> was deprecated in TS 6.0 and removed in TS 7.0). The output is <code>var msg = &#39;hello&#39;;</code>, <code>var shout = function (s) { return s.toUpperCase(); };</code>, and <code>var Greeter = /** @class */ (function () { function Greeter(who) { this.who = who; } return Greeter; }());</code>. Those are <code>tsc</code>\'s three jobs on display: type-check, erase types, downlevel syntax. Keep <code>target</code> and <code>lib</code> apart in your head — <code>target</code> decides which SYNTAX is emitted, <code>lib</code> decides which runtime APIs the checker believes exist, and raising <code>target</code> quietly raises the default <code>lib</code> too. <code>lib</code> never polyfills: <code>&quot;lib&quot;: [&quot;ES2023&quot;]</code> makes <code>arr.findLast()</code> type-check and still throws on a runtime that lacks it.',
+            'Đã biên dịch trên <code>tsc 5.9.3</code> (lưu ý <code>--target ES5</code> bị deprecate từ TS 6.0 và bị gỡ ở TS 7.0). Kết quả là <code>var msg = &#39;hello&#39;;</code>, <code>var shout = function (s) { return s.toUpperCase(); };</code>, và <code>var Greeter = /** @class */ (function () { function Greeter(who) { this.who = who; } return Greeter; }());</code>. Đó chính là ba việc của <code>tsc</code> bày ra trước mắt: kiểm kiểu, xoá kiểu, hạ cấp cú pháp. Hãy tách <code>target</code> và <code>lib</code> trong đầu — <code>target</code> quyết định CÚ PHÁP nào được sinh ra, <code>lib</code> quyết định bộ kiểm tin là lúc chạy có API nào, và nâng <code>target</code> thì âm thầm nâng luôn <code>lib</code> mặc định. <code>lib</code> không bao giờ vá thiếu: <code>&quot;lib&quot;: [&quot;ES2023&quot;]</code> làm <code>arr.findLast()</code> qua kiểm kiểu và vẫn ném lỗi trên một runtime không có nó.',
           ),
         }),
 
@@ -830,10 +830,10 @@ export default {
             ),
           ),
           options: [
-            B('Nothing — each file is compiled independently, so a call site is only checked against its own file', 'Không lỗi gì — mỗi file được biên dịch độc lập nên chỗ gọi chỉ được kiểm trong phạm vi file của nó'),
-            B('TS2307, because the import path ends in <code>.js</code> while the source file is <code>math.ts</code>', 'TS2307, vì đường dẫn import kết thúc bằng <code>.js</code> trong khi file nguồn là <code>math.ts</code>'),
-            B('TS1361, because <code>Vec2</code> was imported with the inline <code>type</code> keyword and then used in an annotation', 'TS1361, vì <code>Vec2</code> được import bằng từ khoá <code>type</code> nội dòng rồi lại dùng trong một chú thích kiểu'),
-            B('TS2345 on the last line — types cross the module boundary, so the call is checked against <code>add</code>\'s declaration in the other file', 'TS2345 ở dòng cuối — kiểu đi xuyên qua ranh giới module, nên lời gọi được kiểm với khai báo của <code>add</code> ở file bên kia'),
+            B('No error — each file compiles in isolation, so calls are checked only within their own file', 'Không lỗi — mỗi file biên dịch độc lập, nên lời gọi chỉ được kiểm trong phạm vi file đó'),
+            B('TS2307 — importing <code>./math.js</code> fails because the source file on disk is named <code>math.ts</code>', 'TS2307 — import <code>./math.js</code> bị lỗi vì file mã nguồn trên đĩa mang tên <code>math.ts</code>'),
+            B('TS1361 — inline <code>type Vec2</code> cannot be used in a variable type annotation', 'TS1361 — <code>type Vec2</code> nội dòng không dùng được trong chú thích kiểu biến'),
+            B('TS2345 on the last line — types cross modules, so <code>add</code> is checked against <code>math.ts</code>', 'TS2345 ở dòng cuối — kiểu vượt qua ranh giới module để kiểm <code>add</code> với <code>math.ts</code>'),
           ],
           correct: 3,
           explanation: EX(
@@ -863,20 +863,20 @@ export default {
           ),
           options: [
             B(
-              'TS1361 "&#39;add&#39; cannot be used as a value because it was imported using &#39;import type&#39;"',
-              'TS1361 "&#39;add&#39; cannot be used as a value because it was imported using &#39;import type&#39;"',
+              'TS1361 — <code>add</code> is type-only via <code>import type</code>, so calling it fails',
+              'TS1361 — <code>add</code> là <code>import type</code> nên không thể gọi như một giá trị',
             ),
             B(
-              'Nothing — <code>import type</code> is only advice to the bundler, and the binding is still callable',
-              'Không lỗi — <code>import type</code> chỉ là lời khuyên cho bộ đóng gói, tên đó vẫn gọi được',
+              'No error — <code>import type</code> is only a bundler hint, so the function remains callable at runtime',
+              'Không lỗi — <code>import type</code> chỉ là gợi ý cho bundler nên hàm vẫn gọi được lúc chạy',
             ),
             B(
-              'TS2693, because <code>typeof add</code> on line 3 already consumed the binding as a type and released the name',
-              'TS2693, vì <code>typeof add</code> ở dòng 3 đã tiêu thụ tên đó dưới dạng kiểu và trả tên lại',
+              'TS2693 — <code>typeof add</code> on line 3 already consumed the binding as a type and released it',
+              'TS2693 — <code>typeof add</code> ở dòng 3 đã tiêu thụ tên đó dưới dạng kiểu rồi giải phóng nó',
             ),
             B(
-              'TS2304 "Cannot find name &#39;add&#39;" — a type-only import creates no binding at all',
-              'TS2304 "Cannot find name &#39;add&#39;" — import chỉ-kiểu không tạo ra tên nào cả',
+              'TS2304 "Cannot find name &#39;add&#39;" — a type-only import creates no local binding at all',
+              'TS2304 "Cannot find name &#39;add&#39;" — import chỉ-kiểu không hề tạo ra tên nào trong file',
             ),
           ],
           correct: 0,
@@ -913,20 +913,20 @@ export default {
           ),
           options: [
             B(
-              'It is not checked — the call compiles, because a <code>.js</code> import is always <code>any</code> unless <code>allowJs</code> is on',
-              'Nó KHÔNG được kiểm — lời gọi biên dịch được, vì import một file <code>.js</code> luôn là <code>any</code> trừ khi bật <code>allowJs</code>',
+              'It is not checked — importing a <code>.js</code> file always yields <code>any</code> unless <code>allowJs</code> is enabled',
+              'Nó không được kiểm — mọi import từ file <code>.js</code> đều mang kiểu <code>any</code> nếu không bật <code>allowJs</code>',
             ),
             B(
-              'TypeScript pairs <code>legacy.d.ts</code> with <code>legacy.js</code> by filename, so <code>shout(42)</code> is TS2345 "Argument of type &#39;number&#39; is not assignable to parameter of type &#39;string&#39;"',
-              'TypeScript tự ghép <code>legacy.d.ts</code> với <code>legacy.js</code> theo tên file, nên <code>shout(42)</code> ra TS2345 "Argument of type &#39;number&#39; is not assignable to parameter of type &#39;string&#39;"',
+              '<code>legacy.d.ts</code> pairs with <code>legacy.js</code> by name, so <code>shout(42)</code> fails with TS2345',
+              '<code>legacy.d.ts</code> tự ghép với <code>legacy.js</code> theo tên, nên <code>shout(42)</code> lỗi TS2345',
             ),
             B(
-              'The <code>.d.ts</code> shadows the <code>.js</code> entirely, so the import resolves to a module with no implementation and throws at runtime',
-              'File <code>.d.ts</code> che hẳn file <code>.js</code>, nên import trỏ vào một module không có phần cài đặt và ném lỗi lúc chạy',
+              'The <code>.d.ts</code> shadows <code>legacy.js</code> completely, resolving to an empty module that throws at runtime',
+              'File <code>.d.ts</code> che hẳn <code>legacy.js</code>, khiến import trỏ tới module rỗng và ném lỗi lúc chạy',
             ),
             B(
-              'It works only because the path ends in <code>.js</code>; a sidecar declaration would be ignored for a <code>.ts</code> path',
-              'Nó chạy được chỉ nhờ đường dẫn kết thúc bằng <code>.js</code>; khai báo kèm bên sẽ bị bỏ qua với một đường dẫn <code>.ts</code>',
+              'It only works for <code>.js</code> paths; sidecar files fail for <code>.ts</code> imports',
+              'Chỉ chạy vì đường dẫn kết thúc bằng <code>.js</code>, không khớp với tên gốc',
             ),
           ],
           correct: 1,
@@ -957,20 +957,20 @@ export default {
           ),
           options: [
             B(
-              'TS2339 with no suggestion — the augmented member is not part of the type the compiler compares against',
-              'TS2339 không kèm gợi ý — thành viên vừa augment không thuộc kiểu mà trình biên dịch đem ra so',
+              'TS2339 with no suggestion — the augmented member is ignored during global property lookup',
+              'TS2339 không kèm gợi ý — thành viên vừa augment không được tính khi tra thuộc tính toàn cục',
             ),
             B(
-              'TS2669 "Augmentations for the global scope can only be directly nested in external modules" — the <code>export {}</code> does not count',
-              'TS2669 "Augmentations for the global scope can only be directly nested in external modules" — dòng <code>export {}</code> không được tính',
+              'TS2669 — global augmentations need a real export, because <code>export {}</code> does not make a module',
+              'TS2669 — augment toàn cục cần một export thật, vì <code>export {}</code> chưa biến file thành module',
             ),
             B(
-              'TS2551 "Property &#39;appVresion&#39; does not exist on type &#39;Window &amp; typeof globalThis&#39;. Did you mean &#39;appVersion&#39;?" — the augmentation merged into the real global interface',
-              'TS2551 "Property &#39;appVresion&#39; does not exist on type &#39;Window &amp; typeof globalThis&#39;. Did you mean &#39;appVersion&#39;?" — phần augment đã hợp nhất vào chính interface toàn cục',
+              'TS2551 suggesting <code>appVersion</code> on <code>Window &amp; typeof globalThis</code> — the augmentation merged into <code>Window</code>',
+              'TS2551 gợi ý <code>appVersion</code> trên <code>Window &amp; typeof globalThis</code> — khai báo đã hợp nhất vào <code>Window</code>',
             ),
             B(
-              'Nothing — <code>declare global</code> replaces the built-in <code>Window</code>, so any property read on it is allowed',
-              'Không lỗi — <code>declare global</code> thay thế hẳn <code>Window</code> có sẵn, nên đọc thuộc tính nào trên nó cũng được',
+              'No error — <code>declare global</code> replaces built-in <code>Window</code>, allowing any property access',
+              'Không lỗi — <code>declare global</code> thay thế hẳn <code>Window</code>, nên đọc thuộc tính nào cũng được',
             ),
           ],
           correct: 2,
@@ -982,37 +982,37 @@ export default {
 
         mcq({
           prompt: B(
-            'The package IS installed in <code>node_modules</code>. What is the error, and what is the usual one-line fix?' + code(
-              "import leftpad from 'left-pad';\n" +
-              "console.log(leftpad('7', 3));",
+            'A plain-JavaScript package <code>slug-util</code> IS installed in <code>node_modules</code> (with no bundled <code>.d.ts</code> files), and the project compiles under <code>--strict</code>. What is the error, and what is the usual one-line fix?' + code(
+              "import slugify from 'slug-util';\n" +
+              "console.log(slugify('Hello World'));",
             ),
-            'Gói ĐÃ được cài trong <code>node_modules</code>. Lỗi là gì, và cách sửa một dòng thông thường là gì?' + code(
-              "import leftpad from 'left-pad';\n" +
-              "console.log(leftpad('7', 3));",
+            'Gói JavaScript thuần <code>slug-util</code> ĐÃ cài trong <code>node_modules</code> (không kèm file <code>.d.ts</code> nào), và dự án biên dịch dưới <code>--strict</code>. Lỗi là gì, và cách sửa một dòng thông thường là gì?' + code(
+              "import slugify from 'slug-util';\n" +
+              "console.log(slugify('Hello World'));",
             ),
           ),
           options: [
             B(
-              'TS2792 "Cannot find module" — the fix is to set <code>moduleResolution</code> to <code>nodenext</code>',
-              'TS2792 "Cannot find module" — sửa bằng cách đặt <code>moduleResolution</code> thành <code>nodenext</code>',
+              'TS2792 "Cannot find module" — fix it by setting <code>moduleResolution</code> to <code>nodenext</code> in tsconfig',
+              'TS2792 "Cannot find module" — sửa bằng cách đặt <code>moduleResolution</code> thành <code>nodenext</code> trong tsconfig',
             ),
             B(
-              'TS2613 about a missing default export — the fix is <code>esModuleInterop: true</code>',
-              'TS2613 về việc thiếu default export — sửa bằng <code>esModuleInterop: true</code>',
+              'TS2613 about a missing default export — fix it by enabling <code>esModuleInterop</code>',
+              'TS2613 do thiếu default export — sửa bằng cách bật cờ <code>esModuleInterop</code>',
             ),
             B(
-              'TS7016 "implicitly has an &#39;any&#39; type" — the fix is to add <code>// @ts-ignore</code> above the import',
-              'TS7016 "implicitly has an &#39;any&#39; type" — sửa bằng cách thêm <code>// @ts-ignore</code> phía trên dòng import',
+              'TS2307 "Cannot find module &#39;slug-util&#39;" — reinstall the package so TypeScript sees it on disk',
+              'TS2307 "Cannot find module &#39;slug-util&#39;" — cài lại gói để TypeScript tìm thấy trên đĩa',
             ),
             B(
-              'TS2307 "Cannot find module &#39;left-pad&#39; or its corresponding type declarations" — the fix is <code>npm i -D @types/left-pad</code>',
-              'TS2307 "Cannot find module &#39;left-pad&#39; or its corresponding type declarations" — sửa bằng <code>npm i -D @types/left-pad</code>',
+              'TS7016 (no declaration file found, implicit <code>any</code>) — install <code>npm i -D @types/slug-util</code>',
+              'TS7016 (không thấy file khai báo, <code>any</code> ngầm) — cài <code>npm i -D @types/slug-util</code>',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Measured: <code>error TS2307: Cannot find module &#39;left-pad&#39; or its corresponding type declarations.</code> — read the second half of that sentence, because the module is right there on disk. TypeScript resolves types in a fixed order: the package\'s own bundled declarations (its <code>types</code> field or the <code>exports</code> map), then <code>index.d.ts</code> beside the main file, then <code>node_modules/@types/&lt;name&gt;</code>. Nothing else. Installing the DefinitelyTyped package puts them in the third place and needs no config at all. If no types exist anywhere, fall back to a hand-written <code>declare module</code> shim — and remember that <code>@types</code> is versioned separately from the library, so it can describe an API you are no longer running.',
-            'Đo được: <code>error TS2307: Cannot find module &#39;left-pad&#39; or its corresponding type declarations.</code> — hãy đọc nửa sau của câu ấy, vì cái module thì đang nằm sờ sờ trên đĩa. TypeScript tìm kiểu theo một thứ tự cố định: khai báo gói tự mang theo (trường <code>types</code> hoặc bản đồ <code>exports</code>), rồi <code>index.d.ts</code> nằm cạnh file chính, rồi <code>node_modules/@types/&lt;tên&gt;</code>. Không còn chỗ nào khác. Cài gói của DefinitelyTyped là đặt chúng vào chỗ thứ ba, và không cần cấu hình gì thêm. Nếu chẳng đâu có kiểu thì lùi về một shim <code>declare module</code> viết tay — và nhớ rằng <code>@types</code> được đánh phiên bản riêng với thư viện, nên nó hoàn toàn có thể đang mô tả một API bạn không còn chạy nữa.',
+            'When a plain-JS package IS present in <code>node_modules</code> but has no declaration files, <code>--strict</code> (specifically <code>noImplicitAny</code>) reports <code>TS7016: Could not find a declaration file for module &#39;slug-util&#39;. &#39;…&#39; implicitly has an &#39;any&#39; type.</code> — by contrast, <code>TS2307</code> appears when the module itself cannot be found at all. TypeScript looks for types in a fixed order: the package\'s own bundled declarations (its <code>types</code> field or <code>exports</code> map), then <code>index.d.ts</code> beside the entry file, then <code>node_modules/@types/&lt;name&gt;</code>. Installing the DefinitelyTyped package (<code>npm i -D @types/slug-util</code>) supplies the third place with no extra config. If no <code>@types</code> package exists, fall back to a hand-written <code>declare module &#39;slug-util&#39;</code> shim — and remember that <code>@types</code> is versioned separately from the runtime library.',
+            'Khi một gói JavaScript thuần ĐÃ nằm trong <code>node_modules</code> nhưng không có file khai báo kiểu, <code>--strict</code> (cụ thể là <code>noImplicitAny</code>) báo <code>TS7016: Could not find a declaration file for module &#39;slug-util&#39;. &#39;…&#39; implicitly has an &#39;any&#39; type.</code> — ngược lại, <code>TS2307</code> chỉ xuất hiện khi bản thân module không được tìm thấy. TypeScript tìm kiểu theo thứ tự cố định: khai báo đi kèm gói (trường <code>types</code> hoặc bản đồ <code>exports</code>), rồi <code>index.d.ts</code> cạnh file chính, rồi <code>node_modules/@types/&lt;tên&gt;</code>. Cài gói DefinitelyTyped (<code>npm i -D @types/slug-util</code>) sẽ bổ sung vào vị trí thứ ba mà không cần cấu hình thêm. Nếu không có gói <code>@types</code> nào, hãy viết tay một shim <code>declare module &#39;slug-util&#39;</code> — và nhớ rằng <code>@types</code> được đánh phiên bản riêng với thư viện lúc chạy.',
           ),
         }),
 
@@ -1046,20 +1046,20 @@ export default {
           ),
           options: [
             B(
-              'B — TS2339 "Property &#39;data&#39; does not exist on type &#39;{ ok: false; error: string; }&#39;", because <code>ok</code> is a literal <code>true</code>/<code>false</code>, not a <code>boolean</code>',
-              'B — TS2339 "Property &#39;data&#39; does not exist on type &#39;{ ok: false; error: string; }&#39;", vì <code>ok</code> mang kiểu literal <code>true</code>/<code>false</code> chứ không phải <code>boolean</code>',
+              'Line B (TS2339) — literal <code>true</code>/<code>false</code> on <code>ok</code> lets <code>if (res.ok)</code> narrow the union',
+              'Dòng B (TS2339) — literal <code>true</code>/<code>false</code> ở <code>ok</code> giúp <code>if (res.ok)</code> thu hẹp union',
             ),
             B(
-              'A — narrowing on a boolean discriminant is not supported; you need an explicit <code>res.ok === true</code>',
-              'A — không thu hẹp kiểu được trên một trường phân biệt kiểu boolean; phải viết tường minh <code>res.ok === true</code>',
+              'Line A — narrowing on a boolean discriminant is unsupported; you must write <code>res.ok === true</code>',
+              'Dòng A — không hỗ trợ thu hẹp trên trường phân biệt boolean; phải viết rõ <code>res.ok === true</code>',
             ),
             B(
-              'Neither — <code>data</code> is declared on one member of the union, and that is enough for the property to be readable',
-              'Không cái nào — <code>data</code> có khai trên một thành viên của union, và thế là đủ để đọc được thuộc tính',
+              'Neither — declaring <code>data</code> on one branch of a union is enough for TypeScript to allow reads',
+              'Không dòng nào — chỉ cần một nhánh union khai báo <code>data</code> là đủ để TypeScript cho phép đọc',
             ),
             B(
-              'B, but with TS18048 "&#39;res.data&#39; is possibly &#39;undefined&#39;" rather than a missing-property error',
-              'B, nhưng với TS18048 "&#39;res.data&#39; is possibly &#39;undefined&#39;" chứ không phải lỗi thiếu thuộc tính',
+              'Line B, with TS18048 "&#39;res.data&#39; is possibly &#39;undefined&#39;" instead of a missing-property error',
+              'Dòng B, nhưng ra TS18048 "&#39;res.data&#39; is possibly &#39;undefined&#39;" thay vì lỗi thiếu thuộc tính',
             ),
           ],
           correct: 0,
@@ -1092,20 +1092,20 @@ export default {
           ),
           options: [
             B(
-              'It only marks visibility; the field must still be declared and assigned separately, so <code>e.statusCode</code> is TS2339',
-              'Nó chỉ đánh dấu phạm vi truy cập; trường vẫn phải khai và gán riêng, nên <code>e.statusCode</code> ra TS2339',
+              'It only sets visibility; without a separate field declaration and assignment, <code>e.statusCode</code> is TS2339',
+              'Nó chỉ đặt phạm vi truy cập; không khai và gán trường riêng thì <code>e.statusCode</code> báo TS2339',
             ),
             B(
-              'It is a parameter property — it declares the field AND assigns it in one line, so <code>e.statusCode</code> is a typed <code>number</code> and the last line is TS2322',
-              'Đó là parameter property — nó vừa khai trường vừa gán trong một dòng, nên <code>e.statusCode</code> là <code>number</code> có kiểu và dòng cuối ra TS2322',
+              'A parameter property declares and assigns <code>statusCode: number</code>, so the last line is TS2322',
+              'Parameter property vừa khai vừa gán <code>statusCode: number</code>, nên dòng cuối lỗi TS2322',
             ),
             B(
-              'It makes the parameter optional as well as public, so <code>e.statusCode</code> is <code>number | undefined</code> and the error is TS18048',
-              'Nó làm tham số vừa public vừa tuỳ chọn, nên <code>e.statusCode</code> là <code>number | undefined</code> và lỗi là TS18048',
+              'It makes the field optional too, so <code>e.statusCode</code> is <code>number | undefined</code> (TS18048)',
+              'Nó làm trường thành tuỳ chọn, nên <code>e.statusCode</code> là <code>number | undefined</code> (TS18048)',
             ),
             B(
-              'Nothing — <code>public</code> is the default for a constructor parameter, and the last line compiles because <code>number</code> widens to <code>string</code> for template use',
-              'Chẳng làm gì — <code>public</code> là mặc định của tham số hàm khởi tạo, và dòng cuối biên dịch được vì <code>number</code> nới thành <code>string</code> để dùng trong chuỗi',
+              'Nothing — <code>public</code> is the default on constructor parameters, and <code>number</code> widens to <code>string</code>',
+              'Không có tác dụng — <code>public</code> là mặc định ở hàm khởi tạo, còn <code>number</code> tự nới thành <code>string</code>',
             ),
           ],
           correct: 1,
@@ -1144,20 +1144,20 @@ export default {
           ),
           options: [
             B(
-              'TS2339 — <code>await</code> unwraps only the <code>User</code> arm of the union, so <code>name</code> is missing on the <code>null</code> arm',
-              'TS2339 — <code>await</code> chỉ bóc nhánh <code>User</code> của union nên <code>name</code> thiếu ở nhánh <code>null</code>',
+              'TS2339 — <code>await</code> unwraps only the <code>User</code> branch, leaving <code>name</code> missing on the <code>null</code> arm',
+              'TS2339 — <code>await</code> chỉ bóc riêng nhánh <code>User</code>, khiến <code>name</code> bị thiếu ở nhánh <code>null</code>',
             ),
             B(
-              'Nothing here — the call passes <code>1</code>, so the compiler can prove the result is a <code>User</code> at this call site',
-              'Không lỗi ở đây — lời gọi truyền <code>1</code> nên trình biên dịch chứng minh được kết quả là một <code>User</code> tại chỗ gọi này',
+              'No error — passing literal <code>1</code> lets the compiler prove <code>findUser(1)</code> returns a <code>User</code>',
+              'Không lỗi — truyền literal <code>1</code> giúp trình biên dịch chứng minh kết quả là một <code>User</code>',
             ),
             B(
-              'TS18047 "&#39;u&#39; is possibly &#39;null&#39;" — the honest <code>| null</code> carries the miss to the caller, so "handle the 404" cannot be forgotten',
-              'TS18047 "&#39;u&#39; is possibly &#39;null&#39;" — cái <code>| null</code> trung thực mang trường hợp không tìm thấy tới tận người gọi, nên "xử lý 404" không thể quên được',
+              'TS18047 — <code>u</code> may be <code>null</code>, forcing callers to handle the missing-user case',
+              'TS18047 — <code>u</code> có thể <code>null</code>, buộc người gọi phải xử lý ca không tìm thấy',
             ),
             B(
-              'TS2571 — you must narrow the awaited value with a type guard before any property access, because <code>Promise</code> resolves to <code>unknown</code>',
-              'TS2571 — phải thu hẹp giá trị đã await bằng một type guard trước khi truy cập thuộc tính, vì <code>Promise</code> giải ra <code>unknown</code>',
+              'TS2571 — every awaited <code>Promise</code> resolves to <code>unknown</code> until checked by a type guard',
+              'TS2571 — mọi <code>Promise</code> sau khi <code>await</code> đều trả <code>unknown</code> cho tới khi kiểm bằng type guard',
             ),
           ],
           correct: 2,
@@ -1170,12 +1170,20 @@ export default {
         mcq({
           prompt: B(
             'Under <code>--strict</code>, what does the compiler report here?' + code(
+              'declare class AppError extends Error {\n' +
+              '  constructor(statusCode: number, message: string);\n' +
+              '}\n' +
+              '\n' +
               'function handle(): string {\n' +
               "  try { throw new AppError(400, 'bad'); }\n" +
               '  catch (e) { return e.message; }\n' +
               '}',
             ),
             'Dưới <code>--strict</code>, trình biên dịch báo gì ở đây?' + code(
+              'declare class AppError extends Error {\n' +
+              '  constructor(statusCode: number, message: string);\n' +
+              '}\n' +
+              '\n' +
               'function handle(): string {\n' +
               "  try { throw new AppError(400, 'bad'); }\n" +
               '  catch (e) { return e.message; }\n' +
@@ -1184,20 +1192,20 @@ export default {
           ),
           options: [
             B(
-              'Nothing — the compiler follows the <code>throw</code> in the <code>try</code> and infers <code>e</code> as <code>AppError</code>',
+              'No error — the compiler traces the <code>throw</code> in the <code>try</code> block and infers <code>e</code> as <code>AppError</code>',
               'Không lỗi — trình biên dịch lần theo lệnh <code>throw</code> trong <code>try</code> và suy ra <code>e</code> là <code>AppError</code>',
             ),
             B(
-              'TS2571 "Object is of type &#39;unknown&#39;", which you silence with <code>catch (e: any)</code> — the intended fix',
-              'TS2571 "Object is of type &#39;unknown&#39;", dập bằng <code>catch (e: any)</code> — cách sửa được thiết kế sẵn',
+              'TS2571 "Object is of type &#39;unknown&#39;" — the intended fix is annotating <code>catch (e: any)</code>',
+              'TS2571 "Object is of type &#39;unknown&#39;" — cách sửa chuẩn là chú thích <code>catch (e: any)</code>',
             ),
             B(
-              'TS7006 — a catch parameter is a parameter, so it needs an explicit annotation like any other',
-              'TS7006 — tham số của catch cũng là một tham số nên nó cần chú thích kiểu tường minh như mọi tham số khác',
+              'TS7006 — catch variables need an explicit annotation like any parameter',
+              'TS7006 — biến catch cần chú thích kiểu tường minh như mọi tham số khác',
             ),
             B(
-              'TS18046 "&#39;e&#39; is of type &#39;unknown&#39;" — JavaScript lets you throw anything, so you must narrow before reading <code>.message</code>',
-              'TS18046 "&#39;e&#39; is of type &#39;unknown&#39;" — JavaScript cho phép ném bất cứ thứ gì, nên phải thu hẹp kiểu trước khi đọc <code>.message</code>',
+              'TS18046 — <code>e</code> is <code>unknown</code> because anything can be thrown, so narrow before reading <code>.message</code>',
+              'TS18046 — <code>e</code> là <code>unknown</code> vì có thể ném bất cứ gì, nên phải thu hẹp trước khi đọc <code>.message</code>',
             ),
           ],
           correct: 3,
@@ -1209,7 +1217,7 @@ export default {
 
         mcq({
           prompt: B(
-            'Compiled against <code>@types/express</code>, this file produces errors on A and B but NOT on C. Why is C the dangerous one?' + code(
+            'Compiled against Express 4 (<code>@types/express</code> 4.x), this file reports errors on A and B but NOT on C. Why is C dangerous at runtime?' + code(
               "import { RequestHandler } from 'express';\n" +
               'interface Params { id: string }\n' +
               'interface User { id: number; name: string }\n' +
@@ -1224,7 +1232,7 @@ export default {
               "  throw new Error('after an await');\n" +
               '};',
             ),
-            'Biên dịch với <code>@types/express</code>, file này báo lỗi ở A và B nhưng KHÔNG báo ở C. Vì sao C mới là chỗ nguy hiểm?' + code(
+            'Biên dịch với Express 4 (<code>@types/express</code> 4.x), file này báo lỗi ở A và B nhưng KHÔNG báo ở C. Vì sao C lại nguy hiểm lúc chạy?' + code(
               "import { RequestHandler } from 'express';\n" +
               'interface Params { id: string }\n' +
               'interface User { id: number; name: string }\n' +
@@ -1242,26 +1250,26 @@ export default {
           ),
           options: [
             B(
-              'C is checked lazily: an <code>async</code> arrow body is only type-checked when the handler is actually mounted on a route',
-              'C được kiểm muộn: thân một hàm mũi tên <code>async</code> chỉ được kiểm kiểu khi handler thật sự được gắn vào một route',
+              'C is checked lazily: an <code>async</code> handler body is only type-checked once mounted on a route',
+              'C được kiểm muộn: thân handler <code>async</code> chỉ được kiểm kiểu khi thật sự gắn vào một route',
             ),
             B(
-              'C is safe: Express awaits every handler it calls, so the rejection is forwarded to the error middleware automatically in all versions',
-              'C an toàn: Express await mọi handler nó gọi, nên lỗi reject được chuyển tiếp tới middleware xử lý lỗi một cách tự động ở mọi phiên bản',
+              'C is safe: Express awaits every handler and forwards rejections to error middleware in all versions',
+              'C an toàn: Express await mọi handler và tự chuyển lỗi reject tới middleware lỗi ở mọi phiên bản',
             ),
             B(
-              'C would be an error too, but only under <code>strictFunctionTypes</code>, which is not part of <code>strict</code>',
-              'C cũng sẽ là lỗi, nhưng chỉ dưới <code>strictFunctionTypes</code>, mà cờ này không nằm trong <code>strict</code>',
+              'C would fail only under <code>strictFunctionTypes</code>, a flag that <code>strict</code> does not enable',
+              'C chỉ lỗi dưới <code>strictFunctionTypes</code>, một cờ mà <code>strict</code> không tự bật',
             ),
             B(
-              '<code>RequestHandler</code> declares the return type as <code>void</code>, and a callback typed <code>void</code> deliberately accepts a function returning anything — so the returned <code>Promise</code> is silently discarded and the rejection reaches nobody',
-              '<code>RequestHandler</code> khai kiểu trả về là <code>void</code>, mà một callback kiểu <code>void</code> thì CỐ Ý nhận cả hàm trả về giá trị — nên cái <code>Promise</code> trả ra bị lặng lẽ vứt đi và lỗi reject không đến tay ai',
+              '<code>RequestHandler</code> accepts the returned <code>Promise</code>, while Express 4 ignores it so rejections skip error middleware',
+              '<code>RequestHandler</code> chấp nhận <code>Promise</code> trả ra, còn Express 4 bỏ mặc nên lỗi reject không tới middleware lỗi',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Measured against @types/express 4.17.25: exactly two errors — <code>TS2322: Type &#39;string&#39; is not assignable to type &#39;number&#39;</code> on A (URL params are always strings, even <code>/users/42</code>), and <code>TS2345 … Property &#39;name&#39; is missing in type &#39;{ id: number; }&#39; but required in type &#39;User&#39;</code> on B (<code>Response&lt;User&gt;</code> is a real contract, because the value originates in your own code). C is silent, and that silence is chapter 3\'s <code>void</code>-return rule meeting Express: <code>void</code> means "I will not use your return value", so an <code>async</code> handler type-checks perfectly while Express 4 drops the promise on the floor — no 500, no error middleware, the request hangs until it times out. Wrap async handlers (<code>Promise.resolve(h(req, res, next)).catch(next)</code>) or move to Express 5.',
-            'Đo với @types/express 4.17.25: đúng hai lỗi — <code>TS2322: Type &#39;string&#39; is not assignable to type &#39;number&#39;</code> ở A (tham số URL luôn là chuỗi, kể cả <code>/users/42</code>), và <code>TS2345 … Property &#39;name&#39; is missing in type &#39;{ id: number; }&#39; but required in type &#39;User&#39;</code> ở B (<code>Response&lt;User&gt;</code> là một hợp đồng thật, vì giá trị bắt nguồn từ chính mã của bạn). C thì im lặng, và sự im lặng ấy chính là quy tắc <code>void</code> của chương 3 gặp Express: <code>void</code> nghĩa là "tôi sẽ không dùng giá trị anh trả về", nên một handler <code>async</code> qua kiểm kiểu ngon lành trong khi Express 4 vứt cái promise xuống đất — không 500, không middleware lỗi, request treo tới lúc hết giờ. Hãy bọc handler async (<code>Promise.resolve(h(req, res, next)).catch(next)</code>) hoặc chuyển lên Express 5.',
+            'Against Express 4 (<code>@types/express</code> 4.x), there are two compile errors — <code>TS2322: Type &#39;string&#39; is not assignable to type &#39;number&#39;</code> on A (URL params are always strings, even <code>/users/42</code>), and <code>TS2345 … Property &#39;name&#39; is missing in type &#39;{ id: number; }&#39; but required in type &#39;User&#39;</code> on B (<code>Response&lt;User&gt;</code> is a real contract for what your handler sends). C compiles quietly because <code>RequestHandler</code>\'s return type permits functions returning a <code>Promise</code> — yet Express 4\'s runtime ignores returned promises, so a rejection after <code>await</code> bypasses your error middleware, leaving the request hanging or triggering an unhandled rejection. Wrap async handlers (<code>Promise.resolve(h(req, res, next)).catch(next)</code>) or upgrade to Express 5, which automatically forwards rejected promises to error middleware.',
+            'Với Express 4 (<code>@types/express</code> 4.x), có đúng hai lỗi biên dịch — <code>TS2322: Type &#39;string&#39; is not assignable to type &#39;number&#39;</code> ở A (tham số URL luôn là chuỗi, kể cả <code>/users/42</code>), và <code>TS2345 … Property &#39;name&#39; is missing in type &#39;{ id: number; }&#39; but required in type &#39;User&#39;</code> ở B (<code>Response&lt;User&gt;</code> là hợp đồng thật cho dữ liệu handler gửi về). C biên dịch im lặng vì kiểu trả về của <code>RequestHandler</code> chấp nhận hàm trả về <code>Promise</code> — nhưng runtime của Express 4 bỏ mặc promise trả ra, nên lỗi reject sau <code>await</code> bỏ qua middleware xử lý lỗi, khiến request bị treo hoặc gây unhandled rejection. Hãy bọc handler async (<code>Promise.resolve(h(req, res, next)).catch(next)</code>) hoặc nâng cấp lên Express 5, phiên bản tự động chuyển promise bị reject tới middleware xử lý lỗi.',
           ),
         }),
 

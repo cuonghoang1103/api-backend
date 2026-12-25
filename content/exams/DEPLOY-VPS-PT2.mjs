@@ -387,20 +387,20 @@ export default {
           ),
           options: [
             B(
-              'B means the application never opens a configuration file at all — it just has environment variables, and there is one fewer symlink to get wrong. A wins when a framework insists on reading <code>.env</code> itself, or when the same directory has to work under Docker, systemd and a developer running it by hand',
-              'B nghĩa là ứng dụng KHÔNG hề mở một tệp cấu hình nào — nó chỉ có sẵn các biến môi trường, và bớt được một cái symlink có thể làm sai. A thắng khi một framework khăng khăng tự đọc <code>.env</code>, hoặc khi cùng một thư mục ấy phải chạy được dưới cả Docker, systemd, lẫn một lập trình viên gõ tay',
+              'Approach B injects env vars directly so the app doesn\'t need to open a config file, with one fewer symlink to break. Approach A wins when a framework insists on reading <code>.env</code> itself or runs under Docker and local dev too',
+              'Cách B bơm thẳng biến môi trường nên ứng dụng không cần tự mở tệp cấu hình, lại bớt một symlink dễ sai. Cách A thắng khi framework khăng khăng tự đọc <code>.env</code> hoặc cùng thư mục phải chạy trên cả Docker lẫn máy lập trình viên',
             ),
             B(
-              'B reloads the values without restarting, because systemd re-reads <code>EnvironmentFile</code> on every <code>systemctl reload</code>; A requires a restart, so A is only appropriate for values that never change',
-              'B nạp lại giá trị mà không cần khởi động lại, vì systemd đọc lại <code>EnvironmentFile</code> ở mỗi lệnh <code>systemctl reload</code>; A thì buộc phải khởi động lại, nên A chỉ hợp với những giá trị không bao giờ đổi',
+              'Approach B reloads updated values without a restart because systemd re-reads <code>EnvironmentFile</code> on every <code>systemctl reload</code>; approach A requires a full restart each time, making it suitable only for static settings',
+              'Cách B nạp lại giá trị mới mà không cần khởi động lại, vì systemd đọc lại <code>EnvironmentFile</code> sau mỗi lệnh <code>systemctl reload</code>; cách A buộc phải khởi động lại mỗi lần đổi, nên chỉ hợp với các thiết lập cố định',
             ),
             B(
-              'B keeps the values out of <code>/proc/&lt;pid&gt;/environ</code>, so another user on the machine cannot read the database password; A exposes them to anyone who can list processes, which is why the symlink form should never hold a secret',
-              'B giữ các giá trị ra ngoài <code>/proc/&lt;pid&gt;/environ</code>, nên một người dùng khác trên máy không đọc được mật khẩu cơ sở dữ liệu; A phơi chúng ra cho bất cứ ai liệt kê được tiến trình, và vì thế dạng symlink không bao giờ được giữ một bí mật',
+              'Approach B keeps secrets out of <code>/proc/&lt;pid&gt;/environ</code> so other local accounts cannot inspect the database password; approach A exposes the file path in the process environment, which is why symlinks should never point to credentials',
+              'Cách B giữ bí mật ra ngoài <code>/proc/&lt;pid&gt;/environ</code> nên các tài khoản khác trên máy không soi được mật khẩu cơ sở dữ liệu; cách A lại phơi đường dẫn tệp trong môi trường tiến trình, vì thế symlink không bao giờ nên trỏ tới bí mật',
             ),
             B(
-              'B survives a rollback and A does not: the symlink is created inside the release directory, so rolling back to an older release means rolling back to a release whose symlink was never created and whose <code>.env</code> is therefore missing',
-              'B sống sót qua một cú lùi bản còn A thì không: cái symlink được tạo BÊN TRONG thư mục bản phát hành, nên lùi về một bản cũ hơn là lùi về một bản mà symlink chưa từng được tạo, và do đó <code>.env</code> của nó thiếu',
+              'Approach B survives a rollback while approach A does not: because the symlink lives inside the new release directory, rolling back switches to an older release whose <code>.env</code> symlink was never created and leaves the app unconfigured',
+              'Cách B sống sót qua cú lùi bản còn cách A thì không: vì cái symlink nằm bên trong thư mục bản phát hành mới, nên lùi về bản cũ là quay về thư mục chưa từng được tạo symlink <code>.env</code>, khiến ứng dụng khởi động mà thiếu sạch cấu hình',
             ),
           ],
           correct: 0,
@@ -417,7 +417,7 @@ export default {
             code('C_CACH_QUANH = xyz\n' +
                  'export H_CO_EXPORT=hhh\n\n' +
                  '════ shell: set -a; . ./.env ════\n' +
-                 '  ./.env: line 3: C_CACH_QUANH: command not found\n' +
+                 '  ./.env: line 1: C_CACH_QUANH: command not found\n' +
                  '  C_CACH_QUANH = [<KHONG CO>]\n' +
                  '  H_CO_EXPORT  = [hhh]\n' +
                  '  ma thoat cua lenh source (KHONG co set -e) = 0\n' +
@@ -430,7 +430,7 @@ export default {
             code('C_CACH_QUANH = xyz\n' +
                  'export H_CO_EXPORT=hhh\n\n' +
                  '════ shell: set -a; . ./.env ════\n' +
-                 '  ./.env: line 3: C_CACH_QUANH: command not found\n' +
+                 '  ./.env: line 1: C_CACH_QUANH: command not found\n' +
                  '  C_CACH_QUANH = [<KHONG CO>]\n' +
                  '  H_CO_EXPORT  = [hhh]\n' +
                  '  ma thoat cua lenh source (KHONG co set -e) = 0\n' +
@@ -446,12 +446,12 @@ export default {
               'Máy đồng ý với giáo trình: cả hai bộ phân tích đều KHÔNG đặt được biến, và khác biệt chỉ ở chỗ chúng kêu to nhỏ ra sao — shell in ra một thông báo còn Node thì không',
             ),
             B(
-              'The machine contradicts the course in the other direction: the shell set the variable to an empty string rather than leaving it unset, which is worse, because <code>${VAR:?}</code> and <code>set -u</code> both accept an empty value',
-              'Máy phản bác giáo trình theo chiều ngược lại: shell ĐẶT biến thành chuỗi rỗng chứ không để nó chưa đặt, và như thế còn tệ hơn, vì <code>${VAR:?}</code> lẫn <code>set -u</code> đều chấp nhận một giá trị rỗng',
+              'The machine contradicts the course in the opposite direction: bash assigns an empty string instead of leaving the variable unset, which is worse because both <code>set -u</code> and <code>${VAR-default}</code> treat an empty value as already defined',
+              'Máy phản bác giáo trình theo chiều ngược lại: bash gán biến thành chuỗi rỗng thay vì để nó chưa đặt, và như vậy còn nguy hiểm hơn vì cả <code>set -u</code> lẫn <code>${VAR-default}</code> đều coi chuỗi rỗng là biến đã được định nghĩa',
             ),
             B(
-              'Node parses it — it trims the key and the value and sets <code>xyz</code>, and it also accepts the <code>export</code> prefix. So the two loaders now disagree about whether the variable exists at all, and which loader the service happens to be started with that day decides it',
-              'Node PHÂN TÍCH ĐƯỢC nó — nó cắt trắng ở hai đầu khoá lẫn giá trị rồi đặt thành <code>xyz</code>, và nó còn chấp nhận cả tiền tố <code>export</code>. Nên hai bộ phân tích giờ BẤT ĐỒNG về việc biến ấy có tồn tại hay không, và hôm ấy dịch vụ tình cờ được khởi động bằng bộ nào sẽ quyết định',
+              'Node parses it — trimming spaces around <code>=</code> to set <code>xyz</code>, and accepting <code>export</code> too. The two loaders disagree on whether the variable even exists, so startup behavior depends on which loader ran',
+              'Node đọc được — cắt dấu cách quanh <code>=</code> để đặt <code>xyz</code> và nhận cả <code>export</code>. Hai bộ nạp bất đồng về việc biến có tồn tại không, nên kết quả tuỳ vào bộ nào khởi động dịch vụ',
             ),
             B(
               'The transcript is inconclusive because <code>set -a</code> was used: automatic export changes how the shell parses assignments, and without it the shell would have accepted the line exactly as Node did',
@@ -538,12 +538,12 @@ export default {
               'Cái blob sống sót vì <code>--aggressive</code> chỉ đóng gói lại chứ không dọn; lệnh đúng là <code>git repack -Ad</code> rồi <code>git prune --expire=now</code>, và sau đó lịch sử sạch và không cần xoay khoá gì cả',
             ),
             B(
-              'The measurement is a false alarm: <code>git show</code> reads from the working tree cache rather than from the object database, so it will keep printing the old content until the repository is re-cloned, at which point the secret is absent',
-              'Phép đo là báo động giả: <code>git show</code> đọc từ bộ đệm cây làm việc chứ không đọc từ cơ sở dữ liệu đối tượng, nên nó sẽ còn in ra nội dung cũ cho tới khi kho được clone lại, và khi ấy bí mật không còn nữa',
+              'The measurement is a false alarm: <code>git show</code> reads from the local index cache rather than the packed object store, so it keeps printing the deleted file until someone clones a fresh copy, where the secret is completely absent',
+              'Phép đo này là báo động giả: <code>git show</code> đọc từ bộ đệm chỉ mục cục bộ chứ không đọc từ kho đối tượng đã đóng gói, nên nó vẫn in nội dung cũ cho tới khi kho được clone lại từ đầu, và khi đó bí mật đã biến mất hoàn toàn',
             ),
             B(
-              '<code>gc</code> worked exactly as documented — it removes <b>unreachable</b> objects, and this blob is reachable from a commit that is still in the history, so nothing was ever going to remove it. The first action is to <b>rotate the credential and verify the old value is refused</b>; rewriting history is worth doing and is not the fix',
-              '<code>gc</code> đã làm ĐÚNG như tài liệu ghi — nó gỡ những đối tượng KHÔNG-VỚI-TỚI-ĐƯỢC, mà cái blob này thì VỚI TỚI ĐƯỢC từ một commit vẫn còn nằm trong lịch sử, nên chẳng có gì định gỡ nó cả. Hành động đầu tiên là <b>XOAY thông tin xác thực và kiểm chứng rằng giá trị cũ bị TỪ CHỐI</b>; viết lại lịch sử là việc đáng làm nhưng không phải cách chữa',
+              '<code>gc</code> worked as designed — it only deletes unreachable objects, and this blob is still reachable from commit <code>33035a5</code>. Rotate the credential first and verify the old value is rejected; rewriting history comes second',
+              '<code>gc</code> chạy đúng thiết kế — nó chỉ xoá đối tượng không-với-tới-được, còn blob này vẫn được commit <code>33035a5</code> trỏ tới. Hãy xoay khoá trước và kiểm chứng giá trị cũ bị từ chối; viết lại lịch sử là việc làm sau',
             ),
           ],
           correct: 3,
@@ -558,23 +558,23 @@ export default {
           prompt: B(
             'A signing key is rotated in one step: change the environment variable, restart. Measured:' +
             code('token cu cap 1 phut truoc: TU CHOI  ← MOI nguoi dung bi dang xuat') +
-            'The four-phase rotation replaces that. Which phase is the one you can deploy at any time without any observable effect, and why does phase 4 have to wait?',
+            'The four-phase rotation replaces that: (1) generate a new key, (2) accept both keys while still signing with the old one, (3) switch signing to the new key while accepting both, (4) remove the old key. Which phase can you deploy at any time with no observable effect, and why must phase 4 wait?',
             'Một khoá ký được xoay trong một bước: đổi biến môi trường, khởi động lại. Đo được:' +
             code('token cu cap 1 phut truoc: TU CHOI  ← MOI nguoi dung bi dang xuat') +
-            'Cú xoay bốn giai đoạn thay thế cho cách đó. Giai đoạn nào là giai đoạn bạn deploy được vào bất cứ lúc nào mà không có tác dụng quan sát được nào, và vì sao giai đoạn 4 buộc phải CHỜ?',
+            'Cú xoay bốn giai đoạn thay thế cho cách đó: (1) tạo khoá mới, (2) chấp nhận cả hai khoá nhưng vẫn ký bằng khoá cũ, (3) chuyển sang ký bằng khoá mới nhưng vẫn chấp nhận cả hai, (4) bỏ khoá cũ. Giai đoạn nào bạn deploy được bất cứ lúc nào mà không tạo tác dụng quan sát được, và vì sao giai đoạn 4 buộc phải chờ?',
           ),
           options: [
             B(
-              'Phase 2 — adding the new key to the ACCEPT list while still signing with the old one. Nothing is signed with it yet, so nothing changes; and phase 4 must wait out the longest token lifetime, because removing the old key before then is the naive rotation with extra steps',
-              'Giai đoạn 2 — THÊM khoá mới vào danh sách CHẤP NHẬN trong khi vẫn ký bằng khoá cũ. Chưa có gì được ký bằng nó nên chẳng có gì đổi; còn giai đoạn 4 phải chờ hết vòng đời của token dài nhất, vì bỏ khoá cũ trước lúc ấy chỉ là cú xoay ngây thơ với thêm vài bước thừa',
+              'Phase 2 — adding the new key to the accept list while still signing with the old one. Nothing is signed with it yet so nothing changes; phase 4 must wait out the longest token lifetime, or removing the old key early rejects still-valid tokens',
+              'Giai đoạn 2 — thêm khoá mới vào danh sách chấp nhận khi vẫn ký bằng khoá cũ. Chưa có gì được ký bằng nó nên không gì đổi; giai đoạn 4 phải chờ hết vòng đời token dài nhất, nếu không bỏ khoá cũ sớm sẽ từ chối các token vẫn còn hạn',
             ),
             B(
               'Phase 3 — switching the signing key while both remain accepted. It is the only phase with no rejection path, so it can be deployed at any time; phase 4 waits because the audit log has to show a clean cut-over before the old key is revoked',
               'Giai đoạn 3 — chuyển khoá KÝ trong khi cả hai vẫn được chấp nhận. Đó là giai đoạn duy nhất không có nhánh từ chối nào nên deploy lúc nào cũng được; giai đoạn 4 chờ vì nhật ký kiểm toán phải cho thấy một lần chuyển sạch trước khi thu hồi khoá cũ',
             ),
             B(
-              'Phase 1 — publishing the new key alongside the old one in a JWKS document. Clients fetch it and cache it, so the wait in phase 4 is the client cache lifetime rather than the token lifetime',
-              'Giai đoạn 1 — công bố khoá mới cạnh khoá cũ trong một tài liệu JWKS. Máy khách lấy về rồi lưu đệm, nên khoảng chờ ở giai đoạn 4 là vòng đời BỘ ĐỆM của máy khách chứ không phải vòng đời token',
+              'Phase 1 — replacing the active signing key in the secret store and publishing a JWKS document right away; clients cache that document, so phase 4 only waits for the client JWKS cache TTL rather than the token lifetime',
+              'Giai đoạn 1 — thay ngay khoá đang ký trong kho bí mật rồi công bố tài liệu JWKS; máy khách lưu đệm tài liệu đó, nên giai đoạn 4 chỉ cần chờ hết thời gian sống bộ đệm JWKS thay vì chờ hết vòng đời token',
             ),
             B(
               'None of them is free: every phase changes the set of accepted signatures, so each one has to go out in a maintenance window; the four phases only reduce the number of users affected per window rather than removing the disruption',
@@ -592,40 +592,40 @@ export default {
         mcq({
           prompt: B(
             'Two <code>comm</code> pipelines are proposed as a pre-deploy check on configuration drift:' +
-            code("A)  comm -23 <(grep -oE '^[A-Z_]+' .env.example | sort -u) \\\n" +
-                 '            <(ssh vps "grep -oE \'^[A-Z_]+\' /srv/app/chung/.env" | sort -u)\n\n' +
-                 "B)  comm -13 <(grep -oE '^[A-Z_]+' .env.example | sort -u) \\\n" +
-                 '            <(ssh vps "grep -oE \'^[A-Z_]+\' /srv/app/chung/.env" | sort -u)') +
-            'Which one catches the failure from Lesson 0.3 — a healthy process returning 500 to everything — and what does the other one find?',
+            code("A)  comm -23 <(grep -oE '^[A-Z_][A-Z0-9_]*' .env.example | sort -u) \\\n" +
+                 '            <(ssh vps "grep -oE \'^[A-Z_][A-Z0-9_]*\' /srv/app/chung/.env" | sort -u)\n\n' +
+                 "B)  comm -13 <(grep -oE '^[A-Z_][A-Z0-9_]*' .env.example | sort -u) \\\n" +
+                 '            <(ssh vps "grep -oE \'^[A-Z_][A-Z0-9_]*\' /srv/app/chung/.env" | sort -u)') +
+            'Which one catches a deploy where a healthy process returns 500 to every request because the new code reads a variable listed in <code>.env.example</code> that nobody added to the server, and what does the other one find?',
             'Hai ống dẫn <code>comm</code> được đề xuất làm phép kiểm trước-deploy về lệch pha cấu hình:' +
-            code("A)  comm -23 <(grep -oE '^[A-Z_]+' .env.example | sort -u) \\\n" +
-                 '            <(ssh vps "grep -oE \'^[A-Z_]+\' /srv/app/chung/.env" | sort -u)\n\n' +
-                 "B)  comm -13 <(grep -oE '^[A-Z_]+' .env.example | sort -u) \\\n" +
-                 '            <(ssh vps "grep -oE \'^[A-Z_]+\' /srv/app/chung/.env" | sort -u)') +
-            'Cái nào bắt được cú hỏng ở bài 0.3 — một tiến trình khoẻ mạnh trả 500 cho mọi thứ — và cái kia tìm ra cái gì?',
+            code("A)  comm -23 <(grep -oE '^[A-Z_][A-Z0-9_]*' .env.example | sort -u) \\\n" +
+                 '            <(ssh vps "grep -oE \'^[A-Z_][A-Z0-9_]*\' /srv/app/chung/.env" | sort -u)\n\n' +
+                 "B)  comm -13 <(grep -oE '^[A-Z_][A-Z0-9_]*' .env.example | sort -u) \\\n" +
+                 '            <(ssh vps "grep -oE \'^[A-Z_][A-Z0-9_]*\' /srv/app/chung/.env" | sort -u)') +
+            'Ống dẫn nào bắt được lỗi một tiến trình vẫn sống nhưng trả 500 cho mọi request vì mã mới đọc một biến đã có trong <code>.env.example</code> mà chưa ai thêm lên máy chủ, và ống dẫn kia tìm ra cái gì?',
           ),
           options: [
             B(
-              'B, because the server is the authority: anything on the server that is not in the example file is a value the deploy will overwrite, which is the mechanism by which a missing variable appears. A finds documentation debt only',
-              'B, vì máy chủ mới là bên có thẩm quyền: bất cứ thứ gì trên máy chủ mà không có trong tệp mẫu đều là một giá trị mà lần deploy sẽ ghi đè, và đó chính là cơ chế làm một biến biến mất. A chỉ tìm ra nợ tài liệu',
+              'Pipeline B, because the server is the source of truth: anything on the host absent from the example file gets overwritten on deploy and vanishes, causing the 500s. Pipeline A only reports documentation debt',
+              'Ống dẫn B, vì máy chủ mới là nguồn chuẩn: mọi biến có trên máy mà thiếu trong tệp mẫu sẽ bị ghi đè mất lúc deploy, gây ra lỗi 500. Ống dẫn A chỉ báo phần tài liệu bị lạc hậu',
             ),
             B(
-              'Neither, because both compare names rather than values: the Lesson 0.3 failure was a variable that existed with an empty value, and a name-level diff reports it as present on both sides',
-              'Chẳng cái nào, vì cả hai đều so TÊN chứ không so GIÁ TRỊ: cú hỏng ở bài 0.3 là một biến có tồn tại nhưng giá trị rỗng, và một phép so ở mức tên sẽ báo nó có mặt ở cả hai phía',
+              'Neither, because both compare sorted variable names rather than runtime values: a variable missing from <code>/srv/app/chung/.env</code> only fails when loaded by the app, whereas <code>comm</code> only detects duplicate keys within each file',
+              'Chẳng ống nào, vì cả hai chỉ so tên biến đã sắp xếp chứ không so giá trị lúc chạy: một biến thiếu trong <code>/srv/app/chung/.env</code> chỉ lộ khi ứng dụng nạp tệp, còn <code>comm</code> vốn chỉ tìm ra các khoá bị trùng trong từng tệp',
             ),
             B(
-              'A, because it lists names in the example file that are missing on the server — the variable your new code needs and nobody added. B is the opposite direction and finds settings that exist only on the server, which is how a machine becomes impossible to rebuild',
-              'A, vì nó liệt kê những tên CÓ trong tệp mẫu mà THIẾU trên máy chủ — đúng cái biến mà mã mới của bạn cần và chưa ai thêm vào. B là chiều ngược lại và tìm ra những thiết lập CHỈ tồn tại trên máy chủ, và đó là cách một cái máy trở nên không thể dựng lại được',
+              'Pipeline A lists documented names in <code>.env.example</code> missing on the server — catching the absent variable before deploy. Pipeline B finds server-only settings, which quietly make a host impossible to rebuild',
+              'Ống dẫn A liệt kê các tên đã ghi trong <code>.env.example</code> nhưng thiếu trên máy chủ — bắt biến còn thiếu trước khi deploy. Ống dẫn B tìm các thiết lập chỉ có trên máy chủ, thứ âm thầm khiến máy không dựng lại được',
             ),
             B(
-              'A, and B is redundant: a variable present on the server and absent from the example file is by definition unused, since the application can only read what its own code names',
-              'A, và B là thừa: một biến có trên máy chủ mà vắng trong tệp mẫu thì theo định nghĩa là không được dùng, vì ứng dụng chỉ đọc được những gì mã của chính nó gọi tên',
+              'Pipeline A catches it, and pipeline B is redundant: any variable present on the server but absent from the example file is unused by definition, since the application can only read names referenced in its own source code',
+              'Ống dẫn A bắt được, còn ống dẫn B thì thừa: mọi biến có trên máy chủ mà vắng trong tệp mẫu thì mặc nhiên không ai dùng, vì ứng dụng chỉ đọc được những cái tên mà chính mã nguồn của nó có nhắc tới',
             ),
           ],
           correct: 2,
           explanation: EX(
-            '<code>comm -23</code> suppresses columns 2 and 3, leaving lines unique to the first file — the example file — so it lists documented names the server does not have. That is the Lesson 0.3 failure caught <em>before</em> deploying rather than after: the code needs <code>R2_BUCKET</code>, nobody added it, and every request would have returned 500. <code>comm -13</code> is the other direction and it answers a slower but equally important question — which settings exist only on the server, written down nowhere. Run that one on a machine you inherited; the list is usually longer than anyone expects, and every entry is a reason the machine cannot be rebuilt from the repository. Option D is the tempting dismissal and it is wrong for a specific reason: a value only on the server may be read by a cron job, a sidecar, or a piece of code somebody removed from the example file by accident. Option B names a real limitation — this is a name-level check, so pair it with a startup validation that treats an empty required value as fatal.',
-            '<code>comm -23</code> chặn cột 2 và 3, chỉ để lại những dòng chỉ có ở tệp THỨ NHẤT — tức tệp mẫu — nên nó liệt kê những cái tên đã ghi trong tài liệu mà máy chủ không có. Đó chính là cú hỏng ở bài 0.3, bị bắt TRƯỚC khi deploy chứ không phải sau: mã cần <code>R2_BUCKET</code>, chưa ai thêm vào, và mọi request lẽ ra đã trả 500. <code>comm -13</code> là chiều ngược lại và nó trả lời một câu chậm hơn nhưng quan trọng không kém — những thiết lập nào CHỈ tồn tại trên máy chủ, không được ghi lại ở đâu cả. Hãy chạy cái đó trên một cái máy bạn vừa tiếp quản; danh sách thường dài hơn ai cũng tưởng, và mỗi mục là một lý do khiến cái máy ấy không dựng lại được từ kho mã. Phương án D là kiểu gạt đi đầy cám dỗ và nó sai vì một lý do cụ thể: một giá trị chỉ có trên máy chủ có thể đang được một việc cron, một tiến trình phụ, hoặc một đoạn mã mà ai đó lỡ xoá khỏi tệp mẫu đọc tới. Phương án B gọi tên một giới hạn CÓ THẬT — đây là phép kiểm ở mức TÊN, nên hãy ghép nó với một phép kiểm lúc khởi động coi một giá trị bắt buộc mà RỖNG là lỗi chí mạng.',
+            '<code>comm -23</code> suppresses columns 2 and 3, leaving lines unique to the first file — the example file — so it lists documented names the server does not have. That catches the missing-variable outage (such as an unadded <code>R2_BUCKET</code> causing 500s on every request) <em>before</em> deploying rather than after. Using <code>^[A-Z_][A-Z0-9_]*</code> keeps variable names containing digits like <code>R2_BUCKET</code> or <code>S3_KEY</code> intact instead of truncating them at the digit. <code>comm -13</code> is the other direction and answers a slower but equally important question — which settings exist only on the server, written down nowhere. Run that one on a machine you inherited; the list is usually longer than anyone expects, and every entry is a reason the machine cannot be rebuilt from the repository. Option D is the tempting dismissal and is wrong because a server-only value may be read by a cron job, a sidecar, or code whose entry was accidentally dropped from <code>.env.example</code>. Note also that this is a name-level check — pair it with startup validation that rejects empty required values.',
+            '<code>comm -23</code> chặn cột 2 và 3, chỉ để lại những dòng chỉ có ở tệp THỨ NHẤT — tức tệp mẫu — nên nó liệt kê những cái tên đã ghi trong tài liệu mà máy chủ không có. Điều đó bắt được lỗi thiếu biến (như thiếu <code>R2_BUCKET</code> khiến mọi request trả 500) TRƯỚC khi deploy chứ không phải sau. Biểu thức <code>^[A-Z_][A-Z0-9_]*</code> giữ nguyên các tên biến có chữ số như <code>R2_BUCKET</code> hay <code>S3_KEY</code> thay vì cắt cụt ở chữ số. <code>comm -13</code> là chiều ngược lại và trả lời một câu chậm hơn nhưng quan trọng không kém — những thiết lập nào CHỈ tồn tại trên máy chủ, không được ghi lại ở đâu cả. Hãy chạy cái đó trên một cái máy bạn vừa tiếp quản; danh sách thường dài hơn ai cũng tưởng, và mỗi mục là một lý do khiến cái máy ấy không dựng lại được từ kho mã. Phương án D là kiểu gạt đi đầy cám dỗ và nó sai vì một giá trị chỉ có trên máy chủ có thể đang được một việc cron, một tiến trình phụ, hoặc một đoạn mã bị lỡ xoá khỏi <code>.env.example</code> đọc tới. Cũng nhớ rằng đây là phép kiểm ở mức TÊN — nên ghép nó với kiểm tra lúc khởi động coi giá trị bắt buộc mà RỖNG là lỗi chí mạng.',
           ),
         }),
 
@@ -651,8 +651,8 @@ export default {
               'Thu hẹp kiểu từ <code>varchar(255)</code> xuống <code>varchar(50)</code>, vì những dòng đang có mà vừa thì không bị ảnh hưởng, và trên thực tế mã cũ chưa từng ghi giá trị dài tới thế',
             ),
             B(
-              'Creating a new table or a new index — nothing that already exists refers to it, so the only cost is time and locks',
-              'Tạo một bảng mới hoặc một chỉ mục mới — chẳng thứ gì đang tồn tại tham chiếu tới nó, nên cái giá duy nhất là thời gian và khoá',
+              'Creating a new table or a new non-unique index (using <code>CONCURRENTLY</code> on busy tables) — nothing in the old release refers to it, so existing reads and writes keep working',
+              'Tạo một bảng mới hoặc một chỉ mục mới không ràng buộc duy nhất (dùng <code>CONCURRENTLY</code> trên bảng bận) — mã cũ không tham chiếu tới nó nên mọi thao tác đọc ghi cũ vẫn chạy bình thường',
             ),
             B(
               'Renaming a column, provided the rename and the new code are deployed in the same release so that the two always move together',
@@ -661,15 +661,15 @@ export default {
           ],
           correct: [1, 3],
           explanation: EX(
-            'The rule the whole chapter follows: <b>every migration must leave the database in a state where the previous release still works</b> — not the current one, the previous one, because that is what a rollback lands on. A nullable column and a new table or index satisfy it trivially, since nothing that exists refers to them. A <code>NOT NULL</code> column without a default fails it immediately: old code inserts rows without that column and every insert breaks (<code>NOT NULL DEFAULT</code> is the safe form). Narrowing a type fails it in two ways at once — old code writes values the new rule rejects, and existing rows may already violate it, which is the failure Question 12 measures. And option E is the specific belief this chapter exists to dismantle: there is no ordering that makes an unsafe migration safe. Running it before the swap breaks the old code, after breaks the new code, and "in the same release" is not a moment — the blue-green technique is <em>defined</em> by both versions running at once, which is exactly the condition under which a rename breaks the old one.',
-            'Quy tắc mà cả chương này đi theo: <b>mọi migration phải để lại một cơ sở dữ liệu mà bản phát hành TRƯỚC vẫn chạy được</b> — không phải bản hiện tại, mà bản TRƯỚC, vì đó mới là chỗ một cú lùi bản đáp xuống. Một cột cho phép NULL và một bảng hay chỉ mục mới thoả điều đó một cách hiển nhiên, vì chẳng có gì đang tồn tại tham chiếu tới chúng. Một cột <code>NOT NULL</code> không mặc định thì trượt ngay: mã cũ chèn dòng mà không có cột ấy nên mọi lệnh chèn đều hỏng (<code>NOT NULL DEFAULT</code> mới là dạng an toàn). Thu hẹp kiểu thì trượt theo hai đường cùng lúc — mã cũ ghi những giá trị mà luật mới từ chối, VÀ những dòng đang có sẵn có thể đã vi phạm nó rồi, đúng cú hỏng mà câu 12 đo. Còn phương án E chính là niềm tin mà chương này sinh ra để tháo dỡ: KHÔNG có thứ tự nào làm cho một migration không an toàn trở nên an toàn. Chạy trước bước tráo thì vỡ mã cũ, chạy sau thì vỡ mã mới, còn "trong cùng một bản phát hành" thì không phải một KHOẢNH KHẮC — kỹ thuật xanh-lam được ĐỊNH NGHĨA bằng việc hai phiên bản cùng chạy một lúc, và đó đúng là điều kiện làm cú đổi tên phá vỡ bản cũ.',
+            'The rule the whole chapter follows: <b>every migration must leave the database in a state where the previous release still works</b> — not the current one, the previous one, because that is what a rollback lands on. A nullable column and a new table or non-unique index (built with <code>CONCURRENTLY</code> on busy tables so writes are not blocked; a <code>UNIQUE</code> index can reject old writes) satisfy it cleanly, since nothing in the old code depends on them. A <code>NOT NULL</code> column without a default fails it immediately: old code inserts rows without that column and every insert breaks (<code>NOT NULL DEFAULT</code> is the safe form). Narrowing a type fails it in two ways at once — old code writes values the new rule rejects, and existing rows may already violate it. And option E is the specific belief this chapter exists to dismantle: there is no ordering that makes an unsafe migration safe. Running it before the swap breaks the old code, after breaks the new code, and "in the same release" is not a moment — the blue-green technique is <em>defined</em> by both versions running at once, which is exactly the condition under which a rename breaks the old one.',
+            'Quy tắc mà cả chương này đi theo: <b>mọi migration phải để lại một cơ sở dữ liệu mà bản phát hành TRƯỚC vẫn chạy được</b> — không phải bản hiện tại, mà bản TRƯỚC, vì đó mới là chỗ một cú lùi bản đáp xuống. Một cột cho phép NULL và một bảng mới hay chỉ mục mới không ràng buộc duy nhất (dựng bằng <code>CONCURRENTLY</code> trên bảng bận để khỏi chặn ghi; còn chỉ mục <code>UNIQUE</code> có thể làm mã cũ ghi lỗi) thoả điều đó gọn gàng, vì mã cũ không phụ thuộc vào chúng. Một cột <code>NOT NULL</code> không mặc định thì trượt ngay: mã cũ chèn dòng mà không có cột ấy nên mọi lệnh chèn đều hỏng (<code>NOT NULL DEFAULT</code> mới là dạng an toàn). Thu hẹp kiểu thì trượt theo hai đường cùng lúc — mã cũ ghi những giá trị mà luật mới từ chối, VÀ những dòng đang có sẵn có thể đã vi phạm nó rồi. Còn phương án E chính là niềm tin mà chương này sinh ra để tháo dỡ: KHÔNG có thứ tự nào làm cho một migration không an toàn trở nên an toàn. Chạy trước bước tráo thì vỡ mã cũ, chạy sau thì vỡ mã mới, còn "trong cùng một bản phát hành" thì không phải một KHOẢNH KHẮC — kỹ thuật xanh-lam được ĐỊNH NGHĨA bằng việc hai phiên bản cùng chạy một lúc, và đó đúng là điều kiện làm cú đổi tên phá vỡ bản cũ.',
           ),
         }),
 
         // q9 · đáp án A
         mcq({
           prompt: B(
-            'Phase 2 of an expand-and-contract rename, measured on PostgreSQL 16.14 with a 200,000-row table. The migration adds <code>dia_chi_email</code>, copies <code>email</code> into it, and installs a <code>BEFORE INSERT OR UPDATE</code> trigger that fills whichever of the two is null:' +
+            'Phase 2 of an expand-and-contract rename, measured on PostgreSQL 16.14 with a 200,000-row table. The migration adds <code>dia_chi_email</code>, copies <code>email</code> into it, and installs a <code>BEFORE INSERT OR UPDATE</code> trigger that keeps both columns in sync (filling the missing column on <code>INSERT</code> and propagating whichever column changed on <code>UPDATE</code>). Tested with inserts from both schemas:' +
             code("insert into nd(ten,email)          values ('ma-cu','cu@x.com');\n" +
                  '  ten   | email    | dia_chi_email\n' +
                  '  ma-cu | cu@x.com | cu@x.com\n\n' +
@@ -677,7 +677,7 @@ export default {
                  '  ten    | email     | dia_chi_email\n' +
                  '  ma-moi | moi@x.com | moi@x.com') +
             'Why is a trigger the right mechanism here rather than double-writing in the application?',
-            'Giai đoạn 2 của một cú đổi tên theo lối mở-rộng-rồi-thu-hẹp, đo trên PostgreSQL 16.14 với một bảng 200.000 dòng. Migration thêm cột <code>dia_chi_email</code>, chép <code>email</code> sang, rồi cài một trigger <code>BEFORE INSERT OR UPDATE</code> điền vào cột nào đang null:' +
+            'Giai đoạn 2 của một cú đổi tên theo lối mở-rộng-rồi-thu-hẹp, đo trên PostgreSQL 16.14 với một bảng 200.000 dòng. Migration thêm cột <code>dia_chi_email</code>, chép <code>email</code> sang, rồi cài một trigger <code>BEFORE INSERT OR UPDATE</code> đồng bộ cả hai cột (điền cột còn thiếu khi <code>INSERT</code> và chép cột vừa đổi sang cột kia khi <code>UPDATE</code>). Thử chèn theo cả hai lược đồ:' +
             code("insert into nd(ten,email)          values ('ma-cu','cu@x.com');\n" +
                  '  ten   | email    | dia_chi_email\n' +
                  '  ma-cu | cu@x.com | cu@x.com\n\n' +
@@ -688,8 +688,8 @@ export default {
           ),
           options: [
             B(
-              'Because the overlap has to work in BOTH directions, and application-level double-writing only covers the version that has it — the other version\'s writes are still missed. The transcript is the proof: a row written the old way and a row written the new way are both complete',
-              'Vì lúc chồng lấn phải chạy được theo CẢ HAI CHIỀU, mà ghi-hai-lần ở tầng ứng dụng thì chỉ phủ được phiên bản CÓ đoạn mã ấy — những lần ghi của phiên bản kia vẫn bị bỏ sót. Đoạn terminal là bằng chứng: một dòng ghi theo lối cũ và một dòng ghi theo lối mới đều đầy đủ cả hai cột',
+              'The overlap must work in both directions, and app double-writing only covers the release that has it — the other version\'s writes still miss a column. The trigger syncs rows from both versions automatically',
+              'Lúc chồng lấn phải chạy được cả hai chiều, mà ghi hai lần ở ứng dụng chỉ phủ được phiên bản có đoạn mã ấy — bản kia ghi vào vẫn sót cột. Trigger đồng bộ cả hai cột bất kể phiên bản nào ghi',
             ),
             B(
               'Because a trigger runs inside the same transaction as the write, while application double-writing needs two round trips and can leave the two columns inconsistent if the process is killed between them',
@@ -706,8 +706,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Measured, both directions, on a real PostgreSQL. Phase 2 is a schema change with no code change: old code keeps working because nothing it uses was touched, and new code would already work if it were deployed. The trigger is what makes the overlap safe symmetrically — without it, old code writing to <code>email</code> leaves <code>dia_chi_email</code> null and new code sees a row with no address, which is a data bug rather than an error. Option B is true and is the smaller half of the argument; option D gets the causality backwards but lands on a real property (phase 2 genuinely is schema-only, and that is why it can ship at any time). The trap that goes with this phase is the copy: <code>update … set x = y</code> across a large table takes a long lock and writes a new version of every row. Batch it, and let the trigger handle everything written while the backfill runs.',
-            'Đã đo, cả hai chiều, trên một PostgreSQL thật. Giai đoạn 2 là một thay đổi lược đồ KHÔNG kèm thay đổi mã: mã cũ vẫn chạy vì chẳng thứ gì nó dùng bị đụng tới, còn mã mới thì đã chạy được sẵn nếu được deploy. Trigger chính là thứ làm cho quãng chồng lấn an toàn ĐỐI XỨNG — không có nó thì mã cũ ghi vào <code>email</code> sẽ để <code>dia_chi_email</code> null và mã mới nhìn thấy một dòng không có địa chỉ, tức là một lỗi DỮ LIỆU chứ không phải một lỗi báo ra. Phương án B đúng và là nửa nhỏ hơn của lập luận; phương án D đảo ngược quan hệ nhân quả nhưng lại đáp trúng một tính chất có thật (giai đoạn 2 đúng là chỉ-lược-đồ, và chính vì thế nó gửi đi lúc nào cũng được). Cái bẫy đi kèm giai đoạn này là bước CHÉP: <code>update … set x = y</code> trên một bảng lớn giữ khoá lâu và ghi lại một phiên bản mới cho MỌI dòng. Hãy chia lô, và để trigger lo phần được ghi vào trong lúc lượt nạp bù đang chạy.',
+            'Phase 2 is a schema change with no code change: old code keeps working because nothing it uses was touched, and new code would already work if it were deployed. The trigger is what makes the overlap safe symmetrically — without it, old code writing to <code>email</code> leaves <code>dia_chi_email</code> stale or null and new code sees wrong data without raising an error. One important detail in the trigger itself: on <code>UPDATE</code>, checking only <code>IS NULL</code> is not enough because both columns are already populated — the trigger must compare <code>NEW.email IS DISTINCT FROM OLD.email</code> and <code>NEW.dia_chi_email IS DISTINCT FROM OLD.dia_chi_email</code> to propagate whichever column changed. Option B is wrong because writing two columns of the same row in the app is still a single SQL statement and transaction, not two round trips; option D gets the causality backwards and falsely claims a trigger sacrifices edge-case correctness. The trap that goes with this phase is the backfill: <code>update … set x = y</code> across a large table takes long locks and rewrites every row — batch it, and let the trigger handle concurrent writes.',
+            'Giai đoạn 2 là một thay đổi lược đồ KHÔNG kèm thay đổi mã: mã cũ vẫn chạy vì chẳng thứ gì nó dùng bị đụng tới, còn mã mới thì đã chạy được sẵn nếu được deploy. Trigger chính là thứ làm cho quãng chồng lấn an toàn ĐỐI XỨNG — không có nó thì mã cũ ghi vào <code>email</code> sẽ để <code>dia_chi_email</code> cũ hoặc null và mã mới đọc sai dữ liệu mà không hề báo lỗi. Một chi tiết kỹ thuật quan trọng trong chính trigger: khi <code>UPDATE</code>, chỉ kiểm <code>IS NULL</code> là chưa đủ vì cả hai cột đã có sẵn giá trị — trigger phải so <code>NEW.email IS DISTINCT FROM OLD.email</code> và <code>NEW.dia_chi_email IS DISTINCT FROM OLD.dia_chi_email</code> để chép cột vừa thay đổi sang cột kia. Phương án B sai vì ghi hai cột cùng một dòng ở ứng dụng vẫn chỉ là một câu SQL trong một giao dịch chứ không phải hai lượt đi-về; phương án D đảo ngược nhân quả và nói sai rằng trigger đánh đổi tính đúng đắn ở ca biên. Cái bẫy đi kèm giai đoạn này là bước nạp bù: <code>update … set x = y</code> trên bảng lớn giữ khoá lâu và ghi lại mọi dòng — hãy chia lô, và để trigger lo các lần ghi xen giữa.',
           ),
         }),
 
@@ -729,12 +729,12 @@ export default {
               'Rằng <code>lock_timeout</code> chẳng áp cho DDL: nó giới hạn thời gian một câu lệnh chờ một khoá DÒNG, còn <code>ALTER TABLE</code> lấy khoá BẢNG, nên chỉ thị đúng ở đây là <code>statement_timeout</code>',
             ),
             B(
-              'That the line is indeed pointless for this statement and is only worth adding to the statements that rewrite the table — a volatile default, an <code>ALTER COLUMN TYPE</code>, a <code>SET NOT NULL</code> on a large table',
-              'Rằng dòng ấy đúng là vô ích với câu lệnh này và chỉ đáng thêm vào những câu lệnh có VIẾT LẠI bảng — một giá trị mặc định biến thiên, một lệnh <code>ALTER COLUMN TYPE</code>, một lệnh <code>SET NOT NULL</code> trên bảng lớn',
+              'The line really is pointless for a metadata-only <code>ADD COLUMN</code> and only belongs on migrations that physically rewrite the table — such as a volatile default, an <code>ALTER COLUMN TYPE</code>, or <code>SET NOT NULL</code> on a large table',
+              'Dòng ấy đúng là thừa với lệnh <code>ADD COLUMN</code> chỉ đụng siêu dữ liệu và chỉ nên dùng cho migration phải viết lại bảng — như giá trị mặc định biến thiên, <code>ALTER COLUMN TYPE</code>, hay <code>SET NOT NULL</code> trên bảng lớn',
             ),
             B(
-              'That how long the statement <em>runs</em> is not the question: <code>ALTER TABLE</code> takes an <code>ACCESS EXCLUSIVE</code> lock, so it must first WAIT for existing transactions on the table to finish — and while it waits, every new query queues behind it. One long-running <code>SELECT</code> turns a millisecond migration into a total stall',
-              'Rằng câu lệnh CHẠY bao lâu không phải là câu hỏi: <code>ALTER TABLE</code> lấy khoá <code>ACCESS EXCLUSIVE</code>, nên nó phải CHỜ các giao dịch đang mở trên bảng ấy kết thúc đã — và trong lúc nó chờ, MỌI truy vấn mới đều xếp hàng phía sau nó. Chỉ một lệnh <code>SELECT</code> chạy lâu là biến một migration mili-giây thành một cú nghẽn toàn bộ',
+              'Execution time is not the risk: <code>ALTER TABLE</code> needs an <code>ACCESS EXCLUSIVE</code> lock, so it waits for open transactions — and every new query queues behind it. One long-running <code>SELECT</code> stalls the whole table',
+              'Thời gian chạy không phải rủi ro chính: <code>ALTER TABLE</code> cần khoá <code>ACCESS EXCLUSIVE</code> nên phải chờ giao dịch đang mở, còn mọi truy vấn mới xếp hàng sau nó. Chỉ một <code>SELECT</code> chạy lâu là nghẽn cả bảng',
             ),
             B(
               'That the timeout protects the <em>application</em> rather than the migration: with it set, queries blocked behind the <code>ALTER</code> fail fast instead of piling up, so the connection pool does not fill during the wait',
@@ -755,37 +755,41 @@ export default {
             code('A)  ALTER TABLE t ALTER COLUMN c SET NOT NULL;\n\n' +
                  'B)  ALTER TABLE t ADD CONSTRAINT c_khong_null\n' +
                  '      CHECK (c IS NOT NULL) NOT VALID;\n' +
-                 '    ALTER TABLE t VALIDATE CONSTRAINT c_khong_null;') +
+                 '    ALTER TABLE t VALIDATE CONSTRAINT c_khong_null;\n' +
+                 '    ALTER TABLE t ALTER COLUMN c SET NOT NULL;\n' +
+                 '    ALTER TABLE t DROP CONSTRAINT c_khong_null;') +
             'Why is B the shape to reach for, and what has to be true before either one is run at all?',
             'Một migration phải làm cho một cột đang có trở thành <code>NOT NULL</code> trên một bảng lớn và đang bận. Hai dạng:' +
             code('A)  ALTER TABLE t ALTER COLUMN c SET NOT NULL;\n\n' +
                  'B)  ALTER TABLE t ADD CONSTRAINT c_khong_null\n' +
                  '      CHECK (c IS NOT NULL) NOT VALID;\n' +
-                 '    ALTER TABLE t VALIDATE CONSTRAINT c_khong_null;') +
+                 '    ALTER TABLE t VALIDATE CONSTRAINT c_khong_null;\n' +
+                 '    ALTER TABLE t ALTER COLUMN c SET NOT NULL;\n' +
+                 '    ALTER TABLE t DROP CONSTRAINT c_khong_null;') +
             'Vì sao B mới là dạng nên với tới, và điều gì phải đúng TRƯỚC khi chạy bất kỳ dạng nào?',
           ),
           options: [
             B(
-              'B is faster because a <code>CHECK</code> constraint is never enforced on existing rows, so the second statement is a no-op that exists only to record intent; and the precondition is that the column has a default so old inserts cannot produce a null',
-              'B nhanh hơn vì một ràng buộc <code>CHECK</code> không bao giờ được áp lên các dòng đang có, nên câu lệnh thứ hai chỉ là một lệnh rỗng ghi lại ý định; và điều kiện tiên quyết là cột phải có giá trị mặc định để mã cũ chèn vào không sinh ra null',
+              'Form B is faster because a <code>CHECK</code> constraint is never enforced on existing rows, so the <code>VALIDATE</code> step is a no-op that only records intent; the precondition is adding a column default so old inserts cannot produce a null',
+              'Dạng B nhanh hơn vì một ràng buộc <code>CHECK</code> không bao giờ được áp lên các dòng đang có, nên bước <code>VALIDATE</code> chỉ là lệnh rỗng ghi lại ý định; điều kiện tiên quyết là thêm giá trị mặc định để mã cũ không chèn ra null',
             ),
             B(
-              'B splits one long lock into a short one plus a scan under a weaker lock: <code>NOT VALID</code> is instant and applies to new rows, then <code>VALIDATE</code> checks the existing ones without blocking reads and writes the way A does. The precondition is that no code still writes nulls into that column — otherwise the deploy that adds the constraint breaks the previous release',
-              'B tách một cú khoá dài thành một cú khoá ngắn cộng một lượt quét dưới khoá NHẸ HƠN: <code>NOT VALID</code> là tức thì và áp cho các dòng MỚI, rồi <code>VALIDATE</code> mới soát các dòng cũ mà không chặn đọc-ghi như A. Điều kiện tiên quyết là KHÔNG còn đoạn mã nào ghi null vào cột ấy — nếu không thì chính lần deploy thêm ràng buộc sẽ phá vỡ bản phát hành trước',
+              'Form B avoids holding a full-table lock during the scan: <code>NOT VALID</code> guards new rows immediately, <code>VALIDATE</code> scans old rows without blocking traffic, and PG 12+ reuses it to set <code>NOT NULL</code> instantly. First ensure no running code still writes nulls',
+              'Dạng B tránh giữ khoá toàn bảng suốt lượt quét: <code>NOT VALID</code> chặn dòng mới tức thì, <code>VALIDATE</code> quét dòng cũ mà không chặn đọc-ghi, rồi PG 12+ dựa vào đó đặt <code>NOT NULL</code> tức thì. Trước đó, không được còn bản mã nào ghi null',
             ),
             B(
-              'B is required because <code>SET NOT NULL</code> rewrites the table while a <code>CHECK</code> constraint does not, so on a large table the difference is minutes against milliseconds; the precondition is a <code>VACUUM FULL</code> beforehand, so the scan in the second statement has no dead tuples to walk and finishes in a predictable time',
-              'B là bắt buộc vì <code>SET NOT NULL</code> VIẾT LẠI cả bảng còn ràng buộc <code>CHECK</code> thì không, nên trên một bảng lớn thì khác biệt là hàng phút so với hàng mili giây; điều kiện tiên quyết là chạy <code>VACUUM FULL</code> trước, để lượt quét ở câu lệnh thứ hai không phải đi qua tuple chết nào và kết thúc trong một khoảng thời gian đoán được',
+              'Form B is needed because a direct <code>SET NOT NULL</code> rewrites the entire table on disk whereas validating a <code>CHECK</code> first avoids the rewrite; the precondition is running <code>VACUUM FULL</code> beforehand so the validation scan skips dead tuples and finishes in a predictable time',
+              'Dạng B là bắt buộc vì chạy thẳng <code>SET NOT NULL</code> sẽ viết lại cả bảng trên đĩa còn xác thực <code>CHECK</code> trước thì tránh được lượt viết lại; điều kiện tiên quyết là chạy <code>VACUUM FULL</code> trước để lượt quét bỏ qua tuple chết và xong trong thời gian đoán được',
             ),
             B(
-              'They are equivalent and A is preferable for being one statement; the precondition for both is a <code>lock_timeout</code>, and beyond that the choice is a matter of taste rather than of behaviour',
-              'Hai dạng tương đương và A hay hơn vì chỉ một câu lệnh; điều kiện tiên quyết cho cả hai là một <code>lock_timeout</code>, ngoài ra thì chọn cái nào là chuyện gu chứ không phải chuyện hành vi',
+              'They are equivalent and form A is preferable for being one statement; the precondition for both is a <code>lock_timeout</code>, and beyond that the choice is a matter of taste rather than behavior',
+              'Hai dạng tương đương và dạng A gọn hơn vì chỉ một câu lệnh; điều kiện tiên quyết cho cả hai là một <code>lock_timeout</code>, ngoài ra thì chọn cái nào là chuyện gu chứ không phải chuyện hành vi',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'The two-step form is the general pattern for adding a constraint to a table with data in it: instant now, scan later, and the scan happens under a lock that does not stop the application. Option A is not a table rewrite in modern PostgreSQL, but it does hold <code>ACCESS EXCLUSIVE</code> for the length of a full scan, which on real data is the outage. The precondition is the one people skip and it is the same in both directions: a constraint migration should never be the thing that <em>discovers</em> your data is inconsistent. Run the equivalent <code>select … where c is null</code> against production first — and note that "no nulls today" is not enough on its own, because the previous release is still running during the overlap and a rollback puts it back in front of the new schema. Adding the constraint is the contract phase; the expand phase is deploying code that always supplies a value, and the gap between them is your rollback distance.',
-            'Dạng hai bước là khuôn mẫu chung để thêm một ràng buộc vào một bảng ĐÃ CÓ dữ liệu: tức thì ngay bây giờ, quét sau, và lượt quét ấy diễn ra dưới một cái khoá không chặn ứng dụng. Phương án A trên PostgreSQL hiện đại không viết lại bảng, nhưng nó GIỮ <code>ACCESS EXCLUSIVE</code> suốt độ dài một lượt quét toàn bảng, mà trên dữ liệu thật thì đó chính là sự cố. Điều kiện tiên quyết là thứ người ta hay bỏ qua và nó giống nhau ở cả hai chiều: một migration thêm ràng buộc KHÔNG BAO GIỜ được là thứ PHÁT HIỆN RA rằng dữ liệu của bạn không nhất quán. Hãy chạy câu <code>select … where c is null</code> tương ứng trên production trước — và để ý rằng "hôm nay không có null" tự nó chưa đủ, vì bản phát hành TRƯỚC vẫn đang chạy trong quãng chồng lấn và một cú lùi bản sẽ đặt nó trở lại trước cái lược đồ mới. Thêm ràng buộc là giai đoạn THU HẸP; giai đoạn MỞ RỘNG là deploy đoạn mã luôn cấp đủ giá trị, và khoảng cách giữa hai giai đoạn chính là khoảng lùi của bạn.',
+            'The multi-step form is the standard PostgreSQL pattern for adding <code>NOT NULL</code> to a large table: <code>NOT VALID</code> enforces the rule on new rows with a brief lock, <code>VALIDATE CONSTRAINT</code> scans existing rows under <code>SHARE UPDATE EXCLUSIVE</code> (so reads and writes keep flowing), and on PostgreSQL 12+ the subsequent <code>SET NOT NULL</code> sees the validated <code>CHECK (c IS NOT NULL)</code> and updates the catalog without rescanning before you drop the redundant check. Form A is not a table rewrite in modern PostgreSQL, but it holds <code>ACCESS EXCLUSIVE</code> for the length of a full scan, which on real data is the outage. The precondition is the one people skip: a constraint migration should never be the thing that <em>discovers</em> your data is inconsistent. Check <code>select … where c is null</code> against production first — and remember "no nulls today" is not enough if the previous release still writes nulls during overlap or after a rollback. Adding the constraint is the contract phase; the expand phase is deploying code that always supplies a value, separated by your rollback distance.',
+            'Dạng nhiều bước là khuôn mẫu chuẩn trên PostgreSQL để đặt <code>NOT NULL</code> cho một bảng lớn: <code>NOT VALID</code> áp luật lên dòng mới với cú khoá ngắn, <code>VALIDATE CONSTRAINT</code> quét dòng cũ dưới khoá <code>SHARE UPDATE EXCLUSIVE</code> (không chặn đọc ghi), và từ PostgreSQL 12+ lệnh <code>SET NOT NULL</code> ngay sau đó nhận ra <code>CHECK (c IS NOT NULL)</code> đã xác thực nên cập nhật danh mục tức thì không cần quét lại, rồi bạn bỏ ràng buộc check thừa đi. Dạng A trên PostgreSQL hiện đại không viết lại bảng, nhưng nó GIỮ <code>ACCESS EXCLUSIVE</code> suốt độ dài một lượt quét toàn bảng, mà trên dữ liệu thật thì đó chính là sự cố. Điều kiện tiên quyết là thứ người ta hay bỏ qua: một migration thêm ràng buộc KHÔNG BAO GIỜ được là thứ PHÁT HIỆN RA dữ liệu không nhất quán. Hãy chạy <code>select … where c is null</code> trên production trước — và nhớ rằng "hôm nay không có null" vẫn chưa đủ nếu bản phát hành trước vẫn ghi null trong lúc chồng lấn hoặc sau cú lùi bản. Thêm ràng buộc là giai đoạn THU HẸP; giai đoạn MỞ RỘNG là deploy mã luôn cấp đủ giá trị, cách nhau bằng khoảng lùi của bạn.',
           ),
         }),
 
@@ -793,38 +797,38 @@ export default {
         mcq({
           prompt: B(
             'A production deploy is refusing to run. The migration tool reports the previous migration as started and not finished, and will neither run the next one nor re-run this one. Four proposed first moves:' +
-            code('A) npx prisma migrate resolve --applied <ten>\n' +
-                 'B) npx prisma migrate resolve --rolled-back <ten>\n' +
-                 'C) sua lai migration thanh CREATE TABLE IF NOT EXISTS roi chay lai\n' +
-                 'D) doc migration TUNG CAU LENH mot, doi chieu tung cau voi luoc do\n' +
+            code('1) npx prisma migrate resolve --applied <ten>\n' +
+                 '2) npx prisma migrate resolve --rolled-back <ten>\n' +
+                 '3) sua lai migration thanh CREATE TABLE IF NOT EXISTS roi chay lai\n' +
+                 '4) doc migration TUNG CAU LENH mot, doi chieu tung cau voi luoc do\n' +
                  '   dang song: bang co ton tai khong, cot co khong, rang buoc co\n' +
                  '   khong, chi muc co hop le khong') +
             'Which is the correct first move, and what makes the other three dangerous rather than merely premature?',
             'Một lần deploy lên production đang bị từ chối. Công cụ migration báo migration trước đó là "đã bắt đầu và chưa xong", và nó vừa không chạy cái kế tiếp vừa không chạy lại cái này. Bốn nước cờ đầu tiên được đề xuất:' +
-            code('A) npx prisma migrate resolve --applied <ten>\n' +
-                 'B) npx prisma migrate resolve --rolled-back <ten>\n' +
-                 'C) sua lai migration thanh CREATE TABLE IF NOT EXISTS roi chay lai\n' +
-                 'D) doc migration TUNG CAU LENH mot, doi chieu tung cau voi luoc do\n' +
+            code('1) npx prisma migrate resolve --applied <ten>\n' +
+                 '2) npx prisma migrate resolve --rolled-back <ten>\n' +
+                 '3) sua lai migration thanh CREATE TABLE IF NOT EXISTS roi chay lai\n' +
+                 '4) doc migration TUNG CAU LENH mot, doi chieu tung cau voi luoc do\n' +
                  '   dang song: bang co ton tai khong, cot co khong, rang buoc co\n' +
                  '   khong, chi muc co hop le khong') +
             'Nước cờ đầu tiên ĐÚNG là gì, và điều gì làm ba nước còn lại NGUY HIỂM chứ không chỉ là VỘI VÀNG?',
           ),
           options: [
             B(
-              'B, because marking it rolled back is the only reversible option: it restores the ledger to a state the tool can act on without asserting anything about the schema, and D can then be done at leisure once deploys are unblocked',
-              'B, vì đánh dấu là đã-lùi-lại là lựa chọn HOÀN TÁC ĐƯỢC duy nhất: nó đưa cuốn sổ về một trạng thái mà công cụ hành động được, mà không khẳng định gì về lược đồ, và sau đó cứ thong thả làm D khi các lần deploy đã được khơi thông',
+              'Move 2, because marking it rolled back is the only reversible option: it restores the ledger to a state the tool can act on without asserting anything about the schema, and move 4 can wait until deploys are unblocked',
+              'Nước 2, vì đánh dấu là đã-lùi-lại là lựa chọn hoàn tác được duy nhất: nó đưa cuốn sổ về trạng thái mà công cụ hành động được mà không khẳng định gì về lược đồ, rồi sau đó cứ thong thả làm nước 4 khi deploy đã thông',
             ),
             B(
-              'C, because an idempotent migration is a good property in its own right and rewriting it fixes both this incident and the next one; A and B are dangerous because they change the ledger, and D is a diagnosis rather than a move',
-              'C, vì một migration chạy lại được vốn dĩ là một tính chất tốt và viết lại nó vừa chữa sự cố này vừa chữa sự cố sau; A và B nguy hiểm vì chúng ĐỔI cuốn sổ, còn D là một cuộc chẩn đoán chứ không phải một nước cờ',
+              'Move 3, because an idempotent migration is a good property in its own right and rewriting it fixes both this incident and the next one; moves 1 and 2 are dangerous because they edit the ledger, and move 4 is only diagnosis',
+              'Nước 3, vì một migration chạy lại được vốn là tính chất tốt và viết lại nó vừa chữa sự cố này vừa chữa sự cố sau; nước 1 và 2 nguy hiểm vì chúng sửa cuốn sổ, còn nước 4 chỉ là chẩn đoán chứ chưa phải nước cờ',
             ),
             B(
-              'A, because the deploy is blocked and the tool only needs the ledger to be consistent; the schema is by definition whatever it is, and the next migration will fail loudly if it disagrees, which is a safer place to discover the problem',
-              'A, vì lần deploy đang bị chặn và công cụ chỉ cần cuốn sổ NHẤT QUÁN là đủ; lược đồ thì theo định nghĩa là như nó đang là, và migration kế tiếp sẽ hỏng ỒN ÀO nếu nó không khớp, mà đó là một chỗ an toàn hơn để phát hiện vấn đề',
+              'Move 1, because the deploy is blocked and the tool only needs the ledger to be consistent; the schema is by definition whatever it is, and the next migration will fail loudly if it disagrees, which is safer to catch later',
+              'Nước 1, vì lần deploy đang bị chặn và công cụ chỉ cần cuốn sổ nhất quán là đủ; lược đồ thì đang như nó vốn là, và migration kế tiếp sẽ hỏng ồn ào nếu không khớp, vốn là chỗ an toàn hơn để phát hiện vấn đề',
             ),
             B(
-              'D. A and B both ASSERT something about the schema you have not established, and C makes the immediate error go away while leaving the schema permanently inconsistent with the migration history. <code>resolve</code> is the right tool AFTER you know which of the two is true — the instruction is against running it before you know',
-              'D. Cả A và B đều KHẲNG ĐỊNH một điều về lược đồ mà bạn chưa hề xác lập, còn C thì làm cái lỗi trước mắt biến mất trong khi để lại một lược đồ lệch VĨNH VIỄN với lịch sử migration. <code>resolve</code> là công cụ ĐÚNG — SAU KHI bạn đã biết trong hai khả năng thì cái nào là thật; lời dặn là chống lại việc chạy nó TRƯỚC khi biết',
+              'Move 4. Moves 1 and 2 assert a schema state you have not verified, and move 3 hides the error while leaving schema and history permanently out of sync. Use <code>resolve</code> only after checking what actually ran',
+              'Nước 4. Nước 1 và 2 đều khẳng định một trạng thái lược đồ bạn chưa kiểm chứng, còn nước 3 giấu lỗi đi nhưng để lược đồ lệch vĩnh viễn với lịch sử. Chỉ dùng <code>resolve</code> sau khi đã biết câu nào đã chạy',
             ),
           ],
           correct: 3,
@@ -854,12 +858,12 @@ export default {
           ),
           options: [
             B(
-              'It breaks on the statements that cannot run inside a transaction block — <code>CREATE INDEX CONCURRENTLY</code> and <code>CREATE DATABASE</code> both refuse. So the very statement recommended for avoiding write locks is the one that cannot be made atomic: put it in its own file, alone, and make that file idempotent',
-              'Nó gãy ở những câu lệnh KHÔNG chạy được bên trong một khối giao dịch — <code>CREATE INDEX CONCURRENTLY</code> và <code>CREATE DATABASE</code> đều từ chối. Nên chính câu lệnh được khuyên dùng để tránh khoá ghi lại là câu KHÔNG thể làm cho nguyên tử: hãy đặt nó vào một tệp riêng, đứng một mình, và làm cho tệp ấy chạy lại được',
+              'Statements like <code>CREATE INDEX CONCURRENTLY</code> and <code>CREATE DATABASE</code> cannot run inside a transaction block — so the lock-safe index build cannot be atomic and must live alone in an idempotent file',
+              'Các lệnh như <code>CREATE INDEX CONCURRENTLY</code> và <code>CREATE DATABASE</code> không chạy được trong khối giao dịch — nên lệnh tạo chỉ mục tránh khoá ghi lại không thể nguyên tử và phải tách riêng vào một tệp chạy lại được',
             ),
             B(
-              'It breaks on large tables, because a transaction holding DDL locks for minutes is worse than a half-applied migration; above a few hundred thousand rows the statements should be committed one at a time on purpose',
-              'Nó gãy trên các bảng lớn, vì một giao dịch giữ khoá DDL hàng phút còn tệ hơn một migration áp nửa vời; trên vài trăm nghìn dòng thì nên chủ ý commit từng câu lệnh một',
+              'It breaks on large tables, because holding DDL locks across an entire multi-statement transaction for minutes is worse than a partial migration; above a few hundred thousand rows you should commit each statement separately on purpose',
+              'Nó gãy trên bảng lớn, vì giữ khoá DDL suốt một giao dịch gồm nhiều câu lệnh trong hàng phút còn nguy hiểm hơn một migration áp nửa vời; khi bảng vượt vài trăm nghìn dòng thì nên chủ ý commit riêng từng câu lệnh một',
             ),
             B(
               'It breaks because PostgreSQL commits DDL implicitly like MySQL does once the statement count exceeds the transaction buffer, so a long migration silently loses its atomicity partway through',
@@ -899,8 +903,8 @@ export default {
               '1.218 với 3.065 — và cách đọc đúng là câu lệnh đơn thắng trên mọi trục TRỪ khả năng chạy lại, nên chia lô là một đánh đổi bạn chỉ chọn khi lường trước là sẽ bị ngắt',
             ),
             B(
-              '1,218 against 102 — total time is what you pay and longest lock is what your users feel. The single statement holds row locks and an open transaction for its entire duration; the batched one holds them for a tenth of a second at a time and is completely free in between',
-              '1.218 với 102 — TỔNG thời gian là thứ BẠN trả, còn KHOÁ DÀI NHẤT mới là thứ NGƯỜI DÙNG cảm thấy. Câu lệnh đơn giữ khoá dòng và một giao dịch mở suốt cả thời gian nó chạy; dạng chia lô giữ chúng mỗi lần một phần mười giây và hoàn toàn rảnh ở giữa các lô',
+              '1,218 vs 102 — total time is what you pay, while longest lock is what users feel. Batching holds row locks for ~100 ms at a time instead of locking for the full run',
+              '1.218 với 102 — tổng thời gian là thứ bạn trả, còn khoá dài nhất mới là thứ người dùng chịu. Chia lô chỉ giữ khoá dòng khoảng 100 ms mỗi lần thay vì giữ suốt cả lượt',
             ),
             B(
               '30 against 1 — the number of transactions is the whole story, because each commit forces a WAL flush, and thirty flushes is what the extra 1.8 seconds buys you in durability',
@@ -1005,8 +1009,8 @@ export default {
               'Vì 142 ms đã bao gồm cả quãng chờ sẵn sàng còn 1.994 ms thì chưa: cột dựng lại DỪNG ở khoảnh khắc bản dựng xong và không nói gì về việc khởi động tiến trình, nên cộng đúng 129 ms ấy vào cột phải và bỏ nó khỏi cột trái sẽ kéo hai con số lại gần nhau hơn nhiều so với vẻ ngoài của tiêu đề',
             ),
             B(
-              'Because every part of the rebuild column was made as favourable as possible: 83 packages against 897 and 1,159 in this repository, a bare clone over the local filesystem rather than over a network, a warm npm cache, and <code>tsc</code> rather than a real front-end build. The number to carry is not "14×" but "milliseconds against minutes, while the site is broken"',
-              'Vì MỌI phần của cột dựng lại đều đã được làm cho thuận lợi hết mức: 83 gói so với 897 và 1.159 gói trong chính kho mã này, một bản clone kho trần qua hệ tệp NỘI BỘ chứ không qua mạng, một bộ đệm npm đang ấm, và <code>tsc</code> chứ không phải một bản dựng front-end thật. Con số đáng mang theo không phải "14 lần" mà là "mili giây so với PHÚT, trong lúc trang web đang hỏng"',
+              'Every rebuild number was best-case: 83 packages instead of a real app\'s hundreds, a local bare clone instead of the network, a warm npm cache, and plain <code>tsc</code> instead of a real front-end bundle. In an outage, it is milliseconds vs minutes',
+              'Mọi con số ở cột dựng lại đều ở điều kiện thuận lợi nhất: 83 gói thay vì hàng trăm gói ở ứng dụng thật, clone nội bộ thay vì qua mạng, bộ đệm npm đã ấm, và chỉ chạy <code>tsc</code> thay vì dựng gói front-end thật. Lúc sự cố, đó là mili giây so với phút',
             ),
           ],
           correct: 3,
@@ -1089,8 +1093,8 @@ export default {
           ),
           options: [
             B(
-              'It happened, and it was a catalogue edit: the column is marked dropped and hidden from SQL while the old values stay in every row on disk until the next table rewrite. The re-added column is a DIFFERENT column that happens to share a name — <code>attnum</code> 5, not 3 — and it is empty on all 200,000 rows',
-              'Nó ĐÃ xảy ra, và nó là một lần sửa DANH MỤC: cột được đánh dấu là đã bỏ và bị giấu khỏi SQL, trong khi các giá trị cũ vẫn nằm trong mọi dòng trên đĩa cho tới lần viết lại bảng kế tiếp. Cái cột được thêm lại là một cột KHÁC tình cờ trùng tên — <code>attnum</code> bằng 5 chứ không phải 3 — và nó rỗng trên cả 200.000 dòng',
+              'It happened in the catalog: the column is marked dropped and hidden from SQL while old bytes wait for a table rewrite. The re-added column is a brand-new one (<code>attnum</code> 5, not 3), empty on all 200,000 rows',
+              'Nó đã xảy ra trong danh mục: cột bị đánh dấu đã bỏ và ẩn khỏi SQL, còn byte cũ nằm trên đĩa tới lần viết lại bảng. Cột thêm lại là cột mới hoàn toàn (<code>attnum</code> 5 thay vì 3), rỗng trên cả 200.000 dòng',
             ),
             B(
               'It did not fully happen: <code>attisdropped</code> means the drop is pending and will be completed by autovacuum, which is why the size is unchanged; querying the column before then still returns the old values',
@@ -1138,8 +1142,8 @@ export default {
               'Phân loại theo ĐỘ TIN CẬY: bất cứ thứ gì CÓ THỂ HỎNG đều thuộc về hộp gửi để còn thử lại được, tức là 1, 3 và 4; chỉ có 2 ở lại nội tuyến, vì một lần xoá bộ đệm hỏng thì lần đọc sau tự sửa',
             ),
             B(
-              'Sort by whether undoing it would require an apology: 1 and 3 leave the machine and somebody outside acts on them, so they get the outbox and an idempotency key; 2 and 4 are internal and repairable — cheap to redo, harmless to lose. The cost is one table, one worker loop, and one extra INSERT inside a transaction you were opening anyway',
-              'Phân loại theo việc HOÀN TÁC NÓ CÓ PHẢI ĐI XIN LỖI KHÔNG: 1 và 3 rời khỏi cái máy và có người ở ngoài hành động theo chúng, nên chúng nhận hộp gửi cộng một khoá bất biến; 2 và 4 là nội bộ và sửa lại được — làm lại thì rẻ, mất thì vô hại. Cái giá là một cái bảng, một vòng lặp thợ, và một lệnh INSERT thêm bên trong một giao dịch bạn đằng nào cũng đang mở',
+              'Sort by whether undoing it requires an apology: 1 and 3 leave the host and affect outside parties, so they get an outbox and idempotency key; 2 and 4 are internal and easy to redo. Cost: one table, one worker, one extra <code>INSERT</code>',
+              'Phân loại theo việc hoàn tác có phải đi xin lỗi không: 1 và 3 rời khỏi máy và tác động ra bên ngoài nên cần hộp gửi kèm khoá bất biến; 2 và 4 là nội bộ, dễ làm lại. Cái giá: một bảng, một thợ, một lệnh <code>INSERT</code> thêm',
             ),
             B(
               'Sort by ordering guarantees: 1 and 3 must arrive in the order the rows were written, which only a single-consumer outbox provides; 2 and 4 are order-independent, so they can stay inline and the outbox is really a sequencing mechanism rather than a rollback one',
@@ -1192,8 +1196,8 @@ export default {
               'Thứ tự: tiến trình thợ gửi theo thứ tự chèn, nên 40 cái đã đi là những cái cũ nhất và 50 cái bị huỷ là mới nhất — nghĩa là thiệt hại luôn rơi vào những khách hàng cũ nhất và có thể ưu tiên xử lý',
             ),
             B(
-              'It converted "90 irreversible" into "40 irreversible and 50 cancellable", and gave you a table to run <code>DELETE … WHERE da_gui_luc IS NULL</code> against. It did not make the side effect reversible — nothing does — and the damage is proportional to drain rate × detection time',
-              'Nó biến "90 cái không hoàn tác được" thành "40 cái không hoàn tác được và 50 cái HUỶ ĐƯỢC", và cho bạn một cái BẢNG để chạy <code>DELETE … WHERE da_gui_luc IS NULL</code> lên đó. Nó KHÔNG làm cho hiệu ứng phụ trở nên hoàn tác được — chẳng thứ gì làm được điều đó — và thiệt hại tỉ lệ với nhịp rút × thời gian phát hiện',
+              'It turned 90 irreversible sends into 40 sent and 50 cancellable rows you can <code>DELETE</code> before drain. It does not make external actions reversible — damage scales with drain rate times detection time',
+              'Nó biến 90 lần gửi không rút lại được thành 40 cái đã đi và 50 dòng còn huỷ được bằng <code>DELETE</code>. Nó không làm hiệu ứng phụ hoàn tác được — thiệt hại tỉ lệ với nhịp rút nhân thời gian phát hiện',
             ),
           ],
           correct: 3,
@@ -1284,8 +1288,8 @@ export default {
               'Vì mã 0 là thứ một script bao ngoài cần để đi tiếp bước sau: một cú lùi bản báo hỏng sẽ làm cẩm nang xử lý sự cố đứt ở giữa, và "đã ở đó rồi" không phải lý do để dừng phần còn lại của việc khôi phục',
             ),
             B(
-              'Because rollbacks get run twice by panicking humans, and the second run must be a harmless no-op rather than a restart that drops connections — that is idempotence in the useful sense: the end state depends on the argument, not on how many times you ran it',
-              'Vì các cú lùi bản HAY BỊ CHẠY HAI LẦN bởi những con người đang hoảng, và lượt thứ hai phải là một lệnh rỗng vô hại chứ không phải một lần khởi động lại làm rớt kết nối — đó chính là tính chạy-lại-được theo nghĩa có ích: trạng thái cuối phụ thuộc vào THAM SỐ, không phụ thuộc vào việc bạn chạy nó mấy lần',
+              'Panicking humans run rollbacks twice, so the second run must be a harmless no-op instead of restarting and dropping traffic — real idempotence means the end state depends on the target, not the run count',
+              'Người đang hoảng rất hay chạy lùi bản hai lần, nên lượt hai phải dừng vô hại thay vì khởi động lại làm rớt kết nối — trạng thái cuối chỉ nên phụ thuộc vào bản đích, không phụ thuộc số lần chạy',
             ),
             B(
               'Because the check that compares the running release against the requested one happens before the lock is taken, and any code path that runs before the lock must exit 0 by convention so that a concurrent deploy is not misreported as a failure',
@@ -1306,31 +1310,31 @@ export default {
         // q23 · đáp án A
         mcq({
           prompt: B(
-            'An incident at 09:00. A deploy went out at 08:57. The previous release reads a column that the deploy\'s migration renamed, and the migration is the contract phase of an expand-and-contract that was completed the same morning. Which action is correct, and why?',
-            'Một sự cố lúc 09:00. Một lần deploy đã ra lúc 08:57. Bản phát hành TRƯỚC đọc một cột mà migration của lần deploy ấy đã đổi tên, và migration ấy là giai đoạn THU HẸP của một cú mở-rộng-thu-hẹp được hoàn tất ngay sáng hôm đó. Hành động nào là đúng, và vì sao?',
+            'An incident at 09:00. A deploy went out at 08:57 whose migration dropped an old column as a rushed contract step (done the same morning instead of waiting out the rollback window), while the previous release still reads and writes that column. Which action is correct, and why?',
+            'Một sự cố lúc 09:00. Một lần deploy vừa ra lúc 08:57 kèm migration bỏ cột cũ như bước thu hẹp làm vội ngay trong sáng đó (không chờ hết khoảng lùi), trong khi bản phát hành trước vẫn còn đọc và ghi cột ấy. Hành động nào là đúng, và vì sao?',
           ),
           options: [
             B(
-              'Do NOT roll back — this is the one case where rolling back makes things worse, because the previous release cannot run against the current schema. Roll forward with a fix, or roll the schema back deliberately as its own decision',
-              'ĐỪNG lùi bản — đây đúng là ca duy nhất mà lùi bản làm mọi thứ TỆ HƠN, vì bản phát hành trước không chạy nổi trên lược đồ hiện tại. Hãy đi tới bằng một bản vá, hoặc lùi LƯỢC ĐỒ lại như một quyết định riêng có chủ đích',
+              'Do not roll back — the previous release cannot run without the dropped column, so rolling back makes things worse. Roll forward with a fix, or treat restoring the schema and data as its own deliberate decision',
+              'Đừng lùi bản — bản phát hành trước không chạy nổi khi thiếu cột đã bỏ, nên lùi bản chỉ làm sự cố tệ hơn. Hãy đi tới bằng một bản vá, hoặc coi việc khôi phục lược đồ và dữ liệu là một quyết định riêng có chủ đích',
             ),
             B(
-              'Roll back anyway and accept a brief period of 500s: the rollback is 140 ms and the schema can be renamed back in a second statement immediately afterwards, so the combined outage is shorter than writing a fix',
-              'Cứ lùi bản và chấp nhận một quãng ngắn trả 500: cú lùi mất 140 ms và lược đồ có thể đổi tên về bằng một câu lệnh thứ hai ngay sau đó, nên tổng thời gian gián đoạn vẫn ngắn hơn là ngồi viết một bản vá',
+              'Roll back anyway and accept brief 500s: the code rollback takes ~140 ms and you can re-add the dropped column in a second statement right afterwards, keeping the combined outage shorter than shipping a forward fix',
+              'Cứ lùi bản và chịu một quãng ngắn lỗi 500: cú lùi mã chỉ mất khoảng 140 ms rồi thêm lại cột đã bỏ bằng một câu lệnh ngay sau đó, nên tổng thời gian gián đoạn vẫn ngắn hơn là viết bản vá đi tới',
             ),
             B(
-              'Roll back to two releases earlier rather than one, since the release before the expand phase predates the whole rename and is therefore compatible with either column name',
-              'Lùi về hai bản trước thay vì một bản, vì bản đứng trước giai đoạn MỞ RỘNG có từ trước cả cú đổi tên nên tương thích với tên cột nào cũng được',
+              'Roll back two releases instead of one, since the release before the expand phase predates the whole migration and is therefore unaffected by dropping the column',
+              'Lùi về hai bản trước thay vì một bản, vì bản đứng trước giai đoạn mở rộng có từ trước toàn bộ đợt migration nên không bị ảnh hưởng bởi cú bỏ cột',
             ),
             B(
-              'Restart the current release first: a rename is a catalogue update, so the running process is holding a stale plan cache, and a restart resolves the mismatch without touching the schema or the release pointer',
-              'Khởi động lại bản hiện tại trước đã: một cú đổi tên chỉ là cập nhật danh mục, nên tiến trình đang chạy đang ôm một bộ đệm kế hoạch cũ, và khởi động lại là hết lệch mà không phải đụng tới lược đồ lẫn con trỏ bản phát hành',
+              'Restart the current release first: dropping a column is only a catalog update, so the running process is holding a stale query plan cache, and a restart clears the mismatch without touching the schema or release symlink',
+              'Khởi động lại bản hiện tại trước đã: bỏ cột chỉ là cập nhật danh mục, nên tiến trình đang chạy đang ôm bộ đệm kế hoạch truy vấn cũ, và khởi động lại là hết lệch mà không phải đụng tới lược đồ lẫn symlink bản phát hành',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'The default in the first five minutes is to roll back before diagnosing: a rollback is milliseconds, the artifact is still there, and every second spent understanding the problem is a second the bad version keeps writing. This is the single exception, and it is knowable in advance — it is exactly the "rollback distance" you established when you wrote the migration. Completing expand and contract on the same morning is what destroyed it: the whole point of the gap between the phases is that during it a rollback is free, and the contract phase is supposed to ship days later when nobody would roll back that far. Option C is a reasonable-sounding trap: a release from before the expand phase reads the <em>old</em> name, which the contract phase has just removed, so it is no more compatible than the immediately previous one — going further back does not help when the schema moved forward. Option B underestimates what the rename costs in the reverse direction and treats a schema change as an undo button; if you do decide to move the schema back, that is a deliberate decision with its own review, not a step in a rollback script. The lesson for next time is in Chapter 5: schedule phase 4 when you write phase 2.',
-            'Mặc định của năm phút đầu tiên là LÙI TRƯỚC rồi mới chẩn đoán: một cú lùi bản tính bằng mili giây, tạo tác vẫn còn nguyên đó, và mỗi giây bạn dành ra để hiểu vấn đề là một giây bản hỏng còn tiếp tục GHI. Đây là ngoại lệ DUY NHẤT, và nó BIẾT TRƯỚC được — nó chính là cái "khoảng lùi" mà bạn đã xác lập khi viết migration. Việc hoàn tất cả mở-rộng lẫn thu-hẹp trong cùng một buổi sáng là thứ đã phá huỷ nó: toàn bộ ý nghĩa của khoảng CHỜ giữa hai giai đoạn là để trong quãng đó một cú lùi bản là miễn phí, và giai đoạn thu hẹp lẽ ra phải ra sau nhiều ngày, khi không ai còn lùi xa tới thế. Phương án C là một cái bẫy nghe rất có lý: một bản phát hành có TỪ TRƯỚC giai đoạn mở rộng thì đọc cái tên CŨ, mà giai đoạn thu hẹp vừa gỡ đúng cái tên ấy đi, nên nó chẳng tương thích hơn bản liền trước chút nào — lùi xa hơn không giúp được gì khi lược đồ đã đi tới. Phương án B đánh giá thấp cái giá của việc đổi tên theo chiều ngược lại và coi một thay đổi lược đồ như một nút hoàn tác; nếu bạn có quyết định dời lược đồ về thì đó là một QUYẾT ĐỊNH có chủ đích với phần rà soát riêng của nó, chứ không phải một bước trong một script lùi bản. Bài học cho lần sau nằm ở Chương 5: hãy ĐẶT LỊCH cho giai đoạn 4 ngay lúc bạn viết giai đoạn 2.',
+            'The default in the first five minutes is to roll back before diagnosing: a rollback is milliseconds, the artifact is still there, and every second spent understanding the problem is a second the bad version keeps writing. This is the single exception, and it is knowable in advance — it is exactly the "rollback distance" you established when you wrote the migration. Running the contract drop prematurely while the previous release still depends on that column destroys rollback safety: the whole point of waiting between phases is that during the gap a rollback is free, and the contract drop ships days later when nobody would roll back that far. Option C is a reasonable-sounding trap: a release from before the expand phase also relies on the old column that was just dropped, so going further back does not help. Option B treats a dropped column as a quick undo button — re-adding an empty column does not restore lost data, and schema/data recovery is a deliberate decision with its own review, not a step in a rollback script. The lesson for next time is in Chapter 5: schedule phase 4 when you write phase 2.',
+            'Mặc định của năm phút đầu tiên là LÙI TRƯỚC rồi mới chẩn đoán: một cú lùi bản tính bằng mili giây, tạo tác vẫn còn nguyên đó, và mỗi giây bạn dành ra để hiểu vấn đề là một giây bản hỏng còn tiếp tục GHI. Đây là ngoại lệ DUY NHẤT, và nó BIẾT TRƯỚC được — nó chính là cái "khoảng lùi" mà bạn đã xác lập khi viết migration. Chạy bước thu hẹp bỏ cột quá sớm khi bản trước vẫn còn dùng cột ấy sẽ phá huỷ đường lùi: toàn bộ ý nghĩa của khoảng CHỜ giữa các giai đoạn là để trong quãng đó cú lùi bản là miễn phí, và bước bỏ cột lẽ ra chỉ chạy sau nhiều ngày, khi không ai còn lùi xa tới thế. Phương án C là một cái bẫy nghe rất có lý: một bản có TỪ TRƯỚC giai đoạn mở rộng cũng phụ thuộc vào đúng cột cũ vừa bị bỏ, nên lùi xa hơn chẳng giúp được gì. Phương án B coi việc bỏ cột như một nút hoàn tác nhanh — thêm lại một cột rỗng không khôi phục dữ liệu đã mất, và mọi cuộc khôi phục lược đồ/dữ liệu là một QUYẾT ĐỊNH có chủ đích với phần rà soát riêng chứ không phải một bước trong script lùi bản. Bài học cho lần sau nằm ở Chương 5: hãy ĐẶT LỊCH cho giai đoạn 4 ngay lúc bạn viết giai đoạn 2.',
           ),
         }),
 
@@ -1368,8 +1372,8 @@ export default {
               '<code>-e</code>, thứ bị treo ở A vì một ống dẫn được coi là một lệnh ghép; <code>pipefail</code> bật lại errexit BÊN TRONG các ống dẫn, và đó là lý do cùng hai dòng ấy lại hành xử khác nhau',
             ),
             B(
-              '<code>-o pipefail</code>: without it a pipeline returns the status of its LAST command, so <code>cat</code> succeeding masked <code>tar</code> failing. With it the pipeline returns the first non-zero status, and <code>-e</code> then has something to act on',
-              '<code>-o pipefail</code>: không có nó thì một ống dẫn trả về trạng thái của lệnh CUỐI, nên <code>cat</code> thành công đã che mất <code>tar</code> hỏng. Có nó thì ống dẫn trả về trạng thái khác 0 ĐẦU TIÊN, và lúc đó <code>-e</code> mới có cái để hành động',
+              '<code>-o pipefail</code>: without it a pipeline returns its last command\'s status, so <code>cat</code> succeeding masked <code>tar</code> failing. With it, the pipeline returns the rightmost non-zero status (<code>tar</code>\'s exit 2) for <code>-e</code> to act on',
+              '<code>-o pipefail</code>: thiếu nó thì ống dẫn trả về trạng thái lệnh cuối nên <code>cat</code> thành công che mất <code>tar</code> hỏng. Có nó, ống dẫn trả về trạng thái khác 0 ngoài cùng bên phải (mã thoát 2 của <code>tar</code>) để <code>-e</code> hành động',
             ),
             B(
               'Neither flag: the difference is <code>2&gt;/dev/null</code>, which in A discards the error and in B is evaluated after <code>pipefail</code> reorders the redirections, so the exit status is preserved rather than swallowed',
@@ -1415,8 +1419,8 @@ export default {
           ),
           options: [
             B(
-              '<code>-q</code> suppresses output, <code>-x</code> anchors the pattern to the start of the line, and <code>-F</code> forces a case-sensitive match; the third measurement shows that <code>2&gt;/dev/null</code> is cosmetic since grep already returns a usable status',
-              '<code>-q</code> chặn đầu ra, <code>-x</code> neo mẫu vào ĐẦU dòng, và <code>-F</code> ép khớp phân biệt hoa thường; phép đo thứ ba cho thấy <code>2&gt;/dev/null</code> chỉ là trang trí vì grep vốn đã trả về một trạng thái dùng được',
+              '<code>-q</code> suppresses output, <code>-x</code> anchors the pattern to the start of the line, and <code>-F</code> forces a case-sensitive match; the third test shows grep exits 0 on a missing file so redirection is unnecessary',
+              '<code>-q</code> chặn đầu ra, <code>-x</code> neo mẫu vào đầu dòng, và <code>-F</code> ép khớp phân biệt hoa thường; phép đo thứ ba cho thấy grep thoát 0 khi thiếu tệp nên chẳng cần chuyển hướng lỗi làm gì',
             ),
             B(
               '<code>-q</code> and <code>-F</code> are the load-bearing pair and <code>-x</code> is redundant with <code>-F</code>: a fixed string that matches at all matches the whole line, so the first measurement is a quoting error rather than a missing flag',
@@ -1427,14 +1431,14 @@ export default {
               'Cả ba đều chỉ là tinh chỉnh tuỳ chọn: cái chốt vẫn đúng dù không có cờ nào, và hai câu trả lời sai trong đoạn terminal đến từ việc tệp chứa những dòng lẽ ra ngay từ đầu không nên có',
             ),
             B(
-              '<code>-q</code> for quiet; <code>-x</code> so the WHOLE line must match, because without it a longer line that merely CONTAINS your string counts as present; <code>-F</code> so the pattern is a fixed string rather than a regex, because <code>.</code> in a config line matches any character. And <code>2&gt;/dev/null</code> is needed too, because on the first run the file does not exist yet',
-              '<code>-q</code> để im lặng; <code>-x</code> để phải khớp CẢ DÒNG, vì thiếu nó thì một dòng DÀI HƠN mà chỉ CHỨA chuỗi của bạn cũng được tính là đã có; <code>-F</code> để mẫu là một chuỗi CỐ ĐỊNH chứ không phải một biểu thức chính quy, vì dấu <code>.</code> trong một dòng cấu hình khớp với ký tự bất kỳ. Và <code>2&gt;/dev/null</code> cũng cần, vì ở lượt chạy đầu thì tệp chưa tồn tại',
+              '<code>-q</code> stays quiet, <code>-x</code> demands a whole-line match, and <code>-F</code> disables regex so <code>.</code> stays literal. Add <code>2&gt;/dev/null</code> to hide the missing-file stderr warning on the first run',
+              '<code>-q</code> chạy im lặng, <code>-x</code> bắt khớp nguyên dòng, còn <code>-F</code> tắt regex để dấu <code>.</code> khớp nguyên văn. Thêm <code>2&gt;/dev/null</code> để giấu cảnh báo thiếu tệp ở lượt chạy đầu',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Measured, both wrong answers. Get any of the three flags wrong and the guard either never fires or always fires, and both failures are silent — which is the whole reason this idiom is worth knowing exactly rather than approximately. The transcript is deliberately built so each flag has its own counter-example: a superset line for <code>-x</code>, a regex metacharacter for <code>-F</code>, and a missing file for the redirect. And the deeper point behind the idiom: every append-guard is a workaround for editing a file whose current contents you did not write. The version with no failure modes at all is to generate the whole file every time with <code>cat &gt; file &lt;&lt;EOF</code> — run it once or fifty times and the file is identical. The constraint is that the script must then own the file completely, which is a real trade with a clean rule: machine-owned files get generated, human-owned files get left alone, and nothing is both.',
-            'Đã đo, cả hai câu trả lời sai. Sai bất cứ cờ nào trong ba cờ thì cái chốt hoặc KHÔNG BAO GIỜ nổ hoặc LÚC NÀO CŨNG nổ, và cả hai kiểu hỏng đều im lặng — đó chính là lý do thành ngữ này đáng biết cho CHÍNH XÁC chứ không phải biết đại khái. Đoạn terminal được dựng có chủ đích để mỗi cờ có một phản ví dụ riêng: một dòng bao trùm cho <code>-x</code>, một ký tự đặc biệt của regex cho <code>-F</code>, và một tệp chưa tồn tại cho cái chuyển hướng. Và luận điểm sâu hơn nằm sau thành ngữ ấy: MỌI cái chốt nối-thêm đều là một cách đi vòng cho việc sửa một tệp mà nội dung hiện tại của nó không do bạn viết. Phiên bản không có kiểu hỏng nào là SINH RA cả tệp mỗi lần bằng <code>cat &gt; file &lt;&lt;EOF</code> — chạy một lần hay năm mươi lần thì tệp vẫn y hệt. Ràng buộc là script khi ấy phải SỞ HỮU tệp đó hoàn toàn, và đó là một đánh đổi có thật với một quy tắc gọn: tệp do máy sở hữu thì được SINH RA, tệp do người sở hữu thì để yên, và không tệp nào vừa là cả hai.',
+            'Measured, both wrong answers. Get any of the three flags wrong and the guard either never fires or always fires, and both failures are silent — which is the whole reason this idiom is worth knowing exactly rather than approximately. The transcript is built so each flag has its own counter-example: a superset line for <code>-x</code>, a regex metacharacter for <code>-F</code>, and a missing file for <code>2&gt;/dev/null</code> — note that <code>grep -qxF ... || echo ... &gt;&gt; file</code> still appends on a missing file because exit code 2 is non-zero, so <code>2&gt;/dev/null</code> is there to keep a clean first run from printing a spurious stderr error. And the deeper point behind the idiom: every append-guard is a workaround for editing a file whose current contents you did not write. The version with no failure modes at all is to generate the whole file every time with <code>cat &gt; file &lt;&lt;EOF</code> — run it once or fifty times and the file is identical. The constraint is that the script must then own the file completely: machine-owned files get generated, human-owned files get left alone, and nothing is both.',
+            'Đã đo, cả hai câu trả lời sai. Sai bất cứ cờ nào trong ba cờ thì cái chốt hoặc KHÔNG BAO GIỜ nổ hoặc LÚC NÀO CŨNG nổ, và cả hai kiểu hỏng đều im lặng — đó chính là lý do thành ngữ này đáng biết cho CHÍNH XÁC chứ không phải biết đại khái. Đoạn terminal được dựng có chủ đích để mỗi cờ có một phản ví dụ riêng: một dòng bao trùm cho <code>-x</code>, một ký tự đặc biệt của regex cho <code>-F</code>, và một tệp chưa tồn tại cho <code>2&gt;/dev/null</code> — lưu ý rằng chốt <code>grep -qxF ... || echo ... &gt;&gt; file</code> vẫn nối thêm đúng khi tệp chưa có vì mã thoát 2 khác 0, còn <code>2&gt;/dev/null</code> giúp lượt chạy đầu không in thông báo lỗi giả ra stderr. Và luận điểm sâu hơn nằm sau thành ngữ ấy: MỌI cái chốt nối-thêm đều là một cách đi vòng cho việc sửa một tệp mà nội dung hiện tại của nó không do bạn viết. Phiên bản không có kiểu hỏng nào là SINH RA cả tệp mỗi lần bằng <code>cat &gt; file &lt;&lt;EOF</code> — chạy một lần hay năm mươi lần thì tệp vẫn y hệt. Ràng buộc là script khi ấy phải SỞ HỮU tệp đó hoàn toàn: tệp do máy sở hữu thì được SINH RA, tệp do người sở hữu thì để yên, và không tệp nào vừa là cả hai.',
           ),
         }),
 
@@ -1442,7 +1446,7 @@ export default {
         mcq({
           prompt: B(
             'Two ways of timestamping every line a deploy script prints. Measured on bash 5.2.15, three runs each:' +
-            code('A)  exec > >(while read -r d; do printf \'%s %s\\n\' "$(date +%H:%M:%S.%3N)" "$d"; done) 2>&1\n\n' +
+            code('A)  exec > >(while read -r d; do printf \'%s %s\\n\' "$(date +%H:%M:%S.%3N)" "$d"; done >> "$LOG") 2>&1\n\n' +
                  'B)  ghi() { printf \'%s %s\\n\' "$(date +%H:%M:%S.%3N)" "$*" | tee -a "$LOG"; }') +
             'Both produce a correctly timestamped log. The caller then reads the last line of that log the instant the script exits, three runs each:' +
             code('A luot 1: dong cuoi = \'15:49:42.696 1/2 chuan bi\'\n' +
@@ -1453,7 +1457,7 @@ export default {
                  'B luot 3: dong cuoi = \'15:49:42.712 XONG\'') +
             'What is the mechanism, and when does it matter?',
             'Hai cách đóng dấu thời gian cho mọi dòng mà một script deploy in ra. Đo trên bash 5.2.15, mỗi cách ba lượt:' +
-            code('A)  exec > >(while read -r d; do printf \'%s %s\\n\' "$(date +%H:%M:%S.%3N)" "$d"; done) 2>&1\n\n' +
+            code('A)  exec > >(while read -r d; do printf \'%s %s\\n\' "$(date +%H:%M:%S.%3N)" "$d"; done >> "$LOG") 2>&1\n\n' +
                  'B)  ghi() { printf \'%s %s\\n\' "$(date +%H:%M:%S.%3N)" "$*" | tee -a "$LOG"; }') +
             'Cả hai đều cho ra một nhật ký đóng dấu thời gian ĐÚNG. Bên gọi sau đó đọc dòng CUỐI của nhật ký ấy ngay khoảnh khắc script thoát, mỗi cách ba lượt:' +
             code('A luot 1: dong cuoi = \'15:49:42.696 1/2 chuan bi\'\n' +
@@ -1470,16 +1474,16 @@ export default {
               '<code>tee -a</code> ở B xả ra ngay mỗi lần gọi còn phép thay thế tiến trình ở A thì đệm lại, nên A chỉ đơn giản là trễ mất một khối đệm; thêm <code>stdbuf -oL</code> vào lệnh được thay thế là hai bên giống hệt nhau',
             ),
             B(
-              'A process substitution is a SEPARATE PROCESS and the shell does not wait for it, so it keeps draining after the script exits. It matters whenever something reads the log&#39;s last line to decide whether the deploy finished — a wrapper, a CI step, a monitor — because that is then a genuine race. B has no such gap',
-              'Một phép thay thế tiến trình là một TIẾN TRÌNH RIÊNG và shell KHÔNG chờ nó, nên nó còn tiếp tục rút cạn sau khi script đã thoát. Nó có trọng lượng mỗi khi có thứ gì đó ĐỌC dòng cuối của nhật ký để quyết định xem lần deploy đã xong chưa — một script bao ngoài, một bước CI, một bộ giám sát — vì khi ấy đó là một cuộc đua THẬT. B không có cái khe ấy',
+              'Process substitution runs in a separate process that bash does not wait for on exit, so it can still be draining when the caller reads the log\'s last line — creating a real race for wrappers or CI. Approach B finishes writing before returning',
+              'Thay thế tiến trình chạy trong một tiến trình riêng mà bash không chờ khi thoát, nên nó có thể vẫn đang ghi nốt lúc bên gọi đọc dòng cuối nhật ký — tạo ra cuộc đua thật cho script bao ngoài hay CI. Cách B ghi xong hẳn trước khi trả về',
             ),
             B(
               'The <code>2&gt;&amp;1</code> in A is evaluated before the substitution is set up, so stderr goes to the original descriptor and arrives out of order relative to stdout; the two streams then interleave unpredictably and the last line written is whichever stream happened to flush last, so moving the redirect to the front of the line fixes the ordering entirely',
               'Phần <code>2&gt;&amp;1</code> ở A được đánh giá TRƯỚC khi phép thay thế được dựng lên, nên stderr đi vào mô tả tệp gốc và tới nơi lệch thứ tự so với stdout; hai luồng khi ấy xen vào nhau không đoán trước được và dòng cuối cùng được ghi ra là của luồng nào tình cờ xả sau, nên chuyển cái chuyển hướng lên đầu dòng là hết lệch',
             ),
             B(
-              'B is the one with the race: <code>tee -a</code> opens the file in append mode per call, so two lines written in the same millisecond can interleave, and A is the correct form because a single long-lived writer holds the file open throughout',
-              'B mới là cái có cuộc đua: <code>tee -a</code> mở tệp ở chế độ nối thêm ở MỖI lần gọi, nên hai dòng ghi trong cùng một mili giây có thể xen vào nhau, và A mới là dạng đúng vì một tiến trình ghi sống lâu duy nhất giữ tệp mở suốt',
+              'Approach B is the one with the race: <code>tee -a</code> opens the file in append mode per call, so two lines written in the same millisecond can interleave, and approach A is safer because one long-lived writer holds the file open throughout',
+              'Cách B mới là cái có cuộc đua: <code>tee -a</code> mở tệp ở chế độ nối thêm ở mỗi lần gọi, nên hai dòng ghi trong cùng một mili giây có thể xen vào nhau, còn cách A an toàn hơn vì một tiến trình ghi duy nhất giữ tệp mở suốt',
             ),
           ],
           correct: 1,
@@ -1507,8 +1511,8 @@ export default {
           ),
           options: [
             B(
-              '<code>set -x</code> prints commands with their variables EXPANDED, so a token goes into the deploy log — where it sits in CI output, in log aggregation, and in whatever backups those have. Turn it on around the section you are debugging and off again with <code>set +x</code>; it is worth having because you see the path the script actually built rather than the one you thought it would',
-              '<code>set -x</code> in ra các lệnh với biến ĐÃ ĐƯỢC KHAI TRIỂN, nên một token đi thẳng vào nhật ký deploy — nơi nó nằm lại trong đầu ra CI, trong hệ thống gom log, và trong mọi bản sao lưu của những thứ đó. Hãy bật nó quanh đúng đoạn bạn đang gỡ lỗi rồi tắt lại bằng <code>set +x</code>; nó đáng có vì bạn nhìn thấy đường dẫn mà script THẬT SỰ dựng ra chứ không phải đường dẫn bạn TƯỞNG nó sẽ dựng',
+              '<code>set -x</code> prints commands after variable expansion, leaking secrets into CI logs, aggregators, and backups. Wrap only the lines you are debugging with <code>set -x</code> / <code>set +x</code> to inspect actual expanded paths safely',
+              '<code>set -x</code> in lệnh sau khi đã khai triển biến, làm lộ bí mật ra log CI, hệ thống gom log và các bản sao lưu. Chỉ bọc quanh đoạn đang gỡ lỗi bằng <code>set -x</code> và <code>set +x</code> để xem đường dẫn thật mà vẫn an toàn',
             ),
             B(
               'The rule is to redirect the trace away from the log: <code>exec 19&gt;/dev/null; BASH_XTRACEFD=19</code> keeps the expansion out of the deploy output while preserving the trace for interactive debugging, so the flag can safely be left in permanently',
@@ -1533,7 +1537,7 @@ export default {
         // q28 · đáp án C
         mcq({
           prompt: B(
-            'A smoke test at the end of a deploy, and the version it was written to catch:' +
+            'A smoke test at the end of a deploy:' +
             code('for R in /health /api/v1/don /api/v1/gifs /api/v1/tin; do\n' +
                  '  MA=$(curl -s -o /dev/null -w "%{http_code}" --max-time 2 "http://127.0.0.1:$CONG$R")\n' +
                  '  case "$MA" in\n' +
@@ -1543,7 +1547,7 @@ export default {
                  '  esac\n' +
                  'done') +
             'A colleague wants to add <code>/auth/login</code> and <code>/stickers/:id</code> to the list "for better coverage". What is wrong with that, and why is <code>401</code> a pass?',
-            'Một bộ kiểm khói ở cuối một lần deploy, và cái phiên bản mà nó được viết ra để bắt:' +
+            'Một bộ kiểm khói ở cuối một lần deploy:' +
             code('for R in /health /api/v1/don /api/v1/gifs /api/v1/tin; do\n' +
                  '  MA=$(curl -s -o /dev/null -w "%{http_code}" --max-time 2 "http://127.0.0.1:$CONG$R")\n' +
                  '  case "$MA" in\n' +
@@ -1564,8 +1568,8 @@ export default {
               'Hai tuyến mới sẽ cần thông tin xác thực, nên bộ kiểm khói phải giữ một token — phản đối ở đây là chuyện quản lý bí mật chứ không phải tính đúng đắn, vì một thông tin xác thực nằm trong script deploy là một thông tin xác thực nằm trong đầu ra CI, và câu trả lời là một tài khoản dịch vụ chỉ-đọc với token đọc từ môi trường lúc chạy chứ không nướng vào script',
             ),
             B(
-              'A POST-only route and a route requiring a path parameter both return non-200 on a bare unauthenticated GET, so every deploy would fail on routes that were never going to answer. And <code>401</code> passes because the test is not testing the handler — it is testing that the ROUTER mounted it: 401 means mounted and needs auth, 404 means not mounted, which is a stale or partial build',
-              'Một tuyến chỉ nhận POST và một tuyến đòi tham số đường dẫn đều trả về khác 200 với một lệnh GET trần không xác thực, nên MỌI lần deploy sẽ hỏng trên những tuyến vốn dĩ chẳng bao giờ định trả lời. Còn <code>401</code> đạt vì phép kiểm này không kiểm cái HANDLER — nó kiểm rằng BỘ ĐỊNH TUYẾN đã gắn tuyến ấy: 401 nghĩa là đã gắn và cần xác thực, 404 nghĩa là CHƯA gắn, tức một bản dựng cũ hoặc dở dang',
+              'Sending a bare <code>GET</code> to POST-only <code>/auth/login</code> returns 404/405 and fails every deploy, and <code>/stickers/:id</code> without a valid ID risks 400/404. Passing on <code>401</code> checks that the router mounted the route (401 = mounted, needs auth; 404 = missing)',
+              'Lệnh <code>GET</code> trần tới tuyến chỉ-POST <code>/auth/login</code> sẽ trả 404/405 làm hỏng mọi lần deploy, còn <code>/stickers/:id</code> thiếu ID hợp lệ dễ trả 400/404. Cho đạt với <code>401</code> để kiểm bộ định tuyến đã gắn tuyến (401 = đã gắn, cần xác thực; 404 = thiếu)',
             ),
             B(
               'The list should be generated from the router at build time rather than hand-maintained, so that a new module cannot be forgotten; <code>401</code> passes only as a transitional measure until every route has a public health variant',
@@ -1574,8 +1578,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'The 401-is-a-pass trick is what makes a smoke test possible without a single credential, and it works because of what the test is for: not correctness — you have tests for that, and they ran before the artifact was built — but "is the thing running actually the thing I just deployed, and is all of it there". This repository\'s own deploy script does exactly this and its notes are blunt about the diagnosis: 401 = mounted (needs auth), 200 = mounted (public), 404 = NOT mounted / stale build. The same notes carry the warning in option C, learned the way everybody learns it: do NOT add POST-only or param-required routes, or every deploy will false-fail. And a smoke test that cries wolf gets commented out within a week, at which point it is protecting nothing. Option D describes a real improvement with a real cost — a generated list is only as good as the generator, and it drifts silently when the router changes shape. The rule when you add a feature module is narrower and cheaper: add one of its param-less, unauthenticated GET routes to the list.',
-            'Mẹo "401 là ĐẠT" chính là thứ làm cho một bộ kiểm khói khả thi mà không cần một thông tin xác thực nào, và nó chạy được nhờ vào MỤC ĐÍCH của phép kiểm: không phải tính đúng đắn — bạn đã có kiểm thử cho việc đó rồi, và chúng chạy trước khi tạo tác được dựng ra — mà là "thứ đang chạy có ĐÚNG là thứ tôi vừa deploy không, và nó có ĐỦ không". Chính script deploy của kho mã này làm y như vậy và ghi chú của nó nói thẳng cách chẩn đoán: 401 = đã gắn (cần xác thực), 200 = đã gắn (công khai), 404 = CHƯA gắn / bản dựng cũ. Cũng chính ghi chú ấy mang theo lời cảnh báo ở phương án C, học được theo đúng cách ai cũng học: ĐỪNG thêm tuyến chỉ-POST hay tuyến đòi tham số, không thì mọi lần deploy sẽ hỏng giả. Mà một bộ kiểm khói hay kêu oan thì trong vòng một tuần sẽ bị đem đi chú thích lại, và tới lúc đó nó chẳng bảo vệ gì cả. Phương án D mô tả một cải thiện có thật với một cái giá có thật — một danh sách được sinh ra chỉ tốt bằng cái bộ sinh ra nó, và nó trôi dạt âm thầm khi bộ định tuyến đổi hình dạng. Quy tắc khi bạn thêm một mô-đun tính năng thì hẹp hơn và rẻ hơn: thêm MỘT tuyến GET không tham số, không cần xác thực của nó vào danh sách.',
+            'The 401-is-a-pass trick is what makes a smoke test possible without a single credential, and it works because of what the test is for: not correctness — you have tests for that, and they ran before the artifact was built — but "is the thing running actually the thing I just deployed, and is all of it there". The diagnosis is direct: 401 = mounted (needs auth), 200 = mounted (public), 404 = NOT mounted / stale build. A POST-only route like <code>/auth/login</code> answers 404 or 405 to a bare <code>GET</code> and breaks every deploy; a parameterized route like <code>/stickers/:id</code> can also false-fail with 400/404 whenever the route is public or validates the parameter before auth. And a smoke test that cries wolf gets commented out within a week, at which point it protects nothing. Option D describes a real improvement with a real cost — a generated list drifts when the router changes shape. The rule when you add a feature module is narrower and cheaper: add one of its parameter-less GET routes to the list.',
+            'Mẹo "401 là ĐẠT" chính là thứ làm cho một bộ kiểm khói khả thi mà không cần một thông tin xác thực nào, và nó chạy được nhờ vào MỤC ĐÍCH của phép kiểm: không phải tính đúng đắn — bạn đã có kiểm thử cho việc đó rồi, và chúng chạy trước khi tạo tác được dựng ra — mà là "thứ đang chạy có ĐÚNG là thứ tôi vừa deploy không, và nó có ĐỦ không". Cách chẩn đoán rất thẳng: 401 = đã gắn (cần xác thực), 200 = đã gắn (công khai), 404 = CHƯA gắn / bản dựng cũ. Một tuyến chỉ-POST như <code>/auth/login</code> trả 404 hoặc 405 cho lệnh <code>GET</code> trần và làm hỏng mọi lần deploy; còn một tuyến đòi tham số như <code>/stickers/:id</code> cũng dễ hỏng giả với 400/404 nếu tuyến công khai hoặc kiểm tham số trước xác thực. Mà một bộ kiểm khói hay kêu oan thì trong vòng một tuần sẽ bị đem đi chú thích lại, và tới lúc đó nó chẳng bảo vệ gì cả. Phương án D mô tả một cải thiện có thật với cái giá có thật — danh sách sinh tự động dễ trôi dạt khi bộ định tuyến đổi hình dạng. Quy tắc khi thêm một mô-đun tính năng thì hẹp hơn và rẻ hơn: thêm MỘT tuyến GET không tham số của nó vào danh sách.',
           ),
         }),
 
@@ -1629,8 +1633,8 @@ export default {
               'Vì <code>exit 7</code> trong một script có <code>set -e</code> sẽ bị viết lại thành <code>exit 1</code> mỗi khi có một trap EXIT được cài, để cái trap phân biệt được một lần thoát có chủ đích với một lần bị errexit ngắt',
             ),
             B(
-              '<code>errexit</code> is still in force INSIDE the handler, and <code>grep -q</code> not matching returns 1 — so the handler died at that line, never reached <code>return $ma</code>, and the script exited with the status of the failing <code>grep</code>. The chosen exit code was overwritten by a command that was only looking',
-              '<code>errexit</code> VẪN CÒN HIỆU LỰC BÊN TRONG trình xử lý, và <code>grep -q</code> không khớp thì trả về 1 — nên trình xử lý CHẾT ngay tại dòng đó, không bao giờ tới được <code>return $ma</code>, và script thoát ra với trạng thái của lệnh <code>grep</code> hỏng. Mã thoát bạn đã chọn bị ghi đè bởi một lệnh chỉ đang NHÌN',
+              '<code>set -e</code> still applies inside the trap: when <code>grep -q</code> finds no match it returns 1, aborting the handler before <code>return $ma</code> and replacing exit code 7 with 1',
+              '<code>set -e</code> vẫn có hiệu lực trong trap: <code>grep -q</code> không khớp thì trả về 1, cắt ngang trình xử lý trước dòng <code>return $ma</code> và ghi đè mã thoát 7 thành 1',
             ),
           ],
           correct: 3,
@@ -1652,8 +1656,8 @@ export default {
               'Chạy ba lượt và xác nhận mã thoát lần nào cũng là 0 và nhật ký lượt thứ ba khớp với lượt đầu; hình dạng cần có là mọi bước đều được bọc bởi một phép kiểm tồn tại — <code>[ -d ]</code> trước một lệnh <code>mkdir</code>, <code>[ -L ]</code> trước một cái symlink — để không thứ gì bị làm hai lần',
             ),
             B(
-              'Run it twice with no changes and DIFF THE MACHINE STATE before and after the second run: if anything differs, the script is not idempotent. The shape required is that the end state depends only on the arguments — preparation happens off to the side, the swap is one atomic operation at the END, and verification comes after it',
-              'Chạy hai lượt mà không đổi gì rồi SO TRẠNG THÁI CÁI MÁY trước và sau lượt thứ hai: có gì khác đi là script chưa chạy-lại-được. Hình dạng cần có là trạng thái cuối chỉ phụ thuộc vào THAM SỐ — bước chuẩn bị diễn ra ở bên lề, bước tráo là MỘT thao tác nguyên tử nằm ở CUỐI, và phần kiểm chứng đến sau nó',
+              'Run it twice with no changes and diff the machine state before and after the second run — any diff breaks idempotence. Prepare off to the side, do one atomic swap at the end, then verify',
+              'Chạy hai lượt không đổi gì rồi so trạng thái máy trước và sau lượt hai — có gì khác đi là chưa chạy-lại-được. Chuẩn bị ở bên lề, tráo nguyên tử một nhát ở cuối, rồi mới kiểm chứng',
             ),
             B(
               'Run it once, kill it at a random step, and re-run: only an interrupted run exercises the resume path, and a script that survives that is idempotent by definition, whatever the state diff says',

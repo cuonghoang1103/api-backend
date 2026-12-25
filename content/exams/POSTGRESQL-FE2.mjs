@@ -50,8 +50,8 @@ const Q = [
       ),
     ),
     options: [
-      B('Table names are case-sensitive in PostgreSQL, so it has to be written <code>"Product"</code>', 'Tên bảng trong PostgreSQL phân biệt hoa thường, nên phải viết <code>"Product"</code>'),
-      B('The table lives in schema <code>shop</code>, which is not on the search path — write <code>shop.product</code> or <code>SET search_path = shop</code>', 'Bảng nằm trong schema <code>shop</code>, mà schema này không có trong search path — viết <code>shop.product</code> hoặc <code>SET search_path = shop</code>'),
+      B('Table names are case-sensitive in PostgreSQL, so an unquoted <code>product</code> does not match <code>"Product"</code>', 'Tên bảng trong PostgreSQL phân biệt hoa thường, nên <code>product</code> không khớp với <code>"Product"</code>'),
+      B('The table lives in schema <code>shop</code>, which is not listed in the session\'s <code>search_path</code>', 'Bảng nằm trong schema <code>shop</code>, mà schema này không có trong <code>search_path</code>'),
       B('You lack <code>SELECT</code> privilege, and PostgreSQL hides that by reporting the table as missing', 'Bạn thiếu quyền <code>SELECT</code>, và PostgreSQL che chuyện đó bằng cách báo bảng không tồn tại'),
       B('<code>\\dt</code> reads a cached catalog; the table was dropped and the cache has not caught up', '<code>\\dt</code> đọc catalog từ bộ đệm; bảng đã bị xoá mà bộ đệm chưa cập nhật'),
     ],
@@ -232,9 +232,9 @@ const Q = [
     ),
     options: [
       B('Deletes the order and its 4 lines; the payment row stays behind with a dangling <code>order_id</code>', 'Xoá đơn và 4 dòng hàng; dòng thanh toán ở lại với một <code>order_id</code> treo'),
-      B('Deletes the 4 lines (the cascade runs first), then fails on the payment and keeps the order', 'Xoá 4 dòng hàng (cascade chạy trước), rồi lỗi ở dòng thanh toán và giữ lại đơn'),
+      B('Deletes the 4 lines (the cascade runs first), then fails on the payment and leaves the order behind', 'Xoá 4 dòng hàng (cascade chạy trước), rồi lỗi ở dòng thanh toán và để lại đơn hàng'),
       B('Deletes the order, its lines and its payment — one cascade is enough to clear every child', 'Xoá đơn, các dòng hàng và cả thanh toán — một cascade là đủ dọn mọi bảng con'),
-      B('Fails with <code>violates foreign key constraint "payment_order_id_fkey"</code>, and the whole statement is undone — the 4 lines are still there', 'Lỗi <code>violates foreign key constraint "payment_order_id_fkey"</code>, và cả câu lệnh bị huỷ — 4 dòng hàng vẫn còn nguyên'),
+      B('Fails on the payment foreign key, so the whole statement rolls back and all 4 lines remain', 'Lỗi khoá ngoại trên bảng payment, nên cả câu lệnh bị huỷ và 4 dòng hàng vẫn còn'),
     ],
     correct: 3,
     explanation: EX(
@@ -263,8 +263,8 @@ const Q = [
       ),
     ),
     options: [
-      B('Only ② and ④: ① and ⑤ fail on row 2, ③ fails the new check, and the NULL discount in ④ passes', 'Chỉ ② và ④: ① và ⑤ lỗi vì dòng 2, ③ trượt ràng buộc mới, còn discount NULL ở ④ qua được'),
-      B('②, ③ and ④: <code>NOT VALID</code> switches the check off until it is validated', '②, ③ và ④: <code>NOT VALID</code> tắt ràng buộc cho tới khi được xác nhận'),
+      B('Only ② and ④: <code>NOT VALID</code> skips row 2, ③ violates the check, and NULL passes', 'Chỉ ② và ④: <code>NOT VALID</code> bỏ qua dòng 2, ③ vi phạm check, và NULL được qua'),
+      B('②, ③ and ④: <code>NOT VALID</code> leaves the check disabled until <code>VALIDATE</code> runs', '②, ③ và ④: <code>NOT VALID</code> để ràng buộc tắt cho tới khi chạy <code>VALIDATE</code>'),
       B('② and ⑤: <code>NOT VALID</code> deletes row 2, so validation succeeds; ③ and ④ both fail', '② và ⑤: <code>NOT VALID</code> xoá dòng 2 nên bước xác nhận thành công; ③ và ④ đều lỗi'),
       B('Only ②: ④ fails too, because <code>NULL &lt;= 30</code> is not true', 'Chỉ ②: ④ cũng lỗi, vì <code>NULL &lt;= 30</code> không đúng'),
     ],
@@ -302,7 +302,7 @@ const Q = [
     options: [
       B('<code>DISTINCT ON</code> cannot be combined with <code>DESC</code>; the first query only worked because <code>customer_id</code> is ascending', '<code>DISTINCT ON</code> không đi được với <code>DESC</code>; câu đầu chạy chỉ vì <code>customer_id</code> tăng dần'),
       B('The second query would be valid in a newer PostgreSQL; 17 still requires the legacy syntax', 'Câu thứ hai sẽ hợp lệ ở bản PostgreSQL mới hơn; bản 17 vẫn đòi cú pháp cũ'),
-      B('It keeps the first row of each group, so rows must arrive grouped by the <code>DISTINCT ON</code> key first; the rest of <code>ORDER BY</code> then decides which row is "first"', 'Nó giữ dòng ĐẦU TIÊN của mỗi nhóm, nên các dòng phải tới theo nhóm của khoá <code>DISTINCT ON</code> trước; phần còn lại của <code>ORDER BY</code> mới quyết định dòng nào là "đầu tiên"'),
+      B('<code>ORDER BY</code> must start with the <code>DISTINCT ON</code> key so equal keys are grouped before picking the first row', '<code>ORDER BY</code> phải mở đầu bằng khoá <code>DISTINCT ON</code> để gom các dòng cùng khoá trước khi lấy dòng đầu'),
       B('<code>DISTINCT ON</code> requires an index on <code>(customer_id, created_at)</code>; without one PostgreSQL refuses the second ordering', '<code>DISTINCT ON</code> cần chỉ mục trên <code>(customer_id, created_at)</code>; không có thì PostgreSQL từ chối thứ tự thứ hai'),
     ],
     correct: 2,
@@ -325,8 +325,8 @@ const Q = [
     ),
     options: [
       B('<code>BETWEEN</code> excludes both ends, so orders exactly at midnight on 1 September are lost', '<code>BETWEEN</code> loại cả hai đầu mút, nên các đơn đúng nửa đêm 1/9 bị mất'),
-      B('<code>\'2026-09-30\'</code> is midnight at the start of 30 September, so A misses the 4 orders placed later that day', '<code>\'2026-09-30\'</code> là nửa đêm đầu ngày 30/9, nên A bỏ sót 4 đơn đặt sau đó trong ngày'),
-      B('B double-counts orders placed at exactly midnight on 1 October', 'B đếm trùng các đơn đặt đúng nửa đêm 1/10'),
+      B('<code>\'2026-09-30\'</code> casts to 00:00 on Sep 30, so A misses orders placed later that day', '<code>\'2026-09-30\'</code> là 00:00 ngày 30/9, nên A bỏ sót các đơn đặt sau đó trong ngày'),
+      B('B includes orders at 00:00 on Oct 1, double-counting them across consecutive monthly reports', 'B lấy cả đơn lúc 00:00 ngày 1/10, nên bị đếm trùng giữa hai báo cáo tháng liền nhau'),
       B('<code>BETWEEN</code> compares in UTC while <code>&gt;=</code> compares in the session time zone', '<code>BETWEEN</code> so sánh theo UTC còn <code>&gt;=</code> so sánh theo múi giờ của phiên'),
     ],
     correct: 1,
@@ -350,7 +350,7 @@ const Q = [
     ),
     options: [
       B('A = 12, B = 12 — every category is joined to something, a root to itself', 'A = 12, B = 12 — danh mục nào cũng được nối với một dòng nào đó, gốc thì nối với chính nó'),
-      B('A = 8, B = 12 — the four roots have no parent; only the LEFT JOIN keeps them, with NULL in the parent columns', 'A = 8, B = 12 — bốn gốc không có cha; chỉ LEFT JOIN giữ lại chúng, với NULL ở các cột của cha'),
+      B('A = 8, B = 12 — the 4 roots have NULL <code>parent_id</code>, so only the LEFT JOIN keeps them', 'A = 8, B = 12 — 4 gốc có <code>parent_id</code> là NULL, nên chỉ LEFT JOIN giữ chúng lại'),
       B('A = 4, B = 12 — the inner join returns the parents, the outer join returns everything', 'A = 4, B = 12 — phép join trong trả về các cha, phép join ngoài trả về tất cả'),
       B('A = 8, B = 16 — the LEFT JOIN adds a NULL row for every parent as well', 'A = 8, B = 16 — LEFT JOIN thêm một dòng NULL cho mỗi cha nữa'),
     ],
@@ -632,8 +632,8 @@ const Q = [
       ),
     ),
     options: [
-      B('The output is wrong: order 371 has a lower id than 619, so <code>lag</code> should have treated 371 as the first order', 'Output sai: đơn 371 có id nhỏ hơn 619, nên <code>lag</code> lẽ ra phải coi 371 là đơn đầu tiên'),
-      B('<code>lag()</code> follows the window order (time); the first row has no predecessor, so NULL — or the given default 0', '<code>lag()</code> đi theo thứ tự của cửa sổ (thời gian); dòng đầu không có dòng trước nên ra NULL — hoặc giá trị mặc định 0'),
+      B('The output is wrong: order 371 has a lower id than 619, so <code>lag</code> should have treated 371 as the first order', 'Output sai: đơn 371 có id nhỏ hơn 619, nên <code>lag()</code> lẽ ra phải xếp 371 làm đơn đầu tiên'),
+      B('<code>lag()</code> follows the window\'s <code>ORDER BY</code>; with no prior row it yields NULL or its default', '<code>lag()</code> đi theo thứ tự cửa sổ; dòng đầu không có dòng trước nên ra NULL hoặc mặc định'),
       B('The empty <code>gap_days</code> is a bug — subtracting from NULL should give 0', '<code>gap_days</code> trống là lỗi — trừ với NULL lẽ ra phải ra 0'),
       B('<code>lag</code> needs <code>PARTITION BY customer_id</code> or it returns NULL on every row', '<code>lag</code> cần <code>PARTITION BY customer_id</code>, không thì nó trả NULL ở mọi dòng'),
     ],
@@ -660,8 +660,8 @@ const Q = [
       ),
     ),
     options: [
-      B('3 · 3 · 2 · 2 — the buckets differ by at most one row, and the larger buckets come first', '3 · 3 · 2 · 2 — các nhóm chênh nhau nhiều nhất một dòng, và các nhóm lớn hơn đứng trước'),
-      B('2 · 2 · 3 · 3 — the remainder goes to the last buckets', '2 · 2 · 3 · 3 — phần dư dồn về các nhóm cuối'),
+      B('3 · 3 · 2 · 2 — the 2 extra rows go to the first two buckets', '3 · 3 · 2 · 2 — 2 dòng dư chia vào hai nhóm đầu tiên'),
+      B('2 · 2 · 3 · 3 — the 2 extra rows go to the last two buckets', '2 · 2 · 3 · 3 — 2 dòng dư được dồn về hai nhóm cuối'),
       B('3 · 3 · 3 · 1 — buckets are filled to ceil(10/4) = 3 in turn', '3 · 3 · 3 · 1 — các nhóm lần lượt được lấp đầy tới ceil(10/4) = 3'),
       B('2 · 2 · 2 · 2 — the 2 leftover rows get bucket NULL and form a fifth group', '2 · 2 · 2 · 2 — 2 dòng dư nhận nhóm NULL và thành nhóm thứ năm'),
     ],
@@ -791,7 +791,7 @@ const Q = [
     options: [
       B('BRIN is smaller only because it is still empty; it fills up to B-tree size as queries run', 'BRIN nhỏ chỉ vì nó còn trống; nó sẽ phình tới cỡ B-tree khi các truy vấn chạy'),
       B('BRIN stores the exact location of every row in compressed form, so it is always the better choice', 'BRIN lưu vị trí chính xác của mọi dòng dưới dạng nén, nên luôn là lựa chọn tốt hơn'),
-      B('BRIN keeps one min/max summary per block range — tiny, and effective because rows arrive in <code>created</code> order', 'BRIN giữ một tóm tắt min/max cho mỗi dải khối — rất nhỏ, và hiệu quả vì dòng tới theo thứ tự <code>created</code>'),
+      B('BRIN stores min/max summaries per block range, which prunes well when rows arrive in order', 'BRIN lưu min/max theo từng dải khối, cắt tỉa tốt khi dòng được chèn theo thứ tự'),
       B('BRIN is a hash index under another name; it cannot serve range queries', 'BRIN là chỉ mục hash dưới một cái tên khác; nó không phục vụ được truy vấn khoảng'),
     ],
     correct: 2,
@@ -855,7 +855,7 @@ const Q = [
       B('199,999 rows were deleted by the query, because <code>ANALYZE</code> executes the statement', '199.999 dòng đã bị truy vấn xoá, vì <code>ANALYZE</code> thực thi câu lệnh'),
       B('The table is bloated: 199,999 dead rows had to be skipped', 'Bảng bị phình: phải bỏ qua 199.999 dòng chết'),
       B('The planner\'s estimate was 199,999 rows off and statistics must be refreshed', 'Ước lượng của bộ lập kế hoạch lệch 199.999 dòng và phải làm mới thống kê'),
-      B('One row kept, 199,999 read and thrown away: a selective filter with no index to use', 'Giữ một dòng, đọc rồi vứt 199.999 dòng: một bộ lọc chọn lọc cao mà không có chỉ mục để dùng'),
+      B('One row kept, 199,999 read and discarded: selective filter, no index', 'Giữ 1 dòng, đọc và bỏ 199.999 dòng: bộ lọc chọn lọc nhưng thiếu chỉ mục'),
     ],
     correct: 3,
     explanation: EX(
@@ -937,24 +937,26 @@ const Q = [
 
   mcq({
     prompt: B(
-      'A job queue, two real sessions at the same time. Session A took job 1 and is still holding it. Session B then runs two statements:' + code(
+      'A job queue, two real sessions at the same time. Session A took job 1 and is still holding it. Inside its own transaction, session B then runs:' + code(
         '-- session A\n' +
         'BEGIN;\n' +
         "SELECT id FROM fe2.job WHERE state = 'queued' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED;   -- 1\n" +
         '-- … still working, transaction open …\n' +
         '\n' +
         '-- session B\n' +
+        'BEGIN;\n' +
         "SELECT id FROM fe2.job WHERE state = 'queued' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED;   -- ①\n" +
         "SET LOCAL lock_timeout = '2s';\n" +
         "SELECT id FROM fe2.job WHERE state = 'queued' ORDER BY id LIMIT 1 FOR UPDATE;               -- ②",
       ),
-      'Một hàng đợi việc, hai phiên thật chạy cùng lúc. Phiên A đã lấy job 1 và vẫn đang giữ. Phiên B khi đó chạy hai câu:' + code(
+      'Một hàng đợi việc, hai phiên thật chạy cùng lúc. Phiên A đã lấy job 1 và vẫn đang giữ. Trong giao dịch của mình, phiên B khi đó chạy:' + code(
         '-- phiên A\n' +
         'BEGIN;\n' +
         "SELECT id FROM fe2.job WHERE state = 'queued' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED;   -- 1\n" +
         '-- … vẫn đang làm, giao dịch còn mở …\n' +
         '\n' +
         '-- phiên B\n' +
+        'BEGIN;\n' +
         "SELECT id FROM fe2.job WHERE state = 'queued' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED;   -- ①\n" +
         "SET LOCAL lock_timeout = '2s';\n" +
         "SELECT id FROM fe2.job WHERE state = 'queued' ORDER BY id LIMIT 1 FOR UPDATE;               -- ②",
@@ -963,7 +965,7 @@ const Q = [
     options: [
       B('① returns 1 as well — row locks only block writers, not other <code>SELECT … FOR UPDATE</code>', '① cũng trả về 1 — khoá dòng chỉ chặn người ghi, không chặn <code>SELECT … FOR UPDATE</code> khác'),
       B('① waits until A commits; ② then returns job 2 immediately', '① chờ tới khi A commit; ② sau đó trả về job 2 ngay'),
-      B('① returns job 2 at once; ② waits on job 1 and, after 2 s, fails with <code>canceling statement due to lock timeout</code>', '① trả về job 2 ngay lập tức; ② chờ job 1 và sau 2 s thì lỗi <code>canceling statement due to lock timeout</code>'),
+      B('① returns job 2 immediately; ② waits on job 1 and hits the 2 s lock timeout', '① trả về job 2 ngay; ② chờ job 1 rồi lỗi hết thời gian chờ khoá sau 2 s'),
       B('Both return nothing: <code>SKIP LOCKED</code> hides the whole table while any row in it is locked', 'Cả hai không trả gì: <code>SKIP LOCKED</code> che cả bảng khi có bất kỳ dòng nào bị khoá'),
     ],
     correct: 2,
@@ -1050,10 +1052,10 @@ const Q = [
       ),
     ),
     options: [
-      B('With two base tables a write is ambiguous; an <code>INSTEAD OF UPDATE</code> trigger must say what to do', 'Với hai bảng gốc, thao tác ghi là mơ hồ; một trigger <code>INSTEAD OF UPDATE</code> phải nói rõ cần làm gì'),
-      B('The view needs <code>WITH CHECK OPTION</code> to accept updates', 'View cần <code>WITH CHECK OPTION</code> thì mới nhận cập nhật'),
-      B('The update would work if the view were made <code>MATERIALIZED</code>', 'Cập nhật sẽ chạy nếu biến view thành <code>MATERIALIZED</code>'),
-      B('It fails only because <code>status</code> comes from the left table; updating <code>full_name</code> would work', 'Nó lỗi chỉ vì <code>status</code> đến từ bảng bên trái; sửa <code>full_name</code> thì chạy'),
+      B('Joined views are not auto-updatable; an <code>INSTEAD OF UPDATE</code> trigger is needed', 'View có join không tự cập nhật được; cần trigger <code>INSTEAD OF UPDATE</code>'),
+      B('The view needs <code>WITH CHECK OPTION</code> before PostgreSQL will allow updates through it', 'View phải khai báo <code>WITH CHECK OPTION</code> thì PostgreSQL mới cho sửa qua nó'),
+      B('Making it a <code>MATERIALIZED VIEW</code> gives it storage so <code>UPDATE</code> can modify rows', 'Chuyển sang <code>MATERIALIZED VIEW</code> sẽ có nơi lưu để chạy <code>UPDATE</code>'),
+      B('It fails only because <code>status</code> comes from the left table; updating <code>full_name</code> would work', 'Nó lỗi chỉ vì <code>status</code> ở bảng bên trái; sửa <code>full_name</code> sẽ chạy được'),
     ],
     correct: 0,
     explanation: EX(
@@ -1092,7 +1094,7 @@ const Q = [
     options: [
       B('10, 11 — both routines commit their first insert and discard the rest', '10, 11 — cả hai thủ tục đều commit lần chèn đầu và bỏ phần còn lại'),
       B('10, 11, 12 — <code>ROLLBACK</code> inside PL/pgSQL is ignored', '10, 11, 12 — <code>ROLLBACK</code> bên trong PL/pgSQL bị bỏ qua'),
-      B('11 only — the function fails (<code>invalid transaction termination</code>); the procedure may commit', 'Chỉ 11 — hàm bị lỗi (<code>invalid transaction termination</code>); procedure thì được commit'),
+      B('11 only — the function errors on COMMIT; only the procedure commits', 'Chỉ 11 — hàm báo lỗi khi gặp COMMIT; chỉ procedure được commit'),
       B('Nothing — neither a function nor a procedure may control transactions', 'Không có gì — cả hàm lẫn procedure đều không được điều khiển giao dịch'),
     ],
     correct: 2,
@@ -1212,7 +1214,7 @@ const Q = [
       ),
     ),
     options: [
-      B('A\'s open snapshot may still need the old versions, so VACUUM cannot remove them until A ends', 'Snapshot đang mở của A có thể vẫn cần các phiên bản cũ, nên VACUUM không gỡ được chúng cho tới khi A kết thúc'),
+      B('A\'s open snapshot may still need the old versions, so VACUUM cannot remove them until A ends', 'Snapshot của A vẫn có thể cần bản cũ, nên VACUUM chưa gỡ được cho tới khi A kết thúc'),
       B('VACUUM was blocked by a lock held by A and would have waited if not run in VERBOSE mode', 'VACUUM bị chặn bởi một khoá A đang giữ và lẽ ra đã phải chờ nếu không chạy ở chế độ VERBOSE'),
       B('The first VACUUM ran too soon after the UPDATE; dead tuples always need one autovacuum cycle to age', 'VACUUM đầu chạy quá sớm sau UPDATE; dòng chết luôn cần một chu kỳ autovacuum để "già" đi'),
       B('An idle session costs nothing; the 1,000 dead tuples were kept because the table is small', 'Một phiên rảnh không tốn gì; 1.000 dòng chết được giữ lại vì bảng nhỏ'),
@@ -1226,12 +1228,12 @@ const Q = [
 
   mcq({
     prompt: B(
-      'A forgotten <code>idle in transaction</code> session has been pinning the vacuum horizon for weeks on a busy database. Monitoring shows <code>age(datfrozenxid)</code> climbing past 2 billion, and then every write fails with <code>database is not accepting commands to avoid wraparound data loss</code>. What is happening, and what is the recovery on PostgreSQL 17?',
-      'Một phiên <code>idle in transaction</code> bị bỏ quên đã ghìm mốc vacuum hàng tuần trên một cơ sở dữ liệu bận rộn. Bảng theo dõi cho thấy <code>age(datfrozenxid)</code> leo quá 2 tỷ, rồi mọi lệnh ghi đều hỏng với <code>database is not accepting commands to avoid wraparound data loss</code>. Chuyện gì đang xảy ra, và cách khôi phục trên PostgreSQL 17 là gì?',
+      'A forgotten <code>idle in transaction</code> session has been pinning the vacuum horizon for weeks on a busy database. Monitoring shows <code>age(datfrozenxid)</code> climbing past 2 billion, and then every write fails with <code>database is not accepting commands that assign new transaction IDs to avoid wraparound data loss</code>. What is happening, and what is the recovery on PostgreSQL 17?',
+      'Một phiên <code>idle in transaction</code> bị bỏ quên đã ghìm mốc vacuum hàng tuần trên một cơ sở dữ liệu bận rộn. Bảng theo dõi cho thấy <code>age(datfrozenxid)</code> leo quá 2 tỷ, rồi mọi lệnh ghi đều hỏng với <code>database is not accepting commands that assign new transaction IDs to avoid wraparound data loss</code>. Chuyện gì đang xảy ra, và cách khôi phục trên PostgreSQL 17 là gì?',
     ),
     options: [
       B('The disk is full; delete old WAL files from <code>pg_wal</code> by hand and restart', 'Đĩa đầy; xoá tay các file WAL cũ trong <code>pg_wal</code> rồi khởi động lại'),
-      B('The 32-bit transaction counter is near wrapping and rows could not be frozen; end the blocker, then VACUUM normally', 'Bộ đếm giao dịch 32 bit sắp quay vòng mà các dòng chưa được đóng băng; kết thúc thứ đang chặn, rồi VACUUM bình thường'),
+      B('XIDs are near wraparound because freezing was blocked; end the blocker, then VACUUM', 'XID sắp quay vòng vì việc đóng băng bị chặn; kết thúc phiên đang ghìm rồi chạy VACUUM'),
       B('The table has hit the 2-billion-row limit of a <code>bigint</code> primary key; change it to <code>numeric</code>', 'Bảng đã chạm giới hạn 2 tỷ dòng của khoá chính <code>bigint</code>; đổi nó sang <code>numeric</code>'),
       B('Restart the server: wraparound protection resets on start-up, and writes resume immediately', 'Khởi động lại máy chủ: cơ chế chống wraparound được đặt lại khi khởi động, và lệnh ghi chạy lại ngay'),
     ],
@@ -1251,7 +1253,7 @@ const Q = [
       B('Prisma opens one connection per HTTP request during start-up, ignoring the pool size', 'Prisma mở một kết nối cho mỗi request HTTP trong lúc khởi động, bỏ qua kích thước pool'),
       B('Deploys restart PostgreSQL, and connections fail until it is back', 'Deploy khởi động lại PostgreSQL, và kết nối hỏng cho tới khi nó lên lại'),
       B('The 3 reserved connections are used by the deploy script, leaving 97 for nobody', '3 kết nối dự trữ bị script deploy chiếm, để lại 97 cho không ai cả'),
-      B('Rolling deploys overlap old and new containers: 8 × 20 = 160 connections at the peak, over the 97 available', 'Deploy cuốn chiếu để container cũ và mới chồng nhau: đỉnh 8 × 20 = 160 kết nối, vượt 97 chỗ còn trống'),
+      B('Old and new containers overlap on deploy: 8 × 20 = 160 connections, over 97 free', 'Lúc deploy, container cũ và mới chồng nhau: 8 × 20 = 160 kết nối, vượt 97 chỗ trống'),
     ],
     correct: 3,
     explanation: EX(
@@ -1337,8 +1339,8 @@ const Q = [
     options: [
       B('Nothing can be lost: a replica receives each transaction before the primary commits it', 'Không gì có thể mất: bản sao nhận từng giao dịch trước khi máy chính commit nó'),
       B('Everything since the last <code>pg_dump</code> is lost, because a replica is only refreshed by dumps', 'Mọi thứ kể từ lần <code>pg_dump</code> gần nhất đều mất, vì bản sao chỉ được làm mới bằng dump'),
-      B('The replica refuses promotion until the old primary\'s WAL is recovered', 'Bản sao từ chối được nâng cấp cho tới khi khôi phục được WAL của máy chính cũ'),
-      B('Commits acknowledged on the primary but not yet shipped to the async replica may be lost', 'Các commit đã báo thành công trên máy chính nhưng chưa kịp gửi sang bản sao async có thể bị mất'),
+      B('The replica refuses promotion until the old primary\'s WAL is recovered', 'Bản sao không thể nâng cấp nếu chưa khôi phục WAL của máy chính cũ'),
+      B('Committed writes not yet shipped to the async replica may be lost on failover', 'Các commit đã báo thành công nhưng chưa kịp gửi sang bản sao async có thể mất'),
     ],
     correct: 3,
     explanation: EX(
@@ -1392,7 +1394,7 @@ const Q = [
     options: [
       B('The browser cached the old page; add <code>Cache-Control: no-store</code>', 'Trình duyệt đã lưu trang cũ; thêm <code>Cache-Control: no-store</code>'),
       B('The write ran at <code>READ COMMITTED</code>; switching the app to <code>SERIALIZABLE</code> makes it visible at once', 'Lệnh ghi chạy ở <code>READ COMMITTED</code>; chuyển app sang <code>SERIALIZABLE</code> thì nó hiện ra ngay'),
-      B('The read after the redirect hit an async replica that had not replayed the write; read your writes from the primary', 'Lần đọc sau khi chuyển trang rơi vào bản sao async chưa phát lại lệnh ghi; đọc thứ mình vừa ghi từ máy chính'),
+      B('Replication lag on the async read replica; route post-write reads to the primary', 'Bản sao đọc async chưa kịp phát lại lệnh ghi; đọc ngay sau ghi từ máy chính'),
       B('A trigger on the profile table delays the commit by a few seconds', 'Một trigger trên bảng hồ sơ làm commit trễ vài giây'),
     ],
     correct: 2,
@@ -1444,9 +1446,9 @@ const Q = [
     ),
     options: [
       B('MySQL ignores <code>ROLLBACK</code> for tables created in the same session', 'MySQL bỏ qua <code>ROLLBACK</code> với các bảng tạo trong cùng phiên'),
-      B('The MySQL table used a non-transactional engine; with InnoDB both would show 0', 'Bảng MySQL dùng engine không hỗ trợ giao dịch; với InnoDB cả hai sẽ ra 0'),
+      B('The MySQL table used a non-transactional engine; with InnoDB both would show 0', 'Bảng MySQL dùng engine không có giao dịch; nếu chuyển sang InnoDB cả hai sẽ ra 0'),
       B('PostgreSQL lost the row because <code>CREATE TABLE</code> inside a transaction is an error there', 'PostgreSQL làm mất dòng vì <code>CREATE TABLE</code> trong giao dịch là lỗi ở đó'),
-      B('MySQL commits implicitly at DDL, so <code>CREATE TABLE</code> committed the insert; PostgreSQL DDL is transactional', 'MySQL tự commit ngầm khi gặp DDL, nên <code>CREATE TABLE</code> đã commit lần chèn; DDL của PostgreSQL nằm trong giao dịch'),
+      B('MySQL commits implicitly on DDL, while PostgreSQL keeps DDL transactional', 'MySQL commit ngầm ở DDL, còn PostgreSQL giữ DDL bên trong giao dịch'),
     ],
     correct: 3,
     explanation: EX(
@@ -1475,7 +1477,7 @@ const Q = [
       ),
     ),
     options: [
-      B('SQL Server\'s default READ COMMITTED reads with shared locks and waits; PostgreSQL and InnoDB read the old version (MVCC)', 'READ COMMITTED mặc định của SQL Server đọc bằng khoá chia sẻ nên phải chờ; PostgreSQL và InnoDB đọc bản cũ (MVCC)'),
+      B('Default SQL Server blocks reads with shared locks; PostgreSQL and InnoDB use MVCC snapshots', 'SQL Server mặc định chặn đọc bằng khoá; PostgreSQL và InnoDB đọc bản cũ (MVCC)'),
       B('PostgreSQL returned 5000.00 because it read the uncommitted value early, before A changed it', 'PostgreSQL ra 5000.00 vì nó đọc giá trị chưa commit từ sớm, trước khi A kịp sửa'),
       B('SQL Server was right and the other three are unsafe: they returned a value that was about to change', 'SQL Server đúng còn ba hệ kia không an toàn: chúng trả về một giá trị sắp bị đổi'),
       B('The difference is the isolation level: MySQL and PostgreSQL defaulted to READ UNCOMMITTED', 'Khác biệt là ở mức cô lập: MySQL và PostgreSQL mặc định READ UNCOMMITTED'),

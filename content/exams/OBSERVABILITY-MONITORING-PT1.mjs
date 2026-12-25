@@ -125,56 +125,56 @@ export default {
           ),
           options: [
             B(
-              'The two calls happened in different event-loop turns, so the second one was scheduled before the first completed; the fix is to read both timestamps inside the same synchronous block rather than across an <code>await</code>',
-              'Hai lời gọi rơi vào hai vòng lặp sự kiện khác nhau nên cái thứ hai được xếp lịch trước khi cái thứ nhất xong; cách sửa là đọc cả hai dấu thời gian trong cùng một khối đồng bộ chứ đừng đặt hai bên một <code>await</code>',
+              'The two calls ran in different event-loop turns, so the second one was scheduled before the first completed; the fix is to read both timestamps inside the same synchronous block rather than across an <code>await</code>',
+              'Hai lời gọi rơi vào hai vòng lặp sự kiện khác nhau nên cái thứ hai được xếp lịch trước khi cái thứ nhất xong; cách sửa là đọc cả hai dấu thời gian trong cùng một khối đồng bộ thay vì đặt ở hai bên một <code>await</code>',
             ),
             B(
-              '<code>Date.now()</code> reads the WALL clock, and the wall clock gets adjusted — NTP steps it, a VM resumes from a snapshot, a container starts before time sync finishes. A subtraction across an adjustment returns a negative number, and clamping it to zero silently discards exactly the samples taken during the jump. Use <code>process.hrtime.bigint()</code>, which is monotonic, for anything you subtract',
-              '<code>Date.now()</code> đọc đồng hồ TƯỜNG, và đồng hồ tường thì bị chỉnh — NTP nhảy nó, một máy ảo khôi phục từ ảnh chụp, một container khởi động trước khi đồng bộ giờ xong. Phép trừ vắt qua một lần chỉnh sẽ ra số âm, và kẹp nó về 0 chính là âm thầm vứt đúng những mẫu lấy trong lúc nhảy. Hãy dùng <code>process.hrtime.bigint()</code>, thứ đơn điệu, cho mọi thứ bạn đem đi trừ',
+              '<code>Date.now()</code> reads the wall clock, which NTP or VM time sync can step backward, making subtraction negative. Use monotonic <code>process.hrtime.bigint()</code> for durations instead.',
+              '<code>Date.now()</code> đọc đồng hồ tường, vốn có thể lùi khi NTP hoặc máy ảo đồng bộ lại giờ nên hiệu ra âm. Hãy dùng đồng hồ đơn điệu <code>process.hrtime.bigint()</code> cho mọi phép đo thời lượng.',
             ),
             B(
-              '<code>Date.now()</code> has only millisecond resolution, so two calls inside the same millisecond can return values in either order depending on rounding; switching to <code>performance.now()</code> gives sub-millisecond precision and removes the tie',
-              '<code>Date.now()</code> chỉ có độ phân giải mili-giây nên hai lời gọi trong cùng một mili-giây có thể trả về theo thứ tự bất kỳ tuỳ cách làm tròn; chuyển sang <code>performance.now()</code> cho độ chính xác dưới mili-giây và hết hoà',
+              '<code>Date.now()</code> has only millisecond resolution, so two calls inside the same millisecond can invert order depending on rounding; switching to <code>performance.now()</code> adds sub-millisecond precision and removes the tie',
+              '<code>Date.now()</code> chỉ có độ phân giải mili-giây nên hai lời gọi trong cùng một mili-giây có thể đảo thứ tự tùy cách làm tròn; chuyển sang <code>performance.now()</code> cho độ chính xác dưới mili-giây và hết trùng',
             ),
             B(
-              'The number is being serialised through JSON and JavaScript loses precision on large integers, so the difference of two epoch values overflows the safe integer range; storing it as a BigInt string fixes it',
-              'Con số đi qua JSON và JavaScript mất độ chính xác với số nguyên lớn nên hiệu của hai giá trị epoch tràn khỏi tầm số nguyên an toàn; lưu nó dưới dạng chuỗi BigInt là hết',
+              'The epoch timestamp is serialized through JSON and exceeds IEEE 754 safe integer precision, so subtracting two millisecond timestamps overflows the safe integer range; storing them as BigInt strings prevents the negative wrap',
+              'Dấu thời gian epoch đi qua JSON và vượt quá độ chính xác số nguyên an toàn chuẩn IEEE 754 nên hiệu của hai mốc mili-giây bị tràn tầm số nguyên an toàn; lưu chúng dưới dạng chuỗi BigInt sẽ hết bị quay vòng sang âm',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'This is why every duration in this course uses <code>process.hrtime.bigint()</code> and every <em>timestamp</em> uses <code>Date.now()</code>. The two clocks answer different questions: one says "how long", the other says "when". A monotonic clock cannot go backwards by construction, so a subtraction on it is always meaningful; a wall clock can, and the moment it does, your data is wrong in a way that looks like a glitch and gets clamped away.',
-            'Đây chính là lý do mọi khoảng thời gian trong khoá này dùng <code>process.hrtime.bigint()</code> còn mọi <em>dấu thời gian</em> dùng <code>Date.now()</code>. Hai cái đồng hồ trả lời hai câu khác nhau: một cái nói "bao lâu", cái kia nói "lúc nào". Đồng hồ đơn điệu về bản chất không lùi được nên phép trừ trên nó luôn có nghĩa; đồng hồ tường thì lùi được, và ngay khi nó lùi thì dữ liệu của bạn sai theo kiểu trông như một trục trặc vặt rồi bị kẹp mất.',
+            'This is why every duration in this course uses <code>process.hrtime.bigint()</code> and every <em>timestamp</em> uses <code>Date.now()</code>. The wall clock gets adjusted whenever NTP steps it, a VM resumes from a snapshot, or a container finishes time sync after startup; clamping a negative subtraction to zero silently throws away the samples taken during the jump. A monotonic clock cannot go backward by construction, so subtracting two readings is always meaningful.',
+            'Đây chính là lý do mọi khoảng thời gian trong khóa này dùng <code>process.hrtime.bigint()</code> còn mọi <em>dấu thời gian</em> dùng <code>Date.now()</code>. Đồng hồ tường bị chỉnh mỗi khi NTP nhảy giờ, máy ảo khôi phục từ ảnh chụp, hay container hoàn tất đồng bộ giờ sau khi khởi động; kẹp một hiệu âm về 0 chính là âm thầm vứt bỏ những mẫu lấy ngay trong lúc nhảy. Đồng hồ đơn điệu về bản chất không lùi được nên phép trừ trên nó luôn có nghĩa.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'Error rate starts rising at 14:02 and your dashboard shows only the error-rate line. Which of the four pillars is missing, and why does it end most investigations before they start?',
-            'Tỉ lệ lỗi bắt đầu tăng lúc 14:02 và bảng theo dõi của bạn chỉ hiện mỗi đường tỉ lệ lỗi. Trụ cột nào đang thiếu, và vì sao nó kết thúc phần lớn cuộc điều tra trước khi chúng bắt đầu?',
+            'Error rate starts rising at 14:02 and your dashboard shows only the error-rate line. Beyond logs, metrics, and traces, which fourth signal is missing, and why does it end most investigations before they start?',
+            'Tỉ lệ lỗi bắt đầu tăng lúc 14:02 và bảng theo dõi chỉ hiện mỗi đường tỉ lệ lỗi. Ngoài log, chỉ số và trace, tín hiệu thứ tư nào đang thiếu, và vì sao nó thường chấm dứt cuộc điều tra trước khi bắt đầu?',
           ),
           options: [
             B(
-              'Traces. Without a waterfall you cannot see which service was slow, and a service map is the only thing that turns a rising error rate into a location — which is why tracing is the pillar to build immediately after logging',
-              'Trace. Không có biểu đồ thác thì không thấy dịch vụ nào chậm, và bản đồ dịch vụ là thứ duy nhất biến một tỉ lệ lỗi đang tăng thành một VỊ TRÍ — nên trace là trụ cột phải dựng ngay sau log',
+              'Distributed traces. Without a request waterfall you cannot pinpoint which downstream service started failing, and a service map is the only signal that turns a rising error-rate curve into a concrete failure location right away',
+              'Trace phân tán. Không có biểu đồ thác của request thì không xác định được dịch vụ phía sau nào đang hỏng, và bản đồ dịch vụ là tín hiệu duy nhất biến đường tỉ lệ lỗi đang tăng thành một vị trí hỏng cụ thể ngay lập tức',
             ),
             B(
-              'Profiling data. A CPU profile taken at 14:02 names the exact function that started consuming time, which no other pillar can do, and the V8 profiler is cheap enough to sample continuously in production',
-              'Dữ liệu hồ sơ hiệu năng. Một bản hồ sơ CPU chụp lúc 14:02 gọi tên đúng cái hàm bắt đầu ngốn thời gian, thứ mà không trụ cột nào khác làm được, và bộ hồ sơ của V8 rẻ tới mức lấy mẫu liên tục trên production cũng được',
+              'Continuous CPU profiling. A profile captured at 14:02 names the exact function suddenly consuming time, which no other signal can identify, and the V8 profiler is lightweight enough to run continuously in production with negligible cost',
+              'Hồ sơ hiệu năng CPU liên tục. Một bản hồ sơ chụp lúc 14:02 gọi tên đúng hàm vừa tăng thời gian chạy, điều không tín hiệu nào khác làm được, và bộ lấy mẫu V8 đủ nhẹ để chạy liên tục trên production với chi phí không đáng kể',
             ),
             B(
-              'Change events — deploys, config edits, feature flags, migrations. Most incidents are caused by a change, so a vertical line at 14:01 labelled with a commit hash usually ends the investigation before it starts. It is not in the canonical list of three and it is the cheapest of the four to build: one line emitted by the deploy script into the same log stream',
-              'Sự kiện thay đổi — deploy, sửa cấu hình, cờ tính năng, migration. Phần lớn sự cố là do một thay đổi gây ra, nên một vạch dọc lúc 14:01 dán nhãn mã commit thường kết thúc cuộc điều tra trước khi nó bắt đầu. Nó không nằm trong danh sách ba trụ cột kinh điển và nó là cái RẺ NHẤT trong bốn cái: một dòng do script deploy phát ra vào cùng luồng log',
+              'Change events—deploys, config edits, feature flags, migrations. Most incidents follow a change, so a vertical marker at 14:01 with a commit hash usually points straight to the cause and takes just one deploy-script log line',
+              'Sự kiện thay đổi—deploy, sửa cấu hình, cờ tính năng, migration. Phần lớn sự cố xuất phát từ một thay đổi, nên vạch dọc lúc 14:01 kèm mã commit thường chỉ thẳng nguyên nhân mà chỉ tốn một dòng log từ script deploy',
             ),
             B(
-              'Uptime checks from an external service. Without one you cannot tell whether the errors are yours at all, and an external checker is the only signal that survives a total outage of your own metrics stack',
-              'Phép kiểm sống-chết từ một dịch vụ bên ngoài. Không có nó thì không biết được lỗi ấy có phải của mình không, và bộ kiểm bên ngoài là tín hiệu duy nhất sống sót qua một cú sập toàn bộ hệ thống chỉ số của chính bạn',
+              'External uptime probes. Without outside synthetic checks you cannot confirm whether errors are real, and an external probe is the only signal that survives an outage of your own metrics stack',
+              'Phép kiểm sống-chết từ bên ngoài. Không có kiểm tra giả lập từ ngoài thì không xác nhận được lỗi có thật không, và bộ kiểm ngoài là tín hiệu duy nhất sống sót khi hệ thống chỉ số của bạn sập',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'Logs, metrics and traces are the canonical three; change events are the fourth that everybody forgets. This repository already knows all three facts a change event needs — a timestamp, a commit hash and who ran it — inside <code>deploy-nha.sh</code>, and records none of them anywhere a graph can read. The other three options are all genuinely useful and all much more expensive than one line of output.',
-            'Log, chỉ số và trace là ba trụ cột kinh điển; sự kiện thay đổi là cái thứ tư ai cũng quên. Kho này đã biết sẵn cả ba dữ kiện mà một sự kiện thay đổi cần — dấu thời gian, mã commit và ai chạy — ngay trong <code>deploy-nha.sh</code>, và không ghi cái nào vào chỗ mà một đồ thị đọc được. Ba lựa chọn còn lại đều hữu ích thật và đều đắt hơn một dòng output rất nhiều.',
+            'Logs, metrics, and traces are the canonical three pillars; change events are the fourth signal teams most often forget, and by far the cheapest to build. This repository already knows all three facts a change event needs—a timestamp, a commit hash, and who ran it—inside <code>deploy-nha.sh</code>, and emitting one line into the log stream lets dashboards draw a deploy marker right next to the error spike. The other three options are genuinely useful, but none is as cheap or as immediately decisive for a sudden 14:02 jump.',
+            'Log, chỉ số và trace là ba trụ cột kinh điển; sự kiện thay đổi là tín hiệu thứ tư thường bị quên nhất và cũng rẻ nhất để dựng. Kho này đã biết sẵn cả ba dữ kiện một sự kiện thay đổi cần—dấu thời gian, mã commit và ai chạy—ngay trong <code>deploy-nha.sh</code>; chỉ cần phát thêm một dòng vào luồng log là bảng theo dõi vẽ được vạch deploy ngay cạnh cú vọt lỗi. Ba lựa chọn còn lại đều hữu ích, nhưng không cái nào rẻ và chốt nhanh nguyên nhân cho cú tăng lúc 14:02 bằng dấu mốc thay đổi.',
           ),
         }),
 
@@ -185,26 +185,26 @@ export default {
           ),
           options: [
             B(
-              'Nothing is wrong. Absolute timings are a property of the CPU; what must reproduce is the RATIOS between the measurements. If a timestamp call still more than doubles the cost of a log line on your machine, the lesson holds — and when you later quote one of these figures, quote the sentence that says which machine, which Node version and which date it came from, because a number without its conditions is how a measurement turns into folklore',
-              'Không có gì sai cả. Con số tuyệt đối là thuộc tính của CPU; thứ BẮT BUỘC phải lặp lại được là các TỈ LỆ giữa các phép đo. Nếu trên máy bạn một lời gọi lấy dấu thời gian vẫn làm hơn gấp đôi chi phí một dòng log thì bài học vẫn đứng — và khi sau này trích một con số như thế, hãy trích kèm câu nói rõ nó đến từ máy nào, Node bản nào, ngày nào, vì một con số không có điều kiện đi kèm chính là cách một phép đo biến thành lời đồn',
+              'Nothing is wrong. Absolute timings depend on the CPU; what must reproduce are the ratios between measurements. As long as relative costs hold, the lesson stands—and always cite the machine, Node version, and date alongside any timing figure',
+              'Không có gì sai. Con số tuyệt đối phụ thuộc vào CPU; thứ cần lặp lại được là tỉ lệ giữa các phép đo. Miễn các tỉ lệ chi phí vẫn giữ nguyên thì bài học vẫn đứng, và khi trích số đo hãy luôn ghi kèm máy chạy, bản Node và ngày đo',
             ),
             B(
-              'The benchmark is broken and should be re-run with a much larger N, because a 30% gap is far outside the variance a warm-up loop can explain and points at the JIT not having compiled the function under test; raise N until two consecutive runs agree to within a few per cent, then compare against the printed figure again',
-              'Phép đo hỏng và phải chạy lại với N lớn hơn nhiều, vì chênh 30% là vượt xa khoảng dao động mà một vòng làm nóng giải thích được và cho thấy JIT chưa biên dịch cái hàm đang đo; hãy nâng N tới khi hai lượt chạy liên tiếp khớp nhau trong vài phần trăm, rồi mới so lại với con số đã in',
+              'The benchmark is broken and needs a much larger N, because a 30% gap exceeds warm-up variance and shows the JIT has not compiled the hot path; raise N until two consecutive runs agree within a few percent, then re-check the printed figure',
+              'Phép đo hỏng và cần N lớn hơn nhiều, vì chênh 30% vượt xa dao động làm nóng và cho thấy JIT chưa biên dịch đường nóng; nâng N tới khi hai lượt chạy liên tiếp khớp trong vài phần trăm rồi mới so lại với bản in',
             ),
             B(
-              'Your Node version is newer than the one in the lesson, so the numbers are not comparable at all and the whole chapter has to be re-measured before any of its conclusions can be used; pin the exact version from the lesson header in a container and re-run every script there first',
-              'Bản Node của bạn mới hơn bản trong bài nên các con số hoàn toàn không so được, và cả chương phải đo lại trước khi dùng được bất kỳ kết luận nào của nó; hãy ghim đúng phiên bản ghi ở đầu bài vào một container rồi chạy lại mọi script ở đó trước đã',
+              'Your Node version differs from the lesson, so the figures are incomparable and the chapter must be re-measured before its conclusions apply; pin the exact Node version in a container and re-run every script there first',
+              'Bản Node của bạn khác bản trong bài nên các con số hoàn toàn không so được và cả chương phải đo lại trước khi dùng kết luận; hãy ghim đúng bản Node đó trong container rồi chạy lại mọi script trước đã',
             ),
             B(
-              'The course numbers were taken with the process under load from other work, so they are inflated; yours are the honest ones and should replace them in any note you write, and the lesson text should be corrected to whichever pair of numbers was measured on the quieter machine',
-              'Số của giáo trình lấy lúc tiến trình đang chịu tải từ việc khác nên bị thổi lên; số của bạn mới là số trung thực và nên thay vào mọi ghi chú bạn viết, và phần chữ trong bài nên sửa lại theo cặp số nào được đo trên cái máy yên tĩnh hơn',
+              'The course figures were taken under background load and are inflated, so your lower laptop numbers are the accurate ones and should replace the printed figures in any technical note or comparison you write',
+              'Số trong giáo trình đo lúc máy đang có tải nền nên bị thổi phồng, vì vậy con số thấp hơn trên máy bạn mới trung thực và nên thay thế bản in trong mọi ghi chú hay bảng so sánh bạn viết',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'The course states this explicitly: ±30% on any ns/op figure is expected because it is different silicon. What is NOT expected — and is a finding worth chasing — is a ratio changing: an event-loop p50 above 5 ms while idle, or <code>JSON.stringify</code> coming out faster than 400 ns, which usually means you are measuring a cached string rather than the serialisation. This exam follows the same rule, which is why not one question in it turns on an absolute nanosecond figure.',
-            'Giáo trình nói thẳng điều này: chênh ±30% ở bất kỳ con số ns/thao tác nào là bình thường vì đó là con chip khác. Thứ KHÔNG bình thường — và đáng đi truy — là một TỈ LỆ đổi: p50 vòng lặp sự kiện trên 5 ms lúc nhàn rỗi, hay <code>JSON.stringify</code> ra nhanh hơn 400 ns, thứ thường nghĩa là bạn đang đo một chuỗi đã được lưu sẵn chứ không phải phép tuần tự hoá. Đề này theo đúng luật đó, nên không câu nào trong đề ăn thua ở một con số nano giây tuyệt đối.',
+            'The course states this explicitly: ±30% on any ns/op figure is expected across different silicon. What must reproduce are the ratios—for example, a timestamp call still more than doubling the cost of a log line—and whenever you quote a timing figure you should quote the machine, Node version, and date it came from, because a number without its conditions turns a measurement into folklore. What is worth chasing is a ratio changing, such as an idle event-loop p50 above 5 ms or <code>JSON.stringify</code> coming out faster than 400 ns (usually meaning a cached string). This exam follows the same rule, so no question depends on an absolute nanosecond number.',
+            'Giáo trình nói thẳng điều này: chênh ±30% ở bất kỳ con số ns/thao tác nào là bình thường giữa các con chip khác nhau. Thứ phải lặp lại được là các TỈ LỆ—ví dụ lời gọi lấy dấu thời gian vẫn làm hơn gấp đôi chi phí một dòng log—và mỗi khi trích số đo cần ghi rõ máy nào, Node bản nào, ngày nào, vì một con số không kèm điều kiện rất dễ biến thành lời đồn. Thứ đáng đi truy là khi tỉ lệ đổi, như p50 vòng lặp sự kiện trên 5 ms lúc rỗi hay <code>JSON.stringify</code> nhanh hơn 400 ns (thường là đang đo chuỗi lưu sẵn). Đề này theo đúng luật đó nên không câu nào ăn thua ở số nano giây tuyệt đối.',
           ),
         }),
         // ── Chương 1 — log có cấu trúc ───────────────────────────────────
@@ -229,26 +229,26 @@ export default {
           ),
           options: [
             B(
-              'The line carries the same key TWICE — pino writes the child bindings and the call-site fields in order and does not deduplicate. It is still parseable: <code>JSON.parse</code> keeps the LAST occurrence, so the object has one <code>requestId</code> and its value is <code>req_B</code>. Nothing errors, nothing warns, and the shadowing is visible only in the raw bytes',
-              'Dòng log mang CÙNG MỘT KHOÁ HAI LẦN — pino ghi các trường của bộ log con rồi tới các trường của chỗ gọi theo thứ tự và không khử trùng lặp. Nó vẫn phân giải được: <code>JSON.parse</code> giữ cái CUỐI, nên object thu được có đúng một <code>requestId</code> và giá trị là <code>req_B</code>. Không lỗi, không cảnh báo, và cái che nhau chỉ nhìn thấy được trong byte thô',
+              'pino writes child bindings and call-site fields in order without deduplicating, so the key appears twice silently. It still parses: <code>JSON.parse</code> keeps the last value (<code>req_B</code>) with no warning',
+              'pino ghi các trường của logger con rồi tới chỗ gọi mà không khử trùng lặp, nên khóa lặp hai lần trong im lặng. Dòng vẫn phân giải được: <code>JSON.parse</code> giữ giá trị cuối (<code>req_B</code>), không báo lỗi',
             ),
             B(
-              'pino merges the two objects before serialising, so only one key is written and the child binding wins because bindings are applied last; the printed line above must therefore come from an older version in which merging was not yet implemented',
-              'pino gộp hai object trước khi tuần tự hoá nên chỉ một khoá được ghi ra, và trường của bộ log con thắng vì bindings được áp sau cùng; vậy dòng in ở trên phải đến từ một bản cũ chưa cài phần gộp',
+              'pino merges the two objects before serializing, so only one key is written and the child binding wins because bindings are applied last; the printed line above must come from an older version before merging was implemented',
+              'pino gộp hai object trước khi tuần tự hóa nên chỉ một khóa được ghi ra, và trường của logger con thắng vì bindings áp sau cùng; dòng in ở trên chắc hẳn đến từ một bản cũ hơn trước khi tính năng gộp được thêm vào',
             ),
             B(
-              'The line is invalid JSON: the specification forbids duplicate names inside one object, so every parser rejects it and the shipper drops the line at ingest with a parse error you can see in the shipper log',
-              'Dòng ấy là JSON không hợp lệ: đặc tả cấm tên trùng trong một object nên mọi bộ phân giải đều từ chối, và trình thu gom vứt dòng đó lúc nạp kèm một lỗi phân giải bạn nhìn thấy được trong log của nó',
+              'The line is invalid JSON: the RFC grammar forbids duplicate keys inside one object, so every standard parser rejects it and the shipper drops the line at ingest with a parse error recorded in the shipper log',
+              'Dòng ấy là JSON không hợp lệ: đặc tả RFC cấm khóa trùng trong cùng một object nên mọi bộ phân giải chuẩn đều từ chối, và trình thu gom vứt bỏ dòng đó ngay lúc nạp kèm một lỗi phân giải ghi trong log của nó',
             ),
             B(
-              'pino renames the second occurrence to <code>requestId_1</code> to keep the object well-formed, which is why the field looks duplicated when read as text but is two distinct fields once parsed',
-              'pino đổi tên cái thứ hai thành <code>requestId_1</code> để object còn đúng khuôn, nên trường ấy trông như trùng khi đọc dạng chữ nhưng thành hai trường riêng sau khi phân giải',
+              'pino automatically renames the second key to <code>requestId_1</code> during serialization so the object stays well-formed as two distinct fields once parsed',
+              'pino tự động đổi tên khóa thứ hai thành <code>requestId_1</code> lúc tuần tự hóa để object giữ đúng khuôn và tách thành hai trường riêng sau khi phân giải',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'Measured, three runs, identical: <code>JSON.parse(line).requestId</code> is <code>"req_B"</code> and <code>Object.keys()</code> returns five names, not six. Duplicate names are legal in the JSON grammar and every mainstream parser resolves them last-wins — but that is a convention, not a guarantee, and a log store, a <code>jq</code> filter and a Go parser are three separate implementations of it. The practical rule is the same one lesson 1.2 gives for choosing fields: decide the field names in one place. A child binding and a call-site field with the same name is not an override, it is a collision that happens to resolve.',
-            'Đo thật, ba lượt, giống hệt: <code>JSON.parse(line).requestId</code> ra <code>"req_B"</code> và <code>Object.keys()</code> trả về năm tên chứ không phải sáu. Tên trùng là hợp lệ trong văn phạm JSON và mọi bộ phân giải phổ biến đều xử theo luật "cái cuối thắng" — nhưng đó là một quy ước, không phải một bảo đảm, và kho log, một bộ lọc <code>jq</code> và một bộ phân giải viết bằng Go là ba lần cài đặt riêng của quy ước ấy. Luật thực dụng vẫn là luật của bài 1.2 khi chọn trường: quyết tên trường ở MỘT chỗ. Một trường của bộ log con trùng tên với một trường ở chỗ gọi không phải là "ghi đè", nó là một va chạm tình cờ giải quyết được.',
+            'Measured, three runs, identical: <code>JSON.parse(line).requestId</code> is <code>"req_B"</code> and <code>Object.keys()</code> returns five names, not six—nothing errors, nothing warns, and the shadowing is visible only in the raw bytes. Duplicate names are legal in the JSON grammar and most mainstream parsers resolve them last-wins, but that is a convention rather than a guarantee across every log store, <code>jq</code> filter, or Go parser. Decide field names in one place so a child binding and a call-site field never collide.',
+            'Đo thật, ba lượt, giống hệt: <code>JSON.parse(line).requestId</code> ra <code>"req_B"</code> và <code>Object.keys()</code> trả về năm tên chứ không phải sáu—không lỗi, không cảnh báo, và việc che nhau chỉ thấy được ở byte thô. Tên trùng hợp lệ trong văn phạm JSON và đa số bộ phân giải phổ biến xử theo kiểu "cái cuối thắng", nhưng đó chỉ là quy ước chứ không phải bảo đảm đồng nhất giữa mọi kho log, bộ lọc <code>jq</code> hay bộ phân giải viết bằng Go. Hãy quy ước tên trường ở một chỗ để trường của logger con không bao giờ va chạm với chỗ gọi.',
           ),
         }),
 
@@ -259,27 +259,27 @@ export default {
           ),
           options: [
             B(
-              'Because <code>error</code> is reserved by convention for exceptions that carry a stack trace, and a 404 produced by the router never throws, so the level is factually wrong even before you consider the dashboard',
-              'Vì <code>error</code> theo quy ước dành cho các ngoại lệ có kèm vết ngăn xếp, mà một lỗi 404 do bộ định tuyến sinh ra thì không hề ném lỗi, nên mức ấy sai về mặt sự kiện ngay cả trước khi bàn tới bảng theo dõi',
+              'Because <code>error</code> is reserved by convention for thrown exceptions that carry a stack trace, and a 404 produced by the Express router never throws, so the level is factually invalid even before looking at the dashboard',
+              'Vì <code>error</code> theo quy ước chỉ dành cho các ngoại lệ ném ra có kèm vết ngăn xếp, mà một lỗi 404 do bộ định tuyến Express trả về không hề ném lỗi, nên mức ấy sai về mặt sự kiện ngay cả trước khi xét bảng theo dõi',
             ),
             B(
-              'Because error-level lines are written to file descriptor 2 while everything else goes to descriptor 1, so a flood of 404s at error level fills the stderr pipe and starves the stdout pipe that carries your real request lines',
-              'Vì các dòng mức error được ghi vào bộ mô tả file số 2 còn mọi thứ khác vào số 1, nên một trận lụt 404 ở mức error làm đầy ống stderr và bỏ đói ống stdout đang mang các dòng request thật của bạn',
+              'Because error-level lines are written to file descriptor 2 while other levels go to descriptor 1, so a flood of 404s at error level fills the stderr pipe and starves the stdout pipe carrying your normal request logs',
+              'Vì các dòng mức error được ghi vào bộ mô tả file số 2 còn mọi mức khác vào số 1, nên một trận lụt 404 ở mức error làm đầy ống stderr và bỏ đói ống stdout đang mang các dòng log request bình thường của bạn',
             ),
             B(
-              'Because a level is a promise about what the reader should DO. <code>error</code> means a request failed and a human may need to act; a 404 is the system working correctly, so it belongs at <code>info</code> or nowhere. Once handled cases are logged at error, a real spike is invisible inside the noise and any alert built on error count is either permanently firing or set so high it catches nothing',
-              'Vì một MỨC là một lời hứa về việc người đọc phải LÀM GÌ. <code>error</code> nghĩa là một request đã hỏng và có thể cần người can thiệp; một lỗi 404 là hệ thống đang chạy đúng, nên nó thuộc về <code>info</code> hoặc chẳng thuộc về đâu cả. Khi các trường hợp ĐÃ XỬ LÝ bị ghi ở mức error thì một cú vọt thật sẽ chìm nghỉm trong nhiễu, và mọi cảnh báo dựng trên số đếm error hoặc là kêu vĩnh viễn, hoặc là đặt cao tới mức chẳng bắt được gì',
+              'A level is a promise about human action: <code>error</code> means a failure someone may need to fix, while a 404 is normal behavior. Logging handled 404s as errors hides real spikes and makes error-count alerts unusable',
+              'Mức log là lời hứa về hành động của con người: <code>error</code> báo lỗi thật có thể cần can thiệp, còn 404 là hệ thống chạy đúng. Ghi 404 ở mức error làm chìm các cú vọt thật và khiến cảnh báo đếm lỗi mất tác dụng',
             ),
             B(
-              'Because each level has a different cost: this repo drops <code>debug</code> in production but keeps everything else, so an <code>error</code> line is roughly twice the bytes of an <code>info</code> line once the stack field is attached, which doubles the log bill for a case you do not act on',
-              'Vì mỗi mức có chi phí khác nhau: kho này bỏ <code>debug</code> trên production nhưng giữ mọi thứ còn lại, nên một dòng <code>error</code> tốn khoảng gấp đôi số byte của một dòng <code>info</code> sau khi đính thêm trường ngăn xếp, tức là gấp đôi hoá đơn log cho một trường hợp bạn chẳng làm gì với nó',
+              'Because each level has a different byte footprint: production drops <code>debug</code> and attaches extra stack metadata to <code>error</code>, roughly doubling the bytes per line and inflating the log bill for an event nobody acts on',
+              'Vì mỗi mức có dung lượng khác nhau: production bỏ <code>debug</code> nhưng tự đính thêm siêu dữ liệu ngăn xếp vào dòng <code>error</code>, làm gần như gấp đôi số byte mỗi dòng và đội hóa đơn log cho sự kiện chẳng ai xử lý',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'This repository already applies the rule on the Sentry side, and the comment in <code>src/middleware/errorHandler.ts</code> states it in one sentence: "Client errors (4xx) are not bugs and would just spam the dashboard." The same sentence is the whole level scheme. The test that settles every argument is "would you page someone at 3am for this?" — yes is <code>error</code>, "no but I would want to know" is <code>warn</code>, and if you cannot classify it, delete the line.' +
+            'A 404 is the system working correctly, so it belongs at <code>info</code> or nowhere. Once handled client errors are logged at <code>error</code>, any alert built on error count either fires permanently or gets raised so high it misses real outages. This repository applies the same rule on the Sentry side in <code>src/middleware/errorHandler.ts</code>: "Client errors (4xx) are not bugs and would just spam the dashboard." The practical test is "would you page someone at 3am for this?"—yes is <code>error</code>, "no but I want to know" is <code>warn</code>, and if you cannot classify it, delete the line.' +
               sim('observability-levels', 'obs-1-3-muc-log', 'Watch the level scheme decay'),
-            'Kho này đã áp dụng đúng luật ấy ở phía Sentry, và dòng chú thích trong <code>src/middleware/errorHandler.ts</code> nói gọn trong một câu: "Client errors (4xx) are not bugs and would just spam the dashboard." Chính câu đó là toàn bộ cái thang mức log. Phép thử dứt điểm mọi tranh cãi là "có gọi người dậy lúc 3 giờ sáng vì cái này không?" — có thì <code>error</code>, "không, nhưng tôi muốn biết" thì <code>warn</code>, còn nếu không phân loại nổi thì xoá dòng đó đi.' +
+            'Một lỗi 404 là hệ thống đang chạy đúng, nên nó thuộc về <code>info</code> hoặc không cần ghi riêng. Một khi các lỗi client đã xử lý bị ghi ở mức <code>error</code>, mọi cảnh báo dựng trên số đếm error hoặc kêu liên tục, hoặc bị nâng ngưỡng cao tới mức bỏ lọt sự cố thật. Kho này áp đúng luật ấy ở phía Sentry trong <code>src/middleware/errorHandler.ts</code>: "Client errors (4xx) are not bugs and would just spam the dashboard." Phép thử dứt điểm mọi tranh cãi là "có gọi người dậy lúc 3 giờ sáng vì cái này không?"—có thì <code>error</code>, "không nhưng muốn biết" thì <code>warn</code>, còn không phân loại nổi thì xóa dòng đó đi.' +
               sim('observability-levels', 'obs-1-3-muc-log', 'Xem mô phỏng thang mức log mục ruỗng'),
           ),
         }),
@@ -291,26 +291,26 @@ export default {
           ),
           options: [
             B(
-              'Nothing harmful. The serialiser writes the array once per line and log storage compresses repeated structures extremely well — measured at over twelve times on realistic log text — so the extra bytes largely disappear before they are billed',
-              'Chẳng hại gì. Bộ tuần tự hoá ghi cái mảng đúng một lần trên mỗi dòng và kho log nén các cấu trúc lặp lại rất tốt — đo được hơn mười hai lần trên văn bản log thực tế — nên phần byte thừa gần như biến mất trước khi bị tính tiền',
+              'Nothing harmful. The serializer writes the array once per line and log storage compresses repeated JSON keys extremely well—measured at over twelve times on realistic log text—so the extra payload bytes largely vanish before billing',
+              'Chẳng hại gì. Bộ tuần tự hóa ghi mảng đúng một lần mỗi dòng và kho log nén các khóa JSON lặp lại cực tốt—đo được hơn mười hai lần trên văn bản log thực tế—nên phần byte thừa gần như biến mất trước khi bị tính tiền',
             ),
             B(
-              'It writes a hundred objects onto one line on every request, so the log-volume graph grows FASTER than traffic and the search gets slower every week. It is not an error — there is nothing to catch — which is why it survives review. Log <code>{ itemCount: items.length }</code>, and if you genuinely need the contents, log the ids: bounded, joinable, three orders of magnitude smaller',
-              'Nó ghi cả trăm object lên một dòng, trên MỖI request, nên đồ thị lượng log phình NHANH HƠN lưu lượng và phép tìm kiếm chậm dần mỗi tuần. Nó không phải một lỗi — chẳng có gì để bắt — nên nó qua được vòng rà soát. Hãy ghi <code>{ itemCount: items.length }</code>, còn nếu thật sự cần nội dung thì ghi danh sách id: có chặn, nối được, và nhỏ hơn ba bậc độ lớn',
+              'It dumps the full returned array onto one line per request, so log volume grows faster than traffic and slows search with no error raised. Log <code>{ itemCount: items.length }</code> instead, or a capped list of IDs only if truly needed',
+              'Nó đổ cả mảng trả về lên một dòng mỗi request, làm lượng log phình nhanh hơn tải và chậm tìm kiếm mà không báo lỗi. Hãy ghi <code>{ itemCount: items.length }</code>, hoặc chỉ ghi danh sách ID có giới hạn nếu thật sự cần',
             ),
             B(
-              'It throws once the array exceeds the serialiser depth limit, so the request fails with a 500 and the line never appears — a failure that only shows up under production data volumes and is easy to misread as a database problem',
-              'Nó ném lỗi khi mảng vượt quá giới hạn độ sâu của bộ tuần tự hoá, nên request hỏng với mã 500 và dòng log không bao giờ xuất hiện — một cú hỏng chỉ lộ ra dưới khối lượng dữ liệu production và rất dễ bị đọc nhầm thành sự cố cơ sở dữ liệu',
+              'It throws once the array exceeds the serializer depth limit, so the request fails with a 500 and the line never appears—a failure that only shows up under production data volumes and looks like a database error',
+              'Nó ném lỗi khi mảng vượt quá giới hạn độ sâu của bộ tuần tự hóa, khiến request hỏng với mã 500 và dòng log không xuất hiện—một lỗi chỉ lộ dưới khối lượng dữ liệu production và dễ bị đọc nhầm thành sự cố cơ sở dữ liệu',
             ),
             B(
-              'It leaks nothing and costs nothing as long as the level stays at <code>info</code>, because the production logger evaluates its context lazily and only serialises the object if a consumer actually reads the line',
-              'Nó không rò gì và không tốn gì miễn là mức vẫn là <code>info</code>, vì bộ log production dựng ngữ cảnh theo kiểu lười và chỉ tuần tự hoá cái object khi có bên đọc thật sự đọc tới dòng đó',
+              'It leaks nothing and adds negligible overhead at <code>info</code>, because the production logger builds context lazily and only serializes the array when a downstream consumer reads the line',
+              'Nó không rò gì và chi phí không đáng kể ở mức <code>info</code>, vì bộ log production dựng ngữ cảnh theo kiểu lười và chỉ tuần tự hóa cái mảng khi có bên đọc phía sau thật sự đọc tới dòng đó',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'Every field is paid for on every occurrence of the event, forever. An unbounded field is the version of that rule that hurts most, because its cost is invisible in the environment where you wrote it. The three questions that decide any field are: will you filter on it (then it is a field), will you aggregate on it (then it is a field and it is numeric), and is it the same on every line (then it belongs on the stream, added once by the shipper, not multiplied by every line you write).',
-            'Mỗi cái trường đều bị trả tiền trên MỖI lần sự kiện ấy xảy ra, mãi mãi. Một trường không có chặn là phiên bản đau nhất của luật đó, vì chi phí của nó vô hình ở đúng cái môi trường bạn viết ra nó. Ba câu hỏi quyết định mọi trường là: có lọc theo nó không (thì nó là trường), có tính gộp theo nó không (thì nó là trường và phải là SỐ), và nó có giống nhau trên mọi dòng không (thì nó thuộc về LUỒNG, do trình thu gom thêm một lần, chứ không nhân lên theo từng dòng bạn ghi).',
+            'Every field is paid for on every occurrence of the event, forever. An unbounded payload field hurts most because it raises no error, survives code review, and stays tiny in dev while scaling with both request rate and list size in production. Logging <code>{ itemCount: items.length }</code> keeps the field constant-size (orders of magnitude smaller than full objects); even logging every ID still grows linearly with list length unless explicitly capped. The three questions that decide any field are: will you filter on it, will you aggregate on it (then make it numeric), and is it identical on every line (then attach it once on the stream).',
+            'Mỗi trường đều phải trả giá trên mọi lần sự kiện xảy ra, mãi mãi. Một trường payload không có chặn là dạng đau nhất vì nó không gây lỗi, dễ qua vòng rà soát, và rất nhỏ ở môi trường phát triển nhưng trên production lại phình theo cả lưu lượng lẫn độ dài danh sách. Ghi <code>{ itemCount: items.length }</code> giữ kích thước cố định (nhỏ hơn nhiều bậc so với mảng object đầy đủ); ngay cả ghi toàn bộ danh sách ID vẫn tăng tuyến tính theo độ dài mảng trừ khi có giới hạn rõ ràng. Ba câu hỏi quyết định mọi trường là: có lọc theo nó không, có tính gộp theo nó không (thì phải là số), và nó có giống nhau trên mọi dòng không (thì gắn một lần vào luồng).',
           ),
         }),
 
@@ -321,56 +321,56 @@ export default {
           ),
           options: [
             B(
-              'Nothing. The guard is the first statement in <code>emit()</code>, so the function returns before the context object is ever touched — which is precisely why an early return is the right shape for a level filter',
-              'Chẳng tốn gì. Phép kiểm là câu lệnh đầu tiên trong <code>emit()</code> nên hàm trả về trước khi cái object ngữ cảnh bị đụng tới — và đó chính là lý do một phép trả về sớm là hình dạng đúng cho một bộ lọc mức log',
+              'Nothing. The guard is the first statement in <code>emit()</code>, so the function returns before the context object is touched—which is why an early return is enough for a level filter',
+              'Chẳng tốn gì. Phép kiểm là câu lệnh đầu tiên trong <code>emit()</code> nên hàm trả về trước khi đụng tới object ngữ cảnh—vì vậy một lệnh trả về sớm là đủ cho bộ lọc mức log',
             ),
             B(
-              'Only the allocation of the outer object literal, roughly one small heap object per call, because <code>structuredClone</code> defers its work until the result is first read and nothing in the dropped path ever reads it',
-              'Chỉ tốn phần cấp phát cho object bao ngoài, cỡ một object nhỏ trên heap mỗi lần gọi, vì <code>structuredClone</code> hoãn phần việc của nó lại tới khi kết quả được đọc lần đầu, mà đường bị bỏ thì chẳng đọc bao giờ',
+              'Only allocating the outer object literal—one small heap object per call—because <code>structuredClone</code> defers copying until properties are read and the dropped path never reads them',
+              'Chỉ tốn cấp phát object bao ngoài—một object nhỏ trên heap mỗi lần gọi—vì <code>structuredClone</code> hoãn việc sao chép tới khi thuộc tính được đọc, mà nhánh bị bỏ chẳng đọc bao giờ',
             ),
             B(
-              'The full deep clone, on every request, in production — because the guard runs INSIDE <code>emit()</code>, after the caller has already evaluated its arguments. The line is invisible and the cost is not. Guard at the CALL SITE when the context is expensive, or keep debug context cheap enough that building it does not matter',
-              'Toàn bộ phép chép sâu, trên mỗi request, trên production — vì phép kiểm nằm BÊN TRONG <code>emit()</code>, tức là sau khi bên gọi đã tính xong các đối số của nó. Dòng log thì vô hình còn chi phí thì không. Hãy chặn ở CHỖ GỌI khi ngữ cảnh đắt, hoặc giữ ngữ cảnh debug rẻ tới mức dựng nó cũng chẳng sao',
+              'The full deep clone runs on every production request because JavaScript evaluates call arguments before entering <code>emit()</code>. The log line is hidden, but its CPU and memory cost is not; guard expensive context at the call site',
+              'Toàn bộ phép sao chép sâu vẫn chạy trên mọi request ở production vì JavaScript tính đối số trước khi vào <code>emit()</code>. Dòng log thì ẩn đi nhưng chi phí CPU và bộ nhớ vẫn còn, nên hãy chặn ngữ cảnh đắt ngay tại chỗ gọi',
             ),
             B(
-              'The clone plus the serialisation, because the guard only suppresses the WRITE and the record is still built and handed to <code>JSON.stringify</code> before the level is examined — moving the check above the record construction removes both costs',
-              'Phép chép cộng phép tuần tự hoá, vì cái chặn chỉ chặn phần GHI còn bản ghi vẫn được dựng và đưa cho <code>JSON.stringify</code> trước khi mức log được xét — chuyển phép kiểm lên trên chỗ dựng bản ghi là bỏ được cả hai chi phí',
+              'Both the clone and JSON serialization, because the guard only suppresses the write after <code>JSON.stringify</code> finishes; moving the level check above record creation removes both costs',
+              'Cả phép sao chép lẫn tuần tự hóa JSON, vì phép kiểm chỉ chặn bước ghi sau khi <code>JSON.stringify</code> chạy xong; đưa phép kiểm lên trên chỗ dựng bản ghi sẽ bỏ được cả hai chi phí',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'JavaScript evaluates arguments before it calls the function. By the time <code>emit()</code> can look at the level, <code>structuredClone(bigObject)</code> has already run and the result is sitting on the stack waiting to be thrown away. This is the one case where the early-return guard is genuinely not enough, and it is easy to spot once you know the shape: any <code>logger.debug</code> whose context does WORK rather than just naming existing values.',
-            'JavaScript tính các đối số trước khi gọi hàm. Tới lúc <code>emit()</code> nhìn được cái mức thì <code>structuredClone(bigObject)</code> đã chạy xong rồi và kết quả đang nằm trên ngăn xếp chờ bị vứt. Đây đúng là trường hợp mà phép trả về sớm KHÔNG đủ, và nó dễ nhận ra khi đã biết hình dạng: bất kỳ <code>logger.debug</code> nào mà phần ngữ cảnh LÀM VIỆC chứ không chỉ gọi tên các giá trị đã có sẵn.',
+            'JavaScript evaluates arguments before calling the function. By the time <code>emit()</code> checks the level, <code>structuredClone(bigObject)</code> has already executed and allocated a full copy only to throw it away. An early return inside the logger is not enough whenever building the context does real work—either guard at the call site or keep debug context cheap enough that constructing it does not matter.',
+            'JavaScript tính các đối số trước khi gọi hàm. Tới lúc <code>emit()</code> kiểm tra mức log thì <code>structuredClone(bigObject)</code> đã chạy xong và cấp phát cả một bản sao chỉ để vứt đi. Lệnh trả về sớm bên trong logger không đủ mỗi khi việc dựng ngữ cảnh tốn công—hoặc chặn ngay tại chỗ gọi, hoặc giữ ngữ cảnh debug đủ rẻ để dựng lên cũng không đáng kể.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'Why does the log-backpressure failure in lesson 1.5 never appear while you are developing, and always describe production?',
-            'Vì sao cú hỏng nghẽn-ngược của log ở bài 1.5 không bao giờ xuất hiện lúc bạn đang phát triển, mà lại luôn mô tả đúng production?',
+            'Why does the log-backpressure failure in lesson 1.5 rarely appear during local development, yet show up in default containerized production?',
+            'Vì sao lỗi nghẽn ngược của log ở bài 1.5 hiếm khi xuất hiện lúc phát triển ở máy cá nhân, nhưng lại xảy ra trong môi trường container mặc định trên production?',
           ),
           options: [
             B(
-              'Because development runs with a smaller log level filter, so the volume never reaches the threshold at which Node starts buffering; running with <code>LOG_LEVEL=debug</code> locally reproduces the failure exactly',
-              'Vì môi trường phát triển chạy với bộ lọc mức log hẹp hơn nên lượng log không bao giờ chạm ngưỡng mà Node bắt đầu đệm; chạy với <code>LOG_LEVEL=debug</code> ở máy là tái hiện được y hệt',
+              'Because development runs with a stricter log-level filter so output volume stays below the threshold where Node begins buffering; starting the local process with <code>LOG_LEVEL=debug</code> reproduces the same heap growth directly',
+              'Vì môi trường phát triển chạy với bộ lọc mức log chặt hơn nên lượng đầu ra không bao giờ chạm ngưỡng Node bắt đầu đệm; chỉ cần chạy tiến trình ở máy với <code>LOG_LEVEL=debug</code> là tái hiện y hệt hiện tượng phình heap',
             ),
             B(
-              'Because Node writes SYNCHRONOUSLY to a file and to a TTY — the two destinations you have locally — and ASYNCHRONOUSLY to a pipe, buffering in the process heap. In a container, file descriptor 1 is always a pipe held by the Docker daemon, and there is no configuration that makes it a file. So the one destination that can grow without bound is the only one production ever uses',
-              'Vì Node ghi ĐỒNG BỘ vào một file và vào một TTY — đúng hai cái đích bạn có ở máy — và ghi KHÔNG ĐỒNG BỘ vào một ống, đệm lại trong heap của tiến trình. Trong một container thì bộ mô tả file số 1 LUÔN là một cái ống do daemon Docker giữ, và không có cấu hình nào biến nó thành file được. Nên cái đích duy nhất có thể phình vô hạn lại đúng là cái duy nhất production dùng',
+              'On Unix, Node writes synchronously to a TTY or redirected file—typical local outputs—but asynchronously to a pipe, buffering in heap. In a default container run (without <code>tty: true</code> or file redirection), fd 1 is a pipe to Docker',
+              'Trên Unix, Node ghi đồng bộ vào TTY hay file ở máy cá nhân, nhưng ghi bất đồng bộ vào ống và đệm trong heap. Container chạy mặc định (không <code>tty: true</code> hay chuyển ra file) dùng ống làm fd 1 nối tới Docker',
             ),
             B(
-              'Because the failure needs a slow reader, and locally your terminal reads instantly; the destination type is irrelevant — attaching a deliberately slow reader to a file redirect reproduces the same unbounded growth',
-              'Vì cú hỏng cần một bên đọc chậm, mà ở máy thì terminal đọc tức thì; loại đích không liên quan — gắn một bên đọc cố tình chậm vào một phép chuyển hướng ra file cũng tái hiện đúng cái phình vô hạn ấy',
+              'Because the failure only requires a slow reader, and a local terminal drains immediately; the destination type makes no difference, so redirecting stdout to a file on a slow disk produces the exact same unbounded heap buffering',
+              'Vì cú hỏng chỉ cần một bên đọc chậm, mà terminal ở máy đọc tức thì; loại đích không ảnh hưởng, nên chuyển hướng stdout ra một file trên đĩa chậm cũng tạo ra đúng kiểu đệm heap phình vô hạn ấy',
             ),
             B(
-              'Because the Docker daemon applies its own back-pressure to the container, pausing the process when the log driver falls behind, and no such mechanism exists when you run the process directly on your machine',
-              'Vì daemon Docker tự áp nghẽn ngược lên container, tạm dừng tiến trình khi trình ghi log tụt lại, và ở máy bạn chạy trực tiếp thì không có cơ chế nào như thế',
+              'Because the Docker daemon applies container-level backpressure that pauses the Node process whenever its log driver falls behind, whereas running directly on your laptop has no daemon pausing writes',
+              'Vì daemon Docker tự áp nghẽn ngược ở mức container, tạm dừng tiến trình Node mỗi khi trình ghi log tụt lại, còn chạy trực tiếp trên máy cá nhân thì không có daemon nào tạm dừng việc ghi',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'The asymmetry is the whole lesson: three destinations, two of them synchronous and both of them local-only. <code>console.log</code> knows nothing except "write to fd 1"; whether that is a terminal, a file or a pipe was decided outside your program by whoever started it. A slow reader on a pipe means the unwritten text accumulates in YOUR heap — measured at 47.8 MB queued for 400,000 lines, with RSS going 43 → 122 MB, no error, no blocking, and <code>process.stdout.writableNeedDrain</code> sitting at <code>true</code> where almost no application ever reads it.',
-            'Chính sự bất đối xứng đó là toàn bộ bài học: ba cái đích, hai trong số đó đồng bộ và cả hai chỉ có ở máy bạn. <code>console.log</code> không biết gì ngoài "ghi vào fd 1"; còn fd 1 là terminal, là file hay là ống thì đã do người khởi động tiến trình quyết định, ở ngoài chương trình của bạn. Một bên đọc chậm trên một cái ống nghĩa là phần chữ chưa ghi được dồn trong heap CỦA BẠN — đo được 47,8 MB xếp hàng cho 400.000 dòng, RSS đi từ 43 lên 122 MB, không lỗi, không chặn, và <code>process.stdout.writableNeedDrain</code> nằm đó ở giá trị <code>true</code> mà gần như không ứng dụng nào đọc tới.',
+            'The asymmetry is the whole lesson: on Unix, Node writes synchronously to a terminal (TTY) and to a regular file, and asynchronously to a pipe, queuing unwritten chunks in the process heap. <code>console.log</code> only knows "write to fd 1"; whoever starts the process decides what fd 1 points to. While explicit container configurations such as <code>tty: true</code> (<code>docker run -t</code>) or shell redirection (<code>&gt; app.log</code>) can turn fd 1 into a TTY or file, standard containerized production runs attach fd 1 to a pipe read by the container runtime. When that reader falls behind, unwritten bytes pile up in YOUR heap—measured at 47.8 MB queued for 400,000 lines, RSS rising 43 → 122 MB, with no error and <code>process.stdout.writableNeedDrain</code> sitting at <code>true</code> unread.',
+            'Chính sự bất đối xứng đó là toàn bộ bài học: trên Unix, Node ghi đồng bộ vào terminal (TTY) và vào file thường, nhưng ghi bất đồng bộ vào ống và xếp các phần chưa ghi được vào heap của tiến trình. <code>console.log</code> chỉ biết "ghi vào fd 1"; người khởi động tiến trình mới quyết định fd 1 trỏ vào đâu. Dù cấu hình đặc biệt như <code>tty: true</code> (<code>docker run -t</code>) hay chuyển hướng shell (<code>&gt; app.log</code>) có thể đổi fd 1 thành TTY hoặc file, cách chạy container chuẩn trên production nối fd 1 vào một cái ống do runtime đọc. Khi bên đọc tụt lại, dữ liệu chưa thoát dồn trong heap CỦA BẠN—đo được 47,8 MB xếp hàng cho 400.000 dòng, RSS từ 43 lên 122 MB, không báo lỗi và <code>process.stdout.writableNeedDrain</code> nằm ở <code>true</code> mà ít ứng dụng nào kiểm tra.',
           ),
         }),
 
@@ -423,26 +423,26 @@ export default {
           ),
           options: [
             B(
-              'That the driver compresses short lines less effectively than long ones, which is why the ratio falls as the line grows; setting <code>compress: "true"</code> on the logging options flattens the curve and makes 1.62× hold at every length',
-              'Rằng trình ghi nén dòng ngắn kém hiệu quả hơn dòng dài, nên hệ số giảm khi dòng dài ra; đặt <code>compress: "true"</code> trong tuỳ chọn logging sẽ làm phẳng đường cong và giữ 1,62× ở mọi độ dài',
+              'That the driver compresses short lines less effectively than long ones, which is why the ratio falls as the line grows; setting <code>compress: "true"</code> on the logging options flattens the curve and keeps 1.62× at every length',
+              'Rằng trình ghi nén dòng ngắn kém hiệu quả hơn dòng dài nên hệ số giảm khi dòng dài ra; đặt <code>compress: "true"</code> trong tùy chọn logging sẽ làm phẳng đường cong và giữ 1,62× ở mọi độ dài',
             ),
             B(
-              'That 1.62× is a measurement error: three of the four rows disagree with it, so the true constant is the average of the four ratios, about 2.3×, and every disk estimate in the chapter should be multiplied by that instead',
-              'Rằng 1,62× là một phép đo sai: ba trong bốn hàng không khớp với nó, nên hằng số đúng là trung bình của bốn hệ số, khoảng 2,3×, và mọi ước lượng đĩa trong chương phải nhân bằng con số đó',
+              'That 1.62× is a measurement error: three of the four rows disagree with it, so the true constant is the average of the four ratios, about 2.3×, and every disk estimate in the chapter should multiply by that figure instead',
+              'Rằng 1,62× là phép đo sai vì ba trong bốn hàng lệch khỏi nó, nên hằng số đúng là trung bình của bốn hệ số, khoảng 2,3×, và mọi ước lượng dung lượng đĩa trong chương phải nhân với con số đó thay vì 1,62×',
             ),
             B(
-              'That the ratio is dominated by the number of escaped quotes, so it is a property of how many FIELDS your logger emits rather than of how long the line is; a line with no quotes at all should therefore expand by almost nothing',
-              'Rằng hệ số bị chi phối bởi số dấu ngoặc kép bị thoát, nên nó là thuộc tính của việc bộ log phát ra bao nhiêu TRƯỜNG chứ không phải dòng dài bao nhiêu; vậy một dòng không có dấu ngoặc kép nào lẽ ra phải phình gần như không đáng kể',
+              'That the ratio is driven almost entirely by escaped quotes, so it depends on how many JSON fields your logger emits rather than line length; a quote-free plain-text line should therefore expand by almost nothing',
+              'Rằng hệ số bị chi phối gần như hoàn toàn bởi số dấu ngoặc kép bị thoát, tức phụ thuộc số trường JSON bộ log phát ra chứ không theo độ dài dòng; do đó một dòng chữ thuần không có dấu ngoặc kép lẽ ra chỉ phình không đáng kể',
             ),
             B(
-              'That the expansion is not a constant at all: the envelope adds ~70 fixed bytes (<code>"log":</code>, <code>"stream":"stdout"</code> and a nanosecond <code>"time"</code>) plus one byte per escaped quote, so the SHORTER the line the LARGER the factor — and a plain-text line with zero quotes still nearly doubles. 1.62× is true only for that one 157-byte line, and any disk estimate that assumes it is off by whatever your real line length is',
-              'Rằng phần phình hoàn toàn không phải một hằng số: cái phong bì thêm khoảng 70 byte CỐ ĐỊNH (<code>"log":</code>, <code>"stream":"stdout"</code> và một trường <code>"time"</code> tới nano giây) cộng một byte cho mỗi dấu ngoặc kép bị thoát, nên dòng CÀNG NGẮN hệ số CÀNG LỚN — và một dòng chữ thuần không có dấu ngoặc kép nào vẫn phình gần gấp đôi. 1,62× chỉ đúng cho đúng cái dòng 157 byte ấy, và mọi ước lượng đĩa dựa vào nó sẽ lệch đúng bằng độ dài dòng thật của bạn',
+              'Expansion is not a constant: the envelope adds ~70 fixed bytes plus one byte per escaped quote, so shorter lines expand more and even quote-free plain text nearly doubles; 1.62× holds only for that 157-byte line',
+              'Hệ số phình không cố định: phong bì cộng ~70 byte cố định và một byte mỗi dấu ngoặc kép bị thoát, nên dòng càng ngắn phình càng mạnh và chữ thuần vẫn gần gấp đôi; 1,62× chỉ đúng với dòng 157 byte đó',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'The envelope is <code>{"log":"…\\n","stream":"stdout","time":"2026-09-10T14:01:24.765172754Z"}</code> — verbatim from a container on Docker 29.5.3. Two things follow. First, the fixed part is charged even to a line that is not JSON, which is why the 73-byte plain-text row still expands 1.96×. Second, the per-quote byte is charged in proportion to how structured your line is, so a well-fielded log line pays more of it. Neither effect is wrong; the mistake is treating one measured ratio as a constant. Measure your own line, or estimate from the envelope\'s parts.',
-            'Cái phong bì là <code>{"log":"…\\n","stream":"stdout","time":"2026-09-10T14:01:24.765172754Z"}</code> — nguyên văn từ một container trên Docker 29.5.3. Hai điều rút ra. Một, phần cố định bị tính cả cho một dòng không phải JSON, nên hàng chữ thuần 73 byte vẫn phình 1,96×. Hai, cái byte cho mỗi dấu ngoặc kép bị tính tỉ lệ với việc dòng của bạn có cấu trúc tới đâu, nên một dòng log có nhiều trường thì trả phần đó nhiều hơn. Cả hai hiệu ứng đều không sai; cái sai là coi MỘT hệ số đo được như một hằng số. Hãy đo dòng của chính bạn, hoặc ước lượng từ các thành phần của phong bì.',
+            'The envelope is <code>{"log":"…\\n","stream":"stdout","time":"2026-09-10T14:01:24.765172754Z"}</code>—verbatim from a container on Docker 29.5.3, adding ~70 fixed bytes (<code>"log":</code>, <code>"stream":"stdout"</code>, and a nanosecond <code>"time"</code>) plus one byte per escaped quote. First, the fixed part hits non-JSON lines too, which is why the 73-byte plain-text row still expands 1.96×. Second, structured JSON lines also pay per quote. Treating one measured ratio as a universal constant makes disk estimates drift with your real line length; measure your own lines or estimate from the envelope parts.',
+            'Cái phong bì là <code>{"log":"…\\n","stream":"stdout","time":"2026-09-10T14:01:24.765172754Z"}</code>—nguyên văn từ một container trên Docker 29.5.3, cộng thêm khoảng 70 byte cố định (<code>"log":</code>, <code>"stream":"stdout"</code> và trường <code>"time"</code> tới nano giây) cùng một byte cho mỗi dấu ngoặc kép bị thoát. Thứ nhất, phần cố định tính cho cả dòng không phải JSON nên dòng chữ thuần 73 byte vẫn phình 1,96×. Thứ hai, dòng JSON nhiều trường trả thêm phần thoát ngoặc kép. Coi một tỉ lệ đo được như hằng số chung sẽ làm mọi ước lượng đĩa lệch theo độ dài dòng thật của bạn; hãy đo dòng của chính mình hoặc ước lượng từ các thành phần của phong bì.',
           ),
         }),
 
@@ -453,26 +453,26 @@ export default {
           ),
           options: [
             B(
-              'The log driver rotated the file when the deploy pushed it past its size limit, and <code>docker logs</code> reads only the current file, so the earlier history is in a rotated sibling that has to be read directly from <code>/var/lib/docker</code>',
-              'Trình ghi log đã xoay vòng file khi lần deploy đẩy nó vượt giới hạn kích thước, mà <code>docker logs</code> chỉ đọc file hiện hành, nên phần lịch sử trước đó nằm trong một file anh em đã xoay và phải đọc thẳng từ <code>/var/lib/docker</code>',
+              'The log driver rotated the file when the deploy pushed it past its size limit, and <code>docker logs</code> reads only the active file, so the earlier history sits in a rotated sibling under <code>/var/lib/docker</code>',
+              'Trình ghi log đã xoay vòng file khi lần deploy đẩy nó vượt giới hạn kích thước, mà <code>docker logs</code> chỉ đọc file hiện hành, nên phần lịch sử trước đó nằm trong một file đã xoay dưới <code>/var/lib/docker</code>',
             ),
             B(
-              'The deploy changed the image, so the container\'s log format changed with it and <code>docker logs</code> silently skips lines it cannot decode with the current driver; passing <code>--details</code> makes them visible again',
-              'Lần deploy đổi ảnh, nên khuôn log của container đổi theo và <code>docker logs</code> âm thầm bỏ qua những dòng nó không giải mã được bằng trình ghi hiện tại; thêm <code>--details</code> là chúng hiện lại',
+              'The deploy updated the image and changed the container\'s log schema, so <code>docker logs</code> silently skips lines it cannot decode under the new driver metadata; passing <code>--details</code> exposes the older lines again',
+              'Lần deploy cập nhật ảnh và đổi khuôn log của container, nên <code>docker logs</code> âm thầm bỏ qua các dòng không giải mã được theo siêu dữ liệu trình ghi mới; thêm cờ <code>--details</code> sẽ làm các dòng cũ hiện lại',
             ),
             B(
-              'The deploy RECREATED the container. <code>docker logs</code> is not a live tap on your process — it opens <code>/var/lib/docker/containers/&lt;id&gt;/&lt;id&gt;-json.log</code> and prints it. A new container id is a new, empty file, so the log explaining the original failure is now attached to a container that no longer exists. Restarting a container keeps the file; recreating it does not — and that difference is exactly the argument for a shipper',
-              'Lần deploy đã TẠO LẠI container. <code>docker logs</code> không phải một cái vòi cắm sống vào tiến trình của bạn — nó mở <code>/var/lib/docker/containers/&lt;id&gt;/&lt;id&gt;-json.log</code> rồi in ra. Một container id mới là một file MỚI, RỖNG, nên phần log giải thích cú hỏng ban đầu giờ gắn với một container không còn tồn tại. Khởi động lại (restart) thì giữ file; tạo lại (recreate) thì không — và đúng cái khác biệt đó là lý lẽ cho việc dùng một trình thu gom log',
+              'The deploy recreated the container. <code>docker logs</code> reads that container ID\'s <code>-json.log</code> file, so the new container starts with a fresh, empty file and earlier logs vanish with the old one',
+              'Lần deploy đã tạo lại container. <code>docker logs</code> đọc file <code>-json.log</code> gắn với container ID đó, nên container mới bắt đầu bằng một file rỗng mới tinh và log trước đó biến mất cùng container cũ',
             ),
             B(
-              'The <code>--since</code> default is one hour and it filters on Docker\'s own <code>time</code> field rather than your <code>ts</code>, and under a backlog those differ by minutes, so the earlier lines are present but excluded by the default window',
-              'Mặc định của <code>--since</code> là một giờ và nó lọc theo trường <code>time</code> của chính Docker chứ không theo <code>ts</code> của bạn, mà khi có tồn đọng thì hai cái lệch nhau vài phút, nên các dòng trước đó vẫn có mặt nhưng bị cửa sổ mặc định loại ra',
+              'The default <code>--since</code> window is one hour and filters on Docker\'s <code>time</code> field instead of your <code>ts</code>; under a backlog those timestamps diverge by minutes, hiding the earlier lines behind the default cutoff',
+              'Mặc định của <code>--since</code> là một giờ và lọc theo trường <code>time</code> của Docker thay vì <code>ts</code> của bạn; khi có tồn đọng hai mốc này lệch nhau nhiều phút, khiến các dòng trước đó bị ngưỡng mặc định che khuất',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'This is the failure that catches people in the middle of an incident: you deploy to try a fix and delete the evidence in the same motion. The <code>--since</code> point in option D is real and worth knowing (Docker\'s <code>time</code> is when the daemon read the line, your <code>ts</code> is when you wrote it, and under a backlog they differ), but it is not what empties the file. Neither is rotation, which renames rather than discards. Only a recreate gives you a brand-new inode with nothing in it.',
-            'Đây là cú hỏng bắt người ta ngay giữa một sự cố: bạn deploy để thử sửa và xoá luôn bằng chứng trong cùng một động tác. Ý ở lựa chọn D là có thật và đáng biết (trường <code>time</code> của Docker là lúc daemon ĐỌC được dòng, còn <code>ts</code> của bạn là lúc bạn GHI, và khi có tồn đọng thì hai cái lệch nhau), nhưng nó không phải thứ làm rỗng file. Xoay vòng cũng không, vì xoay vòng là đổi tên chứ không vứt. Chỉ có tạo lại container mới cho bạn một inode mới tinh, rỗng không.',
+            '<code>docker logs</code> is not a live tap—it opens <code>/var/lib/docker/containers/&lt;id&gt;/&lt;id&gt;-json.log</code>. Restarting a container keeps that file, whereas recreating it during a deploy gives you a new container ID and an empty inode, deleting the evidence of the original failure in the same motion—which is the core argument for shipping logs off the container. The <code>--since</code> timestamp drift in option D is real under a backlog, and rotation renames older files, but neither empties the current container\'s log at deploy time.',
+            '<code>docker logs</code> không phải một cái vòi cắm sống—nó mở <code>/var/lib/docker/containers/&lt;id&gt;/&lt;id&gt;-json.log</code>. Khởi động lại (restart) container thì giữ file, còn tạo lại (recreate) khi deploy sinh ra container ID mới cùng một inode rỗng, vô tình xóa luôn bằng chứng của sự cố ban đầu—và đó chính là lý lẽ cốt lõi để dùng trình thu gom đẩy log ra khỏi container. Độ lệch dấu thời gian của <code>--since</code> ở lựa chọn D có thật khi tồn đọng, còn xoay vòng chỉ đổi tên file cũ; không cái nào làm rỗng log của container mới như việc tạo lại.',
           ),
         }),
 
@@ -483,26 +483,26 @@ export default {
           ),
           options: [
             B(
-              'Because the default is not retroactive: an existing container keeps the driver options it was CREATED with, and only a recreate picks up the new default — a restart is not enough. Once it applies you get a CEILING rather than a cleanup job: the daemon enforces the limit at write time, so three files of 50 MB is a hard 150 MB per container, known in advance instead of discovered',
-              'Vì mặc định ấy không có hiệu lực hồi tố: một container đang tồn tại giữ nguyên các tuỳ chọn trình ghi mà nó được TẠO RA cùng, và chỉ khi TẠO LẠI nó mới nhận mặc định mới — khởi động lại là không đủ. Khi đã có hiệu lực thì bạn nhận được một cái TRẦN chứ không phải một việc dọn dẹp: daemon áp giới hạn ngay lúc ghi, nên ba file 50 MB là một trần cứng 150 MB cho mỗi container, biết trước chứ không phải phát hiện ra',
+              'Daemon defaults are not retroactive: existing containers keep the log options they were created with until recreated—restarting is not enough. Once active, rotation enforces a hard per-container ceiling at write time (3 × 50 MB = 150 MB)',
+              'Mặc định của daemon không có hiệu lực hồi tố: container cũ giữ nguyên cấu hình lúc tạo cho tới khi được tạo lại, khởi động lại là chưa đủ. Khi đã áp dụng, xoay vòng tạo trần cứng theo từng container ngay lúc ghi (3 × 50 MB = 150 MB)',
             ),
             B(
-              'Because <code>compress: "true"</code> is not a valid option for the json-file driver, so the daemon rejected the whole <code>log-opts</code> block and fell back to no options at all; removing that key makes the other two take effect on the next restart of any container',
-              'Vì <code>compress: "true"</code> không phải tuỳ chọn hợp lệ của trình ghi json-file, nên daemon từ chối cả khối <code>log-opts</code> và quay về không có tuỳ chọn nào; bỏ khoá đó đi thì hai tuỳ chọn còn lại có hiệu lực ở lần khởi động lại kế tiếp của bất kỳ container nào',
+              '<code>compress: "true"</code> is invalid for <code>json-file</code>, so the daemon rejected the whole <code>log-opts</code> block and fell back to empty options; removing it applies the other two on the next container restart',
+              '<code>compress: "true"</code> không hợp lệ với <code>json-file</code> nên daemon bỏ cả khối <code>log-opts</code> và quay về map rỗng; xóa khóa đó đi thì hai tùy chọn còn lại có hiệu lực ở lần khởi động lại kế tiếp',
             ),
             B(
-              'Because <code>docker inspect</code> reports the options that were written in the compose file, not the ones in force; the daemon default IS applied and the empty map simply means "nothing overrode the default", which is the state you wanted',
-              'Vì <code>docker inspect</code> báo lại các tuỳ chọn được ghi trong file compose chứ không phải các tuỳ chọn đang có hiệu lực; mặc định của daemon CÓ được áp và cái map rỗng chỉ có nghĩa là "không có gì đè lên mặc định", tức đúng trạng thái bạn muốn',
+              '<code>docker inspect</code> only shows options written in the compose file, not daemon defaults; the new setting is already active and an empty map just means nothing overrode the host default',
+              '<code>docker inspect</code> chỉ hiện tùy chọn ghi trong file compose chứ không hiện mặc định của daemon; cấu hình mới đã chạy rồi và map rỗng chỉ báo rằng không có gì ghi đè mặc định của máy',
             ),
             B(
-              'Because the daemon-wide setting applies only to containers started outside compose; anything compose creates inherits the compose project defaults instead, so the options have to be repeated in a <code>logging:</code> block on every service',
-              'Vì cấu hình cấp daemon chỉ áp cho các container khởi động ngoài compose; thứ gì do compose tạo ra thì thừa kế mặc định của dự án compose, nên các tuỳ chọn phải được lặp lại trong một khối <code>logging:</code> ở từng service',
+              'Daemon-wide logging settings apply only to standalone containers; anything launched by compose inherits compose project defaults instead, so you must repeat a <code>logging:</code> block on every service',
+              'Cấu hình logging cấp daemon chỉ áp cho container chạy lẻ; mọi container do compose tạo sẽ kế thừa mặc định riêng của compose, nên bắt buộc phải lặp lại khối <code>logging:</code> ở từng service',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'Two things that look similar and are not. Rotation is a ceiling the daemon enforces continuously at write time; a weekly cron that truncates anything over 200 MB is a cleanup job that runs long after the disk is gone, and it destroys the very log most likely to explain why the file grew. And note the second non-retroactive fact: the setting does not shrink a file that is already 4 GB, because rotation triggers on the next write crossing the threshold and renames rather than shrinks.',
-            'Hai thứ nhìn giống nhau mà không phải một. Xoay vòng là một cái TRẦN do daemon áp liên tục ngay lúc ghi; còn một cron hàng tuần cắt trắng mọi file trên 200 MB là một việc dọn dẹp chạy sau khi đĩa đã mất từ lâu, và nó phá huỷ đúng cái log nhiều khả năng giải thích được vì sao file phình. Và để ý dữ kiện không-hồi-tố thứ hai: cấu hình ấy không làm nhỏ lại một file đã 4 GB, vì xoay vòng chỉ kích hoạt ở lần ghi kế tiếp vượt ngưỡng, và nó ĐỔI TÊN chứ không thu nhỏ.',
+            'Rotation is a ceiling the daemon enforces continuously at write time, known in advance rather than discovered after disk exhaustion; by contrast, a weekly cron truncating files over 200 MB runs too late and destroys the log explaining why the file grew. Also note the second non-retroactive fact: enabling rotation does not shrink an existing 4 GB file—rotation triggers on the next write crossing the limit and renames rather than shrinks.',
+            'Xoay vòng là một cái trần do daemon áp liên tục ngay lúc ghi, biết trước thay vì đợi đầy đĩa mới phát hiện; ngược lại, một cron hàng tuần cắt trắng file trên 200 MB vừa chạy quá muộn vừa phá hủy đúng phần log giải thích vì sao file phình. Cũng lưu ý chi tiết không-hồi-tố thứ hai: bật xoay vòng không thu nhỏ một file đã 4 GB—xoay vòng chỉ kích hoạt ở lần ghi kế tiếp vượt ngưỡng và thực hiện đổi tên chứ không co nhỏ file.',
           ),
         }),
 
@@ -521,26 +521,26 @@ export default {
           ),
           options: [
             B(
-              'It means retention can be set to forever at negligible cost, since a year of history compresses to roughly the size a month of raw logs takes today and storage is the cheapest part of the stack; the only remaining limit is the index, which grows with distinct label values rather than with bytes',
-              'Nó có nghĩa là có thể đặt thời gian giữ log thành vĩnh viễn với chi phí không đáng kể, vì một năm lịch sử nén lại chỉ cỡ một tháng log thô hôm nay, mà lưu trữ là phần rẻ nhất của cả hệ; giới hạn duy nhất còn lại là cái chỉ mục, thứ phình theo số giá trị nhãn riêng biệt chứ không theo số byte',
+              'Retention can be set to forever at negligible cost, because a year of compressed logs takes roughly the space of a month of raw logs today; the only practical ceiling left is index size, which depends on distinct labels rather than bytes',
+              'Có thể đặt thời gian giữ log thành vĩnh viễn với chi phí không đáng kể, vì một năm log nén chỉ tốn cỡ một tháng log thô hôm nay; trần thực tế duy nhất còn lại là kích thước chỉ mục, vốn phụ thuộc số nhãn riêng biệt chứ không theo số byte',
             ),
             B(
-              'It means compression should be turned OFF, because the CPU spent achieving 12× costs more per month than the disk it saves on a VPS this size, and the shipper is the process least able to spare a core; measure the shipper\'s CPU before and after and keep whichever setting leaves more headroom',
-              'Nó có nghĩa là nên TẮT nén, vì phần CPU bỏ ra để đạt 12× tốn tiền hơn phần đĩa tiết kiệm được trên một VPS cỡ này, mà trình thu gom lại là tiến trình ít dư một nhân nhất; hãy đo CPU của trình thu gom trước và sau rồi giữ lấy cấu hình nào để lại nhiều chỗ trống hơn',
+              'Compression should be turned off, because the CPU spent reaching 12× costs more per month than the disk saved on a small VPS, and the shipper has the least CPU headroom; benchmark shipper CPU and keep whichever leaves more margin',
+              'Nên tắt nén, vì phần CPU tiêu tốn để đạt 12× đắt hơn dung lượng đĩa tiết kiệm được trên một VPS cỡ nhỏ, mà trình thu gom lại dư ít CPU nhất; hãy đo CPU của trình thu gom trước và sau rồi giữ cấu hình chừa nhiều dư địa hơn',
             ),
             B(
-              'It changes WHERE the logs live, not how long you keep them: the same thirty days is tens of gigabytes uncompressed on the local disk, because Docker\'s json-file writes uncompressed, and a few gigabytes in a store that compresses chunks. And since a managed log store bills per GB INGESTED rather than stored, the lever that actually moves the bill is VOLUME — dropping debug, one completion line instead of one per layer, and not logging successful health probes',
-              'Nó làm đổi chỗ log SỐNG Ở ĐÂU, chứ không phải giữ bao lâu: cùng ba mươi ngày ấy là hàng chục gigabyte chưa nén trên đĩa cục bộ, vì json-file của Docker ghi KHÔNG nén, và chỉ vài gigabyte trong một kho biết nén từng khối. Và vì một kho log có người vận hành tính tiền theo GB NẠP VÀO chứ không phải GB lưu, cái cần gạt thật sự làm đổi hoá đơn là LƯỢNG — bỏ debug, một dòng hoàn tất thay vì một dòng mỗi tầng, và không ghi log những lượt thăm dò sức khoẻ thành công',
+              'It changes where logs live, not retention: compressed chunk storage uses over 10× less disk than Docker\'s default uncompressed local files. Since many managed stores bill mainly per GB ingested, cutting volume is what moves the bill',
+              'Nó đổi nơi log sống chứ không quyết định giữ bao lâu: kho nén theo khối tốn ít hơn trên 10 lần so với file mặc định chưa nén của Docker. Vì nhiều kho quản lý tính phí chủ yếu theo GB nạp vào, giảm lượng log mới làm đổi hóa đơn',
             ),
             B(
-              'It means the local rotation limits can be relaxed, because <code>compress: "true"</code> applies the same 12× to the current file as well as the rotated ones, so a 50 MB limit is really 600 MB of history and <code>docker logs</code> can serve a whole day from disk without a shipper',
-              'Nó có nghĩa là có thể nới các giới hạn xoay vòng cục bộ, vì <code>compress: "true"</code> áp đúng hệ số 12× ấy cho cả file hiện hành lẫn các file đã xoay, nên một giới hạn 50 MB thật ra là 600 MB lịch sử và <code>docker logs</code> phục vụ được nguyên một ngày từ đĩa mà không cần trình thu gom',
+              'Local rotation limits can be relaxed because <code>compress: "true"</code> applies the same 12× ratio to both the active file and rotated files, turning a 50 MB cap into roughly 600 MB of local history',
+              'Có thể nới giới hạn xoay vòng cục bộ vì <code>compress: "true"</code> áp đúng tỉ lệ 12× cho cả file đang ghi lẫn file đã xoay, biến mức trần 50 MB thành khoảng 600 MB lịch sử cục bộ',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'Structured logs are the most compressible data you will ever store — the same twenty field names repeat on every line and the values come from small sets — which is exactly why the ratio is so high and exactly why it does NOT settle the retention question. Two numbers matter for two different decisions: the uncompressed figure is what your local disk needs, the compressed figure is what the store needs. Option D is wrong on a detail worth knowing: <code>compress</code> gzips the files that have already been ROTATED, never the one currently being written.',
-            'Log có cấu trúc là loại dữ liệu dễ nén nhất bạn từng lưu — vẫn hai mươi cái tên trường ấy lặp trên mọi dòng và các giá trị đến từ những tập nhỏ — nên hệ số mới cao đến thế, và cũng chính vì thế nó KHÔNG giải quyết câu hỏi giữ bao lâu. Hai con số phục vụ hai quyết định khác nhau: con số chưa nén là thứ đĩa cục bộ của bạn cần, con số đã nén là thứ cái kho cần. Lựa chọn D sai ở một chi tiết đáng biết: <code>compress</code> gzip các file ĐÃ XOAY VÒNG, không bao giờ đụng tới file đang được ghi.',
+            'Structured logs compress extraordinarily well because the same field names repeat on every line, so two different numbers govern two different decisions: uncompressed size governs local disk (Docker\'s <code>json-file</code> writes uncompressed by default, and even with <code>compress: "true"</code> only rotated files are gzipped—never the active file), while compressed chunk size governs long-term storage. Because many hosted log platforms bill primarily on ingestion volume rather than compressed bytes stored, the real cost levers are cutting volume: dropping debug, emitting one completion line per request, and skipping successful health probes.',
+            'Log có cấu trúc nén cực tốt vì vẫn những tên trường đó lặp trên mọi dòng, nên hai con số khác nhau quyết định hai việc khác nhau: kích thước chưa nén quyết định đĩa cục bộ (<code>json-file</code> của Docker mặc định ghi không nén, và kể cả khi bật <code>compress: "true"</code> thì chỉ file ĐÃ XOAY mới được gzip—không bao giờ nén file đang ghi), còn kích thước sau nén quyết định dung lượng lưu trữ dài hạn. Vì nhiều nền tảng log quản lý tính tiền chủ yếu theo lượng dữ liệu nạp vào hơn là số byte nén nằm trên đĩa, cần gạt giảm hóa đơn thật sự là giảm lượng log: bỏ debug, ghi một dòng hoàn tất cho mỗi request và bỏ qua các lượt kiểm tra sức khỏe thành công.',
           ),
         }),
 
@@ -551,26 +551,26 @@ export default {
           ),
           options: [
             B(
-              'At-least-once means a line can arrive TWICE when an acknowledgement is lost, so a count of log lines is an estimate rather than a measurement. If you need an exact count of something, that is a metric — a counter incremented in the request path, before any shipping happens — not a log query. It is also the wrong pillar for a second reason: the query scans, so it gets slower exactly as traffic grows, and a flaky alert gets muted',
-              'Giao ít-nhất-một-lần nghĩa là một dòng có thể tới HAI LẦN khi một lời xác nhận bị mất, nên một phép ĐẾM dòng log là một ước lượng chứ không phải một phép đo. Cần một con số ĐẾM chính xác thì đó là một chỉ số — một counter tăng ngay trong đường request, trước khi có bất kỳ chuyện thu gom nào — chứ không phải một truy vấn log. Nó còn sai trụ cột vì một lý do thứ hai: truy vấn phải QUÉT, nên nó chậm dần đúng theo đà lưu lượng tăng, và một cảnh báo chập chờn thì bị tắt tiếng',
+              'At-least-once means a retry can deliver a line twice, so a log count is an estimate rather than a measurement. Exact counts belong in an in-process counter metric, and scanning logs also slows down as traffic grows',
+              'Giao ít-nhất-một-lần nghĩa là dòng gửi lại có thể tới hai lần, nên đếm dòng log chỉ là ước lượng. Đếm chính xác cần counter ngay trong tiến trình, còn quét log sẽ chậm dần khi lưu lượng tăng',
             ),
             B(
-              'At-least-once means lines can be REORDERED relative to each other, so a five-minute window can contain lines written six minutes ago and miss lines written four minutes ago; widening the window to fifteen minutes removes the effect and makes the count exact',
-              'Giao ít-nhất-một-lần nghĩa là các dòng có thể bị ĐẢO THỨ TỰ so với nhau, nên một cửa sổ năm phút có thể chứa những dòng ghi từ sáu phút trước và bỏ sót những dòng ghi bốn phút trước; nới cửa sổ lên mười lăm phút là hết hiệu ứng đó và phép đếm thành chính xác',
+              'At-least-once means log lines can arrive out of order, so a five-minute window includes six-minute-old entries while missing four-minute-old ones; widening the alert window to fifteen minutes eliminates the skew and makes the count exact',
+              'Giao ít-nhất-một-lần nghĩa là các dòng log có thể tới sai thứ tự, nên cửa sổ năm phút dính dòng từ sáu phút trước và sót dòng từ bốn phút trước; nới cửa sổ cảnh báo lên mười lăm phút sẽ hết lệch và làm phép đếm chính xác',
             ),
             B(
-              'There is no objection: duplicates are rare enough in practice to be within the noise of any threshold you would set, and counting log lines is the standard way to build an error-rate alert when you do not yet run Prometheus',
-              'Không có gì để phản đối: trong thực tế bản trùng hiếm tới mức nằm trong khoảng nhiễu của bất kỳ ngưỡng nào bạn đặt, và đếm dòng log là cách tiêu chuẩn để dựng một cảnh báo tỉ lệ lỗi khi bạn chưa chạy Prometheus',
+              'There is no real objection: duplicate deliveries are rare enough to fall below normal alert thresholds, and counting error log lines is the standard way to alert when Prometheus is not deployed yet',
+              'Không có gì đáng phản đối: bản gửi trùng trong thực tế đủ hiếm để nằm dưới ngưỡng cảnh báo thông thường, và đếm dòng log lỗi là cách tiêu chuẩn để tạo cảnh báo khi bạn chưa triển khai Prometheus',
             ),
             B(
-              'At-least-once applies only to the transport between the shipper and the store; the store itself deduplicates on ingest using the line hash and the timestamp, so the count is exact and the real objection is only about query cost',
-              'Giao ít-nhất-một-lần chỉ áp cho đoạn vận chuyển giữa trình thu gom và kho; bản thân cái kho khử trùng lặp ngay lúc nạp bằng băm của dòng cộng dấu thời gian, nên phép đếm là chính xác và phản đối thật sự chỉ nằm ở chi phí truy vấn',
+              'At-least-once only affects the network hop; every log store automatically deduplicates all retried lines on ingest and guarantees exact-once counts, so the only valid objection to this alert is query latency',
+              'Giao ít-nhất-một-lần chỉ ảnh hưởng chặng mạng; mọi kho log đều tự động khử trùng lặp toàn bộ dòng gửi lại lúc nạp và bảo đảm số đếm đúng-một-lần, nên phản đối hợp lý duy nhất với cảnh báo này chỉ là độ trễ truy vấn',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'Exactly-once is not on offer for logs, at any price, from anyone — anyone claiming it is describing at-least-once plus deduplication somewhere. So your queries must tolerate duplicates, and the practical consequence is precise: a count of log lines is an estimate. This is one of the clearest cases where knowing which pillar answers which question saves you from building the wrong thing, and it is the same trap as using logs as a metrics store: it works at first, then the search that took two seconds takes ninety, then the alert times out, then it gets muted.',
-            'Giao ĐÚNG-MỘT-LẦN không có bán cho log, ở bất kỳ giá nào, từ bất kỳ ai — ai nói có là đang mô tả giao ít-nhất-một-lần cộng thêm khử trùng lặp ở đâu đó. Nên mọi truy vấn của bạn phải chịu được bản trùng, và hệ quả thực dụng rất rõ: một phép đếm dòng log là một ước lượng. Đây là một trong những ca rõ nhất cho thấy biết trụ cột nào trả lời câu hỏi nào sẽ cứu bạn khỏi dựng nhầm thứ, và nó cũng chính là cái bẫy dùng log làm kho chỉ số: lúc đầu chạy được, rồi phép tìm kiếm hai giây thành chín mươi giây, rồi cảnh báo hết giờ, rồi nó bị tắt tiếng.',
+            'True exactly-once delivery is not on offer for log pipelines; anyone promising it means at-least-once plus best-effort deduplication. Even stores such as Loki that suppress identical-timestamp, identical-line duplicates within the same stream do not provide an exact-once counting contract across re-timestamped retries, multiple streams, or pipeline drops. So a log-line count is always an estimate, and scanning logs gets slower as traffic rises until flaky alerts time out and get muted. If you need an exact count, increment a Counter metric in the request path before shipping.',
+            'Hợp đồng giao đúng-một-lần thật sự không có sẵn cho đường ống log; nơi nào hứa như vậy đều là giao ít-nhất-một-lần kèm khử trùng lặp mức cố gắng tốt nhất. Ngay cả những kho như Loki có bỏ qua bản ghi trùng hệt cả dấu thời gian lẫn nội dung trong cùng một luồng cũng không bảo đảm phép đếm đúng-một-lần trước các lần gửi lại bị gắn dấu thời gian mới, khác luồng, hay mất dòng khi nghẽn. Vì vậy đếm dòng log luôn chỉ là ước lượng, và việc quét log chậm dần theo lưu lượng tới khi cảnh báo hết giờ rồi bị tắt tiếng. Cần số đếm chính xác thì tăng một chỉ số Counter ngay trên đường request trước khi thu gom.',
           ),
         }),
 
@@ -587,26 +587,26 @@ export default {
           ),
           options: [
             B(
-              'Because <code>level</code> is a high-cardinality label while <code>container</code> is bounded, so B selects far more distinct streams; keeping <code>level</code> out of the label set and extracting it with <code>| json</code> at query time makes B as cheap as A',
-              'Vì <code>level</code> là một nhãn có lực lượng lớn còn <code>container</code> thì có chặn, nên B chọn nhiều luồng riêng biệt hơn hẳn; bỏ <code>level</code> khỏi tập nhãn và rút nó ra bằng <code>| json</code> lúc truy vấn sẽ làm B rẻ ngang A',
+              '<code>level</code> is a high-cardinality label while <code>container</code> is bounded, so B fans out across far more distinct streams; dropping <code>level</code> from labels and parsing it with <code>| json</code> makes B as cheap as A',
+              '<code>level</code> là nhãn có lực lượng cao còn <code>container</code> có chặn nên B chọn nhiều luồng riêng biệt hơn hẳn; bỏ <code>level</code> khỏi tập nhãn và rút nó bằng <code>| json</code> lúc truy vấn sẽ làm B rẻ ngang A',
             ),
             B(
-              'Because the first selector in B pins nothing but the level, so it selects that label across ALL containers and ALL jobs. Labels are indexed and line content is not, so the line filter after it has to scan every byte of every selected stream — on a shared store that can be thousands of streams and hundreds of gigabytes. The query is short; the bill is not. The rule of thumb is that the FIRST selector should always pin the container or the job, and everything else narrows from there',
-              'Vì bộ chọn đầu tiên của B không ghim gì ngoài cái mức log, nên nó chọn cái nhãn ấy trên TOÀN BỘ container và TOÀN BỘ job. Nhãn thì được đánh chỉ mục còn nội dung dòng thì không, nên bộ lọc dòng đứng sau phải QUÉT từng byte của từng luồng đã chọn — trên một kho dùng chung thì đó có thể là hàng nghìn luồng và hàng trăm gigabyte. Truy vấn thì ngắn, hoá đơn thì không. Luật ngón tay cái là bộ chọn ĐẦU TIÊN phải luôn ghim container hoặc job, rồi mọi thứ khác thu hẹp dần từ đó',
+              'B pins only <code>level</code>, so it matches across every container and job. Because Loki indexes labels—not line content—the line filter must scan every byte of all selected streams; always pin container or job first',
+              'B chỉ ghim <code>level</code> nên chọn luồng ở mọi container và job. Vì Loki không đánh chỉ mục nội dung dòng, bộ lọc phải quét hết các luồng khớp; hãy ghim container hoặc job trước',
             ),
             B(
-              'Because <code>|=</code> is a substring match rather than a regular expression, so B matches the word "notes" inside JSON field NAMES as well as values and returns a far larger result set than the author intended; using <code>| json | msg=~"notes"</code> narrows it correctly',
-              'Vì <code>|=</code> là phép khớp chuỗi con chứ không phải biểu thức chính quy, nên B khớp cả chữ "notes" nằm trong TÊN trường JSON lẫn trong giá trị và trả về tập kết quả lớn hơn nhiều so với ý tác giả; dùng <code>| json | msg=~"notes"</code> mới thu hẹp đúng',
+              '<code>|=</code> does a raw substring match instead of a field match, so B hits the word "notes" inside JSON keys as well as values and returns far more rows than intended; switching to <code>| json | msg=~"notes"</code> fixes the cost',
+              '<code>|=</code> khớp chuỗi con thô thay vì khớp theo trường nên B trúng cả chữ "notes" nằm trong tên khóa JSON lẫn giá trị và trả về nhiều dòng hơn dự kiến; đổi sang <code>| json | msg=~"notes"</code> sẽ hết tốn kém',
             ),
             B(
-              'Because B has no time range, so Loki applies its maximum retention window by default; adding an explicit range selector such as <code>[1h]</code> bounds the scan and makes the two queries equivalent in cost',
-              'Vì B không có khoảng thời gian, nên Loki áp cửa sổ giữ log tối đa của nó theo mặc định; thêm một bộ chọn khoảng như <code>[1h]</code> sẽ chặn phần quét lại và làm hai truy vấn tốn ngang nhau',
+              'B specifies no time range, so Loki defaults to its full retention period; adding an explicit range such as <code>[1h]</code> bounds the scan and makes both queries cost the same',
+              'B không ghi khoảng thời gian nên Loki quét toàn bộ thời gian lưu trữ mặc định; thêm bộ chọn khoảng như <code>[1h]</code> sẽ chặn phạm vi quét và làm hai truy vấn tốn ngang nhau',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'Every LogQL query is: pick streams by label, then grep inside them — and the labels decide how much data the grep has to touch. This is a deliberate design: Loki is cheap because it does NOT build a full-text index, and you pay for that by choosing labels that partition your data usefully. <strong>Suy luận theo tài liệu Grafana, chưa chạy được</strong> — no Loki instance was stood up for this exam, so this question asks about query semantics rather than about a measured timing.',
-            'Mọi truy vấn LogQL đều là: chọn luồng theo nhãn, rồi grep bên trong chúng — và chính các nhãn quyết định phép grep phải sờ tới bao nhiêu dữ liệu. Đây là một thiết kế có chủ ý: Loki rẻ vì nó KHÔNG dựng chỉ mục toàn văn, và cái giá bạn trả là phải chọn được những cái nhãn chia dữ liệu ra một cách hữu ích. <strong>Suy luận theo tài liệu Grafana, chưa chạy được</strong> — không có bản Loki nào được dựng cho đề này, nên câu này hỏi NGỮ NGHĨA truy vấn chứ không hỏi một con số đo được.',
+            'Every LogQL query picks streams by indexed labels, then greps inside those streams—so on a shared store, pinning only <code>level</code> can fan out across thousands of streams and hundreds of gigabytes. A short query can still carry a huge scan bill. Loki stays cheap because it does NOT build a full-text index, so your first selector should always pin the container or job and narrow from there. <strong>Suy luận theo tài liệu Grafana, chưa chạy được</strong> — no Loki instance was stood up for this exam, so this question asks about query semantics rather than a measured timing.',
+            'Mọi truy vấn LogQL đều chọn luồng theo nhãn đã đánh chỉ mục rồi mới grep bên trong chúng—nên trên một kho dùng chung, chỉ ghim mỗi <code>level</code> có thể kéo vào hàng nghìn luồng và hàng trăm gigabyte. Truy vấn ngắn nhưng chi phí quét vẫn rất lớn. Loki rẻ vì KHÔNG dựng chỉ mục toàn văn, nên bộ chọn đầu tiên phải luôn ghim container hoặc job rồi mới thu hẹp dần. <strong>Suy luận theo tài liệu Grafana, chưa chạy được</strong> — không có bản Loki nào được dựng cho đề này, nên câu này hỏi ngữ nghĩa truy vấn chứ không hỏi số đo thời gian.',
           ),
         }),
         // ── Chương 3 — nối ngữ cảnh ──────────────────────────────────────
@@ -631,26 +631,26 @@ export default {
           ),
           options: [
             B(
-              'B works identically to A. <code>run()</code> registers the store against the current async resource, and every continuation created afterwards inherits it, so calling <code>next()</code> on the following line is inside the same async chain',
-              'B chạy y hệt A. <code>run()</code> đăng ký cái store lên tài nguyên bất đồng bộ hiện hành, và mọi phần tiếp nối tạo ra sau đó đều thừa kế nó, nên gọi <code>next()</code> ở dòng kế tiếp vẫn nằm trong cùng chuỗi bất đồng bộ',
+              'B behaves identically to A: <code>run()</code> binds the store to the current async resource and every subsequent continuation inherits it, so invoking <code>next()</code> on the following line stays inside the same async context',
+              'B chạy y hệt A: <code>run()</code> gắn store vào tài nguyên bất đồng bộ hiện hành và mọi phần tiếp nối tạo sau đó đều thừa kế nó, nên gọi <code>next()</code> ở dòng kế tiếp vẫn nằm trong cùng ngữ cảnh bất đồng bộ',
             ),
             B(
-              'B throws at runtime, because <code>run()</code> requires the callback to be the continuation of the request and an empty arrow function returns immediately, leaving the store attached to a resource that has already been destroyed',
-              'B ném lỗi lúc chạy, vì <code>run()</code> đòi callback phải chính là phần tiếp nối của request, mà một hàm mũi tên rỗng thì trả về ngay, để cái store gắn vào một tài nguyên đã bị huỷ',
+              'B throws at runtime because <code>run()</code> requires its callback to remain pending across the request; an empty arrow function returns at once and leaves the store pointing at a destroyed async resource',
+              'B ném lỗi lúc chạy vì <code>run()</code> đòi callback phải giữ trạng thái chờ xuyên suốt request; một hàm mũi tên rỗng trả về ngay lập tức và để store trỏ vào một tài nguyên bất đồng bộ đã bị hủy',
             ),
             B(
-              'B attaches the store to the response instead of the request, so every log line written after <code>res.on(&quot;finish&quot;)</code> has the id and everything before it does not — which is why the request-completion line looks correct while the lines that would explain a failure do not',
-              'B gắn cái store vào response thay vì vào request, nên mọi dòng log ghi sau <code>res.on(&quot;finish&quot;)</code> đều có id còn mọi dòng trước đó thì không — và đó là lý do dòng "request completed" trông có vẻ đúng trong khi những dòng lẽ ra giải thích được cú hỏng thì không',
+              'B binds the store to the response object rather than the request, so lines emitted after <code>res.on(&quot;finish&quot;)</code> include the id while earlier handler lines lack it—making completion logs look fine while error logs lose it',
+              'B gắn store vào đối tượng response thay vì request, nên các dòng phát ra sau <code>res.on(&quot;finish&quot;)</code> đều có id còn các dòng trong handler trước đó bị thiếu—khiến log hoàn tất trông đúng nhưng log lỗi mất id',
             ),
             B(
-              'B opens the store\'s scope and closes it on the same line, so <code>next()</code> — and therefore every later middleware, the router, the handler, every service it awaits and the error handler — runs OUTSIDE it and <code>getStore()</code> returns <code>undefined</code> everywhere. Passing <code>next</code> INTO <code>run()</code> is the whole trick: the rest of the request is called from inside the store\'s scope',
-              'B mở phạm vi của cái store rồi đóng luôn nó ngay trên cùng một dòng, nên <code>next()</code> — và do đó mọi middleware sau, bộ định tuyến, handler, mọi service nó await và cả bộ xử lý lỗi — chạy BÊN NGOÀI nó và <code>getStore()</code> trả về <code>undefined</code> ở khắp nơi. Truyền <code>next</code> VÀO TRONG <code>run()</code> chính là toàn bộ cái mẹo: phần còn lại của request được gọi từ bên trong phạm vi của cái store',
+              'B opens and closes the store on the same line, so <code>next()</code> and the rest of the request run outside it and <code>getStore()</code> returns <code>undefined</code> everywhere; pass <code>next</code> into <code>run()</code>',
+              'B mở rồi đóng phạm vi store ngay trên cùng một dòng, nên <code>next()</code> và toàn bộ phần còn lại của request chạy ngoài nó khiến <code>getStore()</code> trả về <code>undefined</code> ở mọi nơi; cần truyền thẳng <code>next</code> vào <code>run()</code>',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'The store follows the async CHAIN, and a chain has to start somewhere. <code>run(store, cb)</code> means "everything <code>cb</code> calls, and everything THOSE call, synchronously or not, sees this store". If <code>cb</code> is an empty function then the chain contains nothing. The failure mode is the friendly one — a missing field rather than a wrong one — but it is also completely silent, because a logger that adds <code>requestId</code> only when the context exists will happily write lines without it forever.',
-            'Cái store đi theo CHUỖI bất đồng bộ, và một cái chuỗi thì phải bắt đầu ở đâu đó. <code>run(store, cb)</code> nghĩa là "mọi thứ mà <code>cb</code> gọi, và mọi thứ mà NHỮNG CÁI ĐÓ gọi, đồng bộ hay không, đều thấy cái store này". Nếu <code>cb</code> là một hàm rỗng thì cái chuỗi ấy chẳng chứa gì. Kiểu hỏng này còn là kiểu tử tế — thiếu một trường chứ không phải sai một trường — nhưng nó cũng hoàn toàn im lặng, vì một bộ log chỉ thêm <code>requestId</code> khi có ngữ cảnh sẽ vui vẻ ghi ra những dòng thiếu nó mãi mãi.',
+            'The store follows the async chain started inside <code>run(store, cb)</code>: everything <code>cb</code> calls—later middlewares, router, handler, awaited services, and error handler—sees the store. Passing <code>next</code> into <code>run()</code> is the whole trick. With an empty callback, the scope ends immediately and the failure is completely silent: a logger that attaches <code>requestId</code> only when a store exists will simply emit lines without it forever.',
+            'Cái store đi theo chuỗi bất đồng bộ bắt đầu bên trong <code>run(store, cb)</code>: mọi thứ <code>cb</code> gọi—các middleware sau, bộ định tuyến, handler, service được await và bộ xử lý lỗi—đều thấy store này. Truyền <code>next</code> vào trong <code>run()</code> chính là toàn bộ cái mẹo. Với một callback rỗng, phạm vi kết thúc ngay lập tức và lỗi này hoàn toàn im lặng: một logger chỉ gắn <code>requestId</code> khi có ngữ cảnh sẽ cứ thế ghi ra những dòng thiếu id mãi mãi.',
           ),
         }),
 
@@ -675,27 +675,27 @@ export default {
           ),
           options: [
             B(
-              'All three <code>afterAwait</code> lines are wrong, because a module-level variable is never restored after an await; the correct reading is that the module column carries no information at all and any line produced from it should be discarded',
-              'Cả ba dòng <code>afterAwait</code> đều sai, vì một biến ở phạm vi module không bao giờ được khôi phục sau một await; cách đọc đúng là cột module chẳng mang thông tin gì và mọi dòng sinh ra từ nó nên bị vứt',
+              'All three <code>afterAwait</code> lines are wrong because a module variable is never restored after an <code>await</code>; the column carries no useful data and every line from it must be discarded',
+              'Cả ba dòng <code>afterAwait</code> đều sai vì biến ở phạm vi module không bao giờ được khôi phục sau <code>await</code>; cột này vô nghĩa và mọi dòng sinh ra từ nó đều phải vứt bỏ',
             ),
             B(
-              'The module column is wrong only for A, because A has the longest delay and therefore resumes last; requests that finish in the order they started are unaffected, which is why the pattern survives in codebases with short handlers',
-              'Cột module chỉ sai với A, vì A có độ trễ dài nhất nên hồi lại sau cùng; những request kết thúc đúng thứ tự đã bắt đầu thì không bị ảnh hưởng, và đó là lý do khuôn mẫu này sống sót trong các kho có handler ngắn',
+              'Only A is wrong because A had the longest delay and resumed last; requests finishing in start order are unaffected, which is why the pattern works in services with short handlers',
+              'Chỉ mình A sai vì A có độ trễ lâu nhất nên chạy tiếp sau cùng; những request kết thúc đúng thứ tự bắt đầu không bị ảnh hưởng, nên khuôn mẫu này vẫn ổn ở các dịch vụ handler ngắn',
             ),
             B(
-              'Nothing is wrong: the module column reports the request that was most recently STARTED, which is a valid and useful piece of context; it simply answers a different question from the one the ALS column answers',
-              'Không có gì sai: cột module báo lại cái request được BẮT ĐẦU gần nhất, một mẩu ngữ cảnh hợp lệ và hữu ích; nó chỉ trả lời một câu hỏi khác với câu mà cột ALS trả lời',
+              'Nothing is wrong: the module column tracks the most recently started request, which is valid context that simply answers a different question than the <code>AsyncLocalStorage</code> column',
+              'Không có gì sai: cột module ghi lại request được bắt đầu gần nhất, một thông tin ngữ cảnh hợp lệ chỉ trả lời một câu hỏi khác với cột <code>AsyncLocalStorage</code>',
             ),
             B(
-              'Two of the three <code>afterAwait</code> lines carry the WRONG id — B\'s says C and A\'s says C — while C\'s is right by accident, because C happened to be the last request to set the variable. The lines look perfectly normal; nothing is missing and nothing errors. Missing context is visible in your logs, borrowed context is not, so this produces evidence that is confidently wrong rather than absent',
-              'Hai trong ba dòng <code>afterAwait</code> mang id SAI — dòng của B ghi C và dòng của A cũng ghi C — còn dòng của C thì đúng do TÌNH CỜ, vì C ngẫu nhiên là request cuối cùng gán cái biến. Các dòng ấy nhìn hoàn toàn bình thường; không thiếu gì và không lỗi gì. Ngữ cảnh THIẾU thì nhìn thấy được trong log, ngữ cảnh MƯỢN thì không, nên cái này sinh ra bằng chứng SAI MỘT CÁCH TỰ TIN chứ không phải bằng chứng vắng mặt',
+              'Both A and B log C\'s ID after awaiting, while C is right only by accident because it wrote last. Nothing errors or looks blank—unlike missing context, borrowed context creates confident, wrong evidence',
+              'Cả A lẫn B đều ghi nhầm ID của C sau khi await, còn C chỉ đúng do tình cờ gán sau cùng. Không có lỗi hay trường trống—khác với ngữ cảnh thiếu dễ thấy, ngữ cảnh bị mượn tạo ra bằng chứng sai đầy tự tin',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'The measurement is the argument. The module-level variable appears to work in development, where you are the only user and requests never overlap; it corrupts data in production, where they always do. And note the specific cruelty of the transcript: one of the three lines is right, so a spot check has a one-in-three chance of confirming the pattern. The ALS column is correct on every line for the reason lesson 3.2 gives — the store is attached to the async chain rather than to a variable, so two concurrent requests each get their own and neither can see the other\'s.' +
+            'Two of the three <code>afterAwait</code> lines carry the wrong ID (A and B both say C) and the third is right only by coincidence, so even a spot check has a one-in-three chance of misleading you. A module-level variable appears to work in local development where requests rarely overlap, then silently corrupts logs under real concurrency. Because <code>AsyncLocalStorage</code> attaches each store to its own async execution chain, concurrent requests stay isolated.' +
               sim('observability-context', 'obs-3-2-asynclocalstorage', 'Watch two requests share one variable'),
-            'Chính phép đo là lý lẽ. Cái biến ở phạm vi module có vẻ chạy được ở môi trường phát triển, nơi bạn là người dùng duy nhất và các request không bao giờ chồng lên nhau; nó làm hỏng dữ liệu trên production, nơi chúng luôn chồng lên nhau. Và để ý cái ác riêng của đoạn output này: một trong ba dòng lại ĐÚNG, nên một phép kiểm ngẫu nhiên có một phần ba cơ hội xác nhận nhầm cho cái khuôn mẫu hỏng. Cột ALS đúng ở mọi dòng vì đúng lý do bài 3.2 nêu — cái store gắn vào chuỗi bất đồng bộ chứ không gắn vào một biến, nên hai request đồng thời mỗi cái có một store riêng và không cái nào thấy được của cái kia.' +
+            'Hai trong ba dòng <code>afterAwait</code> mang nhầm ID (cả A và B đều ghi C), còn dòng thứ ba chỉ đúng do ngẫu nhiên, nên ngay cả kiểm tra lướt cũng có một phần ba cơ hội đánh lừa bạn. Biến phạm vi module có vẻ chạy tốt ở môi trường phát triển nơi ít có request chồng chéo, rồi âm thầm làm hỏng dữ liệu khi chạy đồng thời thật. Vì <code>AsyncLocalStorage</code> gắn từng store vào chuỗi thực thi bất đồng bộ riêng, các request đồng thời không bao giờ nhìn thấy hay đè lên nhau.' +
               sim('observability-context', 'obs-3-2-asynclocalstorage', 'Xem hai request dùng chung một biến'),
           ),
         }),
@@ -711,7 +711,7 @@ export default {
               '\n' +
               '$ grep -c "X-Request-ID\\|request_id" nginx/nginx.conf\n' +
               '0',
-            ) + 'The Express middleware honours an inbound <code>X-Request-ID</code>. What is the consequence of these two facts together?',
+            ) + 'The Express middleware honors an inbound <code>X-Request-ID</code>. What is the consequence of these two facts together?',
             'Hai dữ kiện về kho này, cả hai đều kiểm được bằng grep:' + code(
               '$ grep -n "proxy_set_header" nginx/nginx.conf\n' +
               '171:  proxy_set_header Host $host;\n' +
@@ -725,26 +725,26 @@ export default {
           ),
           options: [
             B(
-              'None that matters. nginx does not need to forward an id because <code>proxy_pass</code> copies every inbound header through to the upstream by default, so a client-supplied <code>X-Request-ID</code> reaches Express unchanged and the branch fires normally',
-              'Chẳng hệ quả gì đáng kể. nginx không cần chuyển tiếp một cái id, vì mặc định <code>proxy_pass</code> chép mọi header gửi tới sang phía sau, nên một <code>X-Request-ID</code> do client gửi vẫn tới Express nguyên vẹn và nhánh ấy chạy bình thường',
+              'None that matters: because <code>proxy_pass</code> forwards inbound client headers by default, nginx and Express automatically share and record the same request ID across both access logs and backend logs with no extra nginx configuration',
+              'Chẳng hệ quả gì đáng kể: vì mặc định <code>proxy_pass</code> chuyển tiếp mọi header của client, nginx và Express tự động dùng chung và ghi lại cùng một request ID trong cả access log lẫn log backend mà không cần cấu hình thêm ở nginx',
             ),
             B(
-              'The middleware\'s "honour an inbound id" branch is DEAD CODE in production — Express mints a fresh id on every request. Meanwhile nginx already computes its own <code>$request_id</code> for every request and this config logs neither it nor Express\'s, so an nginx 502 and the backend error that caused it share no field but a timestamp and cannot be joined. The fix is two lines: log <code>$request_id</code> in the access format, and forward it as <code>X-Request-ID</code>',
-              'Cái nhánh "tôn trọng id gửi tới" của middleware là MÃ CHẾT trên production — Express tự đúc một id mới ở mọi request. Trong khi đó nginx đã tự tính sẵn một <code>$request_id</code> cho mọi request và cấu hình này không ghi log cái nào cả, không của nginx cũng không của Express, nên một lỗi 502 của nginx và lỗi backend gây ra nó không chung trường nào ngoài dấu thời gian, và không nối lại được. Cách sửa là hai dòng: ghi <code>$request_id</code> vào khuôn access log, và chuyển tiếp nó dưới dạng <code>X-Request-ID</code>',
+              'Client-sent <code>X-Request-ID</code> passes through nginx unoverwritten, while normal requests get a fresh Express ID; because nginx neither logs nor forwards <code>$request_id</code>, nginx 502s and backend errors cannot be joined',
+              '<code>X-Request-ID</code> do client gửi đi thẳng qua nginx không bị ghi đè, còn request thường được Express tự tạo ID mới; vì nginx không ghi log lẫn chuyển tiếp <code>$request_id</code>, lỗi 502 của nginx không nối được với log backend',
             ),
             B(
-              'nginx will reject any request that arrives carrying an <code>X-Request-ID</code> header, because a header not named in a <code>proxy_set_header</code> directive is treated as unexpected and stripped with a 400; that is why the branch never fires',
-              'nginx sẽ từ chối mọi request mang theo header <code>X-Request-ID</code>, vì một header không được nêu tên trong chỉ thị <code>proxy_set_header</code> nào bị coi là bất thường và bị gạt đi kèm mã 400; đó là lý do cái nhánh ấy không bao giờ chạy',
+              'nginx rejects any request carrying an <code>X-Request-ID</code> header with HTTP 400 because headers omitted from <code>proxy_set_header</code> are treated as disallowed, so Express\'s inbound-ID branch can never execute in production',
+              'nginx từ chối mọi request mang header <code>X-Request-ID</code> bằng mã HTTP 400 vì các header không nằm trong danh sách <code>proxy_set_header</code> bị coi là không hợp lệ, nên nhánh đọc ID gửi tới ở Express không bao giờ chạy',
             ),
             B(
-              'Express and nginx will disagree about the id, so each log line carries two different values for the same request and the join produces a cross product; the correct fix is to remove the inbound branch entirely and let Express be the single source of the id',
-              'Express và nginx sẽ bất đồng về cái id, nên mỗi dòng log mang hai giá trị khác nhau cho cùng một request và phép nối sinh ra tích chéo; cách sửa đúng là bỏ hẳn cái nhánh "id gửi tới" và để Express là nguồn duy nhất của id',
+              'nginx automatically injects <code>$request_id</code> as <code>X-Request-ID</code> on every proxied request, so you should remove Express\'s inbound-ID branch to stop the two logs from disagreeing',
+              'nginx tự động chèn <code>$request_id</code> vào header <code>X-Request-ID</code> trên mọi request chuyển tiếp, nên cần xóa nhánh nhận ID ở Express để tránh hai bên ghi hai giá trị khác nhau',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'nginx does not pass arbitrary headers through by default in the way option A claims, and it certainly does not reject them as in option C. What it does do is compute <code>$request_id</code> — a value it creates for every single request — and this config throws it away. So two ids exist per request and neither is written next to the other. The whole fix is one variable added to <code>log_format</code> and one <code>proxy_set_header</code> line, which is why lesson 12.2 puts it in the first two hours of work.',
-            'nginx không tự chuyển tiếp header tuỳ ý theo kiểu lựa chọn A nói, và chắc chắn cũng không từ chối chúng như lựa chọn C. Cái nó có làm là tính ra <code>$request_id</code> — một giá trị nó tạo cho từng request một — và cấu hình này thì vứt nó đi. Vậy là mỗi request có hai cái id và không cái nào được ghi cạnh cái nào. Toàn bộ cách sửa là thêm một biến vào <code>log_format</code> và một dòng <code>proxy_set_header</code>, nên bài 12.2 xếp nó vào hai giờ làm việc đầu tiên.',
+            'In nginx, <code>proxy_pass_request_headers</code> is <code>on</code> by default, so <code>proxy_set_header</code> overrides or adds headers rather than acting as an allowlist. That creates two problems here: any client-supplied <code>X-Request-ID</code> passes straight through to Express unverified (allowing clients to choose or spoof IDs), while ordinary browser requests arrive with no header so Express mints its own. Meanwhile nginx generates <code>$request_id</code> for every request and this config neither logs it nor forwards it, leaving nginx 502s and backend errors unjoinable. The two-line fix is to add <code>$request_id</code> to <code>log_format</code> and set <code>proxy_set_header X-Request-ID $request_id;</code>.',
+            'Trong nginx, <code>proxy_pass_request_headers</code> mặc định là <code>on</code>, nên <code>proxy_set_header</code> chỉ ghi đè hoặc thêm header chứ không phải danh sách cho phép. Điều này gây hai hệ quả: mọi <code>X-Request-ID</code> do client gửi đều lọt thẳng tới Express không bị ghi đè (client có thể tự đặt hoặc giả mạo ID), còn request trình duyệt bình thường không có header nên Express tự sinh ID riêng. Trong khi đó nginx có sẵn <code>$request_id</code> cho từng request nhưng cấu hình này không ghi log lẫn chuyển tiếp nó, khiến lỗi 502 ở nginx và lỗi backend không nối được với nhau. Cách sửa gọn trong hai dòng: thêm <code>$request_id</code> vào <code>log_format</code> và đặt <code>proxy_set_header X-Request-ID $request_id;</code>.',
           ),
         }),
 
@@ -755,56 +755,56 @@ export default {
           ),
           options: [
             B(
-              'Set a session variable at the start of each request with <code>SET LOCAL app.request_id = ...</code>; Postgres includes every session variable in the slow-query log entry, so the id appears automatically on any statement that crosses the threshold',
-              'Đặt một biến phiên ở đầu mỗi request bằng <code>SET LOCAL app.request_id = ...</code>; Postgres đưa mọi biến phiên vào bản ghi slow-query, nên cái id tự xuất hiện trên bất kỳ câu lệnh nào vượt ngưỡng',
+              'Set a transaction-scoped session variable at the start of each request with <code>SET LOCAL app.request_id = ...</code>; Postgres automatically appends every custom session variable to its slow-query log entries when a statement exceeds the threshold',
+              'Đặt một biến phiên theo giao dịch ở đầu mỗi request bằng <code>SET LOCAL app.request_id = ...</code>; Postgres tự động gắn mọi biến phiên tùy chỉnh vào bản ghi slow-query log mỗi khi câu lệnh vượt ngưỡng thời gian',
             ),
             B(
-              'Give the pool one connection per request so the backend PID in the Postgres log identifies the request; the pool already records which request holds which connection, so the join is a lookup on PID and timestamp',
-              'Cho bể kết nối một kết nối riêng cho mỗi request để PID phía sau trong log Postgres nhận diện được request; bể vốn đã ghi request nào đang giữ kết nối nào, nên phép nối chỉ là tra theo PID và dấu thời gian',
+              'Dedicate one pooled connection per request so the Postgres backend PID uniquely identifies the request; the pool already logs which request holds each connection, making the join a simple lookup on PID and timestamp',
+              'Cấp riêng một kết nối trong bể cho mỗi request để PID phía sau của Postgres định danh duy nhất request đó; bản thân bể đã ghi request nào giữ kết nối nào, nên phép nối chỉ cần tra theo PID và dấu thời gian',
             ),
             B(
-              'You cannot, and you should not try: the database is a separate system with its own clock, so the correct approach is to log the query duration on the application side as well and join on duration and timestamp',
-              'Không nối được, và cũng không nên cố: cơ sở dữ liệu là một hệ thống riêng với đồng hồ riêng, nên cách đúng là ghi luôn thời lượng truy vấn ở phía ứng dụng rồi nối theo thời lượng và dấu thời gian',
+              'You cannot join Postgres logs to requests because the database has its own clock and protocol; log query duration on the app side instead and match entries by duration and timestamp',
+              'Không nối được log Postgres với request vì cơ sở dữ liệu có đồng hồ và giao thức riêng; hãy ghi thời lượng truy vấn ở phía ứng dụng rồi khớp hai bên theo thời lượng và dấu thời gian',
             ),
             B(
-              'Smuggle the context into an SQL COMMENT — the sqlcommenter convention — so the statement becomes <code>/*requestId=&quot;V1StGXR8_Z5j&quot;,route=&quot;/api/v1/notes&quot;*/ SELECT ...</code>. Comments survive into <code>pg_stat_statements</code> and the slow-query log, so the id is searchable in the same store as every application line for that request. "The API was slow" and "this query took 4.8 seconds" are nearly useless apart and conclusive together',
-              'Nhét ngữ cảnh vào một CHÚ THÍCH SQL — quy ước sqlcommenter — để câu lệnh thành <code>/*requestId=&quot;V1StGXR8_Z5j&quot;,route=&quot;/api/v1/notes&quot;*/ SELECT ...</code>. Chú thích sống sót vào tận <code>pg_stat_statements</code> và slow-query log, nên cái id tìm kiếm được trong cùng cái kho chứa mọi dòng log ứng dụng của request đó. "API chậm" và "truy vấn này mất 4,8 giây" là hai dữ kiện gần như vô dụng khi rời nhau và có tính kết luận khi đứng cạnh nhau',
+              'Embed the context in a leading SQL comment (the sqlcommenter convention), such as <code>/*requestId="V1StGXR8_Z5j",route="/api/v1/notes"*/ SELECT ...</code>, so it appears verbatim in Postgres\'s slow-query log and joins to your app logs',
+              'Đưa ngữ cảnh vào chú thích SQL ở đầu lệnh (sqlcommenter), như <code>/*requestId="V1StGXR8_Z5j",route="/api/v1/notes"*/ SELECT ...</code>, để nó hiện nguyên văn trong slow-query log của Postgres và nối với log ứng dụng',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'This is the boundary people give up on, and it is the one that pays best. Of the four boundaries a request crosses in this repo — nginx to Express (a header), Express to Postgres (a protocol with no header), Express to a queued worker (the job outlives the request, so the id must be stored in the payload), and Express to an external API (you control the outbound header and not their logs) — the database one is the only one where the trick is not obvious, and it is the one that turns "the API was slow" into a specific statement with a duration attached.',
-            'Đây là cái ranh giới người ta hay bỏ cuộc, và nó lại là cái đáng giá nhất. Trong bốn ranh giới mà một request trong kho này đi qua — nginx sang Express (một header), Express sang Postgres (một giao thức không có header), Express sang một worker trong hàng đợi (việc sống lâu hơn request nên id phải nằm trong payload), và Express sang một API bên ngoài (bạn kiểm soát header đi ra chứ không kiểm soát log của họ) — thì cái ranh giới cơ sở dữ liệu là cái duy nhất mà mẹo không hiển nhiên, và nó là cái biến "API chậm" thành một câu lệnh cụ thể có kèm thời lượng.',
+            'Adding an SQL comment preserves the per-request context verbatim in Postgres\'s slow-query log (and <code>pg_stat_activity</code>), so you can search for the same <code>requestId</code> across both application logs and database slow-query entries. Note that this is for the slow-query log rather than <code>pg_stat_statements</code>: <code>pg_stat_statements</code> aggregates by normalized <code>queryid</code> (ignoring comments) and retains only the first execution\'s query text, so a per-request ID stored there would belong to whichever request ran first. Together, "the API was slow" and "this exact query took 4.8 seconds" become conclusive.',
+            'Thêm chú thích SQL giúp giữ nguyên ngữ cảnh của từng request trong slow-query log của Postgres (và <code>pg_stat_activity</code>), nhờ đó bạn tìm được cùng một <code>requestId</code> trong cả log ứng dụng lẫn bản ghi truy vấn chậm. Lưu ý điều này áp dụng cho slow-query log chứ không phải <code>pg_stat_statements</code>: <code>pg_stat_statements</code> gộp câu lệnh theo <code>queryid</code> đã chuẩn hóa (bỏ qua chú thích) và chỉ giữ nguyên văn câu lệnh của lần chạy đầu tiên, nên <code>requestId</code> ở đó thuộc về request đầu tiên chứ không phải mọi request về sau. Khi đứng cạnh nhau, "API chậm" và "truy vấn này mất 4,8 giây" cho kết luận rõ ràng.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'Your service sits behind Cloudflare and then nginx, so <code>X-Forwarded-For</code> arrives as ' + c('<client>, <cloudflare>, <nginx>') + '. A colleague reads the leftmost value into the log line and into the rate limiter. What is wrong, and what is the correct configuration?',
-            'Dịch vụ của bạn nằm sau Cloudflare rồi tới nginx, nên <code>X-Forwarded-For</code> tới nơi ở dạng ' + c('<client>, <cloudflare>, <nginx>') + '. Một đồng nghiệp lấy giá trị ngoài cùng bên trái đưa vào dòng log và vào bộ giới hạn tần suất. Sai ở đâu, và cấu hình đúng là gì?',
+            'Your service sits behind Cloudflare and then nginx, so <code>X-Forwarded-For</code> arrives at Express as ' + c('<client>, <cloudflare>') + ' (with nginx as the direct peer). A colleague reads the leftmost value into the log line and into the rate limiter. What is wrong, and what is the correct configuration?',
+            'Dịch vụ của bạn nằm sau Cloudflare rồi tới nginx, nên <code>X-Forwarded-For</code> tới Express ở dạng ' + c('<client>, <cloudflare>') + ' (còn nginx là đầu nối TCP trực tiếp). Một đồng nghiệp lấy giá trị ngoài cùng bên trái đưa vào dòng log và bộ giới hạn tần suất. Sai ở đâu, và cấu hình đúng là gì?',
           ),
           options: [
             B(
-              'The header is APPENDED to at every hop and any client can pre-populate it, so the leftmost value is attacker-controlled rather than the true client — a spoofable string in your logs and, worse, in your rate limiter. Express has the correct machinery: set <code>app.set(&quot;trust proxy&quot;, &lt;number of proxies you actually run&gt;)</code> and read <code>req.ip</code>, which then counts from the RIGHT and skips exactly that many hops',
-              'Cái header ấy được NỐI THÊM ở mỗi chặng và client nào cũng có thể điền sẵn vào, nên giá trị ngoài cùng bên trái là do kẻ tấn công kiểm soát chứ không phải client thật — một chuỗi giả mạo được nằm trong log của bạn và, tệ hơn, nằm trong bộ giới hạn tần suất. Express có sẵn bộ máy đúng: đặt <code>app.set(&quot;trust proxy&quot;, &lt;số proxy bạn thật sự chạy&gt;)</code> rồi đọc <code>req.ip</code>, khi ấy nó đếm TỪ PHẢI SANG và bỏ qua đúng chừng ấy chặng',
+              'Proxies append to the right and clients can pre-fill the header, making the leftmost IP spoofable in logs and rate limits. Set <code>app.set("trust proxy", 2)</code> and read <code>req.ip</code> so Express skips your two proxies from the right',
+              'Proxy nối vào bên phải còn client tự điền được header, nên IP ngoài cùng bên trái dễ bị giả mạo trong log và rate limit. Đặt <code>app.set("trust proxy", 2)</code> và đọc <code>req.ip</code> để Express bỏ hai proxy từ phải sang',
             ),
             B(
-              'The leftmost value is correct by specification — every proxy prepends rather than appends — so the log line is right and only the rate limiter is wrong, because it should key on the authenticated user id rather than on any address at all',
-              'Giá trị ngoài cùng bên trái là đúng theo đặc tả — mọi proxy đều CHÈN VÀO ĐẦU chứ không nối vào cuối — nên dòng log là đúng và chỉ có bộ giới hạn tần suất là sai, vì nó nên khoá theo id người dùng đã xác thực chứ không theo địa chỉ nào cả',
+              'The leftmost value is trustworthy by specification because reverse proxies prepend rather than append their peer address, so the log line is right and only the rate limiter is wrong for not keying on the authenticated user ID',
+              'Giá trị ngoài cùng bên trái là đáng tin theo đặc tả vì reverse proxy chèn địa chỉ phía trước vào đầu chứ không nối vào cuối, nên dòng log đã đúng và chỉ bộ giới hạn tần suất sai vì không khóa theo user ID đã xác thực',
             ),
             B(
-              'Nothing is wrong with the reading, but the value should not be logged at all: an IP address is personal data under most regimes, so the correct configuration is to drop the header before it reaches the logger and to rate-limit on a hash of it instead',
-              'Cách đọc thì không sai, nhưng giá trị ấy lẽ ra không nên được ghi log chút nào: địa chỉ IP là dữ liệu cá nhân theo hầu hết các chế định, nên cấu hình đúng là bỏ header đó trước khi nó tới bộ log và giới hạn tần suất theo một băm của nó',
+              'Reading the leftmost entry works correctly behind two proxies, but IP addresses are personal data under privacy laws, so the proper fix is to strip the header before logging and rate-limit on a salted hash of it instead',
+              'Đọc phần tử ngoài cùng bên trái hoạt động đúng sau hai lớp proxy, nhưng địa chỉ IP là dữ liệu cá nhân theo quy định bảo mật, nên cách sửa đúng là xóa header trước khi ghi log và giới hạn tần suất theo mã băm có muối của nó',
             ),
             B(
-              'The mistake is only that <code>trust proxy</code> was left unset; setting it to <code>true</code> is the correct fix, because that tells Express the whole chain is trustworthy and it will then return the leftmost address, which is the one you want',
-              'Sai duy nhất là chưa đặt <code>trust proxy</code>; đặt nó thành <code>true</code> là cách sửa đúng, vì như thế là bảo Express rằng cả chuỗi đều đáng tin và nó sẽ trả về địa chỉ ngoài cùng bên trái, đúng cái bạn muốn',
+              'The only bug is leaving <code>trust proxy</code> unset; setting it to <code>true</code> tells Express the whole chain is trustworthy and returns the leftmost address automatically',
+              'Lỗi duy nhất là chưa bật <code>trust proxy</code>; đặt nó thành <code>true</code> sẽ báo Express tin cả chuỗi và tự động trả về địa chỉ ngoài cùng bên trái đúng như bạn cần',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'Option D is the same bug with extra steps, and it is the one people actually ship: <code>trust proxy: true</code> trusts the WHOLE chain, including whatever the client injected, so it hands you back the attacker-controlled value with a configuration flag making it look deliberate. The number matters because it is what tells Express how many entries to skip from the right — the only end of the list your own infrastructure wrote.',
-            'Lựa chọn D là đúng cái lỗi ấy với thêm vài bước, và nó là cái người ta thật sự đem lên production: <code>trust proxy: true</code> tin CẢ chuỗi, kể cả phần client nhét vào, nên nó trả lại cho bạn đúng cái giá trị do kẻ tấn công kiểm soát, kèm một cờ cấu hình khiến chuyện đó trông như có chủ ý. Con SỐ mới quan trọng, vì nó là thứ bảo Express phải bỏ qua bao nhiêu phần tử tính TỪ PHẢI — đầu duy nhất của cái danh sách do chính hạ tầng của bạn ghi ra.',
+            'Each proxy appends the IP of its caller to the right of <code>X-Forwarded-For</code>: Cloudflare appends <code>&lt;client&gt;</code>, and nginx appends <code>&lt;cloudflare&gt;</code> while connecting to Express as the direct peer. If an attacker sends a pre-populated header, Express sees <code>&lt;spoofed&gt;, &lt;client&gt;, &lt;cloudflare&gt;</code>. With <code>app.set("trust proxy", 2)</code>, Express skips the two hops you actually control from the right (nginx as the socket peer, then Cloudflare) and returns <code>&lt;client&gt;</code>. Option D (<code>trust proxy: true</code>) is a common production bug: trusting the whole chain hands back the attacker-controlled leftmost value.',
+            'Mỗi proxy nối địa chỉ của bên gọi mình vào bên phải <code>X-Forwarded-For</code>: Cloudflare nối <code>&lt;client&gt;</code>, rồi nginx nối <code>&lt;cloudflare&gt;</code> còn bản thân nginx là đầu nối TCP trực tiếp tới Express. Nếu kẻ tấn công điền sẵn header, Express nhận <code>&lt;spoofed&gt;, &lt;client&gt;, &lt;cloudflare&gt;</code>. Với <code>app.set("trust proxy", 2)</code>, Express bỏ qua đúng hai chặng bạn kiểm soát tính từ phải (nginx ở socket rồi Cloudflare) và trả về <code>&lt;client&gt;</code>. Lựa chọn D (<code>trust proxy: true</code>) là lỗi rất hay bị đẩy lên production: tin cả chuỗi đồng nghĩa trả về đúng giá trị ngoài cùng bên trái do kẻ tấn công chèn vào.',
           ),
         }),
 
@@ -833,7 +833,7 @@ export default {
           ],
           correct: [0, 1],
           explanation: EX(
-            'Four fields, fixed widths, dash-separated: version, trace-id (16 bytes / 32 hex, one per logical operation), parent-id (8 bytes / 16 hex, THIS span, changes at every hop) and flags. Option C inverts the meaning of parent-id — it is not the root, it is your immediate caller, which is exactly what lets a tool draw a tree rather than a list. Option D is the mistake the flags byte exists to prevent: whoever decides "keep this trace" decides ONCE, at the edge, and every downstream service honours it. Sampling independently at each hop is how you get traces with holes in them.',
+            'Four fields, fixed widths, dash-separated: version, trace-id (16 bytes / 32 hex, one per logical operation), parent-id (8 bytes / 16 hex, THIS span, changes at every hop) and flags. Option C inverts the meaning of parent-id — it is not the root, it is your immediate caller, which is exactly what lets a tool draw a tree rather than a list. Option D is the mistake the flags byte exists to prevent: whoever decides "keep this trace" decides ONCE, at the edge, and every downstream service honors it. Sampling independently at each hop is how you get traces with holes in them.',
             'Bốn trường, độ rộng cố định, ngăn bằng dấu gạch: version, trace-id (16 byte / 32 hex, một cái cho mỗi thao tác logic), parent-id (8 byte / 16 hex, chính là SPAN NÀY, đổi ở mỗi chặng) và flags. Lựa chọn C hiểu ngược nghĩa của parent-id — nó không phải cái gốc, nó là bên gọi TRỰC TIẾP của bạn, và đúng điều đó mới cho phép một công cụ vẽ ra một cái cây thay vì một danh sách. Lựa chọn D là đúng cái sai lầm mà byte cờ sinh ra để ngăn: ai quyết "giữ trace này" thì quyết MỘT LẦN, ở biên, và mọi dịch vụ phía sau tôn trọng quyết định đó. Mỗi chặng tự lấy mẫu riêng chính là cách bạn thu được những cái trace thủng lỗ chỗ.',
           ),
         }),
@@ -845,26 +845,26 @@ export default {
           ),
           options: [
             B(
-              'That an inbound id should never be honoured at all, because any value a client can influence is a value an attacker can choose; the only safe design is to generate the id yourself at the edge and treat the header as decoration',
-              'Rằng một id gửi tới thì đừng bao giờ tôn trọng, vì bất kỳ giá trị nào client tác động được cũng là giá trị kẻ tấn công chọn được; thiết kế an toàn duy nhất là tự sinh id ở biên và coi cái header kia như đồ trang trí',
+              'An inbound correlation ID should never be honored under any circumstances—even from your own edge proxy or internal gateway—because any header originating on a network hop can be manipulated, so every service must always ignore it and mint a new ID',
+              'Không bao giờ được tôn trọng ID tương quan gửi tới trong bất kỳ trường hợp nào—kể cả từ proxy biên hay cổng nội bộ của chính bạn—vì mọi header qua chặng mạng đều có thể bị sửa, nên dịch vụ nào cũng phải bỏ qua và luôn tự sinh ID mới',
             ),
             B(
-              'That the regex should be replaced by the propagator, since a library that already implements the specification is always the right answer and hand-written validation of a standard format is never justified',
-              'Rằng nên thay đoạn regex bằng bộ truyền ngữ cảnh, vì một thư viện đã cài sẵn đặc tả thì luôn là câu trả lời đúng và tự tay viết phép kiểm cho một khuôn dạng chuẩn thì không bao giờ chính đáng',
+              'The regex must be replaced by the OpenTelemetry propagator in every case, because a third-party library implementing a standard is always bug-free and writing custom validation for an internal request ID is never justified',
+              'Luôn phải thay regex bằng bộ truyền ngữ cảnh OpenTelemetry trong mọi trường hợp, vì thư viện bên thứ ba cài đặt chuẩn luôn không có lỗi và việc tự viết hàm kiểm tra cho request ID nội bộ không bao giờ hợp lý',
             ),
             B(
-              'That a LENGTH cap is necessary and not sufficient: you must validate the SHAPE. Without a shape check a newline in the id forges a whole log entry, control characters break the tools that read the file, and a value the specification calls "invalid" is quietly accepted as a join key. Validate against something like <code>/^[A-Za-z0-9_-]{8,64}$/</code>, else generate your own — and accept an inbound id only when the request arrived through a proxy you control',
-              'Rằng chặn ĐỘ DÀI là cần chứ không đủ: phải kiểm cả HÌNH DẠNG. Không kiểm hình dạng thì một ký tự xuống dòng trong id giả mạo được nguyên một bản ghi log, các ký tự điều khiển làm hỏng những công cụ đọc file ấy, và một giá trị mà đặc tả gọi thẳng là "invalid" thì được nhận vào âm thầm làm khoá nối. Hãy kiểm bằng một thứ đại loại <code>/^[A-Za-z0-9_-]{8,64}$/</code>, không khớp thì tự sinh — và chỉ nhận id gửi tới khi request đi qua một proxy do bạn kiểm soát',
+              'A length cap or loose regex is not enough for an external join key: validate both allowed characters and spec rules (such as rejecting all-zero trace/parent IDs), generate a fresh ID on failure, and accept inbound IDs only from a proxy you control',
+              'Chặn độ dài hay một regex lỏng là chưa đủ cho khóa nối từ bên ngoài: cần kiểm cả tập ký tự hợp lệ lẫn quy tắc đặc tả (như từ chối trace-id/parent-id toàn số 0), tự sinh ID mới nếu sai và chỉ nhận ID gửi tới từ proxy bạn kiểm soát',
             ),
             B(
-              'That the 64-character cap is the wrong bound: trace ids are exactly 32 hex characters and request ids are 12, so the cap should be tightened to 32 and the shape then follows automatically from the length',
-              'Rằng cái chặn 64 ký tự là chặn sai chỗ: trace id đúng 32 ký tự hex còn request id là 12, nên chặn nên siết về 32 và khi ấy hình dạng tự suy ra được từ độ dài',
+              'The 64-character cap is the wrong limit: trace IDs are 32 hex characters and request IDs are 12, so tightening the cap to 32 automatically guarantees a valid format',
+              'Mức chặn 64 ký tự là sai ngưỡng: trace ID đúng 32 ký tự hex còn request ID là 12, nên chỉ cần siết trần xuống 32 là tự động bảo đảm đúng định dạng hợp lệ',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'Two consequences, both quiet. First, an id is a JOIN KEY: a client that sends the same id on every request merges its traffic with someone else\'s in your queries, and one that copies an id out of another user\'s response header can pollute that user\'s timeline. Second, the id lands in log storage, so its character set matters as much as its length. The measured divergence above is the same idea at a different layer — the specification calls an all-zero trace-id "invalid" and the propagator enforces that, while a regex that only checks "32 hex characters" cannot.',
-            'Hai hệ quả, cả hai đều lặng lẽ. Một, một cái id là một KHOÁ NỐI: một client gửi cùng một id ở mọi request sẽ trộn lưu lượng của nó với của người khác trong các truy vấn của bạn, còn một client chép id ra từ header phản hồi của người dùng khác thì làm bẩn được dòng thời gian của người đó. Hai, cái id ấy rơi vào kho log, nên tập ký tự của nó quan trọng ngang độ dài. Chỗ lệch đo được ở trên là cùng một ý ở một tầng khác — đặc tả gọi thẳng một trace-id toàn số 0 là "invalid" và bộ truyền ngữ cảnh thi hành điều đó, còn một regex chỉ kiểm "32 ký tự hex" thì không thể.',
+            'An inbound ID is a join key, not harmless text. First, untrusted internet clients should not choose your join key at all: a client sending the same constant ID on every request merges unrelated traffic in queries, and one reusing another user\'s ID pollutes that timeline—so accept inbound IDs only across a boundary you control. Second, length checks and naive pattern checks miss semantic rules: W3C Trace Context explicitly marks all-zero trace-id and parent-id values invalid, which the OpenTelemetry propagator rejects while a plain hex regex lets through. Enforce both safe characters and spec constraints (rejecting degenerate values), and fall back to minting your own ID when validation fails.',
+            'Một ID gửi tới là khóa nối chứ không phải chuỗi vô hại. Thứ nhất, client ngoài internet không được quyền tự chọn khóa nối của bạn: gửi cùng một ID cố định trên mọi request sẽ trộn lẫn lưu lượng không liên quan trong truy vấn, còn tái sử dụng ID của người khác sẽ làm bẩn dòng thời gian của họ—nên chỉ nhận ID gửi tới qua ranh giới do bạn kiểm soát. Thứ hai, chặn độ dài hay kiểm hình dạng sơ sài đều bỏ sót quy tắc ngữ nghĩa: đặc tả W3C Trace Context coi trace-id và parent-id toàn số 0 là không hợp lệ nên bộ truyền OpenTelemetry từ chối, còn regex chỉ đếm ký tự hex vẫn cho qua. Hãy kiểm cả tập ký tự an toàn lẫn ràng buộc đặc tả (loại giá trị suy biến) và tự sinh ID mới khi không đạt.',
           ),
         }),
         // ── Chương 4 — chỉ số ────────────────────────────────────────────
@@ -875,26 +875,26 @@ export default {
           ),
           options: [
             B(
-              'It shows the burst as a spike whose height is correct but whose width is wrong: Prometheus records the value it read plus the time until the next scrape, so a 200 ms burst is drawn as a 15-second plateau and looks fifteen times worse than it was',
-              'Nó hiện cú dồn thành một đỉnh nhọn cao đúng nhưng rộng sai: Prometheus ghi lại giá trị nó đọc được cộng khoảng thời gian tới lần lấy mẫu sau, nên một cú dồn 200 ms được vẽ thành một cao nguyên 15 giây và trông tệ hơn thực tế mười lăm lần',
+              'It shows the burst as a spike whose height is accurate but whose width is stretched: Prometheus holds the scraped value until the next scrape, so a 200 ms burst renders as a 15-second plateau that looks far worse than reality',
+              'Nó hiện cú dồn thành một đỉnh cao đúng nhưng rộng bị kéo dài: Prometheus giữ nguyên giá trị vừa lấy cho tới kỳ sau, nên cú dồn 200 ms bị vẽ thành cao nguyên 15 giây trông nghiêm trọng hơn thực tế rất nhiều',
             ),
             B(
-              'It shows the burst correctly, because prom-client keeps the maximum value seen since the previous scrape and reports that rather than the instantaneous one — which is exactly what makes a Gauge safe to sample slowly',
-              'Nó hiện đúng cú dồn, vì prom-client giữ lại giá trị LỚN NHẤT thấy được từ lần lấy mẫu trước và báo cáo con số đó thay vì con số tức thời — và chính điều đó làm một Gauge an toàn khi lấy mẫu thưa',
+              'It shows every burst accurately because <code>prom-client</code> tracks the peak value observed since the previous scrape and exports that maximum instead of the instantaneous reading, which is why Gauges remain reliable at low scrape rates',
+              'Nó hiện chính xác mọi cú dồn vì <code>prom-client</code> tự giữ giá trị cực đại xuất hiện từ lần lấy mẫu trước và xuất con số đó thay vì giá trị tức thời, giúp Gauge vẫn đáng tin khi lấy mẫu thưa',
             ),
             B(
-              'It shows a sawtooth whose period is the scrape interval, because a Gauge is reset to zero after every successful scrape; reading it as a rate over the interval recovers the true peak',
-              'Nó hiện một hình răng cưa có chu kỳ đúng bằng khoảng lấy mẫu, vì một Gauge bị đặt lại về 0 sau mỗi lần lấy mẫu thành công; đọc nó dưới dạng tốc độ trên khoảng ấy là khôi phục được đỉnh thật',
+              'It draws a sawtooth matching the scrape interval because Prometheus resets every Gauge to zero immediately after a successful scrape; wrapping the Gauge in <code>rate()</code> over the interval reconstructs the true peak depth',
+              'Nó vẽ hình răng cưa có chu kỳ đúng bằng khoảng lấy mẫu vì Prometheus đặt lại mọi Gauge về 0 ngay sau mỗi lần lấy mẫu thành công; bọc Gauge trong <code>rate()</code> trên khoảng đó sẽ khôi phục đúng đỉnh dồn thật',
             ),
             B(
-              'It shows nothing at all. A Gauge is SAMPLED, not accumulated, so a spike that lives entirely between two scrapes is invisible — 200 ms of burst has roughly a one-in-seventy-five chance of being caught. If the spike matters, count it with a Counter (every burst increments, nothing can be missed) or bucket it with a Histogram; the Gauge stays for "how full is it right now"',
-              'Nó chẳng hiện gì cả. Một Gauge là con số được LẤY MẪU chứ không phải tích luỹ, nên một cú vọt sống trọn vẹn giữa hai lần lấy mẫu là vô hình — 200 ms dồn có cỡ một phần bảy mươi lăm cơ hội bị bắt được. Nếu cú vọt ấy quan trọng thì hãy ĐẾM nó bằng một Counter (mỗi lần dồn là một lần tăng, không bỏ sót được cái nào) hoặc chia ô bằng một Histogram; còn Gauge thì để dành cho câu "ngay lúc này nó đầy tới đâu"',
+              'Almost nothing: a Gauge is sampled at scrape time, so a 200 ms burst between 15 s scrapes has roughly a 1-in-75 chance of being seen. Count bursts with a Counter or bucket wait times with a Histogram instead',
+              'Gần như không thấy gì: Gauge chỉ lấy mẫu lúc scrape nên cú dồn 200 ms giữa chu kỳ 15 giây chỉ có cỡ 1/75 cơ hội lọt vào. Hãy đếm bằng Counter hoặc chia ô bằng Histogram',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'A Gauge is the only kind where the raw value is meaningful on its own, and it is also the only kind that can miss an event entirely. That is the trade: a Counter never misses anything but tells you nothing about "now", a Gauge tells you about "now" and sees only the instants it was asked. The four kinds map to four questions — how many (Counter), how much right now (Gauge), how long (Histogram), and how long on ONE instance you will never aggregate (Summary, and almost always the wrong answer).',
-            'Gauge là loại duy nhất mà giá trị thô tự nó có nghĩa, và nó cũng là loại duy nhất có thể bỏ sót hẳn một sự kiện. Đó là cái đánh đổi: một Counter không bỏ sót gì nhưng chẳng nói được gì về "bây giờ", còn một Gauge nói được về "bây giờ" nhưng chỉ nhìn thấy đúng những khoảnh khắc nó được hỏi. Bốn loại ứng với bốn câu hỏi — bao nhiêu cái (Counter), ngay lúc này bao nhiêu (Gauge), mất bao lâu (Histogram), và mất bao lâu TRÊN MỘT bản chạy mà bạn sẽ không bao giờ gộp lại (Summary, và gần như luôn là đáp án sai).',
+            'A Gauge is sampled, not accumulated: its raw value tells you "how full is it right now" at the exact instant of the scrape, and anything that rises and drains between two scrapes is completely invisible. A Counter never misses an event because every burst increments it monotonically, while a Histogram captures the distribution of queue depths or wait times. Keep the Gauge for current depth, and pair it with a Counter or Histogram when short spikes matter. The four metric kinds map to four questions: how many (Counter), how much right now (Gauge), how long across instances (Histogram), and pre-computed single-instance quantiles you cannot aggregate (Summary).',
+            'Gauge được lấy mẫu chứ không tích lũy: giá trị thô của nó chỉ trả lời "ngay lúc này đầy tới đâu" tại đúng khoảnh khắc lấy mẫu, nên mọi cú vọt nổi lên rồi rút hết giữa hai kỳ scrape đều tàng hình. Counter không bỏ sót sự kiện nào vì mỗi lần dồn đều tăng đơn điệu, còn Histogram ghi lại phân bố độ sâu hay thời gian chờ. Hãy giữ Gauge cho trạng thái hiện tại và kết hợp Counter hoặc Histogram khi các cú dồn ngắn quan trọng. Bốn loại chỉ số ứng với bốn câu hỏi: bao nhiêu lần (Counter), ngay lúc này bao nhiêu (Gauge), mất bao lâu có thể gộp nhiều bản chạy (Histogram), và phân vị tính sẵn trên một bản chạy không gộp được (Summary).',
           ),
         }),
 
@@ -925,26 +925,26 @@ export default {
           ),
           options: [
             B(
-              'Four in that range and six above the top boundary, reading each <code>_bucket</code> value as the count that fell into that individual bucket and <code>+Inf</code> as the total number of observations recorded',
-              'Bốn cái trong khoảng đó và sáu cái vượt ranh giới trên cùng, đọc mỗi giá trị <code>_bucket</code> là số quan sát rơi vào riêng cái ô đó và <code>+Inf</code> là tổng số quan sát đã ghi',
+              'Four in that range and six above the top boundary, treating each <code>_bucket</code> counter as the count falling only inside that band and <code>+Inf</code> as the overflow count',
+              'Bốn cái trong khoảng đó và sáu cái vượt ranh giới trên cùng, đọc mỗi giá trị <code>_bucket</code> là số quan sát rơi riêng vào dải đó và <code>+Inf</code> là tổng số quan sát bị tràn',
             ),
             B(
-              'Two in that range and one above the top boundary. The values are CUMULATIVE — <code>le</code> means less-or-equal — so the count inside a bucket is the difference between it and the one below: 4 − 2 = 2. And 6 − 5 = 1 observation is greater than 1 second, which is the only thing the <code>+Inf</code> bucket can tell you about it',
-              'Hai cái trong khoảng đó và một cái vượt ranh giới trên cùng. Các giá trị là CỘNG DỒN — <code>le</code> nghĩa là nhỏ-hơn-hoặc-bằng — nên số nằm trong một ô là hiệu giữa nó và ô ngay dưới: 4 − 2 = 2. Và 6 − 5 = 1 quan sát lớn hơn 1 giây, đó là điều duy nhất cái ô <code>+Inf</code> nói được về nó',
+              'Two in that range and one above 1 second. Histogram buckets are cumulative (<code>le</code> means less-than-or-equal), so <code>(0.025, 0.05]</code> holds 4 − 2 = 2 and <code>+Inf</code> holds 6 − 5 = 1 above 1 second',
+              'Hai cái trong khoảng đó và một cái vượt 1 giây. Các ô histogram là cộng dồn (<code>le</code> nghĩa là nhỏ hơn hoặc bằng), nên <code>(0.025, 0.05]</code> có 4 − 2 = 2 và <code>+Inf</code> có 6 − 5 = 1 vượt quá 1 giây',
             ),
             B(
-              'Two in that range and none above the top boundary, because a <code>+Inf</code> bucket is emitted unconditionally as a formatting convention and its value always equals <code>_count</code> whether or not anything exceeded the largest boundary',
-              'Hai cái trong khoảng đó và không cái nào vượt ranh giới trên cùng, vì ô <code>+Inf</code> luôn được phát ra như một quy ước định dạng và giá trị của nó luôn bằng <code>_count</code>, bất kể có cái nào vượt ranh giới lớn nhất hay không',
+              'Two in that range and none above the top boundary, because <code>+Inf</code> is just a formatting alias for <code>_count</code> and does not indicate whether any sample exceeded 1 second',
+              'Hai cái trong khoảng đó và không cái nào vượt ranh giới trên cùng, vì <code>+Inf</code> chỉ là bí danh định dạng của <code>_count</code> chứ không cho biết có mẫu nào vượt 1 giây hay không',
             ),
             B(
-              'It cannot be determined from this block: bucket counts tell you the distribution but the exposition format does not preserve which side of a boundary an observation fell on, which is why <code>_sum</code> is emitted alongside them',
-              'Không xác định được từ khối này: số đếm trong các ô cho biết phân bố nhưng khuôn phơi chỉ số không giữ lại thông tin quan sát rơi về phía nào của một ranh giới, và đó là lý do <code>_sum</code> được phát ra kèm theo',
+              'It cannot be determined from this block because Prometheus bucket exposition omits which side of a boundary an observation landed on, which is why <code>_sum</code> is exported alongside it',
+              'Không xác định được từ khối này vì khuôn phơi ô của Prometheus bỏ qua thông tin mẫu rơi về phía nào của ranh giới, nên mới phải xuất thêm <code>_sum</code> đi kèm',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'Observing a request increments EVERY bucket it fits in, which is what makes the values cumulative and what makes histograms addable across instances — buckets are counters, counters add, and the percentile is computed after summing. The six real observations behind this block were 12, 18, 31, 44, 220 and 2500 ms, which is exactly 2 in the 25–50 ms band and exactly 1 above 1 second. Nothing is stored per request, and the size never grows with traffic.',
-            'Ghi nhận một request là tăng MỌI cái ô mà nó lọt vào, và chính điều đó làm các giá trị mang tính cộng dồn, đồng thời làm cho histogram cộng được giữa nhiều bản chạy — các ô là counter, counter thì cộng được, và phân vị được tính SAU khi cộng. Sáu quan sát thật đằng sau khối này là 12, 18, 31, 44, 220 và 2500 ms, tức đúng 2 cái trong dải 25–50 ms và đúng 1 cái vượt 1 giây. Không có gì được lưu theo từng request, và kích thước không bao giờ phình theo lưu lượng.',
+            'Observing a request increments every bucket it fits in, making bucket values cumulative and addable across instances—buckets are counters, counters add, and percentiles are computed after summing. Here <code>le="0.05"</code> minus <code>le="0.025"</code> is 4 − 2 = 2, and <code>+Inf</code> minus <code>le="1"</code> is 6 − 5 = 1 observation strictly above 1 second (all <code>+Inf</code> can tell you about it). The six real observations behind this block were 12, 18, 31, 44, 220, and 2500 ms.',
+            'Ghi nhận một request là tăng mọi ô mà nó lọt vào, làm các giá trị mang tính cộng dồn và cộng được giữa nhiều bản chạy—ô là counter, counter cộng được, và phân vị được tính sau khi cộng. Ở đây <code>le="0.05"</code> trừ <code>le="0.025"</code> ra 4 − 2 = 2, còn <code>+Inf</code> trừ <code>le="1"</code> ra 6 − 5 = 1 quan sát lớn hơn hẳn 1 giây (đó là thông tin duy nhất ô <code>+Inf</code> cho biết về nó). Sáu quan sát thật đằng sau khối này là 12, 18, 31, 44, 220 và 2500 ms.',
           ),
         }),
 
@@ -967,26 +967,26 @@ export default {
           ),
           options: [
             B(
-              'Because <code>histogram_quantile</code> uses the <code>_sum</code> to correct for skew inside the selected bucket, so the answer is pulled toward the mean of 470.8 ms; with only six observations that correction is large and it disappears as the sample count grows',
-              'Vì <code>histogram_quantile</code> dùng <code>_sum</code> để hiệu chỉnh độ lệch bên trong cái ô được chọn, nên đáp số bị kéo về phía trung bình 470,8 ms; với chỉ sáu quan sát thì phần hiệu chỉnh ấy lớn, và nó biến mất khi số mẫu tăng lên',
+              '<code>histogram_quantile</code> uses <code>_sum</code> to adjust for skew inside the chosen bucket, pulling the estimate toward the 470.8 ms mean; with only six observations that adjustment is large and fades once sample count grows',
+              '<code>histogram_quantile</code> dùng <code>_sum</code> để hiệu chỉnh độ lệch trong ô được chọn, kéo ước lượng về phía trung bình 470,8 ms; với chỉ sáu quan sát phần hiệu chỉnh này lớn và giảm dần khi số mẫu tăng lên',
             ),
             B(
-              'Because Prometheus computes the median as the midpoint between the third and fourth samples, 31 and 44 ms, and 37.5 ms is exactly that midpoint — an interpolation between the two middle observations rather than a bucket effect',
-              'Vì Prometheus tính trung vị bằng điểm giữa của mẫu thứ ba và thứ tư, tức 31 và 44 ms, và 37,5 ms đúng bằng điểm giữa đó — một phép nội suy giữa hai quan sát ở giữa chứ không phải hiệu ứng của các ô',
+              'Prometheus computes the median as the exact midpoint between the third and fourth observations—31 ms and 44 ms—and 37.5 ms is that arithmetic midpoint between the two middle samples rather than a bucket effect',
+              'Prometheus tính trung vị bằng đúng điểm giữa của mẫu thứ ba và thứ tư là 31 ms và 44 ms, và 37,5 ms chính là trung bình cộng giữa hai mẫu ở giữa đó chứ không phải hiệu ứng do chia ô',
             ),
             B(
-              'Because the sample at 2500 ms fell into the <code>+Inf</code> bucket and therefore contributes no upper bound, so every quantile below p99 is shifted upward by the missing mass; excluding it from the count would return 31 ms exactly',
-              'Vì mẫu 2500 ms rơi vào ô <code>+Inf</code> nên nó không đóng góp một cận trên nào, do đó mọi phân vị dưới p99 đều bị đẩy lên bởi phần khối lượng thiếu ấy; loại nó khỏi phép đếm sẽ trả về đúng 31 ms',
+              'The 2500 ms outlier landed in <code>+Inf</code> with no upper bound, shifting every quantile below p99 upward by its missing weight; excluding that sample would return 31 ms',
+              'Mẫu 2500 ms rơi vào ô <code>+Inf</code> không có cận trên nên đẩy mọi phân vị dưới p99 lên cao; nếu loại mẫu đó khỏi tập đếm thì kết quả sẽ trả về đúng 31 ms',
             ),
             B(
-              'Because the histogram does not know where inside a bucket its observations sit — it INTERPOLATES LINEARLY across the bucket that contains the target rank. Rank 3 of 6 falls in the bucket ' + c('(0.025, 0.05]') + ', which holds 2 observations, so the answer is 0.025 + 0.025 × (3 − 2) / 2 = 0.0375. It is not a bug and it is not a rounding error: the wider the bucket relative to where the data actually sits, the more wrong the answer, and the error is SILENT',
-              'Vì histogram không biết các quan sát của nó nằm ở đâu BÊN TRONG một cái ô — nó NỘI SUY TUYẾN TÍNH qua cái ô chứa thứ hạng cần tìm. Hạng 3 trên 6 rơi vào ô ' + c('(0.025, 0.05]') + ', ô đó chứa 2 quan sát, nên đáp số là 0,025 + 0,025 × (3 − 2) / 2 = 0,0375. Đây không phải lỗi và cũng không phải sai số làm tròn: ô càng rộng so với chỗ dữ liệu thật sự nằm thì đáp số càng sai, và sai số đó IM LẶNG',
+              'A histogram discards exact positions and interpolates linearly across the bucket holding the target rank: rank 3 of 6 sits in <code>(0.025, 0.05]</code> (2 samples), giving 0.025 + 0.025 × (3 − 2) / 2 = 0.0375',
+              'Histogram không lưu vị trí chính xác mà nội suy tuyến tính qua ô chứa thứ hạng cần tìm: hạng 3/6 nằm trong ô <code>(0.025, 0.05]</code> có 2 mẫu nên ra 0,025 + 0,025 × (3 − 2) / 2 = 0,0375',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'The interpolation assumes samples are spread evenly inside a bucket. Real latency is not spread evenly — it is clumped, usually at one end — so the error scales with how coarse your boundaries are relative to your distribution. The remedy is to measure first and choose buckets second: log the duration for a day, compute the real percentiles once with one expensive query, then place a narrow bucket AROUND each of them rather than a wide one containing it. Note also the mean in the same block: 470.8 ms, a number no request came anywhere near.',
-            'Phép nội suy giả định các mẫu trải đều bên trong một cái ô. Độ trễ thật thì không trải đều — nó vón cục, thường vón về một đầu — nên sai số tỉ lệ với chuyện các ranh giới của bạn thô tới đâu so với phân bố của bạn. Cách chữa là ĐO trước rồi mới CHỌN ô: ghi log thời lượng trong một ngày, tính các phân vị thật đúng một lần bằng một truy vấn đắt, rồi đặt một cái ô HẸP QUANH từng cái thay vì một cái ô rộng CHỨA nó. Cũng để ý con số trung bình trong cùng khối ấy: 470,8 ms, một con số mà không request nào đến gần.',
+            'Linear interpolation assumes observations are spread evenly inside a bucket—it is neither a bug nor a rounding error, and the wider the bucket relative to where your data clumps, the larger the silent error. The remedy is to measure first and pick buckets second: log durations for a day, compute real percentiles once, then place narrow buckets around the thresholds you care about. Notice also the mean in the same block: 470.8 ms, a number no single request came near.',
+            'Phép nội suy tuyến tính giả định các quan sát trải đều bên trong một ô—đây không phải lỗi phần mềm hay sai số làm tròn, và ô càng rộng so với chỗ dữ liệu thật vón cục thì sai số im lặng càng lớn. Cách xử lý là đo trước rồi mới chọn ô: ghi log thời lượng trong một ngày, tính các phân vị thật một lần rồi đặt các ô hẹp quanh những ngưỡng quan trọng. Cũng để ý giá trị trung bình trong cùng khối: 470,8 ms, một con số mà chẳng có request nào gần đó.',
           ),
         }),
 
@@ -997,26 +997,26 @@ export default {
           ),
           options: [
             B(
-              'The new buckets are denser, so each one holds fewer observations and the quantile estimate becomes noisier; the bend is sampling noise and it settles once enough data accumulates in the new boundaries, which on this traffic takes roughly a scrape interval times the number of new boundaries',
-              'Bộ ô mới dày hơn nên mỗi ô chứa ít quan sát hơn và ước lượng phân vị nhiễu hơn; chỗ bẻ đó là nhiễu lấy mẫu và nó ổn định lại khi đủ dữ liệu tích trong các ranh giới mới, mà với lưu lượng này thì mất cỡ một khoảng lấy mẫu nhân với số ranh giới mới',
+              'The new buckets are denser, so each one holds fewer observations and the quantile estimate becomes noisier; the bend is sampling noise that settles once enough data fills the new boundaries—roughly one scrape interval times the number of buckets',
+              'Bộ ô mới dày hơn nên mỗi ô chứa ít quan sát hơn và ước lượng phân vị nhiễu hơn; chỗ bẻ là nhiễu lấy mẫu và sẽ ổn định khi đủ dữ liệu lấp đầy các ranh giới mới—mất khoảng một chu kỳ lấy mẫu nhân với số ranh giới mới',
             ),
             B(
-              'Prometheus rejected the new series because a histogram\'s bucket set is part of its type declaration and cannot change; the graph is drawing the last known good values forward, which is why it bends rather than breaking, and the rejection is visible in the target\'s scrape error counter',
-              'Prometheus từ chối các chuỗi mới vì bộ ô của một histogram là một phần khai báo kiểu của nó và không đổi được; đồ thị đang kéo dài các giá trị tốt cuối cùng biết được, nên nó bẻ cong chứ không vỡ, và phần bị từ chối nhìn thấy được ở bộ đếm lỗi lấy mẫu của mục tiêu',
+              'Prometheus rejected the new series because a histogram\'s bucket set is part of its immutable type declaration; the graph is carrying forward the last known good values, which makes it bend smoothly while scrape errors climb on the target',
+              'Prometheus từ chối các chuỗi mới vì bộ ô của histogram là phần khai báo kiểu bất biến không đổi được; đồ thị đang kéo dài giá trị tốt cuối cùng nên bẻ cong mượt thay vì đứt, còn lỗi bị từ chối hiện trong bộ đếm lỗi lấy mẫu',
             ),
             B(
-              'The bucket boundaries are part of the metric\'s IDENTITY: <code>le="0.025"</code> is a different time series from <code>le="0.03"</code>. On deploy the old series stop receiving data and the new ones start from zero, so a query spanning the deploy computes from whichever boundaries exist in each part of the window and returns a number for both halves. Change buckets deliberately, write the date next to wherever your alert thresholds are defined, and do not trust a percentile graph across that boundary',
-              'Các ranh giới ô là một phần DANH TÍNH của chỉ số: <code>le="0.025"</code> là một chuỗi thời gian KHÁC với <code>le="0.03"</code>. Khi deploy, các chuỗi cũ ngừng nhận dữ liệu còn các chuỗi mới bắt đầu từ 0, nên một truy vấn vắt qua lần deploy sẽ tính theo bộ ranh giới nào tồn tại ở từng nửa cửa sổ, và trả về một con số cho cả hai nửa. Hãy đổi ô một cách có chủ ý, ghi ngày tháng ngay cạnh chỗ định nghĩa các ngưỡng cảnh báo, và đừng tin một đồ thị phân vị vắt qua cái ranh giới đó',
+              'Bucket boundaries are part of the series identity (<code>le="0.025"</code> differs from <code>le="0.03"</code>). Old series stop at deploy and new ones start at zero, so queries spanning the deploy mix different bucket sets and bend the curve',
+              'Ranh giới ô là một phần danh tính của chuỗi thời gian (<code>le="0.025"</code> khác <code>le="0.03"</code>). Khi deploy, chuỗi cũ dừng và chuỗi mới bắt đầu từ 0, nên truy vấn vắt qua mốc deploy trộn hai bộ ô khác nhau làm bẻ cong đồ thị',
             ),
             B(
-              'The derived buckets have a lower top boundary than the defaults, so observations that used to land in a finite bucket now land in <code>+Inf</code> and the quantile is clamped; raising the top boundary back to 10 removes the bend entirely, and the tell is that the bend is flat rather than sloped',
-              'Bộ ô suy ra có ranh giới trên thấp hơn bộ mặc định, nên những quan sát trước kia rơi vào một ô hữu hạn giờ rơi vào <code>+Inf</code> và phân vị bị kẹp lại; nâng ranh giới trên về lại 10 là hết bẻ, và dấu hiệu nhận ra là chỗ bẻ ấy PHẲNG chứ không dốc',
+              'The derived buckets have a lower top boundary than the defaults, so slower requests spill into <code>+Inf</code> and clamp the quantile flat; raising the top boundary back to 10 removes the bend completely',
+              'Bộ ô mới có ranh giới trên thấp hơn mặc định nên request chậm tràn vào <code>+Inf</code> và kẹp phẳng phân vị; chỉ cần nâng ranh giới trên về lại 10 là đường đồ thị hết bẻ cong',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'This is how a deliberate improvement gets misdiagnosed as a regression. Changing buckets is usually the right thing to do — the default set can be 69% wrong on an ordinary bimodal latency distribution — but it is a change to the metric\'s identity and therefore to every historical comparison built on it. The graph does not error, it just quietly answers a slightly different question on each side of the line.',
-            'Đây là cách một cải tiến có chủ ý bị chẩn nhầm thành một cú thoái lui. Đổi ô thường là việc nên làm — bộ mặc định có thể sai tới 69% trên một phân bố độ trễ hai đỉnh bình thường — nhưng nó là một thay đổi ở DANH TÍNH của chỉ số, và do đó thay đổi mọi phép so sánh lịch sử dựng trên nó. Đồ thị không báo lỗi, nó chỉ lặng lẽ trả lời một câu hỏi hơi khác nhau ở hai bên cái vạch.',
+            'Because <code>le</code> is a label, changing bucket boundaries changes the metric\'s series identity. At deploy time, the old series stop receiving samples and new series start from zero, so any range query crossing the deploy evaluates against whichever boundaries exist on each side without throwing an error. Changing buckets is often worth doing—default buckets can be 69% wrong on a bimodal latency distribution—but always change them deliberately, note the date beside alert thresholds, and avoid comparing percentiles across that deploy line.',
+            'Vì <code>le</code> là một nhãn, đổi ranh giới ô đồng nghĩa đổi danh tính chuỗi thời gian của chỉ số. Tại thời điểm deploy, các chuỗi cũ ngừng nhận mẫu còn chuỗi mới bắt đầu từ 0, nên truy vấn vắt qua lần deploy tự tính theo bộ ranh giới ở từng phía mà không hề báo lỗi. Đổi ô thường là việc nên làm—bộ mặc định có thể sai tới 69% trên phân bố độ trễ hai đỉnh—nhưng hãy đổi có chủ đích, ghi ngày thay đổi cạnh ngưỡng cảnh báo và đừng so sánh trực tiếp đường phân vị vắt qua ranh giới đó.',
           ),
         }),
 
@@ -1027,26 +1027,26 @@ export default {
           ),
           options: [
             B(
-              'From 224 to 234. A label ADDS one series per distinct value it takes, so ten values means ten more series and the bucket boundaries are shared across every label combination rather than repeated',
-              'Từ 224 lên 234. Một cái nhãn THÊM một chuỗi cho mỗi giá trị riêng biệt nó nhận, nên mười giá trị nghĩa là thêm mười chuỗi, và các ranh giới ô được dùng chung cho mọi tổ hợp nhãn chứ không lặp lại',
+              'From 224 to 234. Adding a label appends one series per distinct value it takes, so ten status codes add ten series, and the histogram bucket boundaries are stored once per metric name rather than repeated per label set',
+              'Từ 224 lên 234. Thêm một nhãn chỉ cộng thêm một chuỗi cho mỗi giá trị riêng biệt của nó nên mười mã trạng thái tăng thêm mười chuỗi, còn các ranh giới ô được lưu chung theo tên chỉ số chứ không lặp lại cho từng tổ hợp nhãn',
             ),
             B(
-              'From 224 to 2,240. The histogram\'s buckets are stored once per metric name, so only the label combinations multiply and the sixteen boundaries do not enter the arithmetic at all',
-              'Từ 224 lên 2.240. Các ô của histogram được lưu một lần cho mỗi tên chỉ số, nên chỉ có tổ hợp nhãn nhân lên và mười sáu cái ranh giới không tham gia vào phép tính',
+              'From 224 to 2,240. Only the combinations of non-bucket labels multiply when you add <code>code</code> (8 × 28 × 10), because Prometheus stores all sixteen bucket boundaries internally inside a single histogram series',
+              'Từ 224 lên 2.240. Chỉ các tổ hợp nhãn ngoài ô mới nhân lên khi thêm <code>code</code> (8 × 28 × 10), vì Prometheus lưu toàn bộ mười sáu ranh giới ô bên trong một chuỗi histogram duy nhất chứ không tách thành chuỗi riêng',
             ),
             B(
-              'From 3,584 to 35,840. Only the bucket series multiply, since <code>_sum</code> and <code>_count</code> are aggregates computed at query time rather than separate series stored per label combination',
-              'Từ 3.584 lên 35.840. Chỉ các chuỗi ô nhân lên, vì <code>_sum</code> và <code>_count</code> là các giá trị gộp được tính lúc truy vấn chứ không phải chuỗi riêng lưu theo từng tổ hợp nhãn',
+              'From 3,584 to 35,840. The sixteen finite bucket boundaries multiply across every label combination, whereas <code>+Inf</code>, <code>_sum</code>, and <code>_count</code> are derived aggregates computed at query time rather than stored series',
+              'Từ 3.584 lên 35.840. Mười sáu ranh giới ô hữu hạn nhân theo từng tổ hợp nhãn, trong khi <code>+Inf</code>, <code>_sum</code> và <code>_count</code> là các giá trị gộp được tính lúc truy vấn chứ không phải chuỗi lưu riêng',
             ),
             B(
-              'From 4,256 to 42,560. A histogram emits 16 boundaries plus <code>+Inf</code> plus <code>_sum</code> plus <code>_count</code> = 19 series per label combination, and 8 × 28 = 224 combinations gives 4,256. Adding a third label MULTIPLIES: 224 × 10 = 2,240 combinations × 19 = 42,560. The count is a PRODUCT — a label never adds, it always multiplies, which is why this fails so spectacularly',
-              'Từ 4.256 lên 42.560. Một histogram phát ra 16 ranh giới cộng <code>+Inf</code> cộng <code>_sum</code> cộng <code>_count</code> = 19 chuỗi cho mỗi tổ hợp nhãn, và 8 × 28 = 224 tổ hợp cho ra 4.256. Thêm một nhãn thứ ba là NHÂN LÊN: 224 × 10 = 2.240 tổ hợp × 19 = 42.560. Số chuỗi là một TÍCH — một cái nhãn không bao giờ cộng vào, nó luôn nhân vào, và đó là lý do chuyện này hỏng ngoạn mục đến thế',
+              'From 4,256 to 42,560. Each label combination emits 19 series (16 finite buckets + <code>+Inf</code> + <code>_sum</code> + <code>_count</code>): 8 × 28 × 19 = 4,256, and multiplying by 10 status codes gives 42,560',
+              'Từ 4.256 lên 42.560. Mỗi tổ hợp nhãn sinh ra 19 chuỗi (16 ô hữu hạn + <code>+Inf</code> + <code>_sum</code> + <code>_count</code>): 8 × 28 × 19 = 4.256, rồi nhân thêm 10 mã trạng thái thành 42.560',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Ten times more series for one extra label, and this is the well-behaved case where every label is genuinely bounded. Before adding any label, answer out loud: "what is the maximum number of distinct values this can EVER have, and what makes that a maximum?" Method is 8 by the HTTP spec, code is about 40 by the HTTP spec, route is bounded by the number of route declarations. If the answer contains "it depends" or "however many users we have", it is not a label — it is a log field.',
-            'Gấp mười lần số chuỗi cho đúng một cái nhãn thêm vào, và đây còn là trường hợp NGOAN, nơi mọi nhãn đều thật sự có chặn. Trước khi thêm bất kỳ cái nhãn nào, hãy nói thành lời: "cái này có thể nhận TỐI ĐA bao nhiêu giá trị riêng biệt, và cái gì làm cho đó là tối đa?" Method là 8 theo đặc tả HTTP, code là khoảng 40 theo đặc tả HTTP, route bị chặn bởi số khai báo route. Nếu câu trả lời có chữ "còn tuỳ" hay "bao nhiêu người dùng thì bấy nhiêu" thì nó không phải một cái nhãn — nó là một trường log.',
+            'A label never adds—it always multiplies, turning 224 combinations into 2,240 and 4,256 series into 42,560 (10× more series from a single bounded label). Before adding any label, state its hard maximum out loud and what bounds it: HTTP methods (~8), status codes (~40), and declared route templates are bounded. If the maximum "depends on users" or "depends on requests", it belongs in a log field, not a Prometheus label.',
+            'Một nhãn không bao giờ cộng thêm—nó luôn nhân lên, biến 224 tổ hợp thành 2.240 và 4.256 chuỗi thành 42.560 (gấp 10 lần chỉ từ một nhãn có chặn). Trước khi thêm bất kỳ nhãn nào, hãy nói rõ số giá trị tối đa và thứ gì chặn nó: phương thức HTTP (~8), mã trạng thái (~40) hay số mẫu route đã khai báo đều có chặn. Nếu câu trả lời là "tùy số người dùng" hay "tùy request" thì đó là trường log, không phải nhãn Prometheus.',
           ),
         }),
 
@@ -1057,26 +1057,26 @@ export default {
           ),
           options: [
             B(
-              'Because error messages are long, and Prometheus stores the full label value in every chunk; the memory cost is proportional to string length rather than to the number of distinct values, so a few hundred verbose messages already exceed the VPS',
-              'Vì thông điệp lỗi dài, mà Prometheus lưu nguyên giá trị nhãn trong từng khối; chi phí bộ nhớ tỉ lệ với ĐỘ DÀI chuỗi chứ không phải số giá trị riêng biệt, nên chỉ vài trăm thông điệp dài dòng là đã vượt quá VPS',
+              'Error messages are long strings and Prometheus writes the full label text into every sample chunk, so memory scales with string length rather than distinct values and a few hundred verbose errors exhaust the VPS',
+              'Thông điệp lỗi là chuỗi dài mà Prometheus ghi nguyên văn nhãn vào từng khối mẫu, nên bộ nhớ tăng theo độ dài chuỗi chứ không theo số giá trị riêng biệt và chỉ vài trăm lỗi dài dòng là cạn bộ nhớ VPS',
             ),
             B(
-              'Because real error messages carry INTERPOLATED data — ' + c('connect ETIMEDOUT 10.0.0.5:5432') + ', ' + c("Cannot read property 'x' of undefined at line 42") + ', ' + c('Invalid note id abc123') + ' — so every distinct id, IP, port and filename becomes a permanent series. The metric grows fastest exactly when the system is failing most, which means the moment you most need Prometheus alive is the moment your error metric is killing it. Label with a bounded error CLASS you assign yourself and keep the message in the log line',
-              'Vì thông điệp lỗi thật mang dữ liệu NỘI SUY — ' + c('connect ETIMEDOUT 10.0.0.5:5432') + ', ' + c("Cannot read property 'x' of undefined at line 42") + ', ' + c('Invalid note id abc123') + ' — nên mỗi id, mỗi IP, mỗi cổng, mỗi tên file riêng biệt đều thành một chuỗi vĩnh viễn. Chỉ số ấy phình NHANH NHẤT đúng vào lúc hệ thống hỏng NẶNG NHẤT, tức là khoảnh khắc bạn cần Prometheus sống nhất lại chính là khoảnh khắc cái chỉ số lỗi của bạn đang giết nó. Hãy gắn nhãn bằng một LỚP lỗi có chặn do chính bạn đặt tên, và giữ thông điệp ở trong dòng log',
+              'Error messages embed interpolated IDs, IPs, ports, and line numbers, so every unique error creates a permanent series—exploding cardinality right when failures spike. Label with a bounded error class and keep full messages in logs',
+              'Thông điệp lỗi chứa dữ liệu nội suy như ID, IP, cổng và số dòng, nên mỗi lỗi khác nhau tạo thêm một chuỗi vĩnh viễn—làm nổ lực lượng nhãn đúng lúc sự cố bùng phát. Hãy gắn nhãn bằng lớp lỗi có chặn và giữ chi tiết trong log',
             ),
             B(
-              'Because a counter labelled by message cannot be summed: two series with different messages describe different events, so <code>sum(rate(errors_total[5m]))</code> silently double-counts every error that was retried and reported under two messages',
-              'Vì một counter gắn nhãn theo thông điệp thì không cộng được: hai chuỗi có thông điệp khác nhau mô tả hai sự kiện khác nhau, nên <code>sum(rate(errors_total[5m]))</code> âm thầm đếm gấp đôi mọi lỗi đã được thử lại và báo cáo dưới hai thông điệp',
+              'A counter labeled by error message cannot be aggregated safely: two series with different text represent distinct counters, so <code>sum(rate(errors_total[5m]))</code> silently double-counts every retried request',
+              'Một counter gắn nhãn theo thông điệp lỗi không cộng gộp an toàn được: hai chuỗi khác nội dung là hai bộ đếm riêng, nên <code>sum(rate(errors_total[5m]))</code> âm thầm đếm gấp đôi mọi request có thử lại',
             ),
             B(
-              'Because the message often contains characters that are invalid in a Prometheus label value, so prom-client escapes them and the escaped forms collide — two different messages can produce the same label and the counts merge in a way nothing reports',
-              'Vì thông điệp thường chứa các ký tự không hợp lệ trong một giá trị nhãn của Prometheus, nên prom-client thoát chúng và các dạng đã thoát va vào nhau — hai thông điệp khác nhau có thể ra cùng một nhãn và các số đếm gộp lại theo cách chẳng có gì báo cho bạn biết',
+              'Error strings contain punctuation invalid in Prometheus labels, so <code>prom-client</code> escapes them into colliding forms—merging unrelated error messages into one series with no warning',
+              'Chuỗi lỗi chứa dấu câu không hợp lệ với nhãn Prometheus nên <code>prom-client</code> thoát chúng thành dạng trùng nhau—gộp các lỗi không liên quan vào chung một chuỗi mà không cảnh báo',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'This is the highest-cardinality label there is and it looks like the most useful one, which is why it survives review. The failure is not graceful either: memory climbs, the <code>/metrics</code> response grows to millions of lines, scrapes slow, then scrapes TIME OUT — and now every other metric has gaps too, including the ones that were fine. Then Prometheus is OOM-killed, restarts, replays the WAL and is killed again, for hours. Bounded classes — <code>kind="db_timeout"</code>, <code>kind="validation"</code>, <code>kind="upstream_5xx"</code> — give you the same dashboard for a handful of series.',
-            'Đây là cái nhãn có lực lượng lớn nhất có thể có và nó trông như cái hữu ích nhất, nên nó qua được vòng rà soát. Cú hỏng cũng chẳng nhẹ nhàng: bộ nhớ leo lên, phản hồi <code>/metrics</code> phình tới hàng triệu dòng, các lượt lấy mẫu chậm dần, rồi các lượt lấy mẫu HẾT GIỜ — và bây giờ mọi chỉ số khác cũng thủng lỗ, kể cả những cái vốn vẫn ổn. Sau đó Prometheus bị giết vì hết bộ nhớ, khởi động lại, phát lại WAL rồi lại bị giết, hàng giờ liền. Những lớp có chặn — <code>kind="db_timeout"</code>, <code>kind="validation"</code>, <code>kind="upstream_5xx"</code> — cho bạn đúng cái bảng theo dõi ấy với vỏn vẹn vài chuỗi.',
+            'Real error messages carry interpolated values—<code>connect ETIMEDOUT 10.0.0.5:5432</code>, <code>Cannot read property \'x\' of undefined at line 42</code>, <code>Invalid note id abc123</code>—so the metric grows fastest precisely during an outage, killing Prometheus at the exact moment you need it. Memory climbs, <code>/metrics</code> swells to millions of lines, scrapes time out (creating gaps in healthy metrics too), and Prometheus enters an OOM-kill/WAL-replay loop. Bounded classes like <code>kind="db_timeout"</code>, <code>kind="validation"</code>, and <code>kind="upstream_5xx"</code> keep cardinality tiny while detailed messages stay in structured logs.',
+            'Thông điệp lỗi thật mang dữ liệu nội suy—<code>connect ETIMEDOUT 10.0.0.5:5432</code>, <code>Cannot read property \'x\' of undefined at line 42</code>, <code>Invalid note id abc123</code>—nên chỉ số phình nhanh nhất đúng vào lúc hệ thống hỏng nặng nhất, giết chết Prometheus ngay khoảnh khắc bạn cần nó nhất. Bộ nhớ leo thang, phản hồi <code>/metrics</code> phình hàng triệu dòng, các lượt scrape hết giờ (tạo lỗ hổng cho cả những chỉ số khác), rồi Prometheus rơi vào vòng lặp OOM-kill và phát lại WAL. Các lớp lỗi có chặn như <code>kind="db_timeout"</code>, <code>kind="validation"</code>, <code>kind="upstream_5xx"</code> giữ số chuỗi rất nhỏ còn thông điệp chi tiết nằm trong log có cấu trúc.',
           ),
         }),
 
@@ -1087,56 +1087,56 @@ export default {
           ),
           options: [
             B(
-              'The only cost is a small amount of bandwidth, and the fix is verified by checking the nginx configuration file for the <code>deny all</code> directive in the <code>location = /metrics</code> block; the series themselves carry no secrets, since every value is a count or a byte figure rather than a user-supplied string',
-              'Cái giá duy nhất là một chút băng thông, và cách kiểm chứng là xem trong file cấu hình nginx có chỉ thị <code>deny all</code> trong khối <code>location = /metrics</code> hay chưa; bản thân các chuỗi không mang bí mật nào, vì mọi giá trị đều là một con số đếm hay một số byte chứ không phải chuỗi do người dùng nhập vào',
+              'The only real cost is minor bandwidth overhead, and you verify the fix by inspecting the nginx config for a <code>deny all</code> rule inside <code>location = /metrics</code>; the metrics themselves reveal no sensitive facts because every line holds only numeric counts or byte totals',
+              'Cái giá thật sự duy nhất chỉ là chút băng thông phụ, và cách kiểm chứng là rà file cấu hình nginx xem có chỉ thị <code>deny all</code> trong <code>location = /metrics</code> hay chưa; bản thân các chỉ số không lộ gì nhạy cảm vì mọi dòng chỉ chứa số đếm hoặc dung lượng byte',
             ),
             B(
-              'The costs are that Prometheus itself can be scraped by a competitor and that the scrape interval becomes unpredictable; the fix is verified by watching <code>up{job=&quot;backend&quot;}</code> stay at 1 for an hour, which proves your own scraper still reaches the target while nobody else does',
-              'Cái giá là Prometheus của bạn có thể bị đối thủ lấy mẫu và khoảng lấy mẫu trở nên khó đoán; cách kiểm chứng là theo dõi <code>up{job=&quot;backend&quot;}</code> giữ nguyên giá trị 1 trong một giờ, thứ chứng minh bộ lấy mẫu của chính bạn vẫn tới được mục tiêu trong khi không ai khác tới được',
+              'The costs are that competitors can scrape your Prometheus instance directly and perturb your scrape interval; you verify the fix by confirming <code>up{job="backend"}</code> stays at 1 for an hour, proving only your scraper reaches it',
+              'Cái giá là đối thủ có thể scrape thẳng máy chủ Prometheus của bạn và làm nhiễu chu kỳ lấy mẫu; bạn kiểm chứng bằng cách theo dõi <code>up{job="backend"}</code> giữ mức 1 suốt một giờ để chắc chỉ bộ thu của mình truy cập được',
             ),
             B(
-              'The costs are that custom business counters are commercially sensitive and that the endpoint bypasses your rate limiter; the fix is to move the endpoint to a random path that scanners will not guess and to add it to the morgan skip list so the access log stops recording the scrape every fifteen seconds',
-              'Cái giá là các counter nghiệp vụ tự đặt mang tính nhạy cảm thương mại và endpoint ấy đi vòng qua bộ giới hạn tần suất; cách sửa là chuyển endpoint sang một đường dẫn ngẫu nhiên mà máy quét không đoán ra, và thêm nó vào danh sách bỏ qua của morgan để access log thôi ghi lại lượt lấy mẫu mười lăm giây một lần',
+              'The costs are leaking commercial business counters and bypassing your Express rate limiter; the proper fix is moving the endpoint to a random secret path scanners will not guess and skipping it in morgan so access logs stay clean every fifteen seconds',
+              'Cái giá là làm lộ các counter nghiệp vụ mang tính thương mại và đi vòng qua bộ giới hạn tần suất của Express; cách sửa đúng là chuyển endpoint sang đường dẫn ngẫu nhiên khó đoán và thêm vào danh sách bỏ qua của morgan để access log không bị đầy mỗi mười lăm giây',
             ),
             B(
-              'It is an INVENTORY of your system — every route name, every dependency host you call, your process memory, uptime, app version and Node version, plus growth figures like <code>notes_created_total</code> and <code>logins_total</code>, refreshed every fifteen seconds — and it is a cheap denial-of-service target, because one request serialises thousands of series. Bind it to the internal network or require auth, then verify from OUTSIDE: ' + c('curl -s -o /dev/null -w "%{http_code}" https://cuongthai.com/metrics') + ' must not return 200',
-              'Nó là một BẢN KIỂM KÊ hệ thống của bạn — mọi tên route, mọi máy chủ phụ thuộc bạn gọi tới, bộ nhớ tiến trình, thời gian chạy, phiên bản ứng dụng và phiên bản Node, cộng thêm các con số tăng trưởng như <code>notes_created_total</code> và <code>logins_total</code>, làm mới mỗi mười lăm giây — và nó là một mục tiêu từ-chối-dịch-vụ rẻ tiền, vì một request thôi cũng phải tuần tự hoá hàng nghìn chuỗi. Hãy buộc nó vào mạng nội bộ hoặc bắt xác thực, rồi kiểm chứng TỪ BÊN NGOÀI: ' + c('curl -s -o /dev/null -w "%{http_code}" https://cuongthai.com/metrics') + ' không được trả về 200',
+              'It exposes a live inventory of routes, upstream hosts, runtime versions, and business counters—and is a cheap DoS target since each request serializes thousands of series. Restrict it to internal networks or auth, then verify with an external <code>curl</code>',
+              'Nó phơi bản kiểm kê sống về tên route, máy chủ phụ thuộc, phiên bản runtime cùng chỉ số nghiệp vụ—và là mục tiêu DoS rẻ tiền vì mỗi lượt gọi phải tuần tự hóa hàng nghìn chuỗi. Hãy khóa vào mạng nội bộ hoặc bật xác thực, rồi kiểm lại bằng <code>curl</code> từ bên ngoài',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'A single unauthenticated GET saves an attacker the entire enumeration step, and custom business metrics make it worse rather than better. Note the verification habit, which is the same one the deploy smoke test uses: configuration says what SHOULD happen, and only a request from outside says what DOES. Option C is half right about the sensitivity and completely wrong about the fix — an obscure path is not access control, and a scanner enumerating <code>/metrics</code> is one of the first things it tries.',
-            'Một lời gọi GET không cần xác thực là đã tiết cho kẻ tấn công toàn bộ bước liệt kê, và các chỉ số nghiệp vụ tự đặt làm chuyện đó tệ hơn chứ không đỡ hơn. Hãy để ý thói quen kiểm chứng, cũng đúng là thói quen mà phép kiểm khói lúc deploy dùng: cấu hình nói điều LẼ RA xảy ra, và chỉ một request từ bên ngoài mới nói điều ĐANG xảy ra. Lựa chọn C đúng một nửa về mức nhạy cảm và sai hoàn toàn về cách sửa — một đường dẫn khó đoán không phải là kiểm soát truy cập, và một máy quét dò <code>/metrics</code> thì đó là một trong những thứ đầu tiên nó thử.',
+            'One unauthenticated GET hands an attacker an inventory refreshed every 15 seconds—routes, upstream hosts, memory, uptime, app and Node versions, plus growth counters like <code>notes_created_total</code> and <code>logins_total</code>—while letting them trigger expensive full-registry serialization on demand. Verify from outside rather than trusting config files alone: ' + c('curl -s -o /dev/null -w "%{http_code}" https://cuongthai.com/metrics') + ' must not return 200. Security by obscurity (option C) is not access control.',
+            'Một lời gọi GET không xác thực trao thẳng cho kẻ tấn công bản kiểm kê làm mới mỗi 15 giây—tên route, máy chủ phụ thuộc, bộ nhớ, thời gian chạy, phiên bản ứng dụng và Node cùng các bộ đếm tăng trưởng như <code>notes_created_total</code> và <code>logins_total</code>—đồng thời cho phép họ kích hoạt thao tác tuần tự hóa toàn bộ registry tốn kém bất cứ lúc nào. Hãy kiểm chứng từ bên ngoài thay vì chỉ đọc file cấu hình: ' + c('curl -s -o /dev/null -w "%{http_code}" https://cuongthai.com/metrics') + ' không được trả về 200. Giấu đường dẫn (lựa chọn C) không phải kiểm soát truy cập.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'A queue is 100% utilised. Choose the TWO statements that are correct about what that does and does not tell you. (choose TWO)',
-            'Một hàng đợi đang được dùng ở mức 100%. Chọn HAI phát biểu đúng về điều đó nói lên gì và KHÔNG nói lên gì. (chọn HAI)',
+            'A resource (such as a worker pool or database connection pool) is at 100% utilization. Choose the TWO statements that are correct about what that does and does not tell you. (choose TWO)',
+            'Một tài nguyên (như nhóm worker hay bể kết nối cơ sở dữ liệu) đang ở mức sử dụng 100%. Chọn HAI phát biểu đúng về điều đó nói lên gì và KHÔNG nói lên gì. (chọn HAI)',
           ),
           options: [
             B(
-              'A resource that is 100% utilised may be working perfectly — utilisation alone cannot distinguish "fully used" from "everyone is queueing", which is why the USE method carries a separate SATURATION term for how much work is waiting',
-              'Một tài nguyên dùng tới 100% vẫn có thể đang chạy hoàn hảo — riêng mức sử dụng không phân biệt được "dùng hết công suất" với "ai cũng đang xếp hàng", và đó là lý do phương pháp USE mang một số hạng BÃO HOÀ riêng cho lượng việc đang chờ',
+              'A resource at 100% utilization may still be keeping up smoothly—utilization alone cannot distinguish "fully busy" from "work is queueing up", which is why the USE method tracks SATURATION separately for queued work',
+              'Một tài nguyên dùng tới 100% vẫn có thể đang xử lý trơn tru—riêng mức sử dụng không phân biệt được "đang chạy hết công suất" với "việc đang xếp hàng chờ", và đó là lý do phương pháp USE tách riêng số hạng BÃO HÒA cho lượng việc tồn đọng',
             ),
             B(
-              'Saturation is the only one of the four golden signals that PREDICTS rather than reports: latency, traffic and errors all tell you something is already wrong, while saturation tells you the system is running out of room',
-              'Bão hoà là cái duy nhất trong bốn tín hiệu vàng có tính DỰ BÁO chứ không phải tường thuật: độ trễ, lưu lượng và lỗi đều nói với bạn rằng có thứ đã hỏng rồi, còn bão hoà nói rằng hệ thống sắp hết chỗ',
+              'Among the four golden signals, saturation focuses on remaining headroom and impending exhaustion—while latency and errors mainly report degradation already underway, rising saturation warns that capacity is running out before requests start failing',
+              'Trong bốn tín hiệu vàng, bão hòa tập trung vào phần dư công suất và nguy cơ sắp cạn kiệt—trong khi độ trễ và lỗi chủ yếu tường thuật sự suy giảm đang diễn ra, mức bão hòa tăng cảnh báo hệ thống sắp hết chỗ trước khi request bắt đầu hỏng',
             ),
             B(
-              'Utilisation at 100% is by definition a saturation event, so the two terms measure the same thing at different scales and a dashboard needs only one of them',
-              'Mức sử dụng 100% theo định nghĩa chính là một sự kiện bão hoà, nên hai số hạng ấy đo cùng một thứ ở hai thang khác nhau và một bảng theo dõi chỉ cần một trong hai',
+              'Utilization at 100% is by definition a saturation event, so the two terms measure the same thing at different scales and a dashboard needs only one of them',
+              'Mức sử dụng 100% theo định nghĩa chính là một sự kiện bão hòa, nên hai số hạng ấy đo cùng một thứ ở hai thang khác nhau và một bảng theo dõi chỉ cần một trong hai',
             ),
             B(
-              'For a Node process the right utilisation number is CPU percentage, and the right saturation number is memory, because those are the two resources a single-threaded runtime can exhaust',
-              'Với một tiến trình Node thì con số sử dụng đúng là phần trăm CPU, còn con số bão hoà đúng là bộ nhớ, vì đó là hai tài nguyên mà một runtime đơn luồng có thể làm cạn kiệt',
+              'For a Node process the right utilization number is CPU percentage, and the right saturation number is memory, because those are the two resources a single-threaded runtime can exhaust',
+              'Với một tiến trình Node thì con số sử dụng đúng là phần trăm CPU, còn con số bão hòa đúng là bộ nhớ, vì đó là hai tài nguyên mà một runtime đơn luồng có thể làm cạn kiệt',
             ),
           ],
           correct: [0, 1],
           explanation: EX(
-            'RED is for anything that SERVES requests — rate, errors, duration. USE is for anything that is a RESOURCE — utilisation, saturation, errors — and the separate saturation term exists precisely because of the queue case in the prompt. Option D gets the Node answer backwards: CPU percentage is exactly the wrong saturation signal for a single-threaded runtime, because one fully blocked thread out of four cores reads as a quarter busy. Event-loop lag is the metric that means what CPU% is supposed to mean.',
-            'RED dành cho bất cứ thứ gì PHỤC VỤ request — tốc độ, lỗi, thời lượng. USE dành cho bất cứ thứ gì là một TÀI NGUYÊN — mức sử dụng, bão hoà, lỗi — và cái số hạng bão hoà riêng ra đời chính vì trường hợp hàng đợi trong đề bài. Lựa chọn D nói ngược về Node: phần trăm CPU đúng là tín hiệu bão hoà SAI cho một runtime đơn luồng, vì một luồng bị chặn hoàn toàn trên bốn nhân đọc ra chỉ là một phần tư bận. Độ trễ vòng lặp sự kiện mới là chỉ số mang đúng cái nghĩa mà phần trăm CPU lẽ ra phải mang.',
+            'RED is for anything that SERVES requests—rate, errors, duration. USE is for anything that is a RESOURCE—utilization, saturation, errors—and the separate saturation term exists precisely for the 100%-utilized resource case in the prompt. Option D gets the Node answer backwards: overall CPU percentage is a misleading saturation signal for a single-threaded runtime, because one fully blocked thread on a four-core machine reads as 25% busy; event-loop lag is the signal that shows when the Node thread is actually saturated.',
+            'RED dành cho bất cứ thứ gì PHỤC VỤ request—tốc độ, lỗi, thời lượng. USE dành cho bất cứ thứ gì là một TÀI NGUYÊN—mức sử dụng, bão hòa, lỗi—và số hạng bão hòa riêng ra đời chính vì trường hợp tài nguyên dùng 100% trong đề bài. Lựa chọn D nói ngược về Node: phần trăm CPU tổng dễ gây hiểu nhầm cho runtime đơn luồng, vì một luồng bị nghẽn hoàn toàn trên máy bốn nhân vẫn chỉ đọc ra 25% bận; độ trễ vòng lặp sự kiện mới là tín hiệu cho thấy luồng Node đang thật sự bão hòa.',
           ),
         }),
         // ── 2 câu lập trình ─────────────────────────────────────────────

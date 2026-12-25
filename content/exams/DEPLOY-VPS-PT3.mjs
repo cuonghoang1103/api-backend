@@ -437,8 +437,8 @@ export default {
               'Dòng log cuối — 244 MB trên một giới hạn 256 MB chính là chữ ký, nên đọc con số RSS cuối cùng là cách phân biệt một cú giết vì hết bộ nhớ với một cú giết có chủ đích; <code>OOMKilled</code> chỉ là tiện ích lặp lại cùng thông tin ấy',
             ),
             B(
-              '<code>OOMKilled</code>. 137 is 128 + 9 = SIGKILL, which cannot be caught, blocked or handled — so the process got no opportunity to write anything, and its last log line is simply whatever it happened to be doing. Nothing in the application log will ever mention it',
-              '<code>OOMKilled</code>. 137 là 128 + 9 = SIGKILL, thứ KHÔNG bắt được, không chặn được, không xử lý được — nên tiến trình chẳng có cơ hội nào ghi ra gì cả, và dòng log cuối của nó chỉ đơn giản là việc nó tình cờ đang làm. Sẽ KHÔNG BAO GIỜ có gì trong log ứng dụng nhắc tới chuyện đó',
+              '<code>OOMKilled</code>. Exit 137 is 128 + 9 (SIGKILL), which cannot be caught or handled — so the process never gets a chance to log why it died; its last line is just whatever it happened to be doing',
+              '<code>OOMKilled</code>. Mã 137 là 128 + 9 (SIGKILL), không bắt hay xử lý được — nên tiến trình không có cơ hội ghi lý do chết; dòng log cuối chỉ là việc nó tình cờ đang làm',
             ),
             B(
               'Neither field is reliable: <code>OOMKilled</code> is set by the runtime from a cgroup counter that is shared between all containers on the host, so it can be true for a container that was killed for an unrelated reason while a neighbour hit its limit',
@@ -476,8 +476,8 @@ export default {
           ),
           options: [
             B(
-              'It changes only the number — 133 is 128 + 5 (SIGTRAP) rather than 128 + 6 (SIGABRT) — and leaves the lesson standing whole: setting the heap ceiling below the cgroup limit converts an unexplainable kill into a readable error that names the allocating step',
-              'Nó chỉ đổi CON SỐ — 133 là 128 + 5 (SIGTRAP) chứ không phải 128 + 6 (SIGABRT) — và giữ nguyên vẹn bài học: đặt trần heap THẤP HƠN giới hạn cgroup là biến một cú giết KHÔNG GIẢI THÍCH ĐƯỢC thành một lỗi ĐỌC ĐƯỢC, có gọi tên bước đang cấp phát',
+              'Only the exit number changes — 133 is 128 + 5 (SIGTRAP) rather than 128 + 6 (SIGABRT). The lesson stands whole: setting a heap cap below the cgroup limit turns a silent kill into a readable error that names the step',
+              'Chỉ con số đổi — 133 là 128 + 5 (SIGTRAP) thay vì 128 + 6 (SIGABRT). Bài học vẫn nguyên vẹn: đặt trần heap thấp hơn giới hạn cgroup biến cú giết câm thành lỗi đọc được, gọi tên bước đang cấp phát',
             ),
             B(
               'It overturns the lesson: 133 means the runtime trapped rather than aborted, so the heap ceiling did not actually stop the allocation and the process would have been OOM-killed a moment later anyway; the ceiling only changes which signal arrives first',
@@ -494,16 +494,16 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            '<b>Measured, three consecutive runs, and the exam follows the machine.</b> The number in the course is out of date for this runtime and the argument it was supporting is untouched — which is the useful shape of a correction. The two rows are the whole point: A ends with a message that names what was allocating and a distinct exit code, while B ends with whatever the process happened to be printing and a code that tells you only that something died. Option C is worth reading carefully, because it names a real asymmetry in the fixture and draws the wrong conclusion from it: the 1 GB limit in A is deliberate — it exists to prove the heap ceiling fires <em>before</em> the cgroup does, which is the entire technique. Set <code>--max-old-space-size</code> below the container limit and you choose which failure you get. And the reason the default does not do this for you is the trap in the next question: V8 sizes its default heap from the host\'s total RAM, which inside a container is not the number that will kill you.',
-            '<b>Đã đo, ba lượt liên tiếp, và đề THEO MÁY.</b> Con số trong giáo trình đã cũ so với runtime này, còn cái LẬP LUẬN mà nó chống đỡ thì không suy suyển — và đó mới là hình dạng có ích của một lần đính chính. Hai dòng ấy chính là toàn bộ ý nghĩa: A kết thúc bằng một thông báo GỌI TÊN thứ đang cấp phát cùng một mã thoát riêng, còn B kết thúc bằng bất cứ thứ gì tiến trình tình cờ đang in và một mã chỉ nói cho bạn biết rằng có cái gì đó đã chết. Phương án C đáng đọc kỹ, vì nó gọi tên một sự bất đối xứng CÓ THẬT trong bộ đồ nghề rồi rút ra kết luận sai từ đó: giới hạn 1 GB ở A là CÓ CHỦ ĐÍCH — nó tồn tại để chứng minh rằng trần heap nổ TRƯỚC trần cgroup, và đó chính là toàn bộ kỹ thuật. Đặt <code>--max-old-space-size</code> thấp hơn giới hạn container là bạn CHỌN được mình sẽ nhận cú hỏng nào. Còn lý do mặc định không tự làm điều đó giùm bạn nằm ở cái bẫy của câu kế tiếp: V8 tính kích thước heap mặc định từ TỔNG RAM CỦA MÁY CHỦ, mà bên trong một container thì đó không phải con số sẽ giết bạn.',
+            '<b>Measured, three consecutive runs, and the exam follows the machine.</b> Running normally outside a container (not as PID 1), Node v22 still exits 134 (SIGABRT); running directly as PID 1 inside a Linux container on arm64 ignores default SIGABRT so <code>abort()</code> falls back to a trap instruction (SIGTRAP, 128 + 5 = 133). Either way, the argument it supports is untouched. The two rows are the whole point: A ends with a message that names what was allocating and a distinct exit code, while B ends with whatever the process happened to be printing and a code that tells you only that something died. Option C is worth reading carefully, because it names a real asymmetry in the fixture and draws the wrong conclusion from it: the 1 GB limit in A is deliberate — it exists to prove the heap ceiling fires <em>before</em> the cgroup does, which is the entire technique. Set <code>--max-old-space-size</code> below the container limit and you choose which failure you get. And for runtimes that do not read cgroup limits at all, the default heap trap in the next question makes this explicit ceiling even more important.',
+            '<b>Đã đo, ba lượt liên tiếp, và đề THEO MÁY.</b> Khi chạy thường ngoài container (không phải PID 1), Node v22 vẫn cho mã 134 (SIGABRT); còn khi chạy trực tiếp làm PID 1 trong container Linux trên arm64, PID 1 bỏ qua SIGABRT mặc định nên <code>abort()</code> rơi xuống lệnh bẫy (SIGTRAP, 128 + 5 = 133). Dù 133 hay 134, lập luận phía sau vẫn không suy suyển. Hai dòng ấy chính là toàn bộ ý nghĩa: A kết thúc bằng một thông báo GỌI TÊN thứ đang cấp phát cùng một mã thoát riêng, còn B kết thúc bằng bất cứ thứ gì tiến trình tình cờ đang in và một mã chỉ nói cho bạn biết rằng có cái gì đó đã chết. Phương án C đáng đọc kỹ, vì nó gọi tên một sự bất đối xứng CÓ THẬT trong bộ đồ nghề rồi rút ra kết luận sai từ đó: giới hạn 1 GB ở A là CÓ CHỦ ĐÍCH — nó tồn tại để chứng minh rằng trần heap nổ TRƯỚC trần cgroup, và đó chính là toàn bộ kỹ thuật. Đặt <code>--max-old-space-size</code> thấp hơn giới hạn container là bạn CHỌN được mình sẽ nhận cú hỏng nào. Và với những runtime không đọc giới hạn cgroup, cái bẫy heap mặc định ở câu kế tiếp khiến việc đặt trần tường minh càng quan trọng hơn nữa.',
           ),
         }),
 
         // q3 · đáp án D
         mcq({
           prompt: B(
-            'A build works on a laptop and exits 137 in a container on a 16 GB host with a 512 MB container limit. The build script sets no memory options at all. What is happening, and why is "it works on my machine" literally true here?',
-            'Một bản dựng chạy tốt trên laptop và thoát 137 trong container, trên một máy chủ 16 GB với giới hạn container 512 MB. Script dựng không đặt tuỳ chọn bộ nhớ nào cả. Chuyện gì đang xảy ra, và vì sao câu "trên máy tôi chạy tốt mà" ở đây lại ĐÚNG theo nghĩa đen?',
+            'A build using a runtime that does not read cgroup limits works on a 16 GB laptop and exits 137 in a 512 MB container on a 16 GB host. The build script sets no memory options at all. What is happening, and why is "it works on my machine" literally true here?',
+            'Một bản dựng dùng runtime không đọc giới hạn cgroup chạy tốt trên laptop 16 GB nhưng thoát 137 trong container giới hạn 512 MB trên máy chủ 16 GB. Script dựng không đặt tuỳ chọn bộ nhớ nào cả. Chuyện gì đang xảy ra, và vì sao câu "trên máy tôi chạy tốt mà" ở đây lại ĐÚNG theo nghĩa đen?',
           ),
           options: [
             B(
@@ -519,14 +519,14 @@ export default {
               'Bản dựng trong container THẬT SỰ to hơn vì cái ảnh chứa các phụ thuộc phát triển mà laptop đã tỉa bớt từ trước, nên cái đỉnh ấy là có thật và cách chữa là một bản dựng nhiều tầng',
             ),
             B(
-              'The runtime does not know it is in a container: it sizes its default heap from the host\'s total RAM, read from <code>/proc/meminfo</code>, which inside a container still reports the whole machine. So it plans for a multi-gigabyte heap and is killed long before it would consider a garbage collection',
-              'Runtime KHÔNG BIẾT nó đang ở trong container: nó tính kích thước heap mặc định từ TỔNG RAM của máy chủ, đọc từ <code>/proc/meminfo</code>, mà bên trong container thì tệp ấy vẫn báo cả cái máy. Nên nó lên kế hoạch cho một cái heap cỡ nhiều gigabyte và bị giết từ lâu trước khi nó nghĩ tới chuyện dọn rác',
+              'The runtime sizes its default heap from host RAM in <code>/proc/meminfo</code>, which still reports all 16 GB inside the container. It plans for a multi-gigabyte heap and gets killed before triggering GC',
+              'Runtime tính heap mặc định từ tổng RAM máy chủ đọc qua <code>/proc/meminfo</code>, tệp vẫn báo cả 16 GB trong container. Nó lên kế hoạch cho heap nhiều gigabyte rồi bị giết trước khi kịp dọn rác',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'This is the single most common cause of "it works on my machine, it exits 137 in the container", and the reason it is so confusing is that both halves of the sentence are true: on a laptop with 16 GB the same default heap ceiling is genuinely fine. The fix is one line — set <code>--max-old-space-size</code> explicitly, below the container limit — and it buys two things at once: the runtime collects garbage instead of growing, and when it does run out you get a readable error rather than a silent kill (Question 2). Option B describes a real difference that makes the symptom <em>worse</em> rather than causing it, and it also proposes the wrong lever: swap on the host does not help a container whose <code>--memory-swap</code> equals its <code>--memory</code> — see Question 4. Option C is worth ruling out deliberately during a real investigation, because sometimes it is the answer; the way to tell is to compare the peak (<code>memory.max_usage_in_bytes</code>, or <code>docker stats</code>) against the ceiling rather than to reason about it.',
-            'Đây là nguyên nhân phổ biến nhất của câu "trên máy tôi chạy tốt, vào container thì thoát 137", và lý do nó gây rối là vì CẢ HAI vế của câu ấy đều đúng: trên một laptop 16 GB thì cùng cái trần heap mặc định ấy quả thật chẳng sao. Cách chữa là một dòng — đặt <code>--max-old-space-size</code> một cách tường minh, THẤP HƠN giới hạn container — và nó mua được hai thứ cùng lúc: runtime đi DỌN RÁC thay vì cứ phình ra, và khi nó thật sự cạn thì bạn nhận được một lỗi ĐỌC ĐƯỢC chứ không phải một cú giết im lặng (câu 2). Phương án B mô tả một khác biệt CÓ THẬT làm triệu chứng TỆ THÊM chứ không phải gây ra nó, và nó còn đề xuất nhầm cái cần gạt: swap trên máy chủ không giúp gì cho một container có <code>--memory-swap</code> bằng đúng <code>--memory</code> — xem câu 4. Phương án C thì đáng loại trừ MỘT CÁCH CÓ CHỦ ĐÍCH trong một cuộc điều tra thật, vì đôi khi nó chính là đáp án; cách phân biệt là ĐO cái đỉnh (<code>memory.max_usage_in_bytes</code>, hoặc <code>docker stats</code>) rồi so với cái trần, chứ không phải ngồi suy luận về nó.',
+            'For any runtime or tool that is not cgroup-aware, this is the classic cause of "it works on my machine, it exits 137 in the container", and both halves of the sentence are literally true: on a 16 GB laptop the same default heap ceiling is genuinely fine, while inside a 512 MB container <code>/proc/meminfo</code> still shows the host\'s 16 GB. Note that modern runtimes like current Node.js (via libuv\'s <code>uv_get_constrained_memory</code>) and recent JVMs now read cgroup limits when picking default heap sizes, though setting an explicit ceiling (such as <code>--max-old-space-size</code> or <code>-Xmx</code>) below the container limit still pays off: off-heap memory, native buffers, and child processes share the same cgroup, and an explicit ceiling gives you earlier GC plus a readable error rather than a silent kill (Question 2). Option B describes a real difference that makes the symptom <em>worse</em> rather than causing it, and proposes the wrong lever: swap on the host does not help a container whose <code>--memory-swap</code> equals its <code>--memory</code> — see Question 4. Option C is worth ruling out deliberately during a real investigation by comparing the peak (<code>memory.peak</code> / <code>docker stats</code>) against the ceiling rather than guessing.',
+            'Với mọi runtime hay công cụ không đọc cgroup, đây là nguyên nhân kinh điển của câu "trên máy tôi chạy tốt, vào container thì thoát 137", và cả hai vế đều đúng theo nghĩa đen: trên laptop 16 GB thì cùng cái trần heap mặc định ấy quả thật chẳng sao, còn trong container 512 MB thì <code>/proc/meminfo</code> vẫn báo cả 16 GB của máy chủ. Lưu ý rằng các runtime hiện đại như Node.js hiện nay (qua <code>uv_get_constrained_memory</code> của libuv) hay JVM mới đã đọc giới hạn cgroup khi đặt kích thước heap mặc định, nhưng việc đặt trần tường minh (như <code>--max-old-space-size</code> hay <code>-Xmx</code>) thấp hơn giới hạn container vẫn đáng làm: bộ nhớ ngoài heap, buffer native và tiến trình con cùng chia sẻ một cgroup, và trần tường minh giúp dọn rác sớm hơn cùng lỗi ĐỌC ĐƯỢC thay vì cú giết im lặng (câu 2). Phương án B mô tả một khác biệt CÓ THẬT làm triệu chứng TỆ THÊM chứ không gây ra nó, và còn đề xuất nhầm cái cần gạt: swap trên máy chủ không giúp gì cho một container có <code>--memory-swap</code> bằng đúng <code>--memory</code> — xem câu 4. Phương án C thì đáng loại trừ có chủ đích trong điều tra thật bằng cách đo đỉnh (<code>memory.peak</code> / <code>docker stats</code>) rồi so với trần thay vì ngồi suy luận.',
           ),
         }),
 
@@ -552,8 +552,8 @@ export default {
               'Lượng swap mà container được phép dùng, CỘNG THÊM vào phần RAM của nó — nên lượt A có 256 MB RAM cộng 256 MB swap mà vẫn cạn, và vì thế 500 MB không vừa',
             ),
             B(
-              'The COMBINED memory-plus-swap ceiling. Setting it equal to <code>--memory</code> means the group gets no swap at all, which is exactly how a plain VPS with no swap file behaves — so run A was killed at the RAM ceiling while run B spilled the overflow to disk and finished',
-              'Trần GỘP của bộ nhớ CỘNG swap. Đặt nó BẰNG <code>--memory</code> nghĩa là nhóm ấy KHÔNG có swap nào cả, đúng như cách một VPS trơn không có tệp swap hành xử — nên lượt A bị giết ngay ở trần RAM còn lượt B đẩy phần tràn xuống đĩa và chạy xong',
+              'The COMBINED RAM-plus-swap cap. Setting it equal to <code>--memory</code> grants zero swap — so run A died at the RAM ceiling while run B spilled to disk and finished',
+              'Trần GỘP của RAM cộng swap. Đặt bằng <code>--memory</code> nghĩa là có zero swap — nên lượt A chết ở trần RAM còn lượt B tràn xuống đĩa và chạy xong',
             ),
             B(
               'The point at which the kernel starts swapping rather than the ceiling: below 256 MB the container stays in RAM, above it pages begin moving out, so B simply set the threshold higher and the process never crossed it',
@@ -583,8 +583,8 @@ export default {
           ),
           options: [
             B(
-              'A heavily swapping process is a worse state than a killed one: it answers every request correctly, eventually, so response times go from milliseconds to seconds while every health check stays green and nothing restarts anything',
-              'Một tiến trình đang swap nặng là một trạng thái TỆ HƠN một tiến trình đã bị giết: nó trả lời đúng mọi request, rốt cuộc là thế, nên thời gian phản hồi đi từ mili giây lên hàng giây trong khi mọi chốt kiểm sức khoẻ vẫn XANH và chẳng có gì khởi động lại thứ gì',
+              'Heavy swapping is often worse than a kill: the process stays alive and keeps answering slowly, pushing latency from milliseconds to seconds while loose health checks stay green and nothing restarts it',
+              'Swap nặng thường tệ hơn bị giết: tiến trình vẫn sống và cố trả lời chậm chạp, đẩy độ trễ từ mili giây lên hàng giây trong khi các chốt kiểm sức khoẻ lỏng hoặc timeout rộng vẫn xanh và chẳng gì khởi động lại nó',
             ),
             B(
               'The measurement shows swap is roughly 200 times slower in throughput, so a rule of thumb is that any workload touching more than its RAM allowance will run 200× slower end to end',
@@ -638,8 +638,8 @@ export default {
               'Đổi <code>Restart=always</code> thành <code>Restart=no</code>, vì một dịch vụ nằm im sau một cú OOM là cấu hình DUY NHẤT không thể thrash, và một lần khởi động lại thủ công mới là cái chốt đúng cho một vấn đề bộ nhớ',
             ),
             B(
-              'Add <code>MemoryHigh=400M</code> plus <code>StartLimitIntervalSec</code> and <code>StartLimitBurst</code> in <code>[Unit]</code>. <code>MemoryHigh</code> throttles a process over the line and pushes it to reclaim rather than killing it, and the start limit stops <code>Restart=always</code> turning one spike into a loop where every cycle drops connections and rebuilds caches',
-              'Thêm <code>MemoryHigh=400M</code> cộng với <code>StartLimitIntervalSec</code> và <code>StartLimitBurst</code> đặt trong mục <code>[Unit]</code>. <code>MemoryHigh</code> BÓP một tiến trình vượt vạch cho chậm lại và ép nó thu hồi bộ nhớ thay vì giết nó, còn cái van giới hạn khởi động thì chặn <code>Restart=always</code> biến một đợt tăng vọt thành một VÒNG LẶP mà mỗi vòng đều rớt kết nối và dựng lại bộ đệm',
+              'Add <code>MemoryHigh=400M</code> plus <code>StartLimitIntervalSec</code> and <code>StartLimitBurst</code> in <code>[Unit]</code>: <code>MemoryHigh</code> throttles and pushes reclaim instead of killing, and the start limit stops <code>Restart=always</code> from looping',
+              'Thêm <code>MemoryHigh=400M</code> cùng <code>StartLimitIntervalSec</code> và <code>StartLimitBurst</code> ở mục <code>[Unit]</code>: <code>MemoryHigh</code> bóp tốc độ và ép thu hồi thay vì giết, còn giới hạn khởi động chặn <code>Restart=always</code> rơi vào vòng lặp',
             ),
           ],
           correct: 3,
@@ -667,12 +667,12 @@ export default {
           ),
           options: [
             B(
-              'It is right everywhere on a modern kernel: the reserve was designed for filesystems that fragment badly under pressure, which ext4 does not, so the 5% is legacy and reclaiming it has no downside',
-              'Nó đúng ở mọi nơi trên một nhân hiện đại: phần dự trữ được thiết kế cho những hệ tệp phân mảnh nặng khi bị ép, mà ext4 thì không, nên 5% ấy là di sản và thu hồi nó chẳng có mặt trái nào',
+              'It is right everywhere on a modern kernel: ext4 uses extents and delayed allocation so it does not fragment like older filesystems, making the 5% reserve pure legacy with no operational downside to zeroing',
+              'Đúng ở mọi nơi trên nhân hiện đại: ext4 dùng extents và cấp phát trễ nên không phân mảnh như hệ tệp cũ, biến mức dự trữ 5% thành di sản thuần túy mà đặt về 0 chẳng có mặt trái vận hành nào',
             ),
             B(
-              'Right on a data disk, where the reserve is simply unusable space; dangerous on the root filesystem, where it is deliberate — it is the reason a "full" server still lets you log in and delete something. Set it to zero on <code>/</code> and a runaway log file locks you out of your own machine',
-              'Đúng trên một đĩa DỮ LIỆU, nơi phần dự trữ chỉ là chỗ trống không dùng được; NGUY HIỂM trên hệ tệp GỐC, nơi nó là CÓ CHỦ ĐÍCH — nó chính là lý do một máy chủ "đầy" vẫn cho bạn đăng nhập vào và xoá thứ gì đó. Đặt nó về 0 trên <code>/</code> thì một tệp log chạy loạn sẽ nhốt bạn ra ngoài chính cái máy của mình',
+              'Reasonable on a dedicated data disk (trading a minor anti-fragmentation margin for space), but dangerous on <code>/</code>: the root reserve lets you still log in and delete files when the disk fills',
+              'Hợp lý trên đĩa dữ liệu riêng (đánh đổi chút biên chống phân mảnh lấy chỗ trống), nhưng nguy hiểm trên <code>/</code>: phần dự trữ cho root giúp bạn vẫn đăng nhập và xoá tệp được khi đĩa đầy',
             ),
             B(
               'It is dangerous everywhere, because the reserve is what the journal writes into; setting it to zero on any ext4 filesystem risks a corrupt journal on the next unclean shutdown',
@@ -685,8 +685,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Measured: 8,806 of 176,128 blocks is exactly 5.0%, and it is why the "available" column in <code>df</code> is smaller than "size minus used". On a disk holding uploads or backups that space does nothing for you and <code>tune2fs -m 1</code> (or 0) is a legitimate reclaim. On <code>/</code> it is the margin that keeps a full machine recoverable, and it is worth knowing what that recovery looks like: deleting works when writing does not, because removing a directory entry does not need a new block, and the freed space is usable at once. That is the practical shape of a full disk — not a clean stop but an arbitrary boundary where a small append succeeds and a 1 MB write fails with <code>ENOSPC</code>, so every piece of software on the machine crosses it at a different moment and you get a scattering of unrelated-looking errors rather than one clear failure. Option D is close enough to be worth refuting precisely: <code>df</code> reports the reserve as neither used nor available, which is why the three columns do not add up and why a non-root process hits <code>ENOSPC</code> while <code>df</code> still shows a percentage below 100.',
-            'Đã đo: 8.806 trên 176.128 khối đúng bằng 5,0%, và đó là lý do cột "available" trong <code>df</code> nhỏ hơn "size trừ used". Trên một đĩa chứa tệp tải lên hay bản sao lưu thì chỗ ấy chẳng làm gì cho bạn và <code>tune2fs -m 1</code> (hoặc 0) là một cú thu hồi chính đáng. Trên <code>/</code> thì nó là biên độ giữ cho một cái máy đầy vẫn cứu được, và cũng đáng biết cú cứu ấy trông thế nào: XOÁ thì chạy trong khi GHI thì không, vì gỡ một thẻ thư mục không cần một khối mới, và chỗ vừa giải phóng dùng được NGAY. Đó chính là hình dạng thực tế của một cái đĩa đầy — không phải một cú dừng gọn ghẽ mà là một cái ranh giới TUỲ TIỆN, nơi một lần ghi nối thêm ngắn thì thành công còn một lần ghi 1 MB thì hỏng với <code>ENOSPC</code>, nên mọi phần mềm trên máy vượt qua ranh giới ấy vào những thời điểm khác nhau và bạn nhận được một mớ lỗi trông chẳng liên quan gì tới nhau thay vì một cú hỏng rõ ràng. Phương án D gần đúng tới mức đáng bác cho chính xác: <code>df</code> báo phần dự trữ là KHÔNG dùng và cũng KHÔNG khả dụng, và đó là lý do ba cột không cộng lại khớp nhau, cũng là lý do một tiến trình không phải root đụng <code>ENOSPC</code> trong khi <code>df</code> vẫn hiện một tỉ lệ dưới 100%.',
+            'Measured: 8,806 of 176,128 blocks is exactly 5.0%, and it is why the "available" column in <code>df</code> is smaller than "size minus used". The reserve serves two purposes: letting root recover a full filesystem, and keeping fragmentation down as the disk approaches 100%. On a large dedicated data disk holding uploads or backups, 5% is far more anti-fragmentation buffer than you need, so lowering it with <code>tune2fs -m 1</code> (or 0) is a legitimate reclaim. On <code>/</code>, however, that reserve is the margin that keeps a full machine recoverable: deleting works when writing does not, because removing a directory entry does not need a new block, and the freed space is usable at once. That is the practical shape of a full disk — not a clean stop but an arbitrary boundary where a small append succeeds and a 1 MB write fails with <code>ENOSPC</code>, so every piece of software on the machine crosses it at a different moment and you get a scattering of unrelated-looking errors rather than one clear failure. Option D is close enough to be worth refuting precisely: <code>df</code> reports the reserve as neither used nor available, which is why the three columns do not add up and why a non-root process hits <code>ENOSPC</code> while <code>df</code> still shows a percentage below 100.',
+            'Đã đo: 8.806 trên 176.128 khối đúng bằng 5,0%, và đó là lý do cột "available" trong <code>df</code> nhỏ hơn "size trừ used". Phần dự trữ phục vụ hai mục đích: cho root cứu một hệ tệp đã đầy, và hạn chế phân mảnh khi đĩa tiến sát 100%. Trên một đĩa dữ liệu lớn chứa tệp tải lên hay bản sao lưu thì 5% thường dư thừa so với nhu cầu chống phân mảnh, nên hạ xuống bằng <code>tune2fs -m 1</code> (hoặc 0) là một cú thu hồi chính đáng. Nhưng trên <code>/</code> thì nó là biên độ giữ cho một cái máy đầy vẫn cứu được: XOÁ thì chạy trong khi GHI thì không, vì gỡ một thẻ thư mục không cần một khối mới, và chỗ vừa giải phóng dùng được NGAY. Đó chính là hình dạng thực tế của một cái đĩa đầy — không phải một cú dừng gọn ghẽ mà là một cái ranh giới TUỲ TIỆN, nơi một lần ghi nối thêm ngắn thì thành công còn một lần ghi 1 MB thì hỏng với <code>ENOSPC</code>, nên mọi phần mềm trên máy vượt qua ranh giới ấy vào những thời điểm khác nhau và bạn nhận được một mớ lỗi trông chẳng liên quan gì tới nhau thay vì một cú hỏng rõ ràng. Phương án D gần đúng tới mức đáng bác cho chính xác: <code>df</code> báo phần dự trữ là KHÔNG dùng và cũng KHÔNG khả dụng, và đó là lý do ba cột không cộng lại khớp nhau, cũng là lý do một tiến trình không phải root đụng <code>ENOSPC</code> trong khi <code>df</code> vẫn hiện một tỉ lệ dưới 100%.',
           ),
         }),
 
@@ -720,8 +720,8 @@ export default {
               'Rằng chạy song song đã đánh đổi bộ nhớ lấy tốc độ và cuộc đổi chác ấy XỨNG ĐÁNG cho tới đúng cái trần: 216 ms so với 779 ms là một khoản tiết kiệm có thật, còn 632 ms chỉ là cái giá của một lần chạm giới hạn chứ không phải một lý lẽ chống lại chiến lược ấy',
             ),
             B(
-              'That parallelism lost on BOTH axes here: the frontend build died with 137 and the whole thing took 632 ms — more than twice the sequential run it was supposed to beat — because a killed build is wasted work and the wall clock includes the time spent doing it',
-              'Rằng chạy song song ở đây THUA TRÊN CẢ HAI TRỤC: bản dựng frontend chết với mã 137 và tổng cộng tốn 632 ms — hơn gấp đôi lượt tuần tự mà nó lẽ ra phải thắng — vì một bản dựng bị giết là công sức đổ sông đổ biển, mà đồng hồ treo tường thì tính cả quãng thời gian đổ đi ấy',
+              'Parallelism lost on BOTH axes here: one of the builds died with exit 137 and the run took 632 ms — over twice the sequential run it aimed to beat — because a killed build is wasted work still counted on the clock',
+              'Chạy song song THUA TRÊN CẢ HAI TRỤC: một bản dựng chết với mã 137 và cả lượt tốn 632 ms — hơn gấp đôi lượt tuần tự mà nó định thắng — vì bản dựng bị giết là công sức bỏ đi nhưng đồng hồ treo tường vẫn tính',
             ),
             B(
               'That the peak figure is the number to watch and the exit code is noise: 200 MB against a 200 MB ceiling means the group touched its limit exactly, which is the intended behaviour of a cgroup and not a failure',
@@ -755,8 +755,8 @@ export default {
           ),
           options: [
             B(
-              'It is not broken — it is an exponentially-weighted moving average with time constants of 1, 5 and 15 minutes, so by construction it describes the past. Good for "was yesterday busier than today", useless for "is something wrong right now"',
-              'Nó KHÔNG hỏng — nó là một trung bình động có trọng số mũ với hằng số thời gian 1, 5 và 15 phút, nên theo đúng cấu tạo, nó MÔ TẢ QUÁ KHỨ. Tốt cho câu "hôm qua có bận hơn hôm nay không", vô dụng với câu "ngay bây giờ có gì đang hỏng không"',
+              'It is not broken — it is an exponentially weighted moving average (1, 5, and 15 min) that describes the past. Useful for trends, useless for "is it broken right now?"',
+              'Nó không hỏng — đó là trung bình động trọng số mũ (1, 5, 15 phút) nên mô tả quá khứ. Tốt để xem xu hướng, vô dụng với câu "ngay lúc này có đang hỏng không?"',
             ),
             B(
               'It is broken on Linux specifically, because Linux counts uninterruptible tasks as runnable; a machine pinned on CPU alone therefore under-reports, and the fix is to read <code>/proc/pressure/cpu</code> instead',
@@ -781,13 +781,13 @@ export default {
         // q10 · đáp án D
         mcq({
           prompt: B(
-            'A cheap VPS. The application is slow, the CPU graph shows plenty of idle, and nothing in the application has changed. One field of <code>/proc/stat</code> is at 14%:' +
-            code('cpu  122445 0 42571 43650101 4373 0 33630 0 0 0\n' +
-                 '     user nice system idle iowait irq softirq steal guest guest_nice') +
+            'A cheap shared VPS. The application is slow, the CPU graph shows plenty of idle, disk I/O is quiet, and nothing in the application changed. A two-sample delta of <code>/proc/stat</code> puts one field at 14%:' +
+            code('cpu  user  nice  system  idle  iowait  irq  softirq  steal  guest  guest_nice\n' +
+                 '      1     2      3      4      5      6      7       8      9       10') +
             'Which field is worth reading here, and what does a persistently high value mean for you?',
-            'Một cái VPS rẻ tiền. Ứng dụng chậm, đồ thị CPU vẫn còn đầy phần rảnh, và chẳng có gì trong ứng dụng thay đổi cả. Một trường của <code>/proc/stat</code> đang ở mức 14%:' +
-            code('cpu  122445 0 42571 43650101 4373 0 33630 0 0 0\n' +
-                 '     user nice system idle iowait irq softirq steal guest guest_nice') +
+            'Một VPS giá rẻ dùng chung máy chủ. Ứng dụng chậm, đồ thị CPU còn nhiều phần rảnh, I/O đĩa bình thường, và ứng dụng không đổi gì. Chênh lệch hai mẫu <code>/proc/stat</code> cho thấy một trường ở mức 14%:' +
+            code('cpu  user  nice  system  idle  iowait  irq  softirq  steal  guest  guest_nice\n' +
+                 '      1     2      3      4      5      6      7       8      9       10') +
             'Trường nào đáng đọc ở đây, và một giá trị cao dai dẳng có nghĩa gì với bạn?',
           ),
           options: [
@@ -804,8 +804,8 @@ export default {
               '<code>system</code>, trường thứ ba — thời gian ở trong nhân thay mặt bạn; tỉ lệ system trên user cao nghĩa là khối việc bị chặn bởi lời gọi hệ thống, mà trên một VPS thì thường nghĩa là runtime container đang chặn bắt chúng',
             ),
             B(
-              '<code>steal</code>, field eight — time your virtual CPU was ready to run and the hypervisor gave the physical core to somebody else. Persistently in double digits means the problem is your neighbours, and no amount of optimisation on your side will fix it: that is a conversation with the provider, or a different machine',
-              '<code>steal</code>, trường thứ tám — thời gian CPU ảo của bạn ĐÃ SẴN SÀNG chạy mà bộ giám sát máy ảo lại đưa nhân vật lý cho người khác. Ở mức hai chữ số một cách dai dẳng thì vấn đề là HÀNG XÓM của bạn, và mọi nỗ lực tối ưu ở phía bạn đều vô ích: đó là một cuộc nói chuyện với nhà cung cấp, hoặc một cái máy khác',
+              '<code>steal</code>, field eight — time your vCPU was ready to run while the hypervisor gave the physical core to another tenant. Persistently high means noisy neighbors, so app tuning will not fix it: talk to the provider or move hosts',
+              '<code>steal</code>, trường thứ tám — thời gian vCPU đã sẵn sàng chạy nhưng hypervisor giao nhân vật lý cho hàng xóm. Cao dai dẳng nghĩa là máy chủ bị quá tải và tối ưu ứng dụng không giải quyết được: hãy báo nhà cung cấp hoặc đổi máy',
             ),
           ],
           correct: 3,
@@ -837,8 +837,8 @@ export default {
               'Cái ngưỡng chẳng sai gì, nhưng nên áp nó lên <code>MemTotal</code> trừ đi <code>Cached</code>, vì bộ đệm trang thu hồi được và trừ nó đi cho ra cùng câu trả lời với <code>MemAvailable</code> bằng một đường minh bạch hơn',
             ),
             B(
-              '<code>MemFree</code> excludes reclaimable page cache, so a healthy machine using its RAM well looks nearly out of memory — here it reads 25% while <code>MemAvailable</code> says 84%. <code>MemAvailable</code> is the line to read: it is the kernel\'s own estimate of how much a new allocation could get',
-              '<code>MemFree</code> KHÔNG tính phần bộ đệm trang thu hồi được, nên một cái máy khoẻ mạnh đang dùng RAM một cách hiệu quả lại trông như sắp cạn bộ nhớ — ở đây nó đọc ra 25% trong khi <code>MemAvailable</code> nói 84%. <code>MemAvailable</code> mới là dòng đáng đọc: nó là ước lượng của chính nhân về việc một phép cấp phát mới có thể xin được bao nhiêu',
+              '<code>MemFree</code> ignores reclaimable page cache, so a healthy box using RAM well looks nearly full (25% here vs. 84% available). Read <code>MemAvailable</code> — the kernel\'s estimate of RAM usable for new allocations',
+              '<code>MemFree</code> bỏ qua bộ đệm trang có thể thu hồi ngay, khiến máy khoẻ đang dùng RAM hiệu quả trông như sắp cạn (25% so với 84% khả dụng). Hãy đọc <code>MemAvailable</code> — ước lượng của nhân cho cấp phát mới',
             ),
             B(
               'The script is reading the host\'s figures rather than the container\'s, because <code>/proc/meminfo</code> is not namespaced; the fix is to read the cgroup files instead, and neither <code>MemFree</code> nor <code>MemAvailable</code> is usable inside a container',
@@ -890,8 +890,8 @@ export default {
               'Rằng p99 và max chỉ chênh nhau chưa tới 2%, nghĩa là mẫu quá nhỏ để phân giải được cái đuôi; chưa kết luận được gì cho tới khi n đạt ít nhất vài nghìn',
             ),
             B(
-              'The jump from p90 to p95 — 20 ms to 901 ms, a 45× step in five percentage points. That cliff is the signature of a BIMODAL distribution: two different code paths, not one path with variance. The mean hides it completely and is reassuring while it does so',
-              'Cú nhảy từ p90 sang p95 — 20 ms lên 901 ms, gấp 45 lần trong vòng năm điểm phần trăm. Cái vách ấy là chữ ký của một phân bố HAI ĐỈNH: hai nhánh mã KHÁC NHAU, chứ không phải một nhánh có độ tản. Giá trị trung bình che nó đi hoàn toàn, và trong lúc che thì nó nghe rất yên tâm',
+              'The cliff from p90 to p95 — 20 ms to 901 ms, a 45× jump in five percentage points. That is the signature of a BIMODAL distribution (two different code paths), which the reassuring 79.7 ms mean hides completely',
+              'Cú nhảy từ p90 lên p95 — 20 ms lên 901 ms, gấp 45 lần chỉ trong năm điểm phần trăm. Đó là chữ ký của một phân bố HAI ĐỈNH (hai nhánh mã khác nhau), thứ bị giá trị trung bình 79,7 ms nghe rất yên tâm che giấu hoàn toàn',
             ),
             B(
               'That p50 is four times better than the mean, which proves the mean is being dragged up by outliers that should be excluded before reporting; trimming the top 5% gives a figure that describes the typical user',
@@ -908,13 +908,13 @@ export default {
         // q13 · đáp án A
         mcq({
           prompt: B(
-            'A team reports "5% of requests are slow, which is acceptable". A page load makes twenty backend calls. What is the honest way to state the same fact from the user\'s side, and what is the second reason the tail matters more than it looks?',
-            'Một nhóm báo cáo "5% request bị chậm, mức đó chấp nhận được". Mỗi lần tải trang thì gọi hai mươi lượt xuống backend. Cách phát biểu THẬT THÀ của cùng sự kiện ấy nhìn từ phía người dùng là gì, và lý do THỨ HAI khiến cái đuôi quan trọng hơn vẻ ngoài của nó là gì?',
+            'A team reports "5% of requests are slow, which is acceptable". A page load makes twenty roughly independent backend calls in parallel and waits for all of them. What is the honest way to state the same fact from the user\'s side, and what is the second reason the tail matters more than it looks?',
+            'Một nhóm báo cáo "5% request bị chậm, mức đó chấp nhận được". Mỗi lần tải trang gọi song song hai mươi lượt gần như độc lập xuống backend và chờ tất cả xong. Cách phát biểu THẬT THÀ nhìn từ phía người dùng là gì, và lý do THỨ HAI khiến cái đuôi quan trọng hơn vẻ ngoài của nó là gì?',
           ),
           options: [
             B(
-              'Roughly two page loads in three hit at least one slow call, because the chance all twenty are fast is 0.95²⁰ ≈ 36%. And the slow requests are the ones that HOLD RESOURCES — connections, memory, worker slots — so under load the tail is what fills the pool',
-              'Khoảng hai trên ba lần tải trang sẽ dính ít nhất một lượt gọi chậm, vì xác suất cả hai mươi lượt đều nhanh là 0,95²⁰ ≈ 36%. Và những request chậm chính là những request ĐANG GIỮ TÀI NGUYÊN — kết nối, bộ nhớ, chỗ làm việc — nên khi có tải thì cái đuôi mới là thứ làm đầy bể kết nối',
+              'Roughly two in three page loads hit at least one slow call (under independence, 1 − 0.95²⁰ ≈ 64%). Second, slow calls HOLD RESOURCES — connections, memory, and worker slots — so the tail fills the pool under load',
+              'Khoảng hai trên ba lần tải trang dính ít nhất một lượt chậm (khi độc lập, 1 − 0,95²⁰ ≈ 64%). Thứ hai, request chậm GIỮ TÀI NGUYÊN — kết nối, bộ nhớ, luồng — nên khi có tải thì cái đuôi làm đầy bể kết nối',
             ),
             B(
               'Exactly 5% of page loads are slow, because the per-request probability carries over unchanged to the page; the second reason is that slow requests are usually retried by the client, so the visible rate doubles',
@@ -925,14 +925,14 @@ export default {
               'Khoảng 100% lần tải trang bị chậm, vì hai mươi lượt gọi mỗi lượt 5% nghĩa là trung bình mỗi trang có một lượt chậm; lý do thứ hai là một phản hồi chậm chiếm một chỗ kết nối của trình duyệt và chặn mười chín lượt còn lại',
             ),
             B(
-              'The page-level figure cannot be computed from the request-level one, because the twenty calls are not independent — they hit the same database and the same cache, so a slow call makes its siblings more likely to be slow rather than less',
-              'Con số ở mức trang không tính được từ con số ở mức request, vì hai mươi lượt gọi ấy KHÔNG độc lập — chúng cùng đụng một cơ sở dữ liệu và một bộ đệm, nên một lượt chậm làm các lượt anh em CÓ KHẢ NĂNG chậm theo chứ không phải ít đi',
+              'Still only about 5% of page loads feel slow, because running all twenty calls in parallel overlaps their latency instead of stacking it; the second reason the tail matters is that timeouts trigger client retries that double traffic',
+              'Vẫn chỉ khoảng 5% lần tải trang có cảm giác chậm, vì gọi song song cả hai mươi lượt làm chồng lấp thời gian chờ thay vì cộng dồn; lý do thứ hai khiến đuôi đáng ngại là các lần quá hạn kích hoạt máy khách thử lại làm gấp đôi lưu lượng',
             ),
           ],
           correct: 0,
           explanation: EX(
-            '0.95²⁰ ≈ 0.358, so nearly two thirds of page loads hit at least one slow call. A "5% tail" at the request level is a majority experience at the page level, and that arithmetic is the fastest way to turn "acceptable" into a decision. The second argument is the one people underestimate: the tail is where your capacity goes. Ten requests at 900 ms occupy connections and worker slots for the same total time as 600 requests at 15 ms, which is how a slow tail becomes a full outage without the mean moving much at all. Option D names something true and important and then draws the wrong conclusion: the calls really are correlated, and correlation makes the estimate <em>optimistic</em> in one direction and pessimistic in another — it does not make the calculation unusable, it makes it a floor worth stating out loud. What to alert on follows from the same reasoning: not the mean, and not a fixed millisecond threshold either, because those go stale as the application changes. Alert when p95 doubles relative to the same hour last week — which catches real regressions, ignores the daily traffic shape, and needs a week of history you have to start recording before you need it.',
-            '0,95²⁰ ≈ 0,358, nên gần hai phần ba số lần tải trang sẽ dính ít nhất một lượt gọi chậm. Một "cái đuôi 5%" ở mức request lại là TRẢI NGHIỆM CỦA ĐA SỐ ở mức trang, và phép tính ấy là cách nhanh nhất biến chữ "chấp nhận được" thành một QUYẾT ĐỊNH. Lập luận thứ hai là thứ người ta hay đánh giá thấp: cái đuôi mới là nơi công suất của bạn chảy đi. Mười request 900 ms chiếm kết nối và chỗ làm việc trong đúng bằng tổng thời gian của 600 request 15 ms, và đó là cách một cái đuôi chậm biến thành một sự cố toàn phần mà giá trị trung bình gần như không nhúc nhích. Phương án D gọi tên một điều ĐÚNG và quan trọng rồi rút ra kết luận sai: các lượt gọi ấy quả thật có tương quan, và tương quan làm cho ước lượng LẠC QUAN theo một chiều và bi quan theo chiều kia — nó không làm phép tính trở nên vô dụng, nó biến phép tính thành một cái SÀN đáng nói to lên. Còn chuyện báo động theo cái gì thì cũng suy ra từ đúng lập luận ấy: không phải giá trị trung bình, và cũng không phải một ngưỡng mili giây cố định, vì những thứ đó cũ đi theo mỗi lần ứng dụng thay đổi. Hãy báo động khi p95 TĂNG GẤP ĐÔI so với cùng khung giờ tuần trước — nó bắt được các bước lùi thật, bỏ qua nhịp lưu lượng theo ngày, và cần một tuần lịch sử mà bạn phải bắt đầu ghi lại TRƯỚC khi cần tới nó.',
+            'Under independence, the chance that all twenty calls are fast is 0.95²⁰ ≈ 0.358, so roughly 64% (nearly two-thirds) of page loads hit at least one slow call. A "5% tail" at the request level becomes a majority experience at the page level. Note that in real systems where calls share a single bottleneck (positive correlation), the page-level fraction can be lower than the independence model, though the independent figure is the standard baseline for tail amplification. Option D captures a classic fallacy: running twenty calls in parallel does overlap their latency, but because the page waits for all twenty, page latency is the <em>maximum</em> of the twenty — so the probability that at least one call lands in the slow tail is still 1 − 0.95²⁰ ≈ 64%. The second argument is capacity: ten requests at 900 ms occupy connections and worker slots for the same total time as 600 requests at 15 ms, which is how a slow tail fills a pool and turns into a full outage without moving the mean much. For alerting, skip both the mean and brittle fixed millisecond thresholds: alert when p95 doubles relative to the same hour last week.',
+            'Với giả định độc lập, xác suất cả hai mươi lượt đều nhanh là 0,95²⁰ ≈ 0,358, nên khoảng 64% (gần hai phần ba) số lần tải trang dính ít nhất một lượt chậm. Một "cái đuôi 5%" ở mức request trở thành trải nghiệm của đa số ở mức trang. Lưu ý rằng trong hệ thống thật khi các lượt gọi cùng đụng một nút thắt chung (tương quan dương), tỉ lệ trang chậm có thể thấp hơn mô hình độc lập, nhưng con số độc lập vẫn là mốc chuẩn để thấy rõ hiệu ứng khuếch đại đuôi. Phương án D là một ngộ nhận kinh điển: chạy song song hai mươi lượt tuy có chồng lấp thời gian chờ, nhưng vì trang phải chờ tất cả xong nên độ trễ trang bằng độ trễ LỚN NHẤT trong hai mươi lượt — xác suất dính ít nhất một lượt chậm vẫn là 1 − 0,95²⁰ ≈ 64%. Lập luận thứ hai là công suất: mười request 900 ms chiếm kết nối và luồng làm việc bằng tổng thời gian của 600 request 15 ms, đó là cách đuôi chậm làm đầy bể kết nối và gây sự cố toàn phần mà giá trị trung bình gần như không nhúc nhích. Về báo động, tránh cả trung bình lẫn ngưỡng mili giây cố định dễ lỗi thời: hãy báo khi p95 tăng gấp đôi so với cùng khung giờ tuần trước.',
           ),
         }),
 
@@ -972,8 +972,8 @@ export default {
               'Ghi log có cấu trúc tốn thêm 6% đĩa trước khi nén và 27% sau khi nén, nên trên một cái đĩa dùng chung với cơ sở dữ liệu thì định dạng thuần là lựa chọn an toàn hơn, còn cái trường thiếu thì nên dựng lại từ log ứng dụng',
             ),
             B(
-              'A middle option is often right on one server: keep one greppable line per request and just ADD the fields you need — nginx\'s <code>log_format</code> can carry <code>$request_time</code> and <code>$upstream_response_time</code>, which restores the 82 ms speed and answers the question',
-              'Một lựa chọn TRUNG GIAN thường mới đúng trên một máy chủ: giữ mỗi request một dòng grep được và chỉ THÊM những trường bạn cần — <code>log_format</code> của nginx mang được <code>$request_time</code> và <code>$upstream_response_time</code>, thứ vừa khôi phục tốc độ 82 ms vừa trả lời được câu hỏi',
+              'A middle option often fits one server best: keep one greppable line per request and ADD the fields you need — nginx\'s <code>log_format</code> can carry <code>$request_time</code> and <code>$upstream_response_time</code>, keeping fast plain-text scanning while answering duration queries',
+              'Một lựa chọn trung gian thường hợp nhất trên một máy chủ: giữ mỗi request một dòng dễ grep và chỉ THÊM trường cần thiết — <code>log_format</code> của nginx ghi được <code>$request_time</code> và <code>$upstream_response_time</code>, giữ tốc độ quét dòng thuần nhanh mà vẫn trả lời được câu hỏi thời lượng',
             ),
             B(
               'Both formats are adequate and the real lesson is compression: at 12–15× a small site keeping ninety days of logs is a few hundred megabytes either way, so the decision should be made on tooling preference alone',
@@ -1017,8 +1017,8 @@ export default {
               'Phép ngoại suy giả định tốc độ là hằng số, mà mức dùng đĩa trên một máy chủ thật thì bị chu kỳ sao lưu hàng tuần chi phối chứ không phải bị tăng trưởng đều đặn, nên dự đoán ấy bi quan một cách có hệ thống vào ngày bản sao lưu đáp xuống và lạc quan suốt sáu ngày sau đó — ngược hẳn với thứ một cái báo động nên làm',
             ),
             B(
-              'Real disk usage is not monotonic — a build writes 2 GB and deletes it, a backup lands and is shipped away — so extrapolating from a couple of points produces "full in 20 minutes" several times a day, and an alarm that cries wolf is an alarm somebody mutes. Smooth over several hours, require the prediction to hold twice, and never alert on a shrinking series',
-              'Mức dùng đĩa thật KHÔNG đơn điệu — một bản dựng ghi 2 GB rồi xoá đi, một bản sao lưu đáp xuống rồi được chuyển đi — nên ngoại suy từ vài điểm sẽ đẻ ra "đầy sau 20 phút" mấy lần một ngày, và một cái báo động kêu oan là một cái báo động sẽ bị ai đó tắt tiếng. Hãy làm trơn qua vài giờ, đòi dự đoán phải giữ nguyên qua HAI lần đánh giá, và đừng bao giờ báo động trên một chuỗi đang GIẢM',
+              'Real disk usage is not monotonic — builds write gigabytes then delete them, backups land then ship away — so a short window cries "full in 20 minutes" repeatedly until someone mutes it. Smooth over several hours, require two hits in a row, and ignore drops',
+              'Mức dùng đĩa thật KHÔNG đơn điệu — bản dựng ghi vài GB rồi xoá, sao lưu đáp xuống rồi chuyển đi — nên cửa sổ ngắn sẽ báo "đầy sau 20 phút" liên tục tới khi bị tắt tiếng. Hãy làm trơn qua nhiều giờ, đòi giữ nguyên qua hai lần kiểm, và bỏ qua chuỗi đang giảm',
             ),
             B(
               'The trend alarm fires at 59% used, which is too early to act on: nobody will free disk on a machine that is 41% empty, so the alert is correct and will be ignored, which makes the threshold alarm the only one that ever produces action',
@@ -1040,8 +1040,8 @@ export default {
           ),
           options: [
             B(
-              'Every check in that pipeline fires on FAILURE, and nothing fires when the job stops running altogether — the log stays quiet and the exit codes stay 0 because nothing ran. Alert on the ABSENCE of a success: "no successful verification in 48 hours" is the alarm, and the same shape covers the alerting pipeline itself',
-              'MỌI phép kiểm trong đường ống ấy đều nổ khi HỎNG, và chẳng có gì nổ khi việc ấy NGỪNG CHẠY hẳn — nhật ký vẫn im, mã thoát vẫn 0, vì chẳng có gì chạy cả. Hãy báo động theo SỰ VẮNG MẶT của một lần thành công: "48 giờ không có lần kiểm chứng thành công nào" mới là cái chuông, và cùng hình dạng ấy phủ luôn chính cái đường ống báo động',
+              'Every check in that pipeline fires only on FAILURE, so when the job stops running altogether, the log stays quiet and no non-zero exit ever occurs. Alert on the ABSENCE of a recent success (e.g., none in 48 hours) — including for alerting itself',
+              'Mọi phép kiểm trong đường ống ấy chỉ nổ khi HỎNG, nên khi việc ngừng chạy hẳn thì nhật ký im ắng và chẳng có mã thoát khác 0 nào phát sinh. Hãy báo động khi VẮNG lần thành công gần đây (ví dụ 48 giờ không có), và áp cùng cách đó cho chính đường ống báo động',
             ),
             B(
               'The job should have been a systemd timer rather than a cron entry, because a timer records its last successful run and <code>systemctl list-timers</code> shows a stale one; cron has no such state, which is why the gap was invisible',
@@ -1099,8 +1099,8 @@ export default {
               'Vì máy chủ tuần tự hoá DDL đến từ một kết nối duy nhất; cùng tính chất ấy nghĩa là một lượt phục hồi thuần không chạy được lên một cơ sở dữ liệu đã có sẵn đối tượng, còn <code>pg_restore</code> thì trộn được vào một lược đồ đang có',
             ),
             B(
-              'Because plain SQL is one ordered stream of statements that has to be executed in order — there is nothing to parallelise. The custom format carries a TABLE OF CONTENTS, which is what makes both <code>-j</code> and selective restore (<code>-t mot_bang</code>) possible',
-              'Vì SQL thuần là MỘT dòng câu lệnh có thứ tự, buộc phải thực thi theo đúng thứ tự — chẳng có gì để song song hoá. Định dạng custom mang theo một MỤC LỤC, và chính nó làm cho cả <code>-j</code> lẫn việc phục hồi CHỌN LỌC (<code>-t mot_bang</code>) trở nên khả thi',
+              'Plain SQL is one ordered stream of statements with nothing to split across workers. Custom format carries a TABLE OF CONTENTS, enabling both <code>-j</code> and selective restore (<code>-t</code>)',
+              'SQL thuần là một luồng câu lệnh nối tiếp nên không thể tách song song. Định dạng custom có MỤC LỤC riêng, giúp chạy cả <code>-j</code> lẫn phục hồi chọn lọc (<code>-t</code>)',
             ),
           ],
           correct: 3,
@@ -1140,8 +1140,8 @@ export default {
               'Lệnh <code>pg_restore -d ph</code> thoát 1 mà vẫn để bảng <code>kh</code> ở 0 dòng, vì một cơ sở dữ liệu dở dang có báo hỏng chính là cái trạng thái mà người ta hay phục hồi đè lên; cách chữa rẻ nhất là <code>--single-transaction</code>',
             ),
             B(
-              '<code>psql -f</code> exiting 0. It reports SUCCESS on a truncated file, because by default psql treats a script as independent statements, reports errors as it goes and keeps going — right for an interactive session, catastrophic for a restore. <code>ON_ERROR_STOP=1</code> is one variable and costs nothing',
-              'Lệnh <code>psql -f</code> thoát 0. Nó báo THÀNH CÔNG trên một tệp bị cắt cụt, vì mặc định psql coi một script là một dãy câu lệnh ĐỘC LẬP, báo lỗi rồi vẫn đi tiếp — đúng cho một phiên tương tác, và thảm hoạ cho một lượt phục hồi. <code>ON_ERROR_STOP=1</code> chỉ là một biến và chẳng tốn gì cả',
+              '<code>psql -f</code> exiting 0 — it signals success on a truncated dump because psql treats statements independently, logs errors, and keeps going by default. Setting <code>ON_ERROR_STOP=1</code> is free and halts on error',
+              'Lệnh <code>psql -f</code> thoát 0 — nó báo thành công trên tệp bị cắt cụt vì mặc định psql coi từng câu lệnh độc lập, in lỗi rồi vẫn chạy tiếp. Đặt biến <code>ON_ERROR_STOP=1</code> chẳng tốn gì và dừng ngay khi gặp lỗi SQL',
             ),
             B(
               '<code>pg_restore --list</code> exiting 0, because it is the check people run to validate a backup without restoring it; the cheapest fix is to compare the file size against the previous night\'s, which catches truncation without reading the archive at all',
@@ -1154,8 +1154,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Every behaviour in that transcript is defensible on its own and together they produce a system in which the only reliable signal is at the very end and is the one nobody automates. But <code>psql</code> exiting 0 is the one that leaves you with a database: in the course\'s version of this measurement a 51 MB truncated dump restored with exit code 0 and left a 400,170-row table completely empty, because the truncated <code>COPY</code> block failed and its transaction rolled back while everything around it committed. One variable turns the lie into exit 3. Option C names the second-worst result correctly and then proposes a check that fails for the reason this whole chapter exists: a file of a plausible size with a recent timestamp is indistinguishable from a good one — a network copy interrupted at 97% leaves a file that is 97% right. Option A is a real improvement worth adopting (<code>--single-transaction</code>, or <code>--exit-on-error</code>) and it is not the most dangerous row, because that run <em>did</em> report failure. The rule the chapter settles on: a backup file is a claim, not a fact, and the claim is only verified by restoring it and comparing what came back against what should have — everything else is evidence that something was written.',
-            'Mọi hành vi trong đoạn terminal ấy tự nó đều bênh được, và gộp lại chúng đẻ ra một hệ thống mà tín hiệu ĐÁNG TIN duy nhất nằm ở tận cuối và lại là cái không ai tự động hoá. Nhưng <code>psql</code> thoát 0 mới là cái để lại cho bạn một CƠ SỞ DỮ LIỆU: ở phiên bản phép đo này trong giáo trình, một bản dump 51 MB bị cắt cụt đã phục hồi với mã thoát 0 và để lại một bảng 400.170 dòng RỖNG HOÀN TOÀN, vì khối <code>COPY</code> bị cắt hỏng và giao dịch của nó lùi lại trong khi mọi thứ xung quanh đã chốt. Một cái biến biến lời nói dối ấy thành mã thoát 3. Phương án C gọi tên đúng kết quả tệ thứ nhì rồi đề xuất một phép kiểm trượt vì đúng cái lý do mà cả chương này tồn tại: một tệp có kích thước hợp lý với dấu thời gian mới thì không phân biệt được với một tệp tốt — một lượt chép qua mạng đứt ở 97% để lại một tệp đúng 97%. Phương án A là một cải thiện CÓ THẬT đáng áp dụng (<code>--single-transaction</code>, hoặc <code>--exit-on-error</code>) và nó không phải dòng nguy hiểm nhất, vì lượt chạy ấy ĐÃ báo hỏng. Quy tắc mà chương này chốt lại: một tệp sao lưu là một LỜI KHAI, không phải một SỰ KIỆN, và lời khai ấy chỉ được kiểm chứng bằng cách PHỤC HỒI nó rồi ĐỐI CHIẾU thứ quay về với thứ lẽ ra phải quay về — mọi thứ khác chỉ là bằng chứng rằng đã có cái gì đó được ghi ra.',
+            'Every behaviour in that transcript is defensible on its own and together they produce a system in which the only reliable signal is at the very end and is the one nobody automates. But <code>psql</code> exiting 0 is the one that leaves you with a broken database: in the course\'s version of this measurement a 51 MB truncated dump restored with exit code 0 and left a 400,170-row table completely empty, because the truncated <code>COPY</code> block failed and its transaction rolled back while everything around it committed. Setting <code>ON_ERROR_STOP=1</code> turns that mid-block error into exit 3. One important caveat: even <code>ON_ERROR_STOP=1</code> only stops when PostgreSQL sees a syntax or <code>COPY</code> error — if a plain dump happens to be cut cleanly on a statement boundary or at the end of a complete <code>COPY</code> row, <code>psql</code> can still exit 0 with missing tables or rows, which is another reason to prefer <code>-Fc</code> and always verify restored contents. Option C names the second-worst result correctly and then proposes a check that fails because a truncated copy at 97% looks completely plausible by file size. Option A is a real improvement worth adopting (<code>--single-transaction</code>, or <code>--exit-on-error</code>) and it is not the most dangerous row, because that run <em>did</em> report failure. The rule the chapter settles on: a backup file is a claim, not a fact, and the claim is only verified by restoring it and comparing what came back against what should have.',
+            'Mọi hành vi trong đoạn terminal ấy tự nó đều bênh được, và gộp lại chúng đẻ ra một hệ thống mà tín hiệu ĐÁNG TIN duy nhất nằm ở tận cuối và lại là cái không ai tự động hoá. Nhưng <code>psql</code> thoát 0 mới là cái để lại cho bạn một CƠ SỞ DỮ LIỆU HỎNG: ở phiên bản phép đo này trong giáo trình, một bản dump 51 MB bị cắt cụt đã phục hồi với mã thoát 0 và để lại một bảng 400.170 dòng RỖNG HOÀN TOÀN, vì khối <code>COPY</code> bị cắt hỏng và giao dịch của nó lùi lại trong khi mọi thứ xung quanh đã chốt. Đặt <code>ON_ERROR_STOP=1</code> biến lỗi cắt gãy giữa khối đó thành mã thoát 3. Một lưu ý quan trọng: ngay cả <code>ON_ERROR_STOP=1</code> cũng chỉ dừng khi PostgreSQL gặp lỗi cú pháp hoặc lỗi <code>COPY</code> — nếu tệp thuần tình cờ bị cắt gọn ngay ranh giới giữa hai câu lệnh hoặc cuối một dòng <code>COPY</code> hoàn chỉnh thì <code>psql</code> vẫn có thể thoát 0 dù thiếu bảng hay thiếu dòng, và đó là thêm một lý do nên ưu tiên <code>-Fc</code> cùng bước kiểm chứng sau phục hồi. Phương án C gọi tên đúng kết quả tệ thứ nhì rồi đề xuất một phép kiểm trượt vì một bản chép đứt ở 97% vẫn có kích thước rất hợp lý. Phương án A là một cải thiện CÓ THẬT đáng áp dụng (<code>--single-transaction</code>, hoặc <code>--exit-on-error</code>) và nó không phải dòng nguy hiểm nhất, vì lượt chạy ấy ĐÃ báo hỏng. Quy tắc mà chương này chốt lại: một tệp sao lưu là một LỜI KHAI, không phải một SỰ KIỆN, và lời khai ấy chỉ được kiểm chứng bằng cách PHỤC HỒI nó rồi ĐỐI CHIẾU thứ quay về với thứ lẽ ra phải quay về.',
           ),
         }),
 
@@ -1183,8 +1183,8 @@ export default {
           ),
           options: [
             B(
-              'It contains every role\'s password verifier, so it is a SECRET: encrypted before it leaves the machine, never in the repository, never in a log — and a great many people back roles up into git because it is "just schema"',
-              'Nó chứa BỘ XÁC MINH MẬT KHẨU của mọi vai trò, nên nó là một BÍ MẬT: phải mã hoá trước khi rời khỏi máy, không bao giờ nằm trong kho mã, không bao giờ nằm trong log — mà rất nhiều người vẫn sao lưu vai trò vào git vì nghĩ đó "chỉ là lược đồ"',
+              'It contains every role\'s password verifier, making it a SECRET: encrypt it before it leaves the host, keep it out of git and logs — many teams accidentally commit roles thinking it is "just schema"',
+              'Nó chứa chuỗi xác minh mật khẩu của mọi vai trò, nên là một BÍ MẬT: phải mã hoá trước khi rời máy, cấm đưa vào git hay log — nhiều nhóm vẫn commit vai trò vì tưởng đó "chỉ là lược đồ"',
             ),
             B(
               'It must be regenerated on every restore rather than stored, because a role file taken before a password rotation will silently reinstate the old credential and undo the rotation',
@@ -1234,8 +1234,8 @@ export default {
               'Cái tên cơ sở dữ liệu tạm, vì phục hồi vào một cơ sở dữ liệu mới tinh mới làm phép so trở nên có nghĩa; nó vẫn không bắt được một bản sao lưu lấy nhầm máy chủ, vì số dòng trên một bản sao chép thì y hệt',
             ),
             B(
-              'Enumerating the table list from the SOURCE rather than from the restored copy — asking the restored copy would silently skip a table that is missing entirely and report success because every table it FOUND matched. It still does not catch a backup with all the right counts and subtly wrong data',
-              'Việc liệt kê danh sách bảng từ NGUỒN chứ không từ bản đã phục hồi — hỏi bản đã phục hồi thì sẽ âm thầm BỎ QUA một bảng thiếu hẳn rồi báo thành công, vì mọi bảng nó TÌM THẤY đều khớp. Nó vẫn không bắt được một bản sao lưu đúng hết số dòng mà dữ liệu thì sai một cách tinh vi',
+              'Enumerating the table list from the SOURCE rather than the restored copy — walking the restored DB silently skips missing tables and passes. It still misses a backup with matching row counts and subtly wrong data',
+              'Liệt kê danh sách bảng từ NGUỒN thay vì bản phục hồi — duyệt bản phục hồi sẽ âm thầm bỏ qua bảng bị thiếu và báo đạt. Nó vẫn không bắt được bản sao lưu đúng số dòng nhưng sai dữ liệu bên trong',
             ),
             B(
               'The <code>order by 1</code>, because the two count queries must be issued in the same order for the comparison to be valid under concurrent writes; it still does not catch a table that changed size between the two queries',
@@ -1269,8 +1269,8 @@ export default {
               'RPO thì đúng còn RTO thì sai: với một lượt dump hàng đêm thì điểm khôi phục theo định nghĩa là bản sao lưu thành công gần nhất, tức là mất 0 dữ liệu với mọi thứ đã chốt trước đó; RTO chỉ bị nói giảm vì thời gian phục hồi không tăng tuyến tính',
             ),
             B(
-              'RPO is decided by the cron schedule, not by intention: with a nightly dump it is up to 24 hours, and the honest version is "we lose everything since 03:15 this morning". And 4.4 seconds is the DATABASE part only — provisioning a machine, restoring config, reissuing certificates and waiting out DNS is where the hours go',
-              'RPO do LỊCH CRON quyết định chứ không do ý định: với một lượt dump hàng đêm thì nó lên tới 24 giờ, và bản thật thà là "chúng ta mất tất cả từ 03:15 sáng nay". Còn 4,4 giây chỉ là phần CƠ SỞ DỮ LIỆU — dựng một cái máy, phục hồi cấu hình, xin lại chứng chỉ và ngồi chờ DNS mới là chỗ hàng giờ đồng hồ trôi đi',
+              'RPO is decided by the cron schedule: a nightly dump means losing up to 24 hours of data since 03:15. And 4.4 seconds is the DATABASE step alone — provisioning a machine, restoring config, reissuing certs, and waiting on DNS take hours',
+              'RPO do lịch cron quyết định: dump hàng đêm nghĩa là có thể mất tới 24 giờ dữ liệu kể từ 03:15. Còn 4,4 giây chỉ là phần CSDL — dựng máy mới, phục hồi cấu hình, xin lại chứng chỉ và chờ DNS mới tốn hàng giờ',
             ),
           ],
           correct: 3,
@@ -1283,8 +1283,8 @@ export default {
         // q22 · đáp án B
         mcq({
           prompt: B(
-            'A backup script writes to <code>/srv/sao-luu</code> on the same disk as the database, then encrypts and uploads. Measured (numbers from the course): encrypting 21 MB took 58 ms and decrypting 40 ms, and the decrypted file restored byte-identically. Which two objections survive that measurement?',
-            'Một script sao lưu ghi vào <code>/srv/sao-luu</code> trên cùng cái đĩa với cơ sở dữ liệu, rồi mã hoá và tải lên. Đo được (số lấy từ giáo trình): mã hoá 21 MB mất 58 ms, giải mã 40 ms, và tệp giải mã ra phục hồi được y hệt từng byte. Hai phản bác nào SỐNG SÓT qua phép đo ấy?',
+            'A backup script writes to <code>/srv/sao-luu</code> on the same disk as the database, then encrypts and uploads. Measured (numbers from the course): encrypting 21 MB took 58 ms and decrypting 40 ms, and the decrypted file restored byte-identically. Which pair of objections survives that measurement?',
+            'Một script sao lưu ghi vào <code>/srv/sao-luu</code> trên cùng cái đĩa với cơ sở dữ liệu, rồi mã hoá và tải lên. Đo được (số lấy từ giáo trình): mã hoá 21 MB mất 58 ms, giải mã 40 ms, và tệp giải mã ra phục hồi được y hệt từng byte. Cặp phản bác nào SỐNG SÓT qua phép đo ấy?',
           ),
           options: [
             B(
@@ -1292,12 +1292,12 @@ export default {
               'Rằng 58 ms đo trên bộ đệm đang ấm và sẽ chậm hơn nhiều khi nguội; và rằng nên mã hoá TRƯỚC khi nén chứ không phải sau, vì một dòng đã mã hoá thì không nén được',
             ),
             B(
-              'That a copy on the same disk as the database is not a copy — the disk this course measured filling is the disk Postgres sits on; and that an encrypted backup whose key lives only on the server it backs up cannot be restored in exactly the scenario it was made for',
-              'Rằng một bản sao nằm trên CÙNG cái đĩa với cơ sở dữ liệu thì không phải một bản sao — chính cái đĩa mà khoá học này đo thấy đầy dần là cái đĩa Postgres đang ngồi; và rằng một bản sao lưu đã mã hoá mà khoá chỉ sống trên chính máy chủ nó sao lưu thì KHÔNG phục hồi được trong đúng cái kịch bản nó sinh ra để phòng',
+              'A copy on the same disk as the database is not an independent backup — it dies in the same disk failure or ENOSPC incident; and an encrypted backup whose key lives only on that server cannot be restored in the exact disaster it was built for',
+              'Bản sao lưu nằm cùng đĩa với CSDL không phải bản sao độc lập — nó mất theo trong cùng sự cố hỏng hay đầy đĩa; và bản sao lưu đã mã hoá mà khoá chỉ sống trên chính máy chủ đó sẽ không thể phục hồi trong đúng thảm hoạ bạn tạo ra nó để phòng',
             ),
             B(
-              'That the timing proves nothing because <code>openssl enc</code> is not authenticated, so a corrupted ciphertext decrypts to garbage without an error; and that the upload should be verified with a checksum computed before encryption rather than after',
-              'Rằng con số thời gian chẳng chứng minh gì vì <code>openssl enc</code> không có xác thực, nên một bản mã bị hỏng sẽ giải ra rác mà không báo lỗi; và rằng lượt tải lên nên được kiểm bằng một tổng kiểm tính TRƯỚC khi mã hoá chứ không phải sau',
+              'That encryption prevents verifying the upload unless the remote storage server decrypts it first; and that encrypting a compressed <code>-Fc</code> dump roughly doubles its size because ciphertext cannot be compressed',
+              'Rằng mã hoá khiến không thể kiểm chứng tệp tải lên trừ khi máy chủ lưu trữ giải mã nó trước; và rằng mã hoá một bản dump <code>-Fc</code> đã nén sẽ làm kích thước tăng gần gấp đôi vì bản mã không nén được',
             ),
             B(
               'That encryption at 1.2% of the restore time is too cheap to be meaningful, so the figure is probably wrong; and that a backup on a separate disk is enough, since a machine loses its disks together only in the rare case of physical destruction',
@@ -1306,31 +1306,31 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'The timing settles the question it was asked — encryption costs about 1.2% of the restore, so there is no argument for skipping it — and it settles nothing about placement or key custody, which are the two things that actually decide whether you get your data back. Chapter 8 measured the disk filling under a build cache on the same disk as PostgreSQL, and a backup written there is a backup that disappears in the same incident it exists to survive; the same reasoning says a dump should not be written to the database\'s disk even temporarily, and that <code>nice -n 19 ionice -c3</code> is what keeps it from competing with real traffic. The key is the subtler one: an encrypted backup is only as recoverable as the passphrase, and that secret has an unusual requirement — it must survive the machine\'s total loss. Password manager, second machine, piece of paper in a drawer. Option C names a real property of <code>openssl enc</code> worth knowing (it is unauthenticated, which is one reason <code>age</code> is a better tool for this) and its second half inverts the useful order: verify by restoring the file you actually stored, decryption included, which is what the weekly rehearsal in this chapter is for.',
-            'Con số thời gian giải quyết đúng câu hỏi mà nó được hỏi — mã hoá tốn chừng 1,2% thời gian phục hồi, nên chẳng có lý lẽ nào để bỏ qua nó — và nó KHÔNG giải quyết gì về chỗ ĐẶT lẫn chỗ GIỮ KHOÁ, hai thứ thật sự quyết định bạn có lấy lại được dữ liệu hay không. Chương 8 đo cảnh cái đĩa đầy dần vì một bộ đệm dựng nằm cùng đĩa với PostgreSQL, và một bản sao lưu ghi ở đó là một bản sao lưu biến mất trong đúng cái sự cố mà nó tồn tại để sống sót qua; cũng lập luận ấy nói rằng một bản dump không nên được ghi lên đĩa của cơ sở dữ liệu dù chỉ tạm thời, và rằng <code>nice -n 19 ionice -c3</code> mới là thứ giữ cho nó khỏi tranh giành với lưu lượng thật. Cái khoá mới là chỗ tinh vi hơn: một bản sao lưu đã mã hoá chỉ khôi phục được ngang với cái mật khẩu của nó, và cái bí mật ấy mang một yêu cầu KHÁC THƯỜNG — nó phải sống sót qua việc mất hoàn toàn cái máy. Trình quản lý mật khẩu, một cái máy thứ hai, một mảnh giấy trong ngăn kéo. Phương án C gọi tên một tính chất CÓ THẬT của <code>openssl enc</code> đáng biết (nó không có xác thực, và đó là một lý do <code>age</code> là công cụ tốt hơn cho việc này) còn nửa sau của nó thì đảo ngược thứ tự có ích: hãy kiểm chứng bằng cách PHỤC HỒI đúng cái tệp bạn thật sự đã cất đi, kể cả bước giải mã, và đó chính là mục đích của lượt diễn tập hàng tuần trong chương này.',
+            'The timing settles the question it was asked — encryption costs about 1.2% of the restore, so there is no argument for skipping it — and it settles nothing about placement or key custody, which are the two things that actually decide whether you get your data back. Chapter 8 measured the disk filling under a build cache on the same disk as PostgreSQL, and a backup written there is a backup that disappears in the same incident it exists to survive; the same reasoning says a dump should not be written to the database\'s disk even temporarily, and that <code>nice -n 19 ionice -c3</code> is what keeps it from competing with real traffic. The key is the subtler one: an encrypted backup is only as recoverable as the passphrase, and that secret must survive the machine\'s total loss (password manager, second machine, or paper in a drawer). Option C is wrong on both counts: you verify an encrypted backup by downloading, decrypting, and restoring it on a separate verification host (never handing the key to storage), and encrypting an already-compressed <code>-Fc</code> file adds only tiny header/tag overhead rather than doubling its size — and preferring authenticated encryption such as <code>age</code> protects against silent corruption as well.',
+            'Con số thời gian giải quyết đúng câu hỏi mà nó được hỏi — mã hoá tốn chừng 1,2% thời gian phục hồi, nên chẳng có lý lẽ nào để bỏ qua nó — và nó KHÔNG giải quyết gì về chỗ ĐẶT lẫn chỗ GIỮ KHOÁ, hai thứ thật sự quyết định bạn có lấy lại được dữ liệu hay không. Chương 8 đo cảnh cái đĩa đầy dần vì một bộ đệm dựng nằm cùng đĩa với PostgreSQL, và một bản sao lưu ghi ở đó là một bản sao lưu biến mất trong đúng cái sự cố mà nó tồn tại để sống sót qua; cũng lập luận ấy nói rằng một bản dump không nên được ghi lên đĩa của cơ sở dữ liệu dù chỉ tạm thời, và rằng <code>nice -n 19 ionice -c3</code> mới là thứ giữ cho nó khỏi tranh giành với lưu lượng thật. Cái khoá mới là chỗ tinh vi hơn: một bản sao lưu đã mã hoá chỉ khôi phục được ngang với mật khẩu của nó, và bí mật ấy phải sống sót qua việc mất hoàn toàn cái máy (trình quản lý mật khẩu, máy thứ hai, hay mảnh giấy trong ngăn kéo). Phương án C sai ở cả hai vế: bạn kiểm chứng bản sao lưu mã hoá bằng cách tải về, giải mã và phục hồi thử trên một máy kiểm chứng riêng (không đưa khoá cho nơi lưu trữ), và mã hoá một tệp <code>-Fc</code> vốn đã nén chỉ thêm vài chục byte header/tag chứ không nhân đôi dung lượng — đồng thời nên ưu tiên công cụ mã hoá có xác thực như <code>age</code> để chống hỏng dữ liệu âm thầm.',
           ),
         }),
 
         // q23 · đáp án A
         mcq({
           prompt: B(
-            'A backup cron entry, with the two details people leave out:' +
+            'A backup cron entry, with two details people often leave out (assume the finished file is then encrypted and copied off-site):' +
             code('15 3 * * * /usr/local/bin/sao-luu.sh >> /var/log/sao-luu.log 2>&1\n\n' +
-                 'nice -n 19 ionice -c3 pg_dump -Fc -d thu -f "$TEP.tam"\n' +
-                 'mv -f "$TEP.tam" "$TEP"\n' +
+                 'nice -n 19 ionice -c3 pg_dump -Fc -d thu -f "$TEP.tam" \\\n' +
+                 '  && mv -f "$TEP.tam" "$TEP"\n' +
                  'ls -1t "$DICH"/thu-*.dump 2>/dev/null | tail -n +15 | xargs -r rm -f') +
-            'What is the <code>.tam</code> rename for, and which step is deliberately still missing from this script?',
-            'Một mục cron sao lưu, kèm hai chi tiết mà người ta hay bỏ:' +
+            'What is the <code>.tam</code> rename for, and which critical step is still missing?',
+            'Một mục cron sao lưu, kèm hai chi tiết người ta hay bỏ sót (giả sử tệp hoàn chỉnh sau đó được mã hoá và chép ra ngoài máy):' +
             code('15 3 * * * /usr/local/bin/sao-luu.sh >> /var/log/sao-luu.log 2>&1\n\n' +
-                 'nice -n 19 ionice -c3 pg_dump -Fc -d thu -f "$TEP.tam"\n' +
-                 'mv -f "$TEP.tam" "$TEP"\n' +
+                 'nice -n 19 ionice -c3 pg_dump -Fc -d thu -f "$TEP.tam" \\\n' +
+                 '  && mv -f "$TEP.tam" "$TEP"\n' +
                  'ls -1t "$DICH"/thu-*.dump 2>/dev/null | tail -n +15 | xargs -r rm -f') +
-            'Cái đuôi <code>.tam</code> rồi đổi tên dùng để làm gì, và bước nào CỐ Ý vẫn còn thiếu trong script này?',
+            'Bước ghi <code>.tam</code> rồi đổi tên dùng để làm gì, và bước sống còn nào vẫn còn thiếu?',
           ),
           options: [
             B(
-              'So a backup that is still being written never has the real name, which means an interrupted dump can never be mistaken for a finished one — the same write-then-rename idea as the atomic symlink swap. What is missing is the step that PROVES the file can be restored: everything here measures making a file, and a file is not a backup',
-              'Để một bản sao lưu ĐANG ĐƯỢC GHI không bao giờ mang cái tên thật, nghĩa là một lượt dump bị đứt không bao giờ bị nhầm thành một lượt đã xong — cùng cái ý ghi-rồi-đổi-tên với cú tráo symlink nguyên tử. Thứ còn THIẾU là bước CHỨNG MINH tệp ấy phục hồi được: mọi thứ ở đây mới đo việc TẠO RA MỘT TỆP, mà một cái tệp thì chưa phải một bản sao lưu',
+              'So an in-progress or failed dump never takes the final filename — the same atomic write-then-rename idea as a symlink swap. What is still missing is a step proving the file actually RESTORES cleanly',
+              'Để một bản dump đang ghi hoặc gặp lỗi không bao giờ mang tên thật — cùng ý ghi-rồi-đổi-tên nguyên tử như tráo symlink. Thứ còn thiếu là bước chứng minh tệp đó thật sự PHỤC HỒI được vào một cơ sở dữ liệu',
             ),
             B(
               'So the pruner cannot delete the file being written, since <code>ls -1t thu-*.dump</code> does not match <code>.tam</code>; what is missing is a lock, because two overlapping cron runs would otherwise both write the same timestamped name',
@@ -1341,14 +1341,14 @@ export default {
               'Để bản dump rơi xuống cùng một hệ tệp với cái tên cuối cùng của nó và phép dời là một lần đổi tên chứ không phải một lần chép; thứ còn thiếu là <code>--exclude-table</code> cho mấy bảng nhật ký lớn, thiếu nó thì cửa sổ chạy đêm quá dài',
             ),
             B(
-              'So a partially written file is compressed separately from a complete one, which keeps the two size series comparable; what is missing is an off-site upload, since every copy in the script lands on the same host',
-              'Để một tệp ghi dở được nén riêng khỏi một tệp hoàn chỉnh, giữ cho hai chuỗi kích thước còn so được với nhau; thứ còn thiếu là một lượt tải lên NGOÀI máy, vì mọi bản sao trong script đều đáp xuống cùng một máy chủ',
+              'So a partially written file is compressed separately from a complete one, keeping size logs comparable; what is missing is running <code>pg_restore --list</code> after the rename to prove the dump is intact',
+              'Để tệp ghi dở được nén tách riêng khỏi tệp hoàn chỉnh, giúp nhật ký kích thước so sánh được; thứ còn thiếu là chạy <code>pg_restore --list</code> sau khi đổi tên để chứng minh bản dump còn nguyên vẹn',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'A file only gets its real name once it is complete — the same idea as writing a release into a new directory and moving the symlink last, and as rsync writing each file to a temporary name before renaming it into place. It is one line and it removes a whole class of "the backup exists and is 51 MB and is wrong". The missing step is the point of the whole chapter: nothing in that script proves the file can be restored, and every cheap check can be passed by a broken backup — the file exists, it is the right size, <code>pg_restore --list</code> listed it cleanly, the cron job exited 0. All of that is evidence that something was written. The verification that counts restores into a temporary database and compares per-table row counts, which was measured at 4,688 ms — the entire cost of knowing your backup works, run after every backup, against the alternative of discovering it during an incident. Option D names a real omission and it is not the one this script is built around; option B describes a hazard the timestamped name already prevents. And one thing in the script that is easy to overlook: <code>nice -n 19 ionice -c3</code>, which is what stops a dump reading every row of every table from competing with live traffic and evicting your working set from the page cache.',
-            'Một cái tệp chỉ nhận được cái tên THẬT của nó khi nó đã hoàn chỉnh — cùng một ý với việc ghi một bản phát hành vào một thư mục mới rồi dời symlink ở bước cuối, và với việc rsync ghi từng tệp vào một cái tên tạm trước khi đổi tên vào chỗ. Nó chỉ là một dòng và nó xoá đi cả một lớp tình huống "bản sao lưu vẫn còn đó, nặng 51 MB, và nó sai". Bước còn thiếu chính là điểm mấu chốt của cả chương: KHÔNG có gì trong script ấy chứng minh cái tệp phục hồi được, mà mọi phép kiểm rẻ tiền đều bị một bản sao lưu hỏng vượt qua — tệp có tồn tại, kích thước hợp lý, <code>pg_restore --list</code> liệt kê sạch sẽ, việc cron thoát 0. Tất cả những thứ đó chỉ là bằng chứng rằng đã có cái gì đó được GHI RA. Phép kiểm chứng THẬT thì phục hồi vào một cơ sở dữ liệu tạm rồi đối chiếu số dòng từng bảng, thứ đo được 4.688 ms — toàn bộ cái giá của việc BIẾT rằng bản sao lưu của bạn chạy được, chạy sau mỗi lượt sao lưu, so với lựa chọn còn lại là phát hiện ra nó trong một sự cố. Phương án D gọi tên một thiếu sót CÓ THẬT nhưng không phải thiếu sót mà script này được dựng quanh; phương án B mô tả một mối nguy mà chính cái tên có dấu thời gian đã ngăn sẵn. Và một thứ trong script rất dễ bị bỏ qua: <code>nice -n 19 ionice -c3</code>, thứ ngăn một lượt dump đọc mọi dòng của mọi bảng khỏi tranh giành với lưu lượng thật và khỏi hất bộ dữ liệu đang làm việc của bạn ra khỏi bộ đệm trang.',
+            'A file only gets its real name once <code>pg_dump</code> exits 0 (enforced by <code>&&</code>, or <code>set -e</code>) — the same idea as writing a release into a new directory and moving the symlink last, and as rsync writing each file to a temporary name before renaming it into place. It removes a whole class of "the backup exists and is 51 MB and is truncated". The missing step is the point of the whole chapter: nothing here proves the file can be restored, and every cheap check can be passed by a broken backup — the file exists, it is the right size, <code>pg_restore --list</code> lists it cleanly, the cron job exited 0. The verification that counts restores into a temporary database and compares per-table row counts, which was measured at 4,688 ms — the cost of knowing your backup works, run after every backup, against discovering it during an incident. Option D misses that <code>pg_restore --list</code> only reads the table of contents and still exits 0 on a truncated archive (Question 18); option B describes a hazard a timestamped name already prevents. And do not overlook <code>nice -n 19 ionice -c3</code>, which keeps a full-database dump from competing with live traffic.',
+            'Một cái tệp chỉ nhận tên THẬT sau khi <code>pg_dump</code> thoát 0 (nhờ <code>&&</code> hoặc <code>set -e</code>) — cùng một ý với việc ghi bản phát hành vào thư mục mới rồi dời symlink ở bước cuối, hay rsync ghi tệp tạm rồi đổi tên vào chỗ. Nó xoá cả một lớp sự cố "bản sao lưu vẫn còn đó, nặng 51 MB, và bị cắt cụt". Bước còn thiếu chính là điểm mấu chốt của cả chương: KHÔNG có gì ở đây chứng minh tệp phục hồi được, mà mọi phép kiểm rẻ tiền đều bị bản sao lưu hỏng vượt qua — tệp có tồn tại, kích thước hợp lý, <code>pg_restore --list</code> liệt kê sạch sẽ, việc cron thoát 0. Phép kiểm chứng THẬT phải phục hồi vào một cơ sở dữ liệu tạm rồi đối chiếu số dòng từng bảng, thứ đo được 4.688 ms — toàn bộ cái giá của việc BIẾT bản sao lưu chạy được, thay vì phát hiện trong sự cố. Phương án D bỏ sót việc <code>pg_restore --list</code> chỉ đọc mục lục và vẫn thoát 0 trên tệp bị cắt cụt (câu 18); phương án B mô tả mối nguy mà cái tên có dấu thời gian đã ngăn sẵn. Và đừng bỏ qua <code>nice -n 19 ionice -c3</code>, thứ ngăn lượt dump toàn bộ CSDL khỏi tranh giành tài nguyên với lưu lượng thật.',
           ),
         }),
 
@@ -1370,8 +1370,8 @@ export default {
               'Tự chúng chẳng phân xử gì cả: 18,6 giây và 240 dòng là nhịp 12,9 lần ghi mỗi giây, thấp tới mức không đại diện được, nên quyết định phải dựa trên nhịp ghi của CHÍNH BẠN chứ không dựa vào mấy con số này',
             ),
             B(
-              'They settle the sequencing: roll back FIRST and diagnose afterwards — you lose nothing because the artifact is still there, and every second spent understanding is a second the bad version keeps writing. The exception is when the previous release cannot run against the current schema, which is knowable in advance',
-              'Chúng phân xử THỨ TỰ: LÙI TRƯỚC rồi chẩn đoán sau — bạn chẳng mất gì vì tạo tác vẫn còn nguyên đó, còn mỗi giây bỏ ra để thấu hiểu là một giây bản hỏng còn tiếp tục GHI. Ngoại lệ là khi bản phát hành TRƯỚC không chạy nổi trên lược đồ hiện tại, và điều đó thì BIẾT TRƯỚC được',
+              'Roll back FIRST and diagnose afterwards — the bad artifact stays intact, while every minute spent investigating lets it keep poisoning rows. The sole exception is when the old release cannot run on the new schema',
+              'LÙI BẢN trước rồi chẩn đoán sau — tạo tác vẫn còn đó, còn mỗi phút điều tra là mỗi phút bản hỏng tiếp tục ghi dữ liệu bẩn. Ngoại lệ duy nhất là khi bản cũ không chạy nổi trên lược đồ mới',
             ),
             B(
               'They settle that a rollback should be automatic: at 140 ms it is cheap enough for the smoke test to trigger it without a human, and the exception is a failure detected more than a few minutes after the deploy, where an automatic rollback would be surprising',
@@ -1391,11 +1391,11 @@ export default {
             'One command from the front door, run at the start of an incident:' +
             code("curl -s -o /dev/null -w 'ma=%{http_code} tong=%{time_total}s\\n' \\\n" +
                  '     --max-time 10 https://vidu.com/') +
-            'It separates three different investigations. Which classification is complete, and which row is the one people forget?',
+            'That single command separates three failure modes, yet the full incident classification has a fourth outcome that <code>-o /dev/null</code> cannot see. Which classification is complete, and which row is the one people forget?',
             'Một câu lệnh gọi từ cửa trước, chạy ngay đầu một sự cố:' +
             code("curl -s -o /dev/null -w 'ma=%{http_code} tong=%{time_total}s\\n' \\\n" +
                  '     --max-time 10 https://vidu.com/') +
-            'Nó tách ra ba cuộc điều tra khác nhau. Cách phân loại nào là ĐẦY ĐỦ, và dòng nào là dòng người ta hay quên?',
+            'Riêng câu lệnh này tách được ba kiểu hỏng, nhưng bảng phân loại sự cố ĐẦY ĐỦ còn một kết cục thứ tư mà cờ <code>-o /dev/null</code> không thấy được. Cách phân loại nào là ĐẦY ĐỦ, và dòng nào là dòng người ta hay quên?',
           ),
           options: [
             B(
@@ -1411,45 +1411,45 @@ export default {
               'Chỉ hai kết cục có ý nghĩa — với tới được và không với tới được — vì mọi thứ còn lại là vấn đề của ứng dụng chứ không phải của deploy và thuộc về người sở hữu đoạn mã; bước bị quên là kiểm từ một cái máy THỨ HAI, vì một bộ giám sát nằm trên chính cái máy nó giám sát thì không báo nổi rằng cái máy ấy đã biến mất',
             ),
             B(
-              'DOWN (no answer at all — DNS, firewall, or the machine), BROKEN (5xx, fast — the application or a dependency), SLOW (200 but slow — something is saturated), and WRONG (200, fast, and the wrong content — a stale cache or the wrong version). WRONG is the forgotten one: no error anywhere, not in the status, not in the logs, not in the metrics',
-              'CHẾT (không trả lời gì — DNS, tường lửa, hoặc cái máy), VỠ (5xx, nhanh — ứng dụng hoặc một phụ thuộc), CHẬM (200 nhưng chậm — có tài nguyên nào đó bão hoà), và SAI (200, nhanh, và NỘI DUNG SAI — một bộ đệm cũ hoặc nhầm phiên bản). SAI mới là cái bị quên: không lỗi ở đâu cả, không trong mã trạng thái, không trong log, không trong số liệu',
+              'DOWN (no answer at all — DNS, firewall, or host), BROKEN (5xx, fast — app or dependency), SLOW (200 but slow — resource saturation), and WRONG (200, fast, wrong content — stale cache or wrong release). WRONG is the forgotten row: no error in status, logs, metrics, or <code>-o /dev/null</code>',
+              'CHẾT (không phản hồi — DNS, tường lửa hoặc máy chủ), VỠ (5xx, nhanh — ứng dụng hoặc phụ thuộc), CHẬM (200 nhưng chậm — bão hoà tài nguyên), và SAI (200, nhanh, sai nội dung — bộ đệm cũ hay nhầm phiên bản). SAI là dòng hay bị quên nhất: không báo lỗi ở mã trạng thái, log, số liệu lẫn cờ <code>-o /dev/null</code>',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Three questions with three different investigations, plus a fourth outcome that has no error attached to it anywhere — and Chapter 6 measured it: a rollback that worked perfectly while every user was served the rolled-back version for five minutes, because a proxy cache sat in front. Status 200, sub-second, entirely wrong. The only way to see it is to compare the version served against the version deployed, which is two commands: <code>curl -s https://vidu.com/ban</code> and <code>basename "$(readlink -f /srv/app/hien-tai)"</code>. Option B names a real distinction and misplaces it: a <code>--max-time</code> abort is the extreme end of SLOW rather than a fourth category, and the way to tell it from DOWN is the timing breakdown — <code>time_namelookup</code>, <code>time_connect</code>, <code>time_appconnect</code>, <code>time_starttransfer</code> — which says exactly where it stopped. Option C names something genuinely important as if it replaced the classification: checking from a second machine is what catches DNS, TLS, the firewall and an unreachable machine, and it is the subject of its own lesson, but it does not tell you which of the four rows you are in once you can reach the site.',
-            'Ba câu hỏi với ba cuộc điều tra khác nhau, cộng thêm một kết cục thứ tư mà chẳng có lỗi nào bám vào ở bất cứ đâu — và Chương 6 đã đo nó: một cú lùi bản chạy hoàn hảo trong khi mọi người dùng được phục vụ chính cái bản vừa bị lùi suốt năm phút, vì một bộ đệm proxy ngồi phía trước. Mã 200, dưới một giây, và SAI HOÀN TOÀN. Cách duy nhất nhìn thấy nó là so PHIÊN BẢN ĐANG PHỤC VỤ với PHIÊN BẢN ĐÃ DEPLOY, tức hai câu lệnh: <code>curl -s https://vidu.com/ban</code> và <code>basename "$(readlink -f /srv/app/hien-tai)"</code>. Phương án B gọi tên một phân biệt CÓ THẬT và đặt nhầm chỗ: một cú <code>--max-time</code> ngắt là đầu cực đoan của CHẬM chứ không phải một hạng mục thứ tư, và cách phân biệt nó với CHẾT là bảng chia nhỏ thời gian — <code>time_namelookup</code>, <code>time_connect</code>, <code>time_appconnect</code>, <code>time_starttransfer</code> — thứ nói chính xác nó dừng ở đâu. Phương án C gọi tên một thứ thật sự quan trọng như thể nó THAY THẾ cách phân loại: kiểm từ một cái máy thứ hai là thứ bắt được DNS, TLS, tường lửa và một cái máy không với tới được, và nó có hẳn một bài riêng, nhưng nó không nói cho bạn biết bạn đang ở dòng nào trong bốn dòng kia một khi bạn đã với tới được trang web.',
+            'The front-door <code>curl -o /dev/null</code> command discards the response body, so by itself it separates DOWN, BROKEN, and SLOW — yet misses the fourth outcome (WRONG content), which has no error attached to it anywhere. Chapter 6 measured it: a rollback that worked perfectly while every user was served the rolled-back version for five minutes, because a proxy cache sat in front. Status 200, sub-second, entirely wrong. The only way to see it is to inspect the body and compare the version served against the version deployed, which is two commands: <code>curl -s https://vidu.com/ban</code> and <code>basename "$(readlink -f /srv/app/hien-tai)"</code>. Option B names a real distinction and misplaces it: a <code>--max-time</code> abort is the extreme end of SLOW rather than a fourth category (and <code>%{http_code}</code> prints <code>000</code>, not an empty string), and the timing breakdown says exactly where it stopped. Option C names something genuinely important as if it replaced the classification: checking from a second machine catches DNS, TLS, firewall, and host outages, but does not tell you which of the four rows you are in once you can reach the site.',
+            'Lệnh <code>curl -o /dev/null</code> ở cửa trước vứt bỏ phần thân phản hồi nên tự nó chỉ tách được CHẾT, VỠ và CHẬM — và bỏ lọt kết cục thứ tư (SAI nội dung), thứ chẳng có lỗi nào bám vào ở bất cứ đâu. Chương 6 đã đo nó: một cú lùi bản chạy hoàn hảo trong khi mọi người dùng vẫn nhận chính cái bản vừa lùi suốt năm phút vì bộ đệm proxy ngồi phía trước. Mã 200, dưới một giây, và SAI HOÀN TOÀN. Cách duy nhất nhìn thấy nó là đọc thân phản hồi để so PHIÊN BẢN ĐANG PHỤC VỤ với PHIÊN BẢN ĐÃ DEPLOY, tức hai lệnh: <code>curl -s https://vidu.com/ban</code> và <code>basename "$(readlink -f /srv/app/hien-tai)"</code>. Phương án B đặt nhầm chỗ một phân biệt có thật: cú ngắt <code>--max-time</code> là đầu cực đoan của CHẬM chứ không phải hạng mục thứ tư (và <code>%{http_code}</code> in ra <code>000</code> chứ không rỗng), còn bảng chia nhỏ thời gian cho biết chính xác nó dừng ở đâu. Phương án C gọi tên một thứ thật sự quan trọng như thể nó THAY THẾ cách phân loại: kiểm từ máy thứ hai bắt được DNS, TLS, tường lửa và máy chết, nhưng không nói bạn đang ở dòng nào trong bốn dòng một khi đã tới được trang web.',
           ),
         }),
 
         // q26 · đáp án A
         mcq({
           prompt: B(
-            'Question 3 of the first five minutes walks inwards through the layers:' +
+            'Question 3 of the first five minutes walks inwards through the layers from top to bottom:' +
             code('curl -sI https://vidu.com/          # DNS + TLS + tuong lua + proxy + app\n' +
                  'curl -sI http://127.0.0.1:3390/     # proxy + app\n' +
                  'curl -sI http://127.0.0.1:3391/     # chi app\n' +
                  "psql -d nt -c 'select 1'            # chi CSDL") +
-            'What does the first failing line tell you, and what does it not tell you?',
-            'Câu hỏi thứ 3 của năm phút đầu đi VÀO TRONG, qua từng tầng một:' +
+            'What does the boundary where checks switch from failing to passing (the last failing line right above the first passing one) tell you, and what does it NOT tell you?',
+            'Câu hỏi thứ 3 của năm phút đầu đi VÀO TRONG qua từng tầng từ trên xuống dưới:' +
             code('curl -sI https://vidu.com/          # DNS + TLS + tuong lua + proxy + app\n' +
                  'curl -sI http://127.0.0.1:3390/     # proxy + app\n' +
                  'curl -sI http://127.0.0.1:3391/     # chi app\n' +
                  "psql -d nt -c 'select 1'            # chi CSDL") +
-            'Dòng ĐẦU TIÊN bị hỏng nói cho bạn biết điều gì, và KHÔNG nói cho bạn biết điều gì?',
+            'Ranh giới nơi kết quả chuyển từ HỎNG sang ĐẠT (dòng hỏng cuối cùng ngay trên dòng đạt đầu tiên) nói cho bạn biết điều gì, và KHÔNG nói cho bạn biết điều gì?',
           ),
           options: [
             B(
-              'It tells you your LAYER — everything below it is fine and can be left alone, everything above it is a symptom. It does not tell you the layer at FAULT: a health check at 200 with the homepage at 502 is a proxy failure caused by a config change, and a database killed by a build script is a database failure caused by a build',
-              'Nó nói cho bạn biết TẦNG của mình — mọi thứ bên dưới nó thì ổn và cứ để yên, mọi thứ bên trên nó là triệu chứng. Nó KHÔNG nói cho bạn biết tầng CÓ LỖI: một chốt kiểm sức khoẻ trả 200 trong khi trang chủ trả 502 là một cú hỏng ở proxy do một thay đổi cấu hình gây ra, còn một cơ sở dữ liệu bị một script dựng giết là một cú hỏng ở cơ sở dữ liệu do một bản dựng gây ra',
+              'It narrows the failing LAYER — layers below the first passing line are answering, while failures above are downstream symptoms. It still does NOT prove root cause: a 502 at the proxy can be a config bug, or a dead DB an OOM kill from a build',
+              'Nó khoanh vùng TẦNG đang hỏng — các tầng dưới dòng đạt đầu tiên vẫn trả lời, còn lỗi phía trên là triệu chứng dây chuyền. Nó vẫn KHÔNG chỉ rõ nguyên nhân gốc: 502 ở proxy có thể do cấu hình sai, hay CSDL chết do bản dựng gây OOM',
             ),
             B(
-              'It tells you the layer at fault directly, which is the point of walking inwards: each command removes exactly one layer, so the first failure isolates the responsible component by construction. It does not tell you the severity, which needs the timing breakdown',
-              'Nó nói THẲNG cho bạn biết tầng CÓ LỖI, và đó là mục đích của việc đi vào trong: mỗi câu lệnh gỡ đi đúng một tầng, nên cú hỏng đầu tiên cô lập được thành phần chịu trách nhiệm theo đúng cấu tạo. Nó không nói cho bạn mức độ nghiêm trọng, thứ cần tới bảng chia nhỏ thời gian',
+              'It tells you the root-cause layer directly, which is the whole point of walking inwards: each command strips away exactly one layer, so the last failing line isolates the responsible component by construction. It only misses severity, which needs timing flags',
+              'Nó nói THẲNG cho bạn biết tầng gây lỗi gốc, và đó là mục đích của việc đi vào trong: mỗi câu lệnh gỡ đi đúng một tầng, nên dòng hỏng cuối cùng cô lập thành phần chịu trách nhiệm theo đúng cấu tạo. Nó chỉ thiếu mức độ nghiêm trọng, thứ cần tới các cờ thời gian',
             ),
             B(
-              'It tells you nothing until all four have been run, because a failure at an outer layer can be caused by an inner one; the sequence has to be read bottom-up, starting from the database and working outwards',
-              'Nó chẳng nói gì cho tới khi chạy hết cả bốn, vì một cú hỏng ở tầng ngoài có thể do tầng trong gây ra; chuỗi lệnh ấy phải được đọc TỪ DƯỚI LÊN, bắt đầu từ cơ sở dữ liệu rồi đi ra ngoài',
+              'Walking top-down tells you nothing until you start from the database and work outwards, because you can never stop at the first passing check — a failing outer layer might still be caused by a deeper layer below the one that passed',
+              'Đi từ trên xuống chẳng nói lên gì cho tới khi bạn chạy từ cơ sở dữ liệu ra ngoài, vì không bao giờ được dừng ở dòng đạt đầu tiên — một cú hỏng ở tầng ngoài vẫn có thể do tầng sâu hơn phía dưới tầng vừa đạt gây ra',
             ),
             B(
               'It tells you whether the problem is inside or outside your machine, and nothing finer: the three inner commands all run on localhost, so any of them failing means the same thing — a local process is not answering — and distinguishing them needs the logs',
@@ -1458,8 +1458,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'The walk is cheap and it narrows fast: if the hostname fails and the proxy port answers, the problem is DNS, TLS, the firewall or reachability; if the proxy fails and the app port answers, it is the nginx config, the upstream or the cache; if the app fails and the database answers, it is the application, its config or its release. That is worth a great deal at 09:00. What it deliberately does not answer is <em>why</em>, and this course has three separate measurements of the failing layer and the responsible change being different things: a rollback that left <code>/health</code> at 200 while every real endpoint returned 500, because the application was fine and the schema had moved; a database killed by a build script that exited 0; and a proxy returning 200 on one location block and 502 on another. That is precisely why Question 1 — "did I cause this?" — comes first: a failure that starts within minutes of a deploy is caused by that deploy until proven otherwise, and that is base rates rather than a heuristic. Option C inverts a real caution into a rule that would waste the fastest tool you have.',
-            'Chuỗi đi vào ấy rẻ và nó thu hẹp nhanh: nếu tên miền hỏng mà cổng proxy trả lời thì vấn đề là DNS, TLS, tường lửa hoặc khả năng với tới; nếu proxy hỏng mà cổng ứng dụng trả lời thì đó là cấu hình nginx, upstream hoặc bộ đệm; nếu ứng dụng hỏng mà cơ sở dữ liệu trả lời thì đó là ứng dụng, cấu hình của nó, hoặc bản phát hành của nó. Từng ấy đã đáng giá rất nhiều vào lúc 09:00. Thứ nó CỐ Ý không trả lời là câu VÌ SAO, và khoá này có tới ba phép đo riêng biệt cho việc tầng HỎNG và thay đổi CÓ LỖI là hai thứ khác nhau: một cú lùi bản để lại <code>/health</code> ở 200 trong khi mọi endpoint thật trả 500, vì ứng dụng thì không sao mà lược đồ đã đi tiếp; một cơ sở dữ liệu bị một script dựng thoát-0 giết; và một con proxy trả 200 ở khối location này và 502 ở khối kia. Chính vì thế câu hỏi số 1 — "có phải mình vừa gây ra không?" — mới đứng trước: một cú hỏng bắt đầu trong vòng vài phút sau một lần deploy thì DO lần deploy ấy gây ra cho tới khi chứng minh được điều ngược lại, và đó là XÁC SUẤT NỀN chứ không phải một quy tắc ngón tay cái. Phương án C lộn ngược một lời dặn có thật thành một quy tắc sẽ làm lãng phí đúng cái công cụ nhanh nhất bạn đang có.',
+            'Because the commands walk from the outside in, a single failure at the top does not prove the inner layers are healthy — you keep stepping inward until a check passes, and the boundary between the last failing line and the first passing line narrows the failing layer fast: if the hostname fails and the proxy port answers, the problem is DNS, TLS, firewall, or reachability; if the proxy fails and the app port answers, it is nginx config, upstream, or cache; if the app fails and the database answers, it is the app, its config, or its release. What that boundary deliberately does not answer is <em>why</em>, and this course has three separate examples where the failing layer and the responsible change are different: a rollback that left <code>/health</code> at 200 while real endpoints returned 500 because the schema had moved; a database killed by a build script that exited 0; and a proxy returning 200 on one location block and 502 on another. That is why Question 1 — "did I cause this?" — comes first. Option C turns a real caution into a rule that throws away the fastest narrowing tool you have.',
+            'Vì các câu lệnh đi từ ngoài vào trong, một cú hỏng ở dòng đầu chưa chứng minh được các tầng bên trong ổn — bạn đi tiếp vào trong tới khi gặp dòng ĐẠT đầu tiên, và chính ranh giới giữa dòng hỏng cuối cùng với dòng đạt đầu tiên khoanh nhanh tầng đang hỏng: nếu tên miền hỏng mà cổng proxy trả lời thì vấn đề là DNS, TLS, tường lửa hoặc kết nối; nếu proxy hỏng mà cổng ứng dụng trả lời thì là cấu hình nginx, upstream hoặc bộ đệm; nếu ứng dụng hỏng mà CSDL trả lời thì là ứng dụng, cấu hình hoặc bản phát hành. Thứ mà ranh giới ấy cố ý không trả lời là câu VÌ SAO, và khoá này có ba ví dụ riêng biệt về việc tầng HỎNG và thay đổi GÂY LỖI là hai thứ khác nhau: cú lùi bản để lại <code>/health</code> ở 200 trong khi endpoint thật trả 500 vì lược đồ đã đi tiếp; CSDL bị script dựng thoát-0 giết; và proxy trả 200 ở khối location này nhưng 502 ở khối kia. Vì thế câu hỏi số 1 — "có phải mình vừa gây ra không?" — mới đứng trước. Phương án C biến một lời dặn có thật thành quy tắc làm vứt đi công cụ thu hẹp nhanh nhất bạn đang có.',
           ),
         }),
 
@@ -1483,8 +1483,8 @@ export default {
               'Upstream đang từ chối SAU khi kết nối đã được nhận, đó là chữ ký của cú 502 dưới một mili giây ở tầng bên trong; một phép kiểm vào cổng proxy đã tìm ra nó, và chỉ một phép kiểm từ bên ngoài mới bỏ sót',
             ),
             B(
-              'The TLS handshake failed — an expired or wrong certificate. An HTTP check against <code>127.0.0.1</code> never touches TLS, so it stays green through the entire outage; only a check over the real hostname from another machine exercises it',
-              'Cú bắt tay TLS đã hỏng — chứng chỉ hết hạn hoặc sai chứng chỉ. Một phép kiểm HTTP vào <code>127.0.0.1</code> không hề chạm tới TLS, nên nó vẫn XANH suốt cả sự cố; chỉ một phép kiểm qua TÊN MIỀN THẬT từ một cái máy khác mới thử tới nó',
+              'The TLS handshake never completed (e.g., expired or wrong certificate, reset, or stall). An HTTP check against <code>127.0.0.1</code> never touches TLS and stays green through the outage; only checking the real hostname from another machine catches it',
+              'Cú bắt tay TLS không hoàn tất (như chứng chỉ hết hạn, sai tên miền, bị đóng giữa chừng hoặc treo). Phép kiểm HTTP vào <code>127.0.0.1</code> không hề chạm TLS nên vẫn xanh suốt sự cố; chỉ kiểm qua tên miền thật từ một máy khác mới bắt được',
             ),
             B(
               'DNS resolved to a stale address and the connection reached the wrong machine, which answered the TCP handshake and then nothing; a check that pins the address with <code>--resolve</code> would have found it',
@@ -1497,24 +1497,24 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Read the flags in order: <code>dns=0</code> means the name did not resolve, <code>dns</code> fine and <code>tcp=0</code> means the port is unreachable — firewall, security group, or the machine is off — <code>tcp</code> fine and <code>tls=0</code> means the handshake failed, and <code>tls</code> fine with <code>chu-dau</code> growing means the server is thinking and this is not a connectivity problem at all. An expired certificate is the case worth memorising because of what it does to your monitoring: every local check keeps passing, the process is up, the port is bound, <code>/health</code> on <code>127.0.0.1</code> returns 200, and nobody can reach the site. The same is true of DNS pointing at an old address and of a firewall rule closing 443. That is the argument for an external check in one line — a monitor on the machine it monitors cannot report the failures that matter most, because when the server is unreachable so is anything running on it. The check itself should use the real hostname (which exercises DNS, TLS, the firewall and the proxy — four things a loopback check cannot see) and should grep the body for something only the working page contains, because a 200 that renders an error page is still a 200. A free uptime service checking one URL every five minutes covers most of this and costs nothing; the important property is not sophistication, it is location.',
-            'Hãy đọc các cờ theo thứ tự: <code>dns=0</code> nghĩa là tên không phân giải được, <code>dns</code> ổn mà <code>tcp=0</code> nghĩa là cổng không với tới được — tường lửa, nhóm bảo mật, hoặc cái máy đã tắt — <code>tcp</code> ổn mà <code>tls=0</code> nghĩa là cú bắt tay hỏng, còn <code>tls</code> ổn mà <code>chu-dau</code> cứ tăng dần thì máy chủ đang SUY NGHĨ và đây hoàn toàn không phải vấn đề kết nối. Chứng chỉ hết hạn là ca đáng thuộc lòng vì thứ nó gây ra cho hệ thống giám sát của bạn: mọi phép kiểm cục bộ vẫn ĐẠT, tiến trình vẫn lên, cổng vẫn mở, <code>/health</code> trên <code>127.0.0.1</code> vẫn trả 200, và KHÔNG AI vào được trang web. Chuyện tương tự với DNS trỏ vào một địa chỉ cũ và với một luật tường lửa đóng cổng 443. Đó là lý lẽ cho một phép kiểm TỪ BÊN NGOÀI, gói trong một câu: một bộ giám sát nằm trên chính cái máy nó giám sát thì KHÔNG báo được những cú hỏng quan trọng nhất, vì khi máy chủ không với tới được thì mọi thứ chạy trên đó cũng vậy. Bản thân phép kiểm ấy nên dùng TÊN MIỀN THẬT (thứ thử tới DNS, TLS, tường lửa và proxy — bốn thứ mà một phép kiểm loopback không nhìn thấy) và nên grep phần thân tìm một chuỗi chỉ trang hoạt động tốt mới có, vì một cú 200 dựng ra trang báo lỗi thì vẫn là 200. Một dịch vụ theo dõi uptime miễn phí gọi một URL mỗi năm phút là phủ được gần hết chuyện này và chẳng tốn gì; tính chất quan trọng không phải sự tinh vi, mà là VỊ TRÍ.',
+            'Read the flags in order: <code>dns=0</code> means the name did not resolve, <code>dns</code> fine and <code>tcp=0</code> means the port is unreachable — firewall, security group, or the machine is off — <code>tcp</code> fine and <code>tls=0</code> means the TLS handshake failed, reset, or stalled before completing, and <code>tls</code> fine with <code>chu-dau</code> growing means the server is thinking and this is not a connectivity problem at all. An expired certificate is the classic case worth memorising because of what it does to your monitoring: every local check keeps passing, the process is up, the port is bound, <code>/health</code> on <code>127.0.0.1</code> returns 200, and nobody can reach the site. The same is true of DNS pointing at an old address and of a firewall rule closing 443. That is the argument for an external check in one line — a monitor on the machine it monitors cannot report the failures that matter most, because when the server is unreachable so is anything running on it. The check itself should use the real hostname (which exercises DNS, TLS, the firewall and the proxy — four things a loopback check cannot see) and should grep the body for something only the working page contains, because a 200 that renders an error page is still a 200. A free uptime service checking one URL every five minutes covers most of this and costs nothing; the important property is not sophistication, it is location.',
+            'Hãy đọc các cờ theo thứ tự: <code>dns=0</code> nghĩa là tên không phân giải được, <code>dns</code> ổn mà <code>tcp=0</code> nghĩa là cổng không với tới được — tường lửa, nhóm bảo mật, hoặc cái máy đã tắt — <code>tcp</code> ổn mà <code>tls=0</code> nghĩa là cú bắt tay TLS hỏng, bị đóng giữa chừng hoặc treo trước khi hoàn tất, còn <code>tls</code> ổn mà <code>chu-dau</code> cứ tăng dần thì máy chủ đang SUY NGHĨ và đây hoàn toàn không phải vấn đề kết nối. Chứng chỉ hết hạn là ca kinh điển đáng thuộc lòng vì thứ nó gây ra cho hệ thống giám sát của bạn: mọi phép kiểm cục bộ vẫn ĐẠT, tiến trình vẫn lên, cổng vẫn mở, <code>/health</code> trên <code>127.0.0.1</code> vẫn trả 200, và KHÔNG AI vào được trang web. Chuyện tương tự với DNS trỏ vào một địa chỉ cũ và với một luật tường lửa đóng cổng 443. Đó là lý lẽ cho một phép kiểm TỪ BÊN NGOÀI, gói trong một câu: một bộ giám sát nằm trên chính cái máy nó giám sát thì KHÔNG báo được những cú hỏng quan trọng nhất, vì khi máy chủ không với tới được thì mọi thứ chạy trên đó cũng vậy. Bản thân phép kiểm ấy nên dùng TÊN MIỀN THẬT (thứ thử tới DNS, TLS, tường lửa và proxy — bốn thứ mà một phép kiểm loopback không nhìn thấy) và nên grep phần thân tìm một chuỗi chỉ trang hoạt động tốt mới có, vì một cú 200 dựng ra trang báo lỗi thì vẫn là 200. Một dịch vụ theo dõi uptime miễn phí gọi một URL mỗi năm phút là phủ được gần hết chuyện này và chẳng tốn gì; tính chất quan trọng không phải sự tinh vi, mà là VỊ TRÍ.',
           ),
         }),
 
         // q28 · đáp án D
         mcq({
           prompt: B(
-            'A deploy reported success and nothing changed. Three commands, and four possible readings:' +
+            'A deploy job (run non-interactively) reported exit 0, yet nothing changed. Checking three commands plus the deploy log yields four possible readings — (1) symlink still old, (2) symlink new but process old, (3) both new but front door old, (4) exit 0 with no deploy log at all:' +
             code('curl -s http://cua-truoc/ban              # nguoi dung thay ban nao\n' +
                  'basename "$(readlink -f /srv/app/hien-tai)"  # symlink tro dau\n' +
                  "ss -ltnp | grep ':3391 '                  # tien trinh nao giu cong") +
-            'Match the four readings to their causes. Which set is right?',
-            'Một lần deploy báo thành công mà chẳng có gì thay đổi. Ba câu lệnh, và bốn cách đọc khả dĩ:' +
+            'Match the four readings to their most likely causes. Which set is right?',
+            'Một việc deploy (chạy không tương tác) báo mã thoát 0 mà chẳng có gì thay đổi. Kiểm tra ba câu lệnh cùng nhật ký deploy cho bốn cách đọc khả dĩ — (1) symlink vẫn cũ, (2) symlink mới nhưng tiến trình cũ, (3) cả hai mới nhưng cửa trước cũ, (4) thoát 0 không có nhật ký deploy nào:' +
             code('curl -s http://cua-truoc/ban              # nguoi dung thay ban nao\n' +
                  'basename "$(readlink -f /srv/app/hien-tai)"  # symlink tro dau\n' +
                  "ss -ltnp | grep ':3391 '                  # tien trinh nao giu cong") +
-            'Hãy ghép bốn cách đọc với nguyên nhân của chúng. Bộ nào đúng?',
+            'Hãy ghép bốn cách đọc với nguyên nhân có khả năng nhất. Bộ nào đúng?',
           ),
           options: [
             B(
@@ -1530,8 +1530,8 @@ export default {
               'Cả bốn cách đọc đều cùng một nguyên nhân — một bản dựng cũ — vì một bản dựng KHÔNG đổi thì không thể đổi được thứ đang được phục vụ, bất kể symlink và tiến trình nói gì; ba câu lệnh ấy chỉ nói cho bạn biết lần deploy đi được tới đâu thì dừng, và cách chữa trong mọi ca đều là một lần deploy lại sạch sẽ, đầy đủ, chứ không phải một cú vá có mục tiêu',
             ),
             B(
-              'symlink old → the deploy exited BEFORE the swap; read the log and find the last numbered step · symlink new but process old → it was never restarted, because a running process does not follow a symlink that changes · both new but front door old → a cache; purge and re-check · exit 0 with no log at all → the script REFUSED and said so quietly, which is what a prompt with no terminal does',
-              'symlink cũ → lần deploy đã thoát TRƯỚC bước tráo; hãy đọc nhật ký và tìm bước đánh số cuối cùng · symlink mới mà tiến trình cũ → nó chưa bao giờ được khởi động lại, vì một tiến trình đang chạy KHÔNG đi theo một symlink vừa đổi · cả hai đều mới mà cửa trước cũ → một bộ đệm; dọn rồi kiểm lại · thoát 0 mà KHÔNG có nhật ký nào → script đã TỪ CHỐI và nói ra điều đó một cách lặng lẽ, đúng thứ mà một lời hỏi không có terminal sẽ làm',
+              'symlink old → deploy exited before swap (check the log) · symlink new, process old → never restarted (running processes do not follow symlink changes) · both new, front door old → stale cache (purge and re-check) · exit 0, no log → script exited early without deploying (e.g., an unhandled non-interactive prompt)',
+              'symlink cũ → deploy thoát trước bước tráo (xem log) · symlink mới, tiến trình cũ → chưa khởi động lại (tiến trình đang chạy không tự theo symlink đổi) · cả hai mới, cửa trước cũ → bộ đệm cũ (dọn rồi kiểm lại) · thoát 0, không log → script thoát sớm chưa deploy (ví dụ gặp lời hỏi xác nhận khi không có TTY)',
             ),
           ],
           correct: 3,
@@ -1571,8 +1571,8 @@ export default {
               'Nó kiểm đúng thứ nhưng ở nhầm TẦNG: một vết ngăn xếp sẽ hiện trong log ứng dụng chứ không phải trong phản hồi, nên phép kiểm phải đọc LOG thay vì đọc thân phản hồi; quy tắc chung là khẳng định trên NGUỒN SỰ THẬT chứ không trên một bản dựng lại của nó',
             ),
             B(
-              'It passed TRIVIALLY — it was inspecting a "not found" page and correctly finding no stack trace in it, so it had never tested anything. The general rule is that a green suite is evidence about the SUITE: make the failure happen on purpose and confirm the check goes red, or you have bought confidence rather than coverage',
-              'Nó ĐẠT MỘT CÁCH TẦM THƯỜNG — nó đang soi một trang "không tìm thấy" và tìm đúng là chẳng có vết ngăn xếp nào ở đó, nên nó chưa hề kiểm thứ gì cả. Quy tắc chung là: một bộ kiểm XANH là bằng chứng về CHÍNH BỘ KIỂM — hãy cố ý làm cho cú hỏng xảy ra và xác nhận phép kiểm ĐỎ lên, nếu không thì bạn vừa mua sự tự tin chứ không mua độ phủ',
+              'It passed TRIVIALLY — inspecting a 404 "not found" page and finding no stack trace never tested 500 handling at all. Rule: a green suite is evidence about the SUITE — trigger the failure on purpose and confirm the check turns red',
+              'Nó ĐẠT TẦM THƯỜNG — soi trang 404 "không tìm thấy" rồi thấy không có vết ngăn xếp nghĩa là chưa hề kiểm lỗi 500. Quy tắc: bộ kiểm xanh mới là bằng chứng về CHÍNH BỘ KIỂM — hãy cố ý gây lỗi và xác nhận phép kiểm đỏ lên',
             ),
             B(
               'It passed because the application was correct: 404 is the right answer for a URL that does not exist, so check 13 is fine and the real finding is check 14, which is the only line in the transcript that changed anything',
@@ -1598,8 +1598,8 @@ export default {
               'Họ đúng, và vì thế cuộc điều tra nên bỏ qua nhật ký deploy mà đi thẳng vào các phép kiểm tài nguyên: không có lần deploy nào thì cái máy là thứ duy nhất có thể đã thay đổi, và <code>vmstat</code> là cách nhanh nhất để thu hẹp lại',
             ),
             B(
-              'They mean nobody deployed, which is a much smaller claim than nothing changed. A certificate expired, a disk crossed a threshold, a cron job ran for the first time this month, an upstream provider deployed, a log rotated. So question 1 is still "did I cause this?" — it just has a wider definition of "I"',
-              'Ý họ là không ai DEPLOY, và đó là một lời khai NHỎ HƠN NHIỀU so với "chẳng có gì thay đổi". Một chứng chỉ hết hạn, một cái đĩa vượt ngưỡng, một việc cron chạy lần đầu trong tháng, một nhà cung cấp phía trên vừa deploy, một tệp log vừa xoay vòng. Nên câu hỏi số 1 vẫn là "có phải mình gây ra không?" — chỉ là chữ "mình" có nghĩa rộng hơn',
+              'Nobody deployed is narrower than nothing changed: a cert expired, a disk crossed a limit, cron fired, a log rotated, or an upstream changed. Question 1 stays "did I cause this?" with a wider "I"',
+              'Không ai deploy là lời khai hẹp hơn nhiều so với chẳng có gì đổi: chứng chỉ hết hạn, đĩa chạm ngưỡng, cron chạy, log xoay vòng hay upstream đổi. Câu 1 vẫn là "có phải mình gây ra?" với chữ "mình" rộng hơn',
             ),
             B(
               'They are right about the deploy and wrong about the conclusion: the correct response is to roll back anyway, because the previous release is known to work and a rollback is cheap enough to use as a diagnostic step even when no deploy is suspected',

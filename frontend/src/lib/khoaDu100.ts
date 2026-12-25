@@ -32,6 +32,8 @@
  * (Chương 11 của Python là dự án, không có quiz riêng), đủ đề PT1–3 / PE / FE (đề có lượt giải độc lập không thấy đáp án).
  * 25/12/2026 (chiều): docker, github-actions, linux-bash, spring-boot, kubernetes-admin-cka lên XANH. Code Lab là bộ chung theo công nghệ (cách tính như khoá git). Đề thi được
  * giải lại độc lập, sửa câu sai, cân độ dài phương án; spring-boot và kubernetes-admin-cka có thêm đủ đề PT1–3 / PE / FE.
+ * 26/12/2026: azure-devops và jenkins-gitlab-ci lên XANH: đủ đề PT1–3 / PE / FE, Code Lab riêng của khoá phủ mọi chương (mỗi khoá 50 đề, soát độc lập).
+ * Chương 12 của hai khoá là dự án cuối, không có quiz riêng.
  */
 export type MauDone = 'xanh' | 'do';
 
@@ -71,6 +73,8 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'linux-bash': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '97/97 bài giảng có video giọng mới · Code Lab 180 đề · quiz 19 chương · đề FE/PE/PT' },
   'spring-boot': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '122/122 bài giảng có video giọng mới · Code Lab 169 đề · quiz 22 chương · đề FE/PE/PT' },
   'kubernetes-admin-cka': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '54/54 bài giảng có video giọng mới · Code Lab Kubernetes 160 đề · quiz 13 chương · đề FE/PE/PT' },
+  'azure-devops': { mau: 'xanh', ngay: '26/12/2026', ghiChu: '53/53 bài giảng có video giọng mới · Code Lab 25 bài, 50 đề · quiz 12 chương · đề FE/PE/PT' },
+  'jenkins-gitlab-ci': { mau: 'xanh', ngay: '26/12/2026', ghiChu: '53/53 bài giảng có video giọng mới · Code Lab 25 bài, 50 đề · quiz 12 chương · đề FE/PE/PT' },
   // ── 🔴 Đủ video giọng mới + slide, còn bổ sung bài tập / đề (soát lại toàn bộ 23/12/2026 bằng kiem-done-khoa.mjs + kiểm bài chữ) ──
   'academic-skills-for-university-success': { mau: 'do', ngay: '23/12/2026', ghiChu: '30/30 bài giảng có video giọng mới' },
   'agile-teamwork': { mau: 'do', ngay: '23/12/2026', ghiChu: '71/71 bài giảng có video giọng mới (đề thi có giờ để sau)' },
@@ -107,7 +111,6 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'huong-dan-ct-work': { mau: 'do', ngay: '24/12/2026', ghiChu: '12/12 bài có video giọng mới' },
   'prn212-basis-cross-platform-application-programming-with-net': { mau: 'do', ngay: '24/12/2026', ghiChu: '22/22 bài giảng có video giọng mới' },
   'kubernetes': { mau: 'do', ngay: '24/12/2026', ghiChu: '52/52 bài giảng có video giọng mới' },
-  'azure-devops': { mau: 'do', ngay: '24/12/2026', ghiChu: '53/53 bài giảng có video giọng mới' },
   'statistics-and-probability': { mau: 'do', ngay: '24/12/2026', ghiChu: '65/65 bài giảng có video giọng mới · MAS291 (bốn bài luyện đề tự quay)' },
   'introduction-to-computer-science': { mau: 'do', ngay: '24/12/2026', ghiChu: '44/44 bài giảng có video giọng mới · CSI104' },
   'tieng-anh-ky-thuat-di-lam': { mau: 'do', ngay: '23/12/2026', ghiChu: '38/38 bài giảng có video giọng mới' },

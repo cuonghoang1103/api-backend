@@ -108,12 +108,12 @@ export default {
           ),
           options: [
             B(
-              'The master runs as root only to bind privileged ports and read keys, then hands every request to unprivileged workers; the six comes from <code>worker_processes auto</code> matching the CPU count',
-              'Master chạy quyền root chỉ để chiếm cổng đặc quyền và đọc khoá, rồi giao mọi request cho các worker không đặc quyền; con số sáu tới từ <code>worker_processes auto</code> khớp số CPU',
+              'Master runs as root to bind low ports and read keys; unprivileged workers inherit those listening sockets and accept requests directly',
+              'Master chạy quyền root để chiếm cổng đặc quyền và đọc khoá; các worker không đặc quyền kế thừa socket nghe rồi tự nhận request',
             ),
             B(
-              'The master handles the requests and the workers only watch it, restarting it if it dies; six is a fixed default that Nginx ships with regardless of the machine',
-              'Master xử lý request còn worker chỉ canh chừng nó, khởi động lại nếu nó chết; sáu là con số mặc định cố định Nginx phát hành bất kể máy nào',
+              'The master accepts and processes incoming requests while the workers supervise it and restart it on crash; six is a hard-coded default compiled into Nginx',
+              'Master trực tiếp nhận và xử lý request đến, còn các worker chỉ giám sát để khởi động lại nó khi sập; con số sáu là mặc định biên dịch cứng trong Nginx',
             ),
             B(
               'Each worker serves exactly one connection at a time, so six workers means a ceiling of six concurrent clients on this machine',
@@ -126,8 +126,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'The split is the whole security story of Nginx. Only the master needs root, and only for two things: binding ports below 1024 and opening private key files at startup. Every byte a client sends is then handled by a worker running as an unprivileged user, so a bug in request parsing does not become a root compromise. The count comes from ' + c('worker_processes auto') + ', which resolves to the number of CPUs the process can see — six on the machine this exam was measured on. Option 2 inverts the roles: the master accepts no requests at all. Option 3 confuses processes with threads — the entire point of the event loop is that one worker holds thousands of connections at once, bounded by ' + c('worker_connections') + ' (1024 by default), not by one. Option 4 gets the direction backwards: dropping privileges is the safe default, and the official image sets ' + c('user nginx;') + ' precisely so no worker keeps root.',
-            'Sự phân vai này chính là toàn bộ câu chuyện an toàn của Nginx. Chỉ master cần quyền root, và chỉ cần cho hai việc: chiếm các cổng dưới 1024 và mở tệp khoá riêng lúc khởi động. Sau đó mọi byte client gửi lên đều do một worker chạy dưới người dùng KHÔNG đặc quyền xử lý, nên một lỗi trong khâu phân tích request không biến thành một cú chiếm quyền root. Con số worker tới từ ' + c('worker_processes auto') + ', nó phân giải thành số CPU mà tiến trình nhìn thấy — bằng sáu trên máy đo đề này. Phương án 2 đảo ngược vai trò: master không nhận request nào cả. Phương án 3 lẫn tiến trình với luồng — điểm mấu chốt của vòng lặp sự kiện đúng là một worker giữ hàng nghìn kết nối cùng lúc, bị chặn bởi ' + c('worker_connections') + ' (mặc định 1024) chứ không phải bởi con số một. Phương án 4 hiểu ngược chiều: hạ đặc quyền mới là mặc định an toàn, và ảnh chính thức đặt ' + c('user nginx;') + ' đúng để không worker nào còn giữ root.',
+            'The split is the whole security story of Nginx. Only the master needs root, and only for two things: binding ports below 1024 and opening private key files at startup. It then forks unprivileged workers that inherit the listening sockets and accept client connections directly (the master never handles or dispatches individual requests), so a bug in request parsing does not become a root compromise. The number of workers is controlled by ' + c('worker_processes') + ' — typically ' + c('worker_processes auto') + ', which matches the visible CPU count (six on the machine this exam was measured on), though you cannot tell from ' + c('ps') + ' alone whether the config used ' + c('auto') + ' or an explicit ' + c('6') + '. Option 2 inverts the roles: the master accepts no requests at all. Option 3 confuses processes with threads — the entire point of the event loop is that one worker holds thousands of connections at once, bounded by ' + c('worker_connections') + ' (1024 by default), not by one. Option 4 gets the direction backwards: dropping privileges is the safe default, and the official image sets ' + c('user nginx;') + ' precisely so no worker keeps root.',
+            'Sự phân vai này chính là toàn bộ câu chuyện an toàn của Nginx. Chỉ master cần quyền root, và chỉ cần cho hai việc: chiếm các cổng dưới 1024 và mở tệp khoá riêng lúc khởi động. Sau đó nó tách ra các worker không đặc quyền kế thừa sẵn socket nghe và tự accept kết nối client trực tiếp (master không xử lý hay phân phát từng request), nên một lỗi trong khâu phân tích request không biến thành một cú chiếm quyền root. Số lượng worker do chỉ thị ' + c('worker_processes') + ' quyết định — thường là ' + c('worker_processes auto') + ' khớp số CPU (bằng sáu trên máy đo đề này), dù nhìn riêng output của ' + c('ps') + ' không thể biết cấu hình đặt ' + c('auto') + ' hay gõ thẳng ' + c('6') + '. Phương án 2 đảo ngược vai trò: master không nhận request nào cả. Phương án 3 lẫn tiến trình với luồng — điểm mấu chốt của vòng lặp sự kiện đúng là một worker giữ hàng nghìn kết nối cùng lúc, bị chặn bởi ' + c('worker_connections') + ' (mặc định 1024) chứ không phải bởi con số một. Phương án 4 hiểu ngược chiều: hạ đặc quyền mới là mặc định an toàn, và ảnh chính thức đặt ' + c('user nginx;') + ' đúng để không worker nào còn giữ root.',
           ),
         }),
 
@@ -143,12 +143,12 @@ export default {
               'Nó bị huỷ với mã 499; nạp lại là khởi động lại, nên client đang dở luôn mất kết nối và phải thử lại',
             ),
             B(
-              'It is served with the NEW configuration, because the reload swaps the running config inside each worker before the response is finished',
-              'Nó được phục vụ bằng cấu hình MỚI, vì lượt nạp lại tráo cấu hình đang chạy ngay bên trong từng worker trước khi response kết thúc',
+              'It finishes under the NEW config, because the master signals every running worker to swap its in-memory config tree before writing the next response chunk',
+              'Nó tiếp tục chạy theo cấu hình MỚI, vì master báo cho từng worker đang sống tráo cây cấu hình trong bộ nhớ trước khi ghi mẩu response kế tiếp',
             ),
             B(
-              'It finishes on the OLD configuration: the master starts new workers with the new config and tells the old ones to stop accepting, then to exit once their in-flight requests are done',
-              'Nó chạy hết trên cấu hình CŨ: master dựng worker mới với cấu hình mới rồi bảo worker cũ ngừng nhận, và thoát khi các request đang dở đã xong',
+              'It finishes on the old config: master spawns new workers, tells old ones to stop accepting, and lets them exit once active requests drain',
+              'Nó chạy hết trên cấu hình cũ: master dựng worker mới, bảo worker cũ ngừng nhận kết nối mới rồi chờ request đang dở xong mới thoát',
             ),
             B(
               'Nothing happens at all until the next restart, because <code>-s reload</code> only validates the file and writes the result to the error log',
@@ -170,20 +170,20 @@ export default {
           ),
           options: [
             B(
-              'Nginx compresses idle connections in memory and only expands them when a byte arrives, so an idle connection costs almost nothing',
-              'Nginx nén các kết nối rảnh trong bộ nhớ và chỉ bung ra khi có byte tới, nên một kết nối rảnh gần như không tốn gì',
+              'Nginx compresses idle socket buffers in user space and only decompresses them when new bytes arrive, shrinking each connection\'s footprint',
+              'Nginx nén các bộ đệm socket đang rảnh trong không gian người dùng rồi chỉ giải nén khi có byte mới tới, làm giảm mạnh bộ nhớ mỗi kết nối',
             ),
             B(
-              'An idle connection in Nginx is a small struct in one event loop, not a stack and a scheduler entry; the cost of waiting is paid once per worker instead of once per connection',
-              'Một kết nối rảnh trong Nginx là một struct nhỏ trong một vòng lặp sự kiện, không phải một ngăn xếp và một suất trong bộ lập lịch; cái giá của việc CHỜ trả một lần cho mỗi worker thay vì một lần cho mỗi kết nối',
+              'An idle connection is a small struct in one event loop, not a thread stack and scheduler entry, so waiting costs almost nothing',
+              'Mỗi kết nối rảnh chỉ là một struct nhỏ trong vòng lặp sự kiện chứ không tốn ngăn xếp luồng hay suất lập lịch, nên việc chờ rất nhẹ',
             ),
             B(
               'Nginx runs the workers at a higher scheduling priority, so the kernel gives them more time slices than the threads of the other server',
               'Nginx chạy worker ở mức ưu tiên lập lịch cao hơn, nên nhân cấp cho chúng nhiều lát thời gian hơn các luồng của máy chủ kia',
             ),
             B(
-              'Nginx keeps no state for an idle connection at all — it closes the socket and reopens it from the client cookie when the next request arrives',
-              'Nginx không giữ trạng thái nào cho kết nối rảnh — nó đóng socket rồi mở lại từ cookie của client khi request kế tiếp tới',
+              'Nginx drops all server-side socket state while a client is idle, closing the TCP socket and restoring the session from a cookie on the next request',
+              'Nginx bỏ hết trạng thái phía máy chủ khi client rảnh, đóng hẳn socket TCP rồi khôi phục lại phiên từ cookie của client khi request kế tiếp tới',
             ),
           ],
           correct: 1,
@@ -213,20 +213,20 @@ export default {
           ),
           options: [
             B(
-              'D — a regular expression is the most specific form of name, so it is tried before any wildcard can claim the request',
-              'D — biểu thức chính quy là dạng tên cụ thể nhất, nên nó được thử trước khi bất kỳ ký tự đại diện nào giành được request',
+              'Block D wins because a regular expression is the most specific hostname form and Nginx evaluates regex server names before wildcards',
+              'Khối D thắng vì biểu thức chính quy là dạng tên máy cụ thể nhất nên Nginx luôn thử <code>server_name</code> dạng regex trước ký tự đại diện',
             ),
             B(
-              'C — a trailing wildcard is checked before a leading one because the hostname is compared from the right',
-              'C — ký tự đại diện đuôi được xét trước cái đầu, vì tên máy được so từ bên phải',
+              'Block C wins because Nginx evaluates trailing wildcards before leading ones when scanning hostnames from right to left',
+              'Khối C thắng vì Nginx xét ký tự đại diện ở đuôi trước ký tự đại diện ở đầu khi duyệt tên máy từ phải sang trái',
             ),
             B(
-              'D, because it appears last in the file and later blocks override earlier ones for the same address and port',
-              'D, vì nó nằm cuối tệp và khối sau ghi đè khối trước cho cùng địa chỉ và cổng',
+              'Block D wins because it appears last in the config file and later server blocks override earlier ones on the same listen address and port',
+              'Khối D thắng vì nó nằm cuối tệp cấu hình và các khối server khai sau sẽ ghi đè khối khai trước trên cùng địa chỉ và cổng',
             ),
             B(
-              'B — the order is exact name, then leading wildcard, then trailing wildcard, then regex, and B matches at the second step, so D is never reached',
-              'B — thứ tự là tên chính xác, rồi đại diện ĐẦU, rồi đại diện ĐUÔI, rồi regex, và B khớp ngay ở bước hai nên D không bao giờ được tới',
+              'Block B wins: precedence is exact name, leading wildcard, trailing wildcard, then regex, so B matches before D is tried',
+              'Khối B thắng: thứ tự là tên chính xác, đại diện đầu, đại diện đuôi rồi mới tới regex, nên B khớp trước khi thử tới D',
             ),
           ],
           correct: 3,
@@ -260,20 +260,20 @@ export default {
           ),
           options: [
             B(
-              'The second probe reached the empty-name block only because it used HTTP/1.0; on HTTP/1.1 both probes would land on the default server',
-              'Phép thử thứ hai tới được khối tên rỗng chỉ vì nó dùng HTTP/1.0; với HTTP/1.1 thì cả hai phép thử đều rơi vào máy chủ mặc định',
+              'The second probe reached the empty-name block only because it spoke HTTP/1.0; over HTTP/1.1 both probes would always fall back to the default server',
+              'Phép thử thứ hai vào khối tên rỗng chỉ vì nó dùng HTTP/1.0; trên HTTP/1.1 cả hai phép thử đều sẽ rơi về máy chủ mặc định như nhau',
             ),
             B(
-              'An unmatched Host falls to the block marked <code>default_server</code>, while <code>server_name ""</code> matches requests that carry no Host header at all — two different misses, two different blocks',
-              'Một Host không khớp rơi vào khối được đánh dấu <code>default_server</code>, còn <code>server_name ""</code> khớp những request KHÔNG mang header Host nào cả — hai kiểu trượt khác nhau, hai khối khác nhau',
+              'An unknown Host goes to <code>default_server</code>, while <code>server_name ""</code> explicitly catches requests sent with no Host header at all',
+              'Host không khớp rơi vào <code>default_server</code>, còn <code>server_name ""</code> bắt riêng những request hoàn toàn không gửi header Host',
             ),
             B(
               'Both probes hit the default server; the second output differs only because <code>$host</code> is empty and the block prints a different string for it',
               'Cả hai phép thử đều trúng máy chủ mặc định; output thứ hai khác chỉ vì <code>$host</code> rỗng nên khối in ra một chuỗi khác',
             ),
             B(
-              '<code>server_name ""</code> is a syntax error that Nginx silently ignores, so that block is unreachable and the second line must come from somewhere else',
-              '<code>server_name ""</code> là lỗi cú pháp mà Nginx lặng lẽ bỏ qua, nên khối đó không với tới được và dòng thứ hai phải tới từ chỗ khác',
+              '<code>server_name ""</code> is an invalid directive that Nginx ignores at reload, so that block is unreachable and the second line came from another listener',
+              '<code>server_name ""</code> là khai báo lỗi bị Nginx bỏ qua khi nạp lại, nên khối đó không bao giờ chạy và dòng thứ hai phải tới từ listener khác',
             ),
           ],
           correct: 1,
@@ -286,13 +286,13 @@ export default {
         // q6 · đáp án 0
         mcq({
           prompt: B(
-            'This exchange was captured against a server with blocks for <code>www.example.com</code> and a default. What does it prove about <code>$host</code>?' + code(
+            'This exchange was captured against a server with blocks for <code>www.example.com</code> and a default. What does it prove about how Nginx chooses the host for routing (and <code>$host</code>)?' + code(
               '$ printf \'GET http://www.example.com/ HTTP/1.1\\r\\n\'\\\n' +
               '         \'Host: nope.test\\r\\nConnection: close\\r\\n\\r\\n\' | nc edge 80\n' +
               '...\n' +
               'EXACT www',
             ),
-            'Đoạn trao đổi này được bắt trên một máy chủ có khối cho <code>www.example.com</code> và một khối mặc định. Nó chứng minh điều gì về <code>$host</code>?' + code(
+            'Đoạn trao đổi này được bắt trên máy chủ có khối cho <code>www.example.com</code> và một khối mặc định. Nó chứng minh điều gì về cách Nginx chọn tên máy để định tuyến (và gán <code>$host</code>)?' + code(
               '$ printf \'GET http://www.example.com/ HTTP/1.1\\r\\n\'\\\n' +
               '         \'Host: nope.test\\r\\nConnection: close\\r\\n\\r\\n\' | nc edge 80\n' +
               '...\n' +
@@ -301,8 +301,8 @@ export default {
           ),
           options: [
             B(
-              'The host in an absolute-form request line outranks the Host header, so the name Nginx routed on is attacker-controlled in two independent places',
-              'Tên máy trong dòng request dạng tuyệt đối được ưu tiên HƠN header Host, nên cái tên Nginx định tuyến theo do kẻ tấn công điều khiển ở HAI chỗ độc lập',
+              'The host in an absolute-form request line overrides the Host header, so client input controls routing and <code>$host</code> from two places',
+              'Tên máy trong dòng request dạng tuyệt đối thắng header Host, nên client điều khiển cả việc định tuyến lẫn <code>$host</code> từ hai chỗ',
             ),
             B(
               'Nginx rejected the ambiguous request and fell back to the first server block, which happens to be the one for <code>www.example.com</code>',
@@ -362,12 +362,12 @@ export default {
               'Cấu hình A chí mạng vì hai khối không thể cùng nghe một cổng; bản thân cờ <code>default_server</code> không liên quan gì tới lỗi đó',
             ),
             B(
-              'A default server is a single slot per address and port so two claimants is unresolvable, whereas a duplicate name is resolvable by rule — the first block keeps it and the later one is dropped',
-              'Máy chủ mặc định là MỘT suất duy nhất cho mỗi cặp địa chỉ và cổng nên hai kẻ tranh nhau là bất khả phân giải, còn tên trùng thì phân giải được bằng luật — khối đầu giữ tên, khối sau bị bỏ',
+              'Only one block can claim <code>default_server</code> per listen socket so a duplicate aborts; duplicate names resolve by keeping the first block',
+              'Mỗi cổng nghe chỉ có một suất <code>default_server</code> nên trùng là huỷ nạp; còn trùng tên thì có luật gỡ hoà là giữ khối đầu và bỏ khối sau',
             ),
             B(
               'The difference is the log level configured in the two files: A sets <code>error_log ... emerg</code> and B leaves the default, so the same problem is merely reported differently',
-              'Khác nhau nằm ở mức log khai trong hai tệp: A đặt <code>error_log ... emerg</code> còn B để mặc định, nên cùng một vấn đề chỉ được báo theo hai kiểu',
+              'Khác biệt nằm ở mức log khai trong hai tệp: cấu hình A đặt <code>error_log ... emerg</code> còn B để mặc định, nên cùng một lỗi được báo theo hai kiểu',
             ),
           ],
           correct: 2,
@@ -406,15 +406,15 @@ export default {
             ),
             B(
               'Regexes are tried before prefixes, so <code>REGEX-GIF</code> is the normal outcome and the first line is the exception, caused by <code>^~</code> being declared earlier in the file',
-              'Regex được thử trước tiền tố, nên <code>REGEX-GIF</code> mới là kết quả bình thường và dòng đầu mới là ngoại lệ, do <code>^~</code> được khai sớm hơn trong tệp',
+              'Regex luôn được thử trước mọi location tiền tố, nên <code>REGEX-GIF</code> là kết quả bình thường và dòng đầu chỉ là ngoại lệ do khối <code>^~</code> khai sớm hơn trong tệp',
             ),
             B(
               'The <code>PREFIX-DEEP</code> block shadows the <code>^~</code> block for both URIs; the first line differs only because <code>x.gif</code> sits directly in <code>/images/</code>',
               'Khối <code>PREFIX-DEEP</code> che khối <code>^~</code> cho cả hai URI; dòng đầu khác chỉ vì <code>x.gif</code> nằm ngay trong <code>/images/</code>',
             ),
             B(
-              'Only the LONGEST matching prefix decides whether the regex round runs: it is the <code>^~</code> block for the first URI so regexes are skipped, and the plain <code>/images/deep/</code> block for the second, so they are not',
-              'Chỉ TIỀN TỐ KHỚP DÀI NHẤT mới quyết định vòng regex có chạy hay không: với URI đầu nó là khối <code>^~</code> nên regex bị bỏ qua, với URI sau nó là khối thường <code>/images/deep/</code> nên regex vẫn chạy',
+              'Only the longest matching prefix controls regex skipping: <code>^~</code> wins the first URI, but plain <code>/images/deep/</code> wins the second, so regexes still run',
+              'Chỉ tiền tố khớp dài nhất mới quyết định có bỏ qua regex hay không: <code>^~</code> thắng URI đầu, còn <code>/images/deep/</code> thắng URI sau nên regex vẫn chạy',
             ),
           ],
           correct: 3,
@@ -444,8 +444,8 @@ export default {
               '<code>$uri</code> là giá trị sau khi cắt chuỗi truy vấn; việc giải mã phần trăm và rút gọn đoạn chấm xảy ra sau đó, bên trong bộ xử lý hệ thống tệp',
             ),
             B(
-              '<code>$uri</code> is the normalised path Nginx matches locations against — query stripped, escapes decoded, duplicate and dot segments collapsed — while <code>$request_uri</code> is the untouched original',
-              '<code>$uri</code> là đường dẫn ĐÃ CHUẨN HOÁ mà Nginx đem đi khớp location — bỏ chuỗi truy vấn, giải mã escape, rút gọn đoạn trùng và đoạn chấm — còn <code>$request_uri</code> là bản gốc chưa đụng vào',
+              '<code>$uri</code> is the normalized path used for location matching (decoded, query stripped, dots collapsed), while <code>$request_uri</code> keeps the raw input',
+              '<code>$uri</code> là đường dẫn đã chuẩn hoá để khớp location (bỏ query, giải mã escape, gọn dấu chấm), còn <code>$request_uri</code> giữ nguyên bản gốc',
             ),
             B(
               'The two variables are the same value; <code>$request_uri</code> merely re-appends the query string that <code>$uri</code> had dropped for display',
@@ -518,12 +518,12 @@ export default {
           ),
           options: [
             B(
-              'The location has no trailing slash, so <code>/i</code> matches and is replaced by the alias, leaving <code>/srv/www/assets/../private/app.env</code> — a path the file system resolves into the parent',
-              'Location không có dấu gạch chéo cuối, nên <code>/i</code> khớp rồi bị thay bằng alias, để lại <code>/srv/www/assets/../private/app.env</code> — một đường dẫn mà hệ thống tệp giải quyết ra ngoài thư mục cha',
+              '<code>/i</code> has no trailing slash, so replacing it with <code>/srv/www/assets/</code> forms <code>/srv/www/assets/../private/app.env</code>, escaping the directory',
+              '<code>/i</code> thiếu dấu gạch chéo cuối nên khi thay bằng <code>/srv/www/assets/</code> sẽ tạo ra <code>/srv/www/assets/../private/app.env</code>, thoát ra ngoài thư mục',
             ),
             B(
-              'Nginx decoded <code>..</code> after choosing the location, so the normalised <code>$uri</code> still contained the dot segment when the alias was applied',
-              'Nginx giải mã <code>..</code> SAU khi chọn location, nên <code>$uri</code> đã chuẩn hoá vẫn còn đoạn chấm vào lúc alias được áp dụng',
+              'Nginx skips collapsing <code>..</code> segments until after location matching finishes, so the normalized <code>$uri</code> still carried a raw traversal segment into <code>alias</code>',
+              'Nginx chỉ rút gọn các đoạn <code>..</code> sau khi đã chọn xong location, nên <code>$uri</code> đã chuẩn hoá vẫn mang nguyên đoạn đi ngược thư mục vào cho <code>alias</code> xử lý',
             ),
             B(
               'The <code>--path-as-is</code> flag makes curl send a request Nginx cannot parse, and an unparsable path falls through to a raw file read',
@@ -571,12 +571,12 @@ export default {
               'Hai worker đã tranh nhau cùng một cú chuyển hướng nội bộ và Nginx huỷ request; chạy lại với một worker sẽ biến nó về thành 404',
             ),
             B(
-              'The client followed the redirect back to the same URL ten times, so this is a browser redirect loop that happens to be logged by Nginx',
-              'Client đã đi theo cú chuyển hướng về đúng URL đó mười lần, nên đây là một vòng lặp chuyển hướng phía trình duyệt tình cờ được Nginx ghi lại',
+              'The browser followed the redirect back to the same missing URL ten times in a row, so this is a client-side redirect loop that Nginx merely recorded',
+              'Trình duyệt đã đi theo cú chuyển hướng quay lại đúng URL thiếu đó mười lần liên tiếp, nên đây là vòng lặp phía client mà Nginx chỉ ghi nhận vào log',
             ),
             B(
-              'The last <code>try_files</code> element is a URI, so it restarts location matching; the same block matches again, the same fallback fires again, and Nginx stops the loop at its internal-redirect limit',
-              'Phần tử cuối của <code>try_files</code> là một URI nên nó khởi động lại việc khớp location; đúng khối đó khớp lại, đúng cú lùi đó chạy lại, và Nginx chặn vòng lặp ở hạn mức chuyển hướng nội bộ của nó',
+              'The final <code>try_files</code> argument is a URI that restarts location matching, re-entering <code>location /</code> until Nginx hits its internal-redirect limit',
+              'Tham số cuối của <code>try_files</code> là một URI làm chạy lại bước khớp location, quay lại đúng <code>location /</code> cho tới khi chạm trần chuyển hướng nội bộ',
             ),
           ],
           correct: 3,
@@ -610,8 +610,8 @@ export default {
           ),
           options: [
             B(
-              'If <code>proxy_pass</code> carries a URI part the matched prefix is replaced by it; if it carries none the request path goes upstream untouched, and an upstream group name can never carry one',
-              'Nếu <code>proxy_pass</code> có mang một phần URI thì tiền tố đã khớp bị thay bằng nó; nếu không mang gì thì đường dẫn đi lên upstream nguyên vẹn, và một tên nhóm upstream thì không bao giờ mang được phần URI',
+              'If <code>proxy_pass</code> includes a URI part, it replaces the matched location prefix; without one, the path goes upstream unchanged—even for an upstream group',
+              'Nếu <code>proxy_pass</code> có phần URI thì phần đó thay tiền tố location đã khớp; nếu không có thì đường dẫn giữ nguyên—kể cả khi trỏ vào tên nhóm upstream',
             ),
             B(
               'The trailing slash only strips the location prefix when the location itself ends in a slash; <code>/api4/</code> keeps its prefix because <code>appx</code> resolves to a name, not a host and port',
@@ -628,19 +628,19 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'There are only two modes and one character decides which. Without a URI part — ' + c('proxy_pass http://app:8080;') + ' — Nginx sends the request path as it stands, so the application sees ' + c('/api/users/7') + ' and its routes must include the prefix. With a URI part, even the single slash in ' + c('proxy_pass http://app:8080/;') + ', the matched location prefix is cut off and replaced, so the application sees ' + c('/users/7') + '. A longer URI part substitutes correspondingly: ' + c('/v9/') + ' replaces ' + c('/api3/') + ', giving ' + c('/v9/users/7') + ' — it is a substitution, not a prefix, which rules option 4 out. The fourth line is the one people get wrong: an upstream group name cannot take a URI part, so ' + c('proxy_pass http://appx;') + ' is always pass-through. Two consequences worth carrying: whichever mode you choose, be consistent, because half your routes silently gaining or losing a prefix is a 404 that looks like an application bug; and remember that the same slash also changes ' + c('$proxy_host') + ', which is what the default ' + c('Host') + ' header is built from — with the group form the upstream sees ' + c('Host: appx') + ', a name that resolves nowhere.',
-            'Chỉ có HAI chế độ và một ký tự quyết định chế độ nào. Không có phần URI — ' + c('proxy_pass http://app:8080;') + ' — Nginx gửi đường dẫn request y nguyên, nên ứng dụng thấy ' + c('/api/users/7') + ' và các tuyến của nó phải chứa cả cái tiền tố. Có phần URI, dù chỉ là mỗi dấu gạch chéo trong ' + c('proxy_pass http://app:8080/;') + ', thì tiền tố location đã khớp bị cắt và thay đi, nên ứng dụng thấy ' + c('/users/7') + '. Một phần URI dài hơn thì thay tương ứng: ' + c('/v9/') + ' thay cho ' + c('/api3/') + ', ra ' + c('/v9/users/7') + ' — đó là phép THAY THẾ, không phải phép ghép đầu, và điều đó loại phương án 4. Dòng thứ tư mới là chỗ người ta hay sai: một tên NHÓM upstream không nhận được phần URI, nên ' + c('proxy_pass http://appx;') + ' luôn là chuyển nguyên si. Hai hệ quả đáng mang theo: chọn chế độ nào cũng được nhưng phải NHẤT QUÁN, vì một nửa số tuyến của bạn âm thầm mọc thêm hay rụng mất một tiền tố là một cú 404 trông y như lỗi ứng dụng; và nhớ rằng cũng chính dấu gạch chéo ấy đổi luôn ' + c('$proxy_host') + ', thứ mà header ' + c('Host') + ' mặc định được dựng từ đó — với dạng nhóm thì upstream nhận ' + c('Host: appx') + ', một cái tên chẳng phân giải ra đâu cả.',
+            'There are only two modes and one character decides which. Without a URI part — ' + c('proxy_pass http://app:8080;') + ' — Nginx sends the request path as it stands, so the application sees ' + c('/api/users/7') + ' and its routes must include the prefix. With a URI part, even the single slash in ' + c('proxy_pass http://app:8080/;') + ', the matched location prefix is cut off and replaced, so the application sees ' + c('/users/7') + '. A longer URI part substitutes correspondingly: ' + c('/v9/') + ' replaces ' + c('/api3/') + ', giving ' + c('/v9/users/7') + ' — it is a substitution, not a prefix, which rules option 4 out. The fourth line obeys the exact same rule: an upstream group name works just like a host-and-port target, so ' + c('proxy_pass http://appx;') + ' passes the path through only because it carries no URI part (writing ' + c('proxy_pass http://appx/;') + ' or ' + c('proxy_pass http://appx/v9/;') + ' is completely valid and replaces the prefix too; the contexts that forbid a URI part on ' + c('proxy_pass') + ' are regex locations, named locations, ' + c('if') + ' inside a location, and ' + c('limit_except') + '). Two consequences worth carrying: whichever mode you choose, be consistent, because half your routes silently gaining or losing a prefix is a 404 that looks like an application bug; and remember that ' + c('$proxy_host') + ' is built from the upstream target, so with the group form the upstream sees ' + c('Host: appx') + ' unless you override it.',
+            'Chỉ có HAI chế độ và một ký tự quyết định chế độ nào. Không có phần URI — ' + c('proxy_pass http://app:8080;') + ' — Nginx gửi đường dẫn request y nguyên, nên ứng dụng thấy ' + c('/api/users/7') + ' và các tuyến của nó phải chứa cả cái tiền tố. Có phần URI, dù chỉ là mỗi dấu gạch chéo trong ' + c('proxy_pass http://app:8080/;') + ', thì tiền tố location đã khớp bị cắt và thay đi, nên ứng dụng thấy ' + c('/users/7') + '. Một phần URI dài hơn thì thay tương ứng: ' + c('/v9/') + ' thay cho ' + c('/api3/') + ', ra ' + c('/v9/users/7') + ' — đó là phép THAY THẾ, không phải phép ghép đầu, và điều đó loại phương án 4. Dòng thứ tư tuân theo đúng cùng quy tắc ấy: một tên nhóm upstream hành xử y hệt cặp host và cổng, nên ' + c('proxy_pass http://appx;') + ' giữ nguyên đường dẫn chỉ vì nó KHÔNG mang phần URI (viết ' + c('proxy_pass http://appx/;') + ' hay ' + c('proxy_pass http://appx/v9/;') + ' hoàn toàn hợp lệ và vẫn thay tiền tố; những chỗ thật sự cấm phần URI trên ' + c('proxy_pass') + ' là location regex, location có tên ' + c('@name') + ', ' + c('if') + ' trong location và ' + c('limit_except') + '). Hai hệ quả đáng mang theo: chọn chế độ nào cũng được nhưng phải NHẤT QUÁN, vì một nửa số tuyến của bạn âm thầm mọc thêm hay rụng mất một tiền tố là một cú 404 trông y như lỗi ứng dụng; và nhớ rằng ' + c('$proxy_host') + ' dựng từ đích upstream, nên với dạng nhóm thì upstream nhận ' + c('Host: appx') + ' trừ khi bạn ghi đè.',
           ),
         }),
 
         // q14 · đáp án 1
         mcq({
           prompt: B(
-            'A bare <code>proxy_pass</code> with no <code>proxy_set_header</code> at all. The client sent an <code>Upgrade</code> header and a forged <code>X-Forwarded-For</code>. This is what the application received:' + code(
+            'On nginx 1.27, a bare <code>proxy_pass</code> has no <code>proxy_set_header</code> at all. The client sent an <code>Upgrade</code> header and a forged <code>X-Forwarded-For</code>. What explains what the application received?' + code(
               '{"host":"app:8080","xff":"9.9.9.9","xfp":"",\n' +
               ' "conn":"close","upgrade":""}',
             ),
-            'Một <code>proxy_pass</code> trần, không có <code>proxy_set_header</code> nào. Client đã gửi một header <code>Upgrade</code> và một <code>X-Forwarded-For</code> giả mạo. Đây là thứ ứng dụng nhận được:' + code(
+            'Trên nginx 1.27, một <code>proxy_pass</code> trần không có <code>proxy_set_header</code> nào. Client đã gửi header <code>Upgrade</code> và một <code>X-Forwarded-For</code> giả mạo. Điều gì giải thích thứ ứng dụng nhận được?' + code(
               '{"host":"app:8080","xff":"9.9.9.9","xfp":"",\n' +
               ' "conn":"close","upgrade":""}',
             ),
@@ -651,8 +651,8 @@ export default {
               'Nginx không chuyển tiếp thứ gì mà nó không được bảo, nên cả bốn giá trị đều là mặc định của Nginx và cái <code>9.9.9.9</code> chắc chắn do một bộ cân bằng tải phía trước thêm vào',
             ),
             B(
-              'Nginx rewrites <code>Host</code> to <code>$proxy_host</code>, sets <code>Connection: close</code> and drops hop-by-hop headers such as <code>Upgrade</code> — but it passes every other client header through, including a forged <code>X-Forwarded-For</code>',
-              'Nginx viết lại <code>Host</code> thành <code>$proxy_host</code>, đặt <code>Connection: close</code> và vứt các header từng-chặng như <code>Upgrade</code> — nhưng nó chuyển tiếp MỌI header khác của client, kể cả một <code>X-Forwarded-For</code> giả mạo',
+              'Nginx sets <code>Host</code> to <code>$proxy_host</code> and <code>Connection: close</code>, drops hop-by-hop headers like <code>Upgrade</code>, yet forwards client headers such as forged <code>X-Forwarded-For</code>',
+              'Nginx đổi <code>Host</code> thành <code>$proxy_host</code>, gửi <code>Connection: close</code>, bỏ header từng-chặng như <code>Upgrade</code>, nhưng vẫn chuyển các header đầu-cuối như <code>X-Forwarded-For</code> giả',
             ),
             B(
               'The empty <code>xfp</code> proves Nginx stripped <code>X-Forwarded-Proto</code>; it strips every <code>X-Forwarded-*</code> header for safety and expects you to re-add the ones you trust',
@@ -665,8 +665,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Four defaults, and each one bites a different feature. ' + c('Host') + ' is replaced with ' + c('$proxy_host') + ', so the application generates absolute URLs and cookie domains for the upstream address instead of the public name. ' + c('Connection') + ' is set to ' + c('close') + ' because the proxy speaks HTTP/1.0 upstream by default, which is also why upstream keep-alive needs ' + c('proxy_http_version 1.1') + '. Hop-by-hop headers, ' + c('Upgrade') + ' among them, are removed by definition — a WebSocket therefore never negotiates until you put it back. And ' + c('X-Forwarded-Proto') + ' is absent because nothing generates it, so an application behind TLS termination believes it is on plain HTTP and builds ' + c('http://') + ' links or refuses to set a Secure cookie. The fourth value is the one that turns a config detail into a vulnerability: every other client header is forwarded verbatim, so a client-supplied ' + c('X-Forwarded-For') + ' arrives looking exactly like a real one. The fix is the same four lines everywhere — set ' + c('Host $host') + ', ' + c('X-Real-IP $remote_addr') + ', ' + c('X-Forwarded-Proto $scheme') + ', and either ' + c('X-Forwarded-For $proxy_add_x_forwarded_for') + ' when you have trusted proxies in front, or ' + c('$remote_addr') + ' when you do not and want the chain to start here. Options 1, 3 and 4 each contradict a value printed in the transcript.',
-            'Bốn mặc định, và mỗi cái cắn một tính năng khác nhau. ' + c('Host') + ' bị thay bằng ' + c('$proxy_host') + ', nên ứng dụng sinh URL tuyệt đối và miền cookie theo địa chỉ upstream thay vì theo tên công khai. ' + c('Connection') + ' bị đặt thành ' + c('close') + ' vì proxy mặc định nói HTTP/1.0 với upstream, và đó cũng là lý do keep-alive lên upstream cần ' + c('proxy_http_version 1.1') + '. Các header từng-chặng, trong đó có ' + c('Upgrade') + ', bị gỡ theo đúng định nghĩa — nên một WebSocket không bao giờ thương lượng nổi cho tới khi bạn đặt nó trở lại. Và ' + c('X-Forwarded-Proto') + ' vắng mặt vì chẳng có gì sinh ra nó, nên một ứng dụng nằm sau lớp kết thúc TLS tưởng mình đang chạy HTTP trần rồi dựng link ' + c('http://') + ' hoặc từ chối đặt cookie Secure. Giá trị thứ tư mới là cái biến một chi tiết cấu hình thành một lỗ hổng: MỌI header khác của client đều được chuyển tiếp nguyên văn, nên một ' + c('X-Forwarded-For') + ' do client tự gắn tới nơi trông y hệt một cái thật. Cách chữa là đúng bốn dòng ấy ở mọi nơi — đặt ' + c('Host $host') + ', ' + c('X-Real-IP $remote_addr') + ', ' + c('X-Forwarded-Proto $scheme') + ', và hoặc ' + c('X-Forwarded-For $proxy_add_x_forwarded_for') + ' khi bạn có proxy đáng tin ở phía trước, hoặc ' + c('$remote_addr') + ' khi không có và muốn chuỗi bắt đầu từ đây. Phương án 1, 3 và 4 mỗi cái đều mâu thuẫn với một giá trị đã in ra trong bản ghi.',
+            'Four defaults on nginx 1.27 (and earlier releases), and each one bites a different feature. ' + c('Host') + ' is replaced with ' + c('$proxy_host') + ', so the application generates absolute URLs and cookie domains for the upstream address instead of the public name. ' + c('Connection') + ' is set to ' + c('close') + ' because nginx 1.27 speaks HTTP/1.0 upstream by default (newer mainline 1.29.7+ / 1.30 changed this default to HTTP/1.1 without ' + c('Connection: close') + '), which is also why upstream keep-alive on 1.27 needs ' + c('proxy_http_version 1.1') + '. Hop-by-hop headers such as ' + c('Upgrade') + ' (along with headers containing underscores when ' + c('underscores_in_headers') + ' is off) are not forwarded — a WebSocket therefore never negotiates until you put ' + c('Upgrade') + ' back. And ' + c('X-Forwarded-Proto') + ' is absent because nothing generates it, so an application behind TLS termination believes it is on plain HTTP and builds ' + c('http://') + ' links or refuses to set a Secure cookie. The fourth value is the one that turns a config detail into a vulnerability: other end-to-end client headers are forwarded verbatim, so a client-supplied ' + c('X-Forwarded-For') + ' arrives looking exactly like a real one. The fix is the same four lines everywhere — set ' + c('Host $host') + ', ' + c('X-Real-IP $remote_addr') + ', ' + c('X-Forwarded-Proto $scheme') + ', and either ' + c('X-Forwarded-For $proxy_add_x_forwarded_for') + ' when you have trusted proxies in front, or ' + c('$remote_addr') + ' when you do not and want the chain to start here. Options 1, 3 and 4 each contradict a value printed in the transcript.',
+            'Bốn mặc định trên nginx 1.27 (và các bản cũ hơn), và mỗi cái cắn một tính năng khác nhau. ' + c('Host') + ' bị thay bằng ' + c('$proxy_host') + ', nên ứng dụng sinh URL tuyệt đối và miền cookie theo địa chỉ upstream thay vì theo tên công khai. ' + c('Connection') + ' bị đặt thành ' + c('close') + ' vì nginx 1.27 mặc định nói HTTP/1.0 với upstream (các bản mới từ 1.29.7+ / 1.30 đã đổi mặc định sang HTTP/1.1 và không còn gửi ' + c('Connection: close') + '), và đó cũng là lý do keep-alive lên upstream trên 1.27 cần ' + c('proxy_http_version 1.1') + '. Các header từng-chặng như ' + c('Upgrade') + ' (cùng các header có dấu gạch dưới khi ' + c('underscores_in_headers') + ' tắt) không được chuyển tiếp — nên một WebSocket không bao giờ thương lượng nổi cho tới khi bạn đặt lại nó. Và ' + c('X-Forwarded-Proto') + ' vắng mặt vì chẳng có gì sinh ra nó, nên một ứng dụng nằm sau lớp kết thúc TLS tưởng mình đang chạy HTTP trần rồi dựng link ' + c('http://') + ' hoặc từ chối đặt cookie Secure. Giá trị thứ tư mới là cái biến một chi tiết cấu hình thành một lỗ hổng: các header đầu-cuối khác của client được chuyển tiếp nguyên văn, nên một ' + c('X-Forwarded-For') + ' do client tự gắn tới nơi trông y hệt một cái thật. Cách chữa là đúng bốn dòng ấy ở mọi nơi — đặt ' + c('Host $host') + ', ' + c('X-Real-IP $remote_addr') + ', ' + c('X-Forwarded-Proto $scheme') + ', và hoặc ' + c('X-Forwarded-For $proxy_add_x_forwarded_for') + ' khi bạn có proxy đáng tin ở phía trước, hoặc ' + c('$remote_addr') + ' khi không có và muốn chuỗi bắt đầu từ đây. Phương án 1, 3 và 4 mỗi cái đều mâu thuẫn với một giá trị đã in ra trong bản ghi.',
           ),
         }),
 
@@ -702,8 +702,8 @@ export default {
           ),
           options: [
             B(
-              '<code>proxy_set_header</code> is an array directive: a child block that declares any of them REPLACES the whole inherited list, so <code>/wipe</code> now sends only <code>X-Extra</code> and everything falls back to defaults',
-              '<code>proxy_set_header</code> là một chỉ thị dạng MẢNG: khối con nào khai dù chỉ một cái cũng THAY THẾ toàn bộ danh sách kế thừa, nên <code>/wipe</code> giờ chỉ gửi <code>X-Extra</code> còn mọi thứ khác rơi về mặc định',
+              '<code>proxy_set_header</code> is an array directive: declaring even one in a child block replaces the entire inherited list, reverting other headers to defaults',
+              '<code>proxy_set_header</code> là chỉ thị dạng mảng: khối con khai dù chỉ một dòng sẽ thay thế trọn danh sách kế thừa, đẩy các header còn lại về mặc định',
             ),
             B(
               'Header inheritance stops at the first location in the file, so <code>/keepall</code> got the three only because it is declared before <code>/wipe</code>',
@@ -788,8 +788,8 @@ export default {
               'Cú 504 tới từ <code>proxy_connect_timeout</code>, vốn mặc định 2s; <code>proxy_read_timeout</code> chưa từng bị chạm tới và dòng thứ hai chứng minh kết nối chỉ là lâu thiết lập hơn',
             ),
             B(
-              'It caps the gap between two successive reads from the upstream, and the first such gap is the wait for the response header — so a slow first byte is what tripped it, not a slow total',
-              'Nó chặn KHOẢNG CÁCH giữa hai lượt đọc liên tiếp từ upstream, và khoảng cách đầu tiên chính là lúc chờ header response — nên thứ làm nó nổ là byte đầu chậm, chứ không phải tổng thời gian lâu',
+              '<code>proxy_read_timeout</code> limits the silence between two upstream reads, starting with the wait for the response header—so a slow first byte tripped it',
+              '<code>proxy_read_timeout</code> chặn khoảng lặng giữa hai lượt đọc từ upstream, bắt đầu bằng lúc chờ header response—nên byte đầu chậm đã làm nó nổ',
             ),
             B(
               'A 504 always means the upstream returned 504 itself; Nginx passed it through unchanged and the timing is a coincidence of the test harness',
@@ -829,8 +829,8 @@ export default {
               'Một mã băm của nội dung tệp và độ dài của nó, nên hai máy chủ giữ những byte y hệt luôn sinh ra cùng một ETag',
             ),
             B(
-              'Modification time in hex, then size in hex — so a deploy that rewrites files with identical contents changes every ETag and invalidates every cached asset',
-              'Thời điểm sửa đổi ở hệ mười sáu, rồi kích thước ở hệ mười sáu — nên một lần deploy ghi lại các tệp có nội dung y hệt vẫn làm đổi MỌI ETag và huỷ hiệu lực mọi tài nguyên đã cache',
+              'Hex mtime and hex byte size—so a deploy that rewrites identical files with fresh timestamps changes every ETag and busts caches',
+              'Thời điểm sửa đổi và kích thước ở hệ 16—nên một lượt deploy ghi lại tệp y hệt với mtime mới vẫn làm đổi mọi ETag và mất cache',
             ),
             B(
               'The inode number and the size; the ETag therefore survives a rewrite in place but changes when a file is replaced with a new one',
@@ -851,13 +851,13 @@ export default {
         // q19 · đáp án 3
         mcq({
           prompt: B(
-            'The same CSS file, served twice: once small enough to fall under <code>gzip_min_length</code>, once large enough to be compressed. Why do three response headers differ?' + code(
+            'Two CSS files served under the same gzip config: one tiny enough to fall under <code>gzip_min_length</code>, one large enough to be compressed. Why do three response headers differ?' + code(
               'uncompressed: ETag: "6a9f23cf-4"      Content-Length: 4\n' +
               '              Accept-Ranges: bytes\n' +
               'compressed:   ETag: W/"6a9f23cf-1900"  Content-Encoding: gzip\n' +
               '              (no Content-Length, no Accept-Ranges)',
             ),
-            'Cùng một tệp CSS, phục vụ hai lần: một lần đủ nhỏ để rơi dưới <code>gzip_min_length</code>, một lần đủ lớn để được nén. Vì sao ba header response khác nhau?' + code(
+            'Hai tệp CSS phục vụ dưới cùng cấu hình gzip: một tệp đủ nhỏ để dưới ngưỡng <code>gzip_min_length</code>, một tệp đủ lớn để được nén. Vì sao ba header response khác nhau?' + code(
               'không nén: ETag: "6a9f23cf-4"      Content-Length: 4\n' +
               '           Accept-Ranges: bytes\n' +
               'có nén:    ETag: W/"6a9f23cf-1900"  Content-Encoding: gzip\n' +
@@ -878,14 +878,14 @@ export default {
               'Range bị tắt với mọi kiểu văn bản bất kể có nén hay không, còn <code>Content-Length</code> thiếu là một lỗi riêng của bộ lọc gzip',
             ),
             B(
-              'The body is transformed after its length is known, so Nginx switches to chunked transfer, cannot offer byte ranges over a body the client never sees raw, and weakens the ETag because the entity is no longer byte-identical',
-              'Thân response bị biến đổi SAU khi đã biết độ dài, nên Nginx chuyển sang truyền theo mẩu, không thể chào range byte trên một thân mà client không bao giờ thấy dạng thô, và làm YẾU cái ETag vì thực thể không còn giống hệt từng byte nữa',
+              'On-the-fly gzip transforms the body after sizing, so Nginx switches to chunked transfer, drops byte ranges, and weakens the ETag with <code>W/</code>',
+              'Nén tại chỗ biến đổi thân sau khi tính cỡ nên Nginx dùng truyền theo mẩu, bỏ range byte và gắn tiền tố <code>W/</code> làm yếu ETag',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Compression is a filter that runs after the static handler has already decided what it is sending, and all three differences follow from that ordering. The length of the compressed body is not known when the headers must go out, so ' + c('Content-Length') + ' is dropped and the response becomes chunked. Byte ranges refer to positions in the entity the client will receive, and Nginx cannot map a client range onto a body it compresses on the fly, so ' + c('Accept-Ranges') + ' disappears — which is exactly why a large file that must support resumable downloads should not be gzipped. And the ETag gains a ' + c('W/') + ' prefix: the resource is semantically the same but no longer octet-identical, so it is only valid for weak comparison, which conditional GETs use and range requests do not. Two practical consequences. First, the ETag stays derived from mtime and size — ' + c('W/"6a9f23cf-1900"') + ' is the same file, weakened, not a hash of the gzip output, which rules option 1 out. Second, the whole cost can be avoided for static assets by pre-compressing at build time and serving the ' + c('.gz') + ' with ' + c('gzip_static on') + ', which keeps a strong ETag and a real length. Options 2 and 3 invent limits and bugs that the transcript does not support.',
-            'Nén là một bộ LỌC chạy sau khi bộ xử lý tệp tĩnh đã quyết xong nó sẽ gửi cái gì, và cả ba khác biệt đều suy ra từ thứ tự đó. Độ dài của thân đã nén chưa biết được vào lúc header buộc phải đi ra, nên ' + c('Content-Length') + ' bị bỏ và response chuyển sang truyền theo mẩu. Range byte nói tới vị trí trong thực thể mà client sẽ NHẬN, mà Nginx không ánh xạ nổi một range của client lên một thân nó nén ngay tại chỗ, nên ' + c('Accept-Ranges') + ' biến mất — và đó đúng là lý do một tệp lớn cần hỗ trợ tải tiếp thì không nên gzip. Còn ETag thì mọc thêm tiền tố ' + c('W/') + ': tài nguyên vẫn là nó về mặt ngữ nghĩa nhưng không còn giống hệt từng byte, nên nó chỉ hợp lệ cho phép so YẾU, thứ mà GET có điều kiện dùng còn request theo range thì không. Hai hệ quả thực dụng. Một, ETag vẫn dẫn xuất từ mtime và kích thước — ' + c('W/"6a9f23cf-1900"') + ' vẫn là cùng tệp đó, chỉ bị làm yếu đi, chứ không phải mã băm của output gzip, và điều đó loại phương án 1. Hai, toàn bộ cái giá này né được với tài nguyên tĩnh bằng cách nén sẵn lúc dựng rồi phục vụ tệp ' + c('.gz') + ' bằng ' + c('gzip_static on') + ', cách đó giữ được ETag mạnh và một độ dài thật. Phương án 2 và 3 bịa ra những giới hạn và lỗi mà bản ghi không hề ủng hộ.',
+            'Compression is a filter that runs after the static handler has already decided what it is sending, and all three differences follow from that ordering. The length of the compressed body is not known when the headers must go out, so ' + c('Content-Length') + ' is dropped and the response becomes chunked. Byte ranges refer to positions in the entity the client will receive, and Nginx cannot map a client range onto a body it compresses on the fly, so ' + c('Accept-Ranges') + ' disappears — which is exactly why a large file that must support resumable downloads should not be gzipped. And the ETag gains a ' + c('W/') + ' prefix: the resource is semantically the same but no longer octet-identical, so it is only valid for weak comparison, which conditional GETs use and range requests do not. Two practical consequences. First, the ETag stays derived from the file\'s mtime and uncompressed size — ' + c('W/"6a9f23cf-1900"') + ' still encodes the larger file\'s timestamp and 6,400-byte size (' + c('0x1900') + '), weakened with ' + c('W/') + ', not a hash of the gzip output, which rules option 1 out. Second, the whole cost can be avoided for static assets by pre-compressing at build time and serving the ' + c('.gz') + ' with ' + c('gzip_static on') + ', which keeps a strong ETag and a real length. Options 2 and 3 invent limits and bugs that the transcript does not support.',
+            'Nén là một bộ LỌC chạy sau khi bộ xử lý tệp tĩnh đã quyết xong nó sẽ gửi cái gì, và cả ba khác biệt đều suy ra từ thứ tự đó. Độ dài của thân đã nén chưa biết được vào lúc header buộc phải đi ra, nên ' + c('Content-Length') + ' bị bỏ và response chuyển sang truyền theo mẩu. Range byte nói tới vị trí trong thực thể mà client sẽ NHẬN, mà Nginx không ánh xạ nổi một range của client lên một thân nó nén ngay tại chỗ, nên ' + c('Accept-Ranges') + ' biến mất — và đó đúng là lý do một tệp lớn cần hỗ trợ tải tiếp thì không nên gzip. Còn ETag thì mọc thêm tiền tố ' + c('W/') + ': tài nguyên vẫn là nó về mặt ngữ nghĩa nhưng không còn giống hệt từng byte, nên nó chỉ hợp lệ cho phép so YẾU, thứ mà GET có điều kiện dùng còn request theo range thì không. Hai hệ quả thực dụng. Một, ETag vẫn dẫn xuất từ mtime và kích thước chưa nén của tệp — ' + c('W/"6a9f23cf-1900"') + ' vẫn mã hoá dấu thời gian và cỡ 6.400 byte (' + c('0x1900') + ') của tệp lớn, chỉ bị làm yếu bằng ' + c('W/') + ', chứ không phải mã băm của output gzip, và điều đó loại phương án 1. Hai, toàn bộ cái giá này né được với tài nguyên tĩnh bằng cách nén sẵn lúc dựng rồi phục vụ tệp ' + c('.gz') + ' bằng ' + c('gzip_static on') + ', cách đó giữ được ETag mạnh và một độ dài thật. Phương án 2 và 3 bịa ra những giới hạn và lỗi mà bản ghi không hề ủng hộ.',
           ),
         }),
 
@@ -903,8 +903,8 @@ export default {
           ),
           options: [
             B(
-              '<code>gzip_types</code> defaults to <code>text/html</code> only, so CSS needs adding explicitly; and <code>gzip_vary</code> defaults to off, so a shared cache in front can serve a gzipped body to a client that never asked for one',
-              '<code>gzip_types</code> mặc định chỉ có <code>text/html</code>, nên CSS phải được thêm vào tường minh; còn <code>gzip_vary</code> mặc định TẮT, nên một bộ đệm dùng chung ở phía trước có thể phục vụ một thân đã gzip cho client chưa từng xin nó',
+              '<code>gzip_types</code> defaults to <code>text/html</code> only, and <code>gzip_vary</code> defaults to off—risking shared caches serving gzipped bodies to non-gzip clients',
+              '<code>gzip_types</code> mặc định chỉ nén <code>text/html</code> và <code>gzip_vary</code> mặc định tắt—khiến bộ đệm dùng chung có thể trả thân nén cho client không hỗ trợ',
             ),
             B(
               'CSS is skipped because Nginx will not compress a file it can serve with <code>sendfile</code>; adding <code>sendfile off;</code> in that location is what enables compression for it',
@@ -916,7 +916,7 @@ export default {
             ),
             B(
               '<code>Vary</code> is missing because Nginx only emits it when more than one encoding is possible, and it will appear automatically once <code>gzip_types</code> lists a second type',
-              '<code>Vary</code> vắng mặt vì Nginx chỉ phát nó ra khi có nhiều hơn một kiểu mã hoá khả dĩ, và nó sẽ tự hiện ra khi <code>gzip_types</code> liệt kê kiểu thứ hai',
+              '<code>Vary</code> vắng mặt vì Nginx chỉ phát header này khi có nhiều hơn một kiểu mã hoá khả dĩ, và nó sẽ tự xuất hiện khi <code>gzip_types</code> có thêm kiểu thứ hai',
             ),
           ],
           correct: 0,
@@ -950,8 +950,8 @@ export default {
               'Cú 301 là Nginx từ chối request; một URL thư mục thiếu dấu gạch chéo cuối là HTTP không hợp lệ và cú chuyển hướng là cách Nginx báo điều đó',
             ),
             B(
-              'Nginx redirects to the canonical slashed form so relative links resolve, then refuses to list a directory it may not describe — and 403 rather than 404 confirms to a stranger that the directory exists',
-              'Nginx chuyển hướng về dạng chuẩn có dấu gạch chéo để link tương đối phân giải đúng, rồi từ chối liệt kê một thư mục nó không được phép mô tả — và 403 thay vì 404 xác nhận với người lạ rằng thư mục đó CÓ THẬT',
+              'Nginx adds the trailing slash for relative links, then denies listing the empty-index directory with 403—confirming the directory exists',
+              'Nginx thêm dấu gạch chéo cho link tương đối rồi từ chối liệt kê thư mục thiếu index bằng 403—qua đó xác nhận thư mục có thật',
             ),
             B(
               'All three statuses come from <code>try_files</code>: it returns 301 for a directory, 403 for an empty one and 404 for a missing file, in that fixed order',
@@ -1029,15 +1029,15 @@ export default {
             ),
             B(
               'The query string is excluded from the default key; the third line is a MISS only because the five-minute lifetime had expired between requests',
-              'Chuỗi truy vấn KHÔNG nằm trong khoá mặc định; dòng thứ ba là MISS chỉ vì thời hạn năm phút đã hết giữa các request',
+              'Chuỗi truy vấn không nằm trong khoá mặc định; dòng thứ ba bị MISS chỉ vì thời hạn năm phút của mục cache cũ vừa kịp hết giữa các lượt gọi',
             ),
             B(
               '<code>$request_uri</code> is normalised before it enters the key, so <code>?v=1</code> and <code>?v=2</code> collapse and the third MISS must come from eviction',
-              '<code>$request_uri</code> được chuẩn hoá trước khi vào khoá, nên <code>?v=1</code> và <code>?v=2</code> gộp lại làm một và cú MISS thứ ba phải do bị trục xuất',
+              '<code>$request_uri</code> được chuẩn hoá trước khi lập khoá, nên <code>?v=1</code> và <code>?v=2</code> gộp làm một và cú MISS thứ ba chỉ do mục cũ bị trục xuất',
             ),
             B(
-              'The query string is part of the key because <code>$request_uri</code> is the raw path plus query — but <code>$proxy_host</code> is the upstream, not the client Host, so two public hostnames share one entry',
-              'Chuỗi truy vấn NẰM TRONG khoá vì <code>$request_uri</code> là đường dẫn thô cộng chuỗi truy vấn — nhưng <code>$proxy_host</code> là UPSTREAM chứ không phải Host của client, nên hai tên máy công khai dùng chung MỘT mục',
+              '<code>$request_uri</code> keeps the query string in the key, while <code>$proxy_host</code> names the upstream—so two public hostnames share one cache entry',
+              '<code>$request_uri</code> giữ chuỗi truy vấn trong khoá, còn <code>$proxy_host</code> là tên upstream—nên hai tên miền công khai dùng chung một mục cache',
             ),
           ],
           correct: 3,
@@ -1081,14 +1081,14 @@ export default {
         // q25 · đáp án 2
         mcq({
           prompt: B(
-            'A five-step measurement against one cached URL. The backend was stopped between step 2 and step 3, and started again before step 5.' + code(
+            'A five-step measurement against one cached URL. After step 2 the entry expired while the backend was down, and the backend recovered in time for a background refresh before step 5. What explains <code>STALE</code> and <code>UPDATING</code>?' + code(
               'proxy_cache_valid 200 2s;\n' +
               'proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;\n' +
               'proxy_cache_background_update on;\n' +
               '\n' +
               '1 MISS   2 HIT   3 STALE   4 UPDATING   5 HIT',
             ),
-            'Một phép đo năm bước trên một URL đã cache. Backend bị DỪNG giữa bước 2 và bước 3, rồi bật lại trước bước 5.' + code(
+            'Một phép đo năm bước trên một URL đã cache. Sau bước 2 mục cache hết hạn trong lúc backend dừng, rồi backend bật lại kịp cho một lượt làm mới ở nền trước bước 5. Điều gì giải thích bước <code>STALE</code> và <code>UPDATING</code>?' + code(
               'proxy_cache_valid 200 2s;\n' +
               'proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;\n' +
               'proxy_cache_background_update on;\n' +
@@ -1106,8 +1106,8 @@ export default {
               'Mục đó hết hạn sau hai giây nên bước 3 và 4 được phục vụ từ backend; các nhãn kia chỉ ghi lại rằng bản cũ đã bị xoá trước',
             ),
             B(
-              'The copy was expired but usable: <code>use_stale</code> served it while the backend was down, and <code>background_update</code> let a later request be answered from the stale copy while a refresh ran behind it',
-              'Bản đó đã hết hạn nhưng vẫn DÙNG ĐƯỢC: <code>use_stale</code> phục vụ nó trong lúc backend chết, và <code>background_update</code> cho một request sau đó được trả lời bằng bản cũ trong khi một lượt làm mới chạy phía sau',
+              '<code>use_stale</code> serves the expired copy while the backend fails, and <code>background_update</code> lets requests get the stale copy during an async refresh',
+              '<code>use_stale</code> trả bản cũ khi backend lỗi, còn <code>background_update</code> cho trả ngay bản cũ trong lúc một lượt làm mới chạy ngầm phía sau',
             ),
             B(
               'STALE is impossible with a two-second validity; the measurement must have used a second cache zone that was still holding an older entry',
@@ -1169,15 +1169,15 @@ export default {
         // q27 · đáp án 1
         mcq({
           prompt: B(
-            'A deploy script health-checks the site and gets this. The TLS block itself is healthy and <code>https://edge/</code> answers 200.' + code(
+            'A deploy script health-checks the site and gets this. The TLS block itself is healthy and <code>https://edge/</code> answers 200. What caused this response?' + code(
               '$ curl -s http://edge:443/\n' +
-              '&lt;html&gt;\n' +
-              '&lt;head&gt;&lt;title&gt;400 The plain HTTP request was sent to HTTPS port&lt;/title&gt;',
+              '<html>\n' +
+              '<head><title>400 The plain HTTP request was sent to HTTPS port</title>',
             ),
-            'Một script deploy chốt kiểm site và nhận về thế này. Bản thân khối TLS vẫn khoẻ và <code>https://edge/</code> trả 200.' + code(
+            'Một script deploy chốt kiểm site và nhận về thế này. Bản thân khối TLS vẫn khoẻ và <code>https://edge/</code> trả 200. Điều gì gây ra response này?' + code(
               '$ curl -s http://edge:443/\n' +
-              '&lt;html&gt;\n' +
-              '&lt;head&gt;&lt;title&gt;400 The plain HTTP request was sent to HTTPS port&lt;/title&gt;',
+              '<html>\n' +
+              '<head><title>400 The plain HTTP request was sent to HTTPS port</title>',
             ),
           ),
           options: [
@@ -1186,8 +1186,8 @@ export default {
               'Chuỗi chứng chỉ bị thiếu, và Nginx báo một chuỗi hỏng thành cú 400 ở request đầu tiên của một kết nối mới',
             ),
             B(
-              'The probe spoke cleartext HTTP to a listener expecting a TLS handshake; Nginx recognised the plaintext request line and answered in plaintext so the mistake is visible instead of silent',
-              'Phép thử nói HTTP trần với một listener đang chờ một cú bắt tay TLS; Nginx nhận ra dòng request dạng chữ thường rồi trả lời cũng bằng chữ thường để cái nhầm lẫn ấy hiện ra chứ không im lặng',
+              'The probe sent plain HTTP to a TLS listener; Nginx detected the cleartext request line and replied in plaintext instead of closing silently',
+              'Phép thử gửi HTTP trần vào cổng đang chờ bắt tay TLS; Nginx nhận ra dòng request dạng chữ thường nên trả lời 400 rõ ràng thay vì im lặng',
             ),
             B(
               'Port 443 is being served by the HTTP block because <code>ssl</code> was omitted from the <code>listen</code> line, and 400 is what an HTTP block returns for a request it cannot decrypt',
@@ -1208,33 +1208,43 @@ export default {
         // q28 · đáp án 0
         mcq({
           prompt: B(
-            'A site enforces HTTPS everywhere. Ninety days later the certificate renewal fails, although nothing was changed. Which config is responsible, and why did it work at first?' + code(
+            'A site launched with this config after obtaining its first certificate before the HTTPS redirect was enabled. Nothing changed after launch, yet ninety days later automated HTTP-01 webroot renewal fails with 404. Why?' + code(
               'server {\n' +
               '    listen 80;\n' +
               '    server_name example.com;\n' +
               '    return 301 https://$host$request_uri;\n' +
+              '}\n' +
+              'server {\n' +
+              '    listen 443 ssl;\n' +
+              '    server_name example.com;\n' +
+              '    location / { proxy_pass http://app:8080; }\n' +
               '}',
             ),
-            'Một site ép HTTPS ở mọi nơi. Chín mươi ngày sau việc gia hạn chứng chỉ thất bại, dù không có gì bị đổi. Cấu hình nào chịu trách nhiệm, và vì sao ban đầu nó vẫn chạy?' + code(
+            'Một site lên production với cấu hình này sau khi đã xin chứng chỉ đầu tiên trước lúc bật chuyển hướng HTTPS. Từ lúc chạy không đổi gì, nhưng chín mươi ngày sau việc gia hạn HTTP-01 theo webroot tự động thất bại với mã 404. Vì sao?' + code(
               'server {\n' +
               '    listen 80;\n' +
               '    server_name example.com;\n' +
               '    return 301 https://$host$request_uri;\n' +
+              '}\n' +
+              'server {\n' +
+              '    listen 443 ssl;\n' +
+              '    server_name example.com;\n' +
+              '    location / { proxy_pass http://app:8080; }\n' +
               '}',
             ),
           ),
           options: [
             B(
-              'The blanket redirect also catches <code>/.well-known/acme-challenge/</code>, so the ACME validator is bounced to HTTPS; the first issuance worked because it ran before this block existed, or over a different challenge type',
-              'Cú chuyển hướng vơ đũa cả nắm bắt luôn <code>/.well-known/acme-challenge/</code>, nên bộ kiểm ACME bị đá sang HTTPS; lần cấp đầu tiên chạy được vì nó diễn ra trước khi khối này tồn tại, hoặc qua một loại thử thách khác',
+              'Port 80 redirects <code>/.well-known/acme-challenge/</code> to port 443, where everything proxies to the app (404) instead of serving the ACME webroot',
+              'Cổng 80 chuyển hướng <code>/.well-known/acme-challenge/</code> sang cổng 443, nơi mọi request bị proxy tới app (trả 404) thay vì phục vụ webroot ACME',
             ),
             B(
               '<code>$host</code> is empty for the ACME validator, so the redirect points at <code>https:///</code>; using <code>$http_host</code> instead is the standard fix',
               '<code>$host</code> rỗng với bộ kiểm ACME, nên cú chuyển hướng trỏ tới <code>https:///</code>; đổi sang dùng <code>$http_host</code> là cách chữa tiêu chuẩn',
             ),
             B(
-              'A 301 is cached by the validator for the certificate lifetime, so the second attempt never reaches the server at all and times out client-side',
-              'Một cú 301 bị bộ kiểm cache suốt vòng đời chứng chỉ, nên lần thử thứ hai không bao giờ tới được máy chủ và hết giờ ở phía client',
+              'The ACME validator caches the 301 redirect for the entire 90-day certificate lifetime, so the renewal check never contacts the server and times out locally',
+              'Bộ kiểm ACME lưu cache cú chuyển hướng 301 suốt vòng đời 90 ngày của chứng chỉ, nên lượt gia hạn không bao giờ gọi tới máy chủ và hết giờ cục bộ',
             ),
             B(
               'The block is missing <code>default_server</code>, so the validator, which connects by IP address without a Host header, reaches a different block entirely',
@@ -1243,8 +1253,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'The redirect is right and the exception is missing. An HTTP-01 challenge is a plain HTTP request to ' + c('http://example.com/.well-known/acme-challenge/<token>') + ', and the validating server follows redirects only to other HTTP or HTTPS URLs it can actually verify — a redirect into HTTPS whose certificate is the one being renewed is exactly the circularity that fails. It works the first time because the first issuance typically happens before the redirect exists, or through a standalone server, or over DNS-01; then ninety days pass and the renewal cron fails at 3am against a config nobody touched. The fix is one location above the redirect, and it must come first because ' + c('return') + ' in the enclosing block would otherwise run: ' + c('location /.well-known/acme-challenge/ { root /var/www/certbot; }') + ' and only then ' + c('location / { return 301 https://$host$request_uri; }') + '. Two neighbours deserve the same care. HSTS should be added after renewal is proven, because ' + c('includeSubDomains') + ' with a long ' + c('max-age') + ' commits every subdomain to working TLS in browsers that already saw the header. And ' + c('preload') + ' is close to irreversible, so do not set it until the whole estate is ready. Options 2, 3 and 4 each invent a mechanism that a single ' + c('curl') + ' against the challenge path disproves.',
-            'Cú chuyển hướng thì đúng, cái THIẾU là ngoại lệ. Một thử thách HTTP-01 là một request HTTP trần tới ' + c('http://example.com/.well-known/acme-challenge/<token>') + ', và máy chủ đi kiểm chỉ theo chuyển hướng tới những URL HTTP hay HTTPS mà nó thật sự kiểm chứng được — một cú chuyển hướng vào HTTPS mà chứng chỉ của nó chính là cái đang cần gia hạn thì đúng là cái vòng luẩn quẩn gây hỏng. Nó chạy được lần đầu vì lần cấp đầu tiên thường diễn ra TRƯỚC khi cú chuyển hướng tồn tại, hoặc qua một máy chủ độc lập, hoặc qua DNS-01; rồi chín mươi ngày trôi qua và lượt cron gia hạn hỏng lúc ba giờ sáng trên một cấu hình chẳng ai đụng vào. Cách chữa là một location đặt TRƯỚC cú chuyển hướng, và nó phải đứng trước vì nếu không thì ' + c('return') + ' của khối bao ngoài sẽ chạy: ' + c('location /.well-known/acme-challenge/ { root /var/www/certbot; }') + ' rồi mới tới ' + c('location / { return 301 https://$host$request_uri; }') + '. Hai người hàng xóm cũng đáng được cẩn thận như vậy. HSTS nên thêm SAU khi đã chứng minh gia hạn chạy được, vì ' + c('includeSubDomains') + ' với một ' + c('max-age') + ' dài là cam kết mọi tên miền con phải có TLS hoạt động, trong những trình duyệt đã trót thấy cái header đó. Và ' + c('preload') + ' thì gần như không đảo ngược được, nên đừng đặt nó cho tới khi cả cơ ngơi đã sẵn sàng. Phương án 2, 3 và 4 mỗi cái đều bịa ra một cơ chế mà chỉ một lệnh ' + c('curl') + ' vào đường dẫn thử thách là bác bỏ được.',
+            'The redirect is right, and the ACME challenge exception is missing. Let\'s Encrypt\'s HTTP-01 validator fetches ' + c('http://example.com/.well-known/acme-challenge/<token>') + ' and <em>does</em> follow 301 redirects to HTTPS — even ignoring certificate errors on port 443. So the redirect alone does not fail TLS; it fails because the port-443 server block proxies every path to ' + c('http://app:8080') + ', which knows nothing about the webroot token files and returns 404. The first certificate succeeded because it was issued before this redirect went live (for example with standalone mode or before the 443 block existed), so the bug stayed invisible until the 90-day renewal cron ran. The fix is to serve the challenge path directly on port 80 and move the redirect inside ' + c('location /') + ' (putting a ' + c('location') + ' beside a server-level ' + c('return 301') + ' does not work, because server-level ' + c('return') + ' executes before location matching): ' + c('location ^~ /.well-known/acme-challenge/ { root /var/www/certbot; }') + ' paired with ' + c('location / { return 301 https://$host$request_uri; }') + ' — or serve that same webroot location on port 443 as well. Two neighbours deserve the same care: add HSTS after renewal is proven, and treat ' + c('preload') + ' as nearly irreversible. Options 2, 3 and 4 each invent a mechanism that a single ' + c('curl') + ' against the challenge path disproves.',
+            'Cú chuyển hướng thì đúng, cái THIẾU là ngoại lệ cho đường dẫn thử thách ACME. Bộ kiểm HTTP-01 của Let\'s Encrypt gọi ' + c('http://example.com/.well-known/acme-challenge/<token>') + ' và CÓ đi theo chuyển hướng 301 sang HTTPS — kể cả khi chứng chỉ trên cổng 443 hết hạn hay không hợp lệ. Nên bản thân cú 301 không làm hỏng bước TLS; nó hỏng vì khối server cổng 443 proxy MỌI đường dẫn tới ' + c('http://app:8080') + ', mà ứng dụng không hề có tệp token webroot nên trả 404. Lần cấp đầu chạy được vì nó diễn ra trước khi cú chuyển hướng này lên production (chẳng hạn dùng chế độ standalone hay trước khi dựng khối 443), nên lỗi nằm im suốt chín mươi ngày cho tới lượt cron gia hạn. Cách chữa là phục vụ đường dẫn thử thách trực tiếp trên cổng 80 và chuyển cú redirect vào bên trong ' + c('location /') + ' (đặt một ' + c('location') + ' bên cạnh ' + c('return 301') + ' ở cấp ' + c('server') + ' sẽ vô ích, vì ' + c('return') + ' ở cấp server chạy TRƯỚC bước khớp location): ' + c('location ^~ /.well-known/acme-challenge/ { root /var/www/certbot; }') + ' đi cùng ' + c('location / { return 301 https://$host$request_uri; }') + ' — hoặc phục vụ cùng webroot đó trên cả cổng 443. Hai điểm hàng xóm cũng cần cẩn thận: chỉ bật HSTS sau khi chứng minh gia hạn chạy trơn, và coi ' + c('preload') + ' là gần như không đảo ngược được. Phương án 2, 3 và 4 mỗi cái đều bịa ra một cơ chế mà chỉ một lệnh ' + c('curl') + ' vào đường dẫn thử thách là bác bỏ được.',
           ),
         }),
 
@@ -1270,8 +1280,8 @@ export default {
               'Hai họ bộ mã khác nhau chứng minh hai client đã tới hai khối server khác nhau, vì một thiết lập <code>ssl_ciphers</code> không thể đẻ ra cả hai cái tên',
             ),
             B(
-              '<code>ssl_protocols</code> is a set of permitted versions and the handshake settles on the highest both sides support; the cipher names differ because TLS 1.3 defines its own suites rather than reusing the 1.2 ones',
-              '<code>ssl_protocols</code> là một TẬP các phiên bản được phép và cú bắt tay chốt ở phiên bản CAO NHẤT mà cả hai bên hỗ trợ; tên bộ mã khác nhau vì TLS 1.3 định nghĩa bộ riêng của nó chứ không dùng lại bộ của 1.2',
+              '<code>ssl_protocols</code> lists allowed versions and picks the highest mutual one; TLS 1.3 uses its own cipher suite list rather than the TLS 1.2 suites',
+              '<code>ssl_protocols</code> liệt kê các phiên bản được phép rồi chốt mức cao nhất hai bên cùng hỗ trợ; TLS 1.3 dùng bộ mã riêng tách khỏi bộ mã của TLS 1.2',
             ),
             B(
               'Omitting <code>ssl_ciphers</code> disables cipher negotiation, so Nginx falls back to a single hard-coded suite per version and the two names are those two constants',
@@ -1290,12 +1300,12 @@ export default {
         // q30 · đáp án 1
         mcq({
           prompt: B(
-            'One zone at <code>rate=2r/s</code>, three locations, eight sequential requests each. All measured.' + code(
+            'Three zones at <code>rate=2r/s</code>, one per location, eight sequential requests each. All measured. What explains the three rows?' + code(
               'limit_req zone=z1;                 200 503 503 503 503 503 503 503   in  124 ms\n' +
               'limit_req zone=z2 burst=5;         200 200 200 200 200 200 200 200   in 3619 ms\n' +
               'limit_req zone=z3 burst=5 nodelay; 200 200 200 200 200 200 503 503   in  136 ms',
             ),
-            'Một zone ở <code>rate=2r/s</code>, ba location, mỗi cái tám request tuần tự. Đều đo thật.' + code(
+            'Ba zone ở <code>rate=2r/s</code>, mỗi location một cái, mỗi cái tám request tuần tự. Đều đo thật. Điều gì giải thích ba dòng kết quả?' + code(
               'limit_req zone=z1;                 200 503 503 503 503 503 503 503   trong  124 ms\n' +
               'limit_req zone=z2 burst=5;         200 200 200 200 200 200 200 200   trong 3619 ms\n' +
               'limit_req zone=z3 burst=5 nodelay; 200 200 200 200 200 200 503 503   trong  136 ms',
@@ -1307,8 +1317,8 @@ export default {
               '<code>burst</code> nâng tần suất lên 5r/s trong giây đầu và <code>nodelay</code> nâng thêm nữa, và vì thế dòng thứ ba cho sáu cái qua',
             ),
             B(
-              '<code>burst</code> is a queue: without it excess requests are rejected, with it they are delayed to the configured rate, and <code>nodelay</code> serves the queued ones immediately while still consuming their slots',
-              '<code>burst</code> là một HÀNG ĐỢI: không có nó thì request thừa bị từ chối, có nó thì chúng bị làm chậm về đúng tần suất đã đặt, còn <code>nodelay</code> phục vụ những cái đang xếp hàng ngay lập tức nhưng vẫn TIÊU cái suất của chúng',
+              '<code>burst</code> adds a queue that delays excess requests to the rate; <code>nodelay</code> serves queued requests immediately while still occupying their slots',
+              '<code>burst</code> tạo hàng đợi làm chậm request thừa theo đúng tần suất; <code>nodelay</code> trả lời ngay các request trong hàng nhưng vẫn tiêu suất của chúng',
             ),
             B(
               'The second line took 3.6 seconds because the eight requests queued behind one slow upstream call; <code>burst</code> itself adds no delay and the timing is unrelated to the rate',
@@ -1329,14 +1339,14 @@ export default {
         // q31 · đáp án 3
         mcq({
           prompt: B(
-            'Someone tests a new rate limit and reports that it does not work. Both locations use the same zone at <code>rate=1r/m</code>; four rapid requests each.' + code(
+            'Someone tests a new rate limit and reports that it does not work. Each location uses its own zone configured at <code>rate=1r/m</code>; four rapid requests each. Why did only <code>/viafile</code> limit?' + code(
               'location /viareturn { limit_req zone=r1; return 200 "ok\\n"; }\n' +
               'location /viafile   { limit_req zone=r2; alias /srv/www/top.txt; }\n' +
               '\n' +
               '/viareturn -> 200 200 200 200\n' +
               '/viafile   -> 200 503 503 503',
             ),
-            'Có người thử một giới hạn tần suất mới rồi báo rằng nó không chạy. Cả hai location dùng cùng loại zone ở <code>rate=1r/m</code>; mỗi cái bốn request dồn dập.' + code(
+            'Có người thử một giới hạn tần suất mới rồi báo rằng nó không chạy. Mỗi location dùng một zone riêng cấu hình ở <code>rate=1r/m</code>; mỗi cái bốn request dồn dập. Vì sao chỉ <code>/viafile</code> bị giới hạn?' + code(
               'location /viareturn { limit_req zone=r1; return 200 "ok\\n"; }\n' +
               'location /viafile   { limit_req zone=r2; alias /srv/www/top.txt; }\n' +
               '\n' +
@@ -1358,8 +1368,8 @@ export default {
               'Hai zone có tên khác nhau nên chúng là hai cái xô khác nhau; cho cả hai location dùng chung một tên zone sẽ làm hai dòng giống hệt nhau',
             ),
             B(
-              '<code>return</code> belongs to the rewrite module and runs in an earlier phase than the preaccess phase where <code>limit_req</code> lives, so the response is produced before the limiter is ever consulted',
-              '<code>return</code> thuộc module rewrite và chạy ở một PHA SỚM HƠN cái pha preaccess nơi <code>limit_req</code> sống, nên response được sinh ra trước khi bộ giới hạn kịp được hỏi tới',
+              '<code>return</code> runs in the rewrite phase, earlier than the preaccess phase where <code>limit_req</code> runs, so the response finishes before the limiter executes',
+              '<code>return</code> thuộc module rewrite và chạy ở pha sớm hơn pha preaccess nơi <code>limit_req</code> hoạt động, nên response xong trước khi bị kiểm',
             ),
           ],
           correct: 3,
@@ -1397,8 +1407,8 @@ export default {
               '<code>limit_req_status</code> còn đổi cả mức log, và vì thế chỉ cú từ chối của <code>/a</code> mới sinh ra dòng error còn các cú 429 thì ghi ở mức info',
             ),
             B(
-              '503 is the default rejection status and <code>limit_req_status</code> overrides it; either way the rejection is logged to the ERROR log at <code>error</code> level, which is what makes an aggressive limit look like an outage',
-              '503 là mã từ chối MẶC ĐỊNH và <code>limit_req_status</code> ghi đè nó; đằng nào thì cú từ chối cũng được ghi vào ERROR log ở mức <code>error</code>, và chính điều đó khiến một giới hạn quá tay trông y như một sự cố',
+              '503 is the default rejection status and <code>limit_req_status</code> changes it; both still write to the error log at <code>error</code> level by default',
+              '503 là mã từ chối mặc định và <code>limit_req_status</code> ghi đè nó; dù chọn mã nào, cú từ chối vẫn mặc định ghi vào error log ở mức <code>error</code>',
             ),
             B(
               'The status differs because 429 is cacheable and 503 is not, so <code>/b</code> is answered from the cache after the first rejection and never re-enters the limiter',
@@ -1420,8 +1430,8 @@ export default {
           ),
           options: [
             B(
-              'At the request headers: Nginx reads <code>Content-Length</code> and answers 413 before accepting the body, which is why an over-limit upload can fail long before it finishes sending',
-              'Ở phần header request: Nginx đọc <code>Content-Length</code> rồi trả 413 TRƯỚC khi nhận thân, và vì thế một lượt tải lên vượt hạn có thể hỏng từ lâu trước khi gửi xong',
+              'At the request headers: Nginx inspects <code>Content-Length</code> and returns 413 before reading the body, aborting oversized uploads early',
+              'Ngay ở phần header request: Nginx kiểm <code>Content-Length</code> và trả 413 trước khi nhận thân, khiến lượt tải quá cỡ hỏng từ sớm',
             ),
             B(
               'After the whole body is buffered to disk, since Nginx must know the real size and <code>Content-Length</code> cannot be trusted',
@@ -1471,8 +1481,8 @@ export default {
               '<code>break</code> là lỗi cú pháp bên trong một location nên cả khối bị bỏ qua lúc nạp, và cú 404 tới từ location dự phòng',
             ),
             B(
-              '<code>last</code> restarts location matching with the new URI, so <code>/store/</code> handles it; <code>break</code> stops the rewrite module in this block, so the <code>return</code> after it never runs and the request falls through to a file lookup that fails',
-              '<code>last</code> khởi động lại việc khớp location với URI mới nên <code>/store/</code> xử lý nó; <code>break</code> DỪNG module rewrite trong khối này nên cái <code>return</code> nằm sau nó không bao giờ chạy, và request rơi xuống một lượt tìm tệp và trượt',
+              '<code>last</code> restarts location matching so <code>/store/</code> runs; <code>break</code> stops the rewrite module in place, skipping <code>return</code> and hitting a 404 file lookup',
+              '<code>last</code> chạy lại bước khớp location nên <code>/store/</code> xử lý; <code>break</code> dừng module rewrite tại chỗ, bỏ qua <code>return</code> rồi rơi sang tìm tệp ra 404',
             ),
             B(
               'Both flags restart location matching; the second returns 404 only because <code>/store/x</code> does not exist as a file and <code>last</code> happens to fall back to a directory index',
@@ -1608,8 +1618,8 @@ export default {
           ),
           options: [
             B(
-              'Without <code>=</code> the original status is preserved no matter what the handler returns; the bare <code>=</code> tells Nginx to adopt the handler\'s status instead, which is how a 502 becomes a 200',
-              'Không có dấu <code>=</code> thì mã gốc được GIỮ NGUYÊN bất kể bộ xử lý trả về gì; một dấu <code>=</code> trơ bảo Nginx lấy mã của bộ xử lý thay vào, và đó là cách một cú 502 thành 200',
+              'Without <code>=</code>, Nginx keeps the original status when the handler succeeds (returns 200); a bare <code>=</code> adopts the handler\'s own status instead',
+              'Không có dấu <code>=</code>, Nginx giữ nguyên mã gốc khi bộ xử lý thành công (trả 200); còn dấu <code>=</code> trơ thì lấy luôn mã trạng thái của bộ xử lý',
             ),
             B(
               'A named location always overrides the status while a file path never can, so the difference comes from <code>@fb</code> versus <code>/nf.html</code> rather than from the <code>=</code>',
@@ -1626,8 +1636,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'The equals sign is the whole switch. ' + c('error_page 404 /nf.html;') + ' says "when a 404 happens, render this URI" — the body comes from the handler and the status stays 404, which is what you want for a branded error page that must not tell a crawler the page exists. Adding a bare ' + c('=') + ' as in ' + c('error_page 502 = @fb;') + ' says "and take the handler\'s status too", so a fallback that returns 200 turns an upstream outage into a normal response — useful for serving a cached or static placeholder, and dangerous if you do it without meaning to, because monitoring will see a healthy site. There is a third form, ' + c('error_page 404 =200 /nf.html;') + ', which pins a specific status regardless of what the handler returns. Two neighbours are worth remembering. ' + c('internal') + ' marks a location reachable only by internal redirect — measured, a direct request to it returns 404 — which is what stops a visitor from browsing to your error page or your ' + c('X-Accel-Redirect') + ' target. And ' + c('proxy_intercept_errors on') + ' is what makes ' + c('error_page') + ' apply to statuses the <em>upstream</em> produced, rather than only those Nginx generated. Options 2, 3 and 4 each attribute the effect to something other than the ' + c('=') + '.',
-            'Dấu bằng chính là toàn bộ cái công tắc. ' + c('error_page 404 /nf.html;') + ' nói "khi có 404 thì kết xuất URI này" — phần thân tới từ bộ xử lý còn mã trạng thái ở lại 404, và đó là thứ bạn muốn cho một trang lỗi có thương hiệu nhưng không được phép nói với con bọ tìm kiếm rằng trang đó tồn tại. Thêm một dấu ' + c('=') + ' trơ như trong ' + c('error_page 502 = @fb;') + ' là nói "và lấy luôn mã của bộ xử lý", nên một cú lùi trả về 200 biến một sự cố upstream thành một response bình thường — hữu ích khi phục vụ một bản đệm hay một trang tĩnh thay thế, và nguy hiểm nếu bạn làm mà không cố ý, vì hệ theo dõi sẽ thấy một site khoẻ mạnh. Còn một dạng thứ ba, ' + c('error_page 404 =200 /nf.html;') + ', ghim một mã cụ thể bất kể bộ xử lý trả về gì. Hai người hàng xóm cũng đáng nhớ. ' + c('internal') + ' đánh dấu một location chỉ với tới được bằng chuyển hướng nội bộ — đã đo, một request trực tiếp vào nó trả 404 — và đó là thứ chặn một vị khách gõ thẳng vào trang lỗi hay vào đích ' + c('X-Accel-Redirect') + ' của bạn. Và ' + c('proxy_intercept_errors on') + ' mới là thứ khiến ' + c('error_page') + ' áp được cho những mã do UPSTREAM sinh ra, chứ không chỉ những mã Nginx tự tạo. Phương án 2, 3 và 4 mỗi cái đều quy hiệu ứng này cho một thứ khác chứ không phải dấu ' + c('=') + '.',
+            'The equals sign is the whole switch. ' + c('error_page 404 /nf.html;') + ' says "when a 404 happens, render this URI" — when the handler succeeds (returns 200 or serves a normal file), the body comes from the handler while the status stays 404 (if the handler itself returns an error or redirect such as 302 or 500, that status can replace the original). That is what you want for a branded error page that must not tell a crawler the page exists. Adding a bare ' + c('=') + ' as in ' + c('error_page 502 = @fb;') + ' says "and take the handler\'s status too", so a fallback that returns 200 turns an upstream outage into a normal response — useful for serving a cached or static placeholder, and dangerous if you do it without meaning to, because monitoring will see a healthy site. There is a third form, ' + c('error_page 404 =200 /nf.html;') + ', which pins a specific status when the handler succeeds. Two neighbours are worth remembering. ' + c('internal') + ' marks a location reachable only by internal redirect — measured, a direct request to it returns 404 — which is what stops a visitor from browsing to your error page or your ' + c('X-Accel-Redirect') + ' target. And ' + c('proxy_intercept_errors on') + ' is what makes ' + c('error_page') + ' apply to statuses the <em>upstream</em> produced, rather than only those Nginx generated. Options 2, 3 and 4 each attribute the effect to something other than the ' + c('=') + '.',
+            'Dấu bằng chính là toàn bộ cái công tắc. ' + c('error_page 404 /nf.html;') + ' nói "khi có 404 thì kết xuất URI này" — khi bộ xử lý thành công (trả 200 hoặc phục vụ tệp bình thường), phần thân tới từ bộ xử lý còn mã trạng thái ở lại 404 (nếu chính bộ xử lý trả về một mã lỗi hay chuyển hướng như 302 hoặc 500 thì mã đó vẫn thay mã gốc). Đó là thứ bạn muốn cho một trang lỗi có thương hiệu nhưng không được phép nói với con bọ tìm kiếm rằng trang đó tồn tại. Thêm một dấu ' + c('=') + ' trơ như trong ' + c('error_page 502 = @fb;') + ' là nói "và lấy luôn mã của bộ xử lý", nên một cú lùi trả về 200 biến một sự cố upstream thành một response bình thường — hữu ích khi phục vụ một bản đệm hay một trang tĩnh thay thế, và nguy hiểm nếu bạn làm mà không cố ý, vì hệ theo dõi sẽ thấy một site khoẻ mạnh. Còn một dạng thứ ba, ' + c('error_page 404 =200 /nf.html;') + ', ghim một mã cụ thể khi bộ xử lý thành công. Hai người hàng xóm cũng đáng nhớ. ' + c('internal') + ' đánh dấu một location chỉ với tới được bằng chuyển hướng nội bộ — đã đo, một request trực tiếp vào nó trả 404 — và đó là thứ chặn một vị khách gõ thẳng vào trang lỗi hay vào đích ' + c('X-Accel-Redirect') + ' của bạn. Và ' + c('proxy_intercept_errors on') + ' mới là thứ khiến ' + c('error_page') + ' áp được cho những mã do UPSTREAM sinh ra, chứ không chỉ những mã Nginx tự tạo. Phương án 2, 3 và 4 mỗi cái đều quy hiệu ứng này cho một thứ khác chứ không phải dấu ' + c('=') + '.',
           ),
         }),
 
@@ -1659,8 +1669,8 @@ export default {
               '<code>ip_hash</code> đang hỏng ở đây vì một client lẽ ra vẫn phải trải đều trên ba backend; việc luôn ra <code>b3</code> cho thấy mã băm được tính trên đường dẫn request thay vì địa chỉ',
             ),
             B(
-              'Each line is that method working as designed: weighted round robin interleaves rather than batching, <code>ip_hash</code> pins one client to one backend, a <code>backup</code> server is idle while a primary is up, and <code>down</code> removes a server without deleting its line',
-              'Mỗi dòng là đúng phương pháp đó chạy như thiết kế: round robin có trọng số ĐAN XEN chứ không dồn cục, <code>ip_hash</code> ghim một client vào một backend, một máy <code>backup</code> nằm không trong lúc máy chính còn sống, và <code>down</code> gỡ một máy ra mà không phải xoá dòng của nó',
+              'Every row matches its design: smooth weighted RR interleaves, <code>ip_hash</code> pins one client, <code>backup</code> waits for primaries to fail, and <code>down</code> disables a server',
+              'Mọi dòng đều đúng thiết kế: trọng số đan xen mượt, <code>ip_hash</code> ghim theo client, <code>backup</code> chỉ chạy khi máy chính chết, còn <code>down</code> tạm loại một máy',
             ),
             B(
               '<code>least_conn</code> and plain round robin cannot produce the same alternating pattern, so the <code>lc</code> line proves the directive was ignored at load time',
@@ -1706,12 +1716,12 @@ export default {
               'Kết quả đầu đòi phải nâng <code>max_fails</code> lên trên mặc định; với mặc định là 1 thì backend chết vẫn tiếp tục nhận cứ ba request một lần',
             ),
             B(
-              'A connection-level failure makes Nginx retry the next server transparently and mark the dead one down for <code>fail_timeout</code>, but a 500 is a valid HTTP response, so it is passed straight to the client',
-              'Một cú hỏng ở mức KẾT NỐI khiến Nginx thử máy kế tiếp một cách trong suốt và đánh dấu máy chết trong khoảng <code>fail_timeout</code>, nhưng một cú 500 là một response HTTP HỢP LỆ nên nó được chuyển thẳng tới client',
+              'Connection errors trigger transparent retries and mark the dead server down for <code>fail_timeout</code>, whereas a 500 is valid HTTP passed straight through',
+              'Lỗi kết nối khiến Nginx tự thử máy kế tiếp và tạm loại máy chết trong <code>fail_timeout</code>, còn 500 là response HTTP hợp lệ nên trả thẳng cho client',
             ),
             B(
               'Both results are proxy failures; the 500 reached the client only because <code>proxy_next_upstream</code> was explicitly set to <code>off</code> in that location',
-              'Cả hai kết quả đều là hỏng ở proxy; cú 500 tới được client chỉ vì <code>proxy_next_upstream</code> đã bị đặt tường minh thành <code>off</code> trong location đó',
+              'Cả hai kết quả đều là lỗi phía proxy; cú 500 lọt ra tới client chỉ vì trong location đó <code>proxy_next_upstream</code> đã bị đặt tường minh thành <code>off</code>',
             ),
           ],
           correct: 2,
@@ -1724,7 +1734,7 @@ export default {
         // q40 · đáp án 3
         mcq({
           prompt: B(
-            'An upstream declares <code>keepalive 16;</code>. Two locations proxy to it; the backend prints what it received.' + code(
+            'On nginx 1.27, two identical upstream blocks (<code>ka</code> and <code>ka2</code>) each declare <code>keepalive 16;</code>. Two locations proxy to them; the backend prints what it received. Why do the two results differ?' + code(
               'location /kabad { proxy_pass http://ka;  }\n' +
               '  -> b1 proto=HTTP/1.0 conn=close\n' +
               '\n' +
@@ -1733,7 +1743,7 @@ export default {
               '                  proxy_pass http://ka2; }\n' +
               '  -> b1 proto=HTTP/1.1 conn=',
             ),
-            'Một upstream khai <code>keepalive 16;</code>. Hai location cùng proxy tới nó; backend in ra thứ nó nhận được.' + code(
+            'Trên nginx 1.27, hai khối upstream giống hệt nhau (<code>ka</code> và <code>ka2</code>) đều khai <code>keepalive 16;</code>. Mỗi location proxy tới một khối; backend in ra thứ nó nhận được. Vì sao hai kết quả khác nhau?' + code(
               'location /kabad { proxy_pass http://ka;  }\n' +
               '  -> b1 proto=HTTP/1.0 conn=close\n' +
               '\n' +
@@ -1757,14 +1767,14 @@ export default {
               'Cả hai location đều tái dùng kết nối; chỉ khác nhau ở phiên bản giao thức in ra, vì <code>proxy_http_version</code> chỉ đổi cách viết dòng request chứ không đổi gì khác',
             ),
             B(
-              'The pool is unusable from the first location: Nginx speaks HTTP/1.0 upstream by default and sends <code>Connection: close</code>, so every request opens and closes a socket no matter how large <code>keepalive</code> is',
-              'Cái hồ đó KHÔNG DÙNG ĐƯỢC từ location đầu: Nginx mặc định nói HTTP/1.0 với upstream và gửi <code>Connection: close</code>, nên mỗi request đều mở rồi đóng một socket bất kể <code>keepalive</code> lớn cỡ nào',
+              'On nginx 1.27, <code>/kabad</code> defaults to HTTP/1.0 with <code>Connection: close</code>, so every request closes the socket and never reuses the <code>keepalive</code> pool',
+              'Trên nginx 1.27, <code>/kabad</code> mặc định nói HTTP/1.0 và gửi <code>Connection: close</code>, nên mỗi request đóng luôn socket chứ không tái dùng hồ <code>keepalive</code>',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Declaring ' + c('keepalive 16') + ' allocates a pool of idle upstream connections, but two defaults stop anything from ever using it. Nginx proxies with HTTP/1.0 unless told otherwise, and persistent connections are an HTTP/1.1 feature; and it sets ' + c('Connection: close') + ' on the upstream request, which explicitly asks the backend to hang up. The measurement shows both: the plain location made the backend report ' + c('proto=HTTP/1.0 conn=close') + ', so every single request paid for a full TCP handshake — and on a TLS upstream, a full TLS handshake as well. The fix is the two lines together, and clearing ' + c('Connection') + ' to the empty string is not "disabling keep-alive" but removing the header Nginx would otherwise add, which is what lets HTTP/1.1\'s persistent default apply. Sizing is worth a thought too: ' + c('keepalive') + ' is the number of idle connections kept <em>per worker</em>, so the real ceiling is that number times ' + c('worker_processes') + ', and setting it far above what the backend can hold open is a way to exhaust the backend rather than to go faster. Options 1 and 3 dismiss a header the backend actually printed; option 2 reads the empty value as a disable, when it is the opposite.',
-            'Khai ' + c('keepalive 16') + ' là cấp phát một hồ các kết nối upstream đang rảnh, nhưng có HAI mặc định ngăn không cho bất cứ thứ gì dùng tới nó. Nginx proxy bằng HTTP/1.0 trừ khi được bảo khác, mà kết nối bền vững là tính năng của HTTP/1.1; và nó đặt ' + c('Connection: close') + ' lên request đi upstream, tức là tường minh yêu cầu backend cúp máy. Phép đo cho thấy cả hai: location trơn làm backend báo ' + c('proto=HTTP/1.0 conn=close') + ', nên từng request một đều phải trả giá một cú bắt tay TCP đầy đủ — và với một upstream có TLS thì thêm một cú bắt tay TLS đầy đủ nữa. Cách chữa là hai dòng đi cùng nhau, và việc xoá ' + c('Connection') + ' về chuỗi rỗng KHÔNG phải "tắt keep-alive" mà là gỡ đi cái header Nginx vốn sẽ thêm vào, và đó chính là thứ cho mặc định bền vững của HTTP/1.1 được áp dụng. Chuyện định cỡ cũng đáng nghĩ: ' + c('keepalive') + ' là số kết nối rảnh giữ lại TRÊN MỖI WORKER, nên trần thật là con số đó nhân với ' + c('worker_processes') + ', và đặt nó cao vượt xa mức backend giữ mở nổi là một cách làm cạn backend chứ không phải một cách chạy nhanh hơn. Phương án 1 và 3 gạt bỏ một header mà backend thật sự đã in ra; phương án 2 đọc giá trị rỗng thành một cú tắt, trong khi nó là điều ngược lại.',
+            'Declaring ' + c('keepalive 16') + ' allocates a pool of idle upstream connections, but on nginx 1.27 (and earlier releases) two defaults stop anything from ever using it: Nginx proxies with HTTP/1.0 unless told otherwise, and it sets ' + c('Connection: close') + ' on the upstream request, explicitly asking the backend to hang up (newer nginx 1.29.7+ / 1.30 changed these defaults to HTTP/1.1 and an empty ' + c('Connection') + ' header). The measurement shows both: the plain location made the backend report ' + c('proto=HTTP/1.0 conn=close') + ', so every single request paid for a full TCP handshake — and on a TLS upstream, a full TLS handshake as well. The fix on 1.27 is the two lines together, and clearing ' + c('Connection') + ' to the empty string is not "disabling keep-alive" but removing the header Nginx would otherwise add, which lets HTTP/1.1\'s persistent default apply. Sizing is worth a thought too: ' + c('keepalive') + ' is the number of idle connections kept <em>per worker</em>, so the real ceiling is that number times ' + c('worker_processes') + ', and setting it far above what the backend can hold open is a way to exhaust the backend rather than to go faster. Options 1 and 3 dismiss a header the backend actually printed; option 2 reads the empty value as a disable, when it is the opposite.',
+            'Khai ' + c('keepalive 16') + ' là cấp phát một hồ các kết nối upstream đang rảnh, nhưng trên nginx 1.27 (và các bản cũ hơn) có HAI mặc định ngăn không cho bất cứ thứ gì dùng tới nó: Nginx proxy bằng HTTP/1.0 trừ khi được bảo khác, và nó đặt ' + c('Connection: close') + ' lên request đi upstream, tường minh yêu cầu backend cúp máy (từ nginx 1.29.7+ / 1.30 mặc định đã đổi sang HTTP/1.1 và không còn gửi ' + c('Connection: close') + '). Phép đo cho thấy cả hai: location trơn làm backend báo ' + c('proto=HTTP/1.0 conn=close') + ', nên từng request một đều phải trả giá một cú bắt tay TCP đầy đủ — và với một upstream có TLS thì thêm một cú bắt tay TLS đầy đủ nữa. Cách chữa trên 1.27 là hai dòng đi cùng nhau, và việc xoá ' + c('Connection') + ' về chuỗi rỗng KHÔNG phải "tắt keep-alive" mà là gỡ đi cái header Nginx vốn sẽ thêm vào, để mặc định bền vững của HTTP/1.1 có hiệu lực. Chuyện định cỡ cũng đáng nghĩ: ' + c('keepalive') + ' là số kết nối rảnh giữ lại TRÊN MỖI WORKER, nên trần thật là con số đó nhân với ' + c('worker_processes') + ', và đặt nó cao vượt xa mức backend giữ mở nổi là một cách làm cạn backend chứ không phải một cách chạy nhanh hơn. Phương án 1 và 3 gạt bỏ một header mà backend thật sự đã in ra; phương án 2 đọc giá trị rỗng thành một cú tắt, trong khi nó là điều ngược lại.',
           ),
         }),
 
@@ -1784,8 +1794,8 @@ export default {
           ),
           options: [
             B(
-              'Names in <code>proxy_pass</code> and <code>upstream</code> are resolved once, at configuration load, and the result is frozen — so a name that is unresolvable at start is fatal, and one whose address changes later is never re-resolved',
-              'Tên trong <code>proxy_pass</code> và <code>upstream</code> được phân giải MỘT LẦN, lúc nạp cấu hình, và kết quả bị đóng băng — nên một cái tên không phân giải được lúc khởi động là chí mạng, còn một cái tên đổi địa chỉ về sau thì không bao giờ được phân giải lại',
+              'By default, static names in <code>proxy_pass</code> and <code>upstream</code> resolve once at load, so missing names abort startup and IP changes aren\'t refreshed',
+              'Mặc định tên tĩnh trong <code>proxy_pass</code> và <code>upstream</code> chỉ phân giải một lần lúc nạp, nên thiếu tên sẽ chặn khởi động và đổi IP không tự cập nhật',
             ),
             B(
               'Nginx resolves upstream names on every request, so this error means DNS was unreachable at that exact moment and a retry would have started cleanly',
@@ -1802,8 +1812,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Nginx resolves upstream host names while parsing the configuration, and a name it cannot resolve is a fatal ' + c('[emerg]') + ' that aborts the load. On a reload that is merciful — the old workers keep serving — but on a cold start, as in a container that came up before its backend, the process simply exits and the edge is down. The second half of the same rule is quieter and bites later: the address is resolved once and cached for the life of the process, so a backend that changes IP (a redeployed container, a rescheduled pod, an autoscaled instance) keeps receiving traffic at an address that no longer answers, and the fix is a reload rather than anything the DNS TTL will do for you. Two standard ways out. Declare a ' + c('resolver') + ' and put the name in a <em>variable</em> — ' + c('set $up http://app:8080; proxy_pass $up;') + ' — which defers resolution to request time and respects the record TTL, at the cost of a lookup in the request path. Or accept the static behaviour and make the platform reload Nginx when addresses change. Option 2 inverts the timing; option 3 is wrong because a literal name in ' + c('proxy_pass') + ' is resolved at load time too; option 4 overstates ' + c('resolver') + ', which changes nothing unless a variable is involved.',
-            'Nginx phân giải tên máy của upstream ngay trong lúc phân tích cấu hình, và một cái tên nó không phân giải nổi là một lỗi ' + c('[emerg]') + ' chí mạng, huỷ luôn lượt nạp. Với một lượt nạp lại thì điều đó còn nhân từ — các worker cũ vẫn phục vụ — nhưng với một lần khởi động nguội, như một container lên trước backend của nó, thì tiến trình đơn giản là thoát và lớp biên chết. Nửa sau của cùng cái luật đó thì im ắng hơn và cắn muộn hơn: địa chỉ được phân giải MỘT LẦN rồi nhớ suốt vòng đời tiến trình, nên một backend đổi IP (một container deploy lại, một pod bị xếp lịch lại, một máy do tự co giãn sinh ra) vẫn tiếp tục nhận lưu lượng ở một địa chỉ không còn trả lời, và cách chữa là NẠP LẠI chứ không phải thứ gì mà TTL của DNS sẽ làm hộ bạn. Có hai lối ra tiêu chuẩn. Khai một ' + c('resolver') + ' rồi đặt cái tên vào một BIẾN — ' + c('set $up http://app:8080; proxy_pass $up;') + ' — cách này hoãn việc phân giải tới lúc chạy request và tôn trọng TTL của bản ghi, đổi lại là một lượt tra cứu nằm trên đường đi của request. Hoặc chấp nhận hành vi tĩnh rồi bắt nền tảng nạp lại Nginx mỗi khi địa chỉ đổi. Phương án 2 đảo ngược thời điểm; phương án 3 sai vì một cái tên nguyên văn trong ' + c('proxy_pass') + ' cũng được phân giải lúc nạp; phương án 4 nói quá về ' + c('resolver') + ', thứ chẳng đổi gì nếu không có một biến dính vào.',
+            'By default, Nginx resolves static upstream host names while parsing the configuration, and a name it cannot resolve is a fatal ' + c('[emerg]') + ' that aborts the load. On a reload that is merciful — the old workers keep serving — but on a cold start, as in a container that came up before its backend, the process simply exits and the edge is down. The second half of the same rule is quieter and bites later: static names are resolved once and cached until reload, so a backend that changes IP (a redeployed container, a rescheduled pod, an autoscaled instance) keeps receiving traffic at an address that no longer answers. There are two built-in ways to get dynamic re-resolution: declare a ' + c('resolver') + ' and put the target in a <em>variable</em> (' + c('set $up http://app:8080; proxy_pass $up;') + '), or — in open-source nginx since 1.27.3 — add ' + c('zone') + ', ' + c('resolver') + ', and the ' + c('resolve') + ' parameter on the ' + c('server') + ' line inside ' + c('upstream') + '. Otherwise, accept the static behaviour and reload Nginx whenever upstream addresses change. Option 2 inverts the timing; option 3 is wrong because a literal name in ' + c('proxy_pass') + ' is resolved at load time too; option 4 overstates ' + c('resolver') + ', which changes nothing unless a variable or ' + c('resolve') + ' is used.',
+            'Mặc định Nginx phân giải các tên máy tĩnh của upstream ngay trong lúc phân tích cấu hình, và một cái tên nó không phân giải nổi là lỗi ' + c('[emerg]') + ' chí mạng, huỷ luôn lượt nạp. Với lượt nạp lại thì còn nhân từ — các worker cũ vẫn phục vụ — nhưng khi khởi động nguội, như một container lên trước backend của nó, tiến trình đơn giản thoát ra và lớp biên chết. Nửa sau của cùng quy tắc đó im ắng hơn và cắn muộn hơn: tên tĩnh chỉ được phân giải một lần rồi giữ tới lần nạp lại sau, nên một backend đổi IP (container deploy lại, pod xếp lịch lại, máy tự co giãn) vẫn tiếp tục nhận lưu lượng ở địa chỉ cũ. Có hai cách chuẩn để phân giải lại động theo TTL: khai ' + c('resolver') + ' rồi đưa đích vào BIẾN (' + c('set $up http://app:8080; proxy_pass $up;') + '), hoặc — trên nginx mã nguồn mở từ bản 1.27.3 — dùng ' + c('zone') + ', ' + c('resolver') + ' cùng tham số ' + c('resolve') + ' trên dòng ' + c('server') + ' trong khối ' + c('upstream') + '. Nếu không, hãy chấp nhận hành vi tĩnh và nạp lại Nginx mỗi khi địa chỉ đổi. Phương án 2 đảo ngược thời điểm; phương án 3 sai vì tên nguyên văn trong ' + c('proxy_pass') + ' cũng được phân giải lúc nạp; phương án 4 nói quá về ' + c('resolver') + ', thứ không đổi hành vi nếu không đi cùng biến hoặc ' + c('resolve') + '.',
           ),
         }),
 
@@ -1812,14 +1822,14 @@ export default {
         // q42 · đáp án 2
         mcq({
           prompt: B(
-            'The same request logged by two formats whose text is byte-identical apart from one parameter. The user agent contained a quote, a backslash and a tab.' + code(
+            'The same request logged by two formats whose text is byte-identical apart from one parameter. The user agent contained a quote, a backslash and a tab. Why does that parameter matter?' + code(
               'log_format a           \'{"ua":"$http_user_agent"}\';\n' +
               'log_format b escape=json \'{"ua":"$http_user_agent"}\';\n' +
               '\n' +
               'a -> {"ua":"Mozilla \\x22quoted\\x22 \\x5Cback/ tab\\x09end"}\n' +
               'b -> {"ua":"Mozilla \\"quoted\\" \\\\back/ tab\\tend"}',
             ),
-            'Cùng một request được ghi bởi hai định dạng có nội dung giống hệt từng byte, chỉ khác một tham số. User agent chứa một dấu nháy kép, một dấu gạch chéo ngược và một dấu tab.' + code(
+            'Cùng một request được ghi bởi hai định dạng có nội dung giống hệt từng byte, chỉ khác một tham số. User agent chứa một dấu nháy kép, một dấu gạch chéo ngược và một dấu tab. Vì sao tham số đó lại quan trọng?' + code(
               'log_format a           \'{"ua":"$http_user_agent"}\';\n' +
               'log_format b escape=json \'{"ua":"$http_user_agent"}\';\n' +
               '\n' +
@@ -1837,8 +1847,8 @@ export default {
               'Dòng đầu an toàn hơn vì <code>\\x22</code> không thể bị nhầm với một dấu nháy thật; dòng thứ hai có nguy cơ bị tấn công tiêm log qua một user agent dàn dựng',
             ),
             B(
-              'The default escaping emits <code>\\xNN</code>, which JSON does not define, so line one is not valid JSON at all — <code>escape=json</code> is what makes a JSON access log actually parseable',
-              'Kiểu escape mặc định phát ra <code>\\xNN</code>, thứ mà JSON không định nghĩa, nên dòng một hoàn toàn KHÔNG phải JSON hợp lệ — <code>escape=json</code> mới là thứ làm cho một access log dạng JSON thật sự phân tích được',
+              'Default escaping outputs <code>\\xNN</code>, which JSON does not allow, so line one is invalid JSON—<code>escape=json</code> is required for JSON logs to parse cleanly',
+              'Kiểu escape mặc định phát ra <code>\\xNN</code> vốn không hợp lệ trong JSON nên dòng một bị lỗi cú pháp—cần <code>escape=json</code> để log JSON phân tích được',
             ),
             B(
               'Neither line is JSON because the numeric fields would need quoting too; the parameter only affects how the log file is compressed on rotation',
@@ -1855,7 +1865,7 @@ export default {
         // q43 · đáp án 1
         mcq({
           prompt: B(
-            'A busy edge writes only some requests to the access log. Four requests were made; one line appeared.' + code(
+            'A busy edge writes only some requests to the access log. One request was sent to each location; only one line appeared. Why?' + code(
               'map $status $loggable { ~^[23] 0; default 1; }\n' +
               'location /quiet  { access_log /dev/stdout j if=$loggable; return 200; }\n' +
               'location /loud   { access_log /dev/stdout j if=$loggable; return 404; }\n' +
@@ -1863,7 +1873,7 @@ export default {
               '\n' +
               'logged: only the request to /loud',
             ),
-            'Một lớp biên bận rộn chỉ ghi một số request vào access log. Đã gửi bốn request; chỉ một dòng hiện ra.' + code(
+            'Một lớp biên bận rộn chỉ ghi một số request vào access log. Đã gửi một request tới mỗi location; chỉ một dòng hiện ra. Vì sao?' + code(
               'map $status $loggable { ~^[23] 0; default 1; }\n' +
               'location /quiet  { access_log /dev/stdout j if=$loggable; return 200; }\n' +
               'location /loud   { access_log /dev/stdout j if=$loggable; return 404; }\n' +
@@ -1892,8 +1902,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Access logging happens at the end of a request, so every variable in the format — and in the ' + c('if=') + ' condition — has its final value, ' + c('$status') + ' included. The rule for the condition is narrow and worth memorising exactly: the line is <b>skipped</b> when the variable evaluates to ' + c('0') + ' or to the empty string, and written otherwise. So a map that yields ' + c('0') + ' for successful statuses and ' + c('1') + ' for everything else logs only the interesting requests — measured, three 2xx responses vanished and the 404 was kept. This is the tool for an endpoint that is polled every second by a health check and would otherwise be 90% of your log volume. Two related settings finish the picture: ' + c('access_log off') + ' in a location silences that location completely, and ' + c('buffer=64k flush=5s') + ' on the log path batches writes so a high-traffic server is not doing one ' + c('write()') + ' per request. What none of them changes is the error log, which is separate and where a rate-limit rejection or an upstream failure will still be recorded. Option 1 puts the evaluation too early, option 3 inverts the truth rule, and option 4 invents a scope that ' + c('access_log off') + ' does not have.',
-            'Việc ghi access log diễn ra ở CUỐI một request, nên mọi biến trong định dạng — và trong điều kiện ' + c('if=') + ' — đều đã có giá trị cuối cùng, kể cả ' + c('$status') + '. Luật của điều kiện này hẹp và đáng thuộc lòng cho chính xác: dòng đó bị <b>BỎ QUA</b> khi biến tính ra ' + c('0') + ' hoặc chuỗi rỗng, và được ghi trong mọi trường hợp còn lại. Nên một map cho ra ' + c('0') + ' với các mã thành công và ' + c('1') + ' với mọi thứ khác sẽ chỉ ghi lại những request đáng chú ý — đã đo, ba response 2xx biến mất và cú 404 được giữ. Đây chính là công cụ cho một endpoint bị một bộ kiểm sức khoẻ hỏi mỗi giây, thứ mà nếu không có nó sẽ chiếm 90% khối lượng log của bạn. Hai thiết lập liên quan hoàn thiện bức tranh: ' + c('access_log off') + ' trong một location làm câm hẳn location đó, và ' + c('buffer=64k flush=5s') + ' trên đường dẫn log gom các lượt ghi lại thành mẻ để một máy chủ lưu lượng cao khỏi phải làm một lệnh ' + c('write()') + ' cho mỗi request. Thứ mà không cái nào trong số đó đụng tới là ERROR log, vốn nằm riêng và là nơi một cú từ chối vì giới hạn tần suất hay một cú hỏng upstream vẫn sẽ được ghi lại. Phương án 1 đặt phép tính quá sớm, phương án 3 đảo ngược luật đúng-sai, còn phương án 4 bịa ra một phạm vi mà ' + c('access_log off') + ' không hề có.',
+            'Access logging happens at the end of a request, so every variable in the format — and in the ' + c('if=') + ' condition — has its final value, ' + c('$status') + ' included. The rule for the condition is narrow and worth memorising exactly: the line is <b>skipped</b> when the variable evaluates to ' + c('0') + ' or to the empty string, and written otherwise. So a map that yields ' + c('0') + ' for successful statuses and ' + c('1') + ' for everything else logs only the interesting requests — measured, both 200 responses vanished (one via ' + c('if=$loggable') + ', one via ' + c('access_log off') + ') and the 404 was kept. This is the tool for an endpoint that is polled every second by a health check and would otherwise be 90% of your log volume. Two related settings finish the picture: ' + c('access_log off') + ' in a location silences that location completely, and ' + c('buffer=64k flush=5s') + ' on the log path batches writes so a high-traffic server is not doing one ' + c('write()') + ' per request. What none of them changes is the error log, which is separate and where a rate-limit rejection or an upstream failure will still be recorded. Option 1 puts the evaluation too early, option 3 inverts the truth rule, and option 4 invents a scope that ' + c('access_log off') + ' does not have.',
+            'Việc ghi access log diễn ra ở CUỐI một request, nên mọi biến trong định dạng — và trong điều kiện ' + c('if=') + ' — đều đã có giá trị cuối cùng, kể cả ' + c('$status') + '. Luật của điều kiện này hẹp và đáng thuộc lòng cho chính xác: dòng đó bị <b>BỎ QUA</b> khi biến tính ra ' + c('0') + ' hoặc chuỗi rỗng, và được ghi trong mọi trường hợp còn lại. Nên một map cho ra ' + c('0') + ' với các mã thành công và ' + c('1') + ' với mọi thứ khác sẽ chỉ ghi lại những request đáng chú ý — đã đo, cả hai response 200 biến mất (một nhờ ' + c('if=$loggable') + ', một nhờ ' + c('access_log off') + ') và cú 404 được giữ. Đây chính là công cụ cho một endpoint bị một bộ kiểm sức khoẻ hỏi mỗi giây, thứ mà nếu không có nó sẽ chiếm 90% khối lượng log của bạn. Hai thiết lập liên quan hoàn thiện bức tranh: ' + c('access_log off') + ' trong một location làm câm hẳn location đó, và ' + c('buffer=64k flush=5s') + ' trên đường dẫn log gom các lượt ghi lại thành mẻ để một máy chủ lưu lượng cao khỏi phải làm một lệnh ' + c('write()') + ' cho mỗi request. Thứ mà không cái nào trong số đó đụng tới là ERROR log, vốn nằm riêng và là nơi một cú từ chối vì giới hạn tần suất hay một cú hỏng upstream vẫn sẽ được ghi lại. Phương án 1 đặt phép tính quá sớm, phương án 3 đảo ngược luật đúng-sai, còn phương án 4 bịa ra một phạm vi mà ' + c('access_log off') + ' không hề có.',
           ),
         }),
 
@@ -1901,18 +1911,28 @@ export default {
         mcq({
           prompt: B(
             'Two <code>stub_status</code> readings, taken ten minutes apart on a server under load. What should you conclude?' + code(
-              '# reading 1            # reading 2\n' +
-              'Active connections: 1  Active connections: 812\n' +
+              '# reading 1\n' +
+              'Active connections: 1\n' +
               'server accepts handled requests\n' +
-              ' 7 7 7                  41883 41205 96140\n' +
-              'Reading: 0 Writing: 1 Waiting: 0',
+              ' 7 7 7\n' +
+              'Reading: 0 Writing: 1 Waiting: 0\n' +
+              '\n' +
+              '# reading 2\n' +
+              'Active connections: 812\n' +
+              'server accepts handled requests\n' +
+              ' 41883 41205 96140',
             ),
             'Hai lượt đọc <code>stub_status</code>, cách nhau mười phút, trên một máy chủ đang có tải. Bạn nên kết luận gì?' + code(
-              '# lượt 1               # lượt 2\n' +
-              'Active connections: 1  Active connections: 812\n' +
+              '# lượt 1\n' +
+              'Active connections: 1\n' +
               'server accepts handled requests\n' +
-              ' 7 7 7                  41883 41205 96140\n' +
-              'Reading: 0 Writing: 1 Waiting: 0',
+              ' 7 7 7\n' +
+              'Reading: 0 Writing: 1 Waiting: 0\n' +
+              '\n' +
+              '# lượt 2\n' +
+              'Active connections: 812\n' +
+              'server accepts handled requests\n' +
+              ' 41883 41205 96140',
             ),
           ),
           options: [
@@ -1929,8 +1949,8 @@ export default {
               '812 kết nối đang hoạt động so với 1024 <code>worker_connections</code> mới là chỗ báo động; hai bộ đếm accepts và handled là tích luỹ nên không mang tín hiệu gì',
             ),
             B(
-              '678 connections were accepted and then dropped without being served, which points at a resource ceiling — <code>worker_connections</code> or the open-file limit — while the third number is requests, higher than connections because of keep-alive',
-              '678 kết nối đã được nhận rồi bị RƠI mà chưa được phục vụ, chỉ tới một trần tài nguyên — <code>worker_connections</code> hoặc hạn mức tệp mở — còn con số thứ ba là số REQUEST, cao hơn số kết nối là nhờ keep-alive',
+              '678 accepted connections were dropped unserved (pointing to a connection or FD ceiling), while requests exceed connections via keep-alive',
+              '678 kết nối đã nhận nhưng bị rơi chưa kịp phục vụ (dấu hiệu chạm trần kết nối hay tệp mở), còn số request cao hơn nhờ keep-alive',
             ),
           ],
           correct: 3,
@@ -1943,11 +1963,11 @@ export default {
         // q45 · đáp án 1
         mcq({
           prompt: B(
-            'Two log lines from the same JSON format. One request was served by Nginx itself, the other was proxied.' + code(
+            'Two log lines from the same JSON format. One request was served by Nginx itself, the other was proxied. What do the <code>rt</code> and <code>urt</code> fields tell you?' + code(
               '{"uri":"/esc","rt":0.000,"urt":"","cache":""}\n' +
               '{"uri":"/up", "rt":0.000,"urt":"0.000","cache":""}',
             ),
-            'Hai dòng log từ cùng một định dạng JSON. Một request do chính Nginx phục vụ, cái kia đi qua proxy.' + code(
+            'Hai dòng log từ cùng một định dạng JSON. Một request do chính Nginx phục vụ, cái kia đi qua proxy. Hai trường <code>rt</code> và <code>urt</code> cho bạn biết điều gì?' + code(
               '{"uri":"/esc","rt":0.000,"urt":"","cache":""}\n' +
               '{"uri":"/up", "rt":0.000,"urt":"0.000","cache":""}',
             ),
@@ -1958,8 +1978,8 @@ export default {
               '<code>urt</code> rỗng nghĩa là upstream trả lời trong chưa tới một mili giây, và Nginx ghi cái đó thành chuỗi rỗng chứ không ghi số không',
             ),
             B(
-              '<code>$upstream_response_time</code> is unset when no upstream was contacted, so an empty value distinguishes "Nginx answered this itself" from "the backend was instant" — and <code>$request_time</code> measures the whole client-facing request instead',
-              '<code>$upstream_response_time</code> KHÔNG được gán khi không có upstream nào được liên hệ, nên một giá trị rỗng phân biệt "Nginx tự trả lời" với "backend nhanh tức thì" — còn <code>$request_time</code> thì đo cả request tính từ phía client',
+              'Empty <code>urt</code> means no upstream was called (unlike an instant <code>0.000</code> backend), while <code>rt</code> covers the entire client-facing request',
+              '<code>urt</code> rỗng nghĩa là Nginx tự trả lời không gọi upstream (khác với backend <code>0.000</code>), còn <code>rt</code> đo toàn bộ request phía client',
             ),
             B(
               'The two variables always agree; the difference here is that the first request was served from the proxy cache, which the <code>cache</code> field failed to record',
@@ -2001,8 +2021,8 @@ export default {
           ),
           options: [
             B(
-              'It checks syntax and everything the load itself must open — certificates and keys are read at startup, but a <code>root</code> is only touched per request, so a missing document root passes cleanly',
-              'Nó kiểm cú pháp và mọi thứ mà chính lượt NẠP phải mở — chứng chỉ và khoá được đọc lúc khởi động, còn một <code>root</code> chỉ bị chạm tới ở mỗi request, nên một thư mục gốc không tồn tại vẫn qua sạch sẽ',
+              'It checks syntax and load-time files like TLS certs and keys; a <code>root</code> is only opened per request, so a missing document root passes cleanly',
+              'Nó kiểm cú pháp và các tệp phải mở lúc nạp như chứng chỉ, khoá; còn <code>root</code> chỉ đụng tới theo từng request nên thiếu thư mục gốc vẫn qua sạch sẽ',
             ),
             B(
               'It checks only syntax; the certificate error came from the running server, not from the test, and would not have appeared without a live process',
@@ -2054,8 +2074,8 @@ export default {
               '<code>[error]</code> là mức nghiêm trọng cao nhất Nginx phát ra, nên riêng dòng này đã đủ để gọi người trực dậy; thứ gì nghiêm trọng hơn đã làm tiến trình dừng rồi',
             ),
             B(
-              '<code>*1</code> is the connection id that ties this line to other lines from the same connection, the phase names which timeout fired, <code>upstream:</code> gives the resolved backend and the rewritten path, and the empty <code>server:</code> is just an unnamed server block',
-              '<code>*1</code> là số hiệu kết nối để nối dòng này với các dòng khác của cùng kết nối, cái pha nói rõ timeout nào đã nổ, <code>upstream:</code> cho biết backend đã phân giải và đường dẫn sau khi viết lại, còn <code>server:</code> rỗng chỉ là một khối server không đặt tên',
+              '<code>*1</code> is the connection id, the phase names the read timeout, <code>upstream:</code> shows the resolved target and rewritten path, and blank <code>server:</code> means unnamed',
+              '<code>*1</code> là mã kết nối, cụm pha chỉ rõ read timeout, <code>upstream:</code> ghi đích đã phân giải cùng đường dẫn sau sửa, còn <code>server:</code> trống là khối vô danh',
             ),
           ],
           correct: 3,
@@ -2109,13 +2129,13 @@ export default {
         // q49 · đáp án 1
         mcq({
           prompt: B(
-            'You inherit a config with forty locations and a static file 404s. Which probe answers "which block handled it, and what path did it build" in one request?' + code(
+            'You inherit a config on a standard Nginx build (without <code>--with-debug</code>) with forty locations, and a static file returns 404. Which probe reveals both the winning block and the built file path in one request?' + code(
               'location /echo { return 200 "uri=$uri docroot=$document_root\\n'
               + '                             file=$request_filename\\n"; }\n' +
               '\n' +
               '-> uri=/echo docroot=/etc/nginx/html file=/etc/nginx/html/echo',
             ),
-            'Bạn tiếp quản một cấu hình có bốn mươi location và một tệp tĩnh trả 404. Phép thử nào trả lời được "khối nào đã xử lý, và nó dựng ra đường dẫn nào" chỉ trong một request?' + code(
+            'Bạn tiếp quản một cấu hình trên bản dựng Nginx tiêu chuẩn (không có <code>--with-debug</code>) gồm bốn mươi location, và một tệp tĩnh trả 404. Phép thử nào lộ ra cả khối thắng lẫn đường dẫn tệp dựng ra chỉ trong một request?' + code(
               'location /echo { return 200 "uri=$uri docroot=$document_root\\n'
               + '                             file=$request_filename\\n"; }\n' +
               '\n' +
@@ -2128,12 +2148,12 @@ export default {
               'Đọc cấu hình từ trên xuống rồi tìm location ĐẦU TIÊN có tiền tố khớp URL; đó chính là khối Nginx sẽ chọn',
             ),
             B(
-              'Add a debug header or an echo block exposing <code>$request_filename</code> and <code>$document_root</code>, because they show the path Nginx actually built from <code>root</code> or <code>alias</code> — which is exactly what the 404 is about',
-              'Thêm một header gỡ rối hoặc một khối echo phơi ra <code>$request_filename</code> và <code>$document_root</code>, vì chúng cho thấy đường dẫn mà Nginx THẬT SỰ dựng ra từ <code>root</code> hay <code>alias</code> — đúng cái mà cú 404 nói về',
+              'Add <code>add_header ... always</code> with a block tag plus <code>$request_filename</code> and <code>$document_root</code>—<code>always</code> ensures they appear on 404 and show the exact path built',
+              'Thêm <code>add_header ... always</code> gắn nhãn khối cùng <code>$request_filename</code> và <code>$document_root</code>—cần <code>always</code> để hiện trên 404 và thấy đúng đường dẫn dựng ra',
             ),
             B(
-              'Enable <code>debug_connection</code> for your own IP and read the debug log; it is the only source that names the chosen location, and no variable exposes it',
-              'Bật <code>debug_connection</code> cho IP của chính bạn rồi đọc debug log; đó là nguồn duy nhất gọi tên location đã chọn, và không biến nào phơi ra được nó',
+              'Turn on <code>debug_connection</code> in this standard build and log the built-in <code>$location</code> variable, which Nginx populates with the winning block\'s pattern on every request',
+              'Bật <code>debug_connection</code> ngay trên bản dựng tiêu chuẩn này rồi ghi biến dựng sẵn <code>$location</code>, vốn luôn được Nginx điền mẫu location thắng cho mỗi request',
             ),
             B(
               'Compare <code>$uri</code> with <code>$request_uri</code>: if they differ a rewrite fired, and if they match the file must exist, so the 404 must come from permissions',
@@ -2142,8 +2162,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'A static 404 is almost always a disagreement between the path you imagine and the path Nginx built, and ' + c('$request_filename') + ' ends the argument in one line: it is the exact string handed to ' + c('open()') + ', already resolved through whichever ' + c('root') + ' or ' + c('alias') + ' won. Print it — through a temporary ' + c('add_header X-Debug-File $request_filename always;') + ' or an echo location — and compare it with what is on disk; the mismatch is usually a missing or extra path segment caused by ' + c('alias') + ' replacing a prefix you thought it would keep. ' + c('$document_root') + ' shows which base was in effect, which identifies the block. Two upgrades to the same technique: add a literal marker per block, such as ' + c('add_header X-Block "static-assets" always;') + ', so a single ' + c('curl -I') + ' names the winner among forty candidates; and remember the error log already contains ' + c('open() "..." failed (2: No such file or directory)') + ' with the same path, which is the zero-config version of this probe. Option 1 is the reasoning that causes the bug — prefix locations compete on length, not position. Option 3 overstates the debug log, which is invaluable but requires a build with ' + c('--with-debug') + ' and is not the only source. Option 4 draws a conclusion about permissions that neither variable supports.',
-            'Một cú 404 trên tệp tĩnh gần như luôn là sự bất đồng giữa đường dẫn bạn TƯỞNG TƯỢNG và đường dẫn Nginx DỰNG RA, và ' + c('$request_filename') + ' kết thúc cuộc tranh cãi ấy chỉ trong một dòng: nó là đúng cái chuỗi được đưa cho ' + c('open()') + ', đã giải quyết xong qua bất kỳ ' + c('root') + ' hay ' + c('alias') + ' nào thắng. Hãy in nó ra — bằng một ' + c('add_header X-Debug-File $request_filename always;') + ' tạm thời hoặc một location echo — rồi đem so với thứ có trên đĩa; chỗ lệch thường là một đoạn đường dẫn thiếu hoặc thừa do ' + c('alias') + ' thay mất một tiền tố mà bạn tưởng nó sẽ giữ. ' + c('$document_root') + ' cho thấy cái gốc nào đang có hiệu lực, và điều đó nhận diện luôn cái khối. Hai bản nâng cấp của cùng kỹ thuật này: thêm một dấu mốc nguyên văn cho từng khối, kiểu ' + c('add_header X-Block "static-assets" always;') + ', để chỉ một lệnh ' + c('curl -I') + ' là gọi tên được kẻ thắng giữa bốn mươi ứng viên; và nhớ rằng error log vốn đã chứa sẵn ' + c('open() "..." failed (2: No such file or directory)') + ' với đúng đường dẫn đó, tức là phiên bản không-cần-cấu-hình của chính phép thử này. Phương án 1 chính là lối suy nghĩ gây ra lỗi — location tiền tố đua nhau bằng ĐỘ DÀI chứ không phải vị trí. Phương án 3 nói quá về debug log, thứ vô cùng quý nhưng đòi một bản dựng có ' + c('--with-debug') + ' và không phải nguồn duy nhất. Phương án 4 rút ra một kết luận về quyền truy cập mà không biến nào ủng hộ.',
+            'A static 404 is almost always a disagreement between the path you imagine and the path Nginx built, and ' + c('$request_filename') + ' ends the argument in one line: it is the exact string handed to ' + c('open()') + ', already resolved through whichever ' + c('root') + ' or ' + c('alias') + ' won. Pairing temporary debug headers — a literal block tag like ' + c('add_header X-Block "static-assets" always;') + ' plus ' + c('add_header X-Debug-File $request_filename always;') + ' and ' + c('$document_root') + ' — answers both questions in one ' + c('curl -I') + '. The ' + c('always') + ' flag is essential: without it, ' + c('add_header') + ' only emits on 2xx/3xx responses and silently disappears on a 404. Remember also that the error log already records ' + c('open() "..." failed (2: No such file or directory)') + ' with the exact built path as a zero-config check. Option 1 causes the bug — prefix locations compete on length, not file order. Option 3 fails on two counts: ' + c('debug_connection') + ' requires a binary compiled with ' + c('--with-debug') + ' (such as ' + c('nginx-debug') + '), and Nginx has no built-in ' + c('$location') + ' variable. Option 4 draws a conclusion about permissions that neither variable supports.',
+            'Một cú 404 trên tệp tĩnh gần như luôn là sự bất đồng giữa đường dẫn bạn TƯỞNG TƯỢNG và đường dẫn Nginx DỰNG RA, và ' + c('$request_filename') + ' kết thúc cuộc tranh cãi ấy chỉ trong một dòng: nó là đúng chuỗi được đưa cho ' + c('open()') + ', đã giải quyết qua bất kỳ ' + c('root') + ' hay ' + c('alias') + ' nào thắng. Gắn tạm các header gỡ rối — một nhãn khối nguyên văn như ' + c('add_header X-Block "static-assets" always;') + ' cùng ' + c('add_header X-Debug-File $request_filename always;') + ' và ' + c('$document_root') + ' — trả lời cả hai câu hỏi chỉ bằng một lệnh ' + c('curl -I') + '. Cờ ' + c('always') + ' là bắt buộc: thiếu nó thì ' + c('add_header') + ' chỉ phát trên 2xx/3xx và lặng lẽ biến mất trên 404. Ngoài ra error log vốn đã ghi sẵn ' + c('open() "..." failed (2: No such file or directory)') + ' kèm đúng đường dẫn dựng ra mà không cần sửa cấu hình. Phương án 1 chính là lối suy nghĩ gây lỗi — location tiền tố đua theo ĐỘ DÀI chứ không phải thứ tự tệp. Phương án 3 sai ở hai điểm: ' + c('debug_connection') + ' đòi bản dựng biên dịch với ' + c('--with-debug') + ' (như ' + c('nginx-debug') + '), và Nginx không có biến dựng sẵn ' + c('$location') + '. Phương án 4 suy luận về quyền truy cập mà hai biến kia không hề chứng minh.',
           ),
         }),
 
@@ -2163,12 +2183,12 @@ export default {
               'Rằng trang web hành xử đúng ý, vì <code>nginx -t</code> nạp đúng cái cấu hình mà các worker sẽ dùng và lẽ ra đã hỏng nếu không đúng',
             ),
             B(
-              'Only that the file Nginx read parses and loads — not that it is the file you edited, and not that any header, route or limit in it now has the effect you wanted',
-              'Chỉ chứng minh rằng cái tệp Nginx ĐỌC ĐƯỢC thì phân tích và nạp được — không chứng minh rằng đó là cái tệp bạn đã sửa, và cũng không chứng minh rằng bất kỳ header, tuyến hay giới hạn nào trong đó giờ có tác dụng như bạn muốn',
+              'Only that the file Nginx read parses and loads—not that it is the file you edited, nor that your routes, headers, or limits took effect',
+              'Chỉ chứng minh tệp Nginx đọc được thì hợp lệ để nạp—không chắc đó là tệp bạn sửa, cũng không chắc tuyến, header hay giới hạn có tác dụng',
             ),
             B(
               'That the previous configuration was invalid, since a reload with an unchanged config is a no-op that would not have been reported at all',
-              'Rằng cấu hình trước đó không hợp lệ, vì nạp lại với một cấu hình không đổi là một thao tác rỗng và sẽ chẳng được báo cáo gì cả',
+              'Rằng cấu hình cũ trước đó không hợp lệ, vì nạp lại một cấu hình không có thay đổi nào là thao tác rỗng mà Nginx sẽ bỏ qua không báo thành công',
             ),
           ],
           correct: 2,

@@ -119,8 +119,8 @@ export default {
               'Rewrite không cờ hành xử y hệt <code>last</code> chỉ khác là không in cảnh báo, nên hai dòng chỉ khác nhau vì <code>/dich/</code> được khai sau <code>/r6/</code> trong tệp',
             ),
             B(
-              'Without a flag the rewrite only replaces <code>$uri</code> and the SAME block keeps running, so the <code>return</code> below it still fires; <code>last</code> restarts location matching with the new URI, which is why the <code>return</code> written after it can never run',
-              'Không có cờ thì rewrite chỉ thay <code>$uri</code> rồi CHÍNH khối đó chạy tiếp, nên lệnh <code>return</code> bên dưới vẫn nổ; còn <code>last</code> khởi động lại việc chọn location với URI mới, và đó là lý do lệnh <code>return</code> viết sau nó không bao giờ chạy được',
+              'Without a flag, <code>rewrite</code> updates <code>$uri</code> and keeps running the same block so <code>return</code> fires; <code>last</code> restarts location matching with the new URI',
+              'Không cờ thì <code>rewrite</code> đổi <code>$uri</code> rồi chạy tiếp trong cùng khối nên <code>return</code> vẫn nổ; còn <code>last</code> khởi động lại việc chọn location với URI mới',
             ),
             B(
               'Both forms restart location matching; the difference is that <code>last</code> also resets <code>$request_uri</code>, which is why one line shows the original path and the other does not',
@@ -201,8 +201,8 @@ export default {
               'curl đã viết lại header về cái cổng nó phân giải được ở bên trong trước khi in ra, nên luồng byte trên dây vẫn mang cổng công bố 18082 suốt từ đầu và mọi client thật đều thấy đúng địa chỉ',
             ),
             B(
-              'Nginx builds an ABSOLUTE redirect from <code>$host</code> plus the port it is itself LISTENING on, so behind a published container port or a TLS terminator it advertises an address the client cannot use — <code>absolute_redirect off;</code> makes it relative, and <code>port_in_redirect off;</code> drops just the port',
-              'Nginx dựng một cú chuyển hướng TUYỆT ĐỐI từ <code>$host</code> cộng với cổng mà chính NÓ đang NGHE, nên phía sau một cổng container đã công bố hay một chỗ kết thúc TLS thì nó quảng cáo một địa chỉ mà client không dùng được — <code>absolute_redirect off;</code> làm nó thành tương đối, còn <code>port_in_redirect off;</code> thì chỉ bỏ mỗi cái cổng',
+              'Nginx builds an absolute <code>Location</code> from <code>$host</code> and its own listen port, which breaks behind port mapping or TLS termination; use <code>absolute_redirect off;</code> or <code>port_in_redirect off;</code>',
+              'Nginx dựng <code>Location</code> tuyệt đối từ <code>$host</code> và cổng nó đang nghe, gây sai địa chỉ sau cổng ánh xạ hay TLS proxy; hãy dùng <code>absolute_redirect off;</code> hoặc <code>port_in_redirect off;</code>',
             ),
             B(
               'The <code>permanent</code> flag always emits the internal listen address because a 301 is meant to be cached forever; <code>redirect</code> reads the port back off the connection instead, so switching that one word to a 302 fixes the whole thing',
@@ -262,8 +262,8 @@ export default {
               'Các dòng được thử từ trên xuống, nên việc <code>default</code> viết đầu tiên mới là thứ bắt được request thứ ba; chuyển nó xuống cuối thì mọi request sẽ khớp <code>""</code>',
             ),
             B(
-              '<code>""</code> is an ordinary match value meaning "the empty string", and a missing parameter also makes <code>$arg_v</code> empty — so a map on <code>$arg_v</code> CANNOT tell "absent" from "present but blank"; <code>default</code> only fires for a non-empty value that matched nothing',
-              '<code>""</code> là một giá trị khớp bình thường nghĩa là "chuỗi rỗng", mà tham số VẮNG MẶT cũng làm <code>$arg_v</code> rỗng — nên một cái map trên <code>$arg_v</code> KHÔNG phân biệt được "không có" với "có mà để trống"; <code>default</code> chỉ nổ với một giá trị khác rỗng mà không khớp cái nào',
+              '<code>""</code> matches the empty string, and a missing parameter also makes <code>$arg_v</code> empty — so a map on <code>$arg_v</code> cannot tell absent from present-but-blank; <code>default</code> only catches unmatched non-empty values',
+              '<code>""</code> khớp chuỗi rỗng, và tham số vắng mặt cũng khiến <code>$arg_v</code> rỗng — nên map trên <code>$arg_v</code> không phân biệt được "thiếu" với "có nhưng trống"; <code>default</code> chỉ chạy khi giá trị khác rỗng không khớp mục nào',
             ),
           ],
           correct: 3,
@@ -307,8 +307,8 @@ export default {
               'Mọi mục, dù là chuỗi thường hay biểu thức chính quy, đều được thử đúng theo thứ tự viết ra, và phép khớp luôn không phân biệt hoa thường vì Nginx hạ chữ thường biến nguồn trước',
             ),
             B(
-              'Literal strings are checked first no matter where they sit in the block; the regular expressions are then tried IN WRITTEN ORDER and the first hit wins; <code>~</code> is case-sensitive and <code>~*</code> is not, which is why a lowercase value matched a pattern spelled in capitals',
-              'Chuỗi thường được xét TRƯỚC bất kể chúng nằm ở đâu trong khối; sau đó các biểu thức chính quy mới được thử THEO ĐÚNG THỨ TỰ VIẾT và cái trúng đầu tiên thắng; <code>~</code> phân biệt hoa thường còn <code>~*</code> thì không, và đó là lý do một giá trị viết thường lại khớp một mẫu gõ bằng chữ hoa',
+              'Literal strings are checked first regardless of position, then regexes are tried in written order (first match wins); <code>~</code> is case-sensitive while <code>~*</code> ignores case',
+              'Chuỗi thường được xét trước bất kể vị trí, sau đó mới thử các regex theo đúng thứ tự viết và trúng đầu tiên là thắng; <code>~</code> phân biệt hoa thường còn <code>~*</code> thì không',
             ),
             B(
               'A map may hold at most one regular expression; the second one was ignored and both uppercase rows fell through to <code>default</code>, which happens to carry that text',
@@ -362,12 +362,12 @@ export default {
               'Ở đây cả hai đều an toàn; <code>X-Server</code> mất đi chỉ vì <code>always</code> không có tác dụng bên trong một câu <code>if</code>, khai lại nó lần nữa là có ngay',
             ),
             B(
-              'An <code>if</code> block is an implicit nested configuration level: a scalar directive such as <code>set</code> behaves as written, but every LIST-valued directive inherited into it — <code>add_header</code>, <code>proxy_set_header</code> — is REPLACED the moment the <code>if</code> declares one of its own',
-              'Một khối <code>if</code> là một cấp cấu hình LỒNG ngầm: chỉ thị VÔ HƯỚNG như <code>set</code> hành xử đúng như viết, nhưng mọi chỉ thị dạng DANH SÁCH được thừa hưởng vào đó — <code>add_header</code>, <code>proxy_set_header</code> — đều bị THAY THẾ ngay khi câu <code>if</code> khai một cái của riêng nó',
+              'An <code>if</code> creates a nested config level: scalar directives like <code>set</code> work normally, while declaring <code>add_header</code> inside it replaces the entire inherited header list',
+              'Khối <code>if</code> tạo một cấp cấu hình lồng ngầm: chỉ thị vô hướng như <code>set</code> chạy bình thường, còn khai <code>add_header</code> bên trong sẽ thay thế toàn bộ danh sách header thừa hưởng',
             ),
             B(
-              'The difference is the operator: <code>=</code> creates a nested level while <code>!=</code> and the regex forms do not, so rewriting the condition with <code>~</code> keeps both headers',
-              'Khác biệt nằm ở toán tử: <code>=</code> tạo ra một cấp lồng còn <code>!=</code> và các dạng regex thì không, nên viết lại điều kiện bằng <code>~</code> là giữ được cả hai header',
+              'The difference is the comparison operator: <code>=</code> creates an isolated child scope while <code>!=</code> and regex operators inherit parent directives, so switching to <code>~</code> keeps both headers',
+              'Khác biệt nằm ở toán tử so sánh: <code>=</code> tạo ra một phạm vi con cô lập còn <code>!=</code> và các toán tử regex thì thừa hưởng chỉ thị cha, nên đổi sang <code>~</code> sẽ giữ được cả hai header',
             ),
           ],
           correct: 2,
@@ -453,11 +453,11 @@ export default {
             ),
             B(
               'The status always follows the handler: <code>/loi/</code> returns 200 so both of the first rows are 200, and <code>@du-phong</code> must therefore have returned 404 despite what its <code>return</code> line says',
-              'Mã trạng thái luôn đi theo trình xử lý: <code>/loi/</code> trả 200 nên hai dòng đầu đều 200, và như vậy <code>@du-phong</code> hẳn đã trả 404 bất kể dòng <code>return</code> của nó viết gì',
+              'Mã trạng thái luôn đi theo trình xử lý: <code>/loi/</code> trả 200 nên hai dòng đầu ra 200, còn <code>@du-phong</code> tự trả về 404 do bị ghi đè nội bộ bất kể dòng <code>return</code> của nó viết gì',
             ),
             B(
-              'Three separate knobs: a bare <code>=</code> adopts whatever status the handler returned, <code>=NNN</code> forces a fixed one, and no <code>=</code> at all keeps the original status no matter what the handler answers — and a NAMED handler keeps <code>$uri</code> as the ORIGINAL request instead of becoming the new URI',
-              'Ba cái núm riêng biệt: một dấu <code>=</code> trơ thì LẤY mã mà trình xử lý trả về, <code>=NNN</code> thì ÉP một mã cố định, còn không có <code>=</code> nào thì GIỮ mã gốc bất kể trình xử lý trả lời gì — và một trình xử lý CÓ TÊN thì giữ <code>$uri</code> là request GỐC chứ không trở thành URI mới',
+              'Bare <code>=</code> uses the handler\'s status, <code>=NNN</code> forces a fixed status, and omitting <code>=</code> keeps the original status; a named <code>@</code> location also preserves the original <code>$uri</code>',
+              'Dấu <code>=</code> trơ lấy mã của trình xử lý, <code>=NNN</code> ép mã cố định, còn không có <code>=</code> thì giữ mã gốc; ngoài ra location <code>@</code> có tên còn giữ nguyên <code>$uri</code> ban đầu',
             ),
           ],
           correct: 3,
@@ -471,7 +471,8 @@ export default {
         mcq({
           prompt: B(
             'Someone tries to redirect from an error page. Measured on nginx/1.27.5, <code>nginx -t</code> was clean.' + code(
-              'location /f5/ { error_page 404 =301 /loi/di-noi-khac; return 404; }\n' +
+              'location /f5/  { error_page 404 =301 /loi/di-noi-khac; return 404; }\n' +
+              'location /loi/ { return 200 "TRANG-LOI uri=$uri\\n"; }\n' +
               '\n' +
               '$ curl -si http://edge/f5/x\n' +
               'HTTP/1.1 301 Moved Permanently\n' +
@@ -481,7 +482,8 @@ export default {
               'TRANG-LOI uri=/loi/di-noi-khac',
             ) + 'What happened?',
             'Có người thử chuyển hướng từ một trang lỗi. Đo trên nginx/1.27.5, <code>nginx -t</code> hoàn toàn sạch.' + code(
-              'location /f5/ { error_page 404 =301 /loi/di-noi-khac; return 404; }\n' +
+              'location /f5/  { error_page 404 =301 /loi/di-noi-khac; return 404; }\n' +
+              'location /loi/ { return 200 "TRANG-LOI uri=$uri\\n"; }\n' +
               '\n' +
               '$ curl -si http://edge/f5/x\n' +
               'HTTP/1.1 301 Moved Permanently\n' +
@@ -547,11 +549,11 @@ export default {
           options: [
             B(
               'The order is randomised on purpose so that a client cannot predict which backend it will reach; the counts match the weights only because twelve is a multiple of six',
-              'Thứ tự được ngẫu nhiên hoá có chủ ý để một client không đoán được nó sẽ tới máy nào; số lần khớp trọng số chỉ vì mười hai chia hết cho sáu',
+              'Thứ tự được ngẫu nhiên hoá theo từng chu kỳ để client không đoán trước được máy đích; số lần khớp đúng tỉ lệ 3:2:1 chỉ vì mười hai là bội số của tổng trọng số sáu',
             ),
             B(
-              'Nginx runs SMOOTH weighted round robin: every peer adds its weight to an accumulator, the largest accumulator serves, and only the winner has the total weight subtracted — so the ratio is exact over one six-request period while the heavy peer is SPREAD THROUGH it instead of batched',
-              'Nginx chạy vòng tròn có trọng số kiểu MƯỢT: mỗi máy cộng trọng số của nó vào một bộ cộng dồn, bộ cộng dồn lớn nhất được phục vụ, và chỉ máy thắng mới bị trừ đi tổng trọng số — nên tỉ lệ chính xác trọn một chu kỳ sáu request trong khi máy nặng bị RẢI RA khắp chu kỳ thay vì đi theo lô',
+              'Nginx uses smooth weighted round robin: each peer adds its weight, the highest score wins and subtracts the total weight, spreading heavy peers across the cycle',
+              'Nginx dùng vòng tròn có trọng số mượt: mỗi máy cộng trọng số, máy cao nhất thắng rồi bị trừ tổng trọng số, nên máy nặng được rải đều thay vì dồn thành lô',
             ),
             B(
               'The weights are advisory and Nginx corrects them from measured response times, which is why the sequence is not the batched one the weights would suggest',
@@ -572,14 +574,14 @@ export default {
         // q11 · đáp án 3
         mcq({
           prompt: B(
-            'The same three equal-weight backends, the same nine sequential requests, measured twice on nginx/1.27.5. Only one line of the configuration changed.' + code(
+            'Nine sequential requests to three equal-weight backends, sampled twice on an already-running nginx/1.27.5 server (after earlier traffic). Only one line of the configuration changed.' + code(
               'worker_processes 1;      ->  B1 B2 B3  B1 B2 B3  B1 B2 B3\n' +
               'worker_processes auto;   ->  B1 B2 B3  B3 B2 B1  B3 B2 B1\n' +
               '   (auto = 3 worker tren may nay)\n' +
               '\n' +
               '# ca hai deu ra 3 lan moi may tren 9 request',
             ) + 'What should you conclude?',
-            'Vẫn ba backend cùng trọng số, vẫn chín request tuần tự, đo hai lượt trên nginx/1.27.5. Chỉ đúng một dòng cấu hình thay đổi.' + code(
+            'Chín request tuần tự gửi tới ba backend cùng trọng số, lấy mẫu hai lượt trên máy nginx/1.27.5 đang chạy (đã qua lưu lượng trước đó). Chỉ đúng một dòng cấu hình thay đổi.' + code(
               'worker_processes 1;      ->  B1 B2 B3  B1 B2 B3  B1 B2 B3\n' +
               'worker_processes auto;   ->  B1 B2 B3  B3 B2 B1  B3 B2 B1\n' +
               '   (auto = 3 worker tren may nay)\n' +
@@ -593,16 +595,16 @@ export default {
               'Lượt thứ hai dính lỗi: với trọng số bằng nhau thì chuỗi bắt buộc phải tuần hoàn chặt chẽ, nên phiên bản đó cần một cú reload để dựng lại danh sách máy',
             ),
             B(
-              'More workers means more concurrency, so the second run overlapped requests; making the client strictly sequential would restore the clean cycle',
-              'Nhiều worker hơn nghĩa là nhiều việc chạy song song hơn, nên lượt thứ hai đã cho các request chồng lên nhau; ép client chạy thật tuần tự là chuỗi sạch quay lại',
+              'More workers mean higher concurrency, so the second run overlapped requests in flight; adding a short delay between curl calls would restore the exact B1-B2-B3 cycle',
+              'Nhiều worker hơn nghĩa là nhiều xử lý song song hơn, nên lượt hai đã cho các request chồng lên nhau; chỉ cần tách nhịp giữa các lệnh curl là chuỗi B1-B2-B3 quay lại',
             ),
             B(
               'The order is decided by the kernel\'s connection queue, so the balancing method has no effect at all once there is more than one worker',
               'Thứ tự do hàng đợi kết nối của nhân quyết định, nên phương pháp cân bằng hoàn toàn mất tác dụng một khi có nhiều hơn một worker',
             ),
             B(
-              'The round-robin state lives in the WORKER, not in the master: each worker keeps its own accumulators and the kernel gives a connection to whichever worker is free, so the SEQUENCE looks scrambled while the long-run totals still converge on the weights',
-              'Trạng thái vòng tròn nằm trong WORKER chứ không nằm ở master: mỗi worker giữ bộ cộng dồn của riêng nó và nhân đưa kết nối cho worker nào đang rảnh, nên CHUỖI trông như bị xáo trong khi tổng dài hạn vẫn hội tụ về đúng trọng số',
+              'Round-robin state is per worker, not shared: each worker tracks its own counters as the kernel dispatches connections, scrambling the order while totals converge',
+              'Trạng thái vòng tròn nằm riêng ở từng worker chứ không dùng chung: mỗi worker tự đếm khi nhân chia kết nối, nên thứ tự bị xáo nhưng tổng dài hạn vẫn đúng tỉ lệ',
             ),
           ],
           correct: 3,
@@ -638,12 +640,12 @@ export default {
           ),
           options: [
             B(
-              '<code>proxy_read_timeout</code> caps ONE attempt, and <code>proxy_next_upstream</code> includes <code>timeout</code> by default, so a genuinely slow endpoint is retried against EVERY peer and the client waits N times the timeout — while the same expensive request is now running on all three backends at once',
-              '<code>proxy_read_timeout</code> là trần cho MỘT lượt thử, mà <code>proxy_next_upstream</code> mặc định có kèm <code>timeout</code>, nên một endpoint chậm thật sẽ bị thử lại trên MỌI máy và client chờ N lần cái trần — trong khi đúng cái request đắt đỏ ấy giờ đang chạy trên cả ba backend cùng lúc',
+              '<code>proxy_read_timeout</code> applies per attempt, and <code>proxy_next_upstream</code> retries on <code>timeout</code> by default, so Nginx tries all three peers (3 × 2s) before returning 504',
+              '<code>proxy_read_timeout</code> tính cho từng lượt thử và <code>proxy_next_upstream</code> mặc định thử lại khi <code>timeout</code>, nên Nginx thử đủ cả ba máy (3 × 2 giây) rồi mới trả 504',
             ),
             B(
-              'The timeout is measured from the moment the response BODY starts, so the two seconds only began after the backend had already spent four seconds thinking',
-              'Trần chờ được tính từ lúc THÂN phản hồi bắt đầu chảy, nên hai giây kia chỉ khởi động sau khi backend đã tiêu bốn giây để nghĩ',
+              '<code>proxy_read_timeout</code> only starts counting after the backend sends its response headers, so the two-second timer began after four seconds of server-side processing',
+              '<code>proxy_read_timeout</code> chỉ bắt đầu đếm sau khi backend gửi xong phần header phản hồi, nên mốc hai giây chỉ khởi chạy sau khi ứng dụng đã tiêu bốn giây xử lý',
             ),
             B(
               'Three error-log lines mean three separate client requests; curl retried on its own after each timeout and only reported the total of all three',
@@ -683,8 +685,8 @@ export default {
               'Dòng B được ghi trước khi phân giải tên xong, nên nó là ĐÚNG cú hỏng của A chỉ ghi lại sớm hơn vài mili giây trong cùng request',
             ),
             B(
-              'An <code>address:port</code> means Nginx did try that peer and the connection failed; the bare NAME of the upstream block means every peer was ALREADY marked down by earlier failures, so Nginx answered 502 without contacting anything — the same status, the opposite cause',
-              'Một giá trị <code>địa chỉ:cổng</code> nghĩa là Nginx CÓ thử máy đó và kết nối hỏng; còn TÊN trơ của khối upstream nghĩa là mọi máy ĐÃ bị đánh dấu chết từ những cú hỏng trước, nên Nginx trả 502 mà không liên hệ với ai cả — cùng một mã, nguyên nhân ngược nhau',
+              'An <code>address:port</code> means Nginx tried that peer and it failed; the bare upstream name means all peers were already marked down, so Nginx returned 502 immediately',
+              '<code>địa chỉ:cổng</code> nghĩa là Nginx có thử máy đó và kết nối hỏng; còn tên trơ của upstream nghĩa là mọi máy đã bị đánh dấu chết nên Nginx trả 502 ngay lập tức',
             ),
             B(
               'Row B is a 502 generated by the backend itself and passed through unchanged, which is why no address appears — the application returned the status, not Nginx',
@@ -732,8 +734,8 @@ export default {
               'Danh sách này lần theo phản hồi khi nó đi qua hai chặng proxy trên đường về, nên chỉ mục CUỐI mới mô tả backend của chính bạn còn mọi mục trước đó thì bỏ đi được',
             ),
             B(
-              'One entry per upstream ATTEMPT, in order; <code>$request_time</code> is the whole client-visible time and is roughly their sum, so a dashboard that parses <code>$upstream_response_time</code> as a number reads 2.0 or NaN and under-reports the real four-second wait by half',
-              'Mỗi mục là MỘT LƯỢT THỬ lên upstream, theo thứ tự; <code>$request_time</code> là toàn bộ thời gian client nhìn thấy và xấp xỉ bằng tổng của chúng, nên một bảng số liệu đọc <code>$upstream_response_time</code> như một con số sẽ ra 2,0 hoặc NaN và báo thiếu MỘT NỬA cái bốn giây chờ thật',
+              'Each entry is one upstream attempt in order while <code>$request_time</code> covers the whole wait, so parsing <code>$upstream_response_time</code> as a single number under-reports or fails',
+              'Mỗi mục là một lượt thử upstream theo thứ tự còn <code>$request_time</code> là tổng thời gian chờ, nên ép <code>$upstream_response_time</code> thành một số đơn sẽ báo thiếu hoặc lỗi',
             ),
             B(
               'They record the same single attempt measured at two different phases of it — connecting and then reading the header — which is exactly why the two numbers come out nearly equal',
@@ -777,8 +779,8 @@ export default {
               'Nó cho thấy ba backend là quá ít để phương pháp này khác đi; với năm máy trở lên thì chuỗi sẽ thôi tuần hoàn ngay cả với một client tuần tự',
             ),
             B(
-              'It shows nothing about <code>least_conn</code>: with one request in flight at a time and instant responses, every peer always has ZERO active connections, so the method degenerates into round robin. It can only differ when responses take different amounts of time AND requests overlap',
-              'Nó chẳng cho thấy gì về <code>least_conn</code> cả: với mỗi lúc đúng một request đang bay và phản hồi tức khắc, mọi máy luôn có KHÔNG kết nối nào đang mở, nên phương pháp này thoái hoá thành vòng tròn. Nó chỉ khác đi khi các phản hồi tốn thời gian khác nhau VÀ các request chồng lên nhau',
+              'Nothing yet: with sequential instant requests every peer has zero active connections, so <code>least_conn</code> falls back to round robin until traffic overlaps',
+              'Chưa chứng minh được gì: với request tuần tự trả lời tức khắc, mọi máy luôn có 0 kết nối mở nên <code>least_conn</code> hoạt động như vòng tròn tới khi tải chồng lấn',
             ),
           ],
           correct: 3,
@@ -814,8 +816,8 @@ export default {
           ),
           options: [
             B(
-              'The first request paid a failed connect and was retried on the live peer, then the dead one was marked down for <code>fail_timeout</code> so the next five never touched it — which is why the access log is six clean 200s and the ERROR log holds the only evidence that half the fleet is gone',
-              'Request đầu tiên trả giá bằng một cú kết nối hỏng rồi được thử lại trên máy còn sống, sau đó máy chết bị đánh dấu ngừng trong khoảng <code>fail_timeout</code> nên năm request sau không hề chạm tới nó — và đó là lý do access log là sáu mã 200 sạch bong còn ERROR log giữ bằng chứng DUY NHẤT rằng một nửa đội máy đã mất',
+              'Request 1 failed over to B1 and marked the dead peer down for <code>fail_timeout</code>; status-only access logs stay 200, so the error log or upstream log fields must catch it',
+              'Request đầu hỏng rồi thử lại sang B1 và đánh dấu máy chết trong <code>fail_timeout</code>; access log chỉ xem mã trạng thái vẫn là 200, cần error log hoặc trường upstream mới thấy',
             ),
             B(
               'Nginx health-checks peers in the background, so the dead one was already excluded before the first request and nothing was ever retried',
@@ -863,8 +865,8 @@ export default {
               'Đó là hai request khác nhau: dòng thứ hai là cú thử lại mà <code>$request_time</code> 0,003 của dòng đầu đã buộc phải có',
             ),
             B(
-              'Both describe the SAME request, and the default <code>combined</code> format has no request time, no upstream time, no upstream address, no cache status and no <code>$host</code> — so on a multi-site proxy it cannot answer "which site", "who served it" or "where did the time go"',
-              'Cả hai đều mô tả CÙNG một request, và định dạng <code>combined</code> mặc định không có thời gian request, không có thời gian upstream, không có địa chỉ upstream, không có trạng thái bộ đệm và không có <code>$host</code> — nên trên một proxy phục vụ nhiều site nó không trả lời nổi "site nào", "ai phục vụ" hay "thời gian đi đâu mất"',
+              'Both log the same request, and default <code>combined</code> lacks <code>$host</code>, timing, upstream address, and cache status needed to debug a multi-site proxy',
+              'Cả hai ghi cùng một request, nhưng <code>combined</code> mặc định thiếu <code>$host</code>, thời gian xử lý, địa chỉ upstream và trạng thái đệm cần để gỡ lỗi proxy nhiều site',
             ),
             B(
               'The default format is a strict subset of the custom one, so keeping both is pure duplication and the first can always be deleted without losing anything',
@@ -900,12 +902,12 @@ export default {
               'Khoảng chênh là phần phụ trội của nén: <code>$bytes_sent</code> đếm cỡ chưa nén còn <code>$body_bytes_sent</code> đếm cỡ đã nén, nên nó biến mất khi tắt <code>gzip</code>',
             ),
             B(
-              '<code>$body_bytes_sent</code> counts the body only while <code>$bytes_sent</code> includes the status line and every response header — about 235 bytes here — so a bandwidth or billing figure built on body bytes under-reports by that much PER REQUEST, which dominates when the objects are small, and an error page is not free either',
-              '<code>$body_bytes_sent</code> chỉ đếm phần thân còn <code>$bytes_sent</code> tính cả dòng trạng thái và mọi header phản hồi — ở đây khoảng 235 byte — nên một con số băng thông hay hoá đơn dựng trên body bytes sẽ báo thiếu đúng chừng ấy MỖI REQUEST, và phần thiếu đó lấn át khi các đối tượng đều nhỏ, còn một trang lỗi thì cũng chẳng miễn phí',
+              '<code>$bytes_sent</code> adds the status line and response headers (235 bytes on the 200, 155 on the 404), so body-only metrics undercount egress on small replies and errors',
+              '<code>$bytes_sent</code> tính cả dòng trạng thái và header (235 byte ở 200, 155 byte ở 404), nên tính băng thông theo phần thân sẽ báo thiếu với phản hồi nhỏ và trang lỗi',
             ),
             B(
-              'The gap is the request Nginx received, not the response it sent, so it grows with the size of the client\'s headers and cookies rather than with the response',
-              'Khoảng chênh là phần request mà Nginx nhận được chứ không phải phản hồi nó gửi đi, nên nó lớn lên theo cỡ header và cookie của client chứ không theo phản hồi',
+              'The gap counts the incoming request bytes Nginx received rather than the response it sent, so it grows with the client\'s own headers and cookies instead of the reply',
+              'Khoảng chênh đếm phần request mà Nginx nhận vào chứ không phải phản hồi gửi ra, nên nó lớn lên theo cỡ header và cookie của chính client thay vì kích thước phản hồi',
             ),
             B(
               'Only the 404 row has a gap that matters; on a 200 the two counters are defined to be equal and the 241 above is a rounding artefact of the log writer',
@@ -914,8 +916,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Two hundred and thirty-five bytes sounds negligible until you notice what a modern site actually serves: tracking pixels, tiny JSON polls, 304 responses that carry no body at all and still cost a full header block. At that traffic mix the headers are the majority of your egress, and the number the finance team is looking at is the wrong one. There is a second reading in the 404 row: a default error page is 153 bytes of body plus headers, so a crawler hammering missing URLs costs real bandwidth and real worker time — which is one of the arguments for answering unknown hosts with <code>return 444;</code>, the code that closes the connection and sends nothing at all.',
-            'Hai trăm ba mươi lăm byte nghe như không đáng gì cho tới khi bạn để ý xem một site hiện đại thật sự phục vụ những gì: điểm ảnh theo dõi, những cú hỏi JSON tí hon, những phản hồi 304 hoàn toàn không có thân mà vẫn tốn nguyên một khối header. Với cái trộn lưu lượng đó thì HEADER mới là phần lớn lưu lượng đi ra của bạn, và con số mà bộ phận tài chính đang nhìn là con số sai. Dòng 404 còn có một cách đọc thứ hai: một trang lỗi mặc định là 153 byte thân cộng với header, nên một con bọ cứ nện vào các URL không tồn tại sẽ ngốn băng thông thật và thời gian worker thật — đó là một trong những lý lẽ cho việc trả lời các host lạ bằng <code>return 444;</code>, cái mã đóng kết nối và không gửi gì cả.',
+            'Header overhead — 235 bytes on the 200 and 155 bytes on the 404 — sounds negligible until you notice what a modern site actually serves: tracking pixels, tiny JSON polls, 304 responses that carry no body at all and still cost a full header block. At that traffic mix the headers are the majority of your egress, and the number the finance team is looking at is the wrong one. There is a second reading in the 404 row: a default error page is 153 bytes of body plus headers, so a crawler hammering missing URLs costs real bandwidth and real worker time — which is one of the arguments for answering unknown hosts with <code>return 444;</code>, the code that closes the connection and sends nothing at all.',
+            'Phần phụ trội của header — 235 byte ở dòng 200 và 155 byte ở dòng 404 — nghe như không đáng gì cho tới khi bạn để ý xem một site hiện đại thật sự phục vụ những gì: điểm ảnh theo dõi, những cú hỏi JSON tí hon, những phản hồi 304 hoàn toàn không có thân mà vẫn tốn nguyên một khối header. Với cái trộn lưu lượng đó thì HEADER mới là phần lớn lưu lượng đi ra của bạn, và con số mà bộ phận tài chính đang nhìn là con số sai. Dòng 404 còn có một cách đọc thứ hai: một trang lỗi mặc định là 153 byte thân cộng với header, nên một con bọ cứ nện vào các URL không tồn tại sẽ ngốn băng thông thật và thời gian worker thật — đó là một trong những lý lẽ cho việc trả lời các host lạ bằng <code>return 444;</code>, cái mã đóng kết nối và không gửi gì cả.',
           ),
         }),
 
@@ -955,8 +957,8 @@ export default {
               '<code>$bytes_sent</code> bằng 0 chứng minh client chưa từng hoàn tất một kết nối nào, nên dòng này ghi lại một cú quét cổng hay một phép dò sức khoẻ mở socket rồi đi, chứ không phải một người dùng thật đang chờ đợi gì cả',
             ),
             B(
-              '499 is Nginx\'s own code for "the client closed the connection before an answer was ready": zero bytes went out, <code>$upstream_status</code> is empty because the backend never finished — but <code>$upstream_addr</code> IS filled in, so the backend was working and is probably still working on a request nobody will read',
-              '499 là mã riêng của Nginx cho "client đóng kết nối trước khi có câu trả lời": không byte nào đi ra, <code>$upstream_status</code> rỗng vì backend chưa hề xong — nhưng <code>$upstream_addr</code> thì CÓ giá trị, nên backend đã và có lẽ vẫn đang làm việc cho một request mà không ai sẽ đọc',
+              '499 is Nginx\'s code for a client closing the connection early: zero bytes went out and <code>$upstream_status</code> is empty, yet <code>$upstream_addr</code> shows the backend was already working on it',
+              '499 là mã riêng của Nginx khi client đóng kết nối trước lúc có phản hồi: không byte nào đi ra và <code>$upstream_status</code> rỗng, nhưng <code>$upstream_addr</code> cho thấy backend đã và đang xử lý',
             ),
           ],
           correct: 3,
@@ -990,8 +992,8 @@ export default {
           ),
           options: [
             B(
-              'Both <code>$upstream_status</code> and <code>$upstream_addr</code> are empty, so Nginx rejected the request ITSELF and never opened an upstream connection — the application cannot log a request it was never given, which is why "the upload fails silently and there is nothing in the app log" is almost always <code>client_max_body_size</code>',
-              'Cả <code>$upstream_status</code> lẫn <code>$upstream_addr</code> đều rỗng, nên CHÍNH Nginx đã từ chối request và chưa hề mở một kết nối upstream nào — ứng dụng không thể ghi log một request mà nó chưa từng được nhận, và đó là lý do "tải lên hỏng câm mà log ứng dụng trống trơn" gần như luôn luôn là <code>client_max_body_size</code>',
+              'Both <code>$upstream_status</code> and <code>$upstream_addr</code> are empty, so Nginx rejected the request itself without opening an upstream connection — the app cannot log what it never received, which is usually <code>client_max_body_size</code>',
+              'Cả <code>$upstream_status</code> lẫn <code>$upstream_addr</code> đều rỗng nên chính Nginx đã chặn request mà không mở kết nối upstream — ứng dụng không thể ghi log thứ chưa từng nhận, thường do <code>client_max_body_size</code>',
             ),
             B(
               'The application did receive the request and returned the 413 itself; Nginx merely copied the status onto its own response, and the empty upstream fields are a long-standing logging quirk that affects POST bodies larger than the proxy buffer',
@@ -1031,8 +1033,8 @@ export default {
               'Chẳng sai gì cả: một cú HIT được ghi là 0,000 và điều đó kéo p95 xuống đúng theo tỉ lệ trúng đệm',
             ),
             B(
-              'On a HIT nothing upstream is contacted so the field is EMPTY, not zero, and empty values are dropped — the graph therefore describes only the MISSES, so improving the hit ratio makes it look WORSE while users get faster',
-              'Với một cú HIT thì không có upstream nào được liên hệ nên trường đó RỖNG chứ không phải bằng 0, mà giá trị rỗng thì bị loại bỏ — vì thế đồ thị chỉ mô tả những cú TRƯỢT, nên cải thiện tỉ lệ trúng đệm lại làm nó XẤU ĐI trong khi người dùng được phục vụ nhanh hơn',
+              'Cache hits leave <code>$upstream_response_time</code> empty (dropped, not zero), so the graph tracks misses only and higher hit rates can make p95 look worse',
+              'Cú HIT để <code>$upstream_response_time</code> rỗng (bị bỏ qua, không phải 0), nên đồ thị chỉ đo các cú MISS và tăng tỉ lệ trúng đệm có thể làm p95 trông xấu đi',
             ),
             B(
               'The second line is not a real request: a cache hit is served without ever entering the log, so the graph is built from half the data by construction',
@@ -1045,8 +1047,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Two different questions get confused here, and a cache is what separates them. "How slow is my backend" is a question about MISSES and <code>$upstream_response_time</code> answers it correctly — but only for the requests it exists on. "How slow is my site" is a question about every request, and only <code>$request_time</code> answers that. Graph both, and graph the hit ratio next to them, or you will report a regression every time the cache gets better. The same shape appears anywhere a variable is unset rather than zero: <code>$upstream_addr</code> on a static file, <code>$http_referer</code> on a direct visit, <code>$args</code> on a bare path. Nginx writes a dash for all of them, and a pipeline that coerces a dash to 0 will quietly average it into your numbers.',
-            'Hai câu hỏi khác nhau bị lẫn vào nhau ở đây, và cái tách chúng ra chính là bộ đệm. "Backend của tôi chậm cỡ nào" là câu hỏi về những cú TRƯỢT và <code>$upstream_response_time</code> trả lời đúng — nhưng chỉ đúng cho những request mà nó tồn tại. Còn "site của tôi chậm cỡ nào" là câu hỏi về MỌI request, và chỉ <code>$request_time</code> trả lời được. Hãy vẽ cả hai, và vẽ tỉ lệ trúng đệm ngay cạnh chúng, không thì bạn sẽ báo cáo một cú thụt lùi mỗi lần bộ đệm chạy tốt hơn. Cùng hình dạng ấy xuất hiện ở mọi chỗ mà một biến KHÔNG ĐƯỢC ĐẶT chứ không phải bằng không: <code>$upstream_addr</code> trên một tệp tĩnh, <code>$http_referer</code> khi khách vào thẳng, <code>$args</code> trên một đường dẫn trơ. Nginx ghi dấu gạch ngang cho tất cả, và một đường ống ép dấu gạch ngang thành số 0 sẽ âm thầm trộn nó vào con số của bạn.',
+            'Two different questions get confused here, and a cache is what separates them. "How slow is my backend" is a question about MISSES and <code>$upstream_response_time</code> answers it correctly — but only for the requests it exists on. "How slow is my site" is a question about every request, and only <code>$request_time</code> answers that. Graph both, and graph the hit ratio next to them, or you can report a regression when faster requests start hitting the cache. The same shape appears anywhere a variable is unset rather than zero: <code>$upstream_addr</code> on a static file, <code>$http_referer</code> on a direct visit, <code>$args</code> on a bare path. Nginx writes a dash for all of them, and a pipeline that coerces a dash to 0 will quietly average it into your numbers.',
+            'Hai câu hỏi khác nhau bị lẫn vào nhau ở đây, và cái tách chúng ra chính là bộ đệm. "Backend của tôi chậm cỡ nào" là câu hỏi về những cú TRƯỢT và <code>$upstream_response_time</code> trả lời đúng — nhưng chỉ đúng cho những request mà nó tồn tại. Còn "site của tôi chậm cỡ nào" là câu hỏi về MỌI request, và chỉ <code>$request_time</code> trả lời được. Hãy vẽ cả hai, và vẽ tỉ lệ trúng đệm ngay cạnh chúng, không thì bạn có thể báo cáo nhầm một cú thụt lùi khi các request nhanh bắt đầu trúng đệm. Cùng hình dạng ấy xuất hiện ở mọi chỗ mà một biến KHÔNG ĐƯỢC ĐẶT chứ không phải bằng không: <code>$upstream_addr</code> trên một tệp tĩnh, <code>$http_referer</code> khi khách vào thẳng, <code>$args</code> trên một đường dẫn trơ. Nginx ghi dấu gạch ngang cho tất cả, và một đường ống ép dấu gạch ngang thành số 0 sẽ âm thầm trộn nó vào con số của bạn.',
           ),
         }),
 
@@ -1086,8 +1088,8 @@ export default {
               'Nó tắt việc ghi log cho cả khối server chứ không riêng location, và đó là lý do chỉ hai trong ba dòng sống sót',
             ),
             B(
-              'It silences that location ENTIRELY — which is what you want for a health check hit every second — but it silences it during an incident too; <code>access_log … if=$bien</code> fed by a <code>map</code> on <code>$status</code> keeps the errors while dropping the noise',
-              'Nó làm câm HOÀN TOÀN location đó — đúng thứ bạn muốn cho một cú kiểm tra sức khoẻ mỗi giây một lần — nhưng nó cũng làm câm luôn trong lúc đang có sự cố; <code>access_log … if=$bien</code> lấy từ một <code>map</code> trên <code>$status</code> thì giữ được lỗi mà vẫn bỏ được tiếng ồn',
+              'It drops all access logs for that location—great for noisy health checks, blind during outages—unless you filter with <code>access_log … if=$var</code>',
+              'Nó tắt toàn bộ access log của location đó—gọn cho health check nhưng mù khi gặp sự cố—trừ khi lọc có điều kiện bằng <code>access_log … if=$bien</code>',
             ),
           ],
           correct: 3,
@@ -1100,13 +1102,13 @@ export default {
         // q23 · đáp án 2
         mcq({
           prompt: B(
-            'One <code>stub_status</code> reading from a quiet server, measured on nginx/1.27.5. All three requests were made by <code>curl</code>, one per invocation.' + code(
+            'One <code>stub_status</code> reading from a quiet server after three earlier requests (plus this status fetch), each sent by a separate <code>curl</code> invocation, measured on nginx/1.27.5.' + code(
               'Active connections: 1\n' +
               'server accepts handled requests\n' +
               ' 4 4 4\n' +
               'Reading: 0 Writing: 1 Waiting: 0',
             ) + 'What do the numbers say?',
-            'Một lần đọc <code>stub_status</code> trên một máy chủ vắng khách, đo trên nginx/1.27.5. Cả ba request đều do <code>curl</code> gọi, mỗi lần một cái.' + code(
+            'Một lần đọc <code>stub_status</code> trên máy chủ vắng khách sau ba request trước đó (cộng thêm chính lần gọi xem trạng thái này), mỗi lần do một lệnh <code>curl</code> riêng gửi lên, đo trên nginx/1.27.5.' + code(
               'Active connections: 1\n' +
               'server accepts handled requests\n' +
               ' 4 4 4\n' +
@@ -1123,8 +1125,8 @@ export default {
               '<code>accepts</code> đếm request còn <code>requests</code> đếm kết nối — hai tiêu đề cột được in theo thứ tự NGƯỢC với hàng số bên dưới — nên ba giá trị bằng nhau chứng tỏ việc tái dùng kết nối đang chạy hoàn hảo trên máy này và không cần chỉnh gì thêm',
             ),
             B(
-              '<code>accepts == handled</code> means no connection was dropped before being served — the number to alert on is the day they DIVERGE — and <code>requests == accepts</code> means every connection carried exactly one request, i.e. keepalive is not being used; <code>Waiting</code> is the idle keepalive count, which is what fills <code>worker_connections</code> on a server that looks quiet',
-              '<code>accepts == handled</code> nghĩa là không kết nối nào bị rơi trước khi được phục vụ — con số đáng cảnh báo là cái ngày chúng LỆCH NHAU — còn <code>requests == accepts</code> nghĩa là mỗi kết nối chỉ chở đúng một request, tức là keepalive không được dùng; <code>Waiting</code> là số kết nối keepalive đang rảnh, mà chính nó mới làm đầy <code>worker_connections</code> trên một máy trông có vẻ vắng',
+              '<code>accepts == handled</code> means no connection was dropped before being served — alert when they diverge — while <code>requests == accepts</code> means one request per connection (no keepalive); <code>Waiting</code> counts idle keepalive connections that can fill <code>worker_connections</code>',
+              '<code>accepts == handled</code> nghĩa là chưa có kết nối nào bị rơi — cần cảnh báo khi chúng lệch nhau — còn <code>requests == accepts</code> nghĩa là mỗi kết nối chỉ chạy một request (không keepalive); <code>Waiting</code> đếm kết nối keepalive rảnh làm đầy <code>worker_connections</code>',
             ),
             B(
               '<code>Writing: 1</code> means one request is stuck in the middle of sending its response; on a healthy idle server every one of the last four numbers must read zero, so this reading is evidence of a hung worker and the process should be reloaded',
@@ -1133,8 +1135,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Seven numbers, and the useful ones are the relationships rather than the values. <code>accepts</code> minus <code>handled</code> is the count of connections the process took from the kernel and then threw away — it is zero on a healthy box and grows only when a hard ceiling is hit, <code>worker_connections</code> or the open-file limit, which is exactly the failure that looks like "the site is randomly slow" and has no error page anywhere. <code>requests</code> divided by <code>accepts</code> is your requests-per-connection, and a browser-facing edge should be well above one; equal to one, as here, means every client paid a fresh handshake, which for HTTPS is the most expensive thing on the whole page. And <code>Writing: 1</code> is the <code>stub_status</code> request itself — a reading always observes itself, which is worth remembering before you chase it.',
-            'Bảy con số, và những cái hữu ích là các QUAN HỆ chứ không phải bản thân giá trị. <code>accepts</code> trừ <code>handled</code> là số kết nối mà tiến trình đã nhận từ nhân rồi vứt đi — nó bằng 0 trên một máy khoẻ và chỉ lớn lên khi chạm một trần cứng, <code>worker_connections</code> hoặc giới hạn tệp mở, mà đó đúng là kiểu hỏng trông giống "site tự dưng chậm" và không có trang lỗi nào ở đâu cả. <code>requests</code> chia cho <code>accepts</code> là số request trên mỗi kết nối, và một máy biên phục vụ trình duyệt thì phải cao hơn 1 nhiều; bằng đúng 1 như ở đây nghĩa là mọi client đều phải trả một cú bắt tay mới, mà với HTTPS thì đó là thứ đắt nhất trên cả trang. Còn <code>Writing: 1</code> chính là cái request <code>stub_status</code> ấy — một lần đọc bao giờ cũng quan sát thấy chính nó, điều đáng nhớ trước khi bạn đi truy nó.',
+            'Seven numbers, and the useful ones are the relationships rather than the values. <code>accepts</code> minus <code>handled</code> is the count of connections the process took from the kernel and then threw away — it is zero on a healthy box and grows only when a hard ceiling is hit, <code>worker_connections</code> or the open-file limit, which is exactly the failure that looks like "the site is randomly slow" and has no error page anywhere. <code>requests</code> divided by <code>accepts</code> is your requests-per-connection, and a browser-facing edge should be well above one; equal to one, as here, means every client paid a fresh handshake, which for HTTPS is the most expensive thing on the whole page. And <code>Writing: 1</code> (as well as the fourth request in <code>4 4 4</code>) is the <code>stub_status</code> request itself — a reading always observes itself, which is worth remembering before you chase it.',
+            'Bảy con số, và những cái hữu ích là các QUAN HỆ chứ không phải bản thân giá trị. <code>accepts</code> trừ <code>handled</code> là số kết nối mà tiến trình đã nhận từ nhân rồi vứt đi — nó bằng 0 trên một máy khoẻ và chỉ lớn lên khi chạm một trần cứng, <code>worker_connections</code> hoặc giới hạn tệp mở, mà đó đúng là kiểu hỏng trông giống "site tự dưng chậm" và không có trang lỗi nào ở đâu cả. <code>requests</code> chia cho <code>accepts</code> là số request trên mỗi kết nối, và một máy biên phục vụ trình duyệt thì phải cao hơn 1 nhiều; bằng đúng 1 như ở đây nghĩa là mọi client đều phải trả một cú bắt tay mới, mà với HTTPS thì đó là thứ đắt nhất trên cả trang. Còn <code>Writing: 1</code> (cũng như request thứ tư trong <code>4 4 4</code>) chính là cái request <code>stub_status</code> ấy — một lần đọc bao giờ cũng quan sát thấy chính nó, điều đáng nhớ trước khi bạn đi truy nó.',
           ),
         }),
 
@@ -1156,8 +1158,8 @@ export default {
           ),
           options: [
             B(
-              '<code>$uri</code> is the normalised and possibly REWRITTEN path with no query string; <code>$request_uri</code> is the raw original line the client sent; <code>$args</code> is a dash when empty because Nginx writes a dash for ANY unset variable. Group a dashboard by <code>$uri</code> and you hide the rewrite; group it by <code>$request_uri</code> and one endpoint explodes into a row per query string',
-              '<code>$uri</code> là đường dẫn đã chuẩn hoá và có thể đã VIẾT LẠI, không kèm chuỗi truy vấn; <code>$request_uri</code> là dòng gốc thô mà client gửi lên; <code>$args</code> là dấu gạch ngang khi rỗng vì Nginx ghi dấu gạch ngang cho MỌI biến không được đặt. Gom bảng số liệu theo <code>$uri</code> thì bạn giấu mất cú rewrite; gom theo <code>$request_uri</code> thì một endpoint nổ tung thành mỗi chuỗi truy vấn một dòng',
+              '<code>$uri</code> is the normalized/rewritten path without query string, <code>$request_uri</code> is the raw client request, and <code>$args</code> logs <code>-</code> when empty; grouping by <code>$uri</code> hides rewrites while <code>$request_uri</code> splits by query string',
+              '<code>$uri</code> là đường dẫn đã chuẩn hoá/viết lại không kèm truy vấn, <code>$request_uri</code> là dòng gốc thô của client, còn <code>$args</code> ghi <code>-</code> khi rỗng; gom theo <code>$uri</code> sẽ giấu cú rewrite còn gom theo <code>$request_uri</code> sẽ tách theo từng chuỗi truy vấn',
             ),
             B(
               '<code>$uri</code> and <code>$request_uri</code> are the same value written with two different escaping rules — one percent-decoded and one raw — so either of them works for grouping a dashboard as long as the ingestion pipeline decodes percent-escapes before it compares them',
@@ -1215,8 +1217,8 @@ export default {
               'Nó gọi tên cái chỉ thị đã sinh ra đường dẫn, nên bạn nhảy thẳng được tới số dòng trong tệp cấu hình',
             ),
             B(
-              'It prints the EXACT filesystem path Nginx assembled, which answers both halves of the question at once — which directive won, and how it concatenated the location prefix with the URI — so you compare that string with the disk instead of re-reading the config',
-              'Nó in ra ĐÚNG cái đường dẫn hệ tệp mà Nginx đã ráp ra, và điều đó trả lời cả hai nửa câu hỏi cùng lúc — chỉ thị nào thắng, và nó nối tiền tố location với URI kiểu gì — nên bạn đem chuỗi ấy đi so với đĩa thay vì đọc lại cấu hình',
+              'It prints the exact filesystem path Nginx resolved—showing which directive won and how prefix and URI joined—so you can check it straight against disk',
+              'Nó in ra đúng đường dẫn hệ tệp mà Nginx đã ráp—cho thấy chỉ thị nào thắng và cách nối tiền tố với URI—để bạn đối chiếu thẳng với đĩa',
             ),
             B(
               'It proves the file is missing rather than unreadable, because a permissions problem would produce a 403 and never reach the error log at all',
@@ -1264,8 +1266,8 @@ export default {
               'Rằng phản hồi được lấy ra từ bộ đệm proxy, vì một mã 404 đã được cache từ trước thì được phát lại thẳng từ tệp đệm mà không chạm tới thư mục gốc tài liệu và cũng không ghi log gì cả',
             ),
             B(
-              'That the 404 was a DECISION, not a missing file: <code>open() failed</code> appears only when Nginx actually tried to open something, and both <code>try_files … =404</code> and <code>return 404;</code> answer without ever touching the disk — so the absence of the line tells you which block to go and read',
-              'Rằng mã 404 đó là một QUYẾT ĐỊNH chứ không phải một tệp bị thiếu: <code>open() failed</code> chỉ hiện ra khi Nginx thật sự đã thử mở một cái gì đó, mà cả <code>try_files … =404</code> lẫn <code>return 404;</code> đều trả lời mà không hề chạm tới đĩa — nên chính sự VẮNG MẶT của dòng ấy chỉ cho bạn khối nào cần đi đọc',
+              'The 404 did not come from the static handler\'s failed <code>open()</code>: <code>try_files … =404</code> checks disk without logging missing files and <code>return 404;</code> skips disk, pointing you to those blocks',
+              'Mã 404 không do bộ phục vụ tĩnh gọi <code>open()</code> hỏng: <code>try_files … =404</code> vẫn kiểm đĩa nhưng không ghi log khi thiếu tệp còn <code>return 404;</code> bỏ qua đĩa, giúp bạn khoanh vùng đúng khối',
             ),
             B(
               'That the request never reached a location block at all, so it was answered by the port\'s default server before location matching had even begun and no block in this file was involved',
@@ -1274,8 +1276,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Absence of evidence is evidence here, and it splits the 404s on your site into two piles that need completely different fixes. A 404 WITH an <code>open() failed</code> line is a path problem: the file, the <code>root</code> or the permissions. A 404 with NOTHING in the error log was chosen by a directive, so the file may well exist and the bug is in the routing — a <code>try_files</code> list that misses the case, a <code>return 404;</code> in a block you forgot, an <code>internal</code> location reached from outside. The fastest way to tell them apart on a live system is to make the two piles visible from the access log instead: <code>add_header X-Khoi "ten-khoi" always;</code> in each candidate block plus <code>$sent_http_x_khoi</code> in the log format, which is the next question.',
-            'Ở đây sự VẮNG MẶT của bằng chứng chính là bằng chứng, và nó chia đám 404 trên site của bạn thành hai đống cần hai cách sửa hoàn toàn khác nhau. Một mã 404 CÓ kèm dòng <code>open() failed</code> là vấn đề ĐƯỜNG DẪN: tệp, <code>root</code>, hoặc quyền truy cập. Một mã 404 mà error log KHÔNG có gì thì đã được một chỉ thị CHỌN ra, nên tệp rất có thể vẫn tồn tại và lỗi nằm ở khâu định tuyến — một danh sách <code>try_files</code> bỏ sót ca đó, một lệnh <code>return 404;</code> trong cái khối bạn quên mất, một location <code>internal</code> bị với tới từ bên ngoài. Cách nhanh nhất để phân biệt chúng trên hệ thống đang chạy là làm cho hai đống ấy hiện ra ngay trong ACCESS log: <code>add_header X-Khoi "ten-khoi" always;</code> trong mỗi khối khả nghi cộng với <code>$sent_http_x_khoi</code> trong định dạng log, và đó là câu hỏi kế tiếp.',
+            'Absence of evidence is evidence here, and it separates two kinds of 404s. A 404 WITH an <code>open() failed</code> line comes from the static file handler failing to open a path (unless <code>log_not_found off;</code> is set): check the file, <code>root</code>/<code>alias</code>, or permissions. A 404 with NOTHING in the error log did not come from that handler: <code>try_files $uri =404</code> still checks the disk for <code>$uri</code>, but silently emits 404 without writing <code>open() failed</code> when the file is missing, while <code>return 404;</code> skips disk altogether (as does an <code>internal</code> location hit from outside). So a silent 404 narrows down which directive answered, even when the underlying file really is missing. The fastest way to identify the exact block on a live system is to tag each candidate with <code>add_header X-Khoi "ten-khoi" always;</code> and log <code>$sent_http_x_khoi</code>, which is the next question.',
+            'Ở đây sự VẮNG MẶT của bằng chứng cũng là bằng chứng, và nó tách hai loại mã 404 ra. Một mã 404 CÓ dòng <code>open() failed</code> đến từ bộ phục vụ tệp tĩnh mở đường dẫn thất bại (trừ khi đã đặt <code>log_not_found off;</code>): hãy kiểm tra tệp, <code>root</code>/<code>alias</code> hoặc quyền truy cập. Một mã 404 KHÔNG có dòng error log thì không đến từ trình xử lý đó: <code>try_files $uri =404</code> VẪN kiểm tra đĩa xem <code>$uri</code> có tồn tại không, nhưng khi tệp thiếu nó âm thầm trả 404 mà không ghi <code>open() failed</code>, còn <code>return 404;</code> thì bỏ qua đĩa hoàn toàn (cũng như một location <code>internal</code> bị gọi từ bên ngoài). Vì vậy 404 không có log giúp khoanh vùng chỉ thị nào đã trả lời, kể cả khi tệp thật sự bị thiếu. Cách nhanh nhất để biết chính xác khối nào trên hệ thống đang chạy là gắn <code>add_header X-Khoi "ten-khoi" always;</code> vào từng khối khả nghi và ghi <code>$sent_http_x_khoi</code> vào access log, như ở câu hỏi kế tiếp.',
           ),
         }),
 
@@ -1315,14 +1317,14 @@ export default {
               'Nó chỉ chạy với lỗi: trên mã 200 thì header bị bỏ đi lần nữa trước khi phản hồi rời đi, và đó là lý do cả hai dòng mẫu ở trên đều tình cờ là 404, còn một request thành công thì sẽ ghi trường <code>khoi</code> rỗng',
             ),
             B(
-              '<code>always</code> is what makes <code>add_header</code> apply to 4xx and 5xx as well, and <code>$sent_http_x_khoi</code> reads back a header the response actually carries — so every request records which block answered it. It stops working in any block that declares an <code>add_header</code> of its own, because that replaces the inherited list',
-              'Chính <code>always</code> làm cho <code>add_header</code> áp dụng được cho cả 4xx và 5xx, còn <code>$sent_http_x_khoi</code> đọc ngược lại một header mà phản hồi THẬT SỰ mang theo — nên mỗi request đều ghi lại khối nào đã trả lời nó. Nó thôi chạy trong bất cứ khối nào khai một <code>add_header</code> của riêng nó, vì cái đó THAY THẾ danh sách thừa hưởng',
+              '<code>always</code> includes 4xx/5xx and <code>$sent_http_x_khoi</code> logs the emitted header; it breaks if an inherited marker is dropped by a child block or <code>if</code> that declares its own <code>add_header</code>',
+              '<code>always</code> áp dụng cho cả 4xx/5xx và <code>$sent_http_x_khoi</code> ghi lại header đã phát; nó hỏng khi dấu đánh dấu thừa hưởng từ cấp trên bị mất ở khối con hay <code>if</code> tự khai <code>add_header</code> riêng',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'This is the cheapest possible answer to "which of my forty locations handled that request", and it costs one header and one log field. Two details make or break it. Without <code>always</code>, <code>add_header</code> is skipped on 4xx and 5xx — precisely the responses you are investigating. And because <code>add_header</code> is list-valued and inherited by replacement, a block that adds a security header of its own will silently lose the marker, so the technique needs an <code>include</code> of one snippet rather than a line copied around. The <code>$request_id</code> beside it is the other half: forward it upstream with <code>proxy_set_header X-Ma-Yeu-Cau $request_id;</code> and the same 32-character string appears in the Nginx log and in the application log, which turns "find the matching entry by timestamp" into an exact lookup.',
-            'Đây là câu trả lời rẻ nhất có thể cho câu hỏi "trong bốn mươi cái location của tôi thì cái nào đã xử lý request đó", và nó tốn đúng một header với một trường log. Hai chi tiết quyết định sống chết. Không có <code>always</code> thì <code>add_header</code> bị bỏ qua trên 4xx và 5xx — đúng những phản hồi mà bạn đang đi điều tra. Và vì <code>add_header</code> là dạng danh sách và thừa hưởng theo kiểu thay thế, một khối có thêm header bảo mật của riêng nó sẽ âm thầm làm mất cái dấu vết ấy, nên kỹ thuật này cần một tệp snippet đem <code>include</code> vào chứ không phải một dòng chép đi chép lại. Còn <code>$request_id</code> đứng cạnh đó là nửa còn lại: hãy chuyển nó lên upstream bằng <code>proxy_set_header X-Ma-Yeu-Cau $request_id;</code> và cùng một chuỗi 32 ký tự sẽ xuất hiện trong log của Nginx lẫn log của ứng dụng, thứ biến việc "dò mục khớp theo dấu thời gian" thành một phép tra CHÍNH XÁC.',
+            'This is the cheapest possible answer to "which of my forty locations handled that request", and it costs one header and one log field. Two details make or break it. Without <code>always</code>, <code>add_header</code> is skipped on 4xx and 5xx — precisely the responses you are investigating. And because <code>add_header</code> is list-valued and inherited by replacement, if the marker is inherited from an outer level (such as <code>server</code> or a parent <code>location</code>), any child block — a nested <code>location</code> or an <code>if</code> — that declares its own <code>add_header</code> without repeating the marker will silently drop it; use a shared <code>include</code> snippet or declare it directly in each leaf block. The <code>$request_id</code> beside it is the other half: forward it upstream with <code>proxy_set_header X-Ma-Yeu-Cau $request_id;</code> and the same 32-character string appears in the Nginx log and in the application log, which turns "find the matching entry by timestamp" into an exact lookup.',
+            'Đây là câu trả lời rẻ nhất có thể cho câu hỏi "trong bốn mươi cái location của tôi thì cái nào đã xử lý request đó", và nó tốn đúng một header với một trường log. Hai chi tiết quyết định sống chết. Không có <code>always</code> thì <code>add_header</code> bị bỏ qua trên 4xx và 5xx — đúng những phản hồi mà bạn đang đi điều tra. Và vì <code>add_header</code> là dạng danh sách và thừa hưởng theo kiểu thay thế, nếu dấu đánh dấu được thừa hưởng từ cấp trên (như <code>server</code> hay một <code>location</code> cha) thì bất cứ khối con nào — một <code>location</code> lồng hay một khối <code>if</code> — tự khai <code>add_header</code> riêng mà không lặp lại dấu đó sẽ âm thầm làm mất nó; hãy dùng một tệp snippet chung đem <code>include</code> vào hoặc khai trực tiếp ở từng khối lá. Còn <code>$request_id</code> đứng cạnh đó là nửa còn lại: hãy chuyển nó lên upstream bằng <code>proxy_set_header X-Ma-Yeu-Cau $request_id;</code> và cùng một chuỗi 32 ký tự sẽ xuất hiện trong log của Nginx lẫn log của ứng dụng, thứ biến việc "dò mục khớp theo dấu thời gian" thành một phép tra CHÍNH XÁC.',
           ),
         }),
 
@@ -1354,8 +1356,8 @@ export default {
           ),
           options: [
             B(
-              'The test opens everything the LOAD itself must open — it resolves upstream NAMES and reads certificates — and touches nothing a REQUEST would open, so a missing document root and a backend that is simply not listening both pass cleanly',
-              'Phép kiểm mở mọi thứ mà bản thân việc NẠP phải mở — nó phân giải TÊN upstream và đọc chứng chỉ — và không chạm tới bất cứ thứ gì mà một REQUEST mới mở, nên một thư mục gốc không tồn tại lẫn một backend đơn giản là không nghe đều qua sạch sẽ',
+              '<code>nginx -t</code> checks only load-time resources—like resolving upstream hostnames and reading certificates—not per-request paths like <code>root</code> or whether an IP port is listening',
+              '<code>nginx -t</code> chỉ kiểm tài nguyên cần lúc nạp—như phân giải tên upstream và đọc chứng chỉ—chứ không kiểm <code>root</code> hay cổng IP có đang nghe không',
             ),
             B(
               'The test only parses text: the name resolution failure came from the running process at reload time, not from <code>-t</code>, which never performs any I/O at all',
@@ -1444,20 +1446,20 @@ export default {
           ),
           options: [
             B(
-              'A, because a configuration that loads is by definition a configuration that behaves, and the other three only add detail to what it already proved',
-              'A, vì một cấu hình nạp được thì theo định nghĩa là một cấu hình hành xử đúng, và ba cái kia chỉ thêm chi tiết cho điều nó đã chứng minh',
+              '<code>nginx -t</code>, because a configuration that loads cleanly is guaranteed to route traffic properly, and the other three commands only add extra detail',
+              '<code>nginx -t</code>, vì cấu hình nạp sạch sẽ thì chắc chắn định tuyến đúng, còn ba câu lệnh kia chỉ thêm chi tiết phụ cho điều nó đã chứng minh',
             ),
             B(
-              'C, because it is the only one that observes a RESPONSE — the status line and the headers are what the client experiences, and everything upstream of them is a claim about intent rather than about behaviour; B tells you what the process read, D tells you what already happened, A tells you the file parses',
-              'C, vì đó là cái duy nhất quan sát một PHẢN HỒI — dòng trạng thái và các header chính là thứ client trải qua, còn mọi thứ đứng trước chúng chỉ là lời khẳng định về Ý ĐỊNH chứ không phải về HÀNH VI; B cho biết tiến trình đã đọc gì, D cho biết chuyện gì đã xảy ra, A cho biết cái tệp phân tích được',
+              '<code>curl -si</code>, because it alone probes a live response—status line and headers—while <code>-t</code>, <code>-T</code>, and logs only show syntax, loaded config, or past events',
+              '<code>curl -si</code>, vì chỉ nó kiểm trực tiếp phản hồi thật—mã trạng thái và header—còn <code>-t</code>, <code>-T</code> và log chỉ cho thấy cú pháp, cấu hình đã nạp hay chuyện đã qua',
             ),
             B(
-              'B, because the effective configuration is the ground truth: once you have read it you can predict every response without needing to send one',
-              'B, vì cấu hình hiệu lực mới là sự thật gốc: đọc xong nó rồi thì bạn dự đoán được mọi phản hồi mà chẳng cần gửi cái nào',
+              '<code>nginx -T</code>, because the expanded effective configuration is the full ground truth from which you can predict every response without sending a request',
+              '<code>nginx -T</code>, vì cấu hình hiệu lực đã bung đủ include mới là sự thật gốc giúp bạn đoán trước mọi phản hồi mà không cần gửi request',
             ),
             B(
-              'D, because logs are the only source that cannot be wrong, so a live probe adds nothing that the last few minutes of traffic have not already recorded',
-              'D, vì log là nguồn duy nhất không thể sai, nên một phép dò trực tiếp chẳng thêm được gì mà mấy phút lưu lượng vừa rồi chưa ghi lại',
+              '<code>docker logs</code>, because access and error logs are the only ground truth that cannot lie, so a live probe adds nothing beyond the last few minutes of traffic',
+              '<code>docker logs</code>, vì access log và error log là nguồn sự thật duy nhất không thể sai, nên một phép dò trực tiếp chẳng thêm gì ngoài mấy phút lưu lượng vừa qua',
             ),
           ],
           correct: 1,

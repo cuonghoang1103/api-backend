@@ -94,6 +94,7 @@ function assemble(starterCode, sampleSolution) {
 const extFor = (language, source = '') => {
   const l = String(language ?? '').toLowerCase();
   if (l === 'typescript') return 'ts';
+  if (l === 'java') return 'java'; // 25/12/2026: java chạy thẳng một tệp nguồn (JDK 11 trở lên)
   if (l === 'python') return 'py';   // 25/12/2026: đề khoá Python, chạy bằng python3 -I (không nạp gói ngoài)
   // Lời giải bash phải chạy bằng BASH, không phải node — trước đây mọi thứ
   // không phải TypeScript đều ghi ra `.cjs` rồi đưa cho node, nên script shell
@@ -118,7 +119,7 @@ async function runSnippet(source, stdin, ext = 'cjs') {
     await writeFile(file, source, 'utf8');
     // execFileSync, không phải bản async: chỉ bản SYNC mới bơm được `input`
     // vào stdin — bản async sẽ treo ở readFileSync(0) của đề PE.
-    const stdout = execFileSync(ext === 'sh' ? '/bin/bash' : ext === 'py' ? 'python3' : process.execPath, ext === 'py' ? ['-I', file] : [file], {
+    const stdout = execFileSync(ext === 'sh' ? '/bin/bash' : ext === 'py' ? 'python3' : ext === 'java' ? 'java' : process.execPath, ext === 'py' ? ['-I', file] : [file], {
       input: stdin ?? '', timeout: 20_000, maxBuffer: 8 << 20, encoding: 'utf8',
     });
     return stdout.replace(/\s+$/, '');

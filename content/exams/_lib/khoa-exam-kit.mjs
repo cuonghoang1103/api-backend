@@ -11,7 +11,7 @@ const mcq = (q) => ({
   correctIndexes: Array.from({ length: q.so_dung ?? 1 }, (_, i) => i), explanation: EX(`<p>${q.gtEn}</p>`, `<p>${q.gtVi}</p>`),
 });
 function lapTrinh(q, ngon) {
-  const c = ngon === 'python' ? '#' : '//'; const CHO = `${c} ── ĐỀ CHO SẴN — KHÔNG SỬA ──`; const VIET = `${c} ── VIẾT LỜI GIẢI CỦA BẠN Ở ĐÂY ──`;
+  const c = ['python', 'bash'].includes(ngon) ? '#' : '//'; const CHO = `${c} ── ĐỀ CHO SẴN — KHÔNG SỬA ──`; const VIET = `${c} ── VIẾT LỜI GIẢI CỦA BẠN Ở ĐÂY ──`;
   return { kind: 'CODE', points: q.points, prompt: B(q.en, q.vi), language: ngon, starterCode: [CHO, gon(q.cho), '', VIET, gon(q.viet), '', CHO, gon(q.chay), ''].join('\n'), expectedOutput: q.ket_qua, sampleSolution: `${gon(q.giai)}\n`, rubric: rubric(q.rubric) };
 }
 const HUONG_DAN = {

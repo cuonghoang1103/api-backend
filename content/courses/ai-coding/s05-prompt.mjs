@@ -585,6 +585,17 @@ src/api.mjs:3  api.mjs không gọi thẳng kho, phải đi qua dich-vu.mjs
 src/api.mjs:32  trả lỗi bằng { loi: MA }, không dùng success/message
 src/api.mjs:31  so sánh bằng ===, không dùng ==
 3 chỗ lệch khuôn</div>
+<p>The script <code>thu.mjs</code>, if you want to repeat this:</p>
+<pre><code class="language-javascript">import { server } from './src/api.mjs';
+import { datLich } from './src/dich-vu.mjs';
+datLich({ phong: 'A1', nguoiDat: 'binh', ngay: '2026-12-28', batDau: 540, ketThuc: 600 });
+await new Promise((xong) =&gt; server.listen(0, xong));
+const goc = 'http://localhost:' + server.address().port;
+for (const id of ['1', '99']) {
+  const r = await fetch(goc + '/lich/' + id, { headers: { authorization: 'Bearer phien-an' } });
+  console.log('GET /lich/' + id, r.status, await r.text());
+}
+server.close();</code></pre>
 <p>Read the results slowly:</p>
 <ul>
 <li><strong>All 9 tests are green.</strong> No test asks about the new route, so they say nothing.</li>
@@ -762,6 +773,17 @@ src/api.mjs:3  api.mjs không gọi thẳng kho, phải đi qua dich-vu.mjs
 src/api.mjs:32  trả lỗi bằng { loi: MA }, không dùng success/message
 src/api.mjs:31  so sánh bằng ===, không dùng ==
 3 chỗ lệch khuôn</div>
+<p>Script <code>thu.mjs</code>, nếu bạn muốn tự làm lại:</p>
+<pre><code class="language-javascript">import { server } from './src/api.mjs';
+import { datLich } from './src/dich-vu.mjs';
+datLich({ phong: 'A1', nguoiDat: 'binh', ngay: '2026-12-28', batDau: 540, ketThuc: 600 });
+await new Promise((xong) =&gt; server.listen(0, xong));
+const goc = 'http://localhost:' + server.address().port;
+for (const id of ['1', '99']) {
+  const r = await fetch(goc + '/lich/' + id, { headers: { authorization: 'Bearer phien-an' } });
+  console.log('GET /lich/' + id, r.status, await r.text());
+}
+server.close();</code></pre>
 <p>Hãy đọc kết quả thật chậm:</p>
 <ul>
 <li><strong>Cả 9 test đều xanh.</strong> Không test nào hỏi về route mới, nên chúng không nói gì cả.</li>

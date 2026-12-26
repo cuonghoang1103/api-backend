@@ -6,6 +6,7 @@
  * KHÔNG backtick trần trong content; mã mẫu đi qua bash()/js()/json()/out() của ./_chung.mjs, khai báo thành const.
  */
 import { bash, js, json, out, tl, phim, bai, giai, Q } from './_chung.mjs';
+import baiJavaSpring from './s01b-java-spring.mjs';
 
 /* ═════════════ 1.1 — Điều hướng ═════════════ */
 const P_DIEU_HUONG = [
@@ -948,5 +949,6 @@ export default {
     { title: '1.4 — Extensions worth installing — and the security risk of extensions|||1.4 — Extension đáng cài — và rủi ro bảo mật của extension', slug: 'ide-1-4-extension', type: 'LESSON', isFreePreview: true, description: 'Danh sách extension ngắn theo ID, góc hacker: Prettier giả tên (2023) và repo bài test tuyển dụng tự chạy khi mở; Workspace Trust và Restricted Mode thử thật.', content: L4(true) + L4(false) },
     { title: '1.5 — Lab: A timed keyboard-only task list in the sample Express + React app|||1.5 — Lab: Danh sách việc làm bằng bàn phím có bấm giờ trong ứng dụng Express + React mẫu', slug: 'ide-1-5-lab', type: 'LESSON', isFreePreview: true, description: 'Ticket thật 11 việc trên labflow-mini (đổi tên, tách hàm, chuyển file, đa con trỏ, route + test mới, chạy từ Run and Debug), đạt khi dưới 15 phút không chạm chuột.', content: L5(true) + L5(false) },
     { title: '1.6 — Chapter 1 quiz|||1.6 — Kiểm tra Chương 1', slug: 'ide-1-6-quiz', type: 'QUIZ', isFreePreview: true, description: 'Mười câu tình huống về điều hướng, đa con trỏ, cài đặt nhóm, task/launch và Workspace Trust, có giải thích.', content: L6(true) + L6(false), quiz: { timeLimitSeconds: 900, questions: QUIZ1 } },
+    ...baiJavaSpring,   // 1.7 + 1.8 thêm 26/12/2026
   ],
 };

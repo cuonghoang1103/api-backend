@@ -14,6 +14,12 @@ import s00b from './ai-coding/s00b-nen-tang.mjs';
 import s01 from './ai-coding/s01-lam-viec-voi-agent.mjs';
 import s02 from './ai-coding/s02-kiem-chung.mjs';
 import s03 from './ai-coding/s03-hoc-voi-ai.mjs';
+import s04 from './ai-coding/s04-ngoai-cua-so-chat.mjs';
+import s05 from './ai-coding/s05-prompt.mjs';
+import s06 from './ai-coding/s06-tool-mcp.mjs';
+import s07 from './ai-coding/s07-ngu-canh.mjs';
+import s08 from './ai-coding/s08-do-va-quy-trinh.mjs';
+import s09 from './ai-coding/s09-du-an-cuoi.mjs';
 
 /** Bài ĐÃ SOẠN (sNN.lessons, cùng slug) thay bài khung cùng slug; bài chưa soạn giữ khung. Tiêu đề/mô tả chương lấy từ khung (seeder neo chương bằng slug bài đầu). */
 const ghep = (sec, soan) => { const m = new Map(soan.lessons.map((l) => [l.slug, l])); for (const l of soan.lessons) if (!sec.lessons.some((x) => x.slug === l.slug)) throw new Error(`ai-coding: bài soạn ${l.slug} không có trong khung`); return { ...sec, lessons: sec.lessons.map((l) => m.get(l.slug) ?? l) }; };
@@ -102,5 +108,5 @@ export default {
     requirements: 'Biết lập trình cơ bản (JavaScript/TypeScript là tốt nhất), dùng được terminal và Git ở mức commit/push. Chưa cần biết gì về AI. Nên học trước khoá Git và Node.js.',
     documentsNote: 'Tài liệu chính: docs.claude.com (Claude Code) • docs.github.com/copilot • modelcontextprotocol.io • OWASP Top 10 for LLM Applications • github.com/gitleaks/gitleaks. Model, giá và giới hạn đổi nhanh — mỗi bài ghi mốc thời gian đã kiểm. Tài nguyên tra cứu: Từ điển lệnh AI & đồ nghề dev (/tu-dien-lenh/nhom/ai-dev) để tra nhanh cú pháp, ví dụ bấm là chép, output mẫu và lỗi hay gặp • Từ điển lệnh đầy đủ (/tu-dien-lenh) cho hơn 700 lệnh Linux, macOS, Windows, git, docker, cloud.',
   },
-  sections: [ghep(ghep(K[0], s00), s00b), ghep(K[1], s01), ghep(K[2], s02), ghep(K[3], s03), ...K.slice(4)],
+  sections: [ghep(ghep(K[0], s00), s00b), ghep(K[1], s01), ghep(K[2], s02), ghep(K[3], s03), ghep(K[4], s04), ghep(K[5], s05), ghep(K[6], s06), ghep(K[7], s07), ghep(K[8], s08), ghep(K[9], s09), ...K.slice(10)],
 };

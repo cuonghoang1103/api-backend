@@ -19,6 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { ganLoiHoc } from './academy-loi-hoc.mjs';
 
 export const MUC0_FLM_TITLE = 'Section 0 — Official FLM syllabus (school framework)|||Mục 0 — Khung môn học chính thức theo syllabus FLM';
 
@@ -43,7 +44,7 @@ export async function ganMuc0Flm(spec, specFile) {
   const muc0 = (await napNeuCo(path.join(dir, '_muc0-flm', `${ma}.mjs`))).filter((s) => !daCo(s));
   // KHOÁ FLM trọn (chương ↔ buổi, slide đặt đúng buổi, thi, tài liệu) — academy-khoa-flm.mjs — thắng
   // chương slide rời (academy-slide-flm.mjs, chỉ dùng cho môn có Mục 0 làm tay).
-  const khoa = await napNeuCo(path.join(dir, '_khoa-flm', `${ma}.mjs`));
+  const khoa = await ganLoiHoc(await napNeuCo(path.join(dir, '_khoa-flm', `${ma}.mjs`)), dir, ma);
   // Môn trường KHÔNG công bố syllabus ⇒ khoá TỰ SOẠN (agent, theo content/academy/_HOP-DONG-TU-SOAN.md) ở _tu-soan/.
   const tuSoan = khoa.length ? [] : await napNeuCo(path.join(dir, '_tu-soan', `${ma}.mjs`));
   const slide = (khoa.length ? khoa : tuSoan.length ? tuSoan : await napNeuCo(path.join(dir, '_slide-flm', `${ma}.mjs`))).filter((s) => !daCo(s));

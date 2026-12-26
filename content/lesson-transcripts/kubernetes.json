@@ -7139,7 +7139,7 @@
         {"t":1021.9,"vi":"Bài sau, Bài 3.5: lab chương ba, theo một request đi qua mọi tầng mạng."}
       ]
     },
-    "k8s-3-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/03-service-va-mang/03-05-lab-chuong-3-lan-theo-request-moc-3-14b3f967.mp4","durationSec":1384.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5ad9efc5fa30f9e2","etag":"15d53ecb234b3fc7fbbebf1c69f135c8","kichThuoc":100739681,"giay":1390,"goc":1797503464426,"noiDung":"cd8f6ae7f08415ff"},
+    "k8s-3-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/03-service-va-mang/03-05-lab-chuong-3-lan-theo-request-moc-3-22253224.mp4","durationSec":1384.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5ad9efc5fa30f9e2","etag":"7d2d9587e80c5b8191e855f4078e76cb","kichThuoc":105614888,"giay":1390,"goc":1798260993000,"noiDung":"c30817c02b259261"},
       "parts": [
         {"t":0,"den":84.79,"ten":"Ôn Chương 3 · hôm nay · Bối cảnh SWP391 & OJT · 6 trạm mạng"},
         {"t":84.79,"den":211.83,"ten":"Bạn đang ở đâu trong cụm: 5 chặng & 6 thành phần"},

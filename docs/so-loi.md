@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 26/12/2026 — Hạ tầng (Mac) — máy đứng, con trỏ xoay mãi khi chạy hàng soạn bài (MACNGHEN2612)
+- **Triệu chứng:** chủ máy không điều khiển được Mac; tải 1 phút khoảng 51, 167 tiến trình nền, swap 8 GB.
+- **Nguyên nhân:** trần số lượt chỉ đếm lượt Gemini; các vòng soát, nghiệm thu, mở thử bằng Chrome chạy ngoài trần nên cộng dồn. Mỗi lượt Gemini còn tự mở thêm một bộ phân tích Dart.
+- **Cách sửa:** dừng hết, mở lại đúng 3 lượt tính cả soát và mở thử; tải trên 12 hoặc RAM trống dưới 35 % thì không mở thêm.
+- **Ảnh hưởng:** chủ máy mất khoảng 10 phút; vài lượt sửa bài dở phải làm lại, không mất bài đã xong.
+- **Bài học:** trần phải tính mọi việc cùng dùng một máy. Kiểm giờ phải in tải máy, không chỉ RAM và ổ đĩa.
+
 ### 25/12/2026 — Cả web — máy không dùng card đồ hoạ thì cuộn giật, dù tuyết và robot rất nhẹ (LOPMO2512)
 - **Triệu chứng:** chủ web lướt trên máy khác thấy "lag lag giật giật". Giả lập Chrome vẽ bằng phần mềm: 12 tới 35% khung trên 25 ms khi cuộn; mọi loại máy có card đồ hoạ, kể cả CPU chậm 4 lần, đều gần 0%.
 - **Nguyên nhân:** `backdrop-filter: blur()` của thanh trên cùng (`layout/nav/nav.module.css`) và tám nhãn tên ở làng (`agentWorld.css`): lớp mờ phải tính lại ở mỗi khung khi trang trượt. Tuyết hay robot chỉ làm nặng thêm vì nằm phía sau lớp đó.

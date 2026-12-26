@@ -45,7 +45,7 @@ export default {
     'k8s-0-3-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/00-vi-sao-kubernetes/00-05-lab-0-kiem-toan-cum-cuc-bo-4675b64d.mp4' }, defaultVideoTrack: 'VI'},
     'k8s-1-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/01-pod-va-kubectl/01-05-lab-chuong-1-cuu-manifest-moc-1-e379ccac.mp4' }, defaultVideoTrack: 'VI'},
     'k8s-2-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/02-deployment/02-05-lab-chuong-2-luot-phat-hanh-moc-2-3cdd2e51.mp4' }, defaultVideoTrack: 'VI'},
-    'k8s-3-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/03-service-va-mang/03-05-lab-chuong-3-lan-theo-request-moc-3-14b3f967.mp4' }, defaultVideoTrack: 'VI'},
+    'k8s-3-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/03-service-va-mang/03-05-lab-chuong-3-lan-theo-request-moc-3-22253224.mp4' }, defaultVideoTrack: 'VI'},
     'k8s-4-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/04-cau-hinh-va-bi-mat/04-05-lab-cau-hinh-bi-mat-1648b473.mp4' }, defaultVideoTrack: 'VI'},
     'k8s-5-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/05-luu-tru-va-ung-dung-co-trang-thai/05-05-lab-532bbe25.mp4' }, defaultVideoTrack: 'VI'},
     'k8s-6-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/06-suc-khoe-tai-nguyen-va-co-gian/06-05-lab-e499f288.mp4' }, defaultVideoTrack: 'VI'},

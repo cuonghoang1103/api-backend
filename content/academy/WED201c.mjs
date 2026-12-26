@@ -7,6 +7,7 @@
  * Seed: node scripts/academy-seed-course.mjs --file ./content/academy/WED201c.mjs --apply
  */
 import { daSoan } from './wed201c/_da-soan.mjs';
+import { boSung, nenWeb } from './wed201c/boSungNen.mjs';
 
 export default {
   semester: { code: 'FPTU_Hola3', name: 'Kỳ 3', ordinal: 5 },
@@ -24,7 +25,7 @@ export default {
     requirements: 'Tiên quyết: không có. Cần một trình duyệt hiện đại (Chrome/Firefox/Edge), một trình soạn thảo (VS Code khuyên dùng), Internet, và tài khoản Coursera để học các MOOC bắt buộc.',
     documentsNote: 'Học liệu chính: bộ Coursera "Web Design for Everybody" (Univ. of Michigan): Introduction to HTML5, Introduction to CSS3, Interactivity with JavaScript, Advanced Styling with Responsive Design, Web Design for Everybody Capstone. Công cụ: trình duyệt + VS Code. Luyện tập: track Code Lab JavaScript. Kèm file syllabus gốc WED201c.pdf.',
   },
-  sections: daSoan([
+  sections: boSung(daSoan([
     /* ══════════════════ MỤC 0 ══════════════════ */
     {
       title: 'Section 0 — Introduction & Study Guide|||Mục 0 — Giới thiệu môn học & Hướng dẫn học',
@@ -203,7 +204,7 @@ export default {
 <span class="eyebrow">Chapter 1 · Lesson 1.1</span>
 <h2>HTML5 — the skeleton of a page</h2>
 <p class="lead">HTML marks up content with <strong>tags</strong>. A tag like <span class="badge">&lt;p&gt;</span>…<span class="badge">&lt;/p&gt;</span> wraps a paragraph; the browser reads these and builds the page. HTML5 adds <em>semantic</em> tags that describe meaning, not just looks.</p>
-<pre><span class="tok-keyword">&lt;!DOCTYPE html&gt;</span>
+<pre><code class="language-html"><span class="tok-keyword">&lt;!DOCTYPE html&gt;</span>
 <span class="tok-keyword">&lt;html&gt;</span>
   <span class="tok-keyword">&lt;head&gt;</span><span class="tok-keyword">&lt;title&gt;</span>My Page<span class="tok-keyword">&lt;/title&gt;</span><span class="tok-keyword">&lt;/head&gt;</span>
   <span class="tok-keyword">&lt;body&gt;</span>
@@ -719,7 +720,7 @@ export default {
 <pre><code class="language-css"><span class="tok-function">.row</span> {
   <span class="tok-keyword">display</span>: flex;
   <span class="tok-keyword">justify-content</span>: space-between;  <span class="tok-comment">/* spread along the row */</span>
-  <span class="tok-keyword">align-items</span>: center;            <span class="tok-comment">/* center across it */</span>
+  <span class="tok-keyword">align-items</span>: center;            <span class="tok-comment">/* center from top to bottom */</span>
 }</code></pre>
 <div class="lz-stack">
   <div class="lz-layer"><b>Flexbox</b> — line items up in a row/column, distribute space, align them. Perfect for navbars, card rows, toolbars.</div>
@@ -740,7 +741,7 @@ export default {
 <pre><code class="language-css"><span class="tok-function">.row</span> {
   <span class="tok-keyword">display</span>: flex;
   <span class="tok-keyword">justify-content</span>: space-between;  <span class="tok-comment">/* dàn theo hàng */</span>
-  <span class="tok-keyword">align-items</span>: center;            <span class="tok-comment">/* căn giữa theo chiều ngang */</span>
+  <span class="tok-keyword">align-items</span>: center;            <span class="tok-comment">/* căn giữa theo chiều dọc */</span>
 }</code></pre>
 <div class="lz-stack">
   <div class="lz-layer"><b>Flexbox</b> — xếp các mục thành hàng/cột, phân bổ khoảng trống, căn chúng. Hoàn hảo cho navbar, hàng thẻ, thanh công cụ.</div>
@@ -1970,5 +1971,5 @@ body { color: var(--text); background: var(--bg); }</code></pre>
         }
       ]
     },
-  ]),
+  ]), nenWeb),
 };

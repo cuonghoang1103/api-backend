@@ -12,6 +12,7 @@
  * Document_GuideLines/ — every lesson names the exact file.
  */
 import { bi } from './_slides.mjs';
+import { A11 } from './loiDiNgan.mjs';
 import topics from './assignment-topics.mjs';
 import guide from './assignment-guide.mjs';
 import { WALKS, TAILS } from './assignment-slides.mjs';
@@ -758,7 +759,7 @@ export default {
   description: 'Bài tập nhóm chiếm 20% điểm môn (CLO2–9): 5 sinh viên, 8 sản phẩm, nhận đề tuần 2 và thuyết trình tuần 9. Đề tài TP1 & TP2 đầy đủ, hướng dẫn làm từng deliverable theo đúng template Wiegers, phân công nhóm 5 người, kế hoạch 8 tuần, ngân hàng câu hỏi thầy kiểm tra tiến độ, bài mẫu end-to-end và bảng tự kiểm trước khi nộp.',
   // Each lesson opens with its slide deck (assignment-slides.mjs); the long-form
   // reference text written in this file follows underneath it.
-  lessons: [A1, ...topics, A4, A5, ...guide, A9, A10].map((l) =>
+  lessons: [A1, ...topics, A4, A5, ...guide, A9, A10, A11].map((l) =>
     WALKS[l.slug] || TAILS[l.slug]
       ? { ...l, content: [WALKS[l.slug], l.content, TAILS[l.slug]].filter(Boolean).join('\n') }
       : l,

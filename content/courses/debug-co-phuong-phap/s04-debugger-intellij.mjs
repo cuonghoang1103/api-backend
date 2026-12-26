@@ -11,5 +11,6 @@ import B4 from './s04/dbg-4-4-spring.mjs';
 import B5 from './s04/dbg-4-5-remote-jvm.mjs';
 import B6 from './s04/dbg-4-6-lab.mjs';
 import B7 from './s04/dbg-4-7-quiz.mjs';
+import { themVSCode } from './s04/_vscode.mjs';   // 26/12/2026: khối "Làm trên VS Code" ở 4.1–4.6
 
-export default [B1, B2, B3, B4, B5, B6, B7];
+export default [B1, B2, B3, B4, B5, B6, B7].map(themVSCode);

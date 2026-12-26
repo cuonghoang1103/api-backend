@@ -1,0 +1,18 @@
+{
+"3bdbbde945534714": "This course is for people who can write HTML and CSS but whose pages still feel like something is missing. Every lesson follows one rhythm: look at a sample, guess how it was made, type it yourself, compare, fix, then say why it works. You study hierarchy, white space, type and color; copy buttons and cards by hand until they match pixel for pixel; build shadows, paper and metal in CSS; make buttons that feel alive; draw a robot in SVG; drop snow and fireworks on Canvas; and measure and keep everything smooth on slow machines. The labs use no AI, with three levels of hints and a solution you open last. Each chapter adds a piece to your own product, so you finish with a page in your own style and a design journal to open in an interview.",
+"50e58a1059d676f0": "You can write basic HTML and CSS (Flexbox, Grid) and a little JavaScript. No React until Chapter 10 and no Blender until Chapter 9. No talent for drawing needed. Take Web Foundations first or alongside this course.",
+"021ba52ee81b0a48": "Look at an interface and name what makes it beautiful; rebuild it from an empty file, pixel for pixel; choose type, color and spacing with a system of your own; make shadows, materials and shapes in CSS; create motion that has life and a reason; draw and animate an SVG character; build particle effects on Canvas; measure and keep a page smooth on slow machines; package the work as documented React components; talk about your own interface for two minutes in an interview.",
+"c965b8d272fc418e": "What this course is, how to learn without leaning on AI, getting your tools ready, and starting to train your eye.",
+"d8f02997af01abe8": "See why a screen looks beautiful or messy: hierarchy, white space, type, color, contrast.",
+"eb8ac17f13cef2c2": "Rebuild real interfaces from an empty file, pixel for pixel, then grade yourself.",
+"86228c92ee9d6473": "Shadow, light, paper, metal, neon: surfaces that feel real without using images.",
+"fcceb152d1036f92": "From animation principles to a spring you write yourself: interfaces that move for a reason.",
+"cfcbc5366846d0e1": "How the browser draws a frame, why pages stutter, how to measure the culprit and stay smooth even on slow machines.",
+"734082ee5528ac07": "From a few basic shapes to a character that blinks, waves and changes expression.",
+"c0a041a29e642a9a": "Snow, wind, fireworks: thousands of particles that still run smoothly.",
+"3c99ee45ba436461": "Characters, copy, sound, holidays: interfaces that feel like someone is there.",
+"02b02aba780e3f38": "From a CSS tilt card to an object you can rotate, and knowing when a pre-rendered image is enough.",
+"4b739a7b24e0febc": "Turn beautiful pieces into reusable ones: tokens, React components, light and dark themes, two languages, documentation.",
+"2f94c48e083f3364": "From copying samples to having taste: collect, choose, set rules, redo many times.",
+"21f54c1df837f37e": "A personal page made by hand from an empty file, with a design journal, and how to talk about it."
+}

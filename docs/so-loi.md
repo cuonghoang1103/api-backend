@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 26/12/2026 — Khoá học — khoá nháp mới thêm làm đỏ bộ kiểm trước khi deploy (KHOANHAP2612)
+- **Triệu chứng:** gộp khoá "Tự tay làm giao diện đẹp" (DRAFT) vào nhánh deploy thì `npm test` đỏ: `bangHoc.test.ts`, `moTaEn.test.ts`, `khoaDaSoan.khai.test.ts`.
+- **Nguyên nhân:** khoá mới chỉ có tệp nội dung, chưa khai ở ba chỗ đi kèm: nhánh học (`src/config/bangHoc.ts`), bản tiếng Anh của phần mô tả (`content/courses-en/<slug>.json`), nhãn đang soạn (`content/courses/_dang-soan.json`).
+- **Cách sửa:** khai đủ ba chỗ (commit cùng mục này). Bảng học chỉ hiện khoá PUBLISHED nên khoá nháp không lộ ra.
+- **Ảnh hưởng:** không ai thấy, chặn được trước khi lên web.
+- **Bài học:** thêm khoá mới thì khai ba chỗ này ngay lúc tạo khung và chạy ba phép kiểm trên, đừng đợi tới lúc gộp để deploy.
+
 ### 26/12/2026 — Hạ tầng (Mac) — máy đứng, con trỏ xoay mãi khi chạy hàng soạn bài (MACNGHEN2612)
 - **Triệu chứng:** chủ máy không điều khiển được Mac; tải 1 phút khoảng 51, 167 tiến trình nền, swap 8 GB.
 - **Nguyên nhân:** trần số lượt chỉ đếm lượt Gemini; các vòng soát, nghiệm thu, mở thử bằng Chrome chạy ngoài trần nên cộng dồn. Mỗi lượt Gemini còn tự mở thêm một bộ phân tích Dart.

@@ -98,6 +98,7 @@ export const NHANH: readonly Nhanh[] = [
       { slug: 'nextjs', vaiTro: 'chinh' },
       { slug: 'tailwind-css', vaiTro: 'chinh' },
       { slug: 'ux-ui-for-developers', vaiTro: 'mo-rong' },
+      { slug: 'tu-tay-lam-giao-dien', vaiTro: 'mo-rong' },
       { slug: 'seo-analytics', vaiTro: 'de-sau' },
       { slug: 'react-native', vaiTro: 'de-sau', ghiChu: 'Khi tới MMA301.' },
     ],

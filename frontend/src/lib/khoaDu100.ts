@@ -34,6 +34,9 @@
  * giải lại độc lập, sửa câu sai, cân độ dài phương án; spring-boot và kubernetes-admin-cka có thêm đủ đề PT1–3 / PE / FE.
  * 26/12/2026: azure-devops và jenkins-gitlab-ci lên XANH: đủ đề PT1–3 / PE / FE, Code Lab riêng của khoá phủ mọi chương (mỗi khoá 50 đề, soát độc lập).
  * Chương 12 của hai khoá là dự án cuối, không có quiz riêng.
+ * 26/12/2026 (đêm) GỠ sáu khoá vì thêm bài chưa có video, có video thì gắn lại ĐÚNG MÀU CŨ: front-end-web-development-with-react (xanh; bài 11.6),
+ * object-oriented-programming (xanh; bài Java từ số 0), spring-boot (xanh; 3.0, 5.7, 8.7, 9.9, 14.8), introduction-to-databases (xanh; bài sang PostgreSQL),
+ * software-requirements (xanh; A.11), software-development-project (đỏ; R.1 tới R.5).
  */
 export type MauDone = 'xanh' | 'do';
 
@@ -52,17 +55,13 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'authentication': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '77/77 bài có video giọng mới · Code Lab 77 bài · quiz 13 chương · đề FE/PE/PT' },
   'data-structures-and-algorithms': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '110/110 bài có video giọng mới · CSD201 · Code Lab 66 bài · quiz 19 · 33 đề FE, 55 đề PE' },
   'dsa-interview': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '54/54 bài có video giọng mới · Code Lab 196 đề · quiz 12 chương · đề FE/PE/PT' },
-  'front-end-web-development-with-react': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '44/44 bài có video giọng mới · FER202 · Code Lab 132 bài · quiz 18 · 11 đề FE, 25 đề PE' },
   'git': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '102/102 bài có video giọng mới · Code Lab 160 đề · quiz 18 chương · đề FE/PE/PT' },
-  'introduction-to-databases': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '91/91 bài có video giọng mới · DBI202 · Code Lab 102 bài · quiz 16 · 32 đề FE, 11 đề PE' },
   'networking-for-developers': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '80/80 bài có video giọng mới · Code Lab ở cả 15 chương · quiz 15 chương · đề FE/PE/PT' },
   'nodejs': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '96/96 bài có video giọng mới · Code Lab 114 bài · quiz 18 chương · đề FE/PE/PT' },
   'server-side-development-nodejs-express-mongodb': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '38/38 bài có video giọng mới · SDN302 · Code Lab 35 bài · quiz 8 chương · 7 đề FE, 25 đề PE' },
-  'software-requirements': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '132/132 bài có video giọng mới · SWR302 · Code Lab 131 bài · quiz 13 · 29 đề FE, 33 đề PE' },
   'software-testing': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '95/95 bài có video giọng mới · SWT301 · Code Lab 77 bài · quiz 19 · 25 đề FE, 32 đề PE' },
   'typescript': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '86/86 bài có video giọng mới · Code Lab 83 bài · quiz 17 chương · đề FE/PE/PT' },
   'web-foundations': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '92/92 bài có video giọng mới · Code Lab 67 bài · quiz 16 · đề FE/PE/PT' },
-  'object-oriented-programming': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '92/92 bài có video giọng mới · PRO192 · Code Lab 52 bài, 155 đề · quiz 21 · 37 đề FE, 28 đề PE' },
   'testing': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '68/68 bài có video giọng mới · Code Lab 60 bài · quiz 13 chương · đề FE/PE/PT' },
   'api-design': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '77/77 bài có video giọng mới · Code Lab 78 bài · quiz 13 chương · đề FE/PE/PT' },
   'operating-systems': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '94/94 bài có video giọng mới · OSG202 · Code Lab 56 bài, 208 đề · quiz 23 · 29 đề FE, 4 đề PE' },
@@ -71,7 +70,6 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'docker': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '98/98 bài có video giọng mới · Code Lab 160 đề · quiz 17 chương · đề FE/PE/PT' },
   'github-actions': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '89/89 bài có video giọng mới · Code Lab 130 đề · quiz 16 chương · đề FE/PE/PT' },
   'linux-bash': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '97/97 bài giảng có video giọng mới · Code Lab 180 đề · quiz 19 chương · đề FE/PE/PT' },
-  'spring-boot': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '122/122 bài giảng có video giọng mới · Code Lab 169 đề · quiz 22 chương · đề FE/PE/PT' },
   'kubernetes-admin-cka': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '54/54 bài giảng có video giọng mới · Code Lab Kubernetes 160 đề · quiz 13 chương · đề FE/PE/PT' },
   'azure-devops': { mau: 'xanh', ngay: '26/12/2026', ghiChu: '53/53 bài giảng có video giọng mới · Code Lab 25 bài, 50 đề · quiz 12 chương · đề FE/PE/PT' },
   'jenkins-gitlab-ci': { mau: 'xanh', ngay: '26/12/2026', ghiChu: '53/53 bài giảng có video giọng mới · Code Lab 25 bài, 50 đề · quiz 12 chương · đề FE/PE/PT' },
@@ -88,7 +86,6 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'interview-prep': { mau: 'do', ngay: '23/12/2026', ghiChu: '55/55 bài giảng có video giọng mới' },
   'java-web-application-development': { mau: 'do', ngay: '23/12/2026', ghiChu: '104/104 bài giảng có video giọng mới' },
   'multiplatform-mobile-app-development': { mau: 'do', ngay: '23/12/2026', ghiChu: '32/32 bài giảng có video giọng mới' },
-  'software-development-project': { mau: 'do', ngay: '23/12/2026', ghiChu: '67/67 bài giảng có video giọng mới' },
   'web-development-project': { mau: 'do', ngay: '23/12/2026', ghiChu: '31/31 bài giảng có video giọng mới' },
   'java-core-chuyen-sau': { mau: 'do', ngay: '23/12/2026', ghiChu: '68/68 bài có video giọng mới' },
   'log-tu-a-den-z': { mau: 'do', ngay: '23/12/2026', ghiChu: '124/124 bài giảng có video giọng mới' },

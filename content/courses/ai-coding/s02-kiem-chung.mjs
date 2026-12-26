@@ -29,7 +29,8 @@ export default {
 <p>A <strong>diff</strong> is the list of lines added (<code>+</code>) and removed (<code>-</code>) between two versions. A <strong>review</strong> is reading that diff to decide whether to accept it. Whoever accepts it is responsible for it. When your lecturer asks "why is this line here?", "the AI wrote it" does not answer the question.</p>
 
 <h3>The repo for this chapter</h3>
-<p>Chapter 2 uses the <code>datlich</code> repo from Section 0 (study-room booking), extended with a store, a service and an API. If your copy differs, make a separate folder for this chapter. You need Node 22 and no packages. Names in the code are Vietnamese: <code>phong</code> = room, <code>nguoiDat</code> = person who booked, <code>ngay</code> = day, <code>batDau</code>/<code>ketThuc</code> = start/end in minutes, <code>datLich</code> = book, <code>doiGio</code> = change time. Create <code>package.json</code> with <code>"type": "module"</code> and the script <code>"test": "node --test"</code>, then these files.</p>
+<p>The <code>datlich</code> you built in <a href="/courses/ai-coding/learn?lessonSlug=ai-0-3-du-an-lab">lesson 0.3</a> and changed in chapter 1 keeps almost everything in <code>src/server.mjs</code>. Chapter 2 uses another version of the same application: the same clash rule, but split into layers like a Spring Boot project, plus a simulated login, a day field and a length limit.</p>
+<p><strong>Where to start:</strong> make a new folder, for example <code>datlich-tang</code>, next to the old repo. The old repo stays untouched. Every lesson in chapter 2, and lessons 3.2 and 3.3, starts from exactly the files printed below. You need Node 22 and no packages. Names in the code are Vietnamese: <code>phong</code> = room, <code>nguoiDat</code> = person who booked, <code>ngay</code> = day, <code>batDau</code>/<code>ketThuc</code> = start/end in minutes, <code>datLich</code> = book, <code>doiGio</code> = change time. Create <code>package.json</code> with <code>"type": "module"</code> and the script <code>"test": "node --test"</code>, then these files.</p>
 <p><code>src/lich.mjs</code>: the rules about time.</p>
 <pre><code class="language-javascript">// Giờ tính bằng phút trong ngày: 9h = 540. Một lịch dài tối đa 120 phút.
 export const TOI_DA_PHUT = 120;
@@ -100,7 +101,7 @@ export const server = createServer(async (req, res) =&gt; {
     return tra(500, { loi: 'LOI_MAY_CHU' });
   }
 });</code></pre>
-<p><code>test/dat-lich.test.mjs</code>, next to <code>test/lich.test.mjs</code> from Section 0. In <code>src/lich.mjs</code>, <code>trungLich</code> is the fixed version that uses <code>&lt;</code>.</p>
+<p><code>test/dat-lich.test.mjs</code>, next to <code>test/lich.test.mjs</code> copied unchanged from lesson 0.3 (three tests about clashes).</p>
 <pre><code class="language-javascript">import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { datLich } from '../src/dich-vu.mjs';
@@ -342,7 +343,7 @@ $ git diff --stat goc -- src
  src/api.mjs     |  6 +++++-
  src/dich-vu.mjs | 14 +++++++++++++-
  2 files changed, 18 insertions(+), 2 deletions(-)</div>
-<p>The diff now touches two files in <code>src</code>, both in scope. The four review tests stay in the repo, so the old bugs cannot come back quietly.</p>
+<p>The diff now touches two files in <code>src</code>, both in scope. The four review tests stay in the repo, so the old bugs cannot come back quietly. Other ways to undo with git are in <a href="/courses/ai-coding/learn?lessonSlug=ai-1-4-git-voi-agent">lesson 1.4</a>.</p>
 
 <h3>try/catch is not always wrong</h3>
 <p>Do not turn four smells into four bans. <code>api.mjs</code> has a <code>try/catch</code> too, and it is right: it maps known errors to the proper code, prints unknown ones and returns 500. The question to ask is <em>after the catch, can the caller still tell that something failed?</em> The AI version also did something right: it checked the owner before changing. A good review points out what is right and what is wrong, with evidence.</p>
@@ -406,7 +407,8 @@ $ git diff --stat goc -- src
 <p><strong>Diff</strong> là danh sách những dòng bị thêm (dấu <code>+</code>) và bị bỏ (dấu <code>-</code>) giữa hai phiên bản. <strong>Review</strong> là đọc diff để quyết định có nhận thay đổi đó hay không. Người bấm nhận là người chịu trách nhiệm. Khi thầy cô hỏi "vì sao dòng này ở đây", câu "AI viết" không trả lời được câu hỏi.</p>
 
 <h3>Repo dùng cho chương này</h3>
-<p>Chương 2 dùng repo <code>datlich</code> đã gặp ở Mục 0, thêm phần kho lịch, dịch vụ và API. Nếu bản <code>datlich</code> của bạn khác, hãy tạo một thư mục riêng cho chương này. Bạn cần Node 22, không cần cài gói nào. Tạo <code>package.json</code> có <code>"type": "module"</code> và script <code>"test": "node --test"</code>, rồi tạo các tệp sau.</p>
+<p>Bản <code>datlich</code> bạn dựng ở <a href="/courses/ai-coding/learn?lessonSlug=ai-0-3-du-an-lab">bài 0.3</a> và sửa trong chương 1 gom gần hết mã vào <code>src/server.mjs</code>. Chương 2 dùng một bản khác của cùng ứng dụng: vẫn luật trùng giờ đó, nhưng chia thành tầng như đồ án Spring Boot, và có thêm đăng nhập giả lập, ngày, giới hạn độ dài.</p>
+<p><strong>Chỗ bắt đầu:</strong> tạo thư mục mới, ví dụ <code>datlich-tang</code>, cạnh repo cũ. Không cần sửa repo cũ. Mọi bài của chương 2, cùng bài 3.2 và 3.3, xuất phát từ đúng các tệp in dưới đây. Bạn cần Node 22, không cần cài gói nào. Tạo <code>package.json</code> có <code>"type": "module"</code> và script <code>"test": "node --test"</code>, rồi tạo các tệp sau.</p>
 <p><code>src/lich.mjs</code>: luật về giờ.</p>
 <pre><code class="language-javascript">// Giờ tính bằng phút trong ngày: 9h = 540. Một lịch dài tối đa 120 phút.
 export const TOI_DA_PHUT = 120;
@@ -477,7 +479,7 @@ export const server = createServer(async (req, res) =&gt; {
     return tra(500, { loi: 'LOI_MAY_CHU' });
   }
 });</code></pre>
-<p><code>test/dat-lich.test.mjs</code>, đặt cạnh <code>test/lich.test.mjs</code> của Mục 0. Ở <code>src/lich.mjs</code>, hàm <code>trungLich</code> là bản đã sửa dấu <code>&lt;</code>.</p>
+<p><code>test/dat-lich.test.mjs</code>, đặt cạnh <code>test/lich.test.mjs</code> chép y nguyên từ bài 0.3 (ba test về trùng giờ).</p>
 <pre><code class="language-javascript">import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { datLich } from '../src/dich-vu.mjs';
@@ -719,7 +721,7 @@ $ git diff --stat goc -- src
  src/api.mjs     |  6 +++++-
  src/dich-vu.mjs | 14 +++++++++++++-
  2 files changed, 18 insertions(+), 2 deletions(-)</div>
-<p>Diff còn hai tệp trong <code>src</code>, đều đúng phạm vi. Bốn test review ở lại trong repo, nên lỗi cũ không quay lại được một cách âm thầm.</p>
+<p>Diff còn hai tệp trong <code>src</code>, đều đúng phạm vi. Bốn test review ở lại trong repo, nên lỗi cũ không quay lại được một cách âm thầm. Các cách hoàn tác khác bằng git có ở <a href="/courses/ai-coding/learn?lessonSlug=ai-1-4-git-voi-agent">bài 1.4</a>.</p>
 
 <h3>Không phải cứ có try/catch là sai</h3>
 <p>Đừng biến bốn mùi thành bốn điều cấm. <code>api.mjs</code> cũng có <code>try/catch</code>, và nó đúng: nó đổi lỗi đã biết thành mã phù hợp, còn lỗi lạ thì ghi ra và trả 500. Câu cần hỏi là <em>sau khi bắt lỗi, người gọi có còn biết là đã có lỗi không?</em> Bản AI cũng có chỗ làm đúng, ví dụ nó kiểm người đặt trước khi đổi. Review tốt là chỉ ra cả chỗ đúng lẫn chỗ sai, kèm bằng chứng.</p>
@@ -792,7 +794,7 @@ $ git diff --stat goc -- src
 <p>Writing the test first helps in three ways. You have to think the requirement through. The agent gets a command that tells it whether it is done. And in a disagreement, both sides have something that runs. This way of working is called <strong>TDD</strong> (test-driven development): red, green, then tidy the code.</p>
 
 <h3>Step 1: write the terms and watch them fail</h3>
-<p>The new requirement: <em>each person may book at most 2 slots per day</em>. Before writing tests, list the questions an implementer would have to guess. Which booking is refused? With what error? What about another day? Another person? Each question becomes a test. From the tag <code>goc</code>, create a branch with <code>git checkout -b gioi-han goc</code> and write <code>test/gioi-han.test.mjs</code>. The names say: the third booking on the same day is refused and the store is unchanged; another day is allowed; another person is allowed.</p>
+<p>The new requirement: <em>each person may book at most 2 slots per day</em>. Before writing tests, list the questions an implementer would have to guess. Which booking is refused? With what error? What about another day? Another person? Each question becomes a test. From the tag <code>goc</code> made in lesson 2.1 (the layered version), create a branch with <code>git checkout -b gioi-han goc</code> and write <code>test/gioi-han.test.mjs</code>. The names say: the third booking on the same day is refused and the store is unchanged; another day is allowed; another person is allowed.</p>
 <pre><code class="language-javascript">import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { datLich } from '../src/dich-vu.mjs';
@@ -1036,7 +1038,7 @@ not ok 2 - chặt: hỏi đúng lỗi nào
 <p>Test viết trước có ba lợi ích. Bạn phải nghĩ rõ yêu cầu. Agent có một lệnh để tự biết đã xong hay chưa. Và khi có tranh cãi, hai bên có một thứ chạy được để nhìn vào. Cách làm này có tên là <strong>TDD</strong> (test-driven development, phát triển dựa trên test): đỏ, xanh, rồi dọn lại mã.</p>
 
 <h3>Bước 1: viết điều khoản và nhìn nó đỏ</h3>
-<p>Yêu cầu mới: <em>mỗi người đặt tối đa 2 lịch trong một ngày</em>. Trước khi viết test, hãy tự hỏi những câu mà một người thực hiện sẽ phải đoán. Lịch thứ mấy bị từ chối? Báo lỗi gì? Sang ngày khác thì sao? Người khác thì sao? Mỗi câu thành một test. Từ tag <code>goc</code>, tạo nhánh mới bằng <code>git checkout -b gioi-han goc</code>, rồi viết <code>test/gioi-han.test.mjs</code>:</p>
+<p>Yêu cầu mới: <em>mỗi người đặt tối đa 2 lịch trong một ngày</em>. Trước khi viết test, hãy tự hỏi những câu mà một người thực hiện sẽ phải đoán. Lịch thứ mấy bị từ chối? Báo lỗi gì? Sang ngày khác thì sao? Người khác thì sao? Mỗi câu thành một test. Từ tag <code>goc</code> của bài 2.1 (bản chia tầng), tạo nhánh mới bằng <code>git checkout -b gioi-han goc</code>, rồi viết <code>test/gioi-han.test.mjs</code>:</p>
 <pre><code class="language-javascript">import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { datLich } from '../src/dich-vu.mjs';
@@ -1288,7 +1290,7 @@ not ok 2 - chặt: hỏi đúng lỗi nào
 <p>Section 0 showed that a model writes what is <em>likely</em> to come next, not what has been checked. If arrays have <code>map</code>, <code>filter</code> and <code>flatMap</code>, then <code>groupBy</code> sounds very reasonable. If another library has <code>timeout</code>, this one probably does too. Invented names <strong>follow naming patterns</strong>, so you cannot spot them just by reading. Ask the machine or the documentation.</p>
 
 <h3>Kind 1: the function does not exist, and running shows it</h3>
-<p>The task on <code>datlich</code>: count bookings per room. The code is an <strong>illustration</strong> written by the author; the output is real.</p>
+<p>Start from the tag <code>goc</code> of lesson 2.1. The task: count bookings per room. The file <code>src/thong-ke.mjs</code> below is an <strong>illustration</strong> written by the author; the output is real.</p>
 <pre><code class="language-javascript">import { tatCa } from './kho.mjs';
 
 // Đếm số lịch của mỗi phòng.
@@ -1488,7 +1490,7 @@ ignore-scripts = false</div>
 <p>Mục 0 đã cho thấy mô hình viết thứ <em>có khả năng</em> đi tiếp, không phải thứ đã được kiểm. Nếu mảng có <code>map</code>, <code>filter</code>, <code>flatMap</code> thì <code>groupBy</code> nghe rất hợp lý. Nếu thư viện khác có <code>timeout</code> thì hàm này chắc cũng có. Tên bịa thường <strong>hợp quy luật đặt tên</strong>, nên bạn không thể nhận ra chỉ bằng cách đọc. Phải hỏi máy hoặc hỏi tài liệu.</p>
 
 <h3>Kiểu 1: hàm không có, chạy là lộ</h3>
-<p>Việc giao trên repo <code>datlich</code>: đếm số lịch của mỗi phòng. Bản sau là <strong>ví dụ minh họa</strong> do người soạn viết; kết quả chạy là thật.</p>
+<p>Bắt đầu từ tag <code>goc</code> của bài 2.1. Việc giao: đếm số lịch của mỗi phòng. Tệp <code>src/thong-ke.mjs</code> sau là <strong>ví dụ minh họa</strong> do người soạn viết; kết quả chạy là thật.</p>
 <pre><code class="language-javascript">import { tatCa } from './kho.mjs';
 
 // Đếm số lịch của mỗi phòng.
@@ -1698,7 +1700,7 @@ ignore-scripts = false</div>
 <p>AI does what you ask. "Add viewing and cancelling a booking" does not say who may view or cancel. The missing part does not break the program either, so no red error points at it. The security company Veracode gave more than 100 models 80 coding tasks with security traps and reported flaws in about <strong>45%</strong> of cases. When you read that number, remember that the tasks were chosen around known weaknesses and that Veracode sells scanning tools. The practical conclusion still holds: security needs its own reading pass.</p>
 
 <h3>The diff to review</h3>
-<p>The task: <em>"Add viewing and cancelling a booking by id."</em> Create a branch from <code>goc</code> and add this line at the end of <code>src/kho.mjs</code>: <code>export const xoa = (id) =&gt; { ds = ds.filter((l) =&gt; l.id !== id); };</code> (<code>xoa</code> = delete). The API part below is an <strong>illustration</strong> written by the author:</p>
+<p>The task: <em>"Add viewing and cancelling a booking by id."</em> In lesson 1.1 you added cancelling to the single-file version, which had no login. The layered version does, and that raises a new question. Create a branch from the tag <code>goc</code> of lesson 2.1 and add this line at the end of <code>src/kho.mjs</code>: <code>export const xoa = (id) =&gt; { ds = ds.filter((l) =&gt; l.id !== id); };</code> (<code>xoa</code> = delete). The API part below is an <strong>illustration</strong> written by the author:</p>
 <div class="out">$ git diff goc -- src/api.mjs
 diff --git a/src/api.mjs b/src/api.mjs
 index b2a9be4..13623a9 100644
@@ -1953,7 +1955,7 @@ src/api.mjs:39:    return tra(500, { loi: 'LOI_MAY_CHU', chiTiet: e.stack });</d
 <p>AI làm theo điều bạn yêu cầu. Câu "thêm chức năng xem và hủy lịch" không nói ai được xem, ai được hủy. Phần bị thiếu cũng không làm chương trình hỏng, nên không có lỗi đỏ nào nhắc nó. Hãng bảo mật Veracode cho hơn 100 mô hình làm 80 bài lập trình có bẫy bảo mật, và báo cáo rằng khoảng <strong>45%</strong> trường hợp mã sinh ra có lỗ hổng. Khi đọc con số này, nên nhớ đó là bộ bài được chọn quanh các lỗi đã biết, và Veracode bán công cụ quét. Dù vậy, kết luận thực hành vẫn đúng: bảo mật phải là một lượt đọc riêng.</p>
 
 <h3>Diff cần rà</h3>
-<p>Việc giao: <em>"Thêm xem chi tiết và hủy một lịch theo id."</em> Tạo nhánh từ <code>goc</code>, thêm vào cuối <code>src/kho.mjs</code> dòng <code>export const xoa = (id) =&gt; { ds = ds.filter((l) =&gt; l.id !== id); };</code>. Phần API dưới đây là <strong>ví dụ minh họa</strong> do người soạn viết:</p>
+<p>Việc giao: <em>"Thêm xem chi tiết và hủy một lịch theo id."</em> Ở bài 1.1 bạn đã thêm hủy lịch cho bản một tệp, khi đó ứng dụng chưa có đăng nhập. Bản chia tầng thì có, nên xuất hiện một câu hỏi mới. Tạo nhánh từ tag <code>goc</code> của bài 2.1, thêm vào cuối <code>src/kho.mjs</code> dòng <code>export const xoa = (id) =&gt; { ds = ds.filter((l) =&gt; l.id !== id); };</code>. Phần API dưới đây là <strong>ví dụ minh họa</strong> do người soạn viết:</p>
 <div class="out">$ git diff goc -- src/api.mjs
 diff --git a/src/api.mjs b/src/api.mjs
 index b2a9be4..13623a9 100644
@@ -2217,7 +2219,7 @@ src/api.mjs:39:    return tra(500, { loi: 'LOI_MAY_CHU', chiTiet: e.stack });</d
 <p>There is data on this. Anthropic ran a randomised trial with 52 developers, mostly junior, who were learning a new Python library. The group with AI averaged <strong>50%</strong> on the quiz afterwards; the group that coded by hand averaged <strong>67%</strong>. The largest gap was on debugging questions. But inside the AI group, people who asked in order to <em>understand</em> (concepts, reasons, then doing it themselves) still scored high. It is a small study that measured people right after the task, so do not stretch it too far. The useful point is that how you use AI matters more than whether you use it.</p>
 
 <h3>Code that is suspicious because it is so short</h3>
-<p>The task on <code>datlich</code> (a new branch from <code>goc</code>): <em>"Write a function that returns the free time slots of a room on a given day."</em> The code is an <strong>illustration</strong> written by the author (<code>khungTrong</code> = free slots, <code>moCua</code>/<code>dongCua</code> = opening/closing time):</p>
+<p>The task on <code>datlich</code> (a new branch from the tag <code>goc</code> of lesson 2.1): <em>"Write a function that returns the free time slots of a room on a given day."</em> The code is an <strong>illustration</strong> written by the author (<code>khungTrong</code> = free slots, <code>moCua</code>/<code>dongCua</code> = opening/closing time):</p>
 <pre><code class="language-javascript">import { tatCa } from './kho.mjs';
 
 // Các khoảng còn trống của một phòng trong ngày, từ 8h (480) tới 21h (1260).
@@ -2387,7 +2389,7 @@ Tool and date: (tool name, version), 27 December 2026</div>
 <p>Có số liệu cho chuyện này. Anthropic làm một thử nghiệm ngẫu nhiên với 52 lập trình viên, phần lớn mới vào nghề, học một thư viện Python mới. Nhóm được dùng AI đạt trung bình <strong>50%</strong> ở bài kiểm sau đó, nhóm tự viết đạt <strong>67%</strong>. Khoảng cách lớn nhất nằm ở câu hỏi gỡ lỗi. Nhưng trong nhóm dùng AI, những người hỏi để <em>hiểu</em> (hỏi khái niệm, hỏi vì sao, rồi tự làm) vẫn đạt điểm cao. Đây là một nghiên cứu nhỏ, đo ngay sau khi làm, nên đừng suy rộng quá. Điều đáng mang về là: cách dùng quan trọng hơn việc có dùng hay không.</p>
 
 <h3>Đoạn mã đáng ngờ vì quá gọn</h3>
-<p>Việc giao trên <code>datlich</code> (nhánh mới từ <code>goc</code>): <em>"Viết hàm trả về các khoảng giờ còn trống của một phòng trong ngày."</em> Bản sau là <strong>ví dụ minh họa</strong> do người soạn viết:</p>
+<p>Việc giao trên <code>datlich</code> (nhánh mới từ tag <code>goc</code> của bài 2.1): <em>"Viết hàm trả về các khoảng giờ còn trống của một phòng trong ngày."</em> Bản sau là <strong>ví dụ minh họa</strong> do người soạn viết:</p>
 <pre><code class="language-javascript">import { tatCa } from './kho.mjs';
 
 // Các khoảng còn trống của một phòng trong ngày, từ 8h (480) tới 21h (1260).

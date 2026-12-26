@@ -24,6 +24,10 @@ import fe from './dbi202/fe.mjs';
 // 🎬 Hai mục chữa đề (PE / FE) — NẰM NGOÀI bộ sinh flm-nguon/DBI202/gen, sửa tay ở ./dbi202/chuaDe*.mjs.
 import chuaDePe from './dbi202/chuaDePe.mjs';
 import chuaDeFe from './dbi202/chuaDeFe.mjs';
+// 📖 Phần đọc đầy đủ cho 9 bài cốt lõi + mục 🐘 PostgreSQL đặt cạnh T-SQL ở Chương 5–8, + bài nối sang Spring Boot — viết tay, SQL Postgres chạy thật (26/12/2026)
+import CB from './dbi202/coBan.mjs';
+import SS from './dbi202/songSong.mjs';
+import sangPg from './dbi202/sangPostgres.mjs';
 import { themLab } from './dbi202/_lab-bo-sung.mjs'; // 06/12/2026: lab theo chương + đề PE bổ sung (scratchpad agy-a-lab-dbi202)
 
 export default {
@@ -80,6 +84,7 @@ export default {
   <div class="lz-stage">Performance</div>
   <div class="lz-node"><div class="lz-badge">8</div><div class="lz-nbody"><div class="lz-ntitle">Indexing &amp; optimization</div><div class="lz-nsub">Make queries fast · transactions</div></div></div>
 </div>
+${CB.gioiThieu.en}
 <div class="callout ok">Databases are learned by querying. Every chapter here links to hands-on SQL exercises — run every query yourself and watch the rows come back.</div>
 <a class="link-card codelab" href="/code-lab/sql?ref=%2Fcourses%2Fintroduction-to-databases%2Flearn&reflabel=DBI202%20%E2%80%94%20Database%20Systems#module-406" target="_blank" rel="noopener">
   <span class="lc-ico">🗄️</span>
@@ -106,6 +111,7 @@ export default {
   <div class="lz-stage">Hiệu năng</div>
   <div class="lz-node"><div class="lz-badge">8</div><div class="lz-nbody"><div class="lz-ntitle">Chỉ mục &amp; tối ưu</div><div class="lz-nsub">Truy vấn nhanh · giao dịch</div></div></div>
 </div>
+${CB.gioiThieu.vi}
 <div class="callout ok">Cơ sở dữ liệu học bằng cách truy vấn. Mỗi chương ở đây link tới bài tập SQL thực hành — tự chạy mọi truy vấn và xem các dòng trở về.</div>
 <a class="link-card codelab" href="/code-lab/sql?ref=%2Fcourses%2Fintroduction-to-databases%2Flearn&reflabel=DBI202%20%E2%80%94%20Database%20Systems#module-406" target="_blank" rel="noopener">
   <span class="lc-ico">🗄️</span>
@@ -145,6 +151,7 @@ export default {
   </tbody>
 </table>
 <p><strong>The syllabus gives a question type only for the Progress Tests</strong> (&ldquo;Multiple choices; Marked by Computer&hellip;&rdquo;, the cell itself is truncated in the official export). It publishes no question count for anything, and says nothing about the final exam's format.</p>
+${CB.dieuKien.en}
 <div class="callout warn">Three gates, not two. (1) Attend ≥ 80% of slots to be allowed to sit the final. (2) <strong>All four on-going components have completion criterion &gt; 0</strong> &mdash; a zero on the Assignment, on any Lab, on the Practical Exam or on a Progress Test fails the subject by itself. (3) Final exam ≥ <strong>4.0</strong> and weighted average ≥ <strong>5.0</strong>. Note where the marks are: <strong>60% of the grade (Assignment + Labs + PE) is you writing SQL</strong>. Memorising syntax is not enough — you must query fluently. The labs and the SQL practice track are your rehearsal; lesson 9.1 is the PE playbook.</div>
 </div>
 <div class="ml-vi">
@@ -170,6 +177,7 @@ export default {
   </tbody>
 </table>
 <p><strong>Syllabus chỉ nêu dạng câu hỏi cho Progress Test</strong> (&ldquo;Multiple choices; Marked by Computer&hellip;&rdquo;, chính ô này bị cắt trong bản xuất chính thức). Nó không công bố số câu cho bất kỳ cột nào, và không nói gì về format bài thi cuối kỳ.</p>
+${CB.dieuKien.vi}
 <div class="callout warn">Ba cửa, không phải hai. (1) Dự ≥ 80% số slot mới được thi cuối kỳ. (2) <strong>Cả bốn thành phần quá trình đều có điều kiện hoàn thành &gt; 0</strong> — một điểm 0 ở Assignment, ở một bài Lab, ở PE hay một Progress Test là tự nó đánh trượt môn. (3) Thi cuối ≥ <strong>4,0</strong> và trung bình có trọng số ≥ <strong>5,0</strong>. Để ý điểm nằm ở đâu: <strong>60% điểm môn (Assignment + Lab + PE) là bạn viết SQL</strong>. Thuộc cú pháp là chưa đủ — phải truy vấn thành thạo. Các lab và track luyện SQL là buổi diễn tập; bài 9.1 là giáo án luyện PE.</div>
 </div>
 `,
@@ -190,6 +198,7 @@ export default {
   <div class="lz-step">Connect to your local server</div>
   <div class="lz-step">Create a database &amp; run a query</div>
 </div>
+${CB.caiDat.en}
 <a class="link-card exphub" href="/exp-hub/dbi202-cai-dat-sql-server?ref=%2Fcourses%2Fintroduction-to-databases%2Flearn&reflabel=DBI202%20%E2%80%94%20Database%20Systems" target="_blank" rel="noopener">
   <span class="lc-ico">🛠️</span>
   <span class="lc-body"><span class="lc-title">Install SQL Server &amp; SSMS</span><span class="lc-sub">Step-by-step with official download links — on Exp Hub.</span></span>
@@ -206,6 +215,7 @@ export default {
   <div class="lz-step">Kết nối tới server cục bộ</div>
   <div class="lz-step">Tạo database &amp; chạy một truy vấn</div>
 </div>
+${CB.caiDat.vi}
 <a class="link-card exphub" href="/exp-hub/dbi202-cai-dat-sql-server?ref=%2Fcourses%2Fintroduction-to-databases%2Flearn&reflabel=DBI202%20%E2%80%94%20Database%20Systems" target="_blank" rel="noopener">
   <span class="lc-ico">🛠️</span>
   <span class="lc-body"><span class="lc-title">Cài SQL Server &amp; SSMS</span><span class="lc-sub">Từng bước kèm link tải chính chủ — trên Exp Hub.</span></span>
@@ -240,6 +250,7 @@ export default {
   <div class="lz-layer"><b>Recovery</b> — logs and backups survive crashes without losing committed data.</div>
   <div class="lz-layer"><b>Querying</b> — ask questions declaratively in SQL; the DBMS figures out how.</div>
 </div>
+${CB.csdl.en}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>The three-level architecture &amp; data independence.</b> ANSI-SPARC splits a DBMS into three layers: the <em>physical</em> level (how bytes sit on disk), the <em>logical</em> level (tables and relationships), and the <em>external</em> level (per-user views). This separation gives <b>data independence</b> — you can add an index or reorganise storage without rewriting a single query. That decoupling is the quiet reason applications survive decades of schema evolution. <em>Textbooks list DBMS benefits but rarely name the architecture that delivers them.</em></div>
 <div class="note-ct">SQL Server, MySQL, PostgreSQL and Oracle are all relational DBMSs. This course uses SQL Server, but the concepts transfer to all of them.</div>
 </div>
@@ -254,6 +265,7 @@ export default {
   <div class="lz-layer"><b>Phục hồi</b> — log và backup sống sót sự cố mà không mất dữ liệu đã commit.</div>
   <div class="lz-layer"><b>Truy vấn</b> — hỏi một cách khai báo bằng SQL; DBMS tự tính cách làm.</div>
 </div>
+${CB.csdl.vi}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Kiến trúc ba mức &amp; độc lập dữ liệu.</b> ANSI-SPARC chia DBMS thành ba tầng: mức <em>vật lý</em> (byte nằm trên đĩa thế nào), mức <em>logic</em> (bảng và liên kết), và mức <em>ngoài</em> (view riêng từng người dùng). Sự tách biệt này cho <b>độc lập dữ liệu</b> — bạn có thể thêm chỉ mục hay tổ chức lại lưu trữ mà không phải viết lại một truy vấn nào. Đó là lý do thầm lặng khiến ứng dụng sống sót qua hàng chục năm tiến hóa lược đồ. <em>Giáo trình liệt kê lợi ích DBMS nhưng hiếm khi gọi tên kiến trúc tạo ra chúng.</em></div>
 <div class="note-ct">SQL Server, MySQL, PostgreSQL và Oracle đều là DBMS quan hệ. Môn này dùng SQL Server, nhưng khái niệm chuyển được sang tất cả.</div>
 </div>
@@ -289,6 +301,7 @@ export default {
   <div class="lz-layer"><b>Referential integrity</b> — a foreign key must point to a row that exists; the DBMS enforces it.</div>
 </div>
 <div class="diagram">Student(<b>id</b>, name, classId) ── classId → ── Class(<b>id</b>, name)</div>
+${CB.quanHe.en}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Super keys, candidate keys &amp; surrogate vs natural.</b> A <em>super key</em> is any column set that is unique; a <em>candidate key</em> is a minimal super key (remove any column and it stops being unique). A table can have several candidate keys — you pick one as the primary key. Real teams then debate <b>natural keys</b> (a meaningful column like email) versus <b>surrogate keys</b> (a meaningless auto-increment / IDENTITY id). Surrogates usually win because natural values change and break every foreign key that copied them. <em>The syllabus teaches PK/FK; the key hierarchy and this design choice are what interviews probe.</em></div>
 <div class="note-ct">Here <span class="badge">Student.classId</span> is a foreign key to <span class="badge">Class.id</span>. You cannot enrol a student in a class that does not exist — that is referential integrity at work.</div>
 </div>
@@ -302,6 +315,7 @@ export default {
   <div class="lz-layer"><b>Toàn vẹn tham chiếu</b> — khóa ngoại phải trỏ tới một hàng tồn tại; DBMS đảm bảo điều này.</div>
 </div>
 <div class="diagram">Student(<b>id</b>, name, classId) ── classId → ── Class(<b>id</b>, name)</div>
+${CB.quanHe.vi}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Siêu khóa, khóa dự tuyển &amp; khóa nhân tạo vs tự nhiên.</b> <em>Siêu khóa</em> là bất kỳ tập cột nào có tính duy nhất; <em>khóa dự tuyển</em> là siêu khóa tối tiểu (bỏ cột nào cũng mất tính duy nhất). Một bảng có thể có nhiều khóa dự tuyển — bạn chọn một làm khóa chính. Rồi các đội thật tranh luận giữa <b>khóa tự nhiên</b> (cột có ý nghĩa như email) và <b>khóa nhân tạo</b> (id tự tăng / IDENTITY vô nghĩa). Khóa nhân tạo thường thắng vì giá trị tự nhiên hay đổi và làm hỏng mọi khóa ngoại đã sao chép nó. <em>Giáo trình dạy PK/FK; còn phân cấp khóa và lựa chọn thiết kế này là thứ phỏng vấn hay hỏi.</em></div>
 <div class="note-ct">Ở đây <span class="badge">Student.classId</span> là khóa ngoại tới <span class="badge">Class.id</span>. Bạn không thể ghi danh sinh viên vào lớp không tồn tại — đó là toàn vẹn tham chiếu vào việc.</div>
 </div>
@@ -574,6 +588,7 @@ SET NULL → <b>thất bại ở đây</b>, vì Enrol.sid là một phần khoá
 </div>
 <div class="diagram">[Student] ──&lt;enrols&gt;── [Course]   (N:M → needs a junction table Enrollment)</div>
 <div class="pitfall"><b>Key rule:</b> a many-to-many relationship cannot be stored directly. You resolve it into a <strong>junction table</strong> holding the two foreign keys — e.g. Enrollment(studentId, courseId).</div>
+${CB.er.en}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Weak entities &amp; the extended ER (ISA).</b> Some entities cannot be identified on their own — an <em>OrderLine</em> only makes sense inside an <em>Order</em>. That is a <b>weak entity</b>: it borrows part of its key from a stronger identifying owner (drawn with a double rectangle). The Enhanced ER model adds <b>specialization/generalization</b> — an <em>ISA</em> hierarchy where Employee splits into Manager and Engineer, much like a subclass. <em>Basic ER covers entities and relationships; weak entities and ISA are what you need to model real, layered domains.</em></div>
 <a class="link-card exphub" href="/exp-hub/dbi202-cai-dat-sql-server?ref=%2Fcourses%2Fintroduction-to-databases%2Flearn&reflabel=DBI202%20%E2%80%94%20Database%20Systems" target="_blank" rel="noopener">
   <span class="lc-ico">✏️</span>
@@ -593,6 +608,7 @@ SET NULL → <b>thất bại ở đây</b>, vì Enrol.sid là một phần khoá
 </div>
 <div class="diagram">[Student] ──&lt;ghi danh&gt;── [Course]   (N:M → cần bảng trung gian Enrollment)</div>
 <div class="pitfall"><b>Luật then chốt:</b> liên kết nhiều-nhiều không thể lưu trực tiếp. Bạn giải nó thành một <strong>bảng trung gian</strong> giữ hai khóa ngoại — vd Enrollment(studentId, courseId).</div>
+${CB.er.vi}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Thực thể yếu &amp; ER mở rộng (ISA).</b> Vài thực thể không thể tự định danh — một <em>OrderLine</em> (dòng đơn hàng) chỉ có nghĩa bên trong một <em>Order</em>. Đó là <b>thực thể yếu</b>: nó mượn một phần khóa từ một chủ định danh mạnh hơn (vẽ bằng hình chữ nhật kép). Mô hình ER nâng cao thêm <b>chuyên biệt hóa/tổng quát hóa</b> — một phân cấp <em>ISA</em> nơi Employee tách thành Manager và Engineer, giống như lớp con. <em>ER cơ bản dạy thực thể và liên kết; thực thể yếu và ISA mới là thứ cần để mô hình các miền thực có phân tầng.</em></div>
 <a class="link-card exphub" href="/exp-hub/dbi202-cai-dat-sql-server?ref=%2Fcourses%2Fintroduction-to-databases%2Flearn&reflabel=DBI202%20%E2%80%94%20Database%20Systems" target="_blank" rel="noopener">
   <span class="lc-ico">✏️</span>
@@ -1307,6 +1323,7 @@ product_id → unit_price &nbsp; <em>(cũng chỉ một phần khoá)</em><br>
     <tr><td><span class="badge">CHECK</span></td><td>a custom rule (age ≥ 16)</td></tr>
   </tbody>
 </table>
+${CB.ddl.en}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Referential actions — what happens when a parent is deleted.</b> A foreign key does more than reject bad data; you can tell it how to react. <span class="badge">ON DELETE CASCADE</span> deletes the child rows too; <span class="badge">ON DELETE SET NULL</span> orphans them safely; the default <span class="badge">NO ACTION</span> blocks the delete. The same applies to <span class="badge">ON UPDATE</span>. Choosing wrong is dangerous — an unintended CASCADE can wipe a chain of tables in one statement. <em>The syllabus declares foreign keys; production databases live or die by which referential action you attach to them.</em></div>
 <a class="link-card codelab" href="/code-lab/sql?ref=%2Fcourses%2Fintroduction-to-databases%2Flearn&reflabel=DBI202%20%E2%80%94%20Database%20Systems#module-412" target="_blank" rel="noopener">
   <span class="lc-ico">🏗️</span>
@@ -1335,6 +1352,7 @@ product_id → unit_price &nbsp; <em>(cũng chỉ một phần khoá)</em><br>
     <tr><td><span class="badge">CHECK</span></td><td>một luật tùy chỉnh (age ≥ 16)</td></tr>
   </tbody>
 </table>
+${CB.ddl.vi}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Hành động tham chiếu — chuyện gì xảy ra khi xóa hàng cha.</b> Khóa ngoại không chỉ từ chối dữ liệu sai; bạn có thể bảo nó phản ứng thế nào. <span class="badge">ON DELETE CASCADE</span> xóa luôn các hàng con; <span class="badge">ON DELETE SET NULL</span> để chúng mồ côi an toàn; mặc định <span class="badge">NO ACTION</span> chặn việc xóa. Tương tự với <span class="badge">ON UPDATE</span>. Chọn sai thì nguy hiểm — một CASCADE ngoài ý muốn có thể xóa sạch một chuỗi bảng trong một câu lệnh. <em>Giáo trình khai báo khóa ngoại; CSDL thật sống chết bởi hành động tham chiếu bạn gắn vào chúng.</em></div>
 <a class="link-card codelab" href="/code-lab/sql?ref=%2Fcourses%2Fintroduction-to-databases%2Flearn&reflabel=DBI202%20%E2%80%94%20Database%20Systems#module-412" target="_blank" rel="noopener">
   <span class="lc-ico">🏗️</span>
@@ -1391,6 +1409,7 @@ id <span class="tok-type">UNIQUEIDENTIFIER DEFAULT NEWID</span>()       <span cl
 
 <div class="pitfall"><b>IDENTITY values are consumed even by rolled-back transactions.</b> If an insert fails, that number is gone forever and your ids will have gaps. That is by design — gaps are not corruption. Never use "the maximum id" as a count, and never expose IDENTITY values as sequential public references (customers notice that invoice #431 followed #430 and infer your volume).</div>
 
+${SS.kieu.en}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Types decide how many rows fit on a page.</b> SQL Server reads and writes 8 KB pages. A row of 100 bytes gives ~80 rows per page; padding the same row to 400 bytes with over-sized <span class="badge">CHAR</span> and <span class="badge">NVARCHAR(MAX)</span> columns gives ~20 — so a full table scan needs four times as many disk reads, and four times as much cache to hold the hot data. Choosing narrow types is a performance decision long before it is a tidiness decision. <em>Beyond syllabus because the course treats types as syntax, while their real effect is on the I/O count that determines query speed (lesson 8.1).</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-2-1-so" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -1444,6 +1463,7 @@ id <span class="tok-type">UNIQUEIDENTIFIER DEFAULT NEWID</span>()       <span cl
 
 <div class="pitfall"><b>Giá trị IDENTITY bị tiêu thụ ngay cả bởi giao dịch bị huỷ.</b> Nếu một lệnh chèn thất bại, con số đó mất vĩnh viễn và dãy id của bạn sẽ có lỗ hổng. Đó là thiết kế cố ý — lỗ hổng không phải hỏng dữ liệu. Đừng bao giờ lấy "id lớn nhất" làm số lượng, và đừng phơi giá trị IDENTITY ra ngoài dưới dạng mã công khai liên tiếp (khách hàng thấy hoá đơn #431 ngay sau #430 là đoán được doanh số của bạn).</div>
 
+${SS.kieu.vi}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Kiểu dữ liệu quyết định mỗi trang chứa được bao nhiêu dòng.</b> SQL Server đọc và ghi theo trang 8 KB. Một dòng 100 byte cho ~80 dòng mỗi trang; nhồi đúng dòng đó lên 400 byte bằng các cột <span class="badge">CHAR</span> quá khổ và <span class="badge">NVARCHAR(MAX)</span> thì chỉ còn ~20 — nên quét toàn bảng cần gấp bốn lần số lần đọc đĩa, và gấp bốn lần bộ nhớ đệm để giữ dữ liệu nóng. Chọn kiểu hẹp là quyết định hiệu năng, từ rất lâu trước khi nó là chuyện gọn gàng. <em>Ngoài giáo trình vì môn học coi kiểu dữ liệu là cú pháp, trong khi tác dụng thật của chúng là lên số lần vào/ra vốn quyết định tốc độ truy vấn (bài 8.1).</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-2-1-so" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -1512,6 +1532,7 @@ id <span class="tok-type">UNIQUEIDENTIFIER DEFAULT NEWID</span>()       <span cl
 
 <div class="pitfall"><b><span class="badge">DROP TABLE</span> fails while another table references it</b> — remove the child tables (or the foreign keys) first. Drop in reverse dependency order: children before parents, the mirror image of the creation order in lesson 3.4.</div>
 
+${SS.rangBuoc.en}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Schema changes belong in version control, not in SSMS.</b> Professional teams never edit a production schema by hand: every change is a numbered migration script (<span class="badge">V007__add_email.sql</span>), committed to git, applied in order by a tool (Flyway, Liquibase, EF Migrations, Prisma Migrate) that records which scripts have run. That gives every environment the same schema, makes the change reviewable, and gives you a rollback plan. <em>Beyond syllabus because the lab has you type DDL interactively, while the first thing a real job will ask is "where is the migration?".</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-3-3-rang-buoc-cot" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -1577,6 +1598,7 @@ id <span class="tok-type">UNIQUEIDENTIFIER DEFAULT NEWID</span>()       <span cl
 
 <div class="pitfall"><b><span class="badge">DROP TABLE</span> thất bại khi còn bảng khác tham chiếu tới nó</b> — hãy xoá bảng con (hoặc các khoá ngoại) trước. Xoá theo thứ tự phụ thuộc ngược lại: con trước cha sau, đúng ảnh gương của thứ tự tạo bảng ở bài 3.4.</div>
 
+${SS.rangBuoc.vi}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Thay đổi lược đồ thuộc về hệ quản lý phiên bản, không phải SSMS.</b> Đội ngũ chuyên nghiệp không bao giờ sửa lược đồ trên môi trường thật bằng tay: mọi thay đổi là một script di trú có đánh số (<span class="badge">V007__add_email.sql</span>), commit vào git, được một công cụ (Flyway, Liquibase, EF Migrations, Prisma Migrate) chạy theo thứ tự và ghi lại script nào đã chạy. Nhờ đó mọi môi trường có cùng lược đồ, thay đổi được review, và bạn có phương án quay lui. <em>Ngoài giáo trình vì bài lab bắt bạn gõ DDL tương tác, còn câu hỏi đầu tiên của công việc thật sẽ là "script di trú đâu?".</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-3-3-rang-buoc-cot" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -1634,6 +1656,7 @@ id <span class="tok-type">UNIQUEIDENTIFIER DEFAULT NEWID</span>()       <span cl
     <tr><td>RIGHT JOIN</td><td>all right rows + matches</td></tr>
   </tbody>
 </table>
+${CB.select.en}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>How the engine actually joins.</b> &#96;JOIN&#96; is what you ask for; the optimizer decides <em>how</em>. It picks among three physical algorithms: <b>nested-loop</b> (great when one side is tiny or indexed), <b>hash join</b> (best for large unsorted tables — build a hash on one side, probe with the other), and <b>merge join</b> (unbeatable when both inputs arrive sorted on the key). Run <span class="badge">SET SHOWPLAN_ALL ON</span> or read the execution plan to see which one fired. <em>The syllabus teaches JOIN syntax; the plan behind it is why the same query is instant on one schema and a minute on another.</em></div>
 <a class="link-card codelab" href="/code-lab/sql?ref=%2Fcourses%2Fintroduction-to-databases%2Flearn&reflabel=DBI202%20%E2%80%94%20Database%20Systems#module-409" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -1659,6 +1682,7 @@ id <span class="tok-type">UNIQUEIDENTIFIER DEFAULT NEWID</span>()       <span cl
     <tr><td>RIGHT JOIN</td><td>mọi hàng phải + khớp</td></tr>
   </tbody>
 </table>
+${CB.select.vi}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Máy thực sự nối bảng thế nào.</b> &#96;JOIN&#96; là điều bạn yêu cầu; bộ tối ưu quyết định <em>cách làm</em>. Nó chọn giữa ba thuật toán vật lý: <b>nested-loop</b> (tuyệt khi một bên rất nhỏ hoặc có chỉ mục), <b>hash join</b> (tốt cho bảng lớn chưa sắp — dựng bảng băm một bên, dò bằng bên kia), và <b>merge join</b> (vô địch khi cả hai đầu vào tới đã sắp theo khóa). Chạy <span class="badge">SET SHOWPLAN_ALL ON</span> hoặc đọc execution plan để xem cái nào chạy. <em>Giáo trình dạy cú pháp JOIN; kế hoạch phía sau mới giải thích vì sao cùng một truy vấn tức thì trên lược đồ này mà mất một phút trên lược đồ khác.</em></div>
 <a class="link-card codelab" href="/code-lab/sql?ref=%2Fcourses%2Fintroduction-to-databases%2Flearn&reflabel=DBI202%20%E2%80%94%20Database%20Systems#module-409" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -1722,6 +1746,7 @@ LEFT is required so the top manager, whose <span class="badge">mgr_id</span> is 
 
 <div class="pitfall"><b>Row counts after a join are not what beginners expect.</b> An inner join can return <em>more</em> rows than either table (one order matching three order lines gives three rows) or fewer (unmatched rows vanish). Before trusting an aggregate over a join, run the join alone and count — a duplicated join is the number-one cause of "my SUM is too big".</div>
 
+${SS.noi.en}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>The three physical join algorithms.</b> Your <span class="badge">JOIN</span> keyword says <em>what</em>, not <em>how</em>; the optimiser picks one of three: <b>nested loops</b> (for each row of the small table, look up the other via an index — best when one side is tiny), <b>merge join</b> (both inputs sorted, walk them together — best when indexes already provide the order), <b>hash join</b> (build a hash table of the smaller side, probe with the larger — best for big unsorted sets). Reading which one appeared in the execution plan (lesson 8.2) tells you immediately whether the missing index is the problem. <em>Beyond syllabus because SQL is declarative, yet performance work is entirely about the physical operator that was chosen.</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-5-2-outer-join" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -1782,6 +1807,7 @@ Bắt buộc dùng LEFT để người quản lý cao nhất, vốn có <span cl
 
 <div class="pitfall"><b>Số dòng sau khi nối không như người mới hình dung.</b> Phép nối trong có thể trả về <em>nhiều</em> dòng hơn cả hai bảng (một đơn hàng khớp ba dòng chi tiết thì ra ba dòng) hoặc ít hơn (dòng không khớp biến mất). Trước khi tin một hàm tổng hợp trên phép nối, hãy chạy riêng phép nối và đếm — nối bị nhân dòng là nguyên nhân số một của "SUM của em bị to quá".</div>
 
+${SS.noi.vi}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Ba thuật toán nối vật lý.</b> Từ khoá <span class="badge">JOIN</span> của bạn nói <em>làm gì</em>, không nói <em>làm thế nào</em>; bộ tối ưu chọn một trong ba: <b>nested loops</b> (với mỗi dòng của bảng nhỏ, tra bảng kia qua chỉ mục — tốt nhất khi một phía rất bé), <b>merge join</b> (hai đầu vào đã sắp, đi song song — tốt nhất khi chỉ mục đã cho sẵn thứ tự), <b>hash join</b> (dựng bảng băm từ phía nhỏ hơn rồi dò bằng phía lớn — tốt nhất cho tập lớn chưa sắp). Đọc xem cái nào xuất hiện trong kế hoạch thực thi (bài 8.2) là biết ngay có phải thiếu chỉ mục hay không. <em>Ngoài giáo trình vì SQL là ngôn ngữ khai báo, nhưng công việc tối ưu hiệu năng lại hoàn toàn xoay quanh toán tử vật lý đã được chọn.</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-5-2-outer-join" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -1814,6 +1840,7 @@ Bắt buộc dùng LEFT để người quản lý cao nhất, vốn có <span cl
 <pre><code class="language-sql"><span class="tok-comment">-- subquery: students older than the average</span>
 <span class="tok-keyword">SELECT</span> name <span class="tok-keyword">FROM</span> Student
 <span class="tok-keyword">WHERE</span> age &gt; (<span class="tok-keyword">SELECT</span> <span class="tok-function">AVG</span>(age) <span class="tok-keyword">FROM</span> Student);</code></pre>
+${SS.gom.en}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Window functions — aggregate without collapsing rows.</b> &#96;GROUP BY&#96; folds many rows into one; a <b>window function</b> computes an aggregate <em>alongside</em> each row, keeping them all. <span class="badge">AVG(age) OVER (PARTITION BY classId)</span> shows every student next to their class average, and <span class="badge">ROW_NUMBER() OVER (ORDER BY score DESC)</span> ranks them — things a plain GROUP BY cannot do. It replaces many awkward self-joins and correlated subqueries with one clean clause. <em>The syllabus stops at GROUP BY/HAVING; window functions are the tool professionals reach for daily and rarely appear in intro courses.</em></div>
 <a class="link-card codelab" href="/code-lab/sql?ref=%2Fcourses%2Fintroduction-to-databases%2Flearn&reflabel=DBI202%20%E2%80%94%20Database%20Systems#module-408" target="_blank" rel="noopener">
   <span class="lc-ico">📊</span>
@@ -1838,6 +1865,7 @@ Bắt buộc dùng LEFT để người quản lý cao nhất, vốn có <span cl
 <pre><code class="language-sql"><span class="tok-comment">-- truy vấn con: sinh viên lớn hơn tuổi trung bình</span>
 <span class="tok-keyword">SELECT</span> name <span class="tok-keyword">FROM</span> Student
 <span class="tok-keyword">WHERE</span> age &gt; (<span class="tok-keyword">SELECT</span> <span class="tok-function">AVG</span>(age) <span class="tok-keyword">FROM</span> Student);</code></pre>
+${SS.gom.vi}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Hàm cửa sổ — tổng hợp mà không gộp mất dòng.</b> &#96;GROUP BY&#96; gộp nhiều dòng thành một; một <b>hàm cửa sổ (window function)</b> tính tổng hợp <em>bên cạnh</em> mỗi dòng, giữ lại tất cả. <span class="badge">AVG(age) OVER (PARTITION BY classId)</span> hiện mỗi sinh viên cạnh trung bình lớp của họ, và <span class="badge">ROW_NUMBER() OVER (ORDER BY score DESC)</span> xếp hạng họ — điều GROUP BY thường không làm được. Nó thay nhiều self-join và truy vấn con tương quan vụng về bằng một mệnh đề gọn. <em>Giáo trình dừng ở GROUP BY/HAVING; hàm cửa sổ là công cụ dân chuyên dùng hằng ngày và hiếm xuất hiện ở khóa nhập môn.</em></div>
 <a class="link-card codelab" href="/code-lab/sql?ref=%2Fcourses%2Fintroduction-to-databases%2Flearn&reflabel=DBI202%20%E2%80%94%20Database%20Systems#module-408" target="_blank" rel="noopener">
   <span class="lc-ico">📊</span>
@@ -1908,6 +1936,7 @@ Both are accepted; be able to produce at least one under exam pressure.</div>
 
 <div class="pitfall"><b>A scalar subquery that returns two rows raises a run-time error</b> ("Subquery returned more than 1 value"), not a compile-time one — so it can pass your test and fail on the marker's data. If uniqueness is not guaranteed, wrap it in <span class="badge">MAX()</span> or add <span class="badge">TOP 1</span> with an explicit ORDER BY.</div>
 
+${SS.long.en}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>CTEs make nested logic readable — and recursive.</b> <span class="badge">WITH ranked AS (SELECT …) SELECT * FROM ranked WHERE …</span> names a subquery instead of burying it, and several CTEs can chain. The recursive form walks hierarchies — an employee's whole management chain, a category tree, a bill of materials — with an anchor query UNION ALL a step that references the CTE itself. It is the one thing plain subqueries genuinely cannot do. <em>Beyond syllabus because DBI202 covers only inline subqueries, while CTEs are how the same logic is written in every professional codebase.</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-7-2-correlated-exists" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -1965,6 +1994,7 @@ Cả hai đều được chấp nhận; hãy chắc chắn viết được ít n
 
 <div class="pitfall"><b>Truy vấn con vô hướng trả về hai dòng sẽ báo lỗi lúc CHẠY</b> ("Subquery returned more than 1 value"), chứ không phải lúc biên dịch — nên nó có thể qua được dữ liệu thử của bạn và chết trên dữ liệu của người chấm. Nếu không chắc chắn duy nhất, hãy bọc bằng <span class="badge">MAX()</span> hoặc thêm <span class="badge">TOP 1</span> kèm ORDER BY tường minh.</div>
 
+${SS.long.vi}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>CTE làm lô-gic lồng nhau dễ đọc — và cho phép đệ quy.</b> <span class="badge">WITH ranked AS (SELECT …) SELECT * FROM ranked WHERE …</span> đặt tên cho truy vấn con thay vì chôn nó vào giữa, và nhiều CTE nối tiếp được. Dạng đệ quy đi được theo cây phân cấp — toàn bộ chuỗi quản lý của một nhân viên, cây danh mục, bảng định mức vật tư — bằng một truy vấn neo UNION ALL với một bước tham chiếu chính CTE đó. Đây là thứ duy nhất mà truy vấn con thường thật sự không làm được. <em>Ngoài giáo trình vì DBI202 chỉ dạy truy vấn con nội tuyến, trong khi CTE mới là cách viết cùng lô-gic đó trong mọi mã nguồn chuyên nghiệp.</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-7-2-correlated-exists" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -2033,6 +2063,7 @@ This is the single habit that separates people who have dropped production data 
 
 <div class="pitfall"><b>SQL Server has no <span class="badge">LIMIT</span>.</b> Use <span class="badge">TOP (n)</span>, or <span class="badge">ORDER BY … OFFSET n ROWS FETCH NEXT m ROWS ONLY</span> for paging. Writing MySQL's <span class="badge">LIMIT 10</span> in the PE is an instant syntax error — and a surprisingly common one.</div>
 
+${SS.capNhat.en}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Soft delete: in real systems, rows are rarely removed.</b> Production schemas add <span class="badge">deleted_at DATETIME2 NULL</span> and an UPDATE replaces the DELETE, with every query filtering <span class="badge">WHERE deleted_at IS NULL</span> (usually through a view). You keep the audit trail, references never break, and "undo" becomes possible — at the price of a filter everywhere and a periodic purge job. Regulated domains (finance, health) mandate this pattern. <em>Beyond syllabus because the course teaches DELETE as final, while the professional default is that data is never physically destroyed.</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-4-4-update-delete" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -2093,6 +2124,7 @@ This is the single habit that separates people who have dropped production data 
 
 <div class="pitfall"><b>SQL Server không có <span class="badge">LIMIT</span>.</b> Hãy dùng <span class="badge">TOP (n)</span>, hoặc <span class="badge">ORDER BY … OFFSET n ROWS FETCH NEXT m ROWS ONLY</span> để phân trang. Viết <span class="badge">LIMIT 10</span> kiểu MySQL trong PE là lỗi cú pháp ngay lập tức — và là lỗi phổ biến đến bất ngờ.</div>
 
+${SS.capNhat.vi}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Xoá mềm: trong hệ thống thật, dòng dữ liệu hiếm khi bị xoá.</b> Lược đồ sản xuất thêm cột <span class="badge">deleted_at DATETIME2 NULL</span> và dùng UPDATE thay cho DELETE, mọi truy vấn đều lọc <span class="badge">WHERE deleted_at IS NULL</span> (thường qua một view). Bạn giữ được dấu vết kiểm toán, các tham chiếu không bao giờ gãy, và "hoàn tác" trở nên khả thi — đổi lại phải thêm bộ lọc ở khắp nơi và một tác vụ dọn dẹp định kỳ. Các lĩnh vực bị quản lý chặt (tài chính, y tế) bắt buộc dùng khuôn này. <em>Ngoài giáo trình vì môn học dạy DELETE là dứt điểm, còn mặc định chuyên nghiệp là dữ liệu không bao giờ bị huỷ vật lý.</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-4-4-update-delete" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -2140,6 +2172,7 @@ This is the single habit that separates people who have dropped production data 
 </div>
 <pre><code class="language-sql"><span class="tok-keyword">CREATE VIEW</span> AdultStudents <span class="tok-keyword">AS</span>
   <span class="tok-keyword">SELECT</span> id, name <span class="tok-keyword">FROM</span> Student <span class="tok-keyword">WHERE</span> age &gt;= 18;</code></pre>
+${CB.lapTrinh.en}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>The &#96;inserted&#96; / &#96;deleted&#96; magic tables.</b> Inside a trigger, SQL Server exposes two virtual tables: <span class="badge">inserted</span> (the new rows) and <span class="badge">deleted</span> (the old rows) — an UPDATE shows up in both. A trigger must be written <em>set-based</em> over these, not row-by-row, or it breaks on a multi-row statement. <b>INSTEAD OF</b> triggers go further: they replace the operation entirely, which is how you make an otherwise read-only <em>view</em> updatable. <em>The syllabus lists trigger as a concept; these pseudo-tables and INSTEAD OF are what make triggers actually work in practice.</em></div>
 <a class="link-card codelab" href="/code-lab/sql?ref=%2Fcourses%2Fintroduction-to-databases%2Flearn&reflabel=DBI202%20%E2%80%94%20Database%20Systems#module-721" target="_blank" rel="noopener">
   <span class="lc-ico">⚙️</span>
@@ -2160,6 +2193,7 @@ This is the single habit that separates people who have dropped production data 
 </div>
 <pre><code class="language-sql"><span class="tok-keyword">CREATE VIEW</span> AdultStudents <span class="tok-keyword">AS</span>
   <span class="tok-keyword">SELECT</span> id, name <span class="tok-keyword">FROM</span> Student <span class="tok-keyword">WHERE</span> age &gt;= 18;</code></pre>
+${CB.lapTrinh.vi}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Hai bảng ảo &#96;inserted&#96; / &#96;deleted&#96;.</b> Bên trong một trigger, SQL Server cấp hai bảng ảo: <span class="badge">inserted</span> (các hàng mới) và <span class="badge">deleted</span> (các hàng cũ) — một UPDATE hiện ở cả hai. Trigger phải viết <em>theo tập</em> trên chúng, không phải từng hàng, nếu không sẽ hỏng với câu lệnh nhiều hàng. Trigger <b>INSTEAD OF</b> đi xa hơn: nó thay thế hẳn thao tác, đó là cách làm cho một <em>view</em> vốn chỉ đọc trở nên cập nhật được. <em>Giáo trình liệt kê trigger như một khái niệm; hai bảng ảo này và INSTEAD OF mới là thứ khiến trigger thật sự chạy được.</em></div>
 <a class="link-card codelab" href="/code-lab/sql?ref=%2Fcourses%2Fintroduction-to-databases%2Flearn&reflabel=DBI202%20%E2%80%94%20Database%20Systems#module-721" target="_blank" rel="noopener">
   <span class="lc-ico">⚙️</span>
@@ -2199,7 +2233,7 @@ This is the single habit that separates people who have dropped production data 
 <h3>When can you UPDATE through a view?</h3>
 <div class="out"><b>The view must be able to identify exactly one base row.</b> That means: it reads a single table, has no <span class="badge">DISTINCT</span>, no <span class="badge">GROUP BY</span> or aggregate, no <span class="badge">UNION</span>, and includes all NOT NULL columns without defaults if you want to insert.<br>
 <b>So:</b> <span class="badge">CREATE VIEW v_ITStaff AS SELECT eid, name, salary FROM Employee WHERE did = 20</span> is updatable ✓<br>
-<b>But</b> <span class="badge">v_StudentGrades</span> above joins three tables — SQL Server cannot know which one your UPDATE means, so it refuses (unless you write an INSTEAD OF trigger, lesson 7.4).</div>
+<b>But</b> <span class="badge">v_StudentGrades</span> above joins three tables. SQL Server accepts an UPDATE through it only when every column in SET comes from <em>one</em> base table, for example <span class="badge">SET grade = 9</span>. An UPDATE that touches two tables, an INSERT that needs two tables, and any DELETE are refused (Msg 4405), unless you write an INSTEAD OF trigger (lesson 7.4).</div>
 
 <h3>WITH CHECK OPTION — closing the escape hatch</h3>
 <div class="out"><b>Without it:</b> through <span class="badge">v_ITStaff</span> (which shows only did = 20) you run <span class="badge">UPDATE v_ITStaff SET did = 30 WHERE eid = 7</span>. The update succeeds — and the row immediately vanishes from the view. You have moved an employee out of a department you were not supposed to see.<br>
@@ -2216,6 +2250,7 @@ This is the single habit that separates people who have dropped production data 
 
 <div class="pitfall"><b>Views do not make queries faster.</b> <span class="badge">SELECT * FROM v_Big WHERE sid = 5</span> runs the view's whole query and then filters — unless the optimiser can push the predicate down, which it usually can, but not through <span class="badge">DISTINCT</span>, <span class="badge">TOP</span> or window functions. Nesting views three deep is a reliable way to produce a query nobody can optimise.</div>
 
+${SS.view.en}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Views are the seam that makes zero-downtime migrations possible.</b> To split <span class="badge">Customer</span> into <span class="badge">Customer</span> + <span class="badge">Address</span> without stopping the application: create the new tables, backfill, create a view named after the old table that joins them, point the old code at the view, migrate the code gradually, then drop the view. The database changed shape while every deployed version kept working. <em>Beyond syllabus because DBI202 presents views as convenience, while their strategic use is decoupling the schema's evolution from the application's release cycle.</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-12-3-view" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -2247,7 +2282,7 @@ This is the single habit that separates people who have dropped production data 
 <h3>Khi nào UPDATE được qua view?</h3>
 <div class="out"><b>View phải xác định được đúng một dòng ở bảng gốc.</b> Nghĩa là: nó đọc từ một bảng duy nhất, không có <span class="badge">DISTINCT</span>, không <span class="badge">GROUP BY</span> hay hàm tổng hợp, không <span class="badge">UNION</span>, và phải chứa mọi cột NOT NULL không có giá trị mặc định nếu bạn muốn chèn.<br>
 <b>Vậy nên:</b> <span class="badge">CREATE VIEW v_ITStaff AS SELECT eid, name, salary FROM Employee WHERE did = 20</span> là cập nhật được ✓<br>
-<b>Nhưng</b> <span class="badge">v_StudentGrades</span> ở trên nối ba bảng — SQL Server không thể biết lệnh UPDATE của bạn nhắm vào bảng nào, nên nó từ chối (trừ khi bạn viết một trigger INSTEAD OF, bài 7.4).</div>
+<b>Nhưng</b> <span class="badge">v_StudentGrades</span> ở trên nối ba bảng. SQL Server chỉ nhận UPDATE qua nó khi mọi cột trong SET thuộc về <em>một</em> bảng gốc, ví dụ <span class="badge">SET grade = 9</span>. UPDATE đụng hai bảng, INSERT cần ghi hai bảng, và mọi DELETE đều bị từ chối (Msg 4405), trừ khi bạn viết một trigger INSTEAD OF (bài 7.4).</div>
 
 <h3>WITH CHECK OPTION — bịt lối thoát</h3>
 <div class="out"><b>Không có nó:</b> qua <span class="badge">v_ITStaff</span> (vốn chỉ hiện did = 20) bạn chạy <span class="badge">UPDATE v_ITStaff SET did = 30 WHERE eid = 7</span>. Lệnh thành công — và dòng đó lập tức biến khỏi view. Bạn vừa chuyển một nhân viên sang phòng ban mà đáng lẽ bạn không được nhìn thấy.<br>
@@ -2264,6 +2299,7 @@ This is the single habit that separates people who have dropped production data 
 
 <div class="pitfall"><b>View không làm truy vấn nhanh hơn.</b> <span class="badge">SELECT * FROM v_Big WHERE sid = 5</span> chạy toàn bộ truy vấn của view rồi mới lọc — trừ khi bộ tối ưu đẩy được điều kiện xuống dưới, việc nó thường làm được, nhưng không xuyên qua <span class="badge">DISTINCT</span>, <span class="badge">TOP</span> hay hàm cửa sổ. Lồng view ba tầng là cách chắc chắn tạo ra một truy vấn không ai tối ưu nổi.</div>
 
+${SS.view.vi}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>View là đường nối giúp di trú không cần dừng hệ thống.</b> Muốn tách <span class="badge">Customer</span> thành <span class="badge">Customer</span> + <span class="badge">Address</span> mà không dừng ứng dụng: tạo bảng mới, lấp dữ liệu, tạo một view mang đúng tên bảng cũ để nối hai bảng lại, trỏ mã nguồn cũ vào view, chuyển dần mã nguồn, rồi mới bỏ view. Cơ sở dữ liệu đã đổi hình dạng trong khi mọi phiên bản đang chạy vẫn hoạt động. <em>Ngoài giáo trình vì DBI202 trình bày view như một tiện ích, còn công dụng chiến lược của nó là tách rời tiến hoá của lược đồ khỏi chu kỳ phát hành của ứng dụng.</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-12-3-view" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -2341,6 +2377,7 @@ This is the single habit that separates people who have dropped production data 
 
 <div class="pitfall"><b>A scalar function inside a WHERE clause runs once per row and blocks index use.</b> <span class="badge">WHERE fn_GPA(sid) &gt; 8</span> on a 100,000-row table executes the function 100,000 times and forces a full scan. Rewrite it as a join to an <em>inline table-valued</em> function, which the optimiser can expand into the outer query. This is the single most common cause of a "mysteriously slow" query in student projects.</div>
 
+${SS.proc.en}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Stored procedures were the original defence against SQL injection.</b> Parameters are typed values, never concatenated text, so <span class="badge">@name = "'; DROP TABLE Student;--"</span> is stored as a harmless string. But the protection comes from <em>parameterisation</em>, not from the procedure: build dynamic SQL with <span class="badge">EXEC('SELECT … ' + @name)</span> inside a procedure and the hole is right back. Modern applications get the same guarantee with prepared statements (<span class="badge">PreparedStatement</span> in PRJ301), which is why business logic mostly moved back into the application. <em>Beyond syllabus because the course teaches the syntax, while the security reasoning is what an interviewer asks about.</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-12-1-ham" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -2410,6 +2447,7 @@ This is the single habit that separates people who have dropped production data 
 
 <div class="pitfall"><b>Hàm vô hướng đặt trong mệnh đề WHERE chạy một lần cho mỗi dòng và chặn việc dùng chỉ mục.</b> <span class="badge">WHERE fn_GPA(sid) &gt; 8</span> trên bảng 100.000 dòng sẽ gọi hàm 100.000 lần và buộc quét toàn bảng. Hãy viết lại thành phép nối với một hàm <em>trả bảng nội tuyến</em>, thứ mà bộ tối ưu khai triển được vào truy vấn ngoài. Đây là nguyên nhân phổ biến nhất của truy vấn "tự dưng chậm" trong đồ án sinh viên.</div>
 
+${SS.proc.vi}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Thủ tục lưu trữ từng là tuyến phòng thủ đầu tiên chống SQL injection.</b> Tham số là giá trị có kiểu, không bao giờ là văn bản được nối chuỗi, nên <span class="badge">@name = "'; DROP TABLE Student;--"</span> chỉ được lưu như một chuỗi vô hại. Nhưng sự bảo vệ đến từ <em>việc tham số hoá</em>, không phải từ bản thân thủ tục: dựng SQL động bằng <span class="badge">EXEC('SELECT … ' + @name)</span> ngay trong thủ tục là lỗ hổng quay lại y nguyên. Ứng dụng hiện đại có cùng đảm bảo đó nhờ câu lệnh chuẩn bị sẵn (<span class="badge">PreparedStatement</span> ở PRJ301), và vì thế lô-gic nghiệp vụ phần lớn đã quay về tầng ứng dụng. <em>Ngoài giáo trình vì môn học dạy cú pháp, còn phần lập luận về an ninh mới là thứ người phỏng vấn hỏi.</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-12-1-ham" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -2477,6 +2515,7 @@ This is the number-one trigger bug in student projects, and it only shows up onc
 
 <div class="pitfall"><b>Triggers are invisible.</b> A colleague's UPDATE mysteriously writes to three other tables and takes 400 ms — because a trigger nobody remembers is doing extra work inside the same transaction. Keep triggers small, document them, and never put slow work (loops, remote calls, e-mail) inside one: the user's transaction stays open the whole time.</div>
 
+${SS.trigger.en}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Change Data Capture replaces hand-written audit triggers.</b> Instead of a trigger per table, SQL Server can read the transaction log itself and expose every insert/update/delete as a stream — with no extra work inside the user's transaction. The same log-reading idea powers Debezium and Kafka Connect, which turn a database into an event stream that feeds caches, search indexes and analytics in near real time. <em>Beyond syllabus because the course teaches the trigger, while modern architectures move that concern out of the write path entirely.</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-12-2-trigger" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -2536,6 +2575,7 @@ This is the number-one trigger bug in student projects, and it only shows up onc
 
 <div class="pitfall"><b>Trigger thì vô hình.</b> Lệnh UPDATE của đồng nghiệp tự dưng ghi vào ba bảng khác và mất 400 ms — vì một trigger mà không ai còn nhớ đang làm thêm việc trong cùng giao dịch đó. Hãy giữ trigger thật nhỏ, ghi tài liệu cho nó, và đừng bao giờ nhét việc chậm (vòng lặp, gọi dịch vụ từ xa, gửi email) vào trong: giao dịch của người dùng bị mở suốt thời gian đó.</div>
 
+${SS.trigger.vi}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Change Data Capture thay thế các trigger kiểm toán viết tay.</b> Thay vì mỗi bảng một trigger, SQL Server đọc thẳng nhật ký giao dịch và phơi mọi lệnh chèn/sửa/xoá thành một luồng — mà không thêm việc gì vào giao dịch của người dùng. Cùng ý tưởng đọc nhật ký đó là động cơ của Debezium và Kafka Connect, biến một cơ sở dữ liệu thành luồng sự kiện nuôi các cache, chỉ mục tìm kiếm và hệ phân tích gần như tức thời. <em>Ngoài giáo trình vì môn học dạy trigger, còn kiến trúc hiện đại thì đưa hẳn mối bận tâm đó ra khỏi đường ghi.</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-12-2-trigger" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -2573,6 +2613,7 @@ This is the number-one trigger bug in student projects, and it only shows up onc
 <div class="pitfall"><b>The trade-off:</b> indexes speed up reads but slow down writes (every INSERT/UPDATE must also update the index) and use disk. Index the columns you filter/join on often — not every column.</div>
 <h3>Transactions & ACID</h3>
 <p>A <strong>transaction</strong> groups statements so they all succeed or all roll back — the foundation of reliable databases. It guarantees <span class="badge">ACID</span>: Atomicity, Consistency, Isolation, Durability.</p>
+${SS.chiMuc.en}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Isolation levels &amp; the read phenomena.</b> The "I" in ACID is a dial, not a switch. Loosen it and three anomalies appear: a <b>dirty read</b> (seeing another transaction's uncommitted change), a <b>non-repeatable read</b> (the same row changes value mid-transaction), and a <b>phantom</b> (new rows appear matching your WHERE). The four SQL levels — READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ, SERIALIZABLE — each forbid more of these at the cost of concurrency, and <b>snapshot / MVCC</b> avoids most locking by versioning rows. <em>The syllabus names ACID; choosing an isolation level is the real-world decision that trades correctness against throughput.</em></div>
 <a class="link-card codelab" href="/code-lab/sql?ref=%2Fcourses%2Fintroduction-to-databases%2Flearn&reflabel=DBI202%20%E2%80%94%20Database%20Systems#module-720" target="_blank" rel="noopener">
   <span class="lc-ico">⚡</span>
@@ -2593,6 +2634,7 @@ This is the number-one trigger bug in student projects, and it only shows up onc
 <div class="pitfall"><b>Đánh đổi:</b> chỉ mục tăng tốc đọc nhưng làm chậm ghi (mỗi INSERT/UPDATE phải cập nhật cả chỉ mục) và tốn đĩa. Đánh chỉ mục các cột bạn lọc/join thường xuyên — không phải mọi cột.</div>
 <h3>Giao dịch &amp; ACID</h3>
 <p>Một <strong>giao dịch (transaction)</strong> gom các câu lệnh để tất cả thành công hoặc tất cả hoàn tác — nền tảng của CSDL đáng tin. Nó đảm bảo <span class="badge">ACID</span>: Nguyên tử, Nhất quán, Cô lập, Bền vững.</p>
+${SS.chiMuc.vi}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Mức cô lập &amp; các hiện tượng đọc.</b> Chữ "I" trong ACID là một núm xoay, không phải công tắc. Nới lỏng nó và ba bất thường xuất hiện: <b>đọc bẩn</b> (thấy thay đổi chưa commit của giao dịch khác), <b>đọc không lặp lại</b> (cùng một hàng đổi giá trị giữa giao dịch), và <b>bóng ma (phantom)</b> (hàng mới xuất hiện khớp mệnh đề WHERE của bạn). Bốn mức SQL — READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ, SERIALIZABLE — mỗi mức cấm thêm các hiện tượng này với cái giá là tính đồng thời, và <b>snapshot / MVCC</b> tránh phần lớn khóa bằng cách tạo phiên bản cho hàng. <em>Giáo trình gọi tên ACID; chọn mức cô lập mới là quyết định thực tế đánh đổi tính đúng lấy thông lượng.</em></div>
 <a class="link-card codelab" href="/code-lab/sql?ref=%2Fcourses%2Fintroduction-to-databases%2Flearn&reflabel=DBI202%20%E2%80%94%20Database%20Systems#module-720" target="_blank" rel="noopener">
   <span class="lc-ico">⚡</span>
@@ -2647,11 +2689,12 @@ This is the number-one trigger bug in student projects, and it only shows up onc
 <div class="out"><b>Worked diagnosis.</b> A query on 500,000 enrolments takes 3 s. The plan shows <em>Clustered Index Scan</em> (98% cost) plus a <em>Sort</em>.<br>
 Query: <span class="badge">SELECT sid, grade FROM Enrolment WHERE cid = 'DBI202' ORDER BY grade DESC</span>.<br>
 <b>Diagnosis:</b> no index on cid → full scan; and the ORDER BY has to sort afterwards.<br>
-<b>Fix:</b> <span class="badge">CREATE INDEX ix ON Enrolment(cid) INCLUDE (sid, grade)</span> → the plan becomes an <em>Index Seek</em>, no key lookup (covered), and only the small result set is sorted. Measured: 3 s → 12 ms.<br>
+<b>Fix:</b> <span class="badge">CREATE INDEX ix ON Enrolment(cid) INCLUDE (sid, grade)</span> → the plan becomes an <em>Index Seek</em>, no key lookup (covered), and only the small result set is sorted. In this example 3 s becomes a few milliseconds; the PostgreSQL section below shows a real measurement.<br>
 <b>Always compare before/after with</b> <span class="badge">SET STATISTICS IO, TIME ON</span> — "logical reads" is the honest number; elapsed time depends on the cache.</div>
 
 <div class="pitfall"><b>A function on the indexed column disables the index.</b> <span class="badge">WHERE YEAR(order_date) = 2026</span> forces a scan; <span class="badge">WHERE order_date &gt;= '2026-01-01' AND order_date &lt; '2027-01-01'</span> seeks. The same applies to <span class="badge">WHERE CAST(sid AS VARCHAR) = '5'</span> and to <span class="badge">LIKE '%abc'</span> — a leading wildcard has no prefix to seek on. The technical term is a <em>non-sargable</em> predicate.</div>
 
+${SS.keHoach.en}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Every index makes writes slower — that is the whole trade.</b> An INSERT must add a row to the table plus an entry to each nonclustered index, keeping every one of them sorted; a table with eight indexes can write five times slower than the same table with two. Real tuning therefore starts by <em>deleting</em> unused indexes (SQL Server records usage in <span class="badge">sys.dm_db_index_usage_stats</span>), then adding the few that serve the most frequent queries. "Index every column" is not caution — it is a performance bug spread evenly across the schema. <em>Beyond syllabus because the course teaches how to create an index, while the professional skill is deciding which ones not to have.</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-10-1-doc-explain" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -2703,11 +2746,12 @@ Query: <span class="badge">SELECT sid, grade FROM Enrolment WHERE cid = 'DBI202'
 <div class="out"><b>Ví dụ chẩn đoán.</b> Truy vấn trên 500.000 đăng ký mất 3 giây. Kế hoạch cho thấy <em>Clustered Index Scan</em> (98% chi phí) cộng một <em>Sort</em>.<br>
 Truy vấn: <span class="badge">SELECT sid, grade FROM Enrolment WHERE cid = 'DBI202' ORDER BY grade DESC</span>.<br>
 <b>Chẩn đoán:</b> không có chỉ mục trên cid → quét toàn bảng; và mệnh đề ORDER BY phải sắp xếp sau đó.<br>
-<b>Cách chữa:</b> <span class="badge">CREATE INDEX ix ON Enrolment(cid) INCLUDE (sid, grade)</span> → kế hoạch chuyển thành <em>Index Seek</em>, không còn key lookup (đã phủ), và chỉ tập kết quả nhỏ phải sắp. Đo thật: 3 giây → 12 mili-giây.<br>
+<b>Cách chữa:</b> <span class="badge">CREATE INDEX ix ON Enrolment(cid) INCLUDE (sid, grade)</span> → kế hoạch chuyển thành <em>Index Seek</em>, không còn key lookup (đã phủ), và chỉ tập kết quả nhỏ phải sắp. Trong ví dụ này 3 giây còn vài mili-giây; số đo thật nằm ở mục PostgreSQL bên dưới.<br>
 <b>Luôn so trước/sau bằng</b> <span class="badge">SET STATISTICS IO, TIME ON</span> — "logical reads" mới là con số trung thực; thời gian trôi qua còn phụ thuộc bộ nhớ đệm.</div>
 
 <div class="pitfall"><b>Bọc một hàm quanh cột đã đánh chỉ mục là vô hiệu hoá chỉ mục.</b> <span class="badge">WHERE YEAR(order_date) = 2026</span> buộc quét bảng; <span class="badge">WHERE order_date &gt;= '2026-01-01' AND order_date &lt; '2027-01-01'</span> thì seek được. Điều tương tự với <span class="badge">WHERE CAST(sid AS VARCHAR) = '5'</span> và với <span class="badge">LIKE '%abc'</span> — dấu sao đứng đầu thì không còn tiền tố nào để seek. Thuật ngữ kỹ thuật là điều kiện <em>non-sargable</em>.</div>
 
+${SS.keHoach.vi}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Mỗi chỉ mục làm phép ghi chậm đi — đó là toàn bộ phép đánh đổi.</b> Một lệnh INSERT phải thêm một dòng vào bảng cộng một mục vào từng chỉ mục không gom cụm, và giữ mọi chỉ mục đó luôn sắp đúng thứ tự; một bảng tám chỉ mục có thể ghi chậm gấp năm lần chính bảng đó với hai chỉ mục. Vì thế việc tinh chỉnh thật sự bắt đầu bằng <em>xoá</em> các chỉ mục không ai dùng (SQL Server ghi lại mức sử dụng trong <span class="badge">sys.dm_db_index_usage_stats</span>), rồi mới thêm vài cái phục vụ các truy vấn phổ biến nhất. "Đánh chỉ mục mọi cột" không phải cẩn thận — đó là một lỗi hiệu năng rải đều khắp lược đồ. <em>Ngoài giáo trình vì môn học dạy cách tạo chỉ mục, còn kỹ năng chuyên nghiệp là quyết định những chỉ mục nào KHÔNG nên có.</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-10-1-doc-explain" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -2738,11 +2782,18 @@ Truy vấn: <span class="badge">SELECT sid, grade FROM Enrolment WHERE cid = 'DB
 <h2>Making several statements behave as one</h2>
 <p class="lead">A bank transfer is two UPDATEs. If the machine dies between them, money has vanished. A <strong>transaction</strong> is the promise that this cannot happen — and the isolation level is how much of that promise you are willing to pay for.</p>
 
-<pre><code class="language-sql"><span class="tok-keyword">BEGIN TRANSACTION</span>;
+<pre><code class="language-sql"><span class="tok-keyword">SET XACT_ABORT ON</span>;                       <span class="tok-comment">-- any runtime error cancels the whole transaction</span>
+<span class="tok-keyword">BEGIN TRY</span>
+    <span class="tok-keyword">BEGIN TRANSACTION</span>;
     <span class="tok-keyword">UPDATE</span> Account <span class="tok-keyword">SET</span> balance = balance - 1000 <span class="tok-keyword">WHERE</span> id = 1;
     <span class="tok-keyword">UPDATE</span> Account <span class="tok-keyword">SET</span> balance = balance + 1000 <span class="tok-keyword">WHERE</span> id = 2;
-    <span class="tok-keyword">IF</span> @@ERROR &lt;&gt; 0 <span class="tok-keyword">ROLLBACK TRANSACTION</span>;
-<span class="tok-keyword">ELSE COMMIT TRANSACTION</span>;</code></pre>
+    <span class="tok-keyword">COMMIT TRANSACTION</span>;
+<span class="tok-keyword">END TRY</span>
+<span class="tok-keyword">BEGIN CATCH</span>
+    <span class="tok-keyword">IF</span> @@TRANCOUNT &gt; 0 <span class="tok-keyword">ROLLBACK TRANSACTION</span>;
+    <span class="tok-keyword">THROW</span>;                                  <span class="tok-comment">-- tell the caller what went wrong</span>
+<span class="tok-keyword">END CATCH</span>;</code></pre>
+<p>In older scripts you will see <span class="badge">IF @@ERROR &lt;&gt; 0 ROLLBACK</span> once at the end. It checks only the <em>last</em> statement: if the first UPDATE fails and the second succeeds, it commits half a transfer. You would have to test @@ERROR after every statement, so use TRY…CATCH.</p>
 
 <h3>ACID, one line each</h3>
 <table><thead><tr><th>Property</th><th>Promise</th><th>Mechanism</th></tr></thead><tbody>
@@ -2774,6 +2825,7 @@ Booking the last seat: T1 runs <span class="badge">SELECT seats FROM Course WHER
 
 <div class="pitfall"><b>An open transaction holds locks until COMMIT or ROLLBACK.</b> Running <span class="badge">BEGIN TRAN</span> in SSMS and then going to lunch blocks every other session touching those rows. If a table suddenly "hangs", check <span class="badge">sys.dm_exec_requests</span> for a blocking session — nine times out of ten it is a forgotten transaction in someone's query window.</div>
 
+${SS.giaoDich.en}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Snapshot isolation: readers that never block writers.</b> Instead of locking, the engine keeps the previous version of each row and lets a transaction read a consistent snapshot from its start time (MVCC). Readers no longer block writers and writers no longer block readers — at the cost of extra space for versions (tempdb in SQL Server) and possible update conflicts that must be retried. It is the default in PostgreSQL and Oracle, and switched on in SQL Server with <span class="badge">ALTER DATABASE … SET READ_COMMITTED_SNAPSHOT ON</span>. <em>Beyond syllabus because DBI202 teaches lock-based isolation only, while most modern engines are version-based.</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-1-2-acid" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -2801,11 +2853,18 @@ Booking the last seat: T1 runs <span class="badge">SELECT seats FROM Course WHER
 <h2>Làm cho nhiều câu lệnh hành xử như một</h2>
 <p class="lead">Một lệnh chuyển khoản là hai câu UPDATE. Nếu máy chết ở giữa, tiền bốc hơi. <strong>Giao dịch</strong> là lời hứa rằng chuyện đó không thể xảy ra — còn mức cô lập là phần lời hứa mà bạn sẵn lòng trả giá để có.</p>
 
-<pre><code class="language-sql"><span class="tok-keyword">BEGIN TRANSACTION</span>;
+<pre><code class="language-sql"><span class="tok-keyword">SET XACT_ABORT ON</span>;                       <span class="tok-comment">-- lỗi lúc chạy là huỷ cả giao dịch</span>
+<span class="tok-keyword">BEGIN TRY</span>
+    <span class="tok-keyword">BEGIN TRANSACTION</span>;
     <span class="tok-keyword">UPDATE</span> Account <span class="tok-keyword">SET</span> balance = balance - 1000 <span class="tok-keyword">WHERE</span> id = 1;
     <span class="tok-keyword">UPDATE</span> Account <span class="tok-keyword">SET</span> balance = balance + 1000 <span class="tok-keyword">WHERE</span> id = 2;
-    <span class="tok-keyword">IF</span> @@ERROR &lt;&gt; 0 <span class="tok-keyword">ROLLBACK TRANSACTION</span>;
-<span class="tok-keyword">ELSE COMMIT TRANSACTION</span>;</code></pre>
+    <span class="tok-keyword">COMMIT TRANSACTION</span>;
+<span class="tok-keyword">END TRY</span>
+<span class="tok-keyword">BEGIN CATCH</span>
+    <span class="tok-keyword">IF</span> @@TRANCOUNT &gt; 0 <span class="tok-keyword">ROLLBACK TRANSACTION</span>;
+    <span class="tok-keyword">THROW</span>;                                  <span class="tok-comment">-- báo lại lỗi cho nơi gọi</span>
+<span class="tok-keyword">END CATCH</span>;</code></pre>
+<p>Trong script cũ bạn sẽ gặp <span class="badge">IF @@ERROR &lt;&gt; 0 ROLLBACK</span> viết một lần ở cuối. Nó chỉ kiểm câu lệnh <em>cuối cùng</em>: nếu UPDATE đầu lỗi còn UPDATE sau thành công, nó commit một nửa lần chuyển tiền. Muốn đúng thì phải kiểm @@ERROR sau từng câu, nên hãy dùng TRY…CATCH.</p>
 
 <h3>ACID, mỗi chữ một dòng</h3>
 <table><thead><tr><th>Tính chất</th><th>Lời hứa</th><th>Cơ chế</th></tr></thead><tbody>
@@ -2837,6 +2896,7 @@ Booking the last seat: T1 runs <span class="badge">SELECT seats FROM Course WHER
 
 <div class="pitfall"><b>Giao dịch đang mở thì giữ khoá cho tới khi COMMIT hoặc ROLLBACK.</b> Gõ <span class="badge">BEGIN TRAN</span> trong SSMS rồi đi ăn trưa là chặn mọi phiên khác đụng vào những dòng đó. Nếu một bảng bỗng dưng "treo", hãy soi <span class="badge">sys.dm_exec_requests</span> tìm phiên đang chặn — mười lần thì chín là một giao dịch bị bỏ quên trong cửa sổ truy vấn của ai đó.</div>
 
+${SS.giaoDich.vi}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Cô lập theo ảnh chụp: người đọc không bao giờ chặn người ghi.</b> Thay vì khoá, bộ máy giữ lại phiên bản trước của mỗi dòng và cho một giao dịch đọc một ảnh chụp nhất quán tính từ lúc nó bắt đầu (MVCC). Người đọc thôi chặn người ghi và người ghi thôi chặn người đọc — đổi lại tốn thêm chỗ cho các phiên bản (tempdb trong SQL Server) và có thể phát sinh xung đột cập nhật phải chạy lại. Đây là mặc định của PostgreSQL và Oracle, còn SQL Server thì bật bằng <span class="badge">ALTER DATABASE … SET READ_COMMITTED_SNAPSHOT ON</span>. <em>Ngoài giáo trình vì DBI202 chỉ dạy cô lập dựa trên khoá, trong khi phần lớn bộ máy hiện đại dựa trên phiên bản.</em></div>
 <a class="link-card lien-ket-cheo" href="/courses/postgresql/learn?lessonSlug=postgresql-1-2-acid" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -2877,7 +2937,7 @@ Booking the last seat: T1 runs <span class="badge">SELECT seats FROM Course WHER
     {
       title: "⭐ Advanced — Beyond the syllabus: history, internals, expert SQL, design & interviews|||⭐ Chuyên sâu — Ngoài giáo trình: lịch sử, bên trong DBMS, SQL chuyên gia, thiết kế & phỏng vấn",
       description: "Phần TỰ THÊM ngoài giáo trình trường (đánh dấu ⭐, slide tự dựng): lịch sử & hệ sinh thái, bên trong DBMS, chỉ mục, giao dịch & đồng thời, SQL nâng cao, thiết kế CSDL thực chiến, bảo mật & vận hành, phỏng vấn — chạy thật trên SQL Server và PostgreSQL.",
-      lessons: [...cs.lessons, ...cauNoi.lessons],
+      lessons: [...cs.lessons, ...cauNoi.lessons, ...sangPg.lessons],
     },
     {
       title: 'Exam preparation (Lab · PE · FE)|||Ôn thi (Lab · PE · FE)',

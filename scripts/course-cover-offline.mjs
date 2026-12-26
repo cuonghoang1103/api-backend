@@ -131,6 +131,8 @@ const KHOA = [
   ['nang-cap-ban-than', 'level-up', 'FBBF24', 'Level Up Yourself', 'Discipline · Confidence · Clear Speech'],
   // 23/12/2026 — khoá Forward Deployed Engineer; logo tự vẽ (scripts/icons/field-engineer.svg), không dùng logo hãng.
   ['forward-deployed-engineer', 'field-engineer', '34D399', 'Forward Deployed', 'Discovery · Scope · Data · Agents · Evals'],
+  // 26/12/2026 — khoá Tự tay làm giao diện đẹp; logo tự vẽ (scripts/icons/bezier-pen.svg: đường cong hai tay kéo), không dùng logo hãng.
+  ['tu-tay-lam-giao-dien', 'bezier-pen', 'FB923C', 'Handmade Interfaces', 'CSS · SVG · Canvas · Motion · Your own style'],
 ];
 
 const esc = (s) => String(s)

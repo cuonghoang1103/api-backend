@@ -46,6 +46,16 @@ describe('Bài Bộ công cụ không tính vào tiến độ', { skip: !RUN }, 
   });
   after(async () => { await prisma.certificate.deleteMany({ where: { courseId: khoa } }); await prisma.course.deleteMany({ where: { slug: tag } }); await prisma.user.deleteMany({ where: { id: uid } }); server?.close(); await prisma.$disconnect(); });
 
+  it('hai bài cùng một video giảng ⇒ bài sau chỉ về bài trước, bài trước không báo gì', async () => {
+    const url = `https://media.example.test/${tag}.mp4`;
+    for (const id of [bai.a!, bai.bo!]) await prisma.lessonDetail.upsert({ where: { lessonId: id }, create: { lessonId: id, videoUrlVi: url }, update: { videoUrlVi: url } });
+    assert.deepEqual((await goi(`/api/v1/courses/${khoa}/lessons/${bai.bo}`)).body.data.videoChungVoi, { id: bai.a, title: 'a' });
+    assert.equal((await goi(`/api/v1/courses/${khoa}/lessons/${bai.a}`)).body.data.videoChungVoi, null);
+    await prisma.lessonDetail.updateMany({ where: { lessonId: bai.bo! }, data: { videoUrlVi: `${url}2` } });
+    assert.equal((await goi(`/api/v1/courses/${khoa}/lessons/${bai.bo}`)).body.data.videoChungVoi, null);
+    await prisma.lessonDetail.deleteMany({ where: { lessonId: { in: [bai.a!, bai.bo!] } } });
+  });
+
   it('đánh dấu xong riêng bài Bộ công cụ ⇒ vẫn 0 %', async () => {
     const r = await xong(bai.bo!); assert.equal(r.isCourseComplete, false);
     const e = await prisma.enrollment.findFirst({ where: { userId: uid, courseId: khoa } }); assert.equal(Number(e!.progressPercent), 0);

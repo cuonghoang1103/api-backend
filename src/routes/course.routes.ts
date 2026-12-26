@@ -41,6 +41,7 @@ import { isProEffective } from '../services/pro.service.js';
 import { demBaiDaSoan, laDangSoan, tinhBaoGom } from '../services/khoaDaSoan.js';
 import { baiTinhCuaKhoa, BAI_TINH_TIEN_DO, laBaiKhongTinh } from '../services/course/baiKhongTinh.js';
 import { chiThamKhao, chotThoiLuong, coVideo, giayTiengAnh, giayTin, tongThoiLuong, tongThoiLuongTheoKhoa, type BaiVideo, type TongThoiLuong } from '../services/course/thoiLuongVideo.js';
+import { videoChungVoi } from '../services/course/videoChung.js';
 import { tinHieuKhachDong } from '../utils/khachDong.js';
 import { laAppIos } from '../utils/appIos.js';
 import { courseSuggestionRouter } from './courseSuggestion.routes.js';
@@ -1707,6 +1708,8 @@ router.get('/:courseId/lessons/:lessonId', optionalAuthConHan, async (req, res: 
         // private R2 recording without the raw object URL ever being public.
         videoTracks: await signVideoTracks(lesson.details, lesson.videoUrl),
         defaultVideoTrack: resolveDefaultVideoTrack(resolveVideoTracks(lesson.details, lesson.videoUrl), lesson.details),
+        // Video giảng này cũng là của một bài đứng trước ⇒ trang học nhắc để khỏi xem hai lần.
+        videoChungVoi: await videoChungVoi(courseId, lesson.id, resolveVideoTracks(lesson.details, lesson.videoUrl).find((v) => v.track === 'VI')?.url).catch(() => null),
         // Lesson body text is paid content too. Even a free
         // preview gets the marketing copy via description, but
         // `content` (the full article) is gated.

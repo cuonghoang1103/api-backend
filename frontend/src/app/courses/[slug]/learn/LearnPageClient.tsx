@@ -1233,6 +1233,20 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                     })()}
                   </div>
 
+                  {activeTrack === 'VI' && currentLesson.videoChungVoi && (() => {
+                    const goc = course.sections?.flatMap(s => s.lessons || []).find(l => l.id === currentLesson.videoChungVoi?.id);
+                    const tenGoc = pickLang(currentLesson.videoChungVoi.title, locale);
+                    return (
+                      <p className="mt-2 text-sm text-text-secondary">
+                        {noi('Video này cũng là video của bài ', 'This is the same video as ')}
+                        {goc
+                          ? <button type="button" onClick={() => selectLesson(goc)} className="font-semibold text-neon-violet underline underline-offset-2">{tenGoc}</button>
+                          : <span className="font-semibold">{tenGoc}</span>}
+                        {noi('. Nếu đã xem ở đó, bạn bỏ qua video và đọc phần chữ bên dưới.', '. If you watched it there, skip the video and read the text below.')}
+                      </p>
+                    );
+                  })()}
+
                   {/* 📑 Mục lục video + "Hỏi phần này" / "Hỏi đoạn đang xem" / "Tóm tắt video" (17/11/2026). Nó cũng
                       công bố video cho gia sư ⇒ CuongMini nghe kèm phụ đề + giây đang xem ở mọi câu hỏi. */}
                   {!xemThu && (

@@ -586,6 +586,8 @@ export interface LessonDto {
    *  `videoUrl` above stays in sync with whichever track is the default. */
   videoTracks?: LessonVideoTrack[];
   defaultVideoTrack?: VideoTrackKey | null;
+  /** Video giảng của bài này là của một bài đứng trước trong khoá. */
+  videoChungVoi?: { id: number; title: string } | null;
   sourceCodeUrl?: string;
   teachingNotes?: string;
   detail?: LessonDetail;

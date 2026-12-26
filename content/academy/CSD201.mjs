@@ -296,10 +296,10 @@ ${CB.bigO.en.dau}
 <table>
   <thead><tr><th>Big-O</th><th>Name</th><th>Example</th></tr></thead>
   <tbody>
-    <tr><td><span class="badge">O(1)</span></td><td>constant</td><td>array access, hash lookup</td></tr>
+    <tr><td><span class="badge">O(1)</span></td><td>constant</td><td>array access, hash lookup (on average)</td></tr>
     <tr><td><span class="badge">O(log n)</span></td><td>logarithmic</td><td>binary search, balanced BST</td></tr>
     <tr><td><span class="badge">O(n)</span></td><td>linear</td><td>scan a list</td></tr>
-    <tr><td><span class="badge">O(n log n)</span></td><td>linearithmic</td><td>merge/quick/heap sort</td></tr>
+    <tr><td><span class="badge">O(n log n)</span></td><td>linearithmic</td><td>merge/heap sort, quick sort on average</td></tr>
     <tr><td><span class="badge">O(n²)</span></td><td>quadratic</td><td>bubble/selection sort</td></tr>
     <tr><td><span class="badge">O(2ⁿ)</span></td><td>exponential</td><td>naive recursion (Fibonacci)</td></tr>
   </tbody>
@@ -321,10 +321,10 @@ ${CB.bigO.vi.dau}
 <table>
   <thead><tr><th>Big-O</th><th>Tên</th><th>Ví dụ</th></tr></thead>
   <tbody>
-    <tr><td><span class="badge">O(1)</span></td><td>hằng</td><td>truy cập mảng, tra băm</td></tr>
+    <tr><td><span class="badge">O(1)</span></td><td>hằng</td><td>truy cập mảng, tra băm (trung bình)</td></tr>
     <tr><td><span class="badge">O(log n)</span></td><td>logarit</td><td>tìm nhị phân, BST cân bằng</td></tr>
     <tr><td><span class="badge">O(n)</span></td><td>tuyến tính</td><td>duyệt một danh sách</td></tr>
-    <tr><td><span class="badge">O(n log n)</span></td><td>tuyến-log</td><td>merge/quick/heap sort</td></tr>
+    <tr><td><span class="badge">O(n log n)</span></td><td>tuyến-log</td><td>merge/heap sort, quick sort (trung bình)</td></tr>
     <tr><td><span class="badge">O(n²)</span></td><td>bậc hai</td><td>bubble/selection sort</td></tr>
     <tr><td><span class="badge">O(2ⁿ)</span></td><td>mũ</td><td>đệ quy ngây thơ (Fibonacci)</td></tr>
   </tbody>
@@ -413,10 +413,10 @@ ${CB.caiDat.vi.than}
 <h2>Arrays &amp; dynamic arrays</h2>
 <p class="lead">An array stores items in one contiguous block, so reading position <span class="badge">i</span> is instant — O(1). The price: a fixed size, and inserting or deleting in the middle shifts everything after it — O(n).</p>
 ${CB.mang.en.dau}
-<pre><span class="tok-type">int</span>[] a = <span class="tok-keyword">new</span> <span class="tok-type">int</span>[5];
+<pre><code class="language-java"><span class="tok-type">int</span>[] a = <span class="tok-keyword">new</span> <span class="tok-type">int</span>[5];
 a[2] = 7;              <span class="tok-comment">// O(1) access</span>
 <span class="tok-comment">// insert at front → shift all right: O(n)</span></code></pre>
-<div class="out"><b>ArrayList</b> wraps an array and doubles its capacity when full, giving amortised O(1) append while keeping O(1) random access.</div>
+<div class="out"><b>ArrayList</b> wraps an array and moves to a bigger one when full (about 1.5 times as big in the JDK), giving amortised O(1) append while keeping O(1) random access.</div>
 <table>
   <thead><tr><th>Operation</th><th>Array / ArrayList</th></tr></thead>
   <tbody>
@@ -427,7 +427,7 @@ a[2] = 7;              <span class="tok-comment">// O(1) access</span>
   </tbody>
 </table>
 ${CB.mang.en.than}
-<div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Amortized analysis of array doubling.</b> The single O(n) resize when a dynamic array grows is paid off by the many O(1) appends around it, so the average cost per append stays O(1) — this is amortized, not worst-case, time. Doubling the capacity (rather than adding a fixed amount) is precisely what makes the total work for n appends a geometric series that sums to O(n). <em>Textbooks state "amortised O(1)" but rarely prove why doubling, not fixed growth, is what guarantees it.</em></div>
+<div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Amortized analysis of array doubling.</b> The single O(n) resize when a dynamic array grows is paid off by the many O(1) appends around it, so the average cost per append stays O(1) — this is amortized, not worst-case, time. Multiplying the capacity (by 2 in most textbooks, by about 1.5 in the JDK) rather than adding a fixed amount is what makes the total work for n appends a geometric series that sums to O(n). <em>Textbooks state "amortised O(1)" but rarely prove why growing by a factor, not by a fixed amount, is what guarantees it.</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-503" target="_blank" rel="noopener">
   <span class="lc-ico">🧱</span>
   <span class="lc-body"><span class="lc-title">Practise: Linear Data Structures</span><span class="lc-sub">Arrays, dynamic arrays and their trade-offs.</span></span>
@@ -442,7 +442,7 @@ ${CB.mang.vi.dau}
 <pre><code class="language-java"><span class="tok-type">int</span>[] a = <span class="tok-keyword">new</span> <span class="tok-type">int</span>[5];
 a[2] = 7;              <span class="tok-comment">// truy cập O(1)</span>
 <span class="tok-comment">// chèn đầu → dời cả sang phải: O(n)</span></code></pre>
-<div class="out"><b>ArrayList</b> bọc một mảng và gấp đôi dung lượng khi đầy, cho phép append O(1) khấu hao mà vẫn giữ truy cập ngẫu nhiên O(1).</div>
+<div class="out"><b>ArrayList</b> bọc một mảng và chuyển sang mảng lớn hơn khi đầy (khoảng 1,5 lần trong JDK), cho phép append O(1) khấu hao mà vẫn giữ truy cập ngẫu nhiên O(1).</div>
 <table>
   <thead><tr><th>Thao tác</th><th>Mảng / ArrayList</th></tr></thead>
   <tbody>
@@ -453,7 +453,7 @@ a[2] = 7;              <span class="tok-comment">// truy cập O(1)</span>
   </tbody>
 </table>
 ${CB.mang.vi.than}
-<div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Phân tích khấu hao khi mảng nhân đôi.</b> Một lần resize O(n) khi mảng động lớn lên được "trả góp" bởi rất nhiều lần append O(1) xung quanh, nên chi phí trung bình mỗi append vẫn là O(1) — đây là thời gian khấu hao, không phải xấu nhất. Nhân đôi dung lượng (thay vì cộng thêm một lượng cố định) chính là điều khiến tổng công việc cho n lần append là một chuỗi hình học cộng lại thành O(n). <em>Giáo trình nói "khấu hao O(1)" nhưng hiếm khi chứng minh vì sao phải nhân đôi chứ không phải tăng cố định.</em></div>
+<div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Phân tích khấu hao khi mảng nhân đôi.</b> Một lần resize O(n) khi mảng động lớn lên được "trả góp" bởi rất nhiều lần append O(1) xung quanh, nên chi phí trung bình mỗi append vẫn là O(1) — đây là thời gian khấu hao, không phải xấu nhất. Nhân dung lượng lên (gấp 2 trong đa số sách, khoảng 1,5 trong JDK) thay vì cộng thêm một lượng cố định chính là điều khiến tổng công việc cho n lần append là một chuỗi hình học cộng lại thành O(n). <em>Giáo trình nói "khấu hao O(1)" nhưng hiếm khi chứng minh vì sao phải tăng theo bội số chứ không phải tăng cố định.</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-503" target="_blank" rel="noopener">
   <span class="lc-ico">🧱</span>
   <span class="lc-body"><span class="lc-title">Luyện: Linear Data Structures</span><span class="lc-sub">Mảng, mảng động và các đánh đổi.</span></span>
@@ -1304,7 +1304,7 @@ ${CB.deQuy.en.dau}
 <div class="out">factorial(4) = 4·3·2·1 = 24. Each call waits on the stack until the one below returns.</div>
 <div class="pitfall"><b>Trap:</b> naive recursion can explode. Fibonacci as <span class="badge">fib(n-1)+fib(n-2)</span> recomputes the same values billions of times — O(2ⁿ). Add memoisation (cache results) to make it O(n). Also: a missing base case → <span class="badge">StackOverflowError</span>.</div>
 ${CB.deQuy.en.than}
-<div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Tail-call optimisation — and why Java lacks it.</b> When a recursive call is the very last action, some compilers reuse the current stack frame instead of adding a new one, turning the recursion into a loop that never overflows the stack. Scheme, Scala and many functional languages guarantee this, but the JVM deliberately does not — so deep tail recursion in Java still throws StackOverflowError and must be rewritten as iteration. <em>The syllabus warns about stack overflow but not that the usual fix is a language-level optimisation Java chose to omit.</em></div>
+<div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Tail-call optimisation — and why Java lacks it.</b> When a recursive call is the very last action, some compilers reuse the current stack frame instead of adding a new one, turning the recursion into a loop that never overflows the stack. Scheme guarantees this, and the Scala compiler does it when a method calls itself, but <code>javac</code> and the usual JVM do not — so deep tail recursion in Java still throws StackOverflowError and must be rewritten as iteration. <em>The syllabus warns about stack overflow but not that the usual fix is a language-level optimisation Java chose to omit.</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-504" target="_blank" rel="noopener">
   <span class="lc-ico">🌀</span>
   <span class="lc-body"><span class="lc-title">Practise: Recursion fundamentals</span><span class="lc-sub">Searching, Sorting &amp; Recursion module.</span></span>
@@ -1323,7 +1323,7 @@ ${CB.deQuy.vi.dau}
 <div class="out">factorial(4) = 4·3·2·1 = 24. Mỗi lời gọi chờ trên call stack tới khi lời gọi dưới trả về.</div>
 <div class="pitfall"><b>Bẫy:</b> đệ quy ngây thơ có thể bùng nổ. Fibonacci dạng <span class="badge">fib(n-1)+fib(n-2)</span> tính lại cùng giá trị hàng tỷ lần — O(2ⁿ). Thêm ghi nhớ (cache kết quả) để thành O(n). Ngoài ra: thiếu ca cơ sở → <span class="badge">StackOverflowError</span>.</div>
 ${CB.deQuy.vi.than}
-<div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Tối ưu đệ quy đuôi — và vì sao Java không có.</b> Khi lời gọi đệ quy là hành động cuối cùng, một số trình biên dịch tái dùng khung ngăn xếp hiện tại thay vì thêm khung mới, biến đệ quy thành vòng lặp không bao giờ tràn stack. Scheme, Scala và nhiều ngôn ngữ hàm đảm bảo điều này, nhưng JVM cố ý không — nên đệ quy đuôi sâu trong Java vẫn ném StackOverflowError và phải viết lại thành vòng lặp. <em>Giáo trình cảnh báo tràn stack nhưng không nói cách sửa thường là một tối ưu cấp ngôn ngữ mà Java chọn bỏ.</em></div>
+<div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Tối ưu đệ quy đuôi — và vì sao Java không có.</b> Khi lời gọi đệ quy là hành động cuối cùng, một số trình biên dịch tái dùng khung ngăn xếp hiện tại thay vì thêm khung mới, biến đệ quy thành vòng lặp không bao giờ tràn stack. Scheme đảm bảo điều này, trình biên dịch Scala làm được khi một hàm tự gọi chính nó, nhưng <code>javac</code> và JVM thông dụng thì không — nên đệ quy đuôi sâu trong Java vẫn ném StackOverflowError và phải viết lại thành vòng lặp. <em>Giáo trình cảnh báo tràn stack nhưng không nói cách sửa thường là một tối ưu cấp ngôn ngữ mà Java chọn bỏ.</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-504" target="_blank" rel="noopener">
   <span class="lc-ico">🌀</span>
   <span class="lc-body"><span class="lc-title">Luyện: Đệ quy nền tảng</span><span class="lc-sub">Module Searching, Sorting &amp; Recursion.</span></span>
@@ -3156,7 +3156,7 @@ ${CB.sapCoBan.en.dau}
   </tbody>
 </table>
 ${CB.sapCoBan.en.than}
-<div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Counting &amp; radix sort — beating O(n log n).</b> The O(n log n) barrier applies only to comparison sorts; when keys are small integers you can sort in O(n) without ever comparing two elements. Counting sort tallies how many of each value occur, and radix sort applies it digit by digit — this is how many databases sort integer keys and how bucketed sorts work. <em>Basic sorts are all comparison-based; the idea that you can sidestep comparisons entirely reframes what "fast" means.</em></div>
+<div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Counting &amp; radix sort — beating O(n log n).</b> The O(n log n) barrier applies only to comparison sorts; when keys are small integers you can sort in O(n) without ever comparing two elements. Counting sort tallies how many of each value occur, and radix sort applies it digit by digit. <em>Basic sorts are all comparison-based; the idea that you can sidestep comparisons entirely reframes what "fast" means.</em></div>
 <a class="link-card codelab" href="/algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms" target="_blank" rel="noopener">
   <span class="lc-ico">📊</span>
   <span class="lc-body"><span class="lc-title">Watch sorts animate</span><span class="lc-sub">Compare bubble/selection/insertion on the visualizer.</span></span>
@@ -3177,7 +3177,7 @@ ${CB.sapCoBan.vi.dau}
   </tbody>
 </table>
 ${CB.sapCoBan.vi.than}
-<div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Counting &amp; radix sort — vượt O(n log n).</b> Rào cản O(n log n) chỉ áp dụng cho sắp xếp bằng so sánh; khi khóa là số nguyên nhỏ, bạn có thể sắp trong O(n) mà không hề so sánh hai phần tử. Counting sort đếm mỗi giá trị xuất hiện bao nhiêu lần, còn radix sort áp dụng nó theo từng chữ số — đây là cách nhiều CSDL sắp khóa số nguyên và cách các sort theo bucket hoạt động. <em>Các sort cơ bản đều dựa trên so sánh; ý tưởng có thể né hoàn toàn việc so sánh định nghĩa lại "nhanh" nghĩa là gì.</em></div>
+<div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Counting &amp; radix sort — vượt O(n log n).</b> Rào cản O(n log n) chỉ áp dụng cho sắp xếp bằng so sánh; khi khóa là số nguyên nhỏ, bạn có thể sắp trong O(n) mà không hề so sánh hai phần tử. Counting sort đếm mỗi giá trị xuất hiện bao nhiêu lần, còn radix sort áp dụng nó theo từng chữ số. <em>Các sort cơ bản đều dựa trên so sánh; ý tưởng có thể né hoàn toàn việc so sánh định nghĩa lại "nhanh" nghĩa là gì.</em></div>
 <a class="link-card codelab" href="/algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms" target="_blank" rel="noopener">
   <span class="lc-ico">📊</span>
   <span class="lc-body"><span class="lc-title">Xem sắp xếp chạy</span><span class="lc-sub">So sánh bubble/selection/insertion trên visualizer.</span></span>
@@ -3195,7 +3195,7 @@ ${CB.sapCoBan.vi.than}
 <div class="ml-en">
 <span class="eyebrow">Chapter 6 · Lesson 6.2</span>
 <h2>Efficient sorts — O(n log n)</h2>
-<p class="lead">The workhorses. All three sort in O(n log n), but they differ in stability, memory and worst case — the details that make one the right choice.</p>
+<p class="lead">The workhorses. All three sort in O(n log n) on average, but they differ in stability, memory and worst case — the details that make one the right choice.</p>
 ${CB.sapHieuQua.en.dau}
 <div class="lz-stack">
   <div class="lz-layer"><b>Quick sort</b> — partition around a pivot, recurse. Fast in practice, in-place; worst case O(n²) on a bad pivot (mitigate with random/median pivot).</div>
@@ -3214,7 +3214,7 @@ ${CB.sapHieuQua.en.than}
 <div class="ml-vi">
 <span class="eyebrow">Chương 6 · Bài 6.2</span>
 <h2>Sắp xếp hiệu quả — O(n log n)</h2>
-<p class="lead">Những con ngựa thồ. Cả ba sắp xếp O(n log n), nhưng khác nhau về tính ổn định, bộ nhớ và trường hợp xấu nhất — chi tiết quyết định cái nào là lựa chọn đúng.</p>
+<p class="lead">Những con ngựa thồ. Cả ba sắp xếp trung bình O(n log n), nhưng khác nhau về tính ổn định, bộ nhớ và trường hợp xấu nhất — chi tiết quyết định cái nào là lựa chọn đúng.</p>
 ${CB.sapHieuQua.vi.dau}
 <div class="lz-stack">
   <div class="lz-layer"><b>Quick sort</b> — phân hoạch quanh chốt, đệ quy. Nhanh thực tế, tại chỗ; xấu nhất O(n²) với chốt tệ (giảm bằng chốt ngẫu nhiên/trung vị).</div>
@@ -3780,7 +3780,7 @@ ${CB.bam.en.dau}
 </div>
 <div class="pitfall"><b>Trap:</b> a good hash spreads keys evenly. A bad one (or a full table) piles everything into a few buckets, and O(1) collapses to O(n). Keep the load factor low and resize when needed.</div>
 ${CB.bam.en.than}
-<div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Java 8 HashMaps treeify long buckets.</b> Since Java 8, a HashMap bucket that grows past 8 colliding entries converts its linked list into a red-black tree, so worst-case lookup degrades to O(log n) instead of O(n). This was a direct defence against hash-collision denial-of-service attacks, where an attacker crafts keys that all land in one bucket. <em>The syllabus says collisions degrade chaining to O(n); the standard library quietly caps that at O(log n).</em></div>
+<div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Java 8 HashMaps treeify long buckets.</b> Since Java 8, a HashMap bucket that grows past 8 colliding entries converts its linked list into a red-black tree (if the table already has at least 64 buckets; a smaller table is enlarged instead), so worst-case lookup degrades to O(log n) instead of O(n). This was a direct defence against hash-collision denial-of-service attacks, where an attacker crafts keys that all land in one bucket. <em>The syllabus says collisions degrade chaining to O(n); the standard library quietly caps that at O(log n).</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-507" target="_blank" rel="noopener">
   <span class="lc-ico">🔑</span>
   <span class="lc-body"><span class="lc-title">Practise: Hashing</span><span class="lc-sub">Hash functions and collision handling.</span></span>
@@ -3799,7 +3799,7 @@ ${CB.bam.vi.dau}
 </div>
 <div class="pitfall"><b>Bẫy:</b> hàm băm tốt rải khóa đều. Hàm tệ (hoặc bảng đầy) dồn mọi thứ vào vài bucket, và O(1) sụp về O(n). Giữ hệ số tải thấp và resize khi cần.</div>
 ${CB.bam.vi.than}
-<div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>HashMap của Java 8 "cây hóa" bucket dài.</b> Từ Java 8, một bucket của HashMap khi vượt quá 8 mục va chạm sẽ chuyển danh sách liên kết của nó thành cây đỏ-đen, nên tra cứu xấu nhất suy giảm về O(log n) thay vì O(n). Đây là phòng thủ trực tiếp trước tấn công từ chối dịch vụ bằng va chạm băm, khi kẻ tấn công tạo các khóa đều rơi vào một bucket. <em>Giáo trình nói va chạm làm chaining suy giảm về O(n); thư viện chuẩn lặng lẽ chặn ở O(log n).</em></div>
+<div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>HashMap của Java 8 "cây hóa" bucket dài.</b> Từ Java 8, một bucket của HashMap khi vượt quá 8 mục va chạm sẽ chuyển danh sách liên kết của nó thành cây đỏ-đen (nếu bảng đã có ít nhất 64 bucket; bảng nhỏ hơn thì được nở ra thay vì chuyển), nên tra cứu xấu nhất suy giảm về O(log n) thay vì O(n). Đây là phòng thủ trực tiếp trước tấn công từ chối dịch vụ bằng va chạm băm, khi kẻ tấn công tạo các khóa đều rơi vào một bucket. <em>Giáo trình nói va chạm làm chaining suy giảm về O(n); thư viện chuẩn lặng lẽ chặn ở O(log n).</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-507" target="_blank" rel="noopener">
   <span class="lc-ico">🔑</span>
   <span class="lc-body"><span class="lc-title">Luyện: Hashing</span><span class="lc-sub">Hàm băm và xử lý va chạm.</span></span>
@@ -4162,7 +4162,7 @@ ${CB.nen.en.dau}
   <div class="lz-layer"><b>Run-length encoding (RLE)</b> — replace runs of the same symbol with a count: <span class="badge">AAAB → 3A1B</span>. Great for images with flat regions.</div>
 </div>
 ${CB.nen.en.than}
-<div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Huffman is optimal — but only among prefix codes.</b> Huffman coding provably produces the best possible per-symbol prefix code, yet it must spend a whole number of bits per symbol, so it can't beat Shannon's entropy limit when the ideal code length is a fraction of a bit. Arithmetic (and modern range/ANS) coding encodes an entire message as one number and gets arbitrarily close to the entropy bound, which is why it underlies formats like JPEG and modern compressors. <em>The course presents Huffman as "optimal" without the caveat that a different model beats it in practice.</em></div>
+<div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Huffman is optimal — but only among prefix codes.</b> Huffman coding provably produces the best possible per-symbol prefix code, yet it must spend a whole number of bits per symbol, so it can't beat Shannon's entropy limit when the ideal code length is a fraction of a bit. Arithmetic (and modern range/ANS) coding encodes an entire message as one number and gets arbitrarily close to the entropy bound, which is why it is used in modern video formats and compressors such as Zstandard. Ordinary JPEG files still use Huffman codes. <em>The course presents Huffman as "optimal" without the caveat that a different model beats it in practice.</em></div>
 <div class="note-ct">Notice how these reuse everything you learned: Huffman needs a heap and a tree; LZW needs a hash map. Data structures are the building blocks, not the destination.</div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-807" target="_blank" rel="noopener">
   <span class="lc-ico">🗜️</span>
@@ -4181,7 +4181,7 @@ ${CB.nen.vi.dau}
   <div class="lz-layer"><b>Run-length encoding (RLE)</b> — thay chuỗi ký tự lặp bằng số đếm: <span class="badge">AAAB → 3A1B</span>. Tốt cho ảnh có vùng phẳng.</div>
 </div>
 ${CB.nen.vi.than}
-<div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Huffman là tối ưu — nhưng chỉ trong lớp mã tiền tố.</b> Mã Huffman chứng minh được là cho mã tiền tố tốt nhất trên mỗi ký hiệu, nhưng nó phải dùng số bit nguyên cho mỗi ký hiệu, nên không thể vượt giới hạn entropy của Shannon khi độ dài mã lý tưởng là một phần lẻ của bit. Mã số học (và range/ANS hiện đại) mã hóa cả một thông điệp thành một con số duy nhất và tiến sát tùy ý tới cận entropy, nên nó là nền của các định dạng như JPEG và các bộ nén hiện đại. <em>Môn học trình bày Huffman là "tối ưu" mà không kèm lưu ý rằng một mô hình khác thắng nó trong thực tế.</em></div>
+<div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Huffman là tối ưu — nhưng chỉ trong lớp mã tiền tố.</b> Mã Huffman chứng minh được là cho mã tiền tố tốt nhất trên mỗi ký hiệu, nhưng nó phải dùng số bit nguyên cho mỗi ký hiệu, nên không thể vượt giới hạn entropy của Shannon khi độ dài mã lý tưởng là một phần lẻ của bit. Mã số học (và range/ANS hiện đại) mã hóa cả một thông điệp thành một con số duy nhất và tiến sát tùy ý tới cận entropy, nên nó được dùng trong các định dạng video hiện đại và bộ nén như Zstandard. Ảnh JPEG thông thường thì vẫn dùng mã Huffman. <em>Môn học trình bày Huffman là "tối ưu" mà không kèm lưu ý rằng một mô hình khác thắng nó trong thực tế.</em></div>
 <div class="note-ct">Để ý các thuật toán này tái dùng mọi thứ bạn đã học: Huffman cần heap và cây; LZW cần hash map. Cấu trúc dữ liệu là viên gạch, không phải đích đến.</div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-807" target="_blank" rel="noopener">
   <span class="lc-ico">🗜️</span>

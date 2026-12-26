@@ -19,7 +19,13 @@ import ch7 from './csd201/ch7.mjs';
 import ch8 from './csd201/ch8.mjs';
 import nangCao from './csd201/nang-cao.mjs';
 import cs from './csd201/chuyen-sau.mjs';
+// 📖 Phần đọc đầy đủ cho 16 bài cốt lõi — viết tay, mã Java chạy thật (27/12/2026; scripts/csd201-chay-java.mjs). Nằm NGOÀI bộ sinh gen.mjs.
+import CB1 from './csd201/coBan1.mjs';
+import CB2 from './csd201/coBan2.mjs';
+import CB3 from './csd201/coBan3.mjs';
 import { themLab } from './csd201/_lab-bo-sung.mjs'; // 06/12/2026: lab theo chương + đề PE bổ sung (scratchpad agy-a-lab-csd201)
+
+const CB = { ...CB1, ...CB2, ...CB3 };
 
 export default {
   semester: { code: 'FPTU_Hola3', name: 'Kỳ 3', ordinal: 5 },
@@ -57,6 +63,7 @@ export default {
 <span class="eyebrow">Section 0 · Lesson 0.1</span>
 <h2>About CSD201 — Data Structures and Algorithms</h2>
 <p class="lead">A program is data plus the operations on it. CSD201 is where you learn to organise that data well. The same task can run in a blink or grind for minutes purely based on the <strong>structure</strong> you chose and the <strong>algorithm</strong> you ran on it. This course teaches you to choose wisely — and to prove your choice with Big-O.</p>
+${CB.gioiThieu.en.dau}
 <p>It is the foundation for interviews, for competitive programming, and for every performance-sensitive system you will ever write. In PRO192 you learned Java; here you use Java to build the classic structures from scratch.</p>
 <h3>Course map</h3>
 <div class="lz-map">
@@ -75,6 +82,7 @@ export default {
   <div class="lz-node"><div class="lz-badge">9</div><div class="lz-nbody"><div class="lz-ntitle">Exam preparation</div><div class="lz-nsub">PE 85' strategy · 120-question bank · cheat sheet</div></div></div>
   <div class="lz-node"><div class="lz-badge">★</div><div class="lz-nbody"><div class="lz-ntitle">Red-Black · B-tree · skip list · Union-Find</div><div class="lz-nsub">Toward algorithmic maturity</div></div></div>
 </div>
+${CB.gioiThieu.en.than}
 <div class="callout ok">Data structures click when you <em>see</em> them move. This course pairs every topic with the Algorithm Visualizer and hands-on Java exercises — build each structure yourself.</div>
 <a class="link-card codelab" href="/algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms" target="_blank" rel="noopener">
   <span class="lc-ico">📊</span>
@@ -86,6 +94,7 @@ export default {
 <span class="eyebrow">Mục 0 · Bài 0.1</span>
 <h2>Giới thiệu CSD201 — Cấu trúc dữ liệu và giải thuật</h2>
 <p class="lead">Một chương trình là dữ liệu cộng với các thao tác trên nó. CSD201 là nơi bạn học cách tổ chức dữ liệu đó cho tốt. Cùng một việc có thể chạy trong nháy mắt hay ì ạch vài phút chỉ dựa trên <strong>cấu trúc</strong> bạn chọn và <strong>thuật toán</strong> bạn chạy trên nó. Môn này dạy bạn chọn khôn ngoan — và chứng minh lựa chọn bằng Big-O.</p>
+${CB.gioiThieu.vi.dau}
 <p>Đây là nền tảng cho phỏng vấn, cho lập trình thi đấu, và cho mọi hệ thống nhạy hiệu năng bạn sẽ viết. Ở PRO192 bạn học Java; ở đây bạn dùng Java để xây các cấu trúc kinh điển từ đầu.</p>
 <h3>Bản đồ môn học</h3>
 <div class="lz-map">
@@ -104,6 +113,7 @@ export default {
   <div class="lz-node"><div class="lz-badge">9</div><div class="lz-nbody"><div class="lz-ntitle">Ôn thi</div><div class="lz-nsub">Chiến lược PE 85' · ngân hàng 120 câu · bảng tra</div></div></div>
   <div class="lz-node"><div class="lz-badge">★</div><div class="lz-nbody"><div class="lz-ntitle">Đỏ-đen · B-tree · danh sách nhảy · Union-Find</div><div class="lz-nsub">Hướng tới độ chín về thuật toán</div></div></div>
 </div>
+${CB.gioiThieu.vi.than}
 <div class="callout ok">Cấu trúc dữ liệu "thấm" khi bạn <em>thấy</em> chúng chuyển động. Môn này ghép mỗi chủ đề với Algorithm Visualizer và bài tập Java thực hành — tự xây từng cấu trúc.</div>
 <a class="link-card codelab" href="/algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms" target="_blank" rel="noopener">
   <span class="lc-ico">📊</span>
@@ -143,6 +153,7 @@ export default {
 </table>
 <p>The PT and Assignment rows carry a second &ldquo;Option 2 (for the Constructivism approach)&rdquo; duration that the syllabus export truncates; your class runs one of the two &mdash; confirm which in the first slot. <strong>The syllabus publishes no question count, and no question type beyond &ldquo;quiz&rdquo; for the Progress Tests</strong>; nothing at all about the final's format.</p>
 <div class="callout warn">Three gates, not two. (1) Attend ≥ 80% of sessions to be allowed to sit the final. (2) <strong>PT, Assignment and the Practical Exam each have completion criterion &gt; 0</strong> &mdash; a zero on any of them fails the subject by itself. (3) Final exam ≥ <strong>4.0</strong> and weighted average ≥ <strong>5.0</strong>. Note the balance: <strong>the Practical Exam alone is 30%</strong>, the same as the final. Understanding a linked list on paper is not enough — you must code it in Java, in 85 minutes. Do the exercises.</div>
+${CB.dieuKien.en.than}
 <div class="note-ct">Study the theory (Big-O, definitions, traces) and practise the implementation in equal measure — the weights say 30/30, and lesson 9.1 is the PE playbook.</div>
 </div>
 <div class="ml-vi">
@@ -168,6 +179,7 @@ export default {
 </table>
 <p>Dòng PT và Assignment còn có thời lượng &ldquo;Option 2 (cho hướng Constructivism)&rdquo; bị bản xuất syllabus cắt mất; lớp bạn chạy một trong hai — hỏi rõ ngay buổi đầu. <strong>Syllabus KHÔNG công bố số câu, và ngoài chữ &ldquo;quiz&rdquo; cho Progress Test thì không nêu dạng câu hỏi nào</strong>; về format bài thi cuối thì không nói gì cả.</p>
 <div class="callout warn">Ba cửa, không phải hai. (1) Dự ≥ 80% số buổi mới được thi cuối kỳ. (2) <strong>PT, Assignment và PE đều có điều kiện hoàn thành &gt; 0</strong> — một điểm 0 ở bất kỳ cột nào là tự nó đánh trượt môn. (3) Thi cuối ≥ <strong>4,0</strong> và trung bình có trọng số ≥ <strong>5,0</strong>. Để ý thế cân bằng: <strong>riêng PE đã 30%</strong>, bằng bài thi cuối. Hiểu danh sách liên kết trên giấy là chưa đủ — bạn phải code nó bằng Java trong 85 phút. Hãy làm bài tập.</div>
+${CB.dieuKien.vi.than}
 <div class="note-ct">Học lý thuyết (Big-O, định nghĩa, trace) và luyện cài đặt ngang nhau — trọng số nói 30/30, và bài 9.1 chính là giáo án luyện PE.</div>
 </div>
 `,
@@ -280,6 +292,7 @@ export default {
 <span class="eyebrow">Section 0 · Lesson 0.3</span>
 <h2>Big-O — the language of efficiency</h2>
 <p class="lead">Every choice in this course is justified with Big-O: how the running time grows as the input <span class="badge">n</span> grows. Master this notation now and the rest of CSD201 becomes a set of trade-offs you can reason about.</p>
+${CB.bigO.en.dau}
 <table>
   <thead><tr><th>Big-O</th><th>Name</th><th>Example</th></tr></thead>
   <tbody>
@@ -292,6 +305,7 @@ export default {
   </tbody>
 </table>
 <p>Big-O keeps only the <strong>dominant term</strong> and drops constants: 3n + 5 is O(n); n²/2 is O(n²). We care how it <em>scales</em>, not the exact count. Doubling <span class="badge">n</span> on O(n²) roughly quadruples the work — the reason a "works on 10 items" solution can freeze on 10,000.</p>
+${CB.bigO.en.than}
 <div class="note-ct">Also mind space complexity — an O(n) extra-memory sort (merge) versus an in-place O(1) one (heap) can decide the right tool for a memory-limited problem.</div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-504" target="_blank" rel="noopener">
   <span class="lc-ico">📈</span>
@@ -303,6 +317,7 @@ export default {
 <span class="eyebrow">Mục 0 · Bài 0.3</span>
 <h2>Big-O — ngôn ngữ của hiệu năng</h2>
 <p class="lead">Mọi lựa chọn trong môn này được biện minh bằng Big-O: thời gian chạy tăng thế nào khi đầu vào <span class="badge">n</span> tăng. Thành thạo ký hiệu này ngay và phần còn lại của CSD201 thành một tập đánh đổi mà bạn có thể lập luận.</p>
+${CB.bigO.vi.dau}
 <table>
   <thead><tr><th>Big-O</th><th>Tên</th><th>Ví dụ</th></tr></thead>
   <tbody>
@@ -315,6 +330,7 @@ export default {
   </tbody>
 </table>
 <p>Big-O chỉ giữ <strong>số hạng trội</strong> và bỏ hằng số: 3n + 5 là O(n); n²/2 là O(n²). Ta quan tâm nó <em>co giãn</em> ra sao, không phải số đếm chính xác. Gấp đôi <span class="badge">n</span> trên O(n²) khiến công việc tăng ~gấp bốn — lý do một lời giải "chạy với 10 phần tử" có thể treo với 10.000.</p>
+${CB.bigO.vi.than}
 <div class="note-ct">Cũng để ý độ phức tạp không gian — sắp xếp tốn O(n) bộ nhớ phụ (merge) so với tại-chỗ O(1) (heap) có thể quyết định công cụ đúng cho bài toán hạn chế bộ nhớ.</div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-504" target="_blank" rel="noopener">
   <span class="lc-ico">📈</span>
@@ -334,6 +350,7 @@ export default {
 <span class="eyebrow">Section 0 · Lesson 0.4</span>
 <h2>Set up your Java environment</h2>
 <p class="lead">CSD201 implements structures in Java. The syllabus names <strong>Eclipse</strong>, but any Java IDE (IntelliJ, NetBeans, VS Code) works. You need a JDK and an IDE — that is all.</p>
+${CB.caiDat.en.dau}
 <div class="lz-flow">
   <div class="lz-step">Install JDK 8+</div>
   <div class="lz-step">Install Eclipse (or your IDE)</div>
@@ -345,11 +362,13 @@ export default {
   <span class="lc-body"><span class="lc-title">Install JDK &amp; Eclipse</span><span class="lc-sub">Step-by-step with official download links — on Exp Hub.</span></span>
   <span class="lc-cta">EXP HUB →</span>
 </a>
+${CB.caiDat.en.than}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Bài 0.4</span>
 <h2>Cài môi trường Java</h2>
 <p class="lead">CSD201 cài đặt cấu trúc bằng Java. Syllabus nêu <strong>Eclipse</strong>, nhưng IDE Java nào (IntelliJ, NetBeans, VS Code) cũng được. Bạn cần một JDK và một IDE — vậy là đủ.</p>
+${CB.caiDat.vi.dau}
 <div class="lz-flow">
   <div class="lz-step">Cài JDK 8+</div>
   <div class="lz-step">Cài Eclipse (hoặc IDE của bạn)</div>
@@ -361,6 +380,7 @@ export default {
   <span class="lc-body"><span class="lc-title">Cài JDK &amp; Eclipse</span><span class="lc-sub">Từng bước kèm link tải chính chủ — trên Exp Hub.</span></span>
   <span class="lc-cta">EXP HUB →</span>
 </a>
+${CB.caiDat.vi.than}
 </div>
 `,
         },
@@ -392,6 +412,7 @@ export default {
 <span class="eyebrow">Chapter 1 · Lesson 1.1</span>
 <h2>Arrays &amp; dynamic arrays</h2>
 <p class="lead">An array stores items in one contiguous block, so reading position <span class="badge">i</span> is instant — O(1). The price: a fixed size, and inserting or deleting in the middle shifts everything after it — O(n).</p>
+${CB.mang.en.dau}
 <pre><span class="tok-type">int</span>[] a = <span class="tok-keyword">new</span> <span class="tok-type">int</span>[5];
 a[2] = 7;              <span class="tok-comment">// O(1) access</span>
 <span class="tok-comment">// insert at front → shift all right: O(n)</span></code></pre>
@@ -405,6 +426,7 @@ a[2] = 7;              <span class="tok-comment">// O(1) access</span>
     <tr><td>search (unsorted)</td><td>O(n)</td></tr>
   </tbody>
 </table>
+${CB.mang.en.than}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Amortized analysis of array doubling.</b> The single O(n) resize when a dynamic array grows is paid off by the many O(1) appends around it, so the average cost per append stays O(1) — this is amortized, not worst-case, time. Doubling the capacity (rather than adding a fixed amount) is precisely what makes the total work for n appends a geometric series that sums to O(n). <em>Textbooks state "amortised O(1)" but rarely prove why doubling, not fixed growth, is what guarantees it.</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-503" target="_blank" rel="noopener">
   <span class="lc-ico">🧱</span>
@@ -416,6 +438,7 @@ a[2] = 7;              <span class="tok-comment">// O(1) access</span>
 <span class="eyebrow">Chương 1 · Bài 1.1</span>
 <h2>Mảng &amp; mảng động</h2>
 <p class="lead">Mảng lưu các phần tử trong một khối liền kề, nên đọc vị trí <span class="badge">i</span> là tức thì — O(1). Cái giá: kích thước cố định, và chèn/xóa ở giữa phải dời mọi thứ phía sau — O(n).</p>
+${CB.mang.vi.dau}
 <pre><code class="language-java"><span class="tok-type">int</span>[] a = <span class="tok-keyword">new</span> <span class="tok-type">int</span>[5];
 a[2] = 7;              <span class="tok-comment">// truy cập O(1)</span>
 <span class="tok-comment">// chèn đầu → dời cả sang phải: O(n)</span></code></pre>
@@ -429,6 +452,7 @@ a[2] = 7;              <span class="tok-comment">// truy cập O(1)</span>
     <tr><td>tìm (chưa sắp)</td><td>O(n)</td></tr>
   </tbody>
 </table>
+${CB.mang.vi.than}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Phân tích khấu hao khi mảng nhân đôi.</b> Một lần resize O(n) khi mảng động lớn lên được "trả góp" bởi rất nhiều lần append O(1) xung quanh, nên chi phí trung bình mỗi append vẫn là O(1) — đây là thời gian khấu hao, không phải xấu nhất. Nhân đôi dung lượng (thay vì cộng thêm một lượng cố định) chính là điều khiến tổng công việc cho n lần append là một chuỗi hình học cộng lại thành O(n). <em>Giáo trình nói "khấu hao O(1)" nhưng hiếm khi chứng minh vì sao phải nhân đôi chứ không phải tăng cố định.</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-503" target="_blank" rel="noopener">
   <span class="lc-ico">🧱</span>
@@ -455,6 +479,7 @@ a[2] = 7;              <span class="tok-comment">// truy cập O(1)</span>
 <span class="eyebrow">Chapter 1 · Lesson 1.2</span>
 <h2>Linked lists — nodes wired together</h2>
 <p class="lead">A linked list stores each item in a <strong>node</strong> that points to the next. There is no shifting: inserting or deleting at a known node is O(1). The trade-off is the mirror of arrays — no index jump, so reaching position <span class="badge">i</span> is O(n).</p>
+${CB.linkedList.en.dau}
 <div class="lz-flow">
   <div class="lz-step">Head → [7|•]</div>
   <div class="lz-step">→ [3|•]</div>
@@ -475,6 +500,7 @@ newNode.next = p.next;  p.next = newNode;   <span class="tok-comment">// O(1)</s
   </tbody>
 </table>
 <div class="pitfall"><b>Trap:</b> when deleting, fix the neighbour pointers <em>before</em> losing the reference, and handle the head/tail edge cases. A dropped pointer means a lost list.</div>
+${CB.linkedList.en.than}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Skip lists — a linked list that searches in O(log n).</b> By stacking several linked lists with express lanes that skip over many nodes, a skip list reaches any element in expected O(log n) instead of O(n), using randomised levels rather than tree rotations. It delivers balanced-tree performance with far simpler code, which is why databases like Redis use it for sorted sets. <em>The chapter stops at O(n) list traversal; the probabilistic O(log n) upgrade is a graduate-level idea.</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-505" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -486,6 +512,7 @@ newNode.next = p.next;  p.next = newNode;   <span class="tok-comment">// O(1)</s
 <span class="eyebrow">Chương 1 · Bài 1.2</span>
 <h2>Danh sách liên kết — các nút nối với nhau</h2>
 <p class="lead">Danh sách liên kết lưu mỗi phần tử trong một <strong>nút (node)</strong> trỏ tới nút kế. Không phải dời gì: chèn hoặc xóa tại một nút đã biết là O(1). Đánh đổi ngược với mảng — không nhảy theo chỉ số, nên tới vị trí <span class="badge">i</span> là O(n).</p>
+${CB.linkedList.vi.dau}
 <div class="lz-flow">
   <div class="lz-step">Head → [7|•]</div>
   <div class="lz-step">→ [3|•]</div>
@@ -506,6 +533,7 @@ newNode.next = p.next;  p.next = newNode;   <span class="tok-comment">// O(1)</s
   </tbody>
 </table>
 <div class="pitfall"><b>Bẫy:</b> khi xóa, sửa con trỏ hàng xóm <em>trước khi</em> mất tham chiếu, và xử lý ca biên head/tail. Rớt một con trỏ là mất cả danh sách.</div>
+${CB.linkedList.vi.than}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Skip list — danh sách liên kết tìm kiếm trong O(log n).</b> Bằng cách xếp chồng nhiều danh sách liên kết với các "làn tốc hành" nhảy qua nhiều nút, skip list tới được phần tử bất kỳ trong kỳ vọng O(log n) thay vì O(n), dùng tầng ngẫu nhiên chứ không phải phép xoay cây. Nó cho hiệu năng như cây cân bằng nhưng code đơn giản hơn nhiều, nên các CSDL như Redis dùng nó cho sorted set. <em>Chương này dừng ở duyệt danh sách O(n); bản nâng cấp xác suất O(log n) là ý tưởng nâng cao.</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-505" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
@@ -860,6 +888,7 @@ so 1,2 → lấy 1 · so 4,2 → lấy 2 · so 4,3 → lấy 3 · so 4,9 → l�
 <span class="eyebrow">Chapter 2 · Lesson 2.1</span>
 <h2>Stacks &amp; Queues — disciplined access</h2>
 <p class="lead">A <strong>stack</strong> is last-in-first-out: you only touch the top. A <strong>queue</strong> is first-in-first-out: add at the back, remove at the front. Both are simple, both are everywhere.</p>
+${CB.stackQueue.en.dau}
 <div class="lz-stack">
   <div class="lz-layer"><b>Stack (LIFO)</b> — <span class="badge">push</span> / <span class="badge">pop</span> / <span class="badge">peek</span>, all O(1). Undo, function calls, expression evaluation, DFS.</div>
   <div class="lz-layer"><b>Queue (FIFO)</b> — <span class="badge">enqueue</span> / <span class="badge">dequeue</span>, O(1). Task scheduling, BFS, buffers.</div>
@@ -868,6 +897,7 @@ so 1,2 → lấy 1 · so 4,2 → lấy 2 · so 4,3 → lấy 3 · so 4,9 → l�
 <pre><code class="language-java"><span class="tok-type">Deque</span>&lt;<span class="tok-type">Integer</span>&gt; stack = <span class="tok-keyword">new</span> <span class="tok-function">ArrayDeque</span>&lt;&gt;();
 stack.<span class="tok-function">push</span>(1); stack.<span class="tok-function">push</span>(2);
 stack.<span class="tok-function">pop</span>();     <span class="tok-comment">// → 2 (last in, first out)</span></code></pre>
+${CB.stackQueue.en.than}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Ring buffers — why a queue must not shift.</b> Implementing a queue on a plain array by shifting every element on dequeue is O(n); real systems use a circular (ring) buffer with head and tail indices that wrap around with modulo, keeping enqueue and dequeue at true O(1). This is how OS I/O buffers and bounded producer–consumer queues are built. <em>The syllabus states queue ops are O(1) but leaves out the wrap-around trick that actually delivers it on an array.</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-503" target="_blank" rel="noopener">
   <span class="lc-ico">📚</span>
@@ -879,6 +909,7 @@ stack.<span class="tok-function">pop</span>();     <span class="tok-comment">// 
 <span class="eyebrow">Chương 2 · Bài 2.1</span>
 <h2>Ngăn xếp &amp; Hàng đợi — truy cập có kỷ luật</h2>
 <p class="lead"><strong>Ngăn xếp</strong> là vào-sau-ra-trước: chỉ chạm đỉnh. <strong>Hàng đợi</strong> là vào-trước-ra-trước: thêm ở cuối, lấy ở đầu. Cả hai đơn giản, cả hai có mặt khắp nơi.</p>
+${CB.stackQueue.vi.dau}
 <div class="lz-stack">
   <div class="lz-layer"><b>Ngăn xếp (LIFO)</b> — <span class="badge">push</span> / <span class="badge">pop</span> / <span class="badge">peek</span>, đều O(1). Undo, lời gọi hàm, tính biểu thức, DFS.</div>
   <div class="lz-layer"><b>Hàng đợi (FIFO)</b> — <span class="badge">enqueue</span> / <span class="badge">dequeue</span>, O(1). Lập lịch tác vụ, BFS, bộ đệm.</div>
@@ -887,6 +918,7 @@ stack.<span class="tok-function">pop</span>();     <span class="tok-comment">// 
 <pre><code class="language-java"><span class="tok-type">Deque</span>&lt;<span class="tok-type">Integer</span>&gt; stack = <span class="tok-keyword">new</span> <span class="tok-function">ArrayDeque</span>&lt;&gt;();
 stack.<span class="tok-function">push</span>(1); stack.<span class="tok-function">push</span>(2);
 stack.<span class="tok-function">pop</span>();     <span class="tok-comment">// → 2 (vào sau, ra trước)</span></code></pre>
+${CB.stackQueue.vi.than}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Bộ đệm vòng (ring buffer) — vì sao hàng đợi không được dời.</b> Cài hàng đợi trên mảng thường bằng cách dời mọi phần tử khi dequeue là O(n); hệ thống thực dùng bộ đệm vòng với chỉ số head và tail quay vòng bằng phép chia lấy dư, giữ enqueue và dequeue thật sự O(1). Đây là cách xây bộ đệm I/O của hệ điều hành và hàng đợi sản xuất–tiêu thụ có giới hạn. <em>Giáo trình nói thao tác hàng đợi là O(1) nhưng bỏ qua mẹo quay vòng thực sự tạo ra điều đó trên mảng.</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-503" target="_blank" rel="noopener">
   <span class="lc-ico">📚</span>
@@ -1194,11 +1226,13 @@ i=4: 5 ≥ −3, ≥ −1, ≥ 3 → bỏ cả ba, đẩy 5 → [5] → cực đ
 <span class="eyebrow">Chapter 2 · Lesson 2.5</span>
 <h2>Priority Queues &amp; Heaps</h2>
 <p class="lead">A <strong>priority queue</strong> always removes the highest-priority item, not the oldest. The efficient implementation is a <strong>binary heap</strong> — a complete binary tree kept in an array where each parent outranks its children.</p>
+${CB.heap.en.dau}
 <div class="out"><b>Min-heap:</b> the smallest element is always at the root. Insert and remove-min are both O(log n); peek-min is O(1).</div>
 <pre><code class="language-java"><span class="tok-type">PriorityQueue</span>&lt;<span class="tok-type">Integer</span>&gt; pq = <span class="tok-keyword">new</span> <span class="tok-function">PriorityQueue</span>&lt;&gt;();
 pq.<span class="tok-function">add</span>(5); pq.<span class="tok-function">add</span>(1); pq.<span class="tok-function">add</span>(3);
 pq.<span class="tok-function">poll</span>();   <span class="tok-comment">// → 1 (smallest first)</span></code></pre>
 <p>Heaps power heap sort, Dijkstra's shortest path, and Huffman coding — you will meet all three later in this course.</p>
+${CB.heap.en.than}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Building a heap is O(n), not O(n log n).</b> Inserting n elements one by one costs O(n log n), but Floyd's bottom-up heapify — sift down from the last internal node up to the root — builds the whole heap in O(n). The proof relies on most nodes sitting near the leaves where sift-down is cheap, so the sum telescopes to linear. <em>Courses teach insert as O(log n) and stop; the surprising O(n) bulk-build is a favourite exam trick.</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-507" target="_blank" rel="noopener">
   <span class="lc-ico">⛰️</span>
@@ -1210,11 +1244,13 @@ pq.<span class="tok-function">poll</span>();   <span class="tok-comment">// → 
 <span class="eyebrow">Chương 2 · Bài 2.5</span>
 <h2>Hàng đợi ưu tiên &amp; Heap</h2>
 <p class="lead"><strong>Hàng đợi ưu tiên</strong> luôn lấy phần tử ưu tiên cao nhất, không phải cũ nhất. Cách cài đặt hiệu quả là <strong>heap nhị phân</strong> — một cây nhị phân đầy đủ lưu trong mảng, nơi mỗi cha "trội" hơn các con.</p>
+${CB.heap.vi.dau}
 <div class="out"><b>Min-heap:</b> phần tử nhỏ nhất luôn ở gốc. Chèn và lấy-min đều O(log n); xem-min là O(1).</div>
 <pre><code class="language-java"><span class="tok-type">PriorityQueue</span>&lt;<span class="tok-type">Integer</span>&gt; pq = <span class="tok-keyword">new</span> <span class="tok-function">PriorityQueue</span>&lt;&gt;();
 pq.<span class="tok-function">add</span>(5); pq.<span class="tok-function">add</span>(1); pq.<span class="tok-function">add</span>(3);
 pq.<span class="tok-function">poll</span>();   <span class="tok-comment">// → 1 (nhỏ nhất trước)</span></code></pre>
 <p>Heap là động cơ của heap sort, tìm đường ngắn nhất Dijkstra, và mã hóa Huffman — bạn sẽ gặp cả ba sau trong môn này.</p>
+${CB.heap.vi.than}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Dựng một heap là O(n), không phải O(n log n).</b> Chèn từng phần tử một tốn O(n log n), nhưng heapify từ dưới lên của Floyd — sift-down từ nút trong cuối cùng lên tới gốc — dựng cả heap trong O(n). Chứng minh dựa vào việc hầu hết nút nằm gần lá nơi sift-down rẻ, nên tổng co lại thành tuyến tính. <em>Giáo trình dạy chèn là O(log n) rồi dừng; cách dựng hàng loạt O(n) bất ngờ là mẹo thi ưa thích.</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-507" target="_blank" rel="noopener">
   <span class="lc-ico">⛰️</span>
@@ -1260,12 +1296,14 @@ pq.<span class="tok-function">poll</span>();   <span class="tok-comment">// → 
 <span class="eyebrow">Chapter 3 · Lesson 3.1</span>
 <h2>Recursion — a function that calls itself</h2>
 <p class="lead">A recursive solution defines a problem in terms of smaller versions of itself. It needs two things: a <strong>base case</strong> that stops, and a <strong>recursive case</strong> that moves toward it.</p>
+${CB.deQuy.en.dau}
 <pre><code class="language-java"><span class="tok-type">long</span> <span class="tok-function">factorial</span>(<span class="tok-type">int</span> n) {
     <span class="tok-keyword">if</span> (n &lt;= 1) <span class="tok-keyword">return</span> 1;      <span class="tok-comment">// base case</span>
     <span class="tok-keyword">return</span> n * <span class="tok-function">factorial</span>(n - 1); <span class="tok-comment">// recursive case</span>
 }</code></pre>
 <div class="out">factorial(4) = 4·3·2·1 = 24. Each call waits on the stack until the one below returns.</div>
 <div class="pitfall"><b>Trap:</b> naive recursion can explode. Fibonacci as <span class="badge">fib(n-1)+fib(n-2)</span> recomputes the same values billions of times — O(2ⁿ). Add memoisation (cache results) to make it O(n). Also: a missing base case → <span class="badge">StackOverflowError</span>.</div>
+${CB.deQuy.en.than}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Tail-call optimisation — and why Java lacks it.</b> When a recursive call is the very last action, some compilers reuse the current stack frame instead of adding a new one, turning the recursion into a loop that never overflows the stack. Scheme, Scala and many functional languages guarantee this, but the JVM deliberately does not — so deep tail recursion in Java still throws StackOverflowError and must be rewritten as iteration. <em>The syllabus warns about stack overflow but not that the usual fix is a language-level optimisation Java chose to omit.</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-504" target="_blank" rel="noopener">
   <span class="lc-ico">🌀</span>
@@ -1277,12 +1315,14 @@ pq.<span class="tok-function">poll</span>();   <span class="tok-comment">// → 
 <span class="eyebrow">Chương 3 · Bài 3.1</span>
 <h2>Đệ quy — hàm gọi chính nó</h2>
 <p class="lead">Lời giải đệ quy định nghĩa bài toán theo các phiên bản nhỏ hơn của chính nó. Nó cần hai thứ: một <strong>ca cơ sở</strong> để dừng, và một <strong>ca đệ quy</strong> tiến về phía đó.</p>
+${CB.deQuy.vi.dau}
 <pre><code class="language-java"><span class="tok-type">long</span> <span class="tok-function">factorial</span>(<span class="tok-type">int</span> n) {
     <span class="tok-keyword">if</span> (n &lt;= 1) <span class="tok-keyword">return</span> 1;      <span class="tok-comment">// ca cơ sở</span>
     <span class="tok-keyword">return</span> n * <span class="tok-function">factorial</span>(n - 1); <span class="tok-comment">// ca đệ quy</span>
 }</code></pre>
 <div class="out">factorial(4) = 4·3·2·1 = 24. Mỗi lời gọi chờ trên call stack tới khi lời gọi dưới trả về.</div>
 <div class="pitfall"><b>Bẫy:</b> đệ quy ngây thơ có thể bùng nổ. Fibonacci dạng <span class="badge">fib(n-1)+fib(n-2)</span> tính lại cùng giá trị hàng tỷ lần — O(2ⁿ). Thêm ghi nhớ (cache kết quả) để thành O(n). Ngoài ra: thiếu ca cơ sở → <span class="badge">StackOverflowError</span>.</div>
+${CB.deQuy.vi.than}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Tối ưu đệ quy đuôi — và vì sao Java không có.</b> Khi lời gọi đệ quy là hành động cuối cùng, một số trình biên dịch tái dùng khung ngăn xếp hiện tại thay vì thêm khung mới, biến đệ quy thành vòng lặp không bao giờ tràn stack. Scheme, Scala và nhiều ngôn ngữ hàm đảm bảo điều này, nhưng JVM cố ý không — nên đệ quy đuôi sâu trong Java vẫn ném StackOverflowError và phải viết lại thành vòng lặp. <em>Giáo trình cảnh báo tràn stack nhưng không nói cách sửa thường là một tối ưu cấp ngôn ngữ mà Java chọn bỏ.</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-504" target="_blank" rel="noopener">
   <span class="lc-ico">🌀</span>
@@ -1657,6 +1697,7 @@ a = 1, b = 2 → n<sup>log₂1</sup> = n⁰ = 1. f(n) = 1 → bằng nhau → <b
 <span class="eyebrow">Chapter 4 · Lesson 4.1</span>
 <h2>Trees &amp; traversals</h2>
 <p class="lead">A <strong>tree</strong> is a hierarchy: one root, each node with children, no cycles. A <strong>binary tree</strong> limits each node to two children (left, right). Trees model file systems, org charts, expression parsing and more.</p>
+${CB.cay.en.dau}
 <div class="lz-flow">
   <div class="lz-step">Pre-order: node → left → right</div>
   <div class="lz-step">In-order: left → node → right</div>
@@ -1669,6 +1710,7 @@ a = 1, b = 2 → n<sup>log₂1</sup> = n⁰ = 1. f(n) = 1 → bằng nhau → <b
     <span class="tok-function">visit</span>(n.data);
     <span class="tok-function">inorder</span>(n.right);
 }</code></pre>
+${CB.cay.en.than}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Morris traversal — in-order with O(1) extra space.</b> Recursive or stack-based in-order traversal uses O(h) memory for the call stack; Morris traversal instead threads temporary links from each node to its in-order predecessor, walking the whole tree with no stack and no recursion, in O(1) auxiliary space. The links are created and undone during the walk, so the tree is left unchanged. <em>The three standard traversals are taught with recursion; achieving the same visit order in constant space is an advanced pointer technique.</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-506" target="_blank" rel="noopener">
   <span class="lc-ico">🌳</span>
@@ -1680,6 +1722,7 @@ a = 1, b = 2 → n<sup>log₂1</sup> = n⁰ = 1. f(n) = 1 → bằng nhau → <b
 <span class="eyebrow">Chương 4 · Bài 4.1</span>
 <h2>Cây &amp; phép duyệt</h2>
 <p class="lead"><strong>Cây</strong> là một phân cấp: một gốc, mỗi nút có con, không chu trình. <strong>Cây nhị phân</strong> giới hạn mỗi nút tối đa hai con (trái, phải). Cây mô hình hệ thống tệp, sơ đồ tổ chức, phân tích biểu thức và hơn thế.</p>
+${CB.cay.vi.dau}
 <div class="lz-flow">
   <div class="lz-step">Pre-order: nút → trái → phải</div>
   <div class="lz-step">In-order: trái → nút → phải</div>
@@ -1692,6 +1735,7 @@ a = 1, b = 2 → n<sup>log₂1</sup> = n⁰ = 1. f(n) = 1 → bằng nhau → <b
     <span class="tok-function">visit</span>(n.data);
     <span class="tok-function">inorder</span>(n.right);
 }</code></pre>
+${CB.cay.vi.than}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Duyệt Morris — in-order với O(1) bộ nhớ phụ.</b> Duyệt in-order bằng đệ quy hay ngăn xếp tốn O(h) bộ nhớ cho call stack; duyệt Morris thay vào đó luồn các liên kết tạm từ mỗi nút tới nút liền trước theo in-order, đi khắp cây mà không cần stack lẫn đệ quy, chỉ O(1) bộ nhớ phụ. Các liên kết được tạo rồi gỡ trong lúc đi nên cây giữ nguyên. <em>Ba phép duyệt chuẩn được dạy bằng đệ quy; đạt cùng thứ tự thăm với bộ nhớ hằng số là kỹ thuật con trỏ nâng cao.</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-506" target="_blank" rel="noopener">
   <span class="lc-ico">🌳</span>
@@ -1921,8 +1965,10 @@ Không lưu con trỏ nào cả: <em>phép số học</em> chính là cấu trú
 <span class="eyebrow">Chapter 4 · Lesson 4.4</span>
 <h2>Binary Search Trees</h2>
 <p class="lead">A <strong>BST</strong> keeps an invariant at every node: all values on the left are smaller, all on the right are larger. That lets search, insert and delete each halve the problem — O(log n) when the tree is balanced.</p>
+${CB.bst.en.dau}
 <div class="out"><b>Search 7:</b> start at the root; go left if 7 is smaller, right if larger; stop when found or you hit null. Like binary search, but on a tree.</div>
 <div class="pitfall"><b>Trap:</b> if you insert already-sorted data into a plain BST, it degenerates into a linked list — every operation becomes O(n). That is exactly why <strong>balanced</strong> trees (AVL, Red-Black) exist. AVL is core syllabus material (topic 4.7, session 23) and is taught next, in lesson 4.6.</div>
+${CB.bst.en.than}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Deleting a node with two children.</b> Removing a BST node that has both children can't simply unlink it; the standard fix replaces its value with its in-order successor (the smallest node in the right subtree), then deletes that successor, which by construction has at most one child. This preserves the BST invariant in O(h) time and is the trickiest of the three delete cases. <em>Insert and search are shown in class, but the two-child delete via successor is where most implementations get subtly wrong.</em></div>
 <a class="link-card codelab" href="/algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms" target="_blank" rel="noopener">
   <span class="lc-ico">📊</span>
@@ -1934,8 +1980,10 @@ Không lưu con trỏ nào cả: <em>phép số học</em> chính là cấu trú
 <span class="eyebrow">Chương 4 · Bài 4.4</span>
 <h2>Cây nhị phân tìm kiếm (BST)</h2>
 <p class="lead"><strong>BST</strong> giữ một bất biến tại mọi nút: mọi giá trị bên trái nhỏ hơn, mọi giá trị bên phải lớn hơn. Điều đó cho phép tìm, chèn, xóa mỗi lần chia đôi bài toán — O(log n) khi cây cân bằng.</p>
+${CB.bst.vi.dau}
 <div class="out"><b>Tìm 7:</b> bắt đầu từ gốc; đi trái nếu 7 nhỏ hơn, phải nếu lớn hơn; dừng khi thấy hoặc chạm null. Giống tìm nhị phân, nhưng trên cây.</div>
 <div class="pitfall"><b>Bẫy:</b> nếu chèn dữ liệu đã sắp vào BST thường, nó suy biến thành danh sách liên kết — mọi thao tác thành O(n). Đó chính là lý do cây <strong>cân bằng</strong> (AVL, Red-Black) tồn tại. AVL là nội dung cốt lõi của syllabus (mục 4.7, session 23) và được dạy ngay sau đây, ở bài 4.6.</div>
+${CB.bst.vi.than}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Xóa một nút có hai con.</b> Xóa một nút BST có cả hai con thì không thể chỉ gỡ liên kết; cách chuẩn là thay giá trị của nó bằng nút liền sau theo in-order (nút nhỏ nhất trong cây con phải), rồi xóa nút liền sau đó — nút này theo cách xây dựng có tối đa một con. Điều này giữ bất biến BST trong O(h) và là ca khó nhất trong ba ca xóa. <em>Chèn và tìm được minh họa trên lớp, nhưng xóa nút hai con qua nút liền sau là chỗ hầu hết cài đặt sai tinh vi.</em></div>
 <a class="link-card codelab" href="/algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms" target="_blank" rel="noopener">
   <span class="lc-ico">📊</span>
@@ -2335,6 +2383,7 @@ i = 0 → a[0] = 9, con là −2 và 5 → đổi với −2 → [−2, 9, 5, �
 <span class="eyebrow">Chapter 5 · Lesson 5.1</span>
 <h2>Graphs — vertices &amp; edges</h2>
 <p class="lead">A <strong>graph</strong> is a set of vertices connected by edges. It models roads, social networks, dependencies, the web. Two ways to store it, each with a trade-off:</p>
+${CB.doThi.en.dau}
 <table>
   <thead><tr><th>Representation</th><th>Space</th><th>Good for</th></tr></thead>
   <tbody>
@@ -2346,6 +2395,7 @@ i = 0 → a[0] = 9, con là −2 và 5 → đổi với −2 → [−2, 9, 5, �
   <div class="lz-layer"><b>BFS (breadth-first)</b> — a <span class="badge">queue</span>; explores level by level. Finds the shortest path in an unweighted graph.</div>
   <div class="lz-layer"><b>DFS (depth-first)</b> — a <span class="badge">stack</span> or recursion; goes deep first. Used for cycle detection, topological sort, connectivity.</div>
 </div>
+${CB.doThi.en.than}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Topological sort — ordering a DAG.</b> On a directed acyclic graph, a topological sort lists vertices so that every edge points forward — the basis of build systems, task schedulers and course prerequisites. Kahn's algorithm repeatedly removes vertices of in-degree zero using a queue in O(V+E); if any vertices remain, the graph had a cycle, giving a free cycle-detection test. <em>The syllabus teaches BFS/DFS as traversals; using DFS finish-order or in-degrees to produce a valid ordering is the next step.</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-508" target="_blank" rel="noopener">
   <span class="lc-ico">🕸️</span>
@@ -2357,6 +2407,7 @@ i = 0 → a[0] = 9, con là −2 và 5 → đổi với −2 → [−2, 9, 5, �
 <span class="eyebrow">Chương 5 · Bài 5.1</span>
 <h2>Đồ thị — đỉnh &amp; cạnh</h2>
 <p class="lead"><strong>Đồ thị</strong> là một tập đỉnh nối bởi các cạnh. Nó mô hình đường sá, mạng xã hội, phụ thuộc, web. Hai cách lưu, mỗi cách một đánh đổi:</p>
+${CB.doThi.vi.dau}
 <table>
   <thead><tr><th>Biểu diễn</th><th>Không gian</th><th>Tốt cho</th></tr></thead>
   <tbody>
@@ -2368,6 +2419,7 @@ i = 0 → a[0] = 9, con là −2 và 5 → đổi với −2 → [−2, 9, 5, �
   <div class="lz-layer"><b>BFS (chiều rộng)</b> — một <span class="badge">hàng đợi</span>; khám phá theo từng tầng. Tìm đường ngắn nhất trong đồ thị không trọng số.</div>
   <div class="lz-layer"><b>DFS (chiều sâu)</b> — một <span class="badge">ngăn xếp</span> hoặc đệ quy; đi sâu trước. Dùng phát hiện chu trình, sắp xếp tô-pô, kiểm liên thông.</div>
 </div>
+${CB.doThi.vi.than}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Sắp xếp tô-pô — thứ tự cho DAG.</b> Trên đồ thị có hướng không chu trình, sắp xếp tô-pô liệt kê các đỉnh sao cho mọi cạnh đều chỉ về phía trước — nền của hệ thống build, bộ lập lịch tác vụ và môn tiên quyết. Thuật toán Kahn liên tục loại các đỉnh có bậc vào bằng 0 bằng một hàng đợi trong O(V+E); nếu còn đỉnh sót thì đồ thị có chu trình, cho luôn một phép kiểm chu trình miễn phí. <em>Giáo trình dạy BFS/DFS như phép duyệt; dùng thứ tự kết thúc DFS hoặc bậc vào để tạo một thứ tự hợp lệ là bước tiếp theo.</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-508" target="_blank" rel="noopener">
   <span class="lc-ico">🕸️</span>
@@ -3094,6 +3146,7 @@ C —— D      cạnh: A-B, A-C, A-D, B-D, C-D</div>
 <span class="eyebrow">Chapter 6 · Lesson 6.1</span>
 <h2>Basic sorts — simple but quadratic</h2>
 <p class="lead">Bubble, selection and insertion sort all run in O(n²). They are easy to write and fine for tiny inputs, but each doubling of <span class="badge">n</span> roughly quadruples the work.</p>
+${CB.sapCoBan.en.dau}
 <table>
   <thead><tr><th>Sort</th><th>Idea</th><th>Note</th></tr></thead>
   <tbody>
@@ -3102,6 +3155,7 @@ C —— D      cạnh: A-B, A-C, A-D, B-D, C-D</div>
     <tr><td>Insertion</td><td>insert each item into the sorted left</td><td>fast on nearly-sorted data</td></tr>
   </tbody>
 </table>
+${CB.sapCoBan.en.than}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Counting &amp; radix sort — beating O(n log n).</b> The O(n log n) barrier applies only to comparison sorts; when keys are small integers you can sort in O(n) without ever comparing two elements. Counting sort tallies how many of each value occur, and radix sort applies it digit by digit — this is how many databases sort integer keys and how bucketed sorts work. <em>Basic sorts are all comparison-based; the idea that you can sidestep comparisons entirely reframes what "fast" means.</em></div>
 <a class="link-card codelab" href="/algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms" target="_blank" rel="noopener">
   <span class="lc-ico">📊</span>
@@ -3113,6 +3167,7 @@ C —— D      cạnh: A-B, A-C, A-D, B-D, C-D</div>
 <span class="eyebrow">Chương 6 · Bài 6.1</span>
 <h2>Sắp xếp cơ bản — đơn giản nhưng bậc hai</h2>
 <p class="lead">Bubble, selection và insertion sort đều chạy O(n²). Chúng dễ viết và ổn với đầu vào nhỏ, nhưng mỗi lần gấp đôi <span class="badge">n</span> khiến công việc tăng ~gấp bốn.</p>
+${CB.sapCoBan.vi.dau}
 <table>
   <thead><tr><th>Sắp xếp</th><th>Ý tưởng</th><th>Ghi chú</th></tr></thead>
   <tbody>
@@ -3121,6 +3176,7 @@ C —— D      cạnh: A-B, A-C, A-D, B-D, C-D</div>
     <tr><td>Insertion</td><td>chèn mỗi phần tử vào phần trái đã sắp</td><td>nhanh với dữ liệu gần sắp</td></tr>
   </tbody>
 </table>
+${CB.sapCoBan.vi.than}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Counting &amp; radix sort — vượt O(n log n).</b> Rào cản O(n log n) chỉ áp dụng cho sắp xếp bằng so sánh; khi khóa là số nguyên nhỏ, bạn có thể sắp trong O(n) mà không hề so sánh hai phần tử. Counting sort đếm mỗi giá trị xuất hiện bao nhiêu lần, còn radix sort áp dụng nó theo từng chữ số — đây là cách nhiều CSDL sắp khóa số nguyên và cách các sort theo bucket hoạt động. <em>Các sort cơ bản đều dựa trên so sánh; ý tưởng có thể né hoàn toàn việc so sánh định nghĩa lại "nhanh" nghĩa là gì.</em></div>
 <a class="link-card codelab" href="/algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms" target="_blank" rel="noopener">
   <span class="lc-ico">📊</span>
@@ -3140,11 +3196,13 @@ C —— D      cạnh: A-B, A-C, A-D, B-D, C-D</div>
 <span class="eyebrow">Chapter 6 · Lesson 6.2</span>
 <h2>Efficient sorts — O(n log n)</h2>
 <p class="lead">The workhorses. All three sort in O(n log n), but they differ in stability, memory and worst case — the details that make one the right choice.</p>
+${CB.sapHieuQua.en.dau}
 <div class="lz-stack">
   <div class="lz-layer"><b>Quick sort</b> — partition around a pivot, recurse. Fast in practice, in-place; worst case O(n²) on a bad pivot (mitigate with random/median pivot).</div>
   <div class="lz-layer"><b>Merge sort</b> — split in half, sort each, merge. Guaranteed O(n log n), stable; needs O(n) extra memory.</div>
   <div class="lz-layer"><b>Heap sort</b> — build a heap, repeatedly extract the max. O(n log n), in-place; not stable.</div>
 </div>
+${CB.sapHieuQua.en.than}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Timsort — the sort Java and Python actually ship.</b> Real-world data is often partly ordered, so production libraries don't use textbook quicksort or mergesort: Timsort finds already-sorted "runs", extends them with insertion sort, then merges them with a stable, adaptive mergesort that approaches O(n) on nearly-sorted input. Java uses it for Arrays.sort on objects, and Python's sorted() is Timsort. <em>The course compares the three classic sorts, but the industrial answer is a clever hybrid of two of them.</em></div>
 <div class="note-ct">Rule of thumb: merge sort when you need stability or guaranteed time; quick sort when average speed and low memory matter; heap sort when you need O(1) extra space with a guaranteed bound.</div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-507" target="_blank" rel="noopener">
@@ -3157,11 +3215,13 @@ C —— D      cạnh: A-B, A-C, A-D, B-D, C-D</div>
 <span class="eyebrow">Chương 6 · Bài 6.2</span>
 <h2>Sắp xếp hiệu quả — O(n log n)</h2>
 <p class="lead">Những con ngựa thồ. Cả ba sắp xếp O(n log n), nhưng khác nhau về tính ổn định, bộ nhớ và trường hợp xấu nhất — chi tiết quyết định cái nào là lựa chọn đúng.</p>
+${CB.sapHieuQua.vi.dau}
 <div class="lz-stack">
   <div class="lz-layer"><b>Quick sort</b> — phân hoạch quanh chốt, đệ quy. Nhanh thực tế, tại chỗ; xấu nhất O(n²) với chốt tệ (giảm bằng chốt ngẫu nhiên/trung vị).</div>
   <div class="lz-layer"><b>Merge sort</b> — chia đôi, sắp mỗi nửa, trộn. Đảm bảo O(n log n), ổn định; cần O(n) bộ nhớ phụ.</div>
   <div class="lz-layer"><b>Heap sort</b> — dựng heap, liên tục lấy max. O(n log n), tại chỗ; không ổn định.</div>
 </div>
+${CB.sapHieuQua.vi.than}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Timsort — thuật toán sort mà Java và Python thực sự dùng.</b> Dữ liệu thực thường đã sắp một phần, nên thư viện sản xuất không dùng quicksort hay mergesort sách giáo khoa: Timsort tìm các "run" đã sắp sẵn, mở rộng bằng insertion sort, rồi trộn chúng bằng mergesort ổn định và thích nghi, đạt gần O(n) với đầu vào gần sắp. Java dùng nó cho Arrays.sort trên đối tượng, và sorted() của Python là Timsort. <em>Môn học so sánh ba thuật toán sort kinh điển, nhưng lời giải công nghiệp là một bản lai khéo léo của hai trong số đó.</em></div>
 <div class="note-ct">Nguyên tắc: merge sort khi cần ổn định hoặc thời gian đảm bảo; quick sort khi cần tốc độ trung bình và ít bộ nhớ; heap sort khi cần O(1) bộ nhớ phụ với cận đảm bảo.</div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-507" target="_blank" rel="noopener">
@@ -3712,12 +3772,14 @@ tổng tiền tố → [2, 2, 4, 7, 7, 8] (count[v] = số khoá ≤ v)<br>
 <span class="eyebrow">Chapter 7 · Lesson 7.1</span>
 <h2>Hash tables — O(1) lookup on average</h2>
 <p class="lead">A <strong>hash function</strong> turns a key into an array index, so you can jump straight to a value — average O(1) for insert, search and delete. This is how Java's <span class="badge">HashMap</span> and <span class="badge">HashSet</span> work.</p>
+${CB.bam.en.dau}
 <div class="out">"apple" → hash() → 4 → bucket[4]. When two keys hash to the same bucket, that is a <b>collision</b> — and every hash table must handle them.</div>
 <div class="lz-stack">
   <div class="lz-layer"><b>Chaining</b> — each bucket holds a linked list of entries. Simple; degrades to O(n) if many collide.</div>
   <div class="lz-layer"><b>Open addressing</b> — on collision, probe for the next free slot (linear/quadratic/double hashing).</div>
 </div>
 <div class="pitfall"><b>Trap:</b> a good hash spreads keys evenly. A bad one (or a full table) piles everything into a few buckets, and O(1) collapses to O(n). Keep the load factor low and resize when needed.</div>
+${CB.bam.en.than}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Java 8 HashMaps treeify long buckets.</b> Since Java 8, a HashMap bucket that grows past 8 colliding entries converts its linked list into a red-black tree, so worst-case lookup degrades to O(log n) instead of O(n). This was a direct defence against hash-collision denial-of-service attacks, where an attacker crafts keys that all land in one bucket. <em>The syllabus says collisions degrade chaining to O(n); the standard library quietly caps that at O(log n).</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-507" target="_blank" rel="noopener">
   <span class="lc-ico">🔑</span>
@@ -3729,12 +3791,14 @@ tổng tiền tố → [2, 2, 4, 7, 7, 8] (count[v] = số khoá ≤ v)<br>
 <span class="eyebrow">Chương 7 · Bài 7.1</span>
 <h2>Bảng băm — tra cứu O(1) trung bình</h2>
 <p class="lead"><strong>Hàm băm</strong> biến một khóa thành chỉ số mảng, để bạn nhảy thẳng tới giá trị — trung bình O(1) cho chèn, tìm và xóa. Đây là cách <span class="badge">HashMap</span> và <span class="badge">HashSet</span> của Java hoạt động.</p>
+${CB.bam.vi.dau}
 <div class="out">"apple" → hash() → 4 → bucket[4]. Khi hai khóa băm về cùng bucket, đó là <b>va chạm</b> — và mọi bảng băm phải xử lý chúng.</div>
 <div class="lz-stack">
   <div class="lz-layer"><b>Chaining (dây chuyền)</b> — mỗi bucket giữ một danh sách liên kết các mục. Đơn giản; suy giảm về O(n) nếu nhiều va chạm.</div>
   <div class="lz-layer"><b>Open addressing (địa chỉ mở)</b> — khi va chạm, dò tới ô trống kế (linear/quadratic/double hashing).</div>
 </div>
 <div class="pitfall"><b>Bẫy:</b> hàm băm tốt rải khóa đều. Hàm tệ (hoặc bảng đầy) dồn mọi thứ vào vài bucket, và O(1) sụp về O(n). Giữ hệ số tải thấp và resize khi cần.</div>
+${CB.bam.vi.than}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>HashMap của Java 8 "cây hóa" bucket dài.</b> Từ Java 8, một bucket của HashMap khi vượt quá 8 mục va chạm sẽ chuyển danh sách liên kết của nó thành cây đỏ-đen, nên tra cứu xấu nhất suy giảm về O(log n) thay vì O(n). Đây là phòng thủ trực tiếp trước tấn công từ chối dịch vụ bằng va chạm băm, khi kẻ tấn công tạo các khóa đều rơi vào một bucket. <em>Giáo trình nói va chạm làm chaining suy giảm về O(n); thư viện chuẩn lặng lẽ chặn ở O(log n).</em></div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-507" target="_blank" rel="noopener">
   <span class="lc-ico">🔑</span>
@@ -4091,11 +4155,13 @@ Công dành cho rehash = 12 + 24 + 48 + 96 + 192 + 384 + 768 = <b>1.524 lần ch
 <span class="eyebrow">Chapter 8 · Lesson 8.1</span>
 <h2>Text processing &amp; compression</h2>
 <p class="lead">The final CLO applies your structures to real text problems — mostly compression, which shrinks data by exploiting patterns. Three classics:</p>
+${CB.nen.en.dau}
 <div class="lz-stack">
   <div class="lz-layer"><b>Huffman coding</b> — assign short bit-codes to frequent characters, long ones to rare ones, using a <span class="badge">priority queue</span> to build the code tree. Optimal prefix code.</div>
   <div class="lz-layer"><b>LZW</b> — build a <span class="badge">dictionary</span> of repeated substrings on the fly; used in GIF and old ZIP.</div>
   <div class="lz-layer"><b>Run-length encoding (RLE)</b> — replace runs of the same symbol with a count: <span class="badge">AAAB → 3A1B</span>. Great for images with flat regions.</div>
 </div>
+${CB.nen.en.than}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Huffman is optimal — but only among prefix codes.</b> Huffman coding provably produces the best possible per-symbol prefix code, yet it must spend a whole number of bits per symbol, so it can't beat Shannon's entropy limit when the ideal code length is a fraction of a bit. Arithmetic (and modern range/ANS) coding encodes an entire message as one number and gets arbitrarily close to the entropy bound, which is why it underlies formats like JPEG and modern compressors. <em>The course presents Huffman as "optimal" without the caveat that a different model beats it in practice.</em></div>
 <div class="note-ct">Notice how these reuse everything you learned: Huffman needs a heap and a tree; LZW needs a hash map. Data structures are the building blocks, not the destination.</div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-807" target="_blank" rel="noopener">
@@ -4108,11 +4174,13 @@ Công dành cho rehash = 12 + 24 + 48 + 96 + 192 + 384 + 768 = <b>1.524 lần ch
 <span class="eyebrow">Chương 8 · Bài 8.1</span>
 <h2>Xử lý văn bản &amp; nén</h2>
 <p class="lead">CLO cuối áp dụng các cấu trúc của bạn vào bài toán văn bản thật — chủ yếu là nén, thu nhỏ dữ liệu bằng cách khai thác mẫu. Ba thuật toán kinh điển:</p>
+${CB.nen.vi.dau}
 <div class="lz-stack">
   <div class="lz-layer"><b>Mã Huffman</b> — gán mã bit ngắn cho ký tự hay xuất hiện, mã dài cho ký tự hiếm, dùng <span class="badge">hàng đợi ưu tiên</span> để dựng cây mã. Mã tiền tố tối ưu.</div>
   <div class="lz-layer"><b>LZW</b> — dựng <span class="badge">từ điển</span> các chuỗi con lặp lại ngay khi chạy; dùng trong GIF và ZIP cũ.</div>
   <div class="lz-layer"><b>Run-length encoding (RLE)</b> — thay chuỗi ký tự lặp bằng số đếm: <span class="badge">AAAB → 3A1B</span>. Tốt cho ảnh có vùng phẳng.</div>
 </div>
+${CB.nen.vi.than}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Huffman là tối ưu — nhưng chỉ trong lớp mã tiền tố.</b> Mã Huffman chứng minh được là cho mã tiền tố tốt nhất trên mỗi ký hiệu, nhưng nó phải dùng số bit nguyên cho mỗi ký hiệu, nên không thể vượt giới hạn entropy của Shannon khi độ dài mã lý tưởng là một phần lẻ của bit. Mã số học (và range/ANS hiện đại) mã hóa cả một thông điệp thành một con số duy nhất và tiến sát tùy ý tới cận entropy, nên nó là nền của các định dạng như JPEG và các bộ nén hiện đại. <em>Môn học trình bày Huffman là "tối ưu" mà không kèm lưu ý rằng một mô hình khác thắng nó trong thực tế.</em></div>
 <div class="note-ct">Để ý các thuật toán này tái dùng mọi thứ bạn đã học: Huffman cần heap và cây; LZW cần hash map. Cấu trúc dữ liệu là viên gạch, không phải đích đến.</div>
 <a class="link-card codelab" href="/code-lab/data-structures-algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms#module-807" target="_blank" rel="noopener">

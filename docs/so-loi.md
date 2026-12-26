@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 27/12/2026 — Web (trang học) — khung kết quả bị chèn một dòng trống giữa mọi dòng (BRDOI2712)
+- **Triệu chứng:** ô kết quả hai dòng vẽ thành ba dòng, bảng kết quả SQL thưa gấp đôi.
+- **Nguyên nhân:** nhiều bài viết `<br>` rồi xuống dòng thật. Từ khi `.out` có `white-space: pre-wrap` (OUTDONG2212), trình duyệt vẽ cả hai.
+- **Cách sửa (commit cùng mục này):** `sanitizeHtml` bỏ ký tự xuống dòng đứng ngay sau `<br>`; dòng trống cố ý (`<br><br>`) vẫn giữ. Đo trong Chromium trước và sau.
+- **Ảnh hưởng:** 6.569 trong 65.160 khung ở 20 khoá (nhiều nhất OSG202, CSD201, PRO192, DBI202), từ 22/12/2026. Chữ không mất.
+- **Bài học:** đổi cách vẽ một lớp dùng ở mọi khoá thì phải thử trên mọi kiểu nội dung đang dùng lớp đó, không chỉ kiểu gây ra lỗi.
+
 ### 27/12/2026 — Web khoá học — mười bài báo dính thành một dòng tài liệu (TAILIEUDINH2712)
 - **Triệu chứng:** khoá "Tự xây LLM từ số 0": mười bài báo hiện thành một mục tài liệu dài hơn 300 ký tự.
 - **Nguyên nhân:** `documentsNote` ngăn các bài báo bằng dấu phẩy, còn bộ tách mục chỉ hiểu dấu `•`.

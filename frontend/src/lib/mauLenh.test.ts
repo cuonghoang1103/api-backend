@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { chuDeChep, coLenhTrongPhien } from './chepLenh';
+import { sanitizeHtml } from './utils';
 
 const doc = (f: string) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 const css = doc('../app/mau-lenh.css');
@@ -45,4 +46,9 @@ test('chép lệnh nhiều dòng: gạch chéo ngược, nháy chưa đóng, her
 test('khối không có dấu nhắc chép nguyên văn; "$" trong chữ không bị coi là dấu nhắc', () => {
   assert.equal(chuDeChep('const a = 1;\n  b'), 'const a = 1;\n  b');
   assert.equal(coLenhTrongPhien('giá $ 5\n$5'), false);
+});
+
+test('`<br>` kèm ký tự xuống dòng chỉ còn một dòng mới, dòng trống cố ý vẫn giữ', () => {
+  assert.equal(sanitizeHtml('<div class="out">a<br>\nb<br/>\r\nc</div>'), '<div class="out">a<br>b<br>c</div>');
+  assert.equal(sanitizeHtml('<div class="out">a<br><br>b\n\nc</div>'), '<div class="out">a<br><br>b\n\nc</div>');
 });

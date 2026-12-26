@@ -102,7 +102,8 @@ export const formatDate = (dateString: string): string => {
 export function sanitizeHtml(dirty: string): string {
   if (!dirty) return '';
   // Dấu "<" của công thức (`x<y`) phải thành chữ trước khi lọc, không thì phần sau nó bị nuốt (WEB-48).
-  return DOMPurify.sanitize(thoatDauNhoHon(dirty), {
+  // `<br>` kèm ký tự xuống dòng ⇒ chỉ giữ `<br>`: khung giữ nguyên dòng (`.out`, `pre`) vẽ cả hai thành hai dòng (sổ lỗi BRDOI2712).
+  return DOMPurify.sanitize(thoatDauNhoHon(dirty).replace(/(<br\s*\/?>)\r?\n/gi, '$1'), {
     ALLOWED_TAGS: [
       'p', 'br', 'strong', 'em', 'u', 's', 'code', 'pre',
       'h1', 'h2', 'h3', 'h4', 'h5', 'h6',

@@ -24,7 +24,7 @@ export default {
 <li>Call an agent from a script, and read its result without being fooled by a "success".</li>
 <li>Know the difference between driving a coding agent and building an AI feature.</li>
 </ul>
-<p>You start from the end of <a href="/courses/ai-coding/learn?lessonSlug=ai-5-1-nguyen-tac" target="_blank" rel="noopener">lesson 5.1</a>, or from <code>datlich-tang</code> at tag <code>goc</code>; the scripts work on both. No AI model was called and no key was used. A <strong>fake program</strong> answers in the same format as the real tool. Output is real, 27/12/2026.</p>
+<p>You start from <code>datlich-tang</code> at tag <code>goc</code> (<a href="/courses/ai-coding/learn?lessonSlug=ai-2-1-review" target="_blank" rel="noopener">lesson 2.1</a>). No AI model was called and no key was used. A <strong>fake program</strong> answers in the same format as the real tool. Output is real, 27/12/2026.</p>
 
 <h3>What this course is, and is not</h3>
 <p>This course teaches you to <strong>use</strong> AI to write code. Building an app that has AI inside, such as a chatbot for LabFlow, is another course: <a href="/courses/llm-apps/learn?lessonSlug=llm-0-1-goi-api-dau-tien" target="_blank" rel="noopener">LLM Apps</a>. Three ideas from there are enough for this chapter:</p>
@@ -94,13 +94,13 @@ console.log(hong + ' tệp hỏng');
 process.exitCode = hong ? 1 : 0;</code></pre>
 <div class="out">$ node hoi-tung-tep.mjs src/*.mjs
 ổn   src/api.mjs xuất ra: server
-ổn   src/dich-vu.mjs xuất ra: LoiNghiepVu, kiemGio, datLich, lichTheoPhong
+ổn   src/dich-vu.mjs xuất ra: LoiNghiepVu, kiemGio, datLich
 ổn   src/kho.mjs xuất ra: xoaHet, tatCa, timTheoId, them
 ổn   src/lich.mjs xuất ra: TOI_DA_PHUT, trungLich
 0 tệp hỏng
 $ HET_LUOT=src/kho.mjs node hoi-tung-tep.mjs src/*.mjs; echo "mã thoát $?"
 ổn   src/api.mjs xuất ra: server
-ổn   src/dich-vu.mjs xuất ra: LoiNghiepVu, kiemGio, datLich, lichTheoPhong
+ổn   src/dich-vu.mjs xuất ra: LoiNghiepVu, kiemGio, datLich
 HỎNG src/kho.mjs: API Error: 429 rate limit
 ổn   src/lich.mjs xuất ra: TOI_DA_PHUT, trungLich
 1 tệp hỏng
@@ -179,7 +179,7 @@ for await (const tin of query({
 <li>Gọi agent từ một script, và đọc kết quả mà không bị chữ "success" đánh lừa.</li>
 <li>Phân biệt việc điều khiển agent viết code với việc xây một tính năng AI.</li>
 </ul>
-<p>Bạn bắt đầu từ cuối <a href="/courses/ai-coding/learn?lessonSlug=ai-5-1-nguyen-tac" target="_blank" rel="noopener">bài 5.1</a>, hoặc từ <code>datlich-tang</code> ở tag <code>goc</code>, script chạy được trên cả hai. Bài không gọi mô hình AI nào và không dùng khóa nào. Một <strong>chương trình giả</strong> trả lời theo đúng định dạng của công cụ thật. Kết quả lệnh là chạy thật, ngày 27/12/2026.</p>
+<p>Bạn bắt đầu từ <code>datlich-tang</code> ở tag <code>goc</code> (<a href="/courses/ai-coding/learn?lessonSlug=ai-2-1-review" target="_blank" rel="noopener">bài 2.1</a>). Bài không gọi mô hình AI nào và không dùng khóa nào. Một <strong>chương trình giả</strong> trả lời theo đúng định dạng của công cụ thật. Kết quả lệnh là chạy thật, ngày 27/12/2026.</p>
 
 <h3>Khóa này dạy gì và không dạy gì</h3>
 <p>Khóa này dạy bạn <strong>dùng</strong> AI để viết code. Xây một ứng dụng có AI bên trong, ví dụ chatbot cho LabFlow, là khóa khác: <a href="/courses/llm-apps/learn?lessonSlug=llm-0-1-goi-api-dau-tien" target="_blank" rel="noopener">LLM Apps</a>. Chỉ cần ba ý từ đó là đủ cho chương này:</p>
@@ -249,13 +249,13 @@ console.log(hong + ' tệp hỏng');
 process.exitCode = hong ? 1 : 0;</code></pre>
 <div class="out">$ node hoi-tung-tep.mjs src/*.mjs
 ổn   src/api.mjs xuất ra: server
-ổn   src/dich-vu.mjs xuất ra: LoiNghiepVu, kiemGio, datLich, lichTheoPhong
+ổn   src/dich-vu.mjs xuất ra: LoiNghiepVu, kiemGio, datLich
 ổn   src/kho.mjs xuất ra: xoaHet, tatCa, timTheoId, them
 ổn   src/lich.mjs xuất ra: TOI_DA_PHUT, trungLich
 0 tệp hỏng
 $ HET_LUOT=src/kho.mjs node hoi-tung-tep.mjs src/*.mjs; echo "mã thoát $?"
 ổn   src/api.mjs xuất ra: server
-ổn   src/dich-vu.mjs xuất ra: LoiNghiepVu, kiemGio, datLich, lichTheoPhong
+ổn   src/dich-vu.mjs xuất ra: LoiNghiepVu, kiemGio, datLich
 HỎNG src/kho.mjs: API Error: 429 rate limit
 ổn   src/lich.mjs xuất ra: TOI_DA_PHUT, trungLich
 1 tệp hỏng
@@ -343,7 +343,7 @@ for await (const tin of query({
 <li>Refuse a result unless it passes four gates: time, status, changed files, tests.</li>
 <li>Write a GitHub Actions workflow with small permissions.</li>
 </ul>
-<p>You start from the end of <a href="/courses/ai-coding/learn?lessonSlug=ai-5-1-nguyen-tac" target="_blank" rel="noopener">lesson 5.1</a> (<code>GET /lich</code> done, 9 green tests). No AI model was called. The agent is a <strong>fake program</strong> that prints the same kind of lines as the real one. The workflow was checked with <code>actionlint</code> but <strong>not run</strong> on GitHub. Date: 27/12/2026.</p>
+<p>You start from <code>datlich-tang</code> at tag <code>goc</code> (6 green tests). No AI model was called. The agent is a <strong>fake program</strong> that prints the same kind of lines as the real one. The workflow was checked with <code>actionlint</code> but <strong>not run</strong> on GitHub. Date: 27/12/2026.</p>
 
 <h3>A stream of lines</h3>
 <p>With <code>--output-format json</code> you wait in silence until the end. For a job of several minutes, use the stream:</p>
@@ -416,7 +416,7 @@ if (ngoai.length) dung('sửa ngoài phạm vi: ' + ngoai.join(', '));
 if (!doi.length) dung('không đổi tệp nào');
 try { execSync('npm test', { stdio: 'ignore' }); } catch { dung('test đỏ'); }
 console.log('NHẬN: ' + doi.join(', ') + ', test xanh. Người đọc diff trước khi gộp.');</code></pre>
-<p>A normal run:</p>
+<p>Save it as <code>theo-doi.mjs</code> and commit both scripts first, because the third gate looks at everything that is not committed. A normal run:</p>
 <div class="out">$ node theo-doi.mjs src/
   dùng Read src/lich.mjs
   dùng Bash npm test
@@ -549,7 +549,7 @@ jobs:
 <li>Từ chối kết quả nếu chưa qua đủ bốn cửa: thời gian, trạng thái, tệp bị đổi, test.</li>
 <li>Viết một workflow GitHub Actions với quyền nhỏ.</li>
 </ul>
-<p>Bạn bắt đầu từ cuối <a href="/courses/ai-coding/learn?lessonSlug=ai-5-1-nguyen-tac" target="_blank" rel="noopener">bài 5.1</a> (đã xong <code>GET /lich</code>, 9 test xanh). Bài không gọi mô hình AI nào. Agent ở đây là một <strong>chương trình giả</strong> in ra cùng loại dòng như công cụ thật. Workflow đã được kiểm bằng <code>actionlint</code> nhưng <strong>chưa chạy</strong> trên GitHub. Ngày 27/12/2026.</p>
+<p>Bạn bắt đầu từ <code>datlich-tang</code> ở tag <code>goc</code> (6 test xanh). Bài không gọi mô hình AI nào. Agent ở đây là một <strong>chương trình giả</strong> in ra cùng loại dòng như công cụ thật. Workflow đã được kiểm bằng <code>actionlint</code> nhưng <strong>chưa chạy</strong> trên GitHub. Ngày 27/12/2026.</p>
 
 <h3>Một luồng các dòng</h3>
 <p>Với <code>--output-format json</code>, bạn chờ trong im lặng tới lúc xong. Việc kéo dài vài phút thì nên dùng luồng:</p>
@@ -622,7 +622,7 @@ if (ngoai.length) dung('sửa ngoài phạm vi: ' + ngoai.join(', '));
 if (!doi.length) dung('không đổi tệp nào');
 try { execSync('npm test', { stdio: 'ignore' }); } catch { dung('test đỏ'); }
 console.log('NHẬN: ' + doi.join(', ') + ', test xanh. Người đọc diff trước khi gộp.');</code></pre>
-<p>Một lần chạy bình thường:</p>
+<p>Lưu thành <code>theo-doi.mjs</code> và commit cả hai script trước, vì cửa thứ ba xem mọi thứ chưa commit. Một lần chạy bình thường:</p>
 <div class="out">$ node theo-doi.mjs src/
   dùng Read src/lich.mjs
   dùng Bash npm test
@@ -764,7 +764,7 @@ jobs:
 <li>Ask for a review as JSON, and check that every quotation is real.</li>
 <li>Know what a fixed shape can prove and what it cannot.</li>
 </ul>
-<p>You start from the end of <a href="/courses/ai-coding/learn?lessonSlug=ai-5-1-nguyen-tac" target="_blank" rel="noopener">lesson 5.1</a> (<code>GET /lich</code> done, 9 green tests). No AI model was called. The patches and the report are <strong>illustrations</strong> typed by the author, with typical faults. The output is real, 27/12/2026.</p>
+<p>You start from <code>datlich-tang</code> at tag <code>goc</code> (6 green tests). No AI model was called. The patches and the report are <strong>illustrations</strong> typed by the author, with typical faults. The output is real, 27/12/2026.</p>
 
 <h3>Three shapes worth asking for</h3>
 <table>
@@ -783,7 +783,7 @@ jobs:
 Không thêm lời nào trước hay sau. Chỉ sửa src/dich-vu.mjs.</code></pre>
 <p>In English: <em>answer with exactly one unified diff, paths from the repo root, no words before or after, only this file.</em> A good answer looks like this. It adds a check that the times are whole numbers:</p>
 <pre><code class="language-diff">diff --git a/src/dich-vu.mjs b/src/dich-vu.mjs
-index 1884694..2091929 100644
+index 04e1f7d..15f75f5 100644
 --- a/src/dich-vu.mjs
 +++ b/src/dich-vu.mjs
 @@ -6,6 +6,7 @@ export class LoiNghiepVu extends Error {
@@ -826,16 +826,13 @@ cửa 1, áp được: có
 cửa 2, test: ĐỎ, đã gỡ bản vá
 not ok 5 - 9h-10h và 13h-14h: không trùng
 not ok 6 - 9h-10h và 10h-11h: nối tiếp, KHÔNG trùng
-not ok 7 - đúng phòng, đúng ngày, xếp theo giờ bắt đầu
-not ok 8 - không lộ tên người khác
-not ok 9 - thiếu ngày thì 400
 $ sh nhan-va.sh ban-va/4-van-xuoi.diff
 cửa 1, áp được: KHÔNG
 error: No valid patches in input (allow with "--allow-empty")</div>
 <ol>
 <li>Fits, tests green. Now you read it. The third gate is a person.</li>
 <li>Does not fit. The context names a function <code>kiemTraGio</code>, which does not exist here. The agent worked from memory and not from the file.</li>
-<li>Fits, but five tests turn red, and the script takes it out again. <code>&amp;&amp;</code> had become <code>||</code> under the title "tidy up".</li>
+<li>Fits, but two tests turn red, and the script takes it out again. <code>&amp;&amp;</code> had become <code>||</code> under the title "tidy up".</li>
 <li>Prose. There is no patch in it, so ask again. Do not repair it by hand.</li>
 </ol>
 <p>When a patch does not fit, do not use <code>--reject</code> or edit the line numbers. Give the agent the current file and ask for a new one.</p>
@@ -929,9 +926,9 @@ server.close();</code></pre>
 
 <h3>A checklist with commands</h3>
 <p>For work that a person finishes, ask for lines that can be ticked by running something:</p>
-<pre><code class="language-text">- [ ] Route trả 400 khi thiếu ngày | node --test test/xem-lich.test.mjs
-- [ ] Không còn tệp mẫu cũ        | ! git ls-files | grep api-cu
-- [ ] Diff không đụng test cũ      | git diff --quiet goc -- test/dat-lich.test.mjs</code></pre>
+<pre><code class="language-text">- [ ] Mọi test xanh       | npm test
+- [ ] Không thêm gói nào  | git diff --quiet goc -- package.json
+- [ ] Không đụng test cũ  | git diff --quiet goc -- test/dat-lich.test.mjs</code></pre>
 <p>A line without a command, such as "code is clean", goes back to the agent with the question: "How do I check this?"</p>
 
 <h3>Check with real commands, not by eye</h3>
@@ -990,7 +987,7 @@ server.close();</code></pre>
 <li>Đòi báo cáo soát mã dạng JSON, và kiểm xem lời trích nào cũng có thật.</li>
 <li>Biết một hình dạng cố định chứng minh được gì và không chứng minh được gì.</li>
 </ul>
-<p>Bạn bắt đầu từ cuối <a href="/courses/ai-coding/learn?lessonSlug=ai-5-1-nguyen-tac" target="_blank" rel="noopener">bài 5.1</a> (đã xong <code>GET /lich</code>, 9 test xanh). Bài không gọi mô hình AI nào. Các bản vá và báo cáo là <strong>ví dụ minh họa</strong> do người soạn gõ tay, mang các lỗi điển hình. Kết quả lệnh là chạy thật, ngày 27/12/2026.</p>
+<p>Bạn bắt đầu từ <code>datlich-tang</code> ở tag <code>goc</code> (6 test xanh). Bài không gọi mô hình AI nào. Các bản vá và báo cáo là <strong>ví dụ minh họa</strong> do người soạn gõ tay, mang các lỗi điển hình. Kết quả lệnh là chạy thật, ngày 27/12/2026.</p>
 
 <h3>Ba hình dạng nên đòi</h3>
 <table>
@@ -1009,7 +1006,7 @@ server.close();</code></pre>
 Không thêm lời nào trước hay sau. Chỉ sửa src/dich-vu.mjs.</code></pre>
 <p>Lời yêu cầu nói rõ số lượng, định dạng, và phạm vi. Một câu trả lời tốt trông như sau. Nó thêm phép kiểm giờ phải là số nguyên:</p>
 <pre><code class="language-diff">diff --git a/src/dich-vu.mjs b/src/dich-vu.mjs
-index 1884694..2091929 100644
+index 04e1f7d..15f75f5 100644
 --- a/src/dich-vu.mjs
 +++ b/src/dich-vu.mjs
 @@ -6,6 +6,7 @@ export class LoiNghiepVu extends Error {
@@ -1052,16 +1049,13 @@ cửa 1, áp được: có
 cửa 2, test: ĐỎ, đã gỡ bản vá
 not ok 5 - 9h-10h và 13h-14h: không trùng
 not ok 6 - 9h-10h và 10h-11h: nối tiếp, KHÔNG trùng
-not ok 7 - đúng phòng, đúng ngày, xếp theo giờ bắt đầu
-not ok 8 - không lộ tên người khác
-not ok 9 - thiếu ngày thì 400
 $ sh nhan-va.sh ban-va/4-van-xuoi.diff
 cửa 1, áp được: KHÔNG
 error: No valid patches in input (allow with "--allow-empty")</div>
 <ol>
 <li>Khớp, test xanh. Giờ tới lượt bạn đọc. Cửa thứ ba là con người.</li>
 <li>Không khớp. Ngữ cảnh nhắc tới hàm <code>kiemTraGio</code>, mà ở đây không có hàm đó. Agent làm theo trí nhớ chứ không theo tệp.</li>
-<li>Khớp nhưng năm test chuyển đỏ, và script gỡ nó ra. Dưới tên "gọn lại", <code>&amp;&amp;</code> đã thành <code>||</code>.</li>
+<li>Khớp nhưng hai test chuyển đỏ, và script gỡ nó ra. Dưới tên "gọn lại", <code>&amp;&amp;</code> đã thành <code>||</code>.</li>
 <li>Văn xuôi. Trong đó không có bản vá nào, nên hãy hỏi lại. Đừng tự tay vá víu.</li>
 </ol>
 <p>Khi bản vá không khớp, đừng dùng <code>--reject</code> hay sửa số dòng. Hãy đưa cho agent tệp hiện tại và đòi bản mới.</p>
@@ -1155,9 +1149,9 @@ server.close();</code></pre>
 
 <h3>Checklist có lệnh</h3>
 <p>Với việc do người làm nốt, hãy đòi những dòng mà chạy một lệnh là đánh dấu được:</p>
-<pre><code class="language-text">- [ ] Route trả 400 khi thiếu ngày | node --test test/xem-lich.test.mjs
-- [ ] Không còn tệp mẫu cũ        | ! git ls-files | grep api-cu
-- [ ] Diff không đụng test cũ      | git diff --quiet goc -- test/dat-lich.test.mjs</code></pre>
+<pre><code class="language-text">- [ ] Mọi test xanh       | npm test
+- [ ] Không thêm gói nào  | git diff --quiet goc -- package.json
+- [ ] Không đụng test cũ  | git diff --quiet goc -- test/dat-lich.test.mjs</code></pre>
 <p>Dòng nào không có lệnh, như "mã sạch sẽ", thì trả lại cho agent kèm câu hỏi: "Kiểm điều này bằng cách nào?"</p>
 
 <h3>Kiểm bằng lệnh thật, không bằng mắt</h3>
@@ -1225,7 +1219,7 @@ server.close();</code></pre>
 <li>Choose between clearing, compacting and starting again.</li>
 <li>Write a handover in one minute, mostly by script.</li>
 </ul>
-<p>You start from the plan in <a href="/courses/ai-coding/learn?lessonSlug=ai-6-2-agent" target="_blank" rel="noopener">lesson 6.2</a>, stopped after step 1. No AI model was called. Tool facts were read on the official pages on 27/12/2026. This lesson gives no prices, because they change: look at your provider's page.</p>
+<p>You start from <code>datlich-tang</code> at tag <code>goc</code>, with a small plan for cancelling a booking. No AI model was called. Tool facts were read on the official pages on 27/12/2026. This lesson gives no prices, because they change: look at your provider's page.</p>
 
 <h3>Two ways to pay</h3>
 <table>
@@ -1284,7 +1278,13 @@ console.log('4 phiên 10 lượt :', (4 * nho.gui).toLocaleString('vi'), 'token 
 <p>Do not open a second account to get around a limit. It may break the provider's terms, and you could lose the first one.</p>
 
 <h3>A handover, mostly written by a script</h3>
-<p>A good handover lets a new session start without the old chat. The machine knows half of it already. <code>ban-giao.mjs</code>:</p>
+<p>A good handover lets a new session start without the old chat. The machine knows half of it already, if you keep the plan in a file. This one is <code>viec/ke-hoach.md</code> (<a href="/courses/ai-coding/learn?lessonSlug=ai-6-2-agent" target="_blank" rel="noopener">lesson 6.2</a> goes further with plans):</p>
+<pre><code class="language-markdown"># Kế hoạch: người đặt hủy được lịch của mình
+
+- [x] 1. Hàm huyLich trong src/dich-vu.mjs, chỉ người đặt mới hủy được
+- [ ] 2. Route DELETE /lich/:id trong src/api.mjs
+- [ ] 3. Mọi test cũ vẫn xanh</code></pre>
+<p>And <code>ban-giao.mjs</code>:</p>
 <pre><code class="language-javascript"><span class="tok-comment">// Viết bản bàn giao từ git, kế hoạch và test. Phần máy biết thì máy điền,</span>
 <span class="tok-comment">// phần chỉ người biết thì để trống cho bạn điền. Dùng: node ban-giao.mjs viec/ke-hoach.md</span>
 import { spawnSync } from 'node:child_process';
@@ -1303,24 +1303,23 @@ const chu = [
 ].join('\\n');
 writeFileSync('BAN-GIAO.md', chu);
 console.log(chu);</code></pre>
-<p>The author stopped in the middle of step 2, with the route half finished:</p>
+<p>The author finished and committed step 1 with a test file, then stopped in the middle of step 2, with the route half finished:</p>
 <div class="out">$ node ban-giao.mjs viec/ke-hoach.md
 # Bàn giao
 
-Nhánh: main, commit gần nhất: cbb5a2b Script bàn giao
+Nhánh: main, commit gần nhất: a39a27d Bước 1: hàm huyLich, chỉ người đặt mới hủy được
 
 ## Kế hoạch (viec/ke-hoach.md)
-- [x] 1. Hàm lichTheoPhong trong src/dich-vu.mjs
-- [ ] 2. Route GET /lich trong src/api.mjs
-- [ ] 3. Không làm hỏng thứ cũ
+- [x] 1. Hàm huyLich trong src/dich-vu.mjs, chỉ người đặt mới hủy được
+- [ ] 2. Route DELETE /lich/:id trong src/api.mjs
+- [ ] 3. Mọi test cũ vẫn xanh
 
 ## Chưa commit
  M src/api.mjs
 
 ## Test
 Đang đỏ:
-not ok 8 - đúng phòng, đúng ngày, xếp theo giờ bắt đầu
-not ok 9 - không lộ tên người khác
+not ok 5 - route: người đặt hủy được
 
 ## Người làm điền
 - Đang dở ở: 
@@ -1328,14 +1327,14 @@ not ok 9 - không lộ tên người khác
 - Đã quyết và lý do: 
 - Bước tiếp theo, một câu:</div>
 <p>Reading it, you know within ten seconds where the work stands. The last part is for a person, because no command knows it:</p>
-<pre><code class="language-text">- Đang dở ở: route GET /lich trong src/api.mjs, đang gọi lichTheoPhong({}) nên luôn trả 400.
-- Đã thử mà không được: so req.url === '/lich', trượt vì URL có phần ?phong=...
-- Đã quyết và lý do: không trả nguoiDat của người khác, luật riêng tư ở phiếu viec/xem-lich.md.
-- Bước tiếp theo, một câu: đọc phong và ngay từ URL rồi truyền kèm nguoiXem.</code></pre>
+<pre><code class="language-text">- Đang dở ở: route DELETE trong src/api.mjs, hủy lịch của chính mình mà vẫn ra 404.
+- Đã thử mà không được: sửa timTheoId sang so bằng ==. Test xanh nhưng lệch khuôn, đã bỏ.
+- Đã quyết và lý do: lịch của người khác cũng trả 404, để không lộ là lịch đó có thật.
+- Bước tiếp theo, một câu: id lấy từ URL là chữ, đổi sang số trước khi gọi huyLich.</code></pre>
 <p>"Tried and did not work" is the line people forget most. Without it, the next session tries the same thing again, and you pay twice.</p>
 <p>The first message of the new session is then short:</p>
-<pre><code class="language-text">Đọc BAN-GIAO.md và viec/ke-hoach.md. Chạy node theo-buoc.mjs viec/ke-hoach.md để xác nhận
-trạng thái. Nói lại bước tiếp theo bằng một câu, chờ tôi đồng ý rồi mới sửa.</code></pre>
+<pre><code class="language-text">Đọc BAN-GIAO.md và viec/ke-hoach.md. Chạy npm test để xác nhận trạng thái.
+Nói lại bước tiếp theo bằng một câu, chờ tôi đồng ý rồi mới sửa.</code></pre>
 <p>Asking it to <strong>repeat the next step</strong> is a cheap test of whether the handover was clear. The script writes <code>BAN-GIAO.md</code> over the old one each time. Add it to <code>.gitignore</code> if it is only for you, or commit it with the <code>wip:</code> commit if a teammate takes over.</p>
 
 <h3>If a script hits the limit</h3>
@@ -1392,7 +1391,7 @@ trạng thái. Nói lại bước tiếp theo bằng một câu, chờ tôi đ�
 <li>Chọn được giữa dọn sạch, nén lại và mở phiên mới.</li>
 <li>Viết bản bàn giao trong một phút, phần lớn do script làm.</li>
 </ul>
-<p>Bạn bắt đầu từ kế hoạch ở <a href="/courses/ai-coding/learn?lessonSlug=ai-6-2-agent" target="_blank" rel="noopener">bài 6.2</a>, dừng sau bước 1. Bài không gọi mô hình AI nào. Thông tin về công cụ đọc từ trang chính thức ngày 27/12/2026. Bài không nêu giá vì giá hay đổi, bạn hãy xem trang của nhà cung cấp.</p>
+<p>Bạn bắt đầu từ <code>datlich-tang</code> ở tag <code>goc</code>, với một kế hoạch nhỏ cho việc hủy lịch. Bài không gọi mô hình AI nào. Thông tin về công cụ đọc từ trang chính thức ngày 27/12/2026. Bài không nêu giá vì giá hay đổi, bạn hãy xem trang của nhà cung cấp.</p>
 
 <h3>Hai cách trả tiền</h3>
 <table>
@@ -1451,7 +1450,13 @@ console.log('4 phiên 10 lượt :', (4 * nho.gui).toLocaleString('vi'), 'token 
 <p>Đừng mở tài khoản thứ hai để lách hạn mức. Việc đó có thể vi phạm điều khoản của nhà cung cấp, và bạn có nguy cơ mất luôn tài khoản đầu.</p>
 
 <h3>Bản bàn giao, phần lớn do script viết</h3>
-<p>Bản bàn giao tốt giúp phiên mới bắt đầu mà không cần cuộc trò chuyện cũ. Một nửa nội dung thì máy đã biết sẵn. <code>ban-giao.mjs</code>:</p>
+<p>Bản bàn giao tốt giúp phiên mới bắt đầu mà không cần cuộc trò chuyện cũ. Một nửa nội dung thì máy đã biết sẵn, nếu bạn giữ kế hoạch trong một tệp. Tệp này là <code>viec/ke-hoach.md</code> (<a href="/courses/ai-coding/learn?lessonSlug=ai-6-2-agent" target="_blank" rel="noopener">bài 6.2</a> học kỹ hơn về kế hoạch):</p>
+<pre><code class="language-markdown"># Kế hoạch: người đặt hủy được lịch của mình
+
+- [x] 1. Hàm huyLich trong src/dich-vu.mjs, chỉ người đặt mới hủy được
+- [ ] 2. Route DELETE /lich/:id trong src/api.mjs
+- [ ] 3. Mọi test cũ vẫn xanh</code></pre>
+<p>Còn đây là <code>ban-giao.mjs</code>:</p>
 <pre><code class="language-javascript"><span class="tok-comment">// Viết bản bàn giao từ git, kế hoạch và test. Phần máy biết thì máy điền,</span>
 <span class="tok-comment">// phần chỉ người biết thì để trống cho bạn điền. Dùng: node ban-giao.mjs viec/ke-hoach.md</span>
 import { spawnSync } from 'node:child_process';
@@ -1470,24 +1475,23 @@ const chu = [
 ].join('\\n');
 writeFileSync('BAN-GIAO.md', chu);
 console.log(chu);</code></pre>
-<p>Người soạn dừng ở giữa bước 2, khi route mới viết được một nửa:</p>
+<p>Người soạn đã xong và commit bước 1 kèm một tệp test, rồi dừng ở giữa bước 2, khi route mới viết được một nửa:</p>
 <div class="out">$ node ban-giao.mjs viec/ke-hoach.md
 # Bàn giao
 
-Nhánh: main, commit gần nhất: cbb5a2b Script bàn giao
+Nhánh: main, commit gần nhất: a39a27d Bước 1: hàm huyLich, chỉ người đặt mới hủy được
 
 ## Kế hoạch (viec/ke-hoach.md)
-- [x] 1. Hàm lichTheoPhong trong src/dich-vu.mjs
-- [ ] 2. Route GET /lich trong src/api.mjs
-- [ ] 3. Không làm hỏng thứ cũ
+- [x] 1. Hàm huyLich trong src/dich-vu.mjs, chỉ người đặt mới hủy được
+- [ ] 2. Route DELETE /lich/:id trong src/api.mjs
+- [ ] 3. Mọi test cũ vẫn xanh
 
 ## Chưa commit
  M src/api.mjs
 
 ## Test
 Đang đỏ:
-not ok 8 - đúng phòng, đúng ngày, xếp theo giờ bắt đầu
-not ok 9 - không lộ tên người khác
+not ok 5 - route: người đặt hủy được
 
 ## Người làm điền
 - Đang dở ở: 
@@ -1495,14 +1499,14 @@ not ok 9 - không lộ tên người khác
 - Đã quyết và lý do: 
 - Bước tiếp theo, một câu:</div>
 <p>Đọc mười giây là bạn biết công việc đang ở đâu. Phần cuối dành cho người, vì không lệnh nào biết được:</p>
-<pre><code class="language-text">- Đang dở ở: route GET /lich trong src/api.mjs, đang gọi lichTheoPhong({}) nên luôn trả 400.
-- Đã thử mà không được: so req.url === '/lich', trượt vì URL có phần ?phong=...
-- Đã quyết và lý do: không trả nguoiDat của người khác, luật riêng tư ở phiếu viec/xem-lich.md.
-- Bước tiếp theo, một câu: đọc phong và ngay từ URL rồi truyền kèm nguoiXem.</code></pre>
+<pre><code class="language-text">- Đang dở ở: route DELETE trong src/api.mjs, hủy lịch của chính mình mà vẫn ra 404.
+- Đã thử mà không được: sửa timTheoId sang so bằng ==. Test xanh nhưng lệch khuôn, đã bỏ.
+- Đã quyết và lý do: lịch của người khác cũng trả 404, để không lộ là lịch đó có thật.
+- Bước tiếp theo, một câu: id lấy từ URL là chữ, đổi sang số trước khi gọi huyLich.</code></pre>
 <p>"Đã thử mà không được" là dòng hay bị quên nhất. Thiếu nó, phiên sau lại thử đúng cách đó, và bạn trả tiền hai lần.</p>
 <p>Nhờ vậy tin nhắn đầu của phiên mới rất ngắn:</p>
-<pre><code class="language-text">Đọc BAN-GIAO.md và viec/ke-hoach.md. Chạy node theo-buoc.mjs viec/ke-hoach.md để xác nhận
-trạng thái. Nói lại bước tiếp theo bằng một câu, chờ tôi đồng ý rồi mới sửa.</code></pre>
+<pre><code class="language-text">Đọc BAN-GIAO.md và viec/ke-hoach.md. Chạy npm test để xác nhận trạng thái.
+Nói lại bước tiếp theo bằng một câu, chờ tôi đồng ý rồi mới sửa.</code></pre>
 <p>Bảo nó <strong>nói lại bước tiếp theo</strong> là cách rẻ để thử xem bản bàn giao có rõ không. Mỗi lần chạy, script ghi đè <code>BAN-GIAO.md</code> cũ. Nếu chỉ mình bạn dùng, thêm nó vào <code>.gitignore</code>. Nếu bạn cùng nhóm làm tiếp, commit nó chung với commit <code>wip:</code>.</p>
 
 <h3>Khi script chạm hạn mức</h3>

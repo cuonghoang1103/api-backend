@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 27/12/2026 — Web khoá học — mười bài báo dính thành một dòng tài liệu (TAILIEUDINH2712)
+- **Triệu chứng:** khoá "Tự xây LLM từ số 0": mười bài báo hiện thành một mục tài liệu dài hơn 300 ký tự.
+- **Nguyên nhân:** `documentsNote` ngăn các bài báo bằng dấu phẩy, còn bộ tách mục chỉ hiểu dấu `•`.
+- **Cách sửa (commit cùng mục này):** đổi dấu ngăn thành `•`; `taiLieuKhoa.test.ts` từ 13/14 lên 14/14 và được đưa vào `npm test`.
+- **Ảnh hưởng:** một khoá, chỉ cách trình bày.
+- **Bài học:** phép kiểm không nằm trong `npm test` thì đỏ bao lâu cũng không ai biết.
+
 ### 26/12/2026 — Web trang học — dòng nhắc "video trùng bài X" không hiện (HAIGIAODIEN2612)
 - **Triệu chứng:** PRO192 bài 2.1 phát đúng video của bài 2.B, máy chủ có gửi `videoChungVoi`, nhưng trang không có dòng nhắc nào.
 - **Nguyên nhân:** trang học có hai giao diện. Dòng nhắc chỉ được viết trong `LearnPageClient.tsx` (giao diện cũ); người dùng đang ở v2 (`NoiDungBaiV2.tsx`).

@@ -1,0 +1,263 @@
+<span class="eyebrow">Chapter 5 · Lesson 5.1</span>
+<h2>Typography: type scale, line height, font pairing and Vietnamese diacritics</h2>
+<p class="lead">After this lesson, you can build a type scale from one ratio, tune line height and length, pair fonts without guessing, catch broken Vietnamese diacritics in two minutes, and load fonts with <code>next/font</code>. Most of a screen is text, so fixing typography upgrades a UI fast.</p>
+
+<h3>A familiar screen: why a page feels off before you read a word</h3>
+<p>Open a dashboard from last semester and everything works, yet the page feels cramped. Inspect the CSS and four familiar culprits appear. The main heading sits at <code>22px</code> while the subheading is <code>19px</code>, so levels blend together. Body copy drops to <code>14px</code>, and <code>line-height: 1.2</code> squeezes Vietnamese accents into the line above. Paragraphs span <code>1100px</code> at roughly 130 characters per line, while a stylish font falls back to Arial on <code>đ</code>, <code>ơ</code>, <code>ư</code> and <code>ế</code>.</p>
+<p>Good UI typography comes down to four measurable steps:</p>
+
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Type scale</span><span class="lz-d">Start at <code>16px</code> body and multiply by one fixed ratio.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Rhythm and measure</span><span class="lz-d">Keep 45 to 75 chars/line (start near <code>55ch</code>) with unitless <code>line-height</code>.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Font pairing</span><span class="lz-d">One good family (2 to 3 weights) or two contrasting ones at most.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Glyphs and next/font</span><span class="lz-d">Check 134 Vietnamese forms and preload <code>vietnamese</code> in <code>next/font</code>.</span></div>
+</div>
+
+<h3>Step 1: Type scale, stop guessing pixel sizes</h3>
+<p>When neighbouring levels differ by only 2 to 3 pixels, the eye cannot separate heading from body at a glance (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-4-phan-cap">Lesson 5.4</a> covers visual hierarchy). Like a staircase with very shallow steps, readers cannot feel where one level ends and the next begins.</p>
+<p>A <strong>modular type scale</strong> starts at the browser default <code>16px</code> (<code>1rem</code>) and multiplies by one ratio. Compact dashboards use <strong>1.200</strong> (Minor Third), while web apps and blogs use <strong>1.250</strong> (Major Third). Editorial pages use <strong>1.333</strong> (Perfect Fourth) for stronger headings. Keep 5 to 6 steps in <code>rem</code> as CSS variables (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">Lesson 6.2</a>). The full conversion table sits in "Numbers for the curious" below.</p>
+
+<pre><code class="language-css">/* BEFORE: ad-hoc pixel guesses */
+.bad h1 { font-size: 22px; }
+.bad h2 { font-size: 19px; }
+.bad p  { font-size: 14px; }
+
+/* AFTER: 1.25 scale in rem, fluid H1 */
+:root {
+  --text-sm: 0.81rem;   --text-base: 1rem;   --text-h3: 1.56rem;
+  --text-h2: 1.94rem;   --text-h1: clamp(2.2rem, 1.5vw + 1.75rem, 2.44rem);
+}
+.good h1 { font-size: var(--text-h1); font-weight: 700; }
+.good h2 { font-size: var(--text-h2); font-weight: 600; }
+.good h3 { font-size: var(--text-h3); font-weight: 600; }
+.good p  { font-size: var(--text-base); }</code></pre>
+
+<h3>Step 2: Line height and line length (45 to 75 characters)</h3>
+<ul>
+  <li><strong>Measure (line length) belongs between 45 and 75 characters per line.</strong> The sweet spot is 60 to 65 characters, like a comfortable paperback page. Past 85 characters, like a wall banner, your eye loses its place returning left, while under 40 sentences chop up. One <code>1ch</code> equals the width of digit <code>0</code>, wider than an average letter. Because of that, <code>65ch</code> often exceeds 75 characters in sans-serif. Start around <code>max-width: 55ch</code> and count a real full line.</li>
+  <li><strong>Line height</strong> acts like the space between shelves on a bookcase. English body text reads well at <strong>1.5 to 1.6</strong>. Vietnamese body copy needs <strong>1.6 to 1.7</strong> so stacked diacritics like <code>ế</code>, <code>ộ</code> and <code>ử</code> do not collide with the line above. Large headings tighten to <strong>1.15 to 1.25</strong>.</li>
+  <li><strong>Letter spacing (<code>letter-spacing</code>):</strong> tighten headings of <code>32px</code> and up to <code>-0.02em</code>. Loosen tiny uppercase labels at <code>12px</code> to <code>0.05em</code>, and keep body text at <code>0</code>.</li>
+</ul>
+<p><strong>WCAG 2.1 1.4.12 (Text Spacing, AA)</strong> requires pages not to clip text when users override line height to <code>1.5×</code>, paragraph spacing to <code>2×</code>, letter spacing to <code>0.12×</code> and word spacing to <code>0.16×</code> font size (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-1-wcag">Lesson 7.1</a>). Never trap text inside fixed <code>height</code> boxes with <code>overflow: hidden</code>.</p>
+
+<pre><code class="language-css">/* BEFORE: % line-height and full-width text */
+.bad { font-size: 16px; line-height: 150%; width: 100%; }
+.bad h1 { font-size: 36px; }
+
+/* AFTER: unitless line-height and ~55ch prose (tune per font) */
+.good { font-size: 1rem; line-height: 1.65; }
+.good p { max-width: 55ch; margin-block-end: 1.25em; }
+.good h1 { font-size: 2.25rem; line-height: 1.18; letter-spacing: -0.02em; text-wrap: balance; }</code></pre>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: writing <code>line-height: 150%</code> or <code>1.5em</code> on <code>body</code>.</strong> CSS computes a fixed height on the parent and passes that frozen number to children. On <code>16px</code> body copy, that value is <code>24px</code> (<code>16 × 1.5</code>). A <code>36px</code> heading receives <code>24px</code>, leaving a ratio of <code>0.67</code>, so when it wraps, lines collide. Spot it in DevTools Computed when <code>line-height &lt; font-size</code>. Always write unitless numbers like <code>1.65</code> or <code>1.2</code>.</p></div>
+
+<p><strong>Now break it on purpose:</strong> in <code>.good</code> above, change <code>line-height: 1.65</code> to <code>150%</code>, temporarily drop <code>line-height: 1.18</code> on <code>.good h1</code> so it inherits from its parent, then narrow the window until <code>h1</code> wraps onto two lines. Because <code>2.25rem</code> (<code>36px</code>) inherits a frozen <code>24px</code>, line-one descenders collide with line-two accents. Restore both lines once seen.</p>
+
+<h3>Step 3: Font pairing without overthinking it</h3>
+<p><strong>One solid sans-serif</strong> with two or three weights covers most apps. Load regular <code>400</code> plus bold <code>700</code>, or add <code>600</code> for subheadings. For blogs or landing pages, pair two clearly contrasting families: a serif heading like Source Serif 4 with a sans-serif body like Be Vietnam Pro. Pairing fonts works like getting dressed: putting look-alikes like Inter and Roboto together looks like wearing two almost-matching shades of navy by mistake. Cap text fonts at two families plus one monospace font for code. Add <code>font-variant-numeric: tabular-nums</code> on tables and prices so each digit sits in an equal box like graph paper, keeping columns aligned.</p>
+
+<table>
+<thead><tr><th>Interface</th><th>Font strategy</th><th>Ratio</th><th>Body line-height</th><th>Measure</th></tr></thead>
+<tbody>
+<tr><td>Dashboard / SaaS</td><td>1 sans + <code>tabular-nums</code></td><td>1.200</td><td>1.55–1.60 (EN), 1.60–1.65 (VI)</td><td>45–55ch</td></tr>
+<tr><td>Docs / blog</td><td>1 sans (or serif + sans) + mono</td><td>1.250</td><td>1.50–1.60 (EN), 1.60–1.70 (VI)</td><td>50–58ch</td></tr>
+<tr><td>Landing / editorial</td><td>Serif/display + sans body</td><td>1.333</td><td>1.50–1.60 (EN), 1.60–1.70 (VI)</td><td>48–56ch</td></tr>
+<tr><td>Tables and pricing</td><td>UI sans + <code>tabular-nums</code></td><td>1.200</td><td>1.40–1.50 (1 line)</td><td>Right-aligned</td></tr>
+<tr><td>Code and logs</td><td>1 monospace, <code>0.92rem</code> (clear <code>0</code>/<code>O</code>)</td><td>–</td><td>1.55–1.65 (ASCII)</td><td>Scroll X</td></tr>
+</tbody>
+</table>
+
+<h3>Step 4: Vietnamese diacritics and how fonts fail</h3>
+<p>Vietnamese stacks a vowel mark (<code>ă</code>, <code>â</code>, <code>ơ</code>, <code>ư</code>) plus a tone mark on one letter. Among 146 forms (144 vowel-tone forms plus <code>đ</code> and <code>Đ</code>), 134 sit outside ASCII. Crucially, <strong>90 of those 134 sit in Latin Extended Additional (<code>U+1E00–1EFF</code>)</strong>, so fonts covering only Latin Extended-A still break.</p>
+<p>You also need to distinguish two Unicode forms: <strong>NFC</strong> and <strong>NFD</strong>. <strong>NFC</strong> (precomposed) stores a letter and its marks as one character like an assembled chair, while <strong>NFD</strong> (decomposed) splits them into a base letter plus combining marks like a flat-pack kit. In JavaScript, <code>.length</code> counts code units, so <code>"Tiếng Việt"</code> counts 10 in NFC yet 14 in NFD. Fonts with incomplete Vietnamese support show four defects: <strong>tofu boxes (<code>□</code>)</strong>, <strong>fallback mismatch</strong> (Arial or Times on <code>ế</code>, <code>ộ</code>, <code>ử</code>, <code>đ</code>), <strong>misplaced marks</strong> that collide with horns or detach from the letter in NFD strings (<a href="/courses/react/learn?lessonSlug=rx-3-4-tieng-viet">React 3.4</a>), and <strong>missing Bold or Italic</strong>. Paste the test string below into Regular, Bold and Italic, then open DevTools <strong>Computed</strong> and check <strong>Rendered Fonts</strong>: two or more names mean glyphs are missing.</p>
+
+<pre><code class="language-text">Tiếng Việt: ă â đ ê ô ơ ư
+Ắ Ầ Ẩ Ẫ Ặ  Ế Ể Ễ Ệ  Ố Ổ Ỗ Ộ  Ớ Ở Ỡ Ợ  Ứ Ử Ữ Ự
+Người dùng ngưỡng cửa phở cuốn đậm đà.</code></pre>
+
+<p>Verified free Google Fonts for Vietnamese include <strong>Be Vietnam Pro</strong>, <strong>Inter</strong>, <strong>Plus Jakarta Sans</strong>, <strong>IBM Plex Sans</strong>, <strong>Noto Sans</strong>, <strong>Noto Serif</strong>, <strong>Merriweather</strong>, <strong>Source Serif 4</strong> and <strong>JetBrains Mono</strong>.</p>
+
+<h3>Step 5: Loading fonts cleanly with <code>next/font</code></h3>
+<p>Direct Google Fonts <code>&lt;link&gt;</code> tags add extra network trips and risk <strong>CLS (layout shift)</strong> on swap. Web fonts split into <strong>subsets</strong> (files holding one character group like <code>latin</code> or <code>vietnamese</code>, like separate shelves), with <code>unicode-range</code> in <code>@font-face</code> marking which character codes each covers. In Next.js, <code>next/font/google</code> self-hosts all subsets at build time, sets <code>font-display: swap</code>, and size-adjusts the fallback (<a href="/courses/nextjs/learn?lessonSlug=nextjs-18-4-fonts-assets">Next.js 18.4</a>).</p>
+
+<pre><code class="language-tsx">// app/layout.tsx
+import { Be_Vietnam_Pro } from 'next/font/google';
+
+const sans = Be_Vietnam_Pro({
+  subsets: ['latin', 'vietnamese'],
+  weight: ['400', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+// Attach className={sans.variable} to &lt;html lang="vi"&gt;
+// Then in globals.css: body { font-family: var(--font-sans), sans-serif; }</code></pre>
+
+<p>In plain HTML or Vite, self-host <code>.woff2</code> files (or use Fontsource), set <code>font-display: swap</code> in <code>@font-face</code>, and verify both <code>latin</code> and <code>vietnamese</code> <code>unicode-range</code> blocks are present.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: copying <code>subsets: ['latin']</code> without knowing what it does.</strong> In <code>next/font/google</code>, <code>subsets</code> only picks which files get preloaded: omitting <code>'vietnamese'</code> still loads Vietnamese via <code>unicode-range</code>, just later, which can flash a fallback font on first paint. When self-hosting <code>.woff2</code> manually or via Fontsource, omitting the <code>vietnamese</code> file drops glyphs outside <code>latin</code> and falls back to Arial. Always include <code>'vietnamese'</code> and only the 2 to 4 weights and styles you render (or a variable font).</p></div>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title">Interactive typography lab</span>
+    <span class="lc-sub">Tune scale, line height, measure and Vietnamese glyphs while characters per line are measured live from the DOM.</span>
+    <ul>
+      <li>Toggle <strong>Broken</strong> vs <strong>Fixed</strong> presets.</li>
+      <li>Drag <strong>Max line width</strong> to watch measured chars/line hit 45 to 75.</li>
+      <li>Switch <strong>Vietnamese glyphs</strong> to "Missing subset" and "Broken" to spot fallback bugs.</li>
+      <li>Toggle <code>tabular-nums</code> and beat the 5-check challenge.</li>
+    </ul>
+    <a href="/tai-lieu/uxui/uxui-5-1-chu.html?lang=en" target="_blank" rel="noopener">Open interactive typography lab</a>
+  </span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (30 minutes): audit and fix one real page</strong></p>
+<p>When you finish, your page will show clear heading hierarchy at a glance, Vietnamese prose sitting comfortably at 45 to 75 characters per line, zero Arial fallback in bold or italic, and zero clipped text under enlarged spacing.</p>
+<ol>
+  <li>Replace ad-hoc pixel sizes with five <code>rem</code> CSS variables using the web ratio from Step 1, plus <code>clamp()</code> on <code>h1</code>.</li>
+  <li>Set unitless <code>line-height</code> on <code>body</code> for Vietnamese prose, tighten <code>h1</code> separately, and cap paragraphs with <code>max-width</code> in <code>ch</code> before counting a real line.</li>
+  <li>Load a Vietnamese-ready font via <code>next/font/google</code> (or <code>@font-face</code>) with both required subsets and italic, paste the test string into <code>h1</code>, <code>p</code>, <code>em</code>, and inspect Rendered Fonts.</li>
+  <li>Test WCAG 1.4.12 with a temporary CSS rule applying all four spacing values from Step 2, then check buttons, labels, headings and paragraphs for clipping.</li>
+  <li>Select the main paragraph (<code>$0</code>) and run the measurement snippet below in Console, then highlight one full desktop line to count characters.</li>
+</ol>
+<pre><code class="language-css">/* Starter skeleton: fill every ___ blank yourself */
+:root {
+  --text-sm: ___;  --text-base: ___;  --text-h3: ___;
+  --text-h2: ___;  --text-h1: clamp(___, ___, ___);
+}
+body { font-size: var(--text-base); line-height: ___; }
+h1   { font-size: var(--text-h1); line-height: ___; }
+p    { max-width: ___; }
+
+/* Configuration for next/font/google */
+const sans = Be_Vietnam_Pro({
+  subsets: [___], weight: ['400', '600', '700'],
+  style: [___], variable: '--font-sans', display: 'swap',
+});</code></pre>
+<pre><code class="language-js">// Measurement snippet for Console after selecting the main paragraph ($0)
+const s = getComputedStyle($0);
+console.log({ px: parseFloat(s.fontSize), ratio: +(parseFloat(s.lineHeight) / parseFloat(s.fontSize)).toFixed(2) });
+// Highlight one full desktop line and run:
+getSelection().toString().length;</code></pre>
+<p><strong>Done when:</strong> Console prints <code>px &gt;= 16</code>. The <code>ratio</code> lands between <code>1.55</code> and <code>1.75</code>. One full desktop line counts 45 to 75 characters. Rendered Fonts lists one font across Regular, Bold and Italic Vietnamese, and WCAG 1.4.12 clips nothing.</p>
+</div>
+
+<details><summary>Hint 1: a question back</summary>
+<ul>
+  <li>From the browser default body size, how many steps up by one ratio separate headings clearly from body copy?</li>
+  <li>Does a percentage line height on a parent pass a flexible multiplier or a frozen pixel value to a larger heading?</li>
+  <li>Since an average letter is narrower than the digit <code>0</code>, should your <code>ch</code> width be smaller or larger than your character target?</li>
+  <li>Which DevTools panel shows how many font families painted a Vietnamese paragraph?</li>
+</ul>
+</details>
+
+<details><summary>Hint 2: a direction</summary>
+<p>Set <code>--text-base</code> to the browser default in <code>rem</code>, derive small, <code>h3</code> and <code>h2</code> with the Step 1 web ratio, and wrap <code>h1</code> in <code>clamp()</code> with a mobile floor, viewport expression, and top ceiling. Give <code>body</code> a unitless <code>line-height</code> in the Vietnamese body range, give <code>h1</code> a value in the heading range, and set paragraph <code>max-width</code> in <code>ch</code> slightly below your character target. List both subsets plus normal and italic, then inject a temporary <code>!important</code> rule for all four WCAG 1.4.12 spacing values.</p>
+</details>
+
+<details><summary>Hint 3: the exact line</summary>
+<p>Fill <code>--text-sm: 0.81rem</code>, <code>--text-base: 1rem</code>, <code>--text-h3: 1.56rem</code>, <code>--text-h2: 1.94rem</code>, and <code>--text-h1: clamp(2.2rem, 1.5vw + 1.75rem, 2.44rem)</code>. Set <code>line-height: 1.65</code> and <code>font-family: var(--font-sans), sans-serif</code> on <code>body</code>, <code>1.18</code> on <code>h1</code>, and <code>max-width: 55ch</code> on <code>p</code>. In <code>next/font</code>, add <code>subsets: ['latin', 'vietnamese']</code>, <code>style: ['normal', 'italic']</code>, and attach <code>sans.variable</code> to <code>&lt;html&gt;</code>. WCAG 1.4.12 rule: <code>* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }</code>.</p>
+</details>
+
+<details><summary>Open after you have tried: a worked example</summary>
+<p>This solution satisfies every check in Done when:</p>
+<pre><code class="language-css">/* globals.css */
+:root {
+  --text-sm: 0.81rem; --text-base: 1rem; --text-h3: 1.56rem;
+  --text-h2: 1.94rem; --text-h1: clamp(2.2rem, 1.5vw + 1.75rem, 2.44rem);
+}
+body { font-family: var(--font-sans), sans-serif; font-size: var(--text-base); line-height: 1.65; }
+h1 { font-size: var(--text-h1); font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: var(--text-h2); font-weight: 600; line-height: 1.2; }
+h3 { font-size: var(--text-h3); font-weight: 600; line-height: 1.3; }
+p  { max-width: 55ch; margin-block-end: 1.25em; }
+small { font-size: var(--text-sm); }
+button, .badge { min-height: 2.5rem; padding: 0.5rem 1rem; }
+/* Temporary WCAG 1.4.12 check:
+* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
+p { margin-bottom: 2em !important; } */</code></pre>
+<pre><code class="language-tsx">// app/layout.tsx
+import { Be_Vietnam_Pro } from 'next/font/google';
+import './globals.css';
+const sans = Be_Vietnam_Pro({
+  subsets: ['latin', 'vietnamese'], weight: ['400', '600', '700'],
+  style: ['normal', 'italic'], variable: '--font-sans', display: 'swap',
+});
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return &lt;html lang="vi" className={sans.variable}&gt;&lt;body&gt;{children}&lt;/body&gt;&lt;/html&gt;;
+}</code></pre>
+<p>Console reports <code>px: 16</code> and <code>ratio: 1.65</code>, <code>55ch</code> keeps desktop lines at 45 to 75 characters, Rendered Fonts lists only Be Vietnam Pro, and buttons omit a fixed <code>height</code> so they grow taller without clipping text under WCAG 1.4.12.</p>
+</details>
+
+<details><summary>Numbers for the curious</summary>
+<p>Three type scales from <code>16px</code>:</p>
+<div class="out">Step        1.200 (App)     1.250 (Web)     1.333 (Editorial)  line-height
+small (-1)  13px (0.81rem)  13px (0.81rem)  12px (0.75rem)     1.50
+body  ( 0)  16px ( 1.0rem)  16px ( 1.0rem)  16px ( 1.0rem)     1.60
+h3    (+2)  23px (1.44rem)  25px (1.56rem)  28px (1.75rem)     1.30
+h2    (+3)  28px (1.75rem)  31px (1.94rem)  38px (2.38rem)     1.20
+h1    (+4)  33px (2.06rem)  39px (2.44rem)  51px (3.19rem)     1.15</div>
+<p>Line-height inheritance and column width:</p>
+<div class="out">Line-height inheritance on h1 (36px) inside body (16px):
+  body { line-height: 150% }: h1 gets 24px (ratio 0.67, lines collide)
+  body { line-height: 1.5  }: h1 gets 54px (ratio 1.50, safe; override h1 to 1.2 for 43.2px)
+
+Estimated characters per line at 16px (avg glyph width ~0.5em = 8px):
+  width  320px: ~ 40 chars/line  (too narrow)
+  width  440px: ~ 55 chars/line  (ideal, 45 to 75)
+  width  520px: ~ 65 chars/line  (ideal, 45 to 75)
+  width  600px: ~ 75 chars/line  (ideal, 45 to 75)
+  width  960px: ~120 chars/line  (too wide)
+  width 1200px: ~150 chars/line  (too wide)</div>
+<p>Unicode blocks and NFC vs NFD:</p>
+<div class="out">Vietnamese vowel-tone forms plus d-stroke: 146 glyphs (134 non-ASCII)
+  Basic Latin (U+0000-007F)                   12 glyphs
+  Latin-1 Supplement (U+0080-00FF)            32 glyphs
+  Latin Extended-A (U+0100-017F)               8 glyphs
+  Latin Extended-B (U+0180-024F)               4 glyphs
+  Latin Extended Additional (U+1E00-1EFF)     90 glyphs
+
+NFC (precomposed) vs NFD (decomposed) code units:
+  "Tiếng Việt": NFC 10 units, NFD 14 units
+  "Người dùng": NFC 10 units, NFD 14 units
+  "Ngưỡng cửa": NFC 10 units, NFD 15 units</div>
+</details>
+
+<h3>At work: questions reviewers and designers ask</h3>
+<ul>
+  <li><strong>"Why do accented Vietnamese letters look different in our headings?"</strong><br>The font lacks <code>U+1E00–1EFF</code>, Bold 700 lacks Vietnamese, or a self-hosted setup omitted the <code>vietnamese</code> subset file. With <code>next/font</code>, omitting <code>'vietnamese'</code> only skips preload and can flash on first paint. Verify in 10 seconds in DevTools Computed under Rendered Fonts.</li>
+  <li><strong>"Our page is 1200px wide, so why is the article tiring?"</strong><br>Grid width and reading measure are separate. Keep <code>1200px</code> for grids of cards and sidebars, then cap prose around <code>55ch</code>. Count a real line to verify it sits at 45 to 75 characters.</li>
+</ul>
+<p><strong>English sentence for PR reviews:</strong> <em>"I checked Rendered Fonts in DevTools and saw Vietnamese diacritics falling back to Arial because our heading font lacked U+1E00–1EFF. I switched to Be Vietnam Pro with latin and vietnamese preloaded in next/font, capped prose at 55ch (~68 chars/line), and set body line-height to 1.65."</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">type scale</span><span class="v">Size ladder built from a 16px base times one ratio (1.200, 1.250 or 1.333).</span></div>
+  <div class="kv"><span class="k">measure</span><span class="v">Characters per line of prose, ideally 45 to 75 for comfortable reading.</span></div>
+  <div class="kv"><span class="k">line-height</span><span class="v">Vertical space per line, written unitless so children scale safely.</span></div>
+  <div class="kv"><span class="k">x-height</span><span class="v">Height of lowercase <code>x</code>, where taller x-heights read clearer at small sizes.</span></div>
+  <div class="kv"><span class="k">diacritics</span><span class="v">Accent marks, where Vietnamese stacks marks requiring 90 glyphs in U+1E00–1EFF.</span></div>
+  <div class="kv"><span class="k">tabular-nums</span><span class="v">Equal-width digits via <code>font-variant-numeric</code> so numeric columns align.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Start at <code>16px</code> with five or six steps from one ratio: <code>1.200</code> for apps, <code>1.250</code> for web, and <code>1.333</code> for editorial pages.</li>
+  <li>Keep each line at 45 to 75 characters, starting near <code>55ch</code> before counting a real line. Set unitless <code>line-height</code> from <code>1.6</code> to <code>1.7</code> for Vietnamese body text, and keep large headings at <code>1.15</code> to <code>1.25</code>.</li>
+  <li>One sans-serif fits most apps; if pairing fonts, cap at two contrasting families, and add <code>tabular-nums</code> on numbers.</li>
+  <li>Verify Vietnamese glyphs in DevTools Rendered Fonts and preload <code>subsets: ['latin', 'vietnamese']</code> in <code>next/font</code>, including the <code>vietnamese</code> subset file when self-hosting.</li>
+</ul>
+<p><strong>References:</strong> MDN Web Docs (<code>developer.mozilla.org</code>), W3C WCAG 2.1 1.4.12 (<code>w3.org</code>), web.dev Fonts (<code>web.dev</code>), Google Fonts Knowledge (<code>fonts.google.com</code>), Next.js Font Docs (<code>nextjs.org</code>). Related: <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">Lesson 5.3 Spacing</a>.</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 5.2: Colour, palettes and contrast</span><span class="lc-sub">Pair your type scale with accessible contrast ratios</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/nextjs/learn?lessonSlug=nextjs-18-4-fonts-assets">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Next.js 18.4: Fonts and static assets</span><span class="lc-sub">Deep dive into self-hosting fonts in Next.js</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

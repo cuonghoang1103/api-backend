@@ -1,0 +1,246 @@
+<span class="eyebrow">Chapter 7 · Lesson 7.4</span>
+<h2>Auditing accessibility: automated and manual</h2>
+<p class="lead">After this lesson, you can run a 20-minute accessibility audit on any screen. You will explain with measurements why scanners catch only part of the defects, finish a manual pass, and file severity-ranked tickets teams can fix.</p>
+
+<h3>The 100-score page nobody can finish</h3>
+<p>A developer finishes a checkout screen, sees Lighthouse Accessibility score 100, and merges. Ten minutes later, a teammate tests without a mouse. Tab skips "Apply code" because it is a <code>&lt;div&gt;</code>. On "Pay now", the focus ring vanishes due to <code>outline: none</code>. An invalid email only turns the border red with no error text, and 200% zoom pushes the total off screen.</p>
+<p>Lighthouse flagged none of those. Earlier lessons covered WCAG 2.2 (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-1-wcag">7.1</a>), contrast, focus and targets (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">7.2</a>), and keyboard plus screen readers (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-3-ban-phim-screen-reader">7.3</a>). Code patterns live in <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-1-tuong-phan">Tailwind 9.1</a> and <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-4-focus">9.4</a>. This lesson teaches how to audit a live screen and log bugs clearly.</p>
+
+<h3>1. Automated scanners catch structure, not experience</h3>
+<p>An automated scanner works like a spellchecker in a word processor. It spots typos fast, yet cannot tell if a sentence makes sense. <strong>axe DevTools</strong> and <strong>Lighthouse Accessibility</strong> (powered by the <strong>axe-core</strong> rules engine) check the DOM and computed CSS against fixed rules: missing <code>alt</code>, unlabeled <code>&lt;input&gt;</code>, empty icon <code>&lt;button&gt;</code>, positive <code>tabindex</code>, invalid ARIA and flat-background contrast.</p>
+<p>They cannot judge meaning or real interaction: whether <code>alt="IMG_4029.jpg"</code> helps, whether <code>&lt;div onclick&gt;</code> is a button, whether a modal keeps focus inside and closes by keyboard, or whether a red border explains an error. Many WCAG 2.2 AA criteria require human checks.</p>
+<p>Here is a checkout fixture with 12 planted WCAG 2.2 AA defects:</p>
+<pre><code class="language-html">&lt;section class="checkout-card"&gt;
+  &lt;img src="course-thumb.jpg"&gt;
+  &lt;img src="instructor.jpg" alt="IMG_4029.jpg"&gt;
+  &lt;input id="email" type="email" class="err-only"&gt;
+  &lt;div class="promo-btn" onclick="applyPromo()"&gt;Apply code&lt;/div&gt;
+  &lt;div class="header-actions"&gt;
+    &lt;button aria-label="Help"&gt;?&lt;/button&gt;
+    &lt;button class="icon-close"&gt;&lt;svg viewBox="0 0 16 16"&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class="muted-note"&gt;By paying, you agree to our &lt;a href="/terms" tabindex="5"&gt;Terms&lt;/a&gt;.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+<p>A custom 5-rule static Node script catches only 5 of the 12 defects (see "Numbers for the curious" near the end). In that output, the remaining 7 are pre-listed from our audit rather than detected by the script. In a real browser, Lighthouse or axe with WCAG 2.2 rules also uses <code>target-size</code> to catch the 18x18 px close button sitting 2px from Help. That brings automated coverage to 6 of 12. The other 6 bugs need human testing, and several block checkout. Run scanners first to clear mechanical issues fast, then run manual checks.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: treating "Lighthouse 100" as proof of accessibility.</strong> Spot it when a PR attaches a green score screenshot with zero keyboard or zoom testing. Zero automated violations is the starting line, never the finish line.</p></div>
+
+<h3>2. The 20-minute four-pass audit</h3>
+<p>Before shipping a screen or approving a UI PR, run four passes in order:</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">Pass 1 · 3 min</span><span class="lz-t">Automated baseline</span><span class="lz-d">Run axe DevTools and Lighthouse on the default state, then re-run while error states, modals or menus are open (pick <strong>Snapshot</strong> mode in Lighthouse so the page does not reload). Clear mechanical errors first.</span></div>
+<div class="lz-step"><span class="lz-k">Pass 2 · 6 min</span><span class="lz-t">Keyboard only</span><span class="lz-d">No mouse: Tab, Shift+Tab, Enter, Space, Esc and Arrows. Check reachability (2.1.1 A), order (2.4.3 A), visible focus (2.4.7 AA), focus not fully hidden by sticky headers or banners (2.4.11 AA), and no traps (2.1.2 A).</span></div>
+<div class="lz-step"><span class="lz-k">Pass 3 · 5 min</span><span class="lz-t">Zoom, reflow and targets</span><span class="lz-d">Test 200% zoom (1.4.4 AA) and 320px width with no horizontal scroll (1.4.10 AA). Check targets at least 24x24 CSS px (2.5.8 AA, aim 44x44 px), non-colour cues (1.4.1 A) and <code>prefers-reduced-motion</code>.</span></div>
+<div class="lz-step"><span class="lz-k">Pass 4 · 6 min</span><span class="lz-t">Tree and screen reader</span><span class="lz-d">Check DevTools Accessibility Tree and one VoiceOver or NVDA flow. Verify role, name and state (4.1.2 A), live errors (4.1.3 AA), headings and meaningful <code>alt</code> (1.1.1 A).</span></div>
+</div>
+
+<p>If the visual screen is a printed poster, the <strong>Accessibility Tree</strong> is the radio script the browser hands to assistive tech: every control declares its role, name and state. Likewise, <strong>reflow</strong> works like pouring water from a wide bowl into a tall narrow glass: the same content stacks vertically so readers never pan sideways.</p>
+
+<table>
+<thead><tr><th>Tool / Check</th><th>Catches well</th><th>Misses</th><th>When to run</th></tr></thead>
+<tbody>
+<tr><td><strong>axe / Lighthouse / CI</strong></td><td>Missing labels, <code>alt</code>, empty buttons, flat-background contrast, positive <code>tabindex</code>, invalid ARIA, small, crowded targets (<code>target-size</code>)</td><td>Alt meaning, modal focus leaks or traps, keyboard flow, colour-only cues, reflow</td><td>Every PR and CI (<a href="/courses/web-foundations/learn?lessonSlug=wf-13-4-mocking-ci">Web Foundations 13.4</a>)</td></tr>
+<tr><td><strong>Keyboard pass</strong></td><td><code>&lt;div&gt;</code> buttons, hidden focus, Tab jumps, modal focus leaks or traps</td><td>Contrast, screen-reader wording</td><td>Every interactive PR</td></tr>
+<tr><td><strong>200% zoom and 320px</strong></td><td>Clipped text, overlaps, horizontal scroll, tiny targets and 2.5.8 exceptions</td><td>Screen-reader alerts, ARIA states</td><td>Every CSS or layout edit</td></tr>
+<tr><td><strong>A11y Tree and screen reader</strong></td><td>Wrong roles, silent errors, useless <code>alt</code>, custom widgets</td><td>Targets, focus ring contrast</td><td>Core flows and widgets</td></tr>
+</tbody>
+</table>
+
+<p>Check exact WCAG 2.2 AA thresholds: normal text needs at least <strong>4.5:1</strong> and large text needs at least <strong>3:1</strong> against its background (1.4.3 AA). Large text starts at 24px regular or 18.66px bold. UI borders and focus rings need at least <strong>3:1</strong> against adjacent background (1.4.11 AA). Targets need at least <strong>24x24 CSS px</strong> (2.5.8 AA), though <strong>44x44 px</strong> is recommended. Five 2.5.8 exceptions apply: non-overlapping 24px spacing circles, inline text links, unmodified browser defaults, an equivalent page control, or essential presentation. Finally, layouts must reflow at <strong>320px</strong> width with no horizontal scroll (1.4.10 AA).</p>
+<pre><code class="language-css">/* Before: fails 1.4.3, 1.4.11, 2.4.7, 2.5.8, 1.4.10 */
+.checkout-card  { width: 720px; }
+.muted-note     { color: #8a9490; background: #ffffff; font-size: 14px; }
+.field-input    { border: 1px solid #b5beb9; }
+.header-actions { display: flex; gap: 2px; }
+.icon-close     { width: 18px; height: 18px; }
+button:focus    { outline: none; }
+
+/* After: passes WCAG 2.2 AA (delete the button:focus { outline: none; } rule above) */
+.checkout-card  { width: min(100%, 720px); }
+.muted-note     { color: #55605b; background: #ffffff; font-size: 14px; }
+.field-input    { border: 1px solid #6d7772; }
+.header-actions { display: flex; gap: 8px; }
+.icon-close     { min-width: 44px; min-height: 44px; }
+:focus-visible  { outline: 3px solid #0f6e56; outline-offset: 2px; }</code></pre>
+<p>After those colour edits, helper-text contrast climbs from 3.13:1 to 6.54:1 on white. Input-border contrast rises from 1.90:1 to 4.63:1 on white. The new focus ring hits 6.20:1, well above 3:1.</p>
+<p><strong>Now break it on purpose:</strong> save a quick HTML file with the <code>.checkout-card</code> markup from Section 1 and the "After" CSS block above, then open it in your browser. In DevTools, change <code>.checkout-card</code> back to <code>width: 720px</code> and resize the viewport to 320px: more than half of the card clips off the right edge and a horizontal scrollbar appears. Add <code>button:focus { outline: none; }</code> back and press Tab across the buttons to watch the green focus ring vanish. Undo both edits when done.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: auditing only the initial desktop load.</strong> Severe bugs hide in dynamic states like form errors, open modals, menus, dark mode and 320px viewports. Trigger errors, open overlays, resize to 320px, and re-run axe, Lighthouse Snapshot, and keyboard checks.</p></div>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🔬</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-7-4-kiem-a11y.html?lang=en">Interactive simulator: Accessibility Audit Bench</a></span>
+    <span class="lc-sub">Try four checks: (1) pick Auto-fixed only to see a 100 score with 5 manual bugs open, (2) click "Step through Tab order" to find the skipped control, (3) compare contrast and targets in Broken vs Fully fixed, (4) score 10/10 on the 5-case challenge.</span>
+  </span>
+</div>
+
+<h3>3. Logging bugs with severity</h3>
+<p>A vague note like "Improve accessibility" sits untouched in the backlog. <strong>Severity triage</strong> works like an ER intake desk: critical cases go first, major injuries next, minor scrapes later. Pair each defect with user-impact severity and a reproducible ticket citing WCAG 2.2.</p>
+<table>
+<thead><tr><th>Severity</th><th>User impact</th><th>Examples</th><th>Release rule</th></tr></thead>
+<tbody>
+<tr><td><strong>Blocker</strong></td><td>Blocks a core task completely</td><td><code>&lt;div&gt;</code> checkout button, modal leaking or trapping focus, unnamed close button</td><td>Stop release, fix first</td></tr>
+<tr><td><strong>Serious</strong></td><td>Major barrier without workarounds</td><td>Unlabeled input, hidden focus, 3.1:1 text, red-only error, 320px overflow</td><td>Fix before launch</td></tr>
+<tr><td><strong>Moderate</strong></td><td>Clear friction, task still doable</td><td>18x18 px icon button, <code>tabindex="5"</code> jump, missing non-critical <code>alt</code></td><td>Next sprint</td></tr>
+<tr><td><strong>Minor</strong></td><td>Small polish issue</td><td>Filename in redundant <code>alt</code>, decorative heading skip</td><td>Routine UI polish</td></tr>
+</tbody>
+</table>
+
+<p>An open modal must keep focus inside and close by keyboard. Focus leaking behind the dialog (2.4.3 A) or getting trapped with no exit (2.1.2 A) are both Blockers. Across our 12 checkout defects, browser axe WCAG 2.2 and Lighthouse catch only 1 of 3 Blockers and 2 of 5 Serious bugs (see "Numbers for the curious"). Fixing only automated findings still ships 5 Blocker and Serious defects.</p>
+
+<p>File one short eight-field ticket per root cause:</p>
+<pre><code class="language-markdown">Title:    [A11Y][Blocker] "Apply code" control is unreachable by keyboard
+Severity: Blocker (blocks promo redemption for keyboard users)
+WCAG 2.2: 2.1.1 Keyboard (Level A)
+Location: /checkout -&gt; PromoCodeBar.tsx (.promo-btn)
+Repro:    1. Open /checkout and Tab through the form. 2. Focus skips .promo-btn.
+Actual:   &lt;div class="promo-btn" onclick&gt; never receives focus or Enter/Space.
+Expected: &lt;button type="button"&gt; receives focus and activates on Enter/Space.
+Fix:      Replace &lt;div class="promo-btn"&gt; with &lt;button type="button"&gt;.</code></pre>
+<p>After fixing Blocker and Serious bugs, lock the gain with <code>axe-core</code> in CI (<a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-13-4-mocking-ci">Web Foundations 13.4</a>).</p>
+
+<div class="callout ok">
+<p><strong>🧪 Practice lab (30 minutes): audit one real screen</strong></p>
+<p>After this lab, you will have a screen that works end to end by keyboard at narrow widths, shows zero automated errors in default, error and modal states, and has at least three triaged tickets.</p>
+<ol>
+  <li><strong>Scan dynamic states:</strong> Open an interactive screen you built (form, checkout, settings or modal), trigger an error and open a modal or menu, then run axe DevTools and Lighthouse in the mode that keeps the live DOM.</li>
+  <li><strong>Finish keyboard-only:</strong> Put your mouse aside and use Tab, Shift+Tab, Enter, Space and Esc to finish the flow, noting skipped controls, hidden focus and traps.</li>
+  <li><strong>Measure zoom, reflow and targets:</strong> Zoom to the standard low-vision level and resize to a narrow phone width, then paste the measuring script below into Console.</li>
+  <li><strong>Inspect the Accessibility Tree:</strong> Open DevTools Accessibility pane (plus VoiceOver or NVDA if available) to check role, name and error alerts.</li>
+  <li><strong>Log and fix:</strong> Fill at least three tickets in the blank template below, fix the two release-blocking tiers, and re-test.</li>
+</ol>
+<pre><code class="language-js">// Measuring tool to paste into Console at narrow phone width
+console.log('No horizontal scroll:', document.documentElement.scrollWidth &lt;= document.documentElement.clientWidth);
+console.log('Small targets:', [...document.querySelectorAll('a,button,input,select')].filter((el) =&gt; {
+  const r = el.getBoundingClientRect();
+  return r.width &gt; 0 &amp;&amp; (r.width &lt; 24 || r.height &lt; 24);
+}));</code></pre>
+<pre><code class="language-markdown">Title:    [A11Y][___] ___
+Severity: ___ (___)
+WCAG 2.2: ___
+Location: ___
+Repro:    1. ___ 2. ___
+Actual:   ___
+Expected: ___
+Fix:      ___</code></pre>
+<p><strong>Done when:</strong> axe DevTools shows 0 violations on default, error, and open modal or menu states. The screen works keyboard-only with visible focus at every stop. Console returns <code>true</code> at 320px. Every small target is at least 24x24 px or documented under a 2.5.8 exception, and you have at least 3 triaged tickets with all Blocker and Serious bugs fixed.</p>
+</div>
+
+<details><summary>Hint 1: a question back</summary><p>When you run Lighthouse in its default mode on a form showing an error, what does the browser do that clears the error? For each bug you found, can a keyboard-only user still finish the main task?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Switch Lighthouse to the mode that captures the live DOM instead of reloading. File one ticket per root cause, rank severity by whether the main task is blocked, and check Sections 2 and 3 for criteria. Verify target-size exceptions before resizing.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Choose <strong>Snapshot</strong> in Lighthouse, test <strong>200%</strong> zoom (1.4.4 AA) and <strong>320px</strong> width (1.4.10 AA). Fill all eight fields: <code>Title</code> as <code>[A11Y][Severity] Summary</code>, <code>Severity</code> (<code>Blocker</code>, <code>Serious</code>, <code>Moderate</code> or <code>Minor</code> plus impact), <code>WCAG 2.2</code> (like <code>2.1.1 Keyboard</code> or <code>1.4.10 Reflow</code>), <code>Location</code> (route and selector), <code>Repro</code> (2 to 3 steps), <code>Actual</code>, <code>Expected</code> and <code>Fix</code> (replacing <code>&lt;div&gt;</code> with <code>&lt;button type="button"&gt;</code>, deleting <code>outline: none</code>, setting <code>width: min(100%, 720px)</code>, or raising targets to at least 24x24 px / noting a 2.5.8 exception). Fix <code>Blocker</code> and <code>Serious</code> bugs, then re-test.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><p>The three tickets below illustrate the eight-field format (one Blocker, one Serious, one Moderate) on the <code>/checkout</code> sample; fixing only these three does not yet meet Done when. The checklist below covers the remaining Blocker, Serious, and axe fixes needed before the passing verification log:</p><pre><code class="language-markdown">--- Ticket 1 (Blocker, fixed) ---
+Title:    [A11Y][Blocker] "Apply code" control is unreachable by keyboard
+Severity: Blocker (blocks promo code entry for keyboard users)
+WCAG 2.2: 2.1.1 Keyboard (Level A)
+Location: /checkout -&gt; PromoCodeBar.tsx (.promo-btn)
+Repro:    1. Open /checkout, Tab through the form. 2. Focus skips .promo-btn.
+Actual:   &lt;div class="promo-btn" onclick&gt; never receives focus or Enter/Space.
+Expected: &lt;button type="button"&gt; receives focus and runs promo logic on Enter/Space.
+Fix:      Replace &lt;div class="promo-btn"&gt; with &lt;button type="button" class="promo-btn"&gt;.
+
+--- Ticket 2 (Serious, fixed) ---
+Title:    [A11Y][Serious] Checkout card overflows horizontally at 320px
+Severity: Serious (small-screen users must pan horizontally to pay)
+WCAG 2.2: 1.4.10 Reflow (Level AA)
+Location: /checkout -&gt; CheckoutCard.css (.checkout-card)
+Repro:    1. Open /checkout at 320px. 2. Run scrollWidth &lt;= clientWidth in Console.
+Actual:   width: 720px causes horizontal overflow, Console logs false.
+Expected: Card fits inside 320px, Console logs true.
+Fix:      Change width: 720px to width: min(100%, 720px).
+
+--- Ticket 3 (Moderate, fixed with exception noted) ---
+Title:    [A11Y][Moderate] Close button is 18x18 px next to Help
+Severity: Moderate (easy to mis-tap Help when closing the dialog)
+WCAG 2.2: 2.5.8 Target Size (Minimum) (Level AA)
+Location: /checkout -&gt; HeaderActions.css (.icon-close)
+Repro:    1. Open /checkout, run the small-target query in Console. 2. .icon-close is 18x18 px, 2px from Help.
+Actual:   Target is below 24x24 px and its 24px circle overlaps Help.
+Expected: Target is at least 24x24 px (44x44 px preferred) with clear gap.
+Fix:      Set min-width: 44px, min-height: 44px on .icon-close and gap: 8px on .header-actions. Inline "Terms" link inside the note sentence stays as-is under the 2.5.8 inline exception.
+
+--- Remaining Blocker, Serious, and axe fixes on the sample page (also log and fix) ---
+- Blocker 4.1.2 A: add aria-label="Close" to .icon-close.
+- Blocker 2.4.3 A / ARIA APG: trap focus inside the confirmation modal and close on Esc.
+- Serious 1.3.1 A: pair &lt;label for="email"&gt; with #email.
+- Serious 1.4.3 / 1.4.11 AA: raise .muted-note (#55605b) and input border (#6d7772) contrast.
+- Serious 2.4.7 AA: delete button:focus { outline: none; } and keep :focus-visible.
+- Serious 1.4.1 A / 4.1.3 AA: add visible error text linked via aria-describedby and role="alert".
+- Remaining axe items (Moderate): add descriptive alt to course-thumb.jpg (1.1.1 A); remove tabindex="5" from the "Terms" link (2.4.3 A).
+
+--- Verification (after fixing all items above) ---
+- axe DevTools (default + email error + open modal): 0 violations
+- Keyboard: Tab, Enter, Space, Esc complete the flow with clear :focus-visible rings at every stop
+- 200% zoom and A11y Tree: no clipping or overlap, valid roles and accessible names
+- Console at 320px: No horizontal scroll: true | Small targets: [a] (1 inline "Terms" link under 2.5.8 exception)</code></pre></details>
+
+<details><summary>Numbers for the curious</summary>
+<p>5-rule static script on the 12-defect sample:</p>
+<div class="out">Sample page audit (12 planted WCAG 2.2 AA defects, 5-rule static script):
+Caught by static script: 5 / 12
+  [Auto]    1.1.1 A   &lt;img&gt; missing alt attribute
+  [Auto]    1.3.1 A   &lt;input id="email"&gt; has no &lt;label&gt; or aria-label
+  [Auto]    4.1.2 A   &lt;button class="icon-close"&gt; has no accessible name
+  [Auto]    1.4.3 AA  .muted-note contrast 3.13:1, below 4.50:1 (#8a9490 on #ffffff)
+  [Auto]    2.4.3 A   tabindex="5" breaks natural keyboard order (axe tabindex best-practice)
+Not caught by script (listed from audit): 7 / 12
+  [Browser] 2.5.8 AA  .icon-close is 18x18 px, 2px from Help (caught by Lighthouse / axe WCAG 2.2 target-size)
+  [Manual]  1.1.1 A   alt="IMG_4029.jpg" is non-empty, so scanner passes it
+  [Manual]  2.1.1 A   &lt;div class="promo-btn" onclick&gt; unreachable by Tab/Enter
+  [Manual]  2.4.7 AA  button:focus { outline: none } hides focus ring
+  [Manual]  1.4.1 A   .err-only marks invalid field with red border only
+  [Manual]  1.4.10 AA 720px fixed container forces horizontal scroll at 320px
+  [Manual]  2.4.3 A   confirm modal lets focus leak behind dialog (and ignores Escape per ARIA APG)</div>
+<p>Contrast ratios before and after the CSS edits:</p>
+<div class="out">Contrast verification (WCAG 2.2 AA):
+Before | helper text  #8a9490 on #ffffff: 3.13:1 (min 4.5:1), fails
+After  | helper text  #55605b on #ffffff: 6.54:1 (min 4.5:1), passes
+Before | input border #b5beb9 on #ffffff: 1.90:1 (min 3.0:1), fails
+After  | input border #6d7772 on #ffffff: 4.63:1 (min 3.0:1), passes
+After  | focus ring   #0f6e56 on #ffffff: 6.20:1 (min 3.0:1), passes</div>
+<p>Severity triage across the 12 defects:</p>
+<div class="out">Triage summary (12 defects; browser axe WCAG 2.2 + Lighthouse):
+Blocker   total 3 (auto 1, manual 2)
+Serious   total 5 (auto 2, manual 3)
+Moderate  total 3 (auto 3, manual 0)
+Minor     total 1 (auto 0, manual 1)
+If you fix only automated errors, 5 Blocker/Serious defects still ship.</div>
+</details>
+
+<h3>At work: questions from reviewers, PMs and interviews</h3>
+<ul>
+  <li><strong>Reviewer: "Lighthouse gave us 100. Why block this PR?"</strong><br>"Lighthouse only checks static rules on the initial DOM. Manual keyboard and 320px checks found a <code>&lt;div&gt;</code> button skipped by Tab and a red-only error, both WCAG Level A failures."</li>
+  <li><strong>PM: "18 a11y bugs two days before launch. What goes first?"</strong><br>"Fix all Blocker and Serious defects on core flows like sign-up and checkout first. Schedule Moderate and Minor items in next sprint."</li>
+  <li><strong>Interviewer: "How do you audit accessibility before shipping?"</strong><br>"Clear axe errors first, then run a manual pass across keyboard, 200% zoom, 320px reflow, targets and the Accessibility Tree on error and modal states, logging bugs with severity and WCAG 2.2 criteria."</li>
+</ul>
+<p><strong>English line for PR reviews or standups:</strong> "Automated axe checks pass with zero violations, and I completed a manual keyboard, 320px reflow, and Accessibility Tree pass. Two Blocker keyboard bugs are logged and fixed before merge."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">axe-core</span><span class="v">Open-source rules engine powering axe DevTools, Lighthouse and CI checks.</span></div>
+  <div class="kv"><span class="k">manual audit</span><span class="v">Human check of keyboard flow, focus, zoom, reflow, non-colour cues and screen readers.</span></div>
+  <div class="kv"><span class="k">Accessibility Tree</span><span class="v">Browser tree exposing role, accessible name and state to assistive tech.</span></div>
+  <div class="kv"><span class="k">reflow (1.4.10 AA)</span><span class="v">Content adapting to 320px CSS width without horizontal scrolling.</span></div>
+  <div class="kv"><span class="k">target size (2.5.8 AA)</span><span class="v">Minimum 24x24 CSS px pointer area (44x44 px recommended), unless covered by 24px-circle spacing, inline, unmodified native, equivalent, or essential exceptions.</span></div>
+  <div class="kv"><span class="k">severity triage</span><span class="v">Ranking bugs into Blocker, Serious, Moderate and Minor by user task impact.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Our static script catches 5 of the 12 sample defects, and browser scanners with the WCAG 2.2 target-size rule catch 6 of 12. A 100 score never proves accessibility.</li>
+  <li>Run the 20-minute four-pass audit across default and dynamic states like form errors, modals, dark mode and 320px viewports.</li>
+  <li>Check WCAG 2.2 AA thresholds: normal text needs 4.5:1 and large text needs 3:1 against background. Large text starts at 24px regular or 18.66px bold. UI borders and focus rings need 3:1, targets need 24x24 px, and 320px viewports must not scroll horizontally.</li>
+  <li>Log one ticket per root cause with Severity, WCAG 2.2 number, repro steps and fix. Fix Blocker and Serious bugs before launch.</li>
+</ul>
+
+<h3>References and further reading</h3>
+<ul>
+  <li><strong>W3C WAI</strong>: WCAG 2.2 and Easy Checks (<code>w3.org</code>)</li>
+  <li><strong>MDN</strong>: Accessibility guides and Accessibility Inspector (<code>developer.mozilla.org</code>)</li>
+  <li><strong>web.dev</strong>: Accessibility learning path and Lighthouse audits (<code>web.dev</code>)</li>
+  <li><strong>Deque</strong>: axe-core rule reference and impact levels (<code>deque.com</code>)</li>
+</ul>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-3-ban-phim-screen-reader">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 7.3: Keyboard and screen reader experience</span><span class="lc-sub">Tab order, VoiceOver, NVDA and alt text behind Passes 2 and 4</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

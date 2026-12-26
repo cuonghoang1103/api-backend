@@ -1,0 +1,244 @@
+<span class="eyebrow">Chapter 5 · Lesson 5.5</span>
+<h2>Icons, illustrations, images and motion</h2>
+<p class="lead">After this lesson, you will keep icons consistent on a screen, lock image ratios to stop layout jumps, pick crisp 100 to 300 ms transitions, and support reduced motion.</p>
+
+<h3>A broken screen you have probably built</h3>
+<p>Picture a familiar course dashboard. It mixes a 1 px search icon from one pack, a filled bookmark from another, and an emoji on Delete. Above the title, the cover has no reserved height, so on slow mobile it pops in late and shoves "Start lesson" down 200 px as you tap. Opening "Filters" runs an 800 ms bouncy slide. Nothing crashes, yet the screen feels rough, and every flaw has a measurable fix.</p>
+
+<h3>1. Icons: one set, one stroke weight, one grid</h3>
+<p>Pick <strong>one icon library</strong> (Lucide, Heroicons, Tabler, Phosphor or Material Symbols) instead of mixing packs. Icons sharing an <strong>icon grid / viewBox</strong> and <strong>stroke weight</strong> act like letters in one typeface: every glyph shares the same box and pen width, so neighbours align naturally.</p>
+<ul>
+<li><strong>One grid and stroke:</strong> most sets use a 24×24 grid and 1.5 px or 2 px stroke. Keep siblings in one style, and use filled variants only for active states. Use <code>stroke: currentColor; fill: none</code> only for stroke sets (Lucide, Heroicons outline, Tabler outline). Filled-path sets (Phosphor, Material Symbols) use <code>fill: currentColor</code> and choose weight via library variants.</li>
+<li><strong>Size and targets:</strong> pair 16 px or 20 px icons with 14–16 px text, and use 24 px standalone. Keep icon-only targets >= 44×44 px (HIG 44 pt, Material 48 dp), above the WCAG 2.2 SC 2.5.8 minimum of 24×24 px.</li>
+<li><strong>Contrast and labels:</strong> WCAG 2.1/2.2 SC 1.4.11 (AA) requires >= <strong>3:1</strong> contrast against the background for meaningful icons (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">5.2</a>). On white, grey <code>#9ca3af</code> hits 2.54:1 and fails, while secondary text <code>#59625d</code> hits 6.31:1. Decorative icons get <code>aria-hidden="true"</code>, and icon-only buttons need <code>aria-label</code> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-3-ban-phim-screen-reader">7.3</a>, <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>).</li>
+</ul>
+<pre><code class="language-css">/* Before: mixed sizes, faint grey, squishes in flex */
+.bar svg { fill: #9ca3af; }
+.bar .star { width: 14px; stroke-width: 1; }
+.bar .trash { width: 22px; stroke-width: 2.5; }
+
+/* After: stroke sets; Phosphor/Material use fill: currentColor */
+.icon { width: 20px; height: 20px; flex-shrink: 0; stroke: currentColor; stroke-width: 1.75; fill: none; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--text-secondary); }</code></pre>
+<p>Scaling a 24×24 icon (2.0 px base stroke) up to 48 px doubles its stroke to <code>4.00 px</code>. At sizes above 32 px, reduce <code>stroke-width</code> or use a spot illustration.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: omitting <code>flex-shrink: 0</code> beside wrapping text.</strong> Inside a flex link or button, long text squeezes the icon. Add <code>flex-shrink: 0</code> to <code>.icon</code> once (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations 3.3</a>).</p></div>
+
+<h3>2. Illustrations and images: fixed ratios stop layout jumps</h3>
+<p>Use <strong>illustrations</strong> where they help (empty states, onboarding, errors, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">3.3</a>), in one style tied to your neutral and accent palette.</p>
+<p>For <strong>photos</strong>, missing dimensions make the browser draw 0 px height first, then shove content down on load. That jump is measured by <strong>CLS</strong> (Cumulative Layout Shift); Core Web Vitals rates <strong>0.10</strong> or lower as good (<a href="/courses/web-foundations/learn?lessonSlug=wf-14-4-performance">Web Foundations 14.4</a>). Locking a ratio is like hanging an empty frame of the right size before the print arrives, so nothing shifts when the photo drops in. Take a late-loading 16:9 or 4:3 card photo on mobile and desktop: without a reserved slot, text drops 201 to 540 px and estimated CLS reaches 0.147 to 0.239 (needs improvement). Locking the ratio brings CLS to 0.</p>
+<p>Pick standard ratios: 16:9 hero, 4:3 card and 1:1 avatar. Set HTML <code>width</code> and <code>height</code> with CSS <code>width: 100%</code>, <code>height: auto</code>, <code>aspect-ratio</code> and <code>object-fit: cover</code>. <code>height: auto</code> lets <code>aspect-ratio</code> override HTML height, and <code>object-fit: cover</code> crops edges instead of stretching. Add <code>loading="lazy"</code> on images below the fold (<a href="/courses/react/learn?lessonSlug=rx-8-3-lazy">React 8.3</a>).</p>
+<pre><code class="language-css">/* Before: fixed height without cover stretches photo */
+.card-img-bad { width: 100%; height: 220px; }
+
+/* After: height: auto lets aspect-ratio override HTML height */
+.card-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 25%; background: var(--surface-muted); }</code></pre>
+<p><strong>Now break it on purpose:</strong> delete <code>object-fit: cover</code> from <code>.card-img</code> while keeping <code>aspect-ratio: 16 / 9</code>, then load a square or portrait photo. The image stretches sideways, distorting faces and logos. Restore <code>cover</code> once you see it.</p>
+<table>
+<thead><tr><th>Asset</th><th>Format</th><th>Size / ratio</th><th>Accessibility</th></tr></thead>
+<tbody>
+<tr><td>UI icon</td><td>Inline SVG (one pack)</td><td>24×24 grid, 16 to 24 px</td><td>SVG always <code>aria-hidden="true"</code>, put <code>aria-label</code> on icon-only buttons</td></tr>
+<tr><td>Illustration</td><td>SVG vector</td><td>160 to 320 px, fixed <code>viewBox</code></td><td><code>alt=""</code> when decorative</td></tr>
+<tr><td>Card / hero</td><td>WebP or AVIF</td><td><code>16:9</code> or <code>4:3</code> + <code>cover</code></td><td>Concise, meaningful <code>alt</code></td></tr>
+<tr><td>Avatar</td><td>WebP or AVIF</td><td><code>1:1</code> + <code>cover</code></td><td>Name in <code>alt</code>, or <code>alt=""</code> when beside the name</td></tr>
+</tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Trap: fixed <code>height</code> without <code>object-fit: cover</code>, or centred portrait crops.</strong> Omitting <code>cover</code> stretches faces and logos, and default <code>object-position: center</code> clips heads in 16:9 frames. Use <code>object-position: center 20%</code> on portraits.</p></div>
+
+<h3>3. Purposeful motion: 100 to 300 ms and reduced motion</h3>
+<p>Motion clarifies what changed or where an element came from. Three timing brackets cover routine UI:</p>
+<ul>
+<li><strong>100–150 ms:</strong> hover, focus and toggles (Nielsen notes ~100 ms feels instant).</li>
+<li><strong>150–250 ms:</strong> dropdowns, tooltips, tab indicators and accordions.</li>
+<li><strong>200–300 ms:</strong> modals and drawers entering. Exit 20–30% faster (e.g. 220 ms in, 160 ms out). Above 350–400 ms feels sluggish.</li>
+</ul>
+<p>An opening drawer feels like a car braking into a bay: fast in, then slowing so your eye sees its stop. Closing feels like pulling away, starting gently and speeding out of sight. Use Material decelerate <code>cubic-bezier(0, 0, 0.2, 1)</code> in and accelerate <code>cubic-bezier(0.4, 0, 1, 1)</code> out. Write <code>cubic-bezier(...)</code> explicitly because <code>ease-out</code> (<code>0, 0, 0.58, 1</code>) and <code>ease-in</code> (<code>0.42, 0, 1, 1</code>) are gentler: in the first 25% of time, decelerate covers 58% of travel versus 38% for <code>ease-out</code>. Keep <code>linear</code> for spinners, and animate only <code>transform</code> and <code>opacity</code> for position/size motion (short hover colour is fine, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations 12.2</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">15.1</a>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">Handmade Interfaces 5.7</a>).</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Action</span><span class="lz-d">Click, tap or keypress.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Fast start</span><span class="lz-d"><code>cubic-bezier(0, 0, 0.2, 1)</code> covers 58% of travel in the first 25% of time.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">GPU only</span><span class="lz-d">Run small feedback in 100–150 ms and panels in 150–300 ms, animating only <code>transform</code>/<code>opacity</code>.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Reduce mode</span><span class="lz-d">Drop slide/zoom, keep instant swap or 100 ms fade.</span></div>
+</div>
+<p><strong>Respect <code>prefers-reduced-motion</code>:</strong> this CSS media feature reads the OS reduced-motion setting. Sliding and zooming can cause dizziness for users with vestibular disorders (WCAG 2.2 SC 2.3.3), so swap spatial travel for a 100 ms fade so state stays clear (<a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">Tailwind 9.5</a>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Handmade Interfaces 5.6</a>).</p>
+<pre><code class="language-css">/* Before: slow, animates layout, ignores setting */
+.drawer-bad { transition: all 0.7s linear; }
+
+/* After: 220ms in / 160ms out, hidden from clicks &amp; Tab when closed */
+.drawer {
+  visibility: hidden; opacity: 0; transform: translateY(12px);
+  transition: transform 160ms cubic-bezier(0.4, 0, 1, 1), opacity 160ms cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 160ms;
+}
+.drawer[data-open="true"] {
+  visibility: visible; opacity: 1; transform: translateY(0);
+  transition: transform 220ms cubic-bezier(0, 0, 0.2, 1), opacity 180ms cubic-bezier(0, 0, 0.2, 1), visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer { transform: none; transition: opacity 100ms ease-out, visibility 0s linear 100ms; }
+  .drawer[data-open="true"] { transition: opacity 100ms ease-out, visibility 0s; }
+}</code></pre>
+<table>
+<thead><tr><th>Action</th><th>Duration</th><th>Easing</th><th>Properties</th><th>Reduced motion</th></tr></thead>
+<tbody>
+<tr><td>Hover / toggle</td><td>100 to 150 ms</td><td><code>ease-out</code></td><td><code>opacity</code>, colour</td><td>Colour or instant swap</td></tr>
+<tr><td>Dropdown / tooltip</td><td>150 to 200 ms</td><td><code>cubic-bezier(0, 0, 0.2, 1)</code></td><td><code>transform</code>, <code>opacity</code></td><td>80 to 100 ms fade</td></tr>
+<tr><td>Modal / drawer in</td><td>200 to 300 ms</td><td><code>cubic-bezier(0, 0, 0.2, 1)</code></td><td><code>transform</code>, <code>opacity</code></td><td>Fade in place</td></tr>
+<tr><td>Modal / drawer out</td><td>150 to 200 ms</td><td><code>cubic-bezier(0.4, 0, 1, 1)</code></td><td><code>transform</code>, <code>opacity</code></td><td>Instant or quick fade</td></tr>
+</tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Trap: writing <code>transition: all 0.5s ease</code>.</strong> <code>all</code> animates layout and theme flips by accident. List only <code>transform</code> and <code>opacity</code> for position/size motion (short hover colour is fine), keep 100–150 ms for small feedback and 150–300 ms for menus, modals and drawers, and pair with <code>prefers-reduced-motion</code>.</p></div>
+
+<h3>4. Interactive sandbox</h3>
+<div class="link-card codelab">
+<span class="lc-ico">🎛️</span>
+<span class="lc-body">
+<span class="lc-title"><a href="/tai-lieu/uxui/uxui-5-5-icon-anh.html?lang=en">Open Lesson 5.5 interactive sandbox</a></span>
+<span class="lc-sub">Compare broken vs fixed cards with live contrast, CLS and easing numbers.</span>
+<ul>
+<li><strong>Icons:</strong> toggle mixed vs unified 24×24 sets, watch WCAG 1.4.11 flip Pass/Fail.</li>
+<li><strong>Ratio &amp; CLS:</strong> turn off reserved height, click "Simulate image load", read jump and CLS.</li>
+<li><strong>Motion:</strong> compare 750 ms linear with 220 ms decelerate, then toggle reduced motion.</li>
+<li><strong>Challenge:</strong> fix all four defects on one card and pass the 4/4 grader.</li>
+</ul>
+</span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (30 min): audit and fix one card screen</strong></p>
+<p>When finished, your screen shows uniform icons, steady covers on slow networks, and a snappy drawer under reduced motion.</p>
+<ol>
+<li>Pick a project page, or build a three-card grid with a four-icon toolbar and filter drawer.</li>
+<li>Unify icons on one SVG grid, stop flex shrinking, pick accessible ink, and give icon-only buttons full targets and labels.</li>
+<li>Add HTML dimensions and lock CSS ratio so photos crop cleanly, then reload on DevTools Network preset <strong>3G</strong> (older Chrome: Slow 3G) with <strong>Disable cache</strong> on.</li>
+<li>Move the drawer to compositor properties, exit faster than entry, hide it from clicks and Tab when closed, and add reduced-motion CSS.</li>
+</ol>
+<pre><code class="language-css">.icon { width: ___; height: ___; flex-shrink: ___; stroke: currentColor; stroke-width: ___; fill: none; }
+.icon-btn { min-width: ___; min-height: ___; color: ___; }
+.card-img { width: 100%; height: ___; aspect-ratio: ___; object-fit: ___; }
+.drawer { visibility: ___; opacity: 0; transform: translateY(12px); transition: ___; }
+.drawer[data-open="true"] { visibility: visible; opacity: 1; transform: translateY(0); transition: ___; }
+@media (prefers-reduced-motion: ___) { .drawer { transform: ___; transition: ___; } .drawer[data-open="true"] { transition: ___; } }</code></pre>
+<p><strong>Self-check:</strong> open Command Menu (<code>Ctrl/Cmd+Shift+P</code>), run <code>Show Rendering</code>, emulate <code>prefers-reduced-motion: reduce</code>. Check icon contrast, then run in Console:</p>
+<pre><code class="language-js">[...document.querySelectorAll('img')].filter((i) =&gt; !(i.getAttribute('width') &amp;&amp; i.getAttribute('height')) &amp;&amp; getComputedStyle(i).aspectRatio === 'auto')</code></pre>
+<p><strong>Done when:</strong> Console returns <code>[]</code>, 3G reload (Disable cache on) has zero jump, interactive icons hit >= 3:1 contrast, icon-only buttons have >= 44×44 px targets, and reduced motion drops travel while keeping open/closed cues.</p>
+</div>
+
+<details><summary>Hint 1: a question back</summary>
+<p>In a flex button with long text, which Flexbox rule lets the icon squeeze? Before an image downloads, if CSS only sets width, how can the browser reserve height? Under reduced motion, what causes discomfort: the drawer appearing, or its travel distance?</p>
+</details>
+
+<details><summary>Hint 2: a direction</summary>
+<p>For icons, stop flex shrinking, match body text, use accessible ink, and give icon-only buttons full targets and labels. For images, let height follow a widescreen ratio and crop edges. For the drawer, animate compositor properties with delayed hide on exit, decelerate in, accelerate out, and use a short fade under reduced motion.</p>
+</details>
+
+<details><summary>Hint 3: the exact line</summary>
+<p><code>.icon</code>: <code>width: 20px; height: 20px; flex-shrink: 0; stroke-width: 1.75</code> (SVG <code>viewBox="0 0 24 24"</code>, <code>aria-hidden="true"</code>). <code>.icon-btn</code>: <code>min-width: 44px; min-height: 44px; color: #59625d</code>, plus <code>aria-label</code>. Images: <code>width="640" height="360"</code>, <code>.card-img</code>: <code>height: auto; aspect-ratio: 16 / 9; object-fit: cover</code>. Hide closed drawer from Tab: <code>.drawer</code> gets <code>visibility: hidden</code> and <code>transition: transform 160ms cubic-bezier(0.4, 0, 1, 1), opacity 160ms cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 160ms</code>, open gets <code>transform 220ms cubic-bezier(0, 0, 0.2, 1), opacity 180ms cubic-bezier(0, 0, 0.2, 1), visibility 0s</code>. In <code>@media (prefers-reduced-motion: reduce)</code>: <code>transform: none</code>, exit <code>opacity 100ms ease-out, visibility 0s linear 100ms</code>, entry <code>opacity 100ms ease-out, visibility 0s</code>.</p>
+</details>
+
+<details><summary>Open after you have tried: a worked example</summary>
+<p>Save as <code>.html</code> and open in a browser to test the four buttons and drawer.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="en"&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;
+.bar{display:flex;gap:8px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.icon{width:20px;height:20px;flex-shrink:0;stroke:currentColor;stroke-width:1.75;fill:none}
+.icon-btn{display:inline-grid;place-items:center;min-width:44px;min-height:44px;color:#59625d;background:#fff}
+.icon-btn,.drawer{border:1px solid #cbd5e1;margin-bottom:8px}
+.drawer{visibility:hidden;opacity:0;transform:translateY(12px);padding:8px;transition:transform 160ms cubic-bezier(0.4,0,1,1),opacity 160ms cubic-bezier(0.4,0,1,1),visibility 0s linear 160ms}
+.drawer[data-open="true"]{visibility:visible;opacity:1;transform:translateY(0);transition:transform 220ms cubic-bezier(0,0,0.2,1),opacity 180ms cubic-bezier(0,0,0.2,1),visibility 0s}
+@media (prefers-reduced-motion:reduce){.drawer{transform:none;transition:opacity 100ms ease-out,visibility 0s linear 100ms}.drawer[data-open="true"]{transition:opacity 100ms ease-out,visibility 0s}}
+.card[hidden]{display:none}.card-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#cbd5e1}
+&lt;/style&gt;
+&lt;div class="bar"&gt;
+&lt;button id="f" class="icon-btn" aria-label="Filter" aria-expanded="false" data-p="M3 5h18l-7 8v6l-4 1v-7z"&gt;&lt;/button&gt;
+&lt;button id="a" class="icon-btn" aria-label="All" data-p="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"&gt;&lt;/button&gt;
+&lt;button id="s" class="icon-btn" aria-label="Saved" data-p="M6 4h12v16l-6-4-6 4z"&gt;&lt;/button&gt;
+&lt;button id="r" class="icon-btn" aria-label="Reset" data-p="M4 12a8 8 0 1 0 2-5L4 9V4m0 5h5"&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="d" class="drawer" data-open="false"&gt;&lt;button data-c="1"&gt;Core&lt;/button&gt;&lt;button data-c="2"&gt;Pro&lt;/button&gt;&lt;/div&gt;
+&lt;div class="grid"&gt;
+&lt;article class="card" data-c="1" data-s="1"&gt;&lt;img class="card-img" src="https://picsum.photos/seed/1/640/360" width="640" height="360" alt="Grid"&gt;&lt;p&gt;Grid&lt;/p&gt;&lt;/article&gt;
+&lt;article class="card" data-c="1" data-s="0"&gt;&lt;img class="card-img" src="https://picsum.photos/seed/2/640/360" width="640" height="360" loading="lazy" alt="Colour"&gt;&lt;p&gt;Colour&lt;/p&gt;&lt;/article&gt;
+&lt;article class="card" data-c="2" data-s="1"&gt;&lt;img class="card-img" src="https://picsum.photos/seed/3/640/360" width="640" height="360" loading="lazy" alt="Motion"&gt;&lt;p&gt;Motion&lt;/p&gt;&lt;/article&gt;
+&lt;/div&gt;
+&lt;script&gt;
+const $=s=&gt;document.querySelector(s),$$=s=&gt;[...document.querySelectorAll(s)],d=$('#d'),f=$('#f'),cs=$$('.card'),go=p=&gt;cs.forEach(c=&gt;c.hidden=!p(c)),tog=v=&gt;{d.dataset.open=v;f.setAttribute('aria-expanded',v)};
+$$('.icon-btn').forEach(b=&gt;b.innerHTML=`&lt;svg class="icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="${b.dataset.p}"/&gt;&lt;/svg&gt;`);
+f.onclick=()=&gt;tog(d.dataset.open!=='true');$('#a').onclick=()=&gt;go(()=&gt;1);$('#s').onclick=()=&gt;go(c=&gt;c.dataset.s==='1');$('#r').onclick=()=&gt;{go(()=&gt;1);tog('false')};
+d.onclick=e=&gt;{const v=e.target.dataset.c;if(v){go(c=&gt;c.dataset.c===v);tog('false')}};
+&lt;/script&gt;&lt;/html&gt;</code></pre>
+</details>
+
+<details><summary>Numbers for the curious</summary>
+<p>WCAG 1.4.11 contrast and stroke scaling (24×24 icon, 2.0 px base stroke):</p>
+<div class="out">WCAG 1.4.11 non-text contrast (AA &gt;= 3.0:1)
+Light bg: muted grey   #9ca3af on #ffffff: 2.54:1 (fails AA)
+Light bg: secondary    #59625d on #ffffff: 6.31:1 (passes AA)
+Light bg: primary      #1d2320 on #ffffff: 15.99:1 (passes AA)
+Dark bg: dim grey      #525b60 on #1c2225: 2.32:1 (fails AA)
+Dark bg: secondary     #a5afa9 on #1c2225: 7.13:1 (passes AA)
+
+Stroke scaling from a 24x24 icon (base stroke 2.0 px)
+Render 16 px: rendered stroke 1.33 px
+Render 20 px: rendered stroke 1.67 px
+Render 24 px: rendered stroke 2.00 px
+Render 32 px: rendered stroke 2.67 px
+Render 48 px: rendered stroke 4.00 px</div>
+<p>CLS estimate using the WICG Layout Instability draft formula, assuming the block below starts at y = 72/80 px with height 420/360 px and width 358/720 px:</p>
+<div class="out">Viewport                    Ratio  Jump     CLS (no ratio)  Rating             CLS (fixed)
+Mobile 390x844 (1 col)      16:9   201 px   0.161           needs improvement  0.000
+Mobile 390x844 (1 col)      4:3    269 px   0.239           needs improvement  0.000
+Desktop 1280x720 (article)  16:9   405 px   0.147           needs improvement  0.000
+Desktop 1280x720 (article)  4:3    540 px   0.152           needs improvement  0.000</div>
+<p>60 Hz and 120 Hz frame budgets plus easing progress:</p>
+<div class="out">Duration  60 Hz frames  120 Hz frames  Role
+ 100 ms      6 frames     12 frames    instant feedback (hover, focus)
+ 180 ms     11 frames     22 frames    small UI (dropdown, tooltip, tab)
+ 250 ms     15 frames     30 frames    panel, modal, drawer entering
+ 600 ms     36 frames     72 frames    sluggish for routine UI
+
+Easing progress at 25%, 50%, 75% of elapsed time
+decelerate   (0, 0, 0.2, 1)   25%: 58%  50%: 84%  75%: 96%
+CSS ease-out (0, 0, 0.58, 1)  25%: 38%  50%: 68%  75%: 91%
+linear       (0, 0, 1, 1)     25%: 25%  50%: 50%  75%: 75%
+accelerate   (0.4, 0, 1, 1)   25%: 10%  50%: 32%  75%: 63%</div>
+</details>
+
+<h3>5. At work: reviews and interviews</h3>
+<p><strong>Reviewer: "CSS sets <code>width: 100%</code>, why add <code>aspect-ratio</code> and <code>width</code>/<code>height</code>?"</strong><br>
+<code>width: 100%</code> sets width only. Without a ratio, height starts at 0 px and shifts content on load. Declaring the ratio reserves the slot on first paint so CLS stays 0.</p>
+<p><strong>Interviewer: "How do you support <code>prefers-reduced-motion</code> without breaking UX?"</strong><br>
+Drop spatial travel (slides, zooms, parallax) rather than feedback. Keep focus rings, hover colours and brief fades so state stays clear.</p>
+<p><strong>PR or design review sentence:</strong><br>
+<em>"I standardised the toolbar icons onto a single 24px set, locked the card thumbnails to a 16:9 aspect ratio to eliminate layout shift, and capped the drawer transition at 220ms with a prefers-reduced-motion fallback."</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">Icon grid / viewBox</span><span class="v">Shared canvas (24×24) aligning icon padding and weight.</span></div>
+<div class="kv"><span class="k">Stroke weight</span><span class="v">Line thickness (1.5 to 2 px at 24 px) kept uniform in a set.</span></div>
+<div class="kv"><span class="k">Non-text contrast</span><span class="v">WCAG 2.1/2.2 SC 1.4.11 AA: >= 3:1 contrast for UI icons.</span></div>
+<div class="kv"><span class="k">Aspect ratio</span><span class="v">Width-to-height ratio reserved before an image loads.</span></div>
+<div class="kv"><span class="k">object-fit: cover</span><span class="v">Fills a fixed ratio by cropping edges instead of stretching.</span></div>
+<div class="kv"><span class="k">CLS</span><span class="v">Cumulative Layout Shift, rated <= 0.10 as good by Core Web Vitals.</span></div>
+<div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">CSS media feature for users who want minimal spatial motion.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+<li>One icon pack, 24×24 grid, uniform stroke, <code>flex-shrink: 0</code>, >= 3:1 contrast (WCAG 1.4.11 AA).</li>
+<li><code>aria-hidden="true"</code> on decorative icons, <code>aria-label</code> and 44×44 px targets on icon-only buttons.</li>
+<li><code>width</code>/<code>height</code> with <code>height: auto</code>, <code>aspect-ratio</code> and <code>object-fit: cover</code> keep CLS = 0.</li>
+<li>100–150 ms for small feedback, 150–300 ms for menus, modals, drawers. Decelerate <code>cubic-bezier(0, 0, 0.2, 1)</code> in, accelerate <code>cubic-bezier(0.4, 0, 1, 1)</code> out, and use only <code>transform</code>/<code>opacity</code> for position/size motion (short hover colour is fine).</li>
+<li>Pair with <code>@media (prefers-reduced-motion: reduce)</code> to keep state cues without travel.</li>
+</ul>
+
+<h3>Sources and related lessons</h3>
+<ul>
+<li>W3C WCAG 2.2: SC 1.4.11, 2.3.3, 2.5.8 (w3.org) · MDN: <code>aspect-ratio</code>, <code>object-fit</code>, <code>prefers-reduced-motion</code> (developer.mozilla.org)</li>
+<li>web.dev: Cumulative Layout Shift (web.dev) · Material Design 3: Motion &amp; Iconography (m3.material.io)</li>
+<li>Apple HIG: Motion &amp; Icons (developer.apple.com) · NN/g: Response Time Limits (nngroup.com)</li>
+</ul>
+<a class="link-card lien-ket-cheo" href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Web Foundations 12.2: Transitions and animations</span><span class="lc-sub">Why transform and opacity animate cleanly on the compositor</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Handmade Interfaces 5.7: Meaningful motion in depth</span><span class="lc-sub">Choreography, spring curves and motion tokens</span></span>
+</a>

@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8.3 — Mô phỏng quy ước từng nền tảng</title>
+<meta name="tieu-de-en" content="8.3 — Platform conventions simulator">
+<meta name="tieu-de-vi" content="8.3 — Mô phỏng quy ước từng nền tảng">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .intro { margin-bottom: var(--s4); }
+  .bar-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s4) var(--s6);
+    align-items: start;
+    padding-bottom: var(--s4);
+    border-bottom: 1px solid var(--ke);
+    margin-bottom: var(--s4);
+  }
+  .ctrl-group {
+    display: grid;
+    gap: var(--s2);
+    align-content: start;
+  }
+  .ctrl-label {
+    font-size: var(--c1);
+    color: var(--phu);
+    font-weight: 500;
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+  }
+  .sliders {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3) var(--s5);
+    align-items: start;
+    padding-bottom: var(--s4);
+    border-bottom: 1px solid var(--ke);
+    margin-bottom: var(--s4);
+  }
+  .slider-item {
+    display: grid;
+    gap: var(--s1);
+    min-width: 170px;
+    flex: 1 1 180px;
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s2);
+    color: var(--chu);
+  }
+  .stage-grid {
+    display: grid;
+    gap: var(--s5);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .stage-grid { grid-template-columns: 1fr; }
+    .audit-col { border-left: 0; border-top: 1px solid var(--ke); padding-left: 0; padding-top: var(--s4); }
+  }
+  .audit-col {
+    border-left: 1px solid var(--ke);
+    padding-left: var(--s5);
+    min-width: 0;
+  }
+  @media (max-width: 820px) {
+    .audit-col { border-left: 0; padding-left: 0; }
+  }
+  .preview-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s3);
+    min-width: 0;
+  }
+  .preview-caption {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s2);
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+
+  /* Phone viewport frame */
+  .phone-frame {
+    position: relative;
+    width: 100%;
+    max-width: 312px;
+    min-height: 500px;
+    border: 1px solid var(--ke);
+    border-radius: 22px;
+    background: var(--nen);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .os-top {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--chu);
+    z-index: 3;
+    flex-shrink: 0;
+  }
+  .island {
+    width: 72px;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--chu);
+  }
+  .punch-hole {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--chu);
+  }
+  .app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--ke);
+    background: var(--mat);
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+  .app-header.collide-top {
+    margin-top: -28px;
+    background: var(--canh-nen);
+    color: var(--canh);
+  }
+  .app-header.android-align {
+    justify-content: flex-start;
+  }
+  .app-header.android-align .hdr-right {
+    margin-left: auto;
+  }
+  .mock-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--mat);
+    color: var(--chu);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 0 8px;
+    min-height: 0;
+    flex-shrink: 0;
+  }
+  .mock-btn.primary {
+    background: var(--nhan);
+    border-color: var(--nhan);
+    color: var(--mat);
+  }
+  .mock-btn.too-small {
+    border-color: var(--canh);
+    background: var(--canh-nen);
+    color: var(--canh);
+  }
+  .phone-body {
+    position: relative;
+    flex: 1;
+    padding: 12px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .edge-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 4;
+    background: var(--vang-nen);
+    opacity: 0.45;
+  }
+  .edge-zone.left { left: 0; border-right: 1px dashed var(--vang); }
+  .edge-zone.right { right: 0; border-left: 1px dashed var(--vang); }
+  .edge-zone.hit {
+    background: var(--canh-nen);
+    opacity: 0.78;
+    border-color: var(--canh);
+  }
+  .edge-zone.pulse {
+    opacity: 0.92;
+  }
+  .chip-strip {
+    display: flex;
+    gap: 8px;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+  }
+  .chip {
+    border: 1px solid var(--ke);
+    border-radius: 999px;
+    background: var(--mat);
+    padding: 4px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .chip.active {
+    background: var(--nhan-nen);
+    border-color: var(--nhan);
+    color: var(--nhan);
+    font-weight: 600;
+  }
+  .mock-list {
+    padding: 0 14px;
+    display: grid;
+    gap: 8px;
+    position: relative;
+    z-index: 2;
+  }
+  .mock-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--ke);
+    font-size: 13px;
+  }
+  .mock-dialog {
+    margin: 0 14px;
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--phu);
+    position: relative;
+    z-index: 2;
+  }
+  .fab-dot {
+    position: absolute;
+    right: 14px;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--nhan);
+    color: var(--mat);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    font-weight: 700;
+    z-index: 3;
+  }
+  .bottom-bar {
+    position: relative;
+    background: var(--mat);
+    border-top: 1px solid var(--ke);
+    padding: 6px 12px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 6px;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+  .bottom-bar.collide-bot {
+    background: var(--canh-nen);
+  }
+  .tab-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--phu);
+    border-radius: 999px;
+    padding: 0 8px;
+  }
+  .tab-item.on {
+    color: var(--nhan);
+    font-weight: 650;
+  }
+  .tab-item.m3.on {
+    background: var(--nhan-nen);
+  }
+  .home-indicator-zone {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    flex-shrink: 0;
+  }
+  .home-indicator-zone.overlap {
+    margin-top: -24px;
+    background: var(--canh-nen);
+    opacity: 0.9;
+  }
+  .home-pill {
+    width: 108px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--chu);
+  }
+
+  /* Web & Desktop frames */
+  .window-frame {
+    width: 100%;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    background: var(--nen);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 410px;
+  }
+  .win-chrome {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--mat);
+    border-bottom: 1px solid var(--ke);
+    font-size: 12px;
+  }
+  .win-chrome.win-right {
+    flex-direction: row-reverse;
+  }
+  .win-dots {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .win-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    border: 1px solid var(--ke);
+    background: var(--ma);
+  }
+  .win-btns {
+    display: flex;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--phu);
+    flex-shrink: 0;
+  }
+  .url-pill {
+    flex: 1;
+    background: var(--ma);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--phu);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .kbd-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: var(--ma);
+    border: 1px solid var(--ke);
+    border-radius: 5px;
+    padding: 2px 6px;
+    color: var(--chu);
+    white-space: nowrap;
+  }
+  .web-canvas {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .fake-back-warn {
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--canh-nen);
+    color: var(--canh);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .desktop-web-mode {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    background: var(--ma);
+  }
+  .dead-space {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--phu);
+    padding: 8px;
+    text-align: center;
+  }
+  .web-col-mid {
+    background: var(--mat);
+    border-left: 1px solid var(--ke);
+    border-right: 1px solid var(--ke);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .desktop-workspace {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 112px 1.2fr 1.1fr;
+    background: var(--mat);
+    min-height: 320px;
+  }
+  @media (max-width: 480px) {
+    .desktop-workspace { grid-template-columns: 84px 1fr 1fr; }
+  }
+  .pane-side {
+    background: var(--nen);
+    border-right: 1px solid var(--ke);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    min-width: 0;
+    overflow-y: auto;
+    max-height: 320px;
+  }
+  .pane-side .nav-item {
+    padding: 5px 6px;
+    border-radius: 6px;
+    color: var(--phu);
+  }
+  .pane-side .nav-item.on {
+    background: var(--nhan-nen);
+    color: var(--nhan);
+    font-weight: 600;
+  }
+  .pane-list {
+    border-right: 1px solid var(--ke);
+    overflow-y: auto;
+    max-height: 320px;
+    min-width: 0;
+  }
+  .d-row {
+    width: 100%;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid var(--ke);
+    border-radius: 0;
+    background: transparent;
+    padding: 0 10px;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .d-row:hover {
+    background: var(--nen);
+    border-color: var(--ke);
+  }
+  .d-row[aria-current="true"] {
+    background: var(--nhan-nen);
+    color: var(--nhan);
+    font-weight: 600;
+  }
+  .pane-detail {
+    padding: 10px 12px;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+    max-height: 320px;
+  }
+  .pane-status {
+    padding: 5px 12px;
+    border-top: 1px solid var(--ke);
+    background: var(--nen);
+    font-size: 11px;
+    color: var(--phu);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Audit list (no nested boxes!) */
+  .metric-list {
+    list-style: none;
+    margin: 0 0 var(--s4);
+    padding: 0;
+  }
+  .metric-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s3);
+    padding: var(--s2) 0;
+    border-bottom: 1px solid var(--ke);
+    font-size: var(--c1);
+  }
+  .metric-name { color: var(--phu); }
+  .metric-val { text-align: right; }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 650;
+    padding: 1px 7px;
+    border-radius: 999px;
+    margin-left: 6px;
+  }
+  .badge.ok { background: var(--nhan-nen); color: var(--nhan); }
+  .badge.bad { background: var(--canh-nen); color: var(--canh); }
+  .badge.warn { background: var(--vang-nen); color: var(--vang); }
+  .css-title {
+    font-size: var(--c1);
+    color: var(--phu);
+    margin: 0 0 var(--s2);
+  }
+  #css-out {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 0;
+  }
+
+  /* Challenge section */
+  .quiz-item {
+    padding: var(--s4) 0;
+    border-bottom: 1px solid var(--ke);
+  }
+  .quiz-item:last-of-type { border-bottom: 0; }
+  .quiz-q {
+    font-weight: 600;
+    margin: 0 0 var(--s2);
+  }
+  .quiz-opts {
+    display: grid;
+    gap: var(--s2);
+  }
+  .quiz-opt {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    min-height: 44px;
+    padding: var(--s2) var(--s3);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: var(--c1);
+  }
+  .quiz-opt:hover { background: var(--nen); }
+  .quiz-opt input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--nhan);
+    flex-shrink: 0;
+  }
+  .quiz-fb {
+    margin-top: var(--s2);
+    font-size: var(--c1);
+  }
+  .quiz-fb.ok { color: var(--nhan); }
+  .quiz-fb.bad { color: var(--canh); }
+  .quiz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+    align-items: center;
+    margin-top: var(--s4);
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-3-nen-tang">
+      <span data-en>Back to the lesson</span><span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>Platform conventions &amp; safe-area inspector</span>
+    <span data-vi>Bộ kiểm tra quy ước nền tảng và vùng an toàn</span>
+  </h1>
+  <p class="phu intro">
+    <span data-en>Switch platforms, toggle broken vs platform-native setups, and adjust targets or safe-area insets to watch overlaps and screen density change in real time.</span>
+    <span data-vi>Đổi nền tảng, bật so sánh bản hỏng và bản đã sửa, rồi kéo vùng bấm hay vùng an toàn để xem lỗi đè nút và mật độ màn hình đổi ngay lập tức.</span>
+  </p>
+
+  <section class="san" aria-label="Platform simulator">
+    <div class="bar-top">
+      <div class="ctrl-group">
+        <span class="ctrl-label"><span data-en>Platform</span><span data-vi>Nền tảng</span></span>
+        <div class="btn-row" role="group" aria-label="Platform">
+          <button type="button" data-plat="ios" aria-pressed="true">iOS (HIG)</button>
+          <button type="button" data-plat="android" aria-pressed="false">Android (Material 3)</button>
+          <button type="button" data-plat="web" aria-pressed="false">Web</button>
+          <button type="button" data-plat="desktop" aria-pressed="false"><span data-en>Desktop App</span><span data-vi>App Desktop</span></button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label"><span data-en>Preset state</span><span data-vi>Trạng thái mẫu</span></span>
+        <div class="btn-row" role="group" aria-label="Preset state">
+          <button type="button" id="btn-broken" aria-pressed="true"><span data-en>Broken (one-size)</span><span data-vi>Bản hỏng (dùng chung)</span></button>
+          <button type="button" id="btn-fixed" aria-pressed="false"><span data-en>Fixed (native)</span><span data-vi>Đã sửa (đúng máy)</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sliders" id="ctrl-mobile">
+      <label class="slider-item">
+        <span class="slider-head">
+          <span><span data-en>Hit target size</span><span data-vi>Cỡ vùng bấm</span></span>
+          <span class="so" id="val-target">36 px</span>
+        </span>
+        <input id="in-target" type="range" min="24" max="56" step="2" value="36">
+      </label>
+
+      <label class="slider-item" id="wrap-edge">
+        <span class="slider-head">
+          <span><span data-en>Edge margin (swipe strip)</span><span data-vi>Lề cạnh (dải vuốt)</span></span>
+          <span class="so" id="val-edge">8 px</span>
+        </span>
+        <input id="in-edge" type="range" min="0" max="32" step="4" value="8">
+      </label>
+
+      <div class="ctrl-group" id="wrap-safe">
+        <span class="ctrl-label"><span data-en>Safe-area CSS env()</span><span data-vi>CSS vùng an toàn env()</span></span>
+        <div class="btn-row">
+          <button type="button" id="btn-env" aria-pressed="false"><span data-en>Off (0 px)</span><span data-vi>Tắt (0 px)</span></button>
+          <button type="button" id="btn-gesture"><span data-en>Highlight edge zones</span><span data-vi>Làm nổi vùng vuốt cạnh</span></button>
+        </div>
+      </div>
+
+      <div class="ctrl-group" id="wrap-web-back" hidden>
+        <span class="ctrl-label"><span data-en>Fake Back bar</span><span data-vi>Thanh Back giả</span></span>
+        <div class="btn-row">
+          <button type="button" id="btn-web-back" aria-pressed="true"><span data-en>Shown (conflict)</span><span data-vi>Đang bật (trùng)</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sliders" id="ctrl-desktop" hidden>
+      <div class="ctrl-group">
+        <span class="ctrl-label"><span data-en>Desktop layout</span><span data-vi>Bố cục desktop</span></span>
+        <div class="btn-row">
+          <button type="button" id="btn-desk-web" aria-pressed="true"><span data-en>Centered web (760 px)</span><span data-vi>Web căn giữa (760 px)</span></button>
+          <button type="button" id="btn-desk-pane" aria-pressed="false"><span data-en>3-pane workspace</span><span data-vi>Khung 3 ngăn</span></button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label"><span data-en>OS window chrome</span><span data-vi>Thanh cửa sổ hệ máy</span></span>
+        <div class="btn-row">
+          <button type="button" id="btn-os-mac" aria-pressed="true">macOS (Cmd)</button>
+          <button type="button" id="btn-os-win" aria-pressed="false">Windows (Ctrl)</button>
+        </div>
+      </div>
+
+      <label class="slider-item">
+        <span class="slider-head">
+          <span><span data-en>List row height</span><span data-vi>Chiều cao mỗi dòng</span></span>
+          <span class="so" id="val-row">84 px</span>
+        </span>
+        <input id="in-row" type="range" min="28" max="84" step="4" value="84">
+      </label>
+    </div>
+
+    <div class="stage-grid">
+      <div class="preview-wrap">
+        <div class="preview-caption">
+          <strong id="stage-title">iOS (HIG)</strong>
+          <span class="so" id="stage-dim">393 × 852 px</span>
+        </div>
+        <div id="stage-view" style="width:100%;display:flex;justify-content:center;"></div>
+      </div>
+
+      <div class="audit-col">
+        <div id="audit-summary" class="ket hong" role="status" aria-live="polite"></div>
+        <ul class="metric-list" id="metric-list"></ul>
+        <p class="css-title"><span data-en>Active CSS for this setup</span><span data-vi>CSS tương ứng với cấu hình hiện tại</span></p>
+        <pre><code id="css-out"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="san" aria-labelledby="quiz-heading">
+    <h2 id="quiz-heading">
+      <span data-en>Quick check: fix four real platform bugs</span>
+      <span data-vi>Thử thách nhanh: sửa bốn lỗi nền tảng hay gặp</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Task 1 checks your live simulator settings above; Tasks 2 to 4 test everyday platform decisions.</span>
+      <span data-vi>Câu 1 chấm trực tiếp cấu hình bạn đang đặt ở mô phỏng phía trên; câu 2 đến 4 kiểm tra tình huống thực tế.</span>
+    </p>
+
+    <div class="quiz-item" id="q1">
+      <p class="quiz-q">
+        <span data-en>1. Live simulator task: switch the inspector above to Android (Material 3) and adjust the controls so hit target is at least 48 px, safe-area env() is on (0 px clipped), and edge margin is at least 24 px.</span>
+        <span data-vi>1. Thực hành trên mô phỏng: chuyển bộ kiểm tra phía trên sang Android (Material 3) và chỉnh sao cho vùng bấm đạt ít nhất 48 px, bật safe-area env() (0 px bị đè) và lề cạnh đạt ít nhất 24 px.</span>
+      </p>
+      <p class="phu" id="q1-live"></p>
+      <div class="quiz-fb" id="fb-1"></div>
+    </div>
+
+    <div class="quiz-item" id="q2">
+      <p class="quiz-q">
+        <span data-en>2. On an iPhone, your fixed bottom checkout bar still overlaps the Home Indicator even though you added padding-bottom: env(safe-area-inset-bottom). DevTools reports 0 px for env(). What is missing?</span>
+        <span data-vi>2. Trên iPhone, thanh thanh toán cố định dưới đáy vẫn đè lên Home Indicator dù bạn đã viết padding-bottom: env(safe-area-inset-bottom). DevTools báo env() bằng 0 px. Bạn thiếu gì?</span>
+      </p>
+      <div class="quiz-opts">
+        <label class="quiz-opt"><input type="radio" name="q2" value="a"><span><span data-en>Adding viewport-fit=cover to the viewport meta tag</span><span data-vi>Thêm viewport-fit=cover vào thẻ meta viewport</span></span></label>
+        <label class="quiz-opt"><input type="radio" name="q2" value="b"><span><span data-en>Setting z-index: 9999 on the bottom bar</span><span data-vi>Đặt z-index: 9999 cho thanh dưới đáy</span></span></label>
+        <label class="quiz-opt"><input type="radio" name="q2" value="c"><span><span data-en>Changing min-height from 100dvh to 100vh</span><span data-vi>Đổi min-height từ 100dvh thành 100vh</span></span></label>
+      </div>
+      <div class="quiz-fb" id="fb-2"></div>
+    </div>
+
+    <div class="quiz-item" id="q3">
+      <p class="quiz-q">
+        <span data-en>3. Your team wraps a responsive web app in Electron for macOS and Windows. On a 1440 px monitor, 47% of the window is blank margin and users have to click back and forth to read details. What fixes the root cause?</span>
+        <span data-vi>3. Nhóm bạn bọc web responsive vào Electron cho macOS và Windows. Trên màn 1440 px, 47% cửa sổ bị bỏ trống và người dùng phải bấm qua lại mới xem được chi tiết. Cách sửa tận gốc là gì?</span>
+      </p>
+      <div class="quiz-opts">
+        <label class="quiz-opt"><input type="radio" name="q3" value="a"><span><span data-en>Enlarge the body font to 22 px so text fills the width</span><span data-vi>Tăng cỡ chữ nội dung lên 22 px để lấp đầy chiều ngang</span></span></label>
+        <label class="quiz-opt"><input type="radio" name="q3" value="b"><span><span data-en>Use a 100vh multi-pane workspace (sidebar, compact list, detail pane) with Cmd/Ctrl shortcuts</span><span data-vi>Dùng khung làm việc 100vh nhiều ngăn (sidebar, danh sách gọn, ngăn chi tiết) kèm phím tắt Cmd/Ctrl</span></span></label>
+        <label class="quiz-opt"><input type="radio" name="q3" value="c"><span><span data-en>Add a mobile bottom tab bar across the 1440 px window</span><span data-vi>Thêm thanh tab đáy kiểu di động ngang suốt cửa sổ 1440 px</span></span></label>
+      </div>
+      <div class="quiz-fb" id="fb-3"></div>
+    </div>
+
+    <div class="quiz-item" id="q4">
+      <p class="quiz-q">
+        <span data-en>4. You want toolbar buttons to stay 32 px on desktop mice (even in a narrow 700 px split window) while expanding to 48 px on phones and 1024 px tablets. Which CSS media query should you use?</span>
+        <span data-vi>4. Bạn muốn nút thanh công cụ giữ gọn 32 px khi dùng chuột (kể cả trong cửa sổ chia đôi rộng 700 px) nhưng tự giãn lên 48 px trên điện thoại và máy tính bảng rộng 1024 px. Media query nào đúng?</span>
+      </p>
+      <div class="quiz-opts">
+        <label class="quiz-opt"><input type="radio" name="q4" value="a"><span><code>@media (max-width: 768px)</code></span></label>
+        <label class="quiz-opt"><input type="radio" name="q4" value="b"><span><code>@media (pointer: coarse)</code></span></label>
+        <label class="quiz-opt"><input type="radio" name="q4" value="c"><span><code>@media (orientation: portrait)</code></span></label>
+      </div>
+      <div class="quiz-fb" id="fb-4"></div>
+    </div>
+
+    <div class="quiz-actions">
+      <button type="button" class="chinh" id="btn-grade"><span data-en>Check answers</span><span data-vi>Chấm bài</span></button>
+      <button type="button" id="btn-reset"><span data-en>Reset</span><span data-vi>Làm lại</span></button>
+      <span id="quiz-score" class="so" aria-live="polite"></span>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const { $, $$, t, khiDoiTieng } = window.UX;
+
+  const state = {
+    platform: 'ios',     // 'ios' | 'android' | 'web' | 'desktop'
+    preset: 'broken',    // 'broken' | 'fixed' | 'custom'
+    target: 36,          // px
+    edge: 8,             // px
+    envOn: false,
+    webFakeBack: true,
+    deskMode: 'web',     // 'web' | 'pane'
+    deskOs: 'mac',       // 'mac' | 'win'
+    rowHeight: 84,       // px
+    selectedTask: 0,
+    gesturePulse: false,
+    graded: false,
+  };
+
+  const TASKS = [
+    { id: 'UX-104', en: 'Fix checkout safe-area padding', vi: 'Sửa vùng an toàn nút thanh toán', tag: 'iOS', owner: 'An' },
+    { id: 'UX-105', en: 'Add 24 dp inset to photo strip', vi: 'Chừa lề 24 dp cho dải ảnh vuốt', tag: 'Android', owner: 'Minh' },
+    { id: 'UX-106', en: 'Replace hamburger with tab bar', vi: 'Đổi menu ba gạch sang thanh tab đáy', tag: 'Mobile', owner: 'Linh' },
+    { id: 'UX-107', en: 'Split desktop window into 3 panes', vi: 'Chia cửa sổ desktop thành 3 ngăn', tag: 'Desktop', owner: 'Huy' },
+    { id: 'UX-108', en: 'Add Cmd+K / Ctrl+K palette', vi: 'Thêm bảng lệnh Cmd+K / Ctrl+K', tag: 'Desktop', owner: 'Trang' },
+    { id: 'UX-109', en: 'Switch 100vh to 100dvh', vi: 'Đổi 100vh sang 100dvh', tag: 'Web', owner: 'Nam' },
+    { id: 'UX-110', en: 'Expand coarse pointer targets', vi: 'Tăng vùng bấm cho pointer: coarse', tag: 'A11y', owner: 'An' },
+    { id: 'UX-111', en: 'Keep native browser Back', vi: 'Giữ nút Back gốc của trình duyệt', tag: 'Web', owner: 'Minh' },
+  ];
+
+  const fmt = (n, dec = 0) => {
+    const loc = UX.lang === 'vi' ? 'vi-VN' : 'en-US';
+    return Number(n).toLocaleString(loc, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  };
+
+  function applyPreset(plat, mode) {
+    state.platform = plat;
+    state.preset = mode;
+    if (plat === 'ios') {
+      state.target = mode === 'fixed' ? 44 : 36;
+      state.edge = mode === 'fixed' ? 24 : 8;
+      state.envOn = mode === 'fixed';
+    } else if (plat === 'android') {
+      state.target = mode === 'fixed' ? 48 : 36;
+      state.edge = mode === 'fixed' ? 24 : 8;
+      state.envOn = mode === 'fixed';
+    } else if (plat === 'web') {
+      state.target = mode === 'fixed' ? 44 : 32;
+      state.edge = mode === 'fixed' ? 16 : 8;
+      state.envOn = mode === 'fixed';
+      state.webFakeBack = mode !== 'fixed';
+    } else {
+      state.deskMode = mode === 'fixed' ? 'pane' : 'web';
+      state.rowHeight = mode === 'fixed' ? 36 : 84;
+    }
+  }
+
+  function computeMetrics() {
+    if (state.platform === 'ios' || state.platform === 'android') {
+      const isIos = state.platform === 'ios';
+      const w = isIos ? 393 : 412;
+      const h = isIos ? 852 : 915;
+      const safeTop = isIos ? 59 : 36;
+      const safeBot = isIos ? 34 : 20;
+      const minTarget = isIos ? 44 : 48;
+      const edgeReq = isIos ? 20 : 24;
+      const barH = 56;
+      const clipped = state.envOn ? 0 : safeBot;
+      const freeH = state.envOn ? h - safeTop - (barH + safeBot) : h - safeTop - Math.max(barH, safeBot);
+      const targetOk = state.target >= minTarget;
+      const safeOk = clipped === 0;
+      const edgeOk = state.edge >= edgeReq;
+      const passCount = [targetOk, safeOk, edgeOk].filter(Boolean).length;
+      return { w, h, safeTop, safeBot, minTarget, edgeReq, clipped, freeH, targetOk, safeOk, edgeOk, passCount, total: 3 };
+    }
+    if (state.platform === 'web') {
+      const w = 390;
+      const h = 844;
+      const minTarget = 44;
+      const targetOk = state.target >= minTarget;
+      const safeOk = state.envOn;
+      const backOk = !state.webFakeBack;
+      const passCount = [targetOk, safeOk, backOk].filter(Boolean).length;
+      return { w, h, minTarget, targetOk, safeOk, backOk, passCount, total: 3 };
+    }
+    // desktop 1440 x 900
+    const w = 1440;
+    const h = 900;
+    const isPane = state.deskMode === 'pane';
+    const usedW = isPane ? 1440 : 760;
+    const emptyW = w - usedW;
+    const emptyPct = (emptyW / w) * 100;
+    const listH = isPane ? h - 44 - 28 : h - 72 - 56 - 24;
+    const visibleRows = Math.floor(listH / state.rowHeight);
+    const panes = isPane ? 3 : 1;
+    const layoutOk = isPane;
+    const densityOk = state.rowHeight <= 36 && state.rowHeight >= 32;
+    const passCount = [layoutOk, densityOk].filter(Boolean).length;
+    return { w, h, usedW, emptyW, emptyPct, listH, visibleRows, panes, layoutOk, densityOk, passCount, total: 2 };
+  }
+
+  function renderPhonePreview(m) {
+    const isIos = state.platform === 'ios';
+    const smallCls = m.targetOk ? '' : 'too-small';
+    const scaledBtn = Math.max(22, Math.round(state.target * 0.78));
+    const edgePx = Math.round(m.edgeReq * 0.9);
+    const insetPx = Math.round(state.edge * 0.9);
+    const edgeHit = !m.edgeOk;
+    const pulseCls = state.gesturePulse ? 'pulse' : '';
+
+    const backText = isIos ? '< ' + t('Inbox', 'Hộp thư') : '←';
+    const headerTitle = t('Orders', 'Đơn hàng');
+    const rightAction = isIos ? t('Add', 'Thêm') : t('Filter', 'Lọc');
+    const hdrBad = !state.envOn;
+
+    const topOverlay = isIos
+      ? '<span class="island" aria-hidden="true"></span>'
+      : '<span class="punch-hole" aria-hidden="true"></span>';
+
+    const tabs = isIos
+      ? [t('Home', 'Trang chủ'), t('Orders', 'Đơn hàng'), t('Saved', 'Đã lưu'), t('Account', 'Tài khoản')]
+      : [t('Home', 'Trang chủ'), t('Orders', 'Đơn hàng'), t('Saved', 'Đã lưu'), t('Profile', 'Hồ sơ')];
+
+    const edgeZonesHtml = isIos
+      ? `<div class="edge-zone left ${edgeHit ? 'hit' : ''} ${pulseCls}" style="width:${edgePx}px" title="iOS left edge back-swipe"></div>`
+      : `<div class="edge-zone left ${edgeHit ? 'hit' : ''} ${pulseCls}" style="width:${edgePx}px" title="Android left edge back-swipe"></div>
+         <div class="edge-zone right ${edgeHit ? 'hit' : ''} ${pulseCls}" style="width:${edgePx}px" title="Android right edge back-swipe"></div>`;
+
+    const fabHtml = !isIos
+      ? `<div class="fab-dot" style="bottom:${state.envOn ? 78 : 54}px" aria-hidden="true">+</div>`
+      : '';
+
+    const dialogHtml = `
+      <div class="mock-dialog">
+        <span>${t('Dialog buttons:', 'Nút hộp thoại:')}</span>
+        <span style="display:flex;gap:6px;">
+          <span class="mock-btn ${smallCls}" style="height:${scaledBtn}px">${t('Cancel', 'Huỷ')}</span>
+          <span class="mock-btn primary ${smallCls}" style="height:${scaledBtn}px">${t('Confirm', 'Xác nhận')}</span>
+        </span>
+      </div>`;
+
+    const bottomBarHtml = `
+      <div class="bottom-bar ${!state.envOn ? 'collide-bot' : ''}" style="padding-bottom:${state.envOn ? 10 : 6}px">
+        ${tabs.map((lb, i) => `<span class="tab-item ${!isIos ? 'm3' : ''} ${i === 1 ? 'on' : ''}" style="height:${scaledBtn}px">${lb}</span>`).join('')}
+      </div>
+      <div class="home-indicator-zone ${!state.envOn ? 'overlap' : ''}" style="height:${isIos ? 24 : 18}px">
+        <span class="home-pill"></span>
+      </div>`;
+
+    return `
+      <div class="phone-frame">
+        <div class="os-top" style="height:${isIos ? 34 : 26}px">
+          <span>9:41</span>
+          ${topOverlay}
+          <span>5G</span>
+        </div>
+        <div class="app-header ${!isIos ? 'android-align' : ''} ${hdrBad ? 'collide-top' : ''}">
+          <span class="mock-btn ${smallCls}" style="height:${scaledBtn}px">${backText}</span>
+          <span>${headerTitle}</span>
+          <span class="mock-btn hdr-right ${smallCls}" style="height:${scaledBtn}px">${rightAction}</span>
+        </div>
+        <div class="phone-body">
+          ${edgeZonesHtml}
+          <div class="chip-strip" style="margin-inline:${insetPx}px">
+            <span class="chip active">${t('All', 'Tất cả')}</span>
+            <span class="chip">${t('Shipping', 'Đang giao')}</span>
+            <span class="chip">${t('Paid', 'Đã thanh toán')}</span>
+            <span class="chip">${t('Archived', 'Lưu trữ')}</span>
+          </div>
+          <div class="mock-list">
+            ${TASKS.slice(0, 3).map((item) => `
+              <div class="mock-row">
+                <span>${UX.lang === 'vi' ? item.vi : item.en}</span>
+                <span class="mock-btn ${smallCls}" style="height:${scaledBtn}px;min-width:${scaledBtn}px">${t('Open', 'Mở')}</span>
+              </div>
+            `).join('')}
+          </div>
+          ${dialogHtml}
+          ${fabHtml}
+        </div>
+        ${bottomBarHtml}
+      </div>`;
+  }
+
+  function renderWebPreview(m) {
+    const smallCls = m.targetOk ? '' : 'too-small';
+    const scaledBtn = Math.max(24, Math.round(state.target * 0.85));
+    return `
+      <div class="window-frame" style="max-width:460px;">
+        <div class="win-chrome">
+          <div class="win-dots"><span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span></div>
+          <span class="kbd-tag">← →</span>
+          <div class="url-pill">app.example/orders</div>
+        </div>
+        <div class="web-canvas">
+          ${state.webFakeBack
+            ? `<div class="fake-back-warn">${t('Duplicate fake Back bar fighting browser Back button', 'Thanh Back giả tranh việc với nút Back của trình duyệt')}</div>`
+            : `<div style="font-size:12px;color:var(--phu);">${t('Browser owns Back history; real <a> links support middle-click and Cmd+Click.', 'Trình duyệt giữ nút Back; thẻ <a> thật hỗ trợ chuột giữa và Cmd+Click.')}</div>`}
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong>${t('Recent orders', 'Đơn hàng gần đây')}</strong>
+            <span class="mock-btn primary ${smallCls}" style="height:${scaledBtn}px">${t('New order', 'Tạo đơn')}</span>
+          </div>
+          ${TASKS.slice(0, 4).map((item) => `
+            <div class="mock-row">
+              <span>${UX.lang === 'vi' ? item.vi : item.en}</span>
+              <span class="mock-btn ${smallCls}" style="height:${scaledBtn}px">${t('Details', 'Chi tiết')}</span>
+            </div>
+          `).join('')}
+          <div style="margin-top:auto;padding-top:8px;border-top:1px solid var(--ke);font-size:12px;color:${state.envOn ? 'var(--nhan)' : 'var(--canh)'};">
+            ${state.envOn
+              ? t('Shell uses 100dvh and bottom bar pads env(safe-area-inset-bottom) for mobile browsers.', 'Khung dùng 100dvh và thanh đáy cộng env(safe-area-inset-bottom) cho trình duyệt di động.')
+              : t('100vh clips behind mobile Safari toolbar; bottom bar has no env() inset.', '100vh bị thanh địa chỉ Safari cắt; thanh đáy thiếu env() vùng an toàn.')}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderDesktopPreview(m) {
+    const isMac = state.deskOs === 'mac';
+    const shortcut = isMac ? 'Cmd+K' : 'Ctrl+K';
+    const chromeControls = isMac
+      ? '<div class="win-dots"><span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span></div>'
+      : '<div class="win-btns"><span>_</span><span>□</span><span>×</span></div>';
+
+    const chromeHtml = `
+      <div class="win-chrome ${!isMac ? 'win-right' : ''}">
+        ${chromeControls}
+        <strong>${t('TaskDesk', 'TaskDesk')}</strong>
+        <span class="kbd-tag" style="margin-inline-start:auto;">${t('Search', 'Tìm nhanh')} ${shortcut}</span>
+      </div>`;
+
+    if (state.deskMode === 'web') {
+      const scaledRow = Math.max(28, Math.round(state.rowHeight * 0.65));
+      return `
+        <div class="window-frame">
+          ${chromeHtml}
+          <div class="desktop-web-mode">
+            <div class="dead-space">${t('Empty margin', 'Trống')}</div>
+            <div class="web-col-mid">
+              <strong style="font-size:13px;">${t('Centered 760 px web column', 'Cột web căn giữa 760 px')}</strong>
+              ${TASKS.slice(0, 4).map((item) => `
+                <div style="border-bottom:1px solid var(--ke);min-height:${scaledRow}px;display:flex;align-items:center;font-size:12px;">
+                  ${UX.lang === 'vi' ? item.vi : item.en}
+                </div>
+              `).join('')}
+            </div>
+            <div class="dead-space">${t('Empty margin', 'Trống')}</div>
+          </div>
+          <div class="pane-status">
+            <span>${t('1 pane only (clicking opens a new page)', 'Chỉ 1 ngăn (bấm vào phải chuyển trang)')}</span>
+            <span class="so">${fmt(m.emptyPct, 1)}% ${t('unused width', 'bỏ trống')}</span>
+          </div>
+        </div>`;
+    }
+
+    const active = TASKS[state.selectedTask] || TASKS[0];
+    const scaledRow = Math.max(24, Math.round(state.rowHeight * 0.85));
+    return `
+      <div class="window-frame">
+        ${chromeHtml}
+        <div class="desktop-workspace">
+          <div class="pane-side">
+            <span class="nav-item on">${t('Inbox', 'Hộp thư')}</span>
+            <span class="nav-item">${t('Assigned', 'Của tôi')}</span>
+            <span class="nav-item">${t('Reviews', 'Duyệt bài')}</span>
+            <span class="nav-item">${t('Archive', 'Lưu trữ')}</span>
+          </div>
+          <div class="pane-list" role="listbox" aria-label="Tasks">
+            ${TASKS.map((item, idx) => `
+              <button type="button" class="d-row" data-task="${idx}" aria-current="${idx === state.selectedTask ? 'true' : 'false'}" style="height:${scaledRow}px">
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${UX.lang === 'vi' ? item.vi : item.en}</span>
+                <span style="color:var(--phu);font-family:var(--mono);font-size:11px;">${item.id}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="pane-detail">
+            ${renderDesktopDetailHtml(active)}
+          </div>
+        </div>
+        <div class="pane-status">
+          <span>${t('3 panes · user-select: none on chrome', '3 ngăn · user-select: none trên thanh khung')}</span>
+          <span class="so">${fmt(m.visibleRows)} ${t('rows visible', 'dòng hiện sẵn')}</span>
+        </div>
+      </div>`;
+  }
+
+  function renderDesktopDetailHtml(active) {
+    return `
+      <span class="kbd-tag" style="align-self:start;">${active.id} · ${active.tag}</span>
+      <strong>${UX.lang === 'vi' ? active.vi : active.en}</strong>
+      <span class="phu">${t('Owner:', 'Phụ trách:')} ${active.owner}</span>
+      <span class="phu">${t('Click any row on the left: the detail inspector updates in place without losing list scroll.', 'Bấm bất kỳ dòng nào bên trái: ngăn chi tiết đổi tại chỗ mà không mất vị trí cuộn.')}</span>`;
+  }
+
+  function buildCssSnippet(m) {
+    if (state.platform === 'ios' || state.platform === 'android') {
+      const appLines = state.envOn
+        ? `  box-sizing: border-box;\n  min-height: 100dvh;\n  padding-top: env(safe-area-inset-top, 0px);\n  padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));`
+        : `  box-sizing: border-box;\n  min-height: 100vh;\n  padding-bottom: 56px;`;
+      const envLines = state.envOn
+        ? `  box-sizing: border-box;\n  min-height: calc(56px + env(safe-area-inset-bottom, 0px));\n  padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));`
+        : `  box-sizing: border-box;\n  height: 56px;\n  padding-bottom: 8px; /* overlaps OS indicator */`;
+      return `.app {\n${appLines}\n}\n@media (pointer: coarse) {\n  .control { min-width: ${state.target}px; min-height: ${state.target}px; }\n}\n.bottom-bar {\n${envLines}\n}\n.swipe-strip {\n  margin-inline: ${state.edge}px;\n  overflow-x: auto;\n}`;
+    }
+    if (state.platform === 'web') {
+      const barLine = state.envOn
+        ? `  box-sizing: border-box;\n  padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));`
+        : `  box-sizing: border-box;\n  padding-bottom: 8px; /* no safe-area inset */`;
+      return `.app {\n  box-sizing: border-box;\n  min-height: ${state.envOn ? '100dvh' : '100vh'};\n}\n.bottom-bar {\n${barLine}\n}\n@media (pointer: coarse) {\n  .btn { min-height: ${state.target}px; }\n}\n/* ${state.webFakeBack ? 'Remove duplicate fake Back bar; let browser Back work' : 'Native <a> links + browser Back preserved'} */`;
+    }
+    if (state.deskMode === 'web') {
+      return `.web-layout {\n  max-width: 760px;\n  margin: 0 auto;\n}\n.row { min-height: ${state.rowHeight}px; }`;
+    }
+    return `.desktop-shell {\n  height: 100vh;\n  display: grid;\n  grid-template-rows: 44px 1fr 28px;\n  grid-template-columns: 240px minmax(360px, 1fr) 320px;\n  overflow: hidden;\n}\n.toolbar, .status-bar { grid-column: 1 / -1; }\n.toolbar, .sidebar { user-select: none; }\n.sidebar, .list, .detail { min-height: 0; overflow-y: auto; }\n.list-row { height: ${state.rowHeight}px; }`;
+  }
+
+  function render() {
+    const m = computeMetrics();
+
+    // Update platform buttons
+    $$('[data-plat]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.plat === state.platform)));
+    $('#btn-broken').setAttribute('aria-pressed', String(state.preset === 'broken'));
+    $('#btn-fixed').setAttribute('aria-pressed', String(state.preset === 'fixed'));
+
+    const isDesk = state.platform === 'desktop';
+    const isMobile = state.platform === 'ios' || state.platform === 'android';
+    const isWeb = state.platform === 'web';
+    $('#ctrl-mobile').hidden = isDesk;
+    $('#ctrl-desktop').hidden = !isDesk;
+    $('#wrap-edge').hidden = !isMobile;
+    $('#btn-gesture').hidden = !isMobile;
+    $('#wrap-web-back').hidden = !isWeb;
+
+    // Sync sliders & toggles
+    $('#in-target').value = String(state.target);
+    $('#val-target').textContent = `${fmt(state.target)} px`;
+    $('#in-edge').value = String(state.edge);
+    $('#val-edge').textContent = `${fmt(state.edge)} px`;
+    $('#btn-env').setAttribute('aria-pressed', String(state.envOn));
+    $('#btn-env').textContent = state.envOn ? t('On (env)', 'Bật (env)') : t('Off (0 px)', 'Tắt (0 px)');
+    $('#btn-web-back').setAttribute('aria-pressed', String(state.webFakeBack));
+    $('#btn-web-back').textContent = state.webFakeBack
+      ? t('Shown (conflict)', 'Đang bật (trùng)')
+      : t('Removed (native Back)', 'Đã bỏ (Back gốc)');
+
+    $('#btn-desk-web').setAttribute('aria-pressed', String(state.deskMode === 'web'));
+    $('#btn-desk-pane').setAttribute('aria-pressed', String(state.deskMode === 'pane'));
+    $('#btn-os-mac').setAttribute('aria-pressed', String(state.deskOs === 'mac'));
+    $('#btn-os-win').setAttribute('aria-pressed', String(state.deskOs === 'win'));
+    $('#in-row').value = String(state.rowHeight);
+    $('#val-row').textContent = `${fmt(state.rowHeight)} px`;
+
+    // Stage heading
+    const titles = {
+      ios: 'iOS (HIG)',
+      android: 'Android (Material 3)',
+      web: t('Web (Mobile Browser)', 'Web (Trình duyệt di động)'),
+      desktop: t('Desktop App', 'App Desktop'),
+    };
+    $('#stage-title').textContent = titles[state.platform];
+    $('#stage-dim').textContent = `${fmt(m.w)} × ${fmt(m.h)} px`;
+
+    // Render visual preview
+    const view = $('#stage-view');
+    if (isMobile) view.innerHTML = renderPhonePreview(m);
+    else if (state.platform === 'web') view.innerHTML = renderWebPreview(m);
+    else view.innerHTML = renderDesktopPreview(m);
+
+    // Bind clickable rows in desktop preview (update in place to preserve scroll & focus)
+    $$('[data-task]', view).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.selectedTask = Number(btn.dataset.task);
+        $$('[data-task]', view).forEach((el) => {
+          el.setAttribute('aria-current', String(Number(el.dataset.task) === state.selectedTask));
+        });
+        const detail = view.querySelector('.pane-detail');
+        if (detail) detail.innerHTML = renderDesktopDetailHtml(TASKS[state.selectedTask] || TASKS[0]);
+      });
+    });
+
+    // Audit summary & metrics
+    const sum = $('#audit-summary');
+    sum.className = m.passCount === m.total ? 'ket' : (m.passCount === 0 ? 'ket hong' : 'ket luu-y');
+    sum.textContent = m.passCount === m.total
+      ? t(`All ${m.total}/${m.total} platform checks pass.`, `Đạt cả ${m.total}/${m.total} tiêu chí của nền tảng.`)
+      : t(`${m.passCount}/${m.total} checks pass. Adjust the controls to fix the remaining issues.`, `Đạt ${m.passCount}/${m.total} tiêu chí. Chỉnh các thanh kéo bên trên để sửa phần còn lỗi.`);
+
+    const badge = (ok, yesEn, yesVi, noEn, noVi) =>
+      `<span class="badge ${ok ? 'ok' : 'bad'}">${ok ? t(yesEn, yesVi) : t(noEn, noVi)}</span>`;
+
+    const rows = [];
+    if (isMobile) {
+      const diff = state.target - m.minTarget;
+      const diffTxt = (diff >= 0 ? '+' : '') + fmt(diff) + ' px';
+      rows.push([
+        t('Hit target vs floor', 'Vùng bấm so với chuẩn'),
+        `<span class="so">${fmt(state.target)} px</span> / ${fmt(m.minTarget)} px (${diffTxt})` + badge(m.targetOk, 'Pass', 'Đạt', 'Too small', 'Quá nhỏ')
+      ]);
+      rows.push([
+        t('Bottom indicator overlap', 'Phần bị thanh đáy đè'),
+        `<span class="so">${fmt(m.clipped)} px</span>` + badge(m.safeOk, 'Clear', 'An toàn', 'Clipped', 'Bị đè')
+      ]);
+      rows.push([
+        t('Unobstructed height', 'Chiều cao khả dụng'),
+        `<span class="so">${fmt(m.freeH)} px</span> (${t('top', 'trên')} ${fmt(m.safeTop)} · ${t('bottom', 'dưới')} ${fmt(m.safeBot)} px)`
+      ]);
+      rows.push([
+        t('Edge-swipe clearance', 'Khoảng tránh vuốt cạnh'),
+        `<span class="so">${fmt(state.edge)} px</span> / ${fmt(m.edgeReq)} px` + badge(m.edgeOk, 'Safe', 'An toàn', 'Collision', 'Đụng cử chỉ')
+      ]);
+    } else if (state.platform === 'web') {
+      rows.push([
+        t('Touch target (coarse pointer)', 'Vùng bấm (cảm ứng)'),
+        `<span class="so">${fmt(state.target)} px</span> / ${fmt(m.minTarget)} px` + badge(m.targetOk, 'Pass', 'Đạt', 'Tight', 'Hơi nhỏ')
+      ]);
+      rows.push([
+        t('Dynamic viewport & env()', 'Khung động 100dvh & env()'),
+        `<span class="so">${state.envOn ? '100dvh + env()' : '100vh'}</span>` + badge(m.safeOk, 'Safe', 'An toàn', 'Clips', 'Dễ bị cắt')
+      ]);
+      rows.push([
+        t('Browser navigation', 'Điều hướng trình duyệt'),
+        `<span class="so">${m.backOk ? t('Native Back', 'Back gốc') : t('Fake bar', 'Thanh giả')}</span>` + badge(m.backOk, 'Pass', 'Đạt', 'Conflict', 'Trùng lặp')
+      ]);
+    } else {
+      rows.push([
+        t('Unused horizontal space', 'Chiều ngang bỏ trống'),
+        `<span class="so">${fmt(m.emptyPct, 1)}%</span> (${fmt(m.emptyW)} px)` + badge(m.layoutOk, 'Full width', 'Kín màn', 'Wasted', 'Lãng phí')
+      ]);
+      rows.push([
+        t('Visible rows above fold', 'Số dòng thấy ngay'),
+        `<span class="so">${fmt(m.visibleRows)}</span> (${fmt(state.rowHeight)} px/${t('row', 'dòng')})` +
+          badge(m.densityOk, 'Desktop density', 'Mật độ desktop', state.rowHeight < 32 ? 'Too cramped' : 'Too tall', state.rowHeight < 32 ? 'Quá chật' : 'Quá thưa')
+      ]);
+      rows.push([
+        t('Simultaneous panes', 'Số ngăn mở cùng lúc'),
+        `<span class="so">${fmt(m.panes)}</span>` + badge(m.layoutOk, 'Context kept', 'Giữ ngữ cảnh', 'Page jumps', 'Phải nhảy trang')
+      ]);
+      rows.push([
+        t('Window chrome & shortcut', 'Thanh cửa sổ & phím tắt'),
+        `<span class="so">${state.deskOs === 'mac' ? 'macOS (left · Cmd+K)' : 'Windows (right · Ctrl+K)'}</span>`
+      ]);
+    }
+
+    $('#metric-list').innerHTML = rows.map(([k, v]) =>
+      `<li class="metric-item"><span class="metric-name">${k}</span><span class="metric-val">${v}</span></li>`
+    ).join('');
+
+    $('#css-out').textContent = buildCssSnippet(m);
+
+    // Live hint for Challenge Task 1
+    $('#q1-live').textContent = t(
+      `Current simulator state: ${titles[state.platform]}, target ${fmt(state.target)} px, env() ${state.envOn ? 'on' : 'off'}, edge ${fmt(state.edge)} px.`,
+      `Trạng thái mô phỏng hiện tại: ${titles[state.platform]}, vùng bấm ${fmt(state.target)} px, env() ${state.envOn ? 'bật' : 'tắt'}, lề cạnh ${fmt(state.edge)} px.`
+    );
+
+    if (state.graded) gradeQuiz();
+  }
+
+  function gradeQuiz() {
+    state.graded = true;
+    let score = 0;
+
+    // Q1: live Android check
+    const q1Ok = state.platform === 'android' && state.target >= 48 && state.envOn && state.edge >= 24;
+    if (q1Ok) score++;
+    const fb1 = $('#fb-1');
+    fb1.className = 'quiz-fb ' + (q1Ok ? 'ok' : 'bad');
+    fb1.textContent = q1Ok
+      ? t('Correct: Android Material 3 is active with 48+ px targets, env() enabled, and 24+ px edge margin.', 'Đúng: đang chọn Android Material 3 với vùng bấm >= 48 px, bật env() và lề cạnh >= 24 px.')
+      : t('Not yet: switch to Android (Material 3) above, turn Safe-area env() on, set Hit target >= 48 px, and Edge margin >= 24 px.', 'Chưa đạt: hãy chọn Android (Material 3) ở trên, bật Safe-area env(), kéo vùng bấm >= 48 px và lề cạnh >= 24 px.');
+
+    const checks = [
+      {
+        id: 'q2', fb: '#fb-2', ans: 'a',
+        okEn: 'Correct: without viewport-fit=cover, Safari keeps env(safe-area-inset-*) at 0 px.',
+        okVi: 'Đúng: thiếu viewport-fit=cover thì Safari luôn trả 0 px cho mọi biến env(safe-area-inset-*).',
+        noEn: 'Not quite: z-index cannot override OS hardware gesture zones. You need viewport-fit=cover in the viewport meta tag.',
+        noVi: 'Chưa đúng: z-index không đè được vùng cử chỉ phần cứng. Bạn cần thêm viewport-fit=cover vào thẻ meta viewport.'
+      },
+      {
+        id: 'q3', fb: '#fb-3', ans: 'b',
+        okEn: 'Correct: desktop apps are multi-pane workspaces with compact rows and OS keyboard shortcuts.',
+        okVi: 'Đúng: app desktop là không gian làm việc nhiều ngăn với dòng gọn và phím tắt theo hệ điều hành.',
+        noEn: 'Not quite: inflating font size or adding a mobile tab bar still wastes wide desktop space. Use a 100vh multi-pane layout.',
+        noVi: 'Chưa đúng: phóng to chữ hay gắn tab đáy vẫn phí màn hình rộng. Hãy chuyển sang khung 100vh nhiều ngăn.'
+      },
+      {
+        id: 'q4', fb: '#fb-4', ans: 'b',
+        okEn: 'Correct: @media (pointer: coarse) targets touch input regardless of screen width.',
+        okVi: 'Đúng: @media (pointer: coarse) bắt đúng màn hình cảm ứng bất kể chiều rộng màn hình.',
+        noEn: 'Not quite: screen width and orientation misclassify 1024 px tablets and narrow desktop windows. Use @media (pointer: coarse).',
+        noVi: 'Chưa đúng: chiều rộng và hướng màn hình đều nhận nhầm iPad 1024 px và cửa sổ desktop hẹp. Hãy dùng @media (pointer: coarse).'
+      },
+    ];
+
+    for (const c of checks) {
+      const picked = document.querySelector(`input[name="${c.id}"]:checked`)?.value;
+      const ok = picked === c.ans;
+      if (ok) score++;
+      const el = $(c.fb);
+      el.className = 'quiz-fb ' + (ok ? 'ok' : 'bad');
+      el.textContent = ok ? t(c.okEn, c.okVi) : t(c.noEn, c.noVi);
+    }
+
+    $('#quiz-score').textContent = t(`Score: ${fmt(score)} / ${fmt(4)}`, `Điểm: ${fmt(score)} / ${fmt(4)}`);
+  }
+
+  // Event wiring
+  $$('[data-plat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyPreset(btn.dataset.plat, state.preset === 'fixed' ? 'fixed' : 'broken');
+      render();
+    });
+  });
+
+  $('#btn-broken').addEventListener('click', () => { applyPreset(state.platform, 'broken'); render(); });
+  $('#btn-fixed').addEventListener('click', () => { applyPreset(state.platform, 'fixed'); render(); });
+
+  $('#in-target').addEventListener('input', (e) => {
+    state.target = Number(e.target.value);
+    state.preset = 'custom';
+    render();
+  });
+
+  $('#in-edge').addEventListener('input', (e) => {
+    state.edge = Number(e.target.value);
+    state.preset = 'custom';
+    render();
+  });
+
+  $('#btn-env').addEventListener('click', () => {
+    state.envOn = !state.envOn;
+    state.preset = 'custom';
+    render();
+  });
+
+  $('#btn-web-back').addEventListener('click', () => {
+    state.webFakeBack = !state.webFakeBack;
+    state.preset = 'custom';
+    render();
+  });
+
+  $('#btn-gesture').addEventListener('click', () => {
+    state.gesturePulse = true;
+    render();
+    setTimeout(() => { state.gesturePulse = false; render(); }, 900);
+  });
+
+  $('#btn-desk-web').addEventListener('click', () => { state.deskMode = 'web'; state.preset = 'custom'; render(); });
+  $('#btn-desk-pane').addEventListener('click', () => { state.deskMode = 'pane'; state.preset = 'custom'; render(); });
+  $('#btn-os-mac').addEventListener('click', () => { state.deskOs = 'mac'; render(); });
+  $('#btn-os-win').addEventListener('click', () => { state.deskOs = 'win'; render(); });
+  $('#in-row').addEventListener('input', (e) => { state.rowHeight = Number(e.target.value); state.preset = 'custom'; render(); });
+
+  $('#btn-grade').addEventListener('click', gradeQuiz);
+  $('#btn-reset').addEventListener('click', () => {
+    state.graded = false;
+    $$('input[type="radio"]').forEach((r) => { r.checked = false; });
+    ['#fb-1', '#fb-2', '#fb-3', '#fb-4'].forEach((id) => { $(id).textContent = ''; });
+    $('#quiz-score').textContent = '';
+  });
+
+  khiDoiTieng(render);
+  addEventListener('DOMContentLoaded', render);
+})();
+</script>
+</body>
+</html>

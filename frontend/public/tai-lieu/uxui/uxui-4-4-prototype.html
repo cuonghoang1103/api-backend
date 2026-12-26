@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phòng thử Prototype tương tác và Smart Animate</title>
+<meta name="tieu-de-en" content="Interactive Prototype and Smart Animate Lab">
+<meta name="tieu-de-vi" content="Phòng thử Prototype tương tác và Smart Animate">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.thanh-che-do{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;justify-content:space-between;padding-bottom:var(--s4);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+.nhom-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.luoi-chinh{display:grid;gap:var(--s6);grid-template-columns:minmax(0,360px) minmax(0,1fr);align-items:start}
+@media (max-width:820px){.luoi-chinh{grid-template-columns:minmax(0,1fr)}}
+.khung-dt{position:relative;border:1px solid var(--ke);border-radius:16px;background:var(--nen);overflow:hidden;min-height:430px;display:flex;flex-direction:column}
+.khung-dt.che-do-bl{cursor:crosshair}
+.thanh-tren-dt{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s2) var(--s3);border-bottom:1px solid var(--ke);font-size:var(--c1);background:var(--mat)}
+.ten-man{font-family:var(--mono);font-size:13px;color:var(--phu)}
+.man-hinh{position:relative;flex:1;padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3);overflow:hidden}
+.man-hinh.vua-mo{opacity:1}
+.bia-phong{background:var(--nhan-nen);color:var(--chu);border-radius:12px;padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2);transform-origin:top center;will-change:transform,opacity}
+.bia-phong.chi-tiet{border-radius:0;margin:calc(var(--s4) * -1) calc(var(--s4) * -1) 0;padding:var(--s5) var(--s4)}
+.nhan-nho{display:inline-block;width:fit-content;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--mat);color:var(--chu)}
+.tieu-de-dt{font-size:var(--c3);font-weight:650;margin:0}
+.mo-ta-dt{font-size:var(--c1);color:var(--phu);margin:0}
+.nut-dt{width:100%;text-align:center}
+.nut-phu-dt{width:100%;text-align:center;background:transparent}
+.hang-nut-dt{display:grid;gap:var(--s2);margin-top:auto}
+.lop-phu{position:absolute;inset:0;background:rgba(20,24,26,.55);display:flex;align-items:flex-end;z-index:4}
+.bang-truot{width:100%;background:var(--mat);border-top:1px solid var(--ke);border-radius:14px 14px 0 0;padding:var(--s4);display:grid;gap:var(--s3)}
+.ghim{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:99px;min-height:44px;padding:0;background:transparent;border:0;z-index:6;display:grid;place-items:center}
+.ghim-cham{width:28px;height:28px;border-radius:99px;background:var(--nhan);color:var(--mat);border:2px solid var(--mat);font-size:13px;font-weight:700;display:grid;place-items:center}
+.ghim.da-xong .ghim-cham{background:var(--phu)}
+.an{display:none}
+.ket-cham{margin-top:var(--s4)}
+.nhay-canh{outline:3px solid var(--canh);outline-offset:-3px}
+.bo-dieu-khien{display:grid;gap:var(--s4);align-content:start}
+.nhom-dk{display:grid;gap:var(--s3);padding-top:var(--s4);border-top:1px solid var(--ke)}
+.nhom-dk:first-child{padding-top:0;border-top:0}
+.tieu-de-nhom{font-size:var(--c1);font-weight:650;letter-spacing:.01em;margin:0;color:var(--chu)}
+.hang-dk{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:start}
+.o-chon{display:flex;align-items:center;gap:var(--s2);min-height:44px;font-size:var(--c1);cursor:pointer;color:var(--chu)}
+.o-chon input[type=checkbox]{width:20px;height:20px;accent-color:var(--nhan);flex:none}
+.truong{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+.truong select{width:100%}
+.dai-so{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));padding-top:var(--s4);border-top:1px solid var(--ke);margin-top:var(--s4)}
+.chi-so{display:grid;gap:2px}
+.chi-so-nhan{font-size:13px;color:var(--phu)}
+.chi-so-gia{font-size:var(--c3);font-variant-numeric:tabular-nums;font-weight:650}
+.chi-so-gia.tot{color:var(--nhan)}
+.chi-so-gia.loi{color:var(--canh)}
+.chi-so-gia.canh{color:var(--vang)}
+.ds-bl{display:grid;gap:var(--s2);margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--ke)}
+.muc-bl{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;justify-content:space-between;font-size:var(--c1);padding:var(--s2) 0;border-bottom:1px solid var(--ke)}
+.muc-bl:last-child{border-bottom:0}
+.tag-trang-thai{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--nhan-nen);color:var(--chu)}
+.tag-trang-thai.loi{background:var(--canh-nen)}
+.tag-trang-thai.canh{background:var(--vang-nen)}
+.ds-cham{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s2)}
+.ds-cham li{font-size:var(--c1);padding:var(--s2) 0;border-bottom:1px solid var(--ke);display:flex;justify-content:space-between;gap:var(--s3);align-items:center}
+.ds-cham li:last-child{border-bottom:0}
+.ghi-chu-nho{font-size:var(--c1);color:var(--phu);margin:var(--s2) 0 0}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-4-prototype">
+    <span data-en>Back to lesson 4.4</span><span data-vi>Về bài học 4.4</span>
+  </a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1>
+  <span data-en>Interactive Prototype and Smart Animate Lab</span>
+  <span data-vi>Phòng thử Prototype tương tác và Smart Animate</span>
+</h1>
+<p class="phu">
+  <span data-en>Click through a 5-screen study room booking prototype, compare broken vs fixed wiring, debug Smart Animate layer names, and audit flow health in real time.</span>
+  <span data-vi>Bấm thử prototype đặt phòng học 5 màn hình, so bản hỏng với bản đã sửa, gỡ lỗi khớp tên layer Smart Animate và kiểm tra đồ thị luồng theo thời gian thực.</span>
+</p>
+
+<section class="san" aria-label="Prototype simulator">
+  <div class="thanh-che-do">
+    <div class="nhom-nut" role="group" aria-label="Presets">
+      <button id="nut-hong" type="button" aria-pressed="true">
+        <span data-en>Broken prototype</span><span data-vi>Bản hỏng</span>
+      </button>
+      <button id="nut-sua" type="button" aria-pressed="false">
+        <span data-en>Fixed prototype</span><span data-vi>Bản đã sửa</span>
+      </button>
+    </div>
+    <div class="nhom-nut" role="group" aria-label="Mode and actions">
+      <button id="nut-tuong-tac" type="button" aria-pressed="true">
+        <span data-en>Interact mode</span><span data-vi>Chế độ bấm thử</span>
+      </button>
+      <button id="nut-binh-luan" type="button" aria-pressed="false">
+        <span data-en>Comment mode</span><span data-vi>Chế độ bình luận</span>
+      </button>
+      <button id="nut-chay-lai" type="button">
+        <span data-en>Replay transition</span><span data-vi>Chạy lại hiệu ứng</span>
+      </button>
+      <button id="nut-dat-lai" type="button">
+        <span data-en>Reset flow</span><span data-vi>Về màn đầu</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="luoi-chinh">
+    <div>
+      <div id="khung-dt" class="khung-dt" aria-live="polite">
+        <div class="thanh-tren-dt">
+          <span id="ten-man" class="ten-man">Rooms</span>
+          <span id="nhan-hieu-ung" class="ten-man"></span>
+        </div>
+        <div id="man-hinh" class="man-hinh"></div>
+      </div>
+
+      <p id="thong-bao-dt" class="ghi-chu-nho" role="status"></p>
+
+      <div class="ds-bl">
+        <div class="nhom-nut">
+          <button id="nut-them-bl" type="button">
+            <span data-en>Drop review pin on this screen</span><span data-vi>Ghim bình luận vào màn này</span>
+          </button>
+        </div>
+        <div id="ds-bl-muc"></div>
+      </div>
+    </div>
+
+    <div class="bo-dieu-khien">
+      <div class="nhom-dk">
+        <p class="tieu-de-nhom">
+          <span data-en>1. Flow wiring (graph edges)</span>
+          <span data-vi>1. Nối dây luồng (cạnh đồ thị)</span>
+        </p>
+        <div class="hang-dk">
+          <label class="o-chon">
+            <input id="ck-back" type="checkbox">
+            <span><span data-en>Detail Back to Rooms</span><span data-vi>Detail quay về Rooms</span></span>
+          </label>
+          <label class="o-chon">
+            <input id="ck-return" type="checkbox">
+            <span><span data-en>Done returns to Rooms</span><span data-vi>Done quay về Rooms</span></span>
+          </label>
+          <label class="o-chon">
+            <input id="ck-dismiss" type="checkbox">
+            <span><span data-en>Overlay closes on outside click</span><span data-vi>Overlay đóng khi bấm ngoài</span></span>
+          </label>
+          <label class="o-chon">
+            <input id="ck-error" type="checkbox">
+            <span><span data-en>Wire Slot taken error path</span><span data-vi>Nối nhánh lỗi Trùng lịch</span></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="nhom-dk">
+        <p class="tieu-de-nhom">
+          <span data-en>2. Smart Animate and transition timing</span>
+          <span data-vi>2. Smart Animate và thời lượng chuyển cảnh</span>
+        </p>
+        <div class="hang-dk">
+          <label class="truong">
+            <span><span data-en>Transition type</span><span data-vi>Kiểu chuyển cảnh</span></span>
+            <select id="chon-kieu">
+              <option value="smart">Smart Animate</option>
+              <option value="dissolve">Dissolve</option>
+              <option value="slide">Slide in</option>
+              <option value="instant">Instant (0 ms)</option>
+            </select>
+          </label>
+          <label class="truong">
+            <span><span data-en>Detail layer name</span><span data-vi>Tên layer trên màn Detail</span></span>
+            <select id="chon-ten">
+              <option value="RoomCard_copy">RoomCard_copy/Cover</option>
+              <option value="RoomCard">RoomCard/Cover</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="hang-dk">
+          <label class="truong">
+            <span>
+              <span data-en>Duration:</span><span data-vi>Thời lượng:</span>
+              <strong id="so-ms" class="so">650 ms</strong>
+            </span>
+            <input id="thanh-ms" type="range" min="50" max="800" step="10" value="650">
+          </label>
+          <label class="truong">
+            <span><span data-en>Easing curve</span><span data-vi>Đường cong gia tốc</span></span>
+            <select id="chon-easing">
+              <option value="linear">linear</option>
+              <option value="ease-out">ease-out</option>
+              <option value="ease-in-out">ease-in-out</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="hop-ket" class="ket hong" role="status"></div>
+    </div>
+  </div>
+
+  <div class="dai-so" aria-label="Measured prototype metrics">
+    <div class="chi-so">
+      <span class="chi-so-nhan"><span data-en>Reachable screens</span><span data-vi>Màn hình tới được</span></span>
+      <span id="m-reach" class="chi-so-gia"></span>
+    </div>
+    <div class="chi-so">
+      <span class="chi-so-nhan"><span data-en>Dead ends</span><span data-vi>Số ngõ cụt</span></span>
+      <span id="m-dead" class="chi-so-gia"></span>
+    </div>
+    <div class="chi-so">
+      <span class="chi-so-nhan"><span data-en>Smart Animate match</span><span data-vi>Độ khớp Smart Animate</span></span>
+      <span id="m-match" class="chi-so-gia"></span>
+    </div>
+    <div class="chi-so">
+      <span class="chi-so-nhan"><span data-en>Frames at 60 Hz</span><span data-vi>Số khung ở 60 Hz</span></span>
+      <span id="m-frames" class="chi-so-gia"></span>
+    </div>
+    <div class="chi-so">
+      <span class="chi-so-nhan"><span data-en>Open review pins</span><span data-vi>Bình luận chưa đóng</span></span>
+      <span id="m-pins" class="chi-so-gia"></span>
+    </div>
+  </div>
+</section>
+
+<section class="san">
+  <h2>
+    <span data-en>Live flow graph audit</span>
+    <span data-vi>Bảng kiểm đồ thị luồng trực tiếp</span>
+  </h2>
+  <p class="phu">
+    <span data-en>Every toggle above updates the directed graph below, running the same breadth-first reachability audit from the lesson.</span>
+    <span data-vi>Mỗi thay đổi ở trên cập nhật ngay đồ thị có hướng bên dưới, chạy cùng thuật toán kiểm độ phủ BFS trong bài học.</span>
+  </p>
+  <div class="cuon">
+    <table>
+      <thead>
+        <tr>
+          <th><span data-en>Screen</span><span data-vi>Màn hình</span></th>
+          <th><span data-en>Outgoing edges</span><span data-vi>Cạnh đi ra</span></th>
+          <th><span data-en>Min clicks</span><span data-vi>Số bấm ít nhất</span></th>
+          <th><span data-en>Audit status</span><span data-vi>Trạng thái kiểm</span></th>
+        </tr>
+      </thead>
+      <tbody id="bang-do-thi"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="san">
+  <h2>
+    <span data-en>Challenge: make the broken prototype review-ready</span>
+    <span data-vi>Thử thách: sửa bản hỏng thành prototype đủ chuẩn gửi review</span>
+  </h2>
+  <p>
+    <span data-en>Load the broken prototype, then fix all five issues using the controls above: (1) make all 5 screens reachable, (2) eliminate all dead ends, (3) allow dismissing the confirmation overlay, (4) get 100% Smart Animate match on RoomCard, and (5) set transition timing to 150 to 300 ms with ease-out plus at least 1 review comment pin.</span>
+    <span data-vi>Nạp bản hỏng, rồi sửa đủ năm lỗi bằng bảng điều khiển ở trên: (1) mọi 5 màn đều tới được, (2) 0 ngõ cụt, (3) đóng được lớp phủ xác nhận, (4) đạt 100% khớp Smart Animate trên RoomCard, và (5) chỉnh thời lượng 150 đến 300 ms kèm ease-out cùng ít nhất 1 ghim bình luận.</span>
+  </p>
+  <div class="nhom-nut">
+    <button id="nut-nap-de" type="button">
+      <span data-en>Load challenge (broken)</span><span data-vi>Nạp đề (bản hỏng)</span>
+    </button>
+    <button id="nut-cham" type="button" class="chinh">
+      <span data-en>Check my prototype</span><span data-vi>Chấm bài</span>
+    </button>
+  </div>
+  <div id="ket-cham" class="ket luu-y ket-cham an" role="status"></div>
+  <ul id="ds-cham" class="ds-cham"></ul>
+</section>
+</main>
+
+<script>
+(() => {
+  const S = {
+    screen: 'Rooms',
+    lastPrev: null,
+    mode: 'interact',
+    preset: 'broken',
+    hasBack: false,
+    hasReturn: false,
+    overlayDismiss: false,
+    hasErrorPath: false,
+    transition: 'smart',
+    layerName: 'RoomCard_copy',
+    duration: 650,
+    easing: 'linear',
+    pins: [],
+    note: '',
+    graded: false,
+    lastAnimNote: '',
+  };
+
+  const SCREENS = ['Rooms', 'Detail', 'ConfirmOverlay', 'Done', 'ErrorSlotTaken'];
+
+  const fmt = (n, digits = 0) => n.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+
+  const reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function buildGraph() {
+    const g = {
+      Rooms: [{ label: UX.t('Tap Room B card', 'Bấm thẻ Phòng B'), to: 'Detail' }],
+      Detail: [{ label: UX.t('Tap Book slot', 'Bấm Đặt giờ'), to: 'ConfirmOverlay' }],
+      ConfirmOverlay: [{ label: UX.t('Tap Confirm', 'Bấm Xác nhận'), to: 'Done' }],
+      Done: [],
+      ErrorSlotTaken: [{ label: UX.t('Tap Pick another time', 'Bấm Chọn giờ khác'), to: 'Detail' }],
+    };
+    if (S.hasBack) g.Detail.unshift({ label: UX.t('Tap Back', 'Bấm Quay lại'), to: 'Rooms' });
+    if (S.hasErrorPath) g.Detail.push({ label: UX.t('Simulate slot taken', 'Giả lập trùng lịch'), to: 'ErrorSlotTaken' });
+    if (S.overlayDismiss) g.ConfirmOverlay.unshift({ label: UX.t('Backdrop / Cancel', 'Bấm ngoài / Huỷ'), to: 'Detail' });
+    if (S.hasReturn) g.Done.push({ label: UX.t('Tap Back to rooms', 'Bấm Về danh sách'), to: 'Rooms' });
+    return g;
+  }
+
+  function auditGraph() {
+    const g = buildGraph();
+    const seen = new Set(['Rooms']);
+    const dist = new Map([['Rooms', 0]]);
+    const q = ['Rooms'];
+    while (q.length) {
+      const cur = q.shift();
+      for (const e of g[cur]) {
+        if (!seen.has(e.to)) {
+          seen.add(e.to);
+          dist.set(e.to, dist.get(cur) + 1);
+          q.push(e.to);
+        }
+      }
+    }
+    const unreachable = SCREENS.filter((s) => !seen.has(s));
+    const deadEnds = SCREENS.filter((s) => seen.has(s) && g[s].length === 0);
+    return { g, seen, dist, unreachable, deadEnds };
+  }
+
+  function smartMatchPct() {
+    if (S.transition !== 'smart') return null;
+    return S.layerName === 'RoomCard' ? 100 : 0;
+  }
+
+  function effectiveMs() {
+    return S.transition === 'instant' ? 0 : S.duration;
+  }
+
+  function flashBlocked(msg) {
+    S.note = msg;
+    const dt = UX.$('#khung-dt');
+    dt.classList.add('nhay-canh');
+    setTimeout(() => dt.classList.remove('nhay-canh'), 420);
+    renderNote();
+  }
+
+  function go(next, animate) {
+    const prev = S.screen;
+    S.screen = next;
+    S.lastPrev = animate ? prev : null;
+    S.note = '';
+    renderStage(animate ? prev : null);
+    renderMetrics();
+  }
+
+  function playTransition(prev) {
+    const stage = UX.$('#man-hinh');
+    const ms = reducedMotion() ? 1 : effectiveMs();
+    const curve = S.easing === 'ease-out' ? 'cubic-bezier(0, 0, 0.2, 1)' : S.easing;
+
+    if (!prev || ms === 0) {
+      S.lastAnimNote = UX.t('Instant (0 ms)', 'Tức thì (0 ms)');
+      return;
+    }
+
+    if (S.screen === 'ConfirmOverlay') {
+      const backdrop = stage.querySelector('.lop-phu');
+      const sheet = stage.querySelector('.bang-truot');
+      if (backdrop && sheet) {
+        S.lastAnimNote = UX.t(`Open overlay (${fmt(ms)} ms)`, `Mở overlay (${fmt(ms)} ms)`);
+        backdrop.style.transition = 'none';
+        backdrop.style.opacity = '0';
+        sheet.style.transition = 'none';
+        sheet.style.transform = 'translateY(24px)';
+        sheet.getBoundingClientRect();
+        backdrop.style.transition = `opacity ${ms}ms ${curve}`;
+        backdrop.style.opacity = '1';
+        sheet.style.transition = `transform ${ms}ms ${curve}`;
+        sheet.style.transform = 'translateY(0)';
+        return;
+      }
+    }
+
+    const cover = stage.querySelector('.bia-phong');
+    const isCardMorph = S.transition === 'smart' && ((prev === 'Rooms' && S.screen === 'Detail') || (prev === 'Detail' && S.screen === 'Rooms'));
+
+    if (isCardMorph && S.layerName === 'RoomCard' && cover) {
+      S.lastAnimNote = UX.t(`Smart Animate matched (${fmt(ms)} ms)`, `Khớp Smart Animate (${fmt(ms)} ms)`);
+      const fromScaleY = S.screen === 'Detail' ? 0.72 : 1.25;
+      const fromY = S.screen === 'Detail' ? 36 : -24;
+      cover.style.transition = 'none';
+      cover.style.transform = `translateY(${fromY}px) scaleY(${fromScaleY})`;
+      cover.style.borderRadius = S.screen === 'Detail' ? '12px' : '0px';
+      cover.getBoundingClientRect();
+      cover.style.transition = `transform ${ms}ms ${curve}, border-radius ${ms}ms ${curve}`;
+      cover.style.transform = 'translateY(0) scaleY(1)';
+      cover.style.borderRadius = S.screen === 'Detail' ? '0px' : '12px';
+      return;
+    }
+
+    if (S.transition === 'smart' && S.layerName !== 'RoomCard') {
+      S.lastAnimNote = UX.t(`Fallback dissolve (${fmt(ms)} ms)`, `Rơi về mờ chéo (${fmt(ms)} ms)`);
+    } else if (S.transition === 'slide') {
+      S.lastAnimNote = UX.t(`Slide in (${fmt(ms)} ms)`, `Trượt vào (${fmt(ms)} ms)`);
+    } else {
+      S.lastAnimNote = UX.t(`Dissolve (${fmt(ms)} ms)`, `Mờ chéo (${fmt(ms)} ms)`);
+    }
+
+    stage.style.transition = 'none';
+    if (S.transition === 'slide') {
+      stage.style.transform = 'translateX(36px)';
+      stage.style.opacity = '0.4';
+    } else {
+      stage.style.transform = 'translateX(0)';
+      stage.style.opacity = '0.15';
+    }
+    stage.getBoundingClientRect();
+    stage.style.transition = `transform ${ms}ms ${curve}, opacity ${ms}ms ${curve}`;
+    stage.style.transform = 'translateX(0)';
+    stage.style.opacity = '1';
+  }
+
+  function renderStage(prevForAnim) {
+    const dt = UX.$('#khung-dt');
+    const stage = UX.$('#man-hinh');
+    dt.classList.toggle('che-do-bl', S.mode === 'comment');
+    UX.$('#ten-man').textContent = S.screen;
+    stage.style.transition = '';
+    stage.style.transform = '';
+    stage.style.opacity = '';
+    stage.innerHTML = '';
+
+    const isOverlay = S.screen === 'ConfirmOverlay';
+    const baseScreen = isOverlay ? 'Detail' : S.screen;
+
+    if (baseScreen === 'Rooms') {
+      const h = document.createElement('p');
+      h.className = 'tieu-de-dt';
+      h.textContent = UX.t('Study Rooms', 'Phòng học trống');
+      stage.append(h);
+
+      const card = document.createElement('div');
+      card.className = 'bia-phong';
+      card.innerHTML = `
+        <span class="nhan-nho">${UX.t('Available · 14:00', 'Còn trống · 14:00')}</span>
+        <strong class="tieu-de-dt">${UX.t('Room B204 (6 seats)', 'Phòng B204 (6 chỗ)')}</strong>
+        <p class="mo-ta-dt">${UX.t('Layer: RoomCard/Cover', 'Layer: RoomCard/Cover')}</p>
+      `;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chinh nut-dt';
+      btn.textContent = UX.t('Open Room B204', 'Xem Phòng B204');
+      btn.addEventListener('click', (e) => {
+        if (S.mode === 'comment') return;
+        e.stopPropagation();
+        go('Detail', true);
+      });
+      card.append(btn);
+      stage.append(card);
+    } else if (baseScreen === 'Detail') {
+      const hero = document.createElement('div');
+      hero.className = 'bia-phong chi-tiet';
+      hero.innerHTML = `
+        <span class="nhan-nho">${UX.t('Room B204 · 14:00 - 15:00', 'Phòng B204 · 14:00 - 15:00')}</span>
+        <strong class="tieu-de-dt">${UX.t('Whiteboard + 4K screen', 'Bảng trắng + màn hình 4K')}</strong>
+        <p class="mo-ta-dt">${UX.t('Layer: ', 'Layer: ')}${S.layerName}/Cover</p>
+      `;
+      stage.append(hero);
+
+      const actions = document.createElement('div');
+      actions.className = 'hang-nut-dt';
+
+      const bookBtn = document.createElement('button');
+      bookBtn.type = 'button';
+      bookBtn.className = 'chinh nut-dt';
+      bookBtn.textContent = UX.t('Book 14:00 slot', 'Đặt khung 14:00');
+      bookBtn.addEventListener('click', (e) => {
+        if (S.mode === 'comment') return;
+        e.stopPropagation();
+        go('ConfirmOverlay', true);
+      });
+
+      const errBtn = document.createElement('button');
+      errBtn.type = 'button';
+      errBtn.className = 'nut-phu-dt';
+      errBtn.textContent = UX.t('Simulate slot taken', 'Giả lập trùng lịch');
+      errBtn.addEventListener('click', (e) => {
+        if (S.mode === 'comment') return;
+        e.stopPropagation();
+        if (!S.hasErrorPath) {
+          flashBlocked(UX.t('Error path is not wired yet. Enable "Wire Slot taken error path".', 'Nhánh lỗi chưa được nối. Hãy bật "Nối nhánh lỗi Trùng lịch".'));
+          return;
+        }
+        go('ErrorSlotTaken', true);
+      });
+
+      const backBtn = document.createElement('button');
+      backBtn.type = 'button';
+      backBtn.className = 'nut-phu-dt';
+      backBtn.textContent = UX.t('Back to Rooms', 'Quay về danh sách');
+      backBtn.addEventListener('click', (e) => {
+        if (S.mode === 'comment') return;
+        e.stopPropagation();
+        if (!S.hasBack) {
+          flashBlocked(UX.t('Back arrow has no wire! Testers feel stuck on Detail.', 'Nút quay lại chưa nối dây! Người thử bị kẹt ở màn Detail.'));
+          return;
+        }
+        go('Rooms', true);
+      });
+
+      actions.append(bookBtn, errBtn, backBtn);
+      stage.append(actions);
+    } else if (baseScreen === 'Done') {
+      const h = document.createElement('p');
+      h.className = 'tieu-de-dt';
+      h.textContent = UX.t('Booking confirmed', 'Đã đặt phòng thành công');
+      const p = document.createElement('p');
+      p.className = 'mo-ta-dt';
+      p.textContent = UX.t('Room B204 is reserved for 14:00 to 15:00.', 'Phòng B204 đã giữ chỗ từ 14:00 đến 15:00.');
+      const actions = document.createElement('div');
+      actions.className = 'hang-nut-dt';
+      const back = document.createElement('button');
+      back.type = 'button';
+      back.className = S.hasReturn ? 'chinh nut-dt' : 'nut-phu-dt';
+      back.textContent = UX.t('Back to Rooms', 'Về danh sách phòng');
+      back.addEventListener('click', (e) => {
+        if (S.mode === 'comment') return;
+        e.stopPropagation();
+        if (!S.hasReturn) {
+          flashBlocked(UX.t('Dead end! Done has no outgoing interaction back to Rooms.', 'Ngõ cụt! Màn Done chưa có dây nối quay về Rooms.'));
+          return;
+        }
+        go('Rooms', true);
+      });
+      actions.append(back);
+      stage.append(h, p, actions);
+    } else if (baseScreen === 'ErrorSlotTaken') {
+      const h = document.createElement('p');
+      h.className = 'tieu-de-dt';
+      h.textContent = UX.t('That slot was just taken', 'Khung giờ vừa có người đặt');
+      const p = document.createElement('p');
+      p.className = 'mo-ta-dt';
+      p.textContent = UX.t('Pick 15:00 or another room without losing your selection.', 'Chọn khung 15:00 hoặc phòng khác mà không mất thông tin.');
+      const actions = document.createElement('div');
+      actions.className = 'hang-nut-dt';
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'chinh nut-dt';
+      retry.textContent = UX.t('Pick another time', 'Chọn giờ khác');
+      retry.addEventListener('click', (e) => {
+        if (S.mode === 'comment') return;
+        e.stopPropagation();
+        go('Detail', true);
+      });
+      actions.append(retry);
+      stage.append(h, p, actions);
+    }
+
+    if (isOverlay) {
+      const backdrop = document.createElement('div');
+      backdrop.className = 'lop-phu';
+      backdrop.addEventListener('click', (e) => {
+        if (S.mode === 'comment' || e.target !== backdrop) return;
+        if (!S.overlayDismiss) {
+          flashBlocked(UX.t('Overlay trap! Outside click is disabled, so testers cannot cancel.', 'Bẫy overlay! Đóng khi bấm ngoài đang tắt nên người thử không huỷ được.'));
+          return;
+        }
+        go('Detail', true);
+      });
+
+      const sheet = document.createElement('div');
+      sheet.className = 'bang-truot';
+      const sh = document.createElement('p');
+      sh.className = 'tieu-de-dt';
+      sh.textContent = UX.t('Confirm Room B204?', 'Xác nhận đặt Phòng B204?');
+      const sp = document.createElement('p');
+      sp.className = 'mo-ta-dt';
+      sp.textContent = UX.t('Today, 14:00 to 15:00 · 6 seats', 'Hôm nay, 14:00 đến 15:00 · 6 chỗ');
+
+      const ok = document.createElement('button');
+      ok.type = 'button';
+      ok.className = 'chinh nut-dt';
+      ok.textContent = UX.t('Confirm booking', 'Xác nhận đặt');
+      ok.addEventListener('click', (e) => {
+        if (S.mode === 'comment') return;
+        e.stopPropagation();
+        go('Done', true);
+      });
+
+      const cancel = document.createElement('button');
+      cancel.type = 'button';
+      cancel.className = 'nut-phu-dt';
+      cancel.textContent = UX.t('Cancel', 'Huỷ');
+      cancel.addEventListener('click', (e) => {
+        if (S.mode === 'comment') return;
+        e.stopPropagation();
+        if (!S.overlayDismiss) {
+          flashBlocked(UX.t('Overlay dismiss is off! Enable it to wire Cancel and outside click.', 'Đóng overlay đang tắt! Bật tuỳ chọn này để nối nút Huỷ và nền mờ.'));
+          return;
+        }
+        go('Detail', true);
+      });
+
+      sheet.append(sh, sp, ok, cancel);
+      backdrop.append(sheet);
+      stage.append(backdrop);
+    }
+
+    // Render pins for current screen
+    S.pins.filter((p) => p.screen === S.screen).forEach((pin) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ghim' + (pin.resolved ? ' da-xong' : '');
+      b.style.left = pin.x + '%';
+      b.style.top = pin.y + '%';
+      b.innerHTML = `<span class="ghim-cham">${pin.id}</span>`;
+      b.title = pinText(pin.sampleIdx);
+      b.setAttribute('aria-label', UX.t(`Comment ${pin.id}: ${pinText(pin.sampleIdx)}`, `Bình luận ${pin.id}: ${pinText(pin.sampleIdx)}`));
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        pin.resolved = !pin.resolved;
+        renderStage(null);
+        renderPins();
+        renderMetrics();
+      });
+      stage.append(b);
+    });
+
+    if (prevForAnim) playTransition(prevForAnim);
+    UX.$('#nhan-hieu-ung').textContent = S.lastAnimNote || UX.t('Ready', 'Sẵn sàng');
+    renderNote();
+    renderPins();
+  }
+
+  function renderNote() {
+    const el = UX.$('#thong-bao-dt');
+    if (S.note) {
+      el.textContent = S.note;
+    } else if (S.mode === 'comment') {
+      el.textContent = UX.t('Comment mode active: click anywhere inside the screen to drop a numbered pin.', 'Chế độ bình luận đang bật: bấm vào bất kỳ chỗ nào trong màn hình để thả ghim.');
+    } else {
+      el.textContent = UX.t('Interact mode: click buttons inside the prototype to test transitions and exits.', 'Chế độ bấm thử: bấm các nút trong màn hình để kiểm tra chuyển cảnh và lối thoát.');
+    }
+  }
+
+  function pinText(idx) {
+    const samples = [
+      UX.t('Clarify cancel action on confirm sheet', 'Làm rõ nút Huỷ trên bảng xác nhận'),
+      UX.t('Check tap target height on mobile', 'Kiểm chiều cao vùng bấm trên di động'),
+      UX.t('Show remaining seats on Detail header', 'Hiện số chỗ còn lại ở đầu màn Detail'),
+    ];
+    return samples[idx % samples.length];
+  }
+
+  function addPin(xPct, yPct) {
+    const id = S.pins.length + 1;
+    S.pins.push({
+      id,
+      screen: S.screen,
+      x: Math.max(10, Math.min(90, xPct)),
+      y: Math.max(12, Math.min(88, yPct)),
+      sampleIdx: id - 1,
+      resolved: false,
+    });
+    renderStage(null);
+    renderMetrics();
+  }
+
+  function renderPins() {
+    const box = UX.$('#ds-bl-muc');
+    box.innerHTML = '';
+    if (!S.pins.length) {
+      const p = document.createElement('p');
+      p.className = 'ghi-chu-nho';
+      p.textContent = UX.t('No review pins yet. Switch to Comment mode or click the button above.', 'Chưa có ghim bình luận nào. Bật Chế độ bình luận hoặc bấm nút phía trên.');
+      box.append(p);
+      return;
+    }
+    S.pins.forEach((pin) => {
+      const row = document.createElement('div');
+      row.className = 'muc-bl';
+      const txt = document.createElement('span');
+      txt.textContent = `#${pin.id} [${pin.screen}] ${pinText(pin.sampleIdx)}`;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = pin.resolved ? UX.t('Reopen', 'Mở lại') : UX.t('Resolve', 'Đã sửa');
+      btn.addEventListener('click', () => {
+        pin.resolved = !pin.resolved;
+        renderStage(null);
+        renderMetrics();
+      });
+      row.append(txt, btn);
+      box.append(row);
+    });
+  }
+
+  function renderMetrics() {
+    const { g, seen, dist, unreachable, deadEnds } = auditGraph();
+    const match = smartMatchPct();
+    const ms = effectiveMs();
+    const frames60 = ms / (1000 / 60);
+    const openPins = S.pins.filter((p) => !p.resolved).length;
+
+    const rEl = UX.$('#m-reach');
+    rEl.textContent = `${fmt(seen.size)} / ${fmt(SCREENS.length)}`;
+    rEl.className = 'chi-so-gia ' + (unreachable.length === 0 ? 'tot' : 'loi');
+
+    const dEl = UX.$('#m-dead');
+    dEl.textContent = fmt(deadEnds.length);
+    dEl.className = 'chi-so-gia ' + (deadEnds.length === 0 ? 'tot' : 'loi');
+
+    const mEl = UX.$('#m-match');
+    if (match === null) {
+      mEl.textContent = UX.t('N/A', 'Không áp dụng');
+      mEl.className = 'chi-so-gia';
+    } else {
+      mEl.textContent = `${fmt(match)}%`;
+      mEl.className = 'chi-so-gia ' + (match === 100 ? 'tot' : 'loi');
+    }
+
+    const fEl = UX.$('#m-frames');
+    fEl.textContent = `${fmt(frames60, 1)}`;
+    const timingGood = ms >= 150 && ms <= 300;
+    fEl.className = 'chi-so-gia ' + (timingGood ? 'tot' : ((ms > 400 || ms === 0) ? 'loi' : 'canh'));
+
+    const pEl = UX.$('#m-pins');
+    pEl.textContent = `${fmt(openPins)} / ${fmt(S.pins.length)}`;
+    pEl.className = 'chi-so-gia';
+
+    UX.$('#so-ms').textContent = `${fmt(S.duration)} ms`;
+
+    // Verdict box (aligned with grader criteria: graph, Smart Animate, 150-300 ms, ease-out)
+    const issues = [];
+    if (unreachable.length) issues.push(UX.t(`Unreachable: ${unreachable.join(', ')}`, `Không tới được: ${unreachable.join(', ')}`));
+    if (deadEnds.length) issues.push(UX.t(`Dead end: ${deadEnds.join(', ')}`, `Ngõ cụt: ${deadEnds.join(', ')}`));
+    if (!S.hasBack) issues.push(UX.t('Detail Back button is unwired', 'Nút quay lại trên Detail chưa nối'));
+    if (!S.overlayDismiss) issues.push(UX.t('Overlay cannot be dismissed', 'Overlay không có lối đóng'));
+    if (S.transition !== 'smart') issues.push(UX.t('Use Smart Animate to morph RoomCard', 'Chọn Smart Animate để biến hình RoomCard'));
+    else if (match === 0) issues.push(UX.t('Smart Animate layer mismatch (falls back to dissolve)', 'Lệch tên layer Smart Animate (rơi về dissolve)'));
+    if (ms > 0 && ms < 150) issues.push(UX.t(`Duration ${fmt(ms)} ms is too abrupt (< 150 ms)`, `Thời lượng ${fmt(ms)} ms quá gắt (< 150 ms)`));
+    if (ms > 300) issues.push(UX.t(`Duration ${fmt(ms)} ms feels sluggish (> 300 ms)`, `Thời lượng ${fmt(ms)} ms gây chậm (> 300 ms)`));
+    if (ms > 0 && S.easing !== 'ease-out') issues.push(UX.t(`Use ease-out instead of ${S.easing} for entry transitions`, `Dùng ease-out thay vì ${S.easing} cho chuyển cảnh vào`));
+
+    const hop = UX.$('#hop-ket');
+    if (!issues.length) {
+      hop.className = 'ket';
+      hop.textContent = UX.t(
+        `Ready to share: ${fmt(seen.size)}/${fmt(SCREENS.length)} screens reachable, 0 dead ends, ${fmt(ms)} ms (${fmt(frames60, 1)} frames at 60 Hz).`,
+        `Đủ chuẩn gửi review: ${fmt(seen.size)}/${fmt(SCREENS.length)} màn tới được, 0 ngõ cụt, ${fmt(ms)} ms (${fmt(frames60, 1)} khung ở 60 Hz).`
+      );
+    } else {
+      hop.className = issues.length >= 3 ? 'ket hong' : 'ket luu-y';
+      hop.textContent = UX.t('Issues found: ', 'Phát hiện lỗi: ') + issues.join(' · ');
+    }
+
+    // Graph audit table
+    const tbody = UX.$('#bang-do-thi');
+    tbody.innerHTML = '';
+    SCREENS.forEach((s) => {
+      const tr = document.createElement('tr');
+      const edges = g[s].map((e) => e.to).join(', ') || UX.t('none', 'không có');
+      const clicks = dist.has(s) ? fmt(dist.get(s)) : UX.t('unreachable', 'không tới được');
+      let badgeCls = 'tag-trang-thai';
+      let badgeTxt = UX.t('OK', 'Ổn');
+      if (!seen.has(s)) { badgeCls += ' loi'; badgeTxt = UX.t('Unreachable', 'Không tới được'); }
+      else if (g[s].length === 0) { badgeCls += ' loi'; badgeTxt = UX.t('Dead end', 'Ngõ cụt'); }
+      else if (s === 'ConfirmOverlay' && !S.overlayDismiss) { badgeCls += ' canh'; badgeTxt = UX.t('No dismiss', 'Thiếu nút đóng'); }
+      else if (s === 'Detail' && !S.hasBack) { badgeCls += ' canh'; badgeTxt = UX.t('No Back', 'Thiếu Quay lại'); }
+
+      tr.innerHTML = `<td><code>${s}</code></td><td>${edges}</td><td class="so">${clicks}</td><td><span class="${badgeCls}">${badgeTxt}</span></td>`;
+      tbody.append(tr);
+    });
+
+    if (S.graded) runGrader();
+  }
+
+  function syncControls() {
+    UX.$('#ck-back').checked = S.hasBack;
+    UX.$('#ck-return').checked = S.hasReturn;
+    UX.$('#ck-dismiss').checked = S.overlayDismiss;
+    UX.$('#ck-error').checked = S.hasErrorPath;
+    UX.$('#chon-kieu').value = S.transition;
+    UX.$('#chon-ten').value = S.layerName;
+    UX.$('#thanh-ms').value = String(S.duration);
+    UX.$('#chon-easing').value = S.easing;
+    UX.$('#nut-hong').setAttribute('aria-pressed', String(S.preset === 'broken'));
+    UX.$('#nut-sua').setAttribute('aria-pressed', String(S.preset === 'fixed'));
+    UX.$('#nut-tuong-tac').setAttribute('aria-pressed', String(S.mode === 'interact'));
+    UX.$('#nut-binh-luan').setAttribute('aria-pressed', String(S.mode === 'comment'));
+  }
+
+  function applyPreset(kind) {
+    S.preset = kind;
+    S.screen = 'Rooms';
+    S.lastPrev = null;
+    S.note = '';
+    S.lastAnimNote = '';
+    if (kind === 'broken') {
+      S.hasBack = false;
+      S.hasReturn = false;
+      S.overlayDismiss = false;
+      S.hasErrorPath = false;
+      S.transition = 'smart';
+      S.layerName = 'RoomCard_copy';
+      S.duration = 650;
+      S.easing = 'linear';
+    } else {
+      S.hasBack = true;
+      S.hasReturn = true;
+      S.overlayDismiss = true;
+      S.hasErrorPath = true;
+      S.transition = 'smart';
+      S.layerName = 'RoomCard';
+      S.duration = 220;
+      S.easing = 'ease-out';
+    }
+    syncControls();
+    renderStage(null);
+    renderMetrics();
+  }
+
+  function runGrader() {
+    S.graded = true;
+    const { unreachable, deadEnds } = auditGraph();
+    const checks = [
+      {
+        ok: unreachable.length === 0,
+        label: UX.t('All 5 screens are reachable (error path wired)', 'Cả 5 màn đều tới được (đã nối nhánh lỗi)'),
+      },
+      {
+        ok: deadEnds.length === 0 && S.hasBack,
+        label: UX.t('0 dead ends and Back works on Detail', '0 ngõ cụt và nút Quay lại trên Detail hoạt động'),
+      },
+      {
+        ok: S.overlayDismiss,
+        label: UX.t('Confirmation overlay closes on outside click / Cancel', 'Lớp phủ xác nhận đóng được khi bấm ngoài hoặc Huỷ'),
+      },
+      {
+        ok: S.transition === 'smart' && S.layerName === 'RoomCard',
+        label: UX.t('Smart Animate achieves 100% match on RoomCard/Cover', 'Smart Animate đạt 100% khớp trên RoomCard/Cover'),
+      },
+      {
+        ok: effectiveMs() >= 150 && effectiveMs() <= 300 && S.easing === 'ease-out' && S.pins.length >= 1,
+        label: UX.t('Timing 150 to 300 ms with ease-out + at least 1 review pin', 'Thời lượng 150 đến 300 ms kèm ease-out + ít nhất 1 ghim bình luận'),
+      },
+    ];
+
+    const passed = checks.filter((c) => c.ok).length;
+    const ket = UX.$('#ket-cham');
+    ket.className = 'ket-cham ' + (passed === checks.length ? 'ket' : 'ket luu-y');
+    ket.textContent = passed === checks.length
+      ? UX.t(`Passed ${fmt(passed)} / ${fmt(checks.length)} checks! This prototype is ready to share for feedback.`, `Đạt ${fmt(passed)} / ${fmt(checks.length)} tiêu chí! Prototype này đã đủ chuẩn gửi lấy góp ý.`)
+      : UX.t(`Score: ${fmt(passed)} / ${fmt(checks.length)}. Fix the remaining items below and check again.`, `Điểm hiện tại: ${fmt(passed)} / ${fmt(checks.length)}. Sửa các mục chưa đạt bên dưới rồi chấm lại.`);
+
+    const ul = UX.$('#ds-cham');
+    ul.innerHTML = '';
+    checks.forEach((c) => {
+      const li = document.createElement('li');
+      const s1 = document.createElement('span');
+      s1.textContent = c.label;
+      const s2 = document.createElement('span');
+      s2.className = 'tag-trang-thai' + (c.ok ? '' : ' loi');
+      s2.textContent = c.ok ? UX.t('Pass', 'Đạt') : UX.t('Fix', 'Cần sửa');
+      li.append(s1, s2);
+      ul.append(li);
+    });
+  }
+
+  function wire() {
+    UX.$('#nut-hong').addEventListener('click', () => applyPreset('broken'));
+    UX.$('#nut-sua').addEventListener('click', () => applyPreset('fixed'));
+    UX.$('#nut-tuong-tac').addEventListener('click', () => { S.mode = 'interact'; syncControls(); renderStage(null); });
+    UX.$('#nut-binh-luan').addEventListener('click', () => { S.mode = 'comment'; syncControls(); renderStage(null); });
+    UX.$('#nut-dat-lai').addEventListener('click', () => go('Rooms', false));
+    UX.$('#nut-chay-lai').addEventListener('click', () => {
+      if (!S.lastPrev) {
+        S.note = UX.t('No transition to replay yet. Click a button inside the prototype first.', 'Chưa có chuyển cảnh để chạy lại. Hãy bấm một nút trong màn hình trước.');
+        renderNote();
+        return;
+      }
+      S.note = '';
+      renderStage(S.lastPrev);
+    });
+    UX.$('#nut-them-bl').addEventListener('click', () => addPin(74, 34 + (S.pins.length * 11) % 45));
+
+    UX.$('#man-hinh').addEventListener('click', (e) => {
+      if (S.mode !== 'comment') return;
+      const r = e.currentTarget.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * 100;
+      const y = ((e.clientY - r.top) / r.height) * 100;
+      addPin(x, y);
+    });
+
+    const onEdit = () => {
+      S.preset = 'custom';
+      S.hasBack = UX.$('#ck-back').checked;
+      S.hasReturn = UX.$('#ck-return').checked;
+      S.overlayDismiss = UX.$('#ck-dismiss').checked;
+      S.hasErrorPath = UX.$('#ck-error').checked;
+      S.transition = UX.$('#chon-kieu').value;
+      S.layerName = UX.$('#chon-ten').value;
+      S.duration = Number(UX.$('#thanh-ms').value);
+      S.easing = UX.$('#chon-easing').value;
+      syncControls();
+      renderStage(null);
+      renderMetrics();
+    };
+
+    ['#ck-back', '#ck-return', '#ck-dismiss', '#ck-error', '#chon-kieu', '#chon-ten', '#chon-easing'].forEach((id) => {
+      UX.$(id).addEventListener('change', onEdit);
+    });
+    UX.$('#thanh-ms').addEventListener('input', onEdit);
+
+    UX.$('#nut-nap-de').addEventListener('click', () => {
+      S.pins = [];
+      S.graded = false;
+      UX.$('#ket-cham').className = 'ket luu-y ket-cham an';
+      UX.$('#ds-cham').innerHTML = '';
+      applyPreset('broken');
+    });
+    UX.$('#nut-cham').addEventListener('click', runGrader);
+
+    addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && S.screen === 'ConfirmOverlay') {
+        if (S.overlayDismiss) go('Detail', true);
+        else flashBlocked(UX.t('Overlay dismiss is off! Enable it so Escape and outside click close the sheet.', 'Đóng overlay đang tắt! Bật tuỳ chọn này để phím Escape và nền mờ đóng được bảng.'));
+      }
+    });
+
+    UX.khiDoiTieng(() => {
+      S.lastAnimNote = '';
+      S.note = '';
+      renderStage(null);
+      renderMetrics();
+    });
+
+    applyPreset('broken');
+  }
+
+  addEventListener('DOMContentLoaded', wire);
+})();
+</script>
+</body>
+</html>

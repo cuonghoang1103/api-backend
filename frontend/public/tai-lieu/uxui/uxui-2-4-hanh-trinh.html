@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.4 — Bản đồ hành trình và phát biểu vấn đề</title>
+<meta name="tieu-de-en" content="2.4 — Journey map and problem statement workbench">
+<meta name="tieu-de-vi" content="2.4 — Bàn thực hành bản đồ hành trình và phát biểu vấn đề">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.hang-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:0 0 var(--s4)}
+.kpi-grid{display:grid;gap:var(--s3) var(--s5);grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));padding:0 0 var(--s4);margin:0 0 var(--s4);border-bottom:1px solid var(--ke);align-items:start}
+.kpi-nhan{display:block;font-size:var(--c1);color:var(--phu);margin-bottom:var(--s1)}
+.kpi-gia{font-size:var(--c4);line-height:1.2}
+.kpi-phu{display:block;font-size:var(--c1);color:var(--phu);margin-top:var(--s1)}
+.kpi-canh{color:var(--canh)}
+.kpi-tot{color:var(--nhan)}
+.bieu-do-wrap{margin:0 0 var(--s3);overflow-x:auto}
+.bieu-do{display:block;width:100%;min-width:540px;height:auto}
+.stage-tabs{display:grid;gap:var(--s2);grid-template-columns:repeat(5,minmax(0,1fr));margin:0 0 var(--s4)}
+@media (max-width:700px){.stage-tabs{grid-template-columns:1fr}}
+.stage-tab{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:var(--s2) var(--s3);text-align:left;min-height:48px;line-height:1.3}
+.stage-tab .st-meta{font-size:13px;opacity:.85}
+.vach{padding-top:var(--s4);margin-top:var(--s4);border-top:1px solid var(--ke)}
+.bo-sua{display:grid;gap:var(--s3) var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));align-items:start}
+.bo-sua label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+.bo-sua .gia-tri{color:var(--chu)}
+.trich-dan{margin:var(--s3) 0 0;font-size:var(--c1);color:var(--phu)}
+.trich-dan strong{color:var(--chu)}
+.hmw-nhap{width:100%;margin:var(--s2) 0 var(--s3)}
+.hmw-mau{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s3)}
+.hmw-mau button{font-size:var(--c1);padding:0 var(--s3)}
+.nut-nho{min-height:44px;padding:0 var(--s3);font-size:var(--c1)}
+.cau-hoi{border:0;margin:0 0 var(--s4);padding:0 0 var(--s4);border-bottom:1px solid var(--ke)}
+.cau-hoi:last-of-type{border-bottom:0;padding-bottom:0}
+.cau-hoi legend{font-weight:620;font-size:var(--c2);margin-bottom:var(--s2);padding:0}
+.lua-chon{display:grid;gap:var(--s1)}
+.lua-chon label{display:flex;align-items:flex-start;gap:var(--s3);min-height:44px;padding:var(--s2) var(--s2);border-radius:6px;cursor:pointer}
+.lua-chon label:hover{background:var(--ma)}
+.lua-chon input[type=radio]{margin-top:4px;min-width:18px;min-height:18px;accent-color:var(--nhan)}
+.giai-thich{margin:var(--s2) 0 0;font-size:var(--c1)}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-4-hanh-trinh"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+<h1><span data-en>Journey map and problem statement workbench</span><span data-vi>Bàn thực hành bản đồ hành trình và phát biểu vấn đề</span></h1>
+<p class="phu"><span data-en>Compare a guessed happy path against evidence from five student sessions, adjust stage metrics live, lint How Might We prompts, and pick one problem for your sprint.</span><span data-vi>So sánh bản đồ đoán mò với dữ liệu từ năm buổi quan sát sinh viên, kéo số liệu từng bước theo thời gian thực, kiểm câu How Might We và chọn đúng một vấn đề cho sprint.</span></p>
+
+<section class="san" aria-label="Journey map workbench">
+  <div class="hang-nut" role="group" aria-label="Presets">
+    <button id="btn-hong" type="button" aria-pressed="false"><span data-en>Broken map (guessing)</span><span data-vi>Bản đồ hỏng (đoán mò)</span></button>
+    <button id="btn-chuan" type="button" aria-pressed="true"><span data-en>Fixed map (research evidence)</span><span data-vi>Bản đồ chuẩn (có bằng chứng)</span></button>
+  </div>
+
+  <div class="kpi-grid" aria-live="polite">
+    <div>
+      <span class="kpi-nhan"><span data-en>Emotional trough</span><span data-vi>Đáy cảm xúc</span></span>
+      <span id="kpi-day" class="so kpi-gia"></span>
+      <span id="kpi-day-phu" class="kpi-phu"></span>
+    </div>
+    <div>
+      <span class="kpi-nhan"><span data-en>Completion rate</span><span data-vi>Tỉ lệ hoàn tất</span></span>
+      <span id="kpi-xong" class="so kpi-gia"></span>
+      <span id="kpi-xong-phu" class="kpi-phu"></span>
+    </div>
+    <div>
+      <span class="kpi-nhan"><span data-en>Total median time</span><span data-vi>Tổng thời gian trung vị</span></span>
+      <span id="kpi-gio" class="so kpi-gia"></span>
+      <span id="kpi-gio-phu" class="kpi-phu"></span>
+    </div>
+    <div>
+      <span class="kpi-nhan"><span data-en>Map quality score</span><span data-vi>Điểm chất lượng bản đồ</span></span>
+      <span id="kpi-diem" class="so kpi-gia"></span>
+      <span id="kpi-diem-phu" class="kpi-phu"></span>
+    </div>
+  </div>
+
+  <div id="canh-bao-ban-do" class="ket" role="status"></div>
+
+  <div class="bieu-do-wrap">
+    <svg id="svg-curve" class="bieu-do" viewBox="0 0 900 185" role="group" aria-label="Emotion curve across five journey stages"></svg>
+  </div>
+
+  <div id="stage-tabs" class="stage-tabs" role="tablist" aria-label="Journey stages"></div>
+
+  <div class="vach">
+    <h3 id="ten-buoc-dang-chon"></h3>
+    <div class="bo-sua">
+      <label>
+        <span><span data-en>Emotion score (-2 to +2)</span><span data-vi>Điểm cảm xúc (-2 tới +2)</span>: <strong id="v-emo" class="so gia-tri"></strong></span>
+        <input id="in-emo" type="range" min="-2" max="2" step="0.1">
+      </label>
+      <label>
+        <span><span data-en>Median time (seconds)</span><span data-vi>Thời gian trung vị (giây)</span>: <strong id="v-sec" class="so gia-tri"></strong></span>
+        <input id="in-sec" type="range" min="10" max="180" step="5">
+      </label>
+      <label>
+        <span><span data-en>Users stuck (out of 5)</span><span data-vi>Số người khựng lại (/5)</span>: <strong id="v-stuck" class="so gia-tri"></strong></span>
+        <input id="in-stuck" type="range" min="0" max="5" step="1">
+      </label>
+      <label>
+        <span><span data-en>Users dropped (out of 5)</span><span data-vi>Số người bỏ cuộc (/5)</span>: <strong id="v-drop" class="so gia-tri"></strong></span>
+        <input id="in-drop" type="range" min="0" max="5" step="1">
+      </label>
+      <label>
+        <span><span data-en>Estimated effort (days)</span><span data-vi>Công sức dự kiến (ngày)</span>: <strong id="v-eff" class="so gia-tri"></strong></span>
+        <input id="in-eff" type="range" min="0.5" max="5" step="0.5">
+      </label>
+    </div>
+    <div class="hang-nut" style="margin-top:var(--s3);margin-bottom:0">
+      <button id="btn-quote" type="button" class="nut-nho" aria-pressed="true"></button>
+    </div>
+    <p id="dong-bang-chung" class="trich-dan"></p>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="t2">
+  <h2 id="t2"><span data-en>Priority table, problem statement, and HMW linter</span><span data-vi>Bảng ưu tiên, phát biểu vấn đề và bộ kiểm HMW</span></h2>
+  <p class="phu"><span data-en>Score = (Severity × Frequency) / Effort. Toggle which problems enter your 3-day sprint and inspect the focus verdict.</span><span data-vi>Điểm = (Mức nghiêm trọng × Tần suất) / Công sức. Bật chọn các vấn đề đưa vào sprint 3 ngày và xem đánh giá độ tập trung.</span></p>
+  <div class="cuon">
+    <table>
+      <thead>
+        <tr>
+          <th><span data-en>Rank</span><span data-vi>Hạng</span></th>
+          <th><span data-en>Stage &amp; pain point</span><span data-vi>Bước &amp; điểm đau</span></th>
+          <th><span data-en>Severity</span><span data-vi>Nghiêm trọng</span></th>
+          <th><span data-en>Frequency</span><span data-vi>Tần suất</span></th>
+          <th><span data-en>Effort</span><span data-vi>Công sức</span></th>
+          <th><span data-en>Score</span><span data-vi>Điểm</span></th>
+          <th><span data-en>Sprint</span><span data-vi>Chọn sprint</span></th>
+        </tr>
+      </thead>
+      <tbody id="bang-uu-tien"></tbody>
+    </table>
+  </div>
+  <div id="ket-sprint" class="ket" style="margin-top:var(--s3)"></div>
+
+  <div class="vach">
+    <h3><span data-en>Generated problem statement (from your #1 picked stage)</span><span data-vi>Phát biểu vấn đề rút ra (từ bước ưu tiên #1 bạn chọn)</span></h3>
+    <p id="phat-bieu-text"></p>
+    <p id="phat-bieu-so" class="phu"></p>
+  </div>
+
+  <div class="vach">
+    <h3><span data-en>How Might We (HMW) scope linter</span><span data-vi>Bộ kiểm tầm câu hỏi How Might We (HMW)</span></h3>
+    <div class="hmw-mau" role="group" aria-label="Sample HMW prompts">
+      <button type="button" data-hmw="broad"><span data-en>Sample: Too broad</span><span data-vi>Mẫu: Quá rộng</span></button>
+      <button type="button" data-hmw="narrow"><span data-en>Sample: Solution-baked</span><span data-vi>Mẫu: Gài sẵn giải pháp</span></button>
+      <button type="button" data-hmw="blame"><span data-en>Sample: Blames user</span><span data-vi>Mẫu: Đổ lỗi người dùng</span></button>
+      <button type="button" data-hmw="good"><span data-en>Sample: Well-scoped</span><span data-vi>Mẫu: Vừa tầm</span></button>
+    </div>
+    <label for="in-hmw" class="phu" style="display:block;font-size:var(--c1)"><span data-en>Edit or type your own How Might We prompt:</span><span data-vi>Sửa hoặc tự gõ câu How Might We của bạn:</span></label>
+    <input id="in-hmw" class="hmw-nhap" type="text">
+    <div id="ket-hmw" class="ket" role="status"></div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="t3">
+  <h2 id="t3"><span data-en>Self-graded challenge (3 questions)</span><span data-vi>Thử thách tự chấm (3 câu)</span></h2>
+  <p class="phu"><span data-en>Apply journey-map evidence, HMW calibration, and single-problem focus to three short cases.</span><span data-vi>Áp dụng bằng chứng bản đồ hành trình, chuẩn viết HMW và nguyên tắc chọn một vấn đề cho ba tình huống ngắn.</span></p>
+  <form id="form-quiz">
+    <fieldset class="cau-hoi">
+      <legend><span data-en>1. Five students test a lab-submission portal. Step 1 (Home) has emotion +1.2 and 0 drop-offs, though 2 students say the banner looks dated. Step 3 (Upload zip) has emotion -1.5, 140 s median time, and 3/5 quit after a silent timeout. Which problem enters this sprint?</span><span data-vi>1. Năm sinh viên thử cổng nộp bài lab. Bước 1 (Trang chủ) cảm xúc +1,2 và 0 người bỏ, chỉ có 2 bạn chê banner hơi cũ. Bước 3 (Tải file zip) cảm xúc -1,5, trung vị 140 giây, và 3/5 bỏ cuộc vì hết giờ không báo lỗi. Vấn đề nào vào sprint này?</span></legend>
+      <div class="lua-chon">
+        <label><input type="radio" name="q1" value="a"><span><span data-en>Redesign the homepage banner so first impressions improve.</span><span data-vi>Thiết kế lại banner trang chủ để ấn tượng đầu tốt hơn.</span></span></label>
+        <label><input type="radio" name="q1" value="b"><span><span data-en>Fix Step 3 upload timeout feedback and recovery, because it has the emotional trough (-1.5) and 3/5 abandonment.</span><span data-vi>Sửa phản hồi hết giờ và khôi phục ở Bước 3, vì đây là đáy cảm xúc (-1,5) và làm 3/5 bỏ cuộc.</span></span></label>
+        <label><input type="radio" name="q1" value="c"><span><span data-en>Fix both the banner and Step 3, plus add dark mode in the same 3-day sprint.</span><span data-vi>Sửa cả banner, Bước 3 và thêm dark mode trong cùng sprint 3 ngày.</span></span></label>
+      </div>
+      <p id="gt-q1" class="giai-thich phu"></p>
+    </fieldset>
+
+    <fieldset class="cau-hoi">
+      <legend><span data-en>2. Which How Might We prompt is scoped cleanly without smuggling in a specific UI widget?</span><span data-vi>2. Câu How Might We nào mở đúng tầm mà không lén gài sẵn một widget UI cụ thể?</span></legend>
+      <div class="lua-chon">
+        <label><input type="radio" name="q2" value="a"><span><span data-en>How might we make the student portal experience better overall?</span><span data-vi>Làm sao để trải nghiệm cổng sinh viên nói chung tốt hơn?</span></span></label>
+        <label><input type="radio" name="q2" value="b"><span><span data-en>How might we add a sticky progress modal and AI assistant to the upload page?</span><span data-vi>Làm sao để thêm modal tiến độ cố định và trợ lý AI vào trang tải file?</span></span></label>
+        <label><input type="radio" name="q2" value="c"><span><span data-en>How might we keep students informed during slow uploads and let them recover without re-selecting files?</span><span data-vi>Làm sao để sinh viên biết rõ tiến trình khi tải chậm và khôi phục được mà không phải chọn lại file?</span></span></label>
+      </div>
+      <p id="gt-q2" class="giai-thich phu"></p>
+    </fieldset>
+
+    <fieldset class="cau-hoi">
+      <legend><span data-en>3. Your teammate brings a 5-stage journey map drawn in 15 minutes from memory. Every stage matches a React route, and there are no quotes or timings. What is the best next step?</span><span data-vi>3. Bạn cùng nhóm vẽ xong bản đồ hành trình 5 bước trong 15 phút bằng trí nhớ. Mỗi bước khớp đúng một route React, không có trích dẫn hay số giây. Bước tiếp theo tốt nhất là gì?</span></legend>
+      <div class="lua-chon">
+        <label><input type="radio" name="q3" value="a"><span><span data-en>Mark every stage as an unverified assumption, watch 3 to 5 real users do the task, and add off-screen steps plus measured friction.</span><span data-vi>Đánh dấu các bước là giả định chưa kiểm, quan sát 3 tới 5 người dùng thật làm tác vụ, rồi bổ sung bước ngoài màn hình và số đo ma sát.</span></span></label>
+        <label><input type="radio" name="q3" value="b"><span><span data-en>Turn the map directly into a Jira backlog so coding starts today.</span><span data-vi>Chuyển thẳng bản đồ thành backlog Jira để bắt đầu code hôm nay.</span></span></label>
+        <label><input type="radio" name="q3" value="c"><span><span data-en>Expand the map to 14 stages covering every click and hover state.</span><span data-vi>Mở rộng bản đồ thành 14 bước cho mọi cú bấm và trạng thái di chuột.</span></span></label>
+      </div>
+      <p id="gt-q3" class="giai-thich phu"></p>
+    </fieldset>
+
+    <div class="hang-nut">
+      <button id="btn-cham" type="submit" class="chinh"><span data-en>Check answers</span><span data-vi>Chấm bài</span></button>
+      <button id="btn-lam-lai" type="button"><span data-en>Reset quiz</span><span data-vi>Làm lại</span></button>
+    </div>
+    <div id="ket-quiz" class="ket" hidden role="status"></div>
+  </form>
+</section>
+</main>
+<script>
+(() => {
+  const FIXED_STAGES = [
+    {
+      id: 1,
+      nameEn: '1. Trigger', nameVi: '1. Khởi phát',
+      painEn: 'Minor visual plainness on room cards', painVi: 'Thẻ phòng nhìn hơi đơn giản',
+      quoteEn: 'P1: "I clicked the library link from our group chat right before class."',
+      quoteVi: 'P1: "Mình bấm link thư viện từ nhóm chat ngay trước giờ học."',
+      guessEn: 'Team guess: "Users think the cards look boring."',
+      guessVi: 'Nhóm đoán: "Chắc người dùng thấy thẻ phòng hơi chán."',
+      emo: 1.0, sec: 20, stuck: 0, drop: 0, eff: 2.0, hasQuote: true, picked: false
+    },
+    {
+      id: 2,
+      nameEn: '2. Find slot', nameVi: '2. Tìm giờ trống',
+      painEn: 'No time-slot filter; must open 8 room cards one by one',
+      painVi: 'Thiếu lọc theo khung giờ; phải mở từng thẻ trong 8 phòng',
+      quoteEn: 'P3: "I opened eight rooms just to find one free at 14:00 tomorrow."',
+      quoteVi: 'P3: "Mình mở tận tám phòng mới tìm được phòng trống lúc 14:00 ngày mai."',
+      guessEn: 'Team guess: "Browsing a short list is fast enough."',
+      guessVi: 'Nhóm đoán: "Danh sách ngắn nên lướt tìm chắc nhanh thôi."',
+      emo: -0.8, sec: 115, stuck: 5, drop: 1, eff: 3.0, hasQuote: true, picked: false
+    },
+    {
+      id: 3,
+      nameEn: '3. Enter 4 IDs', nameVi: '3. Nhập 4 mã SV',
+      painEn: 'Form wipes all 4 student IDs when 1 field has a trailing space',
+      painVi: 'Form xoá sạch cả 4 mã sinh viên khi 1 ô dư dấu cách',
+      quoteEn: 'P2: "I typed four teammate IDs twice and it cleared every single field."',
+      quoteVi: 'P2: "Mình gõ bốn mã bạn cùng nhóm hai lần mà nó lại xoá trắng hết."',
+      guessEn: 'Team guess: "Standard form submit works fine."',
+      guessVi: 'Nhóm đoán: "Form gửi dữ liệu chuẩn chắc chạy ổn."',
+      emo: -1.5, sec: 95, stuck: 4, drop: 2, eff: 1.5, hasQuote: true, picked: true
+    },
+    {
+      id: 4,
+      nameEn: '4. Confirm', nameVi: '4. Xác nhận',
+      painEn: 'Vague confirmation screen with no copyable booking code',
+      painVi: 'Màn xác nhận chung chung, không có mã phòng để sao chép',
+      quoteEn: 'P4: "It said request received, so I checked my spam folder twice."',
+      quoteVi: 'P4: "Nó báo đã nhận yêu cầu nên mình phải lục hộp thư rác hai lần."',
+      guessEn: 'Team guess: "Email confirmation is plenty."',
+      guessVi: 'Nhóm đoán: "Gửi email xác nhận là đủ rồi."',
+      emo: -0.5, sec: 45, stuck: 2, drop: 0, eff: 1.0, hasQuote: true, picked: false
+    },
+    {
+      id: 5,
+      nameEn: '5. Check-in', nameVi: '5. Nhận phòng',
+      painEn: 'Must show email screenshot at library desk',
+      painVi: 'Phải mở ảnh chụp email ở quầy thư viện',
+      quoteEn: 'P5: "Once I had the room code, picking up the key took 30 seconds."',
+      quoteVi: 'P5: "Có mã phòng rồi thì ra quầy lấy chìa mất chừng 30 giây."',
+      guessEn: 'Team guess: "Outside the app, not our concern."',
+      guessVi: 'Nhóm đoán: "Ngoài app nên không cần quan tâm."',
+      emo: 1.0, sec: 30, stuck: 0, drop: 0, eff: 2.0, hasQuote: true, picked: false
+    }
+  ];
+
+  const BROKEN_STAGES = [
+    { ...FIXED_STAGES[0], emo: 0.2, sec: 40, stuck: 1, drop: 0, eff: 2.0, hasQuote: false, picked: true },
+    { ...FIXED_STAGES[1], emo: 0.8, sec: 35, stuck: 0, drop: 0, eff: 3.0, hasQuote: false, picked: true },
+    { ...FIXED_STAGES[2], emo: 0.6, sec: 40, stuck: 0, drop: 0, eff: 1.5, hasQuote: false, picked: false },
+    { ...FIXED_STAGES[3], emo: 1.0, sec: 20, stuck: 0, drop: 0, eff: 1.0, hasQuote: false, picked: true },
+    { ...FIXED_STAGES[4], emo: 1.2, sec: 25, stuck: 0, drop: 0, eff: 2.0, hasQuote: false, picked: false }
+  ];
+
+  const HMW_SAMPLES = {
+    broad: {
+      en: 'How might we make room booking better?',
+      vi: 'Làm sao để việc đặt phòng tốt hơn?'
+    },
+    narrow: {
+      en: 'How might we add an AI chatbot and regex modal for student IDs?',
+      vi: 'Làm sao để thêm chatbot AI và modal regex cho ô mã sinh viên?'
+    },
+    blame: {
+      en: 'How might we force careless students to read the formatting rules?',
+      vi: 'Làm sao để bắt sinh viên bất cẩn phải đọc kỹ luật nhập mã?'
+    },
+    good: {
+      en: 'How might we let a group confirm four members without losing work on one typo?',
+      vi: 'Làm sao để một nhóm xác nhận bốn thành viên mà không mất dữ liệu khi gõ nhầm một mã?'
+    }
+  };
+
+  let stages = FIXED_STAGES.map((s) => ({ ...s }));
+  let selectedIdx = 2;
+  let mode = 'fixed';
+  let hmwKey = 'good';
+  let customHmw = null;
+  let quizChecked = false;
+
+  const loc = () => (UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+  const fmt = (n, d = 0) => Number(n).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmtSigned = (n) => (n > 0 ? '+' : '') + fmt(n, 1);
+
+  const severityOf = (s) => {
+    if (s.drop >= 1 || s.emo <= -1.4) return 4;
+    if (s.emo <= -0.6 || s.stuck >= 4) return 3;
+    if (s.stuck >= 2 || s.emo < 0) return 2;
+    return 1;
+  };
+
+  const scoreOf = (s) => {
+    const sev = severityOf(s);
+    return (sev * s.stuck) / s.eff;
+  };
+
+  const lintHmw = (txt) => {
+    const clean = txt.trim();
+    const words = clean ? clean.split(/\s+/).length : 0;
+    const widgetRe = /(?<![\p{L}\p{N}_])(dropdowns?|modals?|popups?|chatbots?|tooltips?|sliders?|buttons?|nút(?!\s+thắt)|redesign|regex)(?![\p{L}\p{N}_])/iu;
+    const aiRe = /(?<![\p{L}\p{N}_])AI(?![\p{L}\p{N}_])/u;
+    const broadRe = /(?<![\p{L}\p{N}_])(better|nicer|easier|improve everything|tốt hơn|hay hơn|đẹp hơn)(?![\p{L}\p{N}_])/iu;
+    const blameRe = /(?<![\p{L}\p{N}_])(careless|lazy|force|stupid|bất cẩn|lười|bắt ép)(?![\p{L}\p{N}_])/iu;
+    if (words < 7) return { ok: false, kind: 'broad', words, msg: UX.t('Too short / broad: name the user pain and context (aim for 10 to 20 words).', 'Quá ngắn hoặc quá rộng: hãy nêu rõ điểm đau và bối cảnh (nên khoảng 10 tới 20 từ).') };
+    const wm = clean.match(widgetRe) || clean.match(aiRe);
+    if (wm) {
+      const m = wm[0];
+      return { ok: false, kind: 'narrow', words, msg: UX.t(`Too narrow (solution-baked): detected "${m}". Focus on the user outcome, not a specific UI widget.`, `Quá hẹp (gài sẵn giải pháp): phát hiện từ "${m}". Hãy tập trung vào kết quả của người dùng thay vì tên widget UI.`) };
+    }
+    if (blameRe.test(clean)) return { ok: false, kind: 'blame', words, msg: UX.t('Blames the user: reframe around how the system can prevent or absorb mistakes.', 'Đổ lỗi cho người dùng: hãy viết lại theo hướng hệ thống ngăn lỗi hoặc giúp sửa dễ dàng.') };
+    if (broadRe.test(clean)) return { ok: false, kind: 'broad', words, msg: UX.t('Too broad: replace vague words like "better" with the concrete pain observed in your map.', 'Quá rộng: thay chữ chung chung như "tốt hơn" bằng điểm đau cụ thể thấy trên bản đồ.') };
+    return { ok: true, kind: 'good', words, msg: UX.t(`Well-scoped (${fmt(words)} words): names a concrete barrier and leaves room for multiple design solutions.`, `Vừa tầm (${fmt(words)} từ): nêu rõ rào cản cụ thể và vẫn mở không gian cho nhiều hướng thiết kế.`) };
+  };
+
+  const drawSvg = (troughIdx) => {
+    const svg = UX.$('#svg-curve');
+    const ns = 'http://www.w3.org/2000/svg';
+    svg.innerHTML = '';
+    const mk = (tag, attrs, text) => {
+      const el = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+      if (text !== undefined) el.textContent = text;
+      return el;
+    };
+    const xs = [110, 285, 460, 635, 810];
+    const yFor = (e) => 85 - e * 30;
+    [-2, -1, 0, 1, 2].forEach((lv) => {
+      const y = yFor(lv);
+      svg.append(mk('line', { x1: 56, y1: y, x2: 865, y2: y, stroke: 'var(--ke)', 'stroke-width': lv === 0 ? 1.5 : 1, 'stroke-dasharray': lv === 0 ? '4 4' : '' }));
+      svg.append(mk('text', { x: 46, y: y + 4, 'text-anchor': 'end', fill: 'var(--phu)', 'font-size': 12 }, (lv > 0 ? '+' : '') + fmt(lv)));
+    });
+    const pts = stages.map((s, i) => `${xs[i]},${yFor(s.emo)}`).join(' ');
+    svg.append(mk('polyline', { points: pts, fill: 'none', stroke: 'var(--nhan)', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+    stages.forEach((s, i) => {
+      const x = xs[i], y = yFor(s.emo);
+      const isSel = i === selectedIdx;
+      const isBad = s.emo <= -1.0 || i === troughIdx && s.emo < 0;
+      const col = isBad ? 'var(--canh)' : 'var(--nhan)';
+      if (isSel) {
+        svg.append(mk('circle', { cx: x, cy: y, r: 13, fill: 'none', stroke: col, 'stroke-width': 2 }));
+      }
+      const g = mk('g', { tabindex: '0', role: 'button', 'data-focus-key': `svg-${i}`, 'aria-label': `${UX.lang === 'vi' ? s.nameVi : s.nameEn}: ${fmtSigned(s.emo)}`, style: 'cursor:pointer' });
+      g.append(mk('circle', { cx: x, cy: y, r: 7, fill: col, stroke: 'var(--mat)', 'stroke-width': 2 }));
+      g.append(mk('text', { x, y: y - 14, 'text-anchor': 'middle', fill: col, 'font-size': 13, 'font-weight': 650 }, fmtSigned(s.emo)));
+      g.append(mk('text', { x, y: 172, 'text-anchor': 'middle', fill: isSel ? 'var(--chu)' : 'var(--phu)', 'font-size': 13, 'font-weight': isSel ? 650 : 400 }, UX.lang === 'vi' ? s.nameVi : s.nameEn));
+      const select = () => { selectedIdx = i; render(); };
+      g.addEventListener('click', select);
+      g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(); } });
+      svg.append(g);
+    });
+  };
+
+  const render = () => {
+    const activeFocusKey = document.activeElement && document.activeElement.getAttribute
+      ? document.activeElement.getAttribute('data-focus-key')
+      : null;
+
+    UX.$('#btn-hong').setAttribute('aria-pressed', String(mode === 'broken'));
+    UX.$('#btn-chuan').setAttribute('aria-pressed', String(mode === 'fixed'));
+
+    let troughIdx = 0;
+    stages.forEach((s, i) => { if (s.emo < stages[troughIdx].emo) troughIdx = i; });
+    const trough = stages[troughIdx];
+    const totalSec = stages.reduce((a, s) => a + s.sec, 0);
+    const totalDrop = Math.min(5, stages.reduce((a, s) => a + s.drop, 0));
+    const completed = Math.max(0, 5 - totalDrop);
+    const compPct = (completed / 5) * 100;
+    const quotesCount = stages.filter((s) => s.hasQuote).length;
+    const pickedStages = stages.filter((s) => s.picked);
+    const hmwVal = customHmw !== null ? customHmw : HMW_SAMPLES[hmwKey][UX.lang];
+    const hmwCheck = lintHmw(hmwVal);
+
+    let health = 0;
+    health += Math.round((quotesCount / 5) * 35);
+    if (trough.emo <= -0.6) health += 20;
+    if (pickedStages.length === 1) health += 25;
+    else if (pickedStages.length === 2) health += 10;
+    if (hmwCheck.ok) health += 20;
+    const allGood = quotesCount === 5 && trough.emo <= -0.6 && pickedStages.length === 1 && hmwCheck.ok;
+
+    UX.$('#kpi-day').textContent = fmtSigned(trough.emo);
+    UX.$('#kpi-day').className = 'so kpi-gia ' + (trough.emo <= -1 ? 'kpi-canh' : '');
+    UX.$('#kpi-day-phu').textContent = UX.lang === 'vi' ? trough.nameVi : trough.nameEn;
+
+    UX.$('#kpi-xong').textContent = `${fmt(compPct)}%`;
+    UX.$('#kpi-xong').className = 'so kpi-gia ' + (compPct <= 50 ? 'kpi-canh' : 'kpi-tot');
+    UX.$('#kpi-xong-phu').textContent = UX.t(`${fmt(completed)} / 5 students finished`, `${fmt(completed)} / 5 sinh viên hoàn tất`);
+
+    UX.$('#kpi-gio').textContent = UX.t(`${fmt(totalSec / 60, 1)} min`, `${fmt(totalSec / 60, 1)} phút`);
+    UX.$('#kpi-gio-phu').textContent = UX.t(`${fmt(totalSec)} s across 5 stages`, `${fmt(totalSec)} giây qua 5 bước`);
+
+    UX.$('#kpi-diem').textContent = `${fmt(health)} / 100`;
+    UX.$('#kpi-diem').className = 'so kpi-gia ' + (allGood ? 'kpi-tot' : 'kpi-canh');
+    UX.$('#kpi-diem-phu').textContent = UX.t(`${fmt(quotesCount)}/5 stages cited · ${fmt(pickedStages.length)} sprint focus`, `${fmt(quotesCount)}/5 bước có trích dẫn · chọn ${fmt(pickedStages.length)} việc`);
+
+    const banner = UX.$('#canh-bao-ban-do');
+    if (allGood) {
+      banner.className = 'ket';
+      banner.textContent = UX.t(
+        'Evidence-backed map: quotes ground every stage, the trough is visible, HMW is open, and 1 focused problem is locked for the sprint.',
+        'Bản đồ có bằng chứng: các bước đều có trích dẫn, thấy rõ đáy cảm xúc, câu HMW mở đúng tầm và chỉ chốt 1 vấn đề trọng tâm cho sprint.'
+      );
+    } else {
+      banner.className = health >= 70 ? 'ket luu-y' : 'ket hong';
+      const issues = [];
+      if (quotesCount < 5) issues.push(UX.t(`${fmt(5 - quotesCount)} stages have no user quote`, `${fmt(5 - quotesCount)} bước thiếu trích dẫn người dùng`));
+      if (trough.emo > -0.6) issues.push(UX.t('flat happy path hides real drop-offs', 'đường cảm xúc phẳng che giấu điểm rớt thật'));
+      if (pickedStages.length !== 1) issues.push(UX.t(`${fmt(pickedStages.length)} problems picked (aim for 1)`, `đang chọn ${fmt(pickedStages.length)} vấn đề (nên chốt 1)`));
+      if (!hmwCheck.ok) issues.push(UX.t('HMW fails scope check', 'câu HMW chưa đạt tầm'));
+      banner.textContent = (health >= 70
+        ? UX.t('Almost ready: ', 'Gần đạt, còn thiếu: ')
+        : UX.t('Broken map signals: ', 'Dấu hiệu bản đồ hỏng: ')) + issues.join(' · ') + '.';
+    }
+
+    drawSvg(troughIdx);
+
+    const tabs = UX.$('#stage-tabs');
+    tabs.innerHTML = '';
+    stages.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'stage-tab';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('data-focus-key', `tab-${i}`);
+      b.setAttribute('aria-selected', String(i === selectedIdx));
+      b.setAttribute('aria-pressed', String(i === selectedIdx));
+      const nm = document.createElement('strong');
+      nm.textContent = UX.lang === 'vi' ? s.nameVi : s.nameEn;
+      const mt = document.createElement('span');
+      mt.className = 'st-meta so';
+      mt.textContent = `${fmtSigned(s.emo)} · ${fmt(s.sec)}s · ${fmt(s.drop)}/5`;
+      b.append(nm, mt);
+      b.addEventListener('click', () => { selectedIdx = i; render(); });
+      tabs.append(b);
+    });
+
+    const cur = stages[selectedIdx];
+    UX.$('#ten-buoc-dang-chon').textContent = UX.t(
+      `Inspect & edit: ${cur.nameEn}`,
+      `Xem và chỉnh: ${cur.nameVi}`
+    );
+    UX.$('#in-emo').value = cur.emo; UX.$('#v-emo').textContent = fmtSigned(cur.emo);
+    UX.$('#in-sec').value = cur.sec; UX.$('#v-sec').textContent = `${fmt(cur.sec)} s`;
+    UX.$('#in-stuck').value = cur.stuck; UX.$('#v-stuck').textContent = `${fmt(cur.stuck)} / 5`;
+    UX.$('#in-drop').value = cur.drop; UX.$('#v-drop').textContent = `${fmt(cur.drop)} / 5`;
+    UX.$('#in-eff').value = cur.eff; UX.$('#v-eff').textContent = UX.t(`${fmt(cur.eff, 1)} d`, `${fmt(cur.eff, 1)} ngày`);
+
+    const bq = UX.$('#btn-quote');
+    bq.setAttribute('aria-pressed', String(cur.hasQuote));
+    bq.textContent = cur.hasQuote
+      ? UX.t('Evidence: Real interview quote attached', 'Bằng chứng: Đã gắn trích dẫn phỏng vấn thật')
+      : UX.t('Evidence: Unverified team guess (click to verify)', 'Bằng chứng: Giả định nhóm tự đoán (bấm để gắn trích dẫn)');
+
+    const evP = UX.$('#dong-bang-chung');
+    evP.innerHTML = '';
+    const stTag = document.createElement('strong');
+    stTag.textContent = cur.hasQuote ? UX.t('Observed quote: ', 'Trích dẫn quan sát: ') : UX.t('Unverified guess: ', 'Giả định chưa kiểm: ');
+    evP.append(stTag, document.createTextNode(cur.hasQuote ? (UX.lang === 'vi' ? cur.quoteVi : cur.quoteEn) : (UX.lang === 'vi' ? cur.guessVi : cur.guessEn)));
+
+    const ranked = stages.map((s, idx) => ({ s, idx, sev: severityOf(s), freq: s.stuck, sc: scoreOf(s) })).sort((a, b) => b.sc - a.sc);
+    const tbody = UX.$('#bang-uu-tien');
+    tbody.innerHTML = '';
+    ranked.forEach((r, rankIdx) => {
+      const tr = document.createElement('tr');
+      const td1 = document.createElement('td'); td1.className = 'so'; td1.textContent = `#${fmt(rankIdx + 1)}`;
+      const td2 = document.createElement('td'); td2.textContent = `${UX.lang === 'vi' ? r.s.nameVi : r.s.nameEn}: ${UX.lang === 'vi' ? r.s.painVi : r.s.painEn}`;
+      const td3 = document.createElement('td'); td3.className = 'so'; td3.textContent = `${fmt(r.sev)} / 4`;
+      const td4 = document.createElement('td'); td4.className = 'so'; td4.textContent = `${fmt(r.freq)} / 5`;
+      const td5 = document.createElement('td'); td5.className = 'so'; td5.textContent = UX.t(`${fmt(r.s.eff, 1)} d`, `${fmt(r.s.eff, 1)} ng`);
+      const td6 = document.createElement('td'); td6.className = 'so'; td6.textContent = fmt(r.sc, 2);
+      const td7 = document.createElement('td');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nut-nho';
+      btn.setAttribute('data-focus-key', `pick-${r.idx}`);
+      btn.setAttribute('aria-pressed', String(r.s.picked));
+      btn.textContent = r.s.picked ? UX.t('Picked', 'Đã chọn') : UX.t('Pick', 'Chọn');
+      btn.addEventListener('click', () => { stages[r.idx].picked = !stages[r.idx].picked; mode = 'custom'; render(); });
+      td7.append(btn);
+      tr.append(td1, td2, td3, td4, td5, td6, td7);
+      tbody.append(tr);
+    });
+
+    const totalEff = pickedStages.reduce((a, s) => a + s.eff, 0);
+    const ketSp = UX.$('#ket-sprint');
+    if (pickedStages.length === 1 && totalEff <= 3) {
+      ketSp.className = 'ket';
+      ketSp.textContent = UX.t(
+        `Focused sprint: 1 primary problem selected (${fmt(totalEff, 1)} / ${fmt(3, 1)} sprint days). Clear target to sketch, code, and re-test.`,
+        `Sprint tập trung: chọn đúng 1 vấn đề chính (${fmt(totalEff, 1)} / ${fmt(3, 1)} ngày sprint). Đủ gọn để phác thảo, code và kiểm thử lại.`
+      );
+    } else if (pickedStages.length === 1 && totalEff > 3) {
+      ketSp.className = 'ket luu-y';
+      ketSp.textContent = UX.t(
+        `1 problem selected, but effort (${fmt(totalEff, 1)} d) exceeds a ${fmt(3, 1)}-day sprint. Slice a smaller first fix or split across two cycles.`,
+        `Đã chọn đúng 1 vấn đề, nhưng công sức (${fmt(totalEff, 1)} ngày) vượt khung sprint ${fmt(3, 1)} ngày. Hãy cắt nhỏ phần sửa đầu tiên hoặc chia làm hai nhịp.`
+      );
+    } else if (pickedStages.length === 0) {
+      ketSp.className = 'ket luu-y';
+      ketSp.textContent = UX.t('No problem selected yet. Pick the #1 ranked bottleneck to lock your sprint scope.', 'Chưa chọn vấn đề nào. Hãy chọn nút thắt hạng #1 để chốt phạm vi sprint.');
+    } else {
+      ketSp.className = 'ket hong';
+      ketSp.textContent = UX.t(
+        `Scope diluted: ${fmt(pickedStages.length)} problems selected (${fmt(totalEff, 1)} / ${fmt(3, 1)} sprint days). Trim back to 1 primary problem so you ship one complete fix.`,
+        `Phạm vi bị loãng: đang chọn ${fmt(pickedStages.length)} vấn đề (${fmt(totalEff, 1)} / ${fmt(3, 1)} ngày sprint). Hãy rút về 1 vấn đề chính để sửa dứt điểm.`
+      );
+    }
+
+    const topPicked = ranked.find((r) => r.s.picked);
+    const focusStage = (topPicked || ranked[0]).s;
+    const barrierEn = focusStage.hasQuote
+      ? `because ${focusStage.painEn.toLowerCase()} (${fmt(focusStage.stuck)}/5 stuck, emotion ${fmtSigned(focusStage.emo)})`
+      : `based on an unverified assumption ("${focusStage.painEn.toLowerCase()}", no quote yet)`;
+    const barrierVi = focusStage.hasQuote
+      ? `vì ${focusStage.painVi.toLowerCase()} (${fmt(focusStage.stuck)}/5 khựng, cảm xúc ${fmtSigned(focusStage.emo)})`
+      : `theo giả định chưa kiểm ("${focusStage.painVi.toLowerCase()}", thiếu trích dẫn)`;
+    const harmEn = focusStage.drop > 0
+      ? `causing ${fmt(focusStage.drop)}/5 students to quit (${fmt(focusStage.sec)}s median)`
+      : (focusStage.stuck > 0
+        ? `slowing ${fmt(focusStage.stuck)}/5 students to ${fmt(focusStage.sec)}s median`
+        : `with 0/5 drop-offs and ${fmt(focusStage.sec)}s median (no clear harm yet)`);
+    const harmVi = focusStage.drop > 0
+      ? `khiến ${fmt(focusStage.drop)}/5 bạn bỏ cuộc (trung vị ${fmt(focusStage.sec)} giây)`
+      : (focusStage.stuck > 0
+        ? `làm ${fmt(focusStage.stuck)}/5 bạn khựng lại (trung vị ${fmt(focusStage.sec)} giây)`
+        : `nhưng 0/5 bỏ cuộc, trung vị ${fmt(focusStage.sec)} giây (chưa rõ hậu quả)`);
+    const psEn = `Group leaders at ${focusStage.nameEn} need to book a room reliably, ${barrierEn}, ${harmEn}.`;
+    const psVi = `Trưởng nhóm ở bước ${focusStage.nameVi} cần đặt phòng trôi chảy, ${barrierVi}, ${harmVi}.`;
+    const psText = UX.lang === 'vi' ? psVi : psEn;
+    UX.$('#phat-bieu-text').textContent = psText;
+    const psWords = psText.trim().split(/\s+/).length;
+    const lenOk = psWords >= 25 && psWords <= 45;
+    const lenNote = lenOk
+      ? UX.t(`Length: ${fmt(psWords)} words (within 25–45 target)`, `Độ dài: ${fmt(psWords)} từ (đạt chuẩn 25–45 từ)`)
+      : UX.t(`Length: ${fmt(psWords)} words (outside 25–45 target)`, `Độ dài: ${fmt(psWords)} từ (ngoài khoảng 25–45 từ)`);
+    const evNote = !focusStage.hasQuote
+      ? UX.t('Unverified assumption (attach a real quote before locking).', 'Giả định chưa kiểm (hãy gắn trích dẫn thật trước khi chốt).')
+      : (focusStage.drop === 0 && focusStage.stuck === 0
+        ? UX.t('No observed friction or drop-off at this stage.', 'Chưa có ma sát hay hậu quả đo được ở bước này.')
+        : UX.t('Includes user, goal, observed barrier, and measurable harm.', 'Đủ 4 ô: người dùng, mục tiêu, rào cản quan sát được và hậu quả đo được.'));
+    UX.$('#phat-bieu-so').textContent = `${lenNote} · ${evNote}`;
+
+    const inHmw = UX.$('#in-hmw');
+    if (document.activeElement !== inHmw) inHmw.value = hmwVal;
+    UX.$$('.hmw-mau button').forEach((b) => b.setAttribute('aria-pressed', String(customHmw === null && b.dataset.hmw === hmwKey)));
+    const ketHmw = UX.$('#ket-hmw');
+    ketHmw.className = hmwCheck.ok ? 'ket' : 'ket hong';
+    ketHmw.textContent = hmwCheck.msg;
+
+    if (quizChecked) gradeQuiz(false);
+
+    if (activeFocusKey) {
+      const target = document.querySelector(`[data-focus-key="${activeFocusKey}"]`);
+      if (target && typeof target.focus === 'function') {
+        try { target.focus({ preventScroll: true }); } catch { target.focus(); }
+      }
+    }
+  };
+
+  UX.$('#btn-hong').addEventListener('click', () => {
+    stages = BROKEN_STAGES.map((s) => ({ ...s }));
+    mode = 'broken';
+    hmwKey = 'narrow';
+    customHmw = null;
+    selectedIdx = 0;
+    render();
+  });
+
+  UX.$('#btn-chuan').addEventListener('click', () => {
+    stages = FIXED_STAGES.map((s) => ({ ...s }));
+    mode = 'fixed';
+    hmwKey = 'good';
+    customHmw = null;
+    selectedIdx = 2;
+    render();
+  });
+
+  const bindRange = (id, key, parse) => {
+    UX.$(id).addEventListener('input', (e) => {
+      stages[selectedIdx][key] = parse(e.target.value);
+      mode = 'custom';
+      render();
+    });
+  };
+  bindRange('#in-emo', 'emo', parseFloat);
+  bindRange('#in-sec', 'sec', (v) => parseInt(v, 10));
+  bindRange('#in-stuck', 'stuck', (v) => parseInt(v, 10));
+  bindRange('#in-drop', 'drop', (v) => parseInt(v, 10));
+  bindRange('#in-eff', 'eff', parseFloat);
+
+  UX.$('#btn-quote').addEventListener('click', () => {
+    stages[selectedIdx].hasQuote = !stages[selectedIdx].hasQuote;
+    mode = 'custom';
+    render();
+  });
+
+  UX.$$('.hmw-mau button').forEach((b) => {
+    b.addEventListener('click', () => {
+      hmwKey = b.dataset.hmw;
+      customHmw = null;
+      render();
+    });
+  });
+
+  UX.$('#in-hmw').addEventListener('input', (e) => {
+    customHmw = e.target.value;
+    render();
+  });
+
+  const ANSWERS = { q1: 'b', q2: 'c', q3: 'a' };
+  const EXP = {
+    q1: {
+      en: 'Step 3 is a severity-4 blocker with the emotional trough (-1.5) and 3/5 abandonment. Cosmetic banner polish waits.',
+      vi: 'Bước 3 là lỗi chặn đứng mức 4 với đáy cảm xúc (-1,5) và 3/5 bỏ cuộc. Việc chỉnh banner thẩm mỹ để sau.'
+    },
+    q2: {
+      en: 'Option C states the concrete pain (silent timeout and losing selected files) without dictating a modal or AI widget.',
+      vi: 'Phương án C nêu rõ điểm đau cụ thể (chờ lâu không phản hồi và mất file đã chọn) mà không ép sẵn modal hay AI.'
+    },
+    q3: {
+      en: 'A map built from memory is a set of assumptions. Tag it, watch 3 to 5 real users, and capture off-screen friction first.',
+      vi: 'Bản đồ vẽ từ trí nhớ chỉ là giả định. Hãy gắn nhãn giả định, quan sát 3 tới 5 người dùng thật và ghi lại cả bước ngoài màn hình.'
+    }
+  };
+
+  const gradeQuiz = (markChecked = true) => {
+    if (markChecked) quizChecked = true;
+    const form = UX.$('#form-quiz');
+    let score = 0;
+    let answered = 0;
+    ['q1', 'q2', 'q3'].forEach((q) => {
+      const checked = form.querySelector(`input[name="${q}"]:checked`);
+      const out = UX.$(`#gt-${q}`);
+      if (!checked) {
+        out.textContent = UX.t('Not answered yet.', 'Chưa chọn đáp án.');
+        return;
+      }
+      answered++;
+      const ok = checked.value === ANSWERS[q];
+      if (ok) score++;
+      const prefix = ok ? UX.t('Correct: ', 'Đúng: ') : UX.t('Not quite: ', 'Chưa đúng: ');
+      out.textContent = prefix + EXP[q][UX.lang];
+    });
+    const box = UX.$('#ket-quiz');
+    box.hidden = false;
+    if (answered < 3) {
+      box.className = 'ket luu-y';
+      box.textContent = UX.t(`Answered ${fmt(answered)}/3. Complete all three questions to finish the check.`, `Đã chọn ${fmt(answered)}/3 câu. Hãy chọn đủ ba câu để chấm trọn.`);
+    } else if (score === 3) {
+      box.className = 'ket';
+      box.textContent = UX.t(`Score: ${fmt(score)}/3: Passed! You spotted the real trough, avoided widget smuggling, and caught a fictional map.`, `Điểm: ${fmt(score)}/3: Đạt! Bạn đã tìm đúng đáy cảm xúc, tránh gài widget vào HMW và nhận ra bản đồ vẽ từ trí nhớ.`);
+    } else {
+      box.className = 'ket hong';
+      box.textContent = UX.t(`Score: ${fmt(score)}/3: Review the feedback under each question and try again.`, `Điểm: ${fmt(score)}/3: Xem giải thích dưới mỗi câu rồi thử lại.`);
+    }
+  };
+
+  UX.$('#form-quiz').addEventListener('submit', (e) => { e.preventDefault(); gradeQuiz(true); });
+  UX.$('#btn-lam-lai').addEventListener('click', () => {
+    quizChecked = false;
+    UX.$('#form-quiz').reset();
+    ['q1', 'q2', 'q3'].forEach((q) => { UX.$(`#gt-${q}`).textContent = ''; });
+    UX.$('#ket-quiz').hidden = true;
+  });
+
+  UX.khiDoiTieng(render);
+  addEventListener('DOMContentLoaded', render);
+})();
+</script>
+</body></html>

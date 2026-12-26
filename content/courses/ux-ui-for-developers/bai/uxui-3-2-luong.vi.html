@@ -1,0 +1,239 @@
+<span class="eyebrow">Chương 3 · Bài 3.2</span>
+<h2>Luồng người dùng và luồng tác vụ: vẽ đủ lối đi trước khi code</h2>
+<p class="lead">Học xong bài này, bạn vẽ được ba luồng sản phẩm bằng bốn ký hiệu, bắt nhánh lỗi còn thiếu trước khi code, đếm đúng công sức người dùng và đưa luồng vào CSS. Ứng dụng thường gây ức chế khi việc hết phiên hoặc thẻ bị từ chối đẩy người dùng về trang trắng.</p>
+
+<h3>Chuyện nộp bài lúc 23 giờ 58</h3>
+<p>Hình dung bạn nộp tệp zip 12 MB trước hạn hai phút. Bạn dán link GitHub, gõ ghi chú rồi bấm Nộp bài. Phiên đăng nhập hết hạn nên API trả về HTTP 401, còn frontend gọi <code>navigate('/login')</code> không kèm địa chỉ quay lại. Đăng nhập xong, bạn rơi về trang chủ, tìm lại bài tập và thấy biểu mẫu trắng trơn.</p>
+<p>Từng màn hình đứng riêng đều ổn. Lỗi nằm ở <strong>đường nối giữa các màn hình</strong>, và vẽ rõ đường nối trước khi code là việc của luồng tác vụ và luồng người dùng.</p>
+
+<h3>1. Luồng tác vụ và luồng người dùng (khi nào vẽ cái nào)</h3>
+<p><strong>Luồng tác vụ (task flow)</strong> giống tuyến đường thẳng tắp lúc phố vắng và đèn xanh, chỉ vẽ một chuỗi suôn sẻ không nhánh rẽ. <strong>Luồng người dùng (user flow)</strong> là bản đồ đi làm thật, thêm điểm vào, nút quyết định (đã đăng nhập chưa?), vòng lặp và nhánh phục hồi. Cảm xúc thuộc <strong>bản đồ hành trình</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-4-hanh-trinh">Bài 2.4</a>). Cấu trúc trang nằm ở <strong>IA</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-1-ia">Bài 3.1</a>), còn phác thảo màn hình nằm ở <strong>wireframe</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-1-phac-thao">Bài 4.1</a>).</p>
+<table>
+<thead><tr><th>Sơ đồ</th><th>Thể hiện</th><th>Bỏ qua</th><th>Nên vẽ lúc nào</th></tr></thead>
+<tbody>
+<tr><td>Luồng tác vụ</td><td>Một chuỗi bước lý tưởng</td><td>Nhánh rẽ, đăng nhập, lỗi</td><td>5 phút đầu chốt tính năng</td></tr>
+<tr><td>Luồng người dùng</td><td>Điểm vào, nhánh rẽ, thử lại</td><td>Bố cục, phông chữ, màu</td><td>Trước khi code route hoặc state</td></tr>
+<tr><td>Wireflow</td><td>Khung màn hình kèm mũi tên</td><td>Màu hoàn thiện, câu chữ cuối</td><td>Màn hình có nhiều nút rẽ</td></tr>
+<tr><td>Bản đồ hành trình</td><td>Mục tiêu, bối cảnh, cảm xúc</td><td>Cú bấm và mã lỗi HTTP</td><td>Nghiên cứu ban đầu</td></tr>
+</tbody>
+</table>
+
+<h3>2. Bốn ký hiệu, áp vào ba luồng thật</h3>
+<p>Bỏ qua chuẩn UML nặng nề. Trên giấy, Excalidraw hay FigJam, dùng <strong>bốn ký hiệu</strong>: viên thuốc cho Bắt đầu/Kết thúc, chữ nhật cho Màn hình hoặc Hành động, hình thoi cho Quyết định (có/không), và chữ nhật viền đứt gắn nhãn "Lỗi" cho nhánh phục hồi về bước an toàn. Giữ mỗi sơ đồ dưới 12 đến 15 nút, dài hơn thì tách thành luồng con.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">Bắt đầu</span><span class="lz-t">Trang bảng giá</span><span class="lz-d">Bấm Nâng cấp. Giữ ý định qua <code>?next=/checkout/pro</code>.</span></div>
+<div class="lz-step"><span class="lz-k">Kiểm tra</span><span class="lz-t">Đã đăng nhập?</span><span class="lz-d">Có thì vào thanh toán. Chưa thì đăng nhập rồi quay về thanh toán.</span></div>
+<div class="lz-step"><span class="lz-k">Bước</span><span class="lz-t">Màn hình thanh toán</span><span class="lz-d">Tóm tắt gói kèm QR (0 ô) hoặc thẻ (3 ô). Không hỏi địa chỉ nhà.</span></div>
+<div class="lz-step"><span class="lz-k">Kiểm tra</span><span class="lz-t">Trừ tiền xong?</span><span class="lz-d">Có thì hiện biên nhận. Không thì thử lại tại chỗ hoặc đổi QR.</span></div>
+</div>
+<ul>
+  <li><strong>Đăng ký:</strong> Giữ bước đầu ở <strong>2 đến 3 ô bắt buộc</strong> (email và mật khẩu, hoặc OAuth) rồi dời hồ sơ phụ sang sau khi vào trang chính. Khi trùng email, ứng dụng phổ thông hiện nút "Đăng nhập" điền sẵn email thay vì điểm cụt. Vì báo "email đã tồn tại" làm lộ tài khoản tồn tại (account enumeration), sản phẩm nhạy cảm nên báo trung lập kèm lối đi tiếp và gửi email hướng dẫn.</li>
+  <li><strong>Mua gói Pro:</strong> Giữ gói qua đăng nhập bằng <code>?next=/checkout/pro</code>, chỉ chuyển tới <code>next</code> khi <code>new URL(next, location.origin).origin === location.origin</code> để chặn chuyển hướng mở (open redirect). Với khoá học số, bỏ địa chỉ giao hàng, giữ 3 ô thẻ (số, hạn, CVC) hoặc 0 ô khi quét QR. Giữ luồng trong <strong>2 đến 4 bước</strong> và giữ nguyên gói khi thẻ lỗi hay QR hết giờ.</li>
+  <li><strong>Nộp bài:</strong> Trình duyệt kiểm đuôi và dung lượng tối đa (ví dụ 10 MB) lúc chọn. Chỉ tệp là bắt buộc, còn link GitHub và ghi chú là tuỳ chọn. Khi rớt mạng tại chỗ, state còn nguyên nếu không gỡ form. Lỗi 401 gọi <code>navigate('/login')</code> sẽ gỡ form, nên lưu link, ghi chú vào <code>sessionStorage</code> rồi khôi phục khi quay lại. Tệp không lưu được vào <code>sessionStorage</code> nên cần chọn lại (hoặc dùng modal đăng nhập). Cuối luồng hiện biên nhận có giờ nộp.</li>
+</ul>
+
+<h3>3. Nhánh lỗi: không điểm cụt, không xoá dữ liệu</h3>
+<p>Điền nhầm một số ở quầy ngân hàng, nhân viên tử tế đưa lại tờ phiếu để bạn sửa ô đó thay vì xé bỏ rồi bắt xếp hàng lại. Mọi ranh giới ra ngoài (kiểm ô nhập, đăng nhập, API, thanh toán, tải tệp) là ngã rẽ bắt buộc. Mỗi nút lỗi đạt <strong>0 điểm cụt</strong> và <strong>0 lần xoá dữ liệu</strong>, không đá về <code>/</code>. Thử lại tốn <strong>tối đa 1 cú bấm</strong>. Xem trạng thái UI ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">Bài 3.3</a>, câu báo lỗi ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi">Bài 9.2</a>, phần mã ở <a href="/courses/web-foundations/learn?lessonSlug=wf-15-2-error-handling">Web Foundations 15.2</a> và <a href="/courses/react/learn?lessonSlug=rx-5-2-reducer">React 5.2</a>.</p>
+<table>
+<thead><tr><th>Điểm hay lỗi</th><th>Thói quen làm hỏng</th><th>Nhánh phục hồi bắt buộc</th></tr></thead>
+<tbody>
+<tr><td>Email đã tồn tại</td><td>Báo lỗi rồi đứng im</td><td>Nút Đăng nhập (hoặc để tránh lộ tài khoản tồn tại, báo trung lập và gửi email hướng dẫn)</td></tr>
+<tr><td>Hết phiên (401)</td><td>Đẩy sang <code>/login</code> rồi về <code>/</code></td><td>Lưu nháp vào <code>sessionStorage</code>, kiểm <code>?next=</code> nội bộ rồi quay lại (hoặc modal)</td></tr>
+<tr><td>Thẻ bị từ chối / QR hết giờ</td><td>Đẩy về Bảng giá</td><td>Ở lại Thanh toán, giữ gói, cho thử lại hoặc đổi QR</td></tr>
+<tr><td>Tệp quá nặng / rớt mạng</td><td>Báo trễ hoặc xoá form</td><td>Kiểm lúc chọn, nút Thử lại giữ ô đã nhập</td></tr>
+</tbody>
+</table>
+<p>Mô tả luồng trong <code>flow.json</code> gồm nút đầu <code>start</code> và tập <code>nodes</code>. Tuỳ loại, mỗi nút ghi <code>type</code> (<code>start</code>, <code>step</code>, <code>decision</code>, <code>error</code>, <code>end</code>), <code>next</code> (kế tiếp), <code>inputs</code> (ô bắt buộc), <code>failPoint</code> (điểm lỗi), <code>error</code> (nút lỗi), <code>recover</code> (quay về) và <code>preservesData</code> (giữ dữ liệu).</p>
+<pre><code class="language-json">{
+  "start": "assignment",
+  "nodes": {
+    "assignment": { "type": "start", "next": "pick_file" },
+    "pick_file": { "type": "step", "inputs": 1, "next": "upload", "failPoint": true, "error": "err_type" },
+    "err_type": { "type": "error", "recover": "pick_file", "preservesData": true },
+    "upload": { "type": "decision", "next": "done", "error": "err_net" },
+    "err_net": { "type": "error", "recover": "pick_file", "preservesData": true },
+    "done": { "type": "end" }
+  }
+}</code></pre>
+<p>Lưu <code>audit-flow.mjs</code> rồi chạy <code>node audit-flow.mjs flow.json</code> trước khi dựng giao diện.</p>
+<pre><code class="language-js">import fs from 'node:fs';
+const flow = JSON.parse(fs.readFileSync(process.argv[2] || 'flow.json', 'utf8'));
+let steps = 0, inputs = 0, missingError = 0, deadEnds = 0, dataLoss = 0;
+const seen = new Set();
+for (let id = flow.start; id &amp;&amp; !seen.has(id); id = flow.nodes[id]?.next) {
+  seen.add(id);
+  const n = flow.nodes[id];
+  if (n?.type === 'start' || n?.type === 'step') { steps += 1; inputs += n.inputs || 0; }
+}
+for (const n of Object.values(flow.nodes)) {
+  if ((n.failPoint || n.type === 'decision') &amp;&amp; !n.error) missingError += 1;
+  if (n.type === 'error') {
+    if (!n.recover) deadEnds += 1;
+    else if (!n.preservesData) dataLoss += 1;
+  }
+}
+console.log(`Steps: ${steps}\nInputs: ${inputs}\nMissingErr: ${missingError}\nDeadEnds: ${deadEnds}\nDataLoss: ${dataLoss}`);</code></pre>
+<p><strong>Thử làm sai xem sao:</strong> xoá <code>"recover": "pick_file",</code> (cả dấu phẩy) ở <code>err_net</code> rồi chạy <code>node audit-flow.mjs flow.json</code>, <code>DeadEnds</code> tăng từ 0 lên 1. Thêm lại <code>recover</code>, đổi <code>preservesData</code> thành <code>false</code> và chạy lại để thấy <code>DataLoss</code> lên 1, rồi đổi về <code>true</code>.</p>
+<p>Áp cùng luật soát đó cho sáu luồng trước/sau (mua Pro tính cho khách, bản sau gồm 2 ô đăng nhập và 3 ô thẻ), bản cũ lộ điểm cụt trùng email ở đăng ký cùng lỗi xoá dữ liệu ở mua Pro và nộp bài. Sửa sơ đồ giảm tổng ô bắt buộc từ 23 xuống 8 (còn 5 nếu mua Pro quét QR, xem <strong>Số đo cho người tò mò</strong>).</p>
+
+<h3>4. Đếm số bước: vì sao ma sát nhân dồn rất nhanh</h3>
+<p>Một trang nhồi 12 ô bắt buộc không phải "một bước". Thay vì đếm URL, đếm <strong>chi phí tương tác (interaction cost)</strong> gồm màn hình, ô bắt buộc và vòng rẽ thừa. Tác vụ chính nhắm <strong>2 đến 4 bước</strong> và <strong>tối đa 4 ô bắt buộc</strong>, càng ít càng tốt (mua Pro đã đăng nhập cần 3 ô thẻ hoặc 0 ô QR, khách thêm 2 ô đăng nhập).</p>
+<p>Mỗi bước thêm giống cánh cửa khoá dọc hành lang: nếu mỗi cửa chỉ giữ 90% số người, tám cửa nối tiếp vẫn khiến hơn nửa bỏ cuộc vì tỉ lệ rơi nhân dồn. Trong mô hình minh hoạ (không phải khảo sát), nếu mỗi bước giữ <code>r</code> (90%, hay 85% trên di động) thì <code>n</code> bước còn <code>r^n</code>. Ở mức 90% mỗi bước, 8 bước còn 43,0% tới đích. Rút xuống 4 bước, tỉ lệ lên 65,6%, tăng 52,4% tương đối (xem <strong>Số đo cho người tò mò</strong>).</p>
+<p>Muốn cắt bước mà vẫn an toàn, hãy bỏ ô chưa dùng, điền sẵn dữ liệu, dời hồ sơ phụ và kiểm lỗi tại chỗ. Sau phát hành, đo tỉ lệ rơi thật bằng phễu (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong">Bài 10.3</a>).</p>
+
+<h3>5. Chuyển luồng thành CSS thật (trước và sau)</h3>
+<p>Sơ đồ đẹp vẫn hỏng nếu CSS làm mờ bước hiện tại, code gỡ form khi lỗi, hoặc nút Quay lại sát nút Gửi. Thanh bước CSS giống bảng tuyến tàu điện trên cửa toa: gạch chân đậm báo ga hiện tại, còn thuộc tính trợ năng giúp trình đọc màn hình cho biết đâu là bước hiện tại khi người dùng đọc tới nó.</p>
+<pre><code class="language-css">/* TRƯỚC */
+.steps-bad { display: flex; gap: 6px; font-size: 12px; }
+.steps-bad .active { color: #0f6e56; }
+.actions-bad button { padding: 4px 8px; background: #eee; border: 1px solid #ccc; }
+
+/* SAU */
+:root {
+  --ke: #dcdcd3; --phu: #59625d; --nhan: #0f6e56; --chu: #1d2320;
+  --canh: #a33b1f; --canh-nen: #fbe9e2; --mat: #fff;
+}
+.flow-steps { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0; list-style: none; }
+.flow-step { padding: 6px 12px; border-bottom: 2px solid var(--ke); color: var(--phu); }
+.flow-step[aria-current="step"] { border-bottom: 2px solid var(--nhan); color: var(--chu); font-weight: 600; }
+.flow-step[data-state="error"] { border-bottom: 3px dashed var(--canh); color: var(--canh); font-weight: 600; }
+.flow-step[data-state="error"]::before { content: "Lỗi: "; }
+.flow-alert { background: var(--canh-nen); color: var(--chu); padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; }
+.flow-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 24px; }
+.flow-actions button { min-height: 44px; padding: 0 16px; border-radius: 8px; }
+.flow-actions .btn-primary { background: var(--nhan); color: var(--mat); font-weight: 600; border: 1px solid var(--nhan); }</code></pre>
+<p><code>aria-current="step"</code> giúp trình đọc màn hình nhận ra bước hiện tại. Vì <code>data-state="error"</code> chỉ định kiểu CSS, bước lỗi cần chữ "Lỗi" và viền đứt 3px thay vì chỉ đổi màu. Đặt <code>.flow-alert</code> (<code>role="alert"</code>) trước <code>&lt;form&gt;</code> không gỡ để giữ ô đã gõ, còn <code>justify-content: space-between</code> và <code>min-height: 44px</code> tránh chạm nhầm.</p>
+
+<h3>Mô phỏng tương tác: làm hỏng và sửa ba luồng thật</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body"><span class="lc-title">Bộ mô phỏng luồng và đếm bước</span><span class="lc-sub">Đi thử Đăng ký, Mua Pro và Nộp bài, giả lập lỗi và vượt qua thử thách chấm tự động</span></span>
+  <a class="lc-cta" href="/tai-lieu/uxui/uxui-3-2-luong.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<ol>
+  <li>Chọn <strong>Mua gói Pro</strong> ở <strong>Bản hỏng</strong>, tới Thanh toán và giả lập lỗi để thấy luồng đẩy về bước 1, tăng số lần mất dữ liệu.</li>
+  <li>Sang <strong>Bản đã sửa</strong>, kích hoạt lại lỗi để thấy gói còn nguyên với <code>0</code> mất dữ liệu, rồi kéo mức giữ chân từ <code>90%</code> xuống <code>85%</code>.</li>
+  <li>Xong <strong>Thử thách</strong> cuối trang, bấm <strong>Chấm bài</strong> tới khi năm lựa chọn đều đạt.</li>
+</ol>
+
+<h3>Hai cái bẫy lập trình viên hay dính</h3>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ code luồng suôn sẻ và quên địa chỉ quay lại.</strong> Dấu hiệu: thao tác cần đăng nhập đẩy khách qua <code>/login</code> rồi về <code>/</code>, hoặc API lỗi khoá cứng nút Gửi. Cách sửa: nối nhánh lỗi cho mọi nút xác thực, mạng và kiểm dữ liệu, truyền <code>?next=</code> qua đăng nhập và chỉ chuyển khi <code>new URL(next, location.origin).origin === location.origin</code>.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đếm URL thay vì đếm công sức người dùng.</strong> Dấu hiệu: trang nhồi 11 ô nhập, ô gõ lại mật khẩu và hộp thoại OTP bị gọi là "một bước". Cách sửa: đếm gộp ô bắt buộc, nút quyết định và số màn hình rồi cắt ô thừa (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form">Bài 9.3</a>).</p></div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): soát một luồng trong dự án của bạn</strong></p>
+<p>Xong bài này, bạn có sơ đồ sạch lỗi cho dự án (hoặc luồng mua Pro dưới đây), <code>flow.json</code> đạt kiểm tra Node, và kết quả thử Offline, 401 nếu có ứng dụng thật.</p>
+<ol>
+  <li>Chọn một luồng (đăng ký, thanh toán hay nộp bài) rồi vẽ bằng bốn ký hiệu Mục 2, hoặc dùng khung <code>flow.json</code> dưới đây.</li>
+  <li>Chuyển sơ đồ sang <code>flow.json</code> theo mẫu Mục 3 (nếu dùng khung dưới đây thì điền các chỗ <code>___</code>), rồi chạy <code>node audit-flow.mjs flow.json</code>.</li>
+  <li>Nếu có ứng dụng thật, bật <strong>Offline</strong> trong DevTools <strong>Network</strong> rồi gửi, sau đó xoá cookie thử <code>401</code> để ghi điểm cụt hay ô bị xoá.</li>
+  <li>Cắt ô nhập hay vòng thừa, nối phục hồi tại chỗ cho từng điểm lỗi rồi chạy lại kiểm tra.</li>
+</ol>
+<pre><code class="language-json">{
+  "start": "pricing",
+  "nodes": {
+    "pricing": { "type": "start", "next": "auth_check" },
+    "auth_check": { "type": "decision", "next": "login_return", "error": "err_auth" },
+    "err_auth": { "type": "error", "recover": "___", "preservesData": ___ },
+    "login_return": { "type": "step", "inputs": 2, "next": "pay_step", "failPoint": true, "error": "err_login" },
+    "err_login": { "type": "error", "recover": "login_return", "preservesData": true },
+    "pay_step": { "type": "step", "inputs": ___, "next": "charge", "failPoint": true, "error": "___" },
+    "err_net": { "type": "error", "recover": "pay_step", "preservesData": true },
+    "charge": { "type": "decision", "next": "done", "error": "err_card" },
+    "err_card": { "type": "error", "recover": "___", "preservesData": ___ },
+    "done": { "type": "end" }
+  }
+}</code></pre>
+<p><strong>Đạt khi:</strong> <code>node audit-flow.mjs flow.json</code> in <code>MissingErr: 0</code>, <code>DeadEnds: 0</code>, <code>DataLoss: 0</code> và <code>Steps</code> tối đa 4 (luồng riêng cắt ít nhất 2 ô hay vòng thừa). Nếu có ứng dụng thật, gửi lúc Offline hiện nút Thử lại giữ ô, còn 401 giữ nháp chữ và về trang cũ.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Thẻ bị từ chối khi thanh toán, người dùng ở lại màn hình nào? Mọi nút có cờ điểm lỗi đã chỉ tên nút lỗi chưa? Hết phiên qua đăng nhập thì dữ liệu đã gõ đi đâu nếu không lưu trước?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Với mỗi nút lỗi, tự hỏi người dùng quay về đâu và dữ liệu đã gõ có còn không. Bước thanh toán chỉ đếm ô bắt buộc, rồi xét bước này có thể hỏng vì nguyên nhân nào. Trên trình duyệt, giữ form lúc mất mạng, lưu nháp vào <code>sessionStorage</code> và kiểm tên miền quay lại.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Sáu chỗ trống: <code>err_auth</code> đặt <code>"recover": "login_return"</code>, <code>"preservesData": true</code>. <code>pay_step</code> đặt <code>"inputs": 3</code> (hoặc <code>0</code> nếu QR), <code>"error": "err_net"</code>. <code>err_card</code> đặt <code>"recover": "pay_step"</code>, <code>"preservesData": true</code>. Trình duyệt: giữ <code>&lt;form&gt;</code> lúc Offline kèm <code>.flow-alert</code> (<code>role="alert"</code>) có nút Thử lại. Lúc 401, lưu nháp vào <code>sessionStorage</code>, truyền <code>?next=</code> và chỉ chuyển khi <code>new URL(next, location.origin).origin === location.origin</code> rồi khôi phục.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><p>Tệp <code>flow.json</code> hoàn chỉnh (cắt 2 bước và 6 ô so với bản cũ):</p>
+<pre><code class="language-json">{
+  "start": "pricing",
+  "nodes": {
+    "pricing": { "type": "start", "next": "auth_check" },
+    "auth_check": { "type": "decision", "next": "login_return", "error": "err_auth" },
+    "err_auth": { "type": "error", "recover": "login_return", "preservesData": true },
+    "login_return": { "type": "step", "inputs": 2, "next": "pay_step", "failPoint": true, "error": "err_login" },
+    "err_login": { "type": "error", "recover": "login_return", "preservesData": true },
+    "pay_step": { "type": "step", "inputs": 3, "next": "charge", "failPoint": true, "error": "err_net" },
+    "err_net": { "type": "error", "recover": "pay_step", "preservesData": true },
+    "charge": { "type": "decision", "next": "done", "error": "err_card" },
+    "err_card": { "type": "error", "recover": "pay_step", "preservesData": true },
+    "done": { "type": "end" }
+  }
+}</code></pre>
+<p>Chạy <code>node audit-flow.mjs flow.json</code> in <code>Steps: 3</code>, <code>Inputs: 5</code>, <code>MissingErr: 0</code>, <code>DeadEnds: 0</code>, <code>DataLoss: 0</code>. Nếu có ứng dụng thật, kiểm tra Offline và 401 theo đúng hai cách ở Nấc 3.</p></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Bảng soát sáu luồng trước và sau:</p>
+<div class="out">Luồng               | Bước | Ô nhập | Thiếu nhánh lỗi | Điểm cụt | Mất dữ liệu | Đánh giá
+--------------------+------+--------+-----------------+----------+-------------+---------
+Đăng ký (trước)     |    5 |      8 |               2 |        1 |           0 | Chưa đạt
+Đăng ký (sau)       |    2 |      2 |               0 |        0 |           0 | Đạt
+Mua gói Pro (trước) |    5 |     11 |               2 |        0 |           1 | Chưa đạt
+Mua gói Pro (sau)   |    3 |      5 |               0 |        0 |           0 | Đạt
+Nộp bài (trước)     |    3 |      4 |               1 |        0 |           1 | Chưa đạt
+Nộp bài (sau)       |    2 |      1 |               0 |        0 |           0 | Đạt</div>
+<p>Mã Node và bảng tỉ lệ hoàn thành <code>r^n</code>:</p>
+<pre><code class="language-js">const pt = (x) =&gt; `${(x * 100).toFixed(1).replace('.', ',')}%`;
+console.log('Bước |   95% |   90% |   85% | Còn/1.000 (90%)');
+console.log('-----+-------+-------+-------+----------------');
+for (const n of [2, 3, 4, 5, 6, 8, 10]) {
+  const v = [0.95, 0.9, 0.85].map((r) =&gt; pt(r ** n).padStart(5)).join(' | ');
+  console.log(`${String(n).padStart(4)} | ${v} | ${String(Math.round(1000 * 0.9 ** n)).padStart(15)}`);
+}
+const a = 0.9 ** 8, b = 0.9 ** 4;
+console.log(`Rút từ 8 xuống 4 bước (mức 90%): ${pt(a)} lên ${pt(b)} (+${pt((b - a) / a)} tương đối).`);</code></pre>
+<div class="out">Bước |   95% |   90% |   85% | Còn/1.000 (90%)
+-----+-------+-------+-------+----------------
+   2 | 90,3% | 81,0% | 72,2% |             810
+   3 | 85,7% | 72,9% | 61,4% |             729
+   4 | 81,5% | 65,6% | 52,2% |             656
+   5 | 77,4% | 59,0% | 44,4% |             590
+   6 | 73,5% | 53,1% | 37,7% |             531
+   8 | 66,3% | 43,0% | 27,2% |             430
+  10 | 59,9% | 34,9% | 19,7% |             349
+Rút từ 8 xuống 4 bước (mức 90%): 43,0% lên 65,6% (+52,4% tương đối).</div>
+</details>
+
+<h3>Hỏi đáp khi đi làm</h3>
+<ul>
+  <li><strong>"Sao không mở Figma hay React làm luôn?"</strong> Dời ba ô vuông mất hai phút. Sửa lỗi thiếu đường quay lại sau 401 khi đã dựng bốn route và API mất cả ngày.</li>
+  <li><strong>"Cắt bước có bỏ luôn hộp thoại xác nhận?"</strong> Không. Cắt ma sát <em>thừa</em> (địa chỉ nhà cho khoá học số), giữ bước <em>an toàn</em> cho việc khó rút lại như trừ tiền hay xoá dữ liệu.</li>
+  <li><strong>"Nói sao trong buổi review khi thiếu nhánh lỗi?"</strong> Nêu gọn lỗi, hậu quả và lối thoát. Tiếng Anh: <em>"Before I start coding the Pro checkout route, can we agree on the recovery path if the session expires or the card fails, so users do not lose their selected plan?"</em></li>
+</ul>
+
+<h3>🗂 Thuật ngữ (EN - VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">task flow</span><span class="v">luồng tác vụ: đường thẳng suôn sẻ cho một việc, không nhánh rẽ.</span></div>
+  <div class="kv"><span class="k">user flow</span><span class="v">luồng người dùng: đường đi có điểm vào, quyết định và nhánh lỗi.</span></div>
+  <div class="kv"><span class="k">happy path</span><span class="v">luồng suôn sẻ: kịch bản lý tưởng khi mọi ô nhập và API đều thành công.</span></div>
+  <div class="kv"><span class="k">error branch</span><span class="v">nhánh lỗi: đường phục hồi khi kiểm ô, đăng nhập, mạng hay thanh toán gặp lỗi.</span></div>
+  <div class="kv"><span class="k">decision node</span><span class="v">nút quyết định: điểm rẽ có/không như trạng thái đăng nhập hay kết quả trừ tiền.</span></div>
+  <div class="kv"><span class="k">dead end</span><span class="v">điểm cụt: màn hình hay trạng thái lỗi không có lối đi tiếp.</span></div>
+  <div class="kv"><span class="k">interaction cost</span><span class="v">chi phí tương tác: tổng cú bấm, ô gõ, lần tải và quyết định để xong việc.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Vẽ <strong>luồng tác vụ</strong> trước, rồi mở rộng thành <strong>luồng người dùng</strong> đủ quyết định và nhánh phục hồi.</li>
+  <li>Bốn ký hiệu (Bắt đầu/Kết thúc, Bước, Quyết định, Lỗi) vẽ rõ đăng ký, mua Pro và nộp bài.</li>
+  <li>Mỗi điểm lỗi giữ 0 điểm cụt, 0 lần xoá dữ liệu và tối đa 1 cú bấm thử lại.</li>
+  <li>Đếm gộp màn hình, ô bắt buộc và vòng thừa vì thêm bước làm tỉ lệ rơi nhân dồn.</li>
+  <li>CSS cần biến <code>:root</code>, <code>aria-current="step"</code>, bước lỗi có chữ "Lỗi" kèm viền đứt, <code>role="alert"</code> trước form không gỡ, và hai nút đặt cách xa nhau, mỗi nút cao tối thiểu 44px.</li>
+</ul>
+<p><strong>Nguồn:</strong> Nielsen Norman Group (<code>nngroup.com</code>, User Flows, Task Flows, Interaction Cost) · Figma Help (<code>help.figma.com</code>, FigJam) · Material Design 3 (<code>m3.material.io</code>) · Apple HIG (<code>developer.apple.com</code>) · MDN Web Docs (<code>developer.mozilla.org</code>, HTML forms, <code>aria-current</code>).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 3.3: Thiết kế mọi trạng thái</span><span class="lc-sub">Màn hình rỗng, đang tải, lỗi, một phần và thành công trong từng bước</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/react/learn?lessonSlug=rx-7-2-layout" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">React 7.2: Layout, lỗi theo route và cổng đăng nhập</span><span class="lc-sub">Route cần đăng nhập và địa chỉ quay lại bằng React Router</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

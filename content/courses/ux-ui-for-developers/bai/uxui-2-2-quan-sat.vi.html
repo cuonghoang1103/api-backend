@@ -1,0 +1,273 @@
+<span class="eyebrow">Chương 2 · Bài 2.2</span>
+<h2>Quan sát, khảo sát và analytics như nghiên cứu</h2>
+<p class="lead">Xong bài này, bạn tự chạy buổi quan sát 15 phút, sửa câu khảo sát dẫn dắt, đọc phễu rơi rụng (funnel drop-off) cùng tín hiệu nhấp chuột, và che PII (thông tin định danh cá nhân: email, số điện thoại, họ tên) trước khi bật session replay (ghi phiên để phát lại). Phỏng vấn chỉ cho biết điều người dùng nhớ và đủ lịch sự để nói, còn ba công cụ này bắt lỗi giao diện miễn phí.</p>
+
+<h3>Một giao diện hỏng quen thuộc: thẻ giảm giá không ai bấm được</h3>
+<p>Bạn code xong trang đăng ký workshop, gửi link vào nhóm chat, bốn bạn thả tim khen gọn. Một tuần sau, cơ sở dữ liệu báo 120 người mở danh sách, 108 người tới trang đăng ký, nhưng chỉ 65 người hoàn tất mà chẳng ai phàn nàn.</p>
+<p>Bạn ngồi cạnh một bạn cùng lớp và giữ im lặng khi bạn ấy thử đăng ký. Giây thứ 8, bạn ấy bấm vào nhãn xanh <code>Student discount 20%</code>, vốn là thẻ <code>&lt;span&gt;</code> tĩnh, bấm thêm hai lần rồi gõ mã. Tiếp đó, bạn ấy bấm dồn ba lần vào nút "Apply" chỉ cao 28 px, không thấy phản hồi gì nên đóng tab. 20 giây ngồi xem thắng cả tuần đoán mò. Sau <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-1-phong-van">Bài 2.1</a> (phỏng vấn), bài này thêm ba công cụ ít tiền còn lại.</p>
+
+<h3>Bước 1: Ngồi xem bạn cùng lớp dùng app (quan sát)</h3>
+<p>Quan sát ngữ cảnh (contextual observation) là xem người thật làm việc trên bản chạy thử, ghi hành động thay vì hỏi ý kiến. Giống lúc xe máy kêu lạ, bạn chở thợ chạy một vòng để thợ tự nghe thay vì tả miệng. Ban đầu chỉ cần <strong>2–3 bạn cùng lớp</strong>, mỗi buổi <strong>10–15 phút</strong> là lộ phần lớn chỗ vướng. Kiểm thử prototype 5 người về sau xem <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">Bài 10.1</a>.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Giao mục tiêu</span><span class="lz-d">Không gợi ý cú bấm. Nói: "Đăng ký workshop React bằng mã sinh viên của bạn."</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Giữ im lặng</span><span class="lz-d">Đừng nói khi họ khựng, chỉ giúp nếu kẹt 20–30 giây.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Ghi mốc giờ</span><span class="lz-d">Ghi <code>00:08 dừng 4 giây ở nhãn</code>, không đoán ý. Quay màn hình cần xin phép.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Một câu chốt</span><span class="lz-d">Xong mới hỏi: "Lúc bấm vào đó, bạn nghĩ gì sẽ xảy ra?"</span></div>
+</div>
+<p>Chú ý bốn dấu hiệu: dừng quá <strong>3 giây</strong>, đi lùi (bấm Back hay cuộn lên xuống), bấm nhầm chữ tĩnh, và đi đường vòng (phóng to hay chép ra ghi chú). Nhắc họ mình kiểm giao diện chứ không kiểm người.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: nhảy vào chỉ giúp giữa chừng.</strong> Thấy họ khựng mà nói "Bấm nút xanh kia kìa" là bạn xoá lỗi cần tìm. Giữ im lặng trừ khi họ kẹt 20–30 giây.</p></div>
+
+<h3>Bước 2: Viết câu hỏi khảo sát không dẫn dắt</h3>
+<p>Quan sát cho biết <em>vì sao</em> vài người kẹt, khảo sát ngắn kiểm xem lỗi có lặp ở nhóm rộng hơn không. Hỏi "Phở ngon và quán sạch lắm phải không?" dính hai lỗi: khen sẵn làm khách ngại chê, còn gộp hai chuyện khiến chủ quán không biết sửa nước dùng hay lau sàn.</p>
+<p>Giữ bốn quy tắc: gói khảo sát trong <strong>5–7 câu</strong> (khoảng <strong>2–3 phút</strong>), dùng <strong>thang 5 mức đối xứng</strong> (hai tiêu cực, một trung lập, hai tích cực), neo tần suất vào <strong>khung thời gian cụ thể</strong> ("trong 7 ngày qua") và hỏi <strong>một ý mỗi câu</strong>.</p>
+<p>Hàm Node này dò trong <code>q.text</code> để tìm từ dẫn dắt và từ chỉ tần suất mơ hồ. Lỗi gộp hai ý ("and") và thang lệch được kiểm theo <code>topics</code>, <code>scale.pos</code>, <code>scale.neg</code>. Bộ lọc mẫu chỉ quét tiếng Anh. Viết tiếng Việt cần thêm <code>tuyệt vời</code>, <code>dễ dùng</code>, <code>nhanh</code>, <code>trực quan</code> vào <code>LEADING</code>, <code>thường xuyên</code> vào <code>VAGUE</code>, đổi điều kiện gộp ý thành <code>/(^|\s)(and|và)(\s|$)/i</code> (vì <code>\b</code> không khớp chữ có dấu) rồi vẫn rà tay:</p>
+<pre><code class="language-javascript">const LEADING = /\b(amazing|awesome|easy|fast|simple|intuitive|frustrating|terrible|love)\b/i;
+const VAGUE = /\b(often|usually|frequently|regularly|sometimes)\b/i;
+function lintSurvey(questions) {
+  return questions.map((q, idx) =&gt; {
+    const flags = [];
+    if (LEADING.test(q.text)) flags.push('leading-word');
+    if (/\band\b/i.test(q.text) &amp;&amp; q.topics &gt; 1) flags.push('double-barreled');
+    if (VAGUE.test(q.text)) flags.push('vague-frequency');
+    if (q.scale &amp;&amp; q.scale.pos !== q.scale.neg) flags.push('unbalanced-scale');
+    return { id: idx + 1, flags };
+  });
+}
+const before = [
+  { text: 'How easy and intuitive was our fast registration flow?', topics: 2, scale: { pos: 4, neg: 1 } },
+  { text: 'How often do you use the search filter?', topics: 1, scale: null },
+  { text: 'Would you recommend our amazing app to friends?', topics: 1, scale: { pos: 3, neg: 1 } },
+];
+console.log(lintSurvey(before));</code></pre>
+<p>Ba câu nháp dính 6 lỗi, ba bản sửa dưới đây về 0 lỗi:</p>
+<ul>
+<li><strong>Câu 1:</strong> Đổi thành "Bước nào khi đăng ký hôm nay mất thời gian nhất?"</li>
+<li><strong>Câu 2:</strong> Đổi thành "Trong 7 ngày qua, bạn dùng bộ lọc mấy lần?" (0, 1–2, 3–5, 6+).</li>
+<li><strong>Câu 3:</strong> Đổi thành "Thông tin học phí rõ tới đâu?" (thang 1 Rất khó hiểu tới 5 Rất rõ).</li>
+</ul>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: phần trăm to từ mẫu bé.</strong> Ghi "75% muốn dark mode" nghe rất to, nhưng với 12 bạn thì chỉ là 9 người. Hãy ghi số thật ("9 trên 12") và xem form nhỏ là manh mối.</p></div>
+
+<h3>Bước 3: Analytics, heatmap và session replay như nghiên cứu</h3>
+<p>Phễu analytics giống đồng hồ nước từng tầng: báo tầng hai mất 1/3 nước, còn quan sát là lên nhìn ống tìm vết nứt. Analytics chỉ <em>ở đâu</em> và <em>bao nhiêu</em> người bỏ đi, còn quan sát giải thích <em>vì sao</em>.</p>
+<p>Gắn <strong>3–5 sự kiện phễu chính</strong> thay vì 50 sự kiện nhiễu, kèm hai tín hiệu từ SDK. <strong>Dead click</strong> là bấm vào phần tử tĩnh mà DOM hay URL không đổi, như bấm công tắc vẽ trên tường. <strong>Rage click</strong> là bấm 3+ lần trong ~1 giây tại vùng ~30 px, như bấm dồn nút thang máy không sáng đèn. Đây là trích đoạn giả lập 120 phiên:</p>
+<pre><code class="language-javascript">// Trích đoạn từ script giả lập 120 phiên (khớp bảng số đo cuối bài)
+const sessions = Array.from({ length: 120 }, (_, i) =&gt; {
+  const step2 = i &lt; 108;
+  return {
+    deadClicks: step2 ? (i % 5 === 0 ? 2 : i % 3 === 0 ? 1 : 0) : 0,
+    rageClicks: step2 &amp;&amp; i &lt; 31 ? 1 : 0,
+  };
+});
+const deadTotal = sessions.reduce((a, x) =&gt; a + x.deadClicks, 0);
+const deadSessions = sessions.filter((x) =&gt; x.deadClicks &gt; 0).length;
+const rageSessions = sessions.filter((x) =&gt; x.rageClicks &gt; 0).length;
+console.log({ deadTotal, deadSessions, rageSessions });</code></pre>
+<p>Trong 120 phiên giả lập, 108 phiên vào Bước 2 (chi tiết và mã giảm). Từ đó sang thanh toán chỉ còn 72 phiên (rơi 33,3%), rồi 65 phiên xác nhận. Ở Bước 2, <code>.promo-pill</code> gom 72 dead click trên 50/108 phiên (46,3%), còn <code>#apply-coupon</code> dính rage click ở 31/108 phiên (28,7%), trung vị 40 giây. Đây là CSS và JS sửa hai lỗi đó:</p>
+<pre><code class="language-css">/* TRƯỚC: span tĩnh mang dáng nút; nút 28px chật và thiếu trạng thái bận */
+.promo-pill { display: inline-block; padding: 6px 12px; border: 1px solid #0f6e56;
+  border-radius: 999px; background: #e2f1ea; color: #0f6e56; cursor: pointer; }
+#apply-coupon { height: 28px; padding: 0 8px; }
+
+/* SAU: chữ tĩnh nhìn rõ là chữ tĩnh; nút 44px + kiểu dáng cho trạng thái bận từ JS */
+.promo-note { display: block; padding: 8px 12px; background: #eeede6;
+  color: #1d2320; border-radius: 6px; cursor: default; }
+#apply-coupon { min-height: 44px; min-width: 44px; padding: 0 16px; }
+#apply-coupon[aria-busy="true"] { opacity: 0.7; cursor: wait; }</code></pre>
+<pre><code class="language-javascript">const applyCoupon = () =&gt; new Promise((r) =&gt; {
+  console.log('gọi');
+  setTimeout(() =&gt; { console.log('xong'); r(); }, 2000);
+});
+const btn = document.querySelector('#apply-coupon');
+btn.addEventListener('click', async () =&gt; {
+  if (btn.getAttribute('aria-busy') === 'true') return;
+  btn.setAttribute('aria-busy', 'true');
+  btn.textContent = 'Đang kiểm tra...';
+  try { await applyCoupon(); } finally {
+    btn.removeAttribute('aria-busy');
+    btn.textContent = 'Áp mã giảm';
+  }
+});</code></pre>
+<p>Bỏ <code>cursor: pointer</code> và viền bo nút giúp chặn dead click. Đặt <code>#apply-coupon</code> tối thiểu 44×44 px giúp tránh bấm hụt (vượt WCAG 2.2 AA 2.5.8: 24×24 CSS px). JS đặt <code>aria-busy="true"</code>, chặn bấm lặp và đổi chữ "Đang kiểm tra..." giúp giảm rage click, nhất là trên màn cảm ứng nơi <code>cursor: wait</code> vô tác dụng.</p>
+<p><strong>Thử làm sai xem sao:</strong> Xoá dòng <code>if (btn.getAttribute('aria-busy') === 'true') return;</code>, mở Console và bấm nhanh ba lần. Bạn sẽ thấy ba dòng <code>gọi</code> chồng nhau, và chữ nút về "Áp mã giảm" trước khi đủ ba dòng <code>xong</code>. Xong việc nhớ trả dòng chốt chặn lại.</p>
+<p>Xem <a href="/courses/seo-analytics">SEO và Analytics</a> để cài GA4 cùng phễu, còn chỉ số UX như SUS (thang điểm khả dụng) ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong">Bài 10.3</a>.</p>
+
+<h3>Bước 4: Quyền riêng tư trong heatmap và session replay</h3>
+<p>Session replay ghi cây DOM và các thay đổi để phát lại như video, giống camera ở quầy thu ngân không được quay thấy bàn phím nhập PIN và mặt thẻ. Quên che ở trang thanh toán có thể lộ email, điện thoại, số thẻ hay họ tên sang bên thứ ba. Mặc định mỗi thư viện khác nhau: rrweb không tự che mọi input, còn Sentry Replay bật sẵn.</p>
+<ul>
+<li>Bật che mọi input trong cấu hình SDK, như <code>rrweb.record({ emit, maskAllInputs: true })</code> hay <code>replayIntegration({ maskAllInputs: true })</code> của Sentry.</li>
+<li>Che PII hiển thị như <code>.order-summary-name</code> bằng cơ chế sẵn (<code>rr-mask</code>, <code>data-sentry-mask</code>, <code>data-clarity-mask</code>) hay <code>data-replay-mask</code> kèm khai báo (<code>maskTextSelector: '[data-replay-mask]'</code> trong rrweb, vì chỉ gắn thuộc tính không che gì).</li>
+<li>Không ghi trang thanh toán và mật khẩu, xin đồng ý trước khi ghi, đặt hạn lưu ngắn theo chính sách nhóm và kiểm DevTools Network.</li>
+</ul>
+<pre><code class="language-javascript">function capture(list, maskAllInputs, maskAttrSelectors) {
+  let leaked = 0;
+  const out = list.map((f) =&gt; {
+    const shouldMask = (maskAllInputs &amp;&amp; f.tag === 'input') || maskAttrSelectors.has(f.selector);
+    const recorded = shouldMask ? '[MASKED]' : f.value;
+    if (f.pii &amp;&amp; recorded !== '[MASKED]') leaked++;
+    return { selector: f.selector, recorded, pii: f.pii };
+  });
+  return { leaked, piiTotal: list.filter((f) =&gt; f.pii).length, out };
+}</code></pre>
+<p>Khi chưa che, cả 5 trường PII mẫu (email, điện thoại, số thẻ, mật khẩu, <code>.order-summary-name</code>) đều lộ. Bật che mọi input kèm selector cho <code>.order-summary-name</code> đưa rò rỉ về 0, còn <code>#course-filter</code> vẫn ghi bình thường.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: tưởng che mật khẩu tự động là đủ.</strong> Công cụ hay ẩn <code>type="password"</code> nhưng vẫn quay email, điện thoại, ô góp ý và họ tên trên tóm tắt đơn. Bật che mọi input, gắn selector che PII hiển thị và tắt replay ở trang thẻ.</p></div>
+
+<h3>Khi nào dùng phương pháp nào</h3>
+<table>
+<thead><tr><th>Phương pháp</th><th>Câu hỏi tốt nhất</th><th>Chi phí và cỡ mẫu kinh nghiệm</th><th>Điểm mù chính</th></tr></thead>
+<tbody>
+<tr><td><strong>Quan sát</strong></td><td>Vì sao họ khựng hay đi vòng?</td><td>Miễn phí, 2–3 bạn, 10–15 phút</td><td>Không đo độ phổ biến</td></tr>
+<tr><td><strong>Khảo sát ngắn</strong></td><td>Lỗi có lặp ở nhóm rộng không?</td><td>Miễn phí, 5–7 câu, từ 20 lượt</td><td>Tự kể, câu lệch làm méo số</td></tr>
+<tr><td><strong>Analytics phễu</strong></td><td>Bước nào rơi, bao nhiêu?</td><td>Gói miễn phí, từ 100 phiên</td><td>Báo <em>ở đâu</em>, không báo <em>vì sao</em></td></tr>
+<tr><td><strong>Heatmap / replay</strong></td><td>Dead và rage click gom ở đâu?</td><td>Gói miễn phí, từ 50 phiên / trang</td><td>Lộ PII nếu quên che, 1 clip dễ nhiễu</td></tr>
+</tbody>
+</table>
+<p>Các mốc 20+, 50+, 100+ là mốc kinh nghiệm thấy xu hướng, không phải chuẩn thống kê. Đo phễu và điểm nóng trước, quan sát 2–3 người ở bước rơi nặng nhất để biết vì sao, rồi xác nhận bằng khảo sát ngắn. Ghi chú này được gom ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop">Bài 2.3</a>.</p>
+
+<h3>Mô phỏng tương tác: soi một màn thanh toán hỏng</h3>
+<div class="link-card codelab">
+<span class="lc-ico">🔬</span>
+<div class="lc-body">
+<span class="lc-title">Phòng thực hành nghiên cứu ít tiền: Quan sát, Lệch khảo sát và Che PII</span>
+<span class="lc-sub">So giao diện Hỏng với Đã sửa, thử ba phần mô phỏng và làm bài chấm 4 tình huống.</span>
+<ul>
+<li>Ở <strong>Giao diện hỏng</strong>, bấm thẻ ưu đãi và bấm dồn 3 lần <strong>Áp mã</strong> xem dead, rage click tăng.</li>
+<li>Bật <strong>Bản đồ nhấp</strong> rồi bấm <strong>Phát 1 phiên</strong> xem phiên mẫu có dead click theo mốc giờ.</li>
+<li>Sang <strong>Replay và PII</strong>, bật ô che để PII lộ từ 4/4 về 0/4.</li>
+<li>Ở <strong>Bộ rà lỗi dẫn dắt</strong>, chuyển câu sang Trung lập và kéo thanh số câu vượt 7.</li>
+</ul>
+<p><a href="/tai-lieu/uxui/uxui-2-2-quan-sat.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng tương tác (Tiếng Việt)</a></p>
+</div>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): tự kiểm một màn hình dự án</strong></p>
+<p>Xong phần này, bạn có ghi chép quan sát, khảo sát sạch lỗi, cấu hình che PII và bảng đo Console.</p>
+<ol>
+<li><strong>Quan sát thật:</strong> Mời một bạn dùng thử app, không gợi ý. Giữ im lặng khi họ khựng, chỉ giúp lúc kẹt lâu và ghi mốc giờ hành động, không đoán ý.</li>
+<li><strong>Khảo sát trung lập:</strong> Viết câu ngắn một ý, khung thời gian cụ thể, thang đối xứng. Chạy <code>lintSurvey</code> (thêm từ tiếng Việt nếu cần) rồi rà tay.</li>
+<li><strong>Che PII, sửa nút và đo:</strong> Điền <code>___</code> trong <code>rrweb.record</code> để che input và PII hiển thị, chỉnh nút chính kèm trạng thái bận, rồi chạy đoạn đo Console và kiểm Network.</li>
+</ol>
+<pre><code class="language-javascript">// Điền hai tên tuỳ chọn và selector che chữ cho rrweb
+const events = [];
+rrweb.record({
+  emit: (e) =&gt; events.push(e),
+  ___: true,
+  ___: '___',
+});</code></pre>
+<pre><code class="language-javascript">// Dụng cụ đo dán vào Chrome DevTools Console
+const maskSel = '[data-replay-mask], .rr-mask, [data-sentry-mask], [data-clarity-mask]';
+const untaggedInputs = [...document.querySelectorAll('input, textarea')].filter((el) =&gt; !el.matches(maskSel));
+const maskedNodes = document.querySelectorAll(maskSel).length;
+const smallBtns = [...document.querySelectorAll('button, [role="button"]')]
+  .filter((el) =&gt; { const r = el.getBoundingClientRect(); return r.width &gt; 0 &amp;&amp; (r.width &lt; 44 || r.height &lt; 44); });
+console.table({ untaggedInputs: untaggedInputs.length, maskedNodes, buttonsUnder44px: smallBtns.length });</code></pre>
+<p><strong>Đạt khi:</strong> có 5+ dòng <code>mm:ss + hành động</code> không đoán ý, ghi chỗ dừng quá 3 giây, chỉ giúp khi kẹt 20–30 giây; 5 câu khảo sát 0 lỗi sau linter và rà tay; nút chính từ 44×44 px (<code>buttonsUnder44px: 0</code>), mọi vùng PII hiển thị đều khớp <code>maskSel</code>, và Network hay replay thử sạch PII thô.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Chỉ đường ngay khi bạn cùng lớp khựng thì lỗi nào mất? Câu khảo sát có khen sẵn hay gộp hai ý không? Gắn thuộc tính tự đặt lên tên mà không khai báo, thư viện biết đâu mà che?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Quan sát chỉ ghi mốc giờ cùng hành động thấy tận mắt, đợi đủ lâu mới giúp. Khảo sát đổi tần suất mơ hồ sang mốc cụ thể, giữ hai đầu thang cân nhau. Khung rrweb bật che input ở chỗ trống đầu, chỗ trống sau khai báo thuộc tính che chữ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>rrweb.record</code>: <code>maskAllInputs</code> chỗ trống đầu, <code>maskTextSelector</code> và <code>'[data-replay-mask]'</code> chỗ trống sau; gắn <code>data-replay-mask</code> lên tên, email. Quan sát ghi chỗ dừng quá 3 giây, giúp khi kẹt 20–30 giây, đủ 5 dòng kiểu <code>00:08 dừng 4 giây ở nhãn</code>. Khảo sát 5 câu dùng "trong 7 ngày qua", thang 1–5 đối xứng, chạy <code>lintSurvey</code> rồi rà tay. Nút nhỏ đặt <code>min-width: 44px</code>, <code>min-height: 44px</code>, đặt <code>aria-busy="true"</code> khi bấm và gỡ ra khi xử lý xong.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary>
+<p><strong>Quan sát:</strong> <code>00:04 cuộn tới học phí</code>, <code>00:09 dừng 4 giây ở nhãn</code>, <code>00:14 bấm nhãn hai lần</code>, <code>00:21 gõ mã rồi bấm Áp mã</code>, <code>00:26 dừng 5 giây rồi bấm lại</code>.</p>
+<p><strong>5 câu khảo sát (0 lỗi):</strong> Bước nào lâu nhất? Trong 7 ngày qua bạn dùng bộ lọc mấy lần? Học phí rõ tới đâu (thang đối xứng 1–5)? Bạn vướng gì khi nhập mã? Nút xác nhận rõ tới đâu (thang đối xứng 1–5)?</p>
+<pre><code class="language-html">&lt;style&gt;
+  #apply-coupon { min-width: 44px; min-height: 44px; padding: 0 16px; }
+  #apply-coupon[aria-busy="true"] { opacity: 0.7; cursor: wait; }
+&lt;/style&gt;
+&lt;p class="order-summary-name" data-replay-mask&gt;Tran Gia Linh&lt;/p&gt;
+&lt;input id="student-email" type="email" placeholder="Email sinh viên"&gt;
+&lt;button id="apply-coupon" type="button"&gt;Áp mã giảm&lt;/button&gt;
+&lt;p id="coupon-status" role="status"&gt;&lt;/p&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/rrweb@latest/dist/rrweb.umd.min.cjs"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const btn = document.querySelector('#apply-coupon');
+  const out = document.querySelector('#coupon-status');
+  btn.addEventListener('click', async () =&gt; {
+    if (btn.getAttribute('aria-busy') === 'true') return;
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = 'Đang kiểm tra...';
+    await new Promise((r) =&gt; setTimeout(r, 400));
+    out.textContent = 'Đã áp mã giảm 20%.';
+    btn.removeAttribute('aria-busy');
+    btn.textContent = 'Áp mã giảm';
+  });
+  const events = [];
+  if (window.rrweb) {
+    window.rrweb.record({
+      emit: (e) =&gt; events.push(e),
+      maskAllInputs: true,
+      maskTextSelector: '[data-replay-mask]',
+    });
+  }
+&lt;/script&gt;</code></pre>
+<p>Console báo <code>buttonsUnder44px: 0</code>, <code>maskedNodes: 1</code> (<code>untaggedInputs: 1</code> đã có <code>maskAllInputs: true</code> che). Bấm "Áp mã giảm" khoá bấm lặp rồi báo "Đã áp mã giảm 20%." Sau khi nạp rrweb, gõ email rồi kiểm <code>events</code> hay replay thử để chắc sạch PII thô.</p>
+</details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p><strong>Khảo sát:</strong></p>
+<div class="out">Trước khi viết lại: 6 lỗi
+  Câu 1: từ dẫn dắt, gộp hai ý, thang đo lệch
+  Câu 2: tần suất mơ hồ
+  Câu 3: từ dẫn dắt, thang đo lệch
+Sau khi viết lại  : 0 lỗi
+  Câu 1: ổn
+  Câu 2: ổn
+  Câu 3: ổn</div>
+<p><strong>Phễu 120 phiên:</strong></p>
+<div class="out">Phễu giả lập (120 phiên):
+  Bước 1 Danh sách khoá học : 120 (100,0%)
+  Bước 2 Chi tiết và mã giảm: 108 (90,0%)  rơi từ bước trước: 10,0%
+  Bước 3 Thông tin thanh toán:  72 (60,0%)  rơi từ bước trước: 33,3%
+  Bước 4 Xác nhận đăng ký   :  65 (54,2%)  rơi từ bước trước: 9,7%
+Tín hiệu vướng ở Bước 2:
+  nhấp chết (.promo-pill)   : 72 lượt trên 50/108 phiên (46,3%)
+  nhấp dồn (#apply-coupon)  : 31/108 phiên (28,7%)
+  thời gian trung vị Bước 2 : 40,0 giây</div>
+<p><strong>Che PII:</strong></p>
+<div class="out">Bản ghi chưa che: lộ 5/5 trường thông tin cá nhân
+  Lộ      #student-email      : linh.tran@uni.edu.vn
+  Lộ      #student-phone      : 0912345678
+  Lộ      #card-number        : 4242-4242-4242-1111
+  Lộ      #account-pass       : s3cr3tPass!
+  Lộ      .order-summary-name : Tran Gia Linh
+Bản ghi đã che  : lộ 0/5 trường thông tin cá nhân
+  An toàn #course-filter      : frontend
+  An toàn #student-email      : [đã che]
+  An toàn #student-phone      : [đã che]
+  An toàn #card-number        : [đã che]
+  An toàn #account-pass       : [đã che]
+  An toàn .order-summary-name : [đã che]</div>
+</details>
+
+<h3>Đi làm hay bị hỏi: câu từ reviewer và buổi phỏng vấn</h3>
+<ul>
+<li><strong>Reviewer hỏi trên PR:</strong> "Sao gắn session replay vào trang thanh toán?"<br><strong>Trả lời:</strong> Nêu mức rụng Bước 2, xác nhận <code>maskAllInputs: true</code>, gắn selector che PII hiển thị (<code>maskTextSelector: '[data-replay-mask]'</code> hay <code>rr-mask</code>), không ghi trang thẻ và mật khẩu, xin đồng ý trước khi ghi và đặt hạn lưu ngắn.</li>
+<li><strong>Người phỏng vấn hỏi:</strong> "Ngân sách bằng không thì kiểm chứng UI thế nào?"<br><strong>Trả lời:</strong> Xem phễu tìm bước rụng nặng nhất, quan sát im lặng 2–3 người kèm mốc giờ, sửa chỗ hỏng rồi đo lại tỉ lệ hoàn thành cùng khảo sát 5 câu.</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng ở chỗ làm:</strong> <em>"Analytics showed a 33% drop on Step 2, and watching two users revealed dead clicks on the promo badge, so we removed the button styling and masked all checkout inputs before enabling replay."</em></p>
+
+<h3>🗂 Thuật ngữ (EN - VI)</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">contextual observation</span><span class="v">quan sát ngữ cảnh: xem người thật làm việc không gợi ý, ghi hành động kèm mốc giờ.</span></div>
+<div class="kv"><span class="k">leading question</span><span class="v">câu dẫn dắt: câu chữ đẩy người trả lời về phía khen hoặc đáp án sẵn.</span></div>
+<div class="kv"><span class="k">double-barreled question</span><span class="v">câu gộp hai ý: nhét hai chủ đề vào một câu khiến không đọc được kết quả.</span></div>
+<div class="kv"><span class="k">funnel drop-off</span><span class="v">tỉ lệ rơi phễu: phần trăm phiên rời đi giữa bước này và bước kế tiếp.</span></div>
+<div class="kv"><span class="k">dead click</span><span class="v">nhấp chết: bấm vào phần tử tĩnh nên giao diện không đổi.</span></div>
+<div class="kv"><span class="k">rage click</span><span class="v">nhấp dồn bực bội: bấm 3+ lần trong ~1 giây tại một chỗ do thiếu phản hồi.</span></div>
+<div class="kv"><span class="k">PII masking</span><span class="v">che dữ liệu cá nhân: ẩn email, số điện thoại, số thẻ, họ tên trước khi gửi replay.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Quan sát 2–3 bạn trong 10–15 phút; giữ im lặng trừ khi họ kẹt 20–30 giây, ghi mốc giờ chỗ dừng quá 3 giây.</li>
+<li>Giữ khảo sát 5–7 câu trung lập, một ý mỗi câu, khung thời gian cụ thể và thang đối xứng.</li>
+<li>Ghép analytics (<em>ở đâu</em> rơi phễu hay có dead/rage click) với quan sát (<em>vì sao</em>).</li>
+<li>Che mọi input, gắn selector che PII hiển thị, không ghi trang thẻ và mật khẩu, xin đồng ý trước khi ghi, đặt hạn lưu ngắn và kiểm DevTools Network.</li>
+</ul>
+<p><strong>Nguồn chính thức:</strong> Nielsen Norman Group (<code>nngroup.com</code>), W3C WCAG 2.2 Target Size 2.5.8 (<code>w3.org</code>), MDN Web Docs về quyền riêng tư và <code>aria-busy</code> (<code>developer.mozilla.org</code>), và web.dev (<code>web.dev</code>).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/seo-analytics" target="_blank" rel="noopener">
+<span class="lc-ico">📊</span><span class="lc-body"><span class="lc-title">Khoá học: SEO và Analytics</span><span class="lc-sub">Cài GA4, sự kiện tuỳ chỉnh, phễu chuyển đổi và đo lưu lượng</span></span><span class="lc-cta">Mở khoá học</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Bài 2.3: Tổng hợp bằng affinity map, persona và JTBD</span><span class="lc-sub">Gom ghi chú quan sát và số liệu khảo sát thành chủ đề rõ ràng</span></span><span class="lc-cta">Mở bài</span>
+</a>

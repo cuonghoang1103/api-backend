@@ -1,0 +1,241 @@
+<span class="eyebrow">Chapter 3 · Lesson 3.1</span>
+<h2>Information architecture: structure, labels, navigation</h2>
+<p class="lead">Learn to audit a cluttered menu with real numbers, run a 20-minute card sort, draw a clean sitemap, and build three-tier navigation in semantic HTML and CSS.</p>
+
+<h3>A feature in the wrong place might as well not exist</h3>
+<p>After four sprints on a course portal, every route landed on the top bar: <code>Home</code>, <code>Modules</code>, <code>Entities</code>, <code>Transactions</code>, <code>System</code>, <code>Misc</code>, <code>Reports</code>, <code>Tools</code>, and <code>More</code>. The team finished PDF invoice export, yet at the final defense a reviewer thought they had skipped it.</p>
+<p>She opened <code>Reports</code> (totals only) and tried <code>Tools</code> (raw CSV). It worked fine, buried four clicks deep under <code>Transactions &gt; Ledger &gt; Legacy &gt; Export PDF Invoice</code>. For her, it might as well not exist.</p>
+<p><strong>Information architecture (IA)</strong> organizes, labels, and connects screens so people find things without guessing your database or org chart. Like a supermarket grouping shelves (structure), hanging signs (labels), and laying paths (navigation), it lets shoppers find items without knowing the warehouse. This builds on mental models (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-1-norman">Lesson 1.1</a>) and choice complexity (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-3-dinh-luat">Lesson 1.3</a>).</p>
+
+<h3>The IA workflow in five steps</h3>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Inventory</span><span class="lz-d">List every screen and task in a flat sheet or JSON.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Card sort</span><span class="lz-d">Ask users to group cards to reveal how they think.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Sitemap</span><span class="lz-d">Draw a tree balancing breadth and depth.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Tree test</span><span class="lz-d">Test text-only paths with real tasks before UI.</span></div>
+<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Nav UI</span><span class="lz-d">Code primary, secondary, and utility nav in HTML and CSS.</span></div>
+</div>
+<p>IA defines <em>where things live</em>. Step-by-step screens inside a task belong to user flows in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong">Lesson 3.2</a>.</p>
+
+<h3>Sitemaps: breadth, depth, and usable numbers</h3>
+<p>A <strong>sitemap</strong> is a tree of your app's pages, like a filing cabinet. Too wide (14 drawer tabs, like 14 top links) slows scanning; too deep (4 to 5 nested folders, or clicks) makes users quit. Four rules of thumb keep most apps balanced:</p>
+<ul>
+  <li><strong>5 to 7 primary items:</strong> fits a desktop header without wrapping and scans fast. Past 7 sections, use a left sidebar.</li>
+  <li><strong>Maximum 3 levels deep:</strong> top level is domain, second is sub-section, third is detail view. Pull level-4 tasks closer to the surface.</li>
+  <li><strong>1 to 2 words per label:</strong> lead with the key noun, like <code>Invoices</code> instead of <code>Manage All Customer Invoices</code>.</li>
+  <li><strong>Breadcrumbs from level 3:</strong> like a doorway plaque showing floor and room, <code>Billing / Invoices / #2048</code> shows tree position, not history. Users step up a level in one click.</li>
+</ul>
+<p>Audit a sitemap in Node before coding. Declare <code>VAGUE</code> and <code>{ primary, utility }</code> (same shape for <code>before</code>), then run <code>audit()</code>:</p>
+<pre><code class="language-js">const VAGUE = new Set(['Entities', 'Misc', 'More', 'System', 'Parameters', 'Legacy', 'CSV Dump']);
+const node = (label, ...c) =&gt; ({ label, children: c.map((x) =&gt; (typeof x === 'string' ? { label: x } : x)) });
+const after = {
+  primary: [
+    node('Dashboard'), node('Courses', 'Catalog', 'Enrollments', 'Certificates'),
+    node('People', 'Students', 'Instructors', 'Team Roles'),
+    node('Billing', 'Invoices', 'Reports'), node('Developers', 'API Keys', 'CSV Export')
+  ],
+  utility: [node('Account', 'Profile', 'Notifications'), node('Help')]
+};
+function audit(name, tree) {
+  const d = []; let v = 0;
+  const walk = (ns, lv) =&gt; ns.forEach((x) =&gt; {
+    if (VAGUE.has(x.label)) v++;
+    x.children?.length ? walk(x.children, lv + 1) : d.push(lv);
+  });
+  walk(tree.primary, 1); walk(tree.utility, 1);
+  const p = tree.primary.length, avg = d.reduce((a, b) =&gt; a + b, 0) / d.length;
+  console.log(name, { tasks: d.length, primary: p, util: tree.utility.length, max: Math.max(...d), avg: +avg.toFixed(2), buried: d.filter((x) =&gt; x &gt;= 3).length, vague: v, hick: +Math.log2(p + 1).toFixed(2) });
+}
+audit('AFTER', after);</code></pre>
+<p>All 14 tasks stay intact, with no features removed. Moving <code>Account</code> and <code>Help</code> to utility and grouping the rest into five domains cuts primary items from 9 to 5, max depth from 4 to 2, and avg depth from 2.21 to 1.86. Three depth-3+ tasks drop to 0, and seven vague labels vanish.</p>
+<p>Hick's index <code>log2(n + 1)</code> drops from 3.32 to 2.58 (<code>n</code> is primary count; lower means fewer choices). It is a rough estimate: it ignores utility links, sub-levels, and unfamiliar labels, so never treat it as find time.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: mirroring your database or building a "Misc" junk drawer.</strong> Labels like <code>Entities</code>, <code>Legacy</code>, or <code>Misc</code> reflect SQL tables and sprint leftovers, not user goals. Ask an outsider what lives in each tab, or count unrelated topics in <code>More</code>. Over 4 means the IA is leaking, so group around user tasks.</p></div>
+
+<h3>Card sorting and tree testing in 20 minutes</h3>
+<p>Stop debating placement in chat. Write tasks on sticky notes for a <strong>card sort</strong>, like handing readers books to shelve. A <strong>tree test</strong> is like giving a text-only table of contents to find a topic before layout:</p>
+<ul>
+  <li><strong>Open sort:</strong> users create and name groups themselves, best when starting fresh or fixing labels.</li>
+  <li><strong>Closed sort:</strong> users sort cards into preset categories, best for verifying a proposed menu.</li>
+  <li><strong>Tree test:</strong> users click a plain-text tree to find a task, catching structural flaws before UI.</li>
+</ul>
+<p>Per Nielsen Norman Group (NN/g), a card sort uses <strong>15 to 30 cards</strong> (all 14 for a 14-task portal) and <strong>15 to 20 min</strong> per person. Quantitative runs need ~<strong>15 users</strong> (card sort) and ~<strong>50</strong> (tree test). <strong>3 to 5 users</strong> is only for qualitative discovery, hearing why they hesitate rather than deciding by percentages.</p>
+<p>This simulated data comes from a 5-session <strong>closed sort</strong> into 4 preset groups (<code>Courses</code>, <code>People</code>, <code>Billing</code>, <code>Account</code>). With a quantitative sample, 80%+ is clear, 60% to 79% is split, and under 60% needs a rewrite:</p>
+<pre><code class="language-js">const sessions = [
+  { 'Course catalog': 'Courses', 'Billing alerts': 'Billing', 'System parameters': 'Account' /* ... */ }
+  // ...add 4 more sessions (5 total)
+];
+for (const card of Object.keys(sessions[0])) {
+  const c = {};
+  for (const s of sessions) c[s[card]] = (c[s[card]] || 0) + 1;
+  const r = Object.entries(c).sort((a, b) =&gt; b[1] - a[1]);
+  const top = r[0][1], g = r.filter(([, n]) =&gt; n === top).map(([k]) =&gt; k).join(' / ');
+  const pct = Math.round((top / sessions.length) * 100);
+  const tag = pct &gt;= 80 ? 'CLEAR' : pct &gt;= 60 ? 'SPLIT (cross-link)' : 'REWRITE LABEL';
+  console.log(`${card.padEnd(22)} -&gt; ${g.padEnd(16)} ${String(pct).padStart(3)}% (${top}/${sessions.length})  ${tag}`);
+}</code></pre>
+<p>Across all 8 cards (in Numbers below), six hit 80% to 100%, while two expose issues. <code>Billing alerts</code> splits at 60% (3 for <code>Billing</code>, 2 for <code>Account</code>). To keep notification toggles in one place, keep the main page in <code>Account &gt; Notifications</code> and cross-link from <code>Billing</code> (or keep it in <code>Billing</code> if standalone).</p>
+<p><code>System parameters</code> hits 40%, tied with 2 picks each for <code>Account</code> and <code>People</code> plus 1 for <code>Billing</code>. Since the old screen lumped API keys and alerts, split it into <code>API Keys</code> and <code>Notifications</code>. Technical items (<code>API Keys</code>, <code>CSV Export</code>) go to <code>Developers</code>, while <code>Notifications</code> stays in <code>Account</code>.</p>
+
+<h3>Primary, secondary, and utility navigation in code</h3>
+<p>Three-tier nav mirrors bookstore wayfinding: ceiling signs point to main zones everywhere, shelf signs appear inside a zone, and the help desk sits quietly in the corner:</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Primary</span><span class="lz-t">5 to 7 core domains</span><span class="lz-d">Persistent across the app with the highest visual weight.</span></div>
+<div class="lz-layer"><span class="lz-k">Secondary</span><span class="lz-t">contextual sub-tabs</span><span class="lz-d">Shown inside the active domain (<code>Invoices</code>, <code>Reports</code> in <code>Billing</code>).</span></div>
+<div class="lz-layer"><span class="lz-k">Utility</span><span class="lz-t">account and support</span><span class="lz-d">Account, Help, Search with quieter weight, pinned right.</span></div>
+</div>
+<table>
+<thead><tr><th>Pattern</th><th>Use when</th><th>Watch out for</th></tr></thead>
+<tbody>
+<tr><td><strong>Top bar</strong></td><td>5 to 7 short domains</td><td>Wraps on narrow screens (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-2-mobile-first">Lesson 8.2</a>)</td></tr>
+<tr><td><strong>Left sidebar</strong></td><td>8+ sections or admin apps</td><td>Takes 220 to 260 px width, collapses on mobile</td></tr>
+<tr><td><strong>Sub-tabs</strong></td><td>2 to 6 views in a domain</td><td>Never stack two tab rows, use breadcrumbs deeper down</td></tr>
+<tr><td><strong>Utility bar</strong></td><td>Account, Help, Search</td><td>Never hide core features inside the avatar menu</td></tr>
+<tr><td><strong>Breadcrumbs</strong></td><td>Depth 3 or deeper</td><td>Shows tree path not history, set <code>aria-current="page"</code></td></tr>
+</tbody>
+</table>
+<p>Compare a flat <code>&lt;div&gt;</code> header against semantic landmarks (<a href="/courses/web-foundations/learn?lessonSlug=wf-2-3-semantic-html">Web Foundations 2.3</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-3-ban-phim-screen-reader">Lesson 7.3</a>):</p>
+<pre><code class="language-html">&lt;!-- BEFORE: flat div, 9 equal links, no landmarks --&gt;
+&lt;div class="top-bar"&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;a href="/m"&gt;Modules&lt;/a&gt;&lt;a href="/e"&gt;Entities&lt;/a&gt;...&lt;/div&gt;
+
+&lt;!-- AFTER: primary + utility navs, secondary tabs for Billing --&gt;
+&lt;header class="site-header"&gt;
+  &lt;nav class="nav-primary" aria-label="Primary"&gt;
+    &lt;a href="/dashboard"&gt;Dashboard&lt;/a&gt;&lt;a href="/courses"&gt;Courses&lt;/a&gt;&lt;a href="/people"&gt;People&lt;/a&gt;
+    &lt;a href="/billing" aria-current="true"&gt;Billing&lt;/a&gt;&lt;a href="/developers"&gt;Developers&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;nav class="nav-utility" aria-label="Utility"&gt;&lt;a href="/help"&gt;Help&lt;/a&gt;&lt;a href="/account"&gt;Account&lt;/a&gt;&lt;/nav&gt;
+&lt;/header&gt;
+&lt;nav class="nav-secondary" aria-label="Billing sections"&gt;
+  &lt;a href="/billing/invoices" aria-current="page"&gt;Invoices&lt;/a&gt;&lt;a href="/billing/reports"&gt;Reports&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+<p>Only <code>Invoices</code> gets <code>aria-current="page"</code>, while parent <code>Billing</code> uses <code>aria-current="true"</code>. Flexbox CSS (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations 3.3</a>) adds <code>flex-wrap: wrap</code> for mobile and keeps 44 px targets. That exceeds WCAG 2.2 criterion 2.5.8, and <code>.site-header a[aria-current], .nav-secondary a[aria-current]</code> has higher specificity than the base rule so it overrides it:</p>
+<pre><code class="language-css">/* BEFORE */
+.top-bar { display: flex; gap: 6px; padding: 8px; }
+.top-bar a { font-size: 13px; color: #333; padding: 4px; text-decoration: none; }
+
+/* AFTER */
+.site-header, .nav-secondary { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 0 20px; border-bottom: 1px solid #dcdcd3; }
+.nav-primary, .nav-utility { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.nav-utility { margin-left: auto; font-size: 14px; color: #59625d; }
+.site-header a, .nav-secondary a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: inherit; text-decoration: none; border-bottom: 2px solid transparent; }
+.site-header a[aria-current], .nav-secondary a[aria-current] { color: #0f6e56; font-weight: 600; border-bottom-color: #0f6e56; }
+a:focus-visible { outline: 3px solid #0f6e56; outline-offset: 2px; }</code></pre>
+<p><strong>Now break it on purpose:</strong> shorten <code>.site-header a[aria-current], .nav-secondary a[aria-current]</code> to <code>[aria-current]</code>, save, and reload. <code>Billing</code> and <code>Invoices</code> lose green text and underline, keeping only bold weight because <code>.site-header a</code> and <code>.nav-secondary a</code> beat its specificity and override <code>color</code> and <code>border-bottom-color</code>. Restore it afterward.</p>
+<p>In React, put primary header in root layout and sub-tabs in nested layouts (<a href="/courses/react/learn?lessonSlug=rx-7-2-layout">React 7.2</a>).</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: icon-only nav and missing active states.</strong> Bare icons force guessing, and color-only active links fail color-blind users. Keep 1 to 2 word labels beside icons and mark <code>[aria-current]</code> with bold weight plus an underline or fill.</p></div>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-3-1-ia.html?lang=en">Interactive simulation: IA and Navigation Explorer</a></span>
+    <span class="lc-sub">Compare a broken 9-item header with a three-tier IA, watch metrics, and pass the challenge.</span>
+    <ol>
+      <li>In <strong>Broken IA</strong>, find <strong>Export PDF Invoice</strong> to see clicks, depth, and Hick's index.</li>
+      <li>Switch to <strong>Fixed IA</strong>, repeat, and toggle fixes to see what cuts clicks most.</li>
+      <li>Pass the <strong>Auto-graded card sort challenge</strong> (8 cards and label check) at 100%.</li>
+    </ol>
+  </span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (35 minutes): audit and rebuild an app's IA</strong></p>
+<p>When done, you will have a Node-verified sitemap and a three-tier nav passing all four Console checks.</p>
+<ol>
+  <li><strong>Inventory (5 min):</strong> list every route in your project (or the 14 portal screens above) as plain task cards.</li>
+  <li><strong>Qualitative card sort (15 min):</strong> have three classmates sort in parallel without seeing your menu (14 portal cards, or 15 to 20 from your app) into 4 to 6 self-named groups, then ask why they hesitated.</li>
+  <li><strong>Node audit (5 min):</strong> run <code>audit()</code> on your tree, add vague words to <code>VAGUE</code>, and refine until it hits Done when.</li>
+  <li><strong>Refactor nav (10 min):</strong> fill the eight <code>___</code> blanks to label the <code>&lt;nav&gt;</code> regions, mark active states, wrap rows, set 44 px height, and fix specificity, then run Console.</li>
+</ol>
+<pre><code class="language-html">&lt;header class="site-header"&gt;&lt;nav class="nav-primary" aria-label="___"&gt;&lt;a href="#dashboard"&gt;Dashboard&lt;/a&gt;&lt;a href="#courses"&gt;Courses&lt;/a&gt;&lt;a href="#people"&gt;People&lt;/a&gt;&lt;a href="#billing" aria-current="___"&gt;Billing&lt;/a&gt;&lt;a href="#developers"&gt;Developers&lt;/a&gt;&lt;/nav&gt;&lt;nav class="nav-utility" aria-label="___"&gt;&lt;a href="#help"&gt;Help&lt;/a&gt;&lt;a href="#account"&gt;Account&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;
+&lt;nav class="nav-secondary" aria-label="___"&gt;&lt;a href="#invoices" aria-current="___"&gt;Invoices&lt;/a&gt;&lt;a href="#reports"&gt;Reports&lt;/a&gt;&lt;/nav&gt;
+&lt;style&gt;
+.site-header,.nav-secondary,.nav-primary,.nav-utility{display:flex;flex-wrap:___;align-items:center}
+.site-header a,.nav-secondary a{display:inline-flex;align-items:center;min-height:___;padding:0 12px;color:inherit;border-bottom:2px solid transparent}
+___{color:#0f6e56;font-weight:600;border-bottom-color:#0f6e56}
+&lt;/style&gt;</code></pre>
+<pre><code class="language-js">(() =&gt; {
+  const navs = [...document.querySelectorAll('nav')];
+  const links = [...(document.querySelector('nav[aria-label="Primary"]')?.querySelectorAll('a') ?? [])];
+  console.table({
+    allNavsLabeled: navs.every((n) =&gt; n.hasAttribute('aria-label')),
+    primaryLinks: links.length,
+    hasAriaCurrent: links.some((a) =&gt; a.hasAttribute('aria-current')),
+    minHeightPx: links.length ? Math.min(...links.map((a) =&gt; Math.round(a.getBoundingClientRect().height))) : 0
+  });
+})();</code></pre>
+<p><strong>Done when:</strong> <code>audit()</code> reports 5 to 7 primary items, max depth 3, 0 vague labels. Console shows <code>allNavsLabeled</code> and <code>hasAriaCurrent</code> as <code>true</code>, <code>primaryLinks</code> 5 to 7, and <code>minHeightPx</code> &gt;= 44.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>Which <code>aria-label</code> does Console query on the main bar, and what names fit the other two? How does an active parent's <code>aria-current</code> differ from the current page's? Which <code>flex-wrap</code> value wraps rows, what min height is needed, and why can't a standalone <code>[aria-current]</code> selector override the base link rule?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Check the Console selector for the main-bar name, then name the other two. Use the general active value on the parent and the page value on the current page, as shown above. In CSS, allow wrapping, set a safe tap height, and add the container class and <code>a</code> tag to the active link selector.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>aria-label</code> to <code>"Primary"</code>, <code>"Utility"</code>, <code>"Billing sections"</code>; <code>aria-current="true"</code> on <code>Billing</code>, <code>"page"</code> on <code>Invoices</code>. Fill <code>wrap</code> for <code>flex-wrap</code>, <code>44px</code> for <code>min-height</code>, and <code>.site-header a[aria-current], .nav-secondary a[aria-current]</code> last in CSS. In <code>audit()</code>, move utilities to <code>utility</code> for 5 to 7 primary items, add vague labels to <code>VAGUE</code>, and pull level-4 items up to level 3.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="en"&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;
+.site-header,.nav-secondary,.nav-primary,.nav-utility{display:flex;flex-wrap:wrap;align-items:center}
+.site-header,.nav-secondary{gap:16px;padding:0 20px;border-bottom:1px solid #dcdcd3}
+.nav-primary,.nav-utility{gap:8px}.nav-utility{margin-left:auto;font-size:14px;color:#59625d}
+.site-header a,.nav-secondary a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:inherit;text-decoration:none;border-bottom:2px solid transparent}
+.site-header a[aria-current],.nav-secondary a[aria-current]{color:#0f6e56;font-weight:600;border-bottom-color:#0f6e56}
+a:focus-visible{outline:3px solid #0f6e56;outline-offset:2px}
+&lt;/style&gt;
+&lt;header class="site-header"&gt;&lt;nav class="nav-primary" aria-label="Primary"&gt;&lt;a href="#dashboard"&gt;Dashboard&lt;/a&gt;&lt;a href="#courses"&gt;Courses&lt;/a&gt;&lt;a href="#people"&gt;People&lt;/a&gt;&lt;a href="#billing" aria-current="true"&gt;Billing&lt;/a&gt;&lt;a href="#developers"&gt;Developers&lt;/a&gt;&lt;/nav&gt;&lt;nav class="nav-utility" aria-label="Utility"&gt;&lt;a href="#help"&gt;Help&lt;/a&gt;&lt;a href="#account"&gt;Account&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;
+&lt;nav class="nav-secondary" aria-label="Billing sections"&gt;&lt;a href="#invoices" aria-current="page"&gt;Invoices&lt;/a&gt;&lt;a href="#reports"&gt;Reports&lt;/a&gt;&lt;/nav&gt;&lt;/html&gt;</code></pre><p>Console gives <code>allNavsLabeled: true</code>, <code>primaryLinks: 5</code>, <code>hasAriaCurrent: true</code>, <code>minHeightPx: 46</code> (with 2 px border). The <code>after</code> tree above has 5 primary items, max depth 2, 0 vague labels, and all three depth-3+ tasks now sit at depth 2 at most.</p></details>
+
+<details><summary>Numbers for the curious</summary>
+<p>Portal sitemap metrics before and after redesign:</p>
+<div class="out">Before | 14 tasks | 9 primary (0 utility) | max depth: 4 | avg depth: 2.21 | depth 3+: 3 | vague labels: 7 | Hick index: 3.32
+After  | 14 tasks | 5 primary (2 utility) | max depth: 2 | avg depth: 1.86 | depth 3+: 0 | vague labels: 0 | Hick index: 2.58</div>
+<p>Agreement table from the simulated 5-session closed card sort:</p>
+<div class="out">Course catalog       | Courses          | 100% (5/5) | Clear
+Student roster       | People           | 100% (5/5) | Clear
+Download PDF invoice | Billing          | 100% (5/5) | Clear
+Change password      | Account          | 100% (5/5) | Clear
+Course certificates  | Courses          |  80% (4/5) | Clear
+Team permissions     | People           |  80% (4/5) | Clear
+Billing alerts       | Billing          |  60% (3/5) | Split (cross-link)
+System parameters    | Account / People |  40% (2/5) | Rewrite label</div>
+</details>
+
+<h3>Questions you will hear at work</h3>
+<ul>
+  <li><strong>PM: "Why not put all 12 links in the top bar?"</strong><br>Putting everything at level 1 hides it in plain sight. Five to seven domains with sub-tabs scan faster and scale cleanly.</li>
+  <li><strong>Designer: "Testers split 50/50 on Billing Alerts between Billing and Account."</strong><br>Keep one canonical page under notifications and add a clear cross-link in Billing.</li>
+  <li><strong>Interviewer: "Top bar or left sidebar?"</strong><br>Use a top bar for 5 to 7 short domains. Switch to a collapsible sidebar past 7 sections or in multi-workspace apps.</li>
+</ul>
+<p><strong>At work (EN):</strong> "Before wiring these routes, can we run a quick tree test with five users, or 50 unmoderated, to confirm they expect invoices under Billing rather than Settings?"</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Information architecture</span><span class="v">Structure, labels, and paths that make content findable.</span></div>
+  <div class="kv"><span class="k">Sitemap</span><span class="v">Tree diagram of all pages and parent-child hierarchy.</span></div>
+  <div class="kv"><span class="k">Card sorting</span><span class="v">Users group topics in an open sort (user-named) or closed sort (fixed).</span></div>
+  <div class="kv"><span class="k">Tree testing</span><span class="v">Task test on a text-only tree before visual design.</span></div>
+  <div class="kv"><span class="k">Primary / Secondary nav</span><span class="v">Top-level domains (5 to 7) and local sub-tabs.</span></div>
+  <div class="kv"><span class="k">Utility navigation</span><span class="v">Global tools (Account, Help, Search) with quieter weight.</span></div>
+  <div class="kv"><span class="k">Breadcrumb trail</span><span class="v">Hierarchy path showing location from depth 3 onward.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>A feature in the wrong place performs like a missing feature.</li>
+  <li>Workflow: inventory, card sort, sitemap, tree test, then nav UI.</li>
+  <li>Target 5 to 7 primary items and max depth 3. Use 1 to 2 word labels and breadcrumbs from depth 3.</li>
+  <li>Card sort 15 to 30 cards (or all tasks for small apps). Quantitative runs need ~15 users (card sort), ~50 (tree test); 3 to 5 is qualitative only.</li>
+  <li>Separate <code>&lt;nav&gt;</code> with <code>aria-label</code>, set <code>aria-current="page"</code> on current page, <code>"true"</code> on active parent, and keep 44 px targets.</li>
+</ul>
+
+<h3>Sources and next lessons</h3>
+<ul>
+  <li><strong>Nielsen Norman Group (nngroup.com):</strong> Information Architecture, Card Sorting, Tree Testing.</li>
+  <li><strong>MDN (developer.mozilla.org):</strong> <code>&lt;nav&gt;</code> element and <code>aria-current</code>.</li>
+  <li><strong>W3C WAI (w3.org):</strong> ARIA Authoring Practices and WCAG 2.2 Target Size (2.5.8).</li>
+  <li><strong>Material Design 3 (m3.material.io) &amp; Apple HIG (developer.apple.com):</strong> Navigation bars and tabs.</li>
+</ul>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 3.2: User flows and task flows</span><span class="lc-sub">Next: step-by-step screens and error branches inside each section</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/react/learn?lessonSlug=rx-7-2-layout">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">React 7.2: Layouts and nested routes</span><span class="lc-sub">Mapping primary and secondary nav onto nested layouts</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

@@ -1,0 +1,232 @@
+<span class="eyebrow">Chapter 6 · Lesson 6.2</span>
+<h2>Design tokens: primitive, semantic, component</h2>
+<p class="lead">Split colors, spacing, and radii into three tiers, organize Figma Variables, and validate W3C DTCG 2025.10 JSON so dark mode and rebrands never break your UI.</p>
+
+<h3>A Tuesday rebrand that breaks the UI</h3>
+<p>Picture a 12-component React dashboard using <code>#2563eb</code> for primary buttons, links, focus rings, info badges, and a chart line via <code>--blue-600</code> (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>). In light mode, white text on <code>#2563eb</code> and blue links on white hit 5.17:1.</p>
+<p>Tuesday brings a teal rebrand and dark mode. Pointing straight at <code>--blue-600</code> breaks two things:</p>
+<ul>
+<li>Changing <code>--blue-600</code> to teal (<code>#0f766e</code>) recolors the info badge and chart line too.</li>
+<li>On dark <code>#0f172a</code>, blue links (<code>#2563eb</code>) drop to 3.45:1 and teal (<code>#0f766e</code>) to 3.26:1.</li>
+</ul>
+<p>Both fail WCAG 1.4.3 AA (at least 4.5:1 for normal text). Large text is the exception at 3:1 or higher for text at least 24px regular or 18.66px bold.</p>
+<p>Color ramps (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">Lesson 5.2</a>) and 4px/8px spacing (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">Lesson 5.3</a>) were not the bug. Mixing <strong>look</strong> with <strong>job</strong> was.</p>
+
+<h3>The three-tier model: primitive, semantic, component</h3>
+<p>A <strong>design token</strong> is a named color, type, or spacing decision stored as data shared by Figma and code (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-1-design-system">Lesson 6.1</a>). A token system is like a paint shop with three label tiers. Shelf cans labeled by color are primitives. Room plans mapping each surface to a can, with one sheet for day and one for night, are semantics. A note on one door to repaint just it is a component token.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">Tier 1 · Primitive</span><span class="lz-t">Raw palette</span><span class="lz-d">Literal values, neutral names: <code>color.blue.600 = #2563eb</code>, <code>spacing.4 = 16px</code>. No theme context.</span></div>
+<div class="lz-step"><span class="lz-k">Tier 2 · Semantic</span><span class="lz-t">Role and intent</span><span class="lz-d">Aliases Tier 1: <code>color.action.primary = {primitive.color.blue.600}</code>. Swaps per mode (Light, Dark).</span></div>
+<div class="lz-step"><span class="lz-k">Tier 3 · Component</span><span class="lz-t">Scoped override</span><span class="lz-d">Aliases Tier 2: <code>button.primary.bg = {semantic.color.action.primary}</code>. Isolates one widget.</span></div>
+</div>
+<p>Pointing one tier to another is an <strong>alias</strong>, like saving a number under "Mom" so one edit updates everywhere.</p>
+<p>Starting baseline (not law): 9–11 steps per primitive hue (50–950), 6–8 spacing steps on a 4px grid (4px–48px), and 15–35 semantic colors (canvas, surface, text, borders, action, hover, on-action, 4 statuses). Start with 0 component tokens until a widget truly needs an exception.</p>
+<pre><code class="language-css">/* Before: straight to primitives */
+:root { --blue-600: #2563eb; --white: #ffffff; }
+.btn-primary { background: var(--blue-600); color: var(--white); }
+.inline-link { color: var(--blue-600); }</code></pre>
+<pre><code class="language-css">/* After: primitive -&gt; semantic -&gt; component */
+:root {
+  --p-blue-300: #93c5fd; --p-blue-600: #2563eb; --p-teal-700: #0f766e;
+  --p-neutral-0: #ffffff; --p-neutral-950: #020617;
+  --s-action-primary: var(--p-blue-600); --s-text-on-action: var(--p-neutral-0);
+}
+[data-theme="dark"] { --s-action-primary: var(--p-blue-300); --s-text-on-action: var(--p-neutral-950); }
+[data-theme="teal"] { --s-action-primary: var(--p-teal-700); --s-text-on-action: var(--p-neutral-0); }
+.btn-primary {
+  --c-button-primary-bg: var(--s-action-primary); --c-button-primary-text: var(--s-text-on-action);
+  background: var(--c-button-primary-bg); color: var(--c-button-primary-text);
+}</code></pre>
+<p>Put <code>--c-button-primary-*</code> on <code>.btn-primary</code> so <code>[data-theme]</code> works on <code>&lt;html&gt;</code>, <code>&lt;body&gt;</code>, or a child frame. If a tool emits <code>--c-*</code> on <code>:root</code>, set <code>data-theme</code> on <code>&lt;html&gt;</code> (<code>:root[data-theme="dark"]</code>) or re-declare in <code>[data-theme]</code>, since <code>var()</code> resolves where declared.</p>
+<p>A Node trace across three modes shows that the <code>.btn-primary</code> CSS stays unchanged. Light (blue) uses white text on <code>#2563eb</code> at 5.17:1. Dark mode switches the button fill to <code>#93c5fd</code> and its text to <code>#020617</code> at 11.19:1. Light (teal) uses white text on <code>#0f766e</code> at 5.47:1.</p>
+
+<h3>When to use which tier, and the contrast payoff</h3>
+<table>
+<thead><tr><th>Tier</th><th>Answers</th><th>Points to</th><th>Example</th><th>When to use</th></tr></thead>
+<tbody>
+<tr><td><strong>Primitive</strong></td><td>What raw values?</td><td>Literals only</td><td><code>color.blue.600</code></td><td>Define first; avoid calling directly for widgets.</td></tr>
+<tr><td><strong>Semantic</strong></td><td>What role?</td><td>Primitives</td><td><code>color.action.primary</code></td><td>Default for most CSS and all modes.</td></tr>
+<tr><td><strong>Component</strong></td><td>How does it differ?</td><td>Semantics</td><td><code>button.primary.bg</code></td><td>Shared libraries or one-off exceptions.</td></tr>
+</tbody>
+</table>
+<p>Across six WCAG 1.4.3 pairs on dark <code>#0f172a</code>, 3-tier blue links (<code>#93c5fd</code>) rise from 3.45:1 to 9.90:1, and teal (<code>#5eead4</code>) from 3.26:1 to 12.07:1. On amber (<code>#f59e0b</code>), hardcoded white drops to 2.15:1, while setting <code>text.onAction</code> to <code>neutral.950</code> hits 9.39:1.</p>
+<p>On a hypothetical 12-rule stylesheet, rebranding to teal forces 8 raw-hex rule edits while avoiding 2 non-brand blue items (the info badge and chart line). Sharing one <code>--blue-600</code> variable still recolors both by mistake, whereas three tiers edit only 2 semantic tokens. Dark mode duplicates 12 hex rules versus one 6-token block. Restyling only the button fill takes 1 hex rule or 1 component token.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: naming semantic tokens by appearance.</strong> <code>--bg-white</code> or <code>--color-blue</code> breaks once dark mode sets <code>#0f172a</code> on <code>--bg-white</code>. Name Tier 2 by role: <code>bg-surface</code>, <code>text-primary</code>, <code>action-primary</code> (<a href="/courses/tailwind-css/learn?lessonSlug=tw-5-3-dat-ten">Tailwind CSS 5.3</a>).</p></div>
+
+<h3>Variables in Figma: collections, modes, aliasing, scoping</h3>
+<p>Figma updates its UI often, so learn four <strong>Variables</strong> features by name. They are organized like a spreadsheet that keeps raw inventory and role assignments on separate sheets:</p>
+<ul>
+<li><strong>Collections:</strong> Raw ramps live in <em>Primitives</em> (1 mode) and role tokens in <em>Semantic</em> (multiple modes).</li>
+<li><strong>Aliasing:</strong> Point semantic variables to primitives instead of hex. Slashes (<code>color/action/primary</code>) mirror JSON and CSS.</li>
+<li><strong>Modes:</strong> <em>Light</em> and <em>Dark</em> columns live in Semantic (multiple modes need a paid or Figma Education plan; Starter allows 1 mode/collection). Switching a frame's mode mirrors <code>[data-theme="dark"]</code> on a container when component tokens resolve there (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">Lesson 8.1</a>).</li>
+<li><strong>Scoping &amp; Code syntax:</strong> Scoping limits which property pickers suggest a variable, such as showing surface variables only in fills, to prevent misuse. Setting <strong>Code syntax</strong> lets Dev Mode (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-1-dev-mode">Lesson 11.1</a>) show <code>var(--semantic-color-action-primary)</code>.</li>
+</ul>
+<div class="pitfall co-tieu-de"><p><strong>Trap: skipping semantics or creating 300 component tokens on day one.</strong> Aliasing straight to primitives kills theming; 300 tokens for five screens adds heavy maintenance. Start with Primitive and Semantic, adding Component tokens only when needed.</p></div>
+
+<h3>The W3C DTCG Design Tokens format (2025.10)</h3>
+<p>The <strong>W3C Design Tokens Community Group (DTCG)</strong> publishes the open <strong>2025.10</strong> JSON format (Final Community Group Report, not yet a W3C Recommendation) as a shared exchange format between design and code. Each token holds <code>$value</code> (<code>{colorSpace, components, hex}</code> for color, <code>{value, unit}</code> for dimension, or alias <code>"{path}"</code>), inherited <code>$type</code>, and optional <code>$description</code>. Names cannot start with <code>$</code> or contain <code>.</code>, <code>{</code>, or <code>}</code>.</p>
+<pre><code class="language-json">{
+  "primitive": {
+    "color": {
+      "$type": "color",
+      "blue": { "600": { "$value": { "colorSpace": "srgb", "components": [0.145, 0.388, 0.922], "hex": "#2563eb" } } },
+      "neutral": { "0": { "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" } } }
+    },
+    "spacing": { "$type": "dimension", "4": { "$value": { "value": 16, "unit": "px" } } },
+    "radius": { "$type": "dimension", "md": { "$value": { "value": 8, "unit": "px" } } }
+  },
+  "semantic": {
+    "color": {
+      "$type": "color",
+      "actionPrimary": { "$value": "{primitive.color.blue.600}", "$description": "Main interactive accent" },
+      "textOnAction": { "$value": "{primitive.color.neutral.0}", "$description": "Text on actionPrimary" }
+    }
+  },
+  "component": {
+    "button": {
+      "primaryBg": { "$value": "{semantic.color.actionPrimary}", "$type": "color" },
+      "primaryText": { "$value": "{semantic.color.textOnAction}", "$type": "color" },
+      "paddingX": { "$value": "{primitive.spacing.4}", "$type": "dimension" },
+      "radius": { "$value": "{primitive.radius.md}", "$type": "dimension" }
+    }
+  }
+}</code></pre>
+<p>A Node script checks <code>$type</code> inheritance, value shapes, and broken or circular aliases, validating 10 tokens (0 errors) and emitting <code>:root</code> with <code>var(...)</code> intact. In <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code">Lesson 6.3</a>, you connect this JSON to Figma and Style Dictionary.</p>
+
+<div class="link-card codelab">
+<span class="lc-ico">🎛️</span>
+<span class="lc-body">
+<span class="lc-title"><a href="/tai-lieu/uxui/uxui-6-2-token.html?lang=en" target="_blank" rel="noopener">Interactive simulator: Three-tier token workbench</a></span>
+<span class="lc-sub">Compare 1-tier vs 3-tier tokens with live WCAG contrast, edit counts, and DTCG 2025.10 JSON.</span>
+<ul>
+<li>In <strong>Broken (1 tier)</strong>, flip to Dark so links drop below 4.5:1, then pick Teal under <strong>Brand accent</strong> so the info badge turns teal.</li>
+<li>In <strong>Fixed (3 tiers)</strong>, pick <strong>Amber</strong> so <code>text.onAction</code> flips dark.</li>
+<li>Enable <strong>Button component token</strong> so only the button changes, not links.</li>
+<li>Score 4/4 on the closing challenge.</li>
+</ul>
+</span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Lab (30 min): Refactor a 3-component page into three-tier tokens</strong></p>
+<p>You will build a Light/Dark page with zero hex in component CSS and a passing Node check.</p>
+<ol>
+<li>Build Card, Primary Button, Inline Link, Danger Alert, and a toggle with raw hex.</li>
+<li>Create <code>tokens.json</code> (DTCG 2025.10) with <code>primitive</code> (8 colors, 4 spaces, 2 radii), <code>semantic</code> (surface, text, action, textOnAction, danger), <code>component</code> (button bg/text, card padding), and <code>tokens.dark.json</code> overriding only <code>semantic</code>.</li>
+<li>Write <code>check-tokens.mjs</code> to validate aliases (broken/circular), check WCAG 1.4.3 (4.5:1+) in both modes, and emit <code>tokens.css</code>.</li>
+<li>Replace hex with <code>var(--...)</code>, put Dark overrides in the dark root block, and toggle <code>data-theme="dark"</code> on <code>&lt;html&gt;</code>.</li>
+</ol>
+<pre><code class="language-js">// tokens.dark.json
+{"semantic":{"color":{"$type":"color","bgSurface":{"$value":"{___}"},"textPrimary":{"$value":"{___}"},"actionPrimary":{"$value":"{___}"},"textOnAction":{"$value":"{___}"},"danger":{"$value":"{___}"}}}}
+___ { /* dark --semantic-* overrides */ }
+tg.onclick = () =&gt; { const r = document.___; r.dataset.theme = r.dataset.theme ? '' : 'dark'; };</code></pre>
+<p>Console check for button colors:</p>
+<pre><code class="language-js">const s=getComputedStyle(document.querySelector('.btn-primary'));console.log(document.documentElement.dataset.theme||'light',s.backgroundColor,s.color);</code></pre>
+<p><strong>Done when:</strong> searching <code>#</code> in component CSS returns 0 matches. Running <code>node check-tokens.mjs</code> prints 0 errors and 4.50:1+ for all pairs. The toggle flips themes immediately and the Primary Button responds. Clicking <code>var()</code> in DevTools <strong>Styles</strong> traces button fill across three tiers; <strong>Computed</strong> confirms the final color.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>In Dark mode, do you edit primitives or semantic targets? When the button fill gets lighter, should its label stay light or flip dark? Which element needs the theme attribute so root component variables update?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep the five semantic names in your dark file and point them to dark-mode primitives (dark surface with light text, bright button with dark text). Emit Light on root, Dark overrides in a dark root selector, and toggle it on root.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill <code>tokens.dark.json</code> with <code>primitive.color.</code> plus <code>neutral.900, neutral.50, blue.300, neutral.950, red.300</code>; use <code>:root[data-theme="dark"]</code> and <code>document.documentElement</code>. In <code>check-tokens.mjs</code>, parse both JSONs with <code>fs.readFileSync</code>, flatten into a <code>Map</code> (skip <code>$</code> keys, join dot paths to <code>$value</code>), and merge dark over light (<code>new Map([...light, ...dark])</code>). Resolve <code>{...}</code> aliases recursively with a visited <code>Set</code> (cycles) and <code>Map.has</code> (missing) to <code>hex</code> or <code>value + unit</code>. Compute <code>L = 0.2126*R + 0.7152*G + 0.0722*B</code> (linearize each <code>c = hex/255</code> via <code>c &lt;= 0.04045 ? c/12.92 : ((c+0.055)/1.055)**2.4</code>) and <code>(max+0.05)/(min+0.05)</code> on 4 pairs (3 roles on <code>bgSurface</code>; <code>textOnAction</code> on <code>actionPrimary</code>). Turn <code>semantic.color.actionPrimary</code> into <code>--semantic-color-action-primary</code> (hyphen before capitals, dots to hyphens, lowercase), emit aliases as <code>var(--...)</code>, and write light (<code>:root</code>) plus dark overrides (<code>:root[data-theme="dark"]</code>) to <code>tokens.css</code>.</p></details>
+<details><summary>Open after you have tried: a worked example</summary>
+<p>Save JS as <code>check-tokens.mjs</code> and HTML as <code>index.html</code>. Run <code>node check-tokens.mjs</code>, then open <code>index.html</code>.</p>
+<pre><code class="language-js">import{readFileSync as R,writeFileSync as W,existsSync as E}from'node:fs';
+const rgb=h=&gt;[1,3,5].map(i=&gt;parseInt(h.slice(i,i+2),16)/255),s=h=&gt;({$value:{colorSpace:'srgb',components:rgb(h).map(x=&gt;+x.toFixed(3)),hex:h}}),d=v=&gt;({$value:{value:v,unit:'px'}}),a=(p,t)=&gt;t?{$value:`{${p}}`,$type:t}:{$value:`{${p}}`},c=p=&gt;a('primitive.color.'+p),sm=(x,y,z,u,v)=&gt;({color:{$type:'color',bgSurface:c(x),textPrimary:c(y),actionPrimary:c(z),textOnAction:c(u),danger:c(v)}}),w=(f,o)=&gt;E(f)||W(f,JSON.stringify(o,0,2));
+w('tokens.json',{primitive:{color:{$type:'color',blue:{300:s('#93c5fd'),600:s('#2563eb')},red:{300:s('#fca5a5'),700:s('#b91c1c')},neutral:{0:s('#ffffff'),50:s('#f8fafc'),900:s('#0f172a'),950:s('#020617')}},spacing:{$type:'dimension',2:d(8),3:d(12),4:d(16),6:d(24)},radius:{$type:'dimension',sm:d(4),md:d(8)}},semantic:sm('neutral.0','neutral.900','blue.600','neutral.0','red.700'),component:{button:{primaryBg:a('semantic.color.actionPrimary','color'),primaryText:a('semantic.color.textOnAction','color')},card:{padding:a('primitive.spacing.6','dimension')}}});
+w('tokens.dark.json',{semantic:sm('neutral.900','neutral.50','blue.300','neutral.950','red.300')});
+const fl=(o,p=[],m=new Map())=&gt;{for(const[k,v]of Object.entries(o))if(k[0]!='$')v?.$value?m.set([...p,k].join('.'),v.$value):v instanceof Object?fl(v,[...p,k],m):0;return m;},cv=k=&gt;'--'+k.replace(/[A-Z]/g,'-$&amp;').replace(/\./g,'-').toLowerCase(),lum=h=&gt;rgb(h).reduce((t,x,j)=&gt;t+(x&lt;=0.04045?x/12.92:((x+0.055)/1.055)**2.4)*[0.2126,0.7152,0.0722][j],0),val=v=&gt;v.hex??v.value+v.unit;
+const get=(m,k,sn=new Set())=&gt;{if(sn.has(k)||!m.has(k))throw Error('Alias: '+k);const v=m.get(k);return v[0]=='{'?get(m,v.slice(1,-1),new Set([...sn,k])):val(v);},rd=f=&gt;fl(JSON.parse(R(f,'utf8')));
+const L=rd('tokens.json'),D0=rd('tokens.dark.json'),D=new Map([...L,...D0]);let err=0;
+for(const[md,m]of[['Light',L],['Dark',D]]){for(const k of m.keys())try{get(m,k);}catch(e){console.error(e.message);err++;}for(const[f,b='bgSurface']of[['textPrimary'],['actionPrimary'],['textOnAction','actionPrimary'],['danger']]){const x=lum(get(m,'semantic.color.'+f)),y=lum(get(m,'semantic.color.'+b)),r=(Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);if(r&lt;4.5)err++;console.log(md,f,r.toFixed(2)+':1');}}
+const em=m=&gt;[...m].map(([k,v])=&gt;`  ${cv(k)}:${v[0]=='{'?`var(${cv(v.slice(1,-1))})`:val(v)};`).join('\n');
+W('tokens.css',`:root{\n${em(L)}\n}\n:root[data-theme="dark"]{\n${em(D0)}\n}\n`);console.log(`${err} errors`);</code></pre>
+<pre><code class="language-html">&lt;link rel="stylesheet" href="tokens.css"&gt;&lt;style&gt;body{background:var(--semantic-color-bg-surface);color:var(--semantic-color-text-primary)}.card{padding:var(--component-card-padding);border:1px solid;border-radius:var(--primitive-radius-md)}.btn-primary{background:var(--component-button-primary-bg);color:var(--component-button-primary-text);padding:var(--primitive-spacing-3) var(--primitive-spacing-4)}.inline-link{color:var(--semantic-color-action-primary)}.alert{color:var(--semantic-color-danger)}&lt;/style&gt;
+&lt;div class="card"&gt;&lt;button id="tg"&gt;Light/Dark&lt;/button&gt;&lt;p&gt;&lt;a class="inline-link" href="#x"&gt;Details&lt;/a&gt;&lt;/p&gt;&lt;button id="sv" class="btn-primary"&gt;Save&lt;/button&gt;&lt;p id="msg" class="alert" role="alert"&gt;Unsaved.&lt;/p&gt;&lt;/div&gt;
+&lt;script&gt;tg.onclick=()=&gt;{const r=document.documentElement;r.dataset.theme=r.dataset.theme?'':'dark'};sv.onclick=()=&gt;{msg.textContent='Saved'};&lt;/script&gt;</code></pre>
+</details>
+<p><strong>Now break it on purpose:</strong> in <code>tokens.dark.json</code>, set <code>actionPrimary</code> to <code>{primitive.color.blue.600}</code> and re-run <code>node check-tokens.mjs</code>. It prints 3.45:1 for <code>Dark actionPrimary</code> and 3.90:1 for <code>Dark textOnAction</code> (2 errors). Reload and toggle Dark mode: the blue link on <code>#0f172a</code> and dark button text on <code>#2563eb</code> remain visible, yet look dim and noticeably harder to read. Restore <code>{primitive.color.blue.300}</code> and re-run.</p>
+
+<details><summary>Numbers for the curious</summary>
+<p>Alias trace across three modes:</p>
+<div class="out">Light (Blue)  component.button.primary.bg -&gt; semantic.color.actionPrimary -&gt; primitive.color.blue.600 -&gt; #2563eb
+              text #ffffff on bg #2563eb: 5.17:1 (meets AA)
+Dark  (Blue)  component.button.primary.bg -&gt; semantic.color.actionPrimary -&gt; primitive.color.blue.300 -&gt; #93c5fd
+              text #020617 on bg #93c5fd: 11.19:1 (meets AA)
+Light (Teal)  component.button.primary.bg -&gt; semantic.color.actionPrimary -&gt; primitive.color.teal.700 -&gt; #0f766e
+              text #ffffff on bg #0f766e: 5.47:1 (meets AA)</div>
+<p>WCAG 1.4.3 contrast and 12-rule comparison:</p>
+<div class="out">Contrast audit (WCAG 1.4.3 AA threshold: 4.50:1)
+1-tier link   (blue dark)  #2563eb on #0f172a  -&gt;  3.45:1  (below AA)
+3-tier link   (blue dark)  #93c5fd on #0f172a  -&gt;  9.90:1  (meets AA)
+1-tier link   (teal dark)  #0f766e on #0f172a  -&gt;  3.26:1  (below AA)
+3-tier link   (teal dark)  #5eead4 on #0f172a  -&gt; 12.07:1  (meets AA)
+1-tier button (amber)      #ffffff on #f59e0b  -&gt;  2.15:1  (below AA)
+3-tier button (amber)      #020617 on #f59e0b  -&gt;  9.39:1  (meets AA)
+
+Hypothetical 12-rule stylesheet (raw hex in rules vs 3-tier)
+Rebrand primary -&gt; teal  | raw hex: 8 rules (2 non-brand traps) | 3-tier: 2 semantic tokens
+Add dark mode            | raw hex: 12 rules duplicated         | 3-tier: 1 theme block (6 tokens)
+Restyle button bg only   | raw hex: 1 rule (ok)                 | 3-tier: 1 component token</div>
+<p>10 DTCG 2025.10 tokens and emitted CSS:</p>
+<div class="out">Validated 10 tokens: 0 errors
+:root {
+  --primitive-color-blue-600: #2563eb;
+  --primitive-color-neutral-0: #ffffff;
+  --primitive-spacing-4: 16px;
+  --primitive-radius-md: 8px;
+  --semantic-color-action-primary: var(--primitive-color-blue-600);
+  --semantic-color-text-on-action: var(--primitive-color-neutral-0);
+  --component-button-primary-bg: var(--semantic-color-action-primary);
+  --component-button-primary-text: var(--semantic-color-text-on-action);
+  --component-button-padding-x: var(--primitive-spacing-4);
+  --component-button-radius: var(--primitive-radius-md);
+}</div>
+</details>
+
+<h3>Questions you will hear at work</h3>
+<ul>
+<li><strong>Reviewer: "Why not use Tailwind's <code>bg-blue-600</code> everywhere?"</strong><br>
+Answer: Fine for a demo, painful when dark mode or a rebrand lands. A semantic <code>bg-action-primary</code> stays short with one place to update.</li>
+<li><strong>Designer: "Should every Figma component have component variables?"</strong><br>
+Answer: Start with Primitive and Semantic; add component variables only for exceptions or shared libraries.</li>
+<li><strong>Interviewer: "What breaks with <code>--color-light-gray</code>?"</strong><br>
+Answer: It encodes look instead of job, so dark mode breaks contrast or contradicts its name.</li>
+</ul>
+<p><strong>Work phrase:</strong> <em>"Could we alias this button fill to <code>color.action.primary</code> instead of raw <code>blue.600</code> so dark mode and brand updates stay in one place?"</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">design token</span><span class="v">Named design decision stored as data for Figma and code.</span></div>
+<div class="kv"><span class="k">primitive token</span><span class="v">Tier 1 literal value (<code>color.blue.600</code>, <code>spacing.4</code>).</span></div>
+<div class="kv"><span class="k">semantic token</span><span class="v">Tier 2 role token (<code>color.action.primary</code>) swapping per mode.</span></div>
+<div class="kv"><span class="k">component token</span><span class="v">Tier 3 widget token (<code>button.primary.bg</code>) for overrides.</span></div>
+<div class="kv"><span class="k">alias</span><span class="v">Token pointing to another token instead of a raw value.</span></div>
+<div class="kv"><span class="k">collection &amp; mode</span><span class="v">Figma buckets (Primitives, Semantic) and theme columns (Light, Dark).</span></div>
+<div class="kv"><span class="k">scoping</span><span class="v">Limiting which properties (fill, text, gap) suggest a variable.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+<li>Split tokens into <strong>primitive</strong> (raw), <strong>semantic</strong> (roles), and optional <strong>component</strong> (overrides).</li>
+<li>Name semantic tokens by job (<code>action.primary</code>), never hue or lightness (<code>blue</code>, <code>white</code>).</li>
+<li>Pair background and text semantic tokens so WCAG 1.4.3 AA (4.5:1+) holds across modes.</li>
+<li>In Figma Variables, split Primitives and Semantic, alias them, use Modes, and scope.</li>
+<li>Use W3C DTCG 2025.10 JSON (<code>$value</code>, <code>$type</code>, <code>{alias}</code>) as one shared format.</li>
+</ul>
+
+<a class="link-card" href="https://www.designtokens.org/" target="_blank" rel="noopener">
+<span class="lc-ico">📐</span>
+<span class="lc-body"><span class="lc-title">W3C Design Tokens Community Group</span><span class="lc-sub">designtokens.org · Design Tokens 2025.10 JSON format</span></span>
+</a>
+<a class="link-card" href="https://help.figma.com/" target="_blank" rel="noopener">
+<span class="lc-ico">🎨</span>
+<span class="lc-body"><span class="lc-title">Figma Help: Guide to variables</span><span class="lc-sub">help.figma.com · Collections, modes, aliasing, scoping</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/" target="_blank" rel="noopener">
+<span class="lc-ico">📘</span>
+<span class="lc-body"><span class="lc-title">MDN: CSS custom properties</span><span class="lc-sub">developer.mozilla.org · Runtime var() cascade</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Lesson 6.3: Syncing tokens to CSS &amp; Tailwind</span><span class="lc-sub">Figma JSON export and Style Dictionary</span></span>
+<span class="lc-cta">Open lesson</span>
+</a>

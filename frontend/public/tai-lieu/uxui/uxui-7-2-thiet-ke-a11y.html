@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7.2 — Designing for contrast, focus, target size and colour cues</title>
+<meta name="tieu-de-en" content="7.2 — Interactive lab: contrast, focus, target size and colour cues">
+<meta name="tieu-de-vi" content="7.2 — Mô phỏng: tương phản, focus, vùng bấm và không chỉ màu">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .tabs{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4);padding-bottom:var(--s3);border-bottom:1px solid var(--ke)}
+  .tabs button{flex:0 1 auto}
+  .tabs button[aria-selected="true"]{background:var(--nhan);border-color:var(--nhan);color:var(--mat);font-weight:600}
+  .grid-lab{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start}
+  @media (max-width:780px){.grid-lab{grid-template-columns:minmax(0,1fr)}}
+  .hang{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:0 0 var(--s3)}
+  .nhom{display:grid;gap:var(--s3);align-content:start}
+  .nhom-sep{padding-top:var(--s3);border-top:1px solid var(--ke)}
+  .truong{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+  .truong-ngang{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:start}
+  .truong-ngang label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+  .check-dong{display:flex;align-items:center;gap:var(--s2);min-height:44px;font-size:var(--c1);color:var(--chu);cursor:pointer}
+  .check-dong input{width:20px;height:20px;accent-color:var(--nhan);margin:0;flex:0 0 auto}
+  .mau-xem{padding:0 0 var(--s3);margin:0 0 var(--s2)}
+  .cot-xem{padding-left:var(--s5);border-left:1px solid var(--ke)}
+  @media (max-width:780px){.cot-xem{padding-left:0;padding-top:var(--s4);border-left:0;border-top:1px solid var(--ke)}}
+  .chi-so{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:0 0 var(--s3)}
+  .o-so{padding:var(--s2) 0;border-top:1px solid var(--ke)}
+  .o-so .nhan{display:block;font-size:var(--c1);color:var(--phu)}
+  .o-so .gia-tri{font-size:var(--c3);font-variant-numeric:tabular-nums;font-weight:650}
+  .the-thu{border-radius:8px;padding:var(--s4);border:1px solid var(--ke)}
+  .the-thu input[type="text"]{width:100%;max-width:100%;margin:var(--s1) 0 var(--s3)}
+  .the-thu .nut-mau{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s4);border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+  /* Focus scrollable viewport */
+  .khung-cuon{position:relative;height:240px;overflow-y:auto;border:1px solid var(--ke);border-radius:8px;background:var(--nen)}
+  .thanh-dinh{position:sticky;top:0;z-index:2;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--s4);background:var(--mat);border-bottom:1px solid var(--ke);font-size:var(--c1);font-weight:600}
+  .noi-dung-cuon{padding:var(--s4);display:grid;gap:var(--s4)}
+  .noi-dung-cuon .muc-focus{justify-self:start;min-height:44px;padding:0 var(--s4);border-radius:8px;border:1px solid var(--ke);background:var(--mat);color:var(--chu);font:inherit;cursor:pointer}
+  .fc-none .muc-focus:focus,.fc-none .muc-focus:focus-visible,.fc-none .muc-focus.ep-focus{outline:none;box-shadow:none}
+  .fc-weak .muc-focus:focus-visible,.fc-weak .muc-focus.ep-focus{outline:1px solid #93c5fd;outline-offset:0;box-shadow:none}
+  .fc-good .muc-focus:focus-visible,.fc-good .muc-focus.ep-focus{outline:2px solid var(--nhan);outline-offset:2px;box-shadow:none}
+  .fc-dual .muc-focus:focus-visible,.fc-dual .muc-focus.ep-focus{outline:2px solid var(--nhan);outline-offset:2px;box-shadow:0 0 0 2px var(--mat)}
+  .fc-margin .muc-focus{scroll-margin-top:68px;scroll-margin-bottom:24px}
+  /* Target size toolbar specimen */
+  .san-vung-bam{display:flex;align-items:center;justify-content:center;min-height:112px;padding:var(--s4);border:1px solid var(--ke);border-radius:8px;background:var(--nen);overflow:hidden}
+  .thanh-icon{display:flex;align-items:center;flex-wrap:nowrap}
+  .nut-icon-mau{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:0;min-height:0;border-radius:6px;border:1px solid var(--ke);background:var(--mat);color:var(--chu);cursor:pointer;flex:0 0 auto}
+  .nut-icon-mau svg{width:16px;height:16px;display:block;pointer-events:none}
+  .nut-icon-mau.icon-20 svg{width:20px;height:20px}
+  .nut-icon-mau.mo-rong::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+  .vong-24{position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed var(--nhan);pointer-events:none}
+  .vong-24.trung{border-color:var(--canh);background:var(--canh-nen);opacity:.45}
+  /* Color cues specimen */
+  .form-mau{display:grid;gap:var(--s3)}
+  .form-mau label{display:block;font-size:var(--c1);font-weight:600;margin-bottom:var(--s1)}
+  .form-mau input{width:100%}
+  .dong-loi{display:flex;align-items:center;gap:var(--s2);font-size:var(--c1);margin:var(--s1) 0 0}
+  .trang-thai-hang{display:flex;flex-wrap:wrap;gap:var(--s3);padding-top:var(--s3);border-top:1px solid var(--ke)}
+  .muc-tt{display:inline-flex;align-items:center;gap:var(--s2);font-size:var(--c1)}
+  .cham-tt{width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+  /* Challenge section */
+  .thach-thuc-luoi{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  @media (max-width:780px){.thach-thuc-luoi{grid-template-columns:minmax(0,1fr)}}
+  .ket-danh-sach{margin:var(--s2) 0 0;padding-left:20px;font-size:var(--c1)}
+  .ket-danh-sach li{margin-bottom:var(--s1)}
+  .an{display:none}
+  /* 390px: ô lưới được co, hộp chọn không đẩy rộng trang */
+  main div, main label { min-width: 0; }
+  main select { max-width: 100%; min-width: 0; }
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y"><span data-en>Back to lesson 7.2</span><span data-vi>Về bài học 7.2</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+<h1><span data-en>7.2 — Contrast, focus, target size and colour cues</span><span data-vi>7.2 — Tương phản, focus, vùng bấm và không chỉ màu</span></h1>
+<p class="phu"><span data-en>Test the four visual WCAG 2.2 checks live, inspect real calculated numbers, then fix all four bugs in the graded challenge below.</span><span data-vi>Thử trực tiếp bốn tiêu chí thị giác của WCAG 2.2 với số đo tính thật, rồi sửa cả bốn lỗi trong thử thách tự chấm bên dưới.</span></p>
+
+<section class="san" aria-label="Accessibility workbench">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-contrast" aria-selected="true" aria-controls="panel-contrast"><span data-en>1. Contrast</span><span data-vi>1. Tương phản</span></button>
+    <button type="button" role="tab" id="tab-focus" aria-selected="false" aria-controls="panel-focus"><span data-en>2. Focus ring</span><span data-vi>2. Vòng focus</span></button>
+    <button type="button" role="tab" id="tab-target" aria-selected="false" aria-controls="panel-target"><span data-en>3. Target size</span><span data-vi>3. Vùng bấm</span></button>
+    <button type="button" role="tab" id="tab-color" aria-selected="false" aria-controls="panel-color"><span data-en>4. Not colour alone</span><span data-vi>4. Không chỉ màu</span></button>
+  </div>
+
+  <!-- TAB 1: CONTRAST -->
+  <div id="panel-contrast" role="tabpanel" aria-labelledby="tab-contrast">
+    <div class="grid-lab">
+      <div class="nhom">
+        <div class="hang">
+          <button type="button" id="c-broken"><span data-en>Broken state</span><span data-vi>Bản hỏng</span></button>
+          <button type="button" id="c-fixed" class="chinh"><span data-en>Fixed state</span><span data-vi>Bản đã sửa</span></button>
+          <button type="button" id="c-surface" aria-pressed="false"><span data-en>Surface: Light</span><span data-vi>Nền: Sáng</span></button>
+        </div>
+        <div class="truong-ngang">
+          <label><span data-en>Text / error</span><span data-vi>Chữ / lỗi</span><input type="color" id="c-text" value="#ef4444"></label>
+          <label><span data-en>Input border</span><span data-vi>Viền ô nhập</span><input type="color" id="c-border" value="#d1d5db"></label>
+          <label><span data-en>Focus ring</span><span data-vi>Vòng focus</span><input type="color" id="c-ring" value="#1d4ed8"></label>
+        </div>
+        <div class="truong">
+          <label for="c-size"><span data-en>Font size:</span><span data-vi>Cỡ chữ:</span> <span id="c-size-val" class="so">16 px</span></label>
+          <input type="range" id="c-size" min="12" max="30" step="1" value="16">
+        </div>
+        <label class="check-dong">
+          <input type="checkbox" id="c-bold">
+          <span data-en>Bold text (large text starts at 18.66 px when bold, else 24 px)</span>
+          <span data-vi>Chữ đậm (chữ lớn tính từ 18,66 px khi đậm, thường là 24 px)</span>
+        </label>
+      </div>
+
+      <div class="nhom cot-xem">
+        <div id="c-stage" class="the-thu">
+          <p id="c-sample-text" style="margin:0 0 12px"><span data-en>Enter an email address with an @ sign.</span><span data-vi>Nhập địa chỉ email có ký tự @.</span></p>
+          <input type="text" id="c-sample-input" readonly value="an.nguyen@example.com" aria-label="Sample email input">
+          <button type="button" id="c-sample-btn" class="nut-mau"><span data-en>Focused button preview</span><span data-vi>Xem trước nút đang focus</span></button>
+        </div>
+        <div class="chi-so">
+          <div class="o-so"><span class="nhan"><span data-en>Text ratio (1.4.3)</span><span data-vi>Tỉ lệ chữ (1.4.3)</span></span><span id="c-r-text" class="gia-tri">-</span></div>
+          <div class="o-so"><span class="nhan"><span data-en>Border ratio (1.4.11)</span><span data-vi>Tỉ lệ viền (1.4.11)</span></span><span id="c-r-border" class="gia-tri">-</span></div>
+          <div class="o-so"><span class="nhan"><span data-en>Focus ring (1.4.11)</span><span data-vi>Vòng focus (1.4.11)</span></span><span id="c-r-ring" class="gia-tri">-</span></div>
+        </div>
+        <div id="c-verdict" class="ket" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: FOCUS -->
+  <div id="panel-focus" role="tabpanel" aria-labelledby="tab-focus" class="an">
+    <div class="grid-lab">
+      <div class="nhom">
+        <div class="hang">
+          <button type="button" id="f-broken"><span data-en>Broken state</span><span data-vi>Bản hỏng</span></button>
+          <button type="button" id="f-fixed" class="chinh"><span data-en>Fixed state</span><span data-vi>Bản đã sửa</span></button>
+          <button type="button" id="f-step"><span data-en>Step focus (Tab)</span><span data-vi>Nhảy focus (Tab)</span></button>
+        </div>
+        <div class="truong">
+          <label for="f-style"><span data-en>Focus ring CSS</span><span data-vi>Kiểu CSS vòng focus</span></label>
+          <select id="f-style">
+            <option value="none">outline: none (0 px)</option>
+            <option value="weak">1 px pale ring (#93c5fd)</option>
+            <option value="good">2 px outline + 2 px offset</option>
+            <option value="dual">2 px outline + surface halo</option>
+          </select>
+        </div>
+        <label class="check-dong">
+          <input type="checkbox" id="f-margin">
+          <span data-en>Add scroll-margin-top: 68px (clears 52 px sticky bar, SC 2.4.11)</span>
+          <span data-vi>Thêm scroll-margin-top: 68px (tránh thanh dính 52 px che, 2.4.11)</span>
+        </label>
+        <p class="phu"><span data-en>Click "Step focus (Tab)" or press Tab / Shift+Tab inside the scroll box on the right. Watch what happens when focus moves back up under the sticky header.</span><span data-vi>Bấm "Nhảy focus (Tab)" hoặc nhấn Tab / Shift+Tab trong khung cuộn bên phải. Để ý lúc focus nhảy ngược lên sát thanh dính đầu khung.</span></p>
+      </div>
+
+      <div class="nhom cot-xem">
+        <div id="f-viewport" class="khung-cuon fc-none">
+          <div class="thanh-dinh">
+            <span><span data-en>Sticky header (52 px)</span><span data-vi>Header dính (52 px)</span></span>
+            <span class="phu">2.4.11</span>
+          </div>
+          <div class="noi-dung-cuon">
+            <button type="button" class="muc-focus" data-idx="1"><span data-en>1. Profile settings</span><span data-vi>1. Cài đặt hồ sơ</span></button>
+            <button type="button" class="muc-focus" data-idx="2"><span data-en>2. Notification rules</span><span data-vi>2. Quy tắc thông báo</span></button>
+            <button type="button" class="muc-focus" data-idx="3"><span data-en>3. Billing details</span><span data-vi>3. Thông tin thanh toán</span></button>
+            <button type="button" class="muc-focus" data-idx="4"><span data-en>4. Connected devices</span><span data-vi>4. Thiết bị đã đăng nhập</span></button>
+            <button type="button" class="muc-focus" data-idx="5"><span data-en>5. Save changes</span><span data-vi>5. Lưu thay đổi</span></button>
+          </div>
+        </div>
+        <div class="chi-so">
+          <div class="o-so"><span class="nhan"><span data-en>Ring width</span><span data-vi>Độ dày vòng</span></span><span id="f-m-width" class="gia-tri">-</span></div>
+          <div class="o-so"><span class="nhan"><span data-en>Ring contrast</span><span data-vi>Tương phản vòng</span></span><span id="f-m-contrast" class="gia-tri">-</span></div>
+          <div class="o-so"><span class="nhan"><span data-en>Visible below bar</span><span data-vi>Phần không bị che</span></span><span id="f-m-vis" class="gia-tri">-</span></div>
+        </div>
+        <div id="f-verdict" class="ket" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: TARGET SIZE -->
+  <div id="panel-target" role="tabpanel" aria-labelledby="tab-target" class="an">
+    <div class="grid-lab">
+      <div class="nhom">
+        <div class="hang">
+          <button type="button" id="t-broken"><span data-en>Broken (16 px)</span><span data-vi>Bản hỏng (16 px)</span></button>
+          <button type="button" id="t-min"><span data-en>AA floor (24 px)</span><span data-vi>Sàn AA (24 px)</span></button>
+          <button type="button" id="t-fixed" class="chinh"><span data-en>Touch-safe (44 px)</span><span data-vi>Chuẩn chạm (44 px)</span></button>
+        </div>
+        <div class="truong">
+          <label for="t-size"><span data-en>Button box size:</span><span data-vi>Cỡ hộp nút:</span> <span id="t-size-val" class="so">16 × 16 px</span></label>
+          <input type="range" id="t-size" min="14" max="48" step="2" value="16">
+        </div>
+        <div class="truong">
+          <label for="t-gap"><span data-en>Gap between buttons:</span><span data-vi>Khoảng cách giữa nút:</span> <span id="t-gap-val" class="so">4 px</span></label>
+          <input type="range" id="t-gap" min="0" max="24" step="2" value="4">
+        </div>
+        <label class="check-dong">
+          <input type="checkbox" id="t-circles" checked>
+          <span data-en>Show 24 px spacing circles (WCAG 2.2 SC 2.5.8 geometry)</span>
+          <span data-vi>Hiện vòng tròn khoảng cách 24 px (hình học WCAG 2.2 mục 2.5.8)</span>
+        </label>
+        <label class="check-dong">
+          <input type="checkbox" id="t-after">
+          <span data-en>Expand hit area to 44 px with ::after (icon stays compact)</span>
+          <span data-vi>Nới vùng nhận chạm lên 44 px bằng ::after (icon vẫn gọn)</span>
+        </label>
+      </div>
+
+      <div class="nhom cot-xem">
+        <div class="san-vung-bam">
+          <div id="t-bar" class="thanh-icon" role="toolbar" aria-label="Sample action toolbar"></div>
+        </div>
+        <div class="chi-so">
+          <div class="o-so"><span class="nhan"><span data-en>Hit area</span><span data-vi>Vùng nhận chạm</span></span><span id="t-m-box" class="gia-tri">-</span></div>
+          <div class="o-so"><span class="nhan"><span data-en>Center distance</span><span data-vi>Khoảng cách tâm</span></span><span id="t-m-center" class="gia-tri">-</span></div>
+          <div class="o-so"><span class="nhan"><span data-en>2.5.8 AA / 2.5.5 AAA</span><span data-vi>2.5.8 AA / 2.5.5 AAA</span></span><span id="t-m-pass" class="gia-tri">-</span></div>
+        </div>
+        <div id="t-verdict" class="ket" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: NOT COLOR ALONE -->
+  <div id="panel-color" role="tabpanel" aria-labelledby="tab-color" class="an">
+    <div class="grid-lab">
+      <div class="nhom">
+        <div class="hang">
+          <button type="button" id="n-broken"><span data-en>Broken (colour only)</span><span data-vi>Bản hỏng (chỉ màu)</span></button>
+          <button type="button" id="n-fixed" class="chinh"><span data-en>Fixed (multi-cue)</span><span data-vi>Bản đã sửa (đa tín hiệu)</span></button>
+        </div>
+        <div class="truong">
+          <label for="n-vision"><span data-en>Simulate vision mode</span><span data-vi>Giả lập chế độ nhìn</span></label>
+          <select id="n-vision">
+            <option value="normal">Normal / Bình thường</option>
+            <option value="deuteranopia">Red-green CVD / Mù màu đỏ-lục</option>
+            <option value="mono">Grayscale / Đơn sắc ngoài nắng</option>
+          </select>
+        </div>
+        <div class="nhom-sep">
+          <label class="check-dong">
+            <input type="checkbox" id="n-err-cue">
+            <span data-en>Error: add alert icon + clear message text</span>
+            <span data-vi>Lỗi form: thêm biểu tượng cảnh báo + câu giải thích</span>
+          </label>
+          <label class="check-dong">
+            <input type="checkbox" id="n-link-cue">
+            <span data-en>Inline link: keep underline (not colour alone)</span>
+            <span data-vi>Liên kết trong văn bản: giữ gạch chân (không chỉ đổi màu)</span>
+          </label>
+          <label class="check-dong">
+            <input type="checkbox" id="n-status-cue">
+            <span data-en>Status indicators: add text labels + distinct shapes</span>
+            <span data-vi>Chỉ báo trạng thái: thêm nhãn chữ + hình dạng khác nhau</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="nhom cot-xem">
+        <div id="n-stage" class="mau-xem">
+          <div class="form-mau">
+            <div>
+              <label for="n-email"><span data-en>Work email</span><span data-vi>Email công việc</span> <span id="n-req-text"></span></label>
+              <input type="text" id="n-email" value="minh.tran-at-school.edu" readonly>
+              <p id="n-err-msg" class="dong-loi"></p>
+            </div>
+            <p style="margin:0;font-size:15px">
+              <span data-en>By continuing, you agree to the</span><span data-vi>Khi tiếp tục, bạn đồng ý với</span>
+              <a href="#panel-color" id="n-inline-link"><span data-en>privacy policy</span><span data-vi>chính sách bảo mật</span></a>.
+            </p>
+            <div class="trang-thai-hang" id="n-statuses"></div>
+          </div>
+        </div>
+        <div id="n-verdict" class="ket" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="challenge-title">
+  <h2 id="challenge-title"><span data-en>Graded challenge: fix all 4 accessibility bugs</span><span data-vi>Thử thách tự chấm: sửa trọn 4 lỗi tiếp cận</span></h2>
+  <p class="phu"><span data-en>Choose the right fix for each of the four defects on this checkout card, then click Grade my fixes.</span><span data-vi>Chọn cách sửa đúng cho từng lỗi trong bốn lỗi trên thẻ đăng ký này, rồi bấm Chấm bài.</span></p>
+  <div class="thach-thuc-luoi">
+    <div class="nhom">
+      <div class="truong">
+        <label for="q-contrast"><span data-en>1. Error text colour on white (#ffffff)</span><span data-vi>1. Màu chữ báo lỗi trên nền trắng (#ffffff)</span></label>
+        <select id="q-contrast">
+          <option value="#f87171">#f87171 (light red / đỏ nhạt)</option>
+          <option value="#ef4444">#ef4444 (bright red / đỏ tươi)</option>
+          <option value="#b91c1c">#b91c1c (dark red / đỏ đậm)</option>
+        </select>
+      </div>
+      <div class="truong">
+        <label for="q-focus"><span data-en>2. Focus indicator rule on buttons</span><span data-vi>2. Quy tắc vòng focus cho nút bấm</span></label>
+        <select id="q-focus">
+          <option value="none">button:focus { outline: none; }</option>
+          <option value="shadow">box-shadow only (outline: none)</option>
+          <option value="visible">:focus-visible + 2px outline + 2px offset</option>
+        </select>
+      </div>
+      <div class="truong">
+        <label for="q-target"><span data-en>3. Close &amp; help icon button sizing</span><span data-vi>3. Cỡ nút icon Đóng và Trợ giúp</span></label>
+        <select id="q-target">
+          <option value="16-4">16 × 16 px, gap 4 px</option>
+          <option value="20-2">20 × 20 px, gap 2 px</option>
+          <option value="44-8">20 px icon inside 44 × 44 px hit area, gap 8 px</option>
+        </select>
+      </div>
+      <div class="truong">
+        <label for="q-cue"><span data-en>4. Invalid email feedback</span><span data-vi>4. Phản hồi khi email nhập sai</span></label>
+        <select id="q-cue">
+          <option value="color-only">Red border only / Chỉ đổi viền đỏ</option>
+          <option value="multi">Red border + alert icon + message text / Viền đỏ + icon + câu lỗi</option>
+        </select>
+      </div>
+      <div class="hang">
+        <button type="button" id="q-grade" class="chinh"><span data-en>Grade my fixes</span><span data-vi>Chấm bài</span></button>
+        <button type="button" id="q-reset"><span data-en>Reset broken</span><span data-vi>Đặt lại bản hỏng</span></button>
+      </div>
+    </div>
+
+    <div class="nhom cot-xem">
+      <div id="q-preview" class="the-thu" style="background:#ffffff;color:#1d2320">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <strong><span data-en>Workshop seat</span><span data-vi>Đăng ký buổi workshop</span></strong>
+          <div id="q-icons" style="display:flex;align-items:center"></div>
+        </div>
+        <label for="q-email-demo" style="display:block;font-size:14px;font-weight:600;margin-bottom:4px"><span data-en>Email</span><span data-vi>Email</span></label>
+        <input id="q-email-demo" type="text" readonly value="khong-co-a-cong.vn" style="background:#ffffff;color:#1d2320;border:2px solid #b91c1c">
+        <p id="q-err-demo" class="dong-loi" style="margin:6px 0 12px"></p>
+        <button type="button" id="q-submit-demo" class="nut-mau" style="background:#0f6e56;color:#ffffff;border:1px solid #0f6e56"><span data-en>Reserve seat</span><span data-vi>Giữ chỗ</span></button>
+      </div>
+      <div id="q-result" class="ket luu-y" role="status">
+        <span data-en>Adjust the four controls and press "Grade my fixes".</span>
+        <span data-vi>Chọn cách sửa ở bốn mục bên trái rồi bấm "Chấm bài".</span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(() => {
+  const $ = UX.$;
+  const $$ = UX.$$;
+
+  // --- Exact WCAG 2.1/2.2 relative luminance & contrast ---
+  function lin(c) {
+    const s = c / 255;
+    return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  }
+  function hexToRgb(hex) {
+    const h = hex.replace('#', '');
+    const n = parseInt(h.length === 3 ? h.split('').map((x) => x + x).join('') : h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbToHex(r, g, b) {
+    const cl = (v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+    return '#' + cl(r) + cl(g) + cl(b);
+  }
+  function lum(hex) {
+    const [r, g, b] = hexToRgb(hex);
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  }
+  function contrast(a, b) {
+    const l1 = lum(a), l2 = lum(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function fmt(num, digits = 2) {
+    return num.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits
+    });
+  }
+  function fmtInt(num) {
+    return Math.round(num).toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+  }
+
+  function srgb(l) {
+    const c = Math.max(0, Math.min(1, l));
+    return (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055) * 255;
+  }
+
+  // Deuteranopia (Machado 2009, severity 1.0) & Achromatopsia transform in linear RGB
+  function simColor(hex, mode) {
+    if (mode === 'normal') return hex;
+    const [r, g, b] = hexToRgb(hex);
+    const lr = lin(r), lg = lin(g), lb = lin(b);
+    if (mode === 'mono') {
+      const y = srgb(0.2126 * lr + 0.7152 * lg + 0.0722 * lb);
+      return rgbToHex(y, y, y);
+    }
+    const nr = 0.367322 * lr + 0.860646 * lg - 0.227968 * lb;
+    const ng = 0.280085 * lr + 0.672501 * lg + 0.047413 * lb;
+    const nb = -0.011820 * lr + 0.042940 * lg + 0.968881 * lb;
+    return rgbToHex(srgb(nr), srgb(ng), srgb(nb));
+  }
+
+  // --- Tabs ---
+  const tabs = $$('[role="tab"]');
+  function selectTab(id) {
+    for (const t of tabs) {
+      const on = t.id === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      const p = $('#' + t.getAttribute('aria-controls'));
+      if (p) p.classList.toggle('an', !on);
+    }
+    if (id === 'tab-focus') measureFocusVisibility();
+  }
+  tabs.forEach((t, idx) => {
+    t.addEventListener('click', () => selectTab(t.id));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        selectTab(next.id);
+        next.focus();
+      }
+    });
+  });
+
+  // --- TAB 1: CONTRAST ---
+  let darkSurface = false;
+  function renderContrast() {
+    const bg = darkSurface ? '#14181a' : '#ffffff';
+    const fg = $('#c-text').value;
+    const bd = $('#c-border').value;
+    const rg = $('#c-ring').value;
+    const size = Number($('#c-size').value);
+    const bold = $('#c-bold').checked;
+    const isLarge = size >= 24 || (bold && size >= 18.66);
+    const textMin = isLarge ? 3.0 : 4.5;
+
+    $('#c-size-val').textContent = fmtInt(size) + ' px';
+    const surfBtn = $('#c-surface');
+    surfBtn.setAttribute('aria-pressed', darkSurface ? 'true' : 'false');
+    surfBtn.textContent = darkSurface
+      ? UX.t('Surface: Dark (#14181a)', 'Nền: Tối (#14181a)')
+      : UX.t('Surface: Light (#ffffff)', 'Nền: Sáng (#ffffff)');
+
+    const stage = $('#c-stage');
+    stage.style.background = bg;
+    stage.style.color = fg;
+    const sampleText = $('#c-sample-text');
+    sampleText.style.fontSize = size + 'px';
+    sampleText.style.fontWeight = bold ? '700' : '400';
+
+    const inp = $('#c-sample-input');
+    inp.style.background = bg;
+    inp.style.color = darkSurface ? '#e9ecea' : '#1d2320';
+    inp.style.border = '2px solid ' + bd;
+
+    const btn = $('#c-sample-btn');
+    btn.style.background = darkSurface ? '#262e31' : '#eeede6';
+    btn.style.color = darkSurface ? '#e9ecea' : '#1d2320';
+    btn.style.border = '1px solid ' + bd;
+    btn.style.outline = '2px solid ' + rg;
+    btn.style.outlineOffset = '2px';
+
+    const rText = contrast(fg, bg);
+    const rBorder = contrast(bd, bg);
+    const rRing = contrast(rg, bg);
+
+    $('#c-r-text').textContent = fmt(rText) + ':1';
+    $('#c-r-border').textContent = fmt(rBorder) + ':1';
+    $('#c-r-ring').textContent = fmt(rRing) + ':1';
+
+    const okText = rText >= textMin;
+    const okBorder = rBorder >= 3.0;
+    const okRing = rRing >= 3.0;
+    const allOk = okText && okBorder && okRing;
+
+    const box = $('#c-verdict');
+    box.className = 'ket' + (allOk ? '' : ' hong');
+    const fails = [];
+    if (!okText) fails.push(UX.t(`Text needs ${fmt(textMin, 1)}:1`, `Chữ cần ${fmt(textMin, 1)}:1`));
+    if (!okBorder) fails.push(UX.t('Border needs 3.0:1', 'Viền cần 3,0:1'));
+    if (!okRing) fails.push(UX.t('Focus ring needs 3.0:1', 'Vòng focus cần 3,0:1'));
+
+    box.textContent = allOk
+      ? UX.t(
+          `Pass: text (${isLarge ? 'large >= 3.0:1' : 'normal >= 4.5:1'}), border (>= 3.0:1) and focus ring (>= 3.0:1) all meet WCAG AA.`,
+          `Đạt: chữ (${isLarge ? 'chữ lớn >= 3,0:1' : 'chữ thường >= 4,5:1'}), viền (>= 3,0:1) và vòng focus (>= 3,0:1) đều đạt WCAG AA.`
+        )
+      : UX.t('Fail: ', 'Trượt: ') + fails.join(' · ') + '.';
+  }
+  $('#c-broken').addEventListener('click', () => {
+    darkSurface = false;
+    $('#c-text').value = '#ef4444';
+    $('#c-border').value = '#d1d5db';
+    $('#c-ring').value = '#93c5fd';
+    $('#c-size').value = 16;
+    $('#c-bold').checked = false;
+    renderContrast();
+  });
+  $('#c-fixed').addEventListener('click', () => {
+    $('#c-text').value = darkSurface ? '#f2a08a' : '#b91c1c';
+    $('#c-border').value = darkSurface ? '#8b9499' : '#737a7f';
+    $('#c-ring').value = darkSurface ? '#60a5fa' : '#1d4ed8';
+    renderContrast();
+  });
+  $('#c-surface').addEventListener('click', () => {
+    darkSurface = !darkSurface;
+    renderContrast();
+  });
+  ['#c-text', '#c-border', '#c-ring', '#c-size', '#c-bold'].forEach((s) =>
+    $(s).addEventListener('input', renderContrast)
+  );
+
+  // --- TAB 2: FOCUS ---
+  let focusStepIdx = -1;
+  let progFocusing = false;
+  const focusBtns = $$('#f-viewport .muc-focus');
+  function clearProgFocus() {
+    focusBtns.forEach((b) => b.classList.remove('ep-focus'));
+  }
+  function applyProgFocus(btn, preventScroll = false) {
+    clearProgFocus();
+    btn.classList.add('ep-focus');
+    progFocusing = true;
+    try {
+      btn.focus({ preventScroll, focusVisible: true });
+    } catch {
+      btn.focus({ preventScroll });
+    }
+    progFocusing = false;
+  }
+  function measureFocusVisibility() {
+    const vp = $('#f-viewport');
+    const style = $('#f-style').value;
+    const hasMargin = $('#f-margin').checked;
+    vp.className = 'khung-cuon fc-' + style + (hasMargin ? ' fc-margin' : '');
+
+    const ringPx = style === 'none' ? 0 : style === 'weak' ? 1 : 2;
+    const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    const bgHex = isDark ? '#14181a' : '#f7f6f2';
+    const ringHex = style === 'none' ? bgHex : style === 'weak' ? '#93c5fd' : (isDark ? '#6fd0ae' : '#0f6e56');
+    const ratio = contrast(ringHex, bgHex);
+
+    const activeBtn = focusBtns.find((b) => b === document.activeElement) || focusBtns[Math.max(0, focusStepIdx)];
+    let visPct = 100;
+    if (activeBtn) {
+      const headerRect = $('.thanh-dinh', vp).getBoundingClientRect();
+      const bRect = activeBtn.getBoundingClientRect();
+      if (bRect.height > 0 && headerRect.height > 0) {
+        const hiddenTop = Math.max(0, headerRect.bottom - bRect.top);
+        visPct = Math.max(0, Math.min(100, ((bRect.height - hiddenTop) / bRect.height) * 100));
+      }
+    }
+
+    $('#f-m-width').textContent = fmtInt(ringPx) + ' px';
+    $('#f-m-contrast').textContent = fmt(ratio) + ':1';
+    $('#f-m-vis').textContent = fmtInt(visPct) + '%';
+
+    const hasRing = ringPx > 0;
+    const passRingContrast = hasRing && ratio >= 3.0;
+    const passRingWidth = ringPx >= 2;
+    const passObscured = visPct > 0;
+    const verdict = $('#f-verdict');
+
+    const fails = [];
+    if (!hasRing) {
+      fails.push(UX.t('focus ring removed (outline: none, fails 2.4.7)', 'thiếu vòng focus (outline: none, trượt 2.4.7)'));
+    } else if (!passRingContrast) {
+      fails.push(UX.t('focus ring contrast below 3.0:1 (fails 1.4.11)', 'tương phản vòng focus dưới 3,0:1 (trượt 1.4.11)'));
+    }
+    if (!passObscured) {
+      fails.push(
+        hasMargin
+          ? UX.t('focused button is hidden due to manual scrolling', 'nút đang bị che do cuộn tay')
+          : UX.t('sticky header completely hides the focused button without scroll-margin-top (2.4.11)', 'header dính che hết nút khi thiếu scroll-margin-top (2.4.11)')
+      );
+    }
+
+    if (fails.length) {
+      verdict.className = 'ket hong';
+      verdict.textContent = UX.t('Fail: ', 'Trượt: ') + fails.join(' · ') + '.';
+    } else if (!passRingWidth) {
+      verdict.className = 'ket luu-y';
+      verdict.textContent = UX.t(
+        'Caution: passes 2.4.7 & 1.4.11 AA, but the ring is thinner than the recommended 2 px (guided by 2.4.13 AAA).',
+        'Lưu ý: đạt 2.4.7 & 1.4.11 AA, nhưng vòng mảnh hơn mức khuyến nghị 2 px (theo 2.4.13 AAA).'
+      );
+    } else if (visPct < 100) {
+      verdict.className = 'ket luu-y';
+      verdict.textContent = UX.t(
+        'Pass AA (2.4.11): button is not completely hidden, though partially covered (2.4.12 AAA requires 100% visible).',
+        'Đạt AA (2.4.11): nút chưa bị che hết, nhưng vẫn bị che một phần (2.4.12 AAA yêu cầu lộ 100%).'
+      );
+    } else if (!hasMargin) {
+      verdict.className = 'ket';
+      verdict.textContent = UX.t(
+        'Pass currently: clear 2 px ring (>= 3.0:1) and button is visible. Enable scroll-margin-top so stepping back up clears the sticky bar (2.4.11).',
+        'Hiện đang đạt: vòng 2 px đủ tương phản (>= 3,0:1) và nút đang lộ. Hãy bật scroll-margin-top để khi nhảy ngược lên không bị thanh dính che (2.4.11).'
+      );
+    } else {
+      verdict.className = 'ket';
+      verdict.textContent = UX.t(
+        'Pass: clear 2 px focus ring (>= 3.0:1) and scroll-margin-top keeps the focused button unobstructed below the sticky header (2.4.7, 1.4.11 & 2.4.11).',
+        'Đạt: vòng focus 2 px đủ tương phản (>= 3,0:1) và scroll-margin-top giữ nút đang chọn không bị header dính che (2.4.7, 1.4.11 & 2.4.11).'
+      );
+    }
+  }
+  function stepFocus() {
+    const vp = $('#f-viewport');
+    // Cycle focus so stepping back to item 1 demonstrates sticky-bar obscuration when scroll-margin-top is off
+    focusStepIdx = (focusStepIdx + 1) % focusBtns.length;
+    const target = focusBtns[focusStepIdx];
+    if (!$('#f-margin').checked && focusStepIdx === 0) {
+      // Scroll to 64px so item 1 is 100% hidden behind the 52px sticky bar (fails SC 2.4.11 AA)
+      vp.scrollTop = 64;
+      applyProgFocus(target, true);
+    } else {
+      applyProgFocus(target, false);
+      target.scrollIntoView({ block: 'nearest' });
+    }
+    measureFocusVisibility();
+  }
+  $('#f-broken').addEventListener('click', () => {
+    $('#f-style').value = 'none';
+    $('#f-margin').checked = false;
+    focusStepIdx = 0;
+    $('#f-viewport').scrollTop = 64;
+    applyProgFocus(focusBtns[0], true);
+    measureFocusVisibility();
+  });
+  $('#f-fixed').addEventListener('click', () => {
+    $('#f-style').value = 'dual';
+    $('#f-margin').checked = true;
+    focusStepIdx = 0;
+    $('#f-viewport').scrollTop = 0;
+    applyProgFocus(focusBtns[0], false);
+    measureFocusVisibility();
+  });
+  $('#f-step').addEventListener('click', stepFocus);
+  $('#f-style').addEventListener('change', measureFocusVisibility);
+  $('#f-margin').addEventListener('change', () => {
+    if ($('#f-margin').checked) $('#f-viewport').scrollTop = 0;
+    measureFocusVisibility();
+  });
+  focusBtns.forEach((b, i) => {
+    b.addEventListener('pointerdown', clearProgFocus);
+    b.addEventListener('focus', () => {
+      if (!progFocusing) clearProgFocus();
+      focusStepIdx = i;
+      measureFocusVisibility();
+    });
+  });
+  $('#f-viewport').addEventListener('scroll', measureFocusVisibility);
+
+  // --- TAB 3: TARGET SIZE ---
+  const ICONS = [
+    { en: 'Edit', vi: 'Sửa', path: 'M13.5 3.5l3 3L7 16H4v-3l9.5-9.5z' },
+    { en: 'Share', vi: 'Chia sẻ', path: 'M4 12v4h12v-4M10 3v9M6.5 6.5L10 3l3.5 3.5' },
+    { en: 'Save', vi: 'Lưu', path: 'M5 3h10v14l-5-3-5 3V3z' },
+    { en: 'Delete', vi: 'Xoá', path: 'M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11' }
+  ];
+  function renderTarget() {
+    const size = Number($('#t-size').value);
+    const gap = Number($('#t-gap').value);
+    const showCircles = $('#t-circles').checked;
+    const expandAfter = $('#t-after').checked;
+
+    const effH = expandAfter ? Math.max(size, 44) : size;
+    const centerDist = size + gap;
+    // When ::after expands to 44px, the next sibling's ::after overlaps this target when centerDist < effH
+    const effW = expandAfter ? Math.min(effH, centerDist) : size;
+    const pass24Box = effW >= 24 && effH >= 24;
+    const pass24Space = !pass24Box && !expandAfter && centerDist >= 24;
+    const overlap = !pass24Box && centerDist < 24;
+    const passAA = pass24Box || pass24Space;
+    const passAAA = effW >= 44 && effH >= 44;
+
+    $('#t-size-val').textContent = `${fmtInt(size)} × ${fmtInt(size)} px`;
+    $('#t-gap-val').textContent = `${fmtInt(gap)} px`;
+
+    const bar = $('#t-bar');
+    bar.style.gap = gap + 'px';
+    bar.innerHTML = '';
+    for (const ic of ICONS) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'nut-icon-mau' + (expandAfter ? ' mo-rong' : '');
+      b.style.width = size + 'px';
+      b.style.height = size + 'px';
+      b.setAttribute('aria-label', UX.t(ic.en, ic.vi));
+      b.innerHTML = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic.path}"/></svg>`;
+      if (showCircles && size < 24 && !expandAfter) {
+        const c = document.createElement('span');
+        c.className = 'vong-24' + (overlap ? ' trung' : '');
+        b.appendChild(c);
+      }
+      b.addEventListener('click', () => {
+        $('#t-verdict').textContent = UX.t(
+          `Tapped "${ic.en}" (${fmtInt(effW)} × ${fmtInt(effH)} px unobstructed hit area, center spacing ${fmtInt(centerDist)} px).`,
+          `Vừa bấm "${ic.vi}" (vùng chạm không bị đè ${fmtInt(effW)} × ${fmtInt(effH)} px, khoảng cách tâm ${fmtInt(centerDist)} px).`
+        );
+      });
+      bar.appendChild(b);
+    }
+
+    $('#t-m-box').textContent = `${fmtInt(effW)} × ${fmtInt(effH)} px`;
+    $('#t-m-center').textContent = `${fmtInt(centerDist)} px`;
+    $('#t-m-pass').textContent = (passAA ? 'AA: OK' : 'AA: FAIL') + ' · ' + (passAAA ? 'AAA: OK' : 'AAA: FAIL');
+
+    const v = $('#t-verdict');
+    v.className = 'ket' + (passAA ? (passAAA ? '' : ' luu-y') : ' hong');
+    if (expandAfter && !passAA) {
+      v.textContent = UX.t(
+        `Fail WCAG 2.2 SC 2.5.8: adjacent ::after hit boxes overlap, leaving only ${fmtInt(effW)} px unobstructed width (< 24 px). Increase gap or visual size.`,
+        `Trượt WCAG 2.2 mục 2.5.8: vùng ::after của nút sau đè nút trước, phần không bị đè chỉ còn rộng ${fmtInt(effW)} px (< 24 px). Hãy tăng khoảng cách hoặc cỡ hộp.`
+      );
+    } else if (expandAfter && centerDist < 44) {
+      v.textContent = UX.t(
+        `Caution: unobstructed hit width is ${fmtInt(effW)} px (passes AA >= 24 px), but adjacent ::after boxes overlap so it misses 44 px AAA. Increase gap or visual size.`,
+        `Lưu ý: phần không bị đè rộng ${fmtInt(effW)} px (đạt AA >= 24 px), nhưng vùng ::after kế bên vẫn đè nhau nên chưa đạt 44 px AAA. Hãy tăng khoảng cách hoặc cỡ hộp.`
+      );
+    } else if (passAAA) {
+      v.textContent = UX.t(
+        'Pass AA (2.5.8) and AAA (2.5.5): comfortable 44 × 44 px touch targets with no overlap.',
+        'Đạt cả AA (2.5.8) lẫn AAA (2.5.5): vùng chạm 44 × 44 px thoải mái và không đè nhau.'
+      );
+    } else if (pass24Box) {
+      v.textContent = UX.t(
+        'Pass AA (2.5.8): target is at least 24 × 24 px. Acceptable on dense desktop bars; aim for 44 × 44 px on mobile.',
+        'Đạt sàn AA (2.5.8): vùng bấm từ 24 × 24 px trở lên. Chấp nhận được ở thanh desktop dày; ưu tiên 44 × 44 px cho cảm ứng.'
+      );
+    } else if (pass24Space) {
+      v.textContent = UX.t(
+        `Pass AA (2.5.8) via spacing exception: buttons are under 24 px, but center distance (${fmtInt(centerDist)} px) keeps the 24 px circles apart.`,
+        `Đạt AA (2.5.8) nhờ ngoại lệ khoảng cách: nút nhỏ hơn 24 px nhưng khoảng cách tâm (${fmtInt(centerDist)} px) giúp hai vòng tròn 24 px không cắt nhau.`
+      );
+    } else {
+      v.textContent = UX.t(
+        `Fail WCAG 2.2 SC 2.5.8: button is ${fmtInt(size)} px and center distance is ${fmtInt(centerDist)} px (< 24 px), so the 24 px circles overlap.`,
+        `Trượt WCAG 2.2 mục 2.5.8: nút chỉ ${fmtInt(size)} px và khoảng cách tâm ${fmtInt(centerDist)} px (< 24 px), nên hai vòng tròn 24 px cắt nhau.`
+      );
+    }
+  }
+  $('#t-broken').addEventListener('click', () => {
+    $('#t-size').value = 16; $('#t-gap').value = 4; $('#t-circles').checked = true; $('#t-after').checked = false; renderTarget();
+  });
+  $('#t-min').addEventListener('click', () => {
+    $('#t-size').value = 24; $('#t-gap').value = 6; $('#t-circles').checked = true; $('#t-after').checked = false; renderTarget();
+  });
+  $('#t-fixed').addEventListener('click', () => {
+    $('#t-size').value = 44; $('#t-gap').value = 8; $('#t-circles').checked = false; $('#t-after').checked = false; renderTarget();
+  });
+  ['#t-size', '#t-gap', '#t-circles', '#t-after'].forEach((s) => $(s).addEventListener('input', renderTarget));
+
+  // --- TAB 4: NOT COLOR ALONE ---
+  function renderColorCues() {
+    const mode = $('#n-vision').value;
+    const hasErr = $('#n-err-cue').checked;
+    const hasLink = $('#n-link-cue').checked;
+    const hasStatus = $('#n-status-cue').checked;
+
+    const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    const red = simColor(isDark ? '#f87171' : '#b91c1c', mode);
+    const green = simColor(isDark ? '#22c55e' : '#15803d', mode);
+    const amber = simColor(isDark ? '#eab308' : '#a16207', mode);
+    const blue = simColor(isDark ? '#60a5fa' : '#1d4ed8', mode);
+    const glyph = isDark ? '#14181a' : '#ffffff';
+
+    $('#n-req-text').textContent = hasErr ? UX.t('(required)', '(bắt buộc)') : '*';
+    $('#n-req-text').style.color = hasErr ? 'inherit' : red;
+
+    const email = $('#n-email');
+    email.style.border = '2px solid ' + red;
+
+    const errMsg = $('#n-err-msg');
+    if (hasErr) {
+      errMsg.style.color = red;
+      errMsg.innerHTML = `<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3l8 14H2L10 3zM10 8v4M10 14.5h.01"/></svg><span>${UX.t('Enter an email with @, such as minh@school.edu.', 'Nhập email có ký tự @, ví dụ minh@school.edu.')}</span>`;
+    } else {
+      errMsg.innerHTML = '';
+    }
+
+    const link = $('#n-inline-link');
+    link.style.color = blue;
+    link.style.textDecoration = hasLink ? 'underline' : 'none';
+    link.style.textUnderlineOffset = '3px';
+
+    const statuses = [
+      { col: green, en: 'Synced', vi: 'Đã đồng bộ', shape: `<circle cx="7" cy="7" r="6" fill="currentColor"/><path d="M4.2 7.2l2 2 3.8-4.2" stroke="${glyph}" stroke-width="1.6" fill="none"/>` },
+      { col: amber, en: 'Pending', vi: 'Đang chờ', shape: `<rect x="1.5" y="1.5" width="11" height="11" rx="2" fill="currentColor"/><path d="M4.5 7h5" stroke="${glyph}" stroke-width="1.6"/>` },
+      { col: red, en: 'Failed', vi: 'Lỗi', shape: `<path d="M7 1L13.5 12.5H.5L7 1z" fill="currentColor"/><path d="M7 5v3.5M7 10.5h.01" stroke="${glyph}" stroke-width="1.5"/>` }
+    ];
+    const stWrap = $('#n-statuses');
+    stWrap.innerHTML = '';
+    for (const st of statuses) {
+      const span = document.createElement('span');
+      span.className = 'muc-tt';
+      span.style.color = st.col;
+      if (hasStatus) {
+        span.innerHTML = `<span class="cham-tt"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">${st.shape}</svg></span><span style="color:var(--chu)">${UX.t(st.en, st.vi)}</span>`;
+      } else {
+        span.innerHTML = `<span class="cham-tt"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="currentColor"/></svg></span><span style="color:var(--phu)">${UX.t('Server', 'Máy chủ')}</span>`;
+      }
+      stWrap.appendChild(span);
+    }
+
+    const score = (hasErr ? 1 : 0) + (hasLink ? 1 : 0) + (hasStatus ? 1 : 0);
+    const v = $('#n-verdict');
+    v.className = 'ket' + (score === 3 ? '' : ' hong');
+    v.textContent = score === 3
+      ? UX.t(
+          'Pass WCAG 1.4.1 (3/3): error, link and statuses all remain unambiguous even in red-green CVD or grayscale.',
+          'Đạt WCAG 1.4.1 (3/3): lỗi form, liên kết và trạng thái đều rõ nghĩa kể cả khi mù màu đỏ-lục hay đơn sắc.'
+        )
+      : UX.t(
+          `Fail WCAG 1.4.1 (${score}/3): switch vision mode to Red-green CVD or Grayscale to see which cues disappear.`,
+          `Trượt WCAG 1.4.1 (${score}/3): hãy chuyển chế độ nhìn sang Mù màu đỏ-lục hoặc Đơn sắc để thấy tín hiệu nào biến mất.`
+        );
+  }
+  $('#n-broken').addEventListener('click', () => {
+    $('#n-err-cue').checked = false; $('#n-link-cue').checked = false; $('#n-status-cue').checked = false; renderColorCues();
+  });
+  $('#n-fixed').addEventListener('click', () => {
+    $('#n-err-cue').checked = true; $('#n-link-cue').checked = true; $('#n-status-cue').checked = true; renderColorCues();
+  });
+  ['#n-vision', '#n-err-cue', '#n-link-cue', '#n-status-cue'].forEach((s) =>
+    $(s).addEventListener('input', renderColorCues)
+  );
+
+  // --- GRADED CHALLENGE ---
+  let hasGraded = false;
+  function localizeOptions() {
+    const map = {
+      '#f-style': [
+        ['none', 'outline: none (0 px)', 'outline: none (0 px)'],
+        ['weak', '1 px pale ring (#93c5fd)', 'Vòng mảnh nhạt 1 px (#93c5fd)'],
+        ['good', '2 px outline + 2 px offset', 'outline 2 px + offset 2 px'],
+        ['dual', '2 px outline + surface halo', 'outline 2 px + vòng đệm nền']
+      ],
+      '#n-vision': [
+        ['normal', 'Normal vision', 'Thị lực bình thường'],
+        ['deuteranopia', 'Red-green colour blindness (Deuteranopia)', 'Mù màu đỏ-lục (Deuteranopia)'],
+        ['mono', 'Grayscale / bright sunlight', 'Đơn sắc / màn hình ngoài nắng']
+      ],
+      '#q-contrast': [
+        ['#f87171', '#f87171 (light red)', '#f87171 (đỏ nhạt)'],
+        ['#ef4444', '#ef4444 (bright red)', '#ef4444 (đỏ tươi)'],
+        ['#b91c1c', '#b91c1c (dark red)', '#b91c1c (đỏ đậm)']
+      ],
+      '#q-focus': [
+        ['none', 'button:focus { outline: none; }', 'button:focus { outline: none; }'],
+        ['shadow', 'box-shadow only (outline: none)', 'Chỉ dùng box-shadow (outline: none)'],
+        ['visible', ':focus-visible + 2 px outline + 2 px offset', ':focus-visible + outline 2 px + offset 2 px']
+      ],
+      '#q-target': [
+        ['16-4', '16 × 16 px, gap 4 px', '16 × 16 px, cách 4 px'],
+        ['20-2', '20 × 20 px, gap 2 px', '20 × 20 px, cách 2 px'],
+        ['44-8', '20 px icon inside 44 × 44 px hit area, gap 8 px', 'Icon 20 px trong vùng bấm 44 × 44 px, cách 8 px']
+      ],
+      '#q-cue': [
+        ['color-only', 'Red border only', 'Chỉ đổi viền đỏ'],
+        ['multi', 'Red border + alert icon + error text', 'Viền đỏ + icon cảnh báo + dòng báo lỗi']
+      ]
+    };
+    for (const [sel, opts] of Object.entries(map)) {
+      const el = $(sel);
+      if (!el) continue;
+      for (const [val, en, vi] of opts) {
+        const opt = el.querySelector(`option[value="${val}"]`);
+        if (opt) opt.textContent = UX.t(en, vi);
+      }
+    }
+  }
+
+  function renderChallengePreview() {
+    const errHex = $('#q-contrast').value;
+    const focusRule = $('#q-focus').value;
+    const targetVal = $('#q-target').value;
+    const cueVal = $('#q-cue').value;
+
+    const [sz, gp] = targetVal.split('-').map(Number);
+    const iconsWrap = $('#q-icons');
+    iconsWrap.style.gap = gp + 'px';
+    iconsWrap.innerHTML = '';
+    const btns = [
+      { en: 'Help', vi: 'Trợ giúp', p: 'M10 14h.01M7.5 7.5a2.5 2.5 0 114.2 1.8c-.7.6-1.7 1.1-1.7 2.2' },
+      { en: 'Close', vi: 'Đóng', p: 'M5 5l10 10M15 5L5 15' }
+    ];
+    for (const item of btns) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'nut-icon-mau' + (sz >= 44 ? ' icon-20' : '');
+      b.style.width = sz + 'px';
+      b.style.height = sz + 'px';
+      b.style.background = '#ffffff';
+      b.style.color = '#1d2320';
+      b.style.borderColor = '#858b90';
+      b.setAttribute('aria-label', UX.t(item.en, item.vi));
+      b.innerHTML = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="${item.p}"/></svg>`;
+      iconsWrap.appendChild(b);
+    }
+
+    const email = $('#q-email-demo');
+    email.style.borderColor = errHex;
+
+    const errP = $('#q-err-demo');
+    errP.style.color = errHex;
+    if (cueVal === 'multi') {
+      errP.innerHTML = `<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3l8 14H2L10 3zM10 8v4M10 14.5h.01"/></svg><span>${UX.t('Add an @ symbol to your email.', 'Email cần có ký tự @.')}</span>`;
+    } else {
+      errP.innerHTML = `<span style="color:#59625d">${UX.t('(No error text shown)', '(Không hiện dòng báo lỗi)')}</span>`;
+    }
+
+    const sub = $('#q-submit-demo');
+    if (focusRule === 'visible') {
+      sub.style.outline = '2px solid #1d4ed8';
+      sub.style.outlineOffset = '2px';
+      sub.style.boxShadow = 'none';
+    } else if (focusRule === 'shadow') {
+      sub.style.outline = 'none';
+      sub.style.boxShadow = '0 0 0 3px #93c5fd';
+    } else {
+      sub.style.outline = 'none';
+      sub.style.boxShadow = 'none';
+    }
+  }
+
+  function gradeChallenge() {
+    hasGraded = true;
+    const errHex = $('#q-contrast').value;
+    const focusRule = $('#q-focus').value;
+    const targetVal = $('#q-target').value;
+    const cueVal = $('#q-cue').value;
+
+    const r = contrast(errHex, '#ffffff');
+    const c1 = r >= 4.5;
+    const c2 = focusRule === 'visible';
+    const [sz, gp] = targetVal.split('-').map(Number);
+    const c3 = sz >= 24 && (sz + gp) >= 24;
+    const c4 = cueVal === 'multi';
+    const score = [c1, c2, c3, c4].filter(Boolean).length;
+
+    const box = $('#q-result');
+    box.className = 'ket' + (score === 4 ? '' : ' hong');
+    const items = [
+      (c1 ? 'OK: ' : 'FAIL: ') + UX.t(
+        `Error text contrast is ${fmt(r)}:1 on #ffffff (needs >= 4.5:1, SC 1.4.3).`,
+        `Tương phản chữ lỗi là ${fmt(r)}:1 trên #ffffff (cần >= 4,5:1, 1.4.3).`
+      ),
+      (c2 ? 'OK: ' : 'FAIL: ') + UX.t(
+        c2 ? ':focus-visible with 2 px outline passes SC 2.4.7 and survives Forced Colors.'
+           : 'Removed outline or box-shadow-only breaks keyboard or Forced Colors visibility (SC 2.4.7).',
+        c2 ? ':focus-visible kèm outline 2 px đạt 2.4.7 và giữ được ở Forced Colors.'
+           : 'Gỡ outline hoặc chỉ dùng box-shadow sẽ hỏng điều hướng bàn phím hay Forced Colors (2.4.7).'
+      ),
+      (c3 ? 'OK: ' : 'FAIL: ') + UX.t(
+        `Target is ${fmtInt(sz)} × ${fmtInt(sz)} px with center distance ${fmtInt(sz + gp)} px (${c3 ? 'passes SC 2.5.8 & 2.5.5' : 'circles overlap, fails SC 2.5.8'}).`,
+        `Vùng bấm ${fmtInt(sz)} × ${fmtInt(sz)} px, khoảng cách tâm ${fmtInt(sz + gp)} px (${c3 ? 'đạt 2.5.8 & 2.5.5' : 'vòng 24 px cắt nhau, trượt 2.5.8'}).`
+      ),
+      (c4 ? 'OK: ' : 'FAIL: ') + UX.t(
+        c4 ? 'Icon + error text pairs with colour to pass SC 1.4.1.'
+           : 'Red border alone fails SC 1.4.1 Use of Color.',
+        c4 ? 'Icon + dòng lỗi đi kèm màu giúp đạt 1.4.1.'
+           : 'Chỉ đổi viền đỏ trượt tiêu chí 1.4.1.'
+      )
+    ];
+    box.innerHTML = `<strong>${UX.t(`Score: ${score}/4`, `Điểm: ${score}/4`)}</strong><ul class="ket-danh-sach">${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+  }
+
+  ['#q-contrast', '#q-focus', '#q-target', '#q-cue'].forEach((s) =>
+    $(s).addEventListener('change', renderChallengePreview)
+  );
+  $('#q-grade').addEventListener('click', gradeChallenge);
+  $('#q-reset').addEventListener('click', () => {
+    hasGraded = false;
+    $('#q-contrast').value = '#ef4444';
+    $('#q-focus').value = 'none';
+    $('#q-target').value = '16-4';
+    $('#q-cue').value = 'color-only';
+    renderChallengePreview();
+    const box = $('#q-result');
+    box.className = 'ket luu-y';
+    box.innerHTML = '<span data-en>Reset to broken state. Adjust the four controls and press "Grade my fixes".</span><span data-vi>Đã đặt lại bản hỏng. Sửa bốn mục rồi bấm "Chấm bài".</span>';
+  });
+
+  function renderAll() {
+    localizeOptions();
+    renderContrast();
+    measureFocusVisibility();
+    renderTarget();
+    renderColorCues();
+    renderChallengePreview();
+    if (hasGraded) gradeChallenge();
+  }
+  UX.khiDoiTieng(renderAll);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAll);
+  addEventListener('DOMContentLoaded', () => {
+    $('#q-contrast').value = '#ef4444';
+    renderAll();
+  });
+})();
+</script>
+</body></html>

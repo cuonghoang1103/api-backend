@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phòng duyệt UI do AI sinh</title>
+<meta name="tieu-de-en" content="AI UI Audit Studio · Lesson 11.3">
+<meta name="tieu-de-vi" content="Phòng duyệt UI do AI sinh · Bài 11.3">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.thanh-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.thanh-nut button{padding:0 var(--s3);font-size:var(--c1)}
+.thanh-dieu-khien{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:start;padding-bottom:var(--s4);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+.nhom-dk{display:grid;gap:var(--s2);align-content:start}
+.nhan-nhom{font-size:var(--c1);color:var(--phu);font-weight:600;margin:0}
+.luoi-chinh{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+@media (max-width:860px){.luoi-chinh{grid-template-columns:1fr}}
+.khung-xem{display:grid;gap:var(--s3);align-content:start}
+.san-xem{padding:var(--s4);border-radius:var(--bo);background:var(--nen);transition:max-width .15s ease;width:100%}
+.san-xem.hep{max-width:358px}
+.the-demo{border-radius:12px;border:1px solid var(--ke);background:var(--mat);color:var(--chu);padding:24px;position:relative;overflow:hidden}
+.the-demo.xau-mau{background:#ffffff;color:#1e293b;border-color:#e2e8f0}
+.the-demo.xau-cach{border-radius:22px;padding:27px 22px}
+.the-dau{display:flex;justify-content:space-between;align-items:center;gap:var(--s2)}
+.nhan-the{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:4px 12px;background:var(--nhan-nen);color:var(--nhan)}
+.the-demo.xau-mau .nhan-the{background:#f3e8ff;color:#a855f7}
+.the-demo.xau-cach .nhan-the{padding:5px 13px}
+.nut-dong{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border-radius:8px;border:1px solid var(--ke);background:transparent;color:var(--phu);font-size:16px;padding:0;margin:0;cursor:pointer}
+.the-demo.xau-a11y .nut-dong{min-width:20px;min-height:20px;width:20px;height:20px;font-size:12px;border-radius:4px;outline:none}
+.the-demo.xau-mau .nut-dong{color:#94a3b8;border-color:#e2e8f0}
+.tieu-de-the{font-size:var(--c3);font-weight:650;margin:12px 0 4px;line-height:1.3}
+.the-demo.xau-cach .tieu-de-the{margin:18px 0 5px}
+.phu-the{font-size:15px;color:var(--phu);margin:0 0 16px;max-width:65ch}
+.the-demo.xau-mau .phu-the{color:#94a3b8}
+.the-demo.xau-cach .phu-the{margin:13px 0 18px}
+.hop-thua{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.o-thua{border:1px solid var(--ke);background:var(--nen);border-radius:14px;padding:11px 9px;font-size:12px;color:var(--phu)}
+.o-thua strong{display:block;font-size:15px;color:var(--nhan)}
+.the-demo.xau-mau .o-thua{border-color:#e2e8f0;background:#f8fafc;color:#64748b}
+.the-demo.xau-mau .o-thua strong{color:#4f46e5}
+.hang-thong-tin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 0;border-top:1px solid var(--ke);border-bottom:1px solid var(--ke);margin:0 0 16px;font-size:var(--c1)}
+.the-demo.xau-mau .hang-thong-tin{border-color:#e2e8f0}
+.muc-tt span{display:block;color:var(--phu);font-size:13px}
+.the-demo.xau-mau .muc-tt span{color:#94a3b8}
+.muc-tt strong{font-weight:600}
+.hang-hanh-dong{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.nut-chinh-demo{min-height:44px;padding:0 16px;margin:0;border-radius:8px;border:1px solid var(--nhan);background:var(--nhan);color:var(--mat);font-weight:600;cursor:pointer;font-size:15px}
+.nut-phu-demo{min-height:44px;padding:0 16px;margin:0;border-radius:8px;border:1px solid var(--ke);background:transparent;color:var(--chu);cursor:pointer;font-size:15px}
+.the-demo.xau-mau .nut-chinh-demo{background:#818cf8;border-color:#818cf8;color:#ffffff}
+.the-demo.xau-mau .nut-phu-demo{color:#94a3b8;border-color:#e2e8f0}
+.the-demo.xau-cach .nut-chinh-demo,.the-demo.xau-cach .nut-phu-demo{padding:0 18px}
+.the-demo.xau-a11y .nut-chinh-demo,.the-demo.xau-a11y .nut-phu-demo{min-height:34px;height:34px;outline:none}
+.hop-trong-tai{min-height:160px}
+.khung-xuong{display:grid;gap:12px;padding:8px 0}
+.thanh-xuong{height:16px;border-radius:6px;background:var(--ma)}
+.thanh-xuong.ngan{width:58%}
+.thanh-xuong.cao{height:44px;width:45%}
+.bang-chi-so{display:grid;gap:var(--s3);align-content:start}
+.dong-chi-so{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--ke);font-size:var(--c1)}
+.dong-chi-so:last-child{border-bottom:0}
+.trang-thai-so{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dat{color:var(--nhan)}
+.truot{color:var(--canh)}
+.danh-sach-sua{display:grid;gap:var(--s2);padding-top:var(--s3);border-top:1px solid var(--ke)}
+.o-kiem{display:flex;align-items:center;gap:var(--s3);min-height:44px;font-size:var(--c1);cursor:pointer;padding:var(--s1) 0}
+.o-kiem input[type=checkbox]{width:20px;height:20px;accent-color:var(--nhan);flex:0 0 auto}
+.ma-tom-tat{font-size:13px;line-height:1.5;margin:var(--s3) 0 0}
+.luoi-thu-thach{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media (max-width:860px){.luoi-thu-thach{grid-template-columns:1fr}}
+.cot-chinh{display:grid;gap:var(--s3);align-content:start}
+.truong-tt{display:grid;gap:var(--s1);font-size:var(--c1)}
+.truong-tt label,.truong-tt .nhan-nhom{color:var(--phu);font-weight:600}
+.nhom-cb{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
+.the-tt{border-radius:12px;border:1px solid #d5d7d0;background:#ffffff;color:#1d2320}
+.the-tt h3{margin:0 0 6px;font-size:var(--c3)}
+.the-tt p{margin:0 0 12px;font-size:15px}
+.gia-tt{font-size:var(--c4);font-weight:650;font-variant-numeric:tabular-nums;margin:0 0 14px;color:#1d2320}
+.nut-tt{border-radius:8px;border:1px solid #0f6e56;background:#0f6e56;color:#ffffff;font-weight:600;padding:0 16px;font-size:15px;cursor:pointer;width:100%}
+.danh-sach-cham{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s2);font-size:var(--c1)}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-3-ai-thiet-ke"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+<h1><span data-en>AI UI Audit Studio</span><span data-vi>Phòng duyệt UI do AI sinh</span></h1>
+<p class="phu"><span data-en>Compare a raw AI booking card against a human-reviewed build, toggle each fix individually, and watch live contrast, spacing, and target-size measurements update.</span><span data-vi>So sánh thẻ đặt lịch do AI sinh thô với bản đã qua mắt người, bật từng bước sửa và xem số đo tương phản, khoảng cách, cỡ vùng bấm đổi theo thời gian thực.</span></p>
+
+<section class="san" aria-labelledby="tieu-de-san-1">
+  <h2 id="tieu-de-san-1" class="sr-only"><span data-en>Interactive comparison studio</span><span data-vi>Khu vực so sánh tương tác</span></h2>
+  <div class="thanh-dieu-khien">
+    <div class="nhom-dk">
+      <p class="nhan-nhom"><span data-en>Draft version</span><span data-vi>Phiên bản</span></p>
+      <div class="thanh-nut" role="group" aria-label="Draft version">
+        <button type="button" id="che-do-tho" aria-pressed="true"><span data-en>Raw AI draft</span><span data-vi>Bản AI sinh thô</span></button>
+        <button type="button" id="che-do-duyet" aria-pressed="false"><span data-en>Human-reviewed</span><span data-vi>Đã qua mắt người</span></button>
+      </div>
+    </div>
+    <div class="nhom-dk">
+      <p class="nhan-nhom"><span data-en>UI state</span><span data-vi>Trạng thái UI</span></p>
+      <div class="thanh-nut" role="group" aria-label="UI state">
+        <button type="button" class="nut-tt-st" data-st="default" aria-pressed="true"><span data-en>Default</span><span data-vi>Mặc định</span></button>
+        <button type="button" class="nut-tt-st" data-st="loading" aria-pressed="false"><span data-en>Loading</span><span data-vi>Đang tải</span></button>
+        <button type="button" class="nut-tt-st" data-st="empty" aria-pressed="false"><span data-en>Empty</span><span data-vi>Rỗng</span></button>
+        <button type="button" class="nut-tt-st" data-st="error" aria-pressed="false"><span data-en>Error</span><span data-vi>Lỗi</span></button>
+      </div>
+    </div>
+    <div class="nhom-dk">
+      <p class="nhan-nhom"><span data-en>Viewport</span><span data-vi>Khung màn hình</span></p>
+      <div class="thanh-nut" role="group" aria-label="Viewport">
+        <button type="button" id="rong-may" aria-pressed="true"><span data-en>Desktop</span><span data-vi>Máy tính</span></button>
+        <button type="button" id="rong-dt" aria-pressed="false"><span data-en>390px</span><span data-vi>390px</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="luoi-chinh">
+    <div class="khung-xem">
+      <div id="san-xem" class="san-xem">
+        <div id="the-xem"></div>
+      </div>
+      <div id="hop-ket-luan" class="ket hong" aria-live="polite"></div>
+      <pre class="ma-tom-tat"><code id="ma-css"></code></pre>
+    </div>
+
+    <div class="bang-chi-so">
+      <p class="nhan-nhom"><span data-en>Live audit measurements</span><span data-vi>Số đo kiểm duyệt trực tiếp</span></p>
+      <div id="chi-so-list"></div>
+
+      <div class="danh-sach-sua">
+        <p class="nhan-nhom"><span data-en>Toggle fixes one by one</span><span data-vi>Bật từng bước sửa</span></p>
+        <label class="o-kiem"><input type="checkbox" id="sua-tokens"><span><span data-en>1. Swap raw hexes to semantic tokens (AA contrast)</span><span data-vi>1. Đổi mã hex cứng sang token ngữ nghĩa (đạt AA)</span></span></label>
+        <label class="o-kiem"><input type="checkbox" id="sua-spacing"><span><span data-en>2. Snap spacing to 4/8px scale and flatten clutter</span><span data-vi>2. Đưa khoảng cách về thang 4/8px và bỏ hộp thừa</span></span></label>
+        <label class="o-kiem"><input type="checkbox" id="sua-a11y"><span><span data-en>3. Use native buttons, 44px targets and focus ring</span><span data-vi>3. Dùng nút thật, vùng bấm 44px và vòng focus</span></span></label>
+        <label class="o-kiem"><input type="checkbox" id="sua-copy"><span><span data-en>4. Replace AI slogans with real clinic data</span><span data-vi>4. Thay khẩu hiệu AI bằng dữ liệu phòng khám thật</span></span></label>
+        <label class="o-kiem"><input type="checkbox" id="sua-states"><span><span data-en>5. Add loading, empty and error states</span><span data-vi>5. Bổ sung trạng thái đang tải, rỗng và lỗi</span></span></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-tt">
+  <h2 id="tieu-de-tt"><span data-en>Challenge: fix an AI-generated checkout PR</span><span data-vi>Thử thách: sửa một PR thanh toán do AI sinh</span></h2>
+  <p class="phu"><span data-en>A teammate generated this course checkout card with a vague prompt. Adjust all 5 controls below until the card passes every human and automated gate, then click Grade.</span><span data-vi>Một bạn cùng nhóm vừa dùng AI sinh thẻ thanh toán khoá học bằng prompt mơ hồ. Hãy chỉnh cả 5 mục dưới đây cho tới khi thẻ vượt qua đủ mọi tiêu chí rồi bấm Chấm bài.</span></p>
+
+  <div class="luoi-thu-thach">
+    <div class="cot-chinh">
+      <div class="truong-tt">
+        <label for="tt-mau"><span data-en>1. Subtitle color on white background (needs at least 4.5:1)</span><span data-vi>1. Màu chữ phụ trên nền trắng (cần ít nhất 4,5:1)</span></label>
+        <select id="tt-mau">
+          <option value="#94a3b8">#94a3b8 (Slate 400)</option>
+          <option value="#7c8694">#7c8694 (Muted gray)</option>
+          <option value="#59625d">#59625d (Token --ink-muted)</option>
+          <option value="#1d2320">#1d2320 (Token --ink)</option>
+        </select>
+      </div>
+
+      <div class="truong-tt">
+        <label for="tt-pad"><span data-en>2. Card padding (multiple of 4px, at least 16px):</span><span data-vi>2. Padding thẻ (bội số 4px, tối thiểu 16px):</span> <span id="tt-pad-val" class="so"></span></label>
+        <input type="range" id="tt-pad" min="10" max="32" step="1" value="19">
+      </div>
+
+      <div class="truong-tt">
+        <label for="tt-cao"><span data-en>3. Primary button height (at least 44px for touch):</span><span data-vi>3. Chiều cao nút chính (tối thiểu 44px cho chạm tay):</span> <span id="tt-cao-val" class="so"></span></label>
+        <input type="range" id="tt-cao" min="24" max="52" step="2" value="30">
+      </div>
+
+      <div class="truong-tt">
+        <label for="tt-chu"><span data-en>4. Button label (clear action, no hype)</span><span data-vi>4. Chữ trên nút chính (rõ hành động, không khoa trương)</span></label>
+        <select id="tt-chu">
+          <option value="hype1">Supercharge Your Career 10x Now</option>
+          <option value="hype2">Unlock Next-Gen AI Mastery</option>
+          <option value="clear">Enroll now</option>
+        </select>
+      </div>
+
+      <div class="truong-tt">
+        <span class="nhan-nhom"><span data-en>5. Non-happy states wired in component</span><span data-vi>5. Các trạng thái ngoài happy path đã cài</span></span>
+        <div class="nhom-cb">
+          <label class="o-kiem"><input type="checkbox" id="tt-st-loading"><span><span data-en>Loading</span><span data-vi>Đang tải</span></span></label>
+          <label class="o-kiem"><input type="checkbox" id="tt-st-empty"><span><span data-en>Empty</span><span data-vi>Rỗng</span></span></label>
+          <label class="o-kiem"><input type="checkbox" id="tt-st-error"><span><span data-en>Error</span><span data-vi>Lỗi</span></span></label>
+        </div>
+      </div>
+
+      <div class="thanh-nut">
+        <button type="button" id="nut-cham" class="chinh"><span data-en>Grade my review</span><span data-vi>Chấm bài duyệt</span></button>
+        <button type="button" id="nut-dat-lai"><span data-en>Reset</span><span data-vi>Làm lại</span></button>
+      </div>
+    </div>
+
+    <div class="cot-chinh">
+      <div id="tt-preview" class="the-tt"></div>
+      <div id="tt-ket" class="ket luu-y" aria-live="polite"></div>
+      <ul id="tt-chi-tiet" class="danh-sach-cham"></ul>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(() => {
+  const { $, $$, t, khiDoiTieng } = window.UX;
+
+  function locale() {
+    return window.UX.lang === 'vi' ? 'vi-VN' : 'en-US';
+  }
+  function fmtNum(n, digits = 0) {
+    return n.toLocaleString(locale(), {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    });
+  }
+  function hexToRgb(hex) {
+    const clean = hex.replace('#', '');
+    const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
+    const n = parseInt(full, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function lum(hex) {
+    const [r, g, b] = hexToRgb(hex).map((v) => {
+      const s = v / 255;
+      return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  function ratio(a, b) {
+    const l1 = lum(a);
+    const l2 = lum(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function isDark() {
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  const state = {
+    uiState: 'default',
+    narrow: false,
+    fixes: {
+      tokens: false,
+      spacing: false,
+      a11y: false,
+      copy: false,
+      states: false,
+    },
+  };
+
+  const cbMap = {
+    tokens: $('#sua-tokens'),
+    spacing: $('#sua-spacing'),
+    a11y: $('#sua-a11y'),
+    copy: $('#sua-copy'),
+    states: $('#sua-states'),
+  };
+
+  function syncCheckboxes() {
+    for (const [k, el] of Object.entries(cbMap)) el.checked = state.fixes[k];
+    const allOn = Object.values(state.fixes).every(Boolean);
+    const allOff = Object.values(state.fixes).every((v) => !v);
+    $('#che-do-tho').setAttribute('aria-pressed', String(allOff));
+    $('#che-do-duyet').setAttribute('aria-pressed', String(allOn));
+  }
+
+  function activeColors() {
+    if (!state.fixes.tokens) {
+      return {
+        surface: '#ffffff',
+        sub: '#94a3b8',
+        badgeFg: '#a855f7',
+        badgeBg: '#f3e8ff',
+        ctaFg: '#ffffff',
+        ctaBg: '#818cf8',
+      };
+    }
+    if (isDark()) {
+      return {
+        surface: '#1c2225',
+        sub: '#a5afa9',
+        badgeFg: '#6fd0ae',
+        badgeBg: '#17382f',
+        ctaFg: '#1c2225',
+        ctaBg: '#6fd0ae',
+      };
+    }
+    return {
+      surface: '#ffffff',
+      sub: '#59625d',
+      badgeFg: '#0f6e56',
+      badgeBg: '#e2f1ea',
+      ctaFg: '#ffffff',
+      ctaBg: '#0f6e56',
+    };
+  }
+
+  function renderStudio() {
+    syncCheckboxes();
+    $('#san-xem').classList.toggle('hep', state.narrow);
+    $('#rong-may').setAttribute('aria-pressed', String(!state.narrow));
+    $('#rong-dt').setAttribute('aria-pressed', String(state.narrow));
+    $$('.nut-tt-st').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.st === state.uiState)));
+
+    const f = state.fixes;
+    const classes = ['the-demo'];
+    if (!f.tokens) classes.push('xau-mau');
+    if (!f.spacing) classes.push('xau-cach');
+    if (!f.a11y) classes.push('xau-a11y');
+
+    const feeStr = window.UX.lang === 'vi' ? `${fmtNum(150000)} đ` : `${fmtNum(150000)} VND`;
+    const closeEl = f.a11y
+      ? `<button type="button" class="nut-dong" aria-label="${t('Close card', 'Đóng thẻ')}">×</button>`
+      : `<span class="nut-dong" role="presentation">×</span>`;
+    const primaryTag = f.a11y ? 'button' : 'span';
+    const primaryAttr = f.a11y ? 'type="button"' : 'role="presentation"';
+
+    let bodyHtml = '';
+    if (state.uiState === 'default') {
+      const badge = f.copy ? t('General checkup', 'Khám tổng quát') : t('AI Powered · 99.9% Match', 'Tối ưu AI · Khớp 99,9%');
+      const title = f.copy ? t('Dr. Tran Minh · Room 204', 'BS. Trần Minh · Phòng 204') : t('Supercharge Your Campus Wellness', 'Nâng tầm trải nghiệm sức khoẻ');
+      const sub = f.copy
+        ? t('Tomorrow, 09:30 to 10:00. Bring your student ID.', 'Ngày mai, 09:30 đến 10:00. Mang theo thẻ sinh viên.')
+        : t('Next-gen holistic booking experience built for modern students.', 'Trải nghiệm đặt lịch thế hệ mới toàn diện cho sinh viên hiện đại.');
+      const clutter = !f.spacing
+        ? `<div class="hop-thua">
+            <div class="o-thua"><strong>${f.copy ? t('Thu 09:30', 'Thứ 5, 09:30') : `${fmtNum(99.9, 1)}%`}</strong>${f.copy ? t('Time slot', 'Khung giờ') : t('AI Uptime', 'Độ ổn định')}</div>
+            <div class="o-thua"><strong>${f.copy ? feeStr : `${fmtNum(10)}x`}</strong>${f.copy ? t('Fee', 'Phí khám') : t('Faster Care', 'Nhanh hơn')}</div>
+            <div class="o-thua"><strong>${f.copy ? t('Room 204', 'Phòng 204') : `${fmtNum(24)}/7`}</strong>${f.copy ? t('Location', 'Địa điểm') : t('Smart Sync', 'Đồng bộ')}</div>
+          </div>`
+        : `<div class="hang-thong-tin">
+            <div class="muc-tt"><span>${f.copy ? t('Time slot', 'Khung giờ') : t('AI Uptime', 'Độ ổn định')}</span><strong>${f.copy ? t('Thu 09:30', 'Thứ 5, 09:30') : `${fmtNum(99.9, 1)}%`}</strong></div>
+            <div class="muc-tt"><span>${f.copy ? t('Consultation fee', 'Phí khám') : t('Faster Care', 'Nhanh hơn')}</span><strong class="so">${f.copy ? feeStr : `${fmtNum(10)}x`}</strong></div>
+          </div>`;
+      const ctaText = f.copy ? t('Confirm slot', 'Xác nhận lịch') : t('Get Started Free', 'Bắt đầu ngay');
+      const secText = f.copy ? t('Change time', 'Đổi giờ') : t('Explore More', 'Khám phá');
+      bodyHtml = `
+        <div class="the-dau"><span class="nhan-the">${badge}</span>${closeEl}</div>
+        <h3 class="tieu-de-the">${title}</h3>
+        <p class="phu-the">${sub}</p>
+        ${clutter}
+        <div class="hang-hanh-dong">
+          <${primaryTag} ${primaryAttr} class="nut-chinh-demo">${ctaText}</${primaryTag}>
+          <${primaryTag} ${primaryAttr} class="nut-phu-demo">${secText}</${primaryTag}>
+        </div>`;
+    } else if (!f.states) {
+      if (state.uiState === 'loading') {
+        bodyHtml = `<div class="hop-trong-tai" role="status" aria-label="${t('Frozen blank box: no loading state defined', 'Hộp trống đứng im: chưa có trạng thái đang tải')}"></div>`;
+      } else if (state.uiState === 'empty') {
+        bodyHtml = `
+          <div class="the-dau"><span class="nhan-the">undefined</span>${closeEl}</div>
+          <h3 class="tieu-de-the">undefined · NaN ${window.UX.lang === 'vi' ? 'đ' : 'VND'}</h3>
+          <p class="phu-the">${t('No empty state: renders raw undefined and NaN when slots = [].', 'Chưa có trạng thái rỗng: in thẳng undefined và NaN khi mảng lịch rỗng.')}</p>`;
+      } else {
+        bodyHtml = `
+          <div class="the-dau"><span class="nhan-the">HTTP 500</span>${closeEl}</div>
+          <h3 class="tieu-de-the">TypeError: slot is undefined</h3>
+          <p class="phu-the">${t('No error state: silent failure on HTTP 500, no retry action.', 'Chưa có trạng thái lỗi: hỏng khi gặp HTTP 500, không có nút thử lại.')}</p>`;
+      }
+    } else if (state.uiState === 'loading') {
+      bodyHtml = `
+        <div class="the-dau"><span class="nhan-the">${t('Loading slots...', 'Đang tải lịch khám...')}</span>${closeEl}</div>
+        <div class="khung-xuong" aria-busy="true">
+          <div class="thanh-xuong ngan"></div>
+          <div class="thanh-xuong"></div>
+          <div class="thanh-xuong cao"></div>
+        </div>`;
+    } else if (state.uiState === 'empty') {
+      bodyHtml = `
+        <div class="the-dau"><span class="nhan-the">${t('No slots today', 'Hết lịch hôm nay')}</span>${closeEl}</div>
+        <h3 class="tieu-de-the">${t('All appointments for today are booked', 'Hôm nay phòng khám đã kín lịch')}</h3>
+        <p class="phu-the">${t('Next available slot: Friday at 08:30 with Dr. Tran Minh.', 'Khung giờ trống gần nhất: Thứ 6 lúc 08:30 với BS. Trần Minh.')}</p>
+        <div class="hang-hanh-dong"><${primaryTag} ${primaryAttr} class="nut-chinh-demo">${t('View Friday slots', 'Xem lịch Thứ 6')}</${primaryTag}></div>`;
+    } else {
+      bodyHtml = `
+        <div class="the-dau"><span class="nhan-the">${t('Connection error', 'Lỗi kết nối')}</span>${closeEl}</div>
+        <h3 class="tieu-de-the">${t('Could not load clinic schedule', 'Không tải được lịch phòng khám')}</h3>
+        <p class="phu-the">${t('The booking server timed out (HTTP 500). Your form data is safe.', 'Máy chủ đặt lịch phản hồi lỗi (HTTP 500). Dữ liệu bạn nhập vẫn còn nguyên.')}</p>
+        <div class="hang-hanh-dong"><${primaryTag} ${primaryAttr} class="nut-chinh-demo">${t('Try again', 'Thử tải lại')}</${primaryTag}></div>`;
+    }
+
+    $('#the-xem').innerHTML = `<article class="${classes.join(' ')}">${bodyHtml}</article>`;
+
+    const cardEl = $('#the-xem .the-demo');
+    const spProps = [
+      'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft',
+      'marginTop', 'marginRight', 'marginBottom', 'marginLeft',
+      'rowGap', 'columnGap',
+    ];
+    let totalSpacing = 0;
+    let offScaleCount = 0;
+    for (const el of [cardEl, ...cardEl.querySelectorAll('*')]) {
+      const cs = getComputedStyle(el);
+      for (const p of spProps) {
+        const raw = cs[p];
+        if (!raw || raw === 'normal' || raw === 'auto') continue;
+        const v = parseFloat(raw);
+        if (!Number.isFinite(v) || v <= 0) continue;
+        totalSpacing++;
+        if (v > 2 && Math.abs(v % 4) > 0.01) offScaleCount++;
+      }
+    }
+
+    const c = activeColors();
+    const rSub = ratio(c.sub, c.surface);
+    const rBadge = ratio(c.badgeFg, c.badgeBg);
+    const rCta = ratio(c.ctaFg, c.ctaBg);
+    const minRatio = Math.min(rSub, rBadge, rCta);
+    const minTarget = f.a11y ? 44 : 20;
+    const statesCount = f.states ? 4 : 1;
+    const hexCount = f.tokens ? 0 : (state.uiState === 'default' && !f.spacing ? 12 : 8);
+    const slopCount = (f.copy ? 0 : 3) + (f.spacing ? 0 : 2) + (f.tokens ? 0 : 1);
+
+    const rows = [
+      {
+        label: t('Lowest text contrast (AA >= 4.5:1)', 'Tương phản chữ thấp nhất (AA >= 4,5:1)'),
+        val: `${fmtNum(minRatio, 2)}:1`,
+        ok: minRatio >= 4.5,
+      },
+      {
+        label: t('Spacing off 4px scale', 'Giá trị khoảng cách lệch thang 4px'),
+        val: `${fmtNum(offScaleCount)} / ${fmtNum(totalSpacing)}`,
+        ok: offScaleCount === 0,
+      },
+      {
+        label: t('Smallest tap target (min 24px, touch 44px)', 'Vùng bấm nhỏ nhất (AA 24px, chạm 44px)'),
+        val: `${fmtNum(minTarget)} × ${fmtNum(minTarget)} px`,
+        ok: minTarget >= 44,
+      },
+      {
+        label: t('Hardcoded hex colors', 'Mã màu hex ghi cứng'),
+        val: fmtNum(hexCount),
+        ok: hexCount === 0,
+      },
+      {
+        label: t('UI states handled', 'Số trạng thái UI có xử lý'),
+        val: `${fmtNum(statesCount)} / ${fmtNum(4)}`,
+        ok: statesCount === 4,
+      },
+      {
+        label: t('Generic AI-slop tells', 'Dấu hiệu giao diện rập khuôn'),
+        val: fmtNum(slopCount),
+        ok: slopCount === 0,
+      },
+    ];
+
+    $('#chi-so-list').innerHTML = rows
+      .map(
+        (r) =>
+          `<div class="dong-chi-so"><span>${r.label}</span><span class="trang-thai-so ${r.ok ? 'dat' : 'truot'}">${r.val}</span></div>`
+      )
+      .join('');
+
+    const passCount = rows.filter((r) => r.ok).length;
+    const ket = $('#hop-ket-luan');
+    ket.className = passCount === rows.length ? 'ket' : passCount >= 3 ? 'ket luu-y' : 'ket hong';
+    const loadingNote =
+      state.uiState === 'loading' && !f.states
+        ? t(' No loading state defined: frozen blank box while API responds.', ' Chưa có trạng thái đang tải: thẻ thành hộp trống đứng im khi chờ API.')
+        : '';
+    ket.textContent =
+      (passCount === rows.length
+        ? t(
+            `Ready for PR: ${fmtNum(passCount)}/${fmtNum(rows.length)} gates passed. Lowest contrast is ${fmtNum(minRatio, 2)}:1.`,
+            `Đủ chuẩn gửi PR: đạt ${fmtNum(passCount)}/${fmtNum(rows.length)} tiêu chí. Tương phản thấp nhất là ${fmtNum(minRatio, 2)}:1.`
+          )
+        : t(
+            `Blocked: ${fmtNum(rows.length - passCount)} of ${fmtNum(rows.length)} gates failed. Lowest contrast is ${fmtNum(minRatio, 2)}:1.`,
+            `Chưa đạt: còn ${fmtNum(rows.length - passCount)}/${fmtNum(rows.length)} tiêu chí lỗi. Tương phản thấp nhất là ${fmtNum(minRatio, 2)}:1.`
+          )) + loadingNote;
+
+    $('#ma-css').textContent = [
+      `.card { padding: ${f.spacing ? '24px' : '27px 22px'}; background: ${f.tokens ? 'var(--surface)' : '#ffffff'}; }`,
+      `.sub  { color: ${f.tokens ? 'var(--ink-muted)' : '#94a3b8'}; margin-top: ${f.spacing ? '8px' : '13px'}; }`,
+      `.cta  { background: ${f.tokens ? 'var(--accent)' : '#818cf8'}; min-height: ${f.a11y ? '44px' : '34px'}; padding: 0 ${f.spacing ? '16px' : '18px'}; }`,
+      ...(f.a11y
+        ? [
+            '.close { min-width: 44px; min-height: 44px; }',
+            '.cta:focus-visible, .close:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }',
+          ]
+        : ['.close { width: 20px; height: 20px; outline: none; }']),
+    ].join('\n');
+  }
+
+  $('#che-do-tho').addEventListener('click', () => {
+    for (const k of Object.keys(state.fixes)) state.fixes[k] = false;
+    renderStudio();
+  });
+  $('#che-do-duyet').addEventListener('click', () => {
+    for (const k of Object.keys(state.fixes)) state.fixes[k] = true;
+    renderStudio();
+  });
+  for (const [k, el] of Object.entries(cbMap)) {
+    el.addEventListener('change', () => {
+      state.fixes[k] = el.checked;
+      renderStudio();
+    });
+  }
+  $$('.nut-tt-st').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.uiState = btn.dataset.st;
+      renderStudio();
+    });
+  });
+  $('#rong-may').addEventListener('click', () => {
+    state.narrow = false;
+    renderStudio();
+  });
+  $('#rong-dt').addEventListener('click', () => {
+    state.narrow = true;
+    renderStudio();
+  });
+
+  // Section 2: Interactive PR Review Challenge
+  const ttMau = $('#tt-mau');
+  const ttPad = $('#tt-pad');
+  const ttCao = $('#tt-cao');
+  const ttChu = $('#tt-chu');
+  const ttLoading = $('#tt-st-loading');
+  const ttEmpty = $('#tt-st-empty');
+  const ttError = $('#tt-st-error');
+  let graded = false;
+
+  function renderChallenge() {
+    const pad = Number(ttPad.value);
+    const cao = Number(ttCao.value);
+    const subColor = ttMau.value;
+    const cRatio = ratio(subColor, '#ffffff');
+
+    $('#tt-pad-val').textContent = `${fmtNum(pad)} px`;
+    $('#tt-cao-val').textContent = `${fmtNum(cao)} px`;
+
+    const price = window.UX.lang === 'vi' ? `${fmtNum(1190000)} đ` : `${fmtNum(1190000)} VND`;
+    const copyLabels = {
+      hype1: t('Supercharge Your Career 10x Now', 'Bứt phá sự nghiệp gấp 10 lần ngay'),
+      hype2: t('Unlock Next-Gen AI Mastery', 'Mở khoá quyền năng AI thế hệ mới'),
+      clear: t(`Enroll now (${price})`, `Đăng ký ngay (${price})`),
+    };
+
+    const opts = ttChu.options;
+    opts[0].textContent = copyLabels.hype1;
+    opts[1].textContent = copyLabels.hype2;
+    opts[2].textContent = copyLabels.clear;
+
+    const preview = $('#tt-preview');
+    preview.style.padding = `${pad}px`;
+    const wiredCount = [ttLoading.checked, ttEmpty.checked, ttError.checked].filter(Boolean).length;
+    preview.innerHTML = `
+      <h3>${t('UX/UI for Developers · Pro Track', 'UX/UI cho lập trình viên · Gói Pro')}</h3>
+      <p style="color:${subColor}">${t('48 lessons, interactive labs, and project review.', '48 bài học, mô phỏng tương tác và chấm dự án.')}</p>
+      <p class="gia-tt">${price}</p>
+      <button type="button" class="nut-tt" style="height:${cao}px;min-height:${cao}px">${copyLabels[ttChu.value]}</button>
+      <p style="margin:10px 0 0;font-size:13px;color:#59625d">${t(
+        `Contrast: ${fmtNum(cRatio, 2)}:1 · Padding: ${fmtNum(pad)}px · Button: ${fmtNum(cao)}px · Extra states: ${fmtNum(wiredCount)}/3`,
+        `Tương phản: ${fmtNum(cRatio, 2)}:1 · Padding: ${fmtNum(pad)}px · Nút: ${fmtNum(cao)}px · Trạng thái phụ: ${fmtNum(wiredCount)}/3`
+      )}</p>`;
+
+    if (graded) gradeChallenge();
+    else {
+      $('#tt-ket').className = 'ket luu-y';
+      $('#tt-ket').textContent = t(
+        'Adjust the 5 controls, then click "Grade my review" to check your PR.',
+        'Chỉnh 5 mục của thử thách rồi bấm "Chấm bài duyệt" để kiểm tra PR của bạn.'
+      );
+      $('#tt-chi-tiet').innerHTML = '';
+    }
+  }
+
+  function gradeChallenge() {
+    graded = true;
+    const pad = Number(ttPad.value);
+    const cao = Number(ttCao.value);
+    const cRatio = ratio(ttMau.value, '#ffffff');
+    const wiredCount = [ttLoading.checked, ttEmpty.checked, ttError.checked].filter(Boolean).length;
+
+    const checks = [
+      {
+        ok: cRatio >= 4.5,
+        text:
+          cRatio >= 4.5
+            ? t(`PASS · Subtitle contrast ${fmtNum(cRatio, 2)}:1 (>= 4.5:1 AA)`, `ĐẠT · Tương phản chữ phụ ${fmtNum(cRatio, 2)}:1 (>= 4,5:1 AA)`)
+            : t(`FAIL · Subtitle contrast ${fmtNum(cRatio, 2)}:1 (needs >= 4.5:1)`, `CHƯA ĐẠT · Tương phản chữ phụ ${fmtNum(cRatio, 2)}:1 (cần >= 4,5:1)`),
+      },
+      {
+        ok: pad >= 16 && pad % 4 === 0,
+        text:
+          pad >= 16 && pad % 4 === 0
+            ? t(`PASS · Padding ${fmtNum(pad)}px is on the 4px scale`, `ĐẠT · Padding ${fmtNum(pad)}px nằm đúng thang 4px`)
+            : t(`FAIL · Padding ${fmtNum(pad)}px must be >= 16px and divisible by 4`, `CHƯA ĐẠT · Padding ${fmtNum(pad)}px phải >= 16px và chia hết cho 4`),
+      },
+      {
+        ok: cao >= 44,
+        text:
+          cao >= 44
+            ? t(`PASS · Primary button height ${fmtNum(cao)}px (>= 44px touch target)`, `ĐẠT · Chiều cao nút chính ${fmtNum(cao)}px (>= 44px vùng chạm)`)
+            : t(`FAIL · Primary button height ${fmtNum(cao)}px (needs >= 44px)`, `CHƯA ĐẠT · Chiều cao nút chính ${fmtNum(cao)}px (cần >= 44px)`),
+      },
+      {
+        ok: ttChu.value === 'clear',
+        text:
+          ttChu.value === 'clear'
+            ? t('PASS · Button label states the clear action and price', 'ĐẠT · Nhãn nút nêu rõ hành động và mức giá')
+            : t('FAIL · Button label uses generic AI marketing hype', 'CHƯA ĐẠT · Nhãn nút đang dùng khẩu hiệu khoa trương kiểu AI'),
+      },
+      {
+        ok: wiredCount === 3,
+        text:
+          wiredCount === 3
+            ? t('PASS · Loading, empty, and error states all wired', 'ĐẠT · Đã bật đủ trạng thái đang tải, rỗng và lỗi')
+            : t(`FAIL · Only ${fmtNum(wiredCount)}/3 extra states wired`, `CHƯA ĐẠT · Mới bật ${fmtNum(wiredCount)}/3 trạng thái phụ`),
+      },
+    ];
+
+    const score = checks.filter((c) => c.ok).length;
+    const ket = $('#tt-ket');
+    ket.className = score === 5 ? 'ket' : 'ket hong';
+    ket.textContent =
+      score === 5
+        ? t(`Approved: ${fmtNum(score)}/5 checks passed. Ready to merge.`, `Đã duyệt: đạt ${fmtNum(score)}/5 tiêu chí. Có thể gộp PR.`)
+        : t(`Changes requested: ${fmtNum(score)}/5 checks passed. Fix the failing rows below.`, `Cần sửa thêm: mới đạt ${fmtNum(score)}/5 tiêu chí. Xem các dòng chưa đạt bên dưới.`);
+
+    $('#tt-chi-tiet').innerHTML = checks
+      .map((c) => `<li class="${c.ok ? 'dat' : 'truot'}">${c.text}</li>`)
+      .join('');
+  }
+
+  [ttMau, ttPad, ttCao, ttChu, ttLoading, ttEmpty, ttError].forEach((el) => {
+    el.addEventListener('input', renderChallenge);
+    el.addEventListener('change', renderChallenge);
+  });
+  $('#nut-cham').addEventListener('click', gradeChallenge);
+  $('#nut-dat-lai').addEventListener('click', () => {
+    ttMau.value = '#94a3b8';
+    ttPad.value = '19';
+    ttCao.value = '30';
+    ttChu.value = 'hype1';
+    ttLoading.checked = false;
+    ttEmpty.checked = false;
+    ttError.checked = false;
+    graded = false;
+    renderChallenge();
+  });
+
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderStudio);
+  }
+  khiDoiTieng(() => {
+    renderStudio();
+    renderChallenge();
+  });
+
+  renderStudio();
+  renderChallenge();
+})();
+</script>
+</body></html>

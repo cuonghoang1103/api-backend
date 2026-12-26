@@ -1,0 +1,232 @@
+<span class="eyebrow">Chương 6 · Bài 6.2</span>
+<h2>Design token: nguyên thuỷ, ngữ nghĩa, component</h2>
+<p class="lead">Học xong bài này, bạn tách màu, khoảng cách, bo góc thành ba tầng, tổ chức Figma Variables và kiểm JSON W3C DTCG 2025.10 để giao diện không vỡ khi thêm dark mode hay đổi màu thương hiệu.</p>
+
+<h3>Chiều thứ Ba đổi màu thương hiệu làm hỏng giao diện</h3>
+<p>Hình dung trang quản trị React có 12 component dùng <code>#2563eb</code> cho nút chính, liên kết, vòng focus, nhãn thông tin và đường biểu đồ qua <code>--blue-600</code> (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>). Trên nền sáng, chữ trắng trên <code>#2563eb</code> và liên kết <code>#2563eb</code> trên nền trắng đều đạt 5,17:1.</p>
+<p>Chiều thứ Ba, sản phẩm đổi thương hiệu sang teal và thêm dark mode. Trỏ thẳng vào <code>--blue-600</code> làm hỏng hai chỗ:</p>
+<ul>
+<li>Đổi <code>--blue-600</code> sang teal (<code>#0f766e</code>) khiến nhãn thông tin và đường biểu đồ cũng đổi theo.</li>
+<li>Trên nền tối <code>#0f172a</code>, liên kết xanh <code>#2563eb</code> tụt còn 3,45:1 và teal <code>#0f766e</code> tụt còn 3,26:1.</li>
+</ul>
+<p>Cả hai rớt chuẩn tương phản WCAG 1.4.3 AA (từ 4,5:1 trở lên cho chữ thường). Ngoại lệ là chữ lớn cần từ 3:1 trở lên (từ 24px nét thường hoặc 18,66px nét đậm).</p>
+<p>Thang màu (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">Bài 5.2</a>) và khoảng cách 4px hay 8px (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">Bài 5.3</a>) không sai. Lỗi nằm ở việc trộn <strong>giá trị trông ra sao</strong> với <strong>nó làm nhiệm vụ gì</strong>.</p>
+
+<h3>Mô hình ba tầng: nguyên thuỷ, ngữ nghĩa, component</h3>
+<p><strong>Design token</strong> (thẻ quyết định thiết kế) là quyết định màu, chữ, khoảng cách lưu dạng dữ liệu để Figma và code dùng chung nguồn (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-1-design-system">Bài 6.1</a>). Hệ thống token giống xưởng sơn ba lớp nhãn. Lon sơn ghi mã màu là tầng nguyên thuỷ. Bảng phân công ghi mảng tường nào dùng lon nào, có một bản cho ban ngày và một bản cho ban đêm, là tầng ngữ nghĩa. Giấy dán lên một cửa để đổi riêng màu là tầng component.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">Tầng 1 · Nguyên thuỷ</span><span class="lz-t">Primitive (giá trị thô)</span><span class="lz-d">Giá trị cụ thể, tên trung tính: <code>color.blue.600 = #2563eb</code>, <code>spacing.4 = 16px</code>. Chưa gắn theme.</span></div>
+<div class="lz-step"><span class="lz-k">Tầng 2 · Ngữ nghĩa</span><span class="lz-t">Semantic (vai trò)</span><span class="lz-d">Trỏ tầng 1: <code>color.action.primary = {primitive.color.blue.600}</code>. Nêu vai trò, đổi theo mode (Sáng hay Tối).</span></div>
+<div class="lz-step"><span class="lz-k">Tầng 3 · Component</span><span class="lz-t">Component (ghi đè riêng)</span><span class="lz-d">Trỏ tầng 2: <code>button.primary.bg = {semantic.color.action.primary}</code>. Cô lập một thành phần.</span></div>
+</div>
+<p>Trỏ tầng trên về tầng dưới gọi là <strong>alias</strong> (tham chiếu), như lưu số dưới tên "Mẹ" để đổi số chỉ sửa một chỗ.</p>
+<p>Kinh nghiệm khởi đầu (không phải luật cứng): mỗi họ màu nguyên thuỷ có 9–11 bậc (50–950), lưới 4px gồm 6–8 bậc (4px–48px), tầng ngữ nghĩa có 15–35 token màu (nền, thẻ, chữ, viền, hành động, hover, chữ trên nút, 4 trạng thái). Tầng component chưa cần token nào cho tới khi thật sự có ngoại lệ.</p>
+<pre><code class="language-css">/* Trước: trỏ thẳng vào nguyên thuỷ */
+:root { --blue-600: #2563eb; --white: #ffffff; }
+.btn-primary { background: var(--blue-600); color: var(--white); }
+.inline-link { color: var(--blue-600); }</code></pre>
+<pre><code class="language-css">/* Sau: nguyên thuỷ -&gt; ngữ nghĩa -&gt; component */
+:root {
+  --p-blue-300: #93c5fd; --p-blue-600: #2563eb; --p-teal-700: #0f766e;
+  --p-neutral-0: #ffffff; --p-neutral-950: #020617;
+  --s-action-primary: var(--p-blue-600); --s-text-on-action: var(--p-neutral-0);
+}
+[data-theme="dark"] { --s-action-primary: var(--p-blue-300); --s-text-on-action: var(--p-neutral-950); }
+[data-theme="teal"] { --s-action-primary: var(--p-teal-700); --s-text-on-action: var(--p-neutral-0); }
+.btn-primary {
+  --c-button-primary-bg: var(--s-action-primary); --c-button-primary-text: var(--s-text-on-action);
+  background: var(--c-button-primary-bg); color: var(--c-button-primary-text);
+}</code></pre>
+<p>Đặt <code>--c-button-primary-*</code> trong <code>.btn-primary</code> để <code>[data-theme]</code> chạy trên <code>&lt;html&gt;</code>, <code>&lt;body&gt;</code> lẫn khung con. Nếu công cụ sinh <code>--c-*</code> ở <code>:root</code>, đặt <code>data-theme</code> trên <code>&lt;html&gt;</code> (<code>:root[data-theme="dark"]</code>) hoặc khai lại trong <code>[data-theme]</code> vì <code>var()</code> phân giải tại nơi khai báo.</p>
+<p>Truy vết bằng Node qua ba chế độ cho thấy <code>.btn-primary</code> giữ nguyên CSS. Sáng (xanh) dùng chữ trắng trên <code>#2563eb</code>, đạt 5,17:1. Chế độ Tối đổi nền nút sang <code>#93c5fd</code> và chữ sang <code>#020617</code>, đạt 11,19:1. Sáng (teal) dùng chữ trắng trên <code>#0f766e</code>, đạt 5,47:1.</p>
+
+<h3>Khi nào dùng tầng nào, và lợi ích khi đổi giao diện</h3>
+<table>
+<thead><tr><th>Tầng</th><th>Trả lời</th><th>Trỏ tới</th><th>Ví dụ</th><th>Khi nào dùng</th></tr></thead>
+<tbody>
+<tr><td><strong>Nguyên thuỷ</strong></td><td>Có giá trị gì?</td><td>Giá trị gốc</td><td><code>color.blue.600</code></td><td>Khai báo trước, tránh gọi thẳng cho component.</td></tr>
+<tr><td><strong>Ngữ nghĩa</strong></td><td>Đóng vai gì?</td><td>Nguyên thuỷ</td><td><code>color.action.primary</code></td><td>Mặc định cho hầu hết CSS và mọi mode.</td></tr>
+<tr><td><strong>Component</strong></td><td>Khác gì riêng?</td><td>Ngữ nghĩa</td><td><code>button.primary.bg</code></td><td>Thư viện dùng chung hay ngoại lệ một nút.</td></tr>
+</tbody>
+</table>
+<p>Qua sáu cặp đo WCAG 1.4.3 trên nền tối <code>#0f172a</code>, liên kết xanh ba tầng (<code>#93c5fd</code>) tăng từ 3,45:1 lên 9,90:1, còn teal (<code>#5eead4</code>) từ 3,26:1 lên 12,07:1. Trên nút hổ phách <code>#f59e0b</code>, chữ trắng cứng tụt còn 2,15:1, còn đổi <code>text.onAction</code> sang <code>neutral.950</code> đạt 9,39:1.</p>
+<p>Trên bảng CSS giả định 12 quy tắc (so hex cứng với ba tầng), khi đổi sang teal thì cách viết hex cứng phải sửa 8 quy tắc và tránh sửa nhầm 2 chỗ cũng màu xanh nhưng không thuộc thương hiệu (nhãn thông tin, đường biểu đồ). Dùng chung một biến <code>--blue-600</code> thì 2 chỗ này vẫn bị đổi theo, còn ba tầng chỉ sửa 2 token ngữ nghĩa. Thêm nền tối nhân đôi 12 quy tắc hex cứng, còn ba tầng thêm 1 khối 6 token. Đổi riêng nền nút chính cần sửa 1 quy tắc hex cứng hoặc 1 token component.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đặt tên ngữ nghĩa theo diện mạo.</strong> Tên <code>--bg-white</code> hay <code>--color-blue</code> mâu thuẫn khi nền tối gán <code>#0f172a</code> vào <code>--bg-white</code>. Hãy đặt theo vai trò như <code>bg-surface</code>, <code>text-primary</code>, <code>action-primary</code> (<a href="/courses/tailwind-css/learn?lessonSlug=tw-5-3-dat-ten">Tailwind CSS 5.3</a>).</p></div>
+
+<h3>Variables trong Figma: collection, mode, aliasing, scoping</h3>
+<p>Giao diện Figma thay đổi thường xuyên, nên hãy nhớ bốn tính năng <strong>Variables</strong> theo tên. Cách tổ chức chúng giống một bảng tính để kho giá trị gốc và bảng phân vai ở hai trang riêng:</p>
+<ul>
+<li><strong>Collections (bộ sưu tập):</strong> Giữ thang thô ở <em>Primitives</em> (1 mode), vai trò ở <em>Semantic</em> (nhiều mode).</li>
+<li><strong>Aliasing (tham chiếu):</strong> Trỏ biến ngữ nghĩa về biến nguyên thuỷ thay vì hex. Dấu <code>/</code> (<code>color/action/primary</code>) khớp đường dẫn JSON và biến CSS.</li>
+<li><strong>Modes (chế độ):</strong> Cột <em>Light</em>, <em>Dark</em> trong Semantic (nhiều mode cần gói trả phí hay Figma Education miễn phí; Starter chỉ có 1 mode/collection). Đổi mode trên frame cha giống <code>[data-theme="dark"]</code> cho khung con khi token component phân giải ở đó (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">Bài 8.1</a>).</li>
+<li><strong>Scoping &amp; Code syntax:</strong> Scoping (giới hạn phạm vi) lọc những loại thuộc tính mà bộ chọn của Figma gợi ý biến, ví dụ biến nền chỉ hiện ở fill, để đỡ chọn nhầm. Điền <strong>Code syntax</strong> để Dev Mode (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-1-dev-mode">Bài 11.1</a>) hiện <code>var(--semantic-color-action-primary)</code>.</li>
+</ul>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: bỏ tầng ngữ nghĩa hoặc tạo 300 token component ngay ngày đầu.</strong> Trỏ thẳng primitive làm mất đổi theme, còn 300 biến cho 5 màn hình rất nặng bảo trì. Bắt đầu từ Primitive và Semantic, chỉ thêm Component khi cần.</p></div>
+
+<h3>Định dạng W3C DTCG Design Tokens (bản 2025.10)</h3>
+<p>Nhóm <strong>W3C Design Tokens Community Group (DTCG)</strong> xuất bản định dạng JSON mở <strong>2025.10</strong> (Final Community Group Report, chưa phải chuẩn chính thức của W3C) làm định dạng trao đổi chung giữa thiết kế và code. Mỗi token gồm <code>$value</code> (<code>{colorSpace, components, hex}</code> cho màu, <code>{value, unit}</code> cho kích thước, hay alias <code>"{duong.dan}"</code>), <code>$type</code> kế thừa từ cha và <code>$description</code> tuỳ chọn. Tên không bắt đầu bằng <code>$</code> hay chứa <code>.</code>, <code>{</code>, <code>}</code>.</p>
+<pre><code class="language-json">{
+  "primitive": {
+    "color": {
+      "$type": "color",
+      "blue": { "600": { "$value": { "colorSpace": "srgb", "components": [0.145, 0.388, 0.922], "hex": "#2563eb" } } },
+      "neutral": { "0": { "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" } } }
+    },
+    "spacing": { "$type": "dimension", "4": { "$value": { "value": 16, "unit": "px" } } },
+    "radius": { "$type": "dimension", "md": { "$value": { "value": 8, "unit": "px" } } }
+  },
+  "semantic": {
+    "color": {
+      "$type": "color",
+      "actionPrimary": { "$value": "{primitive.color.blue.600}", "$description": "Main interactive accent" },
+      "textOnAction": { "$value": "{primitive.color.neutral.0}", "$description": "Text on actionPrimary" }
+    }
+  },
+  "component": {
+    "button": {
+      "primaryBg": { "$value": "{semantic.color.actionPrimary}", "$type": "color" },
+      "primaryText": { "$value": "{semantic.color.textOnAction}", "$type": "color" },
+      "paddingX": { "$value": "{primitive.spacing.4}", "$type": "dimension" },
+      "radius": { "$value": "{primitive.radius.md}", "$type": "dimension" }
+    }
+  }
+}</code></pre>
+<p>Script Node kiểm kế thừa <code>$type</code>, kiểu giá trị và alias đứt/vòng, xác nhận 10 token (0 lỗi) rồi xuất <code>:root</code> giữ nguyên <code>var(...)</code>. Sang <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code">Bài 6.3</a>, bạn nối tệp này với Figma và Style Dictionary.</p>
+
+<div class="link-card codelab">
+<span class="lc-ico">🎛️</span>
+<span class="lc-body">
+<span class="lc-title"><a href="/tai-lieu/uxui/uxui-6-2-token.html?lang=vi" target="_blank" rel="noopener">Trang mô phỏng: Bàn thực hành token ba tầng</a></span>
+<span class="lc-sub">So 1 tầng với 3 tầng kèm đo WCAG thật, số dòng sửa và JSON DTCG 2025.10.</span>
+<ul>
+<li>Ở <strong>Hỏng (1 tầng)</strong>, chuyển Tối xem liên kết tụt dưới 4,5:1, đổi <strong>Màu thương hiệu</strong> sang Teal xem nhãn thông tin đổi oan.</li>
+<li>Ở <strong>Đã sửa (3 tầng)</strong>, chọn <strong>Hổ phách (Amber)</strong> để <code>text.onAction</code> lật chữ tối.</li>
+<li>Bật <strong>Token tầng component nút</strong> để chỉ nút đổi màu, liên kết giữ nguyên.</li>
+<li>Đạt 4/4 ở thử thách cuối trang.</li>
+</ul>
+</span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): Tách trang 3 component sang token ba tầng</strong></p>
+<p>Xong bài, bạn có trang đổi Sáng/Tối sạch hex cứng trong CSS và đạt kiểm tương phản Node.</p>
+<ol>
+<li>Dựng Card, nút chính, liên kết, cảnh báo lỗi và nút đổi giao diện bằng hex cứng.</li>
+<li>Tạo <code>tokens.json</code> (DTCG 2025.10) gồm <code>primitive</code> (8 màu, 4 khoảng cách, 2 bo góc), <code>semantic</code> (nền, chữ, hành động, chữ trên nút, lỗi), <code>component</code> (nền/chữ nút, đệm thẻ) và <code>tokens.dark.json</code> chỉ ghi đè <code>semantic</code>.</li>
+<li>Viết <code>check-tokens.mjs</code> kiểm alias (đứt/vòng), đo WCAG 1.4.3 từ 4,5:1 trở lên ở hai mode và xuất <code>tokens.css</code>.</li>
+<li>Đổi hex sang <code>var(--...)</code>, xuất biến tối vào bộ chọn gốc phù hợp và bật tắt <code>data-theme="dark"</code> trên <code>&lt;html&gt;</code>.</li>
+</ol>
+<pre><code class="language-js">// tokens.dark.json
+{"semantic":{"color":{"$type":"color","bgSurface":{"$value":"{___}"},"textPrimary":{"$value":"{___}"},"actionPrimary":{"$value":"{___}"},"textOnAction":{"$value":"{___}"},"danger":{"$value":"{___}"}}}}
+___ { /* --semantic-* nền tối */ }
+tg.onclick = () =&gt; { const r = document.___; r.dataset.theme = r.dataset.theme ? '' : 'dark'; };</code></pre>
+<p>Đo màu nút trong Console:</p>
+<pre><code class="language-js">const s=getComputedStyle(document.querySelector('.btn-primary'));console.log(document.documentElement.dataset.theme||'light',s.backgroundColor,s.color);</code></pre>
+<p><strong>Đạt khi:</strong> tìm <code>#</code> trong CSS thành phần ra 0. Chạy <code>node check-tokens.mjs</code> in 0 lỗi, mọi cặp đạt từ 4,50:1. Bấm nút đổi giao diện thì trang đổi Sáng/Tối ngay, bấm nút chính thì có phản hồi. Trong DevTools <strong>Styles</strong>, bấm <code>var()</code> truy ngược nền nút qua ba tầng, <strong>Computed</strong> xác nhận màu cuối.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Sang nền tối, bạn sửa bảng gốc hay đích trỏ ngữ nghĩa? Nền nút sáng lên thì chữ giữ sáng hay lật tối? Thuộc tính giao diện gắn thẻ nào để biến component ở gốc tự cập nhật?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ năm tên ngữ nghĩa ở tệp tối và trỏ sang bậc nguyên thuỷ hợp nền tối (nền tối với chữ sáng, nút sáng với chữ tối). Xuất sáng ở gốc, ghi đè tối ở bộ chọn gốc tối rồi bật tắt trên phần tử gốc.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>tokens.dark.json</code> bằng cách ghép <code>primitive.color.</code> với <code>neutral.900, neutral.50, blue.300, neutral.950, red.300</code>; dùng <code>:root[data-theme="dark"]</code> và <code>document.documentElement</code>. Trong <code>check-tokens.mjs</code>, đọc hai JSON qua <code>fs.readFileSync</code>, làm phẳng vào <code>Map</code> (bỏ khoá <code>$</code>, nối đường dẫn tới <code>$value</code>) rồi gộp tối đè sáng bằng <code>new Map([...light, ...dark])</code>. Giải đệ quy alias <code>{...}</code> với <code>Set</code> đã thăm (vòng lặp) và <code>Map.has</code> (đứt) tới <code>hex</code> hay <code>value + unit</code>. Tính <code>L = 0.2126*R + 0.7152*G + 0.0722*B</code> (mỗi kênh <code>c = hex/255</code> đổi tuyến tính qua <code>c &lt;= 0.04045 ? c/12.92 : ((c+0.055)/1.055)**2.4</code>) và <code>(max+0.05)/(min+0.05)</code> cho 4 cặp (3 vai trò trên <code>bgSurface</code>; <code>textOnAction</code> trên <code>actionPrimary</code>). Đổi <code>semantic.color.actionPrimary</code> sang <code>--semantic-color-action-primary</code> (thêm dấu gạch trước chữ hoa, đổi chấm thành gạch, hạ thường), bọc alias bằng <code>var(--...)</code>, ghi sáng vào <code>:root</code> và tối vào <code>:root[data-theme="dark"]</code> trong <code>tokens.css</code>.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary>
+<p>Lưu JS thành <code>check-tokens.mjs</code>, HTML thành <code>index.html</code>. Chạy <code>node check-tokens.mjs</code> rồi mở <code>index.html</code>.</p>
+<pre><code class="language-js">import{readFileSync as R,writeFileSync as W,existsSync as E}from'node:fs';
+const rgb=h=&gt;[1,3,5].map(i=&gt;parseInt(h.slice(i,i+2),16)/255),s=h=&gt;({$value:{colorSpace:'srgb',components:rgb(h).map(x=&gt;+x.toFixed(3)),hex:h}}),d=v=&gt;({$value:{value:v,unit:'px'}}),a=(p,t)=&gt;t?{$value:`{${p}}`,$type:t}:{$value:`{${p}}`},c=p=&gt;a('primitive.color.'+p),sm=(x,y,z,u,v)=&gt;({color:{$type:'color',bgSurface:c(x),textPrimary:c(y),actionPrimary:c(z),textOnAction:c(u),danger:c(v)}}),w=(f,o)=&gt;E(f)||W(f,JSON.stringify(o,0,2));
+w('tokens.json',{primitive:{color:{$type:'color',blue:{300:s('#93c5fd'),600:s('#2563eb')},red:{300:s('#fca5a5'),700:s('#b91c1c')},neutral:{0:s('#ffffff'),50:s('#f8fafc'),900:s('#0f172a'),950:s('#020617')}},spacing:{$type:'dimension',2:d(8),3:d(12),4:d(16),6:d(24)},radius:{$type:'dimension',sm:d(4),md:d(8)}},semantic:sm('neutral.0','neutral.900','blue.600','neutral.0','red.700'),component:{button:{primaryBg:a('semantic.color.actionPrimary','color'),primaryText:a('semantic.color.textOnAction','color')},card:{padding:a('primitive.spacing.6','dimension')}}});
+w('tokens.dark.json',{semantic:sm('neutral.900','neutral.50','blue.300','neutral.950','red.300')});
+const fl=(o,p=[],m=new Map())=&gt;{for(const[k,v]of Object.entries(o))if(k[0]!='$')v?.$value?m.set([...p,k].join('.'),v.$value):v instanceof Object?fl(v,[...p,k],m):0;return m;},cv=k=&gt;'--'+k.replace(/[A-Z]/g,'-$&amp;').replace(/\./g,'-').toLowerCase(),lum=h=&gt;rgb(h).reduce((t,x,j)=&gt;t+(x&lt;=0.04045?x/12.92:((x+0.055)/1.055)**2.4)*[0.2126,0.7152,0.0722][j],0),val=v=&gt;v.hex??v.value+v.unit;
+const get=(m,k,sn=new Set())=&gt;{if(sn.has(k)||!m.has(k))throw Error('Alias: '+k);const v=m.get(k);return v[0]=='{'?get(m,v.slice(1,-1),new Set([...sn,k])):val(v);},rd=f=&gt;fl(JSON.parse(R(f,'utf8')));
+const L=rd('tokens.json'),D0=rd('tokens.dark.json'),D=new Map([...L,...D0]);let err=0;
+for(const[md,m]of[['Sáng',L],['Tối',D]]){for(const k of m.keys())try{get(m,k);}catch(e){console.error(e.message);err++;}for(const[f,b='bgSurface']of[['textPrimary'],['actionPrimary'],['textOnAction','actionPrimary'],['danger']]){const x=lum(get(m,'semantic.color.'+f)),y=lum(get(m,'semantic.color.'+b)),r=(Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);if(r&lt;4.5)err++;console.log(md,f,r.toFixed(2).replace('.',',')+':1');}}
+const em=m=&gt;[...m].map(([k,v])=&gt;`  ${cv(k)}:${v[0]=='{'?`var(${cv(v.slice(1,-1))})`:val(v)};`).join('\n');
+W('tokens.css',`:root{\n${em(L)}\n}\n:root[data-theme="dark"]{\n${em(D0)}\n}\n`);console.log(`${err} lỗi`);</code></pre>
+<pre><code class="language-html">&lt;link rel="stylesheet" href="tokens.css"&gt;&lt;style&gt;body{background:var(--semantic-color-bg-surface);color:var(--semantic-color-text-primary)}.card{padding:var(--component-card-padding);border:1px solid;border-radius:var(--primitive-radius-md)}.btn-primary{background:var(--component-button-primary-bg);color:var(--component-button-primary-text);padding:var(--primitive-spacing-3) var(--primitive-spacing-4)}.inline-link{color:var(--semantic-color-action-primary)}.alert{color:var(--semantic-color-danger)}&lt;/style&gt;
+&lt;div class="card"&gt;&lt;button id="tg"&gt;Sáng/Tối&lt;/button&gt;&lt;p&gt;&lt;a class="inline-link" href="#x"&gt;Chi tiết&lt;/a&gt;&lt;/p&gt;&lt;button id="sv" class="btn-primary"&gt;Lưu&lt;/button&gt;&lt;p id="msg" class="alert" role="alert"&gt;Chưa lưu.&lt;/p&gt;&lt;/div&gt;
+&lt;script&gt;tg.onclick=()=&gt;{const r=document.documentElement;r.dataset.theme=r.dataset.theme?'':'dark'};sv.onclick=()=&gt;{msg.textContent='Đã lưu'};&lt;/script&gt;</code></pre>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> trong <code>tokens.dark.json</code>, đổi <code>actionPrimary</code> sang <code>{primitive.color.blue.600}</code> rồi chạy <code>node check-tokens.mjs</code>. Script báo <code>Tối actionPrimary</code> còn 3,45:1 và <code>Tối textOnAction</code> còn 3,90:1 (2 lỗi). Tải lại trang, bật nền tối: liên kết xanh trên nền <code>#0f172a</code> và chữ tối trên nút <code>#2563eb</code> vẫn thấy được nhưng tối và khó đọc hơn rõ. Xong, trả về <code>{primitive.color.blue.300}</code> và chạy lại.</p>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Truy vết alias qua ba chế độ:</p>
+<div class="out">Nền sáng (Xanh)  component.button.primary.bg → semantic.color.actionPrimary → primitive.color.blue.600 → #2563eb
+                 chữ #ffffff trên nền #2563eb: 5,17:1 (đạt chuẩn AA)
+Nền tối  (Xanh)  component.button.primary.bg → semantic.color.actionPrimary → primitive.color.blue.300 → #93c5fd
+                 chữ #020617 trên nền #93c5fd: 11,19:1 (đạt chuẩn AA)
+Nền sáng (Teal)  component.button.primary.bg → semantic.color.actionPrimary → primitive.color.teal.700 → #0f766e
+                 chữ #ffffff trên nền #0f766e: 5,47:1 (đạt chuẩn AA)</div>
+<p>WCAG 1.4.3 và bảng 12 quy tắc:</p>
+<div class="out">Kiểm tra tương phản (ngưỡng WCAG 1.4.3 AA: từ 4,50:1)
+Liên kết 1 tầng (xanh nền tối)  #2563eb trên #0f172a:  3,45:1 (chưa đạt AA)
+Liên kết 3 tầng (xanh nền tối)  #93c5fd trên #0f172a:  9,90:1 (đạt chuẩn AA)
+Liên kết 1 tầng (teal nền tối)  #0f766e trên #0f172a:  3,26:1 (chưa đạt AA)
+Liên kết 3 tầng (teal nền tối)  #5eead4 trên #0f172a: 12,07:1 (đạt chuẩn AA)
+Nút chính 1 tầng (hổ phách)     #ffffff trên #f59e0b:  2,15:1 (chưa đạt AA)
+Nút chính 3 tầng (hổ phách)     #020617 trên #f59e0b:  9,39:1 (đạt chuẩn AA)
+
+So sánh trên bảng CSS giả định 12 quy tắc (mã hex cứng với token 3 tầng)
+Đổi màu thương hiệu sang teal : hex cứng sửa 8 quy tắc (2 bẫy ngoài thương hiệu) | 3 tầng sửa 2 token ngữ nghĩa
+Thêm chế độ nền tối           : hex cứng nhân đôi 12 quy tắc | 3 tầng thêm 1 khối giao diện (6 token)
+Đổi riêng nền nút chính       : hex cứng sửa 1 quy tắc | 3 tầng sửa 1 token component</div>
+<p>10 token DTCG 2025.10 và CSS xuất ra:</p>
+<div class="out">Đã kiểm tra 10 token: 0 lỗi
+:root {
+  --primitive-color-blue-600: #2563eb;
+  --primitive-color-neutral-0: #ffffff;
+  --primitive-spacing-4: 16px;
+  --primitive-radius-md: 8px;
+  --semantic-color-action-primary: var(--primitive-color-blue-600);
+  --semantic-color-text-on-action: var(--primitive-color-neutral-0);
+  --component-button-primary-bg: var(--semantic-color-action-primary);
+  --component-button-primary-text: var(--semantic-color-text-on-action);
+  --component-button-padding-x: var(--primitive-spacing-4);
+  --component-button-radius: var(--primitive-radius-md);
+}</div>
+</details>
+
+<h3>Hỏi đáp đi làm</h3>
+<ul>
+<li><strong>Người review: "Sao không dùng <code>bg-blue-600</code> của Tailwind mọi chỗ?"</strong><br>
+Trả lời: Bản nháp thì ổn, nhưng thêm dark mode hay đổi thương hiệu sẽ sửa rất cực. Lớp <code>bg-action-primary</code> vẫn gọn và chỉ sửa một chỗ.</li>
+<li><strong>Designer: "Mọi component trong Figma đều cần biến component chứ?"</strong><br>
+Trả lời: Bắt đầu từ Primitive và Semantic, chỉ thêm biến component cho ngoại lệ hay thư viện dùng chung.</li>
+<li><strong>Người phỏng vấn: "Đặt tên <code>--color-light-gray</code> có rủi ro gì?"</strong><br>
+Trả lời: Nó mã hoá vẻ ngoài thay vì vai trò, nên sang dark mode sẽ rớt tương phản hoặc mâu thuẫn tên.</li>
+</ul>
+<p><strong>Câu tiếng Anh đi làm:</strong> <em>"Could we alias this button fill to <code>color.action.primary</code> instead of raw <code>blue.600</code> so dark mode and brand updates stay in one place?"</em></p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">design token</span><span class="v">Quyết định thiết kế lưu dạng dữ liệu dùng chung giữa Figma và code.</span></div>
+<div class="kv"><span class="k">primitive token</span><span class="v">Tầng 1: giá trị thô (<code>color.blue.600</code>, <code>spacing.4</code>).</span></div>
+<div class="kv"><span class="k">semantic token</span><span class="v">Tầng 2: đặt theo vai trò (<code>color.action.primary</code>), đổi theo mode.</span></div>
+<div class="kv"><span class="k">component token</span><span class="v">Tầng 3: riêng một thành phần (<code>button.primary.bg</code>) để ghi đè.</span></div>
+<div class="kv"><span class="k">alias</span><span class="v">Tham chiếu trỏ sang token khác thay vì lặp giá trị.</span></div>
+<div class="kv"><span class="k">collection &amp; mode</span><span class="v">Ngăn Figma Variables (Primitives, Semantic) và cột theme (Light, Dark).</span></div>
+<div class="kv"><span class="k">scoping</span><span class="v">Giới hạn thuộc tính (fill, chữ, khoảng cách) được gợi ý biến.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Tách token thành <strong>nguyên thuỷ</strong> (thô), <strong>ngữ nghĩa</strong> (vai trò) và <strong>component</strong> (ghi đè).</li>
+<li>Đặt tên tầng ngữ nghĩa theo vai trò (<code>action.primary</code>), không theo màu (<code>blue</code>, <code>white</code>).</li>
+<li>Ghép nền và chữ ngữ nghĩa để giữ WCAG 1.4.3 AA từ 4,5:1 ở mọi mode.</li>
+<li>Trong Figma Variables, tách Primitives, Semantic, nối alias, dùng Mode, scoping.</li>
+<li>Dùng JSON W3C DTCG 2025.10 (<code>$value</code>, <code>$type</code>, <code>{alias}</code>) làm định dạng chung.</li>
+</ul>
+
+<a class="link-card" href="https://www.designtokens.org/" target="_blank" rel="noopener">
+<span class="lc-ico">📐</span>
+<span class="lc-body"><span class="lc-title">W3C Design Tokens Community Group</span><span class="lc-sub">designtokens.org · Đặc tả JSON Design Tokens 2025.10</span></span>
+</a>
+<a class="link-card" href="https://help.figma.com/" target="_blank" rel="noopener">
+<span class="lc-ico">🎨</span>
+<span class="lc-body"><span class="lc-title">Figma Help: Guide to variables</span><span class="lc-sub">help.figma.com · Collection, mode, alias, scoping</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/" target="_blank" rel="noopener">
+<span class="lc-ico">📘</span>
+<span class="lc-body"><span class="lc-title">MDN: CSS custom properties</span><span class="lc-sub">developer.mozilla.org · Cách var() cascade khi chạy</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Bài 6.3: Đồng bộ token sang CSS &amp; Tailwind</span><span class="lc-sub">Xuất JSON từ Figma và Style Dictionary</span></span>
+<span class="lc-cta">Mở bài</span>
+</a>

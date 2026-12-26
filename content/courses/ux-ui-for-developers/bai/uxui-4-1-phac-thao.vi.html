@@ -1,0 +1,259 @@
+<span class="eyebrow">Chương 4 · Bài 4.1</span>
+<h2>Phác thảo và wireframe độ trung thực thấp</h2>
+<p class="lead">Học xong bài này, bạn phác thảo tám bố cục trên giấy trong tám phút bằng Crazy 8s, dựng wireframe xám với chữ thật và tương phản đạt chuẩn, rồi dẫn buổi góp ý vào cấu trúc.</p>
+
+<h3>Hai tiếng tranh cãi vì màu của một cái nút</h3>
+<p>Một sinh viên năm ba làm trang thanh toán khoá học cho đồ án nhóm. Bạn ấy mở React và Tailwind ngay, mất hai tiếng chỉnh đầu trang dải màu xanh, đổ bóng, gắn icon, dán chữ giả "Lorem ipsum" và xếp ba nút rực màu cạnh nhau ("Mua ngay", "Áp dụng mã", "Lưu xem sau").</p>
+<p>Trong buổi góp ý 20 phút, cả nhóm mất 18 phút bàn màu xanh và góc bo. Không ai thấy tổng tiền tụt dưới màn hình đầu (phải cuộn mới thấy), ba nút giành nhau sự chú ý, còn khi nhập sai mã thì không có chỗ báo lỗi. Kiến trúc sư chốt tường trước khi chọn gạch. Phác thảo giấy và wireframe xám là bản vẽ mặt bằng của bạn.</p>
+
+<h3>Bước 1: giấy bút trước khi mở máy</h3>
+<p>Bạn dành <strong>5–10 phút</strong> vẽ trên giấy trước khi mở Figma hay VS Code. Phần mềm kéo bạn vào padding, font và Auto Layout đúng lúc bạn còn đang phải chốt màn hình gồm những gì. Bỏ bản vẽ giấy chỉ mất 30 giây vẽ thay vì hai tiếng sửa code, giúp tránh <strong>thiên kiến chi phí chìm (sunk-cost bias)</strong>: tiếc công tô vẽ nên cố giữ bố cục kém, giống lúc lỡ xếp hàng mua cơm nửa tiếng nên cố chờ dù quầy kế bên vắng và ngon hơn.</p>
+<ul>
+  <li><strong>Bút nét to, không tẩy:</strong> Bút gel 0,7 mm hoặc bút dạ nét vừa sẽ chặn chi tiết nhỏ và buộc bạn vẽ khung mới thay vì tẩy sửa.</li>
+  <li><strong>Năm nét cơ bản:</strong> Hình chữ nhật thay cho thẻ, nút, ô nhập; hộp gạch chéo X là ảnh hay video. Thanh dày là tiêu đề, nét mảnh là chữ thường, hình tròn là avatar hay icon.</li>
+  <li><strong>Tỉ lệ khung gần đúng:</strong> Khung điện thoại khoảng <strong>1:2</strong> (5 × 10 cm), máy tính khoảng <strong>16:10</strong> (10 × 6 cm). Khối ngoài khung nằm dưới màn hình đầu, nên bạn cần quyết định xem nó có đáng cuộn tới không.</li>
+  <li><strong>Đi từ luồng đã vẽ:</strong> Bạn chốt các bước và nhánh lỗi trước (xem bài <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong">3.2</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">3.3</a>).</li>
+</ul>
+
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Luồng và trạng thái</span><span class="lz-d">Chốt mục tiêu, các bước và trạng thái rỗng, tải, lỗi.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Crazy 8s trên giấy</span><span class="lz-d">8 phút, 8 bố cục cho màn hình khó nhất.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Wireframe xám</span><span class="lz-d">30–60 phút với 5 sắc xám và chữ thật.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Góp ý cấu trúc</span><span class="lz-d">Sửa khung trước khi lên màu hay viết code.</span></div>
+</div>
+
+<h3>Bước 2: Crazy 8s, tám bố cục trong tám phút</h3>
+<p>Phần lớn lập trình viên code ngay ý tưởng đầu tiên, thường là bản sao của trang web gần nhất họ mở. <strong>Crazy 8s</strong> từ Design Sprint của Google Ventures phá thói quen đó, giống lúc rủ nhau đi ăn: ba cái tên bật ra đầu tiên thường là quán quen, phải nghĩ tiếp mới ra quán mới.</p>
+<ol>
+  <li><strong>Gấp đôi tờ A4 ba lần:</strong> Tờ A4 cỡ 210 × 297 mm chia thành <strong>tám ô</strong>, mỗi ô cỡ khoảng 74 × 105 mm, để dọc cho điện thoại hoặc ngang cho máy tính.</li>
+  <li><strong>Ghi một mục tiêu lên mép trên:</strong> Ví dụ: "Xem tổng tiền, nhập mã giảm giá, xác nhận đăng ký".</li>
+  <li><strong>Bấm giờ 8 phút:</strong> Bạn dành 60 giây mỗi ô để vẽ <strong>tám bố cục cho cùng một màn hình</strong>, không phải tám bước của luồng.</li>
+  <li><strong>Vượt qua ô thứ ba:</strong> Ba ô đầu thường lặp kiểu quen tay. Ô 4–8 ép bạn thử thanh tổng tiền ghim đáy, dòng mã giảm giá thu gọn, hay thẻ tập trung kèm ngăn chi tiết.</li>
+  <li><strong>Khoanh một phương án thắng trong 2 phút:</strong> Bạn chọn ô rõ nhất hoặc ghép nửa trên và nửa dưới tốt nhất.</li>
+</ol>
+<p>Năm phút sau bạn nhìn lại vẫn hiểu là đạt. Xem cách chuyển vùng vẽ tay sang HTML ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5b-wireframes">Web Foundations 3.5b</a>.</p>
+
+<h3>Bước 3: wireframe xám giữ buổi góp ý ở phần cấu trúc</h3>
+<p>Bạn đưa phương án thắng sang <strong>wireframe độ trung thực thấp (low-fidelity wireframe)</strong> bằng Figma, Excalidraw hay HTML, chỉ dùng sắc xám. Khung này giống mô hình nhà bìa cứng trắng trên bàn họp: ai cũng thấy chưa sơn nên bàn cách chia phòng thay vì cãi màu sơn. Thêm màu thương hiệu, bóng đổ hay ảnh sớm khiến người xem tưởng khung đã chốt và kéo buổi họp sang bàn gu thẩm mỹ.</p>
+<ul>
+  <li><strong>Không màu thương hiệu, tối đa năm sắc xám:</strong> Nền trắng (<code>#ffffff</code>) cho trang, sắc nhạt (<code>#f2f2f2</code>) cho khối gom nhóm; viền ô nhập dùng <code>#767676</code>, chữ phụ <code>#595959</code>, chữ chính và nút chính <code>#1a1a1a</code>.</li>
+  <li><strong>Một font hệ thống, tối đa ba cỡ chữ:</strong> Tiêu đề dùng <code>24px</code>, chữ thường và chữ nút dùng <code>16px</code> (độ nhảy 1,5 lần), chú thích phụ <code>14px</code>.</li>
+  <li><strong>Một nút CTA (call to action: nút cho hành động chính) mỗi màn hình:</strong> Nút chính giống biển lối ra duy nhất bật đèn trong rạp tối, chỉ nút này được tô đặc <code>#1a1a1a</code> chữ trắng. Nút phụ chỉ dùng viền hoặc chữ.</li>
+  <li><strong>Chiều cao vùng chạm tối thiểu 44 px:</strong> WCAG 2.2 mục 2.5.8 (AA) đòi ít nhất <strong>24 × 24 CSS px</strong>. Apple HIG và WCAG 2.5.5 (AAA) khuyến nghị <strong>44 × 44 px</strong>.</li>
+  <li><strong>Chữ thật, không Lorem ipsum:</strong> Chữ giả giống kê thùng carton bằng nhau để ướm phòng, tới khi khiêng ghế sofa thật vào mới thấy vướng cửa. Tiêu đề, giá và động từ thật giúp bắt lỗi xuống dòng sớm (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-1-ux-writing">9.1</a>).</li>
+</ul>
+
+<p>Dù toàn màu xám, tương phản vẫn phải đủ rõ vì chữ <code>#9a9a9a</code> hay viền <code>#cccccc</code> dễ mờ trên máy chiếu. Đây là năm biến CSS xám:</p>
+<pre><code class="language-css">:root {
+  --wf-canvas: #ffffff;   /* nền trang */
+  --wf-surface: #f2f2f2;  /* khối gom nhóm */
+  --wf-border: #767676;   /* viền ô nhập (4,54:1 trên nền trắng) */
+  --wf-muted: #595959;    /* chữ phụ */
+  --wf-ink: #1a1a1a;      /* tiêu đề, chữ chính, một nút CTA */
+}</code></pre>
+<p>WCAG 2.2 mục 1.4.3 AA đòi chữ đạt từ 4,5:1, mục 1.4.11 AA đòi viền đạt từ 3,0:1. Năm biến trên đều vượt chuẩn, từ 4,54:1 cho viền tới 17,40:1 cho chữ chính. Hai mẫu sai đều rớt: chữ <code>#9a9a9a</code> trên <code>#f2f2f2</code> (2,51:1) và viền <code>#cccccc</code> trên trắng (1,61:1). Nếu bản xám chưa rõ phân cấp thì màu (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">5.2</a>) không cứu nổi.</p>
+
+<h3>Bước 4: so sánh trước và sau bằng HTML và CSS thật</h3>
+<p>Bạn so sánh bản trang trí sớm với wireframe xám dưới đây (mỗi bản gồm CSS và HTML được chấm):</p>
+<pre><code class="language-html">&lt;!-- Trước: 7 màu rực, gradient, bóng đổ, chữ Lorem, 3 nút chính, nút cao 32px --&gt;
+&lt;style&gt;
+  .page { background: linear-gradient(135deg, #eff6ff, #fef3c7); color: #1e3a8a; }
+  .card { background: #ffffff; box-shadow: 0 18px 36px rgba(0,0,0,0.18); border: 1px solid #93c5fd; }
+  .btn-primary { background: #2563eb; color: #ffffff; height: 32px; }
+  .btn-promo { background: #f97316; color: #ffffff; height: 32px; }
+  .btn-save { background: #16a34a; color: #ffffff; height: 32px; }
+&lt;/style&gt;
+&lt;main class="page"&gt;
+  &lt;section class="card"&gt;
+    &lt;h1&gt;Lorem ipsum dolor sit amet&lt;/h1&gt;
+    &lt;p&gt;Consectetur adipiscing elit, sed do eiusmod tempor.&lt;/p&gt;
+    &lt;button class="btn-primary"&gt;Click here&lt;/button&gt;
+    &lt;button class="btn-primary btn-promo"&gt;Apply code&lt;/button&gt;
+    &lt;button class="btn-primary btn-save"&gt;Save later&lt;/button&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+<pre><code class="language-html">&lt;!-- Sau: xám thuần, chữ thật, 1 nút CTA chính, vùng bấm 44px --&gt;
+&lt;style&gt;
+  .page { background: #ffffff; color: #1a1a1a; font-family: system-ui, sans-serif; }
+  .card { background: #f2f2f2; border: 1px solid #767676; }
+  button { font: inherit; }
+  .btn-primary { background: #1a1a1a; color: #ffffff; min-height: 44px; }
+  .btn-secondary { background: #ffffff; color: #1a1a1a; border: 1px solid #595959; min-height: 44px; }
+&lt;/style&gt;
+&lt;main class="page"&gt;
+  &lt;section class="card"&gt;
+    &lt;h1&gt;Enroll in UX/UI for Developers&lt;/h1&gt;
+    &lt;p&gt;Total due today: 1,190,000 VND. Lifetime access to 48 lessons.&lt;/p&gt;
+    &lt;button class="btn-primary"&gt;Confirm enrollment&lt;/button&gt;
+    &lt;button class="btn-secondary"&gt;Apply discount code&lt;/button&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+<p>Máy chấm Node ghi nhận bản trang trí sớm có 7 màu ngoài xám, 2 hiệu ứng, 5 cụm chữ giả, 3 nút chính và nút cao 32 px. Wireframe xám đưa ba lỗi đầu về 0, giữ 1 nút chính và nâng nút lên 44 px.</p>
+<p><strong>Thử làm sai xem sao:</strong> Lưu đoạn "Sau" thành một tệp <code>.html</code> có <code>&lt;meta charset="utf-8"&gt;</code> rồi mở trong trình duyệt, sau đó đổi <code>.btn-secondary</code> sang nền <code>#1a1a1a</code>, chữ <code>#ffffff</code> giống nút chính, rồi hạ <code>min-height</code> hai nút xuống <code>30px</code>. Lùi một cánh tay và làm <strong>thử nheo mắt (squint test)</strong> như tháo kính nhìn biển từ xa: hai vệt đen ngang sức lập tức giành chú ý, hai nút co thành dải hẹp dễ bấm trượt. Xong, bạn trả <code>.btn-secondary</code> về nền trắng, chữ <code>#1a1a1a</code>, viền <code>#595959</code> và đặt lại <code>min-height: 44px</code>.</p>
+<p>Chốt bản xám xong, bạn dễ chuyển sang Figma (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-2-figma-co-ban">4.2</a>) hoặc prototype (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-4-prototype">4.4</a>). Khi code, bạn xem cách tách component ở <a href="/courses/react/learn?lessonSlug=rx-1-4-chia-nho">React 1.4</a>.</p>
+
+<h3>Khi nào phác thảo, vẽ wireframe, hay code thẳng</h3>
+<table>
+  <thead>
+    <tr><th>Hình thức</th><th>Khi nào dùng</th><th>Thời gian</th><th>Chi tiết được phép</th><th>Câu hỏi chính</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Giấy / Crazy 8s</strong></td><td>Màn hình mới, chưa rõ khung</td><td>5–15 phút</td><td>5 nét, tiêu đề ngắn, mũi tên</td><td>Còn kiểu nào khác ý đầu?</td></tr>
+    <tr><td><strong>Wireframe xám</strong></td><td>Họp chốt khung và lỗi</td><td>30–60 phút</td><td>5 sắc xám, 1 font, 3 cỡ, chữ thật</td><td>Ưu tiên đã rõ và đủ trạng thái chưa?</td></tr>
+    <tr><td><strong>Mockup cao (Ch. 5)</strong></td><td>Tô màu sau khi khoá khung</td><td>Nửa ngày+</td><td>Bảng màu, token, bộ icon</td><td>Khớp hệ thiết kế và chuẩn AA?</td></tr>
+    <tr><td><strong>Code thẳng</strong></td><td>Sửa nhỏ trên UI có sẵn</td><td>15–45 phút</td><td>Component sẵn trong repo</td><td>Chạy dữ liệu thật có mượt?</td></tr>
+  </tbody>
+</table>
+
+<h3>Thử trực tiếp: mô phỏng wireframe và Crazy 8s</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-4-1-phac-thao.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng: Wireframe xám &amp; bảng Crazy 8s</a></span>
+    <span class="lc-sub">So bản trang trí sớm với wireframe xám kèm số đo tương phản, chạy Crazy 8s và giải thử thách có máy chấm.</span>
+  </span>
+  <ol>
+    <li>Chuyển giữa <strong>Hỏng</strong> và <strong>Đã sửa</strong> để thấy góp ý đổi từ màu sang cấu trúc.</li>
+    <li>Kéo tương phản chữ phụ xuống dưới <code>4,5:1</code> và bật <strong>Thử nheo mắt</strong> xem nhãn mờ đi.</li>
+    <li>Tăng lên <code>3</code> nút chính và hạ chiều cao nút còn <code>30 px</code> để thấy trọng tâm vỡ trên bản xám.</li>
+    <li>Chạy lượt <strong>Crazy 8s</strong> tám ô, rồi sửa 5 lỗi ở thử thách cuối mô phỏng để đạt 5/5.</li>
+  </ol>
+</div>
+
+<h3>Ba cái bẫy lập trình viên hay dính</h3>
+<div class="pitfall co-tieu-de">
+  <p><strong>Bẫy 1: mài pixel trước khi chốt cấu trúc.</strong> Bạn mất 45 phút chọn màu Tailwind mà chưa rõ bộ lọc đặt đâu. Hãy khoá tệp ở 5 sắc xám, bỏ bóng đổ, gradient và ảnh tới khi chốt khung.</p>
+</div>
+<div class="pitfall co-tieu-de">
+  <p><strong>Bẫy 2: nhét Lorem ipsum vào wireframe.</strong> Wireframe dùng "Tiêu đề", "Nút" và chữ Latin trông đều tăm tắp, tới khi gặp nhãn tiếng Việt 60 ký tự thì bố cục vỡ hàng. Viết chữ thật từ đầu và thử một chuỗi dài cho mỗi khối.</p>
+</div>
+<div class="pitfall co-tieu-de">
+  <p><strong>Bẫy 3: chỉ vẽ đường đi suôn sẻ.</strong> Nếu chỉ vẽ sáu thẻ đẹp và form hợp lệ, bạn dễ bỏ sót lúc rỗng, lúc mạng chậm hay lúc nhập sai mã. Ghi ba chú thích trạng thái rỗng, đang tải và lỗi cạnh wireframe.</p>
+</div>
+
+<div class="callout ok">
+  <p><strong>🧪 Thực hành (30 phút): từ Crazy 8s tới wireframe HTML xám tự kiểm</strong></p>
+  <p>Xong phần này, bạn có tờ A4 phác thảo và trang <code>wireframe.html</code> thuần xám dùng chữ thật để góp ý.</p>
+  <ol>
+    <li><strong>Phác thảo Crazy 8s (10 phút):</strong> Bạn gấp tờ A4 thành 8 ô, bấm giờ 8 phút vẽ 8 bố cục cho trang thanh toán hay màn hình đồ án bằng bút nét to rồi khoanh phương án rõ nhất.</li>
+    <li><strong>Dựng HTML và CSS xám (15 phút):</strong> Bạn tạo <code>wireframe.html</code> với chữ thật gồm tiêu đề, thẻ tóm tắt, ô mã giảm giá, hai nút có phản hồi và ghi chú rỗng, đang tải, lỗi. Điền các chỗ trống <code>___</code> theo bảng xám, font, cỡ chữ và vùng chạm ở Bước 3.</li>
+    <li><strong>Tự đo bằng DevTools (5 phút):</strong> Bạn xem trang ở cỡ điện thoại lẫn máy tính, soi tương phản rồi chạy mã kiểm ở Console.</li>
+  </ol>
+  <pre><code class="language-css">:root {
+  --wf-canvas: ___;
+  --wf-surface: ___;
+  --wf-border: ___;
+  --wf-muted: ___;
+  --wf-ink: ___;
+}
+* { box-sizing: border-box; }
+body { font-family: ___; font-size: ___; background: var(--wf-canvas); color: var(--wf-ink); }
+h1 { font-size: ___; }
+.helper { font-size: ___; color: var(--wf-muted); }
+input, button { font: inherit; min-height: ___; }
+.btn-primary { background: ___; color: ___; border: 1px solid ___; }
+.btn-secondary { background: ___; color: ___; border: 1px solid ___; }</code></pre>
+  <pre><code class="language-js">(() =&gt; {
+  const isBad = (c) =&gt; {
+    const n = c.match(/[\d.]+/g)?.map(Number);
+    return n &amp;&amp; n.length &gt;= 3 &amp;&amp; (n[3] ?? 1) &gt; 0 &amp;&amp; Math.max(n[0], n[1], n[2]) - Math.min(n[0], n[1], n[2]) &gt; 5;
+  };
+  const badColors = [...document.querySelectorAll('body, body *')].filter((el) =&gt; {
+    const s = getComputedStyle(el);
+    const borders = ['Top', 'Right', 'Bottom', 'Left']
+      .filter((d) =&gt; parseFloat(s[`border${d}Width`]) &gt; 0)
+      .map((d) =&gt; s[`border${d}Color`]);
+    return s.backgroundImage !== 'none' || [s.color, s.backgroundColor, ...borders].some(isBad);
+  }).length;
+  const smallBtns = [...document.querySelectorAll('button, input')].filter((el) =&gt; el.getBoundingClientRect().height &lt; 44).length;
+  console.log({ badColors, smallBtns, hasLorem: /lorem|ipsum/i.test(document.body.innerText), overflow: document.documentElement.scrollWidth &gt; document.documentElement.clientWidth });
+})();</code></pre>
+  <p><strong>Đạt khi:</strong> tờ A4 đủ 8 ô và 1 ô khoanh chọn. Ở 390 px và 1280 px, Console in <code>{ badColors: 0, smallBtns: 0, hasLorem: false, overflow: false }</code>. Chỉ 1 nút chính tô đậm và mọi chữ đạt từ 4,5:1.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi nheo mắt nhìn trang, khối nào nên đậm nhất để hút mắt trước? Nếu nút phụ cũng tô đặc thì người dùng biết bấm nút nào? Hàng mã giảm giá có đẩy trang tràn ngang trên điện thoại không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Bạn gán bảng xám Bước 3 từ nền sáng nhất tới chữ đậm nhất, dùng một font hệ thống cho ba cỡ chữ. Đặt chiều cao vùng chạm theo Bước 3, giữ nút phụ có viền và cho hàng mã tự xuống dòng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Gán <code>--wf-canvas: #ffffff;</code>, <code>--wf-surface: #f2f2f2;</code>, <code>--wf-border: #767676;</code>, <code>--wf-muted: #595959;</code>, <code>--wf-ink: #1a1a1a;</code>. Đặt <code>font-family: system-ui, sans-serif;</code> và <code>16px</code> cho <code>body</code>, <code>24px</code> cho <code>h1</code>, <code>14px</code> cho <code>.helper</code>, <code>font: inherit;</code> và <code>min-height: 44px;</code> cho <code>input, button</code>. Nút chính lấy nền và viền <code>var(--wf-ink)</code> với chữ <code>var(--wf-canvas)</code>, nút phụ dùng nền <code>var(--wf-canvas)</code>, chữ <code>var(--wf-ink)</code>, viền <code>var(--wf-muted)</code>. Chống tràn 390 px bằng <code>display: flex; flex-wrap: wrap;</code> cho hàng mã giảm giá, <code>min-width: 0; flex: 1 1 180px;</code> cho ô nhập, và gắn <code>onclick</code> để cập nhật trạng thái.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="vi"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;title&gt;Wireframe thanh toán&lt;/title&gt;
+&lt;style&gt;
+:root{--wf-canvas:#ffffff;--wf-surface:#f2f2f2;--wf-border:#767676;--wf-muted:#595959;--wf-ink:#1a1a1a}
+*{box-sizing:border-box}body{margin:0;padding:16px;font-family:system-ui,sans-serif;font-size:16px;background:var(--wf-canvas);color:var(--wf-ink)}
+main{max-width:480px;margin:0 auto}h1{font-size:24px;margin:0 0 12px}
+.card{background:var(--wf-surface);border:1px solid var(--wf-border);padding:16px;margin-bottom:16px}
+.helper{font-size:14px;color:var(--wf-muted);margin:8px 0 0}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+input{flex:1 1 180px;min-width:0;min-height:44px;padding:8px 12px;font:inherit;background:var(--wf-canvas);color:var(--wf-ink);border:1px solid var(--wf-border)}
+button{min-height:44px;padding:8px 16px;font:inherit;cursor:pointer}
+.btn-primary{background:var(--wf-ink);color:var(--wf-canvas);border:1px solid var(--wf-ink)}
+.btn-secondary{background:var(--wf-canvas);color:var(--wf-ink);border:1px solid var(--wf-muted)}
+.states{border-top:1px dashed var(--wf-border);margin-top:16px;padding-top:10px;font-size:14px;color:var(--wf-muted)}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;
+  &lt;h1&gt;Đăng ký khoá UX/UI cho lập trình viên&lt;/h1&gt;
+  &lt;section class="card"&gt;
+    &lt;p&gt;Học phí hôm nay: &lt;strong id="total"&gt;1.190.000 đ&lt;/strong&gt;. Truy cập trọn đời 48 bài học.&lt;/p&gt;
+    &lt;label class="helper" for="coupon"&gt;Mã giảm giá (thử UXUI20 hoặc để trống)&lt;/label&gt;
+    &lt;div class="row"&gt;&lt;input id="coupon" type="text"&gt;&lt;button id="apply" class="btn-secondary" type="button"&gt;Áp dụng mã&lt;/button&gt;&lt;/div&gt;
+    &lt;p id="status" class="helper" role="status" aria-live="polite"&gt;Chưa áp dụng mã giảm giá.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;button id="confirm" class="btn-primary" type="button"&gt;Xác nhận đăng ký&lt;/button&gt;
+  &lt;aside class="states"&gt;Trạng thái: Rỗng (hiện nút về danh mục). Đang tải (khoá nút xác nhận). Lỗi (báo ngay dưới ô mã).&lt;/aside&gt;
+&lt;/main&gt;&lt;script&gt;
+const total=document.getElementById('total'),st=document.getElementById('status'),inp=document.getElementById('coupon');
+document.getElementById('apply').onclick=()=&gt;{if(inp.value.trim().toUpperCase()==='UXUI20'){total.textContent='952.000 đ';st.textContent='Đã giảm 20% với mã UXUI20.';}else{total.textContent='1.190.000 đ';st.textContent='Lỗi: mã trống hoặc không hợp lệ.';}};
+document.getElementById('confirm').onclick=()=&gt;{st.textContent='Đã ghi nhận đăng ký: '+total.textContent+'.';};
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre><p>Mẫu này dùng năm biến xám, nút và ô nhập cao từ 44 px, tự xuống hàng ở 390 px và phản hồi thật khi bấm hai nút.</p></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Tỉ lệ tương phản WCAG 2.2 đo bằng Node ở Bước 3:</p>
+<div class="out">Đạt       17,40:1  (tối thiểu 4,5:1, WCAG 1.4.3 AA chữ)  Chữ chính và nút chính (#1a1a1a trên #ffffff)
+Đạt       15,55:1  (tối thiểu 4,5:1, WCAG 1.4.3 AA chữ)  Chữ chính trên khối xám (#1a1a1a trên #f2f2f2)
+Đạt        7,00:1  (tối thiểu 4,5:1, WCAG 1.4.3 AA chữ)  Chữ phụ (#595959 trên #ffffff)
+Đạt        6,26:1  (tối thiểu 4,5:1, WCAG 1.4.3 AA chữ)  Chữ phụ trên khối xám (#595959 trên #f2f2f2)
+Đạt        4,54:1  (tối thiểu 3,0:1, WCAG 1.4.11 AA UI)  Viền ô nhập (#767676 trên #ffffff)
+Chưa đạt   2,51:1  (tối thiểu 4,5:1, WCAG 1.4.3 AA chữ)  Chữ chú thích quá nhạt (#9a9a9a trên #f2f2f2)
+Chưa đạt   1,61:1  (tối thiểu 3,0:1, WCAG 1.4.11 AA UI)  Viền ô nhập quá nhạt (#cccccc trên #ffffff)</div>
+<p>Kết quả script Node chấm cấu trúc hai bản ở Bước 4:</p>
+<div class="out">Bản trang trí sớm  | màu ngoài xám: 7 | chữ giả: 5 | nút chính: 3 | hiệu ứng trang trí: 2 | nút nhỏ nhất: 32 px | Chưa đạt
+Wireframe xám      | màu ngoài xám: 0 | chữ giả: 0 | nút chính: 1 | hiệu ứng trang trí: 0 | nút nhỏ nhất: 44 px | Đạt</div>
+</details>
+
+<h3>Hỏi đáp khi đi làm và phỏng vấn</h3>
+<ul>
+  <li><strong>"Sao không code thẳng React mà phải vẽ khung xám?"</strong><br>
+  "Tám phút vẽ giấy giúp em thử tám bố cục trước khi code, còn wireframe xám bắt lỗi thiếu trạng thái trong 15 phút họp thay vì đập PR làm lại."</li>
+  <li><strong>"Wireframe xám nhìn chưa xong, thêm màu trước được không?"</strong><br>
+  "Em cố tình giữ màu xám vòng này để chốt phân cấp và trạng thái lỗi trước. Chốt xong khung em sẽ lên màu thương hiệu và thang chữ ngay."</li>
+  <li><strong>"Lúc nào thì bỏ qua wireframe được?"</strong><br>
+  "Khi dùng lại mẫu có sẵn trong design system mà không có tranh cãi bố cục, như thêm một ô nhập vào form cài đặt cũ."</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng trong buổi review:</strong> <em>"I kept this wireframe in grayscale on purpose so we can validate the layout hierarchy and edge states first before debating brand colors."</em></p>
+
+<h3>🗂 Thuật ngữ (EN - VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">sketch</span><span class="v">phác thảo tay: bản vẽ nhanh trên giấy để thử nhiều bố cục trước khi mở máy.</span></div>
+  <div class="kv"><span class="k">low-fidelity wireframe</span><span class="v">wireframe độ trung thực thấp: khung xám thể hiện ưu tiên nội dung, vùng bố cục và hành động, chưa trang trí.</span></div>
+  <div class="kv"><span class="k">Crazy 8s</span><span class="v">bài tập 8 phút (60 giây mỗi ô) giúp vượt qua ý tưởng đầu tiên.</span></div>
+  <div class="kv"><span class="k">grayscale hierarchy</span><span class="v">phân cấp bằng sắc xám: thứ tự đọc tạo bằng cỡ chữ, khoảng cách, độ đậm và 5 sắc xám thay vì màu.</span></div>
+  <div class="kv"><span class="k">squint test</span><span class="v">thử nheo mắt: làm mờ mắt để kiểm tra tiêu đề và nút chính có nổi rõ không.</span></div>
+  <div class="kv"><span class="k">Lorem ipsum</span><span class="v">chữ Latin giả dễ che mất lỗi xuống dòng và nhãn nút kém.</span></div>
+  <div class="kv"><span class="k">sunk-cost bias</span><span class="v">thiên kiến chi phí chìm: tâm lý tiếc công chỉnh kỹ nên cố giữ bố cục dở.</span></div>
+</div>
+
+<h3>📌 Tóm tắt và nguồn tham khảo</h3>
+<ul>
+  <li>Phác thảo giấy 5–10 phút với bút nét to và năm nét cơ bản để bỏ phương án dở mà không tiếc tay.</li>
+  <li>Crazy 8s dùng tờ A4 gấp đôi ba lần thành tám ô, mỗi ô 60 giây để vẽ tám bố cục cho cùng một màn hình.</li>
+  <li>Wireframe xám giữ tối đa năm sắc xám, không màu thương hiệu, một font, ba cỡ chữ. Mỗi màn hình có một CTA chính, vùng chạm cao từ 44 px và chữ thật.</li>
+  <li>Ghi chú trạng thái rỗng, đang tải, lỗi và kiểm tra tương phản WCAG AA (4,5:1 cho chữ, 3,0:1 cho viền).</li>
+</ul>
+<p><strong>Nguồn tài liệu chính thức:</strong> Nielsen Norman Group (<code>nngroup.com</code>, wireframe độ trung thực thấp), Google Ventures (<code>gv.com</code>, Design Sprint Crazy 8s), W3C WAI (<code>w3.org</code>, WCAG 2.2 mục 1.4.3, 1.4.11, 2.5.8), Apple HIG (<code>developer.apple.com</code>, vùng chạm 44 pt), Figma Help Center (<code>help.figma.com</code>, wireframe và FigJam).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-2-figma-co-ban" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài kế tiếp: 4.2 Figma cơ bản</span><span class="lc-sub">Đưa wireframe xám vào Figma với frame, Auto Layout và constraint</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 3.3: Thiết kế mọi trạng thái</span><span class="lc-sub">Các trạng thái rỗng, đang tải, lỗi và một phần cần ghi chú cạnh wireframe</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

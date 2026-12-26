@@ -1,0 +1,244 @@
+<span class="eyebrow">Chapter 1 · Lesson 1.3</span>
+<h2>Laws of UX: Fitts, Hick, Jakob, Miller, Tesler</h2>
+<p class="lead">After this lesson, you can spot why a bug-free UI still feels tiring. You can also measure and fix it in DevTools using five laws about fingers, brains, and code.</p>
+
+<h3>A checkout screen that feels tiring before you even click</h3>
+<p>Picture a shop checkout returning 200 OK with zero console errors, yet stalling classmates on mobile:</p>
+<ul>
+  <li>The promo close icon is only 18 by 18 px in the top corner, so thumbs miss it twice.</li>
+  <li>Eleven identical buttons sit in one row, forcing eyes to scan all of them for Confirm.</li>
+  <li>The logo sits on the right while the cart hides bottom-left, so eyes look in the wrong corners first.</li>
+  <li>Ten ungrouped inputs stack in one wall, and the form rejects phone numbers with spaces.</li>
+</ul>
+<p>None of this is a JS bug. Each snag works against how people point, choose, reuse habits, and hold short-term data.</p>
+
+<h3>Five laws at a glance: finger, brain, and code</h3>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Fitts</span><span class="lz-t">Bigger, closer targets are faster</span><span class="lz-d">44 by 44 px hit targets, primary button near cursor or thumb, Delete apart from Save.</span></div>
+<div class="lz-layer"><span class="lz-k">Hick</span><span class="lz-t">More choices slow decisions</span><span class="lz-d">1 primary CTA (call to action), 3 to 5 visible actions, rare commands in More.</span></div>
+<div class="lz-layer"><span class="lz-k">Jakob</span><span class="lz-t">Users know other sites first</span><span class="lz-d">Keep familiar slots: logo top-left, search in header, account top-right.</span></div>
+<div class="lz-layer"><span class="lz-k">Miller</span><span class="lz-t">Working memory holds few chunks</span><span class="lz-d">3 to 4 digit chunks for memory. 3 to 4 field groups are a scanning heuristic.</span></div>
+<div class="lz-layer"><span class="lz-k">Tesler</span><span class="lz-t">Complexity moves, never vanishes</span><span class="lz-d">Code handles formatting, defaults, and totals instead of users.</span></div>
+</div>
+
+<h3>Step 1: Fitts's Law (make important targets big and close)</h3>
+<p>A wide light switch beside a door is effortless to hit, while a tiny button high up forces your hand to reach and slow down. Paul Fitts (1954) modeled pointing speed. The Shannon form defines <strong>Index of Difficulty (ID)</strong> as <code>ID = log2(D / W + 1)</code> in <strong>bits</strong> (base-2 difficulty), where <code>D</code> is distance and <code>W</code> is width along the path. Movement time <code>MT = a + b * ID</code> uses constants <code>a</code> and <code>b</code> per user and device. Smaller or farther targets raise mis-clicks.</p>
+<ul>
+  <li><strong>24 by 24 CSS px:</strong> WCAG 2.2 SC 2.5.8 Level AA baseline (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Lesson 7.2</a>). Smaller targets pass if a 24 px diameter circle centered on the target misses other targets and undersized target circles. Exceptions also cover inline links in prose, equivalent controls, browser defaults, and essential presentations.</li>
+  <li><strong>Comfortable touch targets:</strong> Apple HIG recommends <strong>44 by 44 pt</strong>. Material 3 recommends <strong>48 by 48 dp</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-3-nen-tang">Lesson 8.3</a>).</li>
+  <li><strong>Spacing:</strong> leave an 8 to 12 px gap between buttons. Place Delete first in HTML (before Save) so <code>margin-right: auto</code> pushes the rest away.</li>
+</ul>
+<p>Keep icons compact at 18 to 20 px. Expand the hit box to 44 by 44 px with padding and Flexbox (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations 3.3</a>):</p>
+<pre><code class="language-html">&lt;!-- Delete comes first in HTML so margin-right: auto separates it from Save --&gt;
+&lt;div class="actions"&gt;
+  &lt;button type="button" class="btn-danger"&gt;Delete&lt;/button&gt;
+  &lt;button type="button" class="btn-secondary"&gt;Cancel&lt;/button&gt;
+  &lt;button type="button" class="btn-primary"&gt;Save&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+<pre><code class="language-css">/* Before: 18px hit box, buttons crowded */
+.icon-btn-bad { padding: 0; width: 18px; height: 18px; }
+.actions-bad { display: flex; gap: 4px; }
+
+/* After: 44x44px hit box, Delete placed first and pushed away from Save */
+.icon-btn { display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; padding: 10px; }
+.actions { display: flex; align-items: center; gap: 12px; }
+.actions .btn-danger { margin-right: auto; }</code></pre>
+<p><strong>Now break it on purpose:</strong> move Delete to the end of <code>.actions</code> (after Save) while keeping <code>margin-right: auto</code>. Reload and watch: all three buttons bunch up on the left while empty space shifts to the right edge. Move Delete back to the top when done.</p>
+<p>Growing an 18 by 18 px icon 360 px away into a 48 by 48 px button 120 px away multiplies hit area over 7 times and cuts ID from 4.39 to 1.81 bits. On mobile, a full-width 48 px bottom CTA creates a wide landing pad against the bottom screen edge, within thumb reach.</p>
+
+<h3>Step 2: Hick's Law and Miller's Law (fewer choices, clearer chunks)</h3>
+<p>A lunch menu with three main dishes takes seconds, while a dozen comparable dishes leave you deciding for longer. <strong>Hick's Law</strong> (1952) models choice time <code>T = a + b * log2(n + 1)</code>, where <code>n</code> is choice count, <code>a</code> and <code>b</code> are constants per person and device, and <code>log2(n + 1)</code> measures load in <strong>bits</strong>. When <code>n</code> is large, doubling equal choices adds nearly 1 bit.</p>
+<p>Hearing a 10-digit phone number as one string fades fast, while 3 short groups stick cleanly. <strong>Miller's Law</strong> (1956) noted short-term memory holds about 7 plus or minus 2 items. Later, <strong>Cowan (2001)</strong> estimated active focus at about <strong>4 chunks</strong>, making <strong>chunking</strong> the practical rule (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-4-tam-ly">Lesson 1.4</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-1-ia">3.1</a>).</p>
+<ul>
+  <li><strong>Lean toolbars:</strong> keep one primary CTA, 3 to 5 visible actions, tucking rare tools into <code>&lt;details&gt;</code> (<strong>progressive disclosure</strong>).</li>
+  <li><strong>Chunk for the right reason:</strong> split numbers into 3 to 4 digit chunks for memory (Miller). Grouping forms into 3 to 4 fields per labeled section is a visual scanning heuristic rather than Miller's Law, because labels and fields stay visible on screen.</li>
+</ul>
+<pre><code class="language-html">&lt;!-- Before: 11 equal buttons --&gt;
+&lt;div class="toolbar-bad"&gt;&lt;button&gt;Save&lt;/button&gt;&lt;button&gt;Publish&lt;/button&gt;&lt;button&gt;Export&lt;/button&gt;...&lt;/div&gt;
+&lt;!-- After: 1 primary, 1 secondary, rare tools in More --&gt;
+&lt;div class="toolbar"&gt;
+  &lt;button class="btn-primary"&gt;Publish&lt;/button&gt;
+  &lt;button class="btn-secondary"&gt;Draft&lt;/button&gt;
+  &lt;details&gt;&lt;summary&gt;More&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;button type="button"&gt;Export CSV&lt;/button&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;
+&lt;/div&gt;</code></pre>
+<p>Likewise, a 16-digit card reads far more cleanly in 4 chunks. Hick's exception is when users already know their exact target, such as a city or SKU: a searchable list beats deep submenus.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: misreading Miller's Law as "limit every menu to 7 links" and burying settings in nested dropdowns.</strong> You spot it when users click three levels deep for eight options. Keep items on one screen, grouped with headings and whitespace into 3 to 4 item chunks.</p></div>
+
+<h3>Step 3: Jakob's Law (borrow habits users already have)</h3>
+<p>You expect the left side of a faucet to run hot, so a backwards hotel faucet trips you on the first try. Jakob Nielsen (2000) noted that <strong>users spend most time on other sites</strong>, bringing a ready mental model (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-1-norman">1.1</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-2-heuristics">1.2</a>).</p>
+<ul>
+  <li><strong>Logo top-left</strong> links home. Nav sits at the top on desktop, or at the bottom or behind Menu on mobile.</li>
+  <li><strong>Search</strong> sits in the header, <strong>Account and Cart</strong> sit top-right, and dialogs close via <code>×</code> or <code>Escape</code>.</li>
+</ul>
+<p>Innovate on product value, not on scroll direction or hiding navigation.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: breaking navigation conventions to look unique in a portfolio.</strong> You spot it when vertical scroll moves sideways or nav hides behind an unlabeled icon. Keep standard slots and show identity through type, color, and copy.</p></div>
+
+<h3>Step 4: Tesler's Law (complexity moves, never vanishes)</h3>
+<p>An automatic gearbox does not erase a car's gears. It shifts gear-changing from the driver into the machine. In software, Larry Tesler (1980s) named this same principle the <strong>Law of Conservation of Complexity</strong>: inherent complexity only moves between <strong>code</strong> and <strong>user</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form">Lesson 9.3</a>):</p>
+<pre><code class="language-js">// Accept messy input in JS; read currency from account/store settings (overridable) and use locale only to format
+export function normalizePhone(raw) {
+  const digits = raw.replace(/\D/g, '');
+  return digits.startsWith('84') && digits.length === 11 ? '0' + digits.slice(2) : digits;
+}
+export function formatPrice(amount, { currency, storeCurrency = 'VND' } = {}) {
+  const locale = navigator.language || 'vi-VN';
+  return new Intl.NumberFormat(locale, { style: 'currency', currency: currency || storeCurrency }).format(amount);
+}</code></pre>
+<p>In a made-up checkout example (sample numbers, under "Numbers for the curious" below), total complexity stays <strong>12 tasks</strong>. User tasks drop from 10 to 4 while code tasks rise from 2 to 8, and power users still keep a manual override.</p>
+
+<h3>Decision table: symptom to law</h3>
+<table>
+<thead><tr><th>Symptom</th><th>Law</th><th>Fix and number</th><th>Exception</th></tr></thead>
+<tbody>
+  <tr><td>Mis-clicks or accidental Delete</td><td>Fitts</td><td>44 to 48 px hit box, 8 to 12 px gap, isolate Delete</td><td>Inline text links in prose</td></tr>
+  <tr><td>Users stall on crowded toolbar</td><td>Hick</td><td>1 primary CTA, 3 to 5 visible actions, More menu</td><td>Searchable known-item list</td></tr>
+  <tr><td>Users scan wrong corner for search</td><td>Jakob</td><td>Logo top-left, search top, account top-right</td><td>Specialized tools (CAD, audio)</td></tr>
+  <tr><td>Mistyped codes or long input wall</td><td>Miller</td><td>3 to 4 digit chunks (memory), 3 to 4 field groups (scanning)</td><td>Short forms (up to 5 fields)</td></tr>
+  <tr><td>Users strip spaces or add totals</td><td>Tesler</td><td>Normalize in JS, apply store defaults, auto-calc</td><td>Power-user manual overrides</td></tr>
+</tbody>
+</table>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-1-3-dinh-luat.html?lang=en">Interactive lab: Measure the five laws of UX live</a></span>
+    <span class="lc-sub">Try four experiments:</span>
+    <ul>
+      <li><strong>Fitts:</strong> toggle Broken (20 px, far) vs Fixed (52 px, near) to compare real click ms with ID.</li>
+      <li><strong>Hick and Miller:</strong> slide actions from 12 to 3 and toggle chunking to watch bits drop.</li>
+      <li><strong>Jakob and Tesler:</strong> flip header slots and JS helpers while total complexity stays 9 tasks.</li>
+      <li><strong>Challenge:</strong> answer 4 review questions at the bottom for an instant score.</li>
+    </ul>
+  </span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (30 min): audit and fix one screen</strong></p>
+<p>After this exercise, you will have a checkout screen that works cleanly at 390 px: easy-to-tap buttons, a calm toolbar, clear field groups, and hyphenated numbers that pass.</p>
+<ol>
+  <li><strong>Find undersized controls:</strong> open a form, dashboard, or checkout screen and paste this measuring script into DevTools Console.</li>
+</ol>
+<pre><code class="language-js">const sel = 'button, a, summary, input[type="button"], input[type="submit"], input[type="reset"], input[type="checkbox"], input[type="radio"], [role="button"]';
+[...document.querySelectorAll(sel)].flatMap((el) =&gt; {
+  const r = el.getBoundingClientRect(), min = Math.min(r.width, r.height);
+  return r.width &amp;&amp; r.height &amp;&amp; min &lt; 44 ? [{ text: (el.textContent || el.value || el.ariaLabel || '').trim().slice(0, 18), w: Math.round(r.width), h: Math.round(r.height), aa: min &gt;= 24 }] : [];
+});</code></pre>
+<ol start="2">
+  <li><strong>Grow hit boxes and isolate Delete (Fitts):</strong> give toolbar and form buttons comfortable touch sizing, space them with Flexbox, and push Delete opposite Save in the CSS starter.</li>
+  <li><strong>Trim the toolbar and group fields (Hick and Miller):</strong> keep one primary button, tuck rare tools into <code>&lt;details&gt;</code>, and split long forms with <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code>.</li>
+  <li><strong>Keep familiar slots and clean input in code (Jakob and Tesler):</strong> link the top-left logo home and finish the JS helper so <code>0912-345-678</code> passes validation.</li>
+</ol>
+<pre><code class="language-css">.toolbar button, .actions button { min-width: ___; min-height: ___; }
+.actions { display: flex; flex-wrap: wrap; gap: ___; }
+.actions .btn-danger { ___: auto; }</code></pre>
+<pre><code class="language-js">function normalizePhone(raw) {
+  const digits = raw.replace(___, '');
+  return digits.startsWith('84') &amp;&amp; digits.length === 11 ? ___ : digits;
+}</code></pre>
+<p><strong>Done when:</strong> re-running Console returns zero toolbar or form controls under 44 px (excluding inline links in prose). At 390 px width, there is no horizontal overflow (<code>document.documentElement.scrollWidth &lt;= document.documentElement.clientWidth</code>). Each form group holds at most 4 fields (except short forms with 5 or fewer fields), and hyphenated numbers pass.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>When Delete sits first in HTML, which edge needs automatic margin to push Save across? On the toolbar, which single action deserves primary weight? When a user pastes a hyphenated number, which characters should your function keep?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick comfortable touch sizing rather than the bare accessibility floor, paired with a small gap and flex wrapping to stop sideways scroll. Put Delete first in the action bar HTML, then decide where the spare space must go to separate it from the other two. Tuck rare commands into a collapsible menu, group inputs into short labeled sections, and strip non-digits before converting the country prefix to the local leading digit.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>min-width: 44px</code>, <code>min-height: 44px</code>, and <code>gap: 12px</code>. Keep Delete first in HTML and fill in <code>margin-right: auto</code> with <code>flex-wrap: wrap</code> for 390 px screens. The trickiest part is HTML and companion controls: wrap the logo in <code>&lt;a href="/"&gt;</code>, tuck rare commands in <code>&lt;details&gt;&lt;summary&gt;More&lt;/summary&gt;...&lt;/details&gt;</code>, give the logo <code>a</code> and <code>summary</code> <code>min-width/min-height: 44px</code> with <code>display: inline-flex</code>, and split 6+ inputs into <code>&lt;fieldset&gt;</code> blocks of at most 4 fields with <code>&lt;legend&gt;</code>. In JS, fill in <code>/\D/g</code> and <code>'0' + digits.slice(2)</code>, then test <code>clean = normalizePhone(raw)</code> with <code>/^0\d{9}$/.test(clean)</code>.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="en"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;title&gt;Checkout&lt;/title&gt;
+&lt;style&gt;
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; max-width: 480px; font: 16px/1.4 sans-serif; }
+  header, .toolbar, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  header { justify-content: space-between; margin-bottom: 12px; }
+  a, button, summary { min-width: 44px; min-height: 44px; padding: 10px 14px; display: inline-flex; align-items: center; justify-content: center; }
+  fieldset { margin: 0 0 12px; padding: 12px; }
+  label { display: block; margin-bottom: 8px; }
+  input { width: 100%; min-height: 44px; padding: 8px; }
+  .actions .btn-danger { margin-right: auto; }
+  .btn-primary { font-weight: 700; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;header&gt;&lt;a href="/"&gt;Shop&lt;/a&gt;
+  &lt;div class="toolbar"&gt;&lt;button type="button" id="draft"&gt;Save draft&lt;/button&gt;
+    &lt;details&gt;&lt;summary&gt;More&lt;/summary&gt;&lt;button type="button" id="exp"&gt;Export invoice&lt;/button&gt;&lt;/details&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+&lt;form id="f"&gt;
+  &lt;fieldset&gt;&lt;legend&gt;Recipient&lt;/legend&gt;
+    &lt;label&gt;Name &lt;input value="Minh An"&gt;&lt;/label&gt;
+    &lt;label&gt;Phone &lt;input id="phone" value="0912-345-678"&gt;&lt;/label&gt;
+    &lt;label&gt;Email &lt;input type="email" value="an@example.com"&gt;&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;fieldset&gt;&lt;legend&gt;Delivery&lt;/legend&gt;
+    &lt;label&gt;Street &lt;input value="12 Le Loi"&gt;&lt;/label&gt;
+    &lt;label&gt;City &lt;input value="Da Nang"&gt;&lt;/label&gt;
+    &lt;label&gt;Note &lt;input value="Call first"&gt;&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;div class="actions"&gt;
+    &lt;button type="button" class="btn-danger" id="del"&gt;Delete order&lt;/button&gt;
+    &lt;button type="button" id="cancel"&gt;Cancel&lt;/button&gt;
+    &lt;button type="submit" class="btn-primary"&gt;Confirm&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;&lt;p id="msg" aria-live="polite"&gt;&lt;/p&gt;
+&lt;script&gt;
+  const $ = (id) =&gt; document.getElementById(id);
+  const norm = (s) =&gt; { const d = s.replace(/\D/g, ''); return d.startsWith('84') &amp;&amp; d.length === 11 ? '0' + d.slice(2) : d; };
+  $('f').onsubmit = (e) =&gt; { e.preventDefault(); const c = norm($('phone').value); $('msg').textContent = /^0\d{9}$/.test(c) ? 'Confirmed ' + c : 'Need 10 digits.'; };
+  $('draft').onclick = () =&gt; { $('msg').textContent = 'Draft saved.'; };
+  $('exp').onclick = () =&gt; { $('msg').textContent = 'Invoice exported.'; };
+  $('del').onclick = () =&gt; { $('f').reset(); $('msg').textContent = 'Order deleted.'; };
+  $('cancel').onclick = () =&gt; { $('f').reset(); $('msg').textContent = 'Canceled.'; };
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre><p>Every button, <code>summary</code> toggle, and logo link reaches 44 px. Six inputs split into two 3-field groups, only Confirm is primary, and every button gives feedback.</p></details>
+
+<details><summary>Numbers for the curious</summary>
+<p><code>chay/1-fitts-en.mjs</code> (model <code>MT = 50 + 150 * ID</code> ms, constants vary by person and device):</p>
+<div class="out">Tiny icon (far)       18x18 px  D=360 px  ID=4.39 bits  MT ~709 ms  area    324 px2  24 px: under  44 px: low
+Small button (mid)    28x28 px  D=240 px  ID=3.26 bits  MT ~539 ms  area    784 px2  24 px: AA     44 px: low
+Touch target (near)   48x48 px  D=120 px  ID=1.81 bits  MT ~321 ms  area  2,304 px2  24 px: AA     44 px: ok
+Mobile CTA (thumb)   358x48 px  D= 72 px  ID=1.32 bits  MT ~248 ms  area 17,184 px2  24 px: AA     44 px: ok</div>
+<p><code>chay/2-hick-miller-en.mjs</code> (model <code>T = 200 + 155 * bits</code> ms, constants vary by person and task):</p>
+<div class="out">n =  2 choices   log2(n + 1) = 1.58 bits   est. 446 ms
+n =  4 choices   log2(n + 1) = 2.32 bits   est. 560 ms
+n =  8 choices   log2(n + 1) = 3.17 bits   est. 691 ms
+n = 16 choices   log2(n + 1) = 4.09 bits   est. 834 ms
+n = 32 choices   log2(n + 1) = 5.04 bits   est. 982 ms
+---
+Raw phone  0912345678 (10 digits) to 0912 345 678 (3 chunks)
+Raw card   4532198476203841 (16 digits) to 4532 1984 7620 3841 (4 chunks)</div>
+<p><code>chay/3-audit-ui-en.mjs</code> (illustrative Before vs After with sample numbers across five laws):</p>
+<div class="out">Before | Fitts min 26 px, ID 3.82 bits | Hick 11 buttons (3.58 bits) | Miller max 10 fields/group | Jakob 1/4 | Tesler user 10 + code 2 = 12
+After  | Fitts min 48 px, ID 1.58 bits | Hick  3 buttons (2.00 bits) | Miller max  3 fields/group | Jakob 4/4 | Tesler user  4 + code 8 = 12</div>
+</details>
+
+<h3>On the job: questions from reviewers and interviewers</h3>
+<p><strong>1. Reviewer: "Won't users miss actions in More?"</strong><br>
+By Hick's Law, rare buttons at equal weight slow the main task. Keep one primary and one secondary action visible, then group rare tools in More. Promote any tool data shows is popular.</p>
+<p><strong>2. Stakeholder: "Can desktop nav sit at the bottom to stand out?"</strong><br>
+By Jakob's Law, users carry habits from other sites. Moving nav adds friction before they read content, so stand out on speed and craft.</p>
+<p><strong>3. Interviewer: "Give a Tesler's Law example from your code."</strong><br>
+Users failed phone validation after pasting spaces, so I moved space-stripping into a 4-line JS normalizer instead of scolding them.</p>
+<p><strong>PR or review phrase:</strong> <em>"I kept one primary CTA and moved four rare actions into an overflow menu to cut decision friction (Hick's Law), and raised icon hit targets to 44 by 44 px (Fitts's Law)."</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Fitts's Law</span><span class="v">Pointing time depends on distance and size, so bigger and closer is faster.</span></div>
+  <div class="kv"><span class="k">touch target</span><span class="v">Clickable hit box, often expanded beyond the icon via padding.</span></div>
+  <div class="kv"><span class="k">Hick's Law</span><span class="v">Decision time grows logarithmically with choice count, and complex choices also slow decisions.</span></div>
+  <div class="kv"><span class="k">progressive disclosure</span><span class="v">Showing core actions first and revealing rare options on demand.</span></div>
+  <div class="kv"><span class="k">Jakob's Law</span><span class="v">Users spend most time on other sites, so familiar conventions win.</span></div>
+  <div class="kv"><span class="k">Miller's Law</span><span class="v">Working memory holds few chunks at once, making grouping vital.</span></div>
+  <div class="kv"><span class="k">Tesler's Law</span><span class="v">Inherent complexity cannot vanish and only shifts between user and code.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li><strong>Fitts:</strong> keep hit boxes at 44 to 48 px, place primary CTAs near cursor or thumb, and isolate Delete. WCAG 2.2 SC 2.5.8 AA sets a 24 px baseline with spacing and other exceptions.</li>
+  <li><strong>Hick:</strong> keep one primary CTA, 3 to 5 visible actions, tucking rare tools into More.</li>
+  <li><strong>Miller:</strong> split numbers into 3 to 4 digit chunks for memory. Labeled 3 to 4 field groups are a scanning heuristic.</li>
+  <li><strong>Jakob:</strong> keep standard header slots and innovate on product value.</li>
+  <li><strong>Tesler:</strong> normalize input and apply store or account defaults in code while leaving manual overrides.</li>
+</ul>
+
+<a class="link-card" href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener"><span class="lc-ico">📘</span><span class="lc-body"><span class="lc-title">W3C WCAG 2.2 (w3.org)</span><span class="lc-sub">SC 2.5.8 Target Size (Minimum): 24 by 24 px AA</span></span></a>
+<a class="link-card" href="https://developer.apple.com/design/human-interface-guidelines" target="_blank" rel="noopener"><span class="lc-ico">🍏</span><span class="lc-body"><span class="lc-title">Apple HIG (developer.apple.com)</span><span class="lc-sub">44 by 44 pt hit-target guidance</span></span></a>
+<a class="link-card" href="https://m3.material.io/" target="_blank" rel="noopener"><span class="lc-ico">📐</span><span class="lc-body"><span class="lc-title">Material Design 3 (m3.material.io)</span><span class="lc-sub">48 by 48 dp touch targets</span></span></a>
+<a class="link-card" href="https://www.nngroup.com/" target="_blank" rel="noopener"><span class="lc-ico">🧭</span><span class="lc-body"><span class="lc-title">Nielsen Norman Group (nngroup.com)</span><span class="lc-sub">Jakob, Fitts, and chunking</span></span></a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-4-tam-ly" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Lesson 1.4: Cognitive load and dark patterns</span><span class="lc-sub">Memory, scanning, ethics</span></span><span class="lc-cta">Open</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Lesson 7.2: Contrast, focus and target size</span><span class="lc-sub">WCAG 2.2 target rules</span></span><span class="lc-cta">Open</span></a>

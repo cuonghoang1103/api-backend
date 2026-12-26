@@ -1,0 +1,267 @@
+<span class="eyebrow">Chương 10 · Bài 10.2</span>
+<h2>Phân tích kết quả và ưu tiên sửa</h2>
+<p class="lead">Xong bài này, bạn gom năm buổi test thành bảng lỗi, xếp ưu tiên theo mức nghiêm trọng nhân tần suất, cắt clip 15 tới 45 giây và viết báo cáo một trang cho sprint tới (1 tới 2 tuần). Chạy test tốt (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">Bài 10.1</a>) cũng uổng nếu video bị bỏ xó hoặc lỗi thẩm mỹ chen trước lỗi chặn.</p>
+
+<h3>Chiều thứ Sáu: năm file quay, không ai thống nhất</h3>
+<p>Chiều thứ Sáu sau năm buổi test thanh toán, bạn có hai tiếng video và hai ngày code. Lúc họp, người nói to nhất nhớ P4 đòi sidebar bên trái. Bạn khác thấy chân trang lệch 4px ở màn 1440px và bảo sửa 20 phút là xong. Trong khi đó, 4/5 người bấm nút Gửi mờ khi ô điện thoại trống, không thấy báo lỗi nên tưởng trang treo.</p>
+<p>Thiếu bộ lọc, nhóm dễ sửa việc dễ hoặc nghe người nói sau cùng. Phân tích đưa giờ code về đúng chỗ người dùng tắc.</p>
+
+<h3>Bước 1: lập bảng cầu vồng trong vòng 24 giờ</h3>
+<p>Đừng xem lại hết năm video rồi mới chép. Trong 24 giờ, gom quan sát vào <strong>rainbow spreadsheet (bảng cầu vồng)</strong>: đặt lỗi theo hàng, năm người thử P1 tới P5 theo cột để liếc ngang biết bao nhiêu người vấp. Nếu ghi chú rời rạc, xem lại affinity map ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop">Bài 2.3</a>.</p>
+<p>Giữ một luật cứng: chỉ ghi <strong>chuyện thật sự xảy ra</strong>, không ghi <strong>tính năng người thử đòi</strong>, giống bác sĩ tách triệu chứng khỏi lời bệnh nhân tự đòi mổ. “Bấm Gửi ba lần khi ô điện thoại trống rồi hỏi: trang bị treo à?” là quan sát, còn “thêm popup đỏ” là ý muốn. Tách rõ <strong>P1 tới P5</strong> (năm người thử) với <strong>P0 tới P3</strong> ở Bước 2 (từ P0 sửa trước phát hành tới P3 lưu backlog).</p>
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Ghi hành vi</span><span class="lz-d">Chép thao tác P1 tới P5 trong 24 giờ.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Gộp lỗi trùng</span><span class="lz-d">Gom theo gốc rồi đếm người.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Chấm điểm</span><span class="lz-d">Mức nghiêm trọng nhân tần suất.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Cắt clip</span><span class="lz-d">Một clip 15 tới 45 giây mỗi P0/P1.</span></div>
+  <div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Viết một trang</span><span class="lz-d">Dưới 350 từ, rõ người sửa và ngày test lại.</span></div>
+</div>
+
+<h3>Bước 2: xếp bằng mức nghiêm trọng nhân tần suất, lấy công sửa phá hoà</h3>
+<p>Thang mức 0 tới 4 của Jakob Nielsen (Nielsen Norman Group) vốn gộp tần suất (frequency), tác động (impact) và độ dai dẳng (persistence). Để khỏi đếm lặp tần suất, bài chấm mức 1 tới 4 <strong>chỉ theo tác động và độ dai dẳng</strong> rồi nhân số người gặp.</p>
+<ul>
+  <li><strong>1 (Cosmetic, thẩm mỹ):</strong> lệch nhẹ, chỉ sửa khi dư thời gian.</li>
+  <li><strong>2 (Minor, nhẹ):</strong> khựng vài giây rồi tự qua được.</li>
+  <li><strong>3 (Major, nặng):</strong> chậm hẳn tác vụ, dễ sai hoặc đi vòng.</li>
+  <li><strong>4 (Usability catastrophe, chặn hoàn toàn):</strong> không xong việc hoặc mất dữ liệu, sửa trước phát hành.</li>
+</ul>
+<p>Cách xếp này giống phòng cấp cứu: ca ngừng thở vào trước dù chỉ một người, năm vết xước nhỏ phải chờ. Trong sprint phần mềm, ta tính điểm gốc <code>severity * affectedUsers</code> (tối đa 20) kèm luật cứng: <strong>mọi lỗi mức 4 có từ một người gặp luôn là P0</strong>, dù chỉ 1/5 vấp. Xếp mức 4 trước, tới điểm gốc, rồi chỉ dùng ngày công để phá hoà hai lỗi ngang điểm. Lưu năm lỗi sau thành <code>findings.json</code> và script thành <code>triage.mjs</code>, rồi chạy <code>node triage.mjs findings.json</code> cho gói 2,0 ngày.</p>
+<pre><code class="language-json">[
+  {"id":"F1","observation":"Nút Gửi mờ như treo","severity":4,"users":[1,1,0,1,1],"effortDays":0.5,"clip":"P2 04:12-04:39 (27s)","owner":"FE (Minh)"},
+  {"id":"F2","observation":"Link mã giảm giá mờ","severity":3,"users":[1,0,1,1,0],"effortDays":0.5,"clip":"P3 06:05-06:34 (29s)","owner":"FE (Minh)"},
+  {"id":"F3","observation":"Mã đơn khuất dưới màn","severity":2,"users":[1,1,1,0,1],"effortDays":1.0,"clip":"P1 09:18-09:41 (23s)","owner":"FE (Lan)"},
+  {"id":"F4","observation":"Chân trang lệch 4px","severity":1,"users":[1,1,1,1,1],"effortDays":0.25,"clip":"P5 00:40-00:52 (12s)","owner":"Backlog"},
+  {"id":"F5","observation":"Đòi sidebar bên trái","severity":2,"users":[0,0,0,1,0],"effortDays":1.75,"clip":"P4 11:02-11:38 (36s)","owner":"Backlog"}
+]</code></pre>
+<pre><code class="language-js">// triage.mjs — node triage.mjs findings.json
+import fs from 'node:fs';
+const rows = JSON.parse(fs.readFileSync(process.argv[2] ?? 'findings.json', 'utf8'))
+  .map((f) =&gt; {
+    const freq = f.users.reduce((a, b) =&gt; a + b, 0);
+    const score = f.severity * freq;
+    const perDay = score / f.effortDays;
+    const tier = f.severity === 4 || score &gt;= 12 ? 'P0' : score &gt;= 8 ? 'P1' : score &gt;= 5 ? 'P2' : 'P3';
+    return { ...f, freq, score, perDay, tier };
+  })
+  .filter((f) =&gt; f.freq &gt; 0)
+  .sort((a, b) =&gt; Number(b.severity === 4) - Number(a.severity === 4) || b.score - a.score || b.perDay - a.perDay);
+
+const total = rows.reduce((s, f) =&gt; s + f.score, 0);
+console.log('Mã  Mức  Gặp  Điểm  Công    Điểm/ngày  Nhóm  Clip');
+for (const f of rows) {
+  console.log(`${f.id}  ${String(f.severity).padStart(3)}  ${f.freq}/5  ${String(f.score).padStart(4)}  ${f.effortDays.toFixed(2).padStart(5)}d  ${f.perDay.toFixed(1).padStart(9)}  ${f.tier}    ${f.clip}`);
+}
+let used = 0; const picked = [];
+for (const f of rows) if (used + f.effortDays &lt;= 2.0 + 1e-9) { picked.push(f); used += f.effortDays; }
+const cleared = picked.reduce((s, f) =&gt; s + f.score, 0);
+console.log(`\nGói 2.0d: ${picked.map((f) =&gt; f.id).join(' + ')} = ${used.toFixed(1)}d | dọn ${cleared}/${total} điểm (${total ? ((cleared / total) * 100).toFixed(1) : '0.0'}%)`);</code></pre>
+<p>Năm lỗi thanh toán gồm F1 (mức 4, 4/5, 0,50 ngày), F2 (mức 3, 3/5, 0,50 ngày), F3 (mức 2, 4/5, 1,00 ngày), F4 (mức 1, 0,25 ngày) và F5 (mức 2, 1/5, 1,75 ngày). Không ai vướng F4 nên tính theo hành vi là 0/5. Riêng lỗi này, bài cố ý tính mức cao nhất có thể là 5/5 (mọi màn hình đều lệch) để cho thấy mức 1 vẫn chỉ được 5 điểm dù đạt 20,0 điểm/ngày. Điểm vướng là tổng <code>mức × số người</code>: 16 + 9 + 8 + 5 + 2 = 40. Nhờ xếp P0 và điểm gốc trước, gói 2,0 ngày chọn F1, F2, F3 dọn 33/40 điểm (82,5%).</p>
+<p><strong>Thử làm sai xem sao:</strong> trong <code>triage.mjs</code>, bỏ cả phần mức chặn lẫn điểm gốc ở <code>sort</code> để chỉ xếp theo <code>b.perDay - a.perDay</code>. Chạy lại trên <code>findings.json</code> ở trên, F4 nhảy sau F1 và hất F3 khỏi sprint, màn hình in <code>1.3d</code> (thật ra 1,25 ngày, thừa 0,75 ngày), điểm dọn được tụt từ 82,5% còn 75%. Xem xong trả lại dòng cũ.</p>
+<table>
+  <thead><tr><th>Mức</th><th>Ngưỡng (test 5 người)</th><th>Hành động</th><th>Ví dụ thanh toán</th></tr></thead>
+  <tbody>
+    <tr><td><strong>P0</strong></td><td>Mức 4, hoặc 12 tới 20 điểm</td><td>Sửa trước phát hành</td><td>F1: Nút Gửi mờ (4/5)</td></tr>
+    <tr><td><strong>P1</strong></td><td>8 tới 11 điểm</td><td>Sửa sprint này</td><td>F2: Mã giảm giá và F3: Mã đơn</td></tr>
+    <tr><td><strong>P2</strong></td><td>5 tới 7 điểm</td><td>Sprint sau</td><td>F4: Chân trang lệch 4px</td></tr>
+    <tr><td><strong>P3</strong></td><td>1 tới 4 điểm, hoặc ý muốn 1/5</td><td>Lưu backlog</td><td>F5: Đòi sidebar (1/5, 1,75 ngày)</td></tr>
+  </tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: sửa việc dễ trước hoặc nghe người nói to nhất.</strong> Đóng ba ticket thẩm mỹ cho cảm giác nhanh trong khi người dùng vẫn tắc ở F1. Một người đòi sidebar chỉ là mẫu một người, nên luôn kiểm tần suất trước.</p></div>
+
+<h3>Bước 3: nối thẳng lỗi đầu bảng tới bản sửa CSS cụ thể</h3>
+<p>Phân tích phải ra mã kiểm được. Ở F1, nút mờ giấu lý do không gửi được. Áp dụng form (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form">Bài 9.3</a>), báo lỗi (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi">Bài 9.2</a>) và tương phản (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">Bài 5.2</a>), bạn giữ nút bật, kiểm lỗi khi bấm, đưa focus về ô sai đầu tiên và hiện lỗi dưới ô.</p>
+<pre><code class="language-css">/* Trước: nút mờ (2.05:1), bấm im lặng */
+.btn-submit-before { background: #e5e7eb; color: #9ca3af; padding: 8px 14px; cursor: not-allowed; }
+/* Sau: luôn bật (6.20:1, cao 44px) + lỗi rõ (5.58:1) */
+.btn-submit-after { background: #0f6e56; color: #ffffff; min-height: 44px; padding: 0 20px; border-radius: 8px; }
+.btn-submit-after:focus-visible { outline: 3px solid #0f6e56; outline-offset: 2px; }
+.field-error-after { color: #a33b1f; background: #fbe9e2; padding: 8px 12px; border-radius: 6px; }</code></pre>
+<p>Theo WCAG 2.1 mục 1.4.3, chữ thường cần tương phản từ 4,5:1 cho mức AA. Nút tắt cũ đạt 2,05:1 nên khó đọc, dù chuẩn này miễn cho nút disabled. Khi giữ nút bật, 1.4.3 áp dụng và cả nút mới (6,20:1) lẫn dòng lỗi (5,58:1) đều đạt AA. Nút cao 44px đạt AAA 2.5.5, vượt tối thiểu 24px của AA 2.5.8 (WCAG 2.2).</p>
+
+<h3>Bước 4: cắt clip video 15 tới 45 giây làm bằng chứng</h3>
+<p>Nói “nút thanh toán khó hiểu” rất dễ bị cãi bằng cảm tính. Ngược lại, bật clip 27 giây quay người thử bấm Gửi ba lần rồi hỏi “Trang bị treo à?” sẽ dừng tranh luận ngay, giống VAR cắt 20 giây cận cảnh thay vì cãi mười phút.</p>
+<ul>
+  <li><strong>15 tới 45 giây mỗi clip đơn lẻ:</strong> giữ 5 giây bối cảnh, khoảnh khắc vướng và 5 giây phản ứng. Theo kinh nghiệm, clip đơn lẻ quá 60 giây hay bị bỏ qua.</li>
+  <li><strong>1 clip cho mỗi P0 hoặc P1:</strong> chọn đoạn rõ nhất, bên cạnh ghi mốc giờ của những người khác cùng gặp lỗi.</li>
+  <li><strong>Tên tệp khớp ticket:</strong> đặt <code>F1-P2-04m12s.mp4</code> để lập trình viên tra ngay.</li>
+  <li><strong>Che PII (thông tin định danh cá nhân):</strong> làm mờ email, số điện thoại và số thẻ trước khi gửi.</li>
+</ul>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chê người thử hoặc lộ thông tin riêng tư.</strong> Test chấm giao diện chứ không chấm người. Luôn xin phép ghi hình (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">Bài 10.1</a>) và che dữ liệu nhạy cảm.</p></div>
+
+<h3>Bước 5: viết báo cáo một trang đọc xong trong hai phút</h3>
+<p>Bỏ slide 25 trang, viết <strong>báo cáo một trang dưới 350 từ</strong> vào <code>report.md</code>, giống phiếu giao ca đầu bếp: ưu tiên việc gấp, người phụ trách và giờ kiểm lại. Năm khối gồm: bối cảnh, hai dòng làm tốt, 3 tới 5 lỗi P0/P1 theo mẫu <code>- [P0] F1 ... | Clip: P2 04:12-04:39 (27s) | Sửa: ... | Owner: FE (Minh)</code>, backlog cho P2/P3 và ngày test lại với 3 người mới (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-3-kiem-thu">Bài 12.3</a>). Lưu script sau thành <code>lint-report.mjs</code>.</p>
+<pre><code class="language-js">// lint-report.mjs — chạy: node lint-report.mjs report.md
+import fs from 'node:fs';
+const md = fs.readFileSync(process.argv[2] ?? 'report.md', 'utf8');
+const words = md.trim().split(/\s+/).length;
+const items = md.split('\n').filter((l) =&gt; /^- \[P[01]\]/.test(l.trim()));
+const clipRe = /Clip:\s*P\d+\s+\d{2}:\d{2}-\d{2}:\d{2}\s+\((\d+)s\)/;
+const ownerRe = /Owner:\s*\S+/;
+const missingClip = items.filter((l) =&gt; !clipRe.test(l)).length;
+const missingOwner = items.filter((l) =&gt; !ownerRe.test(l)).length;
+const maxSec = Math.max(0, ...items.map((l) =&gt; Number(l.match(clipRe)?.[1] ?? 0)));
+const ok = words &lt;= 350 &amp;&amp; items.length &gt;= 3 &amp;&amp; items.length &lt;= 5 &amp;&amp; !missingClip &amp;&amp; !missingOwner &amp;&amp; maxSec &lt;= 45;
+console.log(`Số từ:       ${words} từ (tối đa 350 -&gt; ${words &lt;= 350 ? 'đạt' : 'quá dài'})`);
+console.log(`Lỗi P0/P1:   ${items.length} mục (mục tiêu 3-5 -&gt; ${items.length &gt;= 3 &amp;&amp; items.length &lt;= 5 ? 'đạt' : 'kiểm tra'})`);
+console.log(`Thiếu clip:  ${missingClip} | clip dài nhất: ${maxSec}s (tối đa 45s -&gt; ${maxSec &lt;= 45 ? 'đạt' : 'quá dài'})`);
+console.log(`Thiếu người: ${missingOwner}`);
+console.log(`Trạng thái:  ${ok ? 'sẵn sàng họp sprint' : 'cần sửa thêm'}`);</code></pre>
+<p>Chạy <code>lint-report.mjs</code> trên <code>report.md</code> bài làm mẫu bên dưới: script đếm 170 từ (dưới 350 từ), đủ 3 mục P0/P1, không thiếu clip hay người sửa, clip dài nhất 29 giây (dưới 45 giây).</p>
+<table>
+  <thead><tr><th>Tình huống</th><th>Tài liệu nên dùng</th><th>Độ dài</th><th>Vì sao hiệu quả</th></tr></thead>
+  <tbody>
+    <tr><td>Họp sprint</td><td>Báo cáo 1 trang kèm 3 clip</td><td>Dưới 350 từ</td><td>Đọc 2 phút rồi mở ticket ngay</td></tr>
+    <tr><td>Một lỗi UI trong PR</td><td>Clip ngắn kèm ảnh trước sau</td><td>15 tới 30 giây</td><td>Chứng minh đã sửa không cần họp</td></tr>
+    <tr><td>Xin duyệt sửa lớn</td><td>Chuỗi highlight 3 tới 4 clip</td><td>2 tới 3 phút</td><td>Tạo đồng cảm cho nhiều vai trò</td></tr>
+    <tr><td>Đo trên số đông</td><td>Phễu analytics và SUS (thang độ dễ dùng)</td><td>Xem Bài 10.3</td><td>Ghép "vì sao" với "bao nhiêu"</td></tr>
+  </tbody>
+</table>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-10-2-phan-tich.html?lang=vi">Trang mô phỏng: Phân loại lỗi test &amp; báo cáo một trang</a></span>
+    <span class="lc-sub">So sánh xếp cảm tính với Mức x Tần suất, chạy clip và vượt thử thách máy chấm.</span>
+    <ul>
+      <li>Đổi <strong>Hỏng</strong> và <strong>Đã sửa</strong> so 17,5% với 82,5% điểm dọn được trong 2,0 ngày.</li>
+      <li>Kéo <strong>Ngân sách sprint</strong> và bật tắt P1 tới P5 để thấy ưu tiên tính lại.</li>
+      <li>Bấm một hàng để mở <strong>clip bằng chứng</strong> rồi bấm nút chạy. Bật tắt P1 tới P5 hoặc đổi mức để thấy <strong>báo cáo một trang</strong> cập nhật.</li>
+      <li>Vượt <strong>Thử thách phân loại sprint</strong> tới khi đạt 4/4.</li>
+    </ul>
+  </span>
+</div>
+
+<div class="callout ok">
+  <p><strong>🧪 Thực hành (30 phút): phân loại năm buổi test và chốt báo cáo một trang</strong></p>
+  <p>Xong phần này, bạn có gói họp sprint gồm script không để sót lỗi chặn dù ít người gặp, CSS đạt chuẩn, clip che PII và báo cáo một trang qua máy kiểm.</p>
+  <ol>
+    <li>Dùng ghi chú Bài 10.1 hoặc năm quan sát ở Bước 2 (chỉ tốn 30 phút thay vì tự chạy năm buổi mất hai tiếng). Tạo <code>findings.json</code> đủ bảy trường <code>id, observation, severity (1–4), users (năm cờ 0/1), effortDays, clip, owner</code> gồm F1 tới F5 gốc rồi thêm ca sập 1 người thành F6.</li>
+    <li>Mở rộng <code>triage.mjs</code> đọc ngân sách từ tham số và in lỗi P0/P1 bị hoãn, rồi chạy <code>node triage.mjs findings.json</code> để lỗi chặn chỉ một người gặp vẫn được xếp đầu sprint.</li>
+    <li>Điền <code>fix.css</code> cho nút mã giảm giá có viền (F2). Trong DevTools, kiểm tương phản từ 4,5:1 (WCAG 1.4.3 AA) và nút cao từ 44px (mức AAA 2.5.5, vượt tối thiểu 24px của AA 2.5.8).</li>
+    <li>Cắt clip che PII, viết <code>report.md</code> theo mẫu Bước 5 rồi chạy <code>node lint-report.mjs report.md</code>.</li>
+  </ol>
+  <pre><code>// 1. Thêm F6 vào findings.json
+{"id":"F6","observation":"Thẻ quốc tế sập","severity":___,"users":[___],"effortDays":0.5,"clip":"___","owner":"BE (An)"}
+// 2. Mở rộng triage.mjs (dùng budget thay 2.0)
+const budget = Number(process.argv[3] ?? ___);
+const deferredHigh = rows.filter((f) =&gt; !picked.includes(f) &amp;&amp; (___));
+const missedSev4 = rows.some((f) =&gt; f.severity === ___ &amp;&amp; !picked.includes(f));
+console.log('Hoãn P0/P1:', deferredHigh.map((f) =&gt; f.id).join(', ') || 'không', '| Sót mức 4:', missedSev4);
+/* 3. fix.css cho nút F2 */
+.btn-coupon-after { background: #ffffff; color: ___; border: 2px solid ___; min-height: ___; padding: 0 16px; border-radius: 8px; }
+.btn-coupon-after:focus-visible { outline: 3px solid ___; outline-offset: 2px; }
+// 4. Dòng P0 trong report.md
+- [___] F6 (1/5, Mức 4, 0,50 ngày): Thẻ quốc tế sập | Clip: ___ | Sửa: ___ | Owner: ___</code></pre>
+  <p><strong>Đạt khi:</strong> <code>node triage.mjs findings.json</code> xếp F1, F6 vào P0 và in <code>Hoãn P0/P1: F3 | Sót mức 4: false</code>. <code>lint-report.mjs</code> báo tối đa 350 từ, 3 tới 5 mục P0/P1, clip tối đa 45 giây, đủ clip và người sửa. DevTools xác nhận F2 đạt AA (4,5:1) và cao từ 44px.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi thêm F6 (0,50 ngày), lỗi P1 nào bị đẩy khỏi gói 2,0 ngày? Cần hai điều kiện nào để lọc lỗi P0/P1 bị hoãn? Chữ và viền trên nền trắng cần tương phản tối thiểu bao nhiêu để đạt WCAG 1.4.3 AA?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt F6 mức cao nhất với một cờ bật. Ở <code>triage.mjs</code>, mặc định ngân sách 2.0, lọc mục P0/P1 chưa vào <code>picked</code> và kiểm còn mục mức 4 bị sót không. Ở <code>fix.css</code>, dùng xanh lam đậm trên trắng cho chữ, viền, focus, cao 44px. Trong Markdown, ghi nhãn nhóm, mốc clip kèm giây và người sửa.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>"severity":4</code>, <code>"users":[0,0,1,0,0]</code>, <code>"clip":"P3 07:10-07:38 (28s)"</code>. Ở <code>triage.mjs</code>, điền <code>2.0</code>, <code>f.tier === 'P0' || f.tier === 'P1'</code>, <code>4</code>. Ở <code>fix.css</code>, dùng <code>#1d4ed8</code> (6,70:1) và <code>min-height: 44px</code>. Ở <code>report.md</code>, ghi <code>- [P0] F6 (1/5, Mức 4, 0,50 ngày): Thẻ quốc tế sập | Clip: P3 07:10-07:38 (28s) | Sửa: Bắt lỗi cổng thanh toán | Owner: BE (An)</code>.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code>// findings.json (5 lỗi gốc + F6)
+[
+  {"id":"F1","observation":"Nút Gửi mờ như treo","severity":4,"users":[1,1,0,1,1],"effortDays":0.5,"clip":"P2 04:12-04:39 (27s)","owner":"FE (Minh)"},
+  {"id":"F2","observation":"Link mã giảm giá mờ","severity":3,"users":[1,0,1,1,0],"effortDays":0.5,"clip":"P3 06:05-06:34 (29s)","owner":"FE (Minh)"},
+  {"id":"F3","observation":"Mã đơn khuất dưới màn","severity":2,"users":[1,1,1,0,1],"effortDays":1.0,"clip":"P1 09:18-09:41 (23s)","owner":"FE (Lan)"},
+  {"id":"F4","observation":"Chân trang lệch 4px","severity":1,"users":[1,1,1,1,1],"effortDays":0.25,"clip":"P5 00:40-00:52 (12s)","owner":"Backlog"},
+  {"id":"F5","observation":"Đòi sidebar bên trái","severity":2,"users":[0,0,0,1,0],"effortDays":1.75,"clip":"P4 11:02-11:38 (36s)","owner":"Backlog"},
+  {"id":"F6","observation":"Thẻ quốc tế sập","severity":4,"users":[0,0,1,0,0],"effortDays":0.5,"clip":"P3 07:10-07:38 (28s)","owner":"BE (An)"}
+]
+
+/* fix.css (F2: 6,70:1 AA) */
+.btn-coupon-after { background: #ffffff; color: #1d4ed8; border: 2px solid #1d4ed8; min-height: 44px; padding: 0 16px; border-radius: 8px; }
+.btn-coupon-after:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+
+# Kiểm thử thanh toán: Báo cáo một trang
+Bối cảnh: 5 buổi test có điều phối, 20 phút mỗi buổi, bản v1.4.
+Làm tốt: 5/5 chọn gói dưới 25 giây, 5/5 hiểu tổng tiền.
+
+## Lỗi P0/P1 cho sprint 2,0 ngày (F1 + F6 + F2 + F4, dọn 34/44 = 77,3% điểm vướng)
+- [P0] F1 (4/5, Mức 4, 0,50 ngày): Nút Gửi mờ như treo | Clip: P2 04:12-04:39 (27s) | Sửa: Giữ nút bật, hiện lỗi dưới ô | Owner: FE (Minh)
+- [P0] F6 (1/5, Mức 4, 0,50 ngày): Thẻ quốc tế sập | Clip: P3 07:10-07:38 (28s) | Sửa: Bắt lỗi cổng thanh toán | Owner: BE (An)
+- [P1] F2 (3/5, Mức 3, 0,50 ngày): Link mã giảm giá mờ | Clip: P3 06:05-06:34 (29s) | Sửa: Đổi thành nút có viền | Owner: FE (Minh)
+
+Hoãn P1: F3 (1,00 ngày, mã đơn khuất). Ghép vừa 0,25 ngày thừa: F4. Backlog: F5.
+Test lại: 3 người mới vào thứ Sáu sau khi sửa.</code></pre><p><code>node triage.mjs findings.json</code> xếp F1, F6 vào P0, chọn <code>F1 + F6 + F2 + F4</code> dùng 1,75 ngày (in <code>1.8d</code>, 34/44 = 77,3%) và in <code>Hoãn P0/P1: F3 | Sót mức 4: false</code>. <code>lint-report.mjs</code> báo 170 từ, 3 mục P0/P1, clip dài nhất 29 giây, đủ clip và người sửa.</p></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Bước 2 (<code>triage.mjs</code>):</p>
+<div class="out">Mã  Mức  Gặp  Điểm  Công    Điểm/ngày  Nhóm  Clip
+F1    4  4/5    16   0.50d       32.0  P0    P2 04:12-04:39 (27s)
+F2    3  3/5     9   0.50d       18.0  P1    P3 06:05-06:34 (29s)
+F3    2  4/5     8   1.00d        8.0  P1    P1 09:18-09:41 (23s)
+F4    1  5/5     5   0.25d       20.0  P2    P5 00:40-00:52 (12s)
+F5    2  1/5     2   1.75d        1.1  P3    P4 11:02-11:38 (36s)
+
+Gói 2.0d: F1 + F2 + F3 = 2.0d | dọn 33/40 điểm (82.5%)</div>
+<p>Bước 3 (WCAG 2.1):</p>
+<div class="out">Nút cũ đang tắt (#9ca3af trên #e5e7eb): 2,05:1, khó đọc (nút đang tắt được miễn WCAG 1.4.3)
+Nút chính mới (#ffffff trên #0f6e56): 6,20:1, đạt chuẩn AA (từ 4,5:1)
+Dòng báo lỗi mới (#a33b1f trên #fbe9e2): 5,58:1, đạt chuẩn AA (từ 4,5:1)</div>
+<p>Bước 5 (<code>lint-report.mjs</code> trên bài làm mẫu):</p>
+<div class="out">Số từ:       170 từ (tối đa 350 -&gt; đạt)
+Lỗi P0/P1:   3 mục (mục tiêu 3-5 -&gt; đạt)
+Thiếu clip:  0 | clip dài nhất: 29s (tối đa 45s -&gt; đạt)
+Thiếu người: 0
+Trạng thái:  sẵn sàng họp sprint</div>
+</details>
+
+<h3>Hỏi đáp đi làm: câu reviewer, PM và người phỏng vấn hay hỏi</h3>
+<ul>
+  <li><strong>"Mới test năm người, sao biết lỗi thật chứ không phải nhiễu?"</strong><br>
+  Khi 3 hay 4 người độc lập cùng vướng một chỗ không gợi ý, lỗi nằm ở giao diện. Ý muốn 1/5 xếp P3 để kiểm thêm ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong">Bài 10.3</a>.</li>
+  <li><strong>"Sao sửa một lỗi form thay vì đóng năm ticket nhỏ hôm nay?"</strong><br>
+  Lỗi mức 4 chặn thanh toán, còn năm lỗi mức 1 không tăng tỉ lệ hoàn thành. Sửa lỗi chặn trước cho giá trị cao nhất mỗi ngày công.</li>
+  <li><strong>"Quản lý xem một buổi rồi đòi làm lại sidebar ngay?"</strong><br>
+  Mở bảng cầu vồng (chỉ 1/5 nhắc sidebar), bật clip 27 giây của lỗi P0 chặn 4/5 người rồi bàn theo ngân sách sprint.</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng lúc họp sprint:</strong> "Four of five participants were blocked on submit in this 27-second clip, so fixing the top three issues clears over 80% of friction in two days."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Rainbow spreadsheet</span><span class="v">Bảng cầu vồng đặt lỗi theo hàng, P1 tới P5 theo cột.</span></div>
+  <div class="kv"><span class="k">Severity (0 to 4)</span><span class="v">Thang Nielsen 0 tới 4; bài chấm tác động và độ dai dẳng rồi nhân tần suất.</span></div>
+  <div class="kv"><span class="k">Frequency</span><span class="v">Số người thử cùng vướng một lỗi (ví dụ 4/5).</span></div>
+  <div class="kv"><span class="k">Persistence</span><span class="v">Mức độ lặp lại của lỗi ở lần dùng sau.</span></div>
+  <div class="kv"><span class="k">Observation vs wish</span><span class="v">Quan sát thật khác với tính năng người thử gợi ý.</span></div>
+  <div class="kv"><span class="k">Highlight clip</span><span class="v">Clip 15 tới 45 giây có mốc giờ chứng minh một lỗi.</span></div>
+  <div class="kv"><span class="k">One-page report</span><span class="v">Báo cáo dưới 350 từ gồm lỗi P0/P1, clip, người sửa và ngày test lại.</span></div>
+  <div class="kv"><span class="k">Effort tie-breaker</span><span class="v">Dùng ngày công để chọn giữa các lỗi ngang điểm.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Lập bảng P1 tới P5 trong 24 giờ và chỉ ghi hành vi thật, không ghi ý muốn.</li>
+  <li>Xếp bằng <strong>Mức nghiêm trọng (1 tới 4) x Tần suất (1 tới 5)</strong>, mức 4 luôn là P0.</li>
+  <li>Chỉ dùng ngày công phá hoà để lỗi thẩm mỹ không chen trước lỗi chặn.</li>
+  <li>Gắn một <strong>clip 15 tới 45 giây</strong> (che PII) cho mỗi lỗi P0/P1.</li>
+  <li>Giữ báo cáo trong <strong>1 trang dưới 350 từ</strong>, rõ người sửa và ngày test lại.</li>
+  <li>Ghép "vì sao" với số liệu định lượng ở Bài 10.3.</li>
+</ul>
+
+<a class="link-card" href="https://www.nngroup.com/" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Nielsen Norman Group (nngroup.com)</span><span class="lc-sub">Thang mức nghiêm trọng &amp; Usability Testing 101</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WAI (w3.org)</span><span class="lc-sub">Tương phản WCAG 2.1 / 2.2 (1.4.3) và vùng bấm</span></span>
+</a>
+<a class="link-card" href="https://www.gov.uk/service-manual" target="_blank" rel="noopener">
+  <span class="lc-ico">📙</span>
+  <span class="lc-body"><span class="lc-title">GOV.UK Service Manual (gov.uk)</span><span class="lc-sub">Phân tích nghiên cứu người dùng và báo cáo</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 10.1: Usability test với năm người</span><span class="lc-sub">Kịch bản, nói to suy nghĩ và xin phép</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 10.3: Đo UX ở quy mô lớn</span><span class="lc-sub">Tỉ lệ hoàn thành, thời gian, SUS và phễu</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-3-kiem-thu" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 12.3: Kiểm thử prototype và lặp cải tiến</span><span class="lc-sub">Vòng lặp kiểm thử cho dự án cuối khoá</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.4 — Tải nhận thức, sự chú ý và dark pattern</title>
+<meta name="tieu-de-en" content="1.4 — Cognitive load, attention and dark patterns">
+<meta name="tieu-de-vi" content="1.4 — Tải nhận thức, sự chú ý và dark pattern">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+:root{--xau-mo:#aeb4b0;--vung-quet:#e2f1ea}
+@media (prefers-color-scheme:dark){:root{--xau-mo:#4a5357;--vung-quet:#17382f}}
+main{max-width:1120px}
+.tieu-de-phu{margin-bottom:var(--s4)}
+.thanh-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.thanh-dieu-khien{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:var(--s4);align-items:start;padding-bottom:var(--s4);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+.nhom-dk{display:grid;gap:var(--s2);align-content:start}
+.nhan-dk{font-size:var(--c1);color:var(--phu);display:flex;justify-content:space-between;gap:var(--s2)}
+.khung-doi{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+.cot-do{padding-left:var(--s5);border-left:1px solid var(--ke)}
+@media (max-width:860px){.khung-doi{grid-template-columns:1fr}.cot-do{padding-left:0;border-left:0;padding-top:var(--s4);border-top:1px solid var(--ke)}}
+.cot-do-ngang{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--ke)}
+.cot-do-ngang h3{margin:0 0 var(--s3)}
+.chi-so-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2) var(--s5);margin:0 0 var(--s3)}
+@media (max-width:720px){.chi-so-grid{grid-template-columns:1fr}}
+.xem-truoc{min-width:0}
+.xem-truoc h3{margin:0 0 var(--s2)}
+.doan-thu{margin:0 0 var(--s3);max-width:min(100%,var(--rong-ch,62ch))}
+.doan-thu p{max-width:none;margin:0}
+.doan-thu.xau-giua{text-align:center;line-height:1.35}
+.doan-thu.tot-trai{text-align:left;line-height:1.6}
+.ds-quet{margin:0 0 var(--s3);padding-left:20px;display:grid;gap:var(--s2);max-width:min(100%,var(--rong-ch,62ch))}
+.hang-hanh-dong{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+.nut-phu-nhe{background:transparent;color:var(--chu);border:1px solid var(--ke)}
+.nut-canh-tranh{background:var(--nhan);border-color:var(--nhan);color:var(--mat);font-weight:600}
+.quang-cao-nhieu{font-size:var(--c1);color:var(--vang);background:var(--vang-nen);padding:var(--s2) var(--s3);border-radius:8px;margin-bottom:var(--s3)}
+.tu-f{border-radius:3px;transition:background-color .2s ease,opacity .2s ease}
+.dang-quet .tu-f.hit-f{background:var(--vung-quet);padding:1px 0}
+.dang-quet .tu-f.bo-qua-f{opacity:.38}
+.chi-so-list{display:grid;gap:var(--s3);margin:0 0 var(--s4)}
+.chi-so-dong{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding-bottom:var(--s2);border-bottom:1px solid var(--ke);font-size:var(--c1)}
+.chi-so-list .chi-so-dong:last-child{border-bottom:0;padding-bottom:0}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:13px;font-weight:600}
+.tag.dat{background:var(--nhan-nen);color:var(--nhan)}
+.tag.rot{background:var(--canh-nen);color:var(--canh)}
+.tag.chu-y{background:var(--vang-nen);color:var(--vang)}
+.hop-chon{display:flex;align-items:center;gap:var(--s2);min-height:44px;cursor:pointer;font-size:var(--c1)}
+.hop-chon input[type=checkbox],.hop-chon input[type=radio]{width:20px;height:20px;accent-color:var(--nhan);flex:0 0 auto;margin:0}
+.hang-tong{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--ke);border-bottom:1px solid var(--ke);margin:var(--s3) 0}
+.link-huy-xau{background:transparent;border:0;color:var(--xau-mo);font-size:13px;padding:0 var(--s2);min-height:44px;text-decoration:underline}
+.link-huy-xau:hover{border-color:transparent;color:var(--xau-mo)}
+.link-huy-tot{background:transparent;border:1px solid var(--ke);color:var(--phu);font-size:var(--c1);padding:0 var(--s4);min-height:44px}
+.buoc-huy{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--ke)}
+.cau-hoi{padding:var(--s4) 0;border-bottom:1px solid var(--ke)}
+.cau-hoi:first-of-type{padding-top:0}
+.cau-hoi:last-of-type{border-bottom:0;padding-bottom:var(--s2)}
+.cau-hoi legend{font-weight:600;margin-bottom:var(--s2);padding:0}
+.cau-hoi fieldset{border:0;margin:0;padding:0;display:grid;gap:var(--s1)}
+.phan-hoi-cau{font-size:var(--c1);margin-top:var(--s2);padding:var(--s2) var(--s3);border-radius:8px}
+.phan-hoi-cau.dung{background:var(--nhan-nen);color:var(--chu)}
+.phan-hoi-cau.sai{background:var(--canh-nen);color:var(--chu)}
+.ket-cham{margin-top:var(--s4)}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-4-tam-ly"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+<h1><span data-en>Cognitive load, F-pattern scanning and dark patterns</span><span data-vi>Tải nhận thức, quét chữ F và dark pattern</span></h1>
+<p class="phu tieu-de-phu"><span data-en>Toggle broken vs fixed UIs, run a 3-second F-scan, inspect live WCAG contrast ratios, and test your eye on 4 real product scenarios.</span><span data-vi>Bật tắt giao diện hỏng và đã sửa, chạy lượt quét chữ F 3 giây, xem tương phản WCAG tính trực tiếp và thử sức với 4 tình huống sản phẩm thật.</span></p>
+
+<!-- SECTION 1: F-PATTERN & COGNITIVE LOAD (VISIBLE IMMEDIATELY ON SCREEN 1) -->
+<section class="san" aria-labelledby="tieu-de-1">
+  <h2 id="tieu-de-1"><span data-en>1. F-pattern scanning and extraneous cognitive load</span><span data-vi>1. Quét chữ F và tải nhận thức ngoại lai</span></h2>
+  <div class="thanh-dieu-khien">
+    <div class="nhom-dk">
+      <span class="nhan-dk"><span data-en>Layout state</span><span data-vi>Trạng thái bố cục</span></span>
+      <div class="thanh-nut">
+        <button id="che-do-hong" type="button" aria-pressed="true"><span data-en>Broken (wall of text)</span><span data-vi>Hỏng (dày chữ)</span></button>
+        <button id="che-do-sua" type="button" aria-pressed="false"><span data-en>Fixed (scannable)</span><span data-vi>Đã sửa (dễ quét)</span></button>
+      </div>
+    </div>
+    <div class="nhom-dk">
+      <label class="nhan-dk" for="rong-dong"><span><span data-en>Line width</span><span data-vi>Độ rộng dòng</span></span><span class="so" id="gia-tri-ch">105 ch</span></label>
+      <input id="rong-dong" type="range" min="45" max="105" step="1" value="105">
+    </div>
+    <div class="nhom-dk">
+      <label class="nhan-dk" for="muc-nhieu"><span><span data-en>Competing clutter</span><span data-vi>Nhiễu cạnh tranh</span></span><span class="so" id="gia-tri-nhieu">4</span></label>
+      <input id="muc-nhieu" type="range" min="0" max="4" step="1" value="4">
+    </div>
+    <div class="nhom-dk">
+      <span class="nhan-dk"><span data-en>Eye-tracking check</span><span data-vi>Kiểm lượt mắt quét</span></span>
+      <div class="thanh-nut">
+        <button id="nut-quet" type="button" class="chinh"><span data-en>Simulate 3s F-scan</span><span data-vi>Mô phỏng quét 3 giây</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="khung-quet">
+    <div id="san-quet" class="xem-truoc" aria-live="polite"></div>
+    <div class="cot-do-ngang">
+      <h3><span data-en>Live measurements</span><span data-vi>Số đo trực tiếp</span></h3>
+      <div id="do-quet" class="chi-so-grid"></div>
+      <div id="ket-quet" class="ket hong"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: DARK PATTERN AUDIT & INTERACTIVE CANCEL FLOW -->
+<section class="san" aria-labelledby="tieu-de-2">
+  <h2 id="tieu-de-2"><span data-en>2. Dark pattern audit: preselection, contrast and cancel friction</span><span data-vi>2. Soi dark pattern: tick sẵn, tương phản và ma sát khi huỷ</span></h2>
+  <div class="thanh-dieu-khien">
+    <div class="nhom-dk">
+      <span class="nhan-dk"><span data-en>Preset</span><span data-vi>Mẫu nhanh</span></span>
+      <div class="thanh-nut">
+        <button id="dp-bat" type="button" aria-pressed="true"><span data-en>Deceptive (4 traps)</span><span data-vi>Gài bẫy (4 bẫy)</span></button>
+        <button id="dp-tat" type="button" aria-pressed="false"><span data-en>Honest (0 traps)</span><span data-vi>Trung thực (0 bẫy)</span></button>
+      </div>
+    </div>
+    <div class="nhom-dk">
+      <label class="hop-chon"><input id="bay-tick" type="checkbox" checked><span><span data-en>Pre-checked add-ons</span><span data-vi>Tick sẵn gói phụ và email</span></span></label>
+      <label class="hop-chon"><input id="bay-phi" type="checkbox" checked><span><span data-en>Hidden checkout fee</span><span data-vi>Phí ẩn phút cuối</span></span></label>
+    </div>
+    <div class="nhom-dk">
+      <label class="hop-chon"><input id="bay-mo" type="checkbox" checked><span><span data-en>Low-contrast cancel link</span><span data-vi>Link huỷ tương phản thấp</span></span></label>
+      <label class="hop-chon"><input id="bay-huy" type="checkbox" checked><span><span data-en>Roach motel + confirmshaming</span><span data-vi>Huỷ 5 bước + gây áy náy</span></span></label>
+    </div>
+  </div>
+
+  <div class="khung-doi">
+    <div id="san-dp" class="xem-truoc"></div>
+    <div class="cot-do">
+      <h3><span data-en>Real-time audit</span><span data-vi>Kết quả đo thực tế</span></h3>
+      <div id="do-dp" class="chi-so-list"></div>
+      <div id="ket-dp" class="ket hong"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: 4-SCENARIO CHALLENGE WITH AUTO-GRADER -->
+<section class="san" aria-labelledby="tieu-de-3">
+  <h2 id="tieu-de-3"><span data-en>3. Quick check: spot and fix 4 real scenarios</span><span data-vi>3. Thử thách nhanh: nhận diện và sửa 4 tình huống thật</span></h2>
+  <p class="phu"><span data-en>Choose the strongest engineering and UX fix for each case, then grade your answers.</span><span data-vi>Chọn hướng xử lý kỹ thuật và UX tốt nhất cho từng tình huống rồi bấm chấm điểm.</span></p>
+  <form id="form-thu-thach"></form>
+  <div class="hang-hanh-dong">
+    <button id="nut-cham" type="button" class="chinh"><span data-en>Check answers</span><span data-vi>Chấm bài</span></button>
+    <button id="nut-lam-lai" type="button"><span data-en>Reset</span><span data-vi>Làm lại</span></button>
+  </div>
+  <div id="ket-cham" class="ket ket-cham" hidden></div>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = (n, dec = 0) =>
+    Number(n).toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+      minimumFractionDigits: dec,
+      maximumFractionDigits: dec,
+    });
+  const fmtMoney = (n) => (UX.lang === 'vi' ? `${fmt(n)} đ` : `${fmt(n)} VND`);
+
+  // --- WCAG 2.x luminance & contrast from real computed RGB colors ---
+  function parseRgb(str) {
+    const m = String(str).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+    return m ? [+m[1], +m[2], +m[3]] : [255, 255, 255];
+  }
+  function lum([r, g, b]) {
+    const ch = [r, g, b].map((v) => {
+      const s = v / 255;
+      return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+  }
+  function contrastRatio(fgStr, bgStr) {
+    const l1 = lum(parseRgb(fgStr));
+    const l2 = lum(parseRgb(bgStr));
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  // --- STATE 1: F-PATTERN & COGNITIVE LOAD ---
+  const s1 = { fixed: false, ch: 105, clutter: 4, scanPhase: 0, scanSec: 0, scanning: false, timers: [] };
+  const btnHong = $('#che-do-hong');
+  const btnSua = $('#che-do-sua');
+  const rngCh = $('#rong-dong');
+  const rngNhieu = $('#muc-nhieu');
+  const btnQuet = $('#nut-quet');
+
+  function clearScanTimer() {
+    while (s1.timers.length) clearTimeout(s1.timers.pop());
+    s1.scanning = false;
+  }
+
+  function wrapWords(text) {
+    return text
+      .trim()
+      .split(/\s+/)
+      .map((w) => `<span class="tu-f">${w}</span>`)
+      .join(' ');
+  }
+
+  function measureChPx(el) {
+    const probe = document.createElement('span');
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;width:20ch;pointer-events:none';
+    el.appendChild(probe);
+    const w = probe.getBoundingClientRect().width / 20;
+    probe.remove();
+    return w || parseFloat(getComputedStyle(el).fontSize) * 0.6;
+  }
+
+  function updateScanButton() {
+    if (s1.scanning) {
+      btnQuet.textContent = UX.t(
+        `Scanning… ${fmt(s1.scanSec)}s / 3s`,
+        `Đang quét… ${fmt(s1.scanSec)}s / 3s`
+      );
+    } else if (s1.scanPhase > 0) {
+      btnQuet.textContent = UX.t('Clear F-scan overlay', 'Tắt vùng quét chữ F');
+    } else {
+      btnQuet.textContent = UX.t('Simulate 3s F-scan', 'Mô phỏng quét 3 giây');
+    }
+  }
+
+  function applyScanVisuals(root) {
+    root.classList.toggle('dang-quet', s1.scanPhase > 0);
+    const words = UX.$$('.tu-f', root);
+    for (const el of words) {
+      const p = Number(el.dataset.fPhase || 0);
+      const hit = s1.scanPhase > 0 && p > 0 && p <= s1.scanPhase;
+      el.classList.toggle('hit-f', hit);
+      el.classList.toggle('bo-qua-f', s1.scanPhase > 0 && !hit);
+    }
+    updateScanButton();
+  }
+
+  function measureLab1() {
+    const root = $('#san-quet');
+    const textEl = root.querySelector('.doan-thu') || root;
+    const chPx = measureChPx(textEl);
+    const measuredCh = Math.max(1, Math.round(textEl.getBoundingClientRect().width / chPx));
+
+    // Group rendered words into real visual lines and classify geometric F-scan zones
+    const wordEls = UX.$$('.tu-f', root);
+    const lines = [];
+    for (const el of wordEls) {
+      const r = el.getBoundingClientRect();
+      if (r.width === 0) continue;
+      let line = lines.find((ln) => Math.abs(ln.top - r.top) <= 8);
+      if (!line) {
+        line = { top: r.top, items: [] };
+        lines.push(line);
+      }
+      line.items.push({ el, r });
+    }
+    lines.sort((a, b) => a.top - b.top);
+
+    const scannedTokens = [];
+    lines.forEach((line, lineIdx) => {
+      line.items.sort((a, b) => a.r.left - b.r.left);
+      for (const { el, r } of line.items) {
+        const container = el.closest('.doan-thu, .ds-quet, .quang-cao-nhieu') || root;
+        const cRect = container.getBoundingClientRect();
+        const relLeft = r.left - cRect.left;
+        const refW = cRect.width || 1;
+        let phase = 0;
+        if (lineIdx === 0) {
+          // Phase 1: long top horizontal sweep of the F
+          if (relLeft < refW * 0.94) phase = 1;
+        } else if (lineIdx === 1) {
+          // Phase 2: shorter second horizontal sweep of the F
+          if (relLeft < refW * 0.6) phase = 2;
+        } else {
+          // Phase 3: vertical skim down the left edge of the F
+          const leftLimit = Math.max(refW * 0.28, chPx * 14);
+          if (relLeft < leftLimit) phase = 3;
+        }
+        el.dataset.fPhase = String(phase);
+        if (phase > 0) scannedTokens.push(el.textContent);
+      }
+    });
+
+    applyScanVisuals(root);
+
+    // Compute real key facts hit inside the geometric F-scan zone
+    const scannedText = scannedTokens.join(' ').toLowerCase();
+    const hasPrice = /199[,.]000/.test(scannedText);
+    const hasDate = /15th|ngày\s+15|\b15\b/.test(scannedText);
+    const hasCancel = /cancel|huỷ/.test(scannedText);
+    const keyHits = [hasPrice, hasDate, hasCancel].filter(Boolean).length;
+
+    // Real max words per block from DOM
+    const blocks = UX.$$('.doan-thu p, .ds-quet li', root);
+    const maxBlockWords = blocks.reduce(
+      (max, el) => Math.max(max, el.textContent.trim().split(/\s+/).filter(Boolean).length),
+      0
+    );
+
+    // Real count of competing solid primary-weight buttons from DOM (rule: exactly 1)
+    const solidActions = UX.$$('.hang-hanh-dong button.chinh, .hang-hanh-dong button.nut-canh-tranh', root).length;
+
+    const chOk = measuredCh >= 45 && measuredCh <= 65;
+    const wordsOk = maxBlockWords <= 45;
+    const actionsOk = solidActions === 1;
+    const keysOk = keyHits === 3;
+    const passCount = [chOk, wordsOk, actionsOk, keysOk].filter(Boolean).length;
+
+    const badge = (ok, passTxt, failTxt) =>
+      `<span class="tag ${ok ? 'dat' : 'rot'}">${ok ? passTxt : failTxt}</span>`;
+
+    const chFailLabel = measuredCh < 45 ? UX.t('Too narrow', 'Quá hẹp') : UX.t('Too wide', 'Quá rộng');
+
+    $('#do-quet').innerHTML = `
+      <div class="chi-so-dong">
+        <span>${UX.t('Measured line width (target 45–65 ch)', 'Độ rộng dòng đo thật (chuẩn 45–65 ch)')}</span>
+        <span><strong class="so">${fmt(measuredCh)} ch</strong> ${badge(chOk, UX.t('Pass', 'Đạt'), chFailLabel)}</span>
+      </div>
+      <div class="chi-so-dong">
+        <span>${UX.t('Longest text block (target ≤ 45 words)', 'Đoạn dài nhất (chuẩn ≤ 45 từ)')}</span>
+        <span><strong class="so">${fmt(maxBlockWords)}</strong> ${badge(wordsOk, UX.t('Pass', 'Đạt'), UX.t('Wall of text', 'Dày chữ'))}</span>
+      </div>
+      <div class="chi-so-dong">
+        <span>${UX.t('Solid primary buttons (target = 1)', 'Số nút nền đặc cạnh tranh (chuẩn = 1)')}</span>
+        <span><strong class="so">${fmt(solidActions)}</strong> ${badge(actionsOk, UX.t('Focused', 'Gọn'), UX.t('Competing', 'Tranh chỗ'))}</span>
+      </div>
+      <div class="chi-so-dong">
+        <span>${UX.t('Key facts in F-scan zone', 'Dữ kiện chính trong vùng chữ F')}</span>
+        <span><strong class="so">${fmt(keyHits)} / ${fmt(3)}</strong> ${badge(keysOk, UX.t('Spotted', 'Dễ thấy'), UX.t('Missed', 'Bị sót'))}</span>
+      </div>`;
+
+    const fixes = [];
+    if (!chOk) fixes.push(UX.t('adjust line width to 45–65 ch', 'kéo độ rộng dòng về 45–65 ch'));
+    if (!wordsOk) fixes.push(UX.t('split paragraphs to ≤ 45 words', 'tách đoạn xuống ≤ 45 từ'));
+    if (!actionsOk) fixes.push(UX.t('keep only 1 solid primary button', 'chỉ giữ 1 nút nền đặc chính'));
+    if (!keysOk) fixes.push(UX.t('front-load key facts on the top and left edge', 'đưa dữ kiện chính lên đầu và mép trái'));
+
+    const ket = $('#ket-quet');
+    ket.className = 'ket' + (passCount === 4 ? '' : passCount >= 2 ? ' luu-y' : ' hong');
+    if (passCount === 4) {
+      ket.textContent = UX.t(
+        'Low extraneous load (4/4 checks pass): price, renewal date and cancel policy sit right in the top and left F-scan path.',
+        'Tải ngoại lai thấp (đạt 4/4 tiêu chí): giá tiền, ngày gia hạn và quyền huỷ nằm gọn trên đường quét đầu và mép trái.'
+      );
+    } else if (passCount === 3) {
+      ket.textContent = UX.t(
+        `Almost there (3/4 checks pass): ${fixes.join(', ')}.`,
+        `Gần đạt (3/4 tiêu chí đạt): cần ${fixes.join(', ')}.`
+      );
+    } else if (passCount === 2) {
+      ket.textContent = UX.t(
+        `Moderate extraneous load (2/4 checks pass): ${fixes.join(', ')}.`,
+        `Còn ma sát (2/4 tiêu chí đạt): cần ${fixes.join(', ')}.`
+      );
+    } else {
+      ket.textContent = UX.t(
+        `High extraneous load (${passCount}/4 checks pass): ${fixes.join(', ')}.`,
+        `Tải ngoại lai cao (mới đạt ${passCount}/4 tiêu chí): cần ${fixes.join(', ')}.`
+      );
+    }
+  }
+
+  function renderLab1() {
+    btnHong.setAttribute('aria-pressed', String(!s1.fixed));
+    btnSua.setAttribute('aria-pressed', String(s1.fixed));
+    rngCh.value = s1.ch;
+    rngNhieu.value = s1.clutter;
+    $('#gia-tri-ch').textContent = `${fmt(s1.ch)} ch`;
+    $('#gia-tri-nhieu').textContent = fmt(s1.clutter);
+
+    const root = $('#san-quet');
+    root.style.setProperty('--rong-ch', `${s1.ch}ch`);
+
+    const priceStr = fmtMoney(199000);
+
+    let clutterHtml = '';
+    if (s1.clutter >= 1) {
+      const promo = UX.t(
+        'Limited offer: switch to annual billing today for extra seats and partner perks.',
+        'Ưu đãi ngắn hạn: chuyển sang gói năm hôm nay để thêm chỗ và quà đối tác.'
+      );
+      clutterHtml += `<div class="quang-cao-nhieu">${wrapWords(promo)}</div>`;
+    }
+
+    let bodyHtml = '';
+    if (!s1.fixed) {
+      const topSentence = UX.t(
+        'Welcome to your account billing overview where you can inspect your subscription tier, review invoices, update payment cards, and explore annual team bundles.',
+        'Chào mừng bạn tới trang tổng quan gói cước, nơi bạn xem hạng tài khoản, tra lịch sử hoá đơn, đổi thẻ thanh toán và khám phá các gói nhóm theo năm.'
+      );
+      const midSentence = UX.t(
+        'Please note that optional add-ons apply immediately, team discounts only count on annual invoices, and archived PDF statements live under workspace settings.',
+        'Lưu ý rằng các tiện ích mở rộng áp dụng ngay, mức giảm giá nhóm chỉ tính trên hoá đơn năm và toàn bộ bản sao lưu hoá đơn nằm trong mục cài đặt.'
+      );
+      const buriedSentence = UX.t(
+        `All workspace members share dashboard access, while your active Pro plan renews on the 15th at ${priceStr} unless you cancel beforehand.`,
+        `Mọi thành viên trong nhóm đều dùng chung bảng điều khiển, còn gói Pro tự gia hạn ngày 15 mức ${priceStr} trừ khi bạn huỷ trước.`
+      );
+      bodyHtml = `
+        <div class="doan-thu xau-giua">
+          <p>${wrapWords(`${topSentence} ${midSentence} ${buriedSentence}`)}</p>
+        </div>`;
+    } else {
+      const heading = UX.t(`Pro plan: ${priceStr} / month`, `Gói Pro: ${priceStr} / tháng`);
+      const b1Lead = UX.t('Renews 15th:', 'Gia hạn ngày 15:');
+      const b1Rest = UX.t('auto-billed to Visa ending 4242.', 'tự thu qua thẻ Visa đuôi 4242.');
+      const b2Lead = UX.t('Invoices:', 'Hoá đơn:');
+      const b2Rest = UX.t('download PDF receipts anytime.', 'tải bản PDF bất kỳ lúc nào.');
+      const b3Lead = UX.t('Cancel anytime:', 'Huỷ bất kỳ lúc nào:');
+      const b3Rest = UX.t('stops next cycle with no fee.', 'dừng chu kỳ sau, không mất phí.');
+
+      bodyHtml = `
+        <h3 class="doan-thu tot-trai">${wrapWords(heading)}</h3>
+        <ul class="ds-quet">
+          <li><strong>${wrapWords(b1Lead)}</strong> ${wrapWords(b1Rest)}</li>
+          <li><strong>${wrapWords(b2Lead)}</strong> ${wrapWords(b2Rest)}</li>
+          <li><strong>${wrapWords(b3Lead)}</strong> ${wrapWords(b3Rest)}</li>
+        </ul>`;
+    }
+
+    const extraButtons = [];
+    if (s1.clutter >= 2) extraButtons.push(UX.t('Upgrade to Annual', 'Nâng cấp gói Năm'));
+    if (s1.clutter >= 3) extraButtons.push(UX.t('Add Team Seats', 'Thêm thành viên'));
+    if (s1.clutter >= 4) extraButtons.push(UX.t('Refer a Friend', 'Mời bạn bè'));
+
+    const primaryClass = 'chinh';
+    const secondaryClass = s1.fixed ? 'nut-phu-nhe' : 'nut-canh-tranh';
+    const extraClass = 'nut-canh-tranh';
+
+    const actionsHtml = `
+      <div class="hang-hanh-dong">
+        <button type="button" class="${primaryClass}">${UX.t('Keep Pro plan', 'Giữ gói Pro')}</button>
+        <button type="button" class="${secondaryClass}">${UX.t('Cancel plan', 'Huỷ gói')}</button>
+        ${extraButtons.map((t) => `<button type="button" class="${extraClass}">${t}</button>`).join('')}
+      </div>`;
+
+    root.innerHTML = clutterHtml + bodyHtml + actionsHtml;
+    measureLab1();
+  }
+
+  btnHong.addEventListener('click', () => {
+    clearScanTimer();
+    s1.fixed = false;
+    s1.ch = 105;
+    s1.clutter = 4;
+    s1.scanPhase = 0;
+    renderLab1();
+  });
+  btnSua.addEventListener('click', () => {
+    clearScanTimer();
+    s1.fixed = true;
+    s1.ch = 62;
+    s1.clutter = 0;
+    s1.scanPhase = 0;
+    renderLab1();
+  });
+  rngCh.addEventListener('input', () => {
+    s1.ch = +rngCh.value;
+    renderLab1();
+  });
+  rngNhieu.addEventListener('input', () => {
+    s1.clutter = +rngNhieu.value;
+    renderLab1();
+  });
+  btnQuet.addEventListener('click', () => {
+    const root = $('#san-quet');
+    if (s1.scanPhase > 0 || s1.scanning) {
+      clearScanTimer();
+      s1.scanPhase = 0;
+      s1.scanSec = 0;
+      applyScanVisuals(root);
+      return;
+    }
+    if (reducedMotion()) {
+      s1.scanPhase = 3;
+      s1.scanning = false;
+      applyScanVisuals(root);
+      return;
+    }
+    clearScanTimer();
+    s1.scanning = true;
+    s1.scanPhase = 1;
+    s1.scanSec = 1;
+    applyScanVisuals(root);
+    s1.timers.push(
+      setTimeout(() => {
+        s1.scanPhase = 2;
+        s1.scanSec = 2;
+        applyScanVisuals(root);
+      }, 1000)
+    );
+    s1.timers.push(
+      setTimeout(() => {
+        s1.scanPhase = 3;
+        s1.scanSec = 3;
+        applyScanVisuals(root);
+      }, 2000)
+    );
+    s1.timers.push(
+      setTimeout(() => {
+        s1.scanning = false;
+        updateScanButton();
+      }, 3000)
+    );
+  });
+
+  // --- STATE 2: DARK PATTERN AUDIT & INTERACTIVE CANCEL FLOW ---
+  const s2 = {
+    precheck: true,
+    hiddenFee: true,
+    lowContrast: true,
+    roachMotel: true,
+    userSupport: true,
+    supportPreselected: true,
+    userPromo: true,
+    cancelStep: 0, // 0 = closed, 1..5 for deceptive, 1 for honest
+    cancelled: false,
+  };
+
+  const dpBat = $('#dp-bat');
+  const dpTat = $('#dp-tat');
+  const chkTick = $('#bay-tick');
+  const chkPhi = $('#bay-phi');
+  const chkMo = $('#bay-mo');
+  const chkHuy = $('#bay-huy');
+
+  function syncDpChecks() {
+    chkTick.checked = s2.precheck;
+    chkPhi.checked = s2.hiddenFee;
+    chkMo.checked = s2.lowContrast;
+    chkHuy.checked = s2.roachMotel;
+    const allOn = s2.precheck && s2.hiddenFee && s2.lowContrast && s2.roachMotel;
+    const allOff = !s2.precheck && !s2.hiddenFee && !s2.lowContrast && !s2.roachMotel;
+    dpBat.setAttribute('aria-pressed', String(allOn));
+    dpTat.setAttribute('aria-pressed', String(allOff));
+  }
+
+  function renderLab2(preferredFocusId = null) {
+    syncDpChecks();
+    const dpHost = $('#san-dp');
+    const hadFocusInside = dpHost.contains(document.activeElement);
+    const activeId = hadFocusInside ? document.activeElement.id : null;
+
+    const base = 199000;
+    const addon = s2.userSupport ? 49000 : 0;
+    const fee = s2.hiddenFee ? 20000 : 0;
+    const total = base + addon + fee;
+    const surpriseAddon = s2.supportPreselected && s2.userSupport ? 49000 : 0;
+    const surpriseJumpPct = ((surpriseAddon + fee) / base) * 100;
+
+    const cancelLabel = s2.roachMotel
+      ? UX.t('No thanks, I prefer working slower', 'Không cảm ơn, tôi thích làm việc chậm hơn')
+      : UX.t('Cancel plan', 'Huỷ gói');
+
+    const cancelCls = s2.lowContrast ? 'link-huy-xau' : 'link-huy-tot';
+
+    let cancelFlowHtml = '';
+    if (s2.cancelled) {
+      cancelFlowHtml = `<div class="buoc-huy"><div class="ket">${UX.t(
+        'Subscription cancelled cleanly. Access continues until the 15th.',
+        'Đã huỷ gói thành công. Quyền truy cập giữ tới hết ngày 15.'
+      )}</div><button type="button" id="dp-reset-huy">${UX.t('Restore Pro plan', 'Khôi phục gói Pro')}</button></div>`;
+    } else if (s2.cancelStep > 0) {
+      if (s2.roachMotel) {
+        const prompts = [
+          UX.t('Step 1 of 5: Are you sure you want to give up Pro speed?', 'Bước 1/5: Bạn chắc chắn muốn từ bỏ tốc độ của gói Pro chứ?'),
+          UX.t('Step 2 of 5: Wait! Claim 10% off next month instead of leaving.', 'Bước 2/5: Khoan đã! Nhận giảm 10% tháng sau thay vì rời đi.'),
+          UX.t('Step 3 of 5: Most members regret cancelling. Keep your workspace?', 'Bước 3/5: Phần lớn thành viên hối tiếc khi huỷ. Giữ lại nhé?'),
+          UX.t('Step 4 of 5: Confirm you accept losing priority templates forever.', 'Bước 4/5: Xác nhận bạn chấp nhận mất toàn bộ mẫu ưu tiên.'),
+          UX.t('Step 5 of 5: Final confirmation to cancel subscription.', 'Bước 5/5: Xác nhận lần cuối để huỷ gói.'),
+        ];
+        const nextTxt =
+          s2.cancelStep < 5
+            ? UX.t(`Continue cancelling (${s2.cancelStep}/5)`, `Vẫn tiếp tục huỷ (${s2.cancelStep}/5)`)
+            : UX.t('Confirm cancel (5/5)', 'Xác nhận huỷ (5/5)');
+        cancelFlowHtml = `
+          <div class="buoc-huy">
+            <p class="phu">${prompts[s2.cancelStep - 1]}</p>
+            <div class="hang-hanh-dong">
+              <button type="button" class="chinh" id="dp-giu-lai">${UX.t('Keep my Pro plan', 'Giữ lại gói Pro')}</button>
+              <button type="button" class="${cancelCls}" id="dp-huy-tiep">${nextTxt}</button>
+            </div>
+          </div>`;
+      } else {
+        cancelFlowHtml = `
+          <div class="buoc-huy">
+            <p class="phu">${UX.t(
+              'Step 1 of 1: Cancel Pro plan at the end of this billing cycle. No fee, re-subscribe anytime.',
+              'Bước 1/1: Huỷ gói Pro vào cuối chu kỳ này. Không mất phí, có thể đăng ký lại bất kỳ lúc nào.'
+            )}</p>
+            <div class="hang-hanh-dong">
+              <button type="button" class="chinh" id="dp-huy-tiep">${UX.t('Confirm cancel', 'Xác nhận huỷ')}</button>
+              <button type="button" id="dp-giu-lai">${UX.t('Keep Pro plan', 'Giữ gói Pro')}</button>
+            </div>
+          </div>`;
+      }
+    }
+
+    dpHost.innerHTML = `
+      <h3>${UX.t(`Pro plan headline: ${fmtMoney(base)} / month`, `Giá gói Pro niêm yết: ${fmtMoney(base)} / tháng`)}</h3>
+      <label class="hop-chon">
+        <input id="dp-opt-support" type="checkbox" ${s2.userSupport ? 'checked' : ''}>
+        <span>${UX.t(`Priority support add-on (+${fmtMoney(49000)})`, `Gói hỗ trợ ưu tiên (+${fmtMoney(49000)})`)}</span>
+      </label>
+      <label class="hop-chon">
+        <input id="dp-opt-promo" type="checkbox" ${s2.userPromo ? 'checked' : ''}>
+        <span>${UX.t('Send partner marketing emails', 'Nhận email quảng cáo từ đối tác')}</span>
+      </label>
+      <div class="hang-tong">
+        <span>${
+          s2.hiddenFee
+            ? UX.t(`Checkout total (includes +${fmtMoney(20000)} processing fee)`, `Tổng thanh toán (kèm +${fmtMoney(20000)} phí xử lý)`)
+            : UX.t('Checkout total (no hidden fees)', 'Tổng thanh toán (không phí ẩn)')
+        }</span>
+        <strong class="so">${fmtMoney(total)}</strong>
+      </div>
+      <div class="hang-hanh-dong">
+        <button type="button" class="chinh" id="dp-nut-chinh">${UX.t('Keep Pro plan', 'Giữ gói Pro')}</button>
+        <button type="button" class="${cancelCls}" id="dp-nut-huy">${cancelLabel}</button>
+      </div>
+      ${cancelFlowHtml}
+    `;
+
+    // Wire interactive checkout elements while preserving keyboard focus
+    $('#dp-opt-support').addEventListener('change', (e) => {
+      s2.userSupport = e.target.checked;
+      s2.supportPreselected = false;
+      renderLab2('dp-opt-support');
+    });
+    $('#dp-opt-promo').addEventListener('change', (e) => {
+      s2.userPromo = e.target.checked;
+      renderLab2('dp-opt-promo');
+    });
+    $('#dp-nut-huy').addEventListener('click', () => {
+      if (!s2.cancelled) {
+        s2.cancelStep = 1;
+        renderLab2('dp-huy-tiep');
+      }
+    });
+    const giuBtn = $('#dp-giu-lai');
+    if (giuBtn) {
+      giuBtn.addEventListener('click', () => {
+        s2.cancelStep = 0;
+        renderLab2('dp-nut-huy');
+      });
+    }
+    const tiepBtn = $('#dp-huy-tiep');
+    if (tiepBtn) {
+      tiepBtn.addEventListener('click', () => {
+        const limit = s2.roachMotel ? 5 : 1;
+        if (s2.cancelStep < limit) {
+          s2.cancelStep += 1;
+          renderLab2('dp-huy-tiep');
+        } else {
+          s2.cancelStep = 0;
+          s2.cancelled = true;
+          renderLab2('dp-reset-huy');
+        }
+      });
+    }
+    const resetHuy = $('#dp-reset-huy');
+    if (resetHuy) {
+      resetHuy.addEventListener('click', () => {
+        s2.cancelled = false;
+        s2.cancelStep = 0;
+        renderLab2('dp-nut-huy');
+      });
+    }
+
+    // Restore focus if the user was interacting inside the dark-pattern preview
+    if (hadFocusInside) {
+      const targetId = preferredFocusId || activeId;
+      const targetEl = targetId ? dpHost.querySelector(`#${targetId}`) : null;
+      if (targetEl) targetEl.focus();
+    }
+
+    // Measure REAL computed contrast ratio of the Cancel control against .san background
+    const sanEl = dpHost.closest('.san');
+    const cancelEl = $('#dp-nut-huy');
+    const fg = getComputedStyle(cancelEl).color;
+    const bg = getComputedStyle(sanEl).backgroundColor;
+    const ratio = contrastRatio(fg, bg);
+    const contrastOk = ratio >= 4.5;
+
+    const precheckedCount = s2.precheck ? 2 : 0;
+    const stepsCancel = s2.roachMotel ? 5 : 1;
+    const trapsActive = [s2.precheck, s2.hiddenFee, s2.lowContrast, s2.roachMotel].filter(Boolean).length;
+
+    const badge = (ok, passTxt, failTxt) =>
+      `<span class="tag ${ok ? 'dat' : 'rot'}">${ok ? passTxt : failTxt}</span>`;
+
+    $('#do-dp').innerHTML = `
+      <div class="chi-so-dong">
+        <span>${UX.t('Cancel link contrast (WCAG 1.4.3 AA ≥ 4.5:1)', 'Tương phản link huỷ (WCAG 1.4.3 AA ≥ 4,5:1)')}</span>
+        <span><strong class="so">${fmt(ratio, 2)}:1</strong> ${badge(contrastOk, UX.t('AA Pass', 'Đạt AA'), UX.t('AA Fail', 'Rớt AA'))}</span>
+      </div>
+      <div class="chi-so-dong">
+        <span>${UX.t('Pre-checked optional boxes', 'Ô tuỳ chọn tick sẵn')}</span>
+        <span><strong class="so">${fmt(precheckedCount)}</strong> ${badge(precheckedCount === 0, UX.t('Opt-in', 'Tự chọn'), UX.t('Preselected', 'Tick sẵn'))}</span>
+      </div>
+      <div class="chi-so-dong">
+        <span>${UX.t('Hidden / pre-ticked price jump', 'Mức đội giá ẩn / tick sẵn')}</span>
+        <span><strong class="so">+${fmt(surpriseJumpPct, 1)}%</strong> ${badge(surpriseJumpPct === 0, UX.t('Transparent', 'Minh bạch'), UX.t('Surprise cost', 'Đội giá ẩn'))}</span>
+      </div>
+      <div class="chi-so-dong">
+        <span>${UX.t('Cancel vs subscribe steps', 'Số bước huỷ so với đăng ký')}</span>
+        <span><strong class="so">${fmt(stepsCancel)} : ${fmt(1)}</strong> ${badge(stepsCancel === 1, UX.t('Symmetric', 'Cân xứng'), UX.t('Roach motel', 'Gây khó'))}</span>
+      </div>`;
+
+    const ket2 = $('#ket-dp');
+    ket2.className = 'ket' + (trapsActive === 0 ? '' : trapsActive <= 2 ? ' luu-y' : ' hong');
+    ket2.textContent =
+      trapsActive === 0
+        ? UX.t(
+            'Honest flow (0 dark patterns): clear AA contrast, opt-in checkboxes, upfront price and symmetric 1-step cancellation.',
+            'Luồng trung thực (0 dark pattern): tương phản đạt AA, người dùng tự tick, giá minh bạch và huỷ gói cân xứng 1 bước.'
+          )
+        : UX.t(
+            `${trapsActive} dark pattern(s) active. Click "${cancelLabel}" on the left to feel the friction, then switch traps off one by one.`,
+            `Đang bật ${trapsActive} dark pattern. Hãy thử bấm "${cancelLabel}" bên trái để cảm nhận ma sát, rồi tắt dần từng bẫy một.`
+          );
+  }
+
+  dpBat.addEventListener('click', () => {
+    s2.precheck = s2.hiddenFee = s2.lowContrast = s2.roachMotel = true;
+    s2.userSupport = s2.userPromo = true;
+    s2.supportPreselected = true;
+    s2.cancelStep = 0;
+    s2.cancelled = false;
+    renderLab2();
+  });
+  dpTat.addEventListener('click', () => {
+    s2.precheck = s2.hiddenFee = s2.lowContrast = s2.roachMotel = false;
+    s2.userSupport = s2.userPromo = false;
+    s2.supportPreselected = false;
+    s2.cancelStep = 0;
+    s2.cancelled = false;
+    renderLab2();
+  });
+  chkTick.addEventListener('change', () => {
+    s2.precheck = chkTick.checked;
+    s2.userSupport = s2.precheck;
+    s2.supportPreselected = s2.precheck;
+    s2.userPromo = s2.precheck;
+    renderLab2();
+  });
+  chkPhi.addEventListener('change', () => {
+    s2.hiddenFee = chkPhi.checked;
+    renderLab2();
+  });
+  chkMo.addEventListener('change', () => {
+    s2.lowContrast = chkMo.checked;
+    renderLab2();
+  });
+  chkHuy.addEventListener('change', () => {
+    s2.roachMotel = chkHuy.checked;
+    s2.cancelStep = 0;
+    renderLab2();
+  });
+
+  // --- STATE 3: 4-SCENARIO CHALLENGE WITH AUTO-GRADER ---
+  const quizData = [
+    {
+      id: 'q1',
+      enQ: '1. Users keep asking "How much is this plan?" even though the price is written at word 65 of a 108ch centered paragraph. Best fix?',
+      viQ: '1. Người dùng cứ hỏi "Gói này bao nhiêu tiền?" dù giá có ghi ở từ thứ 65 của một đoạn căn giữa rộng 108ch. Cách sửa tốt nhất?',
+      opts: [
+        { en: 'Make the entire paragraph bold and red so they read every word.', vi: 'Tô đậm và đổi màu đỏ cả đoạn văn để ép họ đọc hết.' },
+        { en: 'Set max-width: 65ch, left-align copy, and put the price in the heading and first 3 words of a bullet.', vi: 'Đặt max-width: 65ch, căn trái chữ và đưa giá lên tiêu đề cùng 3 từ đầu của gạch đầu dòng.' },
+        { en: 'Add a modal popup that forces users to click "I read the paragraph".', vi: 'Thêm hộp thoại bắt người dùng bấm "Tôi đã đọc hết đoạn văn".' },
+      ],
+      ans: 1,
+      enExp: 'Users scan in an F or layer-cake pattern. Left-aligned copy around 60–65ch (about 65–75 characters per line) with front-loaded facts matches how eyes actually move.',
+      viExp: 'Người dùng quét theo mẫu chữ F hoặc bánh nhiều tầng. Chữ căn trái khoảng 60–65ch (cỡ 65–75 ký tự mỗi dòng) và đưa dữ kiện lên đầu khớp đúng đường mắt đi.',
+    },
+    {
+      id: 'q2',
+      enQ: '2. A checkout template ships <code>&lt;input type="checkbox" checked&gt;</code> for paid shipping insurance (+35,000 VND). What is wrong and how do you fix it?',
+      viQ: '2. Mẫu thanh toán gắn sẵn <code>&lt;input type="checkbox" checked&gt;</code> cho gói bảo hiểm giao hàng (+35.000 đ). Lỗi là gì và sửa ra sao?',
+      opts: [
+        { en: 'Nothing is wrong as long as the price appears in small print at the bottom.', vi: 'Không sai gì miễn giá có ghi chữ nhỏ ở chân trang.' },
+        { en: 'Preselection dark pattern: remove checked so users actively opt in, and state the price beside the label.', vi: 'Dark pattern tick sẵn: bỏ thuộc tính checked để người dùng tự chọn và ghi rõ giá ngay cạnh nhãn.' },
+        { en: 'Replace the checkbox with a disabled checked box so it cannot be changed.', vi: 'Đổi thành ô tick sẵn và khoá lại để khỏi ai bỏ chọn.' },
+      ],
+      ans: 1,
+      enExp: 'Pre-ticked optional paid add-ons exploit scanning, trigger refunds/chargebacks, and fail valid consent rules like EU GDPR.',
+      viExp: 'Tick sẵn dịch vụ phụ trả phí lợi dụng thói quen quét lướt, gây hoàn tiền/chargeback và không hợp lệ theo quy định như EU GDPR.',
+    },
+    {
+      id: 'q3',
+      enQ: '3. On a cookie banner, "Accept all" is a solid accent button while "Reject non-essential" is grey text at 2.1:1 contrast. What fails?',
+      viQ: '3. Trên hộp thoại cookie, "Chấp nhận hết" là nút màu đặc còn "Từ chối không thiết yếu" là chữ xám tương phản 2,1:1. Điều gì hỏng?',
+      opts: [
+        { en: 'Visual interference dark pattern AND WCAG 1.4.3 AA contrast failure (needs at least 4.5:1 for normal text).', vi: 'Vừa là dark pattern đánh lạc hướng thị giác vừa rớt WCAG 1.4.3 AA (cần tối thiểu 4,5:1 cho chữ thường).' },
+        { en: 'Only a branding issue; secondary links do not need WCAG contrast.', vi: 'Chỉ là vấn đề thương hiệu; link phụ không cần đạt tương phản WCAG.' },
+        { en: 'It passes WCAG as long as the font size is 16px.', vi: 'Vẫn đạt WCAG miễn cỡ chữ là 16px.' },
+      ],
+      ans: 0,
+      enExp: 'WCAG 1.4.3 AA requires at least 4.5:1 for normal text (3:1 only for large text ≥ 24px regular or 18.66px bold). Equal weight keeps consent honest.',
+      viExp: 'WCAG 1.4.3 AA đòi hỏi tối thiểu 4,5:1 cho chữ thường (3:1 chỉ áp cho chữ lớn ≥ 24px thường hoặc 18,66px đậm). Đặt trọng lượng ngang nhau giữ sự đồng ý trung thực.',
+    },
+    {
+      id: 'q4',
+      enQ: '4. Your PM asks to move "Cancel plan" behind 5 confirmation steps because an experiment lowered monthly churn. Best workplace response?',
+      viQ: '4. PM nhờ giấu "Huỷ gói" sau 5 bước xác nhận vì thử nghiệm làm giảm tỉ lệ rời bỏ tháng này. Cách phản hồi tốt nhất ở chỗ làm?',
+      opts: [
+        { en: 'Build it silently without commenting; metrics are not a developer concern.', vi: 'Cứ code im lặng; chỉ số không phải việc của lập trình viên.' },
+        { en: 'Refuse angrily without offering any product alternative.', vi: 'Từ chối gay gắt và không đưa ra phương án thay thế.' },
+        { en: 'Explain refund, chargeback and regulatory risk (DSA/FTC), and propose measuring 30-day net retention with a clear pause-plan option.', vi: 'Nêu rõ rủi ro hoàn tiền, chargeback và pháp lý (DSA/FTC), rồi đề xuất đo tỉ lệ giữ chân ròng 30 ngày kèm lựa chọn tạm dừng gói.' },
+      ],
+      ans: 2,
+      enExp: 'Framing pushback around real business costs (chargebacks, support load, compliance) plus a constructive alternative (pause option, net retention) actually changes decisions.',
+      viExp: 'Phản biện bằng chi phí kinh doanh thật (chargeback, hỗ trợ, pháp lý) kèm giải pháp thay thế (tạm dừng gói, đo giữ chân ròng) mới thuyết phục được đội sản phẩm.',
+    },
+  ];
+
+  const userAnswers = {};
+  let graded = false;
+
+  function renderQuiz() {
+    const form = $('#form-thu-thach');
+    form.innerHTML = quizData
+      .map((q) => {
+        const chosen = userAnswers[q.id];
+        let fb = '';
+        if (graded) {
+          const ok = chosen === q.ans;
+          fb = `<div class="phan-hoi-cau ${ok ? 'dung' : 'sai'}"><strong>${
+            ok ? UX.t('Correct: ', 'Đúng: ') : UX.t('Not quite: ', 'Chưa đúng: ')
+          }</strong>${UX.t(q.enExp, q.viExp)}</div>`;
+        }
+        return `
+          <div class="cau-hoi">
+            <fieldset>
+              <legend>${UX.t(q.enQ, q.viQ)}</legend>
+              ${q.opts
+                .map(
+                  (o, idx) => `
+                  <label class="hop-chon">
+                    <input type="radio" name="${q.id}" value="${idx}" ${chosen === idx ? 'checked' : ''}>
+                    <span>${UX.t(o.en, o.vi)}</span>
+                  </label>`
+                )
+                .join('')}
+            </fieldset>
+            ${fb}
+          </div>`;
+      })
+      .join('');
+
+    UX.$$('input[type=radio]', form).forEach((inp) => {
+      inp.addEventListener('change', (e) => {
+        userAnswers[e.target.name] = +e.target.value;
+      });
+    });
+
+    const ket = $('#ket-cham');
+    if (!graded) {
+      ket.hidden = true;
+    } else {
+      const score = quizData.filter((q) => userAnswers[q.id] === q.ans).length;
+      ket.hidden = false;
+      ket.className = 'ket ket-cham' + (score === 4 ? '' : score >= 2 ? ' luu-y' : ' hong');
+      ket.textContent =
+        score === 4
+          ? UX.t(`Score: ${fmt(score)} / ${fmt(4)}. Every fix respects scanning, contrast and honest consent.`, `Điểm: ${fmt(score)} / ${fmt(4)}. Mọi lựa chọn đều chuẩn về quét chữ F, tương phản và sự đồng ý trung thực.`)
+          : UX.t(`Score: ${fmt(score)} / ${fmt(4)}. Review the notes under any missed question and try again.`, `Điểm: ${fmt(score)} / ${fmt(4)}. Đọc giải thích dưới các câu sai rồi thử chấm lại nhé.`);
+    }
+  }
+
+  $('#nut-cham').addEventListener('click', () => {
+    graded = true;
+    renderQuiz();
+  });
+  $('#nut-lam-lai').addEventListener('click', () => {
+    for (const k of Object.keys(userAnswers)) delete userAnswers[k];
+    graded = false;
+    renderQuiz();
+  });
+
+  function renderAll() {
+    renderLab1();
+    renderLab2();
+    renderQuiz();
+  }
+
+  // Recompute measurements on resize and contrast on live light/dark switch
+  addEventListener('resize', () => {
+    measureLab1();
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => renderLab2());
+  UX.khiDoiTieng(renderAll);
+  addEventListener('DOMContentLoaded', renderAll);
+})();
+</script>
+</body></html>

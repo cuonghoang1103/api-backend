@@ -1,0 +1,236 @@
+<span class="eyebrow">Chương 11 · Bài 11.3</span>
+<h2>Công cụ AI trong thiết kế: giỏi và dở ở đâu</h2>
+<p class="lead">Học xong bài này, bạn tách việc giao cho AI khỏi việc tự giữ, viết yêu cầu kèm design token (biến thiết kế) và duyệt 5 phút bằng script lẫn mắt người trước khi gửi PR. AI dựng UI nhanh, nhưng nộp thẳng sẽ vỡ tương phản, hỏng dark mode và thiếu trạng thái lỗi.</p>
+
+<h3>Màn hình bóng bẩy sáng thứ Hai vỡ ngay ở cú bấm đầu</h3>
+<p>Tối Chủ nhật sát hạn nộp thẻ đặt lịch phòng y tế, bạn hỏi AI: "Làm thẻ đặt lịch SaaS hiện đại bằng React và Tailwind." Vài giây sau bạn có màu tím chàm, nhãn "99.9% AI Match" và tiêu đề "Nâng tầm trải nghiệm sức khoẻ".</p>
+<p>Sáng thứ Hai, đồng đội mở PR trên điện thoại 390px, bấm Tab và thử HTTP 500. Dòng phụ xám nhạt chỉ đạt tương phản 2,56:1 trên nền trắng, dưới mức 4,5:1 (AA) của chuẩn tiếp cận web WCAG 2.2. Nút đóng là <code>&lt;div&gt;</code> 20px có <code>outline: none</code> nên Tab bỏ qua và ngón tay bấm trượt. Padding và margin trộn 27px, 22px, 13px lệch thang 4px. Thẻ thiếu trạng thái đang tải, rỗng và lỗi, còn ba nhóm khác nộp thẻ tím gần giống hệt.</p>
+
+<h3>Bước 1: AI làm giỏi việc gì, và hỏng ở đâu</h3>
+<p>AI giúp ba khâu: sinh ý tưởng, sinh ảnh và UI scaffolding (dựng khung code UI). Coi AI như thợ mộc dựng khung gỗ thô nhanh theo bản vẽ rõ, còn bạn là chủ nhà, đi kiểm xem cửa có kẹt, cầu thang có tối và nhà có hợp nếp sinh hoạt của mình không. Ôn nền ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">bài 3.3 khoá Nền tảng web</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">12.4</a>, <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a> và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-2-dung-lai">Bài 11.2</a>.</p>
+<table>
+<thead><tr><th>Nhóm việc</th><th>AI giúp tốt</th><th>AI hay hỏng</th><th>Việc của bạn</th></tr></thead>
+<tbody>
+<tr><td>Ý tưởng</td><td>5 bố cục, tình huống biên, chữ nháp.</td><td>Chọn ưu tiên, bịa số liệu hay tính năng.</td><td>Chốt theo tác vụ thật (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-1-phong-van">2.1</a>), bỏ phần thừa.</td></tr>
+<tr><td>Hình ảnh</td><td>Moodboard, phác thảo, hình tạm.</td><td>Icon lệch nét, chữ nhỏ méo, lệch thương hiệu, bản quyền.</td><td>Dùng một bộ icon (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-5-icon-anh">5.5</a>), ảnh thật hay SVG sạch.</td></tr>
+<tr><td>Code UI</td><td>Chuyển đặc tả sang React, Tailwind.</td><td>Hex cứng, khoảng cách lẻ, <code>&lt;div&gt;</code> bấm được, mất focus, lớp Tailwind động (<a href="/courses/tailwind-css/learn?lessonSlug=tw-10-5-ai">bài 10.5 khoá Tailwind CSS</a>).</td><td>Đưa token trước, chạy script, kiểm Tab và 390px.</td></tr>
+<tr><td>Đánh giá UX</td><td>Nhắc trạng thái rỗng, đang tải, lỗi.</td><td>Không biết phân cấp hay luồng có làm người dùng thật rối không.</td><td>Thử với người thật (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">10.1</a>), duyệt bằng mắt.</td></tr>
+</tbody>
+</table>
+
+<h3>Bước 2: vì sao giao diện AI sinh ra hay "na ná nhau"</h3>
+<p>Nhiều màn hình do AI sinh lặp lại màu tím chàm, hộp bo tròn lồng nhau, bóng đổ rực, số ảo ("99.9% uptime", "nhanh gấp 10 lần") và khẩu hiệu sáo rỗng. Giới thiết kế gọi kiểu này là AI slop.</p>
+<p>Mô hình học từ mẫu công khai nên yêu cầu mơ hồ ("làm thẻ hiện đại") kéo nhiều sản phẩm về cùng mẫu trung bình, như vào tiệm in chỉ nói "in thực đơn đẹp" rồi nhận mẫu có sẵn. Hỏi chung chung cho phòng y tế, tiệm xe đạp hay phòng thí nghiệm, AI hay trả nền tím chàm, ba ô số ảo và 0 biến CSS. Chỉ token ngữ nghĩa và dữ liệu thật mới phá khuôn đó.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: nhầm vẻ bóng bẩy với giao diện dùng tốt.</strong> Đổi logo và tiêu đề sang một ngành khác hẳn: nếu màn hình vẫn hợp y như cũ thì nó chỉ toàn đồ trang trí vô nghĩa. Xoá số liệu giả và khẩu hiệu, rồi hiện bác sĩ, phòng, giờ và phí khám.</p></div>
+
+<h3>Bước 3: đặt khung ràng buộc trước khi bảo AI sinh code</h3>
+<p>Viết constraint-first prompt (yêu cầu đặt ràng buộc trước) như bản đặc tả gọn (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-1-dev-mode">Bài 11.1</a>), giống đưa cho thợ may đủ số đo, vải và khuy trước khi cắt thay vì bảo may "áo đẹp" rồi tháo chỉ sửa.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Đặt ràng buộc</span><span class="lz-d">Dán biến CSS, thang 4/8px, HTML ngữ nghĩa và chữ thật.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Sinh từng mảnh</span><span class="lz-d">Từng component đủ 4 trạng thái: mặc định, đang tải, rỗng, lỗi.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Chạy script soát</span><span class="lz-d">Bắt tương phản thấp, hex cứng, khoảng cách lẻ, mất focus.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Duyệt mắt người</span><span class="lz-d">Kiểm phân cấp, chữ, Tab, 390px và dark mode.</span></div>
+</div>
+<p>CSS trước và sau khi áp token (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">6.2</a>), thang 4/8px (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">5.3</a>) và chuẩn vùng bấm (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">7.2</a>):</p>
+<pre><code class="language-css">/* TRƯỚC: bản AI sinh thô */
+.card{background:#ffffff;border:1px solid #e2e8f0;border-radius:22px;padding:27px 22px}
+.badge{background:#f3e8ff;color:#a855f7;padding:5px 13px}
+.sub{color:#94a3b8;margin-top:13px}
+.cta{background:#818cf8;color:#ffffff;height:34px;padding:0 18px;outline:none}
+.close{width:20px;height:20px;color:#94a3b8;outline:none}
+
+/* SAU: bản đã duyệt dùng token */
+:root{--surface:#fff;--border:#dcdcd3;--accent:#0f6e56;--accent-soft:#e2f1ea;--on-accent:#fff;--ink-muted:#59625d}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px}
+.badge{background:var(--accent-soft);color:var(--accent);padding:4px 12px}
+.sub{color:var(--ink-muted);margin-top:8px}
+.cta{background:var(--accent);color:var(--on-accent);min-height:44px;padding:0 16px}
+.close{min-width:44px;min-height:44px;color:var(--ink-muted)}
+.cta:focus-visible,.close:focus-visible{outline:3px solid var(--accent);outline-offset:2px}</code></pre>
+<p>Một script Node khác (không phải <code>audit.mjs</code> ở phần Thực hành) cho thấy bản thô có cả 3 cặp màu dưới 4,5:1 (thấp nhất là dòng phụ 2,56:1) và 6/6 khoảng cách lệch 4px. CSS có 8 hex cứng và xoá focus, HTML có 2 <code>&lt;div&gt;</code> bấm được, vùng bấm 20px và 1/4 trạng thái. Bản đã duyệt đưa 3 cặp màu vượt 5:1, khoảng cách khớp 4px, dùng 6 biến <code>:root</code>, vùng bấm 44px và đủ 4/4 trạng thái. Bản in đủ nằm ở "Số đo cho người tò mò"; cặp màu được khai tay, còn cỡ vùng bấm và danh sách trạng thái là số nhập tay cho từng mẫu.</p>
+<p>Khi duyệt UI, bạn giữ năm ngưỡng sau. Theo WCAG 2.2, tiêu chí thành công (SC) 1.4.3 (AA) đòi chữ thường (kể cả nút) từ <strong>4,5:1</strong> và chữ lớn (từ 24px hoặc 18,66px đậm) từ <strong>3:1</strong> so với nền. SC 1.4.11 đòi từ <strong>3:1</strong> với màu kề cho viền, icon và dấu hiệu trạng thái điều khiển. SC 2.5.8 (AA) đặt vùng bấm từ <strong>24×24 CSS px</strong> (đích nhỏ hơn vẫn đạt khi đủ khoảng trống hay ngoại lệ như link trong dòng), còn chạm tay Apple HIG khuyên <strong>44×44pt</strong>, Material <strong>48×48dp</strong>. Bố cục giữ bội số <strong>4px</strong> và dòng <strong>45 đến 75 ký tự</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">5.1</a>).</p>
+<p>Ngưỡng thứ năm là khối dữ liệu đủ <strong>4 trạng thái</strong>: mặc định, đang tải, rỗng và lỗi (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">3.3</a>). Bản AI hay dừng ở happy path (nhánh đẹp nhất khi dữ liệu về ngay), giống thử áo mưa giữa trưa nắng trong tiệm mà chưa ra mưa hay kéo khoá lúc tay ướt.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: để AI bịa mã hex hoặc lớp Tailwind động.</strong> Mã hex cứng ngoài <code>:root</code> làm vỡ dark mode (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">8.1</a>). Chuỗi động kiểu <code>bg-${color}-500</code> bị Tailwind bỏ lúc build (<a href="/courses/tailwind-css/learn?lessonSlug=tw-10-5-ai">bài 10.5 khoá Tailwind CSS</a>). Tìm dấu <code>#</code> ngoài <code>:root</code> trong diff rồi đổi về token ngữ nghĩa.</p></div>
+
+<h3>Bước 4: danh sách kiểm 5 phút bằng mắt người</h3>
+<p>Model mạnh vẫn không biết màn hình có rõ trên máy giá rẻ hay hợp giọng sản phẩm không. Script và mắt người như nhiệt kế bếp với lưỡi đầu bếp: nhiệt kế báo độ nóng, còn mặn nhạt phải nếm mới biết. Script bắt lỗi toán học, còn mắt người kiểm phân cấp, chữ và độ khớp (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-4-kiem-a11y">7.4</a>).</p>
+<table>
+<thead><tr><th>Mục kiểm</th><th>Ngưỡng</th><th>Ai kiểm</th><th>Lỗi AI hay mắc</th></tr></thead>
+<tbody>
+<tr><td>1. Tương phản, token</td><td>Chữ thường (kể cả nút) từ 4,5:1 so với nền. Chữ lớn, viền, icon điều khiển từ 3:1. Hết mã hex ngoài <code>:root</code>.</td><td>Script, DevTools</td><td>Chữ xám nhạt 2,5:1, vỡ dark mode.</td></tr>
+<tr><td>2. Khoảng cách, phân cấp</td><td>100% theo thang 4/8px, 1 nút hành động chính (CTA), không hộp lồng hộp.</td><td>Script, mắt</td><td>Số lẻ 13px hay 22px, nút tranh mắt.</td></tr>
+<tr><td>3. Ngữ nghĩa, vùng bấm</td><td><code>&lt;button&gt;</code> thật, <code>:focus-visible</code>, từ 24px (AA), khuyên 44px chạm tay.</td><td>Script, Tab</td><td><code>&lt;div&gt;</code> bấm được, xoá outline, nút icon 20px.</td></tr>
+<tr><td>4. Chữ thật, 4 trạng thái</td><td>Độ dài chữ thật, không số ảo, đủ 4 trạng thái.</td><td>Mắt người</td><td>Khẩu hiệu thừa (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-1-ux-writing">9.1</a>), chỉ happy path.</td></tr>
+<tr><td>5. Màn hẹp, độ khớp</td><td>Không cuộn ngang ở 390px và khớp giao diện app.</td><td>Mắt, DevTools</td><td>Bề rộng cứng tràn màn hình.</td></tr>
+</tbody>
+</table>
+
+<h3>Tự thử trong phòng duyệt mô phỏng</h3>
+<div class="link-card codelab">
+<span class="lc-ico">🎛️</span>
+<div class="lc-body">
+<span class="lc-title"><a href="/tai-lieu/uxui/uxui-11-3-ai-thiet-ke.html?lang=vi">Mở phòng duyệt UI do AI sinh (mô phỏng)</a></span>
+<span class="lc-sub">So sánh thẻ AI thô và bản đã duyệt cùng số đo tương phản WCAG, khoảng cách, vùng bấm.</span>
+<ul>
+<li>Đổi <strong>Bản AI sinh thô</strong> sang <strong>Đã qua mắt người</strong> để thấy tương phản thấp nhất tăng từ 2,56:1 lên trên 5:1.</li>
+<li>Bật từng ô trong 5 bước sửa để xem thẻ và số đo đổi ngay.</li>
+<li>Thử <strong>Đang tải</strong>, <strong>Rỗng</strong>, <strong>Lỗi</strong> ở <strong>390px</strong> và vượt thử thách chấm PR (5/5).</li>
+</ul>
+</div>
+</div>
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): soát lỗi và sửa một thẻ do AI sinh</strong></p>
+<p>Xong bài này, bạn có thẻ đặt lịch gọn trên điện thoại, đổi đủ 4 trạng thái khi bấm nút, hiện vòng focus rõ lúc bấm Tab và qua script 0 lỗi.</p>
+<ol>
+<li>Hỏi AI một câu mơ hồ để sinh thẻ đặt lịch HTML/CSS rồi lưu thành <code>draft.html</code>, hoặc chép khung <code>___</code> dưới đây.</li>
+<li>Lưu <code>audit.mjs</code> dưới đây rồi chạy <code>node audit.mjs draft.html</code>. Nếu chạy không kèm tệp, script sẽ thử hai mẫu dựng sẵn. Mã hex chỉ được đặt trong <code>:root</code>.</li>
+<li>Gom màu vào <code>:root</code> rồi gọi bằng <code>var(...)</code>, chọn cặp màu đạt chuẩn chữ thường và chỉnh đệm, lề, bo góc theo thang lưới.</li>
+<li>Đổi 2 <code>&lt;div&gt;</code> sang nút HTML thật có <code>:focus-visible</code> và vùng bấm 44×44px, bỏ khẩu hiệu thừa (nếu có), nối 4 trạng thái để mọi nút phản hồi. Kiểm ở màn hẹp và bằng phím Tab.</li>
+</ol>
+<pre><code class="language-html">&lt;!-- draft.html: sửa div, điền ___ rồi nối 4 trạng thái --&gt;
+&lt;style&gt;
+:root{--surface:___;--ink:___;--ink-muted:___;--accent:___;--on-accent:___;--border:___}
+.card{max-width:100%;padding:___;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:___}
+.sub{color:___;margin-top:___}
+.cta{background:var(--accent);color:var(--on-accent);min-height:___;padding:___}
+.close{min-width:___;min-height:___;color:var(--ink-muted)}
+button:focus-visible{outline:___;outline-offset:2px}
+&lt;/style&gt;
+&lt;article class="card" data-states="___"&gt;
+&lt;div class="close" onclick="closeCard()" aria-label="Đóng"&gt;×&lt;/div&gt;
+&lt;h4&gt;BS. Trần Minh, Phòng 204&lt;/h4&gt;&lt;p class="sub"&gt;Ngày mai, 09:30, 150.000đ&lt;/p&gt;
+&lt;div class="cta" onclick="confirmSlot()"&gt;Xác nhận lịch&lt;/div&gt;
+&lt;/article&gt;</code></pre>
+<pre><code class="language-js">// audit.mjs: node audit.mjs draft.html (không tệp = mẫu)
+import fs from 'node:fs';
+const lum=x=&gt;{
+ const h=x.slice(1),n=parseInt(h.length&lt;4?h.replace(/./g,'$&amp;$&amp;'):h,16);
+ return[n&gt;&gt;16,n&gt;&gt;8,n].reduce((t,c,i)=&gt;t+[.2126,.7152,.0722][i]*((c=(c&amp;255)/255)&lt;=.04045?c/12.92:((c+.055)/1.055)**2.4),0);
+},cr=(a,b)=&gt;{const[x,y]=[lum(a),lum(b)].sort((p,q)=&gt;q-p);return(x+.05)/(y+.05);};
+const all=(s,r)=&gt;[...s.matchAll(r)],rx=p=&gt;RegExp(`${p}:\\s*(#[0-9a-f]{3,6}|var\\(--[\\w-]+\\))`,'i'),st=/&lt;style[^&gt;]*&gt;([\s\S]*?)&lt;\/style&gt;/gi;
+function audit(s){
+ const w=s.replace(/&lt;!--[\s\S]*?--&gt;/g,''),css=all(w,st).map(m=&gt;m[1]).join('\n'),html=w.replace(st,''),
+ vars=Object.fromEntries(all(css.match(/:root\s*\{([^}]*)\}/)?.[1]??'',/(--[\w-]+):\s*(#[0-9a-f]{3,6})\b/gi).map(m=&gt;[m[1],m[2]])),
+ v=x=&gt;x?.startsWith('var(')?vars[x.slice(4,-1).trim()]:x,b=css.replace(/:root\s*\{[^}]*\}/g,''),e=[];
+ if(/___/.test(w))e.push('Còn chỗ trống ___');
+ for(const[,sel,blk]of all(b,/([^{}@]+)\{([^}]+)\}/g)){
+  const fg=v(blk.match(rx('(?:^|[;\\s])color'))?.[1]);if(!fg)continue;
+  const r=cr(fg,v(blk.match(rx('background(?:-color)?'))?.[1])??vars['--surface']??'#fff');
+  if(r&lt;4.5)e.push(`Tương phản (${sel.trim()}): ${r.toFixed(2).replace('.',',')}:1 dưới 4,5:1`);
+ }
+ const hx=b.replace(/[^{}]+(?=\{)/g,'').match(/#[0-9a-f]{3}(?:[0-9a-f]{3})?\b/gi)??[],
+ off=all(b,/(?:^|[;{\s])(?:padding|margin|gap)[^:]*:([^;}]+)/g).flatMap(m=&gt;all(m[1],/(\d+)px/g).map(x=&gt;+x[1])).filter(p=&gt;p&gt;2&amp;&amp;p%4),
+ d=all(b,/(?:^|[;{\s])(?:min-)?(?:width|height):\s*(\d+)px/g).map(m=&gt;+m[1]),m=Math.min(...d),
+ ms=['loading','empty','error'].filter(x=&gt;!RegExp(`\\b${x}\\b`,'i').test(html));
+ if(hx.length)e.push(`Còn ${hx.length} hex ngoài :root`);
+ if(off.length)e.push(`Lệch 4px: ${off.join('px, ')}px`);
+ if(/&lt;div\b[^&gt;]*\bonclick=/i.test(html))e.push('Còn &lt;div&gt; bấm được');
+ if(/outline:\s*none/i.test(b)&amp;&amp;!/:focus-visible/.test(b))e.push('Thiếu :focus-visible');
+ if(d.length&amp;&amp;m&lt;24)e.push(`Vùng bấm ${m}px dưới 24px (AA)`);
+ if(ms.length)e.push(`Thiếu trạng thái: ${ms.join(', ')}`);
+ return e;
+}
+const run=(k,s)=&gt;{const e=audit(s);console.log(`${k} (${e.length} lỗi):\n`+(e.length?e.map(x=&gt;'  - '+x).join('\n'):'  Đạt hết.'));},f=process.argv[2];
+f?run(f,fs.readFileSync(f,'utf8')):(
+ run('Trước','&lt;style&gt;.c{padding:18px;color:#94a3b8;background:#fff}.b{width:20px;outline:none}&lt;/style&gt;&lt;div onclick="save()"&gt;Lưu&lt;/div&gt;'),
+ run('Sau','&lt;style&gt;:root{--surface:#fff;--ink:#1d2320;--accent:#0f6e56}.c{padding:16px;color:var(--ink)}.b{min-width:44px;min-height:44px}.b:focus-visible{outline:3px solid var(--accent)}&lt;/style&gt;&lt;section data-states="default loading empty error"&gt;&lt;button type="button" class="b"&gt;Lưu&lt;/button&gt;&lt;/section&gt;')
+);</code></pre>
+<p><strong>Đạt khi:</strong> không còn <code>___</code> và <code>node audit.mjs draft.html</code> in <code>0 lỗi</code> cùng <code>Đạt hết.</code> DevTools đo mọi cặp chữ/nền đều đạt từ <code>4.5:1</code> trở lên, vùng bấm từ 44×44px, <code>document.documentElement.scrollWidth &lt;= document.documentElement.clientWidth</code> là <code>true</code> ở 390px, Tab tới mọi nút kèm focus rõ và đủ 4 trạng thái phản hồi.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi bật dark mode, khối nào giữ mã màu thật để các quy tắc dưới chỉ gọi biến? Chỉ bấm Tab, thẻ HTML nào tự nhận focus? Khi mạng chậm, hết chỗ hay lỗi, thẻ cần hiện gì và nút nào để người dùng không bị kẹt?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt bảng màu trong khối gốc rồi gọi biến bên dưới để hết hex ngoài khối gốc. Chọn chữ phụ và màu nhấn đủ đậm trên nền trắng, giữ đệm, lề, bo góc theo cùng thang lưới. Đổi khối bấm được sang nút ngữ nghĩa đủ cỡ chạm, vẽ focus bàn phím, thêm nút đổi trạng thái và xử lý click.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trong <code>:root</code> điền <code>--surface:#fff;--ink:#1d2320;--ink-muted:#59625d;--accent:#0f6e56;--on-accent:#fff;--border:#dcdcd3</code>. Đặt <code>.card</code> <code>padding:24px;border-radius:12px</code>, <code>.sub</code> <code>color:var(--ink-muted);margin-top:8px</code>, <code>.cta</code> <code>min-height:44px;padding:0 16px</code>, <code>.close</code> <code>min-width:44px;min-height:44px</code>, <code>button:focus-visible</code> <code>outline:3px solid var(--accent)</code>. Đổi 2 <code>&lt;div&gt;</code> sang <code>&lt;button type="button"&gt;</code>, ghi <code>data-states="default loading empty error"</code>. Thêm 4 nút gọi <code>show(k)</code>, gom 4 nhánh vào <code>v</code> để <code>show(s)</code> vẽ vào khung nội dung, gắn <code>onclick</code> cho xác nhận, thử lại, đóng, mở lại.</p></details>
+
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="vi"&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;style&gt;:root{--surface:#fff;--ink:#1d2320;--ink-muted:#59625d;--accent:#0f6e56;--on-accent:#fff;--border:#dcdcd3}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:var(--surface);color:var(--ink);font:16px/1.5 system-ui}
+.bar,.top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.top{justify-content:space-between}
+.card{max-width:420px;padding:24px;border:1px solid var(--border);border-radius:12px}.sub{color:var(--ink-muted);margin-top:8px}
+button{min-width:44px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink-muted);background:var(--surface);color:var(--ink)}
+.cta{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}&lt;/style&gt;
+&lt;div class="bar" id="bar"&gt;&lt;/div&gt;
+&lt;article class="card" id="c" data-states="default loading empty error"&gt;
+&lt;div class="top"&gt;&lt;strong&gt;Khám tổng quát&lt;/strong&gt;&lt;button type="button" id="x" aria-label="Đóng"&gt;×&lt;/button&gt;&lt;/div&gt;
+&lt;div id="b"&gt;&lt;/div&gt;&lt;p class="sub" id="n" role="status"&gt;&lt;/p&gt;
+&lt;/article&gt;&lt;button type="button" id="o" hidden&gt;Mở lại&lt;/button&gt;
+&lt;script&gt;const $=i=&gt;document.getElementById(i),B=(t,id,cl='')=&gt;`&lt;button type="button" id="${id}" class="${cl}"&gt;${t}&lt;/button&gt;`;
+const v={default:'&lt;h4&gt;BS. Trần Minh, Phòng 204&lt;/h4&gt;&lt;p class="sub"&gt;Ngày mai, 09:30, 150.000đ&lt;/p&gt;'+B('Xác nhận lịch','k','cta'),loading:'&lt;p class="sub"&gt;Đang tải...&lt;/p&gt;',empty:'&lt;p class="sub"&gt;Hết giờ trống.&lt;/p&gt;'+B('Tải lại','r'),error:'&lt;p class="sub"&gt;Lỗi tải lịch.&lt;/p&gt;'+B('Thử lại','r','cta')};
+const show=s=&gt;{$('c').hidden=false;$('o').hidden=true;$('n').textContent='';$('b').innerHTML=v[s];if($('k'))$('k').onclick=()=&gt;$('n').textContent='Đã giữ lịch 09:30.';if($('r'))$('r').onclick=()=&gt;show('default');};
+for(const [k,t] of [['default','Mặc định'],['loading','Đang tải'],['empty','Rỗng'],['error','Lỗi']]){const e=document.createElement('button');e.type='button';e.textContent=t;e.onclick=()=&gt;show(k);$('bar').append(e);}
+$('x').onclick=()=&gt;{$('c').hidden=true;$('o').hidden=false;$('o').focus();};$('o').onclick=()=&gt;show('default');show('default');&lt;/script&gt;&lt;/html&gt;</code></pre><p>Mọi màu đi qua biến trong <code>:root</code>, khoảng cách theo thang 4px, nút đạt 44px và <code>node audit.mjs draft.html</code> báo 0 lỗi.</p></details>
+
+<p><strong>Thử làm sai xem sao:</strong> trong <code>draft.html</code> đã đạt, đổi <code>color:var(--ink-muted)</code> ở <code>.sub</code> thành <code>#94a3b8</code>, xoá <code>button:focus-visible</code> và thêm <code>outline:none</code> vào <code>.cta</code>. Lưu, chạy <code>node audit.mjs draft.html</code> rồi mở trang, bấm Tab. Script báo 3 lỗi: <code>.sub</code> còn 2,56:1, có hex ngoài <code>:root</code> và thiếu <code>:focus-visible</code>. Dòng giờ khám mờ hẳn và khi Tab tới "Xác nhận lịch", nút không hiện viền sáng. Xem xong trả lại mã cũ.</p>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Đầu ra Node so sánh hai mẫu ở Bước 3:</p>
+<div class="out">[Bản AI sinh thô]
+  Tương phản (mức AA từ 4,5:1): dòng phụ 2,56:1, nhãn 3,35:1, nút chính 2,98:1 (chưa đạt: 3 cặp)
+  Khoảng cách lệch thang 4px:   6/6 (27px, 22px, 5px, 13px, 13px, 18px)
+  Màu sắc:                      8 mã hex cứng, 0 biến CSS
+  Ngữ nghĩa và focus:           2 thẻ &lt;div&gt; bấm được, xoá vòng focus: có
+  Vùng bấm nhỏ nhất:            20px (WCAG 2.2 AA từ 24px, chạm tay 44px)
+  Trạng thái giao diện:         1/4 (mặc định)
+
+[Bản đã qua mắt người]
+  Tương phản (mức AA từ 4,5:1): dòng phụ 6,31:1, nhãn 5,32:1, nút chính 6,20:1 (chưa đạt: 0 cặp)
+  Khoảng cách lệch thang 4px:   0/5 (không có)
+  Màu sắc:                      0 mã hex cứng, 6 biến CSS
+  Ngữ nghĩa và focus:           0 thẻ &lt;div&gt; bấm được, xoá vòng focus: không
+  Vùng bấm nhỏ nhất:            44px (WCAG 2.2 AA từ 24px, chạm tay 44px)
+  Trạng thái giao diện:         4/4 (mặc định, đang tải, rỗng, lỗi)</div>
+<p>Đầu ra <code>node audit.mjs</code> trên mẫu dựng sẵn:</p>
+<div class="out">Trước (7 lỗi):
+  - Tương phản (.c): 2,56:1 dưới 4,5:1
+  - Còn 2 hex ngoài :root
+  - Lệch 4px: 18px
+  - Còn &lt;div&gt; bấm được
+  - Thiếu :focus-visible
+  - Vùng bấm 20px dưới 24px (AA)
+  - Thiếu trạng thái: loading, empty, error
+Sau (0 lỗi):
+  Đạt hết.</div>
+</details>
+
+<h3>Câu hỏi hay gặp khi đi làm</h3>
+<ul>
+<li><strong>Người review PR: "Sao còn hex cứng và thiếu trạng thái lỗi?"</strong> Nhận trách nhiệm, đổi hex sang token ngữ nghĩa, thêm trạng thái đang tải, rỗng, lỗi rồi kiểm tương phản, Tab.</li>
+<li><strong>Designer: "Có nên cấm AI sinh UI vì cái nào cũng na ná nhau?"</strong> Giữ AI dựng khung nhanh, dán token vào prompt và duyệt đúng checklist như code viết tay.</li>
+<li><strong>Người phỏng vấn: "Bạn dùng AI làm UI thế nào cho an toàn?"</strong> Nêu 4 bước: đặt ràng buộc, sinh từng component, chạy script, rồi duyệt phân cấp, Tab, 390px và 4 trạng thái.</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng trong PR:</strong> "I used AI to scaffold the initial layout, then swapped in our design tokens, added the loading and error states, and verified 4.5:1 contrast and keyboard navigation at 390px."</p>
+<h3>🗂 Thuật ngữ (EN - VI)</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">UI scaffolding</span><span class="v">Dựng khung UI nhanh để dành thời gian chỉnh token, UX.</span></div>
+<div class="kv"><span class="k">AI slop</span><span class="v">Giao diện na ná nhau khi prompt mơ hồ kéo model về mẫu chung.</span></div>
+<div class="kv"><span class="k">constraint-first prompt</span><span class="v">Yêu cầu đưa sẵn token, khoảng cách, HTML ngữ nghĩa và chữ thật trước khi sinh.</span></div>
+<div class="kv"><span class="k">happy path</span><span class="v">Nhánh đẹp nhất khi dữ liệu về ngay, chỗ bản AI hay dừng.</span></div>
+<div class="kv"><span class="k">contrast (WCAG 1.4.3)</span><span class="v">Tương phản chữ/nền (AA): từ 4,5:1 chữ thường (kể cả nút), từ 3:1 chữ lớn.</span></div>
+<div class="kv"><span class="k">target size (WCAG 2.5.8)</span><span class="v">Vùng bấm tối thiểu 24x24 CSS px (AA, ngoại lệ như đủ khoảng trống hay link trong dòng), chạm tay khuyên 44pt (Apple HIG) hay 48dp (Material).</span></div>
+</div>
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>AI giúp sinh ý tưởng, ảnh tạm và dựng khung UI, nhưng yếu ở chọn ưu tiên, thương hiệu, trạng thái lỗi và UX.</li>
+<li>Prompt mơ hồ kéo sản phẩm về mẫu rập khuôn; token ngữ nghĩa và dữ liệu thật phá khuôn đó.</li>
+<li>Đặt ràng buộc trước bằng token, thang 4/8px, HTML ngữ nghĩa, chữ thật và đủ 4 trạng thái.</li>
+<li>Kiểm tương phản từ 4,5:1 (AA), vùng bấm từ 24px (AA) và 44px chạm tay, giữ thang 4px, dòng 45 đến 75 ký tự và không tràn 390px.</li>
+<li>Script bắt lỗi toán học; mắt người quyết định màn hình có dễ dùng thật không.</li>
+</ul>
+<a class="link-card" href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">
+<span class="lc-ico">📘</span>
+<span class="lc-body"><span class="lc-title">W3C WCAG 2.2 (w3.org) &amp; MDN (developer.mozilla.org)</span><span class="lc-sub">Tương phản (1.4.3), vùng bấm (2.5.8), HTML ngữ nghĩa và :focus-visible</span></span>
+</a>
+<a class="link-card" href="https://www.nngroup.com/" target="_blank" rel="noopener">
+<span class="lc-ico">📗</span>
+<span class="lc-body"><span class="lc-title">Nielsen Norman Group (nngroup.com) &amp; Material (m3.material.io)</span><span class="lc-sub">Nghiên cứu AI trong UX và vùng chạm 48dp / 44pt (Apple HIG)</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-1-dev-mode" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Bài 11.1: Figma Dev Mode, thông số và đặc tả</span><span class="lc-sub">Thông số và token cần dán vào yêu cầu cho AI</span></span>
+<span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/tailwind-css/learn?lessonSlug=tw-10-5-ai" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Tailwind CSS 10.5: Lớp động và bẫy AI</span><span class="lc-sub">Vì sao chuỗi lớp Tailwind động biến mất khi build</span></span>
+<span class="lc-cta">Mở bài</span>
+</a>

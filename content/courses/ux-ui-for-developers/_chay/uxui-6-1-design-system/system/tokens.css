@@ -1,0 +1,14 @@
+:root {
+  --color-accent: #0f6e56; --color-on-accent: #ffffff;
+  --color-surface-muted: #e2e8f0; --color-text: #1d2320;
+  --color-danger: #a33b1f; --color-on-danger: #ffffff;
+  --control-h: 44px; --radius-md: 8px; --space-4: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-accent: #6fd0ae; --color-on-accent: #14181a;
+    --color-surface-muted: #262e31; --color-text: #e9ecea;
+    --color-danger: #f2a08a; --color-on-danger: #14181a;
+  }
+}

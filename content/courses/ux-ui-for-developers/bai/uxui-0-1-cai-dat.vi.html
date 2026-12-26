@@ -1,0 +1,248 @@
+<span class="eyebrow">Mục 0 · Bài 0.1</span>
+<h2>Công cụ: Figma, plugin, và sân chơi React + Tailwind</h2>
+<p class="lead">Học xong bài này, bạn có sẵn bộ công cụ thiết kế sang code miễn phí trên máy: Excalidraw vẽ luồng nhanh, Figma (Starter hoặc Education) cài plugin kiểm tương phản và Iconify, và sân chơi React + Tailwind. Dựng bộ đồ nghề này trước khi học lý thuyết vì đoán màu và khoảng cách thẳng trong code khiến giao diện lập trình viên hay lệch mà khó rõ sai ở đâu.</p>
+
+<h3>Cảnh quen thuộc: code chạy ngon mà nhìn cứ thấy sai</h3>
+<p>Hình dung một sinh viên năm ba làm thẻ đăng ký môn học bằng React. API chạy mượt và Console sạch bóng, nhưng chiếu lên màn chiếu, trang nhìn vẫn hơi phèn. Không có dòng code nào lỗi nên cả nhóm tặc lưỡi rằng dân code thiếu khiếu thiết kế.</p>
+<p>Nguyên nhân hiếm khi do năng khiếu, mà là bốn thói quen đo được khi nhảy thẳng vào code:</p>
+<ul>
+  <li>Chữ phụ chọn màu bằng mắt (<code>#94a3b8</code> trên nền trắng) có tương phản chỉ 2,56:1, dưới sàn 4,5:1.</li>
+  <li>Nút nền <code>#60a5fa</code> chữ trắng chỉ đạt tương phản 2,54:1 và cao 30px nên dễ bấm trượt trên điện thoại.</li>
+  <li>Icon lấy từ nhiều trang: cái 15px nét mảnh đứng cạnh cái 22px nét dày và ảnh PNG nhoè.</li>
+  <li>Khoảng cách gõ theo cảm tính (<code>13px</code>, <code>19px</code>, <code>7px</code>, <code>22px</code>) nên các mép lệch nhau.</li>
+</ul>
+<p>Công cụ tốt không thay mắt nhìn, nhưng nó dựng hàng rào chặn bốn lỗi này trước khi mở pull request.</p>
+
+<h3>Quy trình bốn bước: từ luồng nháp tới code chạy thật</h3>
+<p>Bốn công cụ miễn phí phủ trọn đường đi từ ý tưởng tới CSS chạy thật:</p>
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Excalidraw (5 tới 15 phút)</span><span class="lz-d">Hộp, mũi tên, nhánh lỗi đen trắng.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Figma (Starter hoặc Education)</span><span class="lz-d">Lưới 4px hoặc 8px, tái dùng frame (khung).</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Hai plugin Figma</span><span class="lz-d">Soát tương phản và một bộ Iconify.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">React + Tailwind</span><span class="lz-d">Kiểm font, dấu tiếng Việt, phím Tab, hover, màn 390px.</span></div>
+</div>
+
+<table>
+  <thead>
+    <tr><th>Công cụ</th><th>Dùng tốt nhất khi</th><th>Bỏ qua khi</th><th>Thời gian</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Excalidraw</td><td>Luồng, nhánh lỗi, wireframe (khung dây)</td><td>Cần đo pixel hay bảng màu</td><td>5 tới 15 phút</td></tr>
+    <tr><td>Figma + plugin</td><td>Bố cục, thang 4px, tương phản, icon, prototype</td><td>Cần thử xuống dòng CSS hay phím Tab</td><td>30 tới 90 phút</td></tr>
+    <tr><td>Vite + React + Tailwind</td><td>Sân chơi UI nhẹ, dựng lại màn Figma</td><td>Cần App Router hay SSR của Next.js</td><td>15 tới 45 phút</td></tr>
+    <tr><td>Next.js + Tailwind</td><td>App nhiều trang, <code>next/font</code>, định tuyến, server</td><td>Chỉ cần góc nháp luyện UI</td><td>Toàn dự án</td></tr>
+  </tbody>
+</table>
+
+<h3>Bước 1: Excalidraw để vẽ luồng trước khi đụng màu</h3>
+<p>Mở Figma quá sớm dễ tốn 40 phút chỉnh bóng đổ cho một luồng thiếu màn báo lỗi. Nét vẽ tay của Excalidraw giống phác mặt bằng phòng bằng bút chì trên giấy nháp: cả nhóm góp ý lối đi thay vì bàn màu sơn tường.</p>
+<ul>
+  <li><strong>Tối đa 10 tới 15 phút:</strong> vẽ nháp cả tiếng nghĩa là sa vào chi tiết thừa.</li>
+  <li><strong>0 màu thương hiệu:</strong> chỉ dùng viền đen, hộp trắng và tối đa một màu nhấn nhạt.</li>
+  <li><strong>Ít nhất 2 nhánh không suôn sẻ:</strong> luôn đặt trạng thái rỗng và nhánh lỗi cạnh luồng chính.</li>
+</ul>
+<p>Lưu tệp <code>.excalidraw</code> hoặc SVG nhúng sẵn bản vẽ vào <code>docs/</code>. Xem vẽ luồng ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong">Bài 3.2</a>, wireframe ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-1-phac-thao">Bài 4.1</a> và wireframe cho lập trình viên ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5b-wireframes">bài 3.5b khoá Nền tảng web</a>.</p>
+
+<h3>Bước 2: Figma Starter (miễn phí) và gói giáo dục</h3>
+<p>Figma chạy trên trình duyệt hiện đại kèm bản desktop macOS/Windows và tự lưu lên mây. Vì Figma hay đổi bố cục thanh công cụ, hãy nhớ tên chức năng thay vì vị trí nút: Drafts, Frame, Auto Layout, Variables, Plugins và Dev Mode (chế độ giúp lập trình viên xem kích thước, màu và mã gợi ý từ thiết kế).</p>
+<p>Sinh viên và giảng viên nên đăng ký <strong>Figma Education</strong> bằng email trường hoặc thẻ sinh viên để dùng miễn phí tính năng gói Professional. Hạn mức có thể đổi theo đợt, xem bản mới nhất tại <code>figma.com/pricing</code> và <code>figma.com/education</code>. Các điểm khác nhau chính:</p>
+
+<table>
+  <thead>
+    <tr><th>Tính năng</th><th>Starter (Miễn phí)</th><th>Education (Miễn phí xác minh)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Chi phí</td><td>0 đồng</td><td>0 đồng cho sinh viên, giảng viên đã xác minh</td></tr>
+    <tr><td>Bản nháp và tệp nhóm</td><td>Không giới hạn bản nháp cá nhân, giới hạn tệp nhóm</td><td>Không giới hạn bản nháp, tệp và dự án nhóm</td></tr>
+    <tr><td>Thư viện nhóm</td><td>Không publish (xuất bản) được thư viện chung</td><td>Mở đầy đủ thư viện component chung</td></tr>
+    <tr><td>Dev Mode</td><td>Bị hạn chế trên Starter</td><td>Có sẵn khi xác minh tài khoản</td></tr>
+    <tr><td>Plugin cộng đồng</td><td>Dùng đầy đủ</td><td>Dùng đầy đủ</td></tr>
+  </tbody>
+</table>
+
+<p>Riêng Drafts của gói Starter đã đủ học trọn khoá. Xem Auto Layout ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-2-figma-co-ban">Bài 4.2</a> và Dev Mode ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-1-dev-mode">Bài 11.1</a>. Lúc đầu chỉ nên cài hai plugin.</p>
+
+<h3>Bước 3: Plugin kiểm tương phản và Iconify</h3>
+<p><strong>1. Plugin kiểm tương phản (WCAG 2.2 AA).</strong> Tỉ lệ tương phản đo độ tách sáng giữa chữ và nền từ 1:1 tới 21:1, giống nét bút chì xám nhạt trên giấy trắng so với phấn trắng trên bảng đen. Tiêu chí 1.4.3 (AA) yêu cầu chữ thường đạt từ <strong>4,5:1</strong> và chữ lớn từ <strong>3:1</strong> trở lên so với nền (chữ lớn là từ <strong>24px</strong> thường hoặc từ <strong>18,66px</strong> đậm). Tiêu chí 1.4.11 (AA) yêu cầu từ <strong>3:1</strong> so với nền liền kề cho phần hình ảnh cần thiết để nhận ra thành phần điều khiển hoặc trạng thái của nó (như viền ô nhập, vòng focus). Viền thẻ chỉ trang trí không bắt buộc đạt mức này.</p>
+<p>So trực tiếp CSS thẻ làm vội với bản đã sửa theo thang Slate và Blue của Tailwind:</p>
+<pre><code class="language-css">/* Trước: màu chọn bằng mắt, khoảng cách lẻ, ô nhập mờ viền, nút quá thấp */
+.card-draft { padding: 13px 19px; gap: 7px; border: 1px solid #e2e8f0; background: #ffffff; }
+.card-draft .meta  { color: #94a3b8; font-size: 14px; }
+.card-draft .input { border: 1px solid #cbd5e1; background: #ffffff; }
+.card-draft .btn   { background: #60a5fa; color: #ffffff; height: 30px; }
+
+/* Sau: thang 4px, tương phản chữ và ô nhập đạt WCAG AA, vùng bấm 44px */
+.card-fixed { padding: 24px; gap: 12px; border: 1px solid #e2e8f0; background: #ffffff; }
+.card-fixed .meta  { color: #475569; font-size: 14px; }
+.card-fixed .input { border: 1px solid #64748b; background: #ffffff; }
+.card-fixed .btn   { background: #1d4ed8; color: #ffffff; min-height: 44px; }</code></pre>
+<p>Đo theo công thức độ sáng tương đối W3C, cả ba cặp màu thẻ nháp đều trượt chuẩn. Chọn sắc đậm hơn hai tới ba nấc Tailwind đưa chữ phụ từ 2,56:1 lên 7,58:1 và viền ô nhập từ 1,48:1 lên 4,76:1 trên nền trắng. Riêng chữ trắng trên nút tăng từ 2,54:1 lên 6,70:1. Bảng đo ở mục gập cuối bài. Học tiếp hệ màu tại <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">Bài 5.2</a> và <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-1-tuong-phan">Tailwind 9.1</a>.</p>
+<p><strong>2. Iconify: một bộ duy nhất, khoá sẵn cỡ.</strong> Trộn icon nhiều nguồn giống dọn bàn ăn bằng nĩa nhựa, muôi canh và thìa bạc: từng món dùng được nhưng đặt cạnh nhau rất lệch. Chỉ chọn <strong>1 bộ icon</strong> như Lucide hoặc Heroicons: cỡ <strong>16px</strong> trong ô nhập gọn, <strong>20px</strong> cạnh chữ thường hoặc nút, <strong>24px</strong> ở điều hướng chính. Với Lucide, giữ <strong>1 độ dày nét</strong> (1,75px hoặc 2px). Với Heroicons, bản micro 16px và mini 20px là icon đặc, bản outline 24px dùng nét 1,5px. Sang React, cài đúng gói như <code>lucide-react</code> hoặc đặt <code>stroke="currentColor"</code> trên SVG viết thẳng. Xem quy tắc icon ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-5-icon-anh">Bài 5.5</a>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: kiểm tương phản trên màn hình laptop sáng rực trong phòng tối.</strong> Chữ 2,56:1 trông dịu ở độ sáng 90%, nhưng ra ngoài trời hay lên máy chiếu sẽ mất hút. Phát hiện bằng cách hạ độ sáng về 40%. Sửa bằng cách đo từng cặp màu chữ và viền điều khiển (ô nhập, vòng focus) qua plugin kiểm tương phản hoặc script Node.</p></div>
+
+<h3>Bước 4: Sân chơi React + Tailwind trên máy</h3>
+<p>Figma không kiểm được CSS xuống dòng, thứ tự phím Tab hay dấu tiếng Việt trên trình duyệt thật, nên bạn ghép Figma với Vite + React + Tailwind. Xem cách dựng ở <a href="/courses/react/learn?lessonSlug=rx-0-1-cai-dat">React 0.1</a> và <a href="/courses/tailwind-css/learn?lessonSlug=tw-0-3-bon-bo-phan">Tailwind 0.3</a>, hoặc dùng Next.js khi cần App Router hoặc SSR theo <a href="/courses/nextjs/learn?lessonSlug=nextjs-0-2-react-vs-nextjs">Next.js 0.2</a> và <a href="/courses/nextjs/learn?lessonSlug=nextjs-0-3-cai-dat">0.3</a>.</p>
+<pre><code class="language-bash">npm create vite@latest uxui-playground -- --template react-ts
+cd uxui-playground
+npm install &amp;&amp; npm install -D tailwindcss @tailwindcss/vite</code></pre>
+<p>Thêm <code>tailwindcss()</code> (nhập từ <code>@tailwindcss/vite</code>) vào <code>plugins</code> trong <code>vite.config.ts</code>, đặt <code>@import "tailwindcss";</code> đầu <code>src/index.css</code> rồi chạy <code>npm run dev</code>. Thiếu hai bước này thì <code>p-6</code>, <code>gap-3</code> và <code>min-h-11</code> sẽ không có tác dụng.</p>
+<p>Giữ ba hàng rào ở đây. Thứ nhất là <strong>thang 4px</strong>, giống lắp gạch Lego trên một mặt lưới chung để mọi mép tự thẳng hàng: <code>p-6</code> bằng 24px, <code>gap-3</code> bằng 12px (xem <a href="/courses/tailwind-css/learn?lessonSlug=tw-1-1-nhan-bon">Tailwind 1.1</a> và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">Bài 5.3</a>). Thứ hai là nút cao tối thiểu <strong>44px</strong> (<code>min-h-11</code>), cao hơn sàn 24×24px của WCAG 2.2 mục 2.5.8. Thứ ba là kiểm ở bề rộng <strong>390px</strong> lẫn <strong>1280px</strong>.</p>
+<p>Chấm thử bằng script Node, thẻ nháp vướng bốn lỗi: khoảng cách lệch thang 4px, icon lệch cỡ, trộn ba độ dày nét và nút chỉ cao 30px. Thẻ sân chơi dùng bội số 4px, ba icon đều 20px nét 1,75px và nút cao 44px nên đạt trọn vẹn. Kết quả chạy script ở mục gập cuối bài. Lưu thêm <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">bài 12.4 khoá Nền tảng web</a> cho biến CSS và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-2-dung-lai">Bài 11.2</a> để dựng màn hình từ Figma sang React.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chép số lệch thang Figma vào ngoặc vuông Tailwind như <code>p-[13px]</code>.</strong> Khoảng cách tuỳ ý phá vỡ thang 4px và làm các mép lệch nhau. Tìm nhanh lỗi này bằng cách lọc <code>p-[</code> hoặc <code>gap-[</code> trong thư mục component. Gặp số lệch thang, làm tròn về nấc 4px gần nhất (như 12px hay 16px) rồi nhắn designer.</p></div>
+
+<h3>Mô phỏng tương tác: soát và sửa một thẻ bị hỏng</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-0-1-cai-dat.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng: Bàn kiểm tra bộ công cụ UI cho lập trình viên</a></span>
+    <span class="lc-sub">So bản làm vội với bản chuẩn qua phép đo tương phản WCAG thật, độ lệch icon, thang 4px và máy chấm điểm.</span>
+  </span>
+</div>
+<ol>
+  <li>Mở <strong>Bản làm vội (lỗi)</strong> để thấy chữ phụ ở 2,56:1 và nút ở 2,54:1.</li>
+  <li>Đổi icon từ <strong>Trộn cỡ</strong> sang <strong>Iconify (20px)</strong> để độ lệch cỡ giảm từ 7px xuống 0px.</li>
+  <li>Kéo padding giữa <code>13px</code> và <code>24px</code> để xem Tailwind đổi giữa <code>p-[13px]</code> và <code>p-6</code>.</li>
+  <li>Bấm <strong>Thử thách: tự sửa</strong> rồi đạt đủ 5 tiêu chí (tương phản chữ và viền, tương phản nút, icon, thang 4px, nút cao từ 44px) để lấy 5/5. Đồng thời quan sát độ dài dòng ước lượng: với đoạn văn rộng, khoảng 45 tới 75 ký tự mỗi dòng là dễ đọc.</li>
+</ol>
+
+<div class="callout ok">
+  <p><strong>🧪 Thực hành (30 phút): dựng trọn bộ đồ nghề từ đầu tới cuối</strong></p>
+  <p>Xong bài này, bạn có đủ ba sản phẩm: sơ đồ luồng đăng ký khoá học, thẻ đã soát trong Figma và chính thẻ đó chạy trên Vite + React + Tailwind.</p>
+  <ol>
+    <li><strong>Excalidraw:</strong> Vẽ luồng Đăng ký khoá học bốn hộp đen trắng, thêm nhánh mất mạng và hết chỗ rồi xuất ra <code>docs/enrollment-flow.svg</code>.</li>
+    <li><strong>Figma và plugin:</strong> Tạo tài khoản Figma (đăng ký Education nếu đủ điều kiện), cài plugin kiểm tương phản và Iconify, rồi vẽ thẻ rộng 360px có chữ phụ, ba icon cùng bộ, ô nhập email và nút cao 44px, đạt tương phản WCAG AA.</li>
+    <li><strong>Vite + Tailwind:</strong> Dựng dự án Vite React + TypeScript, nối Tailwind trong <code>vite.config.ts</code> và <code>src/index.css</code>, rồi điền chỗ trống <code>___</code> trong <code>src/App.tsx</code>.</li>
+    <li><strong>Tự kiểm:</strong> Mở khung nhìn điện thoại (390px) lẫn máy tính (1280px) và chạy đoạn mã đo dưới đây trong DevTools Console.</li>
+  </ol>
+<pre><code class="language-tsx">// src/App.tsx — điền chỗ trống ___ trước khi mở gợi ý
+import { useState, type FormEvent } from 'react';
+const Icon = ({ d }: { d: string }) =&gt; (
+  &lt;svg width={___} height={___} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={___} aria-hidden="true"&gt;
+    &lt;path d={d} strokeLinecap="round" strokeLinejoin="round" /&gt;
+  &lt;/svg&gt;
+);
+export default function App() {
+  const [email, setEmail] = useState('');
+  const [msg, setMsg] = useState('');
+  const submit = (e: FormEvent&lt;HTMLFormElement&gt;) =&gt; {
+    e.preventDefault();
+    setMsg(email.trim() ? `Đã giữ chỗ cho ${email.trim()}.` : 'Hãy nhập email trước khi đăng ký.');
+  };
+  return (
+    &lt;main className="min-h-screen bg-slate-50 p-4 flex items-center justify-center"&gt;
+      &lt;form onSubmit={submit} className="w-full max-w-sm bg-white border border-slate-200 rounded-xl flex flex-col p-___ gap-___"&gt;
+        &lt;div className="flex justify-between text-sm text-___"&gt;
+          &lt;span className="inline-flex items-center gap-2"&gt;&lt;Icon d="M12 2L2 7l10 5 10-5-10-5z" /&gt;Mục 0&lt;/span&gt;
+          &lt;span className="inline-flex items-center gap-2"&gt;&lt;Icon d="M12 6v6l4 2" /&gt;30 phút&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;h1 className="text-xl font-semibold text-slate-900"&gt;Thiết lập bộ công cụ UI&lt;/h1&gt;
+        &lt;p className="inline-flex items-center gap-2 text-sm text-___"&gt;&lt;Icon d="M20 6L9 17l-5-5" /&gt;Đạt WCAG 2.2 AA&lt;/p&gt;
+        &lt;input type="email" value={email} onChange={(e) =&gt; setEmail(e.target.value)} placeholder="sinhvien@truong.edu.vn" aria-label="Email sinh viên" className="min-h-11 px-3 rounded-lg border border-___ bg-white text-slate-900" /&gt;
+        &lt;button type="submit" className="min-h-___ px-4 rounded-lg bg-___ text-white font-semibold cursor-pointer"&gt;Đăng ký giữ chỗ&lt;/button&gt;
+        {msg &amp;&amp; &lt;p role="status" className="text-sm text-slate-700"&gt;{msg}&lt;/p&gt;}
+      &lt;/form&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+<pre><code class="language-javascript">const btn = document.querySelector('button');
+const h = btn ? Math.round(btn.getBoundingClientRect().height) : 0;
+console.log({ buttonHeightPx: h, targetOk: h &gt;= 44, noOverflow: document.documentElement.scrollWidth &lt;= document.documentElement.clientWidth });</code></pre>
+  <p><strong>Đạt khi:</strong> <code>docs/enrollment-flow.svg</code> có bốn hộp chính và ít nhất hai nhánh lỗi (mất mạng, hết chỗ). Thẻ Figma rộng 360px, dùng một bộ Iconify, nút cao tối thiểu 44px, đạt tương phản chữ từ 4,5:1 và viền ô nhập từ 3:1 so với nền. Mã Vite không dùng ngoặc vuông khoảng cách (<code>p-[</code>, <code>gap-[</code>), bấm nút hiện phản hồi ngay, và Console in <code>targetOk: true</code> và <code>noOverflow: true</code> ở bề rộng 390px và 1280px.</p>
+</div>
+
+<details><summary>Nấc 1: hỏi ngược</summary><p>Chữ phụ và viền ô nhập đã tách sáng rõ khỏi nền trắng, còn chữ trắng đã nổi rõ trên nền nút chưa? Khoảng đệm, khoảng cách dọc và chiều cao nút đã bám chung một bước lưới chưa? Ba icon có cùng cỡ vuông và độ dày nét không?</p></details>
+
+<details><summary>Nấc 2: chỉ hướng</summary><p>Kiểm lại phần nối Tailwind trong tệp cấu hình Vite và tệp CSS gốc để biên dịch lớp. Lấy số pixel Figma chia cho bước lưới cơ sở thay vì gõ ngoặc vuông. Chọn sắc xám đậm hơn cho chữ phụ và viền ô nhập, màu xanh đậm cho nút, rồi khoá một cỡ icon kèm một độ dày nét đồng nhất.</p></details>
+
+<details><summary>Nấc 3: chỉ dòng</summary><p>Thêm <code>tailwindcss()</code> từ <code>@tailwindcss/vite</code> vào <code>plugins</code> trong <code>vite.config.ts</code> và đặt <code>@import "tailwindcss";</code> ở đầu <code>src/index.css</code>. Trong <code>Icon</code> điền <code>width={20}</code>, <code>height={20}</code>, <code>strokeWidth={1.75}</code>. Trên <code>&lt;form&gt;</code> điền <code>p-6</code>, <code>gap-3</code>. Hai chỗ chữ phụ dùng <code>text-slate-600</code>, viền ô nhập dùng <code>border-slate-500</code>, còn nút dùng <code>min-h-11</code> và <code>bg-blue-700</code>.</p></details>
+
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><p>Tệp <code>docs/enrollment-flow.svg</code> nối bốn hộp (Trang khoá học, Nhập email, Xác nhận, Hoàn tất) kèm nhánh Mất mạng và Hết chỗ. Thẻ Figma rộng 360px dùng padding 24px, gap 12px, nút cao 44px, ba icon Lucide 20px nét 1,75px và bộ màu đạt chuẩn khớp <code>src/App.tsx</code>:</p>
+<pre><code class="language-tsx">import { useState, type FormEvent } from 'react';
+const Icon = ({ d }: { d: string }) =&gt; (
+  &lt;svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} aria-hidden="true"&gt;
+    &lt;path d={d} strokeLinecap="round" strokeLinejoin="round" /&gt;
+  &lt;/svg&gt;
+);
+export default function App() {
+  const [email, setEmail] = useState('');
+  const [msg, setMsg] = useState('');
+  const submit = (e: FormEvent&lt;HTMLFormElement&gt;) =&gt; {
+    e.preventDefault();
+    setMsg(email.trim() ? `Đã giữ chỗ cho ${email.trim()}.` : 'Hãy nhập email trước khi đăng ký.');
+  };
+  return (
+    &lt;main className="min-h-screen bg-slate-50 p-4 flex items-center justify-center"&gt;
+      &lt;form onSubmit={submit} className="w-full max-w-sm bg-white border border-slate-200 rounded-xl flex flex-col p-6 gap-3"&gt;
+        &lt;div className="flex justify-between text-sm text-slate-600"&gt;
+          &lt;span className="inline-flex items-center gap-2"&gt;&lt;Icon d="M12 2L2 7l10 5 10-5-10-5z" /&gt;Mục 0&lt;/span&gt;
+          &lt;span className="inline-flex items-center gap-2"&gt;&lt;Icon d="M12 6v6l4 2" /&gt;30 phút&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;h1 className="text-xl font-semibold text-slate-900"&gt;Thiết lập bộ công cụ UI&lt;/h1&gt;
+        &lt;p className="inline-flex items-center gap-2 text-sm text-slate-600"&gt;&lt;Icon d="M20 6L9 17l-5-5" /&gt;Đạt WCAG 2.2 AA&lt;/p&gt;
+        &lt;input type="email" value={email} onChange={(e) =&gt; setEmail(e.target.value)} placeholder="sinhvien@truong.edu.vn" aria-label="Email sinh viên" className="min-h-11 px-3 rounded-lg border border-slate-500 bg-white text-slate-900" /&gt;
+        &lt;button type="submit" className="min-h-11 px-4 rounded-lg bg-blue-700 text-white font-semibold cursor-pointer"&gt;Đăng ký giữ chỗ&lt;/button&gt;
+        {msg &amp;&amp; &lt;p role="status" className="text-sm text-slate-700"&gt;{msg}&lt;/p&gt;}
+      &lt;/form&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></details>
+
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>min-h-11</code> ở nút thành <code>h-[30px]</code> và <code>bg-blue-700</code> thành <code>bg-blue-400</code> trong <code>src/App.tsx</code>. Lưu tệp, xem ở bề rộng 390px rồi chạy lại đoạn mã Console: nút thấp hẳn đi, chữ trắng nhạt nhoà và <code>targetOk</code> đổi thành <code>false</code> với <code>buttonHeightPx: 30</code>. Thử bỏ trống email rồi bấm nút để thấy dòng nhắc, sau đó trả lại lớp cũ.</p>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Tỉ lệ tương phản theo công thức W3C WCAG 2.2:</p>
+<div class="out">Trước khi sửa | chữ phụ (#94a3b8 trên #ffffff): 2,56:1 (cần 4,5:1, trượt)
+Trước khi sửa | chữ nút (#ffffff trên #60a5fa): 2,54:1 (cần 4,5:1, trượt)
+Trước khi sửa | viền ô nhập (#cbd5e1 trên #ffffff): 1,48:1 (cần 3,0:1, trượt)
+Sau khi sửa   | chữ phụ (#475569 trên #ffffff): 7,58:1 (cần 4,5:1, đạt)
+Sau khi sửa   | chữ nút (#ffffff trên #1d4ed8): 6,70:1 (cần 4,5:1, đạt)
+Sau khi sửa   | viền ô nhập (#64748b trên #ffffff): 4,76:1 (cần 3,0:1, đạt)</div>
+<p>Kết quả chạy script Node chấm hai thẻ mẫu:</p>
+<div class="out">Thẻ nháp (chưa dùng bộ công cụ)
+  khoảng cách  : 13px, 19px, 7px, 22px (4 giá trị lệch thang 4px)
+  icon         : cỡ 15px, 22px, 19px và nét 1,2px, 2px, 2,5px
+  chiều cao nút: 30px (thấp hơn 44px)
+  kết quả      : chưa đạt, 4 lỗi: lệch thang 4px (13px, 19px, 7px, 22px), lệch cỡ icon (15px đến 22px), trộn 3 độ dày nét, nút cao 30px, thấp hơn 44px
+Thẻ sân chơi (sau khi dùng bộ công cụ)
+  khoảng cách  : 16px, 12px, 8px, 24px (đúng thang 4px)
+  icon         : cỡ 20px, 20px, 20px và nét 1,75px, 1,75px, 1,75px
+  chiều cao nút: 44px (đạt mức 44px)
+  kết quả      : đạt, 0 lỗi</div>
+</details>
+
+<h3>Hỏi đáp đi làm: câu bạn sẽ hay gặp</h3>
+<p><strong>1. "Biết React rồi sao phải mất 10 phút vẽ Excalidraw?"</strong><br>
+Trả lời: "Xoá hộp trên Excalidraw mất hai giây, sửa ba component mất cả tiếng. Vẽ nháp giúp lộ sớm trạng thái rỗng và lỗi trước khi code."</p>
+<p><strong>2. "Thiết kế để chữ <code>#94a3b8</code> trên nền trắng, code y nguyên?"</strong><br>
+Trả lời: "Không, mình đo trước. Mức 2,56:1 trượt WCAG AA (4,5:1), nên mình đề xuất <code>#475569</code> đạt 7,58:1 cho designer duyệt."</p>
+<p><strong>Câu tiếng Anh dùng khi bình luận Figma hoặc PR review:</strong><br>
+<em>"Quick accessibility check on the secondary label: #94a3b8 on white measures 2.56:1, below WCAG AA (4.5:1). Would #475569 work so it stays muted and passes at 7.58:1?"</em></p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Excalidraw</span><span class="v">Bảng trắng trình duyệt để vẽ nhanh luồng người dùng và khung dây đen trắng.</span></div>
+  <div class="kv"><span class="k">Figma Education</span><span class="v">Gói miễn phí cho sinh viên và giảng viên đã xác minh, mở thư viện nhóm và Dev Mode.</span></div>
+  <div class="kv"><span class="k">Contrast ratio</span><span class="v">Tỉ lệ tương phản độ sáng giữa màu chữ và nền, từ 1:1 tới 21:1.</span></div>
+  <div class="kv"><span class="k">WCAG 2.2 AA</span><span class="v">Ngưỡng thực tế: 4,5:1 cho chữ thường, 3:1 cho chữ lớn và phần hình ảnh nhận diện thành phần điều khiển hoặc trạng thái UI.</span></div>
+  <div class="kv"><span class="k">Iconify</span><span class="v">Plugin và hệ sinh thái gom các bộ icon SVG mã nguồn mở đồng nhất.</span></div>
+  <div class="kv"><span class="k">4px spacing scale</span><span class="v">Thang bội số 4px (4, 8, 12, 16, 24, 32) dùng chung giữa Figma và Tailwind.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Đi đúng bốn bước: Excalidraw, Figma, plugin kiểm tương phản và Iconify, rồi React + Tailwind.</li>
+  <li>Giữ bước Excalidraw trong 10 tới 15 phút, vẽ đen trắng kèm ít nhất 2 nhánh lỗi.</li>
+  <li>Dùng Figma Starter cho bản nháp cá nhân, hoặc xác minh lấy gói Education (mở thư viện nhóm và Dev Mode).</li>
+  <li>Cài hai plugin: kiểm tương phản (4,5:1 chữ thường, 3:1 UI) và một bộ Iconify cỡ 16px, 20px, 24px.</li>
+  <li>Kiểm màn hình dựng bằng Vite: khoảng cách theo thang 4px, nút cao tối thiểu 44px, xem ở bề rộng 390px và 1280px.</li>
+</ul>
+
+<p><strong>Tài liệu chính thức:</strong> Figma Help (<code>help.figma.com</code>, <code>figma.com/pricing</code>, <code>figma.com/education</code>), W3C WCAG 2.2 (<code>w3.org</code>), Excalidraw (<code>excalidraw.com</code>), Iconify (<code>iconify.design</code>), Vite (<code>vite.dev</code>), Tailwind CSS (<code>tailwindcss.com</code>).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-0-2-mat-nhin">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài kế tiếp: 0.2 Luyện mắt</span><span class="lc-sub">Tìm 10 lỗi trên màn hình bạn từng làm và sửa lại trong 30 phút</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

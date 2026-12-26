@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10.2 · Phân tích kết quả &amp; ưu tiên sửa</title>
+<meta name="tieu-de-en" content="10.2 · Usability Triage & One-Page Report Workbench">
+<meta name="tieu-de-vi" content="10.2 · Phân tích kết quả & ưu tiên sửa">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .an{display:none}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .san{overflow-wrap:break-word}
+  select{max-width:100%;min-width:0}
+  .hang-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:0 0 var(--s4)}
+  .hang-nut button{max-width:100%;white-space:normal;padding:var(--s2) var(--s4);line-height:1.35}
+  .dieu-khien.tren{align-items:start;margin-bottom:var(--s4)}
+  .dieu-khien.tren label{min-width:0;max-width:100%;flex:1 1 200px;overflow-wrap:break-word}
+  #kieu-xep,.dong-cau select{width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}
+  .nhom-tach.hai > div,.dong-thu > *,.dong-cau > *,.moc-clip li > span{min-width:0;overflow-wrap:break-word}
+  .chi-so{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));padding:var(--s3) 0;border-top:1px solid var(--ke);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+  .chi-so .o{display:grid;gap:2px}
+  .chi-so .nhan{font-size:var(--c1);color:var(--phu)}
+  .chi-so .gia{font-size:var(--c4);line-height:1.2}
+  .nhom-tach{border-top:1px solid var(--ke);padding-top:var(--s4);margin-top:var(--s5)}
+  .hang-chon{cursor:pointer}
+  .hang-chon[data-chon="true"] td{background:var(--nhan-nen)}
+  .o-nguoi{display:flex;gap:var(--s1);flex-wrap:nowrap}
+  .nut-p{min-width:44px;min-height:44px;padding:0;font-size:var(--c1);font-weight:600;border-radius:6px}
+  .nut-p[aria-pressed="true"]{background:var(--nhan);border-color:var(--nhan);color:var(--mat)}
+  .chon-sev{min-height:44px;min-width:68px;padding:0 var(--s2)}
+  .nhan-muc{display:inline-block;padding:2px 8px;border-radius:6px;font-size:var(--c1);font-weight:650;font-variant-numeric:tabular-nums}
+  .muc-p0{background:var(--canh-nen);color:var(--canh)}
+  .muc-p1{background:var(--vang-nen);color:var(--vang)}
+  .muc-p2,.muc-p3{background:var(--ma);color:var(--phu)}
+  .trang-thai-in{color:var(--nhan);font-weight:600}
+  .trang-thai-out{color:var(--phu)}
+  .thanh-tien{position:relative;height:10px;background:var(--ma);border-radius:999px;overflow:hidden;margin:var(--s2) 0 var(--s3)}
+  .thanh-chay{height:100%;width:0%;background:var(--nhan);transition:width .25s ease}
+  .moc-clip{list-style:none;padding:0;margin:0 0 var(--s3);display:grid;gap:var(--s2)}
+  .moc-clip li{display:flex;gap:var(--s3);align-items:baseline;padding:var(--s1) var(--s2);border-radius:6px}
+  .moc-clip li[data-dang="true"]{background:var(--nhan-nen);font-weight:600}
+  .bao-cao-pre{white-space:pre-wrap;overflow-wrap:break-word;max-width:100%;font-size:var(--c1);line-height:1.55;margin-bottom:var(--s3)}
+  .danh-sach-thu{display:grid;gap:var(--s3);margin:var(--s3) 0 var(--s4)}
+  .dong-thu{display:grid;grid-template-columns:auto 1fr auto;gap:var(--s3);align-items:center;padding:var(--s2) 0;border-bottom:1px solid var(--ke)}
+  .nut-chon-thu{min-width:44px;min-height:44px;padding:0 var(--s3)}
+  .cau-hoi-muc{display:grid;gap:var(--s3);margin:var(--s3) 0 var(--s4)}
+  .dong-cau{display:grid;grid-template-columns:1fr auto;gap:var(--s3);align-items:center;padding:var(--s2) 0;border-bottom:1px solid var(--ke)}
+  @media (max-width:600px){
+    .dong-thu,.dong-cau{grid-template-columns:1fr}
+    .o-nguoi{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-2-phan-tich"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1><span data-en>Usability Triage &amp; One-Page Report</span><span data-vi>Phân loại lỗi test &amp; báo cáo một trang</span></h1>
+<p class="phu">
+  <span data-en>Compare gut-feeling triage against Severity x Frequency on five real checkout sessions, inspect 15-45s video proof, and pass the sprint challenge.</span>
+  <span data-vi>So sánh xếp lỗi theo cảm tính với Mức nghiêm trọng x Tần suất trên năm buổi test thanh toán, xem clip 15-45 giây và vượt thử thách sprint.</span>
+</p>
+
+<section class="san" aria-labelledby="tieu-de-san">
+  <h2 id="tieu-de-san" class="sr-only"><span data-en>Triage workbench</span><span data-vi>Bàn phân loại lỗi</span></h2>
+
+  <div class="hang-nut" role="group" aria-label="Triage mode presets">
+    <button id="che-do-hong" type="button" aria-pressed="false">
+      <span data-en>Broken: loudest voice &amp; quick tweaks</span>
+      <span data-vi>Hỏng: theo cảm tính &amp; việc dễ</span>
+    </button>
+    <button id="che-do-sua" type="button" aria-pressed="true">
+      <span data-en>Fixed: Severity x Frequency</span>
+      <span data-vi>Đã sửa: Mức nghiêm trọng x Tần suất</span>
+    </button>
+    <button id="dat-lai" type="button">
+      <span data-en>Reset 5-user data</span>
+      <span data-vi>Đặt lại dữ liệu 5 người</span>
+    </button>
+  </div>
+
+  <div class="dieu-khien tren">
+    <label for="ngan-sach">
+      <span><span data-en>Sprint budget:</span><span data-vi>Ngân sách sprint:</span> <strong id="hien-ngan-sach" class="so">2,0</strong> <span data-en>dev-days</span><span data-vi>ngày công</span></span>
+      <input id="ngan-sach" type="range" min="0.5" max="4" step="0.5" value="2">
+    </label>
+    <label for="kieu-xep">
+      <span data-en>Sorting rule</span><span data-vi>Cách sắp xếp</span>
+      <select id="kieu-xep">
+        <option value="score"></option>
+        <option value="loudest"></option>
+        <option value="easiest"></option>
+        <option value="ratio"></option>
+      </select>
+    </label>
+  </div>
+
+  <div id="tom-tat-ket" class="ket" role="status" aria-live="polite"></div>
+
+  <div class="chi-so" aria-label="Live triage metrics">
+    <div class="o"><span class="nhan"><span data-en>Blockers cleared (Sev 4)</span><span data-vi>Lỗi chặn đã sửa (Mức 4)</span></span><span id="m-chan" class="gia so">1 / 1</span></div>
+    <div class="o"><span class="nhan"><span data-en>Weighted pain cleared</span><span data-vi>Điểm vướng đã dọn</span></span><span id="m-diem" class="gia so">82,5%</span></div>
+    <div class="o"><span class="nhan"><span data-en>Sprint effort used</span><span data-vi>Ngày công đã dùng</span></span><span id="m-ngay" class="gia so">2,0 / 2,0</span></div>
+    <div class="o"><span class="nhan"><span data-en>Pain cleared per dev-day</span><span data-vi>Điểm dọn / ngày công</span></span><span id="m-hieu" class="gia so">16,5</span></div>
+  </div>
+
+  <p class="phu">
+    <span data-en>Click any row to load its clip timeline below, then press play. Toggle P1-P5 or Severity (1-4) to watch scores, sprint picks, and the one-page report update live.</span>
+    <span data-vi>Bấm một hàng để xem các mốc clip bên dưới rồi bấm nút chạy. Bật/tắt P1-P5 hoặc đổi Mức (1-4) để xem điểm, gói sprint và báo cáo một trang tự cập nhật.</span>
+  </p>
+
+  <div class="cuon">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th><span data-en>Observed issue</span><span data-vi>Quan sát thật</span></th>
+          <th><span data-en>Sev (1-4)</span><span data-vi>Mức (1-4)</span></th>
+          <th><span data-en>Participants (P1-P5)</span><span data-vi>Người thử (P1-P5)</span></th>
+          <th><span data-en>Score</span><span data-vi>Điểm</span></th>
+          <th><span data-en>Effort</span><span data-vi>Công</span></th>
+          <th><span data-en>Tier</span><span data-vi>Mức ưu tiên</span></th>
+          <th><span data-en>Sprint</span><span data-vi>Sprint</span></th>
+        </tr>
+      </thead>
+      <tbody id="bang-loi"></tbody>
+    </table>
+  </div>
+
+  <div class="nhom-tach hai">
+    <div>
+      <h3><span data-en>Evidence clip timeline</span><span data-vi>Các mốc clip bằng chứng</span></h3>
+      <p id="clip-tieu-de" class="so"></p>
+      <p id="clip-mo-ta" class="phu"></p>
+      <div class="thanh-tien" aria-hidden="true"><div id="thanh-chay" class="thanh-chay"></div></div>
+      <ol id="moc-clip" class="moc-clip"></ol>
+      <div class="hang-nut">
+        <button id="nut-chay-clip" type="button" class="chinh">
+          <span data-en>Play clip timeline</span>
+          <span data-vi>Chạy các mốc clip</span>
+        </button>
+        <button id="nut-buoc-clip" type="button">
+          <span data-en>Next timestamp</span>
+          <span data-vi>Mốc tiếp theo</span>
+        </button>
+      </div>
+      <p id="clip-quyet-dinh" class="phu"></p>
+    </div>
+
+    <div>
+      <h3><span data-en>Live one-page report</span><span data-vi>Báo cáo một trang trực tiếp</span></h3>
+      <p id="suc-khoe-bao-cao" class="phu"></p>
+      <pre id="bao-cao-md" class="bao-cao-pre"></pre>
+      <div class="hang-nut">
+        <button id="nut-chep" type="button">
+          <span data-en>Copy Markdown report</span>
+          <span data-vi>Chép báo cáo Markdown</span>
+        </button>
+        <span id="bao-chep" class="phu" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-thu-thach">
+  <h2 id="tieu-de-thu-thach"><span data-en>Sprint Triage Challenge (auto-graded)</span><span data-vi>Thử thách phân loại sprint (máy chấm ngay)</span></h2>
+  <p class="phu">
+    <span data-en>Your team has 2.0 dev-days before Friday's release. Pick the issues to ship this sprint (toggle Include), classify the 3 items below, then click Grade.</span>
+    <span data-vi>Nhóm bạn có đúng 2,0 ngày công trước giờ phát hành thứ Sáu. Hãy chọn các lỗi cần sửa trong sprint này, gắn mức ưu tiên cho 3 trường hợp bên dưới rồi bấm Chấm điểm.</span>
+  </p>
+
+  <div id="danh-sach-thu" class="danh-sach-thu"></div>
+  <p class="phu"><span data-en>Selected effort:</span><span data-vi>Tổng ngày công đã chọn:</span> <strong id="thu-ngay" class="so">0,0</strong> / <strong id="thu-han" class="so">2,0</strong> <span data-en>dev-days</span><span data-vi>ngày công</span></p>
+
+  <div class="nhom-tach">
+    <h3><span data-en>Assign the right tier (P0, P1, or P2/P3)</span><span data-vi>Gắn đúng mức ưu tiên (P0, P1 hay P2/P3)</span></h3>
+    <div id="cau-hoi-muc" class="cau-hoi-muc"></div>
+  </div>
+
+  <div class="hang-nut">
+    <button id="nut-cham" type="button" class="chinh">
+      <span data-en>Grade my triage</span>
+      <span data-vi>Chấm điểm phân loại</span>
+    </button>
+    <button id="nut-lam-lai-thu" type="button">
+      <span data-en>Clear challenge</span>
+      <span data-vi>Làm lại thử thách</span>
+    </button>
+  </div>
+  <div id="ket-qua-thu" class="ket an" role="status" aria-live="polite"></div>
+</section>
+</main>
+<script>
+(() => {
+  const DEFAULT_FINDINGS = [
+    {
+      id: 'F1',
+      en: 'Greyed-out Submit button looks frozen; no error hint',
+      vi: 'Nút Gửi bị làm mờ như treo, không hiện lỗi',
+      severity: 4,
+      users: [1, 1, 0, 1, 1],
+      effort: 0.5,
+      loudRank: 3,
+      clipCode: 'P2 04:12-04:39 (27s)',
+      fixEn: 'Keep Submit enabled (6.20:1 AA), show inline error (5.58:1), focus first invalid input.',
+      fixVi: 'Giữ nút Gửi bấm được (6,20:1 AA), hiện lỗi ngay dưới ô (5,58:1), đưa focus về ô sai.',
+      owner: 'FE (Minh)',
+      moments: [
+        { t: '00:04', en: 'P2 completes name & email, leaves phone blank.', vi: 'P2 điền tên và email, bỏ trống số điện thoại.' },
+        { t: '00:14', en: 'Clicks grey Submit button three times; nothing reacts.', vi: 'Bấm nút Gửi màu xám ba lần; không có phản hồi.' },
+        { t: '00:23', en: 'Says "Did the site freeze?" and refreshes the page.', vi: 'Hỏi "Trang bị treo à?" rồi tải lại trang.' }
+      ]
+    },
+    {
+      id: 'F2',
+      en: 'Discount code link blends into body text',
+      vi: 'Link nhập mã giảm giá lẫn vào chữ thường',
+      severity: 3,
+      users: [1, 0, 1, 1, 0],
+      effort: 0.5,
+      loudRank: 4,
+      clipCode: 'P3 06:05-06:34 (29s)',
+      fixEn: 'Replace plain grey link with a bordered "Add coupon" button above the total.',
+      fixVi: 'Đổi link chữ xám thành nút có viền "Nhập mã giảm giá" ngay trên tổng tiền.',
+      owner: 'FE (Minh)',
+      moments: [
+        { t: '00:05', en: 'P3 copies promo code and scans the order summary.', vi: 'P3 chép mã khuyến mãi và quét bảng tóm tắt đơn.' },
+        { t: '00:16', en: 'Scrolls down to the footer looking for a coupon box.', vi: 'Cuộn xuống tận chân trang để tìm ô nhập mã.' },
+        { t: '00:26', en: 'Spots tiny grey text after 25 seconds of searching.', vi: 'Tìm suốt 25 giây mới thấy dòng chữ xám nhỏ.' }
+      ]
+    },
+    {
+      id: 'F3',
+      en: 'Confirmation screen hides order code below fold',
+      vi: 'Màn hình xác nhận để mã đơn khuất dưới màn hình',
+      severity: 2,
+      users: [1, 1, 1, 0, 1],
+      effort: 1.0,
+      loudRank: 5,
+      clipCode: 'P1 09:18-09:41 (23s)',
+      fixEn: 'Place order ID and receipt summary in the top 240px of the success view.',
+      fixVi: 'Đưa mã đơn hàng và tóm tắt biên nhận lên vùng 240px đầu tiên.',
+      owner: 'FE (Lan)',
+      moments: [
+        { t: '00:03', en: 'Payment finishes; hero banner fills the laptop viewport.', vi: 'Thanh toán xong; ảnh biểu ngữ chiếm hết màn hình laptop.' },
+        { t: '00:12', en: 'P1 asks "Wait, did my payment actually go through?"', vi: 'P1 hỏi "Khoan, thanh toán đã thành công chưa nhỉ?"' },
+        { t: '00:20', en: 'Scrolls down and finally sees the order number.', vi: 'Cuộn xuống dưới mới thấy mã đơn hàng.' }
+      ]
+    },
+    {
+      id: 'F4',
+      en: 'Footer link shifts 4px on 1440px screen (visible 5/5, 0 stumbled)',
+      vi: 'Liên kết chân trang lệch 4px trên màn 1440px (hiện 5/5 màn, 0 người vướng)',
+      severity: 1,
+      users: [1, 1, 1, 1, 1],
+      effort: 0.25,
+      loudRank: 2,
+      clipCode: 'P5 00:40-00:52 (12s)',
+      fixEn: 'Align footer columns in next visual cleanup sprint (cosmetic only).',
+      fixVi: 'Căn lại cột chân trang ở sprint dọn giao diện sau (lỗi thẩm mỹ).',
+      owner: 'FE (Backlog)',
+      moments: [
+        { t: '00:02', en: 'Page loads on 1440px monitor; last footer link is 4px lower.', vi: 'Trang mở trên màn 1440px; link cuối chân trang thấp hơn 4px.' },
+        { t: '00:07', en: 'P5 scrolls past without noticing or pausing.', vi: 'P5 cuộn qua mà không để ý hay khựng lại.' },
+        { t: '00:11', en: 'Zero impact on task completion or trust.', vi: 'Không ảnh hưởng tới thao tác hay độ tin cậy.' }
+      ]
+    },
+    {
+      id: 'F5',
+      en: 'Move top nav into collapsible left sidebar (wish)',
+      vi: 'Đổi thanh điều hướng sang sidebar trái (ý thích 1 người)',
+      severity: 2,
+      users: [0, 0, 0, 1, 0],
+      effort: 1.75,
+      loudRank: 1,
+      clipCode: 'P4 11:02-11:38 (36s)',
+      fixEn: 'Log in backlog; wait for analytics or more users before rewriting navigation.',
+      fixVi: 'Lưu backlog; chờ thêm dữ liệu trước khi viết lại toàn bộ điều hướng.',
+      owner: 'Product (Backlog)',
+      moments: [
+        { t: '00:06', en: 'P4 finishes all three tasks quickly with top nav.', vi: 'P4 hoàn thành nhanh cả ba nhiệm vụ với thanh trên cùng.' },
+        { t: '00:19', en: 'In debrief, P4 says "Personally I like left sidebars better."', vi: 'Lúc tổng kết, P4 bảo "Cá nhân mình thích sidebar trái hơn."' },
+        { t: '00:33', en: 'No other participant (0/4) had trouble with the top bar.', vi: 'Không ai trong 4 người còn lại gặp khó với thanh trên.' }
+      ]
+    }
+  ];
+
+  const CHALLENGE_ITEMS = [
+    { id: 'C1', sev: 4, freq: 3, effort: 0.5, mustPick: true, en: 'Password reset link returns 404 on mobile Safari (Sev 4, 3/5)', vi: 'Link đặt lại mật khẩu trả về 404 trên Safari di động (Mức 4, 3/5)' },
+    { id: 'C2', sev: 3, freq: 4, effort: 1.0, mustPick: true, en: 'Date picker clears entered time when changing day (Sev 3, 4/5)', vi: 'Chọn lại ngày làm xoá mất giờ đã nhập (Mức 3, 4/5)' },
+    { id: 'C3', sev: 2, freq: 4, effort: 0.5, mustPick: true, en: 'Success toast vanishes in 1.2s before user reads it (Sev 2, 4/5)', vi: 'Thông báo thành công tắt sau 1,2 giây chưa kịp đọc (Mức 2, 4/5)' },
+    { id: 'C4', sev: 1, freq: 5, effort: 0.25, mustPick: false, en: 'Card shadow slightly uneven in dark mode (Sev 1, 5/5)', vi: 'Bóng thẻ hơi lệch nhẹ ở chế độ tối (Mức 1, 5/5)' },
+    { id: 'C5', sev: 2, freq: 1, effort: 1.5, mustPick: false, en: 'One user requested custom theme colours (Sev 2, 1/5)', vi: 'Một người thử muốn có bảng tự pha màu giao diện (Mức 2, 1/5)' }
+  ];
+
+  const TIER_QS = [
+    { id: 'Q1', ans: 'P0', en: 'Checkout crashes for 1/5 users who pay with an international card (Severity 4).', vi: 'Thanh toán sập với 1/5 người dùng thẻ quốc tế (Mức 4).' },
+    { id: 'Q2', ans: 'P1', en: '3/5 users take 40 seconds to find the invoice download button (Severity 3).', vi: '3/5 người mất 40 giây mới tìm thấy nút tải hoá đơn (Mức 3).' },
+    { id: 'Q3', ans: 'P2P3', en: '5/5 screens show a 2px icon misalignment; nobody noticed (Severity 1).', vi: '5/5 màn hình lệch icon 2px nhưng không ai để ý (Mức 1).' }
+  ];
+
+  let findings = clone(DEFAULT_FINDINGS);
+  let lastRows = [];
+  let budget = 2.0;
+  let sortMode = 'score';
+  let selectedId = 'F1';
+  let clipStep = 0;
+  let clipTimer = null;
+  const pickedChallenge = new Set();
+  const tierAnswers = { Q1: '', Q2: '', Q3: '' };
+
+  function clone(x) { return JSON.parse(JSON.stringify(x)); }
+  function loc() { return UX.lang === 'vi' ? 'vi-VN' : 'en-US'; }
+  function fmt(n, dec = 1) { return Number(n).toLocaleString(loc(), { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+  function fmtInt(n) { return Number(n).toLocaleString(loc()); }
+
+  function computeRows() {
+    const rows = findings.map((f) => {
+      const freq = f.users.reduce((a, b) => a + b, 0);
+      const score = f.severity * freq;
+      const perDay = f.effort > 0 ? score / f.effort : 0;
+      const tier = freq === 0 ? '—'
+        : f.severity === 4 || score >= 12 ? 'P0'
+          : score >= 8 ? 'P1' : score >= 5 ? 'P2' : 'P3';
+      return { ...f, freq, score, perDay, tier };
+    });
+    rows.sort((a, b) => {
+      const activeDiff = Number(b.freq > 0) - Number(a.freq > 0);
+      if (activeDiff) return activeDiff;
+      if (sortMode === 'score') {
+        return Number(b.severity === 4) - Number(a.severity === 4) || b.score - a.score || b.perDay - a.perDay;
+      }
+      if (sortMode === 'loudest') return a.loudRank - b.loudRank;
+      if (sortMode === 'easiest') return a.effort - b.effort || a.severity - b.severity;
+      return b.perDay - a.perDay || b.score - a.score;
+    });
+
+    let used = 0;
+    for (const r of rows) {
+      if (r.freq > 0 && used + r.effort <= budget + 1e-9) { r.inSprint = true; used += r.effort; }
+      else r.inSprint = false;
+    }
+    return { rows, used };
+  }
+
+  function renderSelectLabels() {
+    const sel = UX.$('#kieu-xep');
+    const labels = {
+      score: UX.t('P0 first, then Severity x Frequency (recommended)', 'Ưu tiên P0, rồi Mức x Tần suất (nên dùng)'),
+      loudest: UX.t('Loudest voice first (broken)', 'Người nói to trước (hỏng)'),
+      easiest: UX.t('Quickest effort first (cosmetic trap)', 'Việc ngắn nhất trước (bẫy thẩm mỹ)'),
+      ratio: UX.t('Score per dev-day only', 'Chỉ theo Điểm / ngày công')
+    };
+    for (const opt of sel.options) opt.textContent = labels[opt.value];
+    sel.value = sortMode;
+  }
+
+  function renderAll() {
+    renderSelectLabels();
+    UX.$('#hien-ngan-sach').textContent = fmt(budget, 1);
+
+    const { rows, used } = computeRows();
+    lastRows = rows;
+    const totalPain = rows.reduce((s, r) => s + r.score, 0);
+    const clearedPain = rows.filter((r) => r.inSprint).reduce((s, r) => s + r.score, 0);
+    const pct = totalPain > 0 ? (clearedPain / totalPain) * 100 : 0;
+    const totalBlockers = rows.filter((r) => r.severity === 4 && r.freq > 0).length;
+    const clearedBlockers = rows.filter((r) => r.severity === 4 && r.freq > 0 && r.inSprint).length;
+    const painPerDay = used > 0 ? clearedPain / used : 0;
+
+    UX.$('#m-chan').textContent = `${fmtInt(clearedBlockers)} / ${fmtInt(totalBlockers)}`;
+    UX.$('#m-diem').textContent = `${fmt(pct, 1)}%`;
+    UX.$('#m-ngay').textContent = `${fmt(used, 1)} / ${fmt(budget, 1)}`;
+    UX.$('#m-hieu').textContent = fmt(painPerDay, 1);
+
+    const ket = UX.$('#tom-tat-ket');
+    const pickedIds = rows.filter((r) => r.inSprint).map((r) => r.id).join(' + ') || UX.t('None', 'Chưa chọn');
+    const allBlockersFixed = clearedBlockers === totalBlockers;
+    ket.className = 'ket' + (!allBlockersFixed ? ' hong' : pct < 65 ? ' luu-y' : '');
+    if (!allBlockersFixed) {
+      ket.textContent = UX.t(
+        `Blocked release: ${pickedIds} uses ${fmt(used, 1)}d but leaves ${totalBlockers - clearedBlockers} Severity 4 blocker live (only ${fmt(pct, 1)}% of pain cleared).`,
+        `Chưa nên phát hành: chọn ${pickedIds} tốn ${fmt(used, 1)} ngày nhưng vẫn còn ${totalBlockers - clearedBlockers} lỗi chặn mức 4 chưa sửa (chỉ dọn được ${fmt(pct, 1)}% điểm vướng).`
+      );
+    } else {
+      ket.textContent = UX.t(
+        `Sprint ready: ${pickedIds} fits in ${fmt(used, 1)}d, clears all Severity 4 blockers and removes ${fmt(pct, 1)}% of weighted pain (${fmt(painPerDay, 1)} pts/day).`,
+        `Sẵn sàng vào sprint: ${pickedIds} gọn trong ${fmt(used, 1)} ngày, dọn hết lỗi chặn mức 4 và giảm ${fmt(pct, 1)}% tổng điểm vướng (${fmt(painPerDay, 1)} điểm/ngày).`
+      );
+    }
+
+    const tbody = UX.$('#bang-loi');
+    const activeEl = tbody.contains(document.activeElement) ? document.activeElement : null;
+    const focusKey = activeEl?.dataset?.focusKey || '';
+    tbody.innerHTML = '';
+    for (const r of rows) {
+      const tr = document.createElement('tr');
+      tr.className = 'hang-chon';
+      tr.dataset.id = r.id;
+      tr.dataset.chon = String(r.id === selectedId);
+      tr.dataset.focusKey = `row-${r.id}`;
+      tr.tabIndex = 0;
+      tr.addEventListener('click', (e) => {
+        if (e.target.closest('button,select')) return;
+        selectFinding(r.id);
+      });
+      tr.addEventListener('keydown', (e) => {
+        if (e.target.closest('button,select')) return;
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectFinding(r.id); }
+      });
+
+      const tdId = document.createElement('td');
+      tdId.className = 'so';
+      tdId.textContent = r.id;
+
+      const tdTitle = document.createElement('td');
+      tdTitle.textContent = UX.t(r.en, r.vi);
+
+      const tdSev = document.createElement('td');
+      const sevSel = document.createElement('select');
+      sevSel.className = 'chon-sev';
+      sevSel.dataset.focusKey = `sev-${r.id}`;
+      sevSel.setAttribute('aria-label', UX.t(`Severity for ${r.id}`, `Mức nghiêm trọng của ${r.id}`));
+      for (let v = 1; v <= 4; v++) {
+        const o = document.createElement('option');
+        o.value = String(v);
+        o.textContent = String(v);
+        sevSel.append(o);
+      }
+      sevSel.value = String(r.severity);
+      sevSel.addEventListener('change', () => {
+        const item = findings.find((x) => x.id === r.id);
+        item.severity = Number(sevSel.value);
+        renderAll();
+      });
+      tdSev.append(sevSel);
+
+      const tdUsers = document.createElement('td');
+      const wrap = document.createElement('div');
+      wrap.className = 'o-nguoi';
+      r.users.forEach((hit, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'nut-p';
+        b.dataset.focusKey = `p-${r.id}-${idx}`;
+        b.textContent = `P${idx + 1}`;
+        b.setAttribute('aria-pressed', String(hit === 1));
+        b.setAttribute('aria-label', UX.t(`${r.id} participant P${idx + 1}`, `${r.id} người thử P${idx + 1}`));
+        b.addEventListener('click', () => {
+          const item = findings.find((x) => x.id === r.id);
+          item.users[idx] = item.users[idx] ? 0 : 1;
+          renderAll();
+        });
+        wrap.append(b);
+      });
+      tdUsers.append(wrap);
+
+      const tdScore = document.createElement('td');
+      tdScore.className = 'so';
+      tdScore.textContent = `${fmtInt(r.score)} (${r.freq}/5)`;
+
+      const tdEff = document.createElement('td');
+      tdEff.className = 'so';
+      tdEff.textContent = `${fmt(r.effort, 2)}d`;
+
+      const tdTier = document.createElement('td');
+      const badge = document.createElement('span');
+      badge.className = 'nhan-muc ' + (r.freq > 0 ? 'muc-' + r.tier.toLowerCase() : 'muc-p3');
+      badge.textContent = r.tier;
+      tdTier.append(badge);
+
+      const tdSp = document.createElement('td');
+      tdSp.className = r.inSprint ? 'trang-thai-in' : 'trang-thai-out';
+      tdSp.textContent = r.freq === 0
+        ? UX.t('Excluded (0/5)', 'Loại (0/5)')
+        : r.inSprint ? UX.t('In sprint', 'Vào sprint') : UX.t('Deferred', 'Để sau');
+
+      tr.append(tdId, tdTitle, tdSev, tdUsers, tdScore, tdEff, tdTier, tdSp);
+      tbody.append(tr);
+    }
+
+    if (focusKey) {
+      const target = tbody.querySelector(`[data-focus-key="${focusKey}"]`);
+      if (target) target.focus();
+    }
+
+    renderClip(rows);
+    renderReport(rows, used, pct);
+  }
+
+  function selectFinding(id) {
+    stopClip();
+    selectedId = id;
+    clipStep = 0;
+    for (const tr of UX.$('#bang-loi').querySelectorAll('tr')) {
+      tr.dataset.chon = String(tr.dataset.id === selectedId);
+    }
+    renderClip(lastRows);
+  }
+
+  function stopClip() {
+    if (clipTimer) { clearInterval(clipTimer); clipTimer = null; }
+  }
+
+  function renderClip(rows) {
+    const f = rows.find((r) => r.id === selectedId) || rows[0];
+    if (!f) return;
+    UX.$('#clip-tieu-de').textContent = `${f.id} · ${f.clipCode}`;
+    UX.$('#clip-mo-ta').textContent = UX.t(f.en, f.vi);
+    const ol = UX.$('#moc-clip');
+    ol.innerHTML = '';
+    f.moments.forEach((m, i) => {
+      const li = document.createElement('li');
+      li.dataset.dang = String(i === clipStep);
+      li.innerHTML = `<span class="so">${m.t}</span><span>${UX.t(m.en, m.vi)}</span>`;
+      ol.append(li);
+    });
+    const pct = ((clipStep + 1) / f.moments.length) * 100;
+    UX.$('#thanh-chay').style.width = `${pct}%`;
+    UX.$('#clip-quyet-dinh').textContent = UX.t(`Proposed fix (${f.owner}): ${f.fixEn}`, `Hướng sửa (${f.owner}): ${f.fixVi}`);
+  }
+
+  function renderReport(rows, used, pct) {
+    const active = rows.filter((r) => r.freq > 0);
+    const top = active.filter((r) => r.inSprint && (r.tier === 'P0' || r.tier === 'P1'));
+    const deferredHigh = active.filter((r) => !r.inSprint && (r.tier === 'P0' || r.tier === 'P1'));
+    const backlogLow = active.filter((r) => r.tier === 'P2' || r.tier === 'P3');
+
+    const topLines = top.length
+      ? top.map((r) => `- [${r.tier}] ${r.id} (${r.freq}/5, Sev ${r.severity}, ${fmt(r.effort, 2)}d): ${UX.t(r.en, r.vi)} | Clip: ${r.clipCode} | ${UX.t('Fix', 'Sửa')}: ${UX.t(r.fixEn, r.fixVi)} | Owner: ${r.owner}`)
+      : [UX.t('- None (current sorting skipped P0/P1 issues)', '- Chưa có (cách sắp hiện tại đang bỏ sót lỗi P0/P1)')];
+
+    const backlogText = backlogLow.length
+      ? backlogLow.map((r) => r.inSprint ? `${r.id} (${UX.t('in sprint', 'vào sprint')})` : r.id).join(', ')
+      : UX.t('None', 'Không có');
+
+    const lines = [
+      UX.t('# Checkout Usability Test: 1-Page Report', '# Kiểm thử thanh toán: Báo cáo một trang'),
+      UX.t('Context: 5 moderated sessions, 20 min each, staging build v1.4.', 'Bối cảnh: 5 buổi test có điều phối, 20 phút/buổi, bản dựng v1.4.'),
+      UX.t('Worked well: 5/5 picked a course plan in under 25 s; 5/5 understood total price.', 'Làm tốt: 5/5 chọn gói học dưới 25 giây; 5/5 hiểu rõ tổng tiền.'),
+      '',
+      UX.t(`## Top P0/P1 fixes for this ${fmt(budget, 1)}d sprint (${fmt(pct, 1)}% pain cleared)`, `## Lỗi ưu tiên P0/P1 trong sprint ${fmt(budget, 1)} ngày (dọn ${fmt(pct, 1)}% điểm vướng)`),
+      ...topLines,
+      ''
+    ];
+    if (deferredHigh.length) {
+      lines.push(UX.t(
+        `Deferred P0/P1: ${deferredHigh.map((r) => r.id).join(', ')}.`,
+        `Lỗi P0/P1 chưa vào sprint: ${deferredHigh.map((r) => r.id).join(', ')}.`
+      ));
+    }
+    lines.push(
+      UX.t(`Backlog (P2/P3): ${backlogText}.`, `Lưu backlog (P2/P3): ${backlogText}.`),
+      UX.t('Next test: Re-test 3 new users on Friday after fixes deploy.', 'Đợt test tiếp: Kiểm tra lại với 3 người mới vào thứ Sáu sau khi sửa.')
+    );
+    const md = lines.join('\n');
+    UX.$('#bao-cao-md').textContent = md;
+    const words = md.trim().split(/\s+/).length;
+    const secs = top.map((r) => Number(r.clipCode.match(/\((\d+)s\)/)?.[1] ?? 0)).filter((n) => n > 0);
+    const clipSpanEn = secs.length
+      ? (Math.min(...secs) === Math.max(...secs) ? `clip ${secs[0]}s` : `clips ${Math.min(...secs)}-${Math.max(...secs)}s`)
+      : 'no P0/P1 clips';
+    const clipSpanVi = secs.length
+      ? (Math.min(...secs) === Math.max(...secs) ? `clip ${secs[0]} giây` : `clip ${Math.min(...secs)}-${Math.max(...secs)} giây`)
+      : 'chưa có clip P0/P1';
+    const status = top.length === 0
+      ? UX.t('Missing P0/P1 fixes', 'Thiếu lỗi P0/P1')
+      : words <= 350 ? UX.t('PASS (<= 350 words)', 'ĐẠT (<= 350 từ)') : UX.t('Trim shorter', 'Cần rút ngắn');
+    UX.$('#suc-khoe-bao-cao').textContent = UX.t(
+      `Length: ${fmtInt(words)} words · ${top.length} P0/P1 fixes · ${clipSpanEn} · ${status}`,
+      `Độ dài: ${fmtInt(words)} từ · ${top.length} mục P0/P1 · ${clipSpanVi} · ${status}`
+    );
+  }
+
+  function renderChallenge() {
+    const list = UX.$('#danh-sach-thu');
+    const activeEl = list.contains(document.activeElement) ? document.activeElement : null;
+    const focusKey = activeEl?.dataset?.focusKey || '';
+    list.innerHTML = '';
+    let used = 0;
+    for (const item of CHALLENGE_ITEMS) {
+      const on = pickedChallenge.has(item.id);
+      if (on) used += item.effort;
+      const row = document.createElement('div');
+      row.className = 'dong-thu';
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nut-chon-thu';
+      btn.dataset.focusKey = `chal-${item.id}`;
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = on ? UX.t('Included', 'Đã chọn') : UX.t('Include', 'Chọn sửa');
+      btn.addEventListener('click', () => {
+        if (pickedChallenge.has(item.id)) pickedChallenge.delete(item.id);
+        else pickedChallenge.add(item.id);
+        renderChallenge();
+      });
+
+      const txt = document.createElement('div');
+      txt.innerHTML = `<strong>${item.id}:</strong> ${UX.t(item.en, item.vi)}`;
+
+      const eff = document.createElement('div');
+      eff.className = 'so phu';
+      eff.textContent = `${fmt(item.effort, 2)}d`;
+
+      row.append(btn, txt, eff);
+      list.append(row);
+    }
+    if (focusKey) {
+      const target = list.querySelector(`[data-focus-key="${focusKey}"]`);
+      if (target) target.focus();
+    }
+    UX.$('#thu-ngay').textContent = fmt(used, 2);
+    UX.$('#thu-han').textContent = fmt(2.0, 1);
+
+    const qWrap = UX.$('#cau-hoi-muc');
+    qWrap.innerHTML = '';
+    for (const q of TIER_QS) {
+      const row = document.createElement('div');
+      row.className = 'dong-cau';
+      const lbl = document.createElement('label');
+      lbl.htmlFor = `sel-${q.id}`;
+      lbl.textContent = UX.t(q.en, q.vi);
+
+      const sel = document.createElement('select');
+      sel.id = `sel-${q.id}`;
+      const opts = [
+        ['', UX.t('Choose tier...', 'Chọn mức...')],
+        ['P0', UX.t('P0 (Fix before release)', 'P0 (Sửa trước phát hành)')],
+        ['P1', UX.t('P1 (This sprint)', 'P1 (Trong sprint này)')],
+        ['P2P3', UX.t('P2 / P3 (Later / backlog)', 'P2 / P3 (Để sau / backlog)')]
+      ];
+      for (const [val, text] of opts) {
+        const o = document.createElement('option');
+        o.value = val; o.textContent = text;
+        sel.append(o);
+      }
+      sel.value = tierAnswers[q.id];
+      sel.addEventListener('change', () => { tierAnswers[q.id] = sel.value; });
+
+      row.append(lbl, sel);
+      qWrap.append(row);
+    }
+  }
+
+  function gradeChallenge() {
+    let used = 0;
+    for (const item of CHALLENGE_ITEMS) if (pickedChallenge.has(item.id)) used += item.effort;
+    const totalPain = CHALLENGE_ITEMS.reduce((s, x) => s + x.sev * x.freq, 0);
+    const clearedPain = CHALLENGE_ITEMS.filter((x) => pickedChallenge.has(x.id)).reduce((s, x) => s + x.sev * x.freq, 0);
+    const pct = (clearedPain / totalPain) * 100;
+
+    const c1Budget = used > 0 && used <= 2.0 + 1e-9;
+    const c2Blocker = pickedChallenge.has('C1');
+    const pickedTrap = pickedChallenge.has('C4') || pickedChallenge.has('C5');
+    const c3Traps = !pickedTrap && pct >= 80;
+    const c4Tiers = TIER_QS.every((q) => tierAnswers[q.id] === q.ans);
+
+    const score = [c1Budget, c2Blocker, c3Traps, c4Tiers].filter(Boolean).length;
+    const out = UX.$('#ket-qua-thu');
+    out.className = 'ket' + (score === 4 ? '' : score >= 2 ? ' luu-y' : ' hong');
+
+    const notes = [];
+    if (!c1Budget) notes.push(UX.t(`Stay within 2.0d (you picked ${fmt(used, 2)}d).`, `Giữ tổng trong 2,0 ngày (bạn đang chọn ${fmt(used, 2)} ngày).`));
+    if (!c2Blocker) notes.push(UX.t('Include C1: every Severity 4 blocker must ship.', 'Phải chọn C1: mọi lỗi chặn mức 4 đều bắt buộc sửa.'));
+    if (!c3Traps) {
+      if (pickedTrap) {
+        notes.push(UX.t('Skip C4 (cosmetic) and C5 (1/5 wish).', 'Bỏ C4 (thẩm mỹ) và C5 (ý thích 1/5).'));
+      }
+      if (pct < 80) {
+        notes.push(UX.t(`Clear at least 80% of pain by adding the remaining P1 fixes (now ${fmt(pct, 1)}%; C1 + C2 + C3 clears 82.1%).`, `Cần dọn ít nhất 80% điểm vướng bằng cách chọn đủ các lỗi P1 (hiện mới ${fmt(pct, 1)}%; C1 + C2 + C3 dọn 82,1%).`));
+      }
+    }
+    if (!c4Tiers) notes.push(UX.t('Check the 3 tier questions: Sev 4 = P0 even at 1/5; Sev 3 x 3/5 = P1; Sev 1 = P2/P3.', 'Xem lại 3 câu gắn mức: Mức 4 luôn là P0 dù 1/5; Mức 3 x 3/5 = P1; Mức 1 = P2/P3.'));
+
+    out.textContent = score === 4
+      ? UX.t(`4 / 4: Solid triage! C1 + C2 + C3 uses ${fmt(used, 1)}d, clears ${fmt(pct, 1)}% of pain, and every tier rule is right.`, `4 / 4: Chuẩn rồi! C1 + C2 + C3 vừa khít ${fmt(used, 1)} ngày, dọn ${fmt(pct, 1)}% điểm vướng và cả 3 mức ưu tiên đều đúng.`)
+      : `${score} / 4: ${notes.join(' ')}`;
+  }
+
+  addEventListener('DOMContentLoaded', () => {
+    UX.$('#che-do-hong').addEventListener('click', () => {
+      sortMode = 'loudest';
+      budget = 2.0;
+      UX.$('#ngan-sach').value = '2';
+      UX.$('#che-do-hong').setAttribute('aria-pressed', 'true');
+      UX.$('#che-do-sua').setAttribute('aria-pressed', 'false');
+      renderAll();
+    });
+    UX.$('#che-do-sua').addEventListener('click', () => {
+      sortMode = 'score';
+      budget = 2.0;
+      UX.$('#ngan-sach').value = '2';
+      UX.$('#che-do-sua').setAttribute('aria-pressed', 'true');
+      UX.$('#che-do-hong').setAttribute('aria-pressed', 'false');
+      renderAll();
+    });
+    UX.$('#dat-lai').addEventListener('click', () => {
+      findings = clone(DEFAULT_FINDINGS);
+      budget = 2.0;
+      sortMode = 'score';
+      selectedId = 'F1';
+      clipStep = 0;
+      stopClip();
+      UX.$('#ngan-sach').value = '2';
+      UX.$('#che-do-sua').setAttribute('aria-pressed', 'true');
+      UX.$('#che-do-hong').setAttribute('aria-pressed', 'false');
+      renderAll();
+    });
+    UX.$('#ngan-sach').addEventListener('input', (e) => {
+      budget = Number(e.target.value);
+      renderAll();
+    });
+    UX.$('#kieu-xep').addEventListener('change', (e) => {
+      sortMode = e.target.value;
+      UX.$('#che-do-sua').setAttribute('aria-pressed', String(sortMode === 'score'));
+      UX.$('#che-do-hong').setAttribute('aria-pressed', String(sortMode === 'loudest'));
+      renderAll();
+    });
+    UX.$('#nut-buoc-clip').addEventListener('click', () => {
+      stopClip();
+      clipStep = (clipStep + 1) % 3;
+      renderClip(lastRows);
+    });
+    UX.$('#nut-chay-clip').addEventListener('click', () => {
+      stopClip();
+      clipStep = 0;
+      renderClip(lastRows);
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const stepMs = reduce ? 1600 : 1200;
+      clipTimer = setInterval(() => {
+        if (clipStep < 2) { clipStep++; renderClip(lastRows); }
+        else stopClip();
+      }, stepMs);
+    });
+    UX.$('#nut-chep').addEventListener('click', async () => {
+      const txt = UX.$('#bao-cao-md').textContent;
+      try {
+        await navigator.clipboard.writeText(txt);
+        UX.$('#bao-chep').textContent = UX.t('Copied!', 'Đã chép!');
+      } catch {
+        UX.$('#bao-chep').textContent = UX.t('Select the report text above to copy.', 'Hãy bôi đen đoạn báo cáo ở trên để chép.');
+      }
+      setTimeout(() => { UX.$('#bao-chep').textContent = ''; }, 2500);
+    });
+    UX.$('#nut-cham').addEventListener('click', gradeChallenge);
+    UX.$('#nut-lam-lai-thu').addEventListener('click', () => {
+      pickedChallenge.clear();
+      tierAnswers.Q1 = ''; tierAnswers.Q2 = ''; tierAnswers.Q3 = '';
+      UX.$('#ket-qua-thu').className = 'ket an';
+      renderChallenge();
+    });
+
+    UX.khiDoiTieng(() => {
+      renderAll();
+      renderChallenge();
+      if (!UX.$('#ket-qua-thu').classList.contains('an')) gradeChallenge();
+    });
+
+    renderAll();
+    renderChallenge();
+  });
+})();
+</script>
+</body></html>

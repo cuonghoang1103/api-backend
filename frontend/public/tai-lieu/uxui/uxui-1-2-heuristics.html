@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.2 — 10 heuristics khả dụng của Nielsen</title>
+<meta name="tieu-de-en" content="1.2 — Nielsen's 10 usability heuristics">
+<meta name="tieu-de-vi" content="1.2 — 10 heuristics khả dụng của Nielsen">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.lead{color:var(--phu);margin-bottom:var(--s4)}
+.bar{display:grid;gap:var(--s4);grid-template-columns:auto minmax(220px,1fr);align-items:start;padding-bottom:var(--s4);border-bottom:1px solid var(--ke)}
+.presets{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:start}
+.slider-wrap{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu);max-width:360px}
+.slider-head{display:flex;justify-content:space-between;gap:var(--s2);color:var(--chu)}
+.toggles{display:flex;flex-wrap:wrap;gap:var(--s2);padding:var(--s3) 0 var(--s4);border-bottom:1px solid var(--ke)}
+.toggles button{font-size:var(--c1);padding:0 var(--s3)}
+.workspace{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);padding-top:var(--s4);align-items:start}
+.col-right{padding-left:var(--s5);border-left:1px solid var(--ke)}
+.subhead{font-size:var(--c1);text-transform:uppercase;letter-spacing:.04em;color:var(--phu);font-weight:600;margin:0 0 var(--s3)}
+.filter-row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-bottom:var(--s3)}
+.filter-row button{font-size:var(--c1);padding:0 var(--s3)}
+.noise{font-family:var(--mono);font-size:13px;color:var(--phu);margin:0 0 var(--s3);word-break:break-word}
+.field{display:grid;gap:var(--s1);margin-bottom:var(--s3)}
+.field label{font-size:var(--c1);font-weight:600}
+.field input{width:100%}
+.field input[type=email]{font:inherit;color:inherit;min-height:44px;border:1px solid var(--ke);border-radius:8px;background:var(--mat);padding:0 var(--s4)}
+.hint{font-size:var(--c1);color:var(--phu);margin:0}
+.hint.xau{color:#999999}
+@media (prefers-color-scheme:dark){.hint.xau{color:#60696d}}
+.btn-xau{min-height:24px;height:24px;width:24px;padding:0;font-size:12px;line-height:1}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s3)}
+.actions button[aria-busy=true]{opacity:.72;cursor:wait}
+.divider{border:0;border-top:1px solid var(--ke);margin:var(--s4) 0}
+.notes{list-style:none;padding:0;margin:0;display:grid;gap:var(--s2)}
+.note-item{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--ke)}
+.note-item:last-child{border-bottom:0}
+.note-meta{font-size:var(--c1);color:var(--phu);display:block}
+.undo-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2)}
+.metrics{display:grid;gap:var(--s3)}
+.metric-row{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding-bottom:var(--s2);border-bottom:1px solid var(--ke)}
+.metric-row:last-child{border-bottom:0;padding-bottom:0}
+.metric-label{font-size:var(--c1);color:var(--phu)}
+.metric-val{font-size:var(--c2);text-align:right}
+.pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:13px;font-weight:600;background:var(--nhan-nen);color:var(--chu)}
+.pill.bad{background:var(--canh-nen);color:var(--chu)}
+.pill.warn{background:var(--vang-nen);color:var(--chu)}
+.quiz-list{display:grid;gap:0}
+.quiz-row{padding:var(--s4) 0;border-bottom:1px solid var(--ke);display:grid;gap:var(--s3)}
+.quiz-row:first-child{padding-top:0}
+.quiz-row:last-child{border-bottom:0;padding-bottom:0}
+.quiz-controls{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:start}
+.quiz-controls label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+.quiz-controls select{width:100%}
+.quiz-fb{font-size:var(--c1);margin:0}
+.quiz-actions{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--ke)}
+.quiz-result{margin-top:var(--s4)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:780px){
+  .bar{grid-template-columns:1fr}
+  .workspace{grid-template-columns:1fr}
+  .col-right{padding-left:0;border-left:0;padding-top:var(--s4);border-top:1px solid var(--ke)}
+}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-2-heuristics"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+<h1><span data-en>Heuristic Lab: break, measure, and fix</span><span data-vi>Phòng thử nghiệm 10 heuristics: hỏng, đo và sửa</span></h1>
+<p class="lead"><span data-en>Switch between the broken and fixed versions of a course workspace, vary server delay, and watch live usability metrics update as you interact.</span><span data-vi>Chuyển qua lại giữa bản hỏng và bản đã sửa của một góc học tập, kéo độ trễ máy chủ và xem các chỉ số khả dụng thay đổi trực tiếp khi bạn thao tác.</span></p>
+
+<section class="san" aria-labelledby="lab-title">
+  <h2 id="lab-title" class="sr-only"><span data-en>Interactive Heuristic Workspace</span><span data-vi>Khu vực mô phỏng tương tác</span></h2>
+  <div class="bar">
+    <div class="presets" role="group" aria-label="Presets">
+      <button id="btn-broken" type="button"><span data-en>Broken (0/5)</span><span data-vi>Bản hỏng (0/5)</span></button>
+      <button id="btn-fixed" type="button"><span data-en>Fixed (5/5)</span><span data-vi>Bản đã sửa (5/5)</span></button>
+      <button id="btn-reset-lab" type="button"><span data-en>Reset counters</span><span data-vi>Đặt lại số đếm</span></button>
+    </div>
+    <label class="slider-wrap" for="latency-range">
+      <span class="slider-head">
+        <span><span data-en>Simulated server delay</span><span data-vi>Độ trễ máy chủ giả lập</span></span>
+        <span id="latency-out" class="so">1,200 ms</span>
+      </span>
+      <input id="latency-range" type="range" min="50" max="2500" step="50" value="1200">
+    </label>
+  </div>
+
+  <div class="toggles" role="group" aria-label="Heuristic toggles">
+    <button type="button" data-rule="h1" aria-pressed="false"><span data-en>H1 Pending status</span><span data-vi>H1 Trạng thái chờ</span></button>
+    <button type="button" data-rule="h2" aria-pressed="false"><span data-en>H2/H9 Plain error</span><span data-vi>H2/H9 Báo lỗi dễ hiểu</span></button>
+    <button type="button" data-rule="h3" aria-pressed="false"><span data-en>H3 Undo bar</span><span data-vi>H3 Thanh Hoàn tác</span></button>
+    <button type="button" data-rule="h5" aria-pressed="false"><span data-en>H5 Prevent errors</span><span data-vi>H5 Phòng ngừa lỗi</span></button>
+    <button type="button" data-rule="h6" aria-pressed="false"><span data-en>H6/H8 Clear labels</span><span data-vi>H6/H8 Nhãn rõ, tối giản</span></button>
+  </div>
+
+  <div class="workspace">
+    <div class="col-left">
+      <p class="subhead"><span data-en>Live Course Workspace (try clicking)</span><span data-vi>Góc học tập giả lập (hãy bấm thử)</span></p>
+      <div id="filter-row" class="filter-row" role="group" aria-label="Note filters"></div>
+      <p id="noise-line" class="noise"></p>
+
+      <form id="profile-form" novalidate>
+        <div class="field">
+          <label id="email-label" for="email-input"><span data-en>Study email</span><span data-vi>Email học tập</span></label>
+          <input id="email-input" type="text" value="an.nguyen@cuongthai.com" autocomplete="off">
+          <p id="email-hint" class="hint"></p>
+        </div>
+        <div class="actions">
+          <button id="save-btn" class="chinh" type="submit"><span data-en>Save settings</span><span data-vi>Lưu cài đặt</span></button>
+          <button id="bad-email-btn" type="button"><span data-en>Insert bad email</span><span data-vi>Điền email lỗi</span></button>
+        </div>
+      </form>
+      <div id="form-status" class="ket" role="status" aria-live="polite" hidden></div>
+
+      <hr class="divider">
+      <p class="subhead"><span data-en>Saved lesson notes</span><span data-vi>Ghi chú bài học đã lưu</span></p>
+      <div id="undo-region" class="ket luu-y" hidden>
+        <div class="undo-bar">
+          <span><span id="undo-msg" role="status" aria-live="polite"></span> <span id="undo-sec"></span></span>
+          <button id="undo-btn" type="button"><span data-en>Undo</span><span data-vi>Hoàn tác</span></button>
+        </div>
+      </div>
+      <ul id="notes-list" class="notes"></ul>
+    </div>
+
+    <div class="col-right">
+      <p class="subhead"><span data-en>Toggle Status &amp; Live Measurements</span><span data-vi>Trạng thái công tắc &amp; Số đo trực tiếp</span></p>
+      <div id="verdict-banner" class="ket hong" role="status" aria-live="polite"></div>
+      <div class="metrics">
+        <div class="metric-row">
+          <span class="metric-label"><span data-en>Heuristics toggled on</span><span data-vi>Quy tắc đang bật (theo công tắc)</span></span>
+          <span id="m-pass" class="metric-val so">0 / 5</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label"><span data-en>Modeled severity (from toggles, 0 to 4)</span><span data-vi>Điểm giả định theo công tắc (0 tới 4)</span></span>
+          <span id="m-sev" class="metric-val so">3.4 / 4.0</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label"><span data-en>Response bound (H1)</span><span data-vi>Ngưỡng phản hồi (H1)</span></span>
+          <span id="m-bound" class="metric-val"></span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label"><span data-en>Duplicate submits triggered</span><span data-vi>Lần gửi trùng bị kích hoạt</span></span>
+          <span id="m-dups" class="metric-val so">0</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label"><span data-en>Unrecoverable deletions</span><span data-vi>Lần xoá mất không cứu được</span></span>
+          <span id="m-lost" class="metric-val so">0</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label"><span data-en>Live helper contrast (WCAG AA &ge; 4.5:1)</span><span data-vi>Tương phản chữ gợi ý (WCAG AA &ge; 4,5:1)</span></span>
+          <span id="m-contrast" class="metric-val so"></span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label"><span data-en>Smallest measured button height</span><span data-vi>Chiều cao nút nhỏ nhất đo được</span></span>
+          <span id="m-btn" class="metric-val so"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="quiz-title">
+  <h2 id="quiz-title"><span data-en>Mini-challenge: classify 5 audit findings</span><span data-vi>Thử thách nhanh: phân loại 5 lỗi đánh giá</span></h2>
+  <p class="phu"><span data-en>Pick the main violated heuristic and the Nielsen severity rating (1 cosmetic to 4 catastrophe) for each defect, then grade your audit.</span><span data-vi>Chọn heuristic bị vi phạm chính và mức độ nghiêm trọng theo Nielsen (1 thẩm mỹ tới 4 thảm hoạ) cho từng lỗi rồi bấm chấm bài.</span></p>
+  <div id="quiz-list" class="quiz-list"></div>
+  <div class="quiz-actions">
+    <button id="grade-btn" class="chinh" type="button"><span data-en>Grade my audit</span><span data-vi>Chấm bài</span></button>
+    <button id="reset-quiz-btn" type="button"><span data-en>Reset answers</span><span data-vi>Làm lại</span></button>
+  </div>
+  <div id="quiz-result" class="ket quiz-result" role="status" aria-live="polite" hidden></div>
+</section>
+</main>
+<script>
+(() => {
+  const { $, $$, t, khiDoiTieng } = window.UX;
+
+  const INITIAL_NOTES = [
+    { id: 'n1', tag: 'review', en: 'H1: add pending button state past 1 s', vi: 'H1: thêm trạng thái chờ khi quá 1 giây' },
+    { id: 'n2', tag: 'review', en: 'H3: use 8 s Undo instead of confirm popup', vi: 'H3: dùng Hoàn tác 8 giây thay cho hộp thoại hỏi' },
+    { id: 'n3', tag: 'done',   en: 'H5: guard submit handler against double clicks', vi: 'H5: khoá nút gửi để chặn bấm đúp' }
+  ];
+
+  const RULE_SEVERITY = { h1: 3, h2: 3, h3: 4, h5: 4, h6: 3 };
+
+  const state = {
+    rules: { h1: false, h2: false, h3: false, h5: false, h6: false },
+    latency: 1200,
+    filter: 'all',
+    notes: INITIAL_NOTES.map((n) => ({ ...n })),
+    inFlight: 0,
+    duplicates: 0,
+    lostNotes: 0,
+    statusMsg: null,
+    undoStack: [],
+    undoLeft: 0,
+    undoTimer: null,
+    quizGraded: false,
+    quizAnswers: {}
+  };
+
+  const fmt = (n, decimals = 0) =>
+    Number(n).toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+
+  function parseRgb(str) {
+    const m = str.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    return m ? [+m[1], +m[2], +m[3]] : [0, 0, 0];
+  }
+
+  function luminance([r, g, b]) {
+    const c = [r, g, b].map((v) => {
+      const s = v / 255;
+      return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+
+  function measureContrast(fgEl, bgEl) {
+    const fg = parseRgb(getComputedStyle(fgEl).color);
+    const bg = parseRgb(getComputedStyle(bgEl).backgroundColor);
+    const l1 = luminance(fg), l2 = luminance(bg);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function setStatus(kind, render) {
+    state.statusMsg = { kind, render };
+    renderStatus();
+  }
+
+  function renderStatus() {
+    const box = $('#form-status');
+    if (!state.statusMsg) {
+      box.hidden = true;
+      box.textContent = '';
+      return;
+    }
+    box.hidden = false;
+    box.className = 'ket' + (state.statusMsg.kind === 'err' ? ' hong' : state.statusMsg.kind === 'warn' ? ' luu-y' : '');
+    box.textContent = state.statusMsg.render();
+  }
+
+  function emailError(val) {
+    if (!val) {
+      return {
+        en: 'email is empty. Enter an address such as an@example.com.',
+        vi: 'ô email đang trống. Hãy nhập địa chỉ dạng an@example.com.'
+      };
+    }
+    if (!val.includes('@')) {
+      return {
+        en: 'email is missing "@". Enter an address such as an@example.com.',
+        vi: 'email thiếu ký tự "@". Hãy nhập địa chỉ dạng an@example.com.'
+      };
+    }
+    if (val.startsWith('@')) {
+      return {
+        en: 'email needs a name before "@", such as an@example.com.',
+        vi: 'email thiếu phần tên trước "@", ví dụ an@example.com.'
+      };
+    }
+    if (val.indexOf('@') !== val.lastIndexOf('@')) {
+      return {
+        en: 'email can contain only one "@", such as an@example.com.',
+        vi: 'email chỉ được chứa một ký tự "@", ví dụ an@example.com.'
+      };
+    }
+    if (/\s/.test(val)) {
+      return {
+        en: 'email cannot contain spaces. Try an@example.com.',
+        vi: 'email không được chứa khoảng trắng. Ví dụ an@example.com.'
+      };
+    }
+    return {
+      en: 'email needs a valid domain after "@", such as an@example.com.',
+      vi: 'email thiếu tên miền hợp lệ sau "@", ví dụ an@example.com.'
+    };
+  }
+
+  function clearUndo(countAsLost = false) {
+    if (state.undoTimer) clearInterval(state.undoTimer);
+    state.undoTimer = null;
+    if (countAsLost && state.undoStack.length) {
+      state.lostNotes += state.undoStack.length;
+    }
+    state.undoStack = [];
+    state.undoLeft = 0;
+    renderUndo(true);
+  }
+
+  function renderUndo(updateMsg = true) {
+    const box = $('#undo-region');
+    const msg = $('#undo-msg');
+    const sec = $('#undo-sec');
+    if (!state.undoStack.length) {
+      box.hidden = true;
+      msg.textContent = '';
+      sec.textContent = '';
+      return;
+    }
+    box.hidden = false;
+    const top = state.undoStack[state.undoStack.length - 1];
+    const count = state.undoStack.length;
+    if (updateMsg) {
+      const nextMsg = count > 1
+        ? t(
+            `Removed "${top.note.en}" (${fmt(count)} in Undo queue). Restore or press Escape.`,
+            `Đã xoá "${top.note.vi}" (${fmt(count)} mục chờ Hoàn tác). Bấm Hoàn tác hoặc Escape.`
+          )
+        : t(
+            `Removed "${top.note.en}". Restore or press Escape.`,
+            `Đã xoá "${top.note.vi}". Bấm Hoàn tác hoặc Escape.`
+          );
+      if (msg.textContent !== nextMsg) msg.textContent = nextMsg;
+    }
+    sec.textContent = t(`(${fmt(state.undoLeft)} s left)`, `(còn ${fmt(state.undoLeft)} giây)`);
+  }
+
+  function restoreUndo() {
+    if (!state.undoStack.length) return;
+    const { note, index } = state.undoStack.pop();
+    state.notes.splice(Math.min(index, state.notes.length), 0, note);
+    if (!state.undoStack.length) {
+      clearUndo(false);
+    } else {
+      state.undoLeft = 8;
+      renderUndo(true);
+    }
+    setStatus('ok', () => t('Note restored safely (H3).', 'Đã khôi phục ghi chú an toàn (H3).'));
+    renderFilters();
+    renderNotes();
+    renderMetrics();
+  }
+
+  function renderFilters() {
+    const row = $('#filter-row');
+    const items = state.rules.h6
+      ? [
+          ['all', t('All notes', 'Tất cả') + ` (${fmt(state.notes.length)})`],
+          ['review', t('To review', 'Cần ôn')],
+          ['done', t('Done', 'Đã xong')]
+        ]
+      : [
+          ['all', 'M0'],
+          ['review', 'M1'],
+          ['done', 'M2']
+        ];
+    row.innerHTML = '';
+    for (const [key, label] of items) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = label;
+      btn.setAttribute('aria-pressed', state.rules.h6 && state.filter === key ? 'true' : 'false');
+      btn.addEventListener('click', () => {
+        state.filter = key;
+        renderFilters();
+        renderNotes();
+      });
+      row.appendChild(btn);
+    }
+    const noise = $('#noise-line');
+    if (state.rules.h6) {
+      noise.hidden = true;
+      noise.textContent = '';
+    } else {
+      noise.hidden = false;
+      noise.textContent = t(
+        'sys_shard=eu-2 | rev=4092 | flags=0x03 | cache_ttl=19s | schema=v1',
+        'sys_shard=eu-2 | rev=4092 | flags=0x03 | cache_ttl=19s | schema=v1'
+      );
+    }
+  }
+
+  function renderFormState() {
+    const label = $('#email-label');
+    const input = $('#email-input');
+    const hint = $('#email-hint');
+    const save = $('#save-btn');
+    label.classList.toggle('sr-only', !state.rules.h6);
+    hint.classList.toggle('xau', !state.rules.h6);
+    if (state.rules.h5) {
+      input.type = 'email';
+      input.placeholder = 'name@domain.com';
+    } else {
+      input.type = 'text';
+      input.placeholder = t('email', 'email');
+    }
+    if (state.rules.h5 && state.rules.h6) {
+      hint.textContent = t(
+        'Format: name@domain.com. Checked before sending to prevent wasted round trips.',
+        'Định dạng: ten@mien.com. Kiểm trước khi gửi để tránh đợi máy chủ vô ích.'
+      );
+    } else if (state.rules.h5) {
+      hint.textContent = t(
+        'Format: name@domain.com (checked before sending). Hidden label & low contrast (H6/H8 off).',
+        'Định dạng: ten@mien.com (kiểm trước khi gửi). Thiếu nhãn và tương phản kém (tắt H6/H8).'
+      );
+    } else if (state.rules.h6) {
+      hint.textContent = t(
+        'Visible label and AA contrast (H6/H8 on), but no format check before sending (H5 off).',
+        'Đã có nhãn rõ và tương phản AA (bật H6/H8), nhưng chưa kiểm định dạng trước khi gửi (tắt H5).'
+      );
+    } else {
+      hint.textContent = t(
+        'No visible label, low contrast, and no format check before sending (H5/H6/H8 off).',
+        'Thiếu nhãn hiển thị, tương phản kém và không kiểm định dạng trước khi gửi (tắt H5/H6/H8).'
+      );
+    }
+    const busy = state.rules.h1 && state.inFlight > 0;
+    save.disabled = busy;
+    save.setAttribute('aria-busy', busy ? 'true' : 'false');
+    save.textContent = busy
+      ? t('Saving...', 'Đang lưu...')
+      : t('Save settings', 'Lưu cài đặt');
+  }
+
+  function renderNotes() {
+    const list = $('#notes-list');
+    const visible = state.notes.filter((n) => state.filter === 'all' || n.tag === state.filter);
+    list.innerHTML = '';
+    if (!visible.length) {
+      const li = document.createElement('li');
+      li.className = 'phu';
+      li.textContent = state.notes.length
+        ? t('No notes match this filter.', 'Không có ghi chú nào khớp bộ lọc này.')
+        : t('All notes removed. Use "Reset counters" above to restore sample notes.', 'Đã xoá hết ghi chú. Bấm "Đặt lại số đếm" ở trên để khôi phục mẫu.');
+      list.appendChild(li);
+      return;
+    }
+    for (const note of visible) {
+      const li = document.createElement('li');
+      li.className = 'note-item';
+      const left = document.createElement('div');
+      const strong = document.createElement('span');
+      strong.textContent = t(note.en, note.vi);
+      left.appendChild(strong);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = state.rules.h6 ? t('Remove', 'Xoá') : 'X';
+      btn.classList.toggle('btn-xau', !state.rules.h6);
+      btn.setAttribute('aria-label', t(`Remove note: ${note.en}`, `Xoá ghi chú: ${note.vi}`));
+      btn.addEventListener('click', () => removeNote(note.id));
+      li.append(left, btn);
+      list.appendChild(li);
+    }
+  }
+
+  function removeNote(id) {
+    const index = state.notes.findIndex((n) => n.id === id);
+    if (index === -1) return;
+    const [note] = state.notes.splice(index, 1);
+    if (state.rules.h3) {
+      state.undoStack.push({ note, index });
+      state.undoLeft = 8;
+      if (state.undoTimer) clearInterval(state.undoTimer);
+      renderUndo(true);
+      state.undoTimer = setInterval(() => {
+        if (!state.undoStack.length) return;
+        state.undoLeft -= 1;
+        if (state.undoLeft <= 0) {
+          clearUndo(false);
+        } else {
+          renderUndo(false);
+        }
+      }, 1000);
+    } else {
+      state.lostNotes += 1;
+      setStatus('err', () => t(
+        'Note deleted permanently with no Undo (H3 violation).',
+        'Ghi chú bị xoá vĩnh viễn không có Hoàn tác (vi phạm H3).'
+      ));
+    }
+    renderFilters();
+    renderNotes();
+    renderMetrics();
+  }
+
+  function handleSave(e) {
+    e.preventDefault();
+    const val = $('#email-input').value.trim();
+    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+
+    if (state.rules.h5 && !valid) {
+      $('#email-input').focus();
+      const reason = emailError(val);
+      const plain = state.rules.h2;
+      setStatus('err', () => (plain
+        ? t(`Blocked before submit (H5): ${reason.en}`, `Đã chặn trước khi gửi (H5): ${reason.vi}`)
+        : 'ERR_400_CLIENT_PRECHECK_EMAIL'));
+      return;
+    }
+
+    if (state.inFlight > 0) {
+      if (state.rules.h1) return;
+      state.duplicates += 1;
+    }
+
+    state.inFlight += 1;
+    const wait = state.latency;
+    if (state.rules.h1) {
+      setStatus('warn', () => t(
+        `Saving to server (${fmt(wait)} ms delay)... double clicks blocked.`,
+        `Đang lưu lên máy chủ (trễ ${fmt(wait)} ms)... đã khoá bấm đúp.`
+      ));
+    }
+    renderFormState();
+    renderMetrics();
+
+    setTimeout(() => {
+      state.inFlight = Math.max(0, state.inFlight - 1);
+      if (!valid) {
+        const reason = emailError(val);
+        const plain = state.rules.h2;
+        setStatus('err', () => (plain
+          ? t(`Could not save: ${reason.en}`, `Không lưu được: ${reason.vi}`)
+          : 'ERR_422_INVALID_PAYLOAD (field: u_mail_01)'));
+      } else {
+        setStatus('ok', () => t(
+          `Settings saved in ${fmt(wait)} ms.`,
+          `Đã lưu cài đặt sau ${fmt(wait)} ms.`
+        ));
+      }
+      renderFormState();
+      renderMetrics();
+    }, wait);
+  }
+
+  function renderMetrics() {
+    const keys = Object.keys(state.rules);
+    const passed = keys.filter((k) => state.rules[k]).length;
+    const totalSev = keys.reduce((sum, k) => sum + (state.rules[k] ? 0 : RULE_SEVERITY[k]), 0);
+    const meanSev = totalSev / keys.length;
+
+    $('#latency-out').textContent = `${fmt(state.latency)} ms`;
+    $('#m-pass').textContent = `${fmt(passed)} / ${fmt(keys.length)}`;
+    $('#m-sev').textContent = `${fmt(meanSev, 1)} / ${fmt(4, 1)}`;
+    $('#m-dups').textContent = fmt(state.duplicates);
+    $('#m-lost').textContent = fmt(state.lostNotes);
+
+    const boundEl = $('#m-bound');
+    if (state.latency < 100) {
+      boundEl.innerHTML = `<span class="pill">${t('Instant (< 100 ms)', 'Tức thì (< 100 ms)')}</span>`;
+    } else if (state.latency < 1000) {
+      boundEl.innerHTML = `<span class="pill warn">${t('Noticeable (0.1 to 1.0 s)', 'Cảm nhận được (0,1 tới 1,0 s)')}</span>`;
+    } else {
+      const ok = state.rules.h1;
+      boundEl.innerHTML = `<span class="pill ${ok ? '' : 'bad'}">${
+        ok
+          ? t('>= 1 s: pending active', '>= 1 s: đã có trạng thái chờ')
+          : t('>= 1 s: missing pending (H1)', '>= 1 s: thiếu trạng thái chờ (H1)')
+      }</span>`;
+    }
+
+    const ratio = measureContrast($('#email-hint'), $('.san'));
+    $('#m-contrast').textContent = `${fmt(ratio, 2)}:1 (${ratio >= 4.5 ? t('AA pass', 'Đạt AA') : t('Fail', 'Chưa đạt')})`;
+
+    const heights = $$('.col-left button').map((b) => Math.round(b.getBoundingClientRect().height)).filter((h) => h > 0);
+    const minH = heights.length ? Math.min(...heights) : 44;
+    $('#m-btn').textContent = `${fmt(minH)} px`;
+
+    const banner = $('#verdict-banner');
+    if (passed === keys.length) {
+      banner.className = 'ket';
+      banner.textContent = t(
+        'All 5 heuristics active: pending state locks double clicks, errors are plain, and deletes can be undone.',
+        'Đủ 5 quy tắc: trạng thái chờ khoá bấm đúp, lỗi dễ hiểu và thao tác xoá có Hoàn tác.'
+      );
+    } else if (passed === 0) {
+      banner.className = 'ket hong';
+      banner.textContent = t(
+        'Broken mode: click Save twice quickly or delete a note to see usability defects happen live.',
+        'Chế độ hỏng: hãy bấm đúp nút Lưu hoặc xoá một ghi chú để thấy lỗi xảy ra ngay trước mắt.'
+      );
+    } else {
+      banner.className = 'ket luu-y';
+      banner.textContent = t(
+        `${fmt(keys.length - passed)} heuristic gap(s) still open. Toggle the remaining switches to reach 0.0 modeled severity.`,
+        `Còn ${fmt(keys.length - passed)} lỗ hổng heuristic. Bật nốt các công tắc còn lại để kéo điểm giả định về 0,0.`
+      );
+    }
+
+    $$('.toggles button').forEach((b) => {
+      b.setAttribute('aria-pressed', state.rules[b.dataset.rule] ? 'true' : 'false');
+    });
+    $('#btn-broken').setAttribute('aria-pressed', passed === 0 ? 'true' : 'false');
+    $('#btn-fixed').setAttribute('aria-pressed', passed === keys.length ? 'true' : 'false');
+  }
+
+  // Mini-challenge data
+  const QUIZ = [
+    {
+      id: 'q1',
+      en: '1. Clicking "Delete project" removes the database row immediately with zero Undo and no confirmation.',
+      vi: '1. Bấm "Xoá dự án" lập tức xoá dữ liệu vĩnh viễn, không có Hoàn tác lẫn xác nhận.',
+      heur: 'H3',
+      sev: '4',
+      whyEn: 'H3 (User control and freedom), Severity 4 (Catastrophe): irreversible data loss with no escape hatch.',
+      whyVi: 'H3 (Kiểm soát và tự do), Mức 4 (Thảm hoạ): mất dữ liệu vĩnh viễn không có lối thoát.'
+    },
+    {
+      id: 'q2',
+      en: '2. Clicking "Save profile" stays completely idle for 1.8 s, so users click twice and send duplicate requests.',
+      vi: '2. Bấm "Lưu hồ sơ" mà nút đứng im 1,8 giây, khiến người dùng bấm hai lần và gửi trùng request.',
+      heur: 'H1',
+      sev: '3',
+      whyEn: 'H1 (Visibility of system status), Severity 3 (Major): exceeds the 1.0 s threshold without showing a pending state.',
+      whyVi: 'H1 (Hiển thị trạng thái), Mức 3 (Lỗi lớn): vượt mốc 1,0 giây mà không báo đang xử lý.'
+    },
+    {
+      id: 'q3',
+      en: '3. Form rejects a phone input with "ERR_400_REGEX_MISMATCH" and clears every field without saying how to fix it.',
+      vi: '3. Form báo "ERR_400_REGEX_MISMATCH" rồi xoá sạch mọi ô đã nhập mà không chỉ cách sửa.',
+      heur: 'H9',
+      sev: '3',
+      whyEn: 'H9 (Recover from errors), Severity 3 (Major): users cannot diagnose or fix the error and lose their typed input.',
+      whyVi: 'H9 (Chẩn đoán và khắc phục lỗi), Mức 3 (Lỗi lớn): không rõ sai ở đâu và bắt nhập lại từ đầu.'
+    },
+    {
+      id: 'q4',
+      en: '4. Three course cards use three different labels ("Start", "Open", "View") for the exact same action.',
+      vi: '4. Ba thẻ khoá học dùng ba nhãn khác nhau ("Bắt đầu", "Mở", "Xem") cho đúng một hành động.',
+      heur: 'H4',
+      sev: '2',
+      whyEn: 'H4 (Consistency and standards), Severity 2 (Minor): causes brief hesitation without blocking completion.',
+      whyVi: 'H4 (Nhất quán và theo chuẩn), Mức 2 (Lỗi nhỏ): gây phân vân nhẹ nhưng không chặn hoàn thành việc.'
+    },
+    {
+      id: 'q5',
+      en: '5. A footer badge sits 2 px higher than the label next to it without affecting readability or clicks.',
+      vi: '5. Một nhãn ở chân trang bị lệch cao hơn chữ bên cạnh 2 px, không ảnh hưởng việc đọc hay bấm.',
+      heur: 'H8',
+      sev: '1',
+      whyEn: 'H8 (Aesthetic and minimalist design), Severity 1 (Cosmetic): visual polish only; fix if time allows.',
+      whyVi: 'H8 (Thẩm mỹ và tối giản), Mức 1 (Thẩm mỹ): chỉ lệch hình thức nhỏ, sửa khi rảnh.'
+    }
+  ];
+
+  const HEUR_OPTS = [
+    ['', 'Select heuristic', 'Chọn heuristic'],
+    ['H1', 'H1: Visibility of system status', 'H1: Hiển thị trạng thái hệ thống'],
+    ['H3', 'H3: User control and freedom', 'H3: Kiểm soát và tự do'],
+    ['H4', 'H4: Consistency and standards', 'H4: Nhất quán và theo chuẩn'],
+    ['H8', 'H8: Aesthetic and minimalist design', 'H8: Thẩm mỹ và tối giản'],
+    ['H9', 'H9: Help recover from errors', 'H9: Chẩn đoán và khắc phục lỗi']
+  ];
+
+  const SEV_OPTS = [
+    ['', 'Select severity', 'Chọn mức độ'],
+    ['1', '1: Cosmetic', '1: Thẩm mỹ nhẹ'],
+    ['2', '2: Minor', '2: Lỗi nhỏ'],
+    ['3', '3: Major', '3: Lỗi lớn'],
+    ['4', '4: Catastrophe', '4: Thảm hoạ khả dụng']
+  ];
+
+  function renderQuiz() {
+    const host = $('#quiz-list');
+    host.innerHTML = '';
+    for (const q of QUIZ) {
+      const saved = state.quizAnswers[q.id] || { heur: '', sev: '' };
+      const row = document.createElement('div');
+      row.className = 'quiz-row';
+
+      const p = document.createElement('p');
+      p.style.margin = '0';
+      p.textContent = t(q.en, q.vi);
+
+      const controls = document.createElement('div');
+      controls.className = 'quiz-controls';
+
+      const l1 = document.createElement('label');
+      l1.textContent = t('Heuristic', 'Heuristic');
+      const s1 = document.createElement('select');
+      s1.dataset.qid = q.id;
+      s1.dataset.kind = 'heur';
+      for (const [val, en, vi] of HEUR_OPTS) {
+        const o = document.createElement('option');
+        o.value = val;
+        o.textContent = t(en, vi);
+        if (saved.heur === val) o.selected = true;
+        s1.appendChild(o);
+      }
+      s1.addEventListener('change', () => {
+        state.quizAnswers[q.id] = { ...(state.quizAnswers[q.id] || {}), heur: s1.value };
+      });
+      l1.appendChild(s1);
+
+      const l2 = document.createElement('label');
+      l2.textContent = t('Severity (1 to 4)', 'Mức độ (1 tới 4)');
+      const s2 = document.createElement('select');
+      s2.dataset.qid = q.id;
+      s2.dataset.kind = 'sev';
+      for (const [val, en, vi] of SEV_OPTS) {
+        const o = document.createElement('option');
+        o.value = val;
+        o.textContent = t(en, vi);
+        if (saved.sev === val) o.selected = true;
+        s2.appendChild(o);
+      }
+      s2.addEventListener('change', () => {
+        state.quizAnswers[q.id] = { ...(state.quizAnswers[q.id] || {}), sev: s2.value };
+      });
+      l2.appendChild(s2);
+
+      controls.append(l1, l2);
+      row.append(p, controls);
+
+      if (state.quizGraded) {
+        const okH = saved.heur === q.heur;
+        const okS = saved.sev === q.sev;
+        const fb = document.createElement('p');
+        fb.className = 'quiz-fb';
+        const tag = okH && okS
+          ? `<span class="pill">${t('Exact match', 'Đúng cả hai')}</span> `
+          : `<span class="pill ${okH || okS ? 'warn' : 'bad'}">${t('Review', 'Xem lại')}</span> `;
+        fb.innerHTML = tag + t(q.whyEn, q.whyVi);
+        row.appendChild(fb);
+      }
+
+      host.appendChild(row);
+    }
+
+    const res = $('#quiz-result');
+    if (!state.quizGraded) {
+      res.hidden = true;
+      res.textContent = '';
+      return;
+    }
+    let hScore = 0, sScore = 0;
+    for (const q of QUIZ) {
+      const a = state.quizAnswers[q.id] || {};
+      if (a.heur === q.heur) hScore++;
+      if (a.sev === q.sev) sScore++;
+    }
+    const allRight = hScore === QUIZ.length && sScore === QUIZ.length;
+    res.hidden = false;
+    res.className = 'ket' + (allRight ? '' : hScore >= 3 ? ' luu-y' : ' hong');
+    res.textContent = t(
+      `Result: ${fmt(hScore)} / ${fmt(QUIZ.length)} heuristics · ${fmt(sScore)} / ${fmt(QUIZ.length)} severities.${allRight ? ' Clean audit!' : ' Check the notes beside each item.'}`,
+      `Kết quả: ${fmt(hScore)} / ${fmt(QUIZ.length)} heuristic · ${fmt(sScore)} / ${fmt(QUIZ.length)} mức độ.${allRight ? ' Rất chuẩn!' : ' Xem giải thích ngay dưới từng câu.'}`
+    );
+  }
+
+  function renderAll() {
+    renderFilters();
+    renderFormState();
+    renderNotes();
+    renderStatus();
+    renderUndo();
+    renderMetrics();
+    renderQuiz();
+  }
+
+  function bindEvents() {
+    $('#undo-btn').addEventListener('click', restoreUndo);
+
+    $('#btn-broken').addEventListener('click', () => {
+      Object.keys(state.rules).forEach((k) => { state.rules[k] = false; });
+      clearUndo(true);
+      state.statusMsg = null;
+      renderAll();
+    });
+
+    $('#btn-fixed').addEventListener('click', () => {
+      Object.keys(state.rules).forEach((k) => { state.rules[k] = true; });
+      state.statusMsg = null;
+      renderAll();
+    });
+
+    $('#btn-reset-lab').addEventListener('click', () => {
+      state.duplicates = 0;
+      state.lostNotes = 0;
+      state.notes = INITIAL_NOTES.map((n) => ({ ...n }));
+      state.filter = 'all';
+      state.statusMsg = null;
+      clearUndo(false);
+      $('#email-input').value = 'an.nguyen@cuongthai.com';
+      renderAll();
+    });
+
+    $('#latency-range').addEventListener('input', (e) => {
+      state.latency = Number(e.target.value);
+      renderMetrics();
+    });
+
+    $$('.toggles button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.rule;
+        state.rules[k] = !state.rules[k];
+        if (k === 'h3' && !state.rules.h3) clearUndo(true);
+        renderAll();
+      });
+    });
+
+    $('#profile-form').addEventListener('submit', handleSave);
+    $('#bad-email-btn').addEventListener('click', () => {
+      $('#email-input').value = 'an.nguyen@';
+      $('#email-input').focus();
+    });
+
+    $('#grade-btn').addEventListener('click', () => {
+      state.quizGraded = true;
+      renderQuiz();
+    });
+
+    $('#reset-quiz-btn').addEventListener('click', () => {
+      state.quizGraded = false;
+      state.quizAnswers = {};
+      renderQuiz();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!state.undoStack.length) return;
+      const tag = e.target && e.target.tagName;
+      const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        restoreUndo();
+      } else if (!inField && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        restoreUndo();
+      }
+    });
+
+    window.addEventListener('resize', renderMetrics);
+  }
+
+  addEventListener('DOMContentLoaded', () => {
+    bindEvents();
+    khiDoiTieng(renderAll);
+    renderAll();
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,233 @@
+<span class="eyebrow">Chương 4 · Bài 4.3</span>
+<h2>Component, variant và property</h2>
+<p class="lead">Dựng nút dùng lại trong Figma với 6 trạng thái, đổi icon hay vùng nội dung không cần detach, chặn nổ variant nhờ Boolean, Text, Instance swap, và ánh xạ rõ sang props React.</p>
+
+<h3>Cảnh quen thuộc: 18 màn hình, 54 cái nút</h3>
+<p>Quen Auto Layout từ <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-2-figma-co-ban">Bài 4.2</a>, bạn dễ vẽ một nút rồi copy khắp nơi. Hai tuần sau, 18 màn có 54 nút lệch nhau. Nút màn 1 cao 40px. Nút màn 7 bị ép còn 30px trên nền <code>#74b9a0</code>, chữ trắng còn 2,29:1 (rớt WCAG 1.4.3 AA 4,5:1). Nút màn 14 cao 32px, bo góc 12px.</p>
+<p>Đưa cả 54 nút về cao 44px và bo góc 8px tốn 54 lần sửa tay. Giống <a href="/courses/react/learn?lessonSlug=rx-1-1-component">React 1.1</a> tách <code>&lt;Button /&gt;</code> thay vì dán lặp JSX, Figma dùng component.</p>
+
+<h3>Main component, instance và override</h3>
+<p>Component như đồng phục đội bóng. Mẫu gốc định dáng và màu, từng áo trên sân là bản sao, còn tên và số áo giữ nguyên khi đội đổi cổ áo. Ai tự may riêng sẽ lạc tông ngay khi mẫu gốc đổi.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Main component</span><span class="lz-t">Component gốc</span><span class="lz-d">Nguồn chuẩn như <code>function Button(props)</code>. Sửa ở đây thì mọi instance của nó đổi theo. Với Component Set, chọn mọi variant hay gắn biến chung.</span></div>
+<div class="lz-layer"><span class="lz-k">Instance</span><span class="lz-t">Bản thể</span><span class="lz-d">Bản sao liên kết trên màn hình, như <code>&lt;Button /&gt;</code>, kế thừa bố cục và kiểu dáng.</span></div>
+<div class="lz-layer"><span class="lz-k">Override</span><span class="lz-t">Ghi đè cục bộ</span><span class="lz-d">Chữ, icon hay variant đổi riêng cho instance, giữ nguyên khi sửa gốc.</span></div>
+<div class="lz-layer"><span class="lz-k">Detach instance</span><span class="lz-t">Tách rời</span><span class="lz-d">Cắt liên kết thành frame thường, sửa gốc không lan tới nữa.</span></div>
+</div>
+<p>Hai thói quen: <strong>quy tắc số 2</strong> (dùng từ 2 màn trở lên thì tạo main component) và <strong>chỉ override nội dung, không sửa cỡ hay bo góc</strong>.</p>
+
+<h3>Dựng nút đủ 6 trạng thái thật (trước và sau)</h3>
+<p>Nút tốt như phím bảng điều khiển: rõ lúc nghỉ, đổi sắc khi rê, đậm màu khi nhấn, hiện viền khi được focus bằng bàn phím, mờ khi bị khoá và hiện đèn chờ không đổi cỡ. Mọi nút tương tác cần đủ <strong>6 trạng thái</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">Bài 3.3</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Bài 7.2</a>):</p>
+<ul>
+<li><strong>default, hover, active:</strong> nghỉ, rê chuột và đang nhấn. Chữ thường (dưới 24px hoặc đậm dưới 18,66px) cần tương phản tối thiểu <strong>4,5:1</strong> trên nền nút (WCAG 1.4.3 AA). Chữ lớn (từ 24px hoặc đậm từ 18,66px) cần tối thiểu <strong>3:1</strong>.</li>
+<li><strong>focus:</strong> vòng bàn phím <code>:focus-visible</code> dày <strong>3px</strong>, cách mép <strong>2px</strong>, tương phản tối thiểu <strong>3:1</strong> trên nền trang (WCAG 1.4.11).</li>
+<li><strong>disabled và loading:</strong> WCAG 1.4.3 miễn tương phản cho nút vô hiệu, nhưng chữ xám đủ đọc vẫn báo nút khoá. Ở <code>loading</code>, ẩn nhãn bằng <code>opacity: 0</code> dưới vòng xoay (spinner) để giữ bề rộng và tên trình đọc màn hình. Dùng <code>aria-busy="true"</code> kèm <code>aria-disabled="true"</code> thay <code>disabled</code> để giữ focus, rồi chặn click bằng JS.</li>
+</ul>
+<p>Cỡ theo thang 4px: <code>sm</code> cao <strong>36px</strong> (đệm ngang <strong>12px</strong>), <code>md</code> cao <strong>44px</strong> (đệm ngang <strong>16px</strong>, khớp <strong>44pt</strong> Apple HIG, vượt <strong>24x24px</strong> WCAG 2.2 SC 2.5.8 AA), <code>lg</code> cao <strong>52px</strong> (đệm ngang <strong>20px</strong>). Icon <strong>16px</strong> hay <strong>20px</strong>, cách chữ <strong>8px</strong>. So CSS rời với bộ 18 ô màu (3 intent x 6 trạng thái, token: <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">bài 12.4 khoá Nền tảng web</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">Bài 6.2</a>):</p>
+<pre><code class="language-css">/* BEFORE: ad-hoc copies (drifting heights, low contrast, no focus) */
+.btn-save {height:30px; padding:0 10px; background:#74b9a0; color:#fff; border:0; outline:none}
+.btn-delete {height:32px; padding:0 14px; background:#ef6c57; color:#fff; border:0; border-radius:12px}
+.btn-cancel {height:28px; padding:0 8px; background:#f7f6f2; color:#8a918d; border:1px solid #ddd}
+
+/* AFTER: 1 component + 3 intents x 6 states */
+.btn {position:relative; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; min-width:44px; padding:0 16px; border-radius:8px; font:600 16px/1.2 system-ui, sans-serif; border:1px solid var(--bd, transparent); background:var(--bg); color:var(--fg, #fff); cursor:pointer}
+.btn[data-size="sm"] {min-height:36px; padding:0 12px; font-size:14px}
+.btn[data-size="lg"] {min-height:52px; padding:0 20px}
+.btn[data-full="true"] {width:100%; justify-content:center}
+.btn[data-intent="primary"] {--bg:#0f6e56; --hv:#0b5845; --ac:#084234}
+.btn[data-intent="secondary"] {--bg:#fff; --hv:#eeede6; --ac:#e2e1d8; --fg:#1d2320; --bd:#6d7570; --bh:#59625d; --ba:#454d49}
+.btn[data-intent="danger"] {--bg:#a33b1f; --hv:#852f18; --ac:#692412}
+.btn:hover:not(:disabled), .btn[aria-busy="true"]:not(:disabled) {background:var(--hv); border-color:var(--bh, transparent)}
+.btn:active:not(:disabled, [aria-busy="true"]) {background:var(--ac); border-color:var(--ba, transparent)}
+.btn:focus-visible {outline:3px solid #0f6e56; outline-offset:2px}
+.btn:disabled {background:#e6e8e5; color:#59625d; border-color:transparent; cursor:not-allowed}
+.btn[aria-busy="true"] {cursor:progress}
+.btn-content {display:inline-flex; align-items:center; gap:8px}
+.btn[aria-busy="true"] .btn-content {opacity:0}
+.btn-spin {position:absolute; width:16px; height:16px; border:2px solid; border-top-color:transparent; border-radius:50%; animation:btn-spin .8s linear infinite}
+@keyframes btn-spin {to {transform:rotate(360deg)}}</code></pre>
+<p>Số đo cho thấy 3 nút rời chỉ cao 28–32px và rớt 4,5:1. Ở cỡ md, bộ mới cao 44px; chữ ở trạng thái nghỉ, rê, nhấn và đang tải đạt từ 6,20:1. Viền nút phụ đạt 4,74:1 trên nền trắng, vòng focus 5,74:1 trên nền trang. Bảng đủ ở mục "Số đo cho người tò mò".</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ vẽ trạng thái nghỉ và xoá vòng focus.</strong> Nhận ra khi Component Set thiếu <code>focus</code> hay <code>disabled</code>, hoặc CSS đặt <code>outline: none</code> mà không thay thế. Dựng đủ 6 trạng thái trước khi thả instance.</p></div>
+
+<h3>Variant hay Component Property</h3>
+<p>Bốn khái niệm: <strong>Variant</strong> là phiên bản component (<code>primary / md / hover</code>). <strong>Trục</strong> là chiều biến đổi (<code>intent</code>, <code>size</code>, <code>state</code>). <strong>Component Set</strong> là khung gom variant theo trục. <strong>Component Property</strong> (Text, Boolean, Instance swap) sửa chữ, ẩn/hiện lớp hay đổi icon mà không thêm variant.</p>
+<p>Như thực đơn trà sữa: in thẻ cho mọi tổ hợp vị, cỡ ly và 8 topping sẽ kín tường như gom hết vào Variant. Quán giữ món gốc theo vị, cỡ (Variant), ô tích topping (Boolean), chọn loại topping (Instance swap) và tên khách (Text).</p>
+<p>Các trục Variant nhân chéo nhau: 3 intent, 3 cỡ và 6 trạng thái tạo 54 variant. Nhét thêm 2 công tắc icon, 8 icon và <code>fullWidth</code> (Hug hay Fill) vào Variant đẩy số này lên 3.456. Giữ 54 variant cho màu, cỡ, trạng thái, tách icon sang 2 Boolean và 2 Instance swap, thêm 1 Text nhãn, còn toàn chiều rộng đặt <code>Fill container</code> trên từng instance (Boolean Figma chỉ ẩn/hiện lớp, không đổi chiều rộng). Cách này giảm 64 lần số variant. Riêng việc đổi bo góc 18 màn giảm từ 54 lần xuống 1 là nhờ dùng instance liên kết với Component Set hoặc biến chung.</p>
+<table>
+<thead><tr><th>Property Figma</th><th>Dùng khi nào</th><th>Tránh dùng khi</th><th>Prop React</th></tr></thead>
+<tbody>
+<tr><td><strong>Variant</strong></td><td>Nhiều kiểu đổi cùng lúc (<code>intent</code>, <code>size</code>, <code>state</code>).</td><td>Chỉ ẩn/hiện lớp, sửa chữ hay đổi icon.</td><td><code>intent?: 'primary' | 'secondary' | 'danger'</code></td></tr>
+<tr><td><strong>Boolean</strong></td><td>Bật tắt lớp con (<code>showLeading</code>, <code>showTrailing</code>).</td><td>Đổi màu hay chiều rộng (<code>fullWidth</code>).</td><td><code>leadingIcon?: ReactNode</code> (gộp với swap)</td></tr>
+<tr><td><strong>Text</strong></td><td>Sửa nhãn ở bảng thuộc tính.</td><td>Khối nhiều thành phần.</td><td><code>children: ReactNode</code></td></tr>
+<tr><td><strong>Instance swap</strong></td><td>Đổi icon hay slot từ danh sách ưu tiên.</td><td>Chỉ ẩn/hiện không đổi loại.</td><td><code>leadingIcon?: ReactNode</code></td></tr>
+<tr><td><strong>Nested properties</strong></td><td>Mở thuộc tính component con lên cha (SearchBar).</td><td>Lồng sâu quá 2 tầng.</td><td>Chuyển tiếp props</td></tr>
+</tbody>
+</table>
+<p>Hai mẹo Instance swap: bọc mỗi icon trong khung <strong>20x20px</strong> với lớp vector cùng tên <code>Vector</code> để giữ màu khi đổi. Với Card hay Dialog, coi như khung ảnh mở mặt sau: đặt <code>Slot / Content</code> gắn Instance swap, giống <code>children</code> React.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: bấm Detach instance để sửa chữ hay chèn nội dung.</strong> Nhận ra khi hình thoi tím thành khung thường (<code>#</code>) trong Layers và sửa gốc không lan tới. Hãy dùng Text, Boolean và Instance swap, hoặc Slot.</p></div>
+
+<h3>Ánh xạ property Figma sang props React</h3>
+<p>Thiết kế và code khớp nhất khi chung nhãn ngăn tủ. Đặt tên trục Figma khớp props TypeScript ở chỗ tương ứng (<a href="/courses/react/learn?lessonSlug=rx-1-2-props">React 1.2</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-2-dung-lai">11.2</a>) và thống nhất 4 ngoại lệ. Không có prop <code>state</code> vì CSS lo <code>hover</code>, <code>active</code>, <code>focus</code>, chỉ <code>disabled</code> và <code>loading</code> là prop. <code>label</code> thành <code>children</code>. Hai cặp bật/đổi icon gộp thành <code>leadingIcon</code>, <code>trailingIcon</code>. <code>fullWidth</code> chỉ có ở code, Figma dùng <code>Fill container</code>:</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Variant</span><span class="lz-d"><code>intent</code>, <code>size</code>, <code>state</code>.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Property</span><span class="lz-d">Text, Boolean, Instance swap.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Props React</span><span class="lz-d">Union và <code>ReactNode</code>.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">CSS khai báo</span><span class="lz-d">Data-attr hay CVA (<a href="/courses/tailwind-css/learn?lessonSlug=tw-4-4-bien-the-cva">bài 4.4 khoá Tailwind CSS</a>).</span></div>
+</div>
+<pre><code class="language-tsx">export interface ButtonProps extends React.ButtonHTMLAttributes&lt;HTMLButtonElement&gt; {
+  intent?: 'primary' | 'secondary' | 'danger';
+  size?: 'sm' | 'md' | 'lg';
+  leadingIcon?: React.ReactNode; // showLeading+leadingIcon
+  trailingIcon?: React.ReactNode; // showTrailing+trailingIcon
+  fullWidth?: boolean; // Figma: Fill container
+  loading?: boolean;
+  children: React.ReactNode; // Figma label (Text)
+}
+export function Button({ intent = 'primary', size = 'md', leadingIcon, trailingIcon, fullWidth, loading, disabled, className, onClick, children, ...rest }: ButtonProps) {
+  return (
+    &lt;button type="button" className={className ? `btn ${className}` : 'btn'} data-intent={intent} data-size={size} data-full={fullWidth ? 'true' : undefined} disabled={disabled} aria-busy={loading || undefined} aria-disabled={loading || undefined} onClick={(e) =&gt; { if (loading) { e.preventDefault(); return; } onClick?.(e); }} {...rest}&gt;
+      &lt;span className="btn-content"&gt;{leadingIcon &amp;&amp; &lt;span aria-hidden="true"&gt;{leadingIcon}&lt;/span&gt;}&lt;span&gt;{children}&lt;/span&gt;{trailingIcon &amp;&amp; &lt;span aria-hidden="true"&gt;{trailingIcon}&lt;/span&gt;}&lt;/span&gt;
+      {loading &amp;&amp; &lt;span className="btn-spin" aria-hidden="true" /&gt;}
+    &lt;/button&gt;
+  );
+}</code></pre>
+<p>Hợp đồng này phủ 54 variant và 6 trạng thái. Cả 5 thuộc tính Figma và <code>Fill container</code> đều ánh xạ sang <code>ButtonProps</code>. <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-4-prototype">Bài 4.4</a> nối variant thành prototype, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-4-thu-vien">Bài 6.4</a> gom thành thư viện.</p>
+
+<h3>Thử trực tiếp: Phòng dựng Component, Variant và Property</h3>
+<div class="link-card codelab">
+<span class="lc-ico">🎛️</span>
+<span class="lc-body">
+<a class="lc-title" href="/tai-lieu/uxui/uxui-4-3-component.html?lang=vi">Mở mô phỏng: Phòng dựng Component, Variant và Property</a>
+<span class="lc-sub">So bản copy tách rời với instance liên kết, đo tương phản WCAG và số variant trực tiếp, rồi làm thử thách.</span>
+<ul>
+<li>Đổi <em>Hỏng</em> sang <em>Đã sửa</em>, đổi bo góc để so đồng bộ 0/3 với 3/3 và tương phản 2,29:1 với 6,20:1.</li>
+<li>Chuyển <em>Variant + Property</em> (54) sang <em>Gom hết vào Variant</em> (3.456).</li>
+<li>Bấm đủ 6 trạng thái và đổi icon, xem mã React JSX đổi song song.</li>
+<li>Phân loại 6 thuộc tính và chọn chiều cao md từ 44px trở lên tới khi máy chấm 7/7.</li>
+</ul>
+</span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): dựng nút 6 trạng thái trong Figma và kiểm bằng DevTools</strong></p>
+<p>Xong bài, bạn có Component Set nút 6 trạng thái đồng bộ bo góc và tệp <code>button-lab.html</code> hiện vòng focus khi bấm <code>Tab</code>.</p>
+<ol>
+<li>Tạo 4 icon Component (<code>Icon/Plus</code>, <code>Icon/Check</code>, <code>Icon/Trash</code>, <code>Icon/ArrowRight</code>) trong khung vuông chuẩn, trùng tên lớp vector để giữ màu.</li>
+<li>Dựng khung Auto Layout cỡ <code>md</code>, đặt sẵn <code>Icon/Check</code>, chữ, <code>Icon/ArrowRight</code> rồi tạo Component. Gắn Text (<code>label</code>) và 2 cặp Boolean, Instance swap (<code>showLeading</code>/<code>leadingIcon</code>, <code>showTrailing</code>/<code>trailingIcon</code>).</li>
+<li>Tạo Component Set đủ mọi <code>intent</code> và <code>state</code> ở cỡ <code>md</code>, lấy mã màu trong CSS "AFTER" ở trên.</li>
+<li>Thả 3 instance, sửa chữ và icon riêng, rồi đổi bo góc cả Component Set (hay biến radius chung) để kiểm tra đồng bộ.</li>
+<li>Lưu mẫu dưới thành <code>button-lab.html</code>, dán luật cơ sở và màu AFTER, điền <code>___</code>, thử <code>Tab</code> rồi chạy Console.</li>
+</ol>
+<pre><code class="language-html">&lt;!doctype html&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;
+/* Dán luật cơ sở + màu AFTER, điền chỗ trống */
+.btn{min-height:___;padding:0 ___;gap:___;border-radius:___}
+.btn:focus-visible{outline:___ solid #0f6e56;outline-offset:___}
+.btn[aria-busy="true"] .btn-content{opacity:___}
+&lt;/style&gt;
+&lt;button class="btn" data-intent="___"&gt;&lt;span class="btn-content"&gt;Save changes&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn" data-intent="___"&gt;Cancel&lt;/button&gt;
+&lt;button class="btn" data-intent="___"&gt;Delete&lt;/button&gt;</code></pre>
+<pre><code class="language-js">[...document.querySelectorAll('.btn')].map((b) =&gt; ({ text: b.textContent.trim(), h: Math.round(b.getBoundingClientRect().height), ok44: b.getBoundingClientRect().height &gt;= 44 }));</code></pre>
+<p><strong>Đạt khi:</strong> Figma có 18 variant <code>md</code>, đổi bo góc Component Set lan đủ 3 instance vẫn giữ ghi đè. Console in <code>ok44: true</code> cho 3 nút, <code>Tab</code> hiện vòng 3px, DevTools đạt chữ AA (4,5:1), bộ đo tương phản hai màu đạt viền nút phụ và vòng focus tối thiểu 3:1 trên nền.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Điều gì giúp Figma giữ màu ghi đè khi đổi 2 icon? Nếu chỉ sửa bo góc một variant, các instance của variant khác có đổi theo không? Thuộc tính CSS nào ẩn chữ khỏi mắt mà vẫn giữ bề rộng lúc tải?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Bọc 4 icon trong khung vuông chuẩn trùng tên lớp vẽ. Đặt sẵn 2 icon, chữ vào Auto Layout rồi tạo Component. Đổi bo góc Component Set thì chọn mọi variant hay gắn biến chung. Ở HTML, đặt cỡ chạm chuẩn, tách vòng focus khỏi mép, dùng độ mờ giữ chỗ nhãn lúc tải và điền 3 mức vào <code>data-intent</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ở Figma: khung icon <code>20x20px</code>, lớp vector <code>Vector</code>. Nút <code>md</code> cao <code>44px</code>, đệm ngang <code>16px</code>, gap <code>8px</code>, bo <code>8px</code>. Nhân 3 <code>intent</code> với 6 <code>state</code> thành 18 variant, chọn cả 18 khi đổi bo góc lên <code>12px</code>. Ở HTML: dán luật cơ sở và màu AFTER, điền <code>44px</code>, <code>16px</code>, <code>8px</code>, <code>8px</code>, <code>3px</code>, <code>2px</code>, <code>0</code> và <code>primary</code>, <code>secondary</code>, <code>danger</code>.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-html">&lt;!doctype html&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;
+body{background:#f7f6f2;font:16px system-ui;padding:24px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:8px;font:600 16px/1.2 system-ui;border:1px solid var(--bd,#0000);background:var(--bg);color:var(--fg,#fff);cursor:pointer}
+.btn:hover:not(:disabled),.btn[aria-busy="true"]:not(:disabled){background:var(--hv);border-color:var(--bh,#0000)}
+.btn:active:not(:disabled,[aria-busy="true"]){background:var(--ac);border-color:var(--ba,#0000)}
+.btn[data-intent="primary"]{--bg:#0f6e56;--hv:#0b5845;--ac:#084234}
+.btn[data-intent="secondary"]{--bg:#fff;--hv:#eeede6;--ac:#e2e1d8;--fg:#1d2320;--bd:#6d7570;--bh:#59625d;--ba:#454d49}
+.btn[data-intent="danger"]{--bg:#a33b1f;--hv:#852f18;--ac:#692412}
+.btn:focus-visible{outline:3px solid #0f6e56;outline-offset:2px}
+.btn:disabled{background:#e6e8e5;color:#59625d;border-color:#0000;cursor:not-allowed}
+.btn[aria-busy="true"]{cursor:progress}
+.btn[aria-busy="true"] .btn-content{opacity:0}
+.btn-spin{display:none;position:absolute;width:16px;height:16px;border:2px solid;border-top-color:#0000;border-radius:50%;animation:s .8s linear infinite}
+.btn[aria-busy="true"] .btn-spin{display:block}
+@keyframes s{to{transform:rotate(360deg)}}
+&lt;/style&gt;
+&lt;button class="btn" id="sv" data-intent="primary"&gt;&lt;span class="btn-content"&gt;Save changes&lt;/span&gt;&lt;span class="btn-spin" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn" id="cn" data-intent="secondary"&gt;Cancel&lt;/button&gt;
+&lt;button class="btn" id="dl" data-intent="danger"&gt;Delete&lt;/button&gt;
+&lt;p id="msg" role="status"&gt;&lt;/p&gt;
+&lt;script&gt;
+let t;const $=s=&gt;document.querySelector(s),m=$('#msg'),s=$('#sv');
+const busy=v=&gt;['aria-busy','aria-disabled'].forEach(a=&gt;v?s.setAttribute(a,'true'):s.removeAttribute(a));
+s.onclick=()=&gt;{if(s.getAttribute('aria-busy'))return;busy(1);m.textContent='Đang lưu...';t=setTimeout(()=&gt;{busy(0);m.textContent='Đã lưu.';},1200)};
+$('#cn').onclick=()=&gt;{clearTimeout(t);busy(0);m.textContent='Đã huỷ.'};
+$('#dl').onclick=()=&gt;m.textContent='Đã xoá.';
+&lt;/script&gt;</code></pre><p>Bấm Save changes để thấy nút đang tải giữ nguyên bề rộng, Cancel để huỷ, Delete để xem dòng trạng thái cập nhật.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> mở <code>button-lab.html</code> mẫu trên, đổi <code>opacity: 0</code> ở <code>.btn[aria-busy="true"] .btn-content</code> thành <code>display: none</code> rồi bấm Save changes. Nút co về <code>min-width: 44px</code>, kéo Cancel, Delete giật sang trái rồi giật lại sau 1,2 giây. Trả về <code>opacity: 0</code>.</p>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Tương phản WCAG và chiều cao trước so với sau:</p>
+<div class="out">Trước nút chính vẽ rời       2,29:1 (ngưỡng 4,5) rớt, 30px nhỏ
+Trước nút cảnh báo vẽ rời    3,02:1 (ngưỡng 4,5) rớt, 32px nhỏ
+Trước nút phụ vẽ rời         2,98:1 (ngưỡng 4,5) rớt, 28px nhỏ
+Sau   chính / nghỉ           6,20:1 (ngưỡng 4,5) đạt, 44px đủ
+Sau   chính / rê + đang tải  8,41:1 (ngưỡng 4,5) đạt, 44px đủ
+Sau   chính / đang nhấn     11,42:1 (ngưỡng 4,5) đạt, 44px đủ
+Sau   phụ / nghỉ            15,99:1 (ngưỡng 4,5) đạt, 44px đủ
+Sau   phụ / rê + đang tải   13,62:1 (ngưỡng 4,5) đạt, 44px đủ
+Sau   phụ / đang nhấn       12,18:1 (ngưỡng 4,5) đạt, 44px đủ
+Sau   phụ / viền khung       4,74:1 (ngưỡng 3,0) đạt, 44px đủ
+Sau   cảnh báo / nghỉ        6,56:1 (ngưỡng 4,5) đạt, 44px đủ
+Sau   cảnh báo / rê + tải    8,69:1 (ngưỡng 4,5) đạt, 44px đủ
+Sau   cảnh báo / đang nhấn  11,28:1 (ngưỡng 4,5) đạt, 44px đủ
+Sau   vòng focus / nền trang  5,74:1 (ngưỡng 3,0) đạt, 44px đủ</div>
+<p>Số variant và công sửa trên 18 màn hình:</p>
+<div class="out">Gom mọi trục vào Variant: 3.456 variant (3 x 3 x 6 x 2 x 2 x 8 x 2)
+Tách Variant và Property: 54 variant (3 x 3 x 6) + 2 Boolean + 2 Instance swap + 1 Text
+Toàn chiều rộng ở Figma: Auto Layout Fill container trên từng instance (0 variant thêm)
+Mức gọn đi: ít hơn 64 lần số variant cần giữ
+Đổi bo góc trên 18 màn: 54 lần sửa tay (tách rời) so với 1 lần (Component Set hoặc biến)</div>
+<p>Hợp đồng ánh xạ Figma sang React:</p>
+<div class="out">Component: Button
+Ma trận variant: 3 intent x 3 cỡ x 6 trạng thái = 54
+Trạng thái bắt buộc bị thiếu: không có (đủ 6/6)
+Thuộc tính mở ra ngoài (5):
+- label (Text): ứng với children: ReactNode
+- showLeading (Boolean): ứng với leadingIcon?: ReactNode
+- leadingIcon (Instance swap): gộp chung vào leadingIcon
+- showTrailing (Boolean): ứng với trailingIcon?: ReactNode
+- trailingIcon (Instance swap): gộp chung vào trailingIcon
+Bố cục trên instance: Fill container (Auto Layout resizing) ứng với fullWidth?: boolean</div>
+</details>
+
+<h3>Hỏi đáp đi làm</h3>
+<p><strong>Câu 1 (Review): "Sao không đưa công tắc icon và icon vào Variant?"</strong><br>
+<em>Trả lời:</em> "Variant nhân chéo: thêm công tắc icon, 8 icon và <code>fullWidth</code> đẩy 54 variant lên 3.456. Tách icon sang Boolean và Instance swap giữ 54 variant, gộp thành <code>leadingIcon</code>, <code>trailingIcon</code> ở React."</p>
+<p><strong>Câu 2 (Phỏng vấn): "Đồng đội detach Card để nhét biểu đồ. Xử lý sao?"</strong><br>
+<em>Trả lời:</em> "Đặt khung giữ chỗ trong Card rồi gắn Instance swap, giống <code>children</code> React, để vỏ Card luôn liên kết."</p>
+<p><strong>Câu tiếng Anh trên PR hay Figma:</strong> <em>"Could we expose the leading icon as a Boolean plus Instance swap property instead of adding variants, so it maps cleanly to our React ButtonProps?"</em></p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">main component</span><span class="v">Component gốc, sửa ở đây sẽ cập nhật mọi instance của nó.</span></div>
+<div class="kv"><span class="k">instance</span><span class="v">Bản sao liên kết trên màn hình, giống nơi gọi component React.</span></div>
+<div class="kv"><span class="k">override</span><span class="v">Chữ, icon hay variant đổi riêng trên instance, giữ nguyên khi sửa gốc.</span></div>
+<div class="kv"><span class="k">detach instance</span><span class="v">Cắt liên kết vĩnh viễn thành frame thường.</span></div>
+<div class="kv"><span class="k">variant / component set</span><span class="v">Phiên bản component và khung gom theo trục (intent, size, state).</span></div>
+<div class="kv"><span class="k">instance swap</span><span class="v">Thuộc tính đổi icon hay slot con mà không cần detach.</span></div>
+<div class="kv"><span class="k">slot pattern</span><span class="v">Ô giữ chỗ hoán đổi trong Card hay Modal, giống children React.</span></div>
+</div>
+
+<h3>📌 Tóm tắt và nguồn tham khảo</h3>
+<ul>
+<li>Quy tắc số 2: phần tử dùng từ 2 màn trở lên nên tạo Main Component.</li>
+<li>Đủ 6 trạng thái: cỡ md cao 44px, chữ thường 4,5:1 (lớn 3:1), vòng focus 3px đạt 3:1 trên nền trang.</li>
+<li>Dùng Variant khi nhiều kiểu đổi cùng lúc, còn lại dùng Boolean, Text, Instance swap (54 so với 3.456) và Fill container cho fullWidth.</li>
+<li>Bọc icon trong khung 20x20px đặt trùng tên lớp vector, dùng Slot thay detach.</li>
+<li>Đặt tên trục Figma khớp props TypeScript ở chỗ tương ứng, thống nhất ngoại lệ (state, label, icon, fullWidth).</li>
+</ul>
+<ul>
+<li><strong>Figma Help Center</strong> (<code>help.figma.com</code>): Components, variants, component properties.</li>
+<li><strong>W3C WCAG 2.2</strong> (<code>w3.org</code>): SC 1.4.3, SC 1.4.11, SC 2.5.8.</li>
+<li><strong>MDN</strong> (<code>developer.mozilla.org</code>), <strong>Material 3</strong> (<code>m3.material.io</code>), <strong>Apple HIG</strong> (<code>developer.apple.com</code>), <strong>React</strong> (<code>react.dev</code>).</li>
+</ul>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-2-figma-co-ban"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Bài 4.2: Figma cơ bản</span><span class="lc-sub">Frame, Auto Layout và constraint</span></span><span class="lc-cta">Mở</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-4-prototype"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Bài 4.4: Prototype tương tác</span><span class="lc-sub">Nối các variant để bấm thử</span></span><span class="lc-cta">Mở</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/tailwind-css/learn?lessonSlug=tw-4-4-bien-the-cva"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Tailwind CSS 4.4: Biến thể với CVA</span><span class="lc-sub">Ma trận biến thể khai báo bằng TypeScript</span></span><span class="lc-cta">Mở</span></a>

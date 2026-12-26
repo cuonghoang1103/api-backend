@@ -1,0 +1,230 @@
+<span class="eyebrow">Chương 8 · Bài 8.2</span>
+<h2>8.2: Mobile-first và bố cục responsive</h2>
+<p class="lead">Học xong bài này, bạn chọn breakpoint (điểm ngắt) theo nội dung, dựng điều hướng dễ bấm trên điện thoại và xử lý bảng rộng mà không mất dữ liệu. Bạn cũng giữ được trang không tràn ngang khi thu hẹp từ 1440 px xuống tận 320 CSS px.</p>
+
+<h3>Trang dashboard đẹp trên laptop nhưng vỡ khi thu hẹp</h3>
+<p>Một dashboard làm cho màn 1440 px thường có thanh bên 220 px, sáu liên kết ở thanh trên, ba thẻ và bảng năm cột. Mở trên điện thoại 390 px, liên kết rớt dòng chen chúc, thanh bên ép cột chữ còn 140 px, còn bảng đẩy trang trượt chéo. Cửa sổ máy tính chia đôi ở 640 px cũng gặp lỗi tương tự.</p>
+<p>Bài này tập trung vào quyết định thiết kế bố cục responsive. Ôn cú pháp Flexbox, Grid và media query tại <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations 3.3</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">3.4</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive">3.5</a> và <a href="/courses/tailwind-css/learn?lessonSlug=tw-2-3-diem-ngat">Tailwind 2.3</a>.</p>
+
+<h3>Bước 1: Mobile-first và breakpoint theo nội dung</h3>
+<p><strong>Mobile-first (ưu tiên màn nhỏ trước)</strong> là viết CSS nền cho 1 cột 320 px mà không dùng media query, rồi thêm <code>@media (min-width: ...)</code> khi màn rộng hơn. Cách này giống xếp đồ vào vali nhỏ trước rồi sang vali lớn: chọn thứ cần trước, rộng chỗ thì xếp thêm chứ không bỏ bớt. Với CSS, bạn thêm cột thay vì viết luật ghi đè để tháo bố cục desktop.</p>
+<p>Đừng chọn điểm ngắt theo tên máy (iPhone 375 px, iPad 768 px). Hãy kéo rộng khung xem rồi ngắt theo <strong>nội dung</strong>, lúc chữ vượt ngưỡng 45–75 ký tự mỗi dòng (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">Bài 5.1</a>) hoặc thẻ đủ chỗ thêm cột. Đừng nhầm <strong>ký tự</strong> với <code>ch</code>: <code>1ch</code> bằng bề rộng số <code>0</code>, thường rộng hơn ký tự trung bình 15–25%.</p>
+<p>Với chữ 16 px, mỗi ký tự rộng trung bình 7,8 px. Đệm mỗi bên là 16 px dưới 640 px và 24 px từ mốc đó trở lên. Dòng chạm 75 ký tự quanh 620 px (75 × 7,8 + 32 = 617 px), nên chặn đoạn văn khoảng <code>max-width: 55ch</code> rồi đo trên font thật, vì <code>65ch</code> thường chứa 79–89 ký tự.</p>
+<p>Với thẻ tối thiểu 240 px và khe 16 px, lưới tách 2 cột ở <strong>528 px</strong> (33 rem), 3 thẻ ở <strong>800 px</strong> (50 rem), 4 thẻ ở <strong>1056 px</strong> (66 rem). Dùng <code>clamp(min, ưa thích, max)</code> để cỡ chữ co giãn mượt và dùng lưới tự thích ứng để tự chia cột. Muốn thẻ đổi bố cục theo bề rộng phần tử cha thì dùng <strong>container query (truy vấn hộp chứa)</strong>. Phần tử cha phải khai <code>container-type</code> thì <code>@container</code> mới đo được.</p>
+<pre><code class="language-css">/* Trước: desktop-first */
+.cards { display: grid; grid-template-columns: repeat(3, 300px); gap: 24px; }
+@media (max-width: 768px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+
+/* Sau: mobile-first + clamp() + container query */
+.article { max-width: 55ch; }
+h1 { font-size: clamp(1.5rem, 1rem + 2vw, 2.25rem); }
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+/* HTML: &lt;div class="card-slot"&gt;&lt;article class="course-card"&gt;…&lt;/article&gt;&lt;/div&gt; */
+.card-slot { container-type: inline-size; }
+@container (min-width: 440px) { .course-card { display: grid; grid-template-columns: 140px 1fr; gap: 16px; } }</code></pre>
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Nền 320 px</span><span class="lz-d">Xếp theo ưu tiên, đệm 16 px, không cắt chữ.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Quy tắc co giãn</span><span class="lz-d">Chặn <code>55ch</code>, dùng <code>clamp()</code> và <code>auto-fit</code>.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Kéo rộng dần</span><span class="lz-d">Kéo DevTools tới lúc dòng quá dài hay bố cục thưa.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Ngắt theo nội dung</span><span class="lz-d">Thêm <code>min-width</code> hay <code>@container</code>.</span></div>
+</div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ thử 375 px và 1440 px.</strong> Bố cục hay vỡ trong đoạn 500 đến 900 px. Bạn hãy kéo DevTools liên tục qua cả dải bề rộng.</p></div>
+
+<h3>Bước 2: Điều hướng trên điện thoại</h3>
+<p>Tên mục menu thuộc kiến trúc thông tin (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-1-ia">Bài 3.1</a>). Ở đây ta lo độ vừa khung và tầm với ngón cái, giống gắn công tắc đèn ngang tầm tay cạnh cửa thay vì treo cao. Logo 80 px kèm 6 liên kết (84 px/mục), khe 12 px và tổng đệm 32 px cần tối thiểu <strong>688 px</strong>. Bỏ logo thì riêng 6 liên kết vẫn tốn 596 px.</p>
+<ul>
+  <li><strong>Vùng bấm:</strong> tối thiểu <strong>44 × 44 pt</strong> theo Apple HIG (44 CSS px trên web) hoặc <strong>48 × 48 dp</strong> theo Material, cách nhau 8 px. WCAG 2.2 mục 2.5.8 (AA) đặt sàn 24 × 24 CSS px (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Bài 7.2</a>).</li>
+  <li><strong>Thanh tab đáy (3–5 mục):</strong> nằm trong tầm với ngón cái. Ở màn 320 px, 4 tab được 80 px/ô, còn 6 tab tụt còn 53 px gây cụt chữ. Tab bar iOS cao <strong>49 pt</strong>, thanh điều hướng Material 3 cao <strong>80 dp</strong> (flexible <strong>64 dp</strong>), kèm vùng an toàn (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-3-nen-tang">Bài 8.3</a>).</li>
+  <li><strong>Thanh trên kèm ngăn kéo (6+ mục):</strong> đặt logo, một nút chính và nút Menu có nhãn trong thanh cao 56 px. Tránh menu <code>:hover</code>, hỗ trợ đóng bằng <code>Escape</code> và cập nhật <code>aria-expanded</code>.</li>
+</ul>
+<pre><code class="language-css">/* Trước: link desktop cao 28px trên mobile */
+.nav-links { display: flex; gap: 12px; }
+.nav-links a { font-size: 13px; padding: 4px 6px; }
+
+/* Sau: đặt nav trong .site-header; nút 44px, mở hàng ngang từ 720px */
+.site-header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 16px; }
+.menu-btn { min-width: 44px; min-height: 44px; margin-left: auto; }
+.nav-drawer { display: none; flex-direction: column; gap: 4px; width: 100%; padding: 8px 0; }
+.nav-drawer[data-open="true"] { display: flex; }
+.nav-drawer a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; }
+@media (min-width: 720px) { .menu-btn { display: none; } .nav-drawer { display: flex; flex-direction: row; width: auto; margin-left: auto; padding: 0; } }</code></pre>
+<pre><code class="language-html">&lt;header class="site-header"&gt;
+  &lt;a class="logo" href="/"&gt;EduBoard&lt;/a&gt;
+  &lt;button class="menu-btn" aria-expanded="false" aria-controls="nav"&gt;Menu&lt;/button&gt;
+  &lt;nav id="nav" class="nav-drawer" data-open="false"&gt;&lt;a href="#1"&gt;Tổng quan&lt;/a&gt;&lt;!-- …6 mục --&gt;&lt;/nav&gt;
+&lt;/header&gt;
+&lt;script&gt;
+const btn = document.querySelector('.menu-btn'), nav = document.querySelector('#nav');
+const setOpen = (v) =&gt; { nav.dataset.open = v; btn.setAttribute('aria-expanded', v); };
+btn.onclick = () =&gt; setOpen(nav.dataset.open !== 'true');
+addEventListener('keydown', (e) =&gt; { if (e.key === 'Escape' &amp;&amp; nav.dataset.open === 'true') { setOpen(false); btn.focus(); } });
+&lt;/script&gt;</code></pre>
+
+<h3>Bước 3: Bảng dữ liệu rộng trên màn hẹp</h3>
+<p>Bảng đơn 5 cột cần tối thiểu <strong>640 px</strong> (Mã 96 + Khách 160 + Khoá 176 + Trạng thái 100 + Tổng 108). Dù ẩn 2 cột, 3 cột ưu tiên là Mã, Khoá, Tổng (96 + 176 + 108 = 380 px) vẫn tràn 92 px trên màn 320 px có 32 px đệm ngang (lòng 288 px). Khi so số giữa các dòng, cuộn ghim cột đầu giống giữ ngón trỏ ở cột tên trên bảng điểm giấy lúc dò sang phải xem từng môn. Chọn cách xử lý theo tác vụ:</p>
+<table>
+  <thead>
+    <tr><th>Cách xử lý</th><th>Hợp khi nào</th><th>Đánh đổi</th><th>Quy tắc cốt lõi</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Cuộn + ghim cột đầu</strong></td><td>So sánh số giữa các dòng (giá, điểm, báo cáo).</td><td>Cần vuốt ngang và dấu hiệu báo cuộn được.</td><td><code>overflow-x: auto</code> + <code>position: sticky; left: 0</code></td></tr>
+    <tr><td><strong>Thẻ xếp dọc</strong></td><td>Xem từng bản ghi riêng (đơn hàng, phiếu hỗ trợ).</td><td>Khó so dọc theo cột, trang dài hơn.</td><td>Đổi <code>tr</code> thành thẻ dưới 640 px + <code>attr(data-label)</code></td></tr>
+    <tr><td><strong>Cột ưu tiên + chi tiết</strong></td><td>Bảng 7+ cột, giữ 2 đến 3 cột chính rồi mở thêm.</td><td>Thêm một chạm, vẫn cần bọc <code>overflow-x: auto</code>.</td><td>Ẩn cột phụ, giữ nút xem chi tiết.</td></tr>
+    <tr><td><strong>Thẻ tóm tắt</strong></td><td>Trên điện thoại chỉ cần tổng quan hay xu hướng.</td><td>Không lọc từng ô trên màn nhỏ.</td><td>Thẻ chỉ số + link xuất CSV hay bảng đầy đủ.</td></tr>
+  </tbody>
+</table>
+<p>Ô <code>sticky</code> cần nền đặc (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Web Foundations 12.1</a>) để chữ của cột cuộn phía sau không lộ xuyên qua:</p>
+<pre><code class="language-css">:root { --surface: #fff; --border: #ddd; --muted: #555; }
+
+/* Cách A: cuộn gọn trong khung + ghim cột đầu */
+.table-wrap { overflow-x: auto; max-width: 100%; }
+.data-table { width: 100%; min-width: 640px; border-collapse: collapse; }
+.data-table th:first-child, .data-table td:first-child { position: sticky; left: 0; background: var(--surface); z-index: 1; }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Cách B: thẻ xếp dọc dưới 640px (dùng riêng, không gắn chung với .data-table) */
+@media (max-width: 639px) {
+  .card-table, .card-table tbody { display: block; width: 100%; }
+  .card-table thead { display: none; }
+  .card-table tr { display: block; border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+  .card-table td { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+  .card-table td::before { content: attr(data-label); color: var(--muted); font-weight: 600; }
+}</code></pre>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: giấu cột bắt buộc bằng <code>display: none</code>.</strong> Ẩn "Trạng thái" hay "Tải hoá đơn" giúp hết tràn nhưng làm hỏng tác vụ. Hãy giữ đủ cột bằng khung cuộn, thẻ xếp dọc hoặc mở rộng dòng.</p></div>
+
+<h3>Bước 4: Chịu được cửa sổ hẹp và phóng to 400%</h3>
+<p>Phóng to 400% giống đổi sang bản in chữ to gấp bốn trên cùng khổ giấy: mỗi dòng chỉ còn chứa khoảng một phần tư, chữ phải tự xuống dòng. Phóng to cửa sổ 1280 px lên 400% làm bề rộng CSS thu về đúng <strong>320 CSS px</strong>.</p>
+<p><strong>WCAG 2.1 và 2.2 mục 1.4.10 Reflow (AA)</strong> đòi hỏi trang tự dàn lại trong 320 CSS px mà không cuộn ngang toàn trang, ngoại trừ nội dung hai chiều như bảng dữ liệu hay bản đồ. Năm quy tắc sau chặn gần hết lỗi tràn:</p>
+<pre><code class="language-css">.dialog { width: min(100%, 480px); }   /* không viết px cứng thiếu trần 100% */
+.main { flex: 1; min-width: 0; }       /* cho con flex/grid co nhỏ được */
+.card-url { overflow-wrap: anywhere; } /* ngắt dòng URL và chuỗi dài */
+img, video { max-width: 100%; height: auto; }
+.banner { width: 100%; }               /* tránh 100vw vì tính cả thanh cuộn ~15px */</code></pre>
+<p><strong>Thử làm sai xem sao:</strong> trên trang có chuỗi liền không chứa dấu gạch nối, dấu gạch chéo hay điểm ngắt nào, tạm bỏ <code>overflow-wrap: anywhere</code> ở <code>.card-url</code> rồi thu DevTools về 320 px. Chuỗi đó sẽ đẩy tràn mép phải và hiện thanh cuộn ngang. Xong thì trả lại như cũ.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: che lỗi tràn bằng <code>overflow-x: hidden</code>.</strong> Cách này giống cửa tủ kẹt tay áo mà bạn cắt phăng thay vì gấp gọn. Nó cắt mất nút quá mép 320 px và phá <code>position: sticky</code> khi đặt trên khung bọc hay cả <code>html</code> lẫn <code>body</code> (chỉ đặt trên <code>body</code> thì trình duyệt đẩy thuộc tính lên viewport). Hãy sửa phần tử bị tràn, hoặc chỉ dùng <code>overflow-x: clip</code> cho khối trang trí.</p></div>
+
+<h3>Thử trực tiếp trên trang mô phỏng</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-8-2-mobile-first.html?lang=vi" target="_blank" rel="noopener">Trang mô phỏng: Mobile-first và bố cục responsive</a></span>
+    <span class="lc-sub">Kéo 320 tới 1280 px, xem số đo DOM thật, so Hỏng với Đã sửa và vượt thử thách 320 px.</span>
+  </span>
+</div>
+<ul>
+  <li>Ở chế độ <strong>Hỏng</strong> mốc 320 px, tràn báo đỏ hơn 500 px và dòng dài quá 75 ký tự do <code>min-width: auto</code>, lưới cứng 3 cột và URL không ngắt, còn link chỉ cao 28 px.</li>
+  <li>Ở chế độ <strong>Đã sửa</strong>, kéo 320 tới 1280 px để thấy thẻ đổi từ 1 lên 3 cột, dòng giữ dưới 75 ký tự và thanh bên xếp xuống dưới thay vì biến mất.</li>
+  <li>Ở 390 px, so <strong>Thanh trên + ngăn kéo</strong> với <strong>Thanh tab đáy (3 mục chính + Thêm)</strong> và 3 kiểu xử lý bảng.</li>
+  <li>Sửa đủ 4 lỗi thử thách để máy chấm DOM thật đạt ở cả 320 px lẫn 1024 px.</li>
+</ul>
+
+<div class="callout ok">
+<p><strong>🧪 Tự làm (30 phút): sửa dashboard đạt 320 px Reflow</strong></p>
+<p>Xong bài, bạn có dashboard chạy trên máy mà không trượt ngang từ điện thoại tới laptop, nút dễ bấm và bảng 5 cột đọc đủ.</p>
+<ol>
+  <li>Dựng tệp HTML có thẻ meta viewport chuẩn, gồm 4 khối: thanh điều hướng 6 liên kết kèm nút ngăn kéo, thanh bên, phần chính có đoạn văn với lưới 3 thẻ (1 thẻ chứa URL 60 ký tự liền nhau), và bảng hoá đơn 5 cột.</li>
+  <li>Thu DevTools về mốc hẹp nhất của Reflow rồi dán đoạn đo bên dưới vào Console để tìm phần tử tràn mép phải (bỏ qua phần tử trong <code>.table-wrap</code>).</li>
+  <li>Điền chỗ trống <code>___</code> trong CSS để nút đủ lớn, cột chính và URL co gọn, lưới tự chia và bảng 5 cột đọc đủ bằng khung cuộn ghim cột đầu hay thẻ <code>data-label</code>. Thêm script để nút Menu đóng mở ngăn kéo và Escape đóng được.</li>
+  <li>Kéo từ màn hẹp lên màn rộng, rồi kiểm mức phóng to chuẩn của Reflow trên cửa sổ máy tính.</li>
+</ol>
+<pre><code class="language-js">[...document.querySelectorAll('*')].filter(el =&gt; el.getBoundingClientRect().right &gt; document.documentElement.clientWidth + 1 &amp;&amp; !el.parentElement?.closest('.table-wrap'))</code></pre>
+<pre><code class="language-css">.menu-btn, .nav-drawer a { min-height: ___; }
+.main { flex: 1; min-width: ___; }
+.intro { max-width: ___; }
+.card-url { overflow-wrap: ___; }
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(___, minmax(min(100%, ___), 1fr)); }
+.table-wrap { overflow-x: ___; max-width: 100%; }
+.data-table th:first-child, .data-table td:first-child { position: ___; left: 0; background: ___; }</code></pre>
+<p><strong>Đạt khi:</strong> ở 320, 390, 768 và 1280 px, <code>document.documentElement.scrollWidth &lt;= window.innerWidth</code> là <code>true</code>. Phóng 400% ở 1280 px không tràn và Console trả <code>[]</code>. Nút điều hướng mobile cao tối thiểu 44 px, Menu đóng mở được ngăn kéo, và ở 320 px vẫn đọc được đủ 5 cột của bảng.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao cột con Flexbox không chịu co nhỏ hơn chữ bên trong? Khi URL liền nhau dài hơn màn hình, trình duyệt cần chỉ dẫn gì để bẻ dòng? Làm sao cuộn riêng bảng rộng mà cột tên dòng vẫn đứng yên bên trái?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hạ bề rộng tối thiểu mặc định của cột Flex để nó co lại được. Chặn đoạn văn theo đơn vị độ rộng ký tự, còn URL cho bẻ ở mọi ký tự. Với lưới thẻ, ghép hàm lặp tự khớp cột của Grid với hàm kẹp bề rộng tối thiểu theo khung cha. Đặt nút theo chuẩn vùng bấm, bọc bảng trong khung cuộn rồi ghim cột đầu có nền đặc.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Thêm <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>. Điền lần lượt: <code>44px</code> (thêm <code>min-width: 44px</code> cho Menu), <code>0</code>, <code>55ch</code>, <code>anywhere</code>, <code>auto-fit</code>, <code>240px</code>, <code>auto</code>, <code>sticky</code>, <code>var(--surface)</code>. Đặt <code>min-width: 640px</code> cho <code>.data-table</code>, chuyển <code>.nav-drawer</code> hàng ngang từ <code>720px</code> và <code>.layout</code> kèm <code>.sidebar { flex: 0 0 220px; }</code> từ <code>768px</code>. Dùng <code>setOpen(v)</code> cập nhật <code>nav.dataset.open</code> và <code>aria-expanded</code> khi bấm Menu hay nhấn <code>Escape</code> (<code>btn.focus()</code>).</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="vi"&gt;&lt;head&gt;
+&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;Dashboard&lt;/title&gt;&lt;style&gt;
+:root{--surface:#fff}*{box-sizing:border-box}body{margin:0;font:16px/1.5 sans-serif}
+.site-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid #ddd}
+.menu-btn{min-width:44px;min-height:44px;margin-left:auto}.nav-drawer{display:none;flex-direction:column;width:100%}
+.nav-drawer[data-open="true"]{display:flex}.nav-drawer a{display:flex;align-items:center;min-height:44px;padding:0 12px}
+.layout{display:flex;flex-direction:column;gap:16px;padding:16px}.sidebar,.card{border:1px solid #ddd;padding:12px}
+.main{flex:1;min-width:0;display:grid;gap:16px}.intro{max-width:55ch;margin:0}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.card-url{overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto;max-width:100%}.data-table{width:100%;min-width:640px;border-collapse:collapse}
+.data-table th,.data-table td{padding:8px;border-bottom:1px solid #ddd;text-align:left}
+.data-table th:first-child,.data-table td:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
+@media(min-width:720px){.menu-btn{display:none}.nav-drawer{display:flex;flex-direction:row;width:auto;margin-left:auto}}
+@media(min-width:768px){.layout{flex-direction:row;align-items:start}.sidebar{flex:0 0 220px}}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;header class="site-header"&gt;&lt;a href="#m"&gt;EduBoard&lt;/a&gt;&lt;button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav"&gt;Menu&lt;/button&gt;
+&lt;nav id="nav" class="nav-drawer" data-open="false"&gt;&lt;a href="#m"&gt;Tổng quan&lt;/a&gt;&lt;a href="#c"&gt;Khoá&lt;/a&gt;&lt;a href="#t"&gt;Hoá đơn&lt;/a&gt;&lt;a href="#s"&gt;Lịch&lt;/a&gt;&lt;a href="#s"&gt;Ghi chú&lt;/a&gt;&lt;a href="#s"&gt;Cài đặt&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;
+&lt;div class="layout"&gt;&lt;aside class="sidebar" id="s"&gt;Không gian&lt;/aside&gt;&lt;main class="main" id="m"&gt;&lt;p class="intro"&gt;Tóm tắt học kỳ.&lt;/p&gt;
+&lt;section class="cards" id="c"&gt;&lt;article class="card"&gt;UX/UI&lt;p class="card-url"&gt;uxui_8_2_mobile_first_responsive_layout_checklist_final_version_2026&lt;/p&gt;&lt;/article&gt;&lt;article class="card"&gt;Web&lt;/article&gt;&lt;article class="card"&gt;React&lt;/article&gt;&lt;/section&gt;
+&lt;div class="table-wrap" id="t"&gt;&lt;table class="data-table"&gt;&lt;tr&gt;&lt;th&gt;Mã&lt;/th&gt;&lt;th&gt;Khách&lt;/th&gt;&lt;th&gt;Khoá&lt;/th&gt;&lt;th&gt;Trạng thái&lt;/th&gt;&lt;th&gt;Tổng&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;INV-2041&lt;/td&gt;&lt;td&gt;An&lt;/td&gt;&lt;td&gt;UX/UI&lt;/td&gt;&lt;td&gt;Đã trả&lt;/td&gt;&lt;td&gt;1,19tr&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/main&gt;&lt;/div&gt;
+&lt;script&gt;const q=s=&gt;document.querySelector(s),b=q('.menu-btn'),n=q('#nav'),o=v=&gt;{n.dataset.open=v;b.setAttribute('aria-expanded',v)};b.onclick=()=&gt;o(n.dataset.open!=='true');n.querySelectorAll('a').forEach(a=&gt;a.onclick=()=&gt;o(false));addEventListener('keydown',e=&gt;{if(e.key==='Escape'&amp;&amp;n.dataset.open==='true'){o(false);b.focus()}});&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre><p>Lưu thành tệp <code>.html</code> rồi mở: Menu đóng mở được, Escape đóng ngăn kéo, cột đầu bảng ghim cố định và Console trả <code>[]</code>.</p></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Các bảng số in trực tiếp từ script Node cho bốn phần trong bài.</p>
+<div class="out">Khung    Đệm   Nội dung  Ký tự/dòng  Thẻ 240 px  Rộng thẻ
+---------------------------------------------------------
+ 320 px  16 px   288 px    37 ký tự   1 cột        288 px
+ 390 px  16 px   358 px    46 ký tự   1 cột        358 px
+ 528 px  16 px   496 px    64 ký tự   2 cột        240 px
+ 620 px  16 px   588 px    75 ký tự   2 cột        286 px
+ 640 px  24 px   592 px    76 ký tự   2 cột        288 px (vượt 75)
+1024 px  24 px   976 px   125 ký tự   3 cột        314 px (vượt 75)
+1280 px  24 px  1232 px   158 ký tự   4 cột        296 px (vượt 75)
+Ngưỡng 75 ký tự (75 x 7,8 px + 32 px đệm): 617 px</div>
+<div class="out">Kiểm bề rộng điều hướng (logo 80 px + 6 mục x 84 px + khe + 32 px đệm = 688 px):
+   320 px  logo + 6 mục: tràn +368 px  | 4 tab đáy:  80 px/ô | 6 tab đáy:  53 px/ô
+   390 px  logo + 6 mục: tràn +298 px  | 4 tab đáy:  97 px/ô | 6 tab đáy:  65 px/ô
+   640 px  logo + 6 mục: tràn +48 px   | 4 tab đáy: 160 px/ô | 6 tab đáy: 106 px/ô
+   768 px  logo + 6 mục: vừa khít      | 4 tab đáy: 192 px/ô | 6 tab đáy: 128 px/ô</div>
+<div class="out">Bảng 5 cột (tối thiểu 640 px) trong khung có 32 px đệm ngang:
+   320 px (lòng 288 px)  bảng trần: tràn +352 px | khung cuộn: tràn 0 px | thẻ xếp dọc: 0 px | 3 cột ưu tiên: tràn +92 px
+   390 px (lòng 358 px)  bảng trần: tràn +282 px | khung cuộn: tràn 0 px | thẻ xếp dọc: 0 px | 3 cột ưu tiên: tràn +22 px
+   768 px (lòng 736 px)  bảng trần: tràn    0 px | khung cuộn: tràn 0 px | thẻ xếp dọc: 0 px | 3 cột ưu tiên: tràn   0 px</div>
+<div class="out">Bề rộng CSS thực tế khi phóng to cửa sổ máy tính 1280 px:
+  1280 px ở mức phóng 100% còn 1280 CSS px
+  1280 px ở mức phóng 200% còn  640 CSS px
+  1280 px ở mức phóng 300% còn  427 CSS px
+  1280 px ở mức phóng 400% còn  320 CSS px (mốc WCAG 1.4.10 AA Reflow)</div>
+</details>
+
+<h3>Hỏi đáp khi đi làm</h3>
+<ul>
+  <li><strong>Reviewer: "Sao ngắt ở 528 px và 620 px thay vì 768 px?"</strong><br>Trả lời tốt: "Hai thẻ 240 px vừa ở 528 px, còn chữ vượt 75 ký tự từ khoảng 620 px. Ngắt theo nội dung giúp tránh cột giãn dài trên cửa sổ chia đôi."</li>
+  <li><strong>Designer: "Bảng 8 cột số liệu tràn mobile, chuyển sang thẻ nhé?"</strong><br>Trả lời tốt: "Thẻ xếp dọc phá việc so số theo cột. Mình bọc khung <code>overflow-x: auto</code>, ghim cột đầu kèm căn số thẳng cột, còn thẻ xếp dọc để dành cho lịch sử đơn."</li>
+  <li><strong>Phỏng vấn: "Máy mới toàn 390 px trở lên, sao vẫn kiểm 320 px?"</strong><br>Trả lời tốt: "WCAG 1.4.10 Reflow mức AA lấy mốc 320 CSS px vì cửa sổ 1280 px phóng to 400% làm bề rộng CSS thu về đúng 320 CSS px."</li>
+</ul>
+<p><strong>Câu tiếng Anh ở chỗ làm:</strong> <em>"I checked WCAG 1.4.10 Reflow down to 320 CSS px: zero page overflow, 44 px tap targets, and the invoice table scrolls with a sticky first column."</em></p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">mobile-first</span><span class="v">ưu tiên màn nhỏ trước: viết CSS một cột rồi mở rộng bằng min-width.</span></div>
+  <div class="kv"><span class="k">content-driven breakpoint</span><span class="v">điểm ngắt theo nội dung: chọn chỗ bố cục vỡ hay dòng chữ quá dài, không theo tên máy.</span></div>
+  <div class="kv"><span class="k">container query</span><span class="v">truy vấn hộp chứa: quy tắc @container đổi bố cục thành phần theo bề rộng vùng cha.</span></div>
+  <div class="kv"><span class="k">touch target</span><span class="v">vùng bấm cảm ứng: diện tích nhận chạm, khuyến nghị tối thiểu 44–48 px trên điện thoại.</span></div>
+  <div class="kv"><span class="k">bottom navigation bar</span><span class="v">thanh điều hướng đáy: dải cố định chứa 3–5 mục chính trong tầm với ngón cái.</span></div>
+  <div class="kv"><span class="k">WCAG 1.4.10 Reflow</span><span class="v">tiêu chí mức AA: nội dung tự dàn lại trong 320 CSS px mà không phải cuộn ngang toàn trang.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Bắt đầu từ 320 px, tận dụng CSS co giãn (<code>55ch</code>, <code>auto-fit</code>, <code>clamp()</code>), chỉ thêm <code>min-width</code> hay <code>@container</code> ở chỗ bố cục bắt đầu vỡ.</li>
+  <li>Dùng thanh tab đáy (3–5 mục) hoặc thanh trên kèm ngăn kéo (6+ mục), vùng bấm tối thiểu 44 × 44 pt (44 CSS px).</li>
+  <li>Chọn kiểu bảng theo tác vụ (cuộn ghim cột đầu để so số, thẻ <code>data-label</code> để xem từng bản ghi) và không xoá cột bắt buộc.</li>
+  <li>Kiểm từ 320 tới 1440 px và mức phóng 400%, sửa tràn tận gốc bằng <code>min-width: 0</code>, <code>overflow-wrap: anywhere</code>, <code>min(100%, ...)</code> và <code>100%</code> thay cho <code>100vw</code>.</li>
+</ul>
+<p><strong>Nguồn:</strong> W3C WCAG 2.2 Reflow 1.4.10 &amp; Target Size 2.5.8 (<code>w3.org</code>), MDN Responsive Design &amp; Container Queries (<code>developer.mozilla.org</code>), web.dev (<code>web.dev</code>), Apple HIG (<code>developer.apple.com</code>), Material 3 (<code>m3.material.io</code>), và NN/g (<code>nngroup.com</code>).</p>
+<a class="link-card lien-ket-cheo" href="/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Web Foundations 3.5: Thiết kế responsive</span><span class="lc-sub">Thẻ meta viewport, media query và ảnh co giãn</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-3-nen-tang" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 8.3: Quy ước từng nền tảng</span><span class="lc-sub">Vùng an toàn, cử chỉ gốc và HIG với Material</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

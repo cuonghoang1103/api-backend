@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7.3 — Trải nghiệm bàn phím và trình đọc màn hình</title>
+<meta name="tieu-de-en" content="7.3 — Keyboard and screen reader simulator">
+<meta name="tieu-de-vi" content="7.3 — Mô phỏng bàn phím và trình đọc màn hình">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.thanh-che-do{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;justify-content:space-between;padding-bottom:var(--s4);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+.nhom-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.luoi-sua{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2) var(--s4);padding-bottom:var(--s4);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+.cong-tac{display:flex;align-items:center;gap:var(--s2);min-height:44px;font-size:var(--c1);cursor:pointer;color:var(--chu)}
+.cong-tac input{width:20px;height:20px;accent-color:var(--nhan);flex:0 0 auto;cursor:pointer}
+.khung-chinh{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+.cot-phai{border-left:1px solid var(--ke);padding-left:var(--s5)}
+.chi-so{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);padding-bottom:var(--s4);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+.o-so{display:grid;gap:2px}
+.o-so .nhan-so{font-size:var(--c1);color:var(--phu)}
+.o-so .gia-tri{font-size:var(--c4);line-height:1.2}
+.o-so .gia-tri.dat{color:var(--nhan)}
+.o-so .gia-tri.loi{color:var(--canh)}
+.san-mau{position:relative}
+.header-mau{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);padding-bottom:var(--s3);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+.header-mau .logo-mau{font-weight:700;color:var(--chu);text-decoration:none;padding:10px 8px;min-height:44px;display:inline-flex;align-items:center;border-radius:6px}
+.header-mau .link-mau{color:var(--nhan);text-decoration:underline;padding:10px 8px;min-height:44px;display:inline-flex;align-items:center;border-radius:6px;font-size:var(--c1)}
+.header-mau .day-phai{margin-left:auto;display:flex;gap:var(--s2);align-items:center}
+.skip-mau{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s3);border-radius:6px;background:var(--nhan);color:var(--mat);font-weight:600;font-size:var(--c1);text-decoration:none;margin-bottom:var(--s3)}
+.skip-mau.an{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.skip-mau.an:focus,.skip-mau.an.dang-tab{position:static;width:auto;height:auto;overflow:visible}
+.tieu-de-mau{font-size:var(--c3);font-weight:650;margin:0 0 var(--s2);line-height:1.3}
+.hang-loc{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-bottom:var(--s4)}
+.chip-gia{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s3);border:1px solid var(--ke);border-radius:8px;font-size:var(--c1);cursor:pointer;user-select:none}
+.chip-gia.chon{background:var(--nhan-nen);color:var(--chu);border-color:var(--nhan);font-weight:600}
+.the-khoa{padding:var(--s4) 0;border-top:1px solid var(--ke);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+.the-khoa.the-phu{border-top:0;padding-top:var(--s3);margin-top:calc(-1 * var(--s4))}
+.anh-minh-hoa{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s3)}
+.hinh-hop{width:76px;height:52px;border-radius:6px;background:var(--ma);border:1px solid var(--ke);display:grid;place-items:center;flex:0 0 auto;font-size:12px;color:var(--phu);font-family:var(--mono)}
+.hinh-trang-tri{width:28px;height:28px;border-radius:50%;background:var(--nhan-nen);color:var(--nhan);display:inline-grid;place-items:center;font-weight:700;font-size:13px;flex:0 0 auto}
+.hang-nut-the{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s3)}
+.hang-nut-the .dao-thu-tu{order:-1}
+.nut-nho{min-height:44px;padding:0 var(--s3);font-size:var(--c1)}
+.nut-nguy{color:var(--canh);border-color:var(--canh)}
+.nut-icon{min-width:44px;padding:0;display:inline-grid;place-items:center;font-weight:700}
+.huy-hieu-tab{position:relative}
+.so-tab{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--nhan);color:var(--mat);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;margin-left:6px}
+.so-tab.nhay-nguoc{background:var(--canh)}
+.so-tab.bo-qua{background:var(--vang);color:var(--mat)}
+.dang-tab{outline:3px solid var(--nhan);outline-offset:2px}
+.dang-tab.loi-tab{outline-color:var(--canh)}
+.doc-sr{padding:var(--s3) var(--s4);border-radius:8px;background:var(--ma);margin-bottom:var(--s4);font-size:var(--c1)}
+.doc-sr .cau-doc{font-family:var(--mono);font-size:14px;color:var(--chu);margin:var(--s1) 0;word-break:break-word}
+.doc-sr .meta-sr{color:var(--phu);font-size:13px}
+.tab-rotor{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);margin-bottom:var(--s3)}
+.tab-rotor button{min-height:44px;padding:0 var(--s2);font-size:var(--c1);white-space:nowrap}
+.danh-sach-rotor{list-style:none;margin:0;padding:0;font-size:var(--c1)}
+.danh-sach-rotor li{padding:var(--s2) 0;border-bottom:1px solid var(--ke);display:flex;justify-content:space-between;gap:var(--s2);align-items:baseline}
+.danh-sach-rotor li:last-child{border-bottom:0}
+.danh-sach-rotor .muc-trai{display:grid;gap:2px}
+.danh-sach-rotor .phu-rotor{font-size:12px;color:var(--phu)}
+.tag-kq{font-size:12px;font-weight:650;padding:2px 8px;border-radius:99px;flex:0 0 auto}
+.tag-kq.dat{background:var(--nhan-nen);color:var(--nhan)}
+.tag-kq.loi{background:var(--canh-nen);color:var(--canh)}
+.tag-kq.luu-y{background:var(--vang-nen);color:var(--vang)}
+.hop-thoai-nen{position:fixed;inset:0;background:rgba(20,24,26,.55);display:none;align-items:center;justify-content:center;padding:var(--s4);z-index:100}
+.hop-thoai-nen.mo{display:flex}
+.hop-thoai{background:var(--mat);border:1px solid var(--ke);border-radius:var(--bo);padding:var(--s5);max-width:440px;width:100%}
+.hop-thoai h3{margin-top:0}
+.vung-trang-thai{font-size:var(--c1);color:var(--phu);min-height:24px;margin-top:var(--s2)}
+.cau-hoi{padding:var(--s4) 0;border-top:1px solid var(--ke)}
+.cau-hoi:first-of-type{border-top:0;padding-top:0}
+.cau-hoi fieldset{border:0;margin:0;padding:0}
+.cau-hoi legend{font-weight:600;margin-bottom:var(--s2);font-size:var(--c2)}
+.lua-chon{display:grid;gap:var(--s2)}
+.lua-chon label{display:flex;align-items:center;gap:var(--s3);min-height:44px;padding:var(--s2) var(--s3);border:1px solid var(--ke);border-radius:8px;cursor:pointer;font-size:var(--c1)}
+.lua-chon label:hover{border-color:var(--nhan)}
+.lua-chon input{width:20px;height:20px;accent-color:var(--nhan);flex:0 0 auto}
+.giai-thich{font-size:var(--c1);margin-top:var(--s2);padding:var(--s2) var(--s3);border-radius:6px;display:none}
+.giai-thich.hien{display:block}
+.giai-thich.dat{background:var(--nhan-nen);color:var(--chu)}
+.giai-thich.loi{background:var(--canh-nen);color:var(--chu)}
+@media (max-width:960px){
+  .luoi-sua{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .khung-chinh{grid-template-columns:1fr}
+  .cot-phai{border-left:0;border-top:1px solid var(--ke);padding-left:0;padding-top:var(--s4)}
+}
+@media (max-width:520px){
+  .luoi-sua{grid-template-columns:1fr}
+  .chi-so{grid-template-columns:1fr}
+  .tab-rotor{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-3-ban-phim-screen-reader"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1><span data-en>Keyboard Tab order &amp; screen reader simulator</span><span data-vi>Mô phỏng thứ tự Tab và trình đọc màn hình</span></h1>
+<p class="phu"><span data-en>Toggle broken vs fixed accessibility decisions, step through Tab stops, inspect simulated VoiceOver/NVDA output, and test modal focus handling.</span><span data-vi>Chuyển qua lại giữa bản hỏng và bản đã sửa, bấm từng bước Tab, xem lời đọc giả lập của VoiceOver/NVDA và thử giữ focus trong hộp thoại.</span></p>
+
+<section class="san" aria-labelledby="tieu-de-mo-phong">
+  <h2 id="tieu-de-mo-phong" style="position:absolute;left:-9999px"><span data-en>Interactive simulator</span><span data-vi>Trình mô phỏng tương tác</span></h2>
+
+  <div class="thanh-che-do">
+    <div class="nhom-nut" role="group" id="nhom-che-do" aria-label="Chế độ mẫu">
+      <button id="che-do-hong" type="button" aria-pressed="true"><span data-en>Broken design</span><span data-vi>Bản hỏng</span></button>
+      <button id="che-do-sua" type="button" aria-pressed="false"><span data-en>Fixed design</span><span data-vi>Bản đã sửa</span></button>
+      <button id="nut-hien-so" type="button" aria-pressed="true"><span data-en>Show Tab badges</span><span data-vi>Hiện số Tab</span></button>
+    </div>
+    <div class="nhom-nut">
+      <button id="tab-lui" type="button"><span data-en>Prev Tab</span><span data-vi>Tab lùi</span></button>
+      <button id="tab-toi" type="button" class="chinh"><span data-en>Next Tab</span><span data-vi>Bước Tab</span></button>
+    </div>
+  </div>
+
+  <div class="luoi-sua">
+    <label class="cong-tac"><input id="fix-order" type="checkbox"><span><span data-en>Fix DOM &amp; Tab order</span><span data-vi>Sửa thứ tự DOM &amp; Tab</span></span></label>
+    <label class="cong-tac"><input id="fix-native" type="checkbox"><span><span data-en>Native button &amp; Skip link</span><span data-vi>Nút chuẩn &amp; Skip link</span></span></label>
+    <label class="cong-tac"><input id="fix-sr" type="checkbox"><span><span data-en>Labels, alt &amp; headings</span><span data-vi>Nhãn, alt &amp; tiêu đề</span></span></label>
+    <label class="cong-tac"><input id="fix-modal" type="checkbox"><span><span data-en>Modal focus trap &amp; Escape</span><span data-vi>Giữ focus modal &amp; Escape</span></span></label>
+  </div>
+
+  <div class="khung-chinh">
+    <div class="san-mau" id="san-mau" tabindex="-1">
+      <div id="noi-dung-mau"></div>
+      <div class="vung-trang-thai" id="trang-thai-mau" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="cot-phai">
+      <div class="chi-so" id="bang-chi-so"></div>
+
+      <div class="doc-sr" aria-live="polite">
+        <div class="meta-sr"><span data-en>Simulated VoiceOver / NVDA caption</span><span data-vi>Lời đọc giả lập VoiceOver / NVDA</span></div>
+        <div class="cau-doc" id="cau-doc-sr">...</div>
+        <div class="meta-sr" id="chi-tiet-sr"></div>
+      </div>
+
+      <div class="tab-rotor" role="group" id="nhom-rotor" aria-label="Mục điều hướng trình đọc màn hình">
+        <button type="button" data-rotor="headings" aria-pressed="true"><span data-en>Headings</span><span data-vi>Tiêu đề</span></button>
+        <button type="button" data-rotor="landmarks" aria-pressed="false"><span data-en>Landmarks</span><span data-vi>Vùng mốc</span></button>
+        <button type="button" data-rotor="controls" aria-pressed="false"><span data-en>Controls</span><span data-vi>Nút &amp; Link</span></button>
+        <button type="button" data-rotor="images" aria-pressed="false"><span data-en>Images</span><span data-vi>Hình ảnh</span></button>
+      </div>
+      <ul class="danh-sach-rotor" id="danh-sach-rotor"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-thu-thach">
+  <h2 id="tieu-de-thu-thach"><span data-en>Quick audit challenge (4 checks)</span><span data-vi>Thử thách tự chấm (4 tình huống)</span></h2>
+  <p class="phu"><span data-en>Pick the option that satisfies WCAG 2.2, then grade your answers on the spot.</span><span data-vi>Chọn phương án đạt chuẩn WCAG 2.2 cho từng tình huống rồi bấm chấm ngay tại chỗ.</span></p>
+
+  <form id="form-thu-thach">
+    <div class="cau-hoi" data-q="q1">
+      <fieldset>
+        <legend><span data-en>1. A faint wave divider sits between two pricing cards purely for visual separation. How should its img tag be written?</span><span data-vi>1. Một hoạ tiết lượn sóng mờ đặt giữa hai thẻ bảng giá chỉ để trang trí. Thẻ img nên viết thế nào?</span></legend>
+        <div class="lua-chon">
+          <label><input type="radio" name="q1" value="a"><span><span data-en>Omit the alt attribute completely so browsers ignore it</span><span data-vi>Bỏ hẳn thuộc tính alt để trình duyệt tự bỏ qua</span></span></label>
+          <label><input type="radio" name="q1" value="b"><span><span data-en>Set alt="" so screen readers skip it silently</span><span data-vi>Đặt alt="" để trình đọc màn hình lướt qua im lặng</span></span></label>
+          <label><input type="radio" name="q1" value="c"><span><span data-en>Write alt="Decorative green wave divider line"</span><span data-vi>Viết alt="Đường lượn sóng trang trí màu xanh"</span></span></label>
+        </div>
+        <div class="giai-thich" id="gt-q1"></div>
+      </fieldset>
+    </div>
+
+    <div class="cau-hoi" data-q="q2">
+      <fieldset>
+        <legend><span data-en>2. The site logo image in the top header is wrapped in &lt;a href="/"&gt;. What is the best alt text?</span><span data-vi>2. Ảnh logo trên thanh điều hướng nằm trong thẻ &lt;a href="/"&gt;. Câu alt nào tốt nhất?</span></legend>
+        <div class="lua-chon">
+          <label><input type="radio" name="q2" value="a"><span><span data-en>alt="CuongThai home" (describes destination)</span><span data-vi>alt="Trang chủ CuongThai" (nêu đúng đích đến)</span></span></label>
+          <label><input type="radio" name="q2" value="b"><span><span data-en>alt="Green geometric letter C logo" (describes shapes)</span><span data-vi>alt="Logo chữ C hình học màu xanh" (tả hình vẽ)</span></span></label>
+          <label><input type="radio" name="q2" value="c"><span><span data-en>alt="" because everyone recognizes the logo</span><span data-vi>alt="" vì ai cũng nhận ra logo</span></span></label>
+        </div>
+        <div class="giai-thich" id="gt-q2"></div>
+      </fieldset>
+    </div>
+
+    <div class="cau-hoi" data-q="q3">
+      <fieldset>
+        <legend><span data-en>3. CSS order: -1 moves "Save" to the left of "Enroll", causing Tab to hit "Enroll" first and jump backwards. What is the right fix?</span><span data-vi>3. CSS order: -1 đẩy nút "Lưu" sang trái nút "Đăng ký", khiến Tab vào "Đăng ký" trước rồi nhảy ngược. Cách sửa đúng là gì?</span></legend>
+        <div class="lua-chon">
+          <label><input type="radio" name="q3" value="a"><span><span data-en>Add tabindex="1" to Save and tabindex="2" to Enroll</span><span data-vi>Gắn tabindex="1" cho Lưu và tabindex="2" cho Đăng ký</span></span></label>
+          <label><input type="radio" name="q3" value="b"><span><span data-en>Place Save before Enroll in the HTML and remove order: -1</span><span data-vi>Đặt nút Lưu trước Đăng ký trong HTML và bỏ order: -1</span></span></label>
+          <label><input type="radio" name="q3" value="c"><span><span data-en>Hide the focus ring so users do not notice the jump</span><span data-vi>Ẩn vòng focus để người dùng không thấy cú nhảy</span></span></label>
+        </div>
+        <div class="giai-thich" id="gt-q3"></div>
+      </fieldset>
+    </div>
+
+    <div class="cau-hoi" data-q="q4">
+      <fieldset>
+        <legend><span data-en>4. A user opens a "Delete draft" confirmation modal and presses Escape to cancel. Where should keyboard focus land?</span><span data-vi>4. Người dùng mở hộp thoại xác nhận "Xoá bản nháp" rồi bấm Escape để huỷ. Focus bàn phím phải quay về đâu?</span></legend>
+        <div class="lua-chon">
+          <label><input type="radio" name="q4" value="a"><span><span data-en>Back to the "Delete draft" button that opened the modal</span><span data-vi>Quay đúng về nút "Xoá bản nháp" đã mở hộp thoại</span></span></label>
+          <label><input type="radio" name="q4" value="b"><span><span data-en>Back to the top of the document (&lt;body&gt;)</span><span data-vi>Về lại đầu trang (&lt;body&gt;)</span></span></label>
+          <label><input type="radio" name="q4" value="c"><span><span data-en>Nowhere; call blur() to clear focus</span><span data-vi>Không ở đâu cả; gọi blur() để bỏ focus</span></span></label>
+        </div>
+        <div class="giai-thich" id="gt-q4"></div>
+      </fieldset>
+    </div>
+
+    <div class="nhom-nut" style="margin-top:var(--s4)">
+      <button type="submit" class="chinh"><span data-en>Check answers</span><span data-vi>Chấm điểm</span></button>
+      <button type="button" id="lam-lai"><span data-en>Reset</span><span data-vi>Làm lại</span></button>
+    </div>
+    <div id="ket-qua-thu-thach" style="margin-top:var(--s3)" aria-live="polite"></div>
+  </form>
+</section>
+
+<div class="hop-thoai-nen" id="hop-thoai-nen">
+  <div class="hop-thoai" id="hop-thoai" role="dialog" aria-modal="true" aria-labelledby="tieu-de-modal" tabindex="-1">
+    <h3 id="tieu-de-modal"><span data-en>Delete course draft?</span><span data-vi>Xoá bản nháp khoá học?</span></h3>
+    <p class="phu" id="mo-ta-modal"><span data-en>Try pressing Tab, Shift+Tab, and Escape right now. Watch whether focus stays inside or leaks behind the backdrop.</span><span data-vi>Thử bấm Tab, Shift+Tab và Escape ngay lúc này. Quan sát xem focus ở trong hộp thoại hay trôi ra nền sau.</span></p>
+    <div class="nhom-nut" style="margin-top:var(--s4)">
+      <button type="button" id="modal-huy"><span data-en>Cancel</span><span data-vi>Huỷ</span></button>
+      <button type="button" id="modal-xoa" class="nut-nguy"><span data-en>Confirm delete</span><span data-vi>Xác nhận xoá</span></button>
+      <button type="button" id="modal-dong" class="nut-icon"><span aria-hidden="true">×</span></button>
+    </div>
+  </div>
+</div>
+</main>
+<script>
+(() => {
+  const st = {
+    fixOrder: false,
+    fixNative: false,
+    fixSr: false,
+    fixModal: false,
+    showBadges: true,
+    rotor: 'headings',
+    stepIndex: -1,
+    filterOn: false,
+    modalOpen: false,
+    lastTriggerId: null,
+    lastSpoken: null,
+    graded: false,
+  };
+
+  const fmt = (n) => Number(n).toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s, g = document) => [...g.querySelectorAll(s)];
+
+  const els = {
+    presetGroup: $('#nhom-che-do'),
+    rotorGroup: $('#nhom-rotor'),
+    previewWrap: $('#san-mau'),
+    btnBroken: $('#che-do-hong'),
+    btnFixed: $('#che-do-sua'),
+    btnBadges: $('#nut-hien-so'),
+    btnPrev: $('#tab-lui'),
+    btnNext: $('#tab-toi'),
+    cbOrder: $('#fix-order'),
+    cbNative: $('#fix-native'),
+    cbSr: $('#fix-sr'),
+    cbModal: $('#fix-modal'),
+    stage: $('#noi-dung-mau'),
+    status: $('#trang-thai-mau'),
+    metrics: $('#bang-chi-so'),
+    srText: $('#cau-doc-sr'),
+    srMeta: $('#chi-tiet-sr'),
+    rotorList: $('#danh-sach-rotor'),
+    modalBg: $('#hop-thoai-nen'),
+    modalBox: $('#hop-thoai'),
+    modalCancel: $('#modal-huy'),
+    modalDelete: $('#modal-xoa'),
+    modalClose: $('#modal-dong'),
+    form: $('#form-thu-thach'),
+    resetBtn: $('#lam-lai'),
+    scoreBox: $('#ket-qua-thu-thach'),
+  };
+
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function getAccessibleName(el) {
+    if (!el) return '';
+    const aria = el.getAttribute('aria-label');
+    if (aria && aria.trim()) return aria.trim();
+    const otherLangAttr = UX.lang === 'vi' ? 'data-en' : 'data-vi';
+    return [...el.childNodes]
+      .filter((n) => n.nodeType === 3 || (n.nodeType === 1 && !n.classList.contains('so-tab') && n.getAttribute('aria-hidden') !== 'true' && !n.hasAttribute(otherLangAttr)))
+      .map((n) => n.textContent)
+      .join(' ')
+      .trim();
+  }
+
+  function syncCheckboxes() {
+    els.cbOrder.checked = st.fixOrder;
+    els.cbNative.checked = st.fixNative;
+    els.cbSr.checked = st.fixSr;
+    els.cbModal.checked = st.fixModal;
+    const allFixed = st.fixOrder && st.fixNative && st.fixSr && st.fixModal;
+    const allBroken = !st.fixOrder && !st.fixNative && !st.fixSr && !st.fixModal;
+    els.btnBroken.setAttribute('aria-pressed', String(allBroken));
+    els.btnFixed.setAttribute('aria-pressed', String(allFixed));
+    els.btnBadges.setAttribute('aria-pressed', String(st.showBadges));
+    els.presetGroup.setAttribute('aria-label', UX.t('Preset mode', 'Chế độ mẫu'));
+    els.rotorGroup.setAttribute('aria-label', UX.t('Screen reader rotor', 'Mục điều hướng trình đọc màn hình'));
+    if (st.fixSr) els.modalClose.setAttribute('aria-label', UX.t('Close dialog', 'Đóng hộp thoại'));
+    else els.modalClose.removeAttribute('aria-label');
+  }
+
+  function renderPreview() {
+    const t = UX.t;
+    const skipHtml = st.fixNative
+      ? `<a href="#noi-dung-chinh-mau" id="m-skip" class="skip-mau an" data-demo-tab="1">${t('Skip to main content', 'Chuyển tới nội dung chính')}</a>`
+      : '';
+
+    const searchTab = st.fixOrder ? '' : ' tabindex="2"';
+    const searchLabel = st.fixSr ? ` aria-label="${t('Search courses', 'Tìm khoá học')}"` : '';
+    const navWrapStart = st.fixSr ? `<header class="header-mau"><nav class="nhom-nut" aria-label="${t('Demo primary', 'Điều hướng mẫu')}">` : `<div class="header-mau"><div class="nhom-nut">`;
+    const navWrapEnd = st.fixSr ? `</nav>` : `</div>`;
+    const headerClose = st.fixSr ? `</header>` : `</div>`;
+
+    const mainOpen = st.fixSr ? `<section id="noi-dung-chinh-mau" data-sim-landmark="main" aria-label="${t('Demo main content', 'Nội dung chính mẫu')}" tabindex="-1">` : `<div id="noi-dung-chinh-mau" tabindex="-1">`;
+    const mainClose = st.fixSr ? `</section>` : `</div>`;
+
+    const h1Html = st.fixSr
+      ? `<h2 class="tieu-de-mau" data-sim-level="1">${t('Frontend courses', 'Khoá học Frontend')}</h2>`
+      : `<div class="tieu-de-mau">${t('Frontend courses', 'Khoá học Frontend')}</div>`;
+
+    const filterHtml = st.fixNative
+      ? `<button type="button" id="m-filter" class="nut-nho" aria-pressed="${st.filterOn}">${t('Free courses', 'Khoá miễn phí')}</button>`
+      : `<div id="m-filter" class="chip-gia${st.filterOn ? ' chon' : ''}" data-fake-btn="1">${t('Free courses', 'Khoá miễn phí')}</div>`;
+
+    const h2Card = st.fixSr
+      ? `<h3 class="tieu-de-mau" data-sim-level="2" style="margin-top:0">${t('Accessible UI Workshop', 'Thực hành giao diện dễ tiếp cận')}</h3>`
+      : `<div class="tieu-de-mau">${t('Accessible UI Workshop', 'Thực hành giao diện dễ tiếp cận')}</div>`;
+
+    const h2Card2 = st.fixSr
+      ? `<h3 class="tieu-de-mau" data-sim-level="2" style="margin-top:0">${t('Design Systems Pro', 'Hệ thống thiết kế Pro')}</h3>`
+      : `<div class="tieu-de-mau">${t('Design Systems Pro', 'Hệ thống thiết kế Pro')}</div>`;
+
+    const paidCardHtml = st.filterOn
+      ? ''
+      : `<div class="the-khoa the-phu" id="the-tra-phi">
+          ${h2Card2}
+          <p class="phu" style="margin:0;font-size:var(--c1)">${t('Paid course · Hidden when "Free courses" filter is active.', 'Khoá trả phí · Ẩn đi khi bật lọc "Khoá miễn phí".')}</p>
+        </div>`;
+
+    const photoAltAttr = st.fixSr
+      ? `data-sim-alt="${t('Student testing a checkout form with the Tab key', 'Sinh viên thử form thanh toán bằng phím Tab')}"`
+      : `data-sim-alt="__MISSING__" data-sim-src="IMG_4821_final.webp"`;
+
+    const decoAltAttr = st.fixSr
+      ? `data-sim-alt="" aria-hidden="true"`
+      : `data-sim-alt="${t('Image of a decorative green sparkle icon', 'Hình ảnh biểu tượng ngôi sao trang trí màu xanh')}"`;
+
+    const saveBtn = `<button type="button" id="m-save" class="nut-nho${st.fixOrder ? '' : ' dao-thu-tu'}">${t('Save', 'Lưu')}</button>`;
+    const enrollBtn = `<button type="button" id="m-enroll" class="nut-nho chinh">${t('Enroll', 'Đăng ký')}</button>`;
+    const delBtn = `<button type="button" id="m-delete" class="nut-nho nut-nguy">${t('Delete draft', 'Xoá bản nháp')}</button>`;
+    const actionsHtml = st.fixOrder ? `${saveBtn}${enrollBtn}${delBtn}` : `${enrollBtn}${saveBtn}${delBtn}`;
+
+    els.stage.innerHTML = `
+      ${skipHtml}
+      ${navWrapStart}
+        <a href="#demo-home" id="m-logo" class="logo-mau">${t('CuongThai', 'CuongThai')}</a>
+        <a href="#demo-courses" id="m-courses" class="link-mau">${t('Courses', 'Khoá học')}</a>
+        <a href="#demo-blog" id="m-blog" class="link-mau">${t('Blog', 'Bài viết')}</a>
+      ${navWrapEnd}
+        <div class="day-phai">
+          <button type="button" id="m-search" class="nut-icon"${searchTab}${searchLabel}><span aria-hidden="true">?</span></button>
+        </div>
+      ${headerClose}
+      ${mainOpen}
+        ${h1Html}
+        <div class="hang-loc">
+          ${filterHtml}
+          <span class="hinh-trang-tri" role="img" id="m-deco" ${decoAltAttr}>*</span>
+          <span class="phu" style="font-size:var(--c1)">${st.filterOn ? t('Showing 1 free workshop', 'Đang hiện 1 workshop miễn phí') : t('Showing 2 courses', 'Đang hiện 2 khoá học')}</span>
+        </div>
+        <div class="the-khoa">
+          <div class="anh-minh-hoa">
+            <div class="hinh-hop" role="img" id="m-photo" ${photoAltAttr}>IMG 4:3</div>
+            <div>
+              ${h2Card}
+              <p class="phu" style="margin:0;font-size:var(--c1)">${t('Free workshop · Check keyboard flow, labels, and alt text before shipping.', 'Workshop miễn phí · Kiểm luồng bàn phím, nhãn nút và chú thích ảnh trước khi phát hành.')}</p>
+            </div>
+          </div>
+          <div class="hang-nut-the">${actionsHtml}</div>
+        </div>
+        ${paidCardHtml}
+      ${mainClose}
+    `;
+
+    // Wire preview interactions
+    $$('a', els.stage).forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (a.id === 'm-skip') {
+          const ks = measureMetrics().keystrokes;
+          const target = $('#noi-dung-chinh-mau');
+          if (target) target.focus();
+          els.status.textContent = t(
+            `Jumped straight to main content in ${fmt(ks)} keystrokes.`,
+            `Nhảy thẳng tới nội dung chính trong ${fmt(ks)} phím.`
+          );
+        } else {
+          els.status.textContent = t('Simulated navigation: ', 'Điều hướng giả lập: ') + a.textContent.replace(/\d+$/, '').trim();
+        }
+        inspectElement(a);
+      });
+    });
+
+    const fBtn = $('#m-filter');
+    if (fBtn) {
+      fBtn.addEventListener('click', () => {
+        st.filterOn = !st.filterOn;
+        els.status.textContent = st.filterOn
+          ? t('Filter enabled: Free courses.', 'Đã bật bộ lọc: Khoá miễn phí.')
+          : t('Filter cleared.', 'Đã tắt bộ lọc.');
+        refreshAll(false);
+        const again = $('#m-filter');
+        if (again) {
+          if (st.fixNative) again.focus();
+          inspectElement(again);
+        }
+      });
+    }
+
+    const sBtn = $('#m-search');
+    if (sBtn) sBtn.addEventListener('click', () => {
+      els.status.textContent = t('Search clicked.', 'Đã bấm Tìm kiếm.');
+      inspectElement(sBtn);
+    });
+
+    const saveEl = $('#m-save');
+    if (saveEl) saveEl.addEventListener('click', () => {
+      els.status.textContent = t('Saved to bookmarks.', 'Đã lưu vào mục yêu thích.');
+      inspectElement(saveEl);
+    });
+
+    const enrollEl = $('#m-enroll');
+    if (enrollEl) enrollEl.addEventListener('click', () => {
+      els.status.textContent = t('Enrolled in workshop.', 'Đã đăng ký workshop.');
+      inspectElement(enrollEl);
+    });
+
+    const delEl = $('#m-delete');
+    if (delEl) delEl.addEventListener('click', () => openModal('m-delete'));
+
+    // Listen to real focus inside preview
+    els.stage.querySelectorAll('a, button').forEach((el) => {
+      el.addEventListener('focus', () => {
+        const m = measureMetrics();
+        st.stepIndex = m.seq.indexOf(el);
+        highlightStep(el, m);
+        inspectElement(el, m);
+      });
+    });
+  }
+
+  function getTabSequence() {
+    const all = $$('a[href], button:not([disabled])', els.stage);
+    const pos = all.filter((el) => el.tabIndex > 0).sort((a, b) => a.tabIndex - b.tabIndex);
+    const nat = all.filter((el) => el.tabIndex === 0);
+    return [...pos, ...nat];
+  }
+
+  function measureMetrics() {
+    const seq = getTabSequence();
+    const fakeBtns = $$('[data-fake-btn]', els.stage);
+    const totalControls = seq.length + fakeBtns.length;
+
+    // Measure actual visual backward jumps using bounding boxes (excluding hidden skip link)
+    const visibleSeq = seq.filter((el) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 2 && r.height > 2 && r.left >= 0;
+    });
+
+    const jumpIds = new Set();
+    for (let i = 1; i < visibleSeq.length; i++) {
+      const prev = visibleSeq[i - 1].getBoundingClientRect();
+      const cur = visibleSeq[i].getBoundingClientRect();
+      const sameRow = Math.abs(cur.top - prev.top) < 28;
+      const movedUp = cur.top < prev.top - 28;
+      const movedLeftSameRow = sameRow && cur.left < prev.left - 8;
+      if (movedUp || movedLeftSameRow) jumpIds.add(visibleSeq[i].id);
+    }
+
+    // Count unlabeled / noisy items
+    let noisy = 0;
+    const search = $('#m-search');
+    if (search && !getAccessibleName(search)) noisy++;
+    if (els.modalClose && !getAccessibleName(els.modalClose)) noisy++;
+    const photo = $('#m-photo');
+    if (photo && photo.dataset.simAlt === '__MISSING__') noisy++;
+    const deco = $('#m-deco');
+    if (deco && deco.dataset.simAlt && deco.dataset.simAlt !== '') noisy++;
+
+    // Keystrokes to reach main content based on real Tab position of skip link
+    const skipIdx = seq.findIndex((el) => el.id === 'm-skip');
+    const keystrokes = skipIdx >= 0
+      ? skipIdx + 2
+      : seq.filter((el) => el.closest('.header-mau')).length + 1;
+
+    return { seq, fakeBtns, totalControls, jumpIds, noisy, keystrokes };
+  }
+
+  function applyBadges(m) {
+    $$('.so-tab', els.stage).forEach((b) => b.remove());
+    if (!st.showBadges) return;
+    m.seq.forEach((el, idx) => {
+      const b = document.createElement('span');
+      const isBad = m.jumpIds.has(el.id) || el.tabIndex > 0;
+      b.className = 'so-tab' + (isBad ? ' nhay-nguoc' : '');
+      b.setAttribute('aria-hidden', 'true');
+      b.textContent = fmt(idx + 1);
+      el.appendChild(b);
+    });
+    m.fakeBtns.forEach((el) => {
+      const b = document.createElement('span');
+      b.className = 'so-tab bo-qua';
+      b.setAttribute('aria-hidden', 'true');
+      b.textContent = '×';
+      el.appendChild(b);
+    });
+  }
+
+  function renderMetrics(m) {
+    const t = UX.t;
+    const reachPass = m.fakeBtns.length === 0;
+    const jumpPass = m.jumpIds.size === 0;
+    const noisePass = m.noisy === 0;
+    const skipPass = m.keystrokes <= 2;
+
+    els.metrics.innerHTML = `
+      <div class="o-so">
+        <span class="nhan-so">${t('Reachable by Tab', 'Chạm được bằng Tab')}</span>
+        <span class="gia-tri so ${reachPass ? 'dat' : 'loi'}">${fmt(m.seq.length)} / ${fmt(m.totalControls)}</span>
+      </div>
+      <div class="o-so">
+        <span class="nhan-so">${t('Backward Tab jumps', 'Số lần Tab nhảy ngược')}</span>
+        <span class="gia-tri so ${jumpPass ? 'dat' : 'loi'}">${fmt(m.jumpIds.size)}</span>
+      </div>
+      <div class="o-so">
+        <span class="nhan-so">${t('Unlabeled / noisy items', 'Phần tử thiếu tên / nhiễu')}</span>
+        <span class="gia-tri so ${noisePass ? 'dat' : 'loi'}">${fmt(m.noisy)}</span>
+      </div>
+      <div class="o-so">
+        <span class="nhan-so">${t('Keystrokes to main', 'Phím để vào nội dung chính')}</span>
+        <span class="gia-tri so ${skipPass ? 'dat' : 'loi'}">${fmt(m.keystrokes)}</span>
+      </div>
+    `;
+  }
+
+  function describeElement(el, m) {
+    const t = UX.t;
+    if (!el) return { spoken: '—', meta: '', ok: true };
+    const metrics = m || measureMetrics();
+
+    if (el.id === 'm-photo') {
+      const alt = el.dataset.simAlt;
+      if (alt === '__MISSING__') {
+        return {
+          spoken: `"${el.dataset.simSrc}, ${t('image', 'hình ảnh')}"`,
+          meta: t('FAIL (WCAG 1.1.1 A): missing alt; depending on the screen reader and context, it may read the filename/URL, say "image/graphic", or skip it.', 'LỖI (WCAG 1.1.1 A): thiếu alt; tuỳ trình đọc và ngữ cảnh, máy có thể đọc tên tệp/URL, chỉ đọc "image/graphic" hoặc bỏ qua.'),
+          ok: false,
+        };
+      }
+      return {
+        spoken: `"${alt}, ${t('image', 'hình ảnh')}"`,
+        meta: t('PASS (WCAG 1.1.1 A): concise informative alt text.', 'ĐẠT (WCAG 1.1.1 A): alt ngắn gọn đúng thông tin.'),
+        ok: true,
+      };
+    }
+
+    if (el.id === 'm-deco') {
+      const alt = el.dataset.simAlt;
+      if (alt === '') {
+        return {
+          spoken: t('(skipped silently)', '(bỏ qua im lặng)'),
+          meta: t('PASS (WCAG 1.1.1 A): decorative graphic marked alt="" / aria-hidden.', 'ĐẠT (WCAG 1.1.1 A): hình trang trí được ẩn đúng cách.'),
+          ok: true,
+        };
+      }
+      return {
+        spoken: `"${alt}, ${t('image', 'hình ảnh')}"`,
+        meta: t('WARN (WCAG 1.1.1 A): decorative icon adds noise and uses redundant "Image of" wording.', 'CẢNH BÁO (WCAG 1.1.1 A): icon trang trí gây nhiễu và lặp thừa "Hình ảnh".'),
+        ok: false,
+      };
+    }
+
+    if (el.dataset.fakeBtn === '1') {
+      return {
+        spoken: `"${el.textContent.replace('×', '').trim()}"`,
+        meta: t('FAIL (WCAG 2.1.1 A & 4.1.2 A): <div> with onclick is skipped by Tab and announces no button role.', 'LỖI (WCAG 2.1.1 A & 4.1.2 A): thẻ <div> gắn click bị Tab bỏ qua và không báo vai trò nút.'),
+        ok: false,
+      };
+    }
+
+    const name = getAccessibleName(el);
+    const role = el.tagName === 'A' ? t('link', 'liên kết') : t('button', 'nút');
+    const pressed = el.hasAttribute('aria-pressed')
+      ? (el.getAttribute('aria-pressed') === 'true' ? t(', pressed', ', đang bật') : t(', not pressed', ', chưa bật'))
+      : '';
+
+    if (!name) {
+      return {
+        spoken: `"${role}"`,
+        meta: el.tabIndex > 0
+          ? t('FAIL (WCAG 4.1.2 A & 2.4.3 A): icon-only button has no accessible name and tabindex="2" pulls focus here before the logo.', 'LỖI (WCAG 4.1.2 A & 2.4.3 A): nút chỉ có icon thiếu tên tiếp cận và tabindex="2" ép focus nhảy vào đây trước logo.')
+          : t('FAIL (WCAG 4.1.2 A): icon-only button has no accessible name (add aria-label).', 'LỖI (WCAG 4.1.2 A): nút chỉ có icon nhưng không có tên tiếp cận (cần thêm aria-label).'),
+        ok: false,
+      };
+    }
+
+    if (el.tabIndex > 0) {
+      return {
+        spoken: `"${name}, ${role}${pressed}"`,
+        meta: t('FAIL (WCAG 2.4.3 A): tabindex="2" forces focus here before the logo.', 'LỖI (WCAG 2.4.3 A): tabindex="2" ép focus nhảy vào đây trước cả logo.'),
+        ok: false,
+      };
+    }
+
+    if (el.id === 'm-save' && !st.fixOrder) {
+      return {
+        spoken: `"${name}, ${role}${pressed}"`,
+        meta: t('FAIL (WCAG 2.4.3 A): CSS order: -1 puts Save on the left visually, so Tab jumps backwards from Enroll.', 'LỖI (WCAG 2.4.3 A): CSS order: -1 đẩy nút Lưu sang trái, khiến Tab nhảy giật lùi từ Đăng ký.'),
+        ok: false,
+      };
+    }
+
+    if (metrics.jumpIds.has(el.id)) {
+      return {
+        spoken: `"${name}, ${role}${pressed}"`,
+        meta: t('FAIL (WCAG 2.4.3 A): Tab jumped backwards to here because Search has tabindex="2".', 'LỖI (WCAG 2.4.3 A): Tab nhảy giật lùi về đây vì nút Tìm kiếm đặt tabindex="2".'),
+        ok: false,
+      };
+    }
+
+    return {
+      spoken: `"${name}, ${role}${pressed}"`,
+      meta: t('PASS: clear accessible name, native role, and natural Tab order.', 'ĐẠT: tên tiếp cận rõ, vai trò chuẩn và thứ tự Tab tự nhiên.'),
+      ok: true,
+    };
+  }
+
+  function inspectElement(el, m) {
+    st.lastSpoken = el ? el.id : null;
+    const d = describeElement(el, m);
+    els.srText.textContent = d.spoken;
+    els.srMeta.textContent = d.meta;
+  }
+
+  function highlightStep(el, m) {
+    $$('.dang-tab', els.stage).forEach((n) => n.classList.remove('dang-tab', 'loi-tab'));
+    if (!el) return;
+    const d = describeElement(el, m);
+    el.classList.add('dang-tab');
+    if (!d.ok) el.classList.add('loi-tab');
+  }
+
+  function renderRotor(m) {
+    const t = UX.t;
+    $$('.tab-rotor button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.rotor === st.rotor)));
+    let rows = [];
+
+    if (st.rotor === 'headings') {
+      const hs = $$('[data-sim-level]', els.stage);
+      if (!hs.length) {
+        rows.push({ label: t('0 headings found (titles use <div>)', 'Tìm thấy 0 tiêu đề (mọi đề mục dùng <div>)'), cls: 'loi', tag: t('FAIL', 'LỖI') });
+      } else {
+        hs.forEach((h) => {
+          rows.push({ label: `H${h.dataset.simLevel}: ${h.textContent.trim()}`, cls: 'dat', tag: t('PASS', 'ĐẠT') });
+        });
+      }
+    } else if (st.rotor === 'landmarks') {
+      const hasLandmarks = Boolean(els.stage.querySelector('[data-sim-landmark="main"]'));
+      if (!hasLandmarks) {
+        rows.push({ label: t('0 landmarks found (all wrapped in <div>)', 'Tìm thấy 0 vùng mốc (toàn bộ bọc bằng <div>)'), cls: 'loi', tag: t('FAIL', 'LỖI') });
+      } else {
+        rows.push({ label: 'header / nav ("' + t('Demo primary', 'Điều hướng mẫu') + '")', cls: 'dat', tag: t('PASS', 'ĐẠT') });
+        rows.push({ label: 'main (#noi-dung-chinh-mau)', cls: 'dat', tag: t('PASS', 'ĐẠT') });
+      }
+    } else if (st.rotor === 'controls') {
+      m.seq.forEach((el, idx) => {
+        const d = describeElement(el, m);
+        rows.push({
+          label: `#${fmt(idx + 1)} ${d.spoken}`,
+          sub: d.ok ? '' : d.meta,
+          cls: d.ok ? 'dat' : 'loi',
+          tag: d.ok ? t('PASS', 'ĐẠT') : t('FAIL', 'LỖI'),
+        });
+      });
+      m.fakeBtns.forEach((el) => {
+        const d = describeElement(el, m);
+        rows.push({
+          label: `${el.textContent.replace('×', '').trim()} (${t('skipped by Tab', 'Tab bỏ qua')})`,
+          sub: d.meta,
+          cls: 'loi',
+          tag: t('UNREACHABLE', 'KHÔNG TỚI ĐƯỢC'),
+        });
+      });
+    } else if (st.rotor === 'images') {
+      ['#m-photo', '#m-deco'].forEach((sel) => {
+        const node = $(sel);
+        if (!node) return;
+        const d = describeElement(node, m);
+        rows.push({
+          label: d.spoken,
+          sub: d.meta,
+          cls: d.ok ? 'dat' : (node.id === 'm-deco' ? 'luu-y' : 'loi'),
+          tag: d.ok ? t('PASS', 'ĐẠT') : (node.id === 'm-deco' ? t('NOISE', 'NHIỄU') : t('FAIL', 'LỖI')),
+        });
+      });
+    }
+
+    els.rotorList.innerHTML = rows.map((r) => `<li><span class="muc-trai"><span>${esc(r.label)}</span>${r.sub ? `<span class="phu-rotor">${esc(r.sub)}</span>` : ''}</span><span class="tag-kq ${r.cls}">${esc(r.tag)}</span></li>`).join('');
+  }
+
+  function refreshAll(resetStep = true) {
+    syncCheckboxes();
+    renderPreview();
+    const m = measureMetrics();
+    applyBadges(m);
+    renderMetrics(m);
+    renderRotor(m);
+
+    if (resetStep) {
+      st.stepIndex = -1;
+      els.srText.textContent = UX.t('Press Next Tab (or Tab inside the preview) to hear each stop.', 'Bấm Bước Tab (hoặc nhấn phím Tab trong khung mẫu) để nghe từng điểm dừng.');
+      els.srMeta.textContent = UX.t('Use the Rotor tabs (Headings, Landmarks, Controls, Images) to inspect images and skipped controls with a keyboard.', 'Chuyển các mục Rotor (Tiêu đề, Vùng mốc, Nút & Link, Hình ảnh) để kiểm tra hình ảnh và nút bị bỏ qua bằng bàn phím.');
+    } else if (st.lastSpoken) {
+      const target = $('#' + st.lastSpoken);
+      if (target) inspectElement(target, m);
+    }
+    if (st.graded) gradeChallenge();
+  }
+
+  function stepTab(dir) {
+    const m = measureMetrics();
+    if (!m.seq.length) return;
+    if (st.stepIndex < 0) st.stepIndex = dir > 0 ? 0 : m.seq.length - 1;
+    else st.stepIndex = (st.stepIndex + dir + m.seq.length) % m.seq.length;
+    const el = m.seq[st.stepIndex];
+    highlightStep(el, m);
+    inspectElement(el, m);
+    el.scrollIntoView({ block: 'nearest' });
+  }
+
+  // Modal focus demo
+  function openModal(triggerId) {
+    st.modalOpen = true;
+    st.lastTriggerId = triggerId;
+    if (st.fixSr) els.modalClose.setAttribute('aria-label', UX.t('Close dialog', 'Đóng hộp thoại'));
+    else els.modalClose.removeAttribute('aria-label');
+    els.modalBg.classList.add('mo');
+    if (st.fixModal) {
+      els.modalCancel.focus();
+      els.srText.textContent = `"${UX.t('Delete course draft?, dialog. Cancel, button', 'Xoá bản nháp khoá học?, hộp thoại. Huỷ, nút')}"`;
+      els.srMeta.textContent = UX.t('PASS (WCAG 2.1.2 A & 2.4.3 A): focus moved in, Tab loops inside, Escape closes and restores focus.', 'ĐẠT (WCAG 2.1.2 A & 2.4.3 A): focus đã vào trong, Tab xoay vòng bên trong, bấm Escape sẽ trả focus.');
+    } else {
+      els.srText.textContent = `"${UX.t('(Modal opened, focus left behind on background page)', '(Modal đã mở nhưng focus vẫn kẹt ở trang nền)')}"`;
+      els.srMeta.textContent = UX.t('FAIL: press Tab now and focus leaks behind the backdrop; Escape does not close it.', 'LỖI: thử bấm Tab ngay lúc này, focus sẽ trôi sau nền mờ và phím Escape không đóng được.');
+    }
+  }
+
+  function closeModal(reason) {
+    if (!st.modalOpen) return;
+    st.modalOpen = false;
+    els.modalBg.classList.remove('mo');
+    if (st.fixModal && st.lastTriggerId) {
+      const trig = $('#' + st.lastTriggerId);
+      if (trig) trig.focus();
+      els.status.textContent = UX.t('Dialog closed; focus restored to Delete draft.', 'Đã đóng hộp thoại và trả focus về nút Xoá bản nháp.');
+    } else {
+      st.stepIndex = -1;
+      $$('.dang-tab', els.stage).forEach((n) => n.classList.remove('dang-tab', 'loi-tab'));
+      if (els.previewWrap) els.previewWrap.focus();
+      els.status.textContent = UX.t('Dialog closed; focus dropped to the top of the preview (broken behaviour).', 'Đã đóng hộp thoại nhưng focus rơi về đầu khung mẫu (lỗi hay gặp).');
+      els.srText.textContent = `"${UX.t('(Focus lost to top of preview)', '(Mất focus, rơi về đầu khung mẫu)')}"`;
+      els.srMeta.textContent = UX.t('FAIL: user lost their place and must Tab from the top of the preview again.', 'LỖI: người dùng mất vị trí và phải bấm Tab lại từ đầu khung mẫu.');
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (!st.modalOpen) return;
+    if (e.key === 'Escape') {
+      if (st.fixModal) {
+        e.preventDefault();
+        closeModal('esc');
+      } else {
+        els.srMeta.textContent = UX.t('FAIL: Escape is ignored in broken mode. Use the Close button to exit.', 'LỖI: bản hỏng bỏ qua phím Escape. Hãy bấm nút đóng để thoát.');
+      }
+      return;
+    }
+    if (e.key === 'Tab' && st.fixModal) {
+      const focusables = [els.modalCancel, els.modalDelete, els.modalClose];
+      const idx = focusables.indexOf(document.activeElement);
+      e.preventDefault();
+      const next = e.shiftKey
+        ? focusables[(idx - 1 + focusables.length) % focusables.length]
+        : focusables[(idx + 1) % focusables.length];
+      next.focus();
+      const name = getAccessibleName(next);
+      if (name) {
+        els.srText.textContent = `"${name}, ${UX.t('button', 'nút')}"`;
+        els.srMeta.textContent = UX.t(
+          'PASS (WCAG 2.1.2 A & 4.1.2 A): focus stays inside the dialog and this button has an accessible name.',
+          'ĐẠT (WCAG 2.1.2 A & 4.1.2 A): focus ở trong hộp thoại và nút có tên tiếp cận rõ.'
+        );
+      } else {
+        els.srText.textContent = `"${UX.t('button', 'nút')}"`;
+        els.srMeta.textContent = UX.t(
+          'FAIL (WCAG 4.1.2 A): icon-only close button has no accessible name (× is aria-hidden; add aria-label).',
+          'LỖI (WCAG 4.1.2 A): nút đóng chỉ có icon nhưng thiếu tên tiếp cận (dấu × đang aria-hidden; cần thêm aria-label).'
+        );
+      }
+    }
+  });
+
+  els.modalCancel.addEventListener('click', () => closeModal('cancel'));
+  els.modalDelete.addEventListener('click', () => closeModal('delete'));
+  els.modalClose.addEventListener('click', () => closeModal('close'));
+
+  // Controls
+  els.btnBroken.addEventListener('click', () => {
+    st.fixOrder = st.fixNative = st.fixSr = st.fixModal = false;
+    refreshAll(true);
+  });
+  els.btnFixed.addEventListener('click', () => {
+    st.fixOrder = st.fixNative = st.fixSr = st.fixModal = true;
+    refreshAll(true);
+  });
+  els.btnBadges.addEventListener('click', () => {
+    st.showBadges = !st.showBadges;
+    refreshAll(false);
+  });
+  els.btnNext.addEventListener('click', () => stepTab(1));
+  els.btnPrev.addEventListener('click', () => stepTab(-1));
+
+  els.cbOrder.addEventListener('change', () => { st.fixOrder = els.cbOrder.checked; refreshAll(false); });
+  els.cbNative.addEventListener('change', () => { st.fixNative = els.cbNative.checked; refreshAll(false); });
+  els.cbSr.addEventListener('change', () => { st.fixSr = els.cbSr.checked; refreshAll(false); });
+  els.cbModal.addEventListener('change', () => { st.fixModal = els.cbModal.checked; refreshAll(false); });
+
+  $$('.tab-rotor button').forEach((b) => {
+    b.addEventListener('click', () => {
+      st.rotor = b.dataset.rotor;
+      renderRotor(measureMetrics());
+    });
+  });
+
+  // Challenge grading
+  const key = {
+    q1: {
+      ans: 'b',
+      en: 'WCAG 1.1.1 (Level A): empty alt="" marks an image as decorative so screen readers skip it. Omitting alt leaves behavior inconsistent (depending on the reader and context, it may read the filename/URL, say "image/graphic", or skip it).',
+      vi: 'WCAG 1.1.1 (mức A): alt="" đánh dấu ảnh trang trí để trình đọc bỏ qua im lặng. Bỏ hẳn thuộc tính alt khiến hành vi không ổn định (tuỳ trình đọc và ngữ cảnh, máy có thể đọc tên tệp/URL, chỉ đọc "image/graphic" hoặc bỏ qua).',
+    },
+    q2: {
+      ans: 'a',
+      en: 'WCAG 1.1.1 & 2.4.4 (Level A): an image inside a link is functional, so its alt text should state the destination ("CuongThai home"), not the visual shapes.',
+      vi: 'WCAG 1.1.1 & 2.4.4 (mức A): ảnh trong liên kết là ảnh chức năng, nên alt cần nêu đích đến ("Trang chủ CuongThai") thay vì tả hình vẽ.',
+    },
+    q3: {
+      ans: 'b',
+      en: 'WCAG 2.4.3 (Level A): match HTML source order to visual reading order. Never use positive tabindex values to patch layout reordering.',
+      vi: 'WCAG 2.4.3 (mức A): giữ thứ tự HTML khớp với thứ tự nhìn trên màn hình. Không dùng tabindex dương để vá lỗi đảo vị trí CSS.',
+    },
+    q4: {
+      ans: 'a',
+      en: 'WCAG 2.4.3 (Level A): returning focus to the trigger button keeps keyboard users oriented instead of dumping them back at the top of the page.',
+      vi: 'WCAG 2.4.3 (mức A): trả focus về đúng nút đã mở modal giúp người dùng bàn phím không bị mất vị trí trên trang.',
+    },
+  };
+
+  function gradeChallenge() {
+    st.graded = true;
+    const t = UX.t;
+    let score = 0;
+    let answered = 0;
+    Object.entries(key).forEach(([q, info]) => {
+      const picked = els.form.querySelector(`input[name="${q}"]:checked`);
+      const box = $('#gt-' + q);
+      if (picked) answered++;
+      const ok = picked && picked.value === info.ans;
+      if (ok) score++;
+      box.className = 'giai-thich hien ' + (ok ? 'dat' : 'loi');
+      box.textContent = (ok ? t('Correct: ', 'Đúng: ') : t('Not quite: ', 'Chưa đúng: ')) + (UX.lang === 'vi' ? info.vi : info.en);
+    });
+    const pct = Math.round((score / 4) * 100);
+    const cls = score === 4 ? 'ket' : (score >= 2 ? 'ket luu-y' : 'ket hong');
+    els.scoreBox.innerHTML = `<div class="${cls}"><span class="so">${fmt(score)} / ${fmt(4)} (${fmt(pct)}%)</span> · ${
+      score === 4
+        ? t('All four WCAG 2.2 checks passed.', 'Đạt cả bốn tình huống WCAG 2.2.')
+        : (answered < 4
+          ? t('Finish all four questions and review the highlighted WCAG explanations above.', 'Chọn đủ bốn câu và xem giải thích WCAG ngay phía trên.')
+          : t('Review the red items above and try fixing them.', 'Xem lại các mục báo đỏ phía trên rồi thử lại.'))
+    }</div>`;
+  }
+
+  els.form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    gradeChallenge();
+  });
+
+  els.resetBtn.addEventListener('click', () => {
+    st.graded = false;
+    els.form.reset();
+    $$('.giai-thich').forEach((g) => { g.className = 'giai-thich'; g.textContent = ''; });
+    els.scoreBox.innerHTML = '';
+  });
+
+  UX.khiDoiTieng(() => refreshAll(false));
+  addEventListener('DOMContentLoaded', () => refreshAll(true));
+})();
+</script>
+</body></html>

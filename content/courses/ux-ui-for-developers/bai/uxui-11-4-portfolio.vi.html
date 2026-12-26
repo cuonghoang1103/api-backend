@@ -1,0 +1,267 @@
+<span class="eyebrow">Chương 11 · Bài 11.4</span>
+<h2>Trình bày thiết kế trong portfolio và phỏng vấn</h2>
+<p class="lead">Học xong bài này, bạn biến dự án lập trình thành trang case study UX gọn rõ, đưa số liệu trước sau trung thực, viết CSS cho khung so sánh dễ đọc và kể trọn dự án trong 5 phút phỏng vấn.</p>
+
+<h3>Cảnh quen thuộc: 45 giây đóng tab portfolio</h3>
+<p>Hình dung trưởng nhóm frontend lọc 25 hồ sơ thực tập chiều thứ Sáu. Người đó mở portfolio (hồ sơ dự án) của sinh viên năm ba: sáu thẻ nhỏ, dòng "Dùng React, TypeScript, Tailwind, Node.js", nút Live Demo, GitHub cùng danh sách dark mode, responsive, JWT.</p>
+<p>Trang không nêu ai vướng hay bản sửa đỡ hơn ra sao, nên sau 45 giây người đó đóng tab. Khoe mỗi ảnh cuối như nộp bài toán chỉ ghi đáp số: người chấm không rõ bạn tự giải hay chép mẫu. Một <strong>case study</strong> (bài phân tích tình huống) cho thấy <strong>cách bạn ra quyết định</strong>.</p>
+
+<h3>Bước 1: mạch bốn phần của một case study</h3>
+<p>Chọn <strong>2 đến 3 case study</strong> làm kỹ thay vì 10 kho mã dang dở. Mỗi bài gọn <strong>450 đến 600 từ</strong> để người bận lướt trong 60 giây. Ở tốc độ 200 từ mỗi phút, người đọc mất hai đến ba phút để đọc hết. Hãy viết theo bốn chặng:</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Vấn đề và ràng buộc</span><span class="lz-d">15% (2 đến 3 câu): ai vướng ở đâu và một ràng buộc thật như thời gian, công nghệ, màn điện thoại hay giới hạn API.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Nghiên cứu và mốc đầu</span><span class="lz-d">20% (3 đến 4 ý): đo trước qua bài thử 5 người, đo tương phản hay DevTools trace (bản ghi tab Performance).</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Phương án và đánh đổi</span><span class="lz-d">40% (trọng tâm): so ít nhất 2 hướng, nêu lý do loại một hướng và thừa nhận nhược điểm của hướng đã chọn.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Kết quả trước và sau</span><span class="lz-d">25%: ghép số trước với số sau, ghi cỡ mẫu <code>n</code> và một hạn chế sửa tiếp.</span></div>
+</div>
+<p>Nhiều người chấm soi Bước 3 để kiểm tư duy thiết kế (ôn phát biểu vấn đề ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-4-hanh-trinh">Bài 2.4</a>). <strong>Đánh đổi</strong> (trade-off) như chọn ba lô đạp xe: chiếc nhỏ nhẹ vai nhưng đựng ít sách hơn.</p>
+<p>Trước khi đăng, giữ mỗi đoạn tối đa <strong>55 từ</strong> và đưa ít nhất hai cặp số liệu đủ mốc.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: mở bài bằng danh sách công nghệ.</strong> Câu đầu kể React, Vite, Tailwind và Prisma chỉ khoe gói đã cài. Gom Vai trò, Thời gian, Công nghệ lên dòng tóm tắt đầu trang, rồi mở bài bằng chỗ người dùng vướng.</p></div>
+
+<h3>Bước 2: số liệu trước và sau trung thực, kể cả đồ án sinh viên</h3>
+<p>Không cần 10.000 người dùng thật, nhưng bạn luôn cần <strong>chỉ số mốc đầu</strong> (baseline metric). Sửa giao diện thiếu mốc đầu như bước lên cân sau một tháng tập nhưng quên cân nặng ngày đầu.</p>
+<p>Mỗi chỉ số gồm bốn mảnh: <strong>tên</strong>, <strong>số trước</strong>, <strong>số sau</strong> và <strong>cách đo hoặc cỡ mẫu</strong> (như <code>n = 5</code> bạn cùng lớp hay WCAG 2.2). Ở bài thử 5 người (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">Bài 10.1</a>), ghi phân số thật từ 3/5 lên 5/5. Vòng sau dùng <strong>người mới</strong> cùng kiểu đối tượng, hoặc ghi rõ hạn chế quen tay nếu dùng lại.</p>
+<p>Với thời gian làm, hãy tính <strong>trung vị</strong> (median) và chỉ lấy các lượt làm xong. Chẳng hạn đo thời gian 5 người đi lấy nước, trong đó một người dừng lại nghe điện thoại 10 phút: trung bình cộng bị kéo lệch, còn trung vị lấy mốc giữa khi xếp thứ tự.</p>
+<p>Theo WCAG 2.2 AA (1.4.3), chữ thường cần tương phản từ <strong>4,5:1 trở lên</strong> so với nền. Chữ lớn chỉ cần từ <strong>3:1 trở lên</strong> (từ 24px thường hoặc 18,66px đậm). Lấy ví dụ đồ án đặt lịch phòng khám sinh viên, có ba cặp màu gồm chữ phụ, nút chính và chữ báo lỗi: cả ba ban đầu đều dưới 3:1 nên trượt AA, chỉnh đậm lên đều vượt 6:1.</p>
+<p>Trong bài thử 5 bạn cùng lớp, số người xong tăng từ 3/5 lên 5/5, trung vị lỗi giảm từ 3 xuống 0, trung vị thời gian giảm từ 74 xuống 34 giây (giảm 54,1%). Mốc 74 giây là số giữa của ba lượt xong (68, 74, 92 giây). Hai lượt bỏ cuộc ở 105 và 118 giây được loại ra.</p>
+<p>Với quét tiếp cận (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-4-kiem-a11y">Bài 7.4</a>) hay DevTools trace (<a href="/courses/web-foundations/learn?lessonSlug=wf-14-4-performance">bài 14.4 khoá Nền tảng web</a>), ghi số trước sau kèm throttling (giả lập CPU, mạng chậm như 4x CPU hay Slow 4G). Đừng ghi "đạt 100% tiếp cận" chỉ từ quét tự động.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: phần trăm trơ trọi thiếu mốc đầu.</strong> Viết "cải thiện UX 80%" thiếu số trước, cỡ mẫu hay cách đo gây nghi ngờ ngay. Đưa cặp số gốc trước (74 giây xuống 34 giây, <code>n = 5</code>), phần trăm chỉ là phụ.</p></div>
+
+<h3>Bước 3: chính trang case study cũng cần CSS gọn gàng</h3>
+<p>Trang portfolio là sản phẩm UI đầu tiên bạn nộp. Nối tiếp CSS Grid (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">bài 3.4 khoá Nền tảng web</a>), độ rộng dòng (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">Bài 5.1</a>) và tương phản (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">Bài 5.2</a>), giữ bốn quy tắc sau.</p>
+<p>Thứ nhất, giữ dòng thân bài rộng <strong>45 đến 75 ký tự thật</strong>. Vì <code>ch</code> đo bề rộng số <code>0</code> nên <code>65ch</code> dễ vượt 75 ký tự. Bạn đếm một dòng thật rồi đặt <code>55ch</code> đến <code>60ch</code>. Thứ hai, chú thích từ <code>14px</code> trở lên và tương phản từ 4,5:1 trở lên.</p>
+<p>Thứ ba, thêm <code>font-variant-numeric: tabular-nums</code> để số thẳng cột như viết trên giấy kẻ ô ly. Thứ tư, dùng lưới co giãn, xoá lề <code>figure</code> và cho ảnh co theo khung để ảnh 1280px không tràn 390px.</p>
+<pre><code class="language-css">/* Trước khi sửa: chữ trải rộng, chú thích nhạt, khung flex cố định làm tràn 390px */
+.case-bad p { font-size: 14px; line-height: 1.3; color: #9a9e9b; }
+.case-bad .compare { display: flex; gap: 8px; }
+.case-bad .compare figure { flex: 0 0 520px; }
+
+/* Sau khi sửa: dòng chữ 60ch, chú thích AA, số thẳng cột, lưới và ảnh tự co giãn */
+.case-good { max-width: 960px; margin-inline: auto; padding: 24px 16px; }
+.case-good p { max-width: 60ch; font-size: 16px; line-height: 1.6; color: #1d2320; }
+.case-good figure { margin: 0; }
+.case-good img { display: block; max-width: 100%; height: auto; }
+.case-good figcaption { font-size: 14px; color: #525a55; margin-top: 8px; }
+.case-good .metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px; font-variant-numeric: tabular-nums;
+}
+.case-good .compare {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+}</code></pre>
+<p>Với React và Tailwind, ánh xạ các giá trị CSS trên vào token ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-2-dung-lai">Bài 11.2</a>.</p>
+
+<h3>Bước 4: tình huống nào trình bày mức nào</h3>
+<p>Chọn đúng định dạng theo từng hoàn cảnh tuyển dụng.</p>
+<table>
+<thead><tr><th>Tình huống</th><th>Nên đưa gì lên</th><th>Quỹ chữ hoặc thời gian</th><th>Bỏ bớt</th></tr></thead>
+<tbody>
+<tr><td>Thẻ trang chủ</td><td>Một câu vấn đề, ảnh trước sau, một số đo kèm <code>n</code></td><td>25 đến 40 từ (10 giây)</td><td>Đoạn kể công nghệ, 8 huy hiệu</td></tr>
+<tr><td>Trang case study</td><td>Bốn phần, một phương án loại, lưới trước sau, link demo, mã nguồn</td><td>450 đến 600 từ (2 đến 3 phút)</td><td>Giấy note thô, phác thảo nhỏ</td></tr>
+<tr><td>Phỏng vấn 5 phút</td><td>45 giây vấn đề, 60 giây nghiên cứu, 120 giây phương án, 75 giây kết quả</td><td>Tổng 300 giây</td><td>Bấm dạo Đăng nhập, Hồ sơ, Cài đặt</td></tr>
+<tr><td>README GitHub</td><td>Vấn đề, ảnh trước sau, bảng số liệu, lệnh chạy</td><td>150 đến 300 từ</td><td>Nhật ký học React</td></tr>
+<tr><td>Đồ án chưa có traffic</td><td>Test <code>n = 5</code> bạn cùng lớp, tương phản, phím Tab, Lighthouse</td><td>Đủ bốn phần, rõ phạm vi</td><td>KPI bịa, trích dẫn ảo</td></tr>
+</tbody>
+</table>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đi tour 4 phút qua mọi màn hình.</strong> Bấm qua Đăng nhập, Đăng ký, Hồ sơ, Cài đặt sẽ đốt sạch thời gian. Chọn <strong>một luồng</strong> người dùng vướng, dành 2 phút so Phương án A với B rồi dừng chờ câu hỏi.</p></div>
+
+<h3>Thực hành tương tác: thử chấm case study và nhịp kể 5 phút</h3>
+<div class="link-card codelab">
+<span class="lc-ico">🎛️</span>
+<span class="lc-body">
+<span class="lc-title"><a href="/tai-lieu/uxui/uxui-11-4-portfolio.html?lang=vi">Mở mô phỏng: Phòng thí nghiệm Case study &amp; Phỏng vấn</a></span>
+<span class="lc-sub">So sánh trang khoe ảnh hỏng với case study 4 phần, xem tương phản và số ký tự mỗi dòng đo thật, rồi vượt qua thử thách chấm 6 tiêu chí.</span>
+</span>
+</div>
+<p>Thử bốn bước trên mô phỏng.</p>
+<ol>
+<li>Bấm <strong>Hỏng: Trang khoe ảnh</strong> để thấy mạch truyện tụt về <code>0/4</code>, dòng vượt 60 ch và chú thích trượt AA.</li>
+<li>Chọn <strong>Đã sửa: Case study 4 phần</strong> rồi tắt <strong>Phương án bị loại &amp; đánh đổi</strong> để thấy phần trọng tâm hụt hẳn.</li>
+<li>Kéo <strong>Độ rộng dòng chữ</strong> về 45 đến 60 ch kèm xem số ký tự thật, rồi chỉnh <strong>Độ đậm mực chú thích</strong> tới mức 4,5:1 trở lên.</li>
+<li>Kéo <strong>Quỹ thời gian phỏng vấn</strong> từ 120 đến 420 giây để xem nhịp, rồi làm thử thách 6 tiêu chí.</li>
+</ol>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (35 phút viết và kiểm, sau khi đo dự án): dựng trang case study có số liệu</strong></p>
+<p>Xong bài này, bạn có trang case study HTML gọn trên máy tính lẫn điện thoại và lượt kể phỏng vấn mạch lạc.</p>
+<ol>
+<li><strong>Chuẩn bị (1 đến 2 giờ trước):</strong> chụp ảnh "Trước" cỡ máy tính và điện thoại, đo ba mốc đầu (tương phản bằng DevTools, Lighthouse Accessibility, bài thử với 3 đến 5 bạn cùng lớp), rồi sửa và đo lại bằng người mới cùng kiểu đối tượng (hoặc nêu hạn chế quen tay).</li>
+<li><strong>Chốt đánh đổi:</strong> so hai hướng sửa, chọn một và ghi nhược điểm bạn chấp nhận.</li>
+<li><strong>Viết bài và điền CSS:</strong> viết đủ bốn phần bằng các đoạn ngắn rồi điền sáu chỗ trống <code>___</code> dưới đây.</li>
+<li><strong>Đo bằng Console và DevTools:</strong> mở trang ở cỡ điện thoại, chạy mã đo dưới đây và kiểm tương phản chú thích.</li>
+<li><strong>Bấm giờ kể:</strong> kể trọn dự án thành tiếng, ưu tiên thời gian cho phần đánh đổi.</li>
+</ol>
+<pre><code class="language-css">.case-page { max-width: 960px; margin-inline: auto; padding: 24px 16px; }
+.case-page p { max-width: ___; font-size: 16px; line-height: 1.6; color: #1d2320; }
+.case-page figure { margin: ___; }
+.case-page img { display: block; max-width: ___; height: auto; }
+.case-page figcaption { font-size: 14px; color: ___; margin-top: 8px; }
+.case-page .metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px; font-variant-numeric: ___;
+}
+.case-page .compare {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(___, 1fr));
+  gap: 24px;
+}</code></pre>
+<p>Dụng cụ tự kiểm dán vào Console ở cỡ điện thoại:</p>
+<pre><code class="language-js">(() =&gt; {
+  const ps = [...document.querySelectorAll('.case-page p')].map((p) =&gt; p.textContent.trim().split(/\s+/).filter(Boolean).length);
+  const tongTu = ps.reduce((a, b) =&gt; a + b, 0);
+  const khongTranNgang = document.documentElement.scrollWidth &lt;= document.documentElement.clientWidth;
+  console.log({ soPhan: document.querySelectorAll('.case-page section').length, tongTu, doanDaiNhat: Math.max(0, ...ps), khongTranNgang });
+})();</code></pre>
+<p><strong>Đạt khi:</strong> đủ bốn phần (450 đến 600 từ), không đoạn nào quá 55 từ. Mọi số liệu có số trước, số sau, cỡ mẫu hoặc công cụ (ghi rõ vòng sau có dùng người mới không). Màn 390px không tràn ngang, tương phản chú thích từ 4,5:1 trở lên. Lượt kể 3 đến 5 phút, ít nhất 60 giây đánh đổi.</p>
+</div>
+
+<details><summary>Nấc 1: hỏi ngược</summary>
+<p>Dòng kéo hết màn rộng có làm mắt trượt không? Nếu cột lưới rộng hơn màn điện thoại thì phần thừa đi đâu? Giấu phương án loại thì người chấm dựa vào đâu để tin bạn?</p>
+</details>
+
+<details><summary>Nấc 2: chỉ hướng</summary>
+<p>Giới hạn dòng bằng đơn vị số 0, bỏ lề mặc định của thẻ bọc ảnh và giữ ảnh vừa khung. Chú thích dùng xám đậm đạt AA, thẻ số dùng số đồng độ rộng, còn lưới so sánh giới hạn cột để không vượt khung màn nhỏ. Chia mỗi mục thành đoạn ngắn, dồn trọng tâm cho đánh đổi.</p>
+</details>
+
+<details><summary>Nấc 3: chỉ dòng</summary>
+<p>Điền <code>max-width: 60ch</code> cho đoạn văn, <code>margin: 0</code> cho <code>figure</code>, <code>max-width: 100%</code> cho <code>img</code>, <code>color: #525a55</code> cho chú thích, <code>tabular-nums</code> cho <code>.metrics</code> và <code>min(100%, 300px)</code> vào <code>minmax(...)</code> của <code>.compare</code>.</p>
+<p>Bọc trang trong <code>.case-page</code> với bốn <code>&lt;section&gt;</code>, tách mỗi mục 2 đến 3 đoạn (450 đến 600 từ, tối đa 55 từ/đoạn), nêu phương án loại, phương án chọn, nhược điểm và số liệu kèm cỡ mẫu (ghi rõ vòng sau có dùng người mới không). Lượt kể 3 đến 5 phút dành ít nhất 60 giây đánh đổi.</p>
+</details>
+
+<details><summary>Mở khi đã thử: bài làm mẫu</summary>
+<p>Lưu thành <code>case-study.html</code>, mở ở 390px rồi chạy dụng cụ đo trong Console.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="vi"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;Case study: Đặt lịch phòng khám sinh viên&lt;/title&gt;
+&lt;style&gt;
+body{margin:0;font-family:system-ui,sans-serif;background:#fff;color:#1d2320}
+.case-page{max-width:960px;margin-inline:auto;padding:24px 16px}
+.case-page p{max-width:60ch;font-size:16px;line-height:1.6;color:#1d2320}
+.case-page figure{margin:0}
+.case-page img{display:block;max-width:100%;height:auto;background:#e8eeeb}
+.case-page figcaption{font-size:14px;color:#525a55;margin-top:8px}
+.case-page .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;font-variant-numeric:tabular-nums;margin:16px 0}
+.case-page .metric{border:1px solid #d5ddd8;padding:12px;border-radius:8px}
+.case-page .compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin:16px 0}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class="case-page"&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Giảm bỏ dở khi đặt lịch khám trên điện thoại sinh viên&lt;/h1&gt;
+    &lt;p&gt;Vai trò: Thiết kế và frontend. Thời gian: hai tuần đồ án. Công nghệ: HTML, CSS và JavaScript thuần.&lt;/p&gt;
+  &lt;/header&gt;
+  &lt;section&gt;
+    &lt;h2&gt;1. Vấn đề và ràng buộc&lt;/h2&gt;
+    &lt;p&gt;Sinh viên thường bỏ dở biểu mẫu đặt lịch phòng khám của trường vì thông báo lỗi chỉ hiện sau khi bấm gửi và các khung giờ kín không có dấu hiệu báo trước trên danh sách chọn.&lt;/p&gt;
+    &lt;p&gt;Trên màn hình điện thoại nhỏ, biểu mẫu kéo dài làm người dùng tưởng nút gửi bị treo khi chọn trúng khung giờ kín. Nhóm mình chỉ có hai tuần để sửa luồng giao diện và không được thay đổi API đặt lịch cũ của nhà trường.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section&gt;
+    &lt;h2&gt;2. Nghiên cứu và mốc đầu&lt;/h2&gt;
+    &lt;p&gt;Trước khi sửa mã, mình mời năm bạn cùng lớp đặt một lịch khám sáng thứ Tư trên điện thoại và ghi lại từng chỗ họ vướng. Chỉ có ba trên năm bạn hoàn thành, còn hai bạn bỏ cuộc ngay sau khi gặp lỗi chọn khung giờ trùng.&lt;/p&gt;
+    &lt;p&gt;Trung vị thời gian hoàn thành tính riêng trên ba bạn xong là 74 giây, còn trung vị lỗi nhập là 3 lỗi mỗi lượt. Đo bằng DevTools cho thấy chữ phụ đạt 2,71:1, nút chính đạt 2,47:1 và chữ báo lỗi đạt 2,89:1, đều trượt WCAG AA.&lt;/p&gt;
+    &lt;p&gt;Mình cũng chạy Lighthouse Accessibility và đi hết một vòng phím Tab trên máy tính để ghi lại toàn bộ ô nhập thiếu nhãn và viền focus mờ trước khi phác thảo hướng sửa.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section&gt;
+    &lt;h2&gt;3. Phương án và đánh đổi&lt;/h2&gt;
+    &lt;p&gt;Hướng đầu tiên mình thử là giữ nguyên một biểu mẫu dài rồi gắn thanh tóm tắt lỗi cố định trên đầu trang. Khi kiểm trên màn hình dọc, thanh lỗi che gần nửa khung nhìn và buộc sinh viên cuộn lên xuống liên tục để tìm ô sai.&lt;/p&gt;
+    &lt;p&gt;Mình chọn hướng thứ hai là tách biểu mẫu thành hai bước rõ rệt: bước đầu chỉ chọn ngày và khung giờ còn trống, bước sau mới điền thông tin cá nhân và xác nhận. Khung giờ kín được ẩn sẵn, còn lỗi hiện ngay cạnh ô nhập.&lt;/p&gt;
+    &lt;p&gt;Phần đánh đổi mình chấp nhận là người dùng phải chạm thêm một lần để sang bước hai. Nếu chạy thực tế, mình sẽ theo dõi tỉ lệ thoát ở bước một để kịp quay lại nếu thao tác thêm này làm người mới nản lòng.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section&gt;
+    &lt;h2&gt;4. Kết quả trước sau và bước tiếp theo&lt;/h2&gt;
+    &lt;div class="metrics"&gt;
+      &lt;div class="metric"&gt;&lt;strong&gt;Hoàn thành (n = 5)&lt;/strong&gt;&lt;br&gt;Trước 3/5, sau 5/5&lt;/div&gt;
+      &lt;div class="metric"&gt;&lt;strong&gt;Trung vị thời gian&lt;/strong&gt;&lt;br&gt;Trước 74 giây (3 người làm xong), sau 34 giây (5 người)&lt;/div&gt;
+      &lt;div class="metric"&gt;&lt;strong&gt;Tương phản nút chính (WCAG 2.2)&lt;/strong&gt;&lt;br&gt;Trước 2,47:1, sau 6,20:1&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p&gt;Ở vòng đo lại với năm bạn cùng lớp mới hoàn toàn để tránh quen tay, cả năm bạn đều hoàn thành. Trung vị thời gian hoàn thành giảm từ 74 giây xuống 34 giây và trung vị số lỗi nhập liệu giảm từ 3 lỗi xuống 0 lỗi.&lt;/p&gt;
+    &lt;p&gt;Đo lại trên DevTools theo chuẩn WCAG 2.2 AA, nút chính tăng từ 2,47:1 lên 6,20:1, chữ phụ từ 2,71:1 lên 7,11:1 và chữ báo lỗi từ 2,89:1 lên 6,56:1. Nếu có thêm một tuần, mình sẽ thêm phím tắt chọn ngày và kiểm tra bằng trình đọc màn hình.&lt;/p&gt;
+    &lt;p&gt;Vì bài thử chỉ dùng bạn cùng lớp thay vì lưu lượng thật của trường, mốc tiếp theo khi chạy thực tế là theo dõi tỉ lệ hoàn thành bước một, tỉ lệ lỗi trên điện thoại và lượt sinh viên quay lại đặt lịch trong trọn một học kỳ.&lt;/p&gt;
+    &lt;div class="compare"&gt;
+      &lt;figure&gt;
+        &lt;img src="truoc-390.png" width="390" height="260" alt="Biểu mẫu cũ có lỗi nằm dưới màn hình"&gt;
+        &lt;figcaption&gt;Trước: lỗi khung giờ bị khuất bên dưới và nút chính chỉ đạt 2,47:1.&lt;/figcaption&gt;
+      &lt;/figure&gt;
+      &lt;figure&gt;
+        &lt;img src="sau-390.png" width="390" height="260" alt="Bộ chọn hai bước hiển thị rõ khung giờ trống"&gt;
+        &lt;figcaption&gt;Sau: tách hai bước gọn gàng, nút chính đạt 6,20:1 và năm trên năm bạn xong.&lt;/figcaption&gt;
+      &lt;/figure&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Lượt kể mẫu 4 phút: 36 giây vấn đề, 48 giây mốc đo, 96 giây đánh đổi, 60 giây kết quả.</p>
+</details>
+
+<p><strong>Thử làm sai xem sao:</strong> trên trang <code>case-study.html</code> bạn vừa dựng (hoặc bài làm mẫu ở trên), tìm <code>.case-page .compare</code>, đổi <code>min(100%, 300px)</code> thành <code>520px</code> rồi thu khung xem DevTools về <code>390px</code>. Hai ảnh vẫn xếp một cột nhưng cột khoá tối thiểu 520px, nên tràn mép phải và hiện thanh cuộn ngang. Xem xong trả lại <code>min(100%, 300px)</code>.</p>
+
+<details>
+<summary>Số đo cho người tò mò</summary>
+<p>Kiểm hai bản nháp mẫu (Bản A là một đoạn 56 từ chỉ kể công nghệ và "+80% UX", còn Bản B là trích đoạn 4 đoạn ngắn đủ bốn phần kèm ba cặp số liệu):</p>
+<div class="out">Bản nháp A (đoạn khoe ảnh): 0/4 phần | 56 từ (khoảng 17 giây đọc) | đoạn dài nhất 56 từ | 0 cặp số liệu đủ mốc | chưa đạt cấu trúc
+Bản nháp B (trích đoạn 4 phần): 4/4 phần | 72 từ (khoảng 22 giây đọc) | đoạn dài nhất 19 từ | 3 cặp số liệu đủ mốc | bản rút gọn (bài đăng cần 450 đến 600 từ)</div>
+<p>Đo tương phản WCAG 2.2 và bài thử Bước 2:</p>
+<div class="out">Chữ phụ trên nền #ffffff (#9a9e9b sang #525a55): trước 2,71:1 (chưa đạt AA), sau 7,11:1 (đạt AA)
+Nút chính chữ trắng (#52b788 sang #0f6e56): trước 2,47:1 (chưa đạt AA), sau 6,20:1 (đạt AA)
+Chữ báo lỗi trên nền #ffffff (#f07167 sang #a33b1f): trước 2,89:1 (chưa đạt AA), sau 6,56:1 (đạt AA)
+Tỉ lệ hoàn thành (n = 5): trước 3/5, sau 5/5
+Trung vị thời gian hoàn thành: trước 74 giây (3/5 làm xong), sau 34 giây (5/5 làm xong), giảm 54,1%
+Trung vị số lỗi nhập liệu (n = 5): trước 3 lỗi, sau 0 lỗi</div>
+</details>
+
+<h3>Hỏi đáp khi đi làm và phỏng vấn</h3>
+<p><strong>Câu 1 (Quản lý tuyển dụng): "Đồ án chưa có khách thật, sao biết bản sửa hiệu quả?"</strong> Nói thẳng phạm vi: đưa bài thử <code>n = 5</code> bạn cùng lớp (vòng sau dùng người mới), ghép kiểm WCAG AA và bàn phím, rồi nêu một điểm cần lưu lượng thật.</p>
+<p><strong>Câu 2 (Trưởng nhóm frontend): "Sao tách hai bước thay vì một biểu mẫu?"</strong> Dẫn lỗi đã quan sát: người thử trên điện thoại không thấy thông báo lỗi nằm dưới nếp gấp (below the fold, phần phải cuộn mới thấy). Thừa nhận đánh đổi thêm một lần chạm và nêu dấu hiệu khiến bạn quay về một biểu mẫu: tỉ lệ bỏ dở ở bước một tăng.</p>
+<p><strong>Câu 3 (Designer): "Có thêm một tuần, bạn sửa gì tiếp?"</strong> Nêu lỗ hổng còn trong ghi chép như phím tắt chọn ngày hay kiểm trình đọc màn hình, đừng nói "xong hết".</p>
+<p><strong>Câu tiếng Anh dùng trong phỏng vấn:</strong> <em>"In a five-user test with classmates, two people dropped off because slot errors rendered below the fold. I chose a two-step picker over a single form; the trade-off was one extra tap, and median completion time dropped from 74 seconds across the three finishers to 34 seconds with all five new testers finishing."</em></p>
+
+<h3>🗂 Thuật ngữ (EN - VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">case study</span><span class="v">bài phân tích tình huống: tóm gọn vấn đề UX, bằng chứng, phương án và kết quả.</span></div>
+  <div class="kv"><span class="k">baseline metric</span><span class="v">chỉ số mốc đầu: số đo trước khi sửa để kiểm chứng cải tiến.</span></div>
+  <div class="kv"><span class="k">trade-off</span><span class="v">đánh đổi: nhược điểm chủ động chấp nhận khi chọn phương án này thay vì phương án khác.</span></div>
+  <div class="kv"><span class="k">sample size (n)</span><span class="v">cỡ mẫu: số người hay số lần đo đằng sau con số, luôn ghi kèm.</span></div>
+  <div class="kv"><span class="k">median</span><span class="v">trung vị: giá trị giữa dãy đo đã sắp xếp, ít lệch vì ngoại lệ hơn trung bình cộng.</span></div>
+  <div class="kv"><span class="k">walkthrough</span><span class="v">lượt trình bày: phần kể 3 đến 5 phút về một dự án khi phỏng vấn.</span></div>
+  <div class="kv"><span class="k">tabular-nums</span><span class="v">số đồng độ rộng: giá trị <code>font-variant-numeric</code> giúp chữ số thẳng cột.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Giữ hai đến ba case study, mỗi bài 450 đến 600 từ thay vì danh sách công nghệ.</li>
+  <li>Bám bốn chặng: Vấn đề 15%, Nghiên cứu 20%, Phương án và đánh đổi 40%, Kết quả 25%.</li>
+  <li>Mọi số liệu cần số trước, số sau và cỡ mẫu hoặc công cụ, vòng sau dùng người mới hoặc nêu hạn chế.</li>
+  <li>Dùng dòng <code>55ch</code> đến <code>60ch</code> (45 đến 75 ký tự thật), tương phản chú thích từ 4,5:1 trở lên, <code>tabular-nums</code> và lưới ảnh không tràn.</li>
+  <li>Trong 3 đến 5 phút phỏng vấn, chọn một luồng khó và dành phần lớn thời gian cho đánh đổi.</li>
+</ul>
+
+<h3>Nguồn tham khảo và bài học tiếp theo</h3>
+<ul>
+  <li>Nielsen Norman Group (<code>nngroup.com</code>): cấu trúc portfolio case study UX và báo cáo kiểm thử khả dụng.</li>
+  <li>W3C WAI (<code>w3.org</code>): tiêu chí WCAG 2.2 mục 1.4.3 Contrast (Minimum) và 2.5.8 Target Size (Minimum).</li>
+  <li>MDN Web Docs (<code>developer.mozilla.org</code>): CSS Grid Layout, đơn vị <code>ch</code> và <code>font-variant-numeric</code>.</li>
+  <li>web.dev (<code>web.dev</code>): Core Web Vitals và phương pháp đo bằng Lighthouse.</li>
+</ul>
+<a class="link-card lien-ket-cheo" href="/courses/interview-prep" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Khoá Luyện phỏng vấn (Interview Prep)</span><span class="lc-sub">Luyện câu hỏi kỹ thuật, hành vi và phần trình bày dự án</span></span>
+  <span class="lc-cta">Mở khoá</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-5-tong-ket" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 12.5: Tổng kết và case study cho portfolio</span><span class="lc-sub">Áp dụng trọn khung 4 phần cho dự án cuối khoá Chương 12</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 10.3: Đo lường UX</span><span class="lc-sub">Tỉ lệ hoàn thành, thời gian làm, SUS và analytics cho case study</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

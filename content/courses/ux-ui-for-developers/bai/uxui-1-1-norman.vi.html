@@ -1,0 +1,259 @@
+<span class="eyebrow">Chương 1 · Bài 1.1</span>
+<h2>Affordance, dấu hiệu, phản hồi và mô hình tư duy</h2>
+<p class="lead">Học xong bài này, nhìn màn hình tự code, bạn sẽ chỉ ra ngay vì sao người dùng khựng lại hay bấm đúp, rồi tự sửa bằng các lựa chọn cụ thể trong HTML, CSS và JavaScript.</p>
+
+<h3>Kéo nhầm cửa đẩy, và cái nút tự giấu mình</h3>
+<p>Bạn nắm tay kéo inox trên cửa kính, kéo mạnh mà cửa đứng im, rồi mới thấy mẩu giấy dán "ĐẨY". Don Norman kể chuyện này trong <em>The Psychology of Everyday Things</em> (1988), bản sửa 2013 mang tên <em>The Design of Everyday Things</em>. Giới thiết kế gọi kiểu cửa này là <strong>cửa Norman (Norman door)</strong> vì dấu hiệu nhìn thấy gợi ngược với cách cửa mở.</p>
+<p>Giao diện lập trình viên tự code có đầy cửa Norman. Thanh thanh toán đặt "Đặt hàng" bằng chữ xám trong <code>&lt;div&gt;</code> không viền, bấm xong im re. Người dùng bấm một lần, đợi gần hai giây chẳng thấy gì bèn bấm thêm hai lần, gửi ba đơn liên tiếp. Rồi thanh lỗi đỏ hiện <code>ERR_409_UNIQUE_IDX</code>. Bốn nguyên lý giải thích chuỗi lỗi này: <strong>affordance</strong>, <strong>dấu hiệu (signifier)</strong>, <strong>phản hồi (feedback)</strong> và <strong>mô hình tư duy (mental model)</strong>.</p>
+
+<h3>Affordance và dấu hiệu: làm được và nhìn thấy được</h3>
+<p>Norman tách rõ hai khái niệm mà nhiều người hay gộp chung:</p>
+<ul>
+<li><strong>Affordance (khả năng tác động):</strong> thao tác một vật thật sự cho phép người dùng làm, như bản lề quyết định cửa đẩy hay kéo. Thẻ <code>&lt;button&gt;</code> chuẩn cho phép bấm chuột, chạm tay và Enter hoặc Space.</li>
+<li><strong>Signifier (dấu hiệu):</strong> tín hiệu nhận biết được, báo <em>chỗ</em> và <em>cách</em> thao tác, như tấm thép phẳng báo chỗ đẩy. Trên web, nền đặc, viền rõ, hiệu ứng hover và vòng focus báo chỗ bấm.</li>
+</ul>
+<p>Trước một máy bán nước tự động lạ, câu hỏi "bỏ tiền vào đâu, bấm nút nào?" là <strong>hố thực thi (Gulf of Execution)</strong>, còn câu hỏi "máy nhận tiền chưa, xong chưa?" là <strong>hố đánh giá (Gulf of Evaluation)</strong>. Dấu hiệu bắc cầu qua hố đầu, còn phản hồi bắc cầu qua hố sau:</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Mục tiêu</span><span class="lz-d">Đặt hàng hoặc tạm dừng gói.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Dấu hiệu</span><span class="lz-d">Tương phản, hình khối, nhãn, focus.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Thao tác</span><span class="lz-d">Bấm, chạm hoặc Enter/Space.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Phản hồi</span><span class="lz-d">Nhấn tức thì, khoá bận, báo kết quả.</span></div>
+</div>
+<p>Thẻ <code>&lt;div&gt;</code> gắn <code>onClick</code> mất affordance bàn phím (<a href="/courses/web-foundations/learn?lessonSlug=wf-2-3-semantic-html">Web Foundations 2.3</a>), còn chữ xám không viền giấu dấu hiệu. So sánh CSS trước và sau:</p>
+<pre><code class="language-css">/* Trước: dấu hiệu yếu, vùng bấm bé, mất affordance bàn phím */
+.pay-broken { color: #767676; font-size: 14px; cursor: pointer; }
+
+/* Sau: vùng bấm >= 44px, tương phản AA, đủ hover/active/focus */
+.pay-fixed {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 20px; border-radius: 8px;
+  border: 1px solid #0f6e56; background: #0f6e56; color: #ffffff;
+  font: 600 16px/1.2 system-ui, sans-serif; cursor: pointer;
+}
+.pay-fixed:hover { background: #0c5945; border-color: #0c5945; }
+.pay-fixed:active { transform: translateY(1px); }
+.pay-fixed:focus-visible { outline: 3px solid #0f6e56; outline-offset: 2px; }</code></pre>
+<p>Đo ba kiểu nút "Lưu thay đổi" trên nền trắng theo chuẩn tiếp cận WCAG 2.2 (W3C, mức AA phổ biến, gồm các tiêu chí SC), ta thấy nút viền mờ hay lỗi. SC 1.4.3 đòi tương phản chữ thường từ <strong>4,5:1</strong>, chữ lớn (từ 24 px thường hay 18,66 px đậm) từ <strong>3:1</strong>. Nút viền mờ có chữ đạt 7,53:1 nhưng viền chỉ 1,35:1 nên tan vào nền. SC 1.4.11 đòi tương phản từ <strong>3:1</strong> cho dấu hiệu cần để nhận ra điều khiển hay trạng thái (nút chỉ có icon, checkbox, vòng focus). Chuẩn không ép nút có chữ phải có viền 3:1, nhưng giữ viền hay nền từ 3:1 giúp mắt nhận ra nút ngay.</p>
+<p>Về kích thước, SC 2.5.8 đặt sàn <strong>24×24 CSS px</strong>. Nút viền mờ cao 32 px nên qua sàn đó nhưng hụt vùng chạm <strong>44×44 pt</strong> của Apple HIG (Material: 48×48 dp); cả hai chỉ là khuyến nghị, không phải mức AA. Chỉ nút nền đặc đạt hết (xem bảng ở <em>Số đo cho người tò mò</em>). Xem thêm <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">Bài 5.2</a> về màu và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Bài 7.2</a> về tiếp cận.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: giấu dấu hiệu để trông "tối giản".</strong> Bỏ viền nút, dùng chữ xám cho hành động hay viết <code>outline: none</code> (<a href="/courses/tailwind-css/learn?lessonSlug=tw-9-4-focus">Tailwind CSS 9.4</a>) khiến ảnh màn hình gọn nhưng người dùng phải đoán chỗ bấm. Nheo mắt xem nút chính có nổi không, nhấn Tab kiểm focus, và sửa bằng viền hoặc nền tương phản từ 3:1 kèm <code>:focus-visible</code>.</p></div>
+
+<h3>Khi nào dùng dấu hiệu nào</h3>
+<p>Ngược với giấu dấu hiệu là <strong>dấu hiệu giả (false affordance)</strong>, giống tay nắm gắn trên tấm kính cố định. Chọn đúng thẻ và dấu hiệu khớp hành vi (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-4-phan-cap">Bài 5.4</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-3-dinh-luat">Bài 1.3</a>):</p>
+<table>
+<thead><tr><th>Vai trò</th><th>Thẻ HTML</th><th>Dấu hiệu và con số</th></tr></thead>
+<tbody>
+<tr><td>Hành động chính (1 mỗi màn)</td><td><code>&lt;button&gt;</code></td><td>Nền đặc tương phản từ 3:1 so với trang, chữ từ 4,5:1, cao từ 44 px.</td></tr>
+<tr><td>Hành động phụ (Huỷ)</td><td><code>&lt;button type="button"&gt;</code></td><td>Viền tương phản từ 3:1 so với trang, cao từ 44 px và <code>:hover</code> rõ.</td></tr>
+<tr><td>Chuyển sang URL khác</td><td><code>&lt;a href="..."&gt;</code></td><td>Màu nhấn kèm gạch chân trong đoạn văn, chuột giữa mở tab mới.</td></tr>
+<tr><td>Bật hoặc tắt trạng thái</td><td><code>&lt;button aria-pressed&gt;</code></td><td>Đổi hẳn nền hoặc hình dáng giữa tắt và bật.</td></tr>
+<tr><td>Nhãn tĩnh (badge, tag)</td><td><code>&lt;span&gt;</code></td><td>Không đặt <code>cursor: pointer</code> hay hover để tránh dấu hiệu giả.</td></tr>
+</tbody>
+</table>
+
+<h3>Phản hồi mỗi hành động: 0,1 giây, 1 giây và 10 giây</h3>
+<p>Nút thang máy không sáng đèn khiến ai cũng bấm ba lần. Trong <em>Usability Engineering</em> (1993, Academic Press), Jakob Nielsen nêu ba mốc độ trễ:</p>
+<ul>
+<li><strong>Tới 0,1 giây (100 ms):</strong> cảm giác tức thì như bật công tắc đèn, chỉ cần hiệu ứng <code>:active</code> hoặc đổi trạng thái ngay.</li>
+<li><strong>Từ 0,1 đến 1 giây:</strong> thấy có trễ, như khoảng ngập ngừng ngắn trước khi người kia đáp, nhưng mạch nghĩ còn liền. Khoá bấm đúp bằng <code>disabled</code> hoặc cờ JS (<code>aria-busy="true"</code> chỉ báo trạng thái cho công nghệ hỗ trợ), không hiện spinner dưới ~200 ms để tránh nháy.</li>
+<li><strong>Từ 1 đến 10 giây:</strong> mất tập trung dần như lúc chờ thu ngân quẹt thẻ. Giữ khoá nút, đổi nhãn sang "Đang đặt hàng..." và báo kết quả qua <code>aria-live="polite"</code> (vùng trình đọc màn hình tự đọc khi đổi nội dung).</li>
+<li><strong>Trên 10 giây:</strong> người dùng chuyển việc khác. Giống bảng theo dõi đơn ở quán cà phê, hãy hiện tiến độ theo bước hay phần trăm kèm nút huỷ hoặc chạy nền.</li>
+</ul>
+<p>Hàm dưới đây phản hồi trong một khung hình (dưới 16 ms ở 60 Hz) và chặn bấm đúp. Bạn tự viết <code>submitOrder()</code> để gọi API, còn nếu nút nằm trong <code>&lt;form&gt;</code> thì dùng <code>type="button"</code> hoặc gọi <code>preventDefault()</code> ở sự kiện <code>submit</code> để trang không tải lại (<a href="/courses/react/learn?lessonSlug=rx-3-3-loi">React 3.3</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">Bài 3.3</a>):</p>
+<pre><code class="language-js">const btn = document.querySelector('#place-order');
+const status = document.querySelector('#order-status'); // aria-live="polite"
+let idempotencyKey = crypto.randomUUID();
+
+async function handlePlaceOrder() {
+  if (btn.disabled) return;
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.setAttribute('aria-busy', 'true');
+  btn.textContent = 'Đang đặt hàng...';
+  const slow = setTimeout(() =&gt; {
+    status.textContent = 'Đang kết nối cổng thanh toán. Đừng tải lại trang nhé.';
+  }, 1000);
+  try {
+    await submitOrder({ idempotencyKey }); // hàm gọi API bạn tự viết
+    idempotencyKey = crypto.randomUUID();
+    status.textContent = 'Đặt hàng xong. Đã gửi xác nhận vào email của bạn.';
+  } catch {
+    status.textContent = 'Chưa xác nhận được đơn. Kiểm tra lịch sử đơn hàng trước khi thử lại.';
+  } finally {
+    clearTimeout(slow);
+    btn.disabled = false;
+    btn.removeAttribute('aria-busy');
+    btn.textContent = label;
+  }
+}
+btn.addEventListener('click', handlePlaceOrder);</code></pre>
+<p>Trong mô phỏng trễ 1,8 giây, nút im lặng bắn ba lượt gửi (hai đơn trùng), nút có khoá phản hồi sau 16 ms và chặn hai cú bấm thừa (xem đủ bốn mức trong <em>Số đo cho người tò mò</em> và chuyển cảnh CSS ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations 12.2</a>).</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: vô hiệu hoá nút mà không giải thích.</strong> Nút "Lưu" bị mờ mà không nói lý do khiến người dùng dò từng ô. Hãy để nút bấm được rồi đưa focus tới ô lỗi đầu tiên, hoặc đặt gợi ý ngắn cạnh nút bị khoá.</p></div>
+
+<h3>Mô hình tư duy: người dùng nghĩ khác code bạn viết</h3>
+<p>Với máy lạnh, bạn chỉ chỉnh 24 độ chứ không cần biết máy nén chạy sao. Trong phần mềm, <strong>mô hình tư duy (mental model)</strong> là hình dung của người dùng về cách app chạy, còn <strong>mô hình cài đặt (implementation model)</strong> nằm ở bảng SQL, enum và JWT. Người dùng dựng mô hình từ <strong>hình ảnh hệ thống (system image)</strong> trên màn hình (nhãn, menu, lỗi). Với máy lạnh, hình ảnh hệ thống là điều khiển: người dùng chỉ biết máy qua các nút và số trên đó.</p>
+<p>Bê bốn bảng DB (<code>Users</code>, <code>UserRoles</code>, <code>Permissions</code>, <code>AuditLogs</code>) thành bốn tab menu sẽ gây rối vì người dùng nghĩ theo tác vụ ("Mời đồng đội và chọn quyền sửa"), không theo khoá ngoại (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-1-ux-writing">Bài 9.1</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi">Bài 9.2</a>):</p>
+<table>
+<thead><tr><th>Mô hình cài đặt</th><th>Vì sao gây lệch</th><th>Hình ảnh hệ thống khớp người dùng</th></tr></thead>
+<tbody>
+<tr><td><code>ERR_409_UNIQUE_IDX</code></td><td>Lộ ràng buộc DB, không có hướng xử lý.</td><td>Đơn này đã được đặt. Kiểm tra lịch sử đơn hàng để tránh thanh toán trùng.</td></tr>
+<tr><td><code>Soft-delete #8841</code></td><td>Dễ tưởng mất hẳn và lộ mã nội bộ.</td><td>Chuyển vào thùng rác (khôi phục được trong 30 ngày).</td></tr>
+<tr><td><code>PATCH status = 2</code></td><td>Số enum chỉ có nghĩa trong mã nguồn.</td><td>Tạm dừng đăng ký</td></tr>
+<tr><td><code>Flush session token</code></td><td>Kể chuyện lưu trữ thay vì ý định.</td><td>Đăng xuất</td></tr>
+</tbody>
+</table>
+
+<h3>Thử trực tiếp: phòng thí nghiệm Norman UI</h3>
+<div class="link-card codelab">
+<span class="lc-ico">🎛️</span>
+<span class="lc-body">
+<span class="lc-title"><a href="/tai-lieu/uxui/uxui-1-1-norman.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng: Affordance, dấu hiệu, phản hồi và mô hình tư duy</a></span>
+<span class="lc-sub">Giao diện hỏng vs. đã sửa kèm tương phản WCAG tính thật, cỡ vùng bấm, độ trễ mạng giả lập và thử thách tự chấm.</span>
+</span>
+</div>
+<ol>
+<li>Chọn <strong>Giao diện hỏng</strong>, bấm "Đặt hàng" ba lần lúc đang chờ và nhìn số lượt trùng tăng lên.</li>
+<li>Đổi sang <strong>Đã sửa</strong> rồi bấm lại để so tốc độ phản hồi, cú bấm bị chặn và tỉ lệ tương phản.</li>
+<li>Kéo chiều cao nút từ 24 px lên 44 px, đổi kiểu nút để xem chỉ số dấu hiệu cập nhật.</li>
+<li>Trong <strong>Bộ dịch mô hình tư duy</strong>, chuyển giữa <strong>Mô hình cài đặt (Hỏng)</strong> và <strong>Mô hình người dùng (Đã sửa)</strong>, rồi giải thử thách tự chấm.</li>
+</ol>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): soát và sửa một thanh thao tác hỏng</strong></p>
+<p>Xong bài này, thanh thao tác bạn làm (hoặc tệp <code>norman-lab.html</code> gồm form, nút gửi, nút huỷ và hàm gửi trễ 1,5 giây bằng <code>setTimeout</code>) sẽ làm nút chính nổi khi nheo mắt, hiện focus rõ và chỉ gửi một lượt dù bấm ba lần.</p>
+<ol>
+<li>Đổi phần tử giả nút sang <code>&lt;button&gt;</code> hoặc <code>&lt;a&gt;</code>, nhớ đặt <code>type</code> đúng hoặc gọi <code>preventDefault()</code> ở sự kiện <code>submit</code> trong <code>&lt;form&gt;</code>.</li>
+<li>Điền khung CSS dưới đây để tương phản chữ từ 4,5:1, viền hay nền từ 3:1 so với trang, cao từ 44 px và <code>:focus-visible</code> rõ khi nhấn Tab.</li>
+<li>Thêm <code>:active</code> nhấn tức thì trong CSS; viết JS khoá và đổi nhãn lúc chờ, ghi kết quả vào <code>aria-live="polite"</code>, rồi sửa ba nhãn hoặc lỗi kỹ thuật sang ngôn ngữ người dùng.</li>
+</ol>
+<pre><code class="language-css">.pay-btn {
+  min-height: ___;
+  border: 1px solid ___;
+  background: ___;
+  color: ___;
+}
+.pay-btn:focus-visible { outline: ___; }</code></pre>
+<p>Dán đoạn này vào DevTools Console để tự kiểm:</p>
+<pre><code class="language-js">const issues = [];
+document.querySelectorAll('button, a, [onclick], [role="button"]').forEach((el) =&gt; {
+  const r = el.getBoundingClientRect();
+  const inlineLink = el.tagName === 'A' &amp;&amp; getComputedStyle(el).display === 'inline';
+  if (el.tagName !== 'BUTTON' &amp;&amp; el.tagName !== 'A') issues.push(['Non-semantic', el]);
+  if (!inlineLink &amp;&amp; r.width &gt; 0 &amp;&amp; (r.width &lt; 44 || r.height &lt; 44)) issues.push([`${Math.round(r.width)}x${Math.round(r.height)}`, el]);
+});
+console.table(issues.map(([issue, el]) =&gt; ({ issue, tag: el.tagName, text: el.textContent.trim().slice(0, 28) })));</code></pre>
+<p><strong>Đạt khi:</strong> bảng Console trống với mọi nút (rà tay <code>&lt;div&gt;</code>/<code>&lt;span&gt;</code> gắn <code>addEventListener</code> hay React <code>onClick</code> vì chúng không tạo thuộc tính <code>onclick</code>). DevTools báo tương phản chữ từ 4,5:1, công cụ đo màu xác nhận viền/nền từ 3:1 so với trang, Tab thấy vòng focus rõ, Enter kích hoạt được và bấm ba lần lúc chờ chỉ gửi một lượt.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Rút chuột, chỉ dùng Tab và Enter, bạn có tới và bấm được nút chính không? Nheo mắt nhìn từ xa, điều gì báo đó là nút chứ không phải chữ thường? Khi máy chủ chậm quá một giây, điều gì ngăn người dùng bấm thêm hai lần?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đổi sang thẻ nút thật, tăng tương phản chữ lẫn viền/nền và nâng chiều cao đủ vùng chạm. Trong JS, nghĩ xem nút cần lưu gì trước khi chờ, chặn bấm lặp thế nào, báo gì khi chờ lâu và trả trạng thái ban đầu ở đâu.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Dùng <code>&lt;button type="submit"&gt;</code> và <code>type="button"</code> (huỷ). Đặt <code>min-height: 44px</code>, <code>border: 1px solid #0f6e56</code>, <code>background: #0f6e56</code>, <code>color: #ffffff</code> (6,20:1), <code>:active</code> dùng <code>transform: translateY(1px)</code>, <code>:focus-visible</code> dùng <code>outline: 3px solid #0f6e56</code>, <code>outline-offset: 2px</code>. Trong JS, gọi <code>e.preventDefault()</code> ở <code>submit</code>, <code>if (btn.disabled) return;</code>, lưu <code>const label = btn.textContent;</code>, đặt <code>btn.disabled = true</code>, <code>aria-busy="true"</code>, đổi nhãn, dùng <code>setTimeout</code> 1.000 ms báo chờ lâu, ghi kết quả vào <code>aria-live="polite"</code>, rồi huỷ timer, mở khoá và trả <code>label</code> trong <code>finally</code>.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="vi"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;Norman Lab&lt;/title&gt;&lt;style&gt;
+  body { font: 16px/1.5 system-ui, sans-serif; padding: 24px; background: #fff; color: #1f2933; }
+  .bar { display: flex; gap: 12px; }
+  .pay-btn, .cancel-btn {
+    min-height: 44px; padding: 0 20px; border-radius: 8px;
+    font: 600 16px/1.2 system-ui, sans-serif; cursor: pointer;
+  }
+  .pay-btn { border: 1px solid #0f6e56; background: #0f6e56; color: #fff; }
+  .pay-btn:hover { background: #0c5945; border-color: #0c5945; }
+  .cancel-btn { border: 1px solid #596574; background: #fff; color: #1f2933; }
+  .cancel-btn:hover { background: #f1f5f9; border-color: #1f2933; }
+  .pay-btn:active, .cancel-btn:active { transform: translateY(1px); }
+  .pay-btn:focus-visible, .cancel-btn:focus-visible { outline: 3px solid #0f6e56; outline-offset: 2px; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+  &lt;form id="checkout-form"&gt;
+    &lt;div class="bar"&gt;
+      &lt;button id="place-order" class="pay-btn" type="submit"&gt;Đặt hàng&lt;/button&gt;
+      &lt;button id="cancel-order" class="cancel-btn" type="button"&gt;Huỷ&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p id="order-status" aria-live="polite"&gt;&lt;/p&gt;
+  &lt;/form&gt;
+  &lt;script&gt;
+    const form = document.querySelector('#checkout-form');
+    const btn = document.querySelector('#place-order');
+    const cancelBtn = document.querySelector('#cancel-order');
+    const status = document.querySelector('#order-status');
+    let sent = 0;
+    let cancelWait = null;
+    cancelBtn.addEventListener('click', () =&gt; {
+      if (cancelWait) cancelWait();
+      status.textContent = 'Đã huỷ thao tác đặt hàng.';
+    });
+    form.addEventListener('submit', async (e) =&gt; {
+      e.preventDefault();
+      if (btn.disabled) return;
+      const label = btn.textContent;
+      btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
+      btn.textContent = 'Đang đặt hàng...';
+      const slow = setTimeout(() =&gt; {
+        status.textContent = 'Đang kết nối cổng thanh toán. Đừng tải lại trang nhé.';
+      }, 1000);
+      try {
+        console.log('Lượt gửi đơn số:', ++sent);
+        const done = await new Promise((resolve) =&gt; {
+          const t = setTimeout(() =&gt; resolve(true), 1500);
+          cancelWait = () =&gt; { clearTimeout(t); resolve(false); };
+        });
+        if (done) status.textContent = 'Đặt hàng xong. Đã gửi xác nhận vào email của bạn.';
+      } finally {
+        clearTimeout(slow);
+        cancelWait = null;
+        btn.disabled = false;
+        btn.removeAttribute('aria-busy');
+        btn.textContent = label;
+      }
+    });
+  &lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre><p>Hai nút dùng <code>&lt;button&gt;</code> thật, cao 44 px, đạt tương phản và có focus rõ. Nhờ <code>preventDefault()</code> và khoá nút, <code>sent</code> chỉ tăng một lần dù bấm liên tiếp.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tạm xoá <code>btn.disabled = true;</code> trong tệp thực hành, tải lại rồi bấm "Đặt hàng" ba lần trong 1,5 giây chờ. Console in ba lượt gửi, và sau đó nút vẫn kẹt ở "Đang đặt hàng..." vì lượt sau lưu nhầm nhãn đang bận. Xem xong nhớ bật lại khoá nút nhé.</p>
+
+<details>
+<summary>Số đo cho người tò mò</summary>
+<p>Đo tương phản bằng công thức độ chói WCAG trên nền trắng (<code>#ffffff</code>) cho ba bản nút "Lưu thay đổi":</p>
+<div class="out">1. Chữ trần &lt;div&gt;       | chữ 4,54:1 (đạt 4,5:1) | viền/nền 1,00:1 (dưới 3:1) | 78×20 px (dưới 24 px, dưới 44 px) | Tab: không
+2. Nút &lt;button&gt; viền mờ | chữ 7,53:1 (đạt 4,5:1) | viền/nền 1,35:1 (dưới 3:1) | 112×32 px (đạt 24 px, dưới 44 px) | Tab: có
+3. Nút &lt;button&gt; nền đặc | chữ 6,20:1 (đạt 4,5:1) | viền/nền 6,20:1 (từ 3:1) | 136×44 px (đạt 24 px, đạt 44 px) | Tab: có</div>
+<p>Mô phỏng người dùng sốt ruột bấm thêm qua bốn độ trễ giả lập:</p>
+<div class="out">Bật tắt tại chỗ     40 ms (tới 100 ms) | im lặng: 40 ms, 1 lượt (0 trùng) | có khoá: 16 ms, 1 lượt (chặn 0)
+Lưu API nhanh      320 ms (tới 1 giây) | im lặng: 320 ms, 1 lượt (0 trùng) | có khoá: 16 ms, 1 lượt (chặn 0)
+Thanh toán chậm  1.800 ms (1 đến 10 giây) | im lặng: 1.800 ms, 3 lượt (2 trùng) | có khoá: 16 ms, 1 lượt (chặn 2)
+Xuất báo cáo    12.000 ms (trên 10 giây) | im lặng: 12.000 ms, 4 lượt (3 trùng) | có khoá: 16 ms, 1 lượt (chặn 3)</div>
+</details>
+
+<h3>Hỏi đáp đi làm</h3>
+<ul>
+<li><strong>Reviewer: "Tailwind style <code>&lt;div onClick&gt;</code> giống nút rồi, đổi làm gì?"</strong><br>Thẻ <code>&lt;div&gt;</code> không có affordance bàn phím: Tab bỏ qua, Enter hay Space không chạy, trình đọc màn hình đọc như chữ thường. Thẻ <code>&lt;button type="button"&gt;</code> cho sẵn hết mọi thứ.</li>
+<li><strong>Phỏng vấn: "API lưu mất 2,5 giây, nút nên phản hồi ra sao?"</strong><br>Phản hồi nhấn tức thì trong một khung hình và khoá bấm đúp ngay. Vì quá mốc một giây của Nielsen, đổi nhãn sang "Đang lưu..." kèm <code>aria-busy="true"</code> và báo kết quả vào <code>aria-live="polite"</code>.</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng trong PR hoặc Slack:</strong> <em>"The ghost button border is only 1.4:1 on white (well below our 3:1 signifier guideline), so users miss that it is clickable. Can we step the border token darker and lock the button while pending so rapid clicks cannot submit twice?"</em></p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">affordance</span><span class="v">Thao tác mà phần tử thật sự cho phép người dùng làm.</span></div>
+<div class="kv"><span class="k">signifier</span><span class="v">Tín hiệu nhận biết được (hình khối, tương phản, nhãn, focus) chỉ cách dùng.</span></div>
+<div class="kv"><span class="k">false affordance</span><span class="v">Dấu hiệu trông như bấm được nhưng bấm vào không xảy ra gì.</span></div>
+<div class="kv"><span class="k">feedback</span><span class="v">Tín hiệu tức thì và kết quả cuối xác nhận thao tác.</span></div>
+<div class="kv"><span class="k">mental model</span><span class="v">Hình dung của người dùng về cách hệ thống chạy.</span></div>
+<div class="kv"><span class="k">system image</span><span class="v">Giao diện, câu chữ và phản hồi định hình mô hình tư duy.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Dùng thẻ có affordance thật (<code>&lt;button&gt;</code>, <code>&lt;a&gt;</code>) với vòng focus rõ, tương phản chữ từ 4,5:1, viền hay nền từ 3:1 so với trang, cao từ 44 px.</li>
+<li>Khớp phản hồi theo mốc Nielsen: nhấn tức thì trong 100 ms, khoá nút khi chờ tới 1 giây; quá 1 giây giữ khoá và đổi nhãn, quá 10 giây hiện tiến độ kèm nút huỷ.</li>
+<li>Không đưa mô hình cài đặt vào nhãn, lỗi hay menu, mà gom giao diện theo tác vụ người dùng.</li>
+</ul>
+<p><strong>Nguồn tham khảo:</strong> W3C WCAG 2.2 SC 1.4.3, 1.4.11, 2.5.8 (<code>w3.org</code>), Nielsen Norman Group về Signifiers, Response Time Limits, Mental Models (<code>nngroup.com</code>), MDN về <code>&lt;button&gt;</code>, <code>:focus-visible</code>, <code>aria-live</code> (<code>developer.mozilla.org</code>), Apple HIG (<code>developer.apple.com</code>) và Material Design 3 (<code>m3.material.io</code>).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-2-heuristics" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Bài 1.2: 10 heuristics khả dụng của Nielsen</span><span class="lc-sub">Mở rộng phản hồi và mô hình tư duy thành bộ soát 10 điểm</span></span>
+<span class="lc-cta">Mở bài học</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Bài 3.3: Thiết kế mọi trạng thái</span><span class="lc-sub">Trạng thái rỗng, đang tải, lỗi, một phần và thành công</span></span>
+<span class="lc-cta">Mở bài học</span>
+</a>

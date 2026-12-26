@@ -1,0 +1,267 @@
+<span class="eyebrow">Chapter 12 · Lesson 12.3</span>
+<h2>Test the prototype and iterate</h2>
+<p class="lead">After this lesson, you can run two prototype test rounds, rank findings, and verify measured CSS fixes before coding in Lesson 12.4. Editing two prototype screens takes minutes, while refactoring running React code takes much longer.</p>
+
+<h3>The "obvious" checkout that failed five people</h3>
+<p>Suppose you just finished <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-2-thiet-ke">Lesson 12.2</a> and your Figma Pro checkout looks clean on your laptop. Fees sit under an info icon, the coupon box runs on Enter, and a faint grey "Continue" button at the bottom confirms payment. When five classmates try it while you stay silent, four scan past the muted 30px button. All five stall when a 10% fee appears at the end, and three type a bad coupon and assume the prototype froze. You simply knew your own screen too well. Prototype testing turns expensive code rewrites into quick design edits.</p>
+
+<h3>Step 1: the test, fix, re-test loop</h3>
+<p>Chapter 10 taught <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">5-user testing</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-2-phan-tich">triage</a>, and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong">UX metrics</a>. In this capstone, we join them into five closed steps:</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Dry run (1 pilot)</span><span class="lz-d">Test 15 minutes with one friend to fix dead links and confusing prompts.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Round 1 (5 users)</span><span class="lz-d">Each person tries 3 to 4 tasks in 15 to 20 minutes while you log status, time, and quotes.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Triage and fix</span><span class="lz-d">Score severity by frequency to prioritize and fix major blockers.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Round 2 (3 to 5 new)</span><span class="lz-d">Fresh users verify fixes and check for regressions.</span></div>
+<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Exit to build</span><span class="lz-d">Move to Lesson 12.4 at 0 blockers and at least 80% completion.</span></div>
+</div>
+<p>Why two rounds of five instead of one round of ten? Like cooking soup for ten friends: if it is too salty, inviting all ten at once leaves everyone pointing out the same flaw. Inviting five first, adjusting the seasoning, and inviting five others proves the pot tastes right.</p>
+<p>Jakob Nielsen (Nielsen Norman Group, 2000) estimated discovery with <code>1 - (1 - L)^n</code>, where <code>n</code> is the user count and <code>L = 0.31</code> is the average per-user rate. That is a rule of thumb rather than a guarantee for every product. Both 10-user plans yield the same 97.6% expected discovery rate, yet one round of ten verifies 0 fixes. Splitting into two rounds catches roughly 84.4% in Round 1 for mid-way fixes. Round 2 then verifies each fix while catching about 13.2% more of the total issues.</p>
+
+<h3>Step 2: prepare the prototype before user 1 arrives</h3>
+<p>A <strong>pilot test</strong> works like a quick mic check with one friend before a talk so you catch a dead microphone before the audience arrives. Before user 1 sits down, finish five checks:</p>
+<ul>
+<li><strong>One 15-minute pilot test:</strong> you test with a friend to fix dead links and wording, then discard pilot data.</li>
+<li><strong>Three to four goal tasks:</strong> each takes 20 to 60 seconds, covers the core flow plus one error-recovery branch, and never names buttons.</li>
+<li><strong>Zero Lorem Ipsum lines:</strong> you use real prices such as 1,190,000 VND and real error copy to catch truncation early.</li>
+<li><strong>Hotspot hints off:</strong> you turn off clickable-area flashes in Figma's presentation options so users rely on real UI cues.</li>
+<li><strong>Reset between sessions:</strong> you restart to the opening frame before each new participant.</li>
+</ul>
+<div class="pitfall co-tieu-de"><p><strong>Trap: hotspot hints on or leading prompts.</strong> Flashing blue boxes or prompts like "Click Continue to pay" hide real flaws. Spot this trap when users click without reading labels. Turn hints off and write goal prompts like "Check whether SAVE20 works, then buy Pro monthly".</p></div>
+
+<h3>Step 3: triage Round 1 and compare against Round 2</h3>
+<p><strong>Triage</strong> works like an emergency room: someone who cannot breathe goes straight in even alone, a scratch waits, and wall-color complaints never alter the queue. Right after user 5, you group notes by root cause and score <strong>priority as severity multiplied by frequency</strong>.</p>
+<p>Severity runs from 1 to 4, while frequency counts how many of five users hit it. Severity 4 blocks completion or causes wrong charges, while Severity 3 stalls users over 30 seconds. Severity 2 is a minor annoyance, and Severity 1 is cosmetic or an unwired link. You fix every score from 9 upward, plus any Severity 4 blocker even at 1/5.</p>
+<pre><code class="language-js">import fs from 'node:fs';
+// test-log.json: { issuesR1: [{ id, severity, freq, desc }], round1: [{ task, runs: [{ status, sec }] }], round2: [...] }
+const { issuesR1, round1, round2 } = JSON.parse(fs.readFileSync('test-log.json', 'utf8'));
+
+const scored = issuesR1
+  .map((x) =&gt; ({ ...x, score: x.severity * x.freq,
+    action: x.severity === 4 || x.severity * x.freq &gt;= 9 ? 'Fix before R2' : 'Defer to backlog' }))
+  .sort((a, b) =&gt; b.score - a.score);
+
+const summarize = (runs) =&gt; {
+  const done = runs.filter((r) =&gt; r.status !== 'fail').length;
+  const s = runs.map((r) =&gt; r.sec).sort((a, b) =&gt; a - b);
+  const m = Math.floor(s.length / 2);
+  const med = s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  return { rate: Math.round((done / runs.length) * 100), med };
+};
+
+console.table(scored.map(({ id, severity, freq, score, action, desc }) =&gt; ({ id, severity, freq, score, action, desc })));
+console.table(round1.map((t, i) =&gt; {
+  const a = summarize(t.runs), b = summarize(round2[i].runs);
+  return { task: t.task, r1Done: `${a.rate}%`, r2Done: `${b.rate}%`, r1Med: `${a.med}s`, r2Med: `${b.med}s`, regression: b.rate &lt; a.rate || b.med &gt; a.med ? 'YES' : 'no' };
+}));</code></pre>
+<p>On our sample checkout log (tables in "Numbers for the curious" below), four issues scoring 9 to 20 require fixes before Round 2, while the FAQ question scores 1 and goes to the backlog. In Round 2 with five fresh users, coupon and payment completion jump from 40% to 100%. Medians drop to 19 through 29 seconds across all three tasks with zero regressions. On 5-user samples, you use the <strong>median</strong> instead of the mean so one long pause does not skew the metric, and you always check the <code>regression</code> column across every task.</p>
+
+<h3>When to fix now, defer, or run another round</h3>
+<table>
+<thead><tr><th>Observation</th><th>Decision</th><th>Threshold</th></tr></thead>
+<tbody>
+<tr><td>Task blocker: missed CTA (call-to-action button), hidden fee, dead end</td><td>Fix before Round 2</td><td>Severity 4 at any frequency, even 1/5</td></tr>
+<tr><td>Repeated hesitation over 30 seconds or wrong path</td><td>Fix before Round 2</td><td>Severity 3, at least 3/5 users (9 to 15)</td></tr>
+<tr><td>Unwired edge link or color preference</td><td>Defer or ignore</td><td>0 task failures or hesitations linked</td></tr>
+<tr><td>Round 2 hits targets with zero regressions</td><td>Stop, move to Lesson 12.4</td><td>Completion at least 80%, 0 Severity 4</td></tr>
+<tr><td>Round 2 slows another task or hits a new blocker</td><td>Run a lean Round 3</td><td>3 fresh users, all core tasks</td></tr>
+</tbody>
+</table>
+
+<h3>Step 4: concrete UI and CSS fixes, measured</h3>
+<p>Turn each Round 1 fix into tokens and CSS for <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-4-dung-do">Lesson 12.4</a>. Review CSS variables in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>, plus errors and forms in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi">Lesson 9.2</a> and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form">Lesson 9.3</a>.</p>
+<pre><code class="language-css">/* BEFORE (Round 1): low contrast, 30px height, placeholder instead of label */
+.cta-r1 { background: #e6e8e5; color: #7a857f; height: 30px; font-size: 14px; }
+.coupon-r1::placeholder { color: #9ca3af; }
+
+/* AFTER (Round 2): AA contrast, 48px touch target, persistent label &amp; error */
+.cta-r2 { background: #0f6e56; color: #ffffff; min-height: 48px; padding: 12px 20px; font-size: 16px; font-weight: 600; }
+.field-label { color: #1d2320; font-size: 14px; font-weight: 600; }
+.field-error { color: #8f2d14; background: #fbe9e2; padding: 10px 12px; border-radius: 8px; }</code></pre>
+<p>Measure contrast and height with tools or code instead of guessing by eye. Under WCAG 2.1 and 2.2 SC 1.4.3 Level AA, normal text needs at least 4.5:1 against its background. The exception is large text, which needs at least 3:1 against its background. Large text starts at 24px regular or 18.66px bold. For tap targets, WCAG 2.2 SC 2.5.8 Level AA sets a 24x24 CSS px floor. Comfortable touch size on phones is 44x44 CSS px (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Lesson 7.2</a>).</p>
+<p>Measured results show the Round 1 muted button hits only 3.10:1 contrast and fails AA. Its 30px height clears SC 2.5.8 yet sits below the 44px touch-comfort target. The Round 2 primary button reaches 6.20:1 contrast and 48px. The placeholder-as-label hits just 2.54:1 on white, while the persistent label reaches 15.99:1. The inline error banner reaches 6.99:1.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: re-testing the same five users in Round 2.</strong> Like sending the same group through an old maze twice, they finish fast because they remember every turn. That is the <strong>learning effect</strong> because yesterday's testers remember coupons and fees. Spot it when they click without reading, and fix it by recruiting 3 to 5 fresh users who never saw Round 1.</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: re-testing only one edited screen.</strong> Like tightening a kitchen pipe and loosening the valve beside it, adding a fee breakdown and inline error boxes makes the checkout card taller. On a 390px phone, that can push Pay below the fold. Always run every core task in Round 2 to catch any <strong>regression</strong>.</p></div>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <div class="lc-body">
+    <span class="lc-title">Interactive Lab: Prototype Test &amp; Iteration Simulator</span>
+    <span class="lc-sub">Click a broken checkout prototype, toggle fixes, see WCAG contrast and button height, and compare two rounds.</span>
+    <ul>
+      <li>In "Round 1 (broken)", click <strong>Run 5-user test round</strong> to see which testers and AA checks fail.</li>
+      <li>Try invalid coupon <code>SAVE20</code> or an empty email to feel where users stall.</li>
+      <li>Toggle all four fixes, re-run Round 2 for 100% completion and 0 regressions, then pass the challenge.</li>
+    </ul>
+    <a class="lc-cta" href="/tai-lieu/uxui/uxui-12-3-kiem-thu.html?lang=en">Open simulation</a>
+  </div>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (about 3 hours, split across 2 to 3 sessions): run your own test, fix, and re-test loop</strong></p>
+<p>When you finish, you will have a verified prototype from <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-2-thiet-ke">Lesson 12.2</a> with zero blockers, a two-round log, and a one-page changelog for Lesson 12.4.</p>
+<ol>
+<li>Open your prototype, turn off hotspot hints in Figma, run a 15-minute pilot with one friend to fix dead links, and discard pilot data.</li>
+<li>Write three goal tasks (core flow, error recovery, edit or back) without naming buttons, test five fresh users, and save <code>status</code>, <code>sec</code>, and quotes in <code>test-log.json</code>.</li>
+<li>Fill in the six blanks in the script skeleton below, and verify button contrast and height in Figma's color picker and properties panel (use DevTools only if prototyping in HTML).</li>
+<li>Fix qualifying Round 1 issues, recruit 3 to 5 fresh users to run all three tasks to compare rounds, and summarize edits on one page.</li>
+</ol>
+<pre><code class="language-js">// check-exit.mjs — fill in the 6 blanks, then run: node check-exit.mjs
+import fs from 'node:fs';
+const log = JSON.parse(fs.readFileSync('test-log.json', 'utf8'));
+const openSev4 = log.openSev4 ?? 0; // open Severity 4 blockers after Round 2
+const cta = log.cta ?? { contrast: 6.2, height: 48 }; // replace with your Figma or DevTools readings
+
+const mustFix = (x) =&gt; x.severity === ___ || x.severity * x.freq &gt;= ___;
+const median = (arr) =&gt; {
+  const s = [...arr].sort((a, b) =&gt; ___);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+const isReady = (openSev4, r2Rates, hasReg, cta) =&gt;
+  openSev4 === 0 &amp;&amp; !hasReg &amp;&amp; r2Rates.every((r) =&gt; r &gt;= ___) &amp;&amp; cta.contrast &gt;= ___ &amp;&amp; cta.height &gt;= ___;
+
+const rate = (runs) =&gt; Math.round((runs.filter((r) =&gt; r.status !== 'fail').length / runs.length) * 100);
+const r1Rates = log.round1.map((t) =&gt; rate(t.runs));
+const r2Rates = log.round2.map((t) =&gt; rate(t.runs));
+const r1Med = log.round1.map((t) =&gt; median(t.runs.map((r) =&gt; r.sec)));
+const r2Med = log.round2.map((t) =&gt; median(t.runs.map((r) =&gt; r.sec)));
+const hasReg = r2Med.some((t, i) =&gt; t &gt; r1Med[i] || r2Rates[i] &lt; r1Rates[i]);
+
+console.log('Fix before R2:', log.issuesR1.filter(mustFix).map((x) =&gt; x.id));
+console.log('R2 done (%):', r2Rates, 'R2 medians (s):', r2Med, 'Regression:', hasReg);
+console.log('Ready for Lesson 12.4:', isReady(openSev4, r2Rates, hasReg, cta));</code></pre>
+<p><strong>Done when:</strong> 0 Severity 4 blockers remain, every Round 2 task reaches at least 80% completion, and median time shows 0 regressions. Your primary control measures at least <code>44px</code> tall and at least <code>4.5:1</code> contrast (in Figma's properties panel and contrast checker, or DevTools for HTML prototypes), with a one-page changelog ready for Lesson 12.4.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>Should a checkout blocker ever be deferred just because one tester hit it? If you call default sort on timings, what happens when numbers are compared as strings?</p></details>
+<details><summary>Hint 2: a direction</summary><p>The filter helper joins the highest severity level and the decision-table cutoff with logical OR. The median helper needs an ascending numeric comparator in sort, while readiness checks the completion floor from the decision table alongside the AA contrast and touch-height thresholds from Step 4.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>In <code>mustFix</code>, fill in <code>4</code> and <code>9</code>, and in <code>sort</code> fill in <code>a - b</code>. The last three blanks in <code>isReady</code> are <code>80</code>, <code>4.5</code>, and <code>44</code>. The easiest code bug is forgetting <code>a - b</code>, while in live tests it is breaking silence or accidentally naming buttons.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><pre><code class="language-js">// check-exit.mjs — run directly with: node check-exit.mjs
+import fs from 'node:fs';
+const toRuns = (arr) =&gt; arr.map(([status, sec]) =&gt; ({ status, sec }));
+const fallback = {
+  issuesR1: [
+    { id: 'I1', severity: 4, freq: 4 }, { id: 'I2', severity: 4, freq: 5 },
+    { id: 'I3', severity: 3, freq: 3 }, { id: 'I4', severity: 3, freq: 4 }, { id: 'I5', severity: 1, freq: 1 },
+  ],
+  round1: [
+    { task: 'T1', runs: toRuns([['pass', 18], ['pass', 22], ['hesitate', 31], ['pass', 19], ['pass', 24]]) },
+    { task: 'T2', runs: toRuns([['fail', 95], ['hesitate', 68], ['fail', 84], ['fail', 90], ['hesitate', 61]]) },
+    { task: 'T3', runs: toRuns([['fail', 72], ['fail', 64], ['hesitate', 58], ['pass', 41], ['fail', 77]]) },
+  ],
+  round2: [
+    { task: 'T1', runs: toRuns([['pass', 16], ['pass', 19], ['pass', 20], ['pass', 17], ['pass', 21]]) },
+    { task: 'T2', runs: toRuns([['pass', 24], ['pass', 29], ['hesitate', 34], ['pass', 26], ['pass', 28]]) },
+    { task: 'T3', runs: toRuns([['pass', 27], ['pass', 31], ['pass', 25], ['hesitate', 38], ['pass', 29]]) },
+  ],
+};
+const log = fs.existsSync('test-log.json') ? JSON.parse(fs.readFileSync('test-log.json', 'utf8')) : fallback;
+const openSev4 = log.openSev4 ?? 0;
+const cta = log.cta ?? { contrast: 6.2, height: 48 };
+
+const mustFix = (x) =&gt; x.severity === 4 || x.severity * x.freq &gt;= 9;
+const median = (arr) =&gt; {
+  const s = [...arr].sort((a, b) =&gt; a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+const isReady = (openSev4, r2Rates, hasReg, cta) =&gt;
+  openSev4 === 0 &amp;&amp; !hasReg &amp;&amp; r2Rates.every((r) =&gt; r &gt;= 80) &amp;&amp; cta.contrast &gt;= 4.5 &amp;&amp; cta.height &gt;= 44;
+
+const rate = (runs) =&gt; Math.round((runs.filter((r) =&gt; r.status !== 'fail').length / runs.length) * 100);
+const r1Rates = log.round1.map((t) =&gt; rate(t.runs));
+const r2Rates = log.round2.map((t) =&gt; rate(t.runs));
+const r1Med = log.round1.map((t) =&gt; median(t.runs.map((r) =&gt; r.sec)));
+const r2Med = log.round2.map((t) =&gt; median(t.runs.map((r) =&gt; r.sec)));
+const hasReg = r2Med.some((t, i) =&gt; t &gt; r1Med[i] || r2Rates[i] &lt; r1Rates[i]);
+
+console.log('Fix before R2:', log.issuesR1.filter(mustFix).map((x) =&gt; x.id));
+console.log('R2 done (%):', r2Rates, 'R2 medians (s):', r2Med, 'Regression:', hasReg);
+console.log('Ready for Lesson 12.4:', isReady(openSev4, r2Rates, hasReg, cta));</code></pre><p>Without <code>test-log.json</code>, it runs the five-user Round 2 sample and prints <code>true</code>. The companion changelog notes four edits: 48px CTA at 6.20:1 contrast, upfront VAT, inline coupon errors, and a Change plan button.</p></details>
+
+<p><strong>Now break it on purpose:</strong> open the simulation in Round 1 mode, leave the email empty, and click Continue. The input gets a red border with zero error text. Turn on Fix 3 and click again to see the clear error appear underneath.</p>
+
+<details><summary>Numbers for the curious</summary>
+<p>Reference tables for Nielsen's curve, the sample checkout log, and CSS contrast.</p>
+<div class="out">Nielsen model: P(found) = 1 - (1 - L)^n with L = 0.31
+-----------------------------------------------------
+n =  1 users :  31.0% expected found (+31.0% from the last user)
+n =  3 users :  67.1% expected found (+14.8% from the last user)
+n =  5 users :  84.4% expected found (+ 7.0% from the last user)
+n =  8 users :  94.9% expected found (+ 2.3% from the last user)
+n = 10 users :  97.6% expected found (+ 1.1% from the last user)
+n = 15 users :  99.6% expected found (+ 0.2% from the last user)
+
+Same budget of 10 users:
+1 round  x 10 users : ~97.6% found, 0 fixes verified
+2 rounds x  5 users : ~84.4% found in R1, fixed, then R2 verifies fixes and catches ~13.2% more (~97.6% total)</div>
+<div class="out">Round 1 triage (priority = severity x frequency, max 4 x 5 = 20)
+ID  Sev  Freq  Score  Decision          Issue
+I2   4    5/5   20    Fix before R2     Surprised by VAT added only on final step
+I1   4    4/5   16    Fix before R2     Missed muted "Continue" button
+I4   3    4/5   12    Fix before R2     No way to change plan without browser Back
+I3   3    3/5    9    Fix before R2     Invalid code failed silently with no reason
+I5   1    1/5    1    Defer to backlog  Asked if FAQ link works in prototype
+
+Round 1 (5 users) vs Round 2 (5 fresh users)
+Task               R1 done   R2 done   R1 median   R2 median   Regression?
+T1 Choose plan     100%      100%        22 s        19 s      No
+T2 Apply coupon     40%      100%        84 s        28 s      No
+T3 Confirm &amp; pay    40%      100%        64 s        29 s      No</div>
+<div class="out">Component                 Contrast  WCAG AA (4.5:1)  Target height
+R1 muted CTA button        3.10:1   Fail             30px (passes 2.5.8 AA, below 44px comfort)
+R2 primary CTA button      6.20:1   Pass             48px (touch comfort met)
+R1 placeholder-as-label    2.54:1   Fail             n/a (not a touch target)
+R2 persistent label       15.99:1   Pass             n/a (not a touch target)
+R2 inline error banner     6.99:1   Pass             n/a (not a touch target)</div>
+</details>
+
+<h3>Questions at work and in interviews</h3>
+<ul>
+<li><strong>PM: "Can we skip Round 2 and code the fixes now?"</strong><br>Good answer: Coding an unverified fix risks rework across UI, state, and tests. A lean Round 2 with three fresh users takes about 45 minutes (roughly 15 minutes per person) and proves the fix works without regressions.</li>
+<li><strong>Stakeholder: "User 4 disliked the green button. Why keep it?"</strong><br>Good answer: Separate behavior from taste. All five testers clicked it quickly at 6.2:1 contrast, so we focus on issues that caused hesitation or failure.</li>
+</ul>
+<p><strong>Say this in standup or a PR:</strong> <em>"Round 1 surfaced two Severity 4 checkout blockers (40% completion). After fixing CTA contrast, upfront VAT, and coupon errors, Round 2 with five fresh users hit 100% completion and cut median time from 64s to 29s with zero regressions, so we are ready to build."</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">pilot test</span><span class="v">A 15-minute dry run with one friend to fix dead links and confusing prompts before Round 1.</span></div>
+  <div class="kv"><span class="k">triage</span><span class="v">Sorting findings into fix-now, defer, or ignore by user impact.</span></div>
+  <div class="kv"><span class="k">severity x frequency</span><span class="v">Priority score multiplying severity (1 to 4) by how many users hit it.</span></div>
+  <div class="kv"><span class="k">learning effect</span><span class="v">Bias when re-testing someone who already remembers Round 1.</span></div>
+  <div class="kv"><span class="k">regression</span><span class="v">A working step that gets slower or breaks after editing another screen.</span></div>
+  <div class="kv"><span class="k">hotspot hints</span><span class="v">Clickable-area flashes in prototype preview that stay off during real tests.</span></div>
+  <div class="kv"><span class="k">exit criteria</span><span class="v">Targets (0 blockers, at least 80% completion, 0 regressions) that end iteration.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+<li>Two rounds of five beat one round of ten because you fix blockers in between and verify each fix.</li>
+<li>Before Round 1, you run one pilot, use real data (0 Lorem Ipsum), write goal prompts, and disable hotspot hints.</li>
+<li>You score with <code>severity x frequency</code> to fix Severity 4 and score 9 or higher while skipping taste.</li>
+<li>You measure CSS fixes by numbers: WCAG AA contrast at 4.5:1 or higher and touch height at 44px or higher (SC 2.5.8 min 24px).</li>
+<li>You recruit three to five fresh users for Round 2 and run all core tasks to catch regressions before Lesson 12.4.</li>
+</ul>
+
+<h3>Sources and next lessons</h3>
+<ul>
+<li>Nielsen Norman Group (<code>nngroup.com</code>): "Why You Only Need to Test with 5 Users" and "Iterative Design"</li>
+<li>W3C (<code>w3.org</code>): WCAG 2.2 SC 1.4.3 Contrast (Minimum) and SC 2.5.8 Target Size (Minimum)</li>
+<li>Figma Help (<code>help.figma.com</code>), Apple HIG (<code>developer.apple.com</code>), Material 3 (<code>m3.material.io</code>)</li>
+</ul>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 10.1 · Running a usability test with five users</span><span class="lc-sub">Full moderation script, think-aloud rules, and staying silent</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-2-phan-tich">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 10.2 · Analysing findings and prioritising fixes</span><span class="lc-sub">Severity scales, evidence clips, and one-page reports</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-4-dung-do">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 12.4 · Build, ship and measure</span><span class="lc-sub">Turn your verified Round 2 prototype into React, Tailwind, and live metrics</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

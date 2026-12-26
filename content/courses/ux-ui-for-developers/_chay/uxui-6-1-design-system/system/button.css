@@ -1,0 +1,7 @@
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; border: 0;
+  height: var(--control-h); border-radius: var(--radius-md); padding: 0 var(--space-4); font-weight: 600;
+}
+.btn-primary   { background: var(--color-accent); color: var(--color-on-accent); }
+.btn-secondary { background: var(--color-surface-muted); color: var(--color-text); }
+.btn-danger    { background: var(--color-danger); color: var(--color-on-danger); }

@@ -1,0 +1,242 @@
+<span class="eyebrow">Chương 12 · Bài 12.2</span>
+<h2>Thiết kế: luồng, wireframe, thị giác, token</h2>
+<p class="lead">Từ báo cáo Bài 12.1, bạn đóng gói trọn bản thiết kế lại gồm luồng gọn, wireframe xám, token Sáng/Tối, prototype Figma bấm được và mã kiểm WCAG AA. Đi đúng thứ tự giúp bạn tránh tô màu cho luồng hỏng hoặc làm bản tối trượt tương phản.</p>
+
+<h3>Trước hết: chuyện gì vỡ khi tô màu quá sớm</h3>
+<p>Một sinh viên thiết kế lại luồng nâng cấp Pro, chọn màu xanh ngọc tươi rồi chau chuốt thẻ suốt sáu tiếng. Chỉ hai phút sau khi bạn cùng lớp bấm thử, ba lỗi lộ ra. Tổng tiền 1.190.000 đồng bị giấu tới bước 5, mã giảm giá hết hạn xoá trắng ô email, còn dark mode làm chữ phụ chìm vào nền đen kịt.</p>
+<p>Lỗi nằm ở thứ tự làm việc chứ không phải gu thẩm mỹ. Việc này giống sửa phòng: bạn chốt vị trí cửa trước khi sơn, vì đập tường sau khi sơn là mất trắng công. Bạn đi qua bốn cổng dưới đây để bắt lỗi từ lúc sửa còn rẻ:</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Luồng và trạng thái</span><span class="lz-d">Cắt bước thừa từ 12.1, hiện giá sớm, phủ 5 trạng thái: rỗng, đang tải, lỗi, một phần, thành công.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Wireframe xám</span><span class="lz-d">Dàn khung xám 390px và 1280px để góp ý tập trung vào bố cục và chữ.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Thị giác và token</span><span class="lz-d">Áp thang 4/8px, một màu nhấn và token 3 lớp Sáng/Tối.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Prototype và AA</span><span class="lz-d">Nối nhánh chính lẫn lỗi trong Figma, rồi kiểm WCAG AA trước Bài 12.3.</span></div>
+</div>
+
+<h3>Bước 1: rút gọn luồng từ bằng chứng Bài 12.1</h3>
+<p>Bạn gắn mỗi lỗi P0 hay P1 ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-1-nghien-cuu">Bài 12.1</a> với một chỗ cắt gọn. Luồng cũ dài 6 màn: chọn gói, tạo tài khoản, nhập 6 ô địa chỉ, trang mã giảm giá, xem VAT rồi thanh toán. Bản cũ cũng chỉ vẽ duy nhất màn thành công.</p>
+<p>Nhánh suôn sẻ (happy path) và trạng thái rìa (edge state) giống ca trực thu ngân. Nếu chỉ tập quẹt thẻ trơn tru mà quên lúc hết hàng, máy quẹt thẻ chậm hay phiếu hết hạn, quầy tắc ngay. Theo <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong">3.2</a> và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">3.3</a>, luồng thanh toán gói dịch vụ số dài tối đa 3 bước. Bạn đưa tổng tiền lên bước 1 và vẽ đủ 5 trạng thái:</p>
+<pre><code class="language-js">const afterFlow = {
+  steps: [
+    { id: 'plan-and-summary', inputs: 1, clicks: 1 },
+    { id: 'contact-and-pay', inputs: 4, clicks: 2 },
+    { id: 'confirmation', inputs: 0, clicks: 0 },
+  ],
+  firstPriceVisibleStep: 1,
+  edgeStates: { empty: true, loading: true, error: true, partial: true, success: true },
+};</code></pre>
+<p>Chưa đụng tới màu mà luồng mới đã nhẹ hẳn. Bạn cắt từ 6 xuống 3 màn, bỏ 11 ô nhập (gồm 6 ô địa chỉ thừa), giảm từ 8 xuống 3 cú bấm và nâng trạng thái rìa từ 1/5 lên 5/5. Tổng tiền hiện ngay bước 1 thay vì bước 5.</p>
+
+<h3>Bước 2: wireframe xám và Auto Layout</h3>
+<p>Khoá xong luồng, bạn vẽ wireframe (khung dây) xám (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-5b-wireframes">bài 3.5b khoá Nền tảng web</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-1-phac-thao">4.1</a>). Khung dây xám giống bản vẽ mặt bằng bút chì trước khi sơn, giúp người xem tập trung vào bố cục và chữ. Bạn áp dụng ba quy tắc:</p>
+<ul>
+<li><strong>Hai bề rộng song song:</strong> đặt khung điện thoại <code>390px</code> cạnh khung máy tính <code>1280px</code> để bố cục hẹp mở rộng gọn gàng.</li>
+<li><strong>Độ dài dòng dễ đọc:</strong> đặt <code>max-width: 65ch</code> cho chú thích và báo lỗi. Đơn vị <code>1ch</code> là bề rộng số <code>0</code> của font, không hẳn bằng một ký tự. Trên điện thoại, dòng tự xuống và không đặt bề rộng tối thiểu, còn khung máy tính trên Figma giữ khoảng 45–75 ký tự mỗi dòng.</li>
+<li><strong>Vùng bấm đủ rộng:</strong> đặt nút và ô nhập cao tối thiểu <code>44px</code>. Mục 2.5.8 AA của WCAG 2.2 đặt mức sàn <code>24×24</code> pixel CSS, còn <code>44×44px</code> theo Apple HIG giúp chạm thoải mái.</li>
+</ul>
+<p>Trong Figma, tìm theo tên chức năng: gom khối bằng <strong>Auto Layout</strong> (nhịp <code>8px</code>, <code>16px</code>, <code>24px</code>), dựng <strong>Components và Variants</strong> cho nút, ô nhập. Việc nối prototype để dành đến Bước 4, sau khi đã gắn token.</p>
+<table>
+<thead><tr><th>Câu hỏi</th><th>Bản vẽ nên dùng</th><th>Vì sao chưa nhảy bước</th></tr></thead>
+<tbody>
+<tr><td>Có bước nào thừa?</td><td>Sơ đồ luồng (15 phút)</td><td>Xoá một hộp nhanh hơn vẽ lại ba màn hình.</td></tr>
+<tr><td>Tổng tiền có rõ ở 390px?</td><td>Wireframe xám (45 phút)</td><td>Màu sắc che mất thứ bậc yếu và nhãn bị thiếu.</td></tr>
+<tr><td>Sáng/Tối có ăn khớp?</td><td>Màn hình gắn Variables</td><td>Chỉ chỉnh token sau khi bố cục đã khoá.</td></tr>
+<tr><td>Người dùng thoát lỗi được không?</td><td>Prototype Figma bấm được</td><td>Ảnh tĩnh giấu ngõ cụt và nút Quay lại bị thiếu.</td></tr>
+</tbody>
+</table>
+
+<h3>Bước 3: phân cấp thị giác và token Sáng/Tối</h3>
+<p>Giao diện gọn nhờ phân cấp thị giác (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-4-phan-cap">5.4</a>) và design token, tức biến lưu màu hay khoảng cách dùng chung (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">6.2</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">bài 12.4 khoá Nền tảng web</a>). Dùng một màu nhấn mỗi màn, chữ nội dung <code>16px</code>, chiều cao dòng <code>1.5–1.6</code>. Tách khối bằng khoảng trắng thang <code>4/8px</code> (<code>4–48px</code>) thay vì lồng khung.</p>
+<p>Ba lớp Variables và biến CSS giống danh bạ điện thoại. Số điện thoại thật là lớp nguyên thuỷ, nhãn "Số khẩn cấp" là lớp ngữ nghĩa, còn phím gọi nhanh là lớp component, nên khi đổi số bạn chỉ sửa một chỗ:</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">1. Nguyên thuỷ</span><span class="lz-t">bảng màu và thang thô</span><span class="lz-d"><code>--teal-700: #0f6e56</code>, <code>--neutral-800: #1b2124</code>, <code>--space-4: 16px</code>. Không gọi thẳng ở component.</span></div>
+<div class="lz-layer"><span class="lz-k">2. Ngữ nghĩa</span><span class="lz-t">vai trò theo chế độ</span><span class="lz-d"><code>--bg-surface</code>, <code>--text-muted</code>, <code>--accent-bg</code>, <code>--error-text</code>. Đổi giá trị giữa Sáng và Tối.</span></div>
+<div class="lz-layer"><span class="lz-k">3. Component</span><span class="lz-t">ghi đè cục bộ</span><span class="lz-d"><code>--btn-primary-bg: var(--accent-bg)</code>. Giữ class React và Tailwind y hệt ở cả hai chế độ.</span></div>
+</div>
+<p>Ở dark mode (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">8.1</a>), bạn tránh nền đen <code>#000000</code> và bóng đậm. Giống một tấm thẻ xám đậm đặt trên mặt bàn đen: thẻ sáng màu hơn mặt bàn nên bạn thấy ranh giới mà không cần bóng. Bạn nâng sáng thẻ cao hơn nền trang (<code>#131719</code> lên <code>#1b2124</code>). Nút bản sáng dùng nền <code>#0f6e56</code> với chữ trắng, bản tối đổi sang <code>#67cca8</code> với chữ <code>#0b1c17</code>:</p>
+<pre><code class="language-css">/* TRƯỚC: gõ cứng hex, nút 34px, tắt focus, dark mode đen tuyệt đối */
+.pay-bad { background: #20a87e; color: #fff; height: 34px; border: 0; }
+.pay-bad:focus { outline: none; }
+.dark .note-bad { background: #000; color: #5c6360; }
+
+/* SAU: token ngữ nghĩa, nút 44px, focus rõ, bề mặt tối phân tầng */
+:root {
+  --bg-canvas: #f6f5f0; --bg-surface: #ffffff; --text-primary: #1b2124;
+  --text-muted: #525c57; --border-input: #6d7772;
+  --accent-bg: #0f6e56; --accent-text: #ffffff; --error-text: #9f2a1a; --error-bg: #fdf0ed;
+}
+[data-theme="dark"] {
+  --bg-canvas: #131719; --bg-surface: #1b2124; --text-primary: #eef2f0;
+  --text-muted: #a7b1ac; --border-input: #7b878d;
+  --accent-bg: #67cca8; --accent-text: #0b1c17; --error-text: #f7b2a6; --error-bg: #3a1f1c;
+}
+.pay-btn { min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--accent-bg); color: var(--accent-text); }
+.pay-btn:focus-visible { outline: 3px solid var(--accent-bg); outline-offset: 2px; }</code></pre>
+<p>Bạn xuất token ra tệp <code>tokens.json</code> dùng chung cho script Bước 3 và 4:</p>
+<pre><code class="language-json">{
+  "primitive": {
+    "color": { "neutral-0": "#ffffff", "neutral-50": "#f6f5f0", "neutral-100": "#eef2f0", "neutral-250": "#a7b1ac", "neutral-300": "#6d7772", "neutral-450": "#7b878d", "neutral-600": "#525c57", "neutral-800": "#1b2124", "neutral-900": "#131719", "neutral-950": "#0b1c17", "teal-700": "#0f6e56", "teal-300": "#67cca8", "red-700": "#9f2a1a", "red-50": "#fdf0ed", "red-200": "#f7b2a6", "red-950": "#3a1f1c" },
+    "space": { "s1": 4, "s2": 8, "s3": 12, "s4": 16, "s5": 24, "s6": 32, "s7": 48 }
+  },
+  "semantic": {
+    "light": { "bg-canvas": "neutral-50", "bg-surface": "neutral-0", "text-primary": "neutral-800", "text-muted": "neutral-600", "border-input": "neutral-300", "accent-bg": "teal-700", "accent-text": "neutral-0", "error-text": "red-700", "error-bg": "red-50" },
+    "dark":  { "bg-canvas": "neutral-900", "bg-surface": "neutral-800", "text-primary": "neutral-100", "text-muted": "neutral-250", "border-input": "neutral-450", "accent-bg": "teal-300", "accent-text": "neutral-950", "error-text": "red-200", "error-bg": "red-950" }
+  }
+}</code></pre>
+<p>Chạy script Node kiểm tra hai chế độ khớp khoá 1-1, không bí danh hỏng (tên trỏ sai màu nguyên thuỷ):</p>
+<pre><code class="language-js">import fs from 'node:fs';
+const tokens = JSON.parse(fs.readFileSync('tokens.json', 'utf8'));
+const l = Object.keys(tokens.semantic.light), d = Object.keys(tokens.semantic.dark);
+const missingDark = l.filter((k) => !d.includes(k)).length;
+const missingLight = d.filter((k) => !l.includes(k)).length;
+let broken = 0;
+for (const m of ['light', 'dark'])
+  for (const a of Object.values(tokens.semantic[m])) if (!tokens.primitive.color[a]) broken++;
+const off4 = Object.values(tokens.primitive.space).filter((px) => px % 4 !== 0).length;
+console.log({ primitive: Object.keys(tokens.primitive.color).length, light: l.length, dark: d.length, missingDark, missingLight, broken, off4 });</code></pre>
+<p>Tệp mẫu có 16 màu nguyên thuỷ và 9 khoá ngữ nghĩa mỗi chế độ, không thiếu khoá, không bí danh hỏng và không khoảng nào lệch bước <code>4px</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đặt tên token theo màu thay vì vai trò.</strong> Biến <code>--green-btn</code> gây hiểu nhầm khi chỉnh dark mode hay đổi màu hãng. Bạn đặt tên theo vai trò như <code>--accent-bg</code>, <code>--text-muted</code> và giữ khoá Sáng/Tối đối xứng.</p></div>
+
+<h3>Bước 4: prototype Figma và cổng kiểm WCAG AA tự động</h3>
+<p>Gắn token xong, bạn nối <strong>Prototype</strong> trong Figma (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-4-prototype">4.4</a>) cho nhánh chính, mọi nút Quay lại và ít nhất một nhánh thoát lỗi trước khi kiểm thử Bài 12.3.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ nối prototype cho nhánh suôn sẻ.</strong> Nối màn đầu tới màn cuối tưởng đã xong, cho tới khi người thử nhập mã hết hạn hoặc bấm Quay lại rồi gặp màn chết. Luôn nối nút Quay lại và một nhánh sửa lỗi trước Bài 12.3.</p></div>
+<p>Đừng đoán tương phản bằng mắt vì ánh sáng phòng dễ đánh lừa. Tỉ lệ tương phản như thước đo độ rõ giữa mực và giấy, từ mực đen trên giấy trắng tới chì nhạt trên giấy xám. Kiểm tra mọi cặp trong <code>tokens.json</code> bằng độ chói tương đối W3C WCAG 2.1/2.2 (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-1-wcag">7.1</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">7.2</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-1-tuong-phan">Tailwind 9.1</a>, <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>):</p>
+<ul>
+<li><strong>SC 1.4.3 AA:</strong> chữ thường cần tối thiểu <code>4,5:1</code> so với nền. Chữ lớn cần tối thiểu <code>3:1</code>, tính từ <code>24px</code> thường hoặc <code>18,66px</code> đậm.</li>
+<li><strong>SC 1.4.11 AA:</strong> viền ô nhập, icon và vòng focus cần tối thiểu <code>3:1</code> so với nền liền kề.</li>
+<li><strong>SC 1.4.1 A:</strong> không báo trạng thái chỉ bằng màu sắc mà cần chữ hoặc icon đi kèm.</li>
+<li><strong>SC 2.5.8 AA:</strong> vùng bấm có mức sàn <code>24×24px</code> (WCAG 2.2), bài này chọn <code>44×44px</code>.</li>
+</ul>
+<pre><code class="language-js">import fs from 'node:fs';
+const { primitive, semantic } = JSON.parse(fs.readFileSync('tokens.json', 'utf8'));
+const hex = (v) => primitive?.color?.[v] ?? v;
+function luminance(h) {
+  const c = h.replace('#', '');
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const v = parseInt(c.slice(i, i + 2), 16) / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+const contrast = (a, b) => (Math.max(luminance(a), luminance(b)) + 0.05) / (Math.min(luminance(a), luminance(b)) + 0.05);
+const pairs = [
+  ['text-primary', 'bg-surface', 4.5], ['text-muted', 'bg-surface', 4.5],
+  ['accent-text', 'accent-bg', 4.5], ['border-input', 'bg-surface', 3.0], ['error-text', 'error-bg', 4.5],
+];
+let fails = 0;
+for (const mode of ['light', 'dark']) {
+  for (const [fg, bg, min] of pairs) {
+    const r = contrast(hex(semantic[mode][fg]), hex(semantic[mode][bg]));
+    if (r < min) fails++;
+    console.log(`${mode.padEnd(5)} ${fg}/${bg}`.padEnd(32), `${r.toFixed(2).replace('.', ',')}:1`, r >= min ? 'Đạt' : 'Trượt');
+  }
+}
+console.log(`Số cặp trượt: ${fails}`);</code></pre>
+<p>Đo bộ màu hỏng, cả bốn cặp đều trượt. Nút <code>#20a87e</code> chữ trắng chỉ đạt <code>3,02:1</code>, trượt 1.4.3 AA. Chữ phụ bản sáng đạt <code>2,81:1</code>, chữ phụ trên <code>#000000</code> đạt <code>3,41:1</code>. Viền ô nhập trên nền đen đạt <code>1,57:1</code>, trượt 1.4.11 AA.</p>
+<p>Với <code>tokens.json</code> mới, cả 10 cặp đều đạt. Nút bản sáng <code>#0f6e56</code> chữ trắng đạt <code>6,20:1</code>. Nút bản tối <code>#67cca8</code> chữ <code>#0b1c17</code> đạt <code>9,04:1</code>.</p>
+<p><strong>Thử làm sai xem sao:</strong> mở <code>tokens.json</code>, đổi <code>accent-text</code> nhánh <code>dark</code> từ <code>neutral-950</code> sang <code>neutral-0</code> rồi chạy lại script. Tỉ lệ tụt từ <code>9,04:1</code> xuống <code>1,95:1</code>, script in <code>Trượt</code> và <code>Số cặp trượt: 1</code> do <code>#ffffff</code> sát độ sáng <code>#67cca8</code>. Xem xong trả về <code>neutral-950</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ đo chữ chính trên nền sáng.</strong> Lỗi thật trốn ở nhãn phụ xám, chữ trắng trên nút sáng và viền ô nhập trên nền đen. Luôn chạy script đo đủ mọi cặp ở cả hai chế độ.</p></div>
+
+<h3>Sân chơi mô phỏng</h3>
+<div class="link-card codelab">
+<span class="lc-ico">🎛️</span>
+<span class="lc-body"><span class="lc-title"><a href="/tai-lieu/uxui/uxui-12-2-thiet-ke.html?lang=vi">Mở mô phỏng: Bàn thiết kế lại cuối khoá</a></span><span class="lc-sub">So bản hỏng với bản đã sửa, đổi wireframe/thị giác và token sáng/tối, rồi vượt máy chấm AA.</span></span>
+</div>
+<ol>
+<li>Chuyển giữa <strong>Bản hỏng (trước)</strong> và <strong>Đã sửa (sau)</strong> để đối chiếu số bước, cú bấm, mốc hiện giá và nhãn WCAG.</li>
+<li>Chuyển từ <strong>Wireframe</strong> sang <strong>Thị giác</strong> rồi <strong>Sáng</strong> sang <strong>Tối</strong> để thấy bố cục giữ nguyên, chỉ tầng token đổi.</li>
+<li>Hạ chiều cao nút dưới <code>44px</code> và làm nhạt chữ phụ để thấy chiều cao cùng 1.4.3 trượt. Làm nhạt viền để 1.4.11 trượt và kéo <code>max-width</code> ra ngoài <code>45–75ch</code> để chỉ số <code>ch</code> trượt.</li>
+<li>Giải <strong>Thử thách bàn giao</strong> tới khi máy chấm báo đạt đủ 4/4 tiêu chí dark mode.</li>
+</ol>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành tại máy (35 phút): đóng gói bản thiết kế lại</strong></p>
+<p>Xong bài này, bạn có prototype Figma bấm thông nhánh lỗi, <code>tokens.json</code> và CSS đạt WCAG AA cả hai chế độ.</p>
+<ol>
+<li>Chuyển ba lỗi nặng từ Bài 12.1 thành luồng gọn cho gói dịch vụ số, hiện tổng tiền ở màn đầu và vẽ đủ trạng thái rìa.</li>
+<li>Vẽ wireframe xám cho điện thoại và máy tính bằng <strong>Auto Layout</strong> cùng <strong>Components và Variants</strong>, giữ độ dài dòng dễ đọc và vùng bấm thoải mái.</li>
+<li>Tạo token ngữ nghĩa đối xứng bằng <strong>Variables</strong> (nhiều mode trong một collection cần gói Figma có mode như gói giáo dục, còn Starter miễn phí tách hai collection hoặc khai báo bản tối ở <code>tokens.json</code> và CSS).</li>
+<li>Nối <strong>Prototype</strong> cho nhánh chính, nút Quay lại và một nhánh lỗi, xuất <code>tokens.json</code> rồi chạy script Bước 3 và 4, sau đó điền chỗ trống CSS sau.</li>
+</ol>
+<pre><code class="language-css">/* Điền giá trị cho chữ phụ, nút, focus và bản tối */
+.helper-text { max-width: ___; }
+.pay-btn { min-height: ___; background: var(--accent-bg); color: var(--accent-text); }
+.pay-btn:focus-visible { outline: ___ solid var(--accent-bg); outline-offset: ___; }
+[data-theme="dark"] {
+  --bg-canvas: ___; --bg-surface: ___;
+  --accent-bg: ___; --accent-text: ___;
+}</code></pre>
+<p><strong>Đạt khi:</strong> Node báo 0 lỗi ở Sáng và Tối, chữ thường tối thiểu <code>4,5:1</code>, viền và chữ lớn tối thiểu <code>3:1</code>. Bạn cùng lớp bấm xong tác vụ và thoát một lỗi trên Figma. Trên khung <code>390px</code> không lớp nào tràn và mọi nút, ô nhập cao tối thiểu <code>44px</code> (việc đo <code>scrollWidth</code> bằng DevTools để dành đến Bài 12.4). Tiếp sang <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-3-kiem-thu">12.3</a> và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-4-dung-do">12.4</a>.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Màn cũ không giúp thấy tổng tiền hay thanh toán thì có cần giữ không? Ở bản tối, nền thẻ nên sáng hơn hay tối bằng nền trang? Nếu làm nền nút sáng hơn trên nền tối, chữ trên nút nên sáng hay tối?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Gộp chọn gói với giá lên màn đầu, bỏ ô địa chỉ thừa, phủ đủ trạng thái rìa. Đặt khung điện thoại cạnh khung máy tính và giãn cách theo một nhịp đều. Giữ vùng bấm đủ cao, focus rõ. Trên màn rộng, giới hạn độ dài dòng chữ phụ bằng đơn vị tính theo bề rộng chữ số 0. Trên điện thoại, để chữ tự xuống dòng. Ở bản tối, tránh đen tuyệt đối, nâng sáng thẻ, đặt chữ tối trên nút sáng, nối nút Quay lại và nhánh mã giảm giá hết hạn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Luồng tối đa 3 bước, hiện giá bước 1, phủ 5 trạng thái: rỗng, đang tải, lỗi, một phần, thành công. Khung <code>390px</code> và <code>1280px</code>, Auto Layout nhịp <code>8px</code>. Điền <code>max-width: 65ch</code>, <code>min-height: 44px</code>, <code>outline: 3px solid var(--accent-bg)</code>, <code>outline-offset: 2px</code>. Bản tối đặt <code>--bg-canvas: #131719</code>, <code>--bg-surface: #1b2124</code>, <code>--accent-bg: #67cca8</code>, <code>--accent-text: #0b1c17</code>, chữ phụ <code>#a7b1ac</code>, viền <code>#7b878d</code>, đủ 9 khoá Sáng/Tối ở <code>tokens.json</code>, nối Quay lại, nhánh lỗi rồi chạy hai script Bước 3, 4.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><p>CSS hoàn chỉnh đi cùng 9 token trong <code>tokens.json</code> ở Bước 3:</p><pre><code class="language-css">:root {
+  --bg-canvas: #f6f5f0; --bg-surface: #ffffff; --text-primary: #1b2124;
+  --text-muted: #525c57; --border-input: #6d7772;
+  --accent-bg: #0f6e56; --accent-text: #ffffff; --error-text: #9f2a1a; --error-bg: #fdf0ed;
+}
+[data-theme="dark"] {
+  --bg-canvas: #131719; --bg-surface: #1b2124; --text-primary: #eef2f0;
+  --text-muted: #a7b1ac; --border-input: #7b878d;
+  --accent-bg: #67cca8; --accent-text: #0b1c17; --error-text: #f7b2a6; --error-bg: #3a1f1c;
+}
+.helper-text { max-width: 65ch; }
+.pay-btn { min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--accent-bg); color: var(--accent-text); }
+.pay-btn:focus-visible { outline: 3px solid var(--accent-bg); outline-offset: 2px; }</code></pre><p>Prototype Figma nối 3 màn <code>390px</code> và <code>1280px</code> (đủ 5 trạng thái): Chọn gói kèm giá, Liên hệ và thanh toán, Xác nhận. Nút Quay lại trỏ về màn trước, nhánh mã hết hạn báo lỗi mà giữ email, không tràn <code>390px</code>, nút và ô nhập tối thiểu <code>44px</code>, bạn cùng lớp xong tác vụ và thoát lỗi, hai script Node báo 0 lỗi.</p></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Luồng cũ và mới ở Bước 1:</p>
+<div class="out">Luồng                     Số bước  Ô nhập  Cú bấm  Hiện tổng tiền  Trạng thái rìa
+---------------------------------------------------------------------------------
+Trước (báo cáo 12.1)            6      16       8          bước 5             1/5
+Sau (thiết kế lại 12.2)         3       5       3          bước 1             5/5
+Chênh lệch: giảm 3 bước, giảm 11 ô nhập, giảm 5 cú bấm</div>
+<p>Bảng tổng hợp kiểm khoá <code>tokens.json</code> ở Bước 3 (in bởi script kiểm bàn giao riêng, thay vì object thô ở trên):</p>
+<div class="out">Màu nguyên thuỷ : 16
+Khoá ngữ nghĩa  : 9 bản sáng, 9 bản tối
+Khớp khoá 1-1   : thiếu ở tối = 0, thiếu ở sáng = 0
+Bí danh hỏng    : 0
+Khoảng lệch 4px : 0
+Kết luận        : sẵn sàng bàn giao</div>
+<p>Đầu ra script đo tương phản WCAG ở Bước 4:</p>
+<div class="out">light text-primary/bg-surface    16,28:1 Đạt
+light text-muted/bg-surface      6,94:1 Đạt
+light accent-text/accent-bg      6,20:1 Đạt
+light border-input/bg-surface    4,63:1 Đạt
+light error-text/error-bg        6,69:1 Đạt
+dark  text-primary/bg-surface    14,42:1 Đạt
+dark  text-muted/bg-surface      7,39:1 Đạt
+dark  accent-text/accent-bg      9,04:1 Đạt
+dark  border-input/bg-surface    4,41:1 Đạt
+dark  error-text/error-bg        8,53:1 Đạt
+Số cặp trượt: 0</div>
+</details>
+
+<h3>Hỏi đáp khi đi làm</h3>
+<p><strong>1. Người review hỏi: "Sao vẽ wireframe xám thay vì dựng thẳng component?"</strong><br>
+Trả lời: "Sơ đồ luồng cắt ba bước trước khi vẽ, còn wireframe xám chốt bố cục và tổng tiền ở bước 1. Đợi dựng xong biến thể Sáng/Tối mới sửa thì tốn công hơn nhiều."</p>
+<p><strong>2. Tech lead hỏi: "Dùng luôn màu xanh bản sáng cho dark mode được không?"</strong><br>
+Trả lời: "Màu <code>#0f6e56</code> trên nền <code>#1b2124</code> kém tương phản, còn <code>#67cca8</code> với chữ trắng trượt 1.4.3 AA. Token ngữ nghĩa theo chế độ giữ một class CSS mà cả hai bản đều đạt AA."</p>
+<p><strong>Câu tiếng Anh dùng trong PR hoặc buổi góp ý:</strong> <em>"I updated our light and dark semantic tokens, verified every text and border pair passes WCAG 2.2 AA with our contrast script, and linked the coupon error branch in Figma for testing."</em></p>
+
+<h3>🗂 Thuật ngữ (EN - VI)</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">low-fidelity wireframe</span><span class="v">Khung dây xám chốt bố cục, chữ và khoảng cách trước khi tô màu.</span></div>
+<div class="kv"><span class="k">happy path / edge state</span><span class="v">Nhánh suôn sẻ đối chiếu với trạng thái rỗng, đang tải, lỗi và một phần.</span></div>
+<div class="kv"><span class="k">primitive / semantic token</span><span class="v">Giá trị thô như teal-700 ánh xạ sang vai trò như accent-bg theo chế độ.</span></div>
+<div class="kv"><span class="k">WCAG 1.4.3 (AA)</span><span class="v">Tương phản chữ: 4,5:1 chữ thường, 3:1 chữ lớn (từ 24px hoặc 18,66px đậm).</span></div>
+<div class="kv"><span class="k">WCAG 1.4.11 (AA)</span><span class="v">Tương phản phi văn bản: tối thiểu 3:1 cho viền, icon và vòng focus.</span></div>
+<div class="kv"><span class="k">WCAG 2.5.8 (AA)</span><span class="v">Cỡ vùng bấm WCAG 2.2: sàn 24×24 pixel CSS, 44×44px chạm thoải mái.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Đi qua bốn cổng đúng thứ tự: luồng và trạng thái, wireframe xám, thị giác kèm token ngữ nghĩa, rồi prototype và kiểm tra WCAG AA.</li>
+<li>Gắn chỗ cắt gọn với bằng chứng 12.1, vẽ <code>390px</code> cạnh <code>1280px</code>, đặt <code>max-width: 65ch</code> (điện thoại tự xuống dòng) và nút, ô nhập tối thiểu <code>44px</code>.</li>
+<li>Dùng token 3 lớp đối xứng Sáng/Tối 1-1 và đo WCAG 2.2 AA bằng mã trước Bài 12.3.</li>
+</ul>
+
+<a class="link-card" href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener"><span class="lc-ico">📘</span><span class="lc-body"><span class="lc-title">W3C: Đặc tả WCAG 2.2</span><span class="lc-sub">w3.org · 1.4.3 Tương phản, 1.4.11 Phi văn bản, 2.5.8 Vùng bấm</span></span></a>
+<a class="link-card" href="https://help.figma.com/" target="_blank" rel="noopener"><span class="lc-ico">🎨</span><span class="lc-body"><span class="lc-title">Figma Help Center</span><span class="lc-sub">help.figma.com · Auto Layout, Variables và Prototyping</span></span></a>
+<a class="link-card" href="https://m3.material.io/" target="_blank" rel="noopener"><span class="lc-ico">📐</span><span class="lc-body"><span class="lc-title">Material Design 3: Vai trò màu và Dark Theme</span><span class="lc-sub">m3.material.io · Phân tầng bề mặt và token tối</span></span></a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-3-kiem-thu" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Bài 12.3: Kiểm thử prototype và lặp</span><span class="lc-sub">Tiếp theo: kiểm thử 5 người trên prototype Figma này</span></span><span class="lc-cta">Mở bài</span></a>

@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12.2 — Bàn thiết kế lại: luồng, wireframe, token và WCAG AA</title>
+<meta name="tieu-de-en" content="12.2 — Redesign Workbench: Flows, Wireframes, Tokens, WCAG AA">
+<meta name="tieu-de-vi" content="12.2 — Bàn thiết kế lại: luồng, wireframe, token và WCAG AA">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .intro { margin-bottom: var(--s4); }
+  .toolbar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, auto));
+    gap: var(--s3) var(--s5);
+    align-items: start;
+    justify-content: start;
+    padding-bottom: var(--s4);
+    border-bottom: 1px solid var(--ke);
+    margin-bottom: var(--s4);
+  }
+  .nhom { display: grid; gap: var(--s1); align-content: start; }
+  .nhom-rong { grid-column: 1 / -1; }
+  .nhom-ten { font-size: 13px; color: var(--phu); font-weight: 600; letter-spacing: .01em; }
+  .hang-nut { display: flex; flex-wrap: nowrap; gap: var(--s2); }
+  .hang-nut button { padding: 0 var(--s3); font-size: var(--c1); white-space: nowrap; }
+
+  .ban {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    gap: var(--s5);
+    align-items: start;
+  }
+  .cot-phai {
+    border-left: 1px solid var(--ke);
+    padding-left: var(--s5);
+    display: grid;
+    gap: var(--s4);
+  }
+
+  /* Live prototype viewport (no nested card-in-card: sections separated by hairlines) */
+  .khung-xem {
+    --pv-canvas: #f6f5f0;
+    --pv-surface: #ffffff;
+    --pv-text: #1b2124;
+    --pv-muted: #525c57;
+    --pv-border: #6d7772;
+    --pv-accent: #0f6e56;
+    --pv-accent-text: #ffffff;
+    --pv-err-text: #9f2a1a;
+    --pv-err-bg: #fdf0ed;
+    --pv-btn-h: 44px;
+    --pv-ch: 58ch;
+    background: var(--pv-surface);
+    color: var(--pv-text);
+    border: 1px solid var(--pv-border);
+    border-radius: var(--bo);
+    padding: var(--s4);
+  }
+  .khung-xem.khung-day {
+    --pv-surface: #f2f2ef;
+    --pv-text: #222222;
+    --pv-muted: #555555;
+    --pv-border: #666666;
+    --pv-accent: #444444;
+    --pv-accent-text: #ffffff;
+    --pv-err-text: #222222;
+    --pv-err-bg: #e4e4e0;
+  }
+  .pv-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s3);
+    padding-bottom: var(--s3);
+    border-bottom: 1px solid var(--pv-border);
+    margin-bottom: var(--s3);
+    flex-wrap: wrap;
+  }
+  .pv-step { font-size: 13px; color: var(--pv-muted); font-weight: 600; }
+  .pv-title { font-size: var(--c3); font-weight: 650; margin: 0; color: var(--pv-text); }
+  .pv-note { font-size: var(--c1); color: var(--pv-muted); max-width: var(--pv-ch); margin: var(--s2) 0 var(--s3); line-height: 1.55; }
+  .pv-list { display: grid; gap: var(--s2); margin: 0 0 var(--s3); }
+  .pv-opt {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s3);
+    width: 100%;
+    text-align: left;
+    min-height: var(--pv-btn-h);
+    padding: var(--s2) var(--s3);
+    border-radius: 8px;
+    border: 1px solid var(--pv-border);
+    background: transparent;
+    color: var(--pv-text);
+    font-size: var(--c1);
+  }
+  .pv-opt:hover { border-color: var(--pv-accent); }
+  .pv-opt[aria-pressed="true"] {
+    background: transparent;
+    color: var(--pv-text);
+    border-width: 2px;
+    border-color: var(--pv-accent);
+    font-weight: 600;
+  }
+  .pv-opt:focus-visible, .pv-btn:focus-visible, .pv-btn-sec:focus-visible, .pv-in:focus-visible, .pv-link:focus-visible {
+    outline: 3px solid var(--pv-accent);
+    outline-offset: 2px;
+  }
+  .pv-opt.no-focus:focus-visible, .pv-btn.no-focus:focus-visible { outline: none; }
+  .pv-field { display: grid; gap: var(--s1); margin-bottom: var(--s3); }
+  .pv-field label { font-size: var(--c1); font-weight: 600; color: var(--pv-text); }
+  .pv-row-in { display: flex; gap: var(--s2); align-items: stretch; }
+  .pv-in {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: var(--pv-btn-h);
+    padding: 0 var(--s3);
+    border-radius: 8px;
+    border: 1px solid var(--pv-border);
+    background: transparent;
+    color: var(--pv-text);
+    font: inherit;
+    font-size: var(--c1);
+  }
+  .pv-err {
+    background: var(--pv-err-bg);
+    color: var(--pv-err-text);
+    padding: var(--s2) var(--s3);
+    border-radius: 6px;
+    font-size: var(--c1);
+    margin: 0 0 var(--s3);
+    max-width: var(--pv-ch);
+  }
+  .pv-info {
+    border: 1px dashed var(--pv-border);
+    color: var(--pv-text);
+    padding: var(--s2) var(--s3);
+    border-radius: 6px;
+    font-size: var(--c1);
+    margin: 0 0 var(--s3);
+    max-width: var(--pv-ch);
+  }
+  .pv-summary {
+    padding: var(--s3) 0;
+    border-top: 1px solid var(--pv-border);
+    border-bottom: 1px solid var(--pv-border);
+    margin: var(--s3) 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s3);
+    flex-wrap: wrap;
+  }
+  .pv-price { font-size: var(--c4); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--pv-text); }
+  .pv-actions { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+  .pv-btn {
+    min-height: var(--pv-btn-h);
+    padding: 0 var(--s4);
+    border-radius: 8px;
+    border: 1px solid var(--pv-accent);
+    background: var(--pv-accent);
+    color: var(--pv-accent-text);
+    font-weight: 600;
+    font-size: var(--c1);
+    cursor: pointer;
+  }
+  .pv-btn:hover { border-color: var(--pv-accent); }
+  .pv-btn:disabled { opacity: .55; cursor: not-allowed; }
+  .pv-btn-sec {
+    min-height: var(--pv-btn-h);
+    padding: 0 var(--s3);
+    border-radius: 8px;
+    border: 1px solid var(--pv-border);
+    background: transparent;
+    color: var(--pv-text);
+    font-size: var(--c1);
+    cursor: pointer;
+  }
+  .pv-btn-sec:hover { border-color: var(--pv-accent); }
+  .pv-link {
+    background: transparent;
+    border: 0;
+    color: var(--pv-muted);
+    text-decoration: underline;
+    min-height: var(--pv-btn-h);
+    padding: 0 var(--s2);
+    font-size: var(--c1);
+    cursor: pointer;
+  }
+  .pv-link:hover { border-color: transparent; }
+  .pv-loading {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    color: var(--pv-muted);
+    font-size: var(--c1);
+    padding: var(--s2) 0;
+  }
+  .pv-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--pv-accent);
+    display: inline-block;
+  }
+
+  /* Metrics & controls on right */
+  .chi-so-luoi {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s3) var(--s4);
+  }
+  .chi-so { display: grid; gap: 2px; }
+  .chi-so .nhan { font-size: 13px; color: var(--phu); }
+  .chi-so .gia { font-size: var(--c3); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .the-dat, .the-truot {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 650;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: var(--s1);
+    vertical-align: middle;
+  }
+  .the-dat { background: var(--nhan-nen); color: var(--nhan); }
+  .the-truot { background: var(--canh-nen); color: var(--canh); }
+
+  .tach { border-top: 1px solid var(--ke); padding-top: var(--s4); }
+  .bang-token {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s3) var(--s4);
+    align-items: start;
+  }
+  .bang-token label { display: grid; gap: var(--s1); font-size: 13px; color: var(--phu); }
+  .mau-dong { display: flex; align-items: center; gap: var(--s2); }
+  .mau-ma { font-family: var(--mono); font-size: 13px; color: var(--chu); }
+
+  .bang-do { width: 100%; border-collapse: collapse; font-size: var(--c1); }
+  .bang-do th, .bang-do td { padding: var(--s2) var(--s1); border-bottom: 1px solid var(--ke); }
+  .bang-do th:last-child, .bang-do td:last-child { text-align: right; }
+
+  /* Challenge section */
+  .thu-thach-luoi {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s5);
+    align-items: start;
+  }
+  .tt-dieu-khien {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s3) var(--s4);
+    align-items: start;
+  }
+  .tt-dieu-khien label { display: grid; gap: var(--s1); font-size: 13px; color: var(--phu); }
+  .tt-preview {
+    background: #1b2124;
+    color: #eef2f0;
+    border: 1px solid #3d484d;
+    border-radius: var(--bo);
+    padding: var(--s4);
+    display: grid;
+    gap: var(--s3);
+  }
+  .tt-hanh-dong { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
+  .tt-ds { list-style: none; padding: 0; margin: var(--s3) 0 0; display: grid; gap: var(--s2); font-size: var(--c1); }
+  .tt-ds li { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); padding-bottom: var(--s2); border-bottom: 1px solid var(--ke); }
+
+  @media (max-width: 980px) {
+    .toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ban, .thu-thach-luoi { grid-template-columns: 1fr; }
+    .cot-phai { border-left: 0; border-top: 1px solid var(--ke); padding-left: 0; padding-top: var(--s4); }
+  }
+  @media (max-width: 560px) {
+    .toolbar { grid-template-columns: 1fr; }
+    .hang-nut { flex-wrap: wrap; }
+    .bang-token, .tt-dieu-khien { grid-template-columns: 1fr; }
+  }
+  /* 390px: ô lưới được co, hộp chọn không đẩy rộng trang */
+  main div, main label { min-width: 0; }
+  main select { max-width: 100%; min-width: 0; }
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-2-thiet-ke"><span data-en>Back to lesson 12.2</span><span data-vi>Về bài học 12.2</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1><span data-en>Capstone Redesign Workbench</span><span data-vi>Bàn thiết kế lại cuối khoá</span></h1>
+<p class="phu intro"><span data-en>Compare the broken 6-step checkout against the redesigned 3-step prototype, switch wireframe/visual and light/dark tokens, and watch real WCAG 2.2 AA ratios update live.</span><span data-vi>So sánh luồng thanh toán 6 bước bị hỏng với bản thiết kế lại 3 bước, chuyển giữa wireframe/thị giác và token sáng/tối, rồi xem chỉ số WCAG 2.2 AA tính thật theo thời gian thực.</span></p>
+
+<section class="san" aria-labelledby="wb-heading">
+  <h2 id="wb-heading" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)"><span data-en>Interactive checkout prototype and token inspector</span><span data-vi>Prototype thanh toán và bộ đo token trực tiếp</span></h2>
+
+  <div class="toolbar">
+    <div class="nhom">
+      <span class="nhom-ten"><span data-en>Version</span><span data-vi>Phiên bản</span></span>
+      <div class="hang-nut" role="group" aria-label="Version">
+        <button type="button" id="btn-broken" aria-pressed="false"><span data-en>Broken (before)</span><span data-vi>Bản hỏng (trước)</span></button>
+        <button type="button" id="btn-fixed" aria-pressed="true"><span data-en>Fixed (after)</span><span data-vi>Đã sửa (sau)</span></button>
+      </div>
+    </div>
+
+    <div class="nhom">
+      <span class="nhom-ten"><span data-en>Fidelity</span><span data-vi>Độ chi tiết</span></span>
+      <div class="hang-nut" role="group" aria-label="Fidelity">
+        <button type="button" id="btn-wire" aria-pressed="false"><span data-en>Wireframe</span><span data-vi>Wireframe</span></button>
+        <button type="button" id="btn-visual" aria-pressed="true"><span data-en>Visual</span><span data-vi>Thị giác</span></button>
+      </div>
+    </div>
+
+    <div class="nhom">
+      <span class="nhom-ten"><span data-en>Token mode</span><span data-vi>Chế độ token</span></span>
+      <div class="hang-nut" role="group" aria-label="Theme">
+        <button type="button" id="btn-light" aria-pressed="true"><span data-en>Light</span><span data-vi>Sáng</span></button>
+        <button type="button" id="btn-dark" aria-pressed="false"><span data-en>Dark</span><span data-vi>Tối</span></button>
+      </div>
+    </div>
+
+    <div class="nhom nhom-rong">
+      <span class="nhom-ten"><span data-en>Prototype state (5 UI states)</span><span data-vi>Trạng thái prototype (đủ 5 trạng thái)</span></span>
+      <div class="hang-nut" role="group" aria-label="State">
+        <button type="button" id="btn-st-happy" aria-pressed="true"><span data-en>Active flow</span><span data-vi>Đang điền</span></button>
+        <button type="button" id="btn-st-empty" aria-pressed="false"><span data-en>Empty</span><span data-vi>Rỗng</span></button>
+        <button type="button" id="btn-st-load" aria-pressed="false"><span data-en>Loading</span><span data-vi>Đang tải</span></button>
+        <button type="button" id="btn-st-err" aria-pressed="false"><span data-en>Error</span><span data-vi>Lỗi</span></button>
+        <button type="button" id="btn-st-partial" aria-pressed="false"><span data-en>Partial</span><span data-vi>Một phần</span></button>
+        <button type="button" id="btn-st-success" aria-pressed="false"><span data-en>Success</span><span data-vi>Thành công</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ban">
+    <div>
+      <div id="pv" class="khung-xem" aria-live="polite"></div>
+      <div class="tach" style="margin-top:var(--s4)">
+        <span class="nhom-ten"><span data-en>Live semantic CSS tokens</span><span data-vi>Biến CSS ngữ nghĩa đang dùng</span></span>
+        <pre id="css-out" style="margin-top:var(--s2);font-size:13px"></pre>
+      </div>
+    </div>
+
+    <div class="cot-phai">
+      <div>
+        <div class="chi-so-luoi" id="flow-stats"></div>
+      </div>
+
+      <div class="tach">
+        <span class="nhom-ten"><span data-en>Live WCAG 2.2 AA audit</span><span data-vi>Kiểm WCAG 2.2 AA trực tiếp</span></span>
+        <div class="cuon" style="margin-top:var(--s2)">
+          <table class="bang-do">
+            <thead>
+              <tr>
+                <th><span data-en>WCAG 2.2 AA pair</span><span data-vi>Cặp màu WCAG 2.2 AA</span></th>
+                <th><span data-en>Measured</span><span data-vi>Đo thật</span></th>
+              </tr>
+            </thead>
+            <tbody id="audit-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tach">
+        <span class="nhom-ten"><span data-en>Usability recommendations</span><span data-vi>Khuyến nghị khả dụng</span></span>
+        <div class="cuon" style="margin-top:var(--s2)">
+          <table class="bang-do">
+            <thead>
+              <tr>
+                <th><span data-en>Geometry check</span><span data-vi>Tiêu chí hình học</span></th>
+                <th><span data-en>Setting</span><span data-vi>Giá trị đặt</span></th>
+              </tr>
+            </thead>
+            <tbody id="rec-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tach">
+        <span class="nhom-ten"><span data-en>Tune tokens and geometry</span><span data-vi>Chỉnh token và hình học</span></span>
+        <div class="bang-token" style="margin-top:var(--s2)">
+          <label>
+            <span><span data-en>Muted text</span><span data-vi>Chữ phụ</span></span>
+            <span class="mau-dong"><input type="color" id="in-muted"><span class="mau-ma" id="hex-muted"></span></span>
+          </label>
+          <label>
+            <span><span data-en>Accent button fill</span><span data-vi>Nền nút nhấn</span></span>
+            <span class="mau-dong"><input type="color" id="in-accent"><span class="mau-ma" id="hex-accent"></span></span>
+          </label>
+          <label>
+            <span><span data-en>Button label color</span><span data-vi>Chữ trên nút</span></span>
+            <span class="mau-dong"><input type="color" id="in-ac-txt"><span class="mau-ma" id="hex-ac-txt"></span></span>
+          </label>
+          <label>
+            <span><span data-en>Input border</span><span data-vi>Viền ô nhập</span></span>
+            <span class="mau-dong"><input type="color" id="in-border"><span class="mau-ma" id="hex-border"></span></span>
+          </label>
+          <label>
+            <span><span data-en>Target height</span><span data-vi>Chiều cao nút</span>: <strong class="so" id="val-btn-h"></strong></span>
+            <input type="range" id="in-btn-h" min="28" max="52" step="2" value="44">
+          </label>
+          <label>
+            <span><span data-en>Configured max-width</span><span data-vi>max-width đặt</span>: <strong class="so" id="val-ch"></strong></span>
+            <input type="range" id="in-ch" min="36" max="90" step="2" value="58">
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="ch-heading">
+  <h2 id="ch-heading"><span data-en>Ship-ready challenge: repair a broken dark-mode handoff</span><span data-vi>Thử thách bàn giao: sửa bộ token dark mode đang lỗi</span></h2>
+  <p class="phu"><span data-en>This dark-mode checkout card sits on surface #1b2124 and fails 4 checks. Tune the controls below until every check passes WCAG 2.2 AA and this lesson's handoff recommendations, then grade your work.</span><span data-vi>Thẻ thanh toán chế độ tối này nằm trên nền #1b2124 và đang trượt cả 4 tiêu chí. Hãy chỉnh các thông số bên dưới cho tới khi đạt WCAG 2.2 AA và khuyến nghị bàn giao của bài, rồi bấm chấm bài.</span></p>
+
+  <div class="thu-thach-luoi">
+    <div>
+      <div class="tt-dieu-khien">
+        <label>
+          <span><span data-en>Muted note color (min 4.5:1)</span><span data-vi>Màu chữ phụ (tối thiểu 4,5:1)</span></span>
+          <span class="mau-dong"><input type="color" id="ch-muted" value="#5c6360"><span class="mau-ma" id="ch-hex-muted">#5c6360</span></span>
+        </label>
+        <label>
+          <span><span data-en>Input border color (min 3.0:1)</span><span data-vi>Màu viền ô nhập (tối thiểu 3,0:1)</span></span>
+          <span class="mau-dong"><input type="color" id="ch-border" value="#2b3033"><span class="mau-ma" id="ch-hex-border">#2b3033</span></span>
+        </label>
+        <label>
+          <span><span data-en>Accent button fill</span><span data-vi>Nền nút nhấn</span></span>
+          <span class="mau-dong"><input type="color" id="ch-accent" value="#20a87e"><span class="mau-ma" id="ch-hex-accent">#20a87e</span></span>
+        </label>
+        <label>
+          <span><span data-en>Button label color</span><span data-vi>Màu chữ nút</span></span>
+          <span class="mau-dong"><input type="color" id="ch-ac-txt" value="#ffffff"><span class="mau-ma" id="ch-hex-ac-txt">#ffffff</span></span>
+        </label>
+        <label style="grid-column: 1 / -1;">
+          <span><span data-en>Primary button height (rec. min 44px)</span><span data-vi>Chiều cao nút chính (khuyên tối thiểu 44px)</span>: <strong class="so" id="ch-val-h"></strong></span>
+          <input type="range" id="ch-h" min="28" max="52" step="2" value="32">
+        </label>
+      </div>
+      <div class="tt-hanh-dong">
+        <button type="button" class="chinh" id="ch-grade"><span data-en>Grade my tokens</span><span data-vi>Chấm bài</span></button>
+        <button type="button" id="ch-reset"><span data-en>Reset broken state</span><span data-vi>Đặt lại bản lỗi</span></button>
+      </div>
+      <div id="ch-banner" style="margin-top:var(--s3)" aria-live="polite"></div>
+    </div>
+
+    <div>
+      <div class="tt-preview" id="ch-preview">
+        <div style="font-size:18px;font-weight:650"><span data-en>Pro Yearly Plan</span><span data-vi>Gói Pro cả năm</span></div>
+        <div id="ch-pv-note" style="font-size:14px"></div>
+        <input type="text" id="ch-pv-in" readonly value="SV2026" aria-label="Discount code preview" style="width:100%;min-width:0;min-height:44px;background:transparent;color:#eef2f0;border-radius:8px;padding:0 12px;font-size:14px">
+        <button type="button" id="ch-pv-btn" style="border:0;border-radius:8px;font-weight:650;font-size:15px;padding:0 16px;justify-self:start"><span data-en>Confirm payment</span><span data-vi>Xác nhận thanh toán</span></button>
+      </div>
+      <ul class="tt-ds" id="ch-list"></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function hexToRgb(hex) {
+    const c = hex.replace('#', '');
+    return [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16) / 255);
+  }
+  function lum(hex) {
+    const [r, g, b] = hexToRgb(hex).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  function ratio(a, b) {
+    const l1 = lum(a), l2 = lum(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function fmtNum(n, frac = 0) {
+    const loc = UX.lang === 'vi' ? 'vi-VN' : 'en-US';
+    return n.toLocaleString(loc, { minimumFractionDigits: frac, maximumFractionDigits: frac });
+  }
+  function fmtPrice(vnd) {
+    return UX.lang === 'vi' ? `${fmtNum(vnd)} đ` : `${fmtNum(vnd)} VND`;
+  }
+
+  const PRESETS = {
+    broken: {
+      geo: { btnH: 34, ch: 86, noFocus: true },
+      light: {
+        canvas: '#f6f5f0', surface: '#ffffff', text: '#1b2124',
+        muted: '#949c98', border: '#c4cac7', accent: '#20a87e',
+        acTxt: '#ffffff', errTxt: '#d9534f', errBg: '#ffffff'
+      },
+      dark: {
+        canvas: '#000000', surface: '#000000', text: '#ffffff',
+        muted: '#5c6360', border: '#2b3033', accent: '#20a87e',
+        acTxt: '#ffffff', errTxt: '#b54a46', errBg: '#121212'
+      }
+    },
+    fixed: {
+      geo: { btnH: 44, ch: 58, noFocus: false },
+      light: {
+        canvas: '#f6f5f0', surface: '#ffffff', text: '#1b2124',
+        muted: '#525c57', border: '#6d7772', accent: '#0f6e56',
+        acTxt: '#ffffff', errTxt: '#9f2a1a', errBg: '#fdf0ed'
+      },
+      dark: {
+        canvas: '#131719', surface: '#1b2124', text: '#eef2f0',
+        muted: '#a7b1ac', border: '#7b878d', accent: '#67cca8',
+        acTxt: '#0b1c17', errTxt: '#f7b2a6', errBg: '#3a1f1c'
+      }
+    }
+  };
+
+  const state = {
+    version: 'fixed',
+    fidelity: 'visual',
+    theme: 'light',
+    protoState: 'happy',
+    step: 1,
+    plan: 'yearly',
+    coupon: 'SV2026',
+    email: 'student@university.edu.vn',
+    legacyVal: 'student@example.edu',
+    btnH: PRESETS.fixed.geo.btnH,
+    ch: PRESETS.fixed.geo.ch,
+    noFocus: PRESETS.fixed.geo.noFocus,
+    toks: {
+      light: { ...PRESETS.fixed.light },
+      dark: { ...PRESETS.fixed.dark }
+    }
+  };
+
+  const curTok = () => state.toks[state.theme];
+
+  function loadVersionPreset() {
+    const p = PRESETS[state.version];
+    state.toks = { light: { ...p.light }, dark: { ...p.dark } };
+    state.btnH = p.geo.btnH;
+    state.ch = p.geo.ch;
+    state.noFocus = p.geo.noFocus;
+    state.step = 1;
+    state.protoState = 'happy';
+    if (!state.plan) state.plan = 'yearly';
+    syncInputs();
+    render();
+  }
+
+  function syncInputs() {
+    const t = curTok();
+    $('#in-muted').value = t.muted;
+    $('#in-accent').value = t.accent;
+    $('#in-ac-txt').value = t.acTxt;
+    $('#in-border').value = t.border;
+    $('#in-btn-h').value = state.btnH;
+    $('#in-ch').value = state.ch;
+  }
+
+  function badge(ok) {
+    const lbl = ok ? UX.t('PASS', 'Đạt') : UX.t('FAIL', 'Trượt');
+    return `<span class="${ok ? 'the-dat' : 'the-truot'}">${lbl}</span>`;
+  }
+
+  function errorBannerText() {
+    const code = state.coupon.trim().toUpperCase();
+    if (!code) {
+      return UX.t(
+        'Notice: Enter a discount code before applying. Your plan selection is kept.',
+        'Lưu ý: Hãy nhập mã giảm giá trước khi áp. Gói bạn chọn vẫn được giữ nguyên.'
+      );
+    }
+    if (code === 'OLD50') {
+      return UX.t(
+        'Notice: Code OLD50 expired. Keep your selection or try SV2026.',
+        'Lưu ý: Mã OLD50 đã hết hạn. Gói bạn chọn vẫn được giữ nguyên, hãy thử mã SV2026.'
+      );
+    }
+    return UX.t(
+      `Notice: Code ${esc(code)} is not valid. Keep your selection or try SV2026.`,
+      `Lưu ý: Mã ${esc(code)} không hợp lệ. Gói bạn chọn vẫn được giữ nguyên, hãy thử mã SV2026.`
+    );
+  }
+
+  function renderPreview() {
+    const pv = $('#pv');
+    const t = curTok();
+    const isWire = state.fidelity === 'wire';
+    pv.classList.toggle('khung-day', isWire);
+    if (!isWire) {
+      pv.style.setProperty('--pv-canvas', t.canvas);
+      pv.style.setProperty('--pv-surface', t.surface);
+      pv.style.setProperty('--pv-text', t.text);
+      pv.style.setProperty('--pv-muted', t.muted);
+      pv.style.setProperty('--pv-border', t.border);
+      pv.style.setProperty('--pv-accent', t.accent);
+      pv.style.setProperty('--pv-accent-text', t.acTxt);
+      pv.style.setProperty('--pv-err-text', t.errTxt);
+      pv.style.setProperty('--pv-err-bg', t.errBg);
+    } else {
+      ['canvas','surface','text','muted','border','accent','accent-text','err-text','err-bg'].forEach((k) => pv.style.removeProperty('--pv-' + k));
+    }
+    pv.style.setProperty('--pv-btn-h', state.btnH + 'px');
+    pv.style.setProperty('--pv-ch', state.ch + 'ch');
+
+    const totalSteps = state.version === 'broken' ? 6 : 3;
+    if (state.step > totalSteps) state.step = 1;
+    const price = state.plan === 'yearly' ? 1190000 : state.plan === 'monthly' ? 149000 : 0;
+    const nf = state.noFocus ? ' no-focus' : '';
+    const isEmpty = state.protoState === 'empty';
+
+    let body = '';
+    if (state.version === 'broken') {
+      const titles = [
+        UX.t('Choose a plan', 'Chọn gói học'),
+        UX.t('Create account first', 'Bắt buộc tạo tài khoản'),
+        UX.t('Billing street address', 'Địa chỉ thanh toán'),
+        UX.t('Discount code page', 'Trang nhập mã giảm giá'),
+        UX.t('Order review (+VAT revealed)', 'Xem lại đơn (mới hiện VAT)'),
+        UX.t('Card payment', 'Thanh toán thẻ')
+      ];
+      const stepTitle = titles[state.step - 1];
+      const showTotal = state.step >= 5;
+      const missingEdge = state.protoState === 'empty' || state.protoState === 'load' || state.protoState === 'partial';
+      body = `
+        <div class="pv-top">
+          <h3 class="pv-title">${stepTitle}</h3>
+          <span class="pv-step">${UX.t(`Step ${state.step} of ${totalSteps}`, `Bước ${state.step} / ${totalSteps}`)}</span>
+        </div>
+        <p class="pv-note">${UX.t(
+          'Legacy 6-step flow from Lesson 12.1: full pricing stays hidden until step 5, extra street-address fields slow checkout down, and focus outlines were stripped out.',
+          'Luồng cũ 6 bước từ Bài 12.1: tổng tiền bị giấu tới tận bước 5, hỏi thừa 6 ô địa chỉ nhà và viền focus đã bị tắt.'
+        )}</p>
+        ${missingEdge ? `<p class="pv-err">${UX.t('Undesigned edge state: legacy flow only covers success, leaving a blank or frozen screen here.', 'Trạng thái chưa được thiết kế: luồng cũ chỉ vẽ mỗi thành công nên màn hình bị trống hoặc treo tại đây.')}</p>` : ''}
+        ${state.step === 1 ? `
+          <div class="pv-list">
+            <button type="button" class="pv-opt${nf}" data-plan="yearly" aria-pressed="${state.plan === 'yearly'}">
+              <span>${UX.t('Pro Yearly', 'Pro cả năm')}</span>
+              <span class="so">${UX.t('Price shown at review', 'Xem giá ở bước 5')}</span>
+            </button>
+            <button type="button" class="pv-opt${nf}" data-plan="monthly" aria-pressed="${state.plan === 'monthly'}">
+              <span>${UX.t('Pro Monthly', 'Pro hàng tháng')}</span>
+              <span class="so">${UX.t('Price shown at review', 'Xem giá ở bước 5')}</span>
+            </button>
+          </div>
+        ` : `
+          <div class="pv-field">
+            <label for="pv-legacy-in">${UX.t('Required field', 'Ô bắt buộc')}</label>
+            <input id="pv-legacy-in" class="pv-in" type="text" value="${state.protoState === 'err' ? '' : esc(state.legacyVal)}">
+          </div>
+        `}
+        ${state.protoState === 'err' ? `<p class="pv-err">${UX.t('Error 400: Invalid input. Form cleared.', 'Lỗi 400: Dữ liệu sai. Đã xoá trắng form.')}</p>` : ''}
+        ${showTotal ? `
+          <div class="pv-summary">
+            <span class="pv-step">${UX.t('Total including fee', 'Tổng cộng gồm phí')}</span>
+            <span class="pv-price">${fmtPrice(price || 1190000)}</span>
+          </div>
+        ` : ''}
+        <div class="pv-actions">
+          <button type="button" class="pv-link" data-act="back" ${state.step === 1 ? 'disabled' : ''}>${UX.t('Back', 'Quay lại')}</button>
+          <button type="button" class="pv-btn${nf}" data-act="next">${state.step < totalSteps ? UX.t('Next step', 'Bước tiếp') : UX.t('Pay now', 'Thanh toán')}</button>
+        </div>
+      `;
+    } else {
+      const titles = [
+        UX.t('1. Plan and full total', '1. Chọn gói và xem tổng tiền'),
+        UX.t('2. Contact and payment', '2. Thông tin và thanh toán'),
+        UX.t('3. Pro access active', '3. Đã mở khoá gói Pro')
+      ];
+      const mailShown = esc(state.email.trim() || 'student@university.edu.vn');
+      body = `
+        <div class="pv-top">
+          <h3 class="pv-title">${titles[state.step - 1]}</h3>
+          <span class="pv-step">${UX.t(`Step ${state.step} of ${totalSteps}`, `Bước ${state.step} / ${totalSteps}`)}</span>
+        </div>
+        <p class="pv-note">${UX.t(
+          'Redesigned 3-step flow: full price is visible on step 1, discount codes validate inline without clearing fields, and all 5 UI states are covered.',
+          'Luồng mới 3 bước: tổng tiền hiện ngay ở bước 1, mã giảm giá kiểm tại chỗ không làm mất dữ liệu đã gõ và có đủ 5 trạng thái giao diện.'
+        )}</p>
+        ${state.step === 1 ? `
+          ${isEmpty ? `<p class="pv-info">${UX.t('Empty state: no plan selected yet. Pick a plan below to calculate your total.', 'Trạng thái rỗng: chưa chọn gói nào. Hãy chọn một gói bên dưới để hiện tổng tiền.')}</p>` : ''}
+          <div class="pv-list">
+            <button type="button" class="pv-opt" data-plan="yearly" aria-pressed="${!isEmpty && state.plan === 'yearly'}">
+              <span>${UX.t('Pro Yearly (12 months)', 'Pro cả năm (12 tháng)')}</span>
+              <span class="so">${fmtPrice(1190000)}</span>
+            </button>
+            <button type="button" class="pv-opt" data-plan="monthly" aria-pressed="${!isEmpty && state.plan === 'monthly'}">
+              <span>${UX.t('Pro Monthly', 'Pro từng tháng')}</span>
+              <span class="so">${fmtPrice(149000)}</span>
+            </button>
+          </div>
+          <div class="pv-field">
+            <label for="pv-coupon">${UX.t('Student discount code (optional)', 'Mã giảm giá sinh viên (không bắt buộc)')}</label>
+            <div class="pv-row-in">
+              <input id="pv-coupon" class="pv-in" type="text" value="${esc(state.coupon)}">
+              <button type="button" class="pv-btn-sec" data-act="apply">${UX.t('Apply', 'Áp mã')}</button>
+            </div>
+          </div>
+        ` : state.step === 2 ? `
+          <div class="pv-field">
+            <label for="pv-email">${UX.t('Receipt email', 'Email nhận hoá đơn')}</label>
+            <input id="pv-email" class="pv-in" type="text" value="${esc(state.email)}">
+          </div>
+        ` : `
+          <p class="pv-note">${UX.t(`Receipt sent to ${mailShown}. You can start Lesson 12.3 right away.`, `Hoá đơn đã gửi tới ${mailShown}. Bạn có thể vào học Bài 12.3 ngay.`)}</p>
+        `}
+        ${state.protoState === 'err' ? `<p class="pv-err" role="alert">${errorBannerText()}</p>` : ''}
+        ${state.protoState === 'partial' ? `<p class="pv-info" role="status">${UX.t('Partial state: coupon service timed out, but your plan and total are ready. Continue at standard price or retry later.', 'Trạng thái một phần: dịch vụ mã giảm giá tạm chậm, nhưng gói và tổng tiền đã sẵn sàng. Bạn vẫn có thể tiếp tục hoặc thử lại sau.')}</p>` : ''}
+        ${state.protoState === 'load' ? `<div class="pv-loading"><span class="pv-dot" aria-hidden="true"></span><span>${UX.t('Verifying payment with bank...', 'Đang xác nhận giao dịch với ngân hàng...')}</span></div>` : ''}
+        <div class="pv-summary">
+          <span class="pv-step">${UX.t('Total (tax included)', 'Tổng cộng (đã gồm VAT)')}</span>
+          <span class="pv-price">${isEmpty ? '—' : fmtPrice(price)}</span>
+        </div>
+        <div class="pv-actions">
+          ${state.step > 1 ? `<button type="button" class="pv-link" data-act="back">${UX.t('Back', 'Quay lại')}</button>` : `<span class="pv-step">${UX.t('No hidden fees', 'Không phí ẩn')}</span>`}
+          <button type="button" class="pv-btn" data-act="next" ${isEmpty && state.step === 1 ? 'disabled' : ''}>${state.step === 1 ? UX.t('Continue to payment', 'Tiếp tục thanh toán') : state.step === 2 ? UX.t('Pay now', 'Thanh toán ngay') : UX.t('Restart flow', 'Chạy lại luồng')}</button>
+        </div>
+      `;
+    }
+    pv.innerHTML = body;
+
+    pv.querySelectorAll('[data-plan]').forEach((el) => {
+      el.addEventListener('click', () => {
+        state.plan = el.dataset.plan;
+        if (state.protoState === 'empty') {
+          state.protoState = 'happy';
+          syncToolbar();
+        }
+        renderPreview();
+      });
+    });
+    const couponIn = pv.querySelector('#pv-coupon');
+    if (couponIn) couponIn.addEventListener('input', (e) => { state.coupon = e.target.value; });
+    const emailIn = pv.querySelector('#pv-email');
+    if (emailIn) emailIn.addEventListener('input', (e) => { state.email = e.target.value; });
+    const legacyIn = pv.querySelector('#pv-legacy-in');
+    if (legacyIn) legacyIn.addEventListener('input', (e) => { state.legacyVal = e.target.value; });
+
+    const next = pv.querySelector('[data-act="next"]');
+    if (next) next.addEventListener('click', () => {
+      if (state.step < totalSteps) {
+        state.step++;
+        if (state.version === 'fixed' && state.step === 3) state.protoState = 'success';
+      } else {
+        state.step = 1;
+        state.protoState = 'happy';
+      }
+      syncToolbar();
+      renderPreview();
+    });
+    const back = pv.querySelector('[data-act="back"]');
+    if (back) back.addEventListener('click', () => {
+      if (state.step > 1) {
+        state.step--;
+        if (state.protoState === 'success') state.protoState = 'happy';
+        syncToolbar();
+        renderPreview();
+      }
+    });
+    const apply = pv.querySelector('[data-act="apply"]');
+    if (apply) apply.addEventListener('click', () => {
+      const raw = $('#pv-coupon')?.value ?? state.coupon;
+      state.coupon = raw;
+      const val = raw.trim().toUpperCase();
+      state.protoState = val === 'SV2026' ? 'happy' : 'err';
+      syncToolbar();
+      renderPreview();
+    });
+  }
+
+  function renderMetrics() {
+    const t = curTok();
+    const isBroken = state.version === 'broken';
+    const steps = isBroken ? 6 : 3;
+    const clicks = isBroken ? 8 : 3;
+    const priceStep = isBroken ? 5 : 1;
+    const states = isBroken ? '1/5' : '5/5';
+
+    $('#flow-stats').innerHTML = `
+      <div class="chi-so"><span class="nhan">${UX.t('Checkout steps', 'Số bước thanh toán')}</span><span class="gia">${fmtNum(steps)}</span></div>
+      <div class="chi-so"><span class="nhan">${UX.t('Total clicks (happy)', 'Số cú bấm (suôn sẻ)')}</span><span class="gia">${fmtNum(clicks)}</span></div>
+      <div class="chi-so"><span class="nhan">${UX.t('Price visible at', 'Thấy tổng tiền ở')}</span><span class="gia">${UX.t(`Step ${priceStep}`, `Bước ${priceStep}`)}</span></div>
+      <div class="chi-so"><span class="nhan">${UX.t('Edge states covered', 'Trạng thái rìa')}</span><span class="gia">${states}</span></div>
+    `;
+
+    const rPrimary = ratio(t.text, t.surface);
+    const rMuted = ratio(t.muted, t.surface);
+    const rBtn = ratio(t.acTxt, t.accent);
+    const rBorder = ratio(t.border, t.surface);
+    const okCh = state.ch >= 45 && state.ch <= 75;
+    const okBtn = state.btnH >= 44;
+
+    const aaRows = [
+      [UX.t('Primary text / surface (1.4.3 ≥ 4.5)', 'Chữ chính / nền (1.4.3 ≥ 4,5)'), `${fmtNum(rPrimary, 2)}:1`, rPrimary >= 4.5],
+      [UX.t('Muted text / surface (1.4.3 ≥ 4.5)', 'Chữ phụ / nền (1.4.3 ≥ 4,5)'), `${fmtNum(rMuted, 2)}:1`, rMuted >= 4.5],
+      [UX.t('Button label / accent (1.4.3 ≥ 4.5)', 'Chữ nút / nền nhấn (1.4.3 ≥ 4,5)'), `${fmtNum(rBtn, 2)}:1`, rBtn >= 4.5],
+      [UX.t('Input border / surface (1.4.11 ≥ 3.0)', 'Viền ô nhập / nền (1.4.11 ≥ 3,0)'), `${fmtNum(rBorder, 2)}:1`, rBorder >= 3.0]
+    ];
+
+    const recRows = [
+      [UX.t('Target height (rec. ≥ 44px; AA 2.5.8 floor 24px)', 'Chiều cao nút (khuyên ≥ 44px; sàn AA 2.5.8 là 24px)'), `${fmtNum(state.btnH)} px`, okBtn],
+      [UX.t('Configured max-width (rec. 45–75ch)', 'max-width đặt (khuyên 45–75ch)'), `${fmtNum(state.ch)} ch`, okCh]
+    ];
+
+    $('#audit-body').innerHTML = aaRows.map(([name, val, ok]) =>
+      `<tr><td>${name}</td><td class="so">${val} ${badge(ok)}</td></tr>`
+    ).join('');
+
+    $('#rec-body').innerHTML = recRows.map(([name, val, ok]) =>
+      `<tr><td>${name}</td><td class="so">${val} ${badge(ok)}</td></tr>`
+    ).join('');
+
+    $('#hex-muted').textContent = t.muted;
+    $('#hex-accent').textContent = t.accent;
+    $('#hex-ac-txt').textContent = t.acTxt;
+    $('#hex-border').textContent = t.border;
+    $('#val-btn-h').textContent = `${fmtNum(state.btnH)} px`;
+    $('#val-ch').textContent = `${fmtNum(state.ch)} ch`;
+
+    const sel = state.theme === 'dark' ? '[data-theme="dark"]' : ':root';
+    $('#css-out').textContent = `${sel} {\n  --bg-surface: ${t.surface};\n  --text-primary: ${t.text};\n  --text-muted: ${t.muted};\n  --border-input: ${t.border};\n  --accent-bg: ${t.accent};\n  --accent-text: ${t.acTxt};\n  --target-min: ${state.btnH}px;\n  --note-max-width: ${state.ch}ch;\n}`;
+  }
+
+  function syncToolbar() {
+    $('#btn-broken').setAttribute('aria-pressed', String(state.version === 'broken'));
+    $('#btn-fixed').setAttribute('aria-pressed', String(state.version === 'fixed'));
+    $('#btn-wire').setAttribute('aria-pressed', String(state.fidelity === 'wire'));
+    $('#btn-visual').setAttribute('aria-pressed', String(state.fidelity === 'visual'));
+    $('#btn-light').setAttribute('aria-pressed', String(state.theme === 'light'));
+    $('#btn-dark').setAttribute('aria-pressed', String(state.theme === 'dark'));
+    $('#btn-st-happy').setAttribute('aria-pressed', String(state.protoState === 'happy'));
+    $('#btn-st-empty').setAttribute('aria-pressed', String(state.protoState === 'empty'));
+    $('#btn-st-load').setAttribute('aria-pressed', String(state.protoState === 'load'));
+    $('#btn-st-err').setAttribute('aria-pressed', String(state.protoState === 'err'));
+    $('#btn-st-partial').setAttribute('aria-pressed', String(state.protoState === 'partial'));
+    $('#btn-st-success').setAttribute('aria-pressed', String(state.protoState === 'success'));
+  }
+
+  function render() {
+    syncToolbar();
+    renderPreview();
+    renderMetrics();
+    renderChallenge(challengeGraded);
+  }
+
+  // Challenge logic
+  const CH_BG = '#1b2124';
+  let challengeGraded = false;
+
+  function getChVals() {
+    return {
+      muted: $('#ch-muted').value,
+      border: $('#ch-border').value,
+      accent: $('#ch-accent').value,
+      acTxt: $('#ch-ac-txt').value,
+      h: Number($('#ch-h').value)
+    };
+  }
+
+  function renderChallenge(showBanner) {
+    const v = getChVals();
+    $('#ch-hex-muted').textContent = v.muted;
+    $('#ch-hex-border').textContent = v.border;
+    $('#ch-hex-accent').textContent = v.accent;
+    $('#ch-hex-ac-txt').textContent = v.acTxt;
+    $('#ch-val-h').textContent = `${fmtNum(v.h)} px`;
+
+    const note = $('#ch-pv-note');
+    note.style.color = v.muted;
+    note.textContent = UX.t(
+      `Total ${fmtPrice(1190000)} billed yearly. Cancel anytime before renewal.`,
+      `Tổng cộng ${fmtPrice(1190000)} mỗi năm. Huỷ bất kỳ lúc nào trước khi gia hạn.`
+    );
+
+    const inp = $('#ch-pv-in');
+    inp.style.border = `1px solid ${v.border}`;
+    const btn = $('#ch-pv-btn');
+    btn.style.background = v.accent;
+    btn.style.color = v.acTxt;
+    btn.style.minHeight = `${v.h}px`;
+
+    const rMuted = ratio(v.muted, CH_BG);
+    const rBorder = ratio(v.border, CH_BG);
+    const rBtnTxt = ratio(v.acTxt, v.accent);
+    const rBtnSurface = ratio(v.accent, CH_BG);
+
+    const checks = [
+      {
+        label: UX.t('1. Muted note on #1b2124 (1.4.3 AA ≥ 4.5:1)', '1. Chữ phụ trên #1b2124 (1.4.3 AA ≥ 4,5:1)'),
+        val: `${fmtNum(rMuted, 2)}:1`,
+        ok: rMuted >= 4.5
+      },
+      {
+        label: UX.t('2. Input border on #1b2124 (1.4.11 AA ≥ 3.0:1)', '2. Viền ô nhập trên #1b2124 (1.4.11 AA ≥ 3,0:1)'),
+        val: `${fmtNum(rBorder, 2)}:1`,
+        ok: rBorder >= 3.0
+      },
+      {
+        label: UX.t('3. Button text ≥ 4.5:1 (1.4.3 AA) & fill on card ≥ 3.0:1 (lesson rec.)', '3. Chữ nút ≥ 4,5:1 (1.4.3 AA) và nền nút trên thẻ ≥ 3,0:1 (khuyến nghị bài)'),
+        val: `${fmtNum(rBtnTxt, 2)}:1 / ${fmtNum(rBtnSurface, 2)}:1`,
+        ok: rBtnTxt >= 4.5 && rBtnSurface >= 3.0
+      },
+      {
+        label: UX.t('4. Touch target height ≥ 44px (lesson rec.; AA 2.5.8 floor 24px)', '4. Chiều cao vùng bấm ≥ 44px (khuyến nghị bài; sàn AA 2.5.8 là 24px)'),
+        val: `${fmtNum(v.h)} px`,
+        ok: v.h >= 44
+      }
+    ];
+
+    $('#ch-list').innerHTML = checks.map((c) =>
+      `<li><span>${c.label}</span><span class="so">${c.val} ${badge(c.ok)}</span></li>`
+    ).join('');
+
+    const passed = checks.filter((c) => c.ok).length;
+    const banner = $('#ch-banner');
+    if (showBanner) {
+      const allOk = passed === checks.length;
+      banner.className = allOk ? 'ket' : 'ket hong';
+      banner.textContent = allOk
+        ? UX.t(
+            `Passed 4/4 checks. Your dark-mode semantic tokens are ready for handoff and Lesson 12.3 testing.`,
+            `Đạt đủ 4/4 tiêu chí. Bộ token dark mode của bạn đã sẵn sàng bàn giao và mang sang Bài 12.3.`
+          )
+        : UX.t(
+            `${passed}/4 checks passed. Adjust the items marked FAIL on the right and grade again.`,
+            `Mới đạt ${passed}/4 tiêu chí. Chỉnh tiếp các mục báo Trượt bên phải rồi bấm Chấm bài lại.`
+          );
+    } else {
+      banner.className = '';
+      banner.textContent = '';
+    }
+  }
+
+  // Event bindings
+  $('#btn-broken').addEventListener('click', () => { state.version = 'broken'; loadVersionPreset(); });
+  $('#btn-fixed').addEventListener('click', () => { state.version = 'fixed'; loadVersionPreset(); });
+  $('#btn-wire').addEventListener('click', () => { state.fidelity = 'wire'; render(); });
+  $('#btn-visual').addEventListener('click', () => { state.fidelity = 'visual'; render(); });
+  $('#btn-light').addEventListener('click', () => { state.theme = 'light'; syncInputs(); render(); });
+  $('#btn-dark').addEventListener('click', () => { state.theme = 'dark'; syncInputs(); render(); });
+
+  $('#btn-st-happy').addEventListener('click', () => {
+    state.protoState = 'happy';
+    if (state.version === 'fixed' && state.step === 3) state.step = 1;
+    render();
+  });
+  $('#btn-st-empty').addEventListener('click', () => {
+    state.protoState = 'empty';
+    state.step = 1;
+    render();
+  });
+  $('#btn-st-load').addEventListener('click', () => {
+    state.protoState = 'load';
+    if (state.version === 'fixed' && state.step === 3) state.step = 2;
+    render();
+  });
+  $('#btn-st-err').addEventListener('click', () => {
+    state.protoState = 'err';
+    if (state.version === 'fixed') {
+      if (state.step === 3) state.step = 1;
+      if (state.coupon.trim().toUpperCase() === 'SV2026') state.coupon = 'OLD50';
+    }
+    render();
+  });
+  $('#btn-st-partial').addEventListener('click', () => {
+    state.protoState = 'partial';
+    if (state.version === 'fixed' && state.step === 3) state.step = 1;
+    render();
+  });
+  $('#btn-st-success').addEventListener('click', () => {
+    state.protoState = 'success';
+    state.step = state.version === 'fixed' ? 3 : 6;
+    render();
+  });
+
+  $('#in-muted').addEventListener('input', (e) => { curTok().muted = e.target.value; renderPreview(); renderMetrics(); });
+  $('#in-accent').addEventListener('input', (e) => { curTok().accent = e.target.value; renderPreview(); renderMetrics(); });
+  $('#in-ac-txt').addEventListener('input', (e) => { curTok().acTxt = e.target.value; renderPreview(); renderMetrics(); });
+  $('#in-border').addEventListener('input', (e) => { curTok().border = e.target.value; renderPreview(); renderMetrics(); });
+  $('#in-btn-h').addEventListener('input', (e) => { state.btnH = Number(e.target.value); renderPreview(); renderMetrics(); });
+  $('#in-ch').addEventListener('input', (e) => { state.ch = Number(e.target.value); renderPreview(); renderMetrics(); });
+
+  ['#ch-muted', '#ch-border', '#ch-accent', '#ch-ac-txt', '#ch-h'].forEach((id) => {
+    $(id).addEventListener('input', () => renderChallenge(challengeGraded));
+  });
+  $('#ch-grade').addEventListener('click', () => { challengeGraded = true; renderChallenge(true); });
+  $('#ch-reset').addEventListener('click', () => {
+    $('#ch-muted').value = '#5c6360';
+    $('#ch-border').value = '#2b3033';
+    $('#ch-accent').value = '#20a87e';
+    $('#ch-ac-txt').value = '#ffffff';
+    $('#ch-h').value = '32';
+    challengeGraded = false;
+    renderChallenge(false);
+  });
+
+  UX.khiDoiTieng(() => render());
+  document.addEventListener('DOMContentLoaded', () => { syncInputs(); render(); });
+})();
+</script>
+</body>
+</html>

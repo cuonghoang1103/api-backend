@@ -1,0 +1,140 @@
+<span class="eyebrow">Chapter 8 · Lesson 8.3</span>
+<h2>Platform conventions: web, iOS, Android, desktop</h2>
+<p class="lead">After this lesson, you can adapt one app for web, iOS, Android, and desktop instead of shipping one stretched site everywhere. You will size hit targets by input type, build multi-pane desktop workspaces, and write safe-area CSS for cutouts and edge gestures.</p>
+<h3>A familiar failure: one web layout shipped everywhere</h3>
+<p>Suppose you wrap a React web app in Capacitor for phones and Electron for laptops unchanged. On iPhone, the bottom "Pay now" button sits against the Home Indicator, so thumb taps become a swipe-up home. On Android, swiping a photo strip triggers system back. On a 1440 px laptop, the app opens a 760 px blog column in blank space with a mobile hamburger menu.</p>
+<p>Every responsive rule from <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-2-mobile-first">Lesson 8.2</a> worked. The issue is <strong>platform conventions</strong>, the controls and hardware zones each OS teaches users (Jakob's Law, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-3-dinh-luat">Lesson 1.3</a>). Like driving a rental car in a new city, the pedals and turn signal sit where you expect them. If that car swapped the gas and brake pedals, you would press the wrong one even if both pedals work fine.</p>
+<h3>Apple HIG vs Google Material 3: numbers you can apply today</h3>
+<p>Mobile apps follow Apple's <strong>Human Interface Guidelines (HIG)</strong> and Google's <strong>Material Design 3 (M3)</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-1-design-system">Lesson 6.1</a>):</p>
+<ul><li><strong>Touch targets:</strong> HIG sets <strong>44 × 44 pt</strong>, while Material 3 needs <strong>48 × 48 dp</strong> (even for 24 dp icons). Both <code>pt</code> and <code>dp</code> are density-independent units mapping ~1:1 to <code>CSS px</code> with a standard viewport meta tag. On web, WCAG 2.2 SC 2.5.8 (AA) sets <strong>24 × 24 CSS px</strong>, and SC 2.5.5 (AAA) sets <strong>44 × 44 CSS px</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Lesson 7.2</a>). Shipping 32 px buttons to phones causes mis-taps.</li><li><strong>Navigation:</strong> iOS uses a bottom <strong>Tab Bar</strong> (2 to 5 tabs, ~49 pt plus 34 pt Home Indicator) and top-left <code>&lt; Back</code>. Material 3 uses an 80 dp bottom <strong>Navigation Bar</strong> (3 to 5 tabs with a pill highlight) or a narrow vertical <strong>Navigation Rail</strong> on wide screens. The Top App Bar is 64 dp with <code>&larr;</code>, and an optional 56 × 56 dp <strong>FAB</strong> sits bottom-right for one primary action.</li><li><strong>Dialogs and fonts:</strong> Both mobile platforms place dismiss left and confirm right. System fonts (SF Pro, Roboto, Segoe UI) skip downloads via <code>font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;</code>.</li></ul>
+<p>Guessing touch vs mouse from width is like measuring a desk to guess if someone wears winter gloves. A 1024 px iPad uses fingers, while a 720 px split desktop window uses a mouse. Query <code>pointer</code> directly:</p>
+<pre><code class="language-css">/* BEFORE: 32 px everywhere */
+.icon-btn { width: 32px; height: 32px; }
+
+/* AFTER: compact for mouse, expands for touch */
+.icon-btn { min-width: 32px; min-height: 32px; display: inline-flex; align-items: center; justify-content: center; }
+@media (pointer: coarse) {
+  .icon-btn { min-width: 48px; min-height: 48px; } /* HIG 44 pt &amp; M3 48 dp */
+}</code></pre>
+<table><thead><tr><th>Convention</th><th>Web</th><th>iOS (HIG)</th><th>Android (M3)</th><th>Desktop app</th></tr></thead><tbody><tr><td>Hit target</td><td>24 px AA, 44 px touch</td><td>44 × 44 pt</td><td>48 × 48 dp</td><td>32 to 36 px</td></tr><tr><td>Main nav</td><td>Header, URL</td><td>Tab Bar (2 to 5)</td><td>Nav Bar (80 dp) / Rail</td><td>Left sidebar (200 to 260 px)</td></tr><tr><td>Back</td><td>Browser Back</td><td><code>&lt; Back</code>, left-edge swipe</td><td><code>&larr;</code>, either-edge swipe</td><td>Toolbar, <code>Cmd+[</code> / <code>Alt+&larr;</code></td></tr><tr><td>Primary action</td><td>CTA, real <code>&lt;a&gt;</code> links</td><td>Top-right / slide-up sheet</td><td>FAB (56 dp) / top bar</td><td>Toolbar, <code>Cmd/Ctrl+K</code></td></tr><tr><td>Dialogs</td><td>Cancel left, CTA right</td><td>Cancel left, confirm right</td><td>Dismiss left, confirm right</td><td>Cancel: macOS left, Win right</td></tr></tbody></table>
+<div class="pitfall co-tieu-de"><p><strong>Trap: hiding mobile tabs in a hamburger menu, or drawing a fake Back bar on web.</strong> Hiding 4 core views top-left hurts discovery and strains thumbs, so use a bottom tab bar. On web, never fight browser Back, and keep real <code>&lt;a href&gt;</code> links instead of <code>&lt;div onClick&gt;</code> so middle-click works.</p></div>
+<h3>Why desktop apps should never reuse a web layout</h3>
+<p>A website is a <strong>document</strong> read in a 45 to 75 char column, like a newspaper article. A desktop app (native, Electron, Tauri) is a <strong>workspace</strong> on wide screens, like a workbench with a tool rack (sidebar), stack of jobs (list), and the piece you are fixing (detail) side by side.</p>
+<div class="lz-stack"><div class="lz-layer"><span class="lz-k">Window chrome</span><span class="lz-t">Match OS window controls</span><span class="lz-d">"Chrome" means the OS window frame, not Google Chrome. Close, minimize, and zoom sit top-left on macOS and top-right on Windows or Linux.</span></div><div class="lz-layer"><span class="lz-k">Commands</span><span class="lz-t">40 to 44 px toolbar and shortcuts</span><span class="lz-d">Use <code>Cmd</code> on macOS, <code>Ctrl</code> on Windows and Linux, plus <code>Cmd/Ctrl+K</code> command search.</span></div><div class="lz-layer"><span class="lz-k">Panes</span><span class="lz-t">Fixed <code>100vh</code> with independent scroll</span><span class="lz-d">The 240 px sidebar, flexible list, and 320 px inspector scroll independently, so opening details never resets your list scroll position.</span></div><div class="lz-layer"><span class="lz-k">Density</span><span class="lz-t">32 to 36 px rows, hover, right-click</span><span class="lz-d">Set <code>user-select: none</code> on toolbars so double-clicks never highlight labels.</span></div></div>
+<pre><code class="language-css">/* BEFORE: centered web page inside Electron/Tauri */
+.web-page { max-width: 760px; margin: 0 auto; padding: 24px; }
+
+/* AFTER: 3-pane desktop shell (CSS Grid, Web Foundations Ch. 3) */
+.desktop-shell {
+  height: 100vh; display: grid; overflow: hidden;
+  grid-template-rows: 44px 1fr 28px;
+  grid-template-columns: 240px minmax(360px, 1fr) 320px;
+}
+.desktop-toolbar, .desktop-status { grid-column: 1 / -1; }
+.desktop-toolbar, .desktop-sidebar { user-select: none; }
+.desktop-sidebar, .desktop-list, .desktop-detail { min-height: 0; overflow-y: auto; }</code></pre>
+<p>At 1440 × 900 px, a 760 px web layout leaves 47.2% empty. Assuming 84 px rows (128 px header and hero, 24 px footer), it fits 8 rows in one pane. The 3-pane workspace (44 px toolbar, 28 px status) uses 36 px rows for 23 rows, 2.9x more, with sidebar and detail open.</p>
+<h3>Gestures, safe areas, and hardware cutouts</h3>
+<p>Modern phones have rounded corners, top cutouts, and bottom gesture bars. A thick frame covers a canvas edge, so you never sign on the rim. Phone screens have covered edges like that too, and <code>env(safe-area-inset-*)</code> tells CSS how deep each edge runs. Protect three zones:</p>
+<ul><li><strong>Top cutout:</strong> Dynamic Island reserves ~<strong>59 px</strong> portrait (older notches 44 to 47 px). Android punch-holes take <strong>24 to 48 dp</strong>.</li><li><strong>Bottom gesture bar:</strong> iOS Home Indicator takes <strong>34 px</strong> portrait and <strong>21 px</strong> landscape. Android gesture nav takes <strong>16 to 24 dp</strong>.</li><li><strong>Edge back-swipe:</strong> iOS swipes from the <strong>left edge</strong> (~20 pt), and from iOS 26 swiping right on empty content can also go back. Android swipes from <strong>both edges</strong> (~24 dp each). Because CSS cannot disable OS gestures, give horizontal strips at least 24 px of outer margin.</li></ul>
+<p>Add <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"&gt;</code>, use <code>100dvh</code> for dynamic browser bars, and pad with <code>env(safe-area-inset-*)</code>. On inner drawers, <code>overscroll-behavior: contain</code> acts like a drawer stop, halting scroll at the end instead of dragging the page.</p>
+<pre><code class="language-css">/* BEFORE: 100vh clips on Safari, bar overlaps Home Indicator */
+.app { min-height: 100vh; }
+.bottom-bar { position: fixed; inset: auto 0 0 0; height: 56px; padding: 8px 16px; }
+
+/* AFTER: clears cutouts, bottom bar, overscroll, and edges */
+.app {
+  box-sizing: border-box;
+  min-height: 100dvh;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+}
+.bottom-bar {
+  box-sizing: border-box;
+  position: fixed; inset: auto 0 0 0;
+  min-height: calc(56px + env(safe-area-inset-bottom, 0px));
+  padding: 8px max(16px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.drawer-scroll { overscroll-behavior: contain; }
+.photo-strip { margin-inline: 24px; overflow-x: auto; }</code></pre>
+<p>With a 56 px fixed bottom bar and no <code>env()</code>, the OS bar overlaps it by 34 px on iPhone and 20 px on Android. Adding <code>env()</code> drops both to 0 px. A 36 px web button passes WCAG 2.2 AA but falls 8 px short on iOS and 12 px short on Android. An 8 px photo strip inset collides with edge back-swipes on both iOS and Android. Web pages opened in mobile browsers need the same care because browsers also edge-swipe back.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: writing <code>env(safe-area-inset-bottom)</code> without <code>viewport-fit=cover</code>, or forgetting landscape.</strong> Without <code>viewport-fit=cover</code>, Safari returns <code>0px</code>. In landscape, cutouts shift sideways, so guard <code>safe-area-inset-left</code> and <code>safe-area-inset-right</code> too.</p></div>
+<h3>Decision table: when to unify and when to adapt</h3>
+<table><thead><tr><th>UI piece</th><th>Decision</th><th>Rule</th></tr></thead><tbody><tr><td>Brand colors, dark tokens, icons</td><td>Unify</td><td>One semantic token set (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">Lesson 8.1</a>).</td></tr><tr><td>Top-level navigation</td><td>Adapt</td><td>Bottom bar on phones, header on web, sidebar on desktop.</td></tr><tr><td>Hit target and density</td><td>Adapt</td><td>44 to 48 px (<code>pointer: coarse</code>), 32 to 36 px (<code>pointer: fine</code>).</td></tr><tr><td>Back and links</td><td>Adapt</td><td>Browser Back and <code>&lt;a&gt;</code> on web, OS arrows and swipes on mobile.</td></tr><tr><td>Safe areas and viewport</td><td>Honor</td><td><code>viewport-fit=cover</code>, <code>100dvh</code>, <code>env(safe-area-inset-*)</code>.</td></tr><tr><td>Shortcuts and window chrome</td><td>Adapt</td><td><code>Cmd</code> and left window controls (macOS), <code>Ctrl</code> and right window controls (Windows).</td></tr></tbody></table>
+<div class="link-card codelab"><span class="lc-ico">🔬</span><span class="lc-body"><span class="lc-title"><a href="/tai-lieu/uxui/uxui-8-3-nen-tang.html?lang=en">Interactive lab: Platform Convention &amp; Safe-Area Inspector</a></span><span class="lc-sub">Compare broken vs native setups on iOS, Android, Web, and Desktop with live metrics and 4 graded tasks.</span><ul><li>Pick <strong>iOS (HIG)</strong> and switch <strong>Broken</strong> to <strong>Fixed</strong> to see overlap drop from 34 px to 0 px.</li><li>Pick <strong>Android (Material 3)</strong> and drag <strong>Edge margin</strong> under 24 px to flag both back-swipe zones.</li><li>Pick <strong>iOS (HIG)</strong> and drag <strong>Hit target</strong> to 44 px to pass, while <strong>Android (Material 3)</strong> needs 48 px.</li><li>Pick <strong>Desktop App</strong> to compare <strong>Centered web</strong> vs <strong>3-pane workspace</strong> and macOS vs Windows chrome.</li></ul></span></div>
+<div class="callout ok">
+<p><strong>🧪 Practice (30 minutes): adapt one app shell for phone and desktop</strong></p>
+<p>When done, you have a working browser shell: on phones buttons fit fingers, the bottom bar clears safe areas, and chips clear edge swipes, while desktop opens 3 independent panes.</p>
+<ol><li>Build a list-and-detail screen with a <code>Cmd/Ctrl+K</code> toolbar, scrollable sidebar, chip strip, 30 clickable items, detail pane, and mobile bottom bar.</li><li>Add the safe-area meta directive, <code>box-sizing: border-box</code>, dynamic viewport height, <code>env(safe-area-inset-*)</code> on the bottom bar, and matching <code>padding-bottom</code> so the bar clears the last rows.</li><li>Size buttons by pointer type so touch meets both HIG and Material 3 while mouse rows stay compact. Inset chips with <code>margin-inline</code> (without blocking pinch-zoom via <code>touch-action</code>) and stop scroll chaining with <code>overscroll-behavior</code>.</li><li>From desktop width up, switch to a full-viewport 3-pane Grid, span both bars, disable toolbar selection with <code>user-select</code>, and scroll each pane independently.</li></ol>
+<p>Fill the <code>___</code> blanks before checking hints:</p>
+<pre><code class="language-css">/* meta: width=device-width, initial-scale=1, ___ */
+* { box-sizing: border-box; }
+.app { min-height: ___; padding-top: env(___, 0px); padding-bottom: calc(72px + env(___, 0px)); }
+.bot { position: fixed; inset: auto 0 0 0; min-height: calc(56px + env(___, 0px)); padding-bottom: max(12px, env(___, 0px)); }
+.chips { margin-inline: ___; overflow-x: auto; }
+.side { overscroll-behavior: ___; }
+@media (___) { button { min-width: ___; min-height: ___; } }
+@media (min-width: ___) {
+  .app { height: ___; padding: 0; display: grid; overflow: hidden; grid-template-rows: 44px 1fr 28px; grid-template-columns: 240px minmax(360px, 1fr) 320px; }
+  .bar, .st { grid-column: ___; user-select: ___; }
+  .side, .list, .det { min-height: ___; overflow-y: auto; }
+  .bot { display: none; }
+}</code></pre>
+<p>Test in DevTools Device Mode (390 × 844 px touch and 1440 × 900 px), then run this in Console (excluding inline links):</p>
+<pre><code class="language-js">[...document.querySelectorAll('button,a')].filter(el =&gt; { const r = el.getBoundingClientRect(); return el.getClientRects().length &amp;&amp; (r.width &lt; 44 || r.height &lt; 44); }).length</code></pre>
+<p><strong>Done when:</strong> Console returns <code>0</code> in touch mode (excluding inline links), <code>scrollWidth &lt;= innerWidth</code> at 390 px, <strong>Styles</strong> shows <code>env(safe-area-inset-bottom)</code> (verify real values on a phone or iOS Simulator), item 30 clears the bottom bar, and all 3 desktop panes scroll independently at 1440 × 900 px.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>What meta option stops Safari returning zero for safe areas? When a tablet uses touch and a narrow window uses a mouse, should you query width or pointer precision? In a fixed-height Grid, why does a 30-row pane stretch instead of scrolling?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Enable the viewport directive drawing behind cutouts, use dynamic height, and read top and bottom safe-area variables. Inset chips for the stricter edge zone, stop scroll chaining, and query a coarse pointer to clear both mobile floors. On desktop, span both bars, disable toolbar selection, and clear the default minimum height on Grid panes.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Add <code>viewport-fit=cover</code> to meta, use <code>100dvh</code>, and read <code>safe-area-inset-top</code> and <code>safe-area-inset-bottom</code>. Set <code>margin-inline: 24px</code>, <code>overscroll-behavior: contain</code>, and <code>@media (pointer: coarse)</code> with <code>48px</code>. On desktop (<code>min-width: 1024px</code>), set <code>height: 100dvh</code>, <code>grid-column: 1 / -1</code>, <code>user-select: none</code>, and <code>min-height: 0</code> so Grid panes stay bounded.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang=en&gt;&lt;head&gt;&lt;meta charset=utf-8&gt;&lt;meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"&gt;&lt;title&gt;App&lt;/title&gt;&lt;style&gt;
+*{box-sizing:border-box}body{margin:0;font:14px system-ui;--b:1px solid #ddd}
+.app{min-height:100dvh;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.bar,.st,.chips,.bot{display:flex}.bar,.st{align-items:center;gap:8px;padding:4px 12px;border-bottom:var(--b);user-select:none}
+.bar input{margin-left:auto;width:110px}.side,.st{display:none}.side{overscroll-behavior:contain}
+.chips{gap:8px;margin-inline:24px;padding:8px 0;overflow-x:auto}
+button{min-width:32px;min-height:34px;padding:4px 8px;border:var(--b);background:#fff;cursor:pointer}
+.row{width:100%;text-align:left;border:0;border-bottom:var(--b)}.on{background:#e0f2fe;font-weight:600}.det{padding:12px}
+.bot{position:fixed;inset:auto 0 0;justify-content:space-around;background:#fafafa;border-top:var(--b);min-height:calc(56px + env(safe-area-inset-bottom,0px));padding:8px max(16px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+@media(pointer:coarse){button{min-width:48px;min-height:48px}}
+@media(min-width:1024px){.app{height:100dvh;padding:0;display:grid;overflow:hidden;grid-template:44px 1fr 28px/240px minmax(360px,1fr) 320px}.bar,.st{grid-column:1/-1}.side{display:flex;flex-flow:column;gap:4px;padding:8px}.side,.list{border-right:var(--b)}.side,.list,.det{min-height:0;overflow-y:auto}.st{display:flex;justify-content:space-between;border-top:var(--b);font-size:12px}.bot{display:none}}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=app&gt;
+&lt;header class=bar&gt;&lt;b&gt;Inbox&lt;/b&gt;&lt;input id=q type=search&gt;&lt;button id=cmd&gt;Cmd/Ctrl+K&lt;/button&gt;&lt;/header&gt;
+&lt;aside class=side id=side&gt;&lt;/aside&gt;&lt;div class=list id=list&gt;&lt;div class=chips id=chips&gt;&lt;/div&gt;&lt;div id=rows&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=det id=det&gt;&lt;/div&gt;&lt;footer class=st&gt;&lt;span id=cnt&gt;&lt;/span&gt;&lt;span&gt;3 panes&lt;/span&gt;&lt;/footer&gt;
+&lt;/div&gt;&lt;nav class=bot id=bot&gt;&lt;button class=on data-g=list&gt;List&lt;/button&gt;&lt;button data-g=chips&gt;Filter&lt;/button&gt;&lt;button data-g=det&gt;Detail&lt;/button&gt;&lt;/nav&gt;
+&lt;script&gt;
+const tg=['All','iOS','Android','Desktop'],it=[...Array(30)].map((_,i)=&gt;({id:i+1,tg:tg[i%3+1],t:'Item #'+(i+1)}));
+let cur=tg[0],sel=1,kw='';const b=(c,k,v,s)=&gt;`&lt;button class="${c}" data-${k}="${v}"&gt;${s}&lt;/button&gt;`;
+const draw=()=&gt;{const xs=it.filter(x=&gt;(cur==tg[0]||x.tg==cur)&amp;&amp;x.t.toLowerCase().includes(kw));chips.innerHTML=tg.map(t=&gt;b(t==cur?'on':'','t',t,t)).join('');side.innerHTML=it.slice(0,28).map((x,i)=&gt;b(i&lt;4&amp;&amp;tg[i]==cur?'on':'','t',tg[i%4],'Group '+x.id)).join('');rows.innerHTML=xs.map(x=&gt;b(x.id==sel?'row on':'row','i',x.id,`${x.t} (${x.tg})`)).join('');const c=xs.find(x=&gt;x.id==sel)||xs[0];det.innerHTML=c?`&lt;h3&gt;${c.t}&lt;/h3&gt;`+`&lt;p&gt;Note for ${c.tg}&lt;/p&gt;`.repeat(28):'Empty';cnt.textContent=xs.length+' items'};
+onclick=e=&gt;{const d=e.target.dataset;if(d.t)cur=d.t;else if(d.i)sel=+d.i;else if(d.g){for(let x of bot.children)x.classList.toggle('on',x==e.target);return window[d.g].scrollIntoView()}else return e.target==cmd&amp;&amp;q.focus();draw()};
+q.oninput=()=&gt;{kw=q.value.toLowerCase();draw()};onkeydown=e=&gt;{if((e.metaKey||e.ctrlKey)&amp;&amp;/^k$/i.test(e.key)){e.preventDefault();q.focus()}};draw();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre><p>Every button works: chips and sidebar filter, rows update details, <code>Cmd/Ctrl+K</code> focuses search, bottom tabs scroll.</p></details>
+<p><strong>Now break it on purpose:</strong> Delete both <code>min-height: 0</code> and <code>overflow-y: auto</code> on the desktop panes at 1440 × 900 px. With <code>overflow: visible</code> and <code>min-height: auto</code>, the middle track expands for all 30 rows, the list loses its scrollbar, and the status bar is pushed below <code>100dvh</code> and disappears. Restore both.</p>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Viewport: 1440x900 px
+Assumptions: web 84 px rows (128 px header+hero, 24 px footer); desktop 36 px rows (44 px toolbar, 28 px status)
+layout                          usedW  empty%  listH  rowH rows panes
+Web layout in desktop window   760 px   47.2% 748 px 84 px    8     1
+Desktop 3-pane workspace      1440 px    0.0% 828 px 36 px   23     3
+Visible rows ratio: 2.9x more rows above the fold (mostly from 36 px vs 84 px row height), plus sidebar and detail open at once.</div>
+<div class="out">Safe-area audit (portrait phone, 56 px fixed bottom CTA bar)
+case                         safeTop safeBot clipped   freeH  status
+iPhone (393x852), no env()     59 px   34 px   34 px  737 px  Overlaps OS bar
+iPhone (393x852), with env()   59 px   34 px    0 px  703 px  Clear of cutout and home bar
+Android (412x915), no env()    36 px   20 px   20 px  823 px  Overlaps OS bar
+Android (412x915), with env()   36 px   20 px    0 px  803 px  Clear of cutout and home bar</div>
+<div class="out">Hit-target &amp; edge-swipe check (36 px web button, 8 px carousel edge inset)
+platform                btn   min   diff inset  edge  edge check
+iOS (HIG)             36 px 44 px  -8 px  8 px 20 px  Collision (left back-swipe)
+Android (Material 3)  36 px 48 px -12 px  8 px 24 px  Collision (left &amp; right back)
+Web (WCAG 2.2 AA)     36 px 24 px +12 px  8 px   n/a  Note (mobile browsers also edge-swipe back)</div>
+</details>
+<h3>On the job: questions reviewers and interviewers ask</h3>
+<ul><li><strong>PM: "Can we ship our responsive web UI unchanged in Electron and Capacitor?"</strong><br>Share tokens and core components, but adapt the shell. Desktop needs multi-pane workspaces and shortcuts, while mobile needs safe areas, 48 px targets, and bottom tabs.</li><li><strong>Reviewer: "Why <code>pointer: coarse</code> instead of <code>max-width: 768px</code>?"</strong><br>Width is not input type. A 1024 px iPad uses fingers, while a 700 px split window uses a mouse.</li><li><strong>Interviewer: "Why is a bottom button clipped or overlapped on iPhones?"</strong><br>Two causes apply. A button in a <code>100vh</code> wrapper slips under Safari's bar (use <code>100dvh</code>), while a fixed <code>bottom: 0</code> bar overlaps the 34 px Home Indicator without <code>viewport-fit=cover</code> and <code>env(safe-area-inset-bottom)</code>.</li></ul>
+<p><strong>English phrase for work:</strong> "Let's share design tokens and core components, while adapting the navigation shell, safe-area insets, and hit targets to each OS."</p>
+<h3>🗂 Key terms</h3>
+<div class="kv-grid"><div class="kv"><span class="k">Apple HIG</span><span class="v">Apple's Human Interface Guidelines for iOS and macOS (44 × 44 pt floor).</span></div><div class="kv"><span class="k">Material Design 3</span><span class="v">Google's Android and web design system (48 × 48 dp floor, 80 dp nav bar, FAB).</span></div><div class="kv"><span class="k">safe area inset</span><span class="v">OS-reserved cutout and gesture space read via <code>env(safe-area-inset-*)</code>.</span></div><div class="kv"><span class="k">viewport-fit=cover</span><span class="v">Meta directive activating non-zero <code>env()</code> insets behind cutouts.</span></div><div class="kv"><span class="k">100dvh</span><span class="v">Dynamic viewport height tracking mobile browser bar show and hide.</span></div><div class="kv"><span class="k">pointer: coarse / fine</span><span class="v">Media feature separating touch from mouse regardless of width.</span></div><div class="kv"><span class="k">overscroll-behavior</span><span class="v">CSS rule (<code>contain</code> or <code>none</code>) blocking scroll chaining and pull-to-refresh.</span></div></div>
+<h3>📌 Summary &amp; official sources</h3>
+<ul><li>Targets: <strong>44 × 44 pt</strong> (HIG), <strong>48 × 48 dp</strong> (Material 3), <strong>24 × 24 px</strong> (WCAG 2.2 AA), <strong>32 to 36 px</strong> desktop rows.</li><li>Size touch targets with <code>@media (pointer: coarse)</code>, and build <code>100vh</code> multi-pane workspaces with <code>Cmd/Ctrl</code> shortcuts on desktop.</li><li>Guard mobile bars with <code>viewport-fit=cover</code>, <code>100dvh</code>, <code>env(safe-area-inset-*)</code>, and 24 px edge insets.</li></ul>
+<p><strong>Official sources:</strong> Apple HIG (<code>developer.apple.com</code>: Layout, Navigation, Hit Targets) · Material 3 (<code>m3.material.io</code>: Navigation bar, Touch targets, Edge-to-edge) · MDN (<code>developer.mozilla.org</code>: <code>env()</code>, <code>pointer</code>, <code>overscroll-behavior</code>) · W3C WCAG 2.2 (<code>w3.org</code>: SC 2.5.8, 2.5.5) · NN/g (<code>nngroup.com</code>: Jakob's Law).</p>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-2-mobile-first"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Lesson 8.2: Mobile-first and responsive layouts</span><span class="lc-sub">Content-driven breakpoints before platform adaptation</span></span><span class="lc-cta">Open</span></a>

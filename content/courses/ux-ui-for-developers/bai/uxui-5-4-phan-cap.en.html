@@ -1,0 +1,230 @@
+<span class="eyebrow">Chapter 5 · Lesson 5.4</span>
+<h2>Visual hierarchy and composition</h2>
+<p class="lead">After this lesson, you can open a screen you built, spot why every element feels equally loud, and fix it with four levers: size, weight, color, and position.</p>
+
+<h3>A familiar scene: the screen where everything shouts</h3>
+<p>Picture a plan upgrade card finished on Friday afternoon. API calls work and mobile wraps cleanly, yet the screen feels noisy. The title is 18px bold, and the price below is 16px bold too. The billing note is 15px dark charcoal, every line sits in its own gray bordered box, and three solid buttons line the bottom: Cancel, Compare plans, and Confirm upgrade.</p>
+<p>Nothing is broken in code, yet users pause to find where to look and what to click. Users pause like that because the screen lacks <strong>visual hierarchy</strong>: ordering elements so the eye hits item one, scans item two, and skips item three until needed. It works like a newspaper front page, where the headline tells the main story from afar while the date sits small in the corner. Alongside visual hierarchy, <strong>composition</strong> arranges those ranked pieces in one frame via alignment, grouping, and whitespace, like a menu page aligned to one edge with spaced sections that let eyes glide straight down. As <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-4-tam-ly">Lesson 1.4</a> showed, most people scan quickly instead of reading word for word.</p>
+
+<h3>The four levers: size, weight, color, and position</h3>
+<p>Visual hierarchy comes from four CSS dials. Move one or two far enough that the step feels intentional.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">1. Size</span><span class="lz-t">Make jumps obvious</span><span class="lz-d">Keep titles at least <strong>1.5x</strong> body size. Setting a <code>24px</code> title over <code>16px</code> body separates clearly. By contrast, an <code>18px</code> title over <code>16px</code> body gives only 1.13x and looks accidental (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">5.1</a>).</span></div>
+<div class="lz-layer"><span class="lz-k">2. Weight</span><span class="lz-t">Skip at least 200 steps</span><span class="lz-d">Use <code>600</code> or <code>700</code> for headings. Keep body copy and metadata at regular <code>400</code>. Weight <code>500</code> sits too close to <code>600</code> to separate clearly. Two weights per screen suffice.</span></div>
+<div class="lz-layer"><span class="lz-k">3. Color</span><span class="lz-t">Separate by contrast</span><span class="lz-d">Keep primary copy between <code>12:1</code> and <code>16:1</code> contrast against the surface. Drop secondary text to a softer neutral between <code>4.5:1</code> and <code>7.5:1</code>, and save <strong>one</strong> accent for the main button (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">5.2</a>).</span></div>
+<div class="lz-layer"><span class="lz-k">4. Position</span><span class="lz-t">Top-left and space win</span><span class="lz-d">Top-left usually leads in left-to-right scripts. Giving a heading or CTA (call to action, the main action button) <code>24px</code> to <code>32px</code> of open space beats a border (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">5.3</a>).</span></div>
+</div>
+<p>Between adjacent tiers, change <strong>at most two levers</strong>. When a heading is already 1.5x larger and bold, keep it dark neutral and save accent color for clickable controls.</p>
+
+<h3>De-emphasize secondary things instead of shouting with primary ones</h3>
+<p>When a title feels lost, many developers push it louder with bigger type, thick borders, and bright badges, pulling supporting text up into a volume race. Think of a concert sound mixer: pushing both sliders up only hurts ears, while turning the backing track down lets the singer stand out cleanly.</p>
+<p><strong>Turn down supporting elements</strong> first by dropping labels, timestamps, and notes to <code>14px</code> regular <code>400</code> in softer gray and deleting unneeded inner borders. Under <strong>WCAG 2.2 SC 1.4.3 (Level AA)</strong>, normal text needs at least <strong>4.5:1</strong> contrast against its background. The exception is large text, which needs at least <strong>3:1</strong>. Large text starts at <code>24px</code> regular or <code>18.66px</code> bold. These CSS tokens pass on light and dark surfaces:</p>
+<pre><code class="language-css">:root { --surface: #ffffff; --text-primary: #1d2320; --text-secondary: #59625d; }
+@media (prefers-color-scheme: dark) {
+  :root { --surface: #1c2225; --text-primary: #e9ecea; --text-secondary: #a5afa9; }
+}</code></pre>
+<p>On white <code>#ffffff</code>, stepping secondary text contrast from <code>15.99:1</code> down to <code>6.31:1</code> separates metadata immediately while clearing the 4.5:1 AA floor. Pushing to <code>#9aa39e</code> drops contrast to <code>2.59:1</code>, failing AA and fading on dim screens. Dark surface <code>#1c2225</code> follows the same rule: muted <code>#a5afa9</code> hits <code>7.13:1</code>, while <code>#606b6f</code> fails AA at <code>2.94:1</code> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">8.1</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-1-tuong-phan">Tailwind 9.1</a>).</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: muting text with <code>opacity: 0.4</code>.</strong> Lowering opacity on gray text drops contrast below 3:1 and fails WCAG 1.4.3 AA. <strong>Spot it:</strong> sample rendered pixels with a color picker (or blend with the surface) before measuring contrast, because the DevTools swatch ignores <code>opacity</code>. <strong>Fix it:</strong> use semantic tokens tested on each surface.</p></div>
+
+<h3>One primary action per screen</h3>
+<p>Each view or modal should have <strong>at most one primary action (CTA)</strong> in a solid accent fill. Three solid buttons side by side act like three flashing red signs at an intersection, forcing users to stop and read every label.</p>
+<p>Keep buttons at least <code>44px</code> tall for mobile taps. <strong>WCAG 2.2 SC 2.5.8</strong> sets a 24x24 CSS px minimum target size. Meanwhile, <strong>SC 1.4.11</strong> requires 3:1 contrast against adjacent colors for visual cues needed to identify a control or its state, rather than forcing every border or fill to hit that threshold.</p>
+<table>
+<thead><tr><th>Element role</th><th>Size and weight</th><th>Color and container</th><th>Limit</th></tr></thead>
+<tbody>
+<tr><td>Primary CTA</td><td><code>16px</code>, <code>700</code></td><td>Solid accent, text contrast at least 4.5:1, height at least <code>44px</code></td><td>Max 1</td></tr>
+<tr><td>Secondary action</td><td><code>16px</code>, <code>400</code></td><td>Surface fill, <code>1px</code> neutral border, primary ink</td><td>1 to 2</td></tr>
+<tr><td>Tertiary or Cancel</td><td><code>14px</code>–<code>16px</code>, <code>400</code></td><td>No fill, no border, secondary ink, spaced away</td><td>Minimal</td></tr>
+<tr><td>Primary anchor (title or KPI, key metric)</td><td><code>24px</code>–<code>32px</code>, <code>700</code></td><td>Primary ink (12:1–16:1 contrast), open space above</td><td>1 anchor</td></tr>
+<tr><td>Metadata and helper</td><td><code>14px</code>, <code>400</code></td><td>Muted neutral (4.5:1–7.5:1 contrast), no box</td><td>Concise</td></tr>
+</tbody>
+</table>
+<p>Reserve warning red strictly for destructive confirmations like deleting an account, never as a solid button competing beside Save in a normal form.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: two or three solid buttons side by side.</strong> A footer with solid gray Cancel, solid blue Save Draft, and solid green Publish turns a click into a quiz. <strong>Spot it:</strong> squint at the footer, and if several loud blocks stand out equally, CTAs are competing. <strong>Fix it:</strong> keep only the core task solid and demote others to outline or text buttons.</p></div>
+
+<h3>Composition: focal point, alignment, and before vs. after CSS</h3>
+<p>Good composition turns ranked parts into a calm three-beat scan path:</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Land on one anchor</span><span class="lz-d">Title or key price anchors top-left so users orient quickly.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Scan one left edge</span><span class="lz-d">Body and muted metadata align on one axis, separated by <code>16px</code> to <code>24px</code> gaps instead of inner boxes.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Act at the end</span><span class="lz-d">One solid primary button closes the flow, with quieter actions beside it.</span></div>
+</div>
+<p>Flexbox and Grid handle layout mechanics (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Web Foundations 3.4</a>). Keep one clean edge and cut extra borders:</p>
+<pre><code class="language-css">/* BEFORE: flat sizes, dark meta, nested boxes, 3 solid buttons */
+.before .title { font-size: 18px; font-weight: 600; color: #1d2320; }
+.before .body  { font-size: 16px; font-weight: 500; color: #1d2320; }
+.before .meta  { font-size: 15px; font-weight: 500; color: #1d2320; }
+.before .inner { border: 1px solid #cfd4d0; padding: 12px; margin-top: 8px; }
+.before .btn   { background: #0f6e56; color: #fff; border: none; }
+
+/* AFTER: 1.5x jump, muted AA meta, 1 outer frame + 1 hairline, 1 CTA */
+.after .title { font-size: 24px; font-weight: 700; color: #1d2320; }
+.after .body  { font-size: 16px; font-weight: 400; color: #1d2320; }
+.after .meta  { font-size: 14px; font-weight: 400; color: #59625d; }
+.after .group { padding-top: 16px; border-top: 1px solid #dcdcd3; }
+.after .btn-primary, .after .btn-secondary, .after .btn-quiet { min-height: 44px; padding: 0 16px; }
+.after .btn-primary   { background: #0f6e56; color: #fff; border: 1px solid #0f6e56; font-weight: 700; }
+.after .btn-secondary { background: #fff; color: #1d2320; border: 1px solid #dcdcd3; font-weight: 400; }
+.after .btn-quiet     { background: transparent; color: #59625d; border: 0; font-weight: 400; }</code></pre>
+<p>Before the fix, the title-to-body ratio is only 1.13x with a weight gap of 100. Metadata matches primary ink at <code>15.99:1</code> contrast, while the card carries 3 primary buttons and 4 bordered boxes. After the fix, the ratio hits 1.50x with a weight gap of 300. Metadata contrast drops to <code>6.31:1</code> while passing AA, and the card keeps one primary button and one outer frame.</p>
+<p>Verify any screen in five seconds with the <strong>squint test</strong>, like stepping five paces back from a storefront so fine print fades and only the shop sign and doorway remain. Set <code>filter: blur(5px)</code> in DevTools and check that only your focal anchor and single primary button stand out.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: nesting bordered cards inside bordered cards.</strong> Borders left from Flexbox debugging add clutter and shrink breathing room. <strong>Spot it:</strong> count border layers from the page background to the innermost text. More than one frame is usually noise. <strong>Fix it:</strong> keep one outer container and separate groups with <code>16px</code> to <code>24px</code> of space. If you need a clearer split, add one <code>1px</code> divider.</p></div>
+
+<h3>Interactive studio</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-5-4-phan-cap.html?lang=en" target="_blank" rel="noopener">Open simulation: Visual hierarchy studio</a></span>
+    <span class="lc-sub">Tune size, secondary contrast, primary CTA count, and box nesting with live numbers.</span>
+    <ul>
+      <li>Toggle <strong>Broken (all shouting)</strong> vs. <strong>Fixed (clear hierarchy)</strong>, then enable <strong>Squint test (blur 5px)</strong>.</li>
+      <li>Drag <strong>De-emphasize secondary text</strong> until contrast drops below 4.5:1 to see the red AA alert.</li>
+      <li>Switch <strong>Primary buttons on screen</strong> from 1 to 3 and watch the landing spot vanish.</li>
+      <li>Pass all 4 checks in <strong>Challenge: fix this broken invoice screen</strong> at the bottom.</li>
+    </ul>
+  </span>
+</div>
+
+<h3>Hands-on practice</h3>
+<div class="callout ok">
+<p><strong>🧪 Lab (30 minutes): audit and fix one real screen</strong></p>
+<p>When you finish, you will have one card or modal from your project that reads calmly at first glance, with before-and-after screenshots at desktop and phone widths.</p>
+<ol>
+<li>Pick a noisy card or modal (or build one from the HTML and CSS skeleton below) and screenshot it at <code>1280px</code> and <code>390px</code>.</li>
+<li>Add <code>filter: blur(5px)</code> to the card in DevTools, note the first two spots your eyes hit, then clear the blur.</li>
+<li>Keep one solid button for the core task, demoting extras to bordered secondary or text buttons while keeping every tap target tall enough.</li>
+<li>Split copy into three tiers for title, body, and metadata using size, weight, and a softer gray passing WCAG AA in DevTools.</li>
+<li>Delete nested inner borders so one outer frame stays, separating groups with spacing above each group and at most one hairline divider.</li>
+</ol>
+<pre><code class="language-html">&lt;style&gt;
+.card .title { font-size: ___; font-weight: ___; color: #1d2320; }
+.card .body  { font-size: ___; font-weight: ___; color: #1d2320; }
+.card .meta  { font-size: ___; font-weight: ___; color: ___; }
+.card .group { padding-top: ___; border-top: ___; }
+.card button { min-height: ___; padding: 0 16px; }
+.card .btn-primary   { background: #0f6e56; color: #fff; border: 1px solid #0f6e56; font-weight: ___; }
+.card .btn-secondary { background: ___; color: #1d2320; border: ___; font-weight: ___; }
+.card .btn-quiet     { background: ___; color: ___; border: 0; font-weight: ___; }
+&lt;/style&gt;
+&lt;section class="card"&gt;
+  &lt;h2 class="title"&gt;Upgrade to Pro&lt;/h2&gt;
+  &lt;p class="body"&gt;Unlock all interactive labs and mentor reviews for 12 months.&lt;/p&gt;
+  &lt;div class="group"&gt;&lt;p class="meta"&gt;Renews Dec 25, 2027. Cancel anytime.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="actions"&gt;
+    &lt;button type="button" class="btn-primary"&gt;Confirm upgrade&lt;/button&gt;
+    &lt;button type="button" class="btn-secondary"&gt;Compare plans&lt;/button&gt;
+    &lt;button type="button" class="btn-quiet"&gt;Cancel&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+<pre><code class="language-js">(() =&gt; {
+  // Replace .card, h2/h3, and .body with selectors from your screen (pick body text, not eyebrow/meta)
+  const r = document.querySelector('.card');
+  const titleEl = r?.querySelector('h2, h3');
+  const bodyEl = r?.querySelector('.body');
+  if (!r || !titleEl || !bodyEl) return console.warn('Update the selectors to match your card, heading, and body text.');
+  const h = parseFloat(getComputedStyle(titleEl).fontSize);
+  const p = parseFloat(getComputedStyle(bodyEl).fontSize);
+  const btns = [...r.querySelectorAll('button, a.btn')].map((b) =&gt; Math.round(b.getBoundingClientRect().height));
+  console.log({ titleToBody: +(h / p).toFixed(2), buttonHeightsPx: btns, noOverflow: document.documentElement.scrollWidth &lt;= innerWidth });
+})();</code></pre>
+<p><strong>Done when:</strong> Console logs <code>titleToBody</code> at least <code>1.5</code> and every button in <code>buttonHeightsPx</code> at least <code>44</code>. At <code>390px</code>, <code>noOverflow</code> is <code>true</code>. In DevTools, muted text contrast reaches at least 4.5:1, one solid CTA remains, inner borders are gone, and under a <code>5px</code> blur, the after shot highlights one anchor and one CTA instead of the before shot's clutter.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>When you squint at your card, how many spots pull your eye at once? Which lower text tier speaks as loudly as the tier above it? Which single button is why a user opened this view, and do inner boxes help them scan faster?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Turn supporting text down before pushing the heading up, and check WCAG AA contrast in DevTools. Rank the three footer buttons into three emphasis levels while keeping comfortable tap targets. Finally, spot which inner borders are redundant and use spacing instead.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Run the squint test with <code>filter: blur(5px)</code>. Set <code>.title</code> to <code>font-size: 24px</code> and <code>font-weight: 700</code>. Set <code>.body</code> to <code>font-size: 16px</code> and <code>font-weight: 400</code>. Set <code>.meta</code> to <code>font-size: 14px</code> with <code>font-weight: 400</code>. Use <code>color: #59625d</code> for 6.31:1 contrast on white.</p><p>Set <code>.group</code> to <code>padding-top: 16px</code> (up to <code>24px</code>) and <code>border-top: 1px solid #dcdcd3</code>. Give <code>button</code> a <code>min-height: 44px</code> and set <code>.btn-primary</code> to <code>font-weight: 700</code>. Give <code>.btn-secondary</code> <code>background: #fff</code>, <code>border: 1px solid #dcdcd3</code>, and <code>font-weight: 400</code>. Give <code>.btn-quiet</code> <code>background: transparent</code>, <code>color: #59625d</code>, and <code>font-weight: 400</code>.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><p>Save the code below as <code>.html</code> and open it in a browser. Every button responds when clicked:</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;title&gt;Pro upgrade card&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box} body{margin:0;padding:16px;background:#f6f6f2;font:16px/1.5 system-ui,sans-serif;color:#1d2320}
+.card{max-width:480px;margin:0 auto;background:#fff;border:1px solid #dcdcd3;border-radius:12px;padding:24px}
+.card .title{margin:0 0 8px;font-size:24px;font-weight:700;line-height:1.25}
+.card .body{margin:0 0 16px;font-size:16px;font-weight:400}
+.card .meta{margin:0;font-size:14px;font-weight:400;color:#59625d}
+.card .group{padding-top:16px;border-top:1px solid #dcdcd3;margin-top:16px}
+.card .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.card button{min-height:44px;padding:0 16px;border-radius:8px;font-size:16px;cursor:pointer}
+.card .btn-primary{background:#0f6e56;color:#fff;border:1px solid #0f6e56;font-weight:700}
+.card .btn-secondary{background:#fff;color:#1d2320;border:1px solid #dcdcd3;font-weight:400}
+.card .btn-quiet{background:transparent;color:#59625d;border:0;font-weight:400}
+.card .status{margin-top:12px}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;section class="card"&gt;
+  &lt;h2 class="title"&gt;Upgrade to Pro Access&lt;/h2&gt;
+  &lt;p class="body"&gt;Unlock all interactive labs and direct project reviews with mentors for 12 months.&lt;/p&gt;
+  &lt;div class="group"&gt;&lt;p class="meta"&gt;1,190,000 VND per year. Renews Dec 25, 2027, cancel anytime.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="actions"&gt;
+    &lt;button type="button" class="btn-primary" id="b1"&gt;Confirm upgrade&lt;/button&gt;
+    &lt;button type="button" class="btn-secondary" id="b2"&gt;Compare plans&lt;/button&gt;
+    &lt;button type="button" class="btn-quiet" id="b3"&gt;Cancel&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class="meta status" id="st" aria-live="polite"&gt;&lt;/p&gt;
+&lt;/section&gt;
+&lt;script&gt;
+const st = document.getElementById('st');
+document.getElementById('b1').addEventListener('click', () =&gt; { st.textContent = 'Pro upgrade confirmed.'; });
+document.getElementById('b2').addEventListener('click', () =&gt; { st.textContent = 'Pro adds all interactive labs and mentor project reviews.'; });
+document.getElementById('b3').addEventListener('click', () =&gt; { st.textContent = 'Canceled. Your current plan stays unchanged.'; });
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre>
+<p>This example hits a 1.5x title-to-body ratio and 6.31:1 metadata contrast. All buttons stand <code>44px</code> tall, with one outer frame and one solid CTA.</p></details>
+<p><strong>Now break it on purpose:</strong> in the worked example <code>.html</code> file above, change <code>.card .btn-secondary</code> to <code>background: #0f6e56</code> and <code>color: #fff</code> (matching <code>.card .btn-primary</code>), then add <code>filter: blur(5px)</code> to <code>.card</code> in DevTools. Under the blur, the bottom row splits into two competing dark blocks and your landing spot disappears. Switch it back to <code>background: #fff</code> and <code>color: #1d2320</code> when done.</p>
+
+<details><summary>Numbers for the curious</summary>
+<p>WCAG 2.2 contrast ratios on light and dark surfaces:</p>
+<div class="out">Light | Primary text    | #1d2320 on #ffffff | 15.99:1 | AAA and AA
+Light | Secondary (AA)  | #59625d on #ffffff |  6.31:1 | meets AA
+Light | Muted (AA edge) | #6b746f on #ffffff |  4.82:1 | meets AA
+Light | Too faint       | #9aa39e on #ffffff |  2.59:1 | below AA
+Dark  | Primary text    | #e9ecea on #1c2225 | 13.53:1 | AAA and AA
+Dark  | Secondary (AA)  | #a5afa9 on #1c2225 |  7.13:1 | AAA and AA
+Dark  | Too faint       | #606b6f on #1c2225 |  2.94:1 | below AA</div>
+<p>Before-and-after card measurements:</p>
+<div class="out">Before (flat and loud)
+  Title / body size:  18px / 16px, 1.13x ratio (weight gap: 100)
+  Primary vs. meta:   15.99:1 vs. 15.99:1 (gap 0.00, meta meets AA)
+  Primary buttons:    3 | Bordered boxes: 4
+After (clear levels)
+  Title / body size:  24px / 16px, 1.50x ratio (weight gap: 300)
+  Primary vs. meta:   15.99:1 vs. 6.31:1 (gap 9.68, meta meets AA)
+  Primary buttons:    1 | Bordered boxes: 1</div>
+</details>
+
+<h3>At work: design reviews and interviews</h3>
+<p><strong>1. "PM wants both Export CSV and Create Report as solid primary buttons. What do you say?"</strong><br>
+Two solid fills split focus. Keep the main goal solid and place the other beside it as a bordered secondary button. Line for a meeting: <em>"If we style both buttons as primary, neither stands out. Let us keep Create Report solid as the main flow and make Export CSV a secondary outline button so both stay easy to spot without competing."</em></p>
+<p><strong>2. "Why mute labels lighter instead of making the headline bigger?"</strong><br>
+Oversized titles waste vertical space, wrap poorly at <code>390px</code>, and force nearby text to grow. Muting labels separates tiers cleanly while keeping contrast at or above 4.5:1 under WCAG 1.4.3 AA.</p>
+<p><strong>3. "How do you check hierarchy before merging a UI PR?"</strong><br>
+Run measurable checks: a <code>5px</code> blur squint test for one anchor and one CTA, and a title-to-body ratio of at least 1.5x. Also verify muted text contrast reaches at least 4.5:1 in light and dark modes with zero nested boxes.</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">visual hierarchy</span><span class="v">Ordering elements so users notice primary, secondary, and tertiary details in sequence.</span></div>
+  <div class="kv"><span class="k">composition</span><span class="v">Arranging parts in one frame with alignment, whitespace, and grouping.</span></div>
+  <div class="kv"><span class="k">focal point</span><span class="v">The single dominant anchor that catches the eye first.</span></div>
+  <div class="kv"><span class="k">visual weight</span><span class="v">Attention pull created by size, weight, contrast, fill, and open space.</span></div>
+  <div class="kv"><span class="k">primary action (CTA)</span><span class="v">The single solid accent button for the screen's core task.</span></div>
+  <div class="kv"><span class="k">de-emphasis</span><span class="v">Softening supporting text and borders so primary items stand out cleanly.</span></div>
+  <div class="kv"><span class="k">squint test</span><span class="v">Blurring a view (5px) to verify only the anchor and primary button dominate.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Steer the eye with size jumps of at least 1.5x, weight gaps of at least 200, contrast, and position with whitespace.</li>
+  <li>Change one or two levers per tier jump.</li>
+  <li>De-emphasize secondary details first while keeping contrast at or above 4.5:1 under WCAG 1.4.3 AA.</li>
+  <li>Allow at most one solid primary button per view, and keep tap targets at least 44px tall.</li>
+  <li>Avoid boxes inside boxes, using whitespace or one 1px divider instead.</li>
+  <li>Run a 5px blur squint test before shipping to verify one anchor and one CTA dominate.</li>
+</ul>
+<p><strong>References:</strong> W3C WCAG 2.2 SC 1.4.3, 1.4.11, 2.5.8 (w3.org) · Material Design 3 Typography &amp; Buttons (m3.material.io) · Apple HIG Layout &amp; Buttons (developer.apple.com) · Nielsen Norman Group Visual Hierarchy (nngroup.com) · MDN Web Docs (developer.mozilla.org) · web.dev Contrast (web.dev).</p>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 5.3: Spacing, grids, and grouping</span><span class="lc-sub">Use the 4/8 scale so whitespace replaces extra borders</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-5-icon-anh">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 5.5: Icons, images, and motion</span><span class="lc-sub">Next: consistent icons, stable images, and purposeful motion</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

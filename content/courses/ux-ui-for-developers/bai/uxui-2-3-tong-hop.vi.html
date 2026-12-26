@@ -1,0 +1,273 @@
+<span class="eyebrow">Chương 2 · Bài 2.3</span>
+<h2>Tổng hợp: affinity map, persona và jobs to be done</h2>
+<p class="lead">Xong bài này, bạn gom được ghi chú thành affinity map xếp theo số người khác nhau, viết persona có mã bằng chứng và soạn câu Jobs to be Done dẫn đường cho UI. Năm buổi phỏng vấn trung thực vẫn thất bại nếu bạn code theo một câu nói to nhất.</p>
+
+<h3>Bốn trang ghi chú và một sinh viên tưởng tượng</h3>
+<p>Giả sử nhóm bạn làm web theo dõi môn học và hạn nộp. Sau năm buổi phỏng vấn và quan sát ở Bài 2.1, 2.2, bạn có bốn trang ghi chú nhưng nhóm chưa chốt được nên code màn hình nào trước.</p>
+<p>Sáng thứ Hai, một bạn cùng nhóm bịa persona: "Minh, 21 tuổi, thích cà phê sữa đá, mê giao diện tối cá tính." Thấy một người tham gia (<code>P2</code>) nhắc đổi màu neon năm lần, bạn ấy bỏ ba ngày code bộ chọn theme. Trong khi đó, bốn trên năm sinh viên vướng hạn nộp rải ở LMS, Zalo, email và một người lỡ bài kiểm tra 10% điểm.</p>
+<p><strong>Synthesis (tổng hợp nghiên cứu)</strong> lọc ghi chú thô thành quy luật có bằng chứng trước khi mở Figma hay React. Việc này giống như gom hóa đơn chợ theo món để biết nhà hay hết gì, thay vì mua gia vị mới vì một vị khách khen ngon.</p>
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Ghi chú đơn lẻ</span><span class="lz-d">Một quan sát kèm mã <code>P1</code>–<code>P5</code>.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Affinity map</span><span class="lz-d">Gom theo hành vi rồi xếp theo số người.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Persona &amp; JTBD</span><span class="lz-d">Chốt ràng buộc có nguồn và Job Story.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Quyết định UI</span><span class="lz-d">Sang Bài 2.4 và cắt widget thiếu nguồn.</span></div>
+</div>
+
+<h3>Bước 1: Affinity map (gom từ dưới lên, đếm số người khác nhau)</h3>
+<p><strong>Affinity map (bản đồ tương đồng)</strong> gom ghi chú thành nhóm hành vi trên giấy nhớ, FigJam hoặc JSON. Gom từ dưới lên giống như đổ giỏ đồ chia áo, quần, tất rồi mới dán nhãn, thay vì xếp vào rổ "Thứ Hai", "Thứ Ba". Đếm số người giống như họp lớp bỏ phiếu: một bạn giơ tay năm lần vẫn tính một phiếu, còn bốn bạn cùng giơ tay mới là ý chung.</p>
+<ul>
+  <li><strong>Một quan sát dưới 15 từ trên một thẻ:</strong> ghi việc xảy ra kèm mã người, như <code>[P3] Lỡ quiz 10% vì chỉ đăng trong thông báo</code>.</li>
+  <li><strong>Gom thành 3 đến 7 nhóm cấp cao nhất:</strong> hợp với 4 đến 8 buổi phỏng vấn. Gom hành vi giống nhau rồi đặt tên: quá 7 nhóm thì gộp, dưới 3 nhóm thì tách.</li>
+  <li><strong>Xếp theo độ phủ người tham gia:</strong> luôn đếm <strong>participant reach (số người khác nhau trong nhóm)</strong> thay vì đếm tổng số thẻ. Với mẫu 5 người, nhóm từ 3 người trở lên là ưu tiên, 2 người để theo dõi. Nhóm chỉ có 1 người hoặc một người chiếm quá <strong>50%</strong> thẻ thì gắn cờ lệch.</li>
+</ul>
+<p>Lưu mã sau thành <code>synthesize.mjs</code> để gom nhóm <code>notes.json</code>, gắn cờ lệch và xếp theo số người khác nhau:</p>
+<pre><code class="language-js">import fs from 'node:fs';
+const notes = JSON.parse(fs.readFileSync('notes.json', 'utf8'));
+const total = new Set(notes.map((n) =&gt; n.p)).size;
+const groups = new Map();
+for (const n of notes) {
+  if (!groups.has(n.cluster)) groups.set(n.cluster, { cluster: n.cluster, count: 0, people: new Set(), byP: {} });
+  const g = groups.get(n.cluster);
+  g.count += 1; g.people.add(n.p); g.byP[n.p] = (g.byP[n.p] || 0) + 1;
+}
+const ranked = [...groups.values()].sort((a, b) =&gt; b.people.size - a.people.size || b.count - a.count);
+for (const g of ranked) {
+  const reach = g.people.size, pct = Math.round((reach / total) * 100);
+  const maxOne = Math.max(...Object.values(g.byP));
+  const flag = reach &lt; 2 || maxOne / g.count &gt; 0.5 ? ' [BIAS]' : '';
+  const tier = reach &gt;= 3 ? 'PRIORITY' : reach === 2 ? 'WATCH' : 'DROP/PARK';
+  console.log(`${g.cluster}: users=${reach}/${total} (${pct}%) notes=${g.count} -&gt; ${tier}${flag}`);
+}</code></pre>
+<p>Với 18 ghi chú của 5 sinh viên, đếm tổng thẻ đẩy nhóm giao diện tối lên đầu. Nhưng nhóm này chỉ có 1/5 người (20%), nên xếp theo số người đẩy nó xuống cuối; script cũng gắn thêm cờ lệch. Hai nút thắt 4/5 người (80%: hạn nộp chia ba cổng, không rõ ai giữ việc) nhảy lên đầu, rồi tới xem lịch trên điện thoại và tiêu chí chấm. Xem đầy đủ ở mục "Số đo cho người tò mò".</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: gom thẻ theo câu hỏi phỏng vấn.</strong> Cột "Câu 1", "Câu 2" chỉ chép lại kịch bản trong khi cùng một nỗi đau xuất hiện ở nhiều lúc. Hãy ẩn số câu hỏi và gom theo hành vi.</p></div>
+
+<h3>Bước 2: Persona dựa trên dữ liệu, không bịa</h3>
+<p>Lập trình viên hay ngán <strong>persona (chân dung người dùng)</strong> đầy ảnh mẫu, tuổi và gu cà phê vì chẳng chi tiết nào đổi được component. Một <strong>behavioral persona (persona theo hành vi)</strong> tóm tắt quy luật thật, giống như bản thông số căn bếp sắp đóng kệ: cần biết người nấu thuận tay nào, vướng nồi ở đâu, không cần biết họ nghe nhạc gì.</p>
+<ul>
+  <li><strong>Tối đa 1 đến 3 persona:</strong> nhóm nhỏ chỉ cần một bản chính và tối đa một bản phụ.</li>
+  <li><strong>Ít nhất 2 người khác nhau mỗi đặc điểm:</strong> gắn mã người cạnh ý như <code>[P1, P3, P4, P5]</code>. Cắt dòng có 0 hoặc 1 người.</li>
+  <li><strong>Chỉ giữ 4 khối dẫn quyết định UI:</strong> bối cảnh và giới hạn thiết bị, mục tiêu chính, điểm tắc lặp lại, cách chữa cháy (chụp màn hình, Google Sheet, báo thức).</li>
+  <li><strong>Bỏ nhân khẩu nếu không ràng buộc UI:</strong> xem điện thoại một tay trên xe buýt hay hạn nộp giờ UTC đổi bố cục, còn đồ uống thì không.</li>
+</ul>
+<p>Kiểm persona chặt như linter: lưu mã sau thành <code>audit.mjs</code> để đọc <code>synthesis.json</code>, chấm luật 2 người và kiểm Job Story (EN, VI):</p>
+<pre><code class="language-js">import fs from 'node:fs';
+const { personas, jobs } = JSON.parse(fs.readFileSync('synthesis.json', 'utf8'));
+for (const p of personas) {
+  const backed = p.traits.filter((t) =&gt; new Set(t.participants).size &gt;= 2).length;
+  const pct = p.traits.length ? Math.round((backed / p.traits.length) * 100) : 0;
+  const verdict = p.traits.length &gt; 0 &amp;&amp; backed === p.traits.length ? 'PASS' : 'FAIL (unbacked traits)';
+  console.log(`${p.name}: backed=${backed}/${p.traits.length} (${pct}%) -&gt; ${verdict}`);
+}
+const leak = /(?&lt;![\p{L}\p{N}])(button|dropdown|modal|sidebar|tab|dark mode|widget|calendar grid|filter bar|icon|nút|thanh bên|hộp thoại|lưới lịch|bộ lọc|chế độ tối)(?![\p{L}\p{N}])/iu;
+const vague = /(?&lt;![\p{L}\p{N}])(enjoy|be happy|feel good|nice ui|better experience|thấy thích|đẹp hơn|đẹp mắt|hài lòng|trải nghiệm tốt hơn)(?![\p{L}\p{N}])/iu;
+for (const j of jobs) {
+  const err = [];
+  if (!/^(When|Khi)\s+.{10,}/i.test(j.when)) err.push('missing situation');
+  if (!/^(I want to|tôi muốn)\s+.{8,}/i.test(j.want)) err.push('missing motivation');
+  if (leak.test(j.want)) err.push('solution leak');
+  if (!/^(so I can|để)\s+.{8,}/i.test(j.so)) err.push('missing outcome');
+  else if (vague.test(j.so)) err.push('vague outcome');
+  console.log(`${j.label}: ${err.length ? `FAIL (${err.join('; ')})` : 'PASS'}`);
+}</code></pre>
+<p>Trên hai persona và hai Job Story mẫu, Persona A tự bịa trượt với 0/4 đặc điểm có nguồn. Ngược lại, Persona B đạt 100%, Job Story yếu trượt vì lọt tên UI và kết quả mơ hồ, còn câu mạnh đạt.</p>
+<p><strong>Thử làm sai xem sao:</strong> khi <code>synthesis.json</code> đạt, chèn <code>bộ lọc</code> vào trường <code>want</code> của một Job Story đang đạt rồi chạy <code>node audit.mjs</code> để thấy <code>FAIL (solution leak)</code>. Đổi <code>participants</code> của một đặc điểm thành <code>["P1", "P1"]</code> rồi chạy lại: do đếm bằng <code>new Set</code>, persona báo <code>FAIL (unbacked traits)</code>. Thử xong nhớ hoàn lại.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: vẽ persona để chiều tính năng bạn thích.</strong> Viết persona sau khi chọn tính năng tạo bằng chứng giả. Nếu thấy thiếu mã người và đầy gu thẩm mỹ như "thích UI tối giản", hãy xóa dòng dưới 2 người.</p></div>
+
+<h3>Bước 3: Jobs to be Done ("Khi…, tôi muốn…, để…")</h3>
+<p>Persona nêu <em>ràng buộc của ai</em>, còn <strong>Jobs to be Done (JTBD, việc cần hoàn thành)</strong> chỉ tiến triển người dùng "thuê" app làm giúp. Giống như ra tiệm sửa xe, bạn nói "xe hay tắt máy khi lên dốc" để thợ tìm gốc bệnh, còn đòi "thay bộ chế hòa khí" là tự khóa cách sửa trước khi thợ kịp kiểm tra bugi hay lọc xăng.</p>
+<p>Mẫu <strong>Job Story</strong> (do Intercom và Alan Klement phổ biến):</p>
+<ul>
+  <li><strong>Khi [tình huống]:</strong> bối cảnh kích hoạt cụ thể như áp lực thời gian, thiết bị hay sự kiện.</li>
+  <li><strong>Tôi muốn [động lực]:</strong> tiến triển cần đạt với <strong>0 từ chỉ widget UI</strong> (không dùng "nút", "modal", "sidebar", "tab", "dark mode").</li>
+  <li><strong>Để [kết quả]:</strong> kết quả kiểm chứng được, cả câu gọn trong <strong>20 đến 45 từ</strong>.</li>
+</ul>
+<p>So hai câu vừa kiểm: bản yếu viết <em>"Khi mở ứng dụng, tôi muốn bấm tab lưới lịch có thanh bên chế độ tối, để thấy thích giao diện."</em> Bản mạnh viết <em>"Khi giảng viên đăng bài kiểm tra trên LMS hoặc nhóm chat, tôi muốn thấy mọi việc đến hạn trong 72 giờ tới theo thứ tự gần nhất trước, để nộp đúng hạn mà không phải mở ba ứng dụng mỗi tối."</em></p>
+<p>Tổng hợp tốt đổi ngay CSS thật. So bố cục rối từ persona bịa với danh sách gọn từ Job Story 2 và xem điện thoại một tay:</p>
+<pre><code class="language-css">/* TRƯỚC: persona bịa (chấm chọn màu + huy hiệu + 3 cột chật) */
+.dash-bad { display: grid; grid-template-columns: 220px 1fr 220px; gap: 8px; }
+.theme-swatch { width: 28px; height: 28px; border-radius: 50%; }
+.badge-strip { display: flex; gap: 4px; font-size: 11px; }</code></pre>
+<pre><code class="language-css">/* SAU: Job Story 2 + xem điện thoại trước giờ học (3/5 người) */
+.deadline-list { display: grid; gap: 12px; max-width: 640px; }
+.deadline-row {
+  display: flex; justify-content: space-between; align-items: center;
+  min-height: 44px; padding: 12px 16px; border: 1px solid var(--border, #d0d5dd); border-radius: 8px;
+}
+.deadline-due { font-variant-numeric: tabular-nums; font-weight: 600; }</code></pre>
+<p>Job Story 2 cắt ba widget thừa, chốt thứ tự hạn gần nhất trước. Ba trên năm sinh viên xem lịch một tay ngoài hành lang nên hàng bấm cần dễ chạm; con số tối thiểu <code>44px</code> lấy theo Apple HIG (44pt) và WCAG 2.5.5 AAA (44×44px). Cần ôn flex và grid? Xem <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Nền tảng Web 3.3</a>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: lén nhét widget vào vế "tôi muốn…".</strong> Viết "tôi muốn dropdown lọc nhiều mục" khóa bạn vào component đầu tiên trước khi thử mặc định gọn hơn như chỉ hiện việc 72 giờ tới. Nếu thấy danh từ UI ở vế giữa, hỏi "vì sao?" hai lần.</p></div>
+
+<h3>Khi nào dùng công cụ nào</h3>
+<p>Chọn công cụ nhẹ nhất để gỡ chỗ nhóm đang mù mờ, rồi đưa vấn đề đứng đầu sang bản đồ hành trình ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-4-hanh-trinh">Bài 2.4</a>.</p>
+<table>
+  <thead>
+    <tr><th>Công cụ</th><th>Dùng khi</th><th>Đầu vào tối thiểu</th><th>Bỏ qua khi</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Affinity map</strong></td><td>Tìm quy luật sau phỏng vấn hoặc quan sát</td><td>15+ ghi chú đơn lẻ từ 4 đến 8 người</td><td>Chỉ có log bấm chuột (dùng phễu chuyển đổi)</td></tr>
+    <tr><td><strong>Behavioral persona</strong></td><td>Nhóm hay quên bối cảnh hoặc giới hạn thiết bị</td><td>Nhóm hành vi có &gt;= 2 người mỗi đặc điểm</td><td>Một tệp người dùng hẹp đã quá rõ</td></tr>
+    <tr><td><strong>Job Story (JTBD)</strong></td><td>Chốt phạm vi tính năng, cắt UI thừa</td><td>Tình huống, động lực, kết quả thật</td><td>Sửa lỗi hiển thị hoặc bug mã đã rõ nguyên nhân</td></tr>
+    <tr><td><strong>Bảng mức độ (Bài 10.2)</strong></td><td>Xếp thứ tự sửa lỗi sau buổi test prototype</td><td>Kết quả đạt/trượt từng tác vụ</td><td>Vẫn đang khám phá vấn đề ban đầu</td></tr>
+  </tbody>
+</table>
+
+<h3>Trang mô phỏng</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🛠️</span>
+  <div class="lc-body">
+    <a class="lc-title" href="/tai-lieu/uxui/uxui-2-3-tong-hop.html?lang=vi" target="_blank" rel="noopener">Mở xưởng tổng hợp dữ liệu nghiên cứu</a>
+    <span class="lc-sub">Gom 14 ghi chú, kiểm bằng chứng persona và làm thử thách 3 bước có chấm điểm.</span>
+    <ul>
+      <li>Bật qua lại <strong>Hỏng</strong> và <strong>Đã sửa</strong> ở tab Affinity map để thấy hạng đầu lật từ 1/5 người (20%) sang 4/5 người (80%).</li>
+      <li>Chuyển hai thẻ P2 sang nhóm khác (hoặc dời thẻ P3 khỏi nhóm phân công) mà giữ nguyên chế độ xếp để xem độ phủ và cờ lệch đổi trực tiếp.</li>
+      <li>Tắt dòng nhân khẩu bịa ở tab <strong>Persona &amp; JTBD</strong> để thấy giao diện gọn hẳn.</li>
+      <li>Đạt 3/3 ở tab <strong>Thử thách chấm điểm</strong> trước khi thực hành.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): tổng hợp ghi chú thật bằng script kiểm</strong></p>
+<p>Xong bài này, bạn có ghi chú gom theo hành vi, một behavioral persona có mã người và hai Job Story qua hai script kiểm.</p>
+<ol>
+  <li>Lấy ghi chú Bài 2.1, 2.2 hoặc hỏi nhanh bạn cùng lớp về hạn nộp hay chia tiền nhóm.</li>
+  <li>Tách quan sát thành thẻ đơn lẻ trong <code>notes.json</code> theo khung dưới, đặt <code>cluster</code> theo hành vi thay vì số câu hỏi.</li>
+  <li>Chạy <code>synthesize.mjs</code> (Bước 1) trên <code>notes.json</code> để xếp theo số người khác nhau, kiểm cờ lệch rồi sửa nhóm nếu cần.</li>
+  <li>Điền một behavioral persona có mã người và hai Job Story vào <code>synthesis.json</code>, rồi chạy <code>audit.mjs</code> (Bước 2).</li>
+</ol>
+<p>Khung <code>notes.json</code>:</p>
+<pre><code class="language-json">[{"id":"N01","p":"P1","cluster":"___","text":"___"}]</code></pre>
+<p>Khung <code>synthesis.json</code>:</p>
+<pre><code class="language-json">{"personas":[{"name":"___","traits":[{"label":"___","participants":["___","___"]}]}],
+ "jobs":[{"label":"Job Story 1","when":"___","want":"___","so":"___"}]}</code></pre>
+<p><strong>Đạt khi:</strong> <code>notes.json</code> có ít nhất 15 thẻ, mỗi thẻ dưới 15 từ, lấy từ 4–5 người hoặc 3+ bạn qua buổi hỏi 10 phút mỗi người. <code>node synthesize.mjs</code> in 3 đến 7 nhóm hành vi không mang tên câu hỏi và hai nhóm đầu đều có từ 2 người khác nhau trở lên. <code>synthesis.json</code> gồm một persona 4 đến 6 đặc điểm gắn mã người và hai Job Story, <code>node audit.mjs</code> in <code>PASS</code> cho cả ba.</p>
+</div>
+
+<details>
+  <summary>Nấc 1: hỏi ngược</summary>
+  <p>Nếu đặt tên nhóm theo câu hỏi, hai người gặp cùng rắc rối ở hai lúc khác nhau sẽ về đâu? Đặc điểm chỉ một người kể có đáng tin không? Ở vế giữa Job Story, phân biệt tiến triển với widget thế nào?</p>
+</details>
+
+<details>
+  <summary>Nấc 2: chỉ hướng</summary>
+  <p>Trong <code>notes.json</code>, gom thẻ cùng hành vi trước rồi đặt tên theo việc người dùng vướng. Trong <code>synthesis.json</code>, chỉ giữ đặc điểm lặp ở nhiều mã người. Job Story mở bằng tình huống thật, tả động lực bằng động từ hành động, khép bằng kết quả kiểm chứng được.</p>
+</details>
+
+<details>
+  <summary>Nấc 3: chỉ dòng</summary>
+  <p>Điền tên hành vi vào <code>cluster</code>, quan sát dưới 15 từ vào <code>text</code> (như <code>"cluster":"Quên ghi khoản ứng"</code>, <code>"text":"Chụp hóa đơn rồi quên gửi nhóm"</code>). Trong <code>synthesis.json</code>, đặt vai trò hành vi vào <code>name</code> (<code>"Sinh viên hay ứng tiền nhóm"</code>), đặc điểm vào <code>label</code>, ít nhất hai mã khác nhau vào <code>participants</code> (<code>["P1","P2"]</code>). Để qua <code>audit.mjs</code>: <code>when</code> mở bằng <code>"Khi "</code> kèm 10+ ký tự, <code>want</code> mở bằng <code>"tôi muốn "</code> kèm 8+ ký tự không dính <code>nút</code> hay <code>bộ lọc</code>, <code>so</code> mở bằng <code>"để "</code> kèm 8+ ký tự tránh <code>hài lòng</code>.</p>
+</details>
+
+<details>
+  <summary>Mở khi đã thử: bài làm mẫu</summary>
+  <p>Mẫu chia tiền nhóm từ 4 sinh viên (<code>P1</code>–<code>P4</code>). Lưu khối đầu thành <code>notes.json</code>, khối sau thành <code>synthesis.json</code> rồi chạy hai script.</p>
+<pre><code class="language-json">[
+  {"id":"N01","p":"P1","cluster":"Quên ghi khoản ứng","text":"Chụp hóa đơn rồi quên gửi nhóm"},
+  {"id":"N02","p":"P2","cluster":"Quên ghi khoản ứng","text":"Trả hộ tiền in rồi cuối tuần quên"},
+  {"id":"N03","p":"P3","cluster":"Quên ghi khoản ứng","text":"Ghi nháp trên máy rồi bị trôi"},
+  {"id":"N04","p":"P4","cluster":"Quên ghi khoản ứng","text":"Nhờ bạn nhắc tiền xe vì không ghi"},
+  {"id":"N05","p":"P1","cluster":"Quên ghi khoản ứng","text":"Lục sao kê để tìm hóa đơn cũ"},
+  {"id":"N06","p":"P1","cluster":"Không rõ ai đã trả","text":"Mở nhóm chat ba lần kiểm chuyển khoản"},
+  {"id":"N07","p":"P2","cluster":"Không rõ ai đã trả","text":"Ngại nhắc vì sợ bạn đã chuyển"},
+  {"id":"N08","p":"P4","cluster":"Không rõ ai đã trả","text":"Đánh dấu người trả vào bảng tính ghim"},
+  {"id":"N09","p":"P2","cluster":"Không rõ ai đã trả","text":"Hỏi cả nhóm ai còn nợ tiền phòng"},
+  {"id":"N10","p":"P1","cluster":"Chia lẻ món tại bàn","text":"Bấm máy tính điện thoại lúc trả tiền"},
+  {"id":"N11","p":"P3","cluster":"Chia lẻ món tại bàn","text":"Trừ riêng món gọi thêm rồi chụp gửi"},
+  {"id":"N12","p":"P4","cluster":"Chia lẻ món tại bàn","text":"Tính nhầm tiền nước do gọi khác món"},
+  {"id":"N13","p":"P3","cluster":"Đổi màu thẻ hóa đơn","text":"Muốn chọn ảnh nền cho từng hóa đơn"},
+  {"id":"N14","p":"P3","cluster":"Đổi màu thẻ hóa đơn","text":"Thích gắn nhãn dán cạnh khoản chi"},
+  {"id":"N15","p":"P3","cluster":"Đổi màu thẻ hóa đơn","text":"Nhắc lại chuyện đổi màu cuối buổi"}
+]</code></pre>
+<pre><code class="language-json">{
+  "personas": [{"name":"Sinh viên hay ứng tiền nhóm","traits":[
+    {"label":"Ghi vội sau khi trả nên dễ quên khoản nhỏ","participants":["P1","P2","P3","P4"]},
+    {"label":"Chữa cháy bằng ảnh hóa đơn hoặc bảng tính","participants":["P1","P3","P4"]},
+    {"label":"Phải tự dò lại xem ai đã chuyển tiền","participants":["P1","P2","P4"]},
+    {"label":"Chia lẻ món trên điện thoại lúc thanh toán","participants":["P1","P3","P4"]}
+  ]}],
+  "jobs": [
+    {"label":"Job Story 1","when":"Khi vừa trả hộ bữa trưa cho cả nhóm","want":"tôi muốn ghi nhanh tổng tiền và phần riêng","so":"để gửi số cần trả ngay mà không quên"},
+    {"label":"Job Story 2","when":"Khi cuối tuần nhóm tổng kết khoản chi chung","want":"tôi muốn thấy rõ ai đã trả và ai thiếu","so":"để nhắc đúng người mà không lục tin nhắn"}
+  ]
+}</code></pre>
+</details>
+
+<details>
+  <summary>Số đo cho người tò mò</summary>
+  <p>Đầu ra <code>chay/1-vi.mjs</code> trên 18 ghi chú của 5 sinh viên:</p>
+<div class="out">Tổng số thẻ: 18 | Số người tham gia: 5
+
+Xếp theo tổng số thẻ (dễ bị lệch):
+  1. Giao diện tối và màu nhấn riêng         5 thẻ   1/5 người ( 20%)  [Cảnh báo: lệch 1 người]
+  2. Hạn nộp chia lẻ ở 3 cổng                4 thẻ   4/5 người ( 80%)
+  3. Không rõ ai phụ trách phần việc nào     4 thẻ   4/5 người ( 80%)
+  4. Xem lịch bằng điện thoại trước giờ      3 thẻ   3/5 người ( 60%)
+  5. Tiêu chí chấm giấu sâu trong thư mục    2 thẻ   2/5 người ( 40%)
+
+Xếp theo số người khác nhau (ưu tiên bằng chứng):
+  1. Hạn nộp chia lẻ ở 3 cổng               4/5 người ( 80%)    4 thẻ   Mức: Ưu tiên
+  2. Không rõ ai phụ trách phần việc nào    4/5 người ( 80%)    4 thẻ   Mức: Ưu tiên
+  3. Xem lịch bằng điện thoại trước giờ     3/5 người ( 60%)    3 thẻ   Mức: Ưu tiên
+  4. Tiêu chí chấm giấu sâu trong thư mục   2/5 người ( 40%)    2 thẻ   Mức: Theo dõi
+  5. Giao diện tối và màu nhấn riêng        1/5 người ( 20%)    5 thẻ   Mức: Tạm gác</div>
+  <p>Đầu ra <code>chay/2-vi.mjs</code> kiểm hai persona và hai Job Story:</p>
+<div class="out">Kiểm bằng chứng persona (mỗi đặc điểm cần ít nhất 2 người):
+  Persona A (tự bịa)       có nguồn: 0/4 (  0%)   Kết quả: Chưa đạt (thiếu người chứng minh)
+  Persona B (từ dữ liệu)   có nguồn: 4/4 (100%)   Kết quả: Đạt
+
+Kiểm câu Job Story (Khi / tôi muốn / để):
+  Job Story 1 (yếu)        Kết quả: Chưa đạt (lọt tên giao diện ở vế muốn, kết quả quá mơ hồ)
+  Job Story 2 (mạnh)       Kết quả: Đạt</div>
+</details>
+
+<h3>Hỏi đáp đi làm: câu reviewer và người phỏng vấn hay hỏi</h3>
+<p><strong>Câu 1: "Sao bạn bỏ tính năng được nhắc năm lần?"</strong><br>
+Tách tần suất nhắc với số người khác nhau gặp phải. Năm lần nhắc từ một người là ngoại lệ, còn bốn người vướng hạn nộp ở ba nơi mới là nút thắt chung. Đưa yêu cầu một người vào danh sách chờ.</p>
+<p><strong>Câu 2: "Job Story khác gì User Story kiểu Agile?"</strong><br>
+User Story kiểu Agile ("Là sinh viên…") bám vai trò nên mờ bối cảnh. Job Story ("Khi giảng viên đăng bài kiểm tra ở ba kênh…") khóa tình huống và kết quả. Dùng ticket Agile để chia việc, còn Job Story để thiết kế luồng.</p>
+<p><strong>Câu tiếng Anh dùng khi review sprint:</strong><br>
+<code>"Five mentions came from one participant, whereas four out of five participants struggled with deadlines scattered across three places, so I recommend prioritizing that job first."</code></p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">synthesis</span><span class="v">Tổng hợp nghiên cứu: lọc ghi chú thành quy luật có bằng chứng.</span></div>
+  <div class="kv"><span class="k">atomic note</span><span class="v">Ghi chú đơn lẻ: quan sát dưới 15 từ gắn một mã người.</span></div>
+  <div class="kv"><span class="k">affinity map</span><span class="v">Bản đồ tương đồng: gom ghi chú từ dưới lên theo hành vi.</span></div>
+  <div class="kv"><span class="k">participant reach</span><span class="v">Độ phủ người tham gia: số người khác nhau trong một nhóm.</span></div>
+  <div class="kv"><span class="k">behavioral persona</span><span class="v">Persona theo hành vi: ràng buộc, mục tiêu, nỗi đau, cách chữa cháy có mã người.</span></div>
+  <div class="kv"><span class="k">Job Story (JTBD)</span><span class="v">Câu ba vế: Khi [tình huống], tôi muốn [động lực], để [kết quả].</span></div>
+  <div class="kv"><span class="k">solution leak</span><span class="v">Lọt giải pháp: nhét tên widget UI vào Job Story quá sớm.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Tách ghi chép thành thẻ đơn lẻ: một quan sát và một mã người.</li>
+  <li>Gom từ dưới lên thành 3–7 nhóm hành vi rồi xếp theo số người khác nhau. Gắn cờ lệch nếu một người chiếm quá 50% thẻ.</li>
+  <li>Giữ 1–3 behavioral persona, cắt đặc điểm dưới 2 người chứng minh.</li>
+  <li>Viết Job Story với 0 từ chỉ widget UI để giải đúng gốc vấn đề bằng CSS gọn hơn.</li>
+  <li>Đưa persona và Job Story đứng đầu sang bản đồ hành trình ở Bài 2.4.</li>
+</ul>
+
+<a class="link-card" href="https://www.nngroup.com" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Nielsen Norman Group (nngroup.com)</span><span class="lc-sub">Affinity Diagramming, Personas và Jobs to be Done</span></span>
+</a>
+<a class="link-card" href="https://www.intercom.com" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">Intercom (intercom.com)</span><span class="lc-sub">Intercom on Jobs-to-be-Done và hướng dẫn viết Job Story</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-1-phong-van">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 2.1: Phỏng vấn người dùng không bị nói dối</span><span class="lc-sub">Thu ghi chú hành vi quá khứ trung thực</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-2-quan-sat">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 2.2: Quan sát, khảo sát và analytics</span><span class="lc-sub">Ghép ghi chú quan sát với số liệu</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-4-hanh-trinh">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 2.4: Bản đồ hành trình và phát biểu vấn đề</span><span class="lc-sub">Đưa các việc chính sang bản đồ từng bước</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

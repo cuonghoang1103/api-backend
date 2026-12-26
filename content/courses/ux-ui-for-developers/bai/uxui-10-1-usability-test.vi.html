@@ -1,0 +1,232 @@
+<span class="eyebrow">Chương 10 · Bài 10.1</span>
+<h2>Tổ chức usability test với năm người</h2>
+<p class="lead">Học xong bài này, bạn tự chạy buổi usability test (kiểm thử khả dụng) 30 phút với năm người, giải thích bằng toán vì sao năm người bắt phần lớn lỗi hay gặp (và khi nào chưa đủ), viết kịch bản không lộ UI, điều phối nói to suy nghĩ mà không giúp, rồi biến log thành bản sửa CSS. Test tự động kiểm đặc tả, còn usability test kiểm người thật.</p>
+
+<h3>Một cảnh quen thuộc: test xanh hết, nhưng người dùng vẫn kẹt</h3>
+<p>Bạn làm xong thẻ gói cước React. TypeScript sạch lỗi, test <a href="/courses/web-foundations/learn?lessonSlug=wf-13-3-testing-library">Testing Library</a> đều xanh và bạn tự bấm hai mươi lần. Bạn nhờ bạn cùng lớp tắt tự động gia hạn gói Pro trước thứ Sáu.</p>
+<p>Bạn ấy quét mắt 35 giây, mở Cài đặt, quay lại nhìn "Nâng cấp gói Nhóm" rồi hỏi có phải gửi email hỗ trợ không. Chỗ tắt nằm góc dưới dạng chữ <code>12px</code> xám nhạt ghi "Quản lý". Bạn thấy nó ngay vì chính bạn viết ra, còn bạn ấy sót vì bạn mắc <strong>curse of knowledge (lời nguyền kiến thức)</strong>: quen quá sâu nên mù chỗ gây vấp. Giống khi sống lâu trong nhà, bạn đi trong tối không vấp, nhưng khách mới đến vấp ngay ở bậc cửa tối mà bạn quên bật đèn. Một buổi <strong>usability test</strong> phá điểm mù đó trong một buổi chiều.</p>
+
+<h3>Bước 1: vì sao năm người tìm ra phần lớn vấn đề</h3>
+<p>Năm 1993, Jakob Nielsen và Thomas Landauer lập mô hình phát hiện lỗi. Nếu một người có xác suất <code>L</code> gặp lỗi, thì <code>n</code> người phát hiện lỗi đó với xác suất <code>P(n) = 1 - (1 - L)^n</code>. Mức trung bình họ đo là <code>L = 0,31</code>:</p>
+<pre><code class="language-js">// chay/1-nielsen-curve-vi.mjs
+const found = (n, L) =&gt; 1 - Math.pow(1 - L, n);
+const soVi = (x) =&gt; x.toFixed(1).replace('.', ',');
+const pct = (x) =&gt; soVi(x * 100).padStart(5) + '%';
+
+console.log('L = 0,31 (mức trung bình Nielsen 1993):');
+for (const n of [1, 2, 3, 4, 5, 8, 10, 15]) {
+  const cur = found(n, 0.31), gain = cur - found(n - 1, 0.31);
+  console.log(`n = ${String(n).padStart(2)}  tìm thấy: ${pct(cur)}  tăng thêm (+1 người): +${soVi(gain * 100).padStart(4)}%`);
+}
+console.log('\nLỗi hiếm gặp (L = 0,10):');
+for (const n of [5, 10, 15]) {
+  console.log(`n = ${String(n).padStart(2)}  tìm thấy: ${pct(found(n, 0.10))}`);
+}</code></pre>
+<p>Test giao diện giống như nhờ nhiều người lần lượt nhặt đá trong mảnh vườn nhỏ: người đầu nhặt được nhiều viên, người sau phần lớn gặp lại những viên đã có người thấy, nên số viên mới ít dần. Với <code>L = 0,31</code>, người đầu bắt 31,0% lỗi; tới người thứ năm, nhóm bắt 84,4% lỗi (người thứ năm góp 7,0%); tới người thứ mười chỉ tăng thêm 1,1%. Với ngân sách 15 người, hãy chia thành <strong>ba vòng năm người</strong> thay vì một vòng lớn. Sau mỗi vòng, bạn sửa lỗi rồi mới test năm người mới.</p>
+<ul>
+  <li><strong>Lỗi hiếm gặp có L thấp:</strong> khi <code>L = 0,10</code>, năm người chỉ bắt 41,0% lỗi. Năm người tìm tốt lỗi hay gặp, nhưng lỗi nghiêm trọng mà hiếm vẫn có thể lọt.</li>
+  <li><strong>Vai trò khác nhau cần nhóm riêng:</strong> bạn test 3 đến 5 người mỗi nhóm (sinh viên riêng, giảng viên riêng). Số liệu định lượng xem ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong">Bài 10.3</a>.</li>
+</ul>
+
+<h3>Bước 2: cấu trúc một buổi test 30 phút</h3>
+<p>Bạn chỉ cần laptop, góc yên tĩnh (hoặc chia sẻ màn hình), bản chạy được hay <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-4-prototype">prototype</a> và 30 phút mỗi người. Luôn chạy <strong>pilot test (chạy thử, ký hiệu P0)</strong> trước, giống đêm tổng duyệt kiểm tra micro và đèn trước buổi diễn.</p>
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">0 · Chạy thử</span><span class="lz-t">Hôm trước (~30 phút)</span><span class="lz-d">Chạy nháp với đồng đội (P0) để sửa link gãy và đề lộ UI, rồi loại P0 khỏi kết quả.</span></div>
+  <div class="lz-step"><span class="lz-k">1 · Mở đầu</span><span class="lz-t">3 phút</span><span class="lz-d">Nói "Test giao diện, không test bạn" rồi xin quay màn hình và ghi âm.</span></div>
+  <div class="lz-step"><span class="lz-k">2 · Làm nóng</span><span class="lz-t">2 phút</span><span class="lz-d">Hỏi 1–2 câu ngữ cảnh. Phỏng vấn sâu ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-1-phong-van">Bài 2.1</a>.</span></div>
+  <div class="lz-step"><span class="lz-k">3 · Nhiệm vụ</span><span class="lz-t">20 phút</span><span class="lz-d">Giao 3–5 việc (~4–6 phút mỗi việc). Họ nói to suy nghĩ, bạn quan sát (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-2-quan-sat">Bài 2.2</a>).</span></div>
+  <div class="lz-step"><span class="lz-k">4 · Hỏi lại</span><span class="lz-t">5 phút</span><span class="lz-d">Hỏi bước khó nhất và làm rõ ghi chú, đừng biện minh cho giao diện.</span></div>
+</div>
+<p>Mời năm người gần người dùng thật, tránh đồng đội quen repo. Năm buổi 30 phút cộng 15 phút nghỉ giữa buổi mất khoảng 3,5 giờ (một buổi chiều).</p>
+
+<h3>Bước 3: viết kịch bản nhiệm vụ không lộ giao diện</h3>
+<p>Mỗi buổi cần <strong>3 đến 5 kịch bản</strong>, mỗi kịch bản dài <strong>15 đến 35 từ</strong>. Kịch bản tả mục tiêu đời thật với <strong>0 nhãn UI</strong>. Giống như thử biển chỉ đường sân bay: bạn nhờ khách tự tìm cổng bay thay vì đọc sẵn tên biển. Chép tên nút hay menu sẽ biến buổi test thành trò dò chữ.</p>
+<table>
+  <thead>
+    <tr><th>Đề bài hỏng (lộ UI)</th><th>Kịch bản đúng (0 gợi ý UI)</th><th>Vì sao hiệu quả</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Mở Cài đặt, Thanh toán, bấm "Quản lý" huỷ Pro.</td><td>Tháng sau bạn không cần gói Pro nữa. Hãy làm sao để thứ Sáu không bị trừ tiền tự động.</td><td>Bỏ nhãn UI để kiểm điều hướng thật.</td></tr>
+    <tr><td>Thử bộ lọc bác sĩ xem bạn có thích không.</td><td>Bạn cần khám da liễu gần Quận 1 sáng thứ Bảy này. Hãy chọn một bác sĩ còn lịch trống.</td><td>Đổi cảm tính thành mục tiêu kiểm được.</td></tr>
+    <tr><td>Bấm "Xuất CSV" trên thanh công cụ để tải.</td><td>Sếp cần bảng chi tiêu tháng trước dưới dạng tệp cho Excel. Hãy tải về máy.</td><td>Kiểm xem icon và nhãn có rõ nghĩa xuất tệp không.</td></tr>
+  </tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: viết kịch bản QA từng bước thay vì mục tiêu.</strong> Đề "1. Bấm Cài đặt. 2. Chọn Thanh toán" giúp cả năm người xong trong 10 giây nhưng giấu sạch lỗi điều hướng. Bạn nhận ra bẫy này khi thấy chữ "bấm" hay tên nút, menu, component chép từ mã. Hãy tả mục tiêu và xoá nhãn UI.</p></div>
+
+<h3>Bước 4: nói to suy nghĩ và quy tắc khó nhất, không giúp</h3>
+<p>Nhìn con trỏ im lặng giống xem phim tắt tiếng: bạn thấy họ dừng lại nhưng không biết vì sao. Với <strong>think-aloud (nói to suy nghĩ)</strong>, bạn làm mẫu 10 giây rồi nhờ họ kể kỳ vọng và bất ngờ lúc thao tác. Khi họ im, bạn chờ <strong>10 đến 15 giây</strong> rồi nhắc trung tính ("Bạn đang nghĩ gì?"). Vì vừa nói vừa làm chậm hơn, bạn coi thời gian là ngữ cảnh chứ không làm mốc tốc độ (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong">Bài 10.3</a>). Quy tắc khó nhất là <strong>không giúp</strong>: chỉ vào góc dưới giống trọng tài đá bóng hộ, làm mất ngay lỗi cần tìm.</p>
+<table>
+  <thead>
+    <tr><th>Tình huống</th><th>Phản hồi trung tính</th><th>Điều làm hỏng test</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Im lặng 5–10 giây</td><td>Giữ im, đếm thầm tới 10, tay xa chuột.</td><td>Gợi ý sớm để phá ngại.</td></tr>
+    <tr><td>Im lặng &gt;15 giây</td><td>"Bạn đang tìm gì trên màn hình?"</td><td>"Thấy dòng ở góc dưới không?"</td></tr>
+    <tr><td>"Bấm Quản lý à?"</td><td>"Bạn nghĩ bấm vào sẽ ra gì?"</td><td>Nói "Đúng rồi" hay giải thích.</td></tr>
+    <tr><td>Kẹt 2–3 phút</td><td>Gợi ý cứu hộ hoặc bỏ qua, ghi <code>assisted</code> hay <code>fail</code>.</td><td>Giúp sớm rồi vẫn ghi <code>pass</code>.</td></tr>
+  </tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: cứu hộ sớm rồi vẫn ghi đạt.</strong> Những gợi ý sớm như nhắc ở giây 35 có thể khiến màn hình chỉ đạt 20% tự lực bị báo cáo thành 60%, khi một ca tự lực bị gộp với hai ca trợ giúp trên năm người. Bạn nhận ra bẫy này khi giọng mình vang trước cú bấm đúng. Hãy chờ 2 đến 3 phút mới cứu hộ và tách <code>pass</code>, <code>assisted</code>, <code>fail</code>.</p></div>
+
+<h3>Bước 5: ghi nhận năm buổi test và biến phát hiện thành bản sửa CSS</h3>
+<p>Bạn ghi <code>status</code> (<code>pass</code>, <code>assisted</code>, <code>fail</code>), <code>sec</code>, <code>hintAtSec</code> và <code>issue</code> vào <code>test-log.json</code>. Tách trạng thái giống chấm thi lái xe: giám khảo đạp phanh hộ thì không chấm đậu ngang người tự lái.</p>
+<pre><code class="language-json">[{"user":"P2","tasks":[{"id":"T1","status":"pass","sec":31,"hintAtSec":null,"issue":null},
+  {"id":"T2","status":"assisted","sec":95,"hintAtSec":38,"issue":"cancel-action-hidden"}]}]</code></pre>
+<p>Bạn chạy <code>node chay/2-session-log-vi.mjs chay/test-log.json</code> để tổng hợp log và bắt ca nhắc sớm dưới 60 giây:</p>
+<pre><code class="language-js">// chay/2-session-log-vi.mjs
+import fs from 'node:fs';
+
+const sessions = JSON.parse(fs.readFileSync(process.argv[2] ?? new URL('./test-log.json', import.meta.url), 'utf8'));
+const nhanLoi = {
+  'cancel-action-hidden': 'nút tắt gia hạn bị ẩn',
+  'date-format-unclear': 'định dạng ngày khó hiểu',
+};
+const med = (a) =&gt; {
+  const s = [...a].sort((x, y) =&gt; x - y), m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+
+for (const id of new Set(sessions.flatMap((s) =&gt; s.tasks.map((t) =&gt; t.id)))) {
+  const rows = sessions.flatMap((s) =&gt; s.tasks.filter((t) =&gt; t.id === id));
+  const c = (st) =&gt; rows.filter((r) =&gt; r.status === st).length, p = c('pass');
+  console.log(`${id}: tự lực ${p}/${rows.length} (${(p / rows.length * 100).toFixed(0).padStart(3)}%) | trợ giúp ${c('assisted')} | không xong ${c('fail')} | trung vị ${med(rows.map((r) =&gt; r.sec))} giây`);
+}
+
+const issues = new Map(), early = [];
+for (const s of sessions) for (const t of s.tasks) {
+  if (t.issue) (issues.get(t.issue) ?? issues.set(t.issue, new Set()).get(t.issue)).add(s.user);
+  if (t.hintAtSec != null &amp;&amp; t.hintAtSec &lt; 60) early.push(`${s.user} ${t.id} (nhắc ở giây ${t.hintAtSec})`);
+}
+console.log('\nLỗi xếp theo số người vấp:');
+for (const [k, u] of [...issues].sort((a, b) =&gt; b[1].size - a[1].size)) {
+  console.log(`  ${u.size}/${sessions.length} người  ${nhanLoi[k] ?? k}`);
+}
+console.log(`Gợi ý sớm (dưới 60 giây): ${early.length ? early.join(', ') : 'không có'}`);</code></pre>
+<p>Ở <code>T2</code>, tỉ lệ tự lực chỉ là 20% (1/5, không phải 60%), và script bắt ca nhắc ở giây 38 của <code>P2</code>. Lỗi <code>cancel-action-hidden</code> đứng đầu (4/5 người), sau đó là <code>date-format-unclear</code> (3/5 người). Xếp ưu tiên và báo cáo xem <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-2-phan-tich">Bài 10.2</a>.</p>
+<p><strong>Thử làm sai xem sao:</strong> mở <code>chay/test-log.json</code>, đổi <code>"status": "assisted"</code> ở <code>T2</code> của <code>P2</code> và <code>P5</code> sang <code>"pass"</code> rồi chạy lại script trên. Tỉ lệ tự lực ở <code>T2</code> nhảy từ 20% lên 60%, khiến màn hình hỏng trông tạm ổn. Nhưng dòng cuối vẫn báo ca nhắc ở giây 38 vì <code>hintAtSec</code> còn nguyên. Xem xong nhớ trả cả hai dòng về <code>"assisted"</code>.</p>
+<p>Giờ sửa <code>cancel-action-hidden</code> bằng CSS cho Vòng 2. Vòng 1 dùng chữ <code>12px</code> màu <code>#9aa39e</code> trên nền <code>#fff</code>, vùng bấm cao <code>20px</code> và nhãn "Quản lý". Tương phản chỉ đạt <code>2,59:1</code> nên trượt WCAG 1.4.3 mức AA (chuẩn tiếp cận của W3C đòi hỏi chữ thường tối thiểu <code>4,5:1</code> so với nền). Sang Vòng 2, bạn đổi màu sang <code>#a33b1f</code> trên nền trắng để đạt <code>6,56:1</code>. Bạn đặt <code>min-height: 44px</code> vượt mức tối thiểu <code>24px</code> của WCAG 2.2 SC 2.5.8, rồi đổi nhãn thành "Tắt tự động gia hạn":</p>
+<pre><code class="language-css">/* TRƯỚC (Vòng 1: 4/5 người bỏ sót "Quản lý") */
+.plan-cancel-old {
+  font-size: 12px; line-height: 16px; height: 20px; color: #9aa39e; /* 2.59:1 */
+  background: transparent; border: 0; padding: 2px 4px;
+}
+/* SAU (Vòng 2: "Tắt tự động gia hạn") */
+.plan-cancel-fixed {
+  font-size: 15px; font-weight: 600; color: #a33b1f; /* 6.56:1 */
+  background: #fff; border: 1px solid #a33b1f; border-radius: 8px;
+  min-height: 44px; padding: 10px 16px;
+}</code></pre>
+<p>Sửa xong, bạn test lại với năm người mới ở Vòng 2 (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-3-kiem-thu">Bài 12.3</a>).</p>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <a class="lc-title" href="/tai-lieu/uxui/uxui-10-1-usability-test.html?lang=vi">Trang mô phỏng: đường cong 5 người &amp; tập điều phối</a>
+    <span class="lc-sub">Thử số người, xác suất gặp lỗi, kiểm lộ nhãn UI và chờ 12 giây rồi tự chấm.</span>
+    <ul>
+      <li>Đổi <strong>Cách test hỏng</strong> sang <strong>Cách test đúng</strong> để so lỗi tìm thấy, lỗi bị che và hiệu suất.</li>
+      <li>Kéo <code>L</code> từ <code>31%</code> xuống <code>10%</code> để so lỗi hay gặp (84,4%) với lỗi hiếm (41,0%).</li>
+      <li>Chạy bộ đếm im lặng 12 giây rồi làm 4 câu tự chấm.</li>
+    </ul>
+  </span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (35 phút hôm nay): usability test mini và tự kiểm log</strong></p>
+<p>Xong bài này, bạn sẽ có <code>tasks.txt</code> sạch nhãn UI, <code>test-log.json</code> tách rõ tự lực khỏi trợ giúp và một bản sửa CSS đã đo trong DevTools.</p>
+<ol>
+  <li>Chọn một màn hình (hoặc prototype <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-4-prototype">Bài 4.4</a>) để viết ba kịch bản mục tiêu vào <code>tasks.txt</code>, đúng độ dài và không lộ nhãn UI.</li>
+  <li>Chạy thử 10 phút với <code>P0</code> rồi loại khỏi kết quả, chạy <code>P1</code> hôm nay và hẹn <code>P2</code>–<code>P5</code> trong tuần cho đủ năm buổi thật.</li>
+  <li>Dùng nói to suy nghĩ, chờ họ im lặng dò màn hình, rồi ghi <code>status</code>, <code>sec</code>, <code>hintAtSec</code>, <code>issue</code> vào <code>test-log.json</code> theo mẫu ca cứu hộ dưới.</li>
+  <li>Chạy <code>node chay/2-session-log-vi.mjs test-log.json</code>, điền khung CSS cho lỗi đứng đầu rồi đo tương phản và chiều cao trong DevTools.</li>
+</ol>
+<pre><code class="language-json">{ "id": "T2", "status": "___", "sec": 145, "hintAtSec": ___, "issue": "___" }</code></pre>
+<pre><code class="language-css">.action-fix {
+  font-size: ___; font-weight: 600; color: ___; background: #fff;
+  border: 1px solid ___; border-radius: 8px; min-height: ___; padding: 10px 16px;
+}</code></pre>
+<p><strong>Đạt khi:</strong> <code>tasks.txt</code> có ba kịch bản (15–35 từ) và 0 nhãn UI. Script tách <code>pass</code> khỏi <code>assisted</code> và <code>fail</code>, báo không có gợi ý sớm dưới 60 giây, kèm số người vấp mỗi lỗi. DevTools đo nút mới đạt tương phản từ 4,5:1 trên nền trắng và cao tối thiểu 44px.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi phải cứu hộ, ca đó có còn là tự lực không, và nên nhắc sau bao lâu để script không báo gợi ý sớm? Với khung CSS, cỡ chữ, màu trên nền trắng và chiều cao cần đạt chuẩn nào để dễ thấy và dễ bấm?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ở <code>test-log.json</code>, hãy chọn trạng thái phản ánh đúng việc người test có được cứu hộ hay không, đặt mốc nhắc sau khoảng chờ cứu hộ và dùng mã lỗi chữ thường nối gạch ngang. Ở <code>.action-fix</code>, hãy chọn cỡ chữ lớn hơn chữ chú thích, màu đậm đạt chuẩn tương phản trên nền trắng cho chữ và viền, cùng chiều cao vùng chạm.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Với dòng JSON, bạn điền <code>"status": "assisted"</code>, <code>"hintAtSec": 120</code> và <code>"issue": "cancel-action-hidden"</code>. Với CSS, bạn điền <code>font-size: 15px</code>, <code>color: #a33b1f</code>, <code>border: 1px solid #a33b1f</code> và <code>min-height: 44px</code>. Chỗ khó nhất là giữ mỗi kịch bản trong <code>tasks.txt</code> dài 15–35 từ với 0 tên nút và đếm thầm 10–15 giây khi họ im.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><p>Ba tệp mẫu này đạt đủ mục Đạt khi; lưu JSON bên dưới thành <code>test-log.json</code> rồi chạy <code>node chay/2-session-log-vi.mjs test-log.json</code> sẽ báo không có gợi ý sớm.</p>
+<pre><code class="language-text">1. Tháng sau bạn không cần gói trả phí nữa. Hãy thao tác trên trang này để thứ Sáu tới hệ thống không tự động trừ tiền.
+2. Bạn cần tìm một bác sĩ da liễu ở gần Quận 1 cho buổi sáng thứ Bảy tuần này. Hãy chọn giúp một lịch khám còn trống.
+3. Sếp cần bảng chi tiêu tháng trước của nhóm dưới dạng tệp mở được bằng Excel. Hãy lấy tệp đó về máy tính của bạn.</code></pre>
+<pre><code class="language-json">[
+  {"user":"P1","tasks":[{"id":"T1","status":"pass","sec":28,"hintAtSec":null,"issue":null},{"id":"T2","status":"fail","sec":150,"hintAtSec":null,"issue":"cancel-action-hidden"},{"id":"T3","status":"pass","sec":42,"hintAtSec":null,"issue":null}]},
+  {"user":"P2","tasks":[{"id":"T1","status":"pass","sec":31,"hintAtSec":null,"issue":null},{"id":"T2","status":"assisted","sec":145,"hintAtSec":120,"issue":"cancel-action-hidden"},{"id":"T3","status":"pass","sec":55,"hintAtSec":null,"issue":"date-format-unclear"}]},
+  {"user":"P3","tasks":[{"id":"T1","status":"pass","sec":24,"hintAtSec":null,"issue":null},{"id":"T2","status":"fail","sec":140,"hintAtSec":null,"issue":"cancel-action-hidden"},{"id":"T3","status":"pass","sec":49,"hintAtSec":null,"issue":"date-format-unclear"}]},
+  {"user":"P4","tasks":[{"id":"T1","status":"pass","sec":35,"hintAtSec":null,"issue":null},{"id":"T2","status":"pass","sec":74,"hintAtSec":null,"issue":null},{"id":"T3","status":"fail","sec":128,"hintAtSec":null,"issue":"date-format-unclear"}]},
+  {"user":"P5","tasks":[{"id":"T1","status":"pass","sec":26,"hintAtSec":null,"issue":null},{"id":"T2","status":"assisted","sec":165,"hintAtSec":130,"issue":"cancel-action-hidden"},{"id":"T3","status":"pass","sec":39,"hintAtSec":null,"issue":null}]}
+]</code></pre>
+<pre><code class="language-css">.action-fix {
+  font-size: 15px; font-weight: 600; color: #a33b1f; background: #fff;
+  border: 1px solid #a33b1f; border-radius: 8px; min-height: 44px; padding: 10px 16px;
+}</code></pre></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Kết quả chạy <code>node chay/1-nielsen-curve-vi.mjs</code>:</p>
+<div class="out">L = 0,31 (mức trung bình Nielsen 1993):
+n =  1  tìm thấy:  31,0%  tăng thêm (+1 người): +31,0%
+n =  2  tìm thấy:  52,4%  tăng thêm (+1 người): +21,4%
+n =  3  tìm thấy:  67,1%  tăng thêm (+1 người): +14,8%
+n =  4  tìm thấy:  77,3%  tăng thêm (+1 người): +10,2%
+n =  5  tìm thấy:  84,4%  tăng thêm (+1 người): + 7,0%
+n =  8  tìm thấy:  94,9%  tăng thêm (+1 người): + 2,3%
+n = 10  tìm thấy:  97,6%  tăng thêm (+1 người): + 1,1%
+n = 15  tìm thấy:  99,6%  tăng thêm (+1 người): + 0,2%
+
+Lỗi hiếm gặp (L = 0,10):
+n =  5  tìm thấy:  41,0%
+n = 10  tìm thấy:  65,1%
+n = 15  tìm thấy:  79,4%</div>
+<p>Kết quả chạy <code>node chay/2-session-log-vi.mjs chay/test-log.json</code>:</p>
+<div class="out">T1: tự lực 5/5 (100%) | trợ giúp 0 | không xong 0 | trung vị 28 giây
+T2: tự lực 1/5 ( 20%) | trợ giúp 2 | không xong 2 | trung vị 110 giây
+T3: tự lực 4/5 ( 80%) | trợ giúp 0 | không xong 1 | trung vị 49 giây
+
+Lỗi xếp theo số người vấp:
+  4/5 người  nút tắt gia hạn bị ẩn
+  3/5 người  định dạng ngày khó hiểu
+Gợi ý sớm (dưới 60 giây): P2 T2 (nhắc ở giây 38)</div>
+</details>
+
+<h3>Đi làm: câu hỏi từ reviewer, designer và người phỏng vấn</h3>
+<p><strong>"Năm người ít quá, sao đủ thống kê? Sao không khảo sát 100 người?"</strong><br>Khảo sát đo điều người dùng <em>nói</em>, còn usability test xem điều họ <em>làm</em>. Năm người mỗi nhóm bắt nhanh lỗi hay gặp, và ba vòng năm người hiệu quả hơn một vòng 15 người.</p>
+<p><strong>"Người test bị kẹt nên mình chỉ nút luôn, ổn không?"</strong><br>Gợi ý sớm giấu lỗi và thổi phồng tỉ lệ đạt. Bạn chờ 10–15 giây rồi hỏi ngược ("Bạn nghĩ bấm vào sẽ ra gì?"), chỉ cứu hộ sau 2–3 phút rồi ghi <code>assisted</code>.</p>
+<p><strong>"Đồng đội bảo người dùng không chịu đọc kỹ thì đáp sao?"</strong><br>Bạn đưa lỗi lặp lại cùng clip 20 giây thay vì cãi cảm tính. Bốn trên năm người sót cùng một chỗ cho thấy giao diện chưa đủ rõ.</p>
+<p><strong>Câu tiếng Anh dùng ở chỗ làm:</strong> "In our five-user test, four of five participants missed the control to turn off auto-renewal unassisted. Let us improve its contrast and label, then run a follow-up round before release."</p>
+
+<h3>🗂 Thuật ngữ (EN · VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">usability testing</span><span class="v">Kiểm thử khả dụng: quan sát người dùng làm việc thật để tìm chỗ giao diện gây vấp.</span></div>
+  <div class="kv"><span class="k">think-aloud protocol</span><span class="v">Nói to suy nghĩ: người tham gia kể kỳ vọng và bất ngờ khi thao tác.</span></div>
+  <div class="kv"><span class="k">task scenario</span><span class="v">Kịch bản nhiệm vụ: mục tiêu đời thật 15–35 từ, không lộ nhãn UI.</span></div>
+  <div class="kv"><span class="k">pilot test (P0)</span><span class="v">Chạy thử: buổi nháp từ hôm trước để sửa link gãy và chữ mơ hồ.</span></div>
+  <div class="kv"><span class="k">facilitator / moderator</span><span class="v">Người điều phối: giữ trung tính và không giúp người test.</span></div>
+  <div class="kv"><span class="k">unassisted completion</span><span class="v">Hoàn thành tự lực: xong việc không cần gợi ý, tách khỏi ca trợ giúp.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Ở <code>L = 0,31</code>, năm người bắt 84,4% lỗi hay gặp (lỗi nghiêm trọng nhưng hiếm vẫn có thể lọt); phần lỗi tìm thêm giảm nhanh sau người thứ năm.</li>
+  <li>Ưu tiên ba vòng năm người thay vì một vòng 15 người, và test 3–5 người cho mỗi vai trò riêng.</li>
+  <li>Chạy thử <code>P0</code> từ hôm trước. Mỗi buổi 30 phút gồm 3–5 kịch bản trong 20 phút (15–35 từ, 0 nhãn UI).</li>
+  <li>Dùng nói to suy nghĩ, chờ 10–15 giây khi họ im, hỏi ngược trung tính và ghi cứu hộ là <code>assisted</code> hoặc <code>fail</code>.</li>
+  <li>Biến lỗi lặp lại thành bản sửa CSS có số đo rồi test lại ở Vòng 2.</li>
+</ul>
+
+<p><strong>Nguồn tham khảo:</strong> Nielsen Norman Group (<code>nngroup.com</code>: <em>Why You Only Need to Test with 5 Users</em>, <em>Thinking Aloud</em>, <em>Task Scenarios</em>). Digital.gov (<code>digital.gov</code>). W3C WAI (<code>w3.org</code>: <em>WCAG 2.2</em>, 1.4.3 và 2.5.8).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-2-phan-tich">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 10.2 · Phân tích kết quả và ưu tiên sửa</span><span class="lc-sub">Mức độ nghiêm trọng, clip và báo cáo một trang</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 10.3 · Đo UX: tỉ lệ hoàn thành, thời gian, SUS, analytics</span><span class="lc-sub">Số liệu UX định lượng ngoài năm buổi định tính</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

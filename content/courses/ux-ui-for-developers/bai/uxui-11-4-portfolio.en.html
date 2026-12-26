@@ -1,0 +1,262 @@
+<span class="eyebrow">Chapter 11 · Lesson 11.4</span>
+<h2>Presenting design work in your portfolio and interviews</h2>
+<p class="lead">After this lesson, you can turn a coding project into a scannable one-page UX case study, share honest before and after numbers, style a readable comparison layout, and give a timed 5-minute walkthrough.</p>
+
+<h3>A familiar scene: the 45-second portfolio close</h3>
+<p>Picture a frontend manager screening 25 internship portfolios on Friday afternoon. She opens a third-year student's site: six tiny cards, one line ("Built with React, TypeScript, Tailwind, and Node.js"), Live Demo, GitHub, plus dark mode, responsive layout, and JWT.</p>
+<p>Nothing explains who got stuck or whether the fix helped, so after 45 seconds she closes the tab. Showing only final pixels is like handing in a math exam with just the answer: the grader cannot tell whether you solved it or copied a template. A <strong>case study</strong> shows <strong>how you make decisions</strong>.</p>
+
+<h3>Step 1: the four-part case study arc</h3>
+<p>Pick <strong>2 to 3 finished case studies</strong> instead of 10 half-done repos. Keep each page within <strong>450 to 600 words</strong> so a busy reader skims in 60 seconds. At 200 words per minute, reading in full takes two to three minutes. Write it in four beats:</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Problem and constraint</span><span class="lz-d">15% (two to three sentences): who got stuck, where, and one real constraint like time, stack, phone screen, or API limit.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Research and baseline</span><span class="lz-d">20% (three to four findings): measured first via a five-person test, contrast check, or DevTools trace (Performance tab recording).</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Options and trade-offs</span><span class="lz-d">40% (core): compare at least two options, say why you rejected one, and admit the downside of your pick.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Before and after result</span><span class="lz-d">25%: pair before and after numbers, state sample size <code>n</code>, and name one gap to fix next.</span></div>
+</div>
+<p>Many reviewers inspect Step 3 to verify design thinking (for framing problems, see <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-4-hanh-trinh">Lesson 2.4</a>). A <strong>trade-off</strong> works like choosing a biking backpack: a slimmer pack eases your shoulders, yet holds fewer books.</p>
+<p>Before publishing, cap each paragraph at <strong>55 words</strong> and include at least two metric pairs.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: opening with a tech-stack list.</strong> Starting with React, Vite, Tailwind, and Prisma lists installed packages, not user impact. Move Role, Timeline, and Stack to one top line, and open with user friction.</p></div>
+
+<h3>Step 2: honest before and after numbers, even on a class project</h3>
+<p>You do not need 10,000 live users, yet you always need a <strong>baseline metric</strong>. Redesigning without a baseline is like stepping on a scale after a month at the gym without knowing your day-one weight.</p>
+<p>Every metric needs four parts: <strong>name</strong>, <strong>before</strong>, <strong>after</strong>, and <strong>method or sample size</strong> (like <code>n = 5</code> classmates or WCAG 2.2). In a 5-person test (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">Lesson 10.1</a>), report fractions from 3/5 to 5/5. Use <strong>new participants</strong> of the same profile for the after round, or note the learning-effect limitation if reusing testers.</p>
+<p>For task speed, compute the <strong>median</strong> on completed runs only. Think of 5 people timing a trip to get water while one pauses for a 10-minute call: the average gets pulled up, while the median picks the middle time in sorted order.</p>
+<p>Under WCAG 2.2 AA (1.4.3), normal text needs at least <strong>4.5:1</strong> contrast against its background. Large text is an exception needing at least <strong>3:1</strong>, starting at 24px regular or 18.66px bold. Take a student clinic form: helper, primary button, and error text all sat below 3:1 and failed AA; darkening them pushed all three past 6:1.</p>
+<p>In the five-classmate test, completion rose from 3/5 to 5/5. Median errors fell from 3 to 0, while median time dropped from 74 seconds to 34 seconds (down 54.1%). The 74-second mark is the middle of three finishers (68, 74, and 92 seconds). Two dropouts at 105 and 118 seconds are excluded.</p>
+<p>For an accessibility scan (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-4-kiem-a11y">Lesson 7.4</a>) or DevTools trace (<a href="/courses/web-foundations/learn?lessonSlug=wf-14-4-performance">Web Foundations 14.4</a>), report before and after counts with throttling (slower CPU/network, e.g., 4x CPU, Slow 4G). Never claim "100% accessible" from an automated scan alone.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: bare percentages without a baseline.</strong> Writing "improved UX by 80%" without starting numbers, sample size, or method invites skepticism. Put the raw pair first (74 seconds down to 34 seconds, <code>n = 5</code>), and keep percentages secondary.</p></div>
+
+<h3>Step 3: style the case study cleanly in CSS</h3>
+<p>Your portfolio page is the first UI sample you submit. Building on CSS Grid (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Web Foundations 3.4</a>), line measure (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">Lesson 5.1</a>), and contrast (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">Lesson 5.2</a>), keep four rules.</p>
+<p>First, hold body lines to <strong>45 to 75 real characters</strong>. Because <code>ch</code> measures the width of <code>0</code>, <code>65ch</code> often exceeds 75 characters, so count one rendered line and set <code>55ch</code> to <code>60ch</code>. Second, keep captions at least <code>14px</code> and at least 4.5:1 against their background.</p>
+<p>Third, add <code>font-variant-numeric: tabular-nums</code> so digits align like writing on graph paper. Fourth, use a fluid grid, clear <code>figure</code> margins, and scale images so a 1280px shot never overflows 390px.</p>
+<pre><code class="language-css">/* BEFORE: wide text wall, weak caption contrast, fixed flex item overflows 390px */
+.case-bad p { font-size: 14px; line-height: 1.3; color: #9a9e9b; }
+.case-bad .compare { display: flex; gap: 8px; }
+.case-bad .compare figure { flex: 0 0 520px; }
+
+/* AFTER: 60ch prose, AA captions, aligned digits, fluid grid and safe images */
+.case-good { max-width: 960px; margin-inline: auto; padding: 24px 16px; }
+.case-good p { max-width: 60ch; font-size: 16px; line-height: 1.6; color: #1d2320; }
+.case-good figure { margin: 0; }
+.case-good img { display: block; max-width: 100%; height: auto; }
+.case-good figcaption { font-size: 14px; color: #525a55; margin-top: 8px; }
+.case-good .metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px; font-variant-numeric: tabular-nums;
+}
+.case-good .compare {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+}</code></pre>
+<p>In React and Tailwind, map the CSS values above to your tokens from <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-2-dung-lai">Lesson 11.2</a>.</p>
+
+<h3>Step 4: when to present what</h3>
+<p>Match your format to each hiring moment.</p>
+<table>
+<thead><tr><th>Situation</th><th>What to show</th><th>Budget</th><th>Leave out</th></tr></thead>
+<tbody>
+<tr><td>Portfolio home card</td><td>One-sentence problem, before/after thumbnail, one metric with <code>n</code></td><td>25 to 40 words (10 s)</td><td>Stack paragraph, eight badges</td></tr>
+<tr><td>Full case study page</td><td>Four beats, one rejected option, before/after grid, live, repo</td><td>450 to 600 words (2 to 3 min)</td><td>Raw sticky notes, minor sketches</td></tr>
+<tr><td>5-min interview pitch</td><td>45 s problem, 60 s research, 120 s options, 75 s result</td><td>300 s total</td><td>Clicking Login, Profile, Settings</td></tr>
+<tr><td>GitHub README</td><td>Problem, before/after shots, metric table, setup commands</td><td>150 to 300 words</td><td>Long diary of learning React</td></tr>
+<tr><td>Student project (no traffic)</td><td><code>n = 5</code> classmate test, WCAG contrast, Tab check, Lighthouse</td><td>Four beats, honest scope</td><td>Fake conversion lifts or quotes</td></tr>
+</tbody>
+</table>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: giving a 4-minute feature tour.</strong> Clicking through Login, Register, Profile, and Settings wastes your slot. Pick <strong>one flow</strong> where users struggled, spend 2 minutes comparing Option A with Option B, and stop for questions.</p></div>
+
+<h3>Interactive lab: test your case study and 5-minute pitch</h3>
+<div class="link-card codelab">
+<span class="lc-ico">🎛️</span>
+<span class="lc-body">
+<span class="lc-title"><a href="/tai-lieu/uxui/uxui-11-4-portfolio.html?lang=en">Open simulation: Case Study &amp; Interview Pitch Lab</a></span>
+<span class="lc-sub">Compare a broken gallery blurb with a 4-part case study, inspect real contrast and measured line length, and pass the 6-check challenge.</span>
+</span>
+</div>
+<p>Try four checks in the simulation.</p>
+<ol>
+<li>Click <strong>Broken: Gallery dump</strong> to see story score drop to <code>0/4</code>, line measure pass 60 ch, and caption contrast fail AA.</li>
+<li>Pick <strong>Fixed: 4-part case study</strong>, then turn off <strong>Rejected option &amp; trade-off</strong> to watch the core collapse.</li>
+<li>Drag <strong>Line measure (max-width)</strong> to 45 to 60 ch while checking real characters. Next, adjust <strong>Caption contrast ink</strong> to at least 4.5:1.</li>
+<li>Slide <strong>Interview pitch budget</strong> from 120 to 420 s to inspect the pacing, then finish the 6-check challenge.</li>
+</ol>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (35-minute writing lab, after project testing): build a measured case study</strong></p>
+<p>When you finish, you have a clean one-page HTML case study for desktop and phone plus a clear spoken walkthrough.</p>
+<ol>
+<li><strong>Prepare (1 to 2 hours beforehand):</strong> capture "Before" shots at desktop and phone widths, record three baselines (DevTools contrast, Lighthouse Accessibility, a test with 3 to 5 classmates), then fix and re-test with new testers (or note the learning effect).</li>
+<li><strong>Pick your trade-off:</strong> compare two fixes, choose one, and note one accepted downside.</li>
+<li><strong>Write and fill CSS:</strong> draft four short-paragraph sections, then fill the six <code>___</code> blanks below.</li>
+<li><strong>Measure in Console and DevTools:</strong> open at phone width, run the snippet below, and check caption contrast.</li>
+<li><strong>Time your walkthrough:</strong> talk through the project aloud once, prioritizing trade-offs.</li>
+</ol>
+<pre><code class="language-css">.case-page { max-width: 960px; margin-inline: auto; padding: 24px 16px; }
+.case-page p { max-width: ___; font-size: 16px; line-height: 1.6; color: #1d2320; }
+.case-page figure { margin: ___; }
+.case-page img { display: block; max-width: ___; height: auto; }
+.case-page figcaption { font-size: 14px; color: ___; margin-top: 8px; }
+.case-page .metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px; font-variant-numeric: ___;
+}
+.case-page .compare {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(___, 1fr));
+  gap: 24px;
+}</code></pre>
+<p>Measurement snippet to paste into Console at phone width:</p>
+<pre><code class="language-js">(() =&gt; {
+  const ps = [...document.querySelectorAll('.case-page p')].map((p) =&gt; p.textContent.trim().split(/\s+/).filter(Boolean).length);
+  const totalWords = ps.reduce((a, b) =&gt; a + b, 0);
+  const noOverflow = document.documentElement.scrollWidth &lt;= document.documentElement.clientWidth;
+  console.log({ sections: document.querySelectorAll('.case-page section').length, totalWords, maxParagraph: Math.max(0, ...ps), noOverflow });
+})();</code></pre>
+<p><strong>Done when:</strong> all four sections total 450 to 600 words with no paragraph over 55 words. Every metric states before, after, and sample size or tool, noting whether the after round used new testers. At 390px there is zero overflow and captions reach at least 4.5:1 against their background. Your walkthrough takes 3 to 5 minutes with at least 60 s on trade-offs.</p>
+</div>
+
+<details><summary>Hint 1: a question back</summary>
+<p>Does a full-width line make your eye slip on return sweeps? If a grid track is wider than a phone, where does the extra width go? If you hide rejected options, why would an interviewer trust you?</p>
+</details>
+
+<details><summary>Hint 2: a direction</summary>
+<p>Limit paragraphs with the digit-zero unit, drop default figure margins, and keep images in frame. Use AA dark gray captions, equal-width metric digits, and cap comparison grid tracks for narrow screens. Split sections into short paragraphs and focus on trade-offs.</p>
+</details>
+
+<details><summary>Hint 3: the exact line</summary>
+<p>Fill <code>max-width: 60ch</code> on paragraphs, <code>margin: 0</code> on <code>figure</code>, <code>max-width: 100%</code> on <code>img</code>, <code>color: #525a55</code> on captions, <code>tabular-nums</code> on <code>.metrics</code>, and <code>min(100%, 300px)</code> inside <code>minmax(...)</code> on <code>.compare</code>.</p>
+<p>Wrap in <code>.case-page</code> with four <code>&lt;section&gt;</code> blocks (2 to 3 paragraphs each, 450 to 600 words total, max 55/paragraph). Give every metric before, after, and sample size or tool (note if after used new testers), and spend at least 60 s on trade-offs in a 3 to 5 min walkthrough.</p>
+</details>
+
+<details><summary>Open after you have tried: a worked example</summary>
+<p>Save as <code>case-study.html</code>, open at 390px, and run the Console check.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;Case study: Campus clinic booking form&lt;/title&gt;
+&lt;style&gt;
+body{margin:0;font-family:system-ui,sans-serif;background:#fff;color:#1d2320}
+.case-page{max-width:960px;margin-inline:auto;padding:24px 16px}
+.case-page p{max-width:60ch;font-size:16px;line-height:1.6;color:#1d2320}
+.case-page figure{margin:0}
+.case-page img{display:block;max-width:100%;height:auto;background:#e8eeeb}
+.case-page figcaption{font-size:14px;color:#525a55;margin-top:8px}
+.case-page .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;font-variant-numeric:tabular-nums;margin:16px 0}
+.case-page .metric{border:1px solid #d5ddd8;padding:12px;border-radius:8px}
+.case-page .compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin:16px 0}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class="case-page"&gt;
+&lt;header&gt;
+&lt;h1&gt;Cutting mobile drop-off on the campus clinic booking form&lt;/h1&gt;
+&lt;p&gt;Role: UX and frontend. Timeline: two-week class project. Stack: HTML, CSS Grid, and vanilla JavaScript.&lt;/p&gt;
+&lt;/header&gt;
+&lt;section&gt;
+&lt;h2&gt;1. Problem and constraint&lt;/h2&gt;
+&lt;p&gt;Students frequently abandoned our campus clinic booking form because validation errors appeared only after pressing submit and full time slots looked identical to open ones on the schedule list.&lt;/p&gt;
+&lt;p&gt;On narrow phone screens, the long form pushed slot errors below the fold so students assumed the submit button had frozen. I had two weeks to redesign the flow without altering the school's legacy booking API.&lt;/p&gt;
+&lt;p&gt;That constraint meant every improvement had to live in frontend layout, upfront slot filtering, and inline field feedback rather than rewriting server endpoints or adding live push availability.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;2. Research and baseline&lt;/h2&gt;
+&lt;p&gt;Before editing code, I ran a repeatable usability test with five classmates on a phone, asking each person to book a Wednesday morning visit. Only three of five finished, while two quit right after hitting hidden slot conflicts.&lt;/p&gt;
+&lt;p&gt;Median completion time across the three finishers was 74 seconds, excluding two dropouts who stopped at 118 and 105 seconds. Median form errors sat at 3 per attempt, while DevTools measured helper text at 2.71:1, the primary button at 2.47:1, and error text at 2.89:1.&lt;/p&gt;
+&lt;p&gt;I also ran Lighthouse Accessibility and a full keyboard Tab walkthrough on desktop to log unlabeled inputs, low-contrast badges, and weak focus rings before sketching candidate redesigns.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;3. Options and trade-offs&lt;/h2&gt;
+&lt;p&gt;Option A kept one long scrolling form and pinned a sticky error summary banner to the top of the screen. In quick phone trials, that banner ate nearly half the viewport and forced students to scroll up and down repeatedly to locate the invalid slot field.&lt;/p&gt;
+&lt;p&gt;I chose Option B, a two-step picker that separates picking an available day and time slot from entering student details and confirming. Taken slots stay hidden upfront, and inline validation renders directly beside the active input so nothing hides below the fold.&lt;/p&gt;
+&lt;p&gt;The accepted trade-off is one extra tap to move from step one to step two. In production, I would monitor step-one drop-off closely and revert if that extra tap caused more early exits than the old single form.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+&lt;h2&gt;4. Before and after result&lt;/h2&gt;
+&lt;div class="metrics"&gt;
+&lt;div class="metric"&gt;&lt;strong&gt;Completion (n = 5)&lt;/strong&gt;&lt;br&gt;Before 3/5, after 5/5&lt;/div&gt;
+&lt;div class="metric"&gt;&lt;strong&gt;Median time&lt;/strong&gt;&lt;br&gt;Before 74 s (3 finishers), after 34 s (5)&lt;/div&gt;
+&lt;div class="metric"&gt;&lt;strong&gt;CTA contrast (WCAG 2.2)&lt;/strong&gt;&lt;br&gt;Before 2.47:1, after 6.20:1&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;To avoid a learning effect, I recruited five new classmates with the same profile for the after round. All five finished with zero blocking errors, median completion time fell from 74 seconds to 34 seconds, and median form errors dropped from 3 to 0.&lt;/p&gt;
+&lt;p&gt;Re-checked in DevTools under WCAG 2.2 AA, primary CTA contrast rose from 2.47:1 to 6.20:1, helper text from 2.71:1 to 7.11:1, and error text from 2.89:1 to 6.56:1. With one more week, I would add keyboard date shortcuts and test with a screen reader.&lt;/p&gt;
+&lt;p&gt;Because this test used classmates instead of live campus traffic, the next production milestone is tracking real step-one completion, mobile error rates, and return student booking visits across one full semester.&lt;/p&gt;
+&lt;div class="compare"&gt;
+&lt;figure&gt;&lt;img src="before-390.png" width="390" height="260" alt="Old form with errors below the fold"&gt;&lt;figcaption&gt;Before: slot errors hid below the fold and CTA scored 2.47:1.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;img src="after-390.png" width="390" height="260" alt="Two-step picker showing open slots"&gt;&lt;figcaption&gt;After: two-step picker with 6.20:1 CTA contrast and 5/5 finishing.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>A 4-minute walkthrough spends 36 s on problem, 48 s on baselines, 96 s on trade-offs, and 60 s on results.</p>
+</details>
+
+<p><strong>Now break it on purpose:</strong> in <code>case-study.html</code>, replace <code>min(100%, 300px)</code> in <code>.case-page .compare</code> with <code>520px</code> and narrow DevTools to <code>390px</code>. Both figures stack into one column, yet the track stays 520px wide and spills right with a scrollbar. Restore <code>min(100%, 300px)</code> when done.</p>
+
+<details>
+<summary>Numbers for the curious</summary>
+<p>Two sample drafts (A is one 56-word tech blurb; B has four short paragraphs and three metric pairs):</p>
+<div class="out">Draft A (gallery blurb): 0/4 sections | 56 words (~17 s read) | longest paragraph 56 words | 0 complete metric pairs | incomplete structure
+Draft B (4-part excerpt): 4/4 sections | 72 words (~22 s read) | longest paragraph 19 words | 3 complete metric pairs | excerpt (publish at 450 to 600 words)</div>
+<p>Step 2 WCAG 2.2 contrast and usability test:</p>
+<div class="out">Helper text on #ffffff (#9a9e9b to #525a55): before 2.71:1 (below AA), after 7.11:1 (meets AA)
+Primary CTA white text (#52b788 to #0f6e56): before 2.47:1 (below AA), after 6.20:1 (meets AA)
+Error text on #ffffff (#f07167 to #a33b1f): before 2.89:1 (below AA), after 6.56:1 (meets AA)
+Task completion (n = 5): before 3/5, after 5/5
+Median completion time: before 74 s (3/5 finished), after 34 s (5/5 finished), down 54.1%
+Median form errors (n = 5): before 3, after 0</div>
+</details>
+
+<h3>Interview and workplace Q&amp;A</h3>
+<p><strong>Q1 (Hiring manager): "No customers used this class project. How do you know the fix worked?"</strong> State scope upfront: show your repeatable <code>n = 5</code> test (new testers for the after round), pair with WCAG AA and keyboard checks, and name one gap needing live traffic.</p>
+<p><strong>Q2 (Frontend lead): "Why two steps instead of one form?"</strong> Cite the bug that phone testers missed slot errors below the fold (off-screen until scrolled), admit one extra tap, and say you would revert to one form if step-one drop-off rises.</p>
+<p><strong>Q3 (Designer): "If you had one more week, what would you fix next?"</strong> Point to a real remaining note like keyboard date shortcuts or a screen-reader pass, never "it is done."</p>
+<p><strong>Sentence for an English interview:</strong> <em>"In a five-user test with classmates, two people dropped off because slot errors rendered below the fold. I chose a two-step picker over a single form; the trade-off was one extra tap, and median completion time dropped from 74 seconds across the three finishers to 34 seconds with all five new testers finishing."</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">case study</span><span class="v">Concise record of one UX problem, evidence, options weighed, and measured result.</span></div>
+  <div class="kv"><span class="k">baseline metric</span><span class="v">Pre-fix measurement needed to verify whether a redesign helped.</span></div>
+  <div class="kv"><span class="k">trade-off</span><span class="v">Downside deliberately accepted when picking one option over another.</span></div>
+  <div class="kv"><span class="k">sample size (n)</span><span class="v">Count of participants or runs behind a metric, always shown.</span></div>
+  <div class="kv"><span class="k">median</span><span class="v">Middle value in sorted data, less skewed by outliers than an average.</span></div>
+  <div class="kv"><span class="k">walkthrough</span><span class="v">Timed 3 to 5 minute spoken presentation of one project in an interview.</span></div>
+  <div class="kv"><span class="k">tabular-nums</span><span class="v">CSS font-variant-numeric value giving equal digit widths in tables.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Show two to three structured case studies, each 450 to 600 words, instead of a tech-stack gallery.</li>
+  <li>Follow four beats: Problem 15%, Research 20%, Options and trade-offs 40%, Result 25%.</li>
+  <li>Pair every metric with before, after, and sample size or tool, using new testers for the after round or stating the limitation.</li>
+  <li>Use <code>55ch</code> to <code>60ch</code> prose (45 to 75 real characters), captions at least 4.5:1, <code>tabular-nums</code>, and a fluid grid plus responsive images.</li>
+  <li>In a 3 to 5 minute interview, walk through one flow and spend your largest block on trade-offs.</li>
+</ul>
+
+<h3>Sources and next lessons</h3>
+<ul>
+  <li>Nielsen Norman Group (<code>nngroup.com</code>): UX portfolio case study structure and usability reporting.</li>
+  <li>W3C WAI (<code>w3.org</code>): WCAG 2.2 criterion 1.4.3 Contrast (Minimum) and 2.5.8 Target Size (Minimum).</li>
+  <li>MDN Web Docs (<code>developer.mozilla.org</code>): CSS Grid Layout, <code>ch</code> unit, and <code>font-variant-numeric</code>.</li>
+  <li>web.dev (<code>web.dev</code>): Core Web Vitals and Lighthouse measurement basics.</li>
+</ul>
+<a class="link-card lien-ket-cheo" href="/courses/interview-prep" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Interview Prep course</span><span class="lc-sub">Practice technical, behavioral, and project walkthrough questions</span></span>
+  <span class="lc-cta">Open course</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-5-tong-ket" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 12.5: Review and portfolio case study</span><span class="lc-sub">Apply this 4-part arc to your Chapter 12 capstone project</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 10.3: Measuring UX</span><span class="lc-sub">Task success, time on task, SUS, and analytics for case studies</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

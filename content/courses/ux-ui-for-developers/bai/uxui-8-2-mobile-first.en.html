@@ -1,0 +1,230 @@
+<span class="eyebrow">Chapter 8 · Lesson 8.2</span>
+<h2>8.2: Mobile-first and responsive layouts</h2>
+<p class="lead">After this lesson, you can pick content-driven breakpoints, build thumb-friendly phone navigation, and adapt wide tables without losing data. Your pages stay free of horizontal overflow when narrowed from 1440 px down to 320 CSS px.</p>
+
+<h3>A dashboard that passes on your laptop and fails everywhere else</h3>
+<p>A 1440 px dashboard often has a 220 px sidebar, six top links, three cards, and a five-column table. On a 390 px phone, links wrap awkwardly, the sidebar squeezes text to 140 px, and the table forces diagonal scrolling. A 640 px split desktop window triggers similar bugs.</p>
+<p>This lesson covers responsive layout choices. Review Flexbox, Grid, and media queries in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations 3.3</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">3.4</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive">3.5</a>, and <a href="/courses/tailwind-css/learn?lessonSlug=tw-2-3-diem-ngat">Tailwind 2.3</a>.</p>
+
+<h3>Step 1: Mobile-first and content-driven breakpoints</h3>
+<p><strong>Mobile-first</strong> writes base CSS for one 320 px column without media queries, adding <code>@media (min-width: ...)</code> when wider space helps. Like packing a small suitcase before a larger one, you pack essentials first and add more instead of unpacking. In CSS, you add columns rather than writing overrides to undo desktop rules.</p>
+<p>Skip device names (iPhone 375 px, iPad 768 px). Drag the viewport wider and break on <strong>content</strong>, where text passes 45–75 characters per line (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">Lesson 5.1</a>) or cards fit another column. Character count differs from <code>ch</code>: <code>1ch</code> equals digit <code>0</code>, usually 15–25% wider than an average letter.</p>
+<p>At 16 px text, an average character is ~7.8 px wide. Padding is 16 px/side under 640 px and 24 px from there up. Prose hits 75 chars near 620 px (75 × 7.8 + 32 = 617 px), so cap lines around <code>max-width: 55ch</code> and test your font, since <code>65ch</code> often holds 79–89 chars.</p>
+<p>With 240 px minimum cards and a 16 px gap, two cards fit at <strong>528 px</strong> (33 rem), three at <strong>800 px</strong> (50 rem), and four at <strong>1056 px</strong> (66 rem). Use <code>clamp(min, preferred, max)</code> for fluid type and intrinsic Grid for auto-wrapping columns. To adapt a card to its parent width, use <strong>container queries</strong>. The parent must set <code>container-type</code> for <code>@container</code> to measure it.</p>
+<pre><code class="language-css">/* Before: desktop-first */
+.cards { display: grid; grid-template-columns: repeat(3, 300px); gap: 24px; }
+@media (max-width: 768px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+
+/* After: mobile-first + clamp() + container query */
+.article { max-width: 55ch; }
+h1 { font-size: clamp(1.5rem, 1rem + 2vw, 2.25rem); }
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+/* HTML: &lt;div class="card-slot"&gt;&lt;article class="course-card"&gt;…&lt;/article&gt;&lt;/div&gt; */
+.card-slot { container-type: inline-size; }
+@container (min-width: 440px) { .course-card { display: grid; grid-template-columns: 140px 1fr; gap: 16px; } }</code></pre>
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">320 px base</span><span class="lz-d">Stack by priority, 16 px pad, zero clipping.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Fluid rules</span><span class="lz-d">Cap prose at <code>55ch</code>, use <code>clamp()</code> and <code>auto-fit</code>.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Drag wider</span><span class="lz-d">Resize DevTools until lines stretch or gaps look empty.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Break on content</span><span class="lz-d">Add <code>min-width</code> or <code>@container</code>.</span></div>
+</div>
+<div class="pitfall co-tieu-de"><p><strong>Trap: testing only 375 px and 1440 px.</strong> Layouts often break between 500 and 900 px. Always drag DevTools across the whole range.</p></div>
+
+<h3>Step 2: Navigation on phones</h3>
+<p>Menu labels belong to IA (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-1-ia">Lesson 3.1</a>). Here we solve fit and thumb reach, like placing light switches at hand height by the door, not near the ceiling. An 80 px logo, six 84 px links, 12 px gaps, and 32 px total padding need at least <strong>688 px</strong>; six links alone take 596 px.</p>
+<ul>
+  <li><strong>Touch targets:</strong> at least <strong>44 × 44 pt</strong> in Apple HIG (44 CSS px on web) or <strong>48 × 48 dp</strong> in Material, 8 px apart. WCAG 2.2 SC 2.5.8 (AA) sets a 24 × 24 CSS px floor (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Lesson 7.2</a>).</li>
+  <li><strong>Bottom tab bar (3–5 items):</strong> sits under the thumb. At 320 px, 4 tabs get 80 px each; 6 drop to 53 px and clip labels. iOS tab bars are <strong>49 pt</strong> tall and Material 3 navigation bars are <strong>80 dp</strong> (<strong>64 dp</strong> flexible), plus safe areas (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-3-nen-tang">Lesson 8.3</a>).</li>
+  <li><strong>Top bar + drawer (6+ items):</strong> put the logo, one primary action, and a labeled Menu button in a 56 px-tall bar. Avoid <code>:hover</code> menus, support <code>Escape</code>, and toggle <code>aria-expanded</code>.</li>
+</ul>
+<pre><code class="language-css">/* Before: 28px desktop links on mobile */
+.nav-links { display: flex; gap: 12px; }
+.nav-links a { font-size: 13px; padding: 4px 6px; }
+
+/* After: nav inside .site-header; 44px trigger, row from 720px */
+.site-header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 16px; }
+.menu-btn { min-width: 44px; min-height: 44px; margin-left: auto; }
+.nav-drawer { display: none; flex-direction: column; gap: 4px; width: 100%; padding: 8px 0; }
+.nav-drawer[data-open="true"] { display: flex; }
+.nav-drawer a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; }
+@media (min-width: 720px) { .menu-btn { display: none; } .nav-drawer { display: flex; flex-direction: row; width: auto; margin-left: auto; padding: 0; } }</code></pre>
+<pre><code class="language-html">&lt;header class="site-header"&gt;
+  &lt;a class="logo" href="/"&gt;EduBoard&lt;/a&gt;
+  &lt;button class="menu-btn" aria-expanded="false" aria-controls="nav"&gt;Menu&lt;/button&gt;
+  &lt;nav id="nav" class="nav-drawer" data-open="false"&gt;&lt;a href="#1"&gt;Overview&lt;/a&gt;&lt;!-- …6 links --&gt;&lt;/nav&gt;
+&lt;/header&gt;
+&lt;script&gt;
+const btn = document.querySelector('.menu-btn'), nav = document.querySelector('#nav');
+const setOpen = (v) =&gt; { nav.dataset.open = v; btn.setAttribute('aria-expanded', v); };
+btn.onclick = () =&gt; setOpen(nav.dataset.open !== 'true');
+addEventListener('keydown', (e) =&gt; { if (e.key === 'Escape' &amp;&amp; nav.dataset.open === 'true') { setOpen(false); btn.focus(); } });
+&lt;/script&gt;</code></pre>
+
+<h3>Step 3: Wide data tables on narrow screens</h3>
+<p>A five-column orders table needs at least <strong>640 px</strong> (ID 96 + Customer 160 + Course 176 + Status 100 + Total 108). Keeping only the 3 priority columns (ID, Course, Total: 96 + 176 + 108 = 380 px) still overflows a 320 px screen with 32 px padding (288 px inner) by 92 px. For cross-row number checks, sticky-column scroll works like holding a finger on a grade sheet's name column while scanning subjects. Match pattern to task:</p>
+<table>
+  <thead>
+    <tr><th>Pattern</th><th>Best when</th><th>Trade-off</th><th>Core rule</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Scroll + sticky col</strong></td><td>Comparing numbers across rows (pricing, grades, reports).</td><td>Needs horizontal swipe and scroll cue.</td><td><code>overflow-x: auto</code> + <code>position: sticky; left: 0</code></td></tr>
+    <tr><td><strong>Stacked cards</strong></td><td>Inspecting one record at a time (orders, tickets).</td><td>Harder to compare vertically, taller scroll.</td><td>Block rows under 640 px + <code>attr(data-label)</code></td></tr>
+    <tr><td><strong>Priority + detail</strong></td><td>7+ columns, keep 2 to 3 key fields and expand rest.</td><td>Extra tap, still wrap in <code>overflow-x: auto</code>.</td><td>Hide secondary cols, keep detail action.</td></tr>
+    <tr><td><strong>Summary KPIs</strong></td><td>Phone users only need totals or trends.</td><td>No cell-level filtering on phones.</td><td>Summary cards + CSV or full table link.</td></tr>
+  </tbody>
+</table>
+<p>Give sticky cells an opaque background (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Web Foundations 12.1</a>) so scrolling text stays hidden behind them:</p>
+<pre><code class="language-css">:root { --surface: #fff; --border: #ddd; --muted: #555; }
+
+/* Pattern A: contained scroll + sticky first column */
+.table-wrap { overflow-x: auto; max-width: 100%; }
+.data-table { width: 100%; min-width: 640px; border-collapse: collapse; }
+.data-table th:first-child, .data-table td:first-child { position: sticky; left: 0; background: var(--surface); z-index: 1; }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Pattern B: stacked cards below 640px (standalone — do not combine with .data-table) */
+@media (max-width: 639px) {
+  .card-table, .card-table tbody { display: block; width: 100%; }
+  .card-table thead { display: none; }
+  .card-table tr { display: block; border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+  .card-table td { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+  .card-table td::before { content: attr(data-label); color: var(--muted); font-weight: 600; }
+}</code></pre>
+<div class="pitfall co-tieu-de"><p><strong>Trap: hiding required columns with <code>display: none</code>.</strong> Hiding "Status" or "Download" removes overflow by breaking the task. Keep fields reachable via scroll, cards, or row expand.</p></div>
+
+<h3>Step 4: Surviving narrow windows and 400% zoom</h3>
+<p>Zooming to 400% is like switching to a large-print edition with 4× larger type on the same page width: each line holds roughly a quarter as much, so text wraps. Zooming a 1280 px window to 400% shrinks the CSS viewport to <strong>320 CSS px</strong>.</p>
+<p><strong>WCAG 2.1/2.2 SC 1.4.10 Reflow (AA)</strong> requires reflow at 320 CSS px without 2D page scrolling, except 2D content like tables or maps. Five rules stop most overflow bugs:</p>
+<pre><code class="language-css">.dialog { width: min(100%, 480px); }   /* never fixed px without a 100% cap */
+.main { flex: 1; min-width: 0; }       /* let flex/grid children shrink */
+.card-url { overflow-wrap: anywhere; } /* wrap unbroken URLs and tokens */
+img, video { max-width: 100%; height: auto; }
+.banner { width: 100%; }               /* avoid 100vw, which includes ~15px scrollbars */</code></pre>
+<p><strong>Now break it on purpose:</strong> on a page with an unbroken string containing no hyphens, slashes, or break points, remove <code>overflow-wrap: anywhere</code> on <code>.card-url</code>, then narrow DevTools to 320 px. The string overflows right and adds a horizontal scrollbar. Restore afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: hiding overflow with <code>overflow-x: hidden</code>.</strong> Like cutting off a sleeve caught in a closet door instead of folding it in, it clips buttons past 320 px and breaks <code>position: sticky</code> on a wrapper or both <code>html</code> and <code>body</code> (on <code>body</code> alone it propagates to the viewport). Fix the overflowing child, or use <code>overflow-x: clip</code> on a decorative block.</p></div>
+
+<h3>Try it live: responsive layout lab</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-8-2-mobile-first.html?lang=en" target="_blank" rel="noopener">Interactive simulation: Mobile-first and responsive layouts</a></span>
+    <span class="lc-sub">Drag 320 to 1280 px, read live DOM metrics, compare Broken vs Fixed, and pass the 320 px challenge.</span>
+  </span>
+</div>
+<ul>
+  <li>In <strong>Broken</strong> at 320 px, overflow tops 500 px and lines pass 75 chars due to <code>min-width: auto</code>, a fixed 3-col grid, and an unbroken URL; links are 28 px tall.</li>
+  <li>In <strong>Fixed</strong>, drag 320–1280 px to see cards shift 1 to 3 cols, lines stay under 75 chars, and the sidebar stack below instead of vanishing.</li>
+  <li>At 390 px, compare <strong>Top bar + drawer</strong> with <strong>Bottom tabs (3 primary + More)</strong> and three table modes.</li>
+  <li>Fix all four challenge bugs so real DOM checks pass at 320 px and 1024 px.</li>
+</ul>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (30 min): refactor a dashboard for 320 px Reflow</strong></p>
+<p>You will build a local dashboard with zero horizontal scroll from phone to laptop, tappable controls, and 5 readable table columns.</p>
+<ol>
+  <li>Create an HTML page with a viewport meta tag: a six-link header with drawer button, sidebar, intro plus three cards (one with a 60-char unbroken URL), and a five-column invoice table.</li>
+  <li>Set DevTools to the narrowest Reflow width and run the Console finder below to catch elements crossing the right edge (skipping <code>.table-wrap</code>).</li>
+  <li>Fill the <code>___</code> blanks so nav targets fit thumbs, main and URL shrink, cards auto-wrap, and the table uses sticky scroll or <code>data-label</code> cards. Add JS so Menu toggles and Escape closes the drawer.</li>
+  <li>Resize from phone to desktop, then test the Reflow zoom target on a desktop window.</li>
+</ol>
+<pre><code class="language-js">[...document.querySelectorAll('*')].filter(el =&gt; el.getBoundingClientRect().right &gt; document.documentElement.clientWidth + 1 &amp;&amp; !el.parentElement?.closest('.table-wrap'))</code></pre>
+<pre><code class="language-css">.menu-btn, .nav-drawer a { min-height: ___; }
+.main { flex: 1; min-width: ___; }
+.intro { max-width: ___; }
+.card-url { overflow-wrap: ___; }
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(___, minmax(min(100%, ___), 1fr)); }
+.table-wrap { overflow-x: ___; max-width: 100%; }
+.data-table th:first-child, .data-table td:first-child { position: ___; left: 0; background: ___; }</code></pre>
+<p><strong>Done when:</strong> at 320, 390, 768, and 1280 px, <code>document.documentElement.scrollWidth &lt;= window.innerWidth</code> is <code>true</code>. At 400% zoom on 1280 px, overflow is 0 and Console returns <code>[]</code>. Mobile nav targets are at least 44 px tall, Menu toggles the drawer, and all 5 table columns stay reachable at 320 px.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>Why does a Flex child refuse to shrink narrower than its text? What lets the browser break an unbroken URL? How can a wide table scroll alone while keeping column one pinned?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Lower the default minimum width on the Flex main column so it shrinks. Cap intro lines with a character-width unit, and let the URL break at any character. Pair Grid's auto column-repeating rule with a min width clamped to the parent. Size nav targets for thumbs, wrap the table in a scroll box, and pin column one with a solid background.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>. Fill blanks: <code>44px</code> (plus <code>min-width: 44px</code> on <code>.menu-btn</code>), <code>0</code>, <code>55ch</code>, <code>anywhere</code>, <code>auto-fit</code>, <code>240px</code>, <code>auto</code>, <code>sticky</code>, <code>var(--surface)</code>. Set <code>min-width: 640px</code> on <code>.data-table</code>, make <code>.nav-drawer</code> a row at <code>720px</code> and <code>.layout</code> a row with <code>.sidebar { flex: 0 0 220px; }</code> at <code>768px</code>. Use <code>setOpen(v)</code> to update <code>nav.dataset.open</code> and <code>aria-expanded</code> on clicks and <code>Escape</code> (<code>btn.focus()</code>).</p></details>
+<details><summary>Open after you have tried: a worked example</summary><pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="en"&gt;&lt;head&gt;
+&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;Dashboard&lt;/title&gt;&lt;style&gt;
+:root{--surface:#fff}*{box-sizing:border-box}body{margin:0;font:16px/1.5 sans-serif}
+.site-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid #ddd}
+.menu-btn{min-width:44px;min-height:44px;margin-left:auto}.nav-drawer{display:none;flex-direction:column;width:100%}
+.nav-drawer[data-open="true"]{display:flex}.nav-drawer a{display:flex;align-items:center;min-height:44px;padding:0 12px}
+.layout{display:flex;flex-direction:column;gap:16px;padding:16px}.sidebar,.card{border:1px solid #ddd;padding:12px}
+.main{flex:1;min-width:0;display:grid;gap:16px}.intro{max-width:55ch;margin:0}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.card-url{overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto;max-width:100%}.data-table{width:100%;min-width:640px;border-collapse:collapse}
+.data-table th,.data-table td{padding:8px;border-bottom:1px solid #ddd;text-align:left}
+.data-table th:first-child,.data-table td:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
+@media(min-width:720px){.menu-btn{display:none}.nav-drawer{display:flex;flex-direction:row;width:auto;margin-left:auto}}
+@media(min-width:768px){.layout{flex-direction:row;align-items:start}.sidebar{flex:0 0 220px}}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;header class="site-header"&gt;&lt;a href="#m"&gt;EduBoard&lt;/a&gt;&lt;button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav"&gt;Menu&lt;/button&gt;
+&lt;nav id="nav" class="nav-drawer" data-open="false"&gt;&lt;a href="#m"&gt;Home&lt;/a&gt;&lt;a href="#c"&gt;Courses&lt;/a&gt;&lt;a href="#t"&gt;Bills&lt;/a&gt;&lt;a href="#s"&gt;Plan&lt;/a&gt;&lt;a href="#s"&gt;Notes&lt;/a&gt;&lt;a href="#s"&gt;Prefs&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;
+&lt;div class="layout"&gt;&lt;aside class="sidebar" id="s"&gt;Sidebar&lt;/aside&gt;&lt;main class="main" id="m"&gt;&lt;p class="intro"&gt;Summary.&lt;/p&gt;
+&lt;section class="cards" id="c"&gt;&lt;article class="card"&gt;UX/UI&lt;p class="card-url"&gt;uxui_8_2_mobile_first_responsive_layout_checklist_final_version_2026&lt;/p&gt;&lt;/article&gt;&lt;article class="card"&gt;Web&lt;/article&gt;&lt;article class="card"&gt;React&lt;/article&gt;&lt;/section&gt;
+&lt;div class="table-wrap" id="t"&gt;&lt;table class="data-table"&gt;&lt;tr&gt;&lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Course&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;Total&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;INV-1&lt;/td&gt;&lt;td&gt;An&lt;/td&gt;&lt;td&gt;UX/UI&lt;/td&gt;&lt;td&gt;Paid&lt;/td&gt;&lt;td&gt;$49&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/main&gt;&lt;/div&gt;
+&lt;script&gt;const q=s=&gt;document.querySelector(s),b=q('.menu-btn'),n=q('#nav'),o=v=&gt;{n.dataset.open=v;b.setAttribute('aria-expanded',v)};b.onclick=()=&gt;o(n.dataset.open!=='true');n.querySelectorAll('a').forEach(a=&gt;a.onclick=()=&gt;o(false));addEventListener('keydown',e=&gt;{if(e.key==='Escape'&amp;&amp;n.dataset.open==='true'){o(false);b.focus()}});&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre><p>Save as <code>.html</code> and open it: Menu toggles, Escape closes, the first column sticks, and Console returns <code>[]</code>.</p></details>
+
+<details><summary>Numbers for the curious</summary>
+<p>Node calculations for all four sections.</p>
+<div class="out">Viewport  Pad   Content  Est. line   240px cards  Card width
+------------------------------------------------------------
+ 320 px  16 px   288 px   37 chars   1 col        288 px
+ 390 px  16 px   358 px   46 chars   1 col        358 px
+ 528 px  16 px   496 px   64 chars   2 cols       240 px
+ 620 px  16 px   588 px   75 chars   2 cols       286 px
+ 640 px  24 px   592 px   76 chars   2 cols       288 px (>75)
+1024 px  24 px   976 px  125 chars   3 cols       314 px (>75)
+1280 px  24 px  1232 px  158 chars   4 cols       296 px (>75)
+75-char threshold (75 x 7.8 px + 32 px pad): 617 px</div>
+<div class="out">Navigation width check (80 px logo + 6 links x 84 px + gaps + 32 px padding = 688 px):
+   320 px  logo + 6 links: overflow +368 px | 4 bottom tabs:  80 px ea | 6 bottom tabs:  53 px ea
+   390 px  logo + 6 links: overflow +298 px | 4 bottom tabs:  97 px ea | 6 bottom tabs:  65 px ea
+   640 px  logo + 6 links: overflow +48 px  | 4 bottom tabs: 160 px ea | 6 bottom tabs: 106 px ea
+   768 px  logo + 6 links: fits             | 4 bottom tabs: 192 px ea | 6 bottom tabs: 128 px ea</div>
+<div class="out">5-column table (min total 640 px) inside viewport with 32 px padding:
+   320 px (inner 288 px)  unwrapped: +352 px overflow | scroll-wrap: 0 px overflow | card-stack: 0 px | 3-col priority: +92 px
+   390 px (inner 358 px)  unwrapped: +282 px overflow | scroll-wrap: 0 px overflow | card-stack: 0 px | 3-col priority: +22 px
+   768 px (inner 736 px)  unwrapped:    0 px overflow | scroll-wrap: 0 px overflow | card-stack: 0 px | 3-col priority:   0 px</div>
+<div class="out">Effective CSS viewport width when zooming a 1280 px desktop window:
+  1280 px at 100% zoom equals 1280 CSS px
+  1280 px at 200% zoom equals  640 CSS px
+  1280 px at 300% zoom equals  427 CSS px
+  1280 px at 400% zoom equals  320 CSS px (WCAG 1.4.10 AA Reflow target)</div>
+</details>
+
+<h3>Questions you will hear at work</h3>
+<ul>
+  <li><strong>Reviewer: "Why break at 528 px and 620 px instead of 768 px?"</strong><br>Good answer: "Two 240 px cards fit at 528 px, and text passes 75 characters around 620 px. Content breaks avoid stretched columns on split screens."</li>
+  <li><strong>Designer: "Our 8-column numeric table overflows on phones, turn it into cards?"</strong><br>Good answer: "Cards break vertical comparison. Use <code>overflow-x: auto</code> with a sticky first column and tabular numbers, and save cards for order history."</li>
+  <li><strong>Interviewer: "Why test 320 px when phones are 390 px+?"</strong><br>Good answer: "WCAG 1.4.10 Reflow (AA) targets 320 CSS px because 1280 px at 400% zoom equals 320 CSS px."</li>
+</ul>
+<p><strong>English phrase at work:</strong> <em>"I checked WCAG 1.4.10 Reflow down to 320 CSS px: zero page overflow, 44 px tap targets, and the invoice table scrolls with a sticky first column."</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">mobile-first</span><span class="v">Base styles for a narrow column first, enhancing upward with min-width.</span></div>
+  <div class="kv"><span class="k">content-driven breakpoint</span><span class="v">Width chosen where layout or measure breaks, not a phone model size.</span></div>
+  <div class="kv"><span class="k">container query</span><span class="v">A @container rule adapting a component to its parent slot width.</span></div>
+  <div class="kv"><span class="k">touch target</span><span class="v">Tappable hit area, recommended at least 44 to 48 px on phones.</span></div>
+  <div class="kv"><span class="k">bottom navigation bar</span><span class="v">Fixed lower bar holding 3 to 5 primary destinations in thumb reach.</span></div>
+  <div class="kv"><span class="k">WCAG 1.4.10 Reflow</span><span class="v">Level AA rule requiring reflow at 320 CSS px without 2D page scrolling.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Start at 320 px, lean on fluid CSS (<code>55ch</code>, <code>auto-fit</code>, <code>clamp()</code>), and add <code>min-width</code> or <code>@container</code> where content strains.</li>
+  <li>Use bottom tabs (3 to 5 items) or a top bar + accessible drawer (6+), with at least 44 × 44 pt (44 CSS px) tap targets.</li>
+  <li>Match table patterns to the task (sticky scroll for comparing numbers, <code>data-label</code> cards for records) and never delete essential columns.</li>
+  <li>Test 320 to 1440 px and 400% zoom, fixing overflow at the source (<code>min-width: 0</code>, <code>overflow-wrap: anywhere</code>, <code>min(100%, ...)</code>, <code>100%</code> not <code>100vw</code>).</li>
+</ul>
+<p><strong>Sources:</strong> W3C WCAG 2.2 Reflow 1.4.10 &amp; Target Size 2.5.8 (<code>w3.org</code>), MDN Responsive Design &amp; Container Queries (<code>developer.mozilla.org</code>), web.dev (<code>web.dev</code>), Apple HIG (<code>developer.apple.com</code>), Material 3 (<code>m3.material.io</code>), and NN/g (<code>nngroup.com</code>).</p>
+<a class="link-card lien-ket-cheo" href="/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Web Foundations 3.5: Responsive design</span><span class="lc-sub">Viewport meta tag, media queries, and fluid images</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-3-nen-tang" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 8.3: Platform conventions</span><span class="lc-sub">Safe areas, native gestures, and HIG vs Material</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

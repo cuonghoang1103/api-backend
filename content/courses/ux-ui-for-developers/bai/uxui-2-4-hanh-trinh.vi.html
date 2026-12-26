@@ -1,0 +1,232 @@
+<span class="eyebrow">Chương 2 · Bài 2.4</span>
+<h2>Bản đồ hành trình, phát biểu vấn đề và chọn đúng một việc để sửa</h2>
+<p class="lead">Học xong bài này, bạn tự biến năm buổi quan sát thành bản đồ hành trình có đường cảm xúc, chốt phát biểu vấn đề có bằng chứng, viết câu How Might We mở đúng tầm và chọn một việc đáng code trước. Ta hiếm khi thua vì code dở, mà hay thua vì sửa nhầm màn hình không ai kẹt.</p>
+
+<h3>Một thất bại quen thuộc: ba ngày code vào đúng màn hình không ai kẹt</h3>
+<p>Một nhóm sinh viên năm ba làm web đặt phòng học nhóm thư viện. Bạn bè kêu đặt phòng rất bực, nên nhóm đoán thẻ phòng đơn điệu rồi bỏ ba ngày thêm hiệu ứng di chuột, icon và chế độ tối. Lời phàn nàn vẫn y nguyên.</p>
+<p>Khi nhóm xem năm bạn cùng lớp đặt phòng cho buổi demo thứ Sáu (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-1-phong-van">2.1</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-2-quan-sat">2.2</a>), không ai chê thẻ phòng. Cả năm bạn bực vì phải mở tám phòng để tìm giờ trống, và một bạn bỏ ngay ở bước này. Bốn bạn đi tiếp kẹt ở form nhập bốn mã sinh viên: dư một dấu cách là gửi xong cả bốn ô bị xoá trắng, khiến hai bạn nữa bỏ ngang. Tổng cộng 3 trên 5 bạn bỏ cuộc sang chat.</p>
+<p><a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop">Bài 2.3</a> cho bạn affinity map (bản đồ gom nhóm), persona (chân dung người dùng) và Jobs to be Done (JTBD) để biết <em>ai</em> dùng và muốn <em>gì</em>. <strong>Journey map (bản đồ hành trình)</strong> thêm trục <em>thời gian</em> để thấy sự tự tin tụt thành bực bội qua từng chặng, gồm cả bước ngoài ứng dụng. Soi từng màn hình giống chỉ xem ảnh chụp một đoạn đường bằng phẳng: bạn không thấy những con dốc ở phần còn lại của cung đường. Bản đồ hành trình giống biểu đồ độ cao cả chặng, chỉ rõ đoạn dốc đứng và chỗ người đi quay đầu.</p>
+
+<h3>Cấu tạo một bản đồ hành trình: năm bước, năm làn</h3>
+<p>Theo quy ước kinh nghiệm, bạn vẽ cho <strong>một persona</strong> làm trọn <strong>một mục tiêu</strong> trong <strong>4 tới 7 bước</strong> nằm ngang (ít hơn dễ gộp nút thắt, nhiều hơn lại rối; nhánh chi tiết sang user flow (luồng người dùng) ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong">3.2</a>). Bản đồ gồm <strong>5 làn</strong> dọc và <strong>ít nhất 1 trích dẫn thật</strong> gắn mã người tham gia <code>P1</code> tới <code>P5</code> mỗi bước.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Làn 1</span><span class="lz-t">Hành động (trong và ngoài màn hình)</span><span class="lz-d">Mọi hành động qua từng điểm chạm (touchpoint), gồm nhắn nhóm hỏi mã sinh viên, lục thư rác tìm email hay tới quầy nhận chìa.</span></div>
+  <div class="lz-layer"><span class="lz-k">Làn 2</span><span class="lz-t">Đường cảm xúc (-2 tới +2)</span><span class="lz-d">Người quan sát chấm từng người theo dấu hiệu thấy được hoặc hỏi nhanh sau buổi: <code>-2</code> (tắc hoặc muốn bỏ), <code>-1</code> (bực hay lúng túng), <code>0</code> (bình thường), <code>+1</code> (trôi chảy), <code>+2</code> (tự tin). Điểm mỗi bước là trung bình của những người tới đó, giúp lộ đáy cảm xúc.</span></div>
+  <div class="lz-layer"><span class="lz-k">Làn 3</span><span class="lz-t">Ma sát đo được</span><span class="lz-d">Ghi thời gian trung vị (giây), số người khựng trên 5 bạn và số người bỏ cuộc tại bước đó.</span></div>
+  <div class="lz-layer"><span class="lz-k">Làn 4</span><span class="lz-t">Điểm đau và bằng chứng</span><span class="lz-d">Mỗi bước nêu một rào cản cụ thể kèm câu nói thật: "P2: Mình gõ bốn mã hai lần mà nó lại xoá sạch".</span></div>
+  <div class="lz-layer"><span class="lz-k">Làn 5</span><span class="lz-t">Cơ hội</span><span class="lz-d">Ghi chú mở ngắn về hướng cải thiện, để dành cho bước viết How Might We.</span></div>
+</div>
+
+<h3>Đo đường cảm xúc: tìm đúng điểm đau thật</h3>
+<p>Ta gộp năm buổi quan sát bằng Node để tính cảm xúc trung bình, thời gian trung vị và số người bỏ cuộc mỗi bước (chỉ tính người tới bước đó).</p>
+<pre><code class="language-javascript">const stages = [
+  { id: 1, name: 'Khởi phát', emotions: [1, 1, 1, 1, 1], timesSec: [15, 20, 20, 25, 20], stuck: 0, dropped: 0 },
+  { id: 2, name: 'Tìm giờ trống', emotions: [-2, -1, 0, -1, 0], timesSec: [95, 115, 130, 110, 145], stuck: 5, dropped: 1 },
+  { id: 3, name: 'Nhập 4 mã SV', emotions: [-2, -2, -1, -1], timesSec: [80, 90, 100, 120], stuck: 4, dropped: 2 },
+  { id: 4, name: 'Xác nhận', emotions: [-1, 0], timesSec: [40, 50], stuck: 2, dropped: 0 },
+  { id: 5, name: 'Nhận phòng', emotions: [1, 1], timesSec: [25, 35], stuck: 0, dropped: 0 },
+];
+const vi = (n, d = 1) =&gt; n.toFixed(d).replace('.', ',');
+const median = (a) =&gt; { const s = [...a].sort((x, y) =&gt; x - y); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+let totalMedianSec = 0, totalDropped = 0, trough = null;
+console.log('Bước               Đến bước  Cảm xúc TB   Trung vị    Khựng  Bỏ cuộc');
+for (const st of stages) {
+  const reached = st.emotions.length;
+  const avg = st.emotions.reduce((a, b) =&gt; a + b, 0) / reached;
+  const med = median(st.timesSec);
+  totalMedianSec += med; totalDropped += st.dropped;
+  if (!trough || avg &lt; trough.avg) trough = { id: st.id, name: st.name, avg };
+  const sign = avg &gt; 0 ? '+' : '';
+  console.log(`${st.id}. ${st.name.padEnd(14)}  ${(reached + '/5').padStart(8)}  ${(sign + vi(avg, 1)).padStart(10)}  ${(med + ' giây').padStart(9)}  ${(st.stuck + '/5').padStart(6)}  ${(st.dropped + '/5').padStart(7)}`);
+}
+const completed = 5 - totalDropped;
+console.log(`---\nĐáy cảm xúc       : Bước ${trough.id} (${trough.name}) ở mức ${vi(trough.avg, 1)}`);
+console.log(`Tổng thời gian TV : ${totalMedianSec} giây (${vi(totalMedianSec / 60, 1)} phút)`);
+console.log(`Tỉ lệ hoàn tất    : ${completed}/5 (${Math.round((completed / 5) * 100)}%)`);</code></pre>
+<p>Bước 2 chậm nhất với trung vị 115 giây, khiến cả năm bạn bực và một bạn bỏ ngay. Bốn bạn tới Bước 3 kéo cảm xúc trung bình xuống đáy <code>-1,5</code>. Bước này tốn 95 giây và rớt thêm hai bạn, kéo tỉ lệ hoàn tất còn 40% (2/5). Chỉ hai bạn tới Bước 4 và 5. Cộng thời gian trung vị của cả năm bước được 305 giây (5,1 phút). Bước 1 (mở trang đặt phòng) đạt <code>+1,0</code> và không ai bỏ.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: vẽ hành trình lý tưởng bằng trí nhớ.</strong> Bản đồ bịa dễ lộ vì mỗi bước khớp một route React, vắng bước ngoài màn hình (email, chat, quầy) và thiếu mã người tham gia hay số giây. Hãy gắn mã <code>P1</code> tới <code>P5</code> cùng một số đo thật vào mọi bước trước khi bàn cách sửa.</p></div>
+
+<h3>Viết phát biểu vấn đề sắc nét và câu hỏi How Might We</h3>
+<p>Một <strong>problem statement (phát biểu vấn đề)</strong> tốt giống chẩn đoán của bác sĩ trước khi kê đơn: nêu rõ ai đau và tắc ở đâu chứ chưa gọi tên thuốc. Bạn nén điểm đau thành 1 tới 2 câu (25 tới 45 từ): <code>[Người dùng] cần cách để [mục tiêu], vì [rào cản quan sát được kèm bằng chứng], điều này gây ra [hậu quả đo được].</code></p>
+<ul>
+  <li><strong>Yếu:</strong> "Sinh viên cần form đặt phòng xịn hơn với kiểm tra lỗi gọn hơn." Câu này thiếu bằng chứng, thiếu hậu quả và ép sẵn cách sửa.</li>
+  <li><strong>Chắc:</strong> "Trưởng nhóm đồ án đặt phòng thư viện cần cách nhập bốn mã sinh viên đáng tin cậy, vì sai định dạng một ô đang xoá sạch cả form (4/5 buổi), khiến 2/5 sinh viên bỏ ngang."</li>
+</ul>
+<p>Tiếp theo, viết 3 tới 5 câu <strong>How Might We (HMW, tạm dịch: Làm sao để...)</strong> kiểu IDEO và Google Design Sprint trước khi phác thảo (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-1-phac-thao">4.1</a>). Đặt HMW giống chỉnh khung ống kính: lấy quá rộng thì lạc chủ thể, phóng sát một viên gạch thì lỡ cánh cửa bên cạnh, còn khung vừa tầm giữ rõ điểm đau mà vẫn mở nhiều hướng giải.</p>
+<ul>
+  <li><strong>Quá rộng:</strong> "Làm sao để việc đặt phòng tốt hơn?" Câu này mơ hồ vì thiếu điểm đau.</li>
+  <li><strong>Quá hẹp:</strong> "Làm sao để thêm chatbot AI và tooltip regex cho mã sinh viên?" Câu này khoá chặt vào widget cụ thể trước khi nghĩ tới cách gọn hơn như link mời.</li>
+  <li><strong>Vừa tầm:</strong> "Làm sao để một nhóm xác nhận bốn thành viên mà không mất dữ liệu khi gõ nhầm một mã?" Câu này chốt rào cản thật mà vẫn mở nhiều hướng.</li>
+</ul>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: lén nhét tên widget UI vào phát biểu vấn đề hoặc câu HMW.</strong> Khi các từ như <code>modal</code>, <code>dropdown</code>, <code>popup</code> hay <code>chatbot</code> lọt vào đề bài, bạn ngừng tự hỏi thành phần đó có cần tồn tại không. Hãy hỏi ngược "vì sao người dùng cần thứ đó?" hai lần tới khi chạm mục tiêu thật.</p></div>
+
+<h3>Chọn một vấn đề để giải (và CSS thật đổi ra sao)</h3>
+<p>Chọn việc để code giống vá nhà trước bão: bịt lỗ thủng làm ngập phòng khách (hơn một ngày công) trước khi sơn vết xước cửa hiên. Ta xếp hạng vấn đề bằng <code>Điểm = (Mức nghiêm trọng × Tần suất) / Công sức</code>. Mức nghiêm trọng có bốn bậc: <strong>1</strong> thẩm mỹ, <strong>2</strong> khựng nhẹ, <strong>3</strong> phải đi đường vòng nặng nhưng chưa ai bỏ, <strong>4</strong> lỗi chặn đứng hoặc có ít nhất một người bỏ cuộc. Tần suất đếm số người gặp lỗi (0 tới 5); công sức tính theo ngày code.</p>
+<pre><code class="language-javascript">const ranked = candidates
+  .map((c) =&gt; ({ ...c, score: (c.severity * c.frequency) / c.effortDays }))
+  .sort((a, b) =&gt; b.score - a.score);</code></pre>
+<p>Trong bốn ứng viên (bảng đủ ở cuối bài), <code>P1</code> (form Bước 3 xoá bốn mã) dẫn đầu với <code>10,67</code> điểm, bỏ xa <code>P4</code> (đánh bóng thẻ) đạt <code>0,00</code> vì không ai kẹt. Chốt <code>P1</code> cho sprint này; cất <code>P2</code> (lọc giờ Bước 2: <code>6,67</code>) và <code>P3</code> (xác nhận Bước 4: <code>4,00</code>) sang nhịp sau. Xem việc chọn <code>P1</code> làm CSS Bước 3 đổi ra sao, nối tiếp trạng thái lỗi ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">3.3</a>:</p>
+<pre><code class="language-css">/* Before: cramped fields, washed-out error text, focus ring removed */
+.form-old { display: flex; gap: 4px; }
+.form-old input { height: 32px; border: 1px solid #ccc; outline: none; }
+.form-old .err { color: #d98282; background: #ffffff; font-size: 12px; }
+
+/* After: solving P1 with legible error recovery and 44px targets */
+.form-fix { display: grid; gap: 16px; max-width: 480px; color: #1d2320; background: #ffffff; }
+.form-fix input { min-height: 44px; padding: 0 12px; border: 1px solid #59625d; border-radius: 8px; }
+.form-fix input:focus-visible { outline: 3px solid #0f6e56; outline-offset: 2px; }
+.form-fix .err-box { color: #8c1d18; background: #fdf2f2; padding: 12px 16px; border-radius: 8px; }
+.form-fix .btn-submit { min-height: 44px; background: #0f6e56; color: #ffffff; border: 0; border-radius: 8px; }</code></pre>
+<p>Chữ lỗi cũ trên nền trắng chỉ đạt tương phản <code>2,81:1</code>, trượt WCAG 1.4.3 AA (tối thiểu <code>4,5:1</code> cho chữ thường). Bản sửa nâng chữ lỗi lên <code>8,32:1</code>, chữ thân bài <code>15,99:1</code>, nút chính <code>6,20:1</code>. Chiều cao ô nhập tăng từ 32px lên 44px trở lên; <code>outline: none</code> giấu vòng focus khi nhấn Tab được thay bằng viền rõ. Riêng CSS không sửa được lỗi xoá ô nhập, nên cần sửa thêm phần xử lý: giữ lại dữ liệu đã nhập (state) và tự cắt dấu cách thừa, nhằm kéo đáy <code>-1,5</code> lên, rồi kiểm thử lại xem tỉ lệ hoàn tất có tăng thật không.</p>
+
+<h3>Khi nào dùng công cụ nào</h3>
+<table>
+  <thead><tr><th>Công cụ</th><th>Câu hỏi chính</th><th>Khi nào nên dùng</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Affinity map</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop">2.3</a>)</td><td>Chủ đề nào lặp lại trong ghi chú?</td><td>Ngay sau 4 tới 8 buổi phỏng vấn.</td></tr>
+    <tr><td><strong>Persona &amp; JTBD</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop">2.3</a>)</td><td>Ai dùng và muốn đạt kết quả gì?</td><td>Khi nhóm tranh cãi về người dùng.</td></tr>
+    <tr><td><strong>Bản đồ hành trình</strong> (2.4)</td><td>Cảm xúc tụt lúc nào và vì sao?</td><td>Tác vụ nhiều bước hoặc có bước ngoài màn hình.</td></tr>
+    <tr><td><strong>Phát biểu vấn đề &amp; HMW</strong> (2.4)</td><td>Chốt giải đúng rào cản nào?</td><td>Ngay trước phác thảo (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-1-phac-thao">4.1</a>).</td></tr>
+    <tr><td><strong>User flow</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong">3.2</a>)</td><td>Code những màn hình và nhánh lỗi nào?</td><td>Sau khi chọn hướng giải, trước khi code.</td></tr>
+  </tbody>
+</table>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <div class="lc-body">
+    <a class="lc-title" href="/tai-lieu/uxui/uxui-2-4-hanh-trinh.html?lang=vi" target="_blank" rel="noopener">Trang mô phỏng: Bản đồ hành trình, bộ kiểm HMW và bảng chấm ưu tiên</a>
+    <p class="lc-sub">Thử bốn việc ngay trong mô phỏng:</p>
+    <ul>
+      <li>Chuyển giữa <strong>Bản đồ hỏng</strong> và <strong>Bản đồ chuẩn</strong> để thấy đoán mò che mất đáy <code>-1,5</code>.</li>
+      <li>Chọn Bước 3, kéo số người khựng xuống 1 và cảm xúc lên <code>+0,4</code> để xem bước khác lên đầu.</li>
+      <li>Thử bốn mẫu HMW và tự gõ câu của bạn để bật cảnh báo gài sẵn giải pháp.</li>
+      <li>Làm thử thách 3 câu tự chấm cuối trang tới khi đạt 3/3.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): vẽ một hành trình thật và tự kiểm bằng Node</strong></p>
+<p>Xong bài tập này, bạn có tệp <code>journey.json</code> từ ba buổi quan sát thật, một nút thắt ưu tiên do Node tính từ điểm bạn chấm và phát biểu vấn đề mà bạn cùng lớp đọc là chỉ ra ngay bước lỗi.</p>
+<ol>
+  <li>Chọn tác vụ nhiều bước trong đồ án hoặc web trường bạn dùng hằng tuần, rồi xem ba bạn cùng lớp làm thật (năm phút mỗi người) để ghi thời gian, chỗ khựng và trích dẫn.</li>
+  <li>Tạo <code>journey.json</code> từ khung dưới, điền 4 tới 7 chặng quan sát được vào <code>stages</code> kèm số đo ma sát và thông số ưu tiên.</li>
+  <li>Viết phát biểu vấn đề 25 tới 45 từ có bằng chứng vào <code>problemStatement</code>, rồi thêm 3 tới 5 câu HMW không chứa tên widget vào <code>hmws</code>.</li>
+  <li>Lưu <code>check-journey.mjs</code> vào cùng thư mục, chạy <code>node check-journey.mjs</code>, rồi nhờ một bạn cùng lớp đọc riêng <code>problemStatement</code> xem có chỉ đúng bước lỗi không.</li>
+</ol>
+<pre><code class="language-json">{
+  "stages": [
+    { "name": "___", "avgEmotion": ___, "medianSec": ___, "stuck": ___, "quote": "___", "severity": ___, "frequency": ___, "effortDays": ___ }
+  ],
+  "problemStatement": "___",
+  "hmws": ["___"]
+}</code></pre>
+<p>Tệp tự kiểm <code>check-journey.mjs</code>:</p>
+<pre><code class="language-javascript">import fs from 'node:fs';
+const j = JSON.parse(fs.readFileSync('journey.json', 'utf8'));
+const e = [];
+const stages = Array.isArray(j.stages) ? j.stages : [];
+const hmws = Array.isArray(j.hmws) ? j.hmws : [];
+if (stages.length &lt; 4 || stages.length &gt; 7) e.push('4-7 stages');
+if (stages.some((s) =&gt; !s.quote || s.quote.trim().length &lt; 8)) e.push('quote per stage');
+const okNum = (s) =&gt; Number.isFinite(s.severity) &amp;&amp; s.severity &gt; 0 &amp;&amp; Number.isFinite(s.frequency) &amp;&amp; s.frequency &gt;= 0 &amp;&amp; Number.isFinite(s.effortDays) &amp;&amp; s.effortDays &gt; 0;
+if (stages.some((s) =&gt; !okNum(s))) e.push('severity/effortDays &gt; 0, frequency &gt;= 0');
+const w = typeof j.problemStatement === 'string' &amp;&amp; j.problemStatement.trim() ? j.problemStatement.trim().split(/\s+/).length : 0;
+if (w &lt; 25 || w &gt; 45) e.push(`statement ${w}w (need 25-45)`);
+const badHmw = (q) =&gt; /\b(dropdowns?|modals?|popups?|chatbots?)\b/i.test(q) || /\bAI\b/.test(q);
+if (hmws.length &lt; 3 || hmws.length &gt; 5 || hmws.some(badHmw)) e.push('fix HMWs');
+if (e.length) console.log('FAIL: ' + e.join(', '));
+else {
+  const score = (s) =&gt; (s.severity * s.frequency) / s.effortDays;
+  const top = [...stages].sort((a, b) =&gt; score(b) - score(a))[0];
+  const note = stages.some((s) =&gt; s.avgEmotion &lt;= -1) ? '' : ' (note: no stage &lt;= -1; double-check this is not a guessed happy path)';
+  console.log(`PASS · Top: ${top.name}${note}`);
+}</code></pre>
+<p><strong>Đạt khi:</strong> <code>node check-journey.mjs</code> in <code>PASS</code>, bước bạn chọn trùng nút thắt cao điểm nhất (hoặc ghi rõ lý do tạm gác nó), và bạn cùng lớp đọc phát biểu vấn đề là chỉ ngay ra bước lỗi.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trong ghi chú quan sát, lúc nào người dùng khựng lâu nhất hay muốn bỏ ngang? Nếu che tên bước đi, bạn cùng lớp đọc phát biểu vấn đề có chỉ đúng chỗ đó mà không cần tên widget nào không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chia hành trình từ đầu đến cuối, giữ cả bước ngoài màn hình như nhắn tin hay kiểm tra email. Chuyển ghi chú từng chặng thành trích dẫn thật và số đo ma sát. Hễ thấy tên thành phần giao diện trong câu hỏi mở thì hỏi ngược "vì sao người dùng cần thứ đó?" rồi viết lại theo mục tiêu.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Mảng <code>stages</code> cần 4 tới 7 bước: <code>name</code>, <code>avgEmotion</code> từ <code>-2</code> tới <code>+2</code> (ít nhất một bước từ <code>-1</code> trở xuống), <code>medianSec</code> là số giây trung vị, <code>stuck</code> là số người khựng và <code>quote</code> là trích dẫn thật từ 8 ký tự trở lên. Đặt <code>severity</code> từ 1 tới 4, <code>frequency</code> từ 0 trở lên và <code>effortDays</code> lớn hơn 0. Trường <code>problemStatement</code> dài 25 tới 45 từ. Với <code>hmws</code>: viết 3 tới 5 câu "Làm sao để..." và tránh <code>dropdown</code>, <code>modal</code>, <code>popup</code>, <code>chatbot</code>, <code>AI</code>.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-json">{
+  "stages": [
+    { "name": "1. Khởi phát", "avgEmotion": 1.0, "medianSec": 20, "stuck": 0, "quote": "P1: Mình bấm link từ nhóm chat trước giờ học.", "severity": 1, "frequency": 0, "effortDays": 2.0 },
+    { "name": "2. Tìm giờ trống", "avgEmotion": -0.8, "medianSec": 115, "stuck": 5, "quote": "P3: Mình mở tám phòng mới thấy phòng trống.", "severity": 4, "frequency": 5, "effortDays": 3.0 },
+    { "name": "3. Nhập 4 mã SV", "avgEmotion": -1.5, "medianSec": 95, "stuck": 4, "quote": "P2: Mình gõ bốn mã hai lần mà nó xoá trắng.", "severity": 4, "frequency": 4, "effortDays": 1.5 },
+    { "name": "4. Xác nhận", "avgEmotion": -0.5, "medianSec": 45, "stuck": 2, "quote": "P4: Màn hình chung chung nên phải lục thư rác.", "severity": 2, "frequency": 2, "effortDays": 1.0 },
+    { "name": "5. Nhận phòng", "avgEmotion": 1.0, "medianSec": 30, "stuck": 0, "quote": "P5: Có mã phòng rồi thì lấy chìa mất nửa phút.", "severity": 1, "frequency": 0, "effortDays": 2.0 }
+  ],
+  "problemStatement": "Trưởng nhóm đồ án đặt phòng thư viện cần cách nhập bốn mã sinh viên đáng tin cậy, vì sai định dạng một ô đang xoá sạch cả form (4/5 buổi), khiến 2/5 sinh viên bỏ ngang.",
+  "hmws": [
+    "Làm sao để một nhóm xác nhận bốn thành viên mà không mất dữ liệu khi gõ nhầm một mã?",
+    "Làm sao để người đặt mời bạn cùng nhóm tự tham gia phòng mà không phải gõ tay từng mã?",
+    "Làm sao để hệ thống giữ lại các ô hợp lệ và chỉ ra đúng ô cần sửa khi sai định dạng?"
+  ]
+}</code></pre><p>Bài mẫu dùng dữ liệu 5 buổi ở trên. Lưu thành <code>journey.json</code> rồi chạy <code>node check-journey.mjs</code>, terminal in <code>PASS · Top: 3. Nhập 4 mã SV</code> không cảnh báo.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> mở <code>journey.json</code> vừa đạt chuẩn, thêm chữ <code>modal</code> vào một câu trong <code>hmws</code>, lưu lại rồi chạy <code>node check-journey.mjs</code>. Terminal đổi ngay sang <code>FAIL: fix HMWs</code> vì tên widget đã lọt vào đề bài. Xoá <code>modal</code> rồi chạy lại thì <code>PASS</code> trở lại.</p>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p><strong>Đường cảm xúc năm bước:</strong></p>
+<div class="out">Bước               Đến bước  Cảm xúc TB   Trung vị    Khựng  Bỏ cuộc
+1. Khởi phát            5/5        +1,0    20 giây     0/5      0/5
+2. Tìm giờ trống        5/5        -0,8   115 giây     5/5      1/5
+3. Nhập 4 mã SV         4/5        -1,5    95 giây     4/5      2/5
+4. Xác nhận             2/5        -0,5    45 giây     2/5      0/5
+5. Nhận phòng           2/5        +1,0    30 giây     0/5      0/5
+---
+Đáy cảm xúc       : Bước 3 (Nhập 4 mã SV) ở mức -1,5
+Tổng thời gian TV : 305 giây (5,1 phút)
+Tỉ lệ hoàn tất    : 2/5 (40%)</div>
+<p><strong>Bảng chấm ưu tiên và HMW:</strong></p>
+<div class="out">Hạng  Mã   Điểm   NT x TS / Ngày  Ứng viên
+#1    P1  10,67   4 x 4 / 1,5     Bước 3: form xoá sạch cả 4 mã SV khi sai 1 ô
+#2    P2   6,67   4 x 5 / 3,0     Bước 2: thiếu bộ lọc khung giờ giữa các phòng
+#3    P3   4,00   2 x 2 / 1,0     Bước 4: màn xác nhận chung chung, thiếu mã chia sẻ
+#4    P4   0,00   1 x 0 / 2,0     Thẻ phòng: đánh bóng hiệu ứng di chuột và chế độ tối
+---
+[Quá rộng: chưa nêu điểm đau cụ thể] Làm sao để việc đặt phòng tốt hơn?
+[Quá hẹp: gài sẵn giải pháp] Làm sao để thêm chatbot AI và tooltip regex cho mã sinh viên?
+[Vừa tầm: rõ điểm đau và vẫn mở] Làm sao để một nhóm xác nhận bốn thành viên mà không mất dữ liệu khi gõ nhầm một mã?</div>
+<p><strong>Tương phản form Bước 3:</strong></p>
+<div class="out">Chữ lỗi trước sửa  #d98282 trên #ffffff   2,81:1  Chưa đạt AA (dưới 4,5:1)
+Chữ lỗi sau sửa    #8c1d18 trên #fdf2f2   8,32:1  Đạt chuẩn AA
+Chữ thân bài mới   #1d2320 trên #ffffff  15,99:1  Đạt chuẩn AA
+Nút gửi chính mới  #ffffff trên #0f6e56   6,20:1  Đạt chuẩn AA</div>
+</details>
+
+<h3>Hỏi đáp khi đi làm</h3>
+<ul>
+  <li><strong>"Sao mất hai tiếng vẽ bản đồ khi ta đã biết cần code gì?"</strong> Code nhầm tính năng có thể tốn cả tuần hoặc hơn. Năm buổi quan sát nhanh làm lộ ma sát ngoài màn hình trước khi viết CSS.</li>
+  <li><strong>"Bản đồ hành trình khác user flow chỗ nào?"</strong> Bản đồ hành trình theo dõi cảm xúc người dùng qua thời gian và nhiều kênh để chọn <em>giải vấn đề nào</em>. User flow (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong">3.2</a>) vẽ từng màn hình và nhánh lỗi khi đã biết <em>sẽ dựng gì</em>.</li>
+  <li><strong>"Tìm ra sáu điểm đau, sao chỉ sửa một?"</strong> Sửa sáu chỗ cùng lúc làm loãng sức code và khiến bạn không rõ thay đổi nào kéo tỉ lệ hoàn tất lên khi kiểm thử lại (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-2-phan-tich">10.2</a>).</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng trong standup hoặc review:</strong> <em>"Our journey map shows 4 of 5 users stuck at step three with the steepest drop-off. Can we lock that as our single problem statement for this sprint and park the card polish?"</em></p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">journey map</span><span class="v">Dòng thời gian các bước, hành động, cảm xúc và điểm đau của một persona khi hoàn thành một mục tiêu.</span></div>
+  <div class="kv"><span class="k">touchpoint</span><span class="v">Mọi tương tác với sản phẩm hay quy trình, gồm email, chat hay quầy trực tiếp.</span></div>
+  <div class="kv"><span class="k">emotion curve</span><span class="v">Đường biểu diễn mức tự tin hay bực bội qua từng bước, thường chấm từ -2 tới +2.</span></div>
+  <div class="kv"><span class="k">emotional trough</span><span class="v">Điểm thấp nhất trên đường cảm xúc, nơi người dùng mất kiên nhẫn hay bỏ ngang.</span></div>
+  <div class="kv"><span class="k">problem statement</span><span class="v">1 tới 2 câu nêu người dùng, mục tiêu, rào cản quan sát được và hậu quả đo được.</span></div>
+  <div class="kv"><span class="k">How Might We (HMW)</span><span class="v">Câu hỏi mở chuyển vấn đề thành đề bài sáng tạo mà không gài sẵn tên widget UI.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Bản đồ hành trình thêm trục thời gian và cảm xúc vào persona và JTBD, làm lộ nút thắt mà soi từng màn hình dễ bỏ sót.</li>
+  <li>Giữ bản đồ gọn trong 4 tới 7 bước, 5 làn và ít nhất 1 trích dẫn thật mỗi bước.</li>
+  <li>Chốt phát biểu vấn đề 1 tới 2 câu (25 tới 45 từ). Sau đó, viết 3 tới 5 câu HMW không chứa tên widget và chọn một vấn đề bằng <code>(Mức nghiêm trọng × Tần suất) / Công sức</code> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-1-nghien-cuu">12.1</a>).</li>
+</ul>
+<a class="link-card" href="https://www.nngroup.com/" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Nielsen Norman Group (nngroup.com)</span><span class="lc-sub">Tài liệu Journey Mapping 101, phát biểu vấn đề và HMW</span></span>
+</a>
+<a class="link-card" href="https://designsprintkit.withgoogle.com/" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">Google Design Sprint Kit (designsprintkit.withgoogle.com)</span><span class="lc-sub">Bản đồ hành trình, câu hỏi HMW (và W3C WAI w3.org/WAI, Figma Help help.figma.com)</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 3.2: Luồng người dùng và luồng tác vụ</span><span class="lc-sub">Chuyển vấn đề đã chọn thành từng màn hình và nhánh lỗi</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

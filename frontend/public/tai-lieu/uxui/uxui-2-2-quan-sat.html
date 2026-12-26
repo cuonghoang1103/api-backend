@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.2 — Quan sát, khảo sát và analytics như nghiên cứu</title>
+<meta name="tieu-de-en" content="2.2 — Observation, surveys and analytics as research">
+<meta name="tieu-de-vi" content="2.2 — Quan sát, khảo sát và analytics như nghiên cứu">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.dau{margin-bottom:var(--s4)}
+.intro{margin-bottom:var(--s4);max-width:72ch}
+.bar{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:start;padding-bottom:var(--s4);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+.nhom{display:grid;gap:var(--s1);align-content:start}
+.nhom-nhan{font-size:13px;color:var(--phu);font-weight:600}
+.hang-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.hang-nut button{padding:0 var(--s3);font-size:var(--c1);white-space:nowrap}
+.workbench{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:var(--s6);align-items:start}
+.cot-trai{padding-right:var(--s5);border-right:1px solid var(--ke)}
+.cot-phai{display:grid;gap:var(--s4);align-content:start}
+.app-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding-bottom:var(--s3);border-bottom:1px solid var(--ke);margin-bottom:var(--s3)}
+.app-step{font-size:13px;color:var(--phu);font-variant-numeric:tabular-nums}
+.promo-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin-bottom:var(--s3)}
+.promo-xau{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s3);border:1px solid var(--nhan);border-radius:999px;background:var(--nhan-nen);color:var(--nhan);font-size:var(--c1);font-weight:600;cursor:pointer}
+.promo-tot{display:block;width:100%;padding:var(--s2) var(--s3);border-radius:6px;background:var(--ma);color:var(--chu);font-size:var(--c1);cursor:default}
+.heat-tag{display:inline-flex;align-items:center;gap:var(--s1);padding:2px var(--s2);border-radius:6px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;background:var(--canh-nen);color:var(--canh)}
+.heat-tag.ok{background:var(--nhan-nen);color:var(--nhan)}
+.coupon-row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:end;margin-bottom:var(--s3)}
+.coupon-row label{display:grid;gap:var(--s1);flex:1 1 180px;font-size:var(--c1);color:var(--phu)}
+.coupon-row input{width:100%}
+.btn-xau{display:inline-flex;align-items:center;justify-content:center;padding:0;min-height:44px;border:0;background:transparent}
+.btn-xau:hover .btn-xau-mat{border-color:var(--nhan)}
+.btn-xau-mat{display:inline-flex;align-items:center;height:28px;padding:0 var(--s2);border:1px solid var(--ke);border-radius:5px;font-size:13px;background:var(--ma);color:var(--chu)}
+#demo-apply[aria-busy="true"]{opacity:.7;cursor:wait}
+.fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);padding-top:var(--s3);border-top:1px solid var(--ke);margin-bottom:var(--s3)}
+.field-item{display:grid;gap:var(--s1);font-size:var(--c1)}
+.field-item span{color:var(--phu);font-size:13px}
+.field-val{font-family:var(--mono);font-size:13px;padding:var(--s2);border-radius:6px;background:var(--ma);color:var(--chu);word-break:break-all}
+.field-val.leak{background:var(--canh-nen);color:var(--canh)}
+.field-val.safe{background:var(--nhan-nen);color:var(--nhan)}
+.mask-list{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);padding-top:var(--s3);border-top:1px solid var(--ke);margin-top:var(--s3)}
+.mask-check{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;font-size:var(--c1);cursor:pointer}
+.mask-check input{width:18px;height:18px;accent-color:var(--nhan)}
+.total-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s3);padding-top:var(--s3);border-top:1px solid var(--ke);margin-top:var(--s3)}
+.active-spot{outline:3px solid var(--nhan);outline-offset:3px;border-radius:8px}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4)}
+.metric{padding-bottom:var(--s3);border-bottom:1px solid var(--ke)}
+.metric-k{display:block;font-size:13px;color:var(--phu);margin-bottom:2px}
+.metric-v{display:block;font-size:var(--c4);line-height:1.2;font-variant-numeric:tabular-nums;font-weight:650}
+.metric-v.bad{color:var(--canh)}
+.metric-v.good{color:var(--nhan)}
+.log-box{display:grid;gap:var(--s2)}
+.log-list{margin:0;padding:0;list-style:none;display:grid;gap:var(--s1);font-size:var(--c1)}
+.log-list li{display:grid;grid-template-columns:52px 1fr;gap:var(--s2);padding:var(--s1) 0;border-bottom:1px solid var(--ke)}
+.log-time{font-family:var(--mono);font-size:13px;color:var(--phu);font-variant-numeric:tabular-nums}
+.survey-list{display:grid;gap:var(--s4)}
+.survey-item{display:grid;gap:var(--s2);padding-bottom:var(--s4);border-bottom:1px solid var(--ke)}
+.survey-item:last-child{border-bottom:0;padding-bottom:0}
+.survey-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s2)}
+.flags{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.flag{display:inline-flex;align-items:center;padding:2px var(--s2);border-radius:6px;font-size:13px;font-weight:600;background:var(--canh-nen);color:var(--canh)}
+.flag.ok{background:var(--nhan-nen);color:var(--nhan)}
+.slider-wrap{display:grid;gap:var(--s1);min-width:220px;flex:1 1 240px}
+.slider-wrap label{display:flex;justify-content:space-between;gap:var(--s2);font-size:13px;color:var(--phu);font-weight:600}
+.quiz-list{display:grid;gap:var(--s4);margin-bottom:var(--s4)}
+.quiz-q{border:0;margin:0;padding:0 0 var(--s4);border-bottom:1px solid var(--ke)}
+.quiz-q:last-child{border-bottom:0;padding-bottom:0}
+.quiz-q legend{font-weight:600;margin-bottom:var(--s2);padding:0}
+.quiz-opt{display:flex;align-items:center;gap:var(--s2);min-height:44px;padding:var(--s1) var(--s2);border-radius:6px;cursor:pointer;font-size:var(--c1)}
+.quiz-opt:hover{background:var(--ma)}
+.quiz-opt input{width:18px;height:18px;flex:0 0 auto;accent-color:var(--nhan)}
+.quiz-fb{margin-top:var(--s2);font-size:var(--c1);padding:var(--s2) var(--s3);border-radius:6px}
+.quiz-fb.ok{background:var(--nhan-nen);color:var(--nhan)}
+.quiz-fb.bad{background:var(--canh-nen);color:var(--canh)}
+.hidden{display:none}
+@media (max-width:860px){
+  .workbench{grid-template-columns:1fr;gap:var(--s5)}
+  .cot-trai{padding-right:0;border-right:0;padding-bottom:var(--s4);border-bottom:1px solid var(--ke)}
+  .fields-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-2-quan-sat"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+<h1><span data-en>Budget research workbench</span><span data-vi>Phòng thực hành nghiên cứu ít tiền</span></h1>
+<p class="phu intro"><span data-en>Compare a broken course checkout against its research-backed fix, inspect dead clicks and rage clicks, redact session-replay PII, and lint biased survey questions.</span><span data-vi>So sánh màn đăng ký khoá học bị hỏng với bản đã sửa theo nghiên cứu, soi dead click và rage click, che dữ liệu cá nhân trong session replay, và rà lỗi câu hỏi khảo sát.</span></p>
+
+<section class="san" aria-labelledby="s1-title">
+  <h2 id="s1-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)"><span data-en>Interactive checkout research workbench</span><span data-vi>Bàn mô phỏng nghiên cứu màn đăng ký</span></h2>
+  <div class="bar">
+    <div class="nhom">
+      <span class="nhom-nhan"><span data-en>Interface state</span><span data-vi>Trạng thái giao diện</span></span>
+      <div class="hang-nut" role="group" aria-label="Interface state">
+        <button id="btn-broken" type="button" aria-pressed="true"><span data-en>Broken UI</span><span data-vi>Giao diện hỏng</span></button>
+        <button id="btn-fixed" type="button" aria-pressed="false"><span data-en>Fixed UI</span><span data-vi>Giao diện đã sửa</span></button>
+      </div>
+    </div>
+    <div class="nhom">
+      <span class="nhom-nhan"><span data-en>Research lens</span><span data-vi>Lăng kính soi</span></span>
+      <div class="hang-nut" role="group" aria-label="Research lens">
+        <button id="lens-normal" type="button" aria-pressed="true"><span data-en>Normal</span><span data-vi>Bình thường</span></button>
+        <button id="lens-heat" type="button" aria-pressed="false"><span data-en>Click heatmap</span><span data-vi>Bản đồ nhấp</span></button>
+        <button id="lens-replay" type="button" aria-pressed="false"><span data-en>Replay &amp; PII</span><span data-vi>Replay và PII</span></button>
+      </div>
+    </div>
+    <div class="nhom">
+      <span class="nhom-nhan"><span data-en>Observation</span><span data-vi>Quan sát</span></span>
+      <div class="hang-nut">
+        <button id="btn-play" type="button"><span data-en>Play 1 session</span><span data-vi>Phát 1 phiên</span></button>
+        <button id="btn-reset" type="button"><span data-en>Reset</span><span data-vi>Đặt lại</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="workbench">
+    <div class="cot-trai" id="preview-pane">
+      <div class="app-head">
+        <strong id="app-title"><span data-en>React Workshop Registration</span><span data-vi>Đăng ký Workshop React</span></strong>
+        <span class="app-step" id="app-step"></span>
+      </div>
+
+      <div class="promo-row" id="spot-promo">
+        <button id="promo-trigger" type="button" class="promo-xau"></button>
+        <span id="heat-promo" class="heat-tag hidden"></span>
+      </div>
+
+      <div class="coupon-row" id="spot-coupon">
+        <label for="coupon-input">
+          <span data-en>Discount code (try SV20)</span><span data-vi>Mã giảm giá (thử nhập SV20)</span>
+          <input id="coupon-input" type="text" value="SV20" autocomplete="off">
+        </label>
+        <button id="demo-apply" type="button"></button>
+        <span id="heat-apply" class="heat-tag hidden"></span>
+      </div>
+      <p id="coupon-msg" class="phu" aria-live="polite"></p>
+
+      <div class="fields-grid" id="spot-fields">
+        <div class="field-item">
+          <span data-en>Course track (non-PII select)</span><span data-vi>Lộ trình (ô chọn không nhạy cảm)</span>
+          <div class="field-val" id="val-track">frontend</div>
+        </div>
+        <div class="field-item">
+          <span data-en>Student email (PII)</span><span data-vi>Email sinh viên (PII)</span>
+          <div class="field-val" id="val-email">linh.tran@uni.edu.vn</div>
+        </div>
+        <div class="field-item">
+          <span data-en>Phone number (PII)</span><span data-vi>Số điện thoại (PII)</span>
+          <div class="field-val" id="val-phone">0912345678</div>
+        </div>
+        <div class="field-item">
+          <span data-en>Card number (PII)</span><span data-vi>Số thẻ thanh toán (PII)</span>
+          <div class="field-val" id="val-card">4242-4242-4242-1111</div>
+        </div>
+        <div class="field-item">
+          <span data-en>Order summary name (rendered text PII)</span><span data-vi>Họ tên trên đơn hàng (chữ hiện PII)</span>
+          <div class="field-val" id="val-name">Tran Gia Linh</div>
+        </div>
+      </div>
+
+      <div id="mask-controls" class="mask-list hidden" aria-label="PII masking controls">
+        <label class="mask-check"><input type="checkbox" data-mask="email"><span><span data-en>Mask email</span><span data-vi>Che email</span></span></label>
+        <label class="mask-check"><input type="checkbox" data-mask="phone"><span><span data-en>Mask phone</span><span data-vi>Che điện thoại</span></span></label>
+        <label class="mask-check"><input type="checkbox" data-mask="card"><span><span data-en>Mask card</span><span data-vi>Che số thẻ</span></span></label>
+        <label class="mask-check"><input type="checkbox" data-mask="name"><span><span data-en>Mask summary name</span><span data-vi>Che họ tên hiển thị</span></span></label>
+        <button id="btn-mask-all" type="button"><span data-en>Mask all PII</span><span data-vi>Che hết PII</span></button>
+      </div>
+
+      <div class="total-bar" id="spot-total">
+        <div>
+          <span class="phu" style="font-size:13px"><span data-en>Total fee</span><span data-vi>Học phí cần đóng</span></span>
+          <div class="so" id="fee-display" style="font-size:var(--c3)"></div>
+        </div>
+        <button id="btn-continue" type="button" class="chinh"><span data-en>Continue to payment</span><span data-vi>Tiếp tục thanh toán</span></button>
+      </div>
+    </div>
+
+    <div class="cot-phai">
+      <div class="metrics" aria-live="polite">
+        <div class="metric">
+          <span class="metric-k"><span data-en>Completion rate (n = 120)</span><span data-vi>Tỉ lệ hoàn thành (n = 120)</span></span>
+          <span class="metric-v" id="m-conv"></span>
+        </div>
+        <div class="metric">
+          <span class="metric-k"><span data-en>Dead clicks (.promo-pill)</span><span data-vi>Dead click (.promo-pill)</span></span>
+          <span class="metric-v" id="m-dead"></span>
+        </div>
+        <div class="metric">
+          <span class="metric-k"><span data-en>Rage-click sessions</span><span data-vi>Phiên có rage click</span></span>
+          <span class="metric-v" id="m-rage"></span>
+        </div>
+        <div class="metric">
+          <span class="metric-k"><span data-en>Exposed PII in replay</span><span data-vi>Trường PII bị lộ</span></span>
+          <span class="metric-v" id="m-pii"></span>
+        </div>
+      </div>
+      <p id="metrics-note" class="phu" style="font-size:13px;margin:0" aria-live="polite"></p>
+
+      <div id="status-banner" class="ket" aria-live="polite"></div>
+
+      <div class="log-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s2)">
+          <strong style="font-size:var(--c1)"><span data-en>Timestamped observation log</span><span data-vi>Nhật ký quan sát theo mốc giờ</span></strong>
+          <span class="phu" id="median-time" style="font-size:13px;font-variant-numeric:tabular-nums"></span>
+        </div>
+        <ol id="obs-log" class="log-list"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="s2-title">
+  <h2 id="s2-title"><span data-en>Survey bias analyzer</span><span data-vi>Bộ rà lỗi dẫn dắt câu hỏi khảo sát</span></h2>
+  <div class="bar">
+    <div class="nhom">
+      <span class="nhom-nhan"><span data-en>Preset</span><span data-vi>Mẫu nhanh</span></span>
+      <div class="hang-nut">
+        <button id="sv-all-bad" type="button" aria-pressed="true"><span data-en>Biased draft</span><span data-vi>Bản nháp bị lệch</span></button>
+        <button id="sv-all-good" type="button" aria-pressed="false"><span data-en>Neutral rewrite</span><span data-vi>Bản sửa trung lập</span></button>
+      </div>
+    </div>
+    <div class="slider-wrap">
+      <label for="q-count">
+        <span><span data-en>Total questions in survey</span><span data-vi>Tổng số câu trong khảo sát</span></span>
+        <span class="so" id="q-count-out"></span>
+      </label>
+      <input id="q-count" type="range" min="3" max="20" value="6">
+    </div>
+    <div class="nhom">
+      <span class="nhom-nhan"><span data-en>Live audit</span><span data-vi>Đo trực tiếp</span></span>
+      <div id="sv-summary" class="so" style="min-height:44px;display:flex;align-items:center;font-size:var(--c1)"></div>
+    </div>
+  </div>
+  <div id="sv-length-note" class="ket" aria-live="polite"></div>
+  <div id="survey-list" class="survey-list"></div>
+</section>
+
+<section class="san" aria-labelledby="s3-title">
+  <h2 id="s3-title"><span data-en>Mini challenge: 4-step research audit</span><span data-vi>Thử thách nhỏ: chấm 4 tình huống nghiên cứu</span></h2>
+  <p class="phu"><span data-en>Pick the strongest action for each real scenario, then grade your choices.</span><span data-vi>Chọn cách xử lý chuẩn nhất cho từng tình huống thật rồi bấm chấm bài.</span></p>
+  <form id="quiz-form">
+    <div id="quiz-list" class="quiz-list"></div>
+    <div class="hang-nut">
+      <button id="quiz-grade" type="submit" class="chinh"><span data-en>Grade my answers</span><span data-vi>Chấm bài</span></button>
+      <button id="quiz-reset" type="button"><span data-en>Try again</span><span data-vi>Làm lại</span></button>
+    </div>
+  </form>
+  <div id="quiz-result" class="ket hidden" style="margin-top:var(--s4)" aria-live="polite"></div>
+</section>
+
+</main>
+<script>
+(() => {
+  const state = {
+    mode: 'broken',
+    lens: 'normal',
+    userDead: 0,
+    userRage: 0,
+    applyClicks: [],
+    applyBusy: false,
+    applyTimer: null,
+    discountApplied: false,
+    masks: { email: false, phone: false, card: false, name: false },
+    logs: [],
+    startTime: Date.now(),
+    playTimer: null,
+    playIndex: 0,
+    surveyFixed: [false, false, false],
+    surveyCount: 6,
+    quizAnswers: {},
+    quizGraded: false
+  };
+
+  const fmtNum = (n, dec = 0) => n.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const fmtPct = (n) => fmtNum(n, 1) + '%';
+  const fmtMoney = (vnd) => UX.lang === 'vi' ? fmtNum(vnd, 0) + ' đ' : '$' + fmtNum(vnd / 25000, 2);
+
+  const nowStamp = () => {
+    const sec = Math.min(599, Math.max(1, Math.floor((Date.now() - state.startTime) / 1000)));
+    return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+  };
+
+  const addLog = (time, en, vi) => {
+    state.logs.unshift({ time, en, vi });
+    if (state.logs.length > 6) state.logs.pop();
+  };
+
+  const clearHighlight = () => {
+    UX.$$('.active-spot').forEach((el) => el.classList.remove('active-spot'));
+  };
+
+  const stopPlay = () => {
+    if (state.playTimer) { clearTimeout(state.playTimer); state.playTimer = null; }
+    clearHighlight();
+  };
+
+  const clearApplyBusy = () => {
+    if (state.applyTimer) { clearTimeout(state.applyTimer); state.applyTimer = null; }
+    state.applyBusy = false;
+  };
+
+  const SURVEY_DATA = [
+    {
+      bad: { en: 'How easy and intuitive was our fast registration flow? (4 positive, 1 negative option)', vi: 'Luồng đăng ký nhanh của tụi mình dễ dùng và trực quan tới mức nào? (4 mức khen, 1 mức chê)' },
+      good: { en: 'Which step in registration took you the longest today?', vi: 'Bước nào trong lúc đăng ký hôm nay làm bạn mất nhiều thời gian nhất?' },
+      badFlags: ['leading-word', 'double-barreled', 'unbalanced-scale']
+    },
+    {
+      bad: { en: 'How often do you use the search filter?', vi: 'Bạn có thường xuyên dùng bộ lọc tìm kiếm không?' },
+      good: { en: 'In the past 7 days, how many times did you use the search filter? (0, 1–2, 3–5, 6+)', vi: 'Trong 7 ngày qua, bạn đã dùng bộ lọc tìm kiếm bao nhiêu lần? (0, 1–2, 3–5, 6+)' },
+      badFlags: ['vague-frequency']
+    },
+    {
+      bad: { en: 'Would you recommend our amazing app to friends? (3 positive, 1 negative option)', vi: 'Bạn có muốn giới thiệu app tuyệt vời này cho bạn bè không? (3 mức khen, 1 mức chê)' },
+      good: { en: 'How clear were the course fee details? (1 Very unclear to 5 Very clear)', vi: 'Thông tin học phí trên trang rõ ràng tới mức nào? (1 Rất khó hiểu tới 5 Rất rõ ràng)' },
+      badFlags: ['leading-word', 'unbalanced-scale']
+    }
+  ];
+
+  const FLAG_LABELS = {
+    'leading-word': { en: 'Leading word', vi: 'Từ dẫn dắt' },
+    'double-barreled': { en: 'Double-barreled (2 topics)', vi: 'Gộp hai ý' },
+    'vague-frequency': { en: 'Vague frequency', vi: 'Tần suất mơ hồ' },
+    'unbalanced-scale': { en: 'Unbalanced scale', vi: 'Thang đo lệch' }
+  };
+
+  const QUIZ = [
+    {
+      id: 'q1',
+      en: '1. During a 15-minute observation, your classmate stares at the screen for 4 seconds looking for the coupon field. What should you do?',
+      vi: '1. Trong buổi quan sát 15 phút, bạn cùng lớp khựng lại 4 giây để tìm ô mã giảm giá. Bạn nên làm gì?',
+      opts: [
+        { k: 'a', en: 'Point directly to the field so the test stays fast.', vi: 'Chỉ thẳng vào ô nhập để buổi test đi nhanh.' },
+        { k: 'b', en: 'Stay quiet, log the timestamped pause (over 3 s), and only help if they stay stuck for 20–30 seconds.', vi: 'Giữ im lặng, ghi lại mốc giờ chỗ khựng (quá 3 giây) và chỉ giúp nếu họ kẹt cứng 20–30 giây.' },
+        { k: 'c', en: 'Explain your CSS layout choice so they understand the page.', vi: 'Giải thích lý do bạn chia bố cục như vậy để họ hiểu.' }
+      ],
+      ans: 'b',
+      expEn: 'Silence exposes where the UI is unclear; stepping in erases the bug.',
+      expVi: 'Khoảng lặng làm lộ chỗ giao diện mờ nghĩa; nhảy vào chỉ giúp sẽ xoá mất bằng chứng.'
+    },
+    {
+      id: 'q2',
+      en: '2. Which survey question avoids leading wording, vague time frames, and double-barreled topics?',
+      vi: '2. Câu hỏi khảo sát nào tránh được từ dẫn dắt, mốc thời gian mơ hồ và lỗi gộp hai ý?',
+      opts: [
+        { k: 'a', en: 'How fast and helpful was our new checkout screen?', vi: 'Màn thanh toán mới của tụi mình nhanh và hữu ích tới mức nào?' },
+        { k: 'b', en: 'How often do you have trouble registering?', vi: 'Bạn có thường xuyên gặp rắc rối khi đăng ký không?' },
+        { k: 'c', en: 'In the past 7 days, how many times did you abandon registration before paying?', vi: 'Trong 7 ngày qua, có bao nhiêu lần bạn dừng đăng ký trước bước thanh toán?' }
+      ],
+      ans: 'c',
+      expEn: 'Concrete 7-day window, neutral wording, single topic.',
+      expVi: 'Khung 7 ngày cụ thể, câu chữ trung lập và chỉ hỏi đúng một ý.'
+    },
+    {
+      id: 'q3',
+      en: '3. Analytics shows a 33.3% drop on Step 2 and 72 dead clicks on .promo-pill. What should you do next?',
+      vi: '3. Analytics báo rụng 33,3% ở Bước 2 và 72 dead click lên .promo-pill. Bước tiếp theo hợp lý nhất là gì?',
+      opts: [
+        { k: 'a', en: 'Watch 2 to 3 real users attempt Step 2 to confirm why they click it, then remove the fake button styling or make it interactive.', vi: 'Quan sát 2 đến 3 người thật làm Bước 2 để xác nhận lý do họ bấm nhầm, rồi bỏ dáng nút giả hoặc biến nó thành nút thật.' },
+        { k: 'b', en: 'Delete Step 2 completely without watching anyone.', vi: 'Xoá hẳn Bước 2 mà không cần xem ai dùng thử.' },
+        { k: 'c', en: 'Add 40 more click events to every paragraph on the site.', vi: 'Gắn thêm 40 sự kiện theo dõi lên mọi đoạn văn trên trang.' }
+      ],
+      ans: 'a',
+      expEn: 'Analytics shows where friction clusters; observation confirms why before you edit CSS.',
+      expVi: 'Analytics chỉ ra nơi có vấn đề, còn quan sát xác nhận nguyên nhân gốc trước khi sửa CSS.'
+    },
+    {
+      id: 'q4',
+      en: '4. Before enabling a session replay script on a registration page, which privacy setup is required?',
+      vi: '4. Trước khi bật script session replay trên trang đăng ký, cấu hình quyền riêng tư nào là bắt buộc?',
+      opts: [
+        { k: 'a', en: 'Rely on automatic password masking; emails and names are fine to capture.', vi: 'Chỉ cần công cụ tự che mật khẩu; email và họ tên cứ để quay lại bình thường.' },
+        { k: 'b', en: 'Enable input masking in config, mask rendered PII with your tool\'s selector, exclude payment/password routes, and get consent before recording.', vi: 'Bật che toàn bộ input trong cấu hình công cụ, che vùng chữ PII bằng selector của công cụ, không ghi trang thanh toán/mật khẩu và xin đồng ý trước khi ghi.' },
+        { k: 'c', en: 'Keep replay videos forever so you never lose historical clicks.', vi: 'Lưu video replay vĩnh viễn để không bao giờ mất dữ liệu cũ.' }
+      ],
+      ans: 'b',
+      expEn: 'Inputs AND rendered PII (like summary names) leak unless masked via your tool config, and payment/password routes should not be recorded.',
+      expVi: 'Cả ô nhập lẫn chữ PII hiển thị trên trang đều có thể rò rỉ nếu không cấu hình che bằng công cụ, và trang nhập thẻ/mật khẩu không nên ghi lại.'
+    }
+  ];
+
+  const renderWorkbench = () => {
+    const broken = state.mode === 'broken';
+    UX.$('#btn-broken').setAttribute('aria-pressed', String(broken));
+    UX.$('#btn-fixed').setAttribute('aria-pressed', String(!broken));
+    UX.$('#lens-normal').setAttribute('aria-pressed', String(state.lens === 'normal'));
+    UX.$('#lens-heat').setAttribute('aria-pressed', String(state.lens === 'heat'));
+    UX.$('#lens-replay').setAttribute('aria-pressed', String(state.lens === 'replay'));
+
+    UX.$('#app-step').textContent = UX.t('Step 2 of 4 · Details & promo', 'Bước 2/4 · Thông tin và mã giảm');
+
+    const promo = UX.$('#promo-trigger');
+    if (broken) {
+      promo.className = 'promo-xau';
+      promo.textContent = UX.t('Student discount 20%', 'Ưu đãi sinh viên 20%');
+      promo.removeAttribute('disabled');
+    } else {
+      promo.className = 'promo-tot';
+      promo.textContent = UX.t('Student discount: enter code SV20 in the box below for 20% off.', 'Ưu đãi sinh viên: nhập mã SV20 vào ô bên dưới để giảm 20%.');
+      promo.removeAttribute('disabled');
+    }
+
+    const applyBtn = UX.$('#demo-apply');
+    if (broken) {
+      applyBtn.removeAttribute('aria-busy');
+      applyBtn.className = 'btn-xau';
+      applyBtn.innerHTML = '<span class="btn-xau-mat">' + UX.t('Apply (28px visual)', 'Áp mã (nhìn 28px)') + '</span>';
+    } else {
+      applyBtn.className = '';
+      if (state.applyBusy) {
+        applyBtn.setAttribute('aria-busy', 'true');
+        applyBtn.textContent = UX.t('Checking...', 'Đang kiểm tra...');
+      } else {
+        applyBtn.removeAttribute('aria-busy');
+        applyBtn.textContent = UX.t('Apply code (44px)', 'Áp mã giảm (44px)');
+      }
+    }
+
+    const baseDead = broken ? 72 : 3;
+    const baseDeadSess = broken ? 50 : 3;
+    const baseRage = broken ? 31 : 2;
+    const deadNow = baseDead + state.userDead;
+    const deadSessNow = Math.min(108, baseDeadSess + (state.userDead > 0 ? 1 : 0));
+    const rageNow = Math.min(108, baseRage + (state.userRage > 0 ? 1 : 0));
+    const conv = broken ? 54.2 : 84.2;
+    const medSec = broken ? 40.0 : 16.5;
+
+    const heatOn = state.lens === 'heat';
+    const hp = UX.$('#heat-promo');
+    const ha = UX.$('#heat-apply');
+    hp.classList.toggle('hidden', !heatOn);
+    ha.classList.toggle('hidden', !heatOn);
+    hp.className = 'heat-tag' + (heatOn ? (broken ? '' : ' ok') : ' hidden');
+    ha.className = 'heat-tag' + (heatOn ? (broken ? '' : ' ok') : ' hidden');
+    hp.textContent = UX.t(`${fmtNum(deadNow)} dead clicks (${fmtPct((deadSessNow / 108) * 100)} sessions)`, `${fmtNum(deadNow)} dead click (${fmtPct((deadSessNow / 108) * 100)} phiên)`);
+    ha.textContent = UX.t(`${fmtNum(rageNow)} rage sessions (${fmtPct((rageNow / 108) * 100)})`, `${fmtNum(rageNow)} phiên rage (${fmtPct((rageNow / 108) * 100)})`);
+
+    const replayOn = state.lens === 'replay';
+    UX.$('#mask-controls').classList.toggle('hidden', !replayOn);
+
+    const piiDefs = [
+      { key: 'email', el: '#val-email', raw: 'linh.tran@uni.edu.vn' },
+      { key: 'phone', el: '#val-phone', raw: '0912345678' },
+      { key: 'card', el: '#val-card', raw: '4242-4242-4242-1111' },
+      { key: 'name', el: '#val-name', raw: 'Tran Gia Linh' }
+    ];
+    let exposed = 0;
+    for (const item of piiDefs) {
+      const masked = state.masks[item.key];
+      if (!masked) exposed++;
+      const box = UX.$(item.el);
+      const cb = UX.$(`input[data-mask="${item.key}"]`);
+      if (cb) cb.checked = masked;
+      if (replayOn) {
+        box.textContent = masked ? '[MASKED]' : item.raw;
+        box.className = 'field-val ' + (masked ? 'safe' : 'leak');
+      } else {
+        box.textContent = item.raw;
+        box.className = 'field-val';
+      }
+    }
+
+    const baseFee = state.discountApplied ? 960000 : 1200000;
+    UX.$('#fee-display').textContent = fmtMoney(baseFee);
+
+    const mConv = UX.$('#m-conv');
+    mConv.textContent = fmtPct(conv);
+    mConv.className = 'metric-v ' + (broken ? 'bad' : 'good');
+
+    const mDead = UX.$('#m-dead');
+    mDead.textContent = fmtNum(deadNow);
+    mDead.className = 'metric-v ' + (deadNow > 10 ? 'bad' : 'good');
+
+    const mRage = UX.$('#m-rage');
+    mRage.textContent = fmtNum(rageNow);
+    mRage.className = 'metric-v ' + (rageNow > 5 ? 'bad' : 'good');
+
+    const mPii = UX.$('#m-pii');
+    mPii.textContent = `${fmtNum(exposed)} / ${fmtNum(4)}`;
+    mPii.className = 'metric-v ' + (exposed > 0 ? 'bad' : 'good');
+
+    UX.$('#metrics-note').textContent = broken
+      ? UX.t('Simulated baseline (120 synthetic sessions from Step 3 script).', 'Số liệu giả lập trước khi sửa (120 phiên giả lập từ script Bước 3).')
+      : UX.t('Illustrative post-fix numbers (hypothetical example, not measured results).', 'Số giả định minh hoạ sau khi sửa (chưa phải kết quả đo thật).');
+
+    UX.$('#median-time').textContent = broken
+      ? UX.t(`Median Step 2 (simulated): ${fmtNum(medSec, 1)} s`, `Trung vị Bước 2 (giả lập): ${fmtNum(medSec, 1)} giây`)
+      : UX.t(`Median Step 2 (illustrative): ${fmtNum(medSec, 1)} s`, `Trung vị Bước 2 (giả định): ${fmtNum(medSec, 1)} giây`);
+
+    const banner = UX.$('#status-banner');
+    if (replayOn && exposed > 0) {
+      banner.className = 'ket hong';
+      banner.textContent = UX.t(`Privacy alert: ${fmtNum(exposed)} of 4 PII ${exposed === 1 ? 'field is' : 'fields are'} captured unmasked in session replay. Toggle the mask checkboxes in the preview panel until Exposed PII reaches 0 / 4.`, `Cảnh báo riêng tư: ${fmtNum(exposed)} trên 4 trường PII đang bị ghi thô trong session replay. Hãy bật các ô che ở khung giao diện tới khi số trường lộ về 0 / 4.`);
+    } else if (replayOn && exposed === 0) {
+      banner.className = 'ket';
+      banner.textContent = UX.t('Privacy check passed: 0 / 4 PII fields exposed. Non-PII controls like course track remain visible for UX debugging.', 'Kiểm tra riêng tư đạt: 0 / 4 trường PII bị lộ. Ô chọn không nhạy cảm như lộ trình học vẫn hiện để gỡ lỗi UX.');
+    } else if (broken) {
+      banner.className = 'ket hong';
+      banner.textContent = UX.t('Broken UI active: click the green promo pill or triple-click Apply to trigger live dead clicks and rage clicks.', 'Đang ở giao diện hỏng: thử bấm thẻ ưu đãi xanh hoặc bấm dồn 3 lần nút Áp mã để thấy dead click và rage click nhảy số thật.');
+    } else if (exposed === 0) {
+      banner.className = 'ket';
+      banner.textContent = UX.t('Fixed UI active: static promo note removes false signifier, 44px Apply shows busy feedback, and all 4 PII fields are masked.', 'Đang ở giao diện đã sửa: chữ tĩnh bỏ dấu hiệu nút giả, nút Áp mã 44px có phản hồi đang xử lý, và cả 4 trường PII đang được che.');
+    } else {
+      banner.className = 'ket luu-y';
+      banner.textContent = UX.t(`Fixed UI active: promo note and 44px Apply are fixed, but ${fmtNum(exposed)} of 4 PII ${exposed === 1 ? 'field is' : 'fields are'} currently unmasked. Open Replay & PII to mask them.`, `Đang ở giao diện đã sửa: thẻ ưu đãi và nút 44px đã ổn, nhưng ${fmtNum(exposed)} trên 4 trường PII hiện chưa được che. Mở Replay và PII để che lại.`);
+    }
+
+    const logEl = UX.$('#obs-log');
+    if (!state.logs.length) {
+      logEl.innerHTML = '<li><span class="log-time">00:00</span><span class="phu">' + UX.t('Press "Play 1 session" or click elements on the left to record timestamped observations.', 'Bấm "Phát 1 phiên" hoặc bấm thử giao diện bên trái để ghi nhật ký theo mốc giờ.') + '</span></li>';
+    } else {
+      logEl.innerHTML = state.logs.map((l) => `<li><span class="log-time">${l.time}</span><span>${UX.lang === 'vi' ? l.vi : l.en}</span></li>`).join('');
+    }
+  };
+
+  const renderSurvey = () => {
+    let totalIssues = 0;
+    const list = UX.$('#survey-list');
+    list.innerHTML = SURVEY_DATA.map((q, idx) => {
+      const fixed = state.surveyFixed[idx];
+      const flags = fixed ? [] : q.badFlags;
+      totalIssues += flags.length;
+      const flagHtml = flags.length
+        ? flags.map((f) => `<span class="flag">${UX.lang === 'vi' ? FLAG_LABELS[f].vi : FLAG_LABELS[f].en}</span>`).join('')
+        : `<span class="flag ok">${UX.t('0 bias issues', '0 lỗi dẫn dắt')}</span>`;
+      return `<div class="survey-item">
+        <div class="survey-top">
+          <strong>${UX.t('Question ' + (idx + 1), 'Câu ' + (idx + 1))}</strong>
+          <div class="hang-nut">
+            <button type="button" data-sv="${idx}" data-val="bad" aria-pressed="${!fixed}">${UX.t('Biased', 'Bị lệch')}</button>
+            <button type="button" data-sv="${idx}" data-val="good" aria-pressed="${fixed}">${UX.t('Neutral', 'Trung lập')}</button>
+          </div>
+        </div>
+        <p style="margin:0">${UX.lang === 'vi' ? (fixed ? q.good.vi : q.bad.vi) : (fixed ? q.good.en : q.bad.en)}</p>
+        <div class="flags">${flagHtml}</div>
+      </div>`;
+    }).join('');
+
+    const allFixed = state.surveyFixed.every(Boolean);
+    const allBad = state.surveyFixed.every((v) => !v);
+    UX.$('#sv-all-bad').setAttribute('aria-pressed', String(allBad));
+    UX.$('#sv-all-good').setAttribute('aria-pressed', String(allFixed));
+
+    const mins = (state.surveyCount * 24) / 60;
+    UX.$('#q-count-out').textContent = UX.t(`${fmtNum(state.surveyCount)} questions (~${fmtNum(mins, 1)} min, est. 24 s/Q)`, `${fmtNum(state.surveyCount)} câu (~${fmtNum(mins, 1)} phút, giả định 24 giây/câu)`);
+    UX.$('#sv-summary').textContent = UX.t(`Bias flags (3 sample Qs): ${fmtNum(totalIssues)}`, `Lỗi dẫn dắt (3 câu mẫu): ${fmtNum(totalIssues)}`);
+
+    const note = UX.$('#sv-length-note');
+    if (state.surveyCount < 5) {
+      note.className = totalIssues > 0 ? 'ket hong' : 'ket luu-y';
+      note.textContent = UX.t(
+        `At ${fmtNum(state.surveyCount)} questions (~${fmtNum(mins, 1)} min, assuming 24 s per question), this is below the 5–7 rule of thumb and may miss key context${totalIssues > 0 ? `, plus ${fmtNum(totalIssues)} bias flags remain in the 3 sample prompts` : ''}. Only the 3 sample prompts below are linted here.`,
+        `Với ${fmtNum(state.surveyCount)} câu (~${fmtNum(mins, 1)} phút, ước tính giả định 24 giây mỗi câu), khảo sát ít hơn khoảng gợi ý 5–7 câu và dễ thiếu ngữ cảnh${totalIssues > 0 ? `, kèm ${fmtNum(totalIssues)} lỗi câu chữ ở 3 câu mẫu` : ''}. Lưu ý: ở đây chỉ rà 3 câu mẫu bên dưới.`
+      );
+    } else if (state.surveyCount > 7) {
+      note.className = 'ket luu-y';
+      note.textContent = UX.t(
+        `Assuming 24 s per question (~${fmtNum(mins, 1)} min for ${fmtNum(state.surveyCount)} questions), longer surveys are easy to abandon. Trim to 5–7 focused questions (~2–3 min); only the 3 sample prompts below are linted here.`,
+        `Ước tính giả định 24 giây mỗi câu (~${fmtNum(mins, 1)} phút cho ${fmtNum(state.surveyCount)} câu); khảo sát dài dễ bị bỏ dở. Nên rút gọn còn 5–7 câu trọng tâm (khoảng 2–3 phút); ở đây chỉ rà 3 câu mẫu bên dưới.`
+      );
+    } else if (totalIssues > 0) {
+      note.className = 'ket hong';
+      note.textContent = UX.t(
+        `Good length (${fmtNum(state.surveyCount)} questions, ~${fmtNum(mins, 1)} min at 24 s/question), but ${fmtNum(totalIssues)} wording issues in the 3 sample prompts still skew responses. Toggle each sample to Neutral to see the fix.`,
+        `Độ dài ổn (${fmtNum(state.surveyCount)} câu, ~${fmtNum(mins, 1)} phút theo giả định 24 giây/câu), nhưng vẫn còn ${fmtNum(totalIssues)} lỗi câu chữ ở 3 câu mẫu làm méo kết quả. Thử chuyển từng câu mẫu sang Trung lập để so.`
+      );
+    } else {
+      note.className = 'ket';
+      note.textContent = UX.t(
+        `Good length (${fmtNum(state.surveyCount)} questions, ~${fmtNum(mins, 1)} min at 24 s/question) and 0 bias flags across the 3 sample prompts below. Review the remaining ${fmtNum(state.surveyCount - 3)} question(s) by hand before sending.`,
+        `Độ dài ổn (${fmtNum(state.surveyCount)} câu, ~${fmtNum(mins, 1)} phút theo giả định 24 giây/câu) và 0 lỗi lệch trên 3 câu mẫu bên dưới. Nhớ tự rà thêm ${fmtNum(state.surveyCount - 3)} câu còn lại trước khi gửi.`
+      );
+    }
+  };
+
+  const renderQuiz = () => {
+    const container = UX.$('#quiz-list');
+    container.innerHTML = QUIZ.map((q) => {
+      const chosen = state.quizAnswers[q.id];
+      const optsHtml = q.opts.map((o) => {
+        const checked = chosen === o.k ? ' checked' : '';
+        return `<label class="quiz-opt"><input type="radio" name="${q.id}" value="${o.k}"${checked}><span>${UX.lang === 'vi' ? o.vi : o.en}</span></label>`;
+      }).join('');
+      let fbHtml = '';
+      if (state.quizGraded) {
+        const ok = chosen === q.ans;
+        fbHtml = `<div class="quiz-fb ${ok ? 'ok' : 'bad'}">${UX.lang === 'vi' ? (ok ? 'Đúng. ' : 'Chưa đúng. ') + q.expVi : (ok ? 'Correct. ' : 'Not quite. ') + q.expEn}</div>`;
+      }
+      return `<fieldset class="quiz-q"><legend>${UX.lang === 'vi' ? q.vi : q.en}</legend>${optsHtml}${fbHtml}</fieldset>`;
+    }).join('');
+
+    const resEl = UX.$('#quiz-result');
+    if (!state.quizGraded) {
+      resEl.classList.add('hidden');
+      return;
+    }
+    const score = QUIZ.filter((q) => state.quizAnswers[q.id] === q.ans).length;
+    resEl.classList.remove('hidden');
+    resEl.className = score === QUIZ.length ? 'ket' : 'ket hong';
+    resEl.textContent = UX.t(
+      `Score: ${fmtNum(score)} / ${fmtNum(QUIZ.length)}. ${score === QUIZ.length ? 'All four research calls are solid.' : 'Review the highlighted explanations above and try again.'}`,
+      `Điểm: ${fmtNum(score)} / ${fmtNum(QUIZ.length)}. ${score === QUIZ.length ? 'Cả bốn quyết định nghiên cứu đều chuẩn.' : 'Đọc lại giải thích ở từng câu phía trên rồi thử lại nhé.'}`
+    );
+  };
+
+  const piiStepLog = () => {
+    const exposed = ['email', 'phone', 'card', 'name'].filter((k) => !state.masks[k]).length;
+    if (exposed === 0) {
+      return {
+        en: 'Entered checkout details; all 4 PII fields captured as [MASKED].',
+        vi: 'Điền thông tin đăng ký; cả 4 trường PII đều ghi thành [MASKED].'
+      };
+    }
+    if (exposed === 4) {
+      return {
+        en: 'Typed email, phone, card, and name; unmasked replay logged 4/4 raw PII fields.',
+        vi: 'Nhập email, điện thoại, số thẻ và họ tên; replay chưa che đã ghi thô 4/4 trường PII.'
+      };
+    }
+    return {
+      en: `Entered checkout details; replay masked ${4 - exposed}/4 PII fields and leaked ${exposed}/4.`,
+      vi: `Điền thông tin đăng ký; replay chỉ che ${4 - exposed}/4 trường PII và để lộ ${exposed}/4.`
+    };
+  };
+
+  const playSession = () => {
+    stopPlay();
+    state.logs = [];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const steps = state.mode === 'broken' ? [
+      { t: '00:04', spot: '#spot-promo', en: 'Paused 4.2 s looking at the green Student discount badge.', vi: 'Khựng lại 4,2 giây nhìn vào thẻ Ưu đãi sinh viên màu xanh.' },
+      { t: '00:09', spot: '#spot-promo', en: 'Clicked static .promo-pill twice; no price change (dead click).', vi: 'Bấm 2 lần vào .promo-pill tĩnh; học phí không đổi (dead click).' },
+      { t: '00:16', spot: '#spot-coupon', en: 'Typed SV20, triple-clicked Apply (28px visual, 44px demo tap area) in 0.9 s (rage click).', vi: 'Gõ SV20, bấm dồn 3 phát vào nút Áp mã (phần nhìn 28px, vùng bấm 44px trên trang học) trong 0,9 giây (rage click).' },
+      { t: '00:24', spot: '#spot-fields', dynamic: piiStepLog },
+      { t: '00:31', spot: '#spot-total', en: 'Closed tab before payment (Step 2 to Step 3 drop-off).', vi: 'Đóng tab trước bước thanh toán (rơi phễu từ Bước 2 sang Bước 3).' }
+    ] : [
+      { t: '00:04', spot: '#spot-promo', en: 'Read static promo note in 2.1 s; did not click it (0 dead clicks).', vi: 'Đọc thông báo tĩnh trong 2,1 giây; không bấm nhầm (0 dead click).' },
+      { t: '00:08', spot: '#spot-coupon', en: 'Entered SV20 and tapped 44px Apply once; saw busy state and confirmation.', vi: 'Nhập SV20 và bấm nút Áp mã 44px một lần; thấy trạng thái đang kiểm tra và xác nhận.' },
+      { t: '00:14', spot: '#spot-fields', dynamic: piiStepLog },
+      { t: '00:19', spot: '#spot-total', en: 'Clicked Continue with updated total fee and finished Step 4.', vi: 'Bấm Tiếp tục với học phí đã giảm và hoàn tất Bước 4.' }
+    ];
+
+    const resolveStep = (s) => (s.dynamic ? { t: s.t, spot: s.spot, ...s.dynamic() } : s);
+
+    if (reduced) {
+      steps.forEach((raw) => { const s = resolveStep(raw); addLog(s.t, s.en, s.vi); });
+      const lastSpot = UX.$(steps[steps.length - 1].spot);
+      if (lastSpot) lastSpot.classList.add('active-spot');
+      renderWorkbench();
+      return;
+    }
+
+    let i = 0;
+    const tick = () => {
+      clearHighlight();
+      if (i >= steps.length) { state.playTimer = null; return; }
+      const s = resolveStep(steps[i++]);
+      const el = UX.$(s.spot);
+      if (el) el.classList.add('active-spot');
+      addLog(s.t, s.en, s.vi);
+      renderWorkbench();
+      state.playTimer = setTimeout(tick, 950);
+    };
+    tick();
+  };
+
+  addEventListener('DOMContentLoaded', () => {
+    UX.$('#btn-broken').addEventListener('click', () => {
+      stopPlay();
+      clearApplyBusy();
+      state.mode = 'broken';
+      state.userDead = 0;
+      state.userRage = 0;
+      state.applyClicks = [];
+      state.discountApplied = false;
+      state.masks = { email: false, phone: false, card: false, name: false };
+      state.logs = [];
+      UX.$('#coupon-msg').textContent = '';
+      renderWorkbench();
+    });
+
+    UX.$('#btn-fixed').addEventListener('click', () => {
+      stopPlay();
+      clearApplyBusy();
+      state.mode = 'fixed';
+      state.userDead = 0;
+      state.userRage = 0;
+      state.applyClicks = [];
+      state.discountApplied = false;
+      state.masks = { email: true, phone: true, card: true, name: true };
+      state.logs = [];
+      UX.$('#coupon-msg').textContent = '';
+      renderWorkbench();
+    });
+
+    ['normal', 'heat', 'replay'].forEach((lens) => {
+      UX.$('#lens-' + lens).addEventListener('click', () => {
+        state.lens = lens;
+        renderWorkbench();
+      });
+    });
+
+    UX.$('#btn-play').addEventListener('click', playSession);
+    UX.$('#btn-reset').addEventListener('click', () => {
+      stopPlay();
+      clearApplyBusy();
+      state.userDead = 0;
+      state.userRage = 0;
+      state.applyClicks = [];
+      state.discountApplied = false;
+      state.logs = [];
+      state.startTime = Date.now();
+      UX.$('#coupon-msg').textContent = '';
+      renderWorkbench();
+    });
+
+    UX.$('#promo-trigger').addEventListener('click', () => {
+      if (state.mode === 'broken') {
+        state.userDead++;
+        addLog(nowStamp(), 'Dead click on static .promo-pill (nothing happened).', 'Dead click vào .promo-pill tĩnh (không có gì xảy ra).');
+        UX.$('#coupon-msg').textContent = UX.t('Nothing happened: .promo-pill is a static badge styled like a button.', 'Không có gì xảy ra: .promo-pill là nhãn tĩnh nhưng lại mang dáng nút.');
+        renderWorkbench();
+      }
+    });
+
+    UX.$('#demo-apply').addEventListener('click', () => {
+      const code = UX.$('#coupon-input').value.trim().toUpperCase();
+      if (state.mode === 'broken') {
+        const now = Date.now();
+        state.applyClicks = state.applyClicks.filter((t) => now - t <= 1200);
+        state.applyClicks.push(now);
+        if (state.applyClicks.length >= 3) {
+          state.userRage++;
+          state.applyClicks = [];
+          addLog(nowStamp(), 'Rage click on #apply-coupon (3 rapid clicks, no busy indicator).', 'Rage click trên #apply-coupon (3 cú bấm dồn, không có trạng thái đang xử lý).');
+          UX.$('#coupon-msg').textContent = UX.t('Rage click detected! With no busy feedback, users hammer the button.', 'Phát hiện rage click! Thiếu phản hồi đang xử lý làm người dùng bấm dồn liên tục.');
+        } else {
+          addLog(nowStamp(), 'Clicked simulated 28px Apply button (44px tap area kept for demo a11y); UI stayed silent.', 'Bấm nút Áp mã mô phỏng (phần nhìn 28px, giữ vùng bấm 44px cho trang học); giao diện im lặng không phản hồi.');
+          UX.$('#coupon-msg').textContent = UX.t('No immediate feedback shown (click rapidly 3 times to simulate frustration).', 'Không hiện phản hồi ngay (thử bấm dồn 3 lần nhanh để mô phỏng sự sốt ruột).');
+        }
+        renderWorkbench();
+      } else {
+        if (state.applyBusy) return;
+        state.applyBusy = true;
+        UX.$('#coupon-msg').textContent = UX.t('Checking code...', 'Đang kiểm tra mã...');
+        renderWorkbench();
+        state.applyTimer = setTimeout(() => {
+          state.applyBusy = false;
+          state.applyTimer = null;
+          if (code === 'SV20') {
+            state.discountApplied = true;
+            addLog(nowStamp(), 'Applied SV20 after busy check; fee updated by 20%.', 'Áp mã SV20 sau trạng thái đang kiểm tra; học phí giảm 20%.');
+            UX.$('#coupon-msg').textContent = UX.t('Code SV20 applied: 20% student discount active.', 'Đã áp mã SV20: giảm 20% học phí sinh viên.');
+          } else {
+            addLog(nowStamp(), 'Entered unknown code; saw clear error message.', 'Nhập mã chưa hợp lệ; hiện thông báo lỗi rõ ràng.');
+            UX.$('#coupon-msg').textContent = UX.t('Code not found. Try SV20.', 'Không tìm thấy mã. Thử nhập SV20.');
+          }
+          renderWorkbench();
+        }, 600);
+      }
+    });
+
+    UX.$('#btn-continue').addEventListener('click', () => {
+      addLog(nowStamp(), 'Clicked Continue to payment.', 'Bấm Tiếp tục thanh toán.');
+      renderWorkbench();
+    });
+
+    UX.$$('input[data-mask]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        state.masks[cb.dataset.mask] = cb.checked;
+        renderWorkbench();
+      });
+    });
+
+    UX.$('#btn-mask-all').addEventListener('click', () => {
+      state.masks = { email: true, phone: true, card: true, name: true };
+      renderWorkbench();
+    });
+
+    UX.$('#survey-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-sv]');
+      if (!btn) return;
+      state.surveyFixed[Number(btn.dataset.sv)] = btn.dataset.val === 'good';
+      renderSurvey();
+    });
+
+    UX.$('#sv-all-bad').addEventListener('click', () => { state.surveyFixed = [false, false, false]; renderSurvey(); });
+    UX.$('#sv-all-good').addEventListener('click', () => { state.surveyFixed = [true, true, true]; renderSurvey(); });
+    UX.$('#q-count').addEventListener('input', (e) => { state.surveyCount = Number(e.target.value); renderSurvey(); });
+
+    UX.$('#quiz-list').addEventListener('change', (e) => {
+      if (e.target.name) state.quizAnswers[e.target.name] = e.target.value;
+    });
+
+    UX.$('#quiz-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.quizGraded = true;
+      renderQuiz();
+    });
+
+    UX.$('#quiz-reset').addEventListener('click', () => {
+      state.quizAnswers = {};
+      state.quizGraded = false;
+      renderQuiz();
+    });
+
+    const redrawAll = () => { renderWorkbench(); renderSurvey(); renderQuiz(); };
+    UX.khiDoiTieng(redrawAll);
+    redrawAll();
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,273 @@
+<span class="eyebrow">Chapter 2 · Lesson 2.3</span>
+<h2>Synthesis: affinity maps, personas and jobs to be done</h2>
+<p class="lead">After this lesson, you will group notes into an affinity map ranked by distinct users, write a persona backed by participant IDs, and draft Jobs to be Done statements that guide your UI. Five honest interviews still fail if you code for one loud quote.</p>
+
+<h3>Four pages of notes and one imaginary student</h3>
+<p>Suppose your team builds a course and deadline tracker. After five interviews and observations in Lessons 2.1 and 2.2, four pages of notes sit on the table with no agreement on what to code first.</p>
+<p>On Monday, a teammate invents a persona: "Minh, 21, drinks iced milk coffee, loves dark sleek apps." Seeing one participant (<code>P2</code>) ask for neon themes five times, they spend three days coding a theme switcher. Meanwhile, four of five students struggled with due dates split across LMS, Zalo, and email, and one missed a quiz worth 10% of the grade.</p>
+<p><strong>Synthesis</strong> turns raw notes into verified patterns before you open Figma or React. Think of sorting a week of grocery receipts by item to see what your kitchen keeps running out of, instead of buying a new spice because one guest praised it.</p>
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Atomic notes</span><span class="lz-d">One observation per card tagged <code>P1</code>–<code>P5</code>.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Affinity map</span><span class="lz-d">Group by behavior and rank by users.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Persona &amp; JTBD</span><span class="lz-d">Verified constraints and Job Stories.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">UI decisions</span><span class="lz-d">Feed Lesson 2.4 and cut unbacked widgets.</span></div>
+</div>
+
+<h3>Step 1: Affinity mapping (group bottom-up, count distinct users)</h3>
+<p>An <strong>affinity map</strong> groups notes into behavioral themes on sticky notes, FigJam, or JSON. Grouping bottom-up works like dumping laundry on the floor and sorting shirts, pants, and socks before labeling piles, instead of using pre-labeled "Monday" and "Tuesday" bins. Counting distinct users works like a class vote: one hand raised five times is still one vote, while four classmates raising a hand is a shared need.</p>
+<ul>
+  <li><strong>One observation under 15 words per note:</strong> log what happened with a participant ID, like <code>[P3] Missed 10% quiz posted only in announcements</code>.</li>
+  <li><strong>Build 3 to 7 top-level clusters:</strong> this range fits 4 to 8 interviews. Group similar behaviors before naming them, merging above 7 and splitting below 3.</li>
+  <li><strong>Rank by participant reach:</strong> count <strong>participant reach</strong> (distinct users in a cluster) instead of raw mentions. In a 5-user study, 3 or more users is priority, 2 users is watch, and you flag single-user bias if a cluster has only 1 person or one person supplies over <strong>50%</strong> of its notes.</li>
+</ul>
+<p>Save this script as <code>synthesize.mjs</code> to group <code>notes.json</code>, flag single-user bias, and rank by unique participants:</p>
+<pre><code class="language-js">import fs from 'node:fs';
+const notes = JSON.parse(fs.readFileSync('notes.json', 'utf8'));
+const total = new Set(notes.map((n) =&gt; n.p)).size;
+const groups = new Map();
+for (const n of notes) {
+  if (!groups.has(n.cluster)) groups.set(n.cluster, { cluster: n.cluster, count: 0, people: new Set(), byP: {} });
+  const g = groups.get(n.cluster);
+  g.count += 1; g.people.add(n.p); g.byP[n.p] = (g.byP[n.p] || 0) + 1;
+}
+const ranked = [...groups.values()].sort((a, b) =&gt; b.people.size - a.people.size || b.count - a.count);
+for (const g of ranked) {
+  const reach = g.people.size, pct = Math.round((reach / total) * 100);
+  const maxOne = Math.max(...Object.values(g.byP));
+  const flag = reach &lt; 2 || maxOne / g.count &gt; 0.5 ? ' [BIAS]' : '';
+  const tier = reach &gt;= 3 ? 'PRIORITY' : reach === 2 ? 'WATCH' : 'DROP/PARK';
+  console.log(`${g.cluster}: users=${reach}/${total} (${pct}%) notes=${g.count} -&gt; ${tier}${flag}`);
+}</code></pre>
+<p>On 18 notes from 5 students, raw counts push custom dark themes to the top. Yet only 1 of 5 students (20%) asked for it, so ranking by distinct users drops it to the bottom; the script also adds a bias flag. Two 4-of-5 blockers (80%: split deadlines and unclear ownership) jump to the top, followed by mobile checks and buried PDF rubrics. The full output sits in "Numbers for the curious" below.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: grouping by interview questions.</strong> Columns named "Q1" and "Q2" copy your script while the same pain appears at different times. Hide question numbers and group strictly by behavior.</p></div>
+
+<h3>Step 2: Personas backed by evidence, not demographics</h3>
+<p>Developers dislike marketing <strong>personas</strong> full of stock photos, ages, and coffee habits because none of those details change a component. A <strong>behavioral persona</strong> summarizes verified patterns, like the spec sheet for a kitchen you are fitting with shelves: you need to know which hand the cook favors and where pots collide, not what music they stream.</p>
+<ul>
+  <li><strong>Keep 1 to 3 personas max:</strong> small teams usually need one primary and at most one secondary persona.</li>
+  <li><strong>At least 2 distinct participant IDs per trait:</strong> tag sources beside each line, like <code>[P1, P3, P4, P5]</code>. Cut any trait with 0 or 1 source.</li>
+  <li><strong>Keep 4 decision-driving blocks:</strong> context and device limits, main goals, recurring pains, and workarounds (screenshots, Google Sheets, phone alarms).</li>
+  <li><strong>Skip demographics unless they constrain UI:</strong> one-handed phone use on a bus or UTC deadlines change layout, favorite drinks do not.</li>
+</ul>
+<p>Audit personas like a linter. Save this script as <code>audit.mjs</code> to read <code>synthesis.json</code>, enforce the 2-participant rule, and lint Job Stories (EN and VI):</p>
+<pre><code class="language-js">import fs from 'node:fs';
+const { personas, jobs } = JSON.parse(fs.readFileSync('synthesis.json', 'utf8'));
+for (const p of personas) {
+  const backed = p.traits.filter((t) =&gt; new Set(t.participants).size &gt;= 2).length;
+  const pct = p.traits.length ? Math.round((backed / p.traits.length) * 100) : 0;
+  const verdict = p.traits.length &gt; 0 &amp;&amp; backed === p.traits.length ? 'PASS' : 'FAIL (unbacked traits)';
+  console.log(`${p.name}: backed=${backed}/${p.traits.length} (${pct}%) -&gt; ${verdict}`);
+}
+const leak = /(?&lt;![\p{L}\p{N}])(button|dropdown|modal|sidebar|tab|dark mode|widget|calendar grid|filter bar|icon|nút|thanh bên|hộp thoại|lưới lịch|bộ lọc|chế độ tối)(?![\p{L}\p{N}])/iu;
+const vague = /(?&lt;![\p{L}\p{N}])(enjoy|be happy|feel good|nice ui|better experience|thấy thích|đẹp hơn|đẹp mắt|hài lòng|trải nghiệm tốt hơn)(?![\p{L}\p{N}])/iu;
+for (const j of jobs) {
+  const err = [];
+  if (!/^(When|Khi)\s+.{10,}/i.test(j.when)) err.push('missing situation');
+  if (!/^(I want to|tôi muốn)\s+.{8,}/i.test(j.want)) err.push('missing motivation');
+  if (leak.test(j.want)) err.push('solution leak');
+  if (!/^(so I can|để)\s+.{8,}/i.test(j.so)) err.push('missing outcome');
+  else if (vague.test(j.so)) err.push('vague outcome');
+  console.log(`${j.label}: ${err.length ? `FAIL (${err.join('; ')})` : 'PASS'}`);
+}</code></pre>
+<p>Across two persona drafts and two Job Stories, fabricated Persona A fails with 0 of 4 traits backed. Evidence-based Persona B passes at 100%, the weak Job Story fails for UI leaks and a vague outcome, and the strong story passes.</p>
+<p><strong>Now break it on purpose:</strong> once your <code>synthesis.json</code> passes, add <code>filter bar</code> to a passing Job Story's <code>want</code> field and re-run <code>node audit.mjs</code> to see it flip to <code>FAIL (solution leak)</code>. Next, set one trait's <code>participants</code> to <code>["P1", "P1"]</code> and re-run: because the script counts distinct users via <code>new Set</code>, the persona drops to <code>FAIL (unbacked traits)</code>. Restore both fields afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: confirmation-bias personas.</strong> Writing a persona after picking your favorite feature creates circular proof. Spot missing IDs and taste words like "likes sleek UI," then cut every trait under 2 sources.</p></div>
+
+<h3>Step 3: Jobs to be Done ("When..., I want to..., so I can...")</h3>
+<p>A persona names <em>whose constraints</em> matter, while <strong>Jobs to be Done (JTBD)</strong> names the progress a user "hires" your app to make. Like at a motorbike shop, saying "it stalls going uphill" lets the mechanic find the root cause, while demanding "replace the carburetor" locks in a fix before they check the spark plug or fuel filter.</p>
+<p>The <strong>Job Story</strong> format (popularized by Intercom and Alan Klement) keeps you on track:</p>
+<ul>
+  <li><strong>When [situation]:</strong> concrete trigger and context (time pressure, device, event).</li>
+  <li><strong>I want to [motivation]:</strong> desired progress with <strong>0 UI widget words</strong> (no "button," "modal," "sidebar," "tab," or "dark mode").</li>
+  <li><strong>So I can [outcome]:</strong> testable result, roughly <strong>20 to 45 words</strong> total.</li>
+</ul>
+<p>Compare both stories: weak says <em>"When I open the app, I want to click a calendar grid tab with a dark mode sidebar, so I can enjoy the UI."</em> Strong says <em>"When a lecturer posts a new quiz across LMS or group chat, I want to see what is due in the next 72 hours, soonest first, so I can submit on time without checking three apps every night."</em></p>
+<p>Good synthesis changes real CSS immediately. Compare the cluttered layout from the fabricated persona against the focused list from Job Story 2 and one-handed mobile checks:</p>
+<pre><code class="language-css">/* BEFORE: fabricated persona (theme dots + badges + 3 cramped columns) */
+.dash-bad { display: grid; grid-template-columns: 220px 1fr 220px; gap: 8px; }
+.theme-swatch { width: 28px; height: 28px; border-radius: 50%; }
+.badge-strip { display: flex; gap: 4px; font-size: 11px; }</code></pre>
+<pre><code class="language-css">/* AFTER: Job Story 2 + mobile check before class (3/5 users) */
+.deadline-list { display: grid; gap: 12px; max-width: 640px; }
+.deadline-row {
+  display: flex; justify-content: space-between; align-items: center;
+  min-height: 44px; padding: 12px 16px; border: 1px solid var(--border, #d0d5dd); border-radius: 8px;
+}
+.deadline-due { font-variant-numeric: tabular-nums; font-weight: 600; }</code></pre>
+<p>Job Story 2 cuts three unneeded widgets and locks in soonest-first sorting. Three of five students check schedules one-handed in the hallway, so rows need easy taps; the <code>44px</code> minimum follows Apple HIG (44pt) and WCAG 2.5.5 AAA (44×44px). Need a flex and grid refresher? See <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations 3.3</a>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: smuggling a widget into "I want to...".</strong> Writing "I want a multi-select dropdown" locks you into your first component before testing simpler defaults like showing only the next 72 hours. When a UI noun slips in, ask "why?" twice.</p></div>
+
+<h3>When to use what</h3>
+<p>Pick the lightest artifact that clears your team's blind spot, then carry the top problem into journey mapping in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-4-hanh-trinh">Lesson 2.4</a>.</p>
+<table>
+  <thead>
+    <tr><th>Artifact</th><th>Use when</th><th>Minimum input</th><th>Skip when</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Affinity map</strong></td><td>Finding patterns after interviews or observations</td><td>15+ atomic notes from 4 to 8 users</td><td>You only have click logs (use funnels)</td></tr>
+    <tr><td><strong>Behavioral persona</strong></td><td>Team forgets user context or device limits</td><td>Clusters with &gt;= 2 users per trait</td><td>One narrow user group is already clear</td></tr>
+    <tr><td><strong>Job Story (JTBD)</strong></td><td>Scoping features and cutting clutter</td><td>Real trigger, motivation, outcome</td><td>Fixing an obvious visual or code bug</td></tr>
+    <tr><td><strong>Severity list (Lesson 10.2)</strong></td><td>Ranking prototype defects after usability tests</td><td>Recorded task pass/fail outcomes</td><td>Still in early problem discovery</td></tr>
+  </tbody>
+</table>
+
+<h3>Interactive workbench</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🛠️</span>
+  <div class="lc-body">
+    <a class="lc-title" href="/tai-lieu/uxui/uxui-2-3-tong-hop.html?lang=en" target="_blank" rel="noopener">Open the Research Synthesis Workbench</a>
+    <span class="lc-sub">Group 14 notes, audit a persona, and complete a graded 3-step challenge.</span>
+    <ul>
+      <li>Toggle <strong>Broken</strong> vs <strong>Fixed</strong> in Affinity Map and watch #1 flip from 1/5 users (20%) to 4/5 users (80%).</li>
+      <li>Reassign two P2 notes or move P3's ownership note without switching ranking modes to watch reach and bias alerts update live.</li>
+      <li>Uncheck fabricated persona lines in <strong>Persona &amp; JTBD</strong> to watch the live UI shed clutter.</li>
+      <li>Score 3/3 in the <strong>Graded challenge</strong> tab before running the local lab.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice lab (30 minutes): synthesize real notes with a linter</strong></p>
+<p>When you finish, you will have clustered notes on disk, an evidence-backed behavioral persona, and two Job Stories passing both scripts.</p>
+<ol>
+  <li>Gather notes from Lessons 2.1 and 2.2, or run quick classmate chats on tracking deadlines or splitting group expenses.</li>
+  <li>Split observations into atomic cards in <code>notes.json</code> using the skeleton below, naming <code>cluster</code> after behavior instead of question numbers.</li>
+  <li>Run <code>synthesize.mjs</code> (Step 1) on <code>notes.json</code> to rank by distinct users and spot bias, revising group names if needed.</li>
+  <li>Fill in <code>synthesis.json</code> with one behavioral persona backed by IDs plus two Job Stories, then run <code>audit.mjs</code> (Step 2).</li>
+</ol>
+<p><code>notes.json</code> skeleton:</p>
+<pre><code class="language-json">[{"id":"N01","p":"P1","cluster":"___","text":"___"}]</code></pre>
+<p><code>synthesis.json</code> skeleton:</p>
+<pre><code class="language-json">{"personas":[{"name":"___","traits":[{"label":"___","participants":["___","___"]}]}],
+ "jobs":[{"label":"Job Story 1","when":"___","want":"___","so":"___"}]}</code></pre>
+<p><strong>Done when:</strong> <code>notes.json</code> holds at least 15 atomic notes under 15 words each. The notes come from 4 to 5 people, or at least 3 classmates from 10-minute chats each. Running <code>node synthesize.mjs</code> prints 3 to 7 behavioral clusters with no question headers. Your top two clusters each reach at least 2 distinct users. Your <code>synthesis.json</code> has one persona with 4 to 6 tagged traits plus two Job Stories, and <code>node audit.mjs</code> prints <code>PASS</code> for all three.</p>
+</div>
+
+<details>
+  <summary>Hint 1: a question back</summary>
+  <p>If you name clusters after questions, where do two people who hit the same blocker at different times end up? Is a persona trait reliable when only one person mentioned it? In a Job Story's middle clause, how do you separate user progress from a UI widget?</p>
+</details>
+
+<details>
+  <summary>Hint 2: a direction</summary>
+  <p>In <code>notes.json</code>, group matching behaviors first and name each cluster after the shared struggle. In <code>synthesis.json</code>, keep only traits backed by multiple IDs. For each Job Story, start with the trigger, state motivation with plain action verbs instead of widget names, and end with a verifiable outcome.</p>
+</details>
+
+<details>
+  <summary>Hint 3: the exact line</summary>
+  <p>Set <code>cluster</code> to a behavioral name and <code>text</code> to an observation under 15 words, like <code>"cluster":"Forgetting fronted costs"</code> and <code>"text":"Snaps receipt then forgets to share"</code>. In <code>synthesis.json</code>, set <code>name</code> to a behavioral title (like <code>"Student fronting group bills"</code>), put a trait in <code>label</code>, and list at least two distinct IDs in <code>participants</code> like <code>["P1","P2"]</code>. To pass <code>audit.mjs</code>, start <code>when</code> with <code>"When "</code> plus at least 10 chars. Start <code>want</code> with <code>"I want to "</code> plus at least 8 chars (no widget words like <code>button</code> or <code>filter bar</code>), and <code>so</code> with <code>"so I can "</code> plus at least 8 chars (no vague words like <code>enjoy</code>).</p>
+</details>
+
+<details>
+  <summary>Open after you have tried: a worked example</summary>
+  <p>Passing example on splitting group expenses across 4 students (<code>P1</code>–<code>P4</code>). Save the first block as <code>notes.json</code>, the second as <code>synthesis.json</code>, and run both scripts.</p>
+<pre><code class="language-json">[
+  {"id":"N01","p":"P1","cluster":"Forgetting fronted costs","text":"Snaps receipt then forgets to share"},
+  {"id":"N02","p":"P2","cluster":"Forgetting fronted costs","text":"Pays print shop then forgets amount"},
+  {"id":"N03","p":"P3","cluster":"Forgetting fronted costs","text":"Jots cost in drafts where it gets buried"},
+  {"id":"N04","p":"P4","cluster":"Forgetting fronted costs","text":"Asks friends to recall ride fare later"},
+  {"id":"N05","p":"P1","cluster":"Forgetting fronted costs","text":"Scrolls bank history for an old receipt"},
+  {"id":"N06","p":"P1","cluster":"Unclear who already paid","text":"Checks group chat three times for transfers"},
+  {"id":"N07","p":"P2","cluster":"Unclear who already paid","text":"Hesitates to remind friends who paid"},
+  {"id":"N08","p":"P4","cluster":"Unclear who already paid","text":"Tracks repaid names in a pinned sheet"},
+  {"id":"N09","p":"P2","cluster":"Unclear who already paid","text":"Asks group who still owes room rent"},
+  {"id":"N10","p":"P1","cluster":"Splitting uneven items","text":"Types phone math at the counter"},
+  {"id":"N11","p":"P3","cluster":"Splitting uneven items","text":"Subtracts extra dishes then sends screenshot"},
+  {"id":"N12","p":"P4","cluster":"Splitting uneven items","text":"Miscalculates drink shares for varied orders"},
+  {"id":"N13","p":"P3","cluster":"Custom receipt themes","text":"Wants playful background per dinner bill"},
+  {"id":"N14","p":"P3","cluster":"Custom receipt themes","text":"Likes cartoon stickers next to expenses"},
+  {"id":"N15","p":"P3","cluster":"Custom receipt themes","text":"Repeated theme request at the end"}
+]</code></pre>
+<pre><code class="language-json">{
+  "personas": [{"name":"Student fronting group bills","traits":[
+    {"label":"Logs fronted costs late and forgets smaller receipts","participants":["P1","P2","P3","P4"]},
+    {"label":"Uses receipt photos or sheets as workarounds","participants":["P1","P3","P4"]},
+    {"label":"Has to check back on who already paid","participants":["P1","P2","P4"]},
+    {"label":"Splits uneven items on phone right at checkout","participants":["P1","P3","P4"]}
+  ]}],
+  "jobs": [
+    {"label":"Job Story 1","when":"When I just paid lunch for four classmates","want":"I want to record the total and uneven items","so":"so I can share exact shares without forgetting"},
+    {"label":"Job Story 2","when":"When the group settles monthly costs on Sunday","want":"I want to see who paid and who still owes","so":"so I can nudge unpaid friends without scrolling chats"}
+  ]
+}</code></pre>
+</details>
+
+<details>
+  <summary>Numbers for the curious</summary>
+  <p>Output of <code>chay/1-en.mjs</code> on 18 notes from 5 students:</p>
+<div class="out">Total notes: 18 | Unique participants: 5
+
+RANKED BY RAW NOTE COUNT (misleading):
+  1. Custom dark theme &amp; accent colors    notes= 5  users=1/5 ( 20%) [BIAS: 1 person dominates]
+  2. Deadlines split across 3 portals     notes= 4  users=4/5 ( 80%)
+  3. Unclear teammate task ownership      notes= 4  users=4/5 ( 80%)
+  4. Mobile check before class            notes= 3  users=3/5 ( 60%)
+  5. PDF rubric buried inside folders     notes= 2  users=2/5 ( 40%)
+
+RANKED BY UNIQUE PARTICIPANTS (evidence-first):
+  1. Deadlines split across 3 portals     users=4/5 ( 80%)  notes= 4  -&gt; PRIORITY
+  2. Unclear teammate task ownership      users=4/5 ( 80%)  notes= 4  -&gt; PRIORITY
+  3. Mobile check before class            users=3/5 ( 60%)  notes= 3  -&gt; PRIORITY
+  4. PDF rubric buried inside folders     users=2/5 ( 40%)  notes= 2  -&gt; WATCH
+  5. Custom dark theme &amp; accent colors    users=1/5 ( 20%)  notes= 5  -&gt; DROP/PARK</div>
+  <p>Output of <code>chay/2-en.mjs</code> auditing two personas and two Job Stories:</p>
+<div class="out">PERSONA EVIDENCE AUDIT (rule: &gt;= 2 distinct participants per trait):
+  Persona A (fabricated)       backed=0/4 (  0%) -&gt; FAIL (unbacked traits)
+  Persona B (evidence-based)   backed=4/4 (100%) -&gt; PASS
+
+JOB STORY LINT (When / I want to / so I can):
+  Job Story 1 (weak)     -&gt; FAIL (solution leak in motivation; vague unmeasurable outcome)
+  Job Story 2 (strong)   -&gt; PASS</div>
+</details>
+
+<h3>At work: questions from reviewers and interviewers</h3>
+<p><strong>Q1: "Why drop a request that came up five times?"</strong><br>
+Separate mention frequency from user reach. Five mentions from one vocal user is an edge case, whereas four distinct users struggling with deadlines across three places is a shared blocker. Park the one-user idea in the backlog.</p>
+<p><strong>Q2: "How is a Job Story different from an Agile User Story?"</strong><br>
+An Agile User Story ("As a student...") centers on a role and hides context. A Job Story ("When a lecturer posts a quiz across three channels...") locks onto the trigger and outcome. Keep Agile tickets for sprint tracking, and use Job Stories to design the flow.</p>
+<p><strong>Useful sentence for sprint reviews:</strong><br>
+<code>"Five mentions came from one participant, whereas four out of five participants struggled with deadlines scattered across three places, so I recommend prioritizing that job first."</code></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">synthesis</span><span class="v">Distilling raw research notes into verified patterns for decisions.</span></div>
+  <div class="kv"><span class="k">atomic note</span><span class="v">One concrete observation under 15 words tagged with one participant ID.</span></div>
+  <div class="kv"><span class="k">affinity map</span><span class="v">Bottom-up clustering of atomic notes by shared user behavior.</span></div>
+  <div class="kv"><span class="k">participant reach</span><span class="v">Count of distinct users in a cluster, preferred over raw mentions.</span></div>
+  <div class="kv"><span class="k">behavioral persona</span><span class="v">Evidence-backed summary of constraints, goals, pains, and workarounds.</span></div>
+  <div class="kv"><span class="k">Job Story (JTBD)</span><span class="v">Three-part statement: When [situation], I want to [motivation], so I can [outcome].</span></div>
+  <div class="kv"><span class="k">solution leak</span><span class="v">Naming a UI widget inside a Job Story before exploring simpler fixes.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Split raw transcripts into atomic notes with one observation and one participant ID.</li>
+  <li>Build 3 to 7 behavioral clusters bottom-up and rank by distinct users. Flag clusters where one person exceeds 50% of notes.</li>
+  <li>Keep 1 to 3 behavioral personas. Cut any trait backed by fewer than 2 participants.</li>
+  <li>Write Job Stories with 0 UI widget words to solve the root problem with cleaner CSS.</li>
+  <li>Bring your top persona and Job Stories into journey mapping in Lesson 2.4.</li>
+</ul>
+
+<a class="link-card" href="https://www.nngroup.com" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Nielsen Norman Group (nngroup.com)</span><span class="lc-sub">Affinity Diagramming, Personas, and Jobs to be Done</span></span>
+</a>
+<a class="link-card" href="https://www.intercom.com" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">Intercom (intercom.com)</span><span class="lc-sub">Intercom on Jobs-to-be-Done and Job Story guide</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-1-phong-van">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 2.1: User interviews that do not lie</span><span class="lc-sub">Gathering honest past-behavior notes</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-2-quan-sat">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 2.2: Observation, surveys and analytics</span><span class="lc-sub">Combining observation notes with analytics</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-4-hanh-trinh">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 2.4: Journey maps and problem statements</span><span class="lc-sub">Turning top jobs into a step-by-step map</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

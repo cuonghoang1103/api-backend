@@ -1,0 +1,261 @@
+<span class="eyebrow">Chương 6 · Bài 6.3</span>
+<h2>Đồng bộ token từ Figma sang biến CSS và Tailwind</h2>
+<p class="lead">Học xong bài này, bạn xuất được design token (mã giá trị thiết kế) từ Figma sang JSON DTCG, biên dịch ra biến CSS sáng tối bằng Style Dictionary hoặc Node, nối vào Tailwind mà không hỏng độ mờ, và chặn lỗi tương phản trong CI (máy tự kiểm tra mỗi lần đẩy code). Nếu đã học <a href="/courses/tailwind-css/learn?lessonSlug=tw-6-1-mot-lop">Tailwind CSS 6.1</a> hay <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>, bạn đã biết dùng biến CSS làm theme; ở đây ta dựng nguồn tạo ra các biến đó.</p>
+
+<h3>Buổi chiều một màu thương hiệu làm lệch bốn trang</h3>
+<p>Chiều thứ Sáu sắp phát hành, designer đổi màu chính trong Figma từ xanh dương sang xanh ngọc đậm, tăng bo góc thẻ từ 6 px lên 8 px. Bạn chép tay mã hex vào thanh điều hướng và nút thanh toán. Hai tuần sau, trang bảng giá có bốn sắc xanh ở ba tệp CSS, còn dark mode đặt chữ xám nhạt lên nền trắng.</p>
+<p>Chép tay hỏng vì thiết kế và code không có bước biên dịch chung, giống quán ăn đổi giá trên bảng gốc rồi bảo nhân viên gạch sửa từng tờ thực đơn giấy. Mỗi mã hex gõ tay tạo độ lệch âm thầm (design drift):</p>
+<pre><code class="language-css">/* Trước: mã màu cứng bị lệch */
+.navbar { background: #1d4ed8; color: #ffffff; }
+.pricing-card { border-color: #1e40af; color: #2563eb; }
+.checkout-btn { background: #1d4ed8; box-shadow: 0 0 0 2px #3b82f6; }
+
+/* Sau: biến ngữ nghĩa sinh tự động */
+.navbar { background: var(--brand-primary); color: var(--text-on-brand); }
+.pricing-card { border-color: var(--brand-primary); color: var(--brand-primary); }
+.checkout-btn { background: var(--brand-primary); outline: 2px solid var(--brand-primary); }</code></pre>
+<p>Quét ba tệp trên thấy 6 mã hex (5 màu) và 0 biến token. Sau khi đồng bộ, mã hex về 0 và cả 6 chỗ dùng biến ngữ nghĩa. Từ ba tầng token ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">Bài 6.2</a>, ta nối Figma vào Git để sửa một tệp JSON là mọi biến CSS và lớp Tailwind đổi cùng lúc.</p>
+
+<h3>Đường ống đồng bộ: từ Figma Variables sang CSS chạy thật</h3>
+<p>Đường ống sạch chỉ chảy một chiều. Lập trình viên không sửa tay CSS đã sinh, còn Figma không viết selector CSS.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Soạn trong Figma</span><span class="lz-d">Đặt thang nguyên thuỷ vào một bộ Variables, ngữ nghĩa (sáng, tối) vào bộ thứ hai.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Xuất JSON DTCG</span><span class="lz-d">Giữ nguyên <code>$value</code>, <code>$type</code>, <code>{alias}</code> khi xuất rồi commit vào <code>tokens/</code>.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Build &amp; kiểm</span><span class="lz-d">Style Dictionary (hoặc Node) giải alias, xuất biến CSS, kênh RGB và đo tương phản.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Dùng trong CSS</span><span class="lz-d">Import <code>generated/tokens.css</code> rồi nối biến ngữ nghĩa vào <code>@theme</code> hay cấu hình Tailwind.</span></div>
+</div>
+<p>Trong Figma, <strong>Variable</strong> lưu giá trị dùng lại (màu, số, chữ, đúng/sai), <strong>collection</strong> gom biến, còn <strong>mode</strong> giữ giá trị theo chế độ (Light, Dark). Tạo alias bằng cách trỏ biến ngữ nghĩa về nguyên thuỷ thay vì gõ hex.</p>
+<p>Giữ <strong>1</strong> thư mục nguồn (<code>tokens/</code>), <strong>0</strong> dòng sửa tay ở <code>generated/</code>, và chuỗi alias tối đa <strong>2</strong> bước (component trỏ semantic rồi primitive) để lần ra màu gốc trong DevTools chỉ mất vài giây.</p>
+
+<h3>Bước 1: xuất JSON định dạng DTCG từ Figma</h3>
+<p>Nhóm cộng đồng W3C Design Tokens (DTCG) công bố định dạng JSON dùng <code>$value</code> và <code>$type</code> (định dạng của W3C Community Group, không phải W3C Standard). Bản DTCG 2025.10 dùng object (<code>colorSpace</code>, <code>components</code>) cho màu và <code>{ "value": 16, "unit": "px" }</code> cho kích thước. Ví dụ dưới đây dùng cú pháp chuỗi của bản nháp cũ cho gọn; Style Dictionary v4 vẫn đọc được.</p>
+<p>Token ngữ nghĩa trỏ về nguyên thuỷ qua <strong>token alias</strong> dạng <code>{color.teal.600}</code>, như lưu số điện thoại theo tên danh bạ để sửa một chỗ là mọi phím gọi nhanh tự cập nhật. Figma xuất nhập JSON DTCG trong Variables (từng mode hay cả collection), plugin Tokens Studio là phương án phụ, còn Enterprise có Variables REST API. Gói Starter miễn phí chỉ cho <strong>1</strong> mode/collection. Gộp Light và Dark trong một collection cần trả phí hay Education, nếu không hãy tách hai collection hay quản lý mode tối trong JSON.</p>
+<pre><code class="language-json">{
+ "color": {
+  "$type": "color",
+  "teal": {"600": {"$value": "#0f6e56"}, "400": {"$value": "#6fd0ae"}},
+  "neutral": {"0": {"$value": "#ffffff"}, "950": {"$value": "#14181a"}}
+ },
+ "space": {"4": {"$value": "16px", "$type": "dimension"}},
+ "radius": {"md": {"$value": "8px", "$type": "dimension"}},
+ "semantic": {
+  "$type": "color",
+  "light": {"brand": {"primary": {"$value": "{color.teal.600}"}}, "text": {"onBrand": {"$value": "{color.neutral.0}"}}},
+  "dark": {"brand": {"primary": {"$value": "{color.teal.400}"}}, "text": {"onBrand": {"$value": "{color.neutral.950}"}}}
+ }
+}</code></pre>
+<p>Tầng nguyên thuỷ giữ bảng màu cố định và thang khoảng cách 4 px. Hai khối ngữ nghĩa sáng và tối chỉ đổi chỗ trỏ cho từng vai trò.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: làm phẳng alias khi xuất JSON.</strong> Nhiều công cụ thay <code>{color.teal.600}</code> bằng <code>#0f6e56</code>, làm đứt chuỗi cập nhật và mất ngữ cảnh trên PR (pull request). Tìm <code>#</code> trong semantic JSON để phát hiện, rồi bật tuỳ chọn giữ alias khi xuất.</p></div>
+
+<h3>Bước 2: biên dịch JSON bằng Style Dictionary</h3>
+<p><strong>Style Dictionary</strong> đọc token JSON, chạy biến đổi sẵn (kebab-case, đơn vị, màu) rồi xuất CSS, JS, iOS hay Android, như đổi một công thức gốc ra phiếu hệ mét và hệ Anh cho hai bếp. Tách kênh RGB cách dấu cách (<code>15 110 86</code>) và xuất khối Tailwind cần tự viết transform hay format. Bản v4 đọc DTCG với <code>usesDtcg: true</code>; <code>outputReferences: true</code> giữ <code>var(--color-teal-600)</code> thay cho mã cứng.</p>
+<pre><code class="language-js">// sd.config.mjs (Style Dictionary v4)
+export default {
+ source: ['tokens/*.json'], usesDtcg: true,
+ platforms: { css: { transformGroup: 'css', buildPath: 'src/generated/',
+  files: [{ destination: 'tokens.css', format: 'css/variables', options: { outputReferences: true } }] } }
+};</code></pre>
+<p>Cấu hình trên gom mọi token vào một <code>:root</code>. Muốn tách <code>[data-theme="dark"]</code>, kênh RGB và <code>@theme</code>, bạn cần build theo mode kèm format riêng hoặc script Node riêng 106 dòng (CSS sinh ra nằm ở mục Số đo). Trong CSS của script này, <code>[data-theme="dark"]</code> không định nghĩa lại primitive mà chỉ gán lại 4 vai trò ngữ nghĩa (nền, chữ, màu chính, chữ nút) và kênh RGB.</p>
+
+<h3>Bước 3: nối biến đã sinh vào Tailwind (bản 3 và bản 4)</h3>
+<p>Ở <a href="/courses/tailwind-css/learn?lessonSlug=tw-6-3-cau-truc">Tailwind CSS 6.3</a> và <a href="/courses/nextjs/learn?lessonSlug=nextjs-13-4-theme-css-variables">Next.js 13.4</a>, bạn đã nối lớp như <code>bg-brand-primary</code> vào biến CSS. Điểm dễ vấp trên Tailwind v3 là <strong>hậu tố độ mờ</strong> kiểu <code>bg-brand-primary/15</code> bị hỏng âm thầm nếu biến chứa mã hex (xem <a href="/courses/tailwind-css/learn?lessonSlug=tw-6-2-bay-alpha">Tailwind CSS 6.2</a>).</p>
+<p>Biến CSS chứa hex như <code>#0f6e56</code> như thùng sơn hàn kín nắp nên Tailwind v3 không pha loãng 15% được. Tách thành ba số RGB cách dấu cách (<code>15 110 86</code>) giúp <code>rgb(... / &lt;alpha-value&gt;)</code> trộn mờ ở v3, còn Tailwind v4 dùng <code>@theme inline</code> xử lý qua <code>color-mix()</code>.</p>
+<pre><code class="language-js">// Bản hỏng ở Tailwind v3: biến hex làm hỏng bg-brand-primary/15
+colors: { brand: { primary: 'var(--brand-primary)' } }
+
+// Bản đúng ở Tailwind v3: đọc bộ ba kênh RGB đã sinh
+colors: { brand: { primary: 'rgb(var(--brand-primary-rgb) / &lt;alpha-value&gt;)' } }</code></pre>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: sửa tay vào <code>generated/tokens.css</code> lúc gấp.</strong> Lần xuất từ Figma tiếp theo sẽ ghi đè bản vá và lỗi cũ quay lại. Chặn bằng cách build trong CI và báo lỗi nếu <code>git diff --exit-code src/generated/</code> khác trống, còn khi sửa hãy luôn đổi JSON nguồn.</p></div>
+
+<h3>Bước 4: bắt lỗi dark mode và tương phản ngay trong CI</h3>
+<p>WCAG 1.4.3 mức AA đòi hỏi chữ thường đạt độ tương phản tối thiểu <strong>4,5:1</strong> và chữ lớn <strong>3:1</strong> so với nền (chữ lớn từ 24 px thường hoặc 18,66 px đậm). Khi chỉnh màu tối (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">Bài 8.1</a> và <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-1-tuong-phan">Tailwind CSS 9.1</a>), quên đổi một biến nền hay chữ nút là chữ khó đọc ngay.</p>
+<p>Script Node trong CI tự đo tương phản, chặn cả hai lỗi trước khi merge. Ở bản lỗi (mục Số đo), nền sáng đạt 14,78:1 cho chữ và 6,20:1 cho nút. Ở nền tối, quên đổi nền làm <code>#e9ecea</code> trên <code>#f7f6f2</code> tụt còn 1,10:1, còn nút <code>#6fd0ae</code> với chữ trắng rơi xuống 1,86:1. Đổi nền tối về <code>#1c2225</code> nâng tương phản chữ lên 13,53:1, còn <code>text.onBrand</code> sang <code>#14181a</code> kéo nút lên 9,62:1.</p>
+
+<h3>Khi nào dùng cách đồng bộ nào</h3>
+<table>
+<thead><tr><th>Nhóm và dự án</th><th>Cách đồng bộ</th><th>Nguồn</th><th>Đánh đổi chính</th></tr></thead>
+<tbody>
+<tr><td>Một mình, dưới 15 token</td><td>Viết tay biến CSS và <code>@theme</code></td><td><code>tokens.css</code></td><td>Nhanh nhất, tự đối chiếu Figma</td></tr>
+<tr><td>Nhóm web nhỏ, 20 tới 100 token</td><td>Xuất JSON Figma + Node hoặc Style Dictionary</td><td><code>tokens/*.json</code></td><td>Starter chỉ 1 mode/collection (xem Bước 1), diff Git rõ</td></tr>
+<tr><td>Web, iOS và Android</td><td>Style Dictionary v4 đa nền tảng</td><td>Gói token chung</td><td>Một JSON sinh CSS, Swift và XML</td></tr>
+<tr><td>Công ty lớn, Figma Enterprise</td><td>Variables REST API và bot PR CI</td><td>Figma qua CI</td><td>Cài ban đầu nặng, gần như không phải xuất tay</td></tr>
+</tbody>
+</table>
+
+<div class="link-card codelab">
+<span class="lc-ico">🎛️</span>
+<div class="lc-body">
+<a href="/tai-lieu/uxui/uxui-6-3-figma-code.html?lang=vi" target="_blank" rel="noopener"><span class="lc-title">Trang mô phỏng: Figma JSON sang CSS và Tailwind</span></a>
+<span class="lc-sub">Chỉnh token nguyên thuỷ, đổi sáng tối, xem mã CSS sinh ra trực tiếp và giải thử thách 3 lỗi PR.</span>
+<ol>
+<li>Đổi giữa <strong>Bản hỏng</strong> và <strong>Bản chuẩn</strong> ở <strong>Nền tối</strong> để thấy tương phản chữ nhảy từ 1,10:1 lên 13,53:1.</li>
+<li>Chọn ô bạc hà (<code>#4fd1a5</code>) và xem tương phản nút tụt ngay dưới ngưỡng AA 4,5:1.</li>
+<li>Bỏ chọn <strong>Sinh kênh RGB</strong> ở tab Tailwind v3 để thấy nhãn <code>bg-brand/15</code> mất nền mờ.</li>
+<li>Sửa đủ ba lỗi ở thử thách cuối trang rồi bấm <strong>Chấm bài</strong> tới khi đạt 3/3.</li>
+</ol>
+</div>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): dựng đường ống Figma sang Tailwind</strong></p>
+<p>Xong bài, bạn có đường ống Node nối Tailwind v4: sửa tệp JSON rồi build lại là CSS sáng, tối và nhãn mờ cập nhật theo (mỗi chế độ trỏ tới màu riêng), còn cặp tụt tương phản bị chặn ngay.</p>
+<ol>
+<li>Tạo <code>tokens/tokens.json</code> gồm 8 màu primitive (<code>teal 600, 400</code> và <code>neutral 0, 50, 100, 800, 900, 950</code>), khoảng cách, bo góc, cùng 4 token ngữ nghĩa sáng và 4 tối (có <code>text.onBrand</code>) dùng alias.</li>
+<li>Viết <code>scripts/build-tokens.mjs</code> (hoặc Style Dictionary v4) báo lỗi khi <code>{alias}</code> thiếu đích và xuất <code>src/generated/tokens.css</code> gồm <code>:root</code>, <code>[data-theme="dark"]</code>, kênh RGB, <code>@theme inline</code>.</li>
+<li>Thêm <code>scripts/check-tokens.mjs</code> đo tương phản WCAG AA (≥ 4,5:1) cho chữ nội dung và nút ở hai chế độ, thoát mã lỗi nếu trượt.</li>
+<li>Cài Tailwind v4 (CLI/Vite), nối <code>src/input.css</code> với Tailwind và CSS đã sinh rồi build trang thẻ có <code>bg-brand-primary/15</code> và nút đổi theme.</li>
+</ol>
+<pre><code class="language-js">// 1. tokens/tokens.json (nút nền tối)
+"dark": { "brand": { "primary": { "$value": "___" } }, "text": { "onBrand": { "$value": "___" } } }
+// 2. scripts/build-tokens.mjs
+if (!map.has(k)) { ___; }
+// 3. scripts/check-tokens.mjs
+if (r &lt; ___) bad++;
+if (bad) ___
+// 4. src/input.css
+@import "___";
+@import "___";</code></pre>
+<p><strong>Đo trong Console:</strong> chạy <code>getComputedStyle(document.documentElement).getPropertyValue('--brand-primary')</code> trước và sau khi đổi nền.</p>
+<p><strong>Đạt khi:</strong> <code>node scripts/build-tokens.mjs &amp;&amp; node scripts/check-tokens.mjs</code> thoát mã 0 với mọi cặp ≥ 4,5:1, giá trị Console đổi ngay khi bật <code>data-theme="dark"</code>, và <code>bg-brand-primary/15</code> giữ nền mờ ở hai chế độ.</p>
+</div>
+
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi màu nút nền tối chuyển sang xanh sáng hơn, chữ trắng có còn nổi bật không? Nếu alias gõ sai, script biên dịch nên bỏ qua hay dừng báo lỗi? Ở CSS đầu vào, nên nạp Tailwind hay token trước?</p></details>
+
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ở khối tối, chọn cặp màu nút và chữ sao cho đủ tương phản chữ thường. Trong script build, tra khoá alias ở bảng nguyên thuỷ và nghĩ xem nên xử lý thế nào khi thiếu đích. Trong script kiểm, tính độ sáng tương đối WCAG, so với ngưỡng AA chữ thường rồi báo lỗi cho CI. Ở CSS đầu vào, xem tệp nào cần được nạp trước.</p></details>
+
+<details><summary>Nấc 3: chỉ dòng</summary><p>Khối tối <code>tokens.json</code> điền <code>"{color.teal.400}"</code> và <code>"{color.neutral.950}"</code>. Trong <code>build-tokens.mjs</code>, duyệt đệ quy cây (bỏ <code>$type</code>) gom <code>[path, $value]</code> vào <code>Map</code> theo <code>path.join('.')</code>. Với alias khớp <code>/^\{(.+)\}$/</code>, tra <code>Map</code> (thiếu thì <code>throw new Error(`Missing alias: ${k}`)</code>), xuất <code>var(--kebab)</code> và tách RGB bằng <code>[1,3,5].map(i=&gt;parseInt(h.slice(i,i+2),16)).join(' ')</code>. Ghi ba khối CSS: <code>:root</code> (primitive, semantic sáng, <code>-rgb</code>), <code>[data-theme="dark"]</code> (semantic tối, <code>-rgb</code>) và <code>@theme inline</code> (<code>--color-*: var(--*)</code>, <code>--spacing-card</code>, <code>--radius-card</code>). Trong <code>check-tokens.mjs</code>, tuyến tính hoá <code>c=ch/255</code> bằng <code>c&lt;=0.04045?c/12.92:((c+0.055)/1.055)**2.4</code>, tính <code>L=0.2126*R+0.7152*G+0.0722*B</code>, xếp <code>L1&gt;=L2</code>, so <code>(L1+0.05)/(L2+0.05)&lt;4.5</code> rồi gọi <code>process.exit(1);</code>. Trong <code>src/input.css</code>, viết <code>@import "tailwindcss";</code> rồi <code>@import "./generated/tokens.css";</code>. Nút đổi nền chạy <code>const d=document.documentElement.dataset;d.theme=d.theme?'':'dark'</code>.</p></details>
+
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-js">// 1. tokens/tokens.json
+{"color":{"$type":"color","teal":{"600":{"$value":"#0f6e56"},"400":{"$value":"#6fd0ae"}},"neutral":{"0":{"$value":"#ffffff"},"50":{"$value":"#f7f6f2"},"100":{"$value":"#e9ecea"},"800":{"$value":"#1c2225"},"900":{"$value":"#1d2320"},"950":{"$value":"#14181a"}}},"space":{"4":{"$value":"16px","$type":"dimension"}},"radius":{"md":{"$value":"8px","$type":"dimension"}},"semantic":{"$type":"color","light":{"surface":{"page":{"$value":"{color.neutral.50}"}},"text":{"primary":{"$value":"{color.neutral.900}"},"onBrand":{"$value":"{color.neutral.0}"}},"brand":{"primary":{"$value":"{color.teal.600}"}}},"dark":{"surface":{"page":{"$value":"{color.neutral.800}"}},"text":{"primary":{"$value":"{color.neutral.100}"},"onBrand":{"$value":"{color.neutral.950}"}},"brand":{"primary":{"$value":"{color.teal.400}"}}}}}
+
+// 2. scripts/build-tokens.mjs
+import fs from 'node:fs';
+export const {semantic,...pr}=JSON.parse(fs.readFileSync('tokens/tokens.json','utf8'));
+export const flat=(o,p=[],r=[])=&gt;{for(const[k,v]of Object.entries(o))if(k!=='$type')'$value'in v?r.push([[...p,k],v.$value]):flat(v,[...p,k],r);return r;};
+const kb=s=&gt;s.replace(/([a-z0-9])([A-Z])/g,'$1-$2').toLowerCase(),css=p=&gt;'--'+p.map(kb).join('-');
+export const ch=h=&gt;[1,3,5].map(i=&gt;parseInt(h.slice(i,i+2),16));
+const prims=flat(pr),map=new Map(prims.map(([p,v])=&gt;[p.join('.'),v]));
+export const hex=v=&gt;{const m=/^\{(.+)\}$/.exec(v);if(!m)return v;if(!map.has(m[1]))throw new Error(`Missing alias: ${v}`);return map.get(m[1]);};
+const emit=xs=&gt;xs.flatMap(([p,v])=&gt;{const c=css(p),r=v[0]==='{'?`var(${css(v.slice(1,-1).split('.'))})`:v;return[`  ${c}: ${r};`,`  ${c}-rgb: ${ch(hex(v)).join(' ')};`];});
+const l=flat(semantic.light),d=flat(semantic.dark);
+fs.mkdirSync('src/generated',{recursive:true});
+fs.writeFileSync('src/generated/tokens.css',[':root {',...prims.map(([p,v])=&gt;`  ${css(p)}: ${v};`),...emit(l),'}','[data-theme="dark"] {',...emit(d),'}','@theme inline {',...l.map(([p])=&gt;`  --color-${css(p).slice(2)}: var(${css(p)});`),'  --spacing-card: var(--space-4);','  --radius-card: var(--radius-md);','}'].join('\n')+'\n');
+
+// 3. scripts/check-tokens.mjs
+import {semantic,flat,hex,ch} from './build-tokens.mjs';
+const lum=h=&gt;ch(h).map(v=&gt;(v/=255)&lt;=0.04045?v/12.92:((v+0.055)/1.055)**2.4).reduce((s,c,i)=&gt;s+c*[0.2126,0.7152,0.0722][i],0);
+let bad=0;
+for(const mode of['light','dark']){
+  const m=new Map(flat(semantic[mode]).map(([p,v])=&gt;[p.join('.'),v]));
+  for(const[fg,bg]of[['text.primary','surface.page'],['text.onBrand','brand.primary']]){
+    const[l1,l2]=[lum(hex(m.get(fg))),lum(hex(m.get(bg)))].sort((x,y)=&gt;y-x);
+    const r=(l1+0.05)/(l2+0.05);if(r&lt;4.5)bad++;
+    console.log(`${mode} ${fg}/${bg}: ${r.toFixed(2)}:1`);
+  }
+}
+if(bad)process.exit(1);
+
+// 4. src/input.css
+@import "tailwindcss";
+@import "./generated/tokens.css";
+// 5. index.html (npx @tailwindcss/cli -i src/input.css -o dist/output.css)
+&lt;link rel="stylesheet" href="./dist/output.css"&gt;
+&lt;main class="bg-surface-page text-text-primary p-card"&gt;&lt;span class="bg-brand-primary/15 text-brand-primary"&gt;Nhãn mờ&lt;/span&gt;&lt;button id="t" type="button" class="bg-brand-primary text-text-on-brand rounded-card"&gt;Đổi nền&lt;/button&gt;&lt;/main&gt;
+&lt;script&gt;document.getElementById('t').onclick=()=&gt;{const d=document.documentElement.dataset;d.theme=d.theme?'':'dark';};&lt;/script&gt;</code></pre><p>Hai lệnh Node in bốn cặp vượt 4,5:1 và thoát mã 0. Khi bấm nút, <code>data-theme="dark"</code> được bật hoặc tắt, nên <code>--brand-primary</code> và nhãn mờ đổi ngay.</p></details>
+
+<p><strong>Thử làm sai xem sao:</strong> Trong <code>semantic.dark</code>, đổi <code>text.onBrand</code> sang <code>{color.neutral.0}</code> (trắng) trên nút <code>#6fd0ae</code>, chạy <code>node scripts/build-tokens.mjs</code>, build lại Tailwind (<code>npx @tailwindcss/cli -i src/input.css -o dist/output.css</code>), chạy <code>node scripts/check-tokens.mjs</code>, tải lại trang rồi bật <code>data-theme="dark"</code>. Chữ trắng chìm vào mặt nút, còn script đo 1,86:1 (dưới 4,5:1) và thoát mã lỗi để CI chặn merge. Xong thì trả về <code>{color.neutral.950}</code> và build lại.</p>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Quét ba tệp CSS trước và sau khi đồng bộ:</p>
+<div class="out">Trước (chép tay) | mã hex viết cứng: 6 (5 màu khác nhau) | biến token: 0
+Sau (đồng bộ)    | mã hex viết cứng: 0 (0 màu khác nhau) | biến token: 6</div>
+<p>CSS sinh từ script Node (106 dòng):</p>
+<div class="out">/* generated/tokens.css (tự sinh từ JSON, không sửa tay) */
+:root {
+  --color-teal-400: #6fd0ae;
+  --color-teal-600: #0f6e56;
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f7f6f2;
+  --color-neutral-100: #e9ecea;
+  --color-neutral-800: #1c2225;
+  --color-neutral-900: #1d2320;
+  --color-neutral-950: #14181a;
+  --space-4: 16px;
+  --radius-md: 8px;
+  --surface-page: var(--color-neutral-50);
+  --surface-page-rgb: 247 246 242;
+  --text-primary: var(--color-neutral-900);
+  --text-primary-rgb: 29 35 32;
+  --text-on-brand: var(--color-neutral-0);
+  --text-on-brand-rgb: 255 255 255;
+  --brand-primary: var(--color-teal-600);
+  --brand-primary-rgb: 15 110 86;
+}
+[data-theme="dark"] {
+  --surface-page: var(--color-neutral-800);
+  --surface-page-rgb: 28 34 37;
+  --text-primary: var(--color-neutral-100);
+  --text-primary-rgb: 233 236 234;
+  --text-on-brand: var(--color-neutral-950);
+  --text-on-brand-rgb: 20 24 26;
+  --brand-primary: var(--color-teal-400);
+  --brand-primary-rgb: 111 208 174;
+}
+
+/* Cầu nối @theme cho Tailwind v4 */
+@theme inline {
+  --color-surface-page: var(--surface-page);
+  --color-text-primary: var(--text-primary);
+  --color-text-on-brand: var(--text-on-brand);
+  --color-brand-primary: var(--brand-primary);
+  --spacing-card: var(--space-4);
+  --radius-card: var(--radius-md);
+}</div>
+<p>Đo tương phản WCAG 1.4.3 mức AA trong CI:</p>
+<div class="out">--- Bản lỗi trước khi sửa ---
+sáng | chữ nội dung / nền trang | #1d2320 trên #f7f6f2 | 14,78:1 | đạt AA
+sáng | chữ nút / màu chính      | #ffffff trên #0f6e56 |  6,20:1 | đạt AA
+tối  | chữ nội dung / nền trang | #e9ecea trên #f7f6f2 |  1,10:1 | chưa đạt AA
+tối  | chữ nút / màu chính      | #ffffff trên #6fd0ae |  1,86:1 | chưa đạt AA
+Kết quả: 2 cặp chưa đạt (chặn gộp mã)
+
+--- Bản chuẩn sau khi sửa ---
+sáng | chữ nội dung / nền trang | #1d2320 trên #f7f6f2 | 14,78:1 | đạt AA
+sáng | chữ nút / màu chính      | #ffffff trên #0f6e56 |  6,20:1 | đạt AA
+tối  | chữ nội dung / nền trang | #e9ecea trên #1c2225 | 13,53:1 | đạt AA
+tối  | chữ nút / màu chính      | #14181a trên #6fd0ae |  9,62:1 | đạt AA
+Kết quả: 0 cặp chưa đạt (được phép gộp mã)</div>
+</details>
+
+<h3>Đi làm: câu designer, reviewer và người phỏng vấn hay hỏi</h3>
+<ul>
+<li><strong>Designer: "Sao phải xuất JSON thay vì xem thẳng link Figma?"</strong><br>Trả lời: "Link tiện xem bố cục, còn xuất JSON dưới một phút giúp script cập nhật sáng, tối và Tailwind không sót tệp."</li>
+<li><strong>Reviewer: "Sao sinh cả <code>--brand-primary</code> lẫn <code>--brand-primary-rgb</code>?"</strong><br>Trả lời: "Tailwind v3 cần kênh RGB trong <code>rgb(var(--...) / &lt;alpha-value&gt;)</code> cho độ mờ <code>/15</code>. Lên v4 dùng <code>@theme inline</code> thì bỏ được biến <code>-rgb</code>."</li>
+<li><strong>Phỏng vấn: "Bạn ngăn code lệch màu so với Figma thế nào?"</strong><br>Trả lời: "JSON DTCG trong Git là hợp đồng chung. Style Dictionary hay Node sinh biến CSS (<code>outputReferences: true</code>) cho Tailwind, còn CI chặn build cũ hoặc tương phản dưới 4,5:1."</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng trên PR hoặc Slack:</strong> <em>"I updated the tokens JSON from Figma, rebuilt the generated CSS variables, and verified that all light and dark semantic pairs pass WCAG AA contrast."</em></p>
+
+<h3>🗂 Thuật ngữ chính</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">Định dạng JSON DTCG</span><span class="v">JSON token của W3C Community Group (không phải W3C Standard) dùng <code>$value</code>, <code>$type</code>, <code>{alias}</code>.</span></div>
+<div class="kv"><span class="k">Token alias</span><span class="v">Tham chiếu sang token khác (<code>{color.teal.600}</code>) thay cho mã hex cứng.</span></div>
+<div class="kv"><span class="k">Style Dictionary</span><span class="v">Biên dịch token JSON sang CSS, JS, iOS, Android (kênh RGB, Tailwind cần tự viết transform/format).</span></div>
+<div class="kv"><span class="k">outputReferences</span><span class="v">Tuỳ chọn giữ tham chiếu CSS <code>var(--primitive)</code> thay vì làm phẳng.</span></div>
+<div class="kv"><span class="k">RGB channel triplet</span><span class="v">Ba số kênh màu cách nhau bằng dấu cách (<code>15 110 86</code>) cho độ mờ Tailwind v3.</span></div>
+<div class="kv"><span class="k">Tailwind @theme</span><span class="v">Chỉ thị Tailwind v4 nối biến vào tiện ích, xử lý độ mờ bằng <code>color-mix()</code>.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Giữ JSON DTCG trong Git làm nguồn duy nhất, vì chép tay hex luôn gây lệch âm thầm.</li>
+<li>Giữ <code>{alias}</code> lúc xuất và bật <code>outputReferences: true</code> để lần dấu ngữ nghĩa về nguyên thuỷ.</li>
+<li>Sinh kênh RGB cho <code>/opacity</code> ở Tailwind v3, hoặc dùng <code>@theme inline</code> ở Tailwind v4.</li>
+<li>Không sửa tay <code>generated/tokens.css</code>; để CI kiểm bản build luôn mới và đạt WCAG 1.4.3 AA (4,5:1 chữ thường, 3:1 chữ lớn).</li>
+<li>Bước tiếp: dựng thư viện component có tài liệu từ bộ token này ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-4-thu-vien">Bài 6.4</a>.</li>
+</ul>
+<p><strong>Nguồn chính thức:</strong> Design Tokens Format Module (<code>designtokens.org</code>) · Style Dictionary (<code>styledictionary.com</code>) · Figma Variables (<code>help.figma.com</code>) · MDN CSS Custom Properties (<code>developer.mozilla.org</code>) · Tailwind Theme Variables (<code>tailwindcss.com</code>).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Bài 6.2: Design token (nguyên thuỷ, ngữ nghĩa, component)</span><span class="lc-sub">Tổ chức ba tầng token trước khi dựng đường ống đồng bộ</span></span><span class="lc-cta">Mở bài</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/tailwind-css/learn?lessonSlug=tw-6-2-bay-alpha" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Tailwind CSS 6.2: Bẫy alpha-value</span><span class="lc-sub">Vì sao biến mã hex làm hỏng hậu tố độ mờ trên Tailwind v3</span></span><span class="lc-cta">Mở bài</span></a>

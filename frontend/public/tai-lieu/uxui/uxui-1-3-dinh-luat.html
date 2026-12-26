@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Các định luật UX: Mô phỏng Fitts, Hick, Jakob, Miller, Tesler</title>
+<meta name="tieu-de-en" content="Laws of UX: Interactive Lab for Fitts, Hick, Jakob, Miller, Tesler">
+<meta name="tieu-de-vi" content="Các định luật UX: Mô phỏng Fitts, Hick, Jakob, Miller, Tesler">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.phu-de{margin-bottom:var(--s4)}
+.thanh-che-do{display:flex;flex-wrap:wrap;gap:var(--s3);justify-content:space-between;align-items:center;padding-bottom:var(--s4);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+.nhom-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.nhom-nut button{white-space:nowrap}
+.bang-mo-phong{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+@media (max-width:860px){.bang-mo-phong{grid-template-columns:1fr}}
+.cot-dieu-khien{display:grid;gap:var(--s4);align-content:start}
+.hang-keo{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:start}
+.hang-keo label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+.dau-truong{position:relative;width:100%;height:230px;background:var(--nen);border-radius:var(--bo);overflow:hidden}
+.diem-bat-dau{position:absolute;left:18px;top:18px;min-width:44px;min-height:44px;padding:0 var(--s3);font-size:var(--c1);font-weight:600}
+.muc-tieu{position:absolute;padding:0;min-width:0;min-height:0;display:grid;place-items:center;font-size:var(--c1);font-weight:650;border-radius:8px}
+.muc-tieu.muc-tieu-xau{border-radius:4px;font-size:12px}
+.chi-so{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(130px,1fr));padding-top:var(--s3);border-top:1px solid var(--ke)}
+.chi-so-muc{display:grid;gap:2px}
+.chi-so-nhan{font-size:var(--c1);color:var(--phu)}
+.chi-so-gia-tri{font-size:var(--c3);font-variant-numeric:tabular-nums;font-weight:650}
+.thanh-thu{display:flex;flex-wrap:wrap;gap:var(--s2);padding:var(--s4);background:var(--nen);border-radius:var(--bo);align-items:center}
+.thanh-thu button,.thanh-thu summary{font-size:var(--c1)}
+.thanh-thu details{position:relative}
+.thanh-thu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s4);border:1px solid var(--ke);border-radius:8px;background:var(--mat);font-weight:600}
+.thanh-thu summary::-webkit-details-marker{display:none}
+.menu-phu{margin:var(--s2) 0 0;padding:var(--s2) 0;list-style:none;display:flex;flex-wrap:wrap;gap:var(--s2)}
+.cum-so{padding-top:var(--s3);border-top:1px solid var(--ke);display:grid;gap:var(--s2)}
+.ma-hien{font-family:var(--mono);font-size:var(--c3);letter-spacing:.04em;font-weight:650;overflow-wrap:anywhere}
+.nhom-form-mau{display:grid;gap:var(--s3);padding-top:var(--s3);border-top:1px solid var(--ke)}
+.phan-form-mau{display:grid;gap:var(--s2);padding-top:var(--s2);border-top:1px solid var(--ke)}
+.phan-form-mau:first-child{border-top:0;padding-top:0}
+.tieu-de-nhom{font-size:var(--c1);font-weight:650;color:var(--chu)}
+.danh-sach-o{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.o-mo-phong{font-size:var(--c1);padding:6px 10px;border-radius:6px;background:var(--ma);color:var(--chu)}
+.header-mau{display:grid;gap:var(--s3);padding:var(--s4);background:var(--nen);border-radius:var(--bo)}
+.hang-header{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;justify-content:space-between}
+.o-slot{display:inline-flex;align-items:center;min-height:36px;padding:0 var(--s3);border-radius:6px;background:var(--mat);font-size:var(--c1);font-weight:600}
+.o-slot.chinh-slot{background:var(--nhan-nen);color:var(--chu)}
+.cong-tac-luoi{display:grid;gap:var(--s2)}
+.cong-tac{display:flex;align-items:center;gap:var(--s3);min-height:44px;cursor:pointer;font-size:var(--c1)}
+.cong-tac input{width:20px;height:20px;accent-color:var(--nhan);flex:0 0 auto}
+.thanh-tesler{display:flex;height:20px;border-radius:6px;overflow:hidden;background:var(--ma);margin:var(--s2) 0}
+.phan-user{background:var(--canh);height:100%}
+.phan-code{background:var(--nhan);height:100%}
+.chu-thich-tesler{display:flex;flex-wrap:wrap;gap:var(--s4);font-size:var(--c1)}
+.cham-mau{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.cham-user{background:var(--canh)}
+.cham-code{background:var(--nhan)}
+.an{display:none}
+.cau-hoi{padding:var(--s4) 0;border-top:1px solid var(--ke)}
+.cau-hoi:first-of-type{border-top:0;padding-top:0}
+.cau-hoi fieldset{border:0;margin:0;padding:0;display:grid;gap:var(--s2)}
+.cau-hoi legend{font-weight:620;margin-bottom:var(--s2);padding:0}
+.lua-chon{display:flex;align-items:center;gap:var(--s3);min-height:44px;padding:var(--s2) var(--s3);border-radius:8px;cursor:pointer;font-size:var(--c1);background:var(--nen)}
+.lua-chon input{width:18px;height:18px;accent-color:var(--nhan);flex:0 0 auto}
+.giai-thich{margin-top:var(--s2);font-size:var(--c1)}
+.hanh-dong-thi{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;padding-top:var(--s4);border-top:1px solid var(--ke)}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-3-dinh-luat"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+<h1><span data-en>Laws of UX: Interactive Measurement Lab</span><span data-vi>Các định luật UX: Phòng đo tương tác</span></h1>
+<p class="phu phu-de"><span data-en>Test Fitts, Hick, Miller, Jakob, and Tesler live. Toggle Broken vs Fixed, adjust controls, and watch the real numbers change.</span><span data-vi>Thử trực tiếp Fitts, Hick, Miller, Jakob và Tesler. Chuyển giữa Trạng thái hỏng và Đã sửa, kéo thanh trượt và xem số đo đổi ngay.</span></p>
+
+<section class="san" aria-label="UX Laws Simulator">
+  <div class="thanh-che-do">
+    <div class="nhom-nut" role="tablist" aria-label="Law selector">
+      <button type="button" role="tab" id="tab-fitts" aria-selected="true" aria-pressed="true" data-mode="fitts"><span data-en>1. Fitts (target size)</span><span data-vi>1. Fitts (cỡ vùng bấm)</span></button>
+      <button type="button" role="tab" id="tab-hick" aria-selected="false" aria-pressed="false" data-mode="hick"><span data-en>2. Hick &amp; Miller</span><span data-vi>2. Hick &amp; Miller</span></button>
+      <button type="button" role="tab" id="tab-tesler" aria-selected="false" aria-pressed="false" data-mode="tesler"><span data-en>3. Jakob &amp; Tesler</span><span data-vi>3. Jakob &amp; Tesler</span></button>
+    </div>
+    <div class="nhom-nut">
+      <button type="button" id="btn-hong"><span data-en>Broken state</span><span data-vi>Trạng thái hỏng</span></button>
+      <button type="button" id="btn-sua" class="chinh"><span data-en>Fixed state</span><span data-vi>Đã sửa</span></button>
+    </div>
+  </div>
+
+  <!-- PANEL 1: FITTS -->
+  <div id="panel-fitts" class="bang-mo-phong" role="tabpanel" aria-labelledby="tab-fitts">
+    <div class="cot-dieu-khien">
+      <p class="phu" id="fitts-huong-dan"></p>
+      <div class="dau-truong" id="fitts-arena">
+        <button type="button" class="diem-bat-dau" id="fitts-start"><span data-en>Start</span><span data-vi>Bắt đầu</span></button>
+        <button type="button" class="muc-tieu chinh" id="fitts-target"><span data-en>Save</span><span data-vi>Lưu</span></button>
+      </div>
+      <div class="ket" id="fitts-status" role="status" aria-live="polite"></div>
+    </div>
+    <div class="cot-dieu-khien">
+      <div class="hang-keo">
+        <label>
+          <span><span data-en>Target size (W)</span><span data-vi>Kích thước nút (W)</span>: <strong class="so" id="val-w"></strong></span>
+          <input type="range" id="rng-w" min="18" max="88" step="2" value="52">
+        </label>
+        <label>
+          <span><span data-en>Distance (D)</span><span data-vi>Khoảng cách (D)</span>: <strong class="so" id="val-d"></strong></span>
+          <input type="range" id="rng-d" min="70" max="280" step="10" value="110">
+        </label>
+      </div>
+      <div class="chi-so">
+        <div class="chi-so-muc">
+          <span class="chi-so-nhan"><span data-en>Index of Difficulty</span><span data-vi>Chỉ số độ khó (ID)</span></span>
+          <span class="chi-so-gia-tri" id="m-id"></span>
+        </div>
+        <div class="chi-so-muc">
+          <span class="chi-so-nhan"><span data-en>Model time (est.)</span><span data-vi>Thời gian mô hình</span></span>
+          <span class="chi-so-gia-tri" id="m-mt"></span>
+        </div>
+        <div class="chi-so-muc">
+          <span class="chi-so-nhan"><span data-en>Your last click</span><span data-vi>Lần bấm thật</span></span>
+          <span class="chi-so-gia-tri" id="m-real"></span>
+        </div>
+        <div class="chi-so-muc">
+          <span class="chi-so-nhan"><span data-en>Hit area</span><span data-vi>Diện tích bấm</span></span>
+          <span class="chi-so-gia-tri" id="m-area"></span>
+        </div>
+        <div class="chi-so-muc">
+          <span class="chi-so-nhan"><span data-en>WCAG 2.2 (24 px)</span><span data-vi>WCAG 2.2 (24 px)</span></span>
+          <span class="chi-so-gia-tri" id="m-wcag"></span>
+        </div>
+        <div class="chi-so-muc">
+          <span class="chi-so-nhan"><span data-en>Touch target (44 px)</span><span data-vi>Vùng chạm (44 px)</span></span>
+          <span class="chi-so-gia-tri" id="m-touch"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 2: HICK & MILLER -->
+  <div id="panel-hick" class="bang-mo-phong an" role="tabpanel" aria-labelledby="tab-hick">
+    <div class="cot-dieu-khien">
+      <div class="thanh-thu" id="hick-toolbar" aria-label="Sample toolbar"></div>
+      <div class="cum-so">
+        <span class="chi-so-nhan"><span data-en>Miller's Law: order phone and card readability</span><span data-vi>Định luật Miller: độ dễ đọc của số điện thoại và số thẻ</span></span>
+        <div class="ma-hien" id="miller-phone"></div>
+        <div class="ma-hien" id="miller-card"></div>
+      </div>
+      <div class="nhom-form-mau" id="miller-fields"></div>
+    </div>
+    <div class="cot-dieu-khien">
+      <div class="hang-keo">
+        <label>
+          <span><span data-en>Visible toolbar actions (n)</span><span data-vi>Số nút hiện sẵn (n)</span>: <strong class="so" id="val-n"></strong></span>
+          <input type="range" id="rng-n" min="2" max="12" step="1" value="3">
+        </label>
+      </div>
+      <div class="cong-tac-luoi">
+        <label class="cong-tac"><input type="checkbox" id="chk-primary" checked><span><span data-en>Highlight 1 primary CTA (visual hierarchy)</span><span data-vi>Tô nổi 1 nút chính duy nhất</span></span></label>
+        <label class="cong-tac"><input type="checkbox" id="chk-chunk" checked><span><span data-en>Chunk digits (3 to 4) and group form fields</span><span data-vi>Chia cụm số (3 đến 4 chữ số) và nhóm ô form</span></span></label>
+      </div>
+      <div class="chi-so">
+        <div class="chi-so-muc">
+          <span class="chi-so-nhan"><span data-en>Hick bits log2(n+1)</span><span data-vi>Thông tin Hick log2(n+1)</span></span>
+          <span class="chi-so-gia-tri" id="m-hick-bits"></span>
+        </div>
+        <div class="chi-so-muc">
+          <span class="chi-so-nhan"><span data-en>Est. decision time</span><span data-vi>Ước tính thời gian chọn</span></span>
+          <span class="chi-so-gia-tri" id="m-hick-ms"></span>
+        </div>
+        <div class="chi-so-muc">
+          <span class="chi-so-nhan"><span data-en>Max fields / group</span><span data-vi>Số ô tối đa / nhóm</span></span>
+          <span class="chi-so-gia-tri" id="m-miller-max"></span>
+        </div>
+        <div class="chi-so-muc">
+          <span class="chi-so-nhan"><span data-en>Phone memory chunks</span><span data-vi>Số cụm nhớ (SĐT)</span></span>
+          <span class="chi-so-gia-tri" id="m-chunks"></span>
+        </div>
+      </div>
+      <div class="ket" id="hick-verdict"></div>
+    </div>
+  </div>
+
+  <!-- PANEL 3: JAKOB & TESLER -->
+  <div id="panel-tesler" class="bang-mo-phong an" role="tabpanel" aria-labelledby="tab-tesler">
+    <div class="cot-dieu-khien">
+      <div class="header-mau">
+        <span class="chi-so-nhan"><span data-en>Jakob's Law: Header slot preview</span><span data-vi>Định luật Jakob: Xem trước vị trí đầu trang</span></span>
+        <div class="hang-header" id="jakob-header"></div>
+      </div>
+      <div>
+        <span class="chi-so-nhan"><span data-en>Tesler's Law: Complexity conservation (total always 9)</span><span data-vi>Định luật Tesler: Bảo toàn độ phức tạp (tổng luôn bằng 9)</span></span>
+        <div class="thanh-tesler" aria-hidden="true">
+          <div class="phan-user" id="bar-user"></div>
+          <div class="phan-code" id="bar-code"></div>
+        </div>
+        <div class="chu-thich-tesler">
+          <span><span class="cham-mau cham-user"></span><span id="lbl-user-load"></span></span>
+          <span><span class="cham-mau cham-code"></span><span id="lbl-code-load"></span></span>
+        </div>
+      </div>
+      <div class="ket" id="tesler-verdict"></div>
+    </div>
+    <div class="cot-dieu-khien">
+      <div class="cong-tac-luoi">
+        <label class="cong-tac"><input type="checkbox" id="chk-j-logo" checked><span><span data-en>Jakob: Logo at top-left links home</span><span data-vi>Jakob: Logo góc trên trái dẫn về trang chủ</span></span></label>
+        <label class="cong-tac"><input type="checkbox" id="chk-j-acct" checked><span><span data-en>Jakob: Search in header, Account at top-right</span><span data-vi>Jakob: Tìm kiếm trên đầu, Tài khoản góc trên phải</span></span></label>
+        <label class="cong-tac"><input type="checkbox" id="chk-t-phone" checked><span><span data-en>Tesler: Normalize phone spaces/hyphens in JS (moves 2 tasks)</span><span data-vi>Tesler: Tự chuẩn hoá SĐT bằng JS (chuyển 2 việc sang mã)</span></span></label>
+        <label class="cong-tac"><input type="checkbox" id="chk-t-locale" checked><span><span data-en>Tesler: Apply store currency &amp; detect timezone (moves 2 tasks)</span><span data-vi>Tesler: Dùng tiền tệ cửa hàng &amp; tự nhận múi giờ (chuyển 2 việc sang mã)</span></span></label>
+        <label class="cong-tac"><input type="checkbox" id="chk-t-calc" checked><span><span data-en>Tesler: Auto-compute tax &amp; shipping fee (moves 2 tasks)</span><span data-vi>Tesler: Tự tính thuế và phí giao hàng (chuyển 2 việc sang mã)</span></span></label>
+      </div>
+      <div class="chi-so">
+        <div class="chi-so-muc">
+          <span class="chi-so-nhan"><span data-en>Jakob conventions</span><span data-vi>Quy ước Jakob đạt</span></span>
+          <span class="chi-so-gia-tri" id="m-jakob"></span>
+        </div>
+        <div class="chi-so-muc">
+          <span class="chi-so-nhan"><span data-en>User tasks</span><span data-vi>Việc người dùng gánh</span></span>
+          <span class="chi-so-gia-tri" id="m-t-user"></span>
+        </div>
+        <div class="chi-so-muc">
+          <span class="chi-so-nhan"><span data-en>Code tasks</span><span data-vi>Việc mã nguồn gánh</span></span>
+          <span class="chi-so-gia-tri" id="m-t-code"></span>
+        </div>
+        <div class="chi-so-muc">
+          <span class="chi-so-nhan"><span data-en>Total complexity</span><span data-vi>Tổng độ phức tạp</span></span>
+          <span class="chi-so-gia-tri" id="m-t-total"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" id="thu-thach">
+  <h2><span data-en>Mini challenge: diagnose four real UI bugs</span><span data-vi>Thử thách nhỏ: chẩn đoán bốn lỗi giao diện thật</span></h2>
+  <p class="phu"><span data-en>Pick the fix backed by the five UX laws, then click Check answers to grade immediately.</span><span data-vi>Chọn cách sửa đúng theo năm định luật UX, rồi bấm Chấm điểm để xem kết quả ngay.</span></p>
+  <form id="quiz-form">
+    <div class="cau-hoi">
+      <fieldset>
+        <legend><span data-en>1. On mobile, users keep tapping Delete by accident because it is 20 by 20 px and sits 4 px next to Save. What fixes this best?</span><span data-vi>1. Trên điện thoại, người dùng hay bấm nhầm nút Xoá vì nó chỉ 20 nhân 20 px và đứng cách nút Lưu 4 px. Cách sửa tốt nhất là gì?</span></legend>
+        <label class="lua-chon"><input type="radio" name="q1" value="a"><span><span data-en>Make both buttons 16 px so there is more white space around them.</span><span data-vi>Thu nhỏ cả hai nút xuống 16 px để xung quanh rộng hơn.</span></span></label>
+        <label class="lua-chon"><input type="radio" name="q1" value="b"><span><span data-en>Expand both hit areas to at least 44 by 44 px and separate Delete from Save (Fitts's Law).</span><span data-vi>Tăng vùng bấm cả hai nút lên tối thiểu 44 nhân 44 px và tách xa nút Xoá khỏi nút Lưu (Định luật Fitts).</span></span></label>
+        <label class="lua-chon"><input type="radio" name="q1" value="c"><span><span data-en>Change Delete to bright green so users notice it faster.</span><span data-vi>Đổi nút Xoá sang màu xanh lá nổi bật để người dùng thấy nhanh hơn.</span></span></label>
+      </fieldset>
+      <div class="giai-thich" id="fb-q1"></div>
+    </div>
+
+    <div class="cau-hoi">
+      <fieldset>
+        <legend><span data-en>2. A dashboard toolbar renders 12 equal buttons in one row and new users hesitate before publishing. What fixes this best?</span><span data-vi>2. Thanh công cụ hiển thị 12 nút giống hệt nhau trên một hàng khiến người mới ngập ngừng trước khi xuất bản. Cách sửa tốt nhất?</span></legend>
+        <label class="lua-chon"><input type="radio" name="q2" value="a"><span><span data-en>Keep 1 primary button and 1 to 2 secondary buttons visible; move rare actions into a More menu (Hick's Law).</span><span data-vi>Giữ 1 nút chính và 1 đến 2 nút phụ hiện sẵn; cất các lệnh ít dùng vào menu Thêm (Định luật Hick).</span></span></label>
+        <label class="lua-chon"><input type="radio" name="q2" value="b"><span><span data-en>Remove labels and use 12 tiny icons instead.</span><span data-vi>Bỏ hết chữ trên nút và thay bằng 12 icon nhỏ.</span></span></label>
+        <label class="lua-chon"><input type="radio" name="q2" value="c"><span><span data-en>Split the 12 buttons across 6 separate confirmation modals.</span><span data-vi>Chia 12 nút thành 6 hộp thoại xác nhận nối tiếp nhau.</span></span></label>
+      </fieldset>
+      <div class="giai-thich" id="fb-q2"></div>
+    </div>
+
+    <div class="cau-hoi">
+      <fieldset>
+        <legend><span data-en>3. Users frequently mistype their 16-digit card number and miss fields inside a single 10-input form. What fixes this best?</span><span data-vi>3. Người dùng hay gõ nhầm số thẻ 16 chữ số và bỏ sót ô trong một form dài 10 trường xếp liền. Cách sửa tốt nhất?</span></legend>
+        <label class="lua-chon"><input type="radio" name="q3" value="a"><span><span data-en>Display card digits in 4-digit chunks (Miller's Law) and split the form into 3 labeled sections of 3 to 4 fields for easier scanning.</span><span data-vi>Hiển thị số thẻ theo cụm 4 chữ số (Định luật Miller) và chia form thành 3 nhóm có tiêu đề, mỗi nhóm 3 đến 4 ô cho dễ quét.</span></span></label>
+        <label class="lua-chon"><input type="radio" name="q3" value="b"><span><span data-en>Shrink the font size to 11 px so all 10 inputs fit without scrolling.</span><span data-vi>Thu cỡ chữ xuống 11 px để cả 10 ô gọn trong một màn hình.</span></span></label>
+        <label class="lua-chon"><input type="radio" name="q3" value="c"><span><span data-en>Force exactly 7 inputs on every page no matter what data is needed.</span><span data-vi>Ép mọi trang phải có đúng 7 ô nhập bất kể bài toán cần gì.</span></span></label>
+      </fieldset>
+      <div class="giai-thich" id="fb-q3"></div>
+    </div>
+
+    <div class="cau-hoi">
+      <fieldset>
+        <legend><span data-en>4. Checkout throws an error whenever a user pastes "0912 345 678" with spaces. Which principle explains the right engineering fix?</span><span data-vi>4. Trang thanh toán báo lỗi mỗi khi người dùng dán "0912 345 678" có dấu cách. Định luật nào giải thích cách sửa đúng về mặt kỹ thuật?</span></legend>
+        <label class="lua-chon"><input type="radio" name="q4" value="a"><span><span data-en>Jakob's Law: move the phone field to the footer where users expect it.</span><span data-vi>Định luật Jakob: chuyển ô số điện thoại xuống chân trang.</span></span></label>
+        <label class="lua-chon"><input type="radio" name="q4" value="b"><span><span data-en>Tesler's Law: normalize spaces and hyphens in JavaScript so code absorbs the complexity instead of the user.</span><span data-vi>Định luật Tesler: tự loại bỏ dấu cách và dấu gạch ngang trong JavaScript để mã nguồn gánh độ phức tạp thay người dùng.</span></span></label>
+        <label class="lua-chon"><input type="radio" name="q4" value="c"><span><span data-en>Hick's Law: delete the phone field completely even though couriers need it.</span><span data-vi>Định luật Hick: xoá luôn ô số điện thoại dù đơn vị giao hàng cần.</span></span></label>
+      </fieldset>
+      <div class="giai-thich" id="fb-q4"></div>
+    </div>
+
+    <div class="hanh-dong-thi">
+      <button type="submit" class="chinh"><span data-en>Check answers</span><span data-vi>Chấm điểm</span></button>
+      <button type="button" id="btn-reset-quiz"><span data-en>Reset</span><span data-vi>Làm lại</span></button>
+      <div class="ket an" id="quiz-score" role="status" aria-live="polite"></div>
+    </div>
+  </form>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+  const fmt = (n, d = 0) => n.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+    minimumFractionDigits: d, maximumFractionDigits: d
+  });
+
+  const state = {
+    mode: 'fitts',
+    preset: { fitts: 'fixed', hick: 'fixed', tesler: 'fixed' },
+    w: 52,
+    d: 110,
+    timing: false,
+    t0: 0,
+    lastMs: null,
+    n: 3,
+    primary: true,
+    chunk: true,
+    jLogo: true,
+    jAcct: true,
+    tPhone: true,
+    tLocale: true,
+    tCalc: true,
+    graded: false
+  };
+
+  const tabs = $$('[role="tab"]');
+  const panels = {
+    fitts: $('#panel-fitts'),
+    hick: $('#panel-hick'),
+    tesler: $('#panel-tesler')
+  };
+
+  function syncPresetButtons() {
+    const p = state.preset[state.mode];
+    $('#btn-hong').classList.toggle('chinh', p === 'broken');
+    $('#btn-sua').classList.toggle('chinh', p === 'fixed');
+  }
+
+  function setMode(m) {
+    state.mode = m;
+    tabs.forEach((b) => {
+      const on = b.dataset.mode === m;
+      b.setAttribute('aria-selected', String(on));
+      b.setAttribute('aria-pressed', String(on));
+    });
+    Object.entries(panels).forEach(([k, el]) => el.classList.toggle('an', k !== m));
+    syncPresetButtons();
+    render();
+  }
+
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => setMode(b.dataset.mode));
+    b.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus();
+      setMode(next.dataset.mode);
+    });
+  });
+
+  function applyPreset(broken) {
+    state.preset[state.mode] = broken ? 'broken' : 'fixed';
+    syncPresetButtons();
+    if (state.mode === 'fitts') {
+      state.w = broken ? 20 : 52;
+      state.d = broken ? 270 : 110;
+      state.timing = false;
+      state.lastMs = null;
+      $('#rng-w').value = state.w;
+      $('#rng-d').value = state.d;
+    } else if (state.mode === 'hick') {
+      state.n = broken ? 12 : 3;
+      state.primary = !broken;
+      state.chunk = !broken;
+      $('#rng-n').value = state.n;
+      $('#chk-primary').checked = state.primary;
+      $('#chk-chunk').checked = state.chunk;
+    } else {
+      const ok = !broken;
+      state.jLogo = ok;
+      state.jAcct = ok;
+      state.tPhone = ok;
+      state.tLocale = ok;
+      state.tCalc = ok;
+      $('#chk-j-logo').checked = ok;
+      $('#chk-j-acct').checked = ok;
+      $('#chk-t-phone').checked = ok;
+      $('#chk-t-locale').checked = ok;
+      $('#chk-t-calc').checked = ok;
+    }
+    render();
+  }
+
+  $('#btn-hong').addEventListener('click', () => applyPreset(true));
+  $('#btn-sua').addEventListener('click', () => applyPreset(false));
+
+  // Fitts controls
+  $('#rng-w').addEventListener('input', (e) => {
+    state.w = Number(e.target.value);
+    state.timing = false;
+    state.lastMs = null;
+    state.preset.fitts = 'custom';
+    syncPresetButtons();
+    renderFitts();
+  });
+  $('#rng-d').addEventListener('input', (e) => {
+    state.d = Number(e.target.value);
+    state.timing = false;
+    state.lastMs = null;
+    state.preset.fitts = 'custom';
+    syncPresetButtons();
+    renderFitts();
+  });
+
+  $('#fitts-start').addEventListener('click', () => {
+    state.timing = true;
+    state.t0 = performance.now();
+    renderFitts();
+  });
+
+  $('#fitts-target').addEventListener('click', () => {
+    if (!state.timing) {
+      $('#fitts-status').className = 'ket luu-y';
+      $('#fitts-status').textContent = UX.t(
+        'Click Start first so we can time your movement to the target.',
+        'Hãy bấm nút Bắt đầu trước để đo đúng thời gian bạn di chuyển tới đích.'
+      );
+      return;
+    }
+    state.lastMs = Math.round(performance.now() - state.t0);
+    state.timing = false;
+    renderFitts();
+  });
+
+  function renderFitts() {
+    const arena = $('#fitts-arena');
+    const startBtn = $('#fitts-start');
+    const targetBtn = $('#fitts-target');
+    const rngD = $('#rng-d');
+    const w = state.w;
+    const visible = arena.clientWidth > 0;
+    const arenaW = arena.clientWidth || 320;
+    const arenaH = arena.clientHeight || 230;
+    const sx = 18 + (startBtn.offsetWidth || 68) / 2;
+    const sy = 18 + (startBtn.offsetHeight || 44) / 2;
+    const angle = 0.42; // diagonal path so D fits cleanly even on 390px screens
+    const maxX = Math.max(sx + 40, arenaW - w / 2 - 14);
+    const maxY = Math.max(sy + 20, arenaH - w / 2 - 14);
+    const maxReach = Math.min((maxX - sx) / Math.cos(angle), (maxY - sy) / Math.sin(angle));
+    const maxD = Math.max(70, Math.min(280, Math.floor(maxReach / 10) * 10));
+    let dReq = state.d;
+    if (visible) {
+      rngD.max = String(maxD);
+      if (dReq > maxD) {
+        dReq = maxD;
+        state.d = maxD;
+      }
+      rngD.value = String(dReq);
+    } else {
+      dReq = Math.min(dReq, maxD);
+    }
+    const cx = Math.min(maxX, sx + Math.cos(angle) * dReq);
+    const cy = Math.min(maxY, sy + Math.sin(angle) * dReq);
+    const actualD = Math.round(Math.hypot(cx - sx, cy - sy));
+
+    targetBtn.style.width = w + 'px';
+    targetBtn.style.height = w + 'px';
+    targetBtn.style.left = Math.round(cx - w / 2) + 'px';
+    targetBtn.style.top = Math.round(cy - w / 2) + 'px';
+    targetBtn.classList.toggle('muc-tieu-xau', w < 44);
+    const fullLabel = w < 38
+      ? UX.t('Target button', 'Nút đích')
+      : UX.t('Target button: Save', 'Nút đích: Lưu');
+    targetBtn.setAttribute('aria-label', fullLabel);
+    targetBtn.textContent = w < 38 ? '×' : UX.t('Save', 'Lưu');
+
+    const id = Math.log2(actualD / w + 1);
+    const mt = Math.round(50 + 150 * id);
+    const area = w * w;
+    const pass24 = w >= 24;
+    const pass44 = w >= 44;
+
+    $('#val-w').textContent = fmt(w) + ' px';
+    $('#val-d').textContent = fmt(actualD) + ' px';
+    $('#m-id').textContent = fmt(id, 2) + ' ' + UX.t('bits', 'bit');
+    $('#m-mt').textContent = fmt(mt) + ' ms';
+    $('#m-real').textContent = state.lastMs == null ? UX.t('Not timed yet', 'Chưa đo') : fmt(state.lastMs) + ' ms';
+    $('#m-area').textContent = fmt(area) + ' px²';
+    $('#m-wcag').textContent = pass24
+      ? UX.t('PASS (>= 24 px)', 'ĐẠT (>= 24 px)')
+      : UX.t('Spacing pass (< 24 px)', 'Đạt nhờ khoảng cách');
+    $('#m-touch').textContent = pass44 ? UX.t('Comfortable', 'Thoải mái') : UX.t('Too small', 'Quá nhỏ');
+
+    $('#fitts-huong-dan').textContent = UX.t(
+      'Click Start, then click the target button as fast as you can. Drag sliders or toggle Broken vs Fixed to feel Fitts in your hand.',
+      'Bấm Bắt đầu rồi bấm nút đích nhanh nhất có thể. Kéo thanh trượt hoặc đổi Trạng thái hỏng và Đã sửa để cảm nhận định luật Fitts.'
+    );
+
+    const st = $('#fitts-status');
+    if (state.timing) {
+      st.className = 'ket luu-y';
+      st.textContent = UX.t('Timer running: click the target button now!', 'Đang bấm giờ: hãy bấm vào nút đích ngay!');
+    } else if (!pass24) {
+      st.className = 'ket hong';
+      st.textContent = UX.t(
+        'Under 24 px: passes WCAG 2.2 SC 2.5.8 only via the spacing exception (sits far from other controls). Small, distant targets still multiply mis-clicks on touchscreens.',
+        'Dưới 24 px: chỉ đạt WCAG 2.2 SC 2.5.8 nhờ ngoại lệ khoảng cách (đứng tách xa nút khác). Nút nhỏ và xa vẫn làm tăng mạnh số lần bấm trượt trên màn hình cảm ứng.'
+      );
+    } else if (!pass44) {
+      st.className = 'ket luu-y';
+      st.textContent = UX.t(
+        'Meets 24 px WCAG 2.2 AA size, but still below the 44 to 48 px comfortable touch target.',
+        'Đạt cỡ 24 px của WCAG 2.2 AA nhưng vẫn dưới vùng chạm thoải mái 44 đến 48 px.'
+      );
+    } else {
+      st.className = 'ket';
+      st.textContent = UX.t(
+        'Meets comfortable touch target (>= 44 px). Notice how lower Index of Difficulty feels effortless.',
+        'Đạt vùng chạm thoải mái (>= 44 px). Bạn sẽ thấy chỉ số độ khó thấp bấm nhẹ tay hơn hẳn.'
+      );
+    }
+  }
+
+  // Hick & Miller (fixed 12 commands total so overflow never drops commands)
+  const allActions = [
+    ['Publish', 'Xuất bản'], ['Save draft', 'Lưu nháp'], ['Preview', 'Xem trước'],
+    ['Share', 'Chia sẻ'], ['Duplicate', 'Nhân bản'], ['Export CSV', 'Xuất CSV'],
+    ['Print', 'In trang'], ['History', 'Lịch sử'], ['Tags', 'Gắn thẻ'],
+    ['Permissions', 'Phân quyền'], ['Archive', 'Lưu trữ'], ['Delete', 'Xoá']
+  ];
+  const formFieldsEn = ['Full name', 'Phone', 'Email', 'Street', 'Ward', 'City', 'Postal code', 'Card number', 'Expiry', 'Security code (CVV)'];
+  const formFieldsVi = ['Họ tên', 'Số điện thoại', 'Email', 'Số nhà và đường', 'Phường / Xã', 'Tỉnh / Thành', 'Mã bưu chính', 'Số thẻ', 'Ngày hết hạn', 'Mã bảo mật (CVV)'];
+
+  $('#rng-n').addEventListener('input', (e) => {
+    state.n = Number(e.target.value);
+    state.preset.hick = 'custom';
+    syncPresetButtons();
+    renderHick();
+  });
+  $('#chk-primary').addEventListener('change', (e) => {
+    state.primary = e.target.checked;
+    state.preset.hick = 'custom';
+    syncPresetButtons();
+    renderHick();
+  });
+  $('#chk-chunk').addEventListener('change', (e) => {
+    state.chunk = e.target.checked;
+    state.preset.hick = 'custom';
+    syncPresetButtons();
+    renderHick();
+  });
+
+  function renderHick() {
+    const n = state.n;
+    const tb = $('#hick-toolbar');
+    tb.innerHTML = '';
+    const totalCommands = allActions.length;
+    const hasOverflow = n < totalCommands;
+    const directCount = hasOverflow ? Math.max(1, n - 1) : totalCommands;
+    const shown = allActions.slice(0, directCount);
+    shown.forEach(([en, vi], idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      if (state.primary && idx === 0) btn.className = 'chinh';
+      btn.textContent = UX.t(en, vi);
+      tb.appendChild(btn);
+    });
+    if (hasOverflow) {
+      const det = document.createElement('details');
+      const sum = document.createElement('summary');
+      const rest = allActions.slice(directCount);
+      sum.textContent = UX.t('More', 'Thêm') + ' (' + fmt(rest.length) + ')';
+      det.appendChild(sum);
+      const ul = document.createElement('ul');
+      ul.className = 'menu-phu';
+      rest.forEach(([en, vi]) => {
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = UX.t(en, vi);
+        li.appendChild(b);
+        ul.appendChild(li);
+      });
+      det.appendChild(ul);
+      tb.appendChild(det);
+    }
+
+    $('#miller-phone').textContent = UX.t('Phone: ', 'SĐT: ') + (state.chunk ? '0912 345 678' : '0912345678');
+    $('#miller-card').textContent = UX.t('Card: ', 'Thẻ: ') + (state.chunk ? '4532 1984 7620 3841' : '4532198476203841');
+
+    const fieldsEl = $('#miller-fields');
+    fieldsEl.innerHTML = '';
+    const list = UX.lang === 'vi' ? formFieldsVi : formFieldsEn;
+    if (state.chunk) {
+      const groups = [
+        { t: UX.t('1. Contact (3 fields)', '1. Liên hệ (3 ô)'), items: list.slice(0, 3) },
+        { t: UX.t('2. Delivery address (4 fields)', '2. Địa chỉ giao hàng (4 ô)'), items: list.slice(3, 7) },
+        { t: UX.t('3. Payment (3 fields)', '3. Thanh toán (3 ô)'), items: list.slice(7, 10) }
+      ];
+      groups.forEach((g) => {
+        const div = document.createElement('div');
+        div.className = 'phan-form-mau';
+        const h = document.createElement('div');
+        h.className = 'tieu-de-nhom';
+        h.textContent = g.t;
+        const row = document.createElement('div');
+        row.className = 'danh-sach-o';
+        g.items.forEach((txt) => {
+          const s = document.createElement('span');
+          s.className = 'o-mo-phong';
+          s.textContent = txt;
+          row.appendChild(s);
+        });
+        div.append(h, row);
+        fieldsEl.appendChild(div);
+      });
+    } else {
+      const div = document.createElement('div');
+      div.className = 'phan-form-mau';
+      const h = document.createElement('div');
+      h.className = 'tieu-de-nhom';
+      h.textContent = UX.t('Ungrouped wall (10 fields at once)', 'Bức tường không chia nhóm (10 ô liền nhau)');
+      const row = document.createElement('div');
+      row.className = 'danh-sach-o';
+      list.forEach((txt) => {
+        const s = document.createElement('span');
+        s.className = 'o-mo-phong';
+        s.textContent = txt;
+        row.appendChild(s);
+      });
+      div.append(h, row);
+      fieldsEl.appendChild(div);
+    }
+
+    const visibleNow = shown.length + (hasOverflow ? 1 : 0);
+    const bits = Math.log2(visibleNow + 1);
+    const ms = Math.round(200 + 155 * bits);
+    $('#val-n').textContent = fmt(visibleNow);
+    $('#m-hick-bits').textContent = fmt(bits, 2) + ' ' + UX.t('bits', 'bit');
+    $('#m-hick-ms').textContent = fmt(ms) + ' ms';
+    $('#m-miller-max').textContent = state.chunk ? fmt(4) : fmt(list.length);
+    $('#m-chunks').textContent = state.chunk ? fmt(3) : fmt(10);
+
+    const v = $('#hick-verdict');
+    if (visibleNow <= 5 && state.primary && state.chunk) {
+      v.className = 'ket';
+      v.textContent = UX.t(
+        'Clean hierarchy: 1 primary button, <= 5 visible controls (all 12 commands preserved), and 3 to 4 item chunks.',
+        'Phân cấp gọn: 1 nút chính, tối đa 5 nút hiện sẵn (giữ đủ 12 lệnh) và chia cụm 3 đến 4 mục dễ quét.'
+      );
+    } else if (visibleNow > 8 || !state.chunk) {
+      v.className = 'ket hong';
+      v.textContent = UX.t(
+        'High visual friction: too many equal choices or unchunked data slows scanning and raises typo rates.',
+        'Ma sát thị giác cao: quá nhiều nút ngang hàng hoặc dữ liệu không chia cụm làm chậm tốc độ quét và dễ gõ nhầm.'
+      );
+    } else {
+      v.className = 'ket luu-y';
+      v.textContent = UX.t(
+        'Getting closer: keep 1 clear primary CTA and cap visible toolbar actions at 3 to 5.',
+        'Gần đạt: hãy tô rõ 1 nút chính duy nhất và giữ thanh công cụ trong khoảng 3 đến 5 hành động.'
+      );
+    }
+  }
+
+  // Jakob & Tesler
+  ['chk-j-logo', 'chk-j-acct', 'chk-t-phone', 'chk-t-locale', 'chk-t-calc'].forEach((id) => {
+    $('#' + id).addEventListener('change', () => {
+      state.jLogo = $('#chk-j-logo').checked;
+      state.jAcct = $('#chk-j-acct').checked;
+      state.tPhone = $('#chk-t-phone').checked;
+      state.tLocale = $('#chk-t-locale').checked;
+      state.tCalc = $('#chk-t-calc').checked;
+      state.preset.tesler = 'custom';
+      syncPresetButtons();
+      renderTesler();
+    });
+  });
+
+  function renderTesler() {
+    const hdr = $('#jakob-header');
+    hdr.innerHTML = '';
+    const slots = [];
+    const logo = { t: UX.t('Logo (Home)', 'Logo (Trang chủ)'), ok: state.jLogo };
+    const search = { t: UX.t('Search', 'Tìm kiếm'), ok: state.jAcct };
+    const acct = { t: UX.t('Account & Cart', 'Tài khoản & Giỏ'), ok: state.jAcct };
+    if (state.jLogo && state.jAcct) {
+      slots.push(logo, search, acct);
+    } else if (!state.jLogo && !state.jAcct) {
+      slots.push(acct, search, logo);
+    } else if (!state.jLogo) {
+      slots.push(search, logo, acct);
+    } else {
+      slots.push(logo, acct, search);
+    }
+    slots.forEach((s) => {
+      const span = document.createElement('span');
+      span.className = 'o-slot' + (s.ok ? ' chinh-slot' : '');
+      span.textContent = s.t;
+      hdr.appendChild(span);
+    });
+
+    const jakobScore = (state.jLogo ? 2 : 0) + (state.jAcct ? 2 : 0);
+    const total = 9;
+    const codeTasks = (state.tPhone ? 2 : 0) + (state.tLocale ? 2 : 0) + (state.tCalc ? 2 : 0);
+    const userTasks = total - codeTasks;
+
+    $('#bar-user').style.width = ((userTasks / total) * 100) + '%';
+    $('#bar-code').style.width = ((codeTasks / total) * 100) + '%';
+    $('#lbl-user-load').textContent = UX.t('User handles: ', 'Người dùng gánh: ') + fmt(userTasks);
+    $('#lbl-code-load').textContent = UX.t('Code handles: ', 'Mã nguồn gánh: ') + fmt(codeTasks);
+    $('#m-jakob').textContent = fmt(jakobScore) + ' / ' + fmt(4);
+    $('#m-t-user').textContent = fmt(userTasks);
+    $('#m-t-code').textContent = fmt(codeTasks);
+    $('#m-t-total').textContent = fmt(total);
+
+    const tv = $('#tesler-verdict');
+    if (jakobScore === 4 && codeTasks >= 6) {
+      tv.className = 'ket';
+      tv.textContent = UX.t(
+        'Familiar header slots plus smart defaults: total complexity stayed 9, yet the user only does 3 essential steps.',
+        'Đầu trang đúng thói quen kết hợp xử lý tự động: tổng độ phức tạp vẫn là 9, nhưng người dùng chỉ phải làm 3 việc thiết yếu.'
+      );
+    } else if (jakobScore === 0 && userTasks >= 7) {
+      tv.className = 'ket hong';
+      tv.textContent = UX.t(
+        'Both laws are broken: users hunt for unfamiliar header slots (Jakob 0/4) and manually handle tasks that JS could automate (Tesler).',
+        'Vướng cả hai luật: người dùng phải mò vị trí đầu trang lạ (Jakob 0/4) và làm thủ công những bước lẽ ra JS gánh thay (Tesler).'
+      );
+    } else if (jakobScore === 0) {
+      tv.className = 'ket hong';
+      tv.textContent = UX.t(
+        'Jakob issue: header slots are in unfamiliar corners (0/4), even though code already absorbs much of the Tesler workload.',
+        'Lỗi Jakob: các mục đầu trang nằm sai góc quen thuộc (0/4), dù phần mã nguồn đã gánh bớt độ phức tạp theo định luật Tesler.'
+      );
+    } else if (userTasks >= 7) {
+      tv.className = 'ket hong';
+      tv.textContent = UX.t(
+        'Tesler issue: users still do too many manual formatting and calculation tasks that code should handle.',
+        'Lỗi Tesler: người dùng vẫn phải tự xử lý quá nhiều bước định dạng và tính toán mà mã nguồn nên gánh thay.'
+      );
+    } else if (jakobScore < 4 && codeTasks < 6) {
+      tv.className = 'ket luu-y';
+      tv.textContent = UX.t(
+        'Partially improved: turn on the remaining Jakob header convention and Tesler automations.',
+        'Mới cải thiện một phần: bật thêm quy ước đầu trang Jakob và phần xử lý tự động Tesler còn lại.'
+      );
+    } else if (jakobScore < 4) {
+      tv.className = 'ket luu-y';
+      tv.textContent = UX.t(
+        'Code already absorbs the Tesler tasks, but one Jakob header slot is still out of place.',
+        'Mã nguồn đã gánh đủ phần Tesler, nhưng vẫn còn một vị trí đầu trang chưa đúng quy ước Jakob.'
+      );
+    } else {
+      tv.className = 'ket luu-y';
+      tv.textContent = UX.t(
+        'Header slots match Jakob conventions (4/4), but one remaining Tesler task can still move into code.',
+        'Đầu trang đã đạt quy ước Jakob (4/4), nhưng vẫn còn một việc Tesler có thể chuyển sang mã nguồn.'
+      );
+    }
+  }
+
+  // Self-graded quiz
+  const answers = { q1: 'b', q2: 'a', q3: 'a', q4: 'b' };
+  const explain = {
+    q1: [
+      'Fitts\'s Law: raising hit areas to 44 by 44 px and increasing distance from Save prevents accidental Delete taps.',
+      'Định luật Fitts: nâng vùng bấm lên 44 nhân 44 px và tách xa nút Lưu giúp tránh bấm nhầm nút Xoá.'
+    ],
+    q2: [
+      'Hick\'s Law: 1 primary CTA plus an overflow menu for rare actions drops decision bits without removing capability.',
+      'Định luật Hick: giữ 1 nút chính và đưa lệnh ít dùng vào menu Thêm giúp giảm thời gian chọn mà không mất tính năng.'
+    ],
+    q3: [
+      'Miller\'s Law applies to chunking the 16-digit card into 4-digit groups for working memory; splitting the 10-input form into 3 to 4 field sections is a visual scanning heuristic, not a direct limit from Miller.',
+      'Định luật Miller áp dụng cho việc tách 16 chữ số thẻ thành cụm 4 số để dễ nhớ khi gõ; còn chia form thành nhóm 3 đến 4 ô có tiêu đề là kinh nghiệm chia nhóm cho dễ quét, không phải kết quả trực tiếp của Miller.'
+    ],
+    q4: [
+      'Tesler\'s Law: inherent validation cannot disappear, so JavaScript should absorb formatting rather than scolding the user.',
+      'Định luật Tesler: yêu cầu chuẩn hoá không biến mất, nên JavaScript cần gánh phần định dạng thay vì báo lỗi người dùng.'
+    ]
+  };
+
+  function gradeQuiz() {
+    let score = 0;
+    Object.entries(answers).forEach(([q, correct]) => {
+      const chosen = $('#quiz-form').querySelector('input[name="' + q + '"]:checked');
+      const fb = $('#fb-' + q);
+      const [enEx, viEx] = explain[q];
+      if (!chosen) {
+        fb.className = 'giai-thich ket luu-y';
+        fb.textContent = UX.t('Not answered yet. ', 'Bạn chưa chọn câu này. ') + UX.t(enEx, viEx);
+      } else if (chosen.value === correct) {
+        score++;
+        fb.className = 'giai-thich ket';
+        fb.textContent = UX.t('Correct. ', 'Đúng. ') + UX.t(enEx, viEx);
+      } else {
+        fb.className = 'giai-thich ket hong';
+        fb.textContent = UX.t('Not quite. ', 'Chưa đúng. ') + UX.t(enEx, viEx);
+      }
+    });
+    const sc = $('#quiz-score');
+    sc.classList.remove('an');
+    sc.className = score === 4 ? 'ket' : (score >= 2 ? 'ket luu-y' : 'ket hong');
+    sc.textContent = UX.t('Score: ', 'Điểm: ') + fmt(score) + ' / ' + fmt(4);
+  }
+
+  $('#quiz-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    state.graded = true;
+    gradeQuiz();
+  });
+
+  $('#btn-reset-quiz').addEventListener('click', () => {
+    $('#quiz-form').reset();
+    state.graded = false;
+    $('#quiz-score').classList.add('an');
+    Object.keys(answers).forEach((q) => {
+      const fb = $('#fb-' + q);
+      fb.className = 'giai-thich';
+      fb.textContent = '';
+    });
+  });
+
+  function render() {
+    renderFitts();
+    renderHick();
+    renderTesler();
+    if (state.graded) gradeQuiz();
+  }
+
+  UX.khiDoiTieng(render);
+  window.addEventListener('resize', () => { if (state.mode === 'fitts') renderFitts(); });
+  addEventListener('DOMContentLoaded', render);
+})();
+</script>
+</body></html>

@@ -1,0 +1,241 @@
+<span class="eyebrow">Chương 3 · Bài 3.1</span>
+<h2>Kiến trúc thông tin: cấu trúc, nhãn, điều hướng</h2>
+<p class="lead">Học xong bài này, bạn tự kiểm menu rối bằng số đo thật, chạy card sorting (phân loại thẻ) 20 phút, vẽ sơ đồ trang gọn và code điều hướng ba tầng bằng HTML ngữ nghĩa và CSS.</p>
+
+<h3>Một tính năng đặt sai chỗ cũng như không có</h3>
+<p>Sau bốn sprint làm cổng học tập, mọi route mới đều dồn lên thanh trên: <code>Home</code>, <code>Modules</code>, <code>Entities</code>, <code>Transactions</code>, <code>System</code>, <code>Misc</code>, <code>Reports</code>, <code>Tools</code> và <code>More</code>. Nhóm đã làm xong tính năng xuất hoá đơn PDF, nhưng lúc bảo vệ, giảng viên vẫn tưởng họ bỏ qua.</p>
+<p>Cô mở <code>Reports</code> thì chỉ thấy tổng tiền, sang <code>Tools</code> lại ra CSV thô. Tính năng chạy tốt, nhưng nằm sâu bốn cú bấm ở <code>Transactions &gt; Ledger &gt; Legacy &gt; Export PDF Invoice</code>. Với cô, nó coi như không có.</p>
+<p><strong>Information architecture (IA, kiến trúc thông tin)</strong> tổ chức, đặt nhãn và nối màn hình để người dùng tìm đúng chỗ mà không phải đoán cơ sở dữ liệu hay phòng ban. Nó giống siêu thị xếp quầy (cấu trúc), treo biển khu (nhãn) và bố trí lối đi (điều hướng) để khách tìm đồ mà không cần biết kho chia ra sao. Bài này nối tiếp mô hình tư duy (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-1-norman">Bài 1.1</a>) và độ phức tạp lựa chọn (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-3-dinh-luat">Bài 1.3</a>).</p>
+
+<h3>Quy trình kiến trúc thông tin trong năm bước</h3>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Kiểm kê</span><span class="lz-d">Liệt kê mọi màn hình và tác vụ ra bảng phẳng hay mảng JSON.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Card sort</span><span class="lz-d">Nhờ người dùng gom thẻ để thấy cách họ nghĩ.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Sơ đồ trang</span><span class="lz-d">Vẽ cây cân bằng độ rộng và độ sâu.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Tree test</span><span class="lz-d">Thử cây chữ thuần với nhiệm vụ thật trước khi vẽ UI.</span></div>
+<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Code menu</span><span class="lz-d">Dựng điều hướng chính, phụ, tiện ích bằng HTML và CSS.</span></div>
+</div>
+<p>IA quyết định <em>mọi thứ nằm ở đâu</em>. Các bước trong một tác vụ thuộc luồng người dùng ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong">Bài 3.2</a>.</p>
+
+<h3>Sơ đồ trang: rộng, sâu và con số dùng ngay</h3>
+<p><strong>Sitemap (sơ đồ trang)</strong> là cây phân cấp các trang, giống tủ hồ sơ: ngăn rộng chứa 14 tập (như 14 mục menu) làm mắt quét chậm, bìa lồng 4 đến 5 lớp (4 đến 5 cú bấm) khiến người dùng bỏ cuộc. Bốn kinh nghiệm giữ phần lớn ứng dụng cân bằng:</p>
+<ul>
+  <li><strong>5 đến 7 mục chính:</strong> vừa thanh ngang laptop, không vỡ hàng và dễ quét. Vượt 7 phân hệ thì dùng thanh bên dọc.</li>
+  <li><strong>Sâu tối đa 3 cấp:</strong> phân hệ ở cấp 1, mục con ở cấp 2, chi tiết ở cấp 3. Kéo tác vụ cấp 4 lên cấp nông hơn.</li>
+  <li><strong>1 đến 2 từ mỗi nhãn:</strong> đặt từ phân biệt lên đầu, như <code>Hoá đơn</code> thay vì <code>Quản lý toàn bộ hoá đơn khách hàng</code>.</li>
+  <li><strong>Breadcrumb (đường dẫn phân cấp) từ cấp 3:</strong> như biển tầng và phòng trên cửa, <code>Thanh toán / Hoá đơn / #2048</code> chỉ vị trí trong cây, không phải lịch sử. Người dùng lùi một cấp được bằng một cú bấm.</li>
+</ul>
+<p>Đo sơ đồ trang bằng Node trước khi code: khai báo tập từ mơ hồ <code>VAGUE</code>, cây <code>{ primary, utility }</code> (cây <code>before</code> của menu cũ viết cùng khuôn) rồi chạy <code>audit()</code>:</p>
+<pre><code class="language-js">const VAGUE = new Set(['Entities', 'Misc', 'More', 'System', 'Parameters', 'Legacy', 'CSV Dump']);
+const node = (label, ...c) =&gt; ({ label, children: c.map((x) =&gt; (typeof x === 'string' ? { label: x } : x)) });
+const after = {
+  primary: [
+    node('Dashboard'), node('Courses', 'Catalog', 'Enrollments', 'Certificates'),
+    node('People', 'Students', 'Instructors', 'Team Roles'),
+    node('Billing', 'Invoices', 'Reports'), node('Developers', 'API Keys', 'CSV Export')
+  ],
+  utility: [node('Account', 'Profile', 'Notifications'), node('Help')]
+};
+function audit(name, tree) {
+  const d = []; let v = 0;
+  const walk = (ns, lv) =&gt; ns.forEach((x) =&gt; {
+    if (VAGUE.has(x.label)) v++;
+    x.children?.length ? walk(x.children, lv + 1) : d.push(lv);
+  });
+  walk(tree.primary, 1); walk(tree.utility, 1);
+  const p = tree.primary.length, avg = d.reduce((a, b) =&gt; a + b, 0) / d.length;
+  console.log(name, { tasks: d.length, primary: p, util: tree.utility.length, max: Math.max(...d), avg: +avg.toFixed(2), buried: d.filter((x) =&gt; x &gt;= 3).length, vague: v, hick: +Math.log2(p + 1).toFixed(2) });
+}
+audit('AFTER', after);</code></pre>
+<p>Đủ 14 tác vụ, không xoá tính năng nào. Tách <code>Account</code>, <code>Help</code> sang tiện ích và gom phần còn lại vào năm phân hệ trên giảm mục chính từ 9 xuống 5, sâu nhất 4 xuống 2, trung bình 2,21 xuống 1,86. Ba mục sâu từ cấp 3 trở lên giảm về 0, bảy nhãn mơ hồ biến mất.</p>
+<p>Chỉ số Hick <code>log2(n + 1)</code> giảm từ 3,32 xuống 2,58 (<code>n</code> là số mục chính, thấp hơn nghĩa là ít lựa chọn hơn). Đây chỉ là ước lượng thô vì bỏ qua tiện ích, cấp con và việc quét nhãn lạ, nên đừng coi là thời gian tìm thật.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: bê bảng cơ sở dữ liệu hay tạo ngăn kéo rác "Khác".</strong> Nhãn như <code>Entities</code>, <code>Legacy</code>, <code>Misc</code> chép từ bảng SQL và phần thừa sau sprint, chứ không phải mục tiêu người dùng. Nhờ người ngoài đoán từng tab chứa gì, hoặc đếm việc rời rạc trong <code>More</code>: quá 4 việc là IA đang vỡ, cần gom theo tác vụ.</p></div>
+
+<h3>Card sorting và tree testing trong 20 phút</h3>
+<p>Đừng cãi nhau trong chat xem nút nằm đâu. Viết tác vụ ra giấy note rồi chạy <strong>card sorting (phân loại thẻ)</strong>, giống đưa sách cho người đọc xếp lên kệ. Còn <strong>tree testing (kiểm thử cây)</strong> giống đưa mục lục chữ thuần để họ tìm mục cần xem trước khi dàn trang:</p>
+<ul>
+  <li><strong>Phân loại mở (open sort):</strong> người dùng tự tạo và đặt tên nhóm, hợp khi dựng mới hoặc sửa nhãn cũ.</li>
+  <li><strong>Phân loại đóng (closed sort):</strong> người dùng xếp thẻ vào nhóm đặt sẵn, hợp để kiểm phương án menu đề xuất.</li>
+  <li><strong>Kiểm thử cây (tree test):</strong> người dùng bấm trên cây chữ thuần để tìm tác vụ, giúp lộ lỗi cấu trúc trước khi vẽ UI.</li>
+</ul>
+<p>Theo Nielsen Norman Group (NN/g), card sorting dùng <strong>15 đến 30 thẻ</strong> (cổng 14 tác vụ dùng đủ 14), <strong>15 đến 20 phút</strong> mỗi người. Mẫu định lượng cần khoảng <strong>15 người</strong> (card sorting), <strong>50 người</strong> (tree test). Nhóm <strong>3 đến 5 người</strong> chỉ để thăm dò định tính, tức là nghe lý do họ phân vân, không dùng phần trăm để chốt.</p>
+<p>Dữ liệu giả lập dưới đây từ buổi <strong>phân loại đóng</strong> 5 lượt vào 4 nhóm <code>Courses</code>, <code>People</code>, <code>Billing</code>, <code>Account</code>. Với mẫu đủ lớn: từ 80% là rõ, 60% đến 79% là chia đôi, dưới 60% viết lại nhãn:</p>
+<pre><code class="language-js">const sessions = [
+  { 'Course catalog': 'Courses', 'Billing alerts': 'Billing', 'System parameters': 'Account' /* ... */ }
+  // ...them 4 luot con lai (tong 5 luot)
+];
+for (const card of Object.keys(sessions[0])) {
+  const c = {};
+  for (const s of sessions) c[s[card]] = (c[s[card]] || 0) + 1;
+  const r = Object.entries(c).sort((a, b) =&gt; b[1] - a[1]);
+  const top = r[0][1], g = r.filter(([, n]) =&gt; n === top).map(([k]) =&gt; k).join(' / ');
+  const pct = Math.round((top / sessions.length) * 100);
+  const tag = pct &gt;= 80 ? 'CLEAR' : pct &gt;= 60 ? 'SPLIT (cross-link)' : 'REWRITE LABEL';
+  console.log(`${card.padEnd(22)} -&gt; ${g.padEnd(16)} ${String(pct).padStart(3)}% (${top}/${sessions.length})  ${tag}`);
+}</code></pre>
+<p>Trên đủ 8 thẻ (bảng Số đo cuối bài), sáu thẻ đầu đạt 80% đến 100%, hai thẻ cuối lộ lỗi. <code>Billing alerts</code> đạt 60% (3 lượt <code>Billing</code>, 2 <code>Account</code>). Để gom mọi công tắc thông báo về một chỗ, giữ trang gốc ở <code>Account &gt; Notifications</code> và liên kết chéo từ <code>Billing</code> (hoặc đặt ở <code>Billing</code> nếu tách riêng).</p>
+<p><code>System parameters</code> đạt 40% (hoà 2 lượt <code>Account</code>, 2 <code>People</code>, 1 <code>Billing</code>). Màn hình cũ nhồi khoá API và thông báo nên cần tách thành <code>API Keys</code>, <code>Notifications</code>. Mục kỹ thuật (<code>API Keys</code>, <code>CSV Export</code>) không khớp bốn nhóm ban đầu nên chuyển sang <code>Developers</code>, <code>Notifications</code> ở <code>Account</code>.</p>
+
+<h3>Điều hướng chính, phụ và tiện ích trong code</h3>
+<p>Ba tầng điều hướng giống chỉ dẫn nhà sách: biển treo trên trần chỉ các khu chính từ xa, biển kệ chỉ thấy trong khu đó, còn quầy thông tin nằm gọn một góc:</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Chính</span><span class="lz-t">5 đến 7 phân hệ lõi</span><span class="lz-d">Luôn hiện xuyên suốt với trọng lượng thị giác cao nhất.</span></div>
+<div class="lz-layer"><span class="lz-k">Phụ</span><span class="lz-t">tab con theo ngữ cảnh</span><span class="lz-d">Chỉ hiện trong phân hệ đang mở (<code>Invoices</code>, <code>Reports</code> ở <code>Billing</code>).</span></div>
+<div class="lz-layer"><span class="lz-k">Tiện ích</span><span class="lz-t">tài khoản và hỗ trợ</span><span class="lz-d">Tài khoản, Trợ giúp, Tìm kiếm nhẹ thị giác hơn, ghim bên phải.</span></div>
+</div>
+<table>
+<thead><tr><th>Mẫu</th><th>Dùng khi</th><th>Cần lưu ý</th></tr></thead>
+<tbody>
+<tr><td><strong>Thanh ngang</strong></td><td>5 đến 7 phân hệ nhãn ngắn</td><td>Dễ vỡ hàng trên màn hẹp (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-2-mobile-first">Bài 8.2</a>)</td></tr>
+<tr><td><strong>Thanh bên dọc</strong></td><td>Từ 8 mục trở lên hoặc app quản trị</td><td>Chiếm 220 đến 260 px, thu gọn trên điện thoại</td></tr>
+<tr><td><strong>Tab phụ</strong></td><td>2 đến 6 mục trong phân hệ</td><td>Không xếp hai hàng tab, sâu hơn thì dùng breadcrumb</td></tr>
+<tr><td><strong>Cụm tiện ích</strong></td><td>Tài khoản, Trợ giúp, Tìm kiếm</td><td>Đừng giấu tính năng chính trong menu avatar</td></tr>
+<tr><td><strong>Breadcrumb</strong></td><td>Độ sâu từ cấp 3 trở lên</td><td>Chỉ vị trí trong cây chứ không phải lịch sử, gắn <code>aria-current="page"</code></td></tr>
+</tbody>
+</table>
+<p>So sánh header phẳng bằng <code>&lt;div&gt;</code> với vùng landmark (mốc ngữ nghĩa) (<a href="/courses/web-foundations/learn?lessonSlug=wf-2-3-semantic-html">Nền tảng Web 2.3</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-3-ban-phim-screen-reader">Bài 7.3</a>):</p>
+<pre><code class="language-html">&lt;!-- TRUOC: div phang, 9 link ngang hang, khong landmark --&gt;
+&lt;div class="top-bar"&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;a href="/m"&gt;Modules&lt;/a&gt;&lt;a href="/e"&gt;Entities&lt;/a&gt;...&lt;/div&gt;
+
+&lt;!-- SAU: tach chinh + tien ich, tab phu chi hien trong Billing --&gt;
+&lt;header class="site-header"&gt;
+  &lt;nav class="nav-primary" aria-label="Primary"&gt;
+    &lt;a href="/dashboard"&gt;Dashboard&lt;/a&gt;&lt;a href="/courses"&gt;Courses&lt;/a&gt;&lt;a href="/people"&gt;People&lt;/a&gt;
+    &lt;a href="/billing" aria-current="true"&gt;Billing&lt;/a&gt;&lt;a href="/developers"&gt;Developers&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;nav class="nav-utility" aria-label="Utility"&gt;&lt;a href="/help"&gt;Help&lt;/a&gt;&lt;a href="/account"&gt;Account&lt;/a&gt;&lt;/nav&gt;
+&lt;/header&gt;
+&lt;nav class="nav-secondary" aria-label="Billing sections"&gt;
+  &lt;a href="/billing/invoices" aria-current="page"&gt;Invoices&lt;/a&gt;&lt;a href="/billing/reports"&gt;Reports&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+<p>Chỉ <code>Invoices</code> dùng <code>aria-current="page"</code>, mục cha <code>Billing</code> dùng <code>aria-current="true"</code>. CSS Flexbox (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Nền tảng Web 3.3</a>) bật <code>flex-wrap: wrap</code> cho màn hẹp, giữ vùng bấm tối thiểu 44 px (vượt chuẩn WCAG 2.2 mục 2.5.8), còn bộ chọn <code>.site-header a[aria-current], .nav-secondary a[aria-current]</code> có độ ưu tiên cao hơn luật gốc nên đè được nó:</p>
+<pre><code class="language-css">/* TRUOC */
+.top-bar { display: flex; gap: 6px; padding: 8px; }
+.top-bar a { font-size: 13px; color: #333; padding: 4px; text-decoration: none; }
+
+/* SAU */
+.site-header, .nav-secondary { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 0 20px; border-bottom: 1px solid #dcdcd3; }
+.nav-primary, .nav-utility { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.nav-utility { margin-left: auto; font-size: 14px; color: #59625d; }
+.site-header a, .nav-secondary a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: inherit; text-decoration: none; border-bottom: 2px solid transparent; }
+.site-header a[aria-current], .nav-secondary a[aria-current] { color: #0f6e56; font-weight: 600; border-bottom-color: #0f6e56; }
+a:focus-visible { outline: 3px solid #0f6e56; outline-offset: 2px; }</code></pre>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>.site-header a[aria-current], .nav-secondary a[aria-current]</code> thành <code>[aria-current]</code>, lưu và tải lại. <code>Billing</code> và <code>Invoices</code> mất màu chữ xanh và gạch chân xanh, chỉ còn chữ đậm vì <code>.site-header a</code>, <code>.nav-secondary a</code> mạnh hơn nên đè <code>color</code> và <code>border-bottom-color</code>. Xem xong trả lại.</p>
+<p>Trong React, đặt header chính ở layout gốc và tab phụ ở layout lồng nhau (<a href="/courses/react/learn?lessonSlug=rx-7-2-layout">React 7.2</a>).</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: điều hướng chỉ có icon và thiếu dấu hiệu vị trí hiện tại.</strong> Icon trần buộc người dùng đoán mò, còn nếu chỉ đổi màu thì người mù màu bỏ sót. Luôn kèm nhãn 1 đến 2 từ bên icon và đánh dấu <code>[aria-current]</code> bằng chữ đậm kèm gạch chân hoặc nền nổi.</p></div>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-3-1-ia.html?lang=vi">Mô phỏng tương tác: Kiểm thử IA và điều hướng</a></span>
+    <span class="lc-sub">So sánh header 9 mục bị hỏng với kiến trúc ba tầng, xem số đo và làm thử thách.</span>
+    <ol>
+      <li>Ở <strong>IA hỏng</strong>, tìm <strong>Xuất hoá đơn PDF</strong> để xem số cú bấm, độ sâu và chỉ số Hick.</li>
+      <li>Sang <strong>IA đã sửa</strong>, lặp lại việc đó và bật tắt từng sửa đổi để xem bước nào giảm cú bấm mạnh nhất.</li>
+      <li>Hoàn thành <strong>Thử thách phân loại thẻ tự chấm</strong> (8 thẻ và kiểm nhãn) để đạt 100%.</li>
+    </ol>
+  </span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (35 phút): kiểm tra và sắp lại IA cho ứng dụng của bạn</strong></p>
+<p>Xong phần này, bạn có sơ đồ trang đo bằng Node và thanh điều hướng ba tầng đạt bốn tiêu chí Console.</p>
+<ol>
+  <li><strong>Kiểm kê (5 phút):</strong> viết mọi route của bạn (hoặc 14 màn hình cổng học tập trên) thành thẻ tác vụ rõ nghĩa.</li>
+  <li><strong>Card sorting định tính (15 phút):</strong> nhờ ba bạn cùng lớp làm song song không nhìn menu cũ (14 thẻ cổng học tập, hoặc 15 đến 20 thẻ dự án riêng), gom thành 4 đến 6 nhóm rồi hỏi lý do phân vân.</li>
+  <li><strong>Đo bằng Node (5 phút):</strong> chạy <code>audit()</code> với cây vừa gom, thêm từ mơ hồ vào <code>VAGUE</code> và chỉnh tới khi đạt mục Đạt khi.</li>
+  <li><strong>Sửa mã (10 phút):</strong> điền tám chỗ <code>___</code> để gắn nhãn <code>&lt;nav&gt;</code>, đặt trạng thái đang chọn, bật xuống dòng, giữ vùng bấm 44 px và sửa độ ưu tiên CSS, rồi chạy Console.</li>
+</ol>
+<pre><code class="language-html">&lt;header class="site-header"&gt;&lt;nav class="nav-primary" aria-label="___"&gt;&lt;a href="#dashboard"&gt;Dashboard&lt;/a&gt;&lt;a href="#courses"&gt;Courses&lt;/a&gt;&lt;a href="#people"&gt;People&lt;/a&gt;&lt;a href="#billing" aria-current="___"&gt;Billing&lt;/a&gt;&lt;a href="#developers"&gt;Developers&lt;/a&gt;&lt;/nav&gt;&lt;nav class="nav-utility" aria-label="___"&gt;&lt;a href="#help"&gt;Help&lt;/a&gt;&lt;a href="#account"&gt;Account&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;
+&lt;nav class="nav-secondary" aria-label="___"&gt;&lt;a href="#invoices" aria-current="___"&gt;Invoices&lt;/a&gt;&lt;a href="#reports"&gt;Reports&lt;/a&gt;&lt;/nav&gt;
+&lt;style&gt;
+.site-header,.nav-secondary,.nav-primary,.nav-utility{display:flex;flex-wrap:___;align-items:center}
+.site-header a,.nav-secondary a{display:inline-flex;align-items:center;min-height:___;padding:0 12px;color:inherit;border-bottom:2px solid transparent}
+___{color:#0f6e56;font-weight:600;border-bottom-color:#0f6e56}
+&lt;/style&gt;</code></pre>
+<pre><code class="language-js">(() =&gt; {
+  const navs = [...document.querySelectorAll('nav')];
+  const links = [...(document.querySelector('nav[aria-label="Primary"]')?.querySelectorAll('a') ?? [])];
+  console.table({
+    allNavsLabeled: navs.every((n) =&gt; n.hasAttribute('aria-label')),
+    primaryLinks: links.length,
+    hasAriaCurrent: links.some((a) =&gt; a.hasAttribute('aria-current')),
+    minHeightPx: links.length ? Math.min(...links.map((a) =&gt; Math.round(a.getBoundingClientRect().height))) : 0
+  });
+})();</code></pre>
+<p><strong>Đạt khi:</strong> <code>audit()</code> báo 5 đến 7 mục chính, sâu tối đa 3 cấp, 0 nhãn mơ hồ. Console hiện <code>allNavsLabeled</code> và <code>hasAriaCurrent</code> là <code>true</code>, <code>primaryLinks</code> từ 5 đến 7, <code>minHeightPx</code> từ 44 trở lên.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Mã Console tìm thanh chính bằng <code>aria-label</code> nào, hai thanh kia đặt tên gì? <code>aria-current</code> của mục cha khác trang hiện tại thế nào? <code>flex-wrap</code> nhận gì để xuống dòng, vùng bấm cao tối thiểu bao nhiêu, và vì sao <code>[aria-current]</code> đứng một mình không đè được luật gốc của link?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Xem bộ chọn Console để lấy tên thanh chính, đặt tên ngắn cho hai thanh kia. Dùng giá trị chung cho mục cha và giá trị riêng cho trang hiện tại như trên. Trong CSS, bật xuống dòng, đặt chiều cao theo vùng bấm đã học, và trong bộ chọn dành cho link đang được chọn, ghép thêm lớp của vùng chứa và thẻ <code>a</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>aria-label</code> là <code>"Primary"</code>, <code>"Utility"</code>, <code>"Billing sections"</code>; <code>aria-current="true"</code> ở <code>Billing</code>, <code>"page"</code> ở <code>Invoices</code>. Điền <code>wrap</code> cho <code>flex-wrap</code>, <code>44px</code> cho <code>min-height</code> và <code>.site-header a[aria-current], .nav-secondary a[aria-current]</code> ở dòng CSS cuối. Ở <code>audit()</code>, đưa tiện ích sang <code>utility</code> để còn 5 đến 7 mục chính, thêm từ mơ hồ vào <code>VAGUE</code>, kéo mục cấp 4 lên cấp 3.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="en"&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;
+.site-header,.nav-secondary,.nav-primary,.nav-utility{display:flex;flex-wrap:wrap;align-items:center}
+.site-header,.nav-secondary{gap:16px;padding:0 20px;border-bottom:1px solid #dcdcd3}
+.nav-primary,.nav-utility{gap:8px}.nav-utility{margin-left:auto;font-size:14px;color:#59625d}
+.site-header a,.nav-secondary a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:inherit;text-decoration:none;border-bottom:2px solid transparent}
+.site-header a[aria-current],.nav-secondary a[aria-current]{color:#0f6e56;font-weight:600;border-bottom-color:#0f6e56}
+a:focus-visible{outline:3px solid #0f6e56;outline-offset:2px}
+&lt;/style&gt;
+&lt;header class="site-header"&gt;&lt;nav class="nav-primary" aria-label="Primary"&gt;&lt;a href="#dashboard"&gt;Dashboard&lt;/a&gt;&lt;a href="#courses"&gt;Courses&lt;/a&gt;&lt;a href="#people"&gt;People&lt;/a&gt;&lt;a href="#billing" aria-current="true"&gt;Billing&lt;/a&gt;&lt;a href="#developers"&gt;Developers&lt;/a&gt;&lt;/nav&gt;&lt;nav class="nav-utility" aria-label="Utility"&gt;&lt;a href="#help"&gt;Help&lt;/a&gt;&lt;a href="#account"&gt;Account&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;
+&lt;nav class="nav-secondary" aria-label="Billing sections"&gt;&lt;a href="#invoices" aria-current="page"&gt;Invoices&lt;/a&gt;&lt;a href="#reports"&gt;Reports&lt;/a&gt;&lt;/nav&gt;&lt;/html&gt;</code></pre><p>Chạy Console trên tệp này ra <code>allNavsLabeled: true</code>, <code>primaryLinks: 5</code>, <code>hasAriaCurrent: true</code>, <code>minHeightPx: 46</code> (gồm viền 2 px). Cây <code>after</code> ở trên có 5 mục chính, sâu tối đa 2 cấp, 0 nhãn mơ hồ, ba tác vụ từng sâu từ cấp 3 nay còn tối đa cấp 2.</p></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Số đo sơ đồ trang trước và sau khi sửa:</p>
+<div class="out">Trước sửa | 14 tác vụ | 9 mục chính (0 tiện ích) | sâu nhất: 4 | sâu trung bình: 2,21 | sâu từ cấp 3: 3 | nhãn mơ hồ: 7 | chỉ số Hick: 3,32
+Sau sửa   | 14 tác vụ | 5 mục chính (2 tiện ích) | sâu nhất: 2 | sâu trung bình: 1,86 | sâu từ cấp 3: 0 | nhãn mơ hồ: 0 | chỉ số Hick: 2,58</div>
+<p>Mức đồng thuận buổi phân loại thẻ đóng giả lập 5 lượt:</p>
+<div class="out">Danh mục khoá học    | Khoá học              | 100% (5/5) | Rõ
+Danh sách học viên   | Con người             | 100% (5/5) | Rõ
+Tải hoá đơn PDF      | Thanh toán            | 100% (5/5) | Rõ
+Đổi mật khẩu         | Tài khoản             | 100% (5/5) | Rõ
+Chứng chỉ khoá học   | Khoá học              |  80% (4/5) | Rõ
+Quyền nhóm           | Con người             |  80% (4/5) | Rõ
+Thông báo thanh toán | Thanh toán            |  60% (3/5) | Chia đôi (liên kết chéo)
+Tham số hệ thống     | Tài khoản / Con người |  40% (2/5) | Viết lại nhãn</div>
+</details>
+
+<h3>Hỏi đáp khi đi làm</h3>
+<ul>
+  <li><strong>PM hỏi: "Sao không đưa hết 12 mục lên thanh trên?"</strong><br>Đưa hết lên cấp một là giấu mọi thứ ngay trước mắt. Năm đến bảy phân hệ kèm tab phụ giúp quét nhanh, dễ mở rộng.</li>
+  <li><strong>Designer hỏi: "Người thử chia 50/50 giữa Thanh toán và Tài khoản cho Thông báo hoá đơn."</strong><br>Giữ một trang gốc trong mục Thông báo rồi gắn liên kết chéo rõ ràng bên Thanh toán.</li>
+  <li><strong>Phỏng vấn: "Thanh ngang hay thanh bên dọc?"</strong><br>Thanh ngang hợp 5 đến 7 phân hệ nhãn ngắn. Quá 7 phân hệ hay nhiều không gian làm việc thì dùng thanh bên dọc thu gọn được.</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng ở chỗ làm:</strong> "Before we wire these routes, can we run a quick qualitative tree test with five users, or an unmoderated test with 50, to confirm they expect invoices under Billing rather than Settings?"</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Information architecture</span><span class="v">Kiến trúc thông tin: cấu trúc, nhãn và lối đi giúp tìm đúng nội dung.</span></div>
+  <div class="kv"><span class="k">Sitemap</span><span class="v">Sơ đồ trang: cây thể hiện mọi trang và quan hệ cha con.</span></div>
+  <div class="kv"><span class="k">Card sorting</span><span class="v">Phân loại thẻ: người dùng gom thẻ kiểu mở (tự đặt tên) hoặc đóng (nhóm sẵn).</span></div>
+  <div class="kv"><span class="k">Tree testing</span><span class="v">Kiểm thử cây: thử tác vụ trên cây chữ thuần trước khi vẽ UI.</span></div>
+  <div class="kv"><span class="k">Primary / Secondary nav</span><span class="v">Điều hướng chính (5 đến 7 mục lõi) và tab phụ theo ngữ cảnh.</span></div>
+  <div class="kv"><span class="k">Utility navigation</span><span class="v">Điều hướng tiện ích: Tài khoản, Trợ giúp, Tìm kiếm với trọng lượng thị giác nhẹ.</span></div>
+  <div class="kv"><span class="k">Breadcrumb trail</span><span class="v">Đường dẫn phân cấp chỉ vị trí trong cây từ cấp 3 trở đi.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Tính năng đặt sai chỗ cũng như chưa làm.</li>
+  <li>Năm bước gồm kiểm kê, card sorting, sơ đồ trang, tree testing rồi code điều hướng.</li>
+  <li>Giữ 5 đến 7 mục chính, sâu tối đa 3 cấp, nhãn 1 đến 2 từ, breadcrumb từ cấp 3.</li>
+  <li>Card sorting dùng 15 đến 30 thẻ (hoặc đủ số tác vụ với app nhỏ). Mẫu định lượng cần khoảng 15 người (card sorting), 50 người (tree test); 3 đến 5 người chỉ dò định tính.</li>
+  <li>Tách các <code>&lt;nav&gt;</code> có <code>aria-label</code>, gắn <code>aria-current="page"</code> ở trang hiện tại, <code>"true"</code> ở mục cha và giữ vùng bấm từ 44 px.</li>
+</ul>
+
+<h3>Nguồn tham khảo và bài liên quan</h3>
+<ul>
+  <li><strong>Nielsen Norman Group (nngroup.com):</strong> Information Architecture, Card Sorting, Tree Testing.</li>
+  <li><strong>MDN (developer.mozilla.org):</strong> Thẻ <code>&lt;nav&gt;</code> và thuộc tính <code>aria-current</code>.</li>
+  <li><strong>W3C WAI (w3.org):</strong> ARIA Authoring Practices và WCAG 2.2 Target Size (2.5.8).</li>
+  <li><strong>Material Design 3 (m3.material.io) &amp; Apple HIG (developer.apple.com):</strong> Thanh điều hướng và tab.</li>
+</ul>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 3.2: Luồng người dùng và luồng tác vụ</span><span class="lc-sub">Bước tiếp: vẽ từng màn hình và nhánh lỗi bên trong mỗi phân hệ</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/react/learn?lessonSlug=rx-7-2-layout">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">React 7.2: Layout và route lồng nhau</span><span class="lc-sub">Chuyển điều hướng chính và phụ thành layout lồng nhau</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

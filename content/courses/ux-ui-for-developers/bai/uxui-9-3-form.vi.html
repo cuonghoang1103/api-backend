@@ -1,0 +1,262 @@
+<span class="eyebrow">Chương 9 · Bài 9.3</span>
+<h2>Thiết kế form: nhãn, kiểm tra, kiểu ô nhập</h2>
+<p class="lead">Học xong bài này, bạn dựng được ô nhập có nhãn luôn hiện đạt chuẩn WCAG, kiểm tra khi rời ô rồi xoá lỗi lúc sửa đúng, mở đúng bàn phím di động kèm tự điền và chia form dài thành từng bước. Chỉ vài lỗi HTML, CSS nhỏ đủ biến việc nửa phút thành tab bị đóng ngang.</p>
+
+<h3>Màn hình thanh toán khiến người dùng bỏ ngang</h3>
+<p>Tưởng tượng bạn đặt vé xe trên điện thoại và gặp mười hai ô mỏng chỉ có chữ gợi ý xám nhạt mà không có nhãn. Bạn gõ ba số vào ô "Điện thoại", ngẩng lên rồi cúi xuống thì gợi ý đã mất, phải xoá đi xem lại ô hỏi gì. Sang ô email, bạn mới gõ chữ <code>l</code> thì ô đã nháy "Email không hợp lệ". Tới ô mã OTP sáu số dùng <code>type="number"</code>, ô vẫn giữ chuỗi <code>"048291"</code> nhưng đoạn mã đọc bằng <code>valueAsNumber</code> hay <code>Number()</code> lại trả ra <code>48291</code>, làm mất số 0 đầu. Lỗi nào cũng do lựa chọn HTML, CSS hoặc thời điểm kiểm tra mà bạn kiểm soát được.</p>
+
+<h3>Bước 1: Giữ nhãn luôn hiện phía trên ô nhập</h3>
+<p>Nhãn luôn hiện giống tấm biển ngoài hũ gia vị để bạn luôn biết bên trong là muối hay đường. Dòng <code>placeholder</code> lại giống mảnh giấy dưới đáy hũ, vừa đổ hạt vào là chữ bị che mất ngay. Chữ xám nhạt mặc định của <code>placeholder</code> thường trượt tương phản, còn chính nó không phải accessible name (tên trình đọc màn hình đọc cho ô) ổn định. Đặt thẻ <code>&lt;label for="..."&gt;</code> trên mỗi ô để bấm nhãn cũng focus được ô, còn placeholder chỉ ghi ví dụ ngắn như <code>0912 345 678</code>.</p>
+<ul>
+  <li><strong>Một cột và khoảng cách rõ nhóm:</strong> Xếp ô một cột dọc, chỉ đặt hai ô ngắn (ngày hết hạn và CVC) cạnh nhau khi màn hình rộng từ 480 px. Giống tờ khai giấy ở bưu điện có tên mục sát dòng kẻ còn hai câu hỏi tách rộng, đặt nhãn cách ô 6–8 px và hai trường cách nhau 20–24 px (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">Bài 5.3</a>).</li>
+  <li><strong>Cỡ ô và cỡ chữ di động:</strong> Mỗi ô cao 44–48 px (Apple HIG 44 pt, Material 48 dp) cho dễ chạm, vượt mức tối thiểu 24×24 px của WCAG 2.2 (2.5.8). Giới hạn tối đa 360–440 px cho ô thường, 140 px cho mã ngắn, chữ từ 16 px để iOS Safari không tự phóng to.</li>
+  <li><strong>Tương phản đạt chuẩn:</strong> Chữ nhãn và chữ lỗi cần đạt từ 4,5:1 (WCAG 1.4.3), viền ô tối thiểu 3:1 (1.4.11). Khi có lỗi, tăng độ dày viền và hiện câu báo lỗi chứ không chỉ đổi màu theo WCAG 1.4.1 (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Bài 7.2</a>).</li>
+  <li><strong>Đánh dấu ô tuỳ chọn:</strong> Khi phần lớn ô bắt buộc, bạn chỉ cần ghi "(không bắt buộc)" cho vài ô tuỳ chọn.</li>
+</ul>
+<pre><code class="language-css">/* TRƯỚC */
+.bad input { height: 34px; font-size: 13px; border: 1px solid #d1d5db; margin-bottom: 10px; }
+.bad input::placeholder { color: #9ca3af; }
+/* SAU */
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; max-width: 420px; }
+.field label { font-size: 14px; font-weight: 600; color: #1d2320; }
+.field input { min-height: 44px; padding: 10px 12px; font-size: 16px; border: 1px solid #767676; border-radius: 8px; }
+.field input[aria-invalid="true"] { border: 2px solid #a33b1f; }
+.field .err { margin: 0; font-size: 14px; color: #a33b1f; }</code></pre>
+<p>Đo theo WCAG, gợi ý xám, viền mờ và đỏ tươi <code>#ef4444</code> đều trượt trên nền trắng: 2,54:1, 1,47:1 và 3,76:1. Làm đậm chữ lỗi thành <code>#a33b1f</code> đạt 6,56:1, viền <code>#767676</code> đạt 4,54:1. Bảng đủ cho cả nền tối ở mục "Số đo cho người tò mò" cuối bài.</p>
+<p><strong>Thử làm sai xem sao:</strong> với CSS trên (mỗi <code>.field</code> gồm <code>label</code>, <code>input</code> và <code>.err</code>), đổi màu <code>.err</code> sang <code>#ef4444</code> và đặt <code>margin-bottom: 0</code> cho <code>.field</code>. Khi có lỗi, chữ đỏ sẽ nhạt hơn và trượt tương phản trên nền trắng. Ở ô chưa lỗi (<code>.err</code> rỗng, cao <code>0px</code>), khoảng từ ô trên tới nhãn dưới chỉ còn <code>6px</code> do <code>gap</code> trước <code>.err</code>, bằng khoảng nhãn tới ô nên khó biết nhãn thuộc ô nào. Xem xong trả lại như cũ.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ dùng placeholder hoặc nhãn nổi (floating label) quá nhỏ.</strong> Placeholder mất lúc gõ và màu xám nhạt mặc định của nó thường trượt tương phản. Nhãn nổi thường thu nhỏ chữ và nếu làm ẩu dễ chồng lên chữ tự điền, nên một thẻ <code>&lt;label&gt;</code> cố định trên ô luôn an toàn hơn.</p></div>
+
+<h3>Bước 2: Kiểm tra khi rời ô, xoá lỗi ngay khi sửa đúng</h3>
+<p>Hãy giữ luật <strong>khen sớm, nhắc muộn (reward early, punish late)</strong>. Cách này giống người bạn ngồi cạnh xem bạn điền đơn: họ chờ bạn viết xong cả dòng rồi mới nhắc chỗ sai, và bạn vừa sửa đúng là họ gật đầu ngay.</p>
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Gõ lần đầu</span><span class="lz-d">Giữ yên trước lần rời ô đầu tiên.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Rời ô (blur)</span><span class="lz-d">Kiểm tra khi rời ô, nếu sai thì hiện lỗi và bật <code>aria-invalid="true"</code>.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Sửa (input)</span><span class="lz-d">Kiểm tra từng phím khi ô đang lỗi để xoá lỗi tức thì.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Gửi (submit)</span><span class="lz-d">Kiểm tra ô chưa chạm và <code>.focus()</code> vào ô lỗi đầu.</span></div>
+</div>
+<p>Nối ô với dòng lỗi bằng <code>aria-describedby</code>, đặt <code>aria-live="polite"</code> trên dòng lỗi cho trình đọc màn hình. Cách viết câu báo lỗi xem <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi">Bài 9.2</a>, còn trong React Hook Form dùng <code>mode: "onTouched"</code> (<a href="/courses/react/learn?lessonSlug=rx-3-2-react-hook-form">React 3.2</a>). Với JS thuần:</p>
+<pre><code class="language-js">function wireField(input, errEl, validate) {
+  const check = () =&gt; {
+    const msg = validate(input.value.trim());
+    errEl.textContent = msg;
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    return !msg;
+  };
+  input.addEventListener('blur', check);
+  input.addEventListener('input', () =&gt; {
+    if (input.getAttribute('aria-invalid') === 'true') check();
+  });
+  return check;
+}</code></pre>
+<p>Giả lập gõ trọn <code>linh@gmail.com</code> đúng hết, kiểm tra mỗi phím vẫn nháy mười hai lỗi oan. Chỉ kiểm tra lúc gửi thì tới cuối trang mới báo lỗi, còn kiểm tra khi rời ô rồi xoá lúc sửa vừa không báo oan vừa gỡ lỗi ngay.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: khoá mờ nút Gửi (<code>disabled={!isValid}</code>).</strong> Nút bị khoá giống cửa quán chốt từ bên trong mà không treo biển báo, khiến người dùng không biết mình sai ở đâu. Đặt <code>&lt;form novalidate&gt;</code> để bong bóng lỗi trình duyệt không chặn <code>submit</code>, giữ nút bấm được để hiện lỗi và focus vào ô lỗi đầu, chỉ khoá lúc request đang gửi.</p></div>
+
+<h3>Bước 3: Mở đúng bàn phím điện thoại bằng type, inputmode và autocomplete</h3>
+<p>Bốn thuộc tính <code>type</code>, <code>inputmode</code>, <code>autocomplete</code> (WCAG 1.3.5) và <code>enterkeyhint</code> (nhãn nút Enter) mở đúng bàn phím và bật tự điền mà không cần JS. Ôn form ở <a href="/courses/web-foundations/learn?lessonSlug=wf-2-4-forms">bài 2.4 khoá Nền tảng web</a> và gõ tiếng Việt ở <a href="/courses/react/learn?lessonSlug=rx-3-4-tieng-viet">React 3.4</a>.</p>
+<table>
+  <thead>
+    <tr><th>Trường</th><th>Thuộc tính nên dùng</th><th>Bàn phím</th><th>Lý do</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Email</td><td><code>type="email" inputmode="email" autocomplete="email" autocapitalize="off"</code></td><td>Email (<code>@</code>, <code>.</code>)</td><td>Sẵn phím <code>@</code>, không tự viết hoa.</td></tr>
+    <tr><td>Điện thoại</td><td><code>type="tel" inputmode="tel" autocomplete="tel"</code></td><td>Bàn phím gọi</td><td>Giữ số <code>0</code> đầu và <code>+84</code>.</td></tr>
+    <tr><td>OTP / PIN</td><td><code>type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code"</code></td><td>Phím số 0-9</td><td>Giữ số 0 đầu, tự điền mã từ SMS.</td></tr>
+    <tr><td>Mật khẩu</td><td><code>type="password" autocomplete="current-password"</code></td><td>QWERTY</td><td>Dùng được với trình quản lý mật khẩu, nên thêm nút Hiện/Ẩn.</td></tr>
+  </tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: dùng <code>type="number"</code> cho điện thoại, OTP, thẻ hay căn cước.</strong> Những mã này giống biển số xe hơn là số lượng hàng hoá để cộng trừ hay bấm mũi tên tăng giảm. Dùng <code>type="number"</code> dễ mất số 0 đầu khi đọc thành số hoặc tăng giảm, nhận <code>e</code> hay <code>+</code>, bỏ qua <code>maxlength</code> và nhảy số khi lăn chuột, nên dùng <code>type="tel"</code> hoặc <code>type="text" inputmode="numeric"</code>.</p></div>
+<pre><code class="language-html">&lt;!-- TRƯỚC --&gt;
+&lt;form&gt;
+  &lt;input type="text" placeholder="Email"&gt;
+  &lt;input type="text" placeholder="Phone"&gt;
+  &lt;input type="number" placeholder="6-digit code"&gt;
+&lt;/form&gt;
+&lt;!-- SAU --&gt;
+&lt;form novalidate&gt;
+  &lt;label for="f-email"&gt;Email&lt;/label&gt;
+  &lt;input id="f-email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-email"&gt;
+  &lt;p id="e-email" class="err" aria-live="polite"&gt;&lt;/p&gt;
+  &lt;label for="f-phone"&gt;Phone&lt;/label&gt;
+  &lt;input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-phone"&gt;
+  &lt;p id="e-phone" class="err" aria-live="polite"&gt;&lt;/p&gt;
+  &lt;label for="f-otp"&gt;6-digit code&lt;/label&gt;
+  &lt;input id="f-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="e-otp"&gt;
+  &lt;p id="e-otp" class="err" aria-live="polite"&gt;&lt;/p&gt;
+&lt;/form&gt;</code></pre>
+<p>Bộ soát tĩnh trên ba ô này phát hiện mười lăm lỗi ở bản cũ về thiếu nhãn, chỉ dùng gợi ý mờ, bàn phím, tự điền và nối lỗi, còn bản đã sửa đạt 0 lỗi.</p>
+
+<h3>Bước 4: Khi nào nên chia form dài thành nhiều bước</h3>
+<p>Xoá các ô chưa cần trước khi xếp bố cục. Dồn mười hai ô lên một màn hình giống đặt cả xấp giấy dày trước mặt khách, còn chia theo chủ đề giống đưa từng tờ ngắn cho đỡ ngợp.</p>
+<table>
+  <thead>
+    <tr><th>Độ dài</th><th>Cách bày</th><th>Lý do</th><th>Ví dụ</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1 tới 5 ô</td><td>Một cột, một trang</td><td>Gọn một màn hình, không tốn cú bấm chuyển bước.</td><td>Đăng nhập, bản tin</td></tr>
+    <tr><td>6 tới 8 ô (1 chủ đề)</td><td>Một trang + <code>&lt;fieldset&gt;</code></td><td>Khoảng cách 32 px giữa các nhóm và tiêu đề giúp quét nhanh.</td><td>Hồ sơ, giao hàng</td></tr>
+    <tr><td>9+ ô hoặc 2+ chủ đề</td><td>2 tới 4 bước (3 tới 5 ô/bước)</td><td>Giảm cuộn di động, kiểm tra lỗi sớm, dễ xem lại.</td><td>Thanh toán, đặt lịch</td></tr>
+  </tbody>
+</table>
+<p>Form nhiều bước cần báo tiến độ rõ như "Bước 2 / 3: Giao hàng". Nút Quay lại phải giữ nguyên dữ liệu đã nhập (<a href="/courses/react/learn?lessonSlug=rx-5-2-reducer">React 5.2</a>). Form kiểm tra từng bước rồi mới cho đi tiếp, sau đó đưa focus lên tiêu đề bước mới nhờ <code>tabindex="-1"</code>.</p>
+
+<h3>Thử trực tiếp: bàn thí nghiệm thiết kế form</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <a href="/tai-lieu/uxui/uxui-9-3-form.html?lang=vi" target="_blank" rel="noopener"><span class="lc-title">Mở Bàn thí nghiệm thiết kế form (VI)</span></a>
+    <span class="lc-sub">So form hỏng và đã sửa với tương phản WCAG, bộ đếm lỗi oan, bàn phím ảo và thử thách có máy chấm.</span>
+    <ul>
+      <li>Chọn <strong>Form hỏng</strong> rồi gõ vào ô Điện thoại để thấy chữ gợi ý mất và tương phản trượt WCAG 1.4.3.</li>
+      <li>Đổi sang <strong>Mỗi phím gõ</strong>, gõ <code>linh@gmail.com</code> để đếm lỗi oan rồi thử lại với <strong>Khi rời ô</strong>.</li>
+      <li>Bấm vào ô Email, Điện thoại và Mã 6 số ở hai chế độ để xem bàn phím ảo và thanh gợi ý tự điền thay đổi.</li>
+      <li>Đổi giữa tám ô và hai bước để so chiều cao form di động, rồi làm thử thách đạt đủ năm câu đúng.</li>
+    </ul>
+  </span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): dựng lại form đăng ký chín trường</strong></p>
+<p>Làm xong, bạn tạo được tệp <code>lab-form.html</code> mở gọn trên điện thoại không cuộn ngang, gõ email đúng không báo lỗi oan và chuyển bước không mất dữ liệu. Form gồm Họ tên, Email, Điện thoại, Mã xác thực sáu số, Trường, Chuyên ngành, Hệ điều hành, Ghi chú ăn uống và GitHub URL (hai ô cuối tuỳ chọn).</p>
+<ol>
+  <li><strong>Nhãn, cỡ ô và tương phản:</strong> Đặt thẻ <code>label</code> trên từng ô và chỉ đánh dấu hai ô tuỳ chọn. Chọn cỡ chữ, chiều cao và khoảng cách để ngón tay dễ chạm mà điện thoại không tự phóng to, cùng màu viền rõ, màu lỗi đậm và tín hiệu ngoài màu sắc khi ô sai.</li>
+  <li><strong>Bàn phím và tự điền:</strong> Gắn <code>type</code>, <code>inputmode</code>, <code>autocomplete</code> và <code>enterkeyhint</code> cho từng ô, tránh kiểu ô dễ làm mất số 0 đầu.</li>
+  <li><strong>Kiểm tra khi rời ô và hai bước:</strong> Tắt bong bóng lỗi trình duyệt trên <code>form</code>, nối <code>blur</code>, <code>input</code>, <code>aria-describedby</code> và <code>aria-invalid</code> để báo khi rời ô rồi xoá lúc sửa. Giữ nút Gửi bấm được và focus ô lỗi đầu, chia bốn ô liên hệ và năm ô hội thảo thành hai bước có "Bước 1 / 2" và nút Quay lại giữ dữ liệu.</li>
+</ol>
+<pre><code class="language-html">&lt;!-- Khung điền chỗ trống cho CSS chính và ô mã xác thực --&gt;
+&lt;style&gt;
+  .field { display: flex; flex-direction: column; gap: ___; margin-bottom: ___; }
+  .field input { min-height: ___; font-size: ___; border: 1px solid ___; }
+  .field .err { color: ___; }
+&lt;/style&gt;
+&lt;form ___&gt;
+  &lt;div class="field"&gt;
+    &lt;label for="f-otp"&gt;Mã xác thực 6 số&lt;/label&gt;
+    &lt;input id="f-otp" type="___" inputmode="___" autocomplete="___" maxlength="6" aria-describedby="e-otp"&gt;
+    &lt;p id="e-otp" class="err" aria-live="polite"&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+<p>Mở DevTools ở bề rộng 390 px rồi dán đoạn mã tự kiểm này vào Console:</p>
+<pre><code class="language-js">const ins = [...document.querySelectorAll('input')];
+console.table({
+  noLabel: ins.filter(i =&gt; !i.id || !document.querySelector(`label[for="${i.id}"]`)).length,
+  smallFont: ins.filter(i =&gt; parseFloat(getComputedStyle(i).fontSize) &lt; 16).length,
+  shortBox: ins.filter(i =&gt; i.offsetHeight &gt; 0 &amp;&amp; i.offsetHeight &lt; 44).length,
+  badNumber: ins.filter(i =&gt; i.type === 'number').length,
+  overflowX: document.documentElement.scrollWidth &gt; innerWidth,
+});</code></pre>
+<p><strong>Đạt khi:</strong> Console in <code>0</code> cho bốn bộ đếm và <code>false</code> cho <code>overflowX</code>. Gõ email đúng không nháy lỗi, sửa ô sai thì lỗi mất ngay, và bấm Quay lại từ Bước 2 còn nguyên dữ liệu ở Bước 1.</p>
+</div>
+
+<details><summary>Nấc 1: hỏi ngược</summary><p>Với mã như <code>048291</code>, hai thuộc tính nào giữ chuỗi chữ số mà vẫn mở bàn phím số? Sự kiện nào chờ rời ô mới kiểm tra, và thẻ <code>form</code> thiếu thuộc tính gì nếu bong bóng lỗi trình duyệt chặn gửi?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ khoảng cách nhãn tới ô nhỏ hơn giữa hai trường, dùng cỡ ô thân thiện di động cùng màu viền và chữ lỗi đậm hơn mặc định. Đặt cả hai bước trong cùng thẻ <code>form</code> rồi ẩn hiện từng bước thay vì xoá khỏi DOM để giữ dữ liệu khi quay lại.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền CSS <code>gap: 6px</code>, <code>margin-bottom: 20px</code>, <code>min-height: 44px</code>, <code>font-size: 16px</code>, viền <code>#767676</code>, lỗi <code>#a33b1f</code> và <code>border: 2px solid #a33b1f</code> khi <code>[aria-invalid="true"]</code>. Thêm <code>novalidate</code> vào <code>form</code>, đặt ô OTP là <code>type="text" inputmode="numeric" autocomplete="one-time-code"</code>. Gắn <code>i.onblur = run</code>, trong <code>i.oninput</code> chỉ gọi <code>run()</code> khi <code>aria-invalid === 'true'</code>, và gọi <code>firstBad.focus()</code> vào ô lỗi đầu. Đặt <code>tabindex="-1"</code> trên <code>h1, h2</code>. Nút Tiếp tục chạy <code>s1.hidden = true; s2.hidden = false; h2.focus()</code> khi Bước 1 đúng, còn Quay lại đổi ngược về <code>h1.focus()</code>.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary>
+<pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="vi"&gt;&lt;head&gt;
+&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;Đăng ký hội thảo&lt;/title&gt;&lt;style&gt;
+  *{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:20px;color:#1d2320}
+  form{max-width:420px;margin:0 auto}h1{font-size:20px;margin:0 0 16px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+  .field label{font-size:14px;font-weight:600}
+  .field input{min-height:44px;padding:10px 12px;font-size:16px;border:1px solid #767676;border-radius:8px;width:100%}
+  .field input[aria-invalid="true"]{border:2px solid #a33b1f}
+  .field .err{margin:0;font-size:14px;color:#a33b1f;min-height:1.2em}
+  .act{display:flex;gap:12px}button{min-height:44px;padding:0 16px;font-size:16px;border-radius:8px}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;form id="reg" novalidate&gt;
+  &lt;section id="s1"&gt;&lt;h1 id="h1" tabindex="-1"&gt;Bước 1 / 2: Liên hệ&lt;/h1&gt;&lt;div id="b1"&gt;&lt;/div&gt;&lt;button id="nx" type="button"&gt;Tiếp tục&lt;/button&gt;&lt;/section&gt;
+  &lt;section id="s2" hidden&gt;&lt;h1 id="h2" tabindex="-1"&gt;Bước 2 / 2: Hội thảo&lt;/h1&gt;&lt;div id="b2"&gt;&lt;/div&gt;&lt;div class="act"&gt;&lt;button id="bk" type="button"&gt;Quay lại&lt;/button&gt;&lt;button type="submit"&gt;Hoàn tất&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;/form&gt;&lt;script&gt;
+  const defs=[
+    [1,'name','Họ tên',{autocomplete:'name'},v=&gt;v?'':'Nhập họ tên.'],
+    [1,'email','Email',{type:'email',inputmode:'email',autocomplete:'email',autocapitalize:'off'},v=&gt;/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'Email dạng ten@mien.com.'],
+    [1,'phone','Điện thoại',{type:'tel',inputmode:'tel',autocomplete:'tel'},v=&gt;/^\+?\d[\d\s]{8,14}$/.test(v)?'':'Nhập số điện thoại hợp lệ.'],
+    [1,'otp','Mã xác thực 6 số',{inputmode:'numeric',pattern:'[0-9]*',autocomplete:'one-time-code',maxlength:6},v=&gt;/^\d{6}$/.test(v)?'':'Nhập đủ 6 chữ số.'],
+    [2,'uni','Trường',{autocomplete:'organization'},v=&gt;v?'':'Nhập tên trường.'],
+    [2,'major','Chuyên ngành',{},v=&gt;v?'':'Nhập chuyên ngành.'],
+    [2,'os','Hệ điều hành',{},v=&gt;v?'':'Nhập hệ điều hành.'],
+    [2,'diet','Ghi chú ăn uống (không bắt buộc)',{},()=&gt;''],
+    [2,'gh','GitHub URL (không bắt buộc)',{type:'url',inputmode:'url',autocomplete:'url',enterkeyhint:'done'},v=&gt;!v||/^https?:\/\//.test(v)?'':'URL bắt đầu bằng https://.'],
+  ],ck={1:[],2:[]};
+  for(const[st,k,lb,at,fn]of defs){
+    const d=document.createElement('div');d.className='field';
+    const l=document.createElement('label');l.htmlFor='f-'+k;l.textContent=lb;
+    const i=document.createElement('input');i.id='f-'+k;i.type=at.type||'text';i.enterKeyHint=at.enterkeyhint||'next';i.setAttribute('aria-describedby','e-'+k);
+    for(const[a,v]of Object.entries(at))if(a!=='type'&amp;&amp;a!=='enterkeyhint')i.setAttribute(a,v);
+    const p=document.createElement('p');p.id='e-'+k;p.className='err';p.setAttribute('aria-live','polite');
+    const run=()=&gt;{const m=fn(i.value.trim());p.textContent=m;i.setAttribute('aria-invalid',m?'true':'false');return!m};
+    i.onblur=run;i.oninput=()=&gt;{if(i.getAttribute('aria-invalid')==='true')run()};
+    d.append(l,i,p);document.getElementById('b'+st).append(d);ck[st].push({i,run});
+  }
+  const ok=st=&gt;{let f=null;for(const x of ck[st])if(!x.run()&amp;&amp;!f)f=x.i;if(f)f.focus();return!f};
+  nx.onclick=()=&gt;{if(ok(1)){s1.hidden=true;s2.hidden=false;h2.focus()}};
+  bk.onclick=()=&gt;{s2.hidden=true;s1.hidden=false;h1.focus()};
+  reg.onsubmit=e=&gt;{e.preventDefault();if(s2.hidden){nx.click();return}if(ok(2))alert('Đăng ký xong!')};
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre>
+<p>Lưu thành <code>lab-form.html</code> rồi mở ở khung 390 px, cả hai bước sẽ vượt qua mọi phép đo Console và giữ dữ liệu Bước 1 khi quay lại.</p>
+</details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Tỉ lệ tương phản WCAG 2.1 cho các màu form phổ biến:</p>
+<div class="out">Gợi ý xám #9ca3af trên #fff         2,54:1  trượt (1.4.3 cần từ 4,5)
+Viền mờ #d1d5db trên #fff           1,47:1  trượt (1.4.11 cần từ 3,0)
+Viền đã sửa #767676 trên #fff       4,54:1  đạt   (1.4.11 cần từ 3,0)
+Nhãn #1d2320 trên #fff             15,99:1  đạt   (1.4.3 cần từ 4,5)
+Đỏ tươi #ef4444 trên #fff           3,76:1  trượt (1.4.3 cần từ 4,5)
+Lỗi đã sửa #a33b1f trên #fff        6,56:1  đạt   (1.4.3 cần từ 4,5)
+Lỗi nền tối #f2a08a trên #1c2225    7,79:1  đạt   (1.4.3 cần từ 4,5)</div>
+<p>Giả lập ba chiến lược kiểm tra dữ liệu trên hai kịch bản gõ email:</p>
+<div class="out">Tình huống 1: gõ đúng "linh@gmail.com" (14 phím rồi rời ô)
+  Mỗi phím gõ             báo lỗi oan: 12 lần
+  Rời ô và xoá khi sửa    báo lỗi oan:  0 lần
+  Chỉ kiểm khi gửi        báo lỗi oan:  0 lần
+Tình huống 2: gõ "linh@gmail", rời ô, rồi gõ thêm ".com"
+  Mỗi phím gõ             báo oan: 10 | bắt khi rời ô: có    | xoá lúc sửa: có
+  Rời ô và xoá khi sửa    báo oan:  0 | bắt khi rời ô: có    | xoá lúc sửa: có
+  Chỉ kiểm khi gửi        báo oan:  0 | bắt khi rời ô: không | xoá lúc sửa: không</div>
+<p>Bộ soát tĩnh HTML trước và sau khi sửa trên ba ô mẫu:</p>
+<div class="out">Trước sửa | nhãn: 0/3 | chỉ gợi ý mờ: 3 | bàn phím: 0/3 | tự điền: 0/3 | nối lỗi: 0/3 | tổng lỗi: 15
+Sau sửa   | nhãn: 3/3 | chỉ gợi ý mờ: 0 | bàn phím: 3/3 | tự điền: 3/3 | nối lỗi: 3/3 | tổng lỗi: 0</div>
+</details>
+
+<h3>Câu hỏi hay gặp khi đi làm và phỏng vấn</h3>
+<ul>
+  <li><strong>Designer: "Bỏ nhãn, dùng mỗi placeholder được không?"</strong> Placeholder mất lúc gõ và màu xám nhạt mặc định hay trượt WCAG 1.4.3. Câu tiếng Anh lúc review: <em>"Keeping persistent labels above inputs avoids memory load and WCAG contrast issues, and we can keep the form clean with tighter spacing."</em></li>
+  <li><strong>PM: "Sao không khoá mờ nút Gửi tới khi đúng hết?"</strong> Nút bị khoá khiến người dùng không biết ô nào sai. Giữ nút bấm được giúp hiện lỗi tại chỗ và focus vào ô lỗi đầu.</li>
+  <li><strong>Phỏng vấn: "Vì sao tránh <code>type="number"</code> cho điện thoại hay OTP?"</strong> Đó là chuỗi định danh chứ không phải số đếm. Còn <code>type="number"</code> dễ làm mất số 0 đầu khi đọc thành số hoặc tăng giảm, nhận <code>e</code>/<code>+</code>, bỏ qua <code>maxlength</code> và nhảy số khi lăn chuột. Dùng <code>type="tel"</code> hoặc <code>type="text" inputmode="numeric"</code>.</li>
+</ul>
+
+<h3>🗂 Thuật ngữ (EN - VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">persistent label</span><span class="v">nhãn luôn hiện: <code>&lt;label&gt;</code> nối qua <code>for</code> và <code>id</code>.</span></div>
+  <div class="kv"><span class="k">reward early, punish late</span><span class="v">khen sớm, nhắc muộn: báo lỗi khi rời ô, xoá lúc sửa đúng.</span></div>
+  <div class="kv"><span class="k">inputmode</span><span class="v">chọn bàn phím di động mà không dính lỗi <code>type="number"</code>.</span></div>
+  <div class="kv"><span class="k">autocomplete</span><span class="v">bật tự điền theo WCAG 1.3.5.</span></div>
+  <div class="kv"><span class="k">aria-describedby</span><span class="v">nối ô với gợi ý hoặc lỗi cho trình đọc màn hình.</span></div>
+  <div class="kv"><span class="k">progressive disclosure</span><span class="v">hé lộ dần trường khi cần, còn chia bước tuần tự là <em>staged disclosure</em>.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Đặt <code>&lt;label for="..."&gt;</code> luôn hiện trên mỗi ô, không dùng <code>placeholder</code> thay nhãn.</li>
+  <li>Giữ nhãn cách ô 6–8 px, hai trường cách nhau 20–24 px, ô cao từ 44 px, chữ từ 16 px, tương phản chữ từ 4,5:1 và viền từ 3:1.</li>
+  <li>Kiểm tra khi rời ô, xoá theo <code>input</code>, giữ nút Gửi bấm được cùng <code>novalidate</code> và focus ô lỗi đầu.</li>
+  <li>Đặt đúng <code>type</code>, <code>inputmode</code>, <code>autocomplete</code>, <code>enterkeyhint</code> và tránh <code>type="number"</code> cho điện thoại, OTP.</li>
+  <li>Cắt ô thừa trước. Nếu quá tám ô hoặc từ hai chủ đề trở lên thì chia 2–4 bước và giữ dữ liệu khi bấm Quay lại.</li>
+</ul>
+
+<h3>Nguồn tham khảo</h3>
+<ul>
+  <li>W3C WCAG 2.2 (w3.org) mục 1.3.5, 1.4.1, 1.4.3, 1.4.11, 2.5.8 và 3.3.1 tới 3.3.3, cùng MDN (developer.mozilla.org) cho <code>&lt;input&gt;</code>, <code>inputmode</code> và <code>autocomplete</code>.</li>
+  <li>web.dev Learn Forms, NN/g (nngroup.com: Placeholders in Form Fields Are Harmful), GOV.UK (design-system.service.gov.uk: Asking users for numbers), Apple HIG (developer.apple.com) và Material (m3.material.io).</li>
+</ul>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">UX/UI 9.2: Thông báo lỗi, xác nhận và trạng thái rỗng</span><span class="lc-sub">Cách viết câu báo lỗi rõ ràng, không đổ lỗi</span></span>
+  <span class="lc-cta">Mở</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/react/learn?lessonSlug=rx-3-2-react-hook-form" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">React 3.2: React Hook Form + Zod</span><span class="lc-sub">Kiểm tra onTouched và schema có kiểu</span></span>
+  <span class="lc-cta">Mở</span>
+</a>

@@ -1,0 +1,229 @@
+<span class="eyebrow">Chapter 2 · Lesson 2.1</span>
+<h2>User interviews that do not lie</h2>
+<p class="lead">After this lesson, you can write questions that uncover real past behavior instead of praise, run a crisp 20-minute interview, ask for recording consent, and keep facts apart from opinions. Clean CSS cannot save a feature nobody needs.</p>
+
+<h3>Nine friends said "yes", zero people logged in</h3>
+<p>Suppose you are building a college deadline tracker in React. You sketch two screens and ask ten classmates: "Would you use an app that collects every deadline and reminds you?" Nine nod. Four weeks later, three sign up. By Friday, nobody logs in.</p>
+<p>They were not trying to trick you, because people are polite and bad at predicting the future. Asking "would you use this?" is like asking a friend on Sunday night if they will jog every morning next week: they nod for an ideal self, while their tired Tuesday morning self hits snooze. As in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-1-norman">Lesson 1.1</a>, developer and user mental models rarely match. A user interview exposes that gap early, while bad questions build false confidence.</p>
+
+<h3>The Mom Test: three rules that stop polite lies</h3>
+<p>In <em>The Mom Test</em>, Rob Fitzpatrick offers one rule: never ask your mom if your idea is good, because she loves you and will praise it. Ask about her real life instead, like a doctor asking what you ate last night rather than whether you will eat less sugar next month. The three rules come from the book, while the numeric targets are suggested by this lesson (not Fitzpatrick's numbers):</p>
+<ol>
+  <li><strong>Talk about their life, not your idea.</strong> Spend 0 minutes pitching in the first 15 minutes of a 20-minute call. Once they hear your idea, politeness takes over.</li>
+  <li><strong>Ask about specifics in the past, not the future.</strong> Cut "Would you..." and "Do you usually...". Anchor every core prompt to one concrete event in the last 7 to 30 days.</li>
+  <li><strong>Talk less and listen more.</strong> Keep your talk share under 30%. Aim for 20% to 25% yourself. Leave 75% to 80% for them. Count silently for 3 to 5 seconds after they finish, because honest details often arrive in their second thought.</li>
+</ol>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Layer 1: Noise</span><span class="lz-t">Compliments and future promises</span><span class="lz-d">"Looks clean, I would use it." This holds zero design value, so steer the conversation back to last week.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 2: Clue</span><span class="lz-t">Generic habits and feature wishes</span><span class="lz-d">"Add an AI summary." That is too weak alone, so ask when the problem last happened.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 3: Evidence</span><span class="lz-t">Past actions, workarounds and cost</span><span class="lz-d">"Last Tuesday I missed lab 3 in chat, scrolled 40 minutes, and now tape sticky notes to my laptop."</span></div>
+</div>
+<table>
+<thead><tr><th>Broken question</th><th>Why it lies</th><th>Mom Test rewrite</th></tr></thead>
+<tbody>
+<tr><td>"Do you like this deadline app?"</td><td>It fishes for praise so friends say yes.</td><td>"How did you track assignments last week?"</td></tr>
+<tr><td>"Would you use a deadline sync tool?"</td><td>A hypothetical question forces people to guess the future.</td><td>"Tell me about the last time you missed a due date."</td></tr>
+<tr><td>"Don't you hate messy group chats?"</td><td>A leading question pushes agreement.</td><td>"Where did your last three updates come from?"</td></tr>
+<tr><td>"How much would you pay a month?"</td><td>Hypothetical prices are rarely paid.</td><td>"Have you paid for or installed an app for this?"</td></tr>
+<tr><td>"What features should I add?"</td><td>It produces a speculative wishlist.</td><td>"Show me the note or sheet you checked yesterday."</td></tr>
+</tbody>
+</table>
+
+<h3>Auditing your questions like code</h3>
+<p>Treat an interview script like a unit test: one that always returns <code>true</code> is useless. Save this Node check as <code>audit.mjs</code> to check a <code>script.json</code> string array (<code>["Question 1", ...]</code>) for future traps, praise fishing, and leading phrasing:</p>
+<pre><code class="language-js">import fs from 'node:fs';
+const RULES = [
+  { name: 'future',     re: /\b(would you|will you|if we built|could you see yourself|do you usually|what features? should)\b/i },
+  { name: 'compliment', re: /\b(do you like|good idea|looks? clean|useful|how much would you pay)\b/i },
+  { name: 'leading',    re: /\b(don't you hate|isn't it annoying|wouldn't it be better)\b/i },
+];
+const PAST_ANCHOR = /\b(last time|last week|walk me through|show me|what did you|how did you|where did|have you)\b/i;
+
+const qs = JSON.parse(fs.readFileSync('script.json', 'utf8'));
+const traps = qs.flatMap((q) => RULES.filter((r) => r.re.test(q)).map((r) => r.name));
+const past = qs.filter((q) => PAST_ANCHOR.test(q)).length;
+console.log(`past-anchored: ${past}/${qs.length} | traps: ${traps.length} (${traps.join(', ') || 'none'})`);</code></pre>
+<p>Compare two hypothetical 20-minute scripts (see Numbers for the curious; illustrative word counts, not field measurements). In the broken script, pitching pushes interviewer talk to 62% with 0 past prompts. The Mom Test script hits 5 of 6 past prompts with zero traps, while interviewer talk stays at 22%, leaving nearly four-fifths of the call for real stories.</p>
+<p><strong>Now break it on purpose:</strong> put <code>["How did you track assignments last week?"]</code> in <code>script.json</code> and run <code>node audit.mjs</code> to see <code>past-anchored: 1/1</code> and <code>0</code> traps. Change it to <code>["If we built a deadline app, would you use it?"]</code> and run it again: the score drops to <code>0/1</code> and flags <code>1 (future)</code>. Change it back once you see it.</p>
+
+<h3>A 20-minute interview script you can run today</h3>
+<p>Keep early calls to 20 minutes so busy people accept while you unpack one incident. Start with around 5 interviews before synthesizing in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop">Lesson 2.3</a>. Later in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-1-nghien-cuu">Lesson 12.1</a>, you will run a full 5-interview cycle.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">0–2 min</span><span class="lz-t">Welcome and consent</span><span class="lz-d">State your goal, say no wrong answers, and ask before recording.</span></div>
+<div class="lz-step"><span class="lz-k">2–5 min</span><span class="lz-t">Context warm-up</span><span class="lz-d">Ask 2 easy questions about their week or tools.</span></div>
+<div class="lz-step"><span class="lz-k">5–15 min</span><span class="lz-t">Past deep dive</span><span class="lz-d">Unpack 1 or 2 recent incidents: "What next?" and "Show me."</span></div>
+<div class="lz-step"><span class="lz-k">15–18 min</span><span class="lz-t">Workarounds and cost</span><span class="lz-d">Ask what they tried, what broke, and what it cost.</span></div>
+<div class="lz-step"><span class="lz-k">18–20 min</span><span class="lz-t">Wrap-up and referral</span><span class="lz-d">Ask "What did I miss?" and "Who else handles this differently?"</span></div>
+</div>
+<p>Consent opener at minute 0: <em>"Thanks for 20 minutes. I am learning how students track deadlines, no wrong answers. May I record audio? Only I hear it, notes use P1, and I delete the recording in 14 days. Saying no is fine."</em></p>
+<table>
+<thead><tr><th>What you need to learn</th><th>Best method</th><th>Lesson</th></tr></thead>
+<tbody>
+<tr><td>Why a problem happens, workarounds, context</td><td>20-minute user interview</td><td>Lesson 2.1</td></tr>
+<tr><td>What users click without self-reporting</td><td>Observation and analytics</td><td><a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-2-quan-sat">Lesson 2.2</a></td></tr>
+<tr><td>How common a known issue is across 50+ people</td><td>Short non-leading survey</td><td><a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-2-quan-sat">Lesson 2.2</a></td></tr>
+<tr><td>Whether users finish tasks on your UI</td><td>Usability test with 5 users</td><td><a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">Lesson 10.1</a></td></tr>
+</tbody>
+</table>
+
+<h3>Recording consent and clean note-taking</h3>
+<p>Informed consent means asking before recording, stating who hears it, why, and when you delete it (14 to 30 days). If they decline, take bullet notes. Never put real names, IDs, or private chats in public repos, and anonymize participants as <code>P1</code>, <code>P2</code>, <code>P3</code>.</p>
+<p>Keeping raw data apart from guesses is like storing camera footage separately from your theory so you never confuse them. Debrief within 15 to 30 minutes after the call and tag each line:</p>
+<ul>
+  <li><code>[FACT]</code> logs a verifiable past event or action.</li>
+  <li><code>[QUOTE]</code> captures exact words in quotation marks.</li>
+  <li><code>[ARTIFACT]</code> notes evidence shown on the call like a note, sheet, or chat screenshot.</li>
+  <li><code>[OPINION]</code> marks a wish or future guess.</li>
+  <li><code>[INTERPRETATION]</code> separates your own hypothesis from raw data.</li>
+</ul>
+<pre><code class="language-txt"># notes-p1.txt (anonymized, cleaned 10 min after call)
+[FACT] Missed lab 3 deadline last Tuesday because it was buried in a Zalo group
+[ARTIFACT] Showed a yellow sticky note taped to laptop bezel with 4 due dates
+[QUOTE] "I installed two calendar apps last semester and uninstalled both after 3 days"
+[OPINION] "An AI study coach sounds cool"</code></pre>
+<p>Across the 5 sample sessions (see Numbers for the curious), session <code>P3</code> crosses the 30% talk limit because the interviewer spoke 47% of the words. Three students liked an AI coach yet 0 had tried one, so we hold off building it. Meanwhile, 3 of 5 students (<code>P1</code>, <code>P4</code>, <code>P5</code>) lost deadlines across the LMS (the school's course portal) and chat. Manual workarounds are backed by 1 fact and 3 artifacts. You will synthesize these notes in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop">Lesson 2.3</a> and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-4-hanh-trinh">Lesson 2.4</a>.</p>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title">Interactive simulator: Broken interview vs Mom Test</span>
+    <span class="lc-sub">Compare talk ratios, lint questions, and take the challenge. <a href="/tai-lieu/uxui/uxui-2-1-phong-van.html?lang=en">Open simulator</a></span>
+    <ol>
+      <li>Toggle the two interview presets to watch talk share cross 30%.</li>
+      <li>In the Mom Test preset, pick option A in the past deep dive (5–15 min) to watch facts drop.</li>
+      <li>Test one project question in the Question Linter and edit it past 80 with 0 traps.</li>
+      <li>Finish the final challenge with at least 4 out of 5 scenarios right.</li>
+    </ol>
+  </span>
+</div>
+
+<h3>Three traps developers fall into</h3>
+<div class="pitfall co-tieu-de"><p><strong>Trap 1: pitching when they pause.</strong> You jump in saying your app fixes it in one click, pushing talk past 30% while they nod. Ban pitching for 15 minutes, count silently to 4, and ask "What did you do next?"</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap 2: coding feature requests literally.</strong> A user says "Add PDF export" and you open a ticket, leaving notes full of button names. Ask "What were you trying to do the last time you wanted that?"</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap 3: interviewing only coding friends.</strong> Roommates flatter you and share your VS Code habits, so everyone praises your idea. Recruit at least 3 of your 5 participants outside your close coding circle.</p></div>
+
+<div class="callout ok">
+<p><strong>🧪 Lab (60 minutes): run one Mom Test interview and audit your notes</strong></p>
+<p>When you finish this lab, you will have a trap-free script verified by Node and real interview notes keeping facts apart from praise.</p>
+<ol>
+  <li>Pick one student problem such as dorm bills or deadlines, and fill <code>script.json</code> with 6 open questions as a JSON array with zero app mentions.</li>
+  <li>Run <code>node audit.mjs</code> from above and revise until it prints 0 traps and at least 4 past-anchored prompts.</li>
+  <li>Run one 15 to 20 minute chat, read your consent opener first, record only with clear permission, and take bullet notes if they decline.</li>
+  <li>Within 20 minutes after the call, clean up your notes in <code>notes-p1.txt</code>, tag every line, and strip all real names.</li>
+  <li>Estimate talk share (word count, recording time, or rough minutes out of 20) and count <code>[FACT]</code> lines per claim.</li>
+</ol>
+<pre><code class="language-txt">// script.json — fill in open past-focused questions, zero app mentions
+[
+  "___",
+  "___",
+  "___",
+  "___",
+  "___",
+  "___"
+]
+
+// notes-p1.txt — anonymize the participant and tag every line
+# Participant code: ___
+[___] (a recent verifiable event)
+[___] "(an exact verbatim sentence)"
+[___] (an artifact they showed)
+[___] (a wish or future guess)
+[___] (your own hypothesis)</code></pre>
+<p><strong>Done when:</strong> <code>node audit.mjs</code> prints <code>0</code> traps and at least 4 past-anchored prompts. Talk share stays under 30%. Your <code>notes-p1.txt</code> holds at least 3 <code>[FACT]</code> lines from the last 30 days, at least 2 exact <code>[QUOTE]</code> lines, and zero real names.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>If a friend asked about their app, which question would make you give a polite compliment instead of recalling last week? What proves a note line happened rather than being your guess?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Order questions along a past timeline: context, last incident, immediate action, artifact, prior attempts, and referrals. In your notes, separate events, exact words, artifacts, wishes, and hypotheses, then swap names for a short code.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>In <code>script.json</code>, start the six lines with <code>"How did you ... last week?"</code>, <code>"Tell me about the last time ..."</code>, <code>"What did you do ..."</code>, <code>"Show me ..."</code>, <code>"Have you tried ..."</code>, and a referral prompt <code>"Who else ...?"</code>, avoiding <code>would you</code>, <code>do you like</code>, or <code>don't you hate</code>. Compute talk share as your words divided by total words. In <code>notes-p1.txt</code>, use <code>P1</code> and tags <code>[FACT]</code>, <code>[QUOTE]</code>, <code>[ARTIFACT]</code>, <code>[OPINION]</code>, <code>[INTERPRETATION]</code>, with at least 3 <code>[FACT]</code> lines from the last 30 days and 2 exact <code>[QUOTE]</code> lines.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><pre><code class="language-txt">// script.json (dorm bills topic — node audit.mjs prints past-anchored: 5/6 | traps: 0)
+[
+  "How did your room track shared utility bills last week?",
+  "Tell me about the last time a bill total was off or paid late.",
+  "What did you do right after you noticed the mismatch?",
+  "Show me the sheet or chat thread you used to settle last month.",
+  "Have you tried any bill-splitting app this semester?",
+  "Who in another room handles shared bills differently from you?"
+]
+
+// notes-p1.txt (anonymized, cleaned 15 min after call | talk share: 110 / 550 words = 20%)
+# Participant code: P1
+[FACT] Twelve days ago forgot to add the 180,000 VND internet bill to the room total and paid out of pocket
+[FACT] Last Sunday scrolled through the room chat for 30 minutes to find the electricity bill photo
+[FACT] Two weeks ago installed a bill-splitting app and uninstalled it after 4 days because roommates skipped sign-up
+[ARTIFACT] Showed a phone note listing 4 shared expenses with checkmarks beside roommates who paid
+[QUOTE] "I hate chasing roommates for money, so I just pay up front to get it over with."
+[QUOTE] "Ask the whole room to create new accounts and nobody will open it."
+[OPINION] "An app that splits each receipt automatically sounds convenient."
+[INTERPRETATION] Forcing every roommate to register kills bill-splitting apps faster than math mistakes do.
+
+// [FACT] count per claim:
+// - Bills missed or hard to find: 2 [FACT]
+// - Roommates abandon apps requiring sign-up: 1 [FACT]
+// - Wants automatic receipt splitting: 0 [FACT], 1 [OPINION] (do not build yet)</code></pre><p>Running <code>node audit.mjs</code> on the sample script hits 5 of 6 past prompts with zero traps. Talk share is 20%, and the notes contain no real names. They include 3 <code>[FACT]</code> lines within 30 days plus 2 exact <code>[QUOTE]</code> lines.</p></details>
+
+<details><summary>Numbers for the curious</summary>
+<p>Output from <code>chay/1-audit-script-en.mjs</code>:</p>
+<div class="out">broken-script    20 min | past-anchored: 0/6 | traps: 6 (future: 3, praise: 2, leading: 1) | interviewer talk: 62% | needs revision
+mom-test-script  20 min | past-anchored: 5/6 | traps: 0 (future: 0, praise: 0, leading: 0) | interviewer talk: 22% | ready</div>
+<p>Output from <code>chay/2-score-notes-en.mjs</code>:</p>
+<div class="out">sessions: 5 | interviewer over 30%: P3 (47%)
+tags: [FACT] 5, [QUOTE] 4, [ARTIFACT] 3, [OPINION] 4, [INTERPRETATION] 2
+claim: deadlines lost across chat and LMS                | facts: 3, artifacts: 0, opinions: 0 | verdict: verified
+claim: manual workaround (sticky note, self-chat, sheet) | facts: 1, artifacts: 3, opinions: 0 | verdict: verified
+claim: wants AI study coach or summaries                 | facts: 0, artifacts: 0, opinions: 3 | verdict: opinion only (do not build yet)</div>
+</details>
+
+<h3>On the job: questions from PMs, designers and interviewers</h3>
+<ul>
+  <li><strong>"Why not ask users if they want this feature?"</strong> Hypothetical prompts earn polite yeses, while past workarounds prove real pain.</li>
+  <li><strong>"Two days until sprint planning: isn't research too slow?"</strong> Three to five 20-minute calls take two to four hours with cleanup, cheaper than two sprints building the wrong flow.</li>
+  <li><strong>"A customer asked for feature X. Build it?"</strong> Log it as a clue, unpack what broke last time, and check if other users share the root cause.</li>
+</ul>
+<p><strong>Say this at work:</strong> "Before we scope this feature, could we run three 20-minute calls on how users handled this workflow last week instead of asking whether they would use our mock-up?"</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">user interview</span><span class="v">A 1-on-1 conversation focused on past habits, events, and pain points.</span></div>
+  <div class="kv"><span class="k">The Mom Test</span><span class="v">Rob Fitzpatrick's past-focused rules so politeness cannot distort answers.</span></div>
+  <div class="kv"><span class="k">leading question</span><span class="v">Wording that nudges someone toward your desired answer.</span></div>
+  <div class="kv"><span class="k">hypothetical question</span><span class="v">A "would you" prompt asking for unreliable future guesses.</span></div>
+  <div class="kv"><span class="k">workaround</span><span class="v">A manual hack like sticky notes, self-chats, or sheets proving a real problem.</span></div>
+  <div class="kv"><span class="k">informed consent</span><span class="v">Permission asked before recording: who hears it, why, and deletion window.</span></div>
+  <div class="kv"><span class="k">talk-to-listen ratio</span><span class="v">Your share of spoken words, kept under 30%.</span></div>
+  <div class="kv"><span class="k">raw quote vs interpretation</span><span class="v">Keeping verbatim words and facts separate from your guesses.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Skip "Would you use this?" because polite friends say yes and never log in.</li>
+  <li>Under The Mom Test, skip pitching for 15 minutes and keep talk under 30%. Ask about the last 7 to 30 days.</li>
+  <li>A 20-minute call has five stages: consent, warm-up, past incident, workarounds, and wrap-up.</li>
+  <li>Ask before recording, delete in 14 to 30 days, and anonymize participants as <code>P1</code>, <code>P2</code>, <code>P3</code>.</li>
+  <li>Debrief within 15 to 30 minutes after the call and apply all five tags to keep facts apart from opinions.</li>
+</ul>
+<a class="link-card" href="https://www.momtestbook.com/" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">The Mom Test (momtestbook.com)</span><span class="lc-sub">Rob Fitzpatrick's official site on customer conversations that do not lie</span></span>
+</a>
+<a class="link-card" href="https://www.nngroup.com/" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Nielsen Norman Group (nngroup.com)</span><span class="lc-sub">Guides on user interviews and qualitative research</span></span>
+</a>
+<a class="link-card" href="https://www.gov.uk/" target="_blank" rel="noopener">
+  <span class="lc-ico">📙</span>
+  <span class="lc-body"><span class="lc-title">GOV.UK Service Manual (gov.uk)</span><span class="lc-sub">Public standards for research consent, notes, and privacy</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-2-quan-sat" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 2.2: Observation, surveys and analytics</span><span class="lc-sub">Watching real behavior and reading usage data</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 2.3: Affinity maps, personas and JTBD</span><span class="lc-sub">Turning tagged notes into clear patterns and needs</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 10.1: Usability testing with five users</span><span class="lc-sub">Watching users complete real tasks on your UI</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

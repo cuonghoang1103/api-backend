@@ -1,0 +1,199 @@
+<span class="eyebrow">Chapter 12 · Lesson 12.5</span>
+<h2>Review and portfolio case study</h2>
+<p class="lead">After this lesson, you will audit your capstone through a six-gate checklist and pack it into a one-page portfolio case study backed by real numbers. Shipping working code is only half the job, because hiring teams judge you by how you verify quality and defend choices in three minutes.</p>
+
+<h3>A familiar scene: the shipped capstone that loses the interview</h3>
+<p>Picture a third-year student applying for a frontend internship after three weeks redoing a checkout flow in React and Tailwind. On their portfolio, they paste six screenshots with a GitHub link and write they gave the app a modern look. A hiring manager opens the demo on a phone, hits horizontal scroll, presses Tab twice with no focus ring, and skims 1,200 words about Figma plugins. Ninety seconds later, they close the tab. The project was not bad, just missing a final audit and an evidence-backed story. This lesson brings together what you learned from Chapters 0 through 12 to close both gaps.</p>
+
+<h3>Step 1: the full-course six-gate ship checklist</h3>
+<p>A ship-readiness checklist works like a pilot's pre-flight checklist: instead of guessing by eye, you check clear limits in order. Before opening a PR, run these six gates.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Gate 1 · Evidence</span><span class="lz-t">Problem, flow, states (Ch. 1 to 3, 12.1)</span><span class="lz-d">Anchor one researched problem, map every step, and cover empty, loading, partial, error, and success states.</span></div>
+<div class="lz-layer"><span class="lz-k">Gate 2 · Visuals</span><span class="lz-t">Type, colour, spacing (Ch. 5, 12.2)</span><span class="lz-d">Lines stay 45 to 75 ch. Spacing follows a 4px or 8px scale. Headings sit at least 1.5x over body text, with one primary button per screen.</span></div>
+<div class="lz-layer"><span class="lz-k">Gate 3 · Tokens</span><span class="lz-t">Semantic tokens (Ch. 6)</span><span class="lz-d">Role-based Figma variables sync to CSS custom properties (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">6.2</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>), removing raw hex scatter.</span></div>
+<div class="lz-layer"><span class="lz-k">Gate 4 · A11y</span><span class="lz-t">WCAG 2.2 AA and keyboard (Ch. 7)</span><span class="lz-d">Under WCAG 1.4.3, normal text needs at least 4.5:1 against its background. Large text needs 3:1 (24px regular or 18.66px bold). That 3:1 floor also covers UI controls and visible focus rings. Under WCAG 2.5.8, targets need at least 24px. Size buttons to 44px for touch and never signal errors by colour alone.</span></div>
+<div class="lz-layer"><span class="lz-k">Gate 5 · Context</span><span class="lz-t">Dark, 390px reflow, copy (Ch. 8 to 9)</span><span class="lz-d">Under WCAG 1.4.10 reflow (narrow-screen adaptation), pages keep 0px horizontal scroll. Layouts hold from 320px to 390px, dark surfaces meet AA, buttons use verbs, and errors show the fix.</span></div>
+<div class="lz-layer"><span class="lz-k">Gate 6 · Proof</span><span class="lz-t">Usability and delta (Ch. 10, 12.3 to 12.4)</span><span class="lz-d">Keep five-user test notes with one real fix plus honest before-and-after measurements.</span></div>
+</div>
+<p>For CSS and React mechanics behind Gates 3 to 5, see <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-1-tuong-phan">Tailwind CSS 9.1</a> and <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>.</p>
+
+<h3>Step 2: auditing before and after in real CSS</h3>
+<p>Before editing CSS, record a baseline metric, meaning your starting measurement. It works like stepping on a scale before training so you can prove the real change later. Compare a baseline checkout card with a version built from five semantic tokens (variables named by role like surface, text, and accent):</p>
+<pre><code class="language-css">/* BEFORE: baseline defects */
+.card-before { background: #ffffff; color: #555555; font-size: 14px; padding: 13px 19px; max-width: 96ch; }
+.card-before h1 { font-size: 18px; }                   /* 1.29x over 14px body */
+.card-before .hint { color: #999999; font-size: 14px; }
+.card-before .cta { background: #38bdf8; color: #ffffff; height: 30px; outline: none; }
+@media (prefers-color-scheme: dark) {
+  .card-before { background: #000000; color: #b8b8b8; }
+  .card-before .hint { color: #525252; }
+}
+
+/* AFTER: ship-ready semantic tokens (5 tokens across light and dark) */
+:root { --bg: #f7f6f2; --text: #1d2320; --muted: #59625d; --accent: #0f6e56; --on-accent: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14181a; --text: #e9ecea; --muted: #a5afa9; --accent: #6fd0ae; --on-accent: #14181a; }
+}
+.card-after { background: var(--bg); color: var(--text); font-size: 16px; padding: 24px; max-width: 64ch; }
+.card-after h1 { font-size: 28px; line-height: 1.25; } /* 1.75x over 16px body */
+.card-after .hint { color: var(--muted); font-size: 16px; }
+.card-after .cta { background: var(--accent); color: var(--on-accent); min-height: 44px; padding: 12px 16px; }
+.card-after .cta:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }</code></pre>
+<p>Checking W3C contrast alongside the 4px spacing grid, button size, line length, and heading ratio shows the baseline passes only 2 of 10 checks. Its sky button scores 2.14:1, below the 4.5:1 WCAG 1.4.3 AA floor, while padding misses the 4px grid and the button is only 30px tall. With five semantic tokens, the ship-ready card passes 10 of 10 checks. Darkening the light-mode button to <code>#0f6e56</code> lifts it to 6.20:1. Muted text hits 5.83:1 in light mode and 7.92:1 in dark mode. The dark-mode accent <code>#6fd0ae</code> with dark text <code>#14181a</code> lifts both button and focus ring to 9.62:1 (full output below).</p>
+<p><strong>Now break it on purpose:</strong> Inside <code>prefers-color-scheme: dark</code>, keep <code>--accent: #0f6e56</code> and <code>--on-accent: #ffffff</code>, emulate dark mode in DevTools, and press Tab onto <code>.cta</code>. The button label stays clear. The 3px focus ring is still visible, yet noticeably dim and muted against <code>#14181a</code>. Contrast drops to 2.88:1, below the 3:1 UI floor. Restore <code>#6fd0ae</code> and <code>#14181a</code> to see the ring snap back to 9.62:1.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: testing only the happy path in light mode at 1440px.</strong> Polishing one wide view hides dark contrast bugs, 390px overflow, and missing focus. You spot them right away when you shrink the window and press Tab. Check four views before merging: desktop light, desktop dark, 390px mobile, and Tab during a form error.</p></div>
+
+<h3>Step 3: turning capstone notes into a one-page case study</h3>
+<p><a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-4-portfolio">Lesson 11.4</a> covered portfolio basics. Here you pack your capstone from <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-1-nghien-cuu">12.1</a> to <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-4-dung-do">12.4</a> into a one-page case study (focused project analysis). A case study reads like a clinical summary rather than a diary: a doctor wants symptoms, lab results, treatment, and recovery numbers, not which pen you used. Budget a 2 to 3 minute read across five blocks plus three annotated visuals. Aim for <strong>400 to 750 words</strong> so hiring managers can scan quickly.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Problem and baseline</span><span class="lz-d">Broken flow, who struggled, numbers.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Research signal</span><span class="lz-d">What five interviews revealed, with a quote.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Trade-off and fix</span><span class="lz-d">Dropped option and post-test fix.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Build and a11y</span><span class="lz-d">Tokens, WCAG AA, responsive code, links.</span></div>
+<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Honest delta</span><span class="lz-d">Before/after counts, sample, next step.</span></div>
+</div>
+<p>In block three, a design trade-off means choosing one option with reasons for dropping the other, like packing a hiking backpack where bringing a rain jacket means leaving spare shoes behind.</p>
+<pre><code class="language-markdown"># Course Checkout Redesign · Links: Demo · GitHub · Figma
+- Baseline: 3/5 classmates hesitated at payment; 2/10 CSS checks passed (btn 2.14:1, muted 2.85:1) plus 390px horizontal scroll.
+- Research: "I clicked Pay thinking it would show a summary first."
+- Trade-off &amp; result: Single-column summary over 2 columns; 5 light/dark tokens (10/10 CSS checks); 5/5 finished, median 94s -&gt; 48s.</code></pre>
+<p>Measured at an estimated 230 silent words per minute, Draft A's 1,240-word tool diary takes over five minutes and covers only one of five blocks. At 140 spoken words per minute, its 630-word pitch runs 90 seconds over a three-minute slot. Draft B (the capstone case study) trims to 540 words across all five blocks. Its 390 spoken words finish smoothly at 167 seconds.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: inventing big percentages for a five-person test.</strong> Writing "boosted conversion 42%" without a denominator breaks trust once asked for sample size. Report honest counts instead: 5 of 5 testers finished unaided compared with 2 of 5 on baseline, while CSS checks rose from 2/10 to 10/10.</p></div>
+
+<h3>Step 4: the three-minute interview walkthrough</h3>
+<p>Cap your opening walkthrough at <strong>180 seconds</strong> and invite questions. At 140 spoken words per minute, a 150 to 180 second window equals roughly 390 words. Rehearse with a timer until you land in 150 to 180 seconds. Split the story into four beats: 0:00 to 0:30 states baseline. From 0:30 to 1:15 share user insight. From 1:15 to 2:15 cover the rejected layout and test fix. From 2:15 to 3:00 wrap up with React, tokens, and delta. Pick the format for the room (see <a href="/courses/react/learn?lessonSlug=rx-14-4-phong-van">React 14.4</a>):</p>
+<table>
+<thead><tr><th>Setting</th><th>Best format</th><th>Target budget</th><th>Lead with</th></tr></thead>
+<tbody>
+<tr><td>CV / recruiter link</td><td>One-page case study</td><td>400 to 750 words (2 to 3 min)</td><td>Before/after visual, live link, delta</td></tr>
+<tr><td>First interview screen</td><td>Timed 3-minute pitch</td><td>About 390 words (150 to 180 seconds)</td><td>Problem, insight, trade-off, result</td></tr>
+<tr><td>Technical / panel</td><td>10-minute live demo</td><td>3 min overview plus 7 min Q&amp;A</td><td>390px view, Tab, CSS tokens</td></tr>
+<tr><td>Team pull request</td><td>Short PR summary</td><td>5 to 8 bullets plus 2 screenshots</td><td>User fix, states, a11y checks</td></tr>
+</tbody>
+</table>
+<p>Keep one rough wireframe or failed five-user finding, because a story with zero dead ends looks copied or untested.</p>
+
+<h3>Interactive lab: audit a capstone and pace your pitch</h3>
+<div class="link-card codelab">
+  <div class="lc-body">
+    <p><strong>Simulator: Capstone Ship-Readiness Inspector and Case Study Studio</strong></p>
+    <p><a href="/tai-lieu/uxui/uxui-12-5-tong-ket.html?lang=en" target="_blank" rel="noopener">Open the Lesson 12.5 interactive lab</a> to audit a checkout card, measure contrast and 390px overflow, pace three minutes, and take the graded check.</p>
+    <ul>
+      <li>Click <strong>Broken baseline</strong>, toggle light, dark, and the 390px frame to watch contrast and overflow fail.</li>
+      <li>Tune contrast, measure, 44px target, spacing, focus, and fluid width until all six checks pass.</li>
+      <li>Toggle the five evidence blocks and drag word sliders to watch reading time and the 3:00 bar update.</li>
+      <li>Submit the final challenge to grade your UI fixes and two interview questions.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (30 minutes): final audit and one-page case study</strong></p>
+<p>When you finish, you will have your <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-4-dung-do">Lesson 12.4</a> capstone fixed across both light and dark themes, a one-page case study with real counts, and a timed recording.</p>
+<ol>
+  <li>Open your deployed capstone in Chrome, set Device Toolbar width to <code>390px</code>, and paste this measurement script into Console to check overflow, small buttons, and heading scale:
+<pre><code class="language-js">(() =&gt; {
+  const overflowPx = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+  const under44 = [...document.querySelectorAll('button,a[role="button"],input[type="submit"]')]
+    .filter((el) =&gt; { const r = el.getBoundingClientRect(); return r.width &gt; 0 &amp;&amp; (r.height &lt; 44 || r.width &lt; 44); }).length;
+  const h1 = document.querySelector('h1');
+  const ratio = h1 ? +(parseFloat(getComputedStyle(h1).fontSize) / parseFloat(getComputedStyle(document.body).fontSize)).toFixed(2) : 0;
+  console.log({ overflowPx, under44, h1BodyRatio: ratio });
+})();</code></pre>
+  </li>
+  <li>Open DevTools Rendering, emulate <code>prefers-color-scheme</code> across light and dark, run Lighthouse Accessibility in each mode, then press Tab through the flow to verify focus rings, UI contrast, and non-colour errors.</li>
+  <li>Fill in the five-block scaffold below for your project with one before/after screenshot pair and real counts:
+<pre><code class="language-markdown"># ___ · Links: Demo · GitHub · Figma
+- Baseline: ___ struggled at ___, passing ___ CSS checks with overflow at ___.
+- Research: "___"
+- Trade-off and fix: Dropped ___ for ___, then fixed ___ after testing.
+- Build and a11y: Mapped ___ light/dark tokens, passed ___ in both themes, and verified Tab focus.
+- Delta and next step: ___ finished unaided, median time moved from ___ to ___, next is ___.</code></pre>
+  </li>
+  <li>Record your walkthrough on your phone from the finished scaffold, listen back, and trim filler until it lands on time.</li>
+</ol>
+<p><strong>Done when:</strong> At <code>390px</code> width, Console logs <code>overflowPx: 0</code> and <code>under44: 0</code>. Heading ratio <code>h1BodyRatio</code> reaches 1.5 or higher. Text, buttons, focus, and UI pass WCAG AA in both themes, with text guiding how to fix errors. Your case study covers five blocks with a before/after visual in a 2 to 3 minute read (400 to 750 words in English). Your recording lands in 150 to 180 seconds.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>When you shrink to phone width, flip to dark mode, and press Tab, which control fades or feels cramped first? If an interviewer only listens for a few minutes, what proof convinces them you solved a real user problem?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Check the views where bugs hide most: desktop light, desktop dark, narrow phone width, and Tab navigation during a form error. Replace vague adjectives in the scaffold with real numbers. While recording, follow baseline, insight, trade-off plus fix, and code with results.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set Device Toolbar to <code>390px</code>, then use these lines to find overflowing elements and fix CSS (assuming 16px body text):</p><pre><code class="language-css">/* Run in Console to find elements wider than the viewport:
+   [...document.querySelectorAll('*')].filter((el) =&gt; el.getBoundingClientRect().right &gt; innerWidth) */
+img { max-width: 100%; }
+button, a[role="button"], input[type="submit"] { min-height: 44px; min-width: 44px; }
+h1 { font-size: 1.75rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) {
+  :root { --accent: #6fd0ae; --on-accent: #14181a; }
+}</code></pre><p>In Rendering, toggle <code>Emulate CSS media feature prefers-color-scheme</code> across <code>light</code> and <code>dark</code>, keeping 4.5:1 text, 3:1 UI contrast, and written error guidance. In the five-block scaffold, fill in your own measured numbers: how many people struggled, how many checks passed, a user quote, your trade-off and fix, your token count meeting <code>WCAG 2.2 AA</code>, how many finished unaided, and before-and-after times if measured. Add a before/after visual and record along the four beats.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><p>This is a case study outline for a hypothetical fixed project, not a full submission meeting Done when on its own. The Console output below is illustrative, so run the script on your own page at <code>390px</code> in both themes:</p><pre><code class="language-markdown">// Illustrative Console output at 390px
+{ overflowPx: 0, under44: 0, h1BodyRatio: 1.75 }
+
+# Course Checkout Redesign · Links: Demo · GitHub · Figma
+- Baseline: 3/5 classmates hesitated at payment; baseline CSS passed 2/10 checks (2.14:1 button, 2.85:1 muted text, 30px height) with overflow at 390px.
+- Research: Five interviews revealed missing total clarity: "I clicked Pay thinking it would show a summary first."
+- Trade-off and fix: Dropped two columns for one despite a taller page, then moved the coupon field above the total after three testers missed it on narrow screens.
+- Build and a11y: 5 semantic light/dark tokens; updated version passes 10/10 CSS checks, with text and buttons meeting WCAG 2.2 AA contrast (6.20:1 light button, 9.62:1 dark button and focus), 44px targets, 0px horizontal scroll from 320px to 390px, 3px focus ring, and written error guidance.
+- Delta and next step: 5/5 testers finished unaided (up from 2/5), median time fell from 94s to 48s; next step is adding production analytics after launch.</code></pre><p>To meet Done when, expand this outline into a full 400 to 750 word draft (around 540 words reads in roughly two and a half minutes), attach a before/after visual, and script your four-beat walkthrough to record. If your spoken script runs around 390 words at 140 words per minute, it takes an estimated 167 seconds.</p></details>
+<details><summary>Numbers for the curious</summary><p>Step 2 numbers:</p><div class="out">Before: baseline checkout card (2/10 checks passed)
+  Light contrast: body 7.46:1 | muted 2.85:1 | button 2.14:1 (AA floor 4.50:1)
+  Dark contrast: body 10.59:1 | muted 2.69:1 | button 2.14:1 (AA floor 4.50:1)
+  Spacing on 4px grid: 13px, 19px (off grid)
+  Target and measure: button 30px (goal 44px+) | line 96ch (goal 45 to 75ch) | h1/body 1.29x
+
+After: ship-ready capstone (10/10 checks passed)
+  Light contrast: body 14.78:1 | muted 5.83:1 | button 6.20:1 (AA floor 4.50:1)
+  Dark contrast: body 15.02:1 | muted 7.92:1 | button 9.62:1 (AA floor 4.50:1)
+  Spacing on 4px grid: 24px, 12px, 16px (on grid)
+  Target and measure: button 44px (goal 44px+) | line 64ch (goal 45 to 75ch) | h1/body 1.75x</div><p>Step 3 numbers:</p><div class="out">Draft A (tool and visual diary)
+  Written length: 1,240 words (~323s read at 230 wpm, too long for 400 to 750 words)
+  3-minute pitch: 630 spoken words (~270s at 140 wpm, over budget by 90s)
+  Evidence blocks: 1/5 (baseline, research, trade-off, code and a11y, delta)
+
+Draft B (capstone case study)
+  Written length: 540 words (~141s read at 230 wpm, within 400 to 750 words)
+  3-minute pitch: 390 spoken words (~167s at 140 wpm, fits 150 to 180s)
+  Evidence blocks: 5/5 (baseline, research, trade-off, code and a11y, delta)</div></details>
+
+<h3>On the job: questions reviewers and interviewers ask</h3>
+<ul>
+  <li><strong>"Why switch from two columns to one?"</strong> "In our five-user test, three people missed the coupon field on narrow screens. One column removed horizontal scroll at 390px. That also cut median time from 94 to 48 seconds."</li>
+  <li><strong>"Five testers is not statistically significant, right?"</strong> "Right, five users is qualitative testing to catch major friction early. I report five of five tasks completed instead of a production lift, and will add analytics after launch."</li>
+  <li><strong>"How did React stay faithful to Figma tokens?"</strong> "I mapped semantic Figma variables to CSS custom properties for surface, text, muted, and accent roles, then checked AA contrast in both themes before the PR."</li>
+  <li><strong>Workplace English line:</strong> <em>"Before shipping, I ran a six-gate pass covering WCAG AA contrast in both themes, 390px reflow, and keyboard focus, then verified the main fix with five quick usability tests."</em></li>
+</ul>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">ship-readiness checklist</span><span class="v">Measurable quality gates checked before deploying UI.</span></div>
+  <div class="kv"><span class="k">case study</span><span class="v">One-page project story covering problem, research, trade-off, code, and result.</span></div>
+  <div class="kv"><span class="k">baseline metric</span><span class="v">Starting measurement captured before redesign for honest comparison.</span></div>
+  <div class="kv"><span class="k">design trade-off</span><span class="v">Deliberate choice between options with reasons for what was dropped.</span></div>
+  <div class="kv"><span class="k">reflow (WCAG 1.4.10)</span><span class="v">Layout adapting down to 320 CSS px without two-dimensional scrolling.</span></div>
+  <div class="kv"><span class="k">target size (WCAG 2.5.8)</span><span class="v">24x24 CSS px AA minimum target, with 44x44 px preferred for touch.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Audit every capstone across six gates: evidence, hierarchy, tokens, WCAG 2.2 AA, dark mode with 390px reflow, and measured proof.</li>
+  <li>Use numbers over taste: normal text needs at least 4.5:1, while large text needs 3:1 (24px regular or 18.66px bold). Keep 45 to 75 ch lines. Follow a 4px or 8px scale. Size targets to at least 44px and keep 0px overflow.</li>
+  <li>Keep case studies skimmable across five blocks in a 2 to 3 minute read. Aim for 400 to 750 words with real sample counts.</li>
+  <li>Rehearse a 150 to 180 second pitch (roughly 390 words at 140 wpm), highlighting one insight, one trade-off, and one measurable fix.</li>
+</ul>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">W3C WAI: WCAG 2.2 Quick Reference</span><span class="lc-sub">w3.org: Level AA contrast, focus, reflow, target size</span></span>
+</a>
+<a class="link-card" href="https://www.nngroup.com/" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">NN/g, web.dev &amp; MDN</span><span class="lc-sub">nngroup.com, web.dev, developer.mozilla.org: portfolios and audits</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-4-portfolio" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 11.4: Portfolio fundamentals</span><span class="lc-sub">General portfolio structure and storytelling</span></span>
+  <span class="lc-cta">Open</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-4-kiem-a11y" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 7.4: Auditing accessibility</span><span class="lc-sub">Automated scans plus manual keyboard checks</span></span>
+  <span class="lc-cta">Open</span>
+</a>

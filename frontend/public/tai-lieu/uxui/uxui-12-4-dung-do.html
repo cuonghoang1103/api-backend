@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12.4 — Dựng, phát hành và đo</title>
+<meta name="tieu-de-en" content="12.4 — Build, ship and measure workbench">
+<meta name="tieu-de-vi" content="12.4 — Bàn thử dựng, phát hành và đo">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.nut-hang{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:0 0 var(--s4)}
+.bo-cuc{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+@media (max-width:860px){.bo-cuc{grid-template-columns:1fr}}
+.cot-trai,.cot-phai{min-width:0}
+.xem-truoc{padding:var(--s4);border-radius:var(--bo);transition:background-color .18s ease,color .18s ease}
+.xem-truoc-tieu-de{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);margin-bottom:var(--s2)}
+.xem-truoc-ten{font-size:var(--c3);font-weight:650;margin:0}
+.xem-truoc-gia{font-size:var(--c3);font-weight:700;font-variant-numeric:tabular-nums}
+.xem-truoc-phu{font-size:var(--c1);margin:0 0 var(--s3)}
+.khe-anh{width:100%;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:var(--c1);margin-bottom:var(--s3);overflow:hidden;transition:height .2s ease}
+.o-nhap-mau{width:100%;min-height:44px;border-radius:6px;padding:0 var(--s3);display:flex;align-items:center;font-size:var(--c1);margin-bottom:var(--s3)}
+.nut-mau{width:100%;min-height:0;border:0;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 var(--s4)}
+.nut-mau:disabled{cursor:not-allowed;opacity:.65}
+.nhat-ky{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--ke);font-family:var(--mono);font-size:13px;line-height:1.5;word-break:break-word}
+.chi-so{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4);margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--ke)}
+@media (max-width:440px){.chi-so{grid-template-columns:1fr}}
+.chi-so-o{min-width:0}
+.chi-so-nhan{font-size:13px;color:var(--phu);display:block}
+.chi-so-gia{font-size:var(--c3);font-variant-numeric:tabular-nums;font-weight:650;display:block;margin-top:2px}
+.chi-so-trang{font-size:13px;font-weight:600;display:block;margin-top:2px}
+.dat{color:var(--nhan)}
+.truot{color:var(--canh)}
+.nhom{padding-top:var(--s3);border-top:1px solid var(--ke);margin-top:var(--s3)}
+.nhom:first-child{padding-top:0;border-top:0;margin-top:0}
+.nhom-ten{font-size:var(--c1);font-weight:650;margin:0 0 var(--s2);color:var(--chu)}
+.luoi-dk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);align-items:start}
+@media (max-width:520px){.luoi-dk{grid-template-columns:1fr}}
+.truong{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu);min-width:0}
+.truong select,.truong input[type=number]{width:100%;min-width:0}
+.truong-rong{grid-column:1 / -1}
+.thanh-so{display:grid;gap:var(--s2);margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--ke)}
+.hang-cot{display:grid;grid-template-columns:110px 1fr 78px;gap:var(--s3);align-items:center;font-size:var(--c1)}
+@media (max-width:520px){.hang-cot{grid-template-columns:86px 1fr 68px;gap:var(--s2)}}
+.ray{height:14px;background:var(--ma);border-radius:7px;overflow:hidden}
+.cot-gia{height:100%;background:var(--nhan);border-radius:7px;transition:width .2s ease}
+.cot-gia.cu{background:var(--phu)}
+.danh-sach-cong{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s2)}
+.danh-sach-cong li{display:flex;justify-content:space-between;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--ke);font-size:var(--c1)}
+.danh-sach-cong li:last-child{border-bottom:0}
+.cau-hoi{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--ke)}
+.lua-chon{display:grid;gap:var(--s2);margin:var(--s3) 0}
+.lua-chon button{text-align:left;height:auto;padding:var(--s2) var(--s4);line-height:1.4}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-4-dung-do"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+<h1><span data-en>12.4 — Build, ship and measure workbench</span><span data-vi>12.4 — Bàn thử dựng, phát hành và đo</span></h1>
+<p class="phu"><span data-en>Inspect contrast, touch target size, layout stability, Cloudflare cache headers and before/after statistical significance in one place.</span><span data-vi>Kiểm tương phản, cỡ vùng bấm, độ ổn định bố cục, header cache Cloudflare và ý nghĩa thống kê trước/sau ngay trên một trang.</span></p>
+
+<section class="san" aria-labelledby="tieu-de-1">
+  <h2 id="tieu-de-1"><span data-en>1. Pre-ship UI and Docker + Cloudflare deploy simulator</span><span data-vi>1. Mô phỏng UI trước khi đẩy và deploy Docker + Cloudflare</span></h2>
+  <div class="nut-hang" role="group" aria-label="Release presets">
+    <button id="mau-hong" type="button"><span data-en>Broken release</span><span data-vi>Bản phát hành hỏng</span></button>
+    <button id="mau-sua" type="button"><span data-en>Fixed release</span><span data-vi>Bản đã sửa</span></button>
+    <button id="nut-deploy" type="button" class="chinh"><span data-en>Simulate deploy v2</span><span data-vi>Giả lập deploy bản mới</span></button>
+  </div>
+
+  <div class="bo-cuc">
+    <div class="cot-trai">
+      <div id="khung-xem" class="xem-truoc" aria-live="polite">
+        <div class="xem-truoc-tieu-de">
+          <p class="xem-truoc-ten"><span data-en>Pro Annual Plan</span><span data-vi>Gói Pro theo năm</span></p>
+          <span id="gia-goi" class="xem-truoc-gia">1.190.000 đ</span>
+        </div>
+        <p id="chu-phu-mau" class="xem-truoc-phu"><span data-en>Full course access, project reviews and updates for 12 months.</span><span data-vi>Mở toàn bộ khoá học, góp ý dự án và cập nhật trong 12 tháng.</span></p>
+        <div id="khe-anh" class="khe-anh"><span data-en>Plan summary banner</span><span data-vi>Ảnh tóm tắt gói học</span></div>
+        <div id="o-nhap-mau" class="o-nhap-mau"><span data-en>Billing email: student@example.edu</span><span data-vi>Email nhận hoá đơn: student@example.edu</span></div>
+        <button id="nut-thanh-toan" type="button" class="nut-mau"><span data-en>Confirm and pay</span><span data-vi>Xác nhận và thanh toán</span></button>
+        <div id="nhat-ky-deploy" class="nhat-ky"></div>
+      </div>
+
+      <div class="chi-so">
+        <div class="chi-so-o">
+          <span class="chi-so-nhan"><span data-en>Muted text / button contrast</span><span data-vi>Tương phản chữ phụ / nút</span></span>
+          <span id="so-tuong-phan" class="chi-so-gia"></span>
+          <span id="trang-tuong-phan" class="chi-so-trang"></span>
+        </div>
+        <div class="chi-so-o">
+          <span class="chi-so-nhan"><span data-en>Button target height</span><span data-vi>Chiều cao vùng bấm nút</span></span>
+          <span id="so-vung-bam" class="chi-so-gia"></span>
+          <span id="trang-vung-bam" class="chi-so-trang"></span>
+        </div>
+        <div class="chi-so-o">
+          <span class="chi-so-nhan"><span data-en>Illustrative LCP / CLS (not measured)</span><span data-vi>LCP / CLS minh hoạ (số giả định, không phải số đo)</span></span>
+          <span id="so-cwv" class="chi-so-gia"></span>
+          <span id="trang-cwv" class="chi-so-trang"></span>
+        </div>
+        <div class="chi-so-o">
+          <span class="chi-so-nhan"><span data-en>Cloudflare deploy safety</span><span data-vi>An toàn deploy Cloudflare</span></span>
+          <span id="so-cache" class="chi-so-gia"></span>
+          <span id="trang-cache" class="chi-so-trang"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cot-phai">
+      <div class="nhom">
+        <p class="nhom-ten"><span data-en>Build: React/Next + Tailwind tokens</span><span data-vi>Dựng mã: React/Next + token Tailwind</span></p>
+        <div class="luoi-dk">
+          <label class="truong">
+            <span><span data-en>Preview theme</span><span data-vi>Nền xem trước</span></span>
+            <select id="dk-nen">
+              <option value="dark">Dark (#1c2225)</option>
+              <option value="light">Light (#ffffff)</option>
+            </select>
+          </label>
+          <label class="truong">
+            <span><span data-en>Color strategy</span><span data-vi>Cách viết màu</span></span>
+            <select id="dk-mau">
+              <option value="hardcoded">Hardcoded (gray-500 / green-600)</option>
+              <option value="tokens">Semantic tokens (--ink / --accent)</option>
+            </select>
+          </label>
+          <label class="truong truong-rong">
+            <span><span data-en>Primary button height</span><span data-vi>Chiều cao nút chính</span>: <strong id="nhan-cao" class="so">36 px</strong></span>
+            <input id="dk-cao" type="range" min="32" max="52" step="2" value="36">
+          </label>
+          <label class="truong truong-rong">
+            <span><span data-en>Media and font slot reservation</span><span data-vi>Giữ chỗ khung ảnh và font</span></span>
+            <select id="dk-slot">
+              <option value="off">Auto height (jumps after load)</option>
+              <option value="on">Fixed aspect-ratio / min-height</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="nhom">
+        <p class="nhom-ten"><span data-en>Ship: Docker + VPS behind Cloudflare</span><span data-vi>Phát hành: Docker + VPS sau Cloudflare</span></p>
+        <div class="luoi-dk">
+          <label class="truong truong-rong">
+            <span><span data-en>HTML route Cache-Control (/checkout)</span><span data-vi>Cache-Control cho HTML (/checkout)</span></span>
+            <select id="dk-html">
+              <option value="cached">public, s-maxage=3600 (Cache Everything)</option>
+              <option value="bypass">private, no-cache (Bypass Cloudflare HTML)</option>
+            </select>
+          </label>
+          <label class="truong truong-rong">
+            <span><span data-en>Hashed chunks (/_next/static/*)</span><span data-vi>Chunk có mã băm (/_next/static/*)</span></span>
+            <select id="dk-static">
+              <option value="nocache">no-cache (revalidate every visit, often 304)</option>
+              <option value="immutable">public, max-age=31536000, immutable</option>
+            </select>
+          </label>
+          <label class="truong truong-rong">
+            <span><span data-en>Bundle and hero image weight</span><span data-vi>Dung lượng bundle và ảnh</span></span>
+            <select id="dk-nang">
+              <option value="heavy">Unoptimized (1.8 MB hero + full bundle)</option>
+              <option value="light">Optimized (240 KB Next Image + split)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-2">
+  <h2 id="tieu-de-2"><span data-en>2. Before and after measurement calculator</span><span data-vi>2. Máy tính so sánh số liệu trước và sau</span></h2>
+  <p class="phu"><span data-en>Rule: a change (up or down) is marked statistically reliable only when p &lt; 0.05 and both sides have at least 50 sessions (N1, N2 &gt;= 50).</span><span data-vi>Quy tắc: chỉ kết luận có thay đổi rõ (tăng hoặc giảm) khi p &lt; 0,05 và cả hai bên có ít nhất 50 phiên (N1, N2 &gt;= 50).</span></p>
+  <div class="nut-hang" role="group" aria-label="Sample datasets">
+    <button id="du-lieu-nho" type="button"><span data-en>Tiny weekend sample (N = 16)</span><span data-vi>Mẫu nhỏ cuối tuần (N = 16)</span></button>
+    <button id="du-lieu-14" type="button"><span data-en>14-day release window (N = 400)</span><span data-vi>Khung 14 ngày phát hành (N = 400)</span></button>
+  </div>
+  <div class="luoi-dk">
+    <label class="truong">
+      <span><span data-en>Before: sessions (N1)</span><span data-vi>Trước: số phiên (N1)</span></span>
+      <input id="n1" type="number" min="5" max="100000" value="400">
+    </label>
+    <label class="truong">
+      <span><span data-en>Before: completed (K1)</span><span data-vi>Trước: hoàn thành (K1)</span></span>
+      <input id="k1" type="number" min="0" max="100000" value="176">
+    </label>
+    <label class="truong">
+      <span><span data-en>After: sessions (N2)</span><span data-vi>Sau: số phiên (N2)</span></span>
+      <input id="n2" type="number" min="5" max="100000" value="420">
+    </label>
+    <label class="truong">
+      <span><span data-en>After: completed (K2)</span><span data-vi>Sau: hoàn thành (K2)</span></span>
+      <input id="k2" type="number" min="0" max="100000" value="231">
+    </label>
+  </div>
+
+  <div class="thanh-so">
+    <div class="hang-cot">
+      <span><span data-en>Before</span><span data-vi>Trước</span></span>
+      <div class="ray"><div id="bar-cu" class="cot-gia cu"></div></div>
+      <span id="ty-le-cu" class="so"></span>
+    </div>
+    <div class="hang-cot">
+      <span><span data-en>After</span><span data-vi>Sau</span></span>
+      <div class="ray"><div id="bar-moi" class="cot-gia"></div></div>
+      <span id="ty-le-moi" class="so"></span>
+    </div>
+  </div>
+  <div id="ket-do" class="ket" role="status" aria-live="polite"></div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-3">
+  <h2 id="tieu-de-3"><span data-en>3. Auto-graded release check</span><span data-vi>3. Thử thách kiểm tra phát hành có máy chấm</span></h2>
+  <p><span data-en>Task A: adjust the controls in Section 1 so the checkout passes all 5 release gates at the same time (AA contrast on active theme, button >= 44 px, LCP <= 2.5 s, CLS <= 0.10, and safe Cloudflare split caching), then run the check.</span><span data-vi>Nhiệm vụ A: chỉnh các điều khiển ở Mục 1 sao cho luồng thanh toán vượt qua đồng thời cả 5 cổng kiểm (tương phản AA trên nền đang chọn, nút >= 44 px, LCP <= 2,5 s, CLS <= 0,10 và tách cache Cloudflare đúng chuẩn), rồi bấm chấm.</span></p>
+  <div class="nut-hang">
+    <button id="nut-cham" type="button" class="chinh"><span data-en>Run 5-gate release check</span><span data-vi>Chấm 5 cổng phát hành</span></button>
+  </div>
+  <div id="ket-cham" class="ket luu-y" role="status" aria-live="polite"></div>
+  <ul id="ds-cong" class="danh-sach-cong"></ul>
+
+  <div class="cau-hoi">
+    <p><strong><span data-en>Task B: quick measurement check</span><span data-vi>Nhiệm vụ B: câu hỏi nhanh về đo đạc</span></strong></p>
+    <p><span data-en>You deploy on Saturday morning. By Sunday evening, 9 of 16 visitors finish checkout, compared to 7 of 16 on the previous Wednesday. What should you write in your release report?</span><span data-vi>Bạn deploy sáng Thứ Bảy. Tới tối Chủ Nhật, 9 trên 16 người hoàn thành thanh toán, so với 7 trên 16 ở Thứ Tư tuần trước. Bạn nên ghi gì trong báo cáo phát hành?</span></p>
+    <div class="lua-chon" role="group" aria-label="Measurement question">
+      <button type="button" data-ans="a"><span data-en>A. Report "+28.6% conversion gain" and close the capstone ticket.</span><span data-vi>A. Báo cáo "tăng 28,6% chuyển đổi" và đóng nhiệm vụ cuối khoá.</span></button>
+      <button type="button" data-ans="b"><span data-en>B. Keep logging until two matched 7 or 14-day windows are complete, report exact N, and note the early p-value is not significant yet.</span><span data-vi>B. Tiếp tục ghi log cho đủ hai khung 7 hoặc 14 ngày khớp nhau, ghi rõ N và nêu rõ giá trị p hiện chưa đủ ý nghĩa thống kê.</span></button>
+      <button type="button" data-ans="c"><span data-en>C. Turn on Cloudflare Cache Everything so more users hit the fast version.</span><span data-vi>C. Bật Cloudflare Cache Everything để thêm nhiều người vào bản nhanh hơn.</span></button>
+    </div>
+    <div id="ket-cau-b" class="ket" hidden role="status" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+<script>
+(() => {
+  const $ = UX.$;
+  const state = {
+    theme: 'dark',
+    colors: 'hardcoded',
+    btnH: 36,
+    slot: 'off',
+    htmlCache: 'cached',
+    staticCache: 'nocache',
+    weight: 'heavy',
+    deployed: false,
+    slotLoaded: false,
+    ansB: null,
+  };
+  let loadShiftTimer = null;
+
+  function loc() { return UX.lang === 'vi' ? 'vi-VN' : 'en-US'; }
+  function fmt(n, d = 0) {
+    return Number(n).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function hexRgb(hex) {
+    const v = parseInt(hex.slice(1), 16);
+    return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+  }
+  function lum(hex) {
+    const [r, g, b] = hexRgb(hex).map((x) => {
+      const c = x / 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  function ratio(a, b) {
+    const l1 = lum(a), l2 = lum(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function erfc(x) {
+    const z = Math.abs(x), t = 1 / (1 + 0.5 * z);
+    const ans = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 +
+      t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 +
+      t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+    return x >= 0 ? ans : 2 - ans;
+  }
+
+  function palette() {
+    const dark = state.theme === 'dark';
+    const bg = dark ? '#1c2225' : '#ffffff';
+    if (state.colors === 'hardcoded') {
+      return {
+        bg,
+        ink: dark ? '#e9ecea' : '#1d2320',
+        muted: '#6b7280',
+        border: dark ? '#374151' : '#d1d5db',
+        slotBg: dark ? '#262e31' : '#f1f3f5',
+        btnBg: '#16a34a',
+        btnFg: '#ffffff',
+      };
+    }
+    return {
+      bg,
+      ink: dark ? '#e9ecea' : '#1d2320',
+      muted: dark ? '#a8b3ad' : '#525b56',
+      border: dark ? '#6b797e' : '#7a8580',
+      slotBg: dark ? '#262e31' : '#eeede6',
+      btnBg: dark ? '#6fd0ae' : '#0f6e56',
+      btnFg: dark ? '#14181a' : '#ffffff',
+    };
+  }
+
+  function metrics() {
+    const p = palette();
+    const textCr = ratio(p.muted, p.bg);
+    const btnCr = ratio(p.btnFg, p.btnBg);
+    const borderCr = ratio(p.border, p.bg);
+    const minTextCr = Math.min(textCr, btnCr);
+    const contrastOk = textCr >= 4.5 && btnCr >= 4.5 && borderCr >= 3.0;
+
+    let lcp = state.weight === 'heavy' ? 3.2 : 1.8;
+    if (state.staticCache === 'nocache') lcp += 0.4;
+    const cls = state.slot === 'off' ? 0.24 : 0.03;
+    const cwvOk = lcp <= 2.5 && cls <= 0.1;
+
+    const targetOk = state.btnH >= 44;
+    const htmlSafe = state.htmlCache === 'bypass';
+    const staticSafe = state.staticCache === 'immutable';
+    const cacheOk = htmlSafe && staticSafe;
+
+    return { p, textCr, btnCr, borderCr, minTextCr, contrastOk, lcp, cls, cwvOk, targetOk, htmlSafe, staticSafe, cacheOk };
+  }
+
+  function syncInputs() {
+    $('#dk-nen').value = state.theme;
+    $('#dk-mau').value = state.colors;
+    $('#dk-cao').value = String(state.btnH);
+    $('#dk-slot').value = state.slot;
+    $('#dk-html').value = state.htmlCache;
+    $('#dk-static').value = state.staticCache;
+    $('#dk-nang').value = state.weight;
+    const isBroken = state.colors === 'hardcoded' && state.btnH === 36 && state.slot === 'off' && state.htmlCache === 'cached' && state.staticCache === 'nocache' && state.weight === 'heavy';
+    const isFixed = state.colors === 'tokens' && state.btnH >= 44 && state.slot === 'on' && state.htmlCache === 'bypass' && state.staticCache === 'immutable' && state.weight === 'light';
+    $('#mau-hong').setAttribute('aria-pressed', String(isBroken));
+    $('#mau-sua').setAttribute('aria-pressed', String(isFixed));
+  }
+
+  function localizeSelects() {
+    const sets = {
+      '#dk-nen': [
+        UX.t('Dark (#1c2225)', 'Tối (#1c2225)'),
+        UX.t('Light (#ffffff)', 'Sáng (#ffffff)'),
+      ],
+      '#dk-mau': [
+        UX.t('Hardcoded (gray-500 / green-600)', 'Màu cứng (gray-500 / green-600)'),
+        UX.t('Semantic tokens (--ink / --accent)', 'Token ngữ nghĩa (--ink / --accent)'),
+      ],
+      '#dk-slot': [
+        UX.t('Auto height (jumps after load)', 'Chiều cao tự động (nhảy khi tải)'),
+        UX.t('Fixed aspect-ratio / min-height', 'Khoá aspect-ratio / min-height'),
+      ],
+      '#dk-html': [
+        UX.t('public, s-maxage=3600 (Cache Everything)', 'public, s-maxage=3600 (Cache mọi thứ)'),
+        UX.t('private, no-cache (Bypass Cloudflare HTML)', 'private, no-cache (Bỏ cache HTML)'),
+      ],
+      '#dk-static': [
+        UX.t('no-cache (revalidate every visit, often 304)', 'no-cache (hỏi lại server mỗi lần, thường nhận 304)'),
+        UX.t('public, max-age=31536000, immutable', 'public, max-age=31536000, immutable'),
+      ],
+      '#dk-nang': [
+        UX.t('Unoptimized (1.8 MB hero + full bundle)', 'Chưa tối ưu (ảnh 1,8 MB + bundle lớn)'),
+        UX.t('Optimized (240 KB Next Image + split)', 'Đã tối ưu (240 KB Next Image + tách gói)'),
+      ],
+    };
+    for (const [sel, labels] of Object.entries(sets)) {
+      const opts = $(sel).options;
+      for (let i = 0; i < labels.length; i++) opts[i].textContent = labels[i];
+    }
+  }
+
+  function renderTop() {
+    localizeSelects();
+    const m = metrics();
+    const box = $('#khung-xem');
+    box.style.backgroundColor = m.p.bg;
+    box.style.color = m.p.ink;
+
+    $('#gia-goi').textContent = UX.lang === 'vi' ? fmt(1190000) + ' đ' : fmt(1190000) + ' VND';
+    $('#chu-phu-mau').style.color = m.p.muted;
+
+    const khe = $('#khe-anh');
+    khe.style.backgroundColor = m.p.slotBg;
+    khe.style.color = m.p.muted;
+    khe.style.height = state.slot === 'on' ? '78px' : (state.slotLoaded ? '78px' : '30px');
+
+    const inp = $('#o-nhap-mau');
+    inp.style.border = '1px solid ' + m.p.border;
+    inp.style.color = m.p.muted;
+
+    const btn = $('#nut-thanh-toan');
+    btn.style.height = state.btnH + 'px';
+    btn.style.backgroundColor = m.p.btnBg;
+    btn.style.color = m.p.btnFg;
+    const brokenRuntime = state.deployed && !m.htmlSafe;
+    btn.disabled = brokenRuntime;
+
+    $('#nhan-cao').textContent = fmt(state.btnH) + ' px';
+
+    const log = $('#nhat-ky-deploy');
+    if (!state.deployed) {
+      log.textContent = UX.t(
+        'Ready: click "Simulate deploy v2" to test container cutover behind Cloudflare.',
+        'Sẵn sàng: bấm "Giả lập deploy bản mới" để thử chuyển container sau Cloudflare.'
+      );
+      log.style.color = m.p.muted;
+    } else if (!m.htmlSafe) {
+      log.textContent = UX.t(
+        'DEPLOY v2 FAILED: cf-cache-status: HIT on /checkout -> GET /_next/static/chunks/pay-v1.js 404 (Pay button unresponsive)',
+        'DEPLOY v2 HỎNG: cf-cache-status: HIT trên /checkout -> GET /_next/static/chunks/pay-v1.js 404 (nút Thanh toán bị treo)'
+      );
+      log.style.color = state.theme === 'dark' ? '#f2a08a' : '#a33b1f';
+    } else {
+      log.textContent = UX.t(
+        'DEPLOY v2 OK: /checkout cf-cache-status: BYPASS -> /_next/static/chunks/pay-v2.js 200 OK (/api/health 200)',
+        'DEPLOY v2 ỔN: /checkout cf-cache-status: BYPASS -> /_next/static/chunks/pay-v2.js 200 OK (/api/health 200)'
+      );
+      log.style.color = state.theme === 'dark' ? '#6fd0ae' : '#0f6e56';
+    }
+
+    $('#so-tuong-phan').textContent = fmt(m.textCr, 2) + ':1 / ' + fmt(m.btnCr, 2) + ':1';
+    $('#trang-tuong-phan').textContent = m.contrastOk
+      ? UX.t('PASS (>= 4.5:1 text, >= 3.0:1 border)', 'ĐẠT (>= 4,5:1 chữ, >= 3,0:1 viền)')
+      : UX.t('FAIL (below WCAG 2.2 AA)', 'TRƯỢT (dưới mức WCAG 2.2 AA)');
+    $('#trang-tuong-phan').className = 'chi-so-trang ' + (m.contrastOk ? 'dat' : 'truot');
+
+    $('#so-vung-bam').textContent = fmt(state.btnH) + ' px';
+    $('#trang-vung-bam').textContent = m.targetOk
+      ? UX.t('PASS (>= 44 px mobile target)', 'ĐẠT (>= 44 px cho di động)')
+      : UX.t('FAIL (need >= 44 px)', 'TRƯỢT (cần >= 44 px)');
+    $('#trang-vung-bam').className = 'chi-so-trang ' + (m.targetOk ? 'dat' : 'truot');
+
+    $('#so-cwv').textContent = fmt(m.lcp, 1) + ' s / ' + fmt(m.cls, 2);
+    $('#trang-cwv').textContent = m.cwvOk
+      ? UX.t('GOOD (LCP <= 2.5 s, CLS <= 0.10)', 'TỐT (LCP <= 2,5 s, CLS <= 0,10)')
+      : UX.t('NEEDS WORK (over threshold)', 'CẦN SỬA (vượt ngưỡng tốt)');
+    $('#trang-cwv').className = 'chi-so-trang ' + (m.cwvOk ? 'dat' : 'truot');
+
+    $('#so-cache').textContent = m.cacheOk
+      ? UX.t('Split policy', 'Tách đúng chuẩn')
+      : (!m.htmlSafe ? UX.t('Stale HTML risk', 'Nguy cơ HTML cũ') : UX.t('Missing immutable', 'Thiếu immutable'));
+    $('#trang-cache').textContent = m.cacheOk
+      ? UX.t('PASS (HTML bypass + 1y chunks)', 'ĐẠT (bỏ cache HTML + chunk 1 năm)')
+      : UX.t('FAIL (fix Cache-Control)', 'TRƯỢT (sửa Cache-Control)');
+    $('#trang-cache').className = 'chi-so-trang ' + (m.cacheOk ? 'dat' : 'truot');
+  }
+
+  function renderCalc() {
+    const n1 = Math.max(1, parseInt($('#n1').value, 10) || 1);
+    const k1 = Math.min(n1, Math.max(0, parseInt($('#k1').value, 10) || 0));
+    const n2 = Math.max(1, parseInt($('#n2').value, 10) || 1);
+    const k2 = Math.min(n2, Math.max(0, parseInt($('#k2').value, 10) || 0));
+    const p1 = k1 / n1;
+    const p2 = k2 / n2;
+    const diffPp = (p2 - p1) * 100;
+    const pooled = (k1 + k2) / (n1 + n2);
+    const se = Math.sqrt(pooled * (1 - pooled) * (1 / n1 + 1 / n2));
+    const z = se === 0 ? 0 : (p2 - p1) / se;
+    const pVal = erfc(Math.abs(z) / Math.SQRT2);
+
+    $('#bar-cu').style.width = (p1 * 100).toFixed(1) + '%';
+    $('#bar-moi').style.width = (p2 * 100).toFixed(1) + '%';
+    $('#ty-le-cu').textContent = fmt(p1 * 100, 1) + '%';
+    $('#ty-le-moi').textContent = fmt(p2 * 100, 1) + '%';
+
+    const sign = diffPp >= 0 ? '+' : '';
+    const box = $('#ket-do');
+    const summaryEn = `Delta: ${sign}${fmt(diffPp, 1)} pp (${fmt(k1)}/${fmt(n1)} to ${fmt(k2)}/${fmt(n2)}) · z = ${fmt(z, 2)} · p = ${fmt(pVal, 4)}. `;
+    const summaryVi = `Chênh lệch: ${sign}${fmt(diffPp, 1)} pp (${fmt(k1)}/${fmt(n1)} sang ${fmt(k2)}/${fmt(n2)}) · z = ${fmt(z, 2)} · p = ${fmt(pVal, 4)}. `;
+
+    const enoughSample = n1 >= 50 && n2 >= 50;
+    if (pVal < 0.05 && diffPp > 0 && enoughSample) {
+      box.className = 'ket';
+      box.textContent = UX.t(
+        summaryEn + 'Statistically clear improvement (p < 0.05, N1 & N2 >= 50).',
+        summaryVi + 'Cải thiện rõ về mặt thống kê (p < 0,05 và N1, N2 >= 50).'
+      );
+    } else if (pVal < 0.05 && diffPp < 0 && enoughSample) {
+      box.className = 'ket hong';
+      box.textContent = UX.t(
+        summaryEn + 'Clear regression (p < 0.05, N1 & N2 >= 50): inspect your deploy and roll back if needed.',
+        summaryVi + 'Sụt giảm rõ rệt (p < 0,05 và N1, N2 >= 50): cần soát lại bản phát hành và cân nhắc lùi bản.'
+      );
+    } else {
+      box.className = 'ket luu-y';
+      box.textContent = UX.t(
+        summaryEn + 'Not statistically reliable yet (needs p < 0.05 and N1, N2 >= 50): wait for two full matched weeks before concluding.',
+        summaryVi + 'Chưa đủ độ tin cậy thống kê (cần p < 0,05 và N1, N2 >= 50): hãy đợi đủ hai tuần khớp nhau trước khi kết luận.'
+      );
+    }
+  }
+
+  function renderGrade(ran) {
+    const m = metrics();
+    const gates = [
+      { ok: m.contrastOk, en: 'WCAG AA contrast (text >= 4.5:1, border >= 3.0:1)', vi: 'Tương phản WCAG AA (chữ >= 4,5:1, viền >= 3,0:1)', val: fmt(m.minTextCr, 2) + ':1' },
+      { ok: m.targetOk, en: 'Primary touch target >= 44 px', vi: 'Vùng bấm nút chính >= 44 px', val: fmt(state.btnH) + ' px' },
+      { ok: m.lcp <= 2.5, en: 'Illustrative LCP <= 2.5 s (simulated)', vi: 'LCP minh hoạ <= 2,5 s (số giả định)', val: fmt(m.lcp, 1) + ' s' },
+      { ok: m.cls <= 0.1, en: 'Illustrative CLS <= 0.10 (simulated)', vi: 'CLS minh hoạ <= 0,10 (số giả định)', val: fmt(m.cls, 2) },
+      { ok: m.cacheOk, en: 'Cloudflare HTML bypass + 1-year immutable chunks', vi: 'Cloudflare bỏ cache HTML + chunk immutable 1 năm', val: m.cacheOk ? 'OK' : 'FAIL' },
+    ];
+    const passCount = gates.filter((g) => g.ok).length;
+    const ul = $('#ds-cong');
+    ul.innerHTML = '';
+    for (const g of gates) {
+      const li = document.createElement('li');
+      const left = document.createElement('span');
+      left.textContent = UX.t(g.en, g.vi);
+      const right = document.createElement('strong');
+      right.className = g.ok ? 'dat' : 'truot';
+      right.textContent = (g.ok ? UX.t('PASS', 'ĐẠT') : UX.t('FAIL', 'TRƯỢT')) + ' (' + g.val + ')';
+      li.append(left, right);
+      ul.append(li);
+    }
+    const box = $('#ket-cham');
+    if (!ran) {
+      box.className = 'ket luu-y';
+      box.textContent = UX.t(
+        `Current score: ${passCount}/5 gates passing. Adjust Section 1 and click "Run 5-gate release check".`,
+        `Hiện đạt ${passCount}/5 cổng. Chỉnh Mục 1 rồi bấm "Chấm 5 cổng phát hành".`
+      );
+      return;
+    }
+    if (passCount === 5) {
+      box.className = 'ket';
+      box.textContent = UX.t(
+        '5/5 PASS: Ready to tag your Docker image and ship safely behind Cloudflare.',
+        '5/5 ĐẠT: Bản dựng đã sẵn sàng gắn tag Docker và phát hành an toàn sau Cloudflare.'
+      );
+    } else {
+      box.className = 'ket hong';
+      box.textContent = UX.t(
+        `${passCount}/5 passing: fix the red gates below before pushing to your VPS.`,
+        `Đạt ${passCount}/5: hãy sửa các cổng báo trượt bên dưới trước khi đẩy lên VPS.`
+      );
+    }
+  }
+
+  function renderAnsB() {
+    const box = $('#ket-cau-b');
+    if (!state.ansB) { box.hidden = true; return; }
+    box.hidden = false;
+    if (state.ansB === 'b') {
+      box.className = 'ket';
+      box.textContent = UX.t(
+        'Correct: with 16 sessions per side, 7/16 vs 9/16 gives p = 0.4795 (easily random noise), and weekend vs Wednesday traffic is mismatched.',
+        'Chính xác: với 16 phiên mỗi bên, 7/16 so với 9/16 cho p = 0,4795 (rất dễ do ngẫu nhiên), lại còn lệch ngày cuối tuần với Thứ Tư.'
+      );
+    } else {
+      box.className = 'ket hong';
+      box.textContent = UX.t(
+        'Not quite: check the calculator in Section 2 with 7/16 vs 9/16. Small mismatched samples cannot support a conversion claim, and caching HTML breaks deploys.',
+        'Chưa đúng: hãy thử nhập 7/16 và 9/16 vào Mục 2. Mẫu nhỏ lệch ngày không đủ chứng minh tăng chuyển đổi, còn cache HTML sẽ làm hỏng deploy.'
+      );
+    }
+  }
+
+  let gradeClicked = false;
+  function renderAll() {
+    syncInputs();
+    renderTop();
+    renderCalc();
+    renderGrade(gradeClicked);
+    renderAnsB();
+  }
+
+  function triggerLoadShift() {
+    if (loadShiftTimer) clearTimeout(loadShiftTimer);
+    if (state.slot === 'on') {
+      state.slotLoaded = true;
+      return;
+    }
+    state.slotLoaded = false;
+    loadShiftTimer = setTimeout(() => {
+      if (state.slot === 'off') {
+        state.slotLoaded = true;
+        renderTop();
+      }
+    }, 420);
+  }
+
+  $('#mau-hong').addEventListener('click', () => {
+    Object.assign(state, { theme: 'dark', colors: 'hardcoded', btnH: 36, slot: 'off', htmlCache: 'cached', staticCache: 'nocache', weight: 'heavy', deployed: false });
+    triggerLoadShift();
+    renderAll();
+  });
+  $('#mau-sua').addEventListener('click', () => {
+    Object.assign(state, { theme: 'dark', colors: 'tokens', btnH: 44, slot: 'on', htmlCache: 'bypass', staticCache: 'immutable', weight: 'light', deployed: false });
+    triggerLoadShift();
+    renderAll();
+  });
+  $('#nut-deploy').addEventListener('click', () => {
+    state.deployed = true;
+    triggerLoadShift();
+    renderAll();
+  });
+
+  $('#dk-nen').addEventListener('change', (e) => { state.theme = e.target.value; renderAll(); });
+  $('#dk-mau').addEventListener('change', (e) => { state.colors = e.target.value; renderAll(); });
+  $('#dk-cao').addEventListener('input', (e) => { state.btnH = parseInt(e.target.value, 10); renderAll(); });
+  $('#dk-slot').addEventListener('change', (e) => { state.slot = e.target.value; triggerLoadShift(); renderAll(); });
+  $('#dk-html').addEventListener('change', (e) => { state.htmlCache = e.target.value; renderAll(); });
+  $('#dk-static').addEventListener('change', (e) => { state.staticCache = e.target.value; renderAll(); });
+  $('#dk-nang').addEventListener('change', (e) => { state.weight = e.target.value; renderAll(); });
+
+  $('#du-lieu-nho').addEventListener('click', () => {
+    $('#n1').value = '16'; $('#k1').value = '7'; $('#n2').value = '16'; $('#k2').value = '9';
+    renderCalc();
+  });
+  $('#du-lieu-14').addEventListener('click', () => {
+    $('#n1').value = '400'; $('#k1').value = '176'; $('#n2').value = '420'; $('#k2').value = '231';
+    renderCalc();
+  });
+  for (const id of ['#n1', '#k1', '#n2', '#k2']) $(id).addEventListener('input', renderCalc);
+
+  $('#nut-cham').addEventListener('click', () => { gradeClicked = true; renderGrade(true); });
+  for (const b of UX.$$('[data-ans]')) {
+    b.addEventListener('click', () => {
+      state.ansB = b.dataset.ans;
+      for (const other of UX.$$('[data-ans]')) other.setAttribute('aria-pressed', String(other === b));
+      renderAnsB();
+    });
+  }
+
+  UX.khiDoiTieng(renderAll);
+  addEventListener('DOMContentLoaded', () => { triggerLoadShift(); renderAll(); });
+})();
+</script>
+</body></html>

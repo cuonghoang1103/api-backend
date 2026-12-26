@@ -1,0 +1,259 @@
+<span class="eyebrow">Chương 4 · Bài 4.4</span>
+<h2>Prototype tương tác và chia sẻ lấy góp ý</h2>
+<p class="lead">Học xong bài này, bạn nối được các frame Figma không ngõ cụt, làm Smart Animate biến hình mượt, chuyển hiệu ứng sang CSS và gửi link lấy góp ý trúng đích. Sửa bốn frame mất mười phút, còn sửa route React sau demo tốn nhiều ngày.</p>
+
+<h3>1. Ba ngày sửa code mà một bản bấm thử ba mươi phút đã tránh được</h3>
+<p>Bạn tự nghĩ luồng đặt phòng, code router, modal và state React ba ngày để demo vào thứ Sáu. Demo mới hai phút, đồng đội hỏi: "Sao phải chọn ngày trước khi thấy phòng trống? Nút Huỷ đâu?" Code không lỗi, nhưng luồng lại ngược.</p>
+<p>Wireframe tĩnh (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-1-phac-thao">4.1</a>) trông ổn khi xếp cạnh nhau. Chỉ khi bấm từng màn, lỗi thiếu nút quay lại, ngõ cụt và hộp thoại kẹt cứng mới lộ ra. <strong>Prototype tương tác (interactive prototype)</strong> bắt các lỗi đó trước khi code, như đi thử nhà mẫu bìa cứng trước khi đổ bê tông.</p>
+
+<h3>2. Kết nối màn hình: prototype là một đồ thị trạng thái</h3>
+<p>Nếu đã dùng <a href="/courses/react/learn?lessonSlug=rx-7-1-router">React Router</a>, bạn hiểu ngay chế độ Prototype trong Figma. Luồng như bản đồ tàu điện: mỗi Frame (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-2-figma-co-ban">4.2</a>) là nhà ga, mỗi dây nối là đường ray một chiều gồm bốn phần:</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Trigger (kích hoạt)</span><span class="lz-t">đầu vào</span><span class="lz-d"><code>On click</code>, <code>While hovering</code>, <code>On drag</code> hoặc <code>After delay</code> (như thông báo tự tắt sau 2.000 ms).</span></div>
+<div class="lz-layer"><span class="lz-k">Action (hành động)</span><span class="lz-t">phản ứng</span><span class="lz-d"><code>Navigate to</code>, <code>Open overlay</code>, <code>Back</code>, <code>Close overlay</code> hoặc <code>Change to</code> (biến thể <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-3-component">4.3</a>).</span></div>
+<div class="lz-layer"><span class="lz-k">Destination (đích)</span><span class="lz-t">nơi tới</span><span class="lz-d">Frame màn hình khác, Frame lớp phủ hoặc biến thể trong cùng bộ component.</span></div>
+<div class="lz-layer"><span class="lz-k">Animation (chuyển cảnh)</span><span class="lz-t">chuyển động</span><span class="lz-d"><code>Instant</code>, <code>Dissolve</code>, <code>Move in</code>, <code>Slide in</code> hoặc <code>Smart Animate</code>, kèm đường cong easing và thời lượng.</span></div>
+</div>
+<p>Ở tab <strong>Prototype</strong>, kéo chấm tròn mép nút sang Frame đích rồi chỉnh bốn phần trên, đặt <strong>Flow starting point</strong> (điểm đầu luồng) lên Frame đầu và mở <strong>Present</strong> hoặc Preview để bấm thử.</p>
+
+<p>Bốn quy tắc đồ thị giúp người thử không kẹt:</p>
+<ul>
+<li><strong>Đặt tên Flow starting point:</strong> ghi <code>Đặt phòng học</code> thay <code>Flow 1</code>, giữ luồng 4 đến 6 màn.</li>
+<li><strong>Không ngõ cụt và có lối quay lại:</strong> ga chỉ có đường vào sẽ nhốt khách. Mọi màn tới được phải có dây ra, và màn sau màn đầu cần nút Quay lại, Đóng hoặc lối về.</li>
+<li><strong>Dùng Open overlay cho hộp thoại thay vì nhân bản màn hình:</strong> lớp phủ như giấy nhớ dán tạm lên trang sách. Bật <code>Close when clicking outside</code> để chạm nền tối là bóc đi.</li>
+<li><strong>Nối ít nhất một trạng thái lỗi hoặc rỗng</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong">3.2</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">3.3</a>). Vùng bấm tối thiểu 44 nhân 44 px, còn WCAG 2.2 2.5.8 AA yêu cầu từ 24 nhân 24 CSS px.</li>
+</ul>
+
+<p>Soát đồ thị bằng Node trước khi gửi:</p>
+<pre><code class="language-javascript">function auditFlow(name, start, goal, screens) {
+  const dist = new Map([[start, 0]]), q = [start];
+  while (q.length) {
+    const cur = q.shift();
+    for (const e of screens[cur] ?? [])
+      if (!dist.has(e.to)) { dist.set(e.to, dist.get(cur) + 1); q.push(e.to); }
+  }
+  const all = Object.keys(screens);
+  const unreachable = all.filter((s) =&gt; !dist.has(s));
+  const deadEnds = all.filter((s) =&gt; dist.has(s) &amp;&amp; !(screens[s] ?? []).length);
+  const noReturn = all.filter((s) =&gt; s !== start &amp;&amp; dist.has(s) &amp;&amp; (screens[s] ?? []).length &amp;&amp;
+    !(screens[s] ?? []).some((e) =&gt; dist.get(e.to) &lt; dist.get(s)));
+  const goalSteps = dist.has(goal) ? `${dist.get(goal)} lần bấm` : 'không tới được';
+  console.log(`${name}\n  Số màn hình: ${all.length} | Tới được: ${dist.size}/${all.length} | Ít nhất để tới ${goal}: ${goalSteps}`
+    + `\n  Không tới được: ${unreachable.join(', ') || 'không có'}`
+    + `\n  Ngõ cụt: ${deadEnds.join(', ') || 'không có'}`
+    + `\n  Thiếu đường quay lại: ${noReturn.join(', ') || 'không có'}`);
+}
+const broken = {
+  Rooms: [{ to: 'Detail' }], Detail: [{ to: 'ConfirmOverlay' }],
+  ConfirmOverlay: [{ to: 'Done' }], Done: [], ErrorSlotTaken: [{ to: 'Detail' }],
+};
+const fixed = {
+  Rooms: [{ to: 'Detail' }],
+  Detail: [{ to: 'Rooms' }, { to: 'ConfirmOverlay' }, { to: 'ErrorSlotTaken' }],
+  ConfirmOverlay: [{ to: 'Detail' }, { to: 'Done' }],
+  Done: [{ to: 'Rooms' }], ErrorSlotTaken: [{ to: 'Detail' }],
+};
+auditFlow('Bản hỏng (chỉ nối luồng đẹp)', 'Rooms', 'Done', broken);
+auditFlow('Bản đã sửa (có quay lại, đóng lớp phủ và nhánh lỗi)', 'Rooms', 'Done', fixed);</code></pre>
+<p>Hai bản đều tới <code>Done</code> sau 3 lần bấm, nhưng bản hỏng bỏ rơi <code>ErrorSlotTaken</code>, kẹt ở <code>Done</code> và thiếu lối lùi ở <code>Detail</code>, <code>ConfirmOverlay</code>. Bản đã sửa hết cảnh báo, còn chạm ngoài đóng lớp phủ vẫn cần thử trong Present.</p>
+<p><strong>Thử làm sai xem sao:</strong> xoá <code>{ to: 'Rooms' }</code> ở <code>Detail</code> trong <code>fixed</code> rồi chạy lại. Năm màn vẫn tới được, nhưng dòng <code>Thiếu đường quay lại</code> sẽ báo <code>Detail</code>. Xem xong thì thêm lại cạnh đó.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ nối luồng đẹp (happy path).</strong> Nối một chiều mà quên nút Quay lại hay Huỷ làm người review kẹt ngay cú bấm sai đầu tiên. Hãy bấm ngược luồng và thử chạm ngoài đóng lớp phủ.</p></div>
+
+<h3>3. Smart Animate: khớp đúng tên layer thay vì đoán mò</h3>
+<p><strong>Smart Animate</strong> (hoạt ảnh thông minh) tìm ở hai frame các layer <strong>trùng hệt tên và cấu trúc cha con</strong>. Cơ chế này như bảng phân vai giữa hai cảnh kịch: giữ đúng tên cùng nhóm thì diễn viên tự bước sang chỗ mới, đổi tên thì thành người lạ phải mờ chéo (dissolve). Lớp khớp tên nội suy vị trí, cỡ, độ mờ, góc xoay, bo góc và màu nền, giống <code>key</code> React:</p>
+<pre><code class="language-javascript">const rooms  = [{ path: 'RoomCard/Cover', w: 328, h: 120, radius: 12 }, { path: 'RoomCard/Badge' }];
+const detail = [{ path: 'RoomCard_copy/Cover', w: 360, h: 210, radius: 0 }, { path: 'Badge' }];</code></pre>
+<p>Khi lệch tên như trên, ảnh bìa và nhãn đều mờ chéo (trong kết quả đầy đủ ở phần "Số đo cho người tò mò", chỉ <code>Header/Title</code> vẫn khớp). Khi khớp <code>RoomCard/Cover</code> và <code>RoomCard/Badge</code>, ảnh bìa phóng mượt, giảm bo góc về 0 và nhãn trượt vào chỗ mới.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: tên tự sinh (<code>Frame 47</code>) hoặc bản sao bị đổi tên (<code>Card_copy</code>).</strong> Tên tự sinh dễ trùng làm khối lạ bay loạn, còn bản sao bị đổi tên sẽ tắt biến hình. Đặt tên có nghĩa như <code>RoomCard/Cover</code> rồi nhân bản frame đầu mà giữ nguyên tên layer.</p></div>
+
+<h3>4. Thời lượng, đường cong và chuyển hoạt ảnh sang CSS thật</h3>
+<p>Chuyển cảnh UI hợp khoảng 150 đến 300 ms: nút gạt 150 ms, ngăn kéo 200 đến 250 ms, hộp thoại và lớp phủ 200 đến 300 ms, quá 400 ms gây ì. Trên màn 60 Hz phổ thông, 220 ms chạy hơn 13 khung, còn 650 ms mất 39 khung.</p>
+<p>Đường cong gia tốc (easing curve) như xe buýt vào rồi rời bến: dùng <strong>ease-out</strong> lúc vào để hãm êm, <strong>ease-in</strong> lúc ra để tăng tốc thoát, tránh <code>linear</code> cho bảng trượt vì đều tốc sẽ dừng khựng. Xem thêm <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">Tự tay làm giao diện 5.7</a> và <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">12.2</a>.</p>
+
+<p>Sang CSS thật, chỉ tạo chuyển động trên <code>transform</code> và <code>opacity</code> thay vì thuộc tính dàn trang, và tôn trọng tuỳ chọn giảm chuyển động (<a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">Tailwind 9.5</a>):</p>
+<pre><code class="language-css">/* Trước: chậm 650 ms linear, động thuộc tính dàn trang */
+.sheet-bad { position: fixed; top: 100%; height: 0; transition: top 650ms linear, height 650ms linear; }
+.sheet-bad.is-open { top: 40%; height: 60%; }
+
+/* Sau: gọn 220 ms ease-out, chỉ động lớp hợp thành */
+.sheet-good {
+  position: fixed; inset: auto 0 0 0; opacity: 0; visibility: hidden; transform: translateY(24px);
+  transition: transform 220ms cubic-bezier(0, 0, 0.2, 1), opacity 220ms cubic-bezier(0, 0, 0.2, 1), visibility 220ms;
+}
+.sheet-good.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .sheet-good { transition-duration: 1ms; } }</code></pre>
+
+<table>
+<thead><tr><th>Chuyển cảnh</th><th>Thời lượng</th><th>Hợp nhất cho</th><th>Tránh dùng cho</th></tr></thead>
+<tbody>
+<tr><td><code>Instant</code></td><td>0 ms</td><td>Link web, tab, test luồng nhanh</td><td>Bảng trượt cần rõ hướng mở</td></tr>
+<tr><td><code>Dissolve</code></td><td>150 đến 200 ms</td><td>Thông báo nổi, hover, đổi tại chỗ</td><td>Đi sâu màn hình con</td></tr>
+<tr><td><code>Move / Slide in</code></td><td>200 đến 260 ms</td><td>Màn hình con di động, ngăn kéo</td><td>Chuyển trang desktop</td></tr>
+<tr><td><code>Open overlay</code></td><td>200 đến 300 ms</td><td>Hộp thoại xác nhận, bảng trượt, menu, lịch</td><td>Luồng nhiều bước cần URL</td></tr>
+<tr><td><code>Smart Animate</code></td><td>180 đến 300 ms</td><td>Phần tử chung, nút gạt, thẻ mở rộng</td><td>Hai bố cục khác hẳn</td></tr>
+</tbody>
+</table>
+
+<h3>5. Mô phỏng tương tác: tự phá và sửa một prototype bấm được</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-4-4-prototype.html?lang=vi">Mở phòng thử Prototype tương tác và Smart Animate</a></span>
+    <span class="lc-sub">Bấm prototype đặt phòng 5 màn, so bản hỏng với bản sửa, gỡ lỗi Smart Animate, ghim bình luận và chấm thử thách.</span>
+  </span>
+</div>
+<ol>
+<li>Bấm <strong>Bản hỏng</strong>, mở phòng, chọn <strong>Đặt khung 14:00</strong>, bấm ngoài hay <strong>Huỷ</strong> để gặp bẫy lớp phủ rồi bấm <strong>Xác nhận đặt</strong> để thấy ngõ cụt ở <code>Done</code>.</li>
+<li>Đổi tên layer màn <code>Detail</code> giữa <code>RoomCard_copy/Cover</code> và <code>RoomCard/Cover</code> để thấy độ khớp tăng từ 0% lên 100%.</li>
+<li>So 650 ms <code>linear</code> với 220 ms <code>ease-out</code> rồi đọc số khung ở 60 Hz.</li>
+<li>Bật <strong>Chế độ bình luận</strong>, ghim nhận xét, làm thử thách rồi bấm <strong>Chấm bài</strong>.</li>
+</ol>
+
+<h3>6. Chia sẻ link và thu thập bình luận dùng được ngay</h3>
+<p>Gửi link tệp chỉnh sửa (editor) dễ kéo góp ý lệch hướng. Làm bốn bước trước khi gửi:</p>
+<ol>
+<li><strong>Lấy link từ Present hoặc Preview</strong> gắn sẵn Flow starting point có tên.</li>
+<li><strong>Chỉnh quyền xem:</strong> bật "Anyone with the link can view prototypes" hoặc quyền nhóm. Người xem có thể không cần đăng nhập, nhưng bình luận vẫn cần tài khoản Figma.</li>
+<li><strong>Tắt hotspot hints (gợi ý vùng bấm):</strong> khi người thử bấm trượt, ô xanh nháy lên, giống đèn pin rọi vào tay nắm cửa. Tắt mục này trong tuỳ chọn prototype khi kiểm xem người dùng có tự thấy nút không.</li>
+<li><strong>Gửi kèm bối cảnh, một nhiệm vụ và 2 đến 3 câu hỏi cụ thể</strong>, ghi rõ phần còn nháp.</li>
+</ol>
+<p>Trả lời trên ghim bình luận kèm quyết định, chỉ bấm <strong>Resolve</strong> (đã xử lý) sau khi sửa frame.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: hỏi "Mọi người thấy sao?".</strong> Câu hỏi mở kéo review sang cãi gu thẩm mỹ. Giao một nhiệm vụ và hai câu hỏi cụ thể, như nhiệm vụ "Thử đặt Phòng B cho ngày mai" và câu hỏi "Bạn có thấy ngay cách huỷ trên bảng xác nhận không?"</p></div>
+
+<h3>7. Prototype để test trước khi code</h3>
+<p>Prototype Figma giả lập nhanh nhưng không kiểm tra được thứ tự phím Tab, bộ gõ tiếng Việt, API chậm hay responsive. Luồng ổn thì dừng nối dây ở Figma để chuyển sang code.</p>
+
+<table>
+<thead><tr><th>Sản phẩm</th><th>Thời gian</th><th>Kiểm chứng tốt nhất</th><th>Không hợp để thử</th></tr></thead>
+<tbody>
+<tr><td>Wireframe độ trung thực thấp</td><td>15 đến 30 phút</td><td>Cấu trúc trang và ưu tiên</td><td>Điều hướng hay chuyển động</td></tr>
+<tr><td>Prototype Figma bấm được</td><td>30 đến 90 phút</td><td>Thứ tự bước, nhãn, overlay, trạng thái</td><td>Kiểm form, gõ thật, thứ tự phím Tab</td></tr>
+<tr><td>Prototype bằng code</td><td>Nửa ngày đến 2 ngày</td><td>Breakpoint, a11y, độ trễ API</td><td>Ý tưởng luồng sơ khai dễ bỏ</td></tr>
+</tbody>
+</table>
+
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Wireframe</span><span class="lz-d">Chốt cấu trúc (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-1-phac-thao">4.1</a>).</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Nối luồng</span><span class="lz-d">Nối 4 đến 6 màn kèm nhánh lỗi.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Thử với người dùng</span><span class="lz-d">3 đến 5 người (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">10.1</a>).</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Code</span><span class="lz-d">Dùng <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-1-dev-mode">Dev Mode</a> để dựng React.</span></div>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): dựng, soát lỗi và chia sẻ prototype đặt phòng</strong></p>
+<p>Xong thực hành, bạn có prototype 5 màn không ngõ cụt, ảnh bìa phóng mượt và link chỉ xem có góp ý ghim.</p>
+<ol>
+<li>Tạo 4 frame điện thoại và 1 frame bảng trượt đáy thấp hơn theo năm tên bên dưới, gắn <strong>Flow starting point</strong> có tên lên màn đầu.</li>
+<li>Nối luồng để thẻ phòng biến hình bằng <strong>Smart Animate</strong>, bảng xác nhận dùng <strong>Open overlay</strong> đóng khi bấm Huỷ lẫn bấm ngoài, có nhánh trùng lịch để thử lại và 0 ngõ cụt.</li>
+<li>Mở <strong>Present</strong>, tắt hotspot hints để rà cỡ nút, điền chỗ trống bên dưới rồi chạy Node với <code>auditFlow</code> ở mục 2.</li>
+<li>Gửi link chỉ xem cho bạn học kèm hai câu hỏi cụ thể, gom 2 góp ý, sửa một lỗi rồi bấm <strong>Resolve</strong>.</li>
+</ol>
+<pre><code class="language-javascript">const myFlow = {
+  Rooms: [{ to: 'Detail' }],
+  Detail: [___],
+  ConfirmOverlay: [___],
+  Done: [___],
+  ErrorSlotTaken: [___],
+};
+auditFlow('Prototype của tôi', 'Rooms', 'Done', myFlow);</code></pre>
+<p><strong>Đạt khi:</strong> Node in <code>Không tới được: không có</code>, <code>Ngõ cụt: không có</code>, <code>Thiếu đường quay lại: không có</code>, ảnh bìa phóng mượt, bấm ngoài đóng bảng, mọi nút từ 44 nhân 44 px trở lên, và một bình luận đã Resolve.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vào <code>Detail</code> hay <code>ConfirmOverlay</code> rồi đổi ý, người thử có lối lùi không cần chạy lại không? Ảnh bìa và nhãn hai màn đã trùng đường dẫn cha con chưa?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ bốn màn chính cùng cỡ điện thoại, lớp phủ thấp hơn ở đáy. Đặt tên layer cha con ở màn đầu rồi nhân bản giữ nguyên tên đó. Rà màn sau màn đầu xem đủ lối lùi, nhánh thử lại khi trùng lịch và đóng khi bấm ngoài chưa, rồi chép các cạnh vào <code>myFlow</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><ul>
+<li><strong>Khung và điểm đầu:</strong> bốn màn chính 390 nhân 844 px, <code>ConfirmOverlay</code> 390 nhân 300 px, điểm đầu <code>Đặt phòng học</code> trên <code>Rooms</code>.</li>
+<li><strong>Smart Animate:</strong> khớp <code>RoomCard/Cover</code>, <code>RoomCard/Badge</code>, nối thẻ phòng sang <code>Detail</code> bằng <code>Smart Animate</code> 220 ms <code>ease-out</code>.</li>
+<li><strong>Dây nối:</strong> từ <code>Detail</code>, "Quay lại" về <code>Rooms</code>; "Đặt giờ" dùng <code>Open overlay</code> để mở <code>ConfirmOverlay</code> ở đáy, bật đóng khi bấm ngoài; "Trùng lịch" sang <code>ErrorSlotTaken</code>. Từ <code>ConfirmOverlay</code>, "Huỷ" dùng <code>Close overlay</code>, "Xác nhận đặt" sang <code>Done</code>. Trên <code>ErrorSlotTaken</code>, "Chọn giờ khác" về <code>Detail</code>. Trên <code>Done</code>, "Về danh sách" về <code>Rooms</code>.</li>
+<li><strong>Chỗ trống và nút:</strong> <code>Detail</code> tới <code>Rooms</code>, <code>ConfirmOverlay</code>, <code>ErrorSlotTaken</code>. <code>ConfirmOverlay</code> tới <code>Detail</code>, <code>Done</code>. <code>Done</code> về <code>Rooms</code>, <code>ErrorSlotTaken</code> về <code>Detail</code>. Nút từ 44 nhân 44 px trở lên, tắt hotspot hints, gửi link chỉ xem rồi <strong>Resolve</strong>.</li>
+</ul></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><p><strong>Nối đủ 5 frame:</strong> màn chính 390 nhân 844 px, nút từ 44 nhân 44 px trở lên. Trên <code>Rooms</code> (điểm đầu <code>Đặt phòng học</code>), thẻ phòng khớp <code>RoomCard/Cover</code>, <code>RoomCard/Badge</code> ở hai màn, chạy <code>Smart Animate</code> 220 ms <code>ease-out</code> sang <code>Detail</code>. Từ <code>Detail</code>, "Quay lại" về <code>Rooms</code>, "Đặt giờ" mở <code>ConfirmOverlay</code> (390 nhân 300 px) ở đáy có đóng khi bấm ngoài, "Trùng lịch" sang <code>ErrorSlotTaken</code>. Từ <code>ConfirmOverlay</code>, "Huỷ" chạy <code>Close overlay</code> về <code>Detail</code>, "Xác nhận đặt" sang <code>Done</code>. Trên <code>ErrorSlotTaken</code>, "Chọn giờ khác" về <code>Detail</code>. Trên <code>Done</code>, "Về danh sách" về <code>Rooms</code>.</p><pre><code class="language-javascript">function auditFlow(name, start, goal, screens) {
+  const dist = new Map([[start, 0]]), q = [start];
+  while (q.length) {
+    const cur = q.shift();
+    for (const e of screens[cur] ?? [])
+      if (!dist.has(e.to)) { dist.set(e.to, dist.get(cur) + 1); q.push(e.to); }
+  }
+  const all = Object.keys(screens);
+  const unreachable = all.filter((s) =&gt; !dist.has(s));
+  const deadEnds = all.filter((s) =&gt; dist.has(s) &amp;&amp; !(screens[s] ?? []).length);
+  const noReturn = all.filter((s) =&gt; s !== start &amp;&amp; dist.has(s) &amp;&amp; (screens[s] ?? []).length &amp;&amp;
+    !(screens[s] ?? []).some((e) =&gt; dist.get(e.to) &lt; dist.get(s)));
+  const goalSteps = dist.has(goal) ? `${dist.get(goal)} lần bấm` : 'không tới được';
+  console.log(`${name}\n  Số màn hình: ${all.length} | Tới được: ${dist.size}/${all.length} | Ít nhất để tới ${goal}: ${goalSteps}`
+    + `\n  Không tới được: ${unreachable.join(', ') || 'không có'}`
+    + `\n  Ngõ cụt: ${deadEnds.join(', ') || 'không có'}`
+    + `\n  Thiếu đường quay lại: ${noReturn.join(', ') || 'không có'}`);
+}
+const myFlow = {
+  Rooms: [{ to: 'Detail' }],
+  Detail: [{ to: 'Rooms' }, { to: 'ConfirmOverlay' }, { to: 'ErrorSlotTaken' }],
+  ConfirmOverlay: [{ to: 'Detail' }, { to: 'Done' }],
+  Done: [{ to: 'Rooms' }],
+  ErrorSlotTaken: [{ to: 'Detail' }],
+};
+auditFlow('Prototype của tôi', 'Rooms', 'Done', myFlow);</code></pre><p><strong>Gửi link và Resolve:</strong> gửi link Present chỉ xem (tắt hotspot hints) hỏi về nút Huỷ và màn trùng lịch, nhận 2 góp ý, sửa nhãn nút <code>ErrorSlotTaken</code>, trả lời rồi bấm <strong>Resolve</strong>.</p></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Đồ thị luồng:</p>
+<div class="out">Bản hỏng (chỉ nối luồng đẹp)
+  Số màn hình: 5 | Tới được: 4/5 | Ít nhất để tới Done: 3 lần bấm
+  Không tới được: ErrorSlotTaken
+  Ngõ cụt: Done
+  Thiếu đường quay lại: Detail, ConfirmOverlay
+Bản đã sửa (có quay lại, đóng lớp phủ và nhánh lỗi)
+  Số màn hình: 5 | Tới được: 5/5 | Ít nhất để tới Done: 3 lần bấm
+  Không tới được: không có
+  Ngõ cụt: không có
+  Thiếu đường quay lại: không có</div>
+<p>Khớp tên layer Smart Animate:</p>
+<div class="out">Rooms sang Detail (lệch tên layer):
+  Header/Title: Smart Animate (giữ nguyên)
+  RoomCard_copy/Cover: mờ chéo (không khớp đường dẫn tên)
+  Badge: mờ chéo (không khớp đường dẫn tên)
+Rooms sang Detail (khớp tên layer):
+  Header/Title: Smart Animate (giữ nguyên)
+  RoomCard/Cover: Smart Animate (vị trí (16, 72) sang (0, 0), cỡ 328x120 sang 360x210, bo góc 12 sang 0)
+  RoomCard/Badge: Smart Animate (vị trí (28, 84) sang (16, 170))</div>
+<p>Số khung hình ở 60 Hz và 120 Hz:</p>
+<div class="out">Nút gạt trạng thái nhỏ   150 ms | 60 Hz:  9,0 khung | 120 Hz: 18,0 khung
+Chuyển màn / ngăn kéo    220 ms | 60 Hz: 13,2 khung | 120 Hz: 26,4 khung
+Hộp thoại / bảng trượt   280 ms | 60 Hz: 16,8 khung | 120 Hz: 33,6 khung
+Quá chậm (gây ì)         650 ms | 60 Hz: 39,0 khung | 120 Hz: 78,0 khung</div>
+</details>
+
+<h3>8. Hỏi đáp khi đi làm và phỏng vấn</h3>
+<ul>
+<li><strong>"Sao phải làm prototype trong Figma thay vì code React luôn?"</strong><br>
+Nối năm màn tốn 30 phút nên bỏ không tiếc, giúp cả nhóm đổi thứ tự bước trước khi khoá route và state. Luồng ổn thì sang code.</li>
+<li><strong>"Smart Animate chỉ mờ chéo chứ không biến hình, sửa sao?"</strong><br>
+So bảng layer hai frame tìm tên lệch (<code>Card_copy</code>) hay cấu trúc khác, đồng bộ rồi đặt 200 đến 250 ms kèm <code>ease-out</code>.</li>
+<li><strong>"Xin góp ý prototype sao để không bàn màu sắc?"</strong><br>
+Gửi link Present gắn tên luồng, nêu rõ phần nháp và hỏi theo tác vụ. Câu tiếng Anh dùng khi đi làm: <em>"Here is the clickable prototype for room booking (checking step order and error recovery, colors are still draft). Could you try booking Room B and pin comments anywhere the next step is unclear?"</em></li>
+</ul>
+
+<h3>🗂 Thuật ngữ (EN - VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Interactive prototype</span><span class="v">prototype tương tác: các frame nối bằng kích hoạt và hành động để thử luồng.</span></div>
+  <div class="kv"><span class="k">Flow starting point</span><span class="v">điểm bắt đầu luồng: frame mở đầu có tên trong Present.</span></div>
+  <div class="kv"><span class="k">Overlay</span><span class="v">lớp phủ: frame mở đè lên màn hiện tại (modal, menu, bảng trượt).</span></div>
+  <div class="kv"><span class="k">Smart Animate</span><span class="v">hoạt ảnh thông minh: nội suy các layer trùng tên và cấu trúc.</span></div>
+  <div class="kv"><span class="k">Easing curve</span><span class="v">đường cong gia tốc: nhịp chuyển cảnh, ví dụ ease-out lúc vào.</span></div>
+  <div class="kv"><span class="k">Dead end</span><span class="v">ngõ cụt: màn tới được nhưng thiếu dây ra, nút Quay lại hay Đóng.</span></div>
+  <div class="kv"><span class="k">Hotspot hint</span><span class="v">gợi ý vùng bấm: ô xanh Figma nháy quanh vùng bấm khi bấm ra ngoài.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Coi prototype là đồ thị có hướng: điểm bắt đầu có tên, 0 ngõ cụt, ít nhất 1 nhánh lỗi.</li>
+<li>Dùng <code>Open overlay</code> có đóng khi bấm ngoài cho hộp thoại thay vì nhân bản màn hình.</li>
+<li>Smart Animate cần tên layer và cấu trúc khớp hệt, lệch tên hay cấu trúc sẽ mờ chéo.</li>
+<li>Giữ chuyển cảnh 150 đến 300 ms với <code>ease-out</code>, chuyển sang CSS <code>transform</code>, <code>opacity</code> kèm <code>prefers-reduced-motion</code>.</li>
+<li>Gửi link Present bật quyền xem, tắt hotspot hints khi thử, kèm 2 đến 3 câu hỏi cụ thể.</li>
+</ul>
+<p><strong>Nguồn tham khảo:</strong> Figma Help Center (<code>help.figma.com</code>, prototyping và Smart Animate), Nielsen Norman Group (<code>nngroup.com</code>, prototypes và critiques), Material Design 3 (<code>m3.material.io</code>, chuyển động) và W3C WAI (<code>w3.org</code>, WCAG 2.2 2.5.8 AA).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Bài 10.1: Usability test với năm người</span><span class="lc-sub">Đưa prototype vào buổi thử với người dùng thật</span></span><span class="lc-cta">Mở bài</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Web Foundations 12.2: Chuyển cảnh và hoạt hình</span><span class="lc-sub">Chuyển hiệu ứng prototype sang CSS mượt mà</span></span><span class="lc-cta">Mở bài</span></a>

@@ -1,0 +1,239 @@
+<span class="eyebrow">Chapter 3 · Lesson 3.2</span>
+<h2>User flows and task flows: mapping every path before you code</h2>
+<p class="lead">After this lesson, you can map three product flows with four shapes, catch missing error branches before coding, count real user effort, and reflect a flow in CSS. Apps usually frustrate users when an expired session or declined card dumps them on an empty page.</p>
+
+<h3>The 11:58 PM assignment submission</h3>
+<p>Picture a student uploading a 12 MB zip two minutes before deadline. They paste a GitHub link, type a note, and click Submit. Their session expired so the API returns HTTP 401, and the app calls <code>navigate('/login')</code> with no return URL. After signing back in, they land on the homepage, hunt back to the assignment, and face an empty form.</p>
+<p>Each screen alone looked fine. The bug lived in the <strong>paths between screens</strong>, and mapping those paths first is what task flows and user flows do.</p>
+
+<h3>1. Task flow vs user flow (when to draw which)</h3>
+<p>A <strong>task flow</strong> is like a straight route on empty streets with green lights, showing one happy path with zero branches. A <strong>user flow</strong> is the real commute map, adding entry points, decisions (signed in?), loops, and recovery branches. Emotions belong in a <strong>journey map</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-4-hanh-trinh">Lesson 2.4</a>). Page structure lives in <strong>IA</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-1-ia">Lesson 3.1</a>), and rough screens follow in <strong>wireframes</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-1-phac-thao">Lesson 4.1</a>).</p>
+<table>
+<thead><tr><th>Diagram</th><th>Shows</th><th>Skips</th><th>When to draw</th></tr></thead>
+<tbody>
+<tr><td>Task flow</td><td>One ideal sequence</td><td>Decisions, auth, errors</td><td>First 5 minutes of scoping</td></tr>
+<tr><td>User flow</td><td>Entries, branches, retries</td><td>Layout, fonts, colors</td><td>Before coding routes or state</td></tr>
+<tr><td>Wireflow</td><td>Rough screens plus arrows</td><td>Visual polish, final copy</td><td>Screens with multiple triggers</td></tr>
+<tr><td>Journey map</td><td>Goals, context, emotions</td><td>Clicks and HTTP errors</td><td>Early discovery research</td></tr>
+</tbody>
+</table>
+
+<h3>2. Four shapes, applied to three real flows</h3>
+<p>Skip heavy UML. On paper, Excalidraw, or FigJam, use <strong>four shapes</strong>: a pill for Start/End, a rectangle for a Screen or Action, a diamond for a Decision (yes/no), and a dashed rectangle labeled "Error" for a recovery branch back to a safe step. Keep each diagram under 12 to 15 nodes, splitting larger flows into sub-flows.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">Start</span><span class="lz-t">Pricing page</span><span class="lz-d">Click Upgrade. Save intent as <code>?next=/checkout/pro</code>.</span></div>
+<div class="lz-step"><span class="lz-k">Check</span><span class="lz-t">Signed in?</span><span class="lz-d">Yes goes to payment. No logs in, then returns to payment.</span></div>
+<div class="lz-step"><span class="lz-k">Step</span><span class="lz-t">Payment screen</span><span class="lz-d">Plan summary plus QR (0 fields) or card (3 fields). No shipping address.</span></div>
+<div class="lz-step"><span class="lz-k">Check</span><span class="lz-t">Charge OK?</span><span class="lz-d">Yes shows receipt. No stays here to retry or swap QR.</span></div>
+</div>
+<ul>
+  <li><strong>Sign-up:</strong> Keep creation to <strong>2 to 3 required fields</strong> (email and password, or OAuth) and defer optional profile fields until after the dashboard. On duplicate email, consumer apps can offer a pre-filled Log in button instead of a dead end. Because confirming "email exists" leaks account existence (account enumeration), sensitive products should show a neutral message with a next step and email instructions.</li>
+  <li><strong>Buy Pro plan:</strong> Carry the plan across login with <code>?next=/checkout/pro</code>, and only follow <code>next</code> when <code>new URL(next, location.origin).origin === location.origin</code> to prevent open redirects. Drop the shipping address for digital courses, keeping 3 card fields (number, expiry, CVC) or 0 fields with QR. Keep the flow within <strong>2 to 4 steps</strong> and preserve the plan on card failure or QR timeout.</li>
+  <li><strong>Submit assignment:</strong> Check file type and max size (e.g. 10 MB) on the client right on select. Require only the file while GitHub link and notes stay optional. Inline network drops keep state if the form stays mounted. A 401 via <code>navigate('/login')</code> unmounts the form, so store link and notes in <code>sessionStorage</code> and restore on return. Selected files cannot live in <code>sessionStorage</code> so users re-select them (or sign in via an in-page modal). End with a timestamped receipt.</li>
+</ul>
+
+<h3>3. Error branches: zero dead ends, zero wiped forms</h3>
+<p>If you mistype one digit on a paper form at a bank counter, a helpful clerk hands it back to fix that box instead of tearing it up and making you queue again. Treat every external boundary (validation, auth, API, payment, upload) as a required fork. Each error node needs <strong>0 dead ends</strong> and <strong>0 state wipes</strong>, never dumping users to <code>/</code>. Getting back on track should take <strong>at most 1 click</strong> to retry. See <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">Lesson 3.3</a> for visual states and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi">Lesson 9.2</a> for error copy. Code patterns live in <a href="/courses/web-foundations/learn?lessonSlug=wf-15-2-error-handling">Web Foundations 15.2</a> and <a href="/courses/react/learn?lessonSlug=rx-5-2-reducer">React 5.2</a>.</p>
+<table>
+<thead><tr><th>Failure point</th><th>Broken habit</th><th>Required recovery branch</th></tr></thead>
+<tbody>
+<tr><td>Email exists</td><td>Error text with no next action</td><td>Log in link (or, to avoid account enumeration, a neutral notice plus emailed steps)</td></tr>
+<tr><td>Session expired (401)</td><td>Redirect to <code>/login</code> then <code>/</code></td><td>Save text in <code>sessionStorage</code>, validate internal <code>?next=</code>, then return (or use a modal)</td></tr>
+<tr><td>Card declined / QR expired</td><td>Reset back to Pricing</td><td>Stay on Payment, keep plan, offer retry or QR</td></tr>
+<tr><td>File size / network drop</td><td>Fail late or clear form</td><td>Pre-check on select, inline Retry keeping inputs</td></tr>
+</tbody>
+</table>
+<p>Model a flow in <code>flow.json</code> with <code>start</code> and <code>nodes</code>. Each node uses <code>type</code> (<code>start</code>, <code>step</code>, <code>decision</code>, <code>error</code>, <code>end</code>), <code>next</code> (next node), <code>inputs</code> (required fields), <code>failPoint</code> (can fail), <code>error</code> (error ID), <code>recover</code> (return node), and <code>preservesData</code> (keeps data) as needed.</p>
+<pre><code class="language-json">{
+  "start": "assignment",
+  "nodes": {
+    "assignment": { "type": "start", "next": "pick_file" },
+    "pick_file": { "type": "step", "inputs": 1, "next": "upload", "failPoint": true, "error": "err_type" },
+    "err_type": { "type": "error", "recover": "pick_file", "preservesData": true },
+    "upload": { "type": "decision", "next": "done", "error": "err_net" },
+    "err_net": { "type": "error", "recover": "pick_file", "preservesData": true },
+    "done": { "type": "end" }
+  }
+}</code></pre>
+<p>Save <code>audit-flow.mjs</code> and run <code>node audit-flow.mjs flow.json</code> before building screens.</p>
+<pre><code class="language-js">import fs from 'node:fs';
+const flow = JSON.parse(fs.readFileSync(process.argv[2] || 'flow.json', 'utf8'));
+let steps = 0, inputs = 0, missingError = 0, deadEnds = 0, dataLoss = 0;
+const seen = new Set();
+for (let id = flow.start; id &amp;&amp; !seen.has(id); id = flow.nodes[id]?.next) {
+  seen.add(id);
+  const n = flow.nodes[id];
+  if (n?.type === 'start' || n?.type === 'step') { steps += 1; inputs += n.inputs || 0; }
+}
+for (const n of Object.values(flow.nodes)) {
+  if ((n.failPoint || n.type === 'decision') &amp;&amp; !n.error) missingError += 1;
+  if (n.type === 'error') {
+    if (!n.recover) deadEnds += 1;
+    else if (!n.preservesData) dataLoss += 1;
+  }
+}
+console.log(`Steps: ${steps}\nInputs: ${inputs}\nMissingErr: ${missingError}\nDeadEnds: ${deadEnds}\nDataLoss: ${dataLoss}`);</code></pre>
+<p><strong>Now break it on purpose:</strong> delete <code>"recover": "pick_file",</code> (including the comma) inside <code>err_net</code> in <code>flow.json</code> and run <code>node audit-flow.mjs flow.json</code>. Your terminal flips <code>DeadEnds</code> from 0 to 1. Restore <code>recover</code>, change <code>preservesData</code> to <code>false</code>, and re-run to watch <code>DataLoss</code> jump to 1. Set it back to <code>true</code> when done.</p>
+<p>Applying those same audit rules across six before-and-after flows (both Pro flows assume a guest, with the fixed version using 2 login plus 3 card fields) exposes the duplicate-email dead end in sign-up and state wipes in old checkout and submission. Fixing the graphs cuts total required fields from 23 to 8, removing nearly two-thirds. When Pro buyers pay by QR (0 card fields), that total drops to 5 fields (see the full table in <strong>Numbers for the curious</strong>).</p>
+
+<h3>4. Counting steps: why friction compounds</h3>
+<p>One route packed with 12 required fields is never "one step". Instead of counting URLs, measure <strong>interaction cost</strong>: screens, required inputs, and extra detours together. Aim for <strong>2 to 4 steps</strong> and <strong>at most 4 required fields</strong> per core task, fewer if possible (signed-in Pro checkout needs 3 card fields or 0 with QR, plus 2 login fields for a guest).</p>
+<p>Each extra step acts like another locked door down a hallway: if each door keeps only 90% of people, eight doors in a row leave over half outside because drop-off multiplies. In an illustrative math model (not a survey stat), if each step retains rate <code>r</code> (say 90%, or 85% on mobile), then <code>n</code> steps retain <code>r^n</code>. Take 90% per step as a baseline. After 8 steps, only 43.0% of users reach the end. Cut that to 4 steps and completion jumps to 65.6%. That is a 52.4% relative gain (see the full table in <strong>Numbers for the curious</strong>).</p>
+<p>Trim steps safely by dropping unused fields, pre-filling values, deferring optional setup, and validating inline. Measure real drop-off after launch (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong">Lesson 10.3</a>).</p>
+
+<h3>5. Turning a flow into real CSS (before and after)</h3>
+<p>A clean diagram still breaks if CSS obscures the active step, code unmounts the form on error, or Back sits next to Submit. A CSS step bar works like a subway strip above a train door: a bold underline shows sighted riders the current station, while the accessibility attribute lets screen readers identify the current step when users navigate to it.</p>
+<pre><code class="language-css">/* BEFORE */
+.steps-bad { display: flex; gap: 6px; font-size: 12px; }
+.steps-bad .active { color: #0f6e56; }
+.actions-bad button { padding: 4px 8px; background: #eee; border: 1px solid #ccc; }
+
+/* AFTER */
+:root {
+  --border: #dcdcd3; --muted: #59625d; --accent: #0f6e56; --text: #1d2320;
+  --danger: #a33b1f; --danger-bg: #fbe9e2; --surface: #fff;
+}
+.flow-steps { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0; list-style: none; }
+.flow-step { padding: 6px 12px; border-bottom: 2px solid var(--border); color: var(--muted); }
+.flow-step[aria-current="step"] { border-bottom: 2px solid var(--accent); color: var(--text); font-weight: 600; }
+.flow-step[data-state="error"] { border-bottom: 3px dashed var(--danger); color: var(--danger); font-weight: 600; }
+.flow-step[data-state="error"]::before { content: "Error: "; }
+.flow-alert { background: var(--danger-bg); color: var(--text); padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; }
+.flow-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 24px; }
+.flow-actions button { min-height: 44px; padding: 0 16px; border-radius: 8px; }
+.flow-actions .btn-primary { background: var(--accent); color: var(--surface); font-weight: 600; border: 1px solid var(--accent); }</code></pre>
+<p><code>aria-current="step"</code> identifies the current step to screen readers. Because <code>data-state="error"</code> is only a CSS hook with no screen-reader semantics, an error step needs visible "Error" text and a 3px dashed border instead of color alone. Place <code>.flow-alert</code> with <code>role="alert"</code> before <code>&lt;form&gt;</code> and keep the form mounted to preserve inputs. <code>justify-content: space-between</code> and <code>min-height: 44px</code> prevent misclicks.</p>
+
+<h3>Interactive simulator: break and fix three flows</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body"><span class="lc-title">User Flow &amp; Step-Count Simulator</span><span class="lc-sub">Walk through Sign-up, Buy Pro, and Submit work, trigger failures, and pass the audit challenge</span></span>
+  <a class="lc-cta" href="/tai-lieu/uxui/uxui-3-2-luong.html?lang=en" target="_blank" rel="noopener">Open simulator</a>
+</div>
+<ol>
+  <li>Choose <strong>Buy Pro plan</strong> in <strong>Broken flow</strong>, go to Payment, and trigger failure to see it reset to step 1 and increment lost inputs.</li>
+  <li>Switch to <strong>Fixed flow</strong> and trigger the error again to see the plan stay intact with <code>0</code> data loss, then drag the retention slider from <code>90%</code> to <code>85%</code>.</li>
+  <li>Finish the <strong>Challenge</strong> and click <strong>Check my flow</strong> until all five decisions pass.</li>
+</ol>
+
+<h3>Two traps developers hit</h3>
+<div class="pitfall co-tieu-de"><p><strong>Trap: building only the happy path and dropping return URLs.</strong> Sign: a protected action sends guests to <code>/login</code> then <code>/</code>, or a failed request leaves Submit stuck disabled. Fix: wire an error edge on every auth, network, and validation node, pass <code>?next=</code>, and only redirect when <code>new URL(next, location.origin).origin === location.origin</code>.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap: counting URLs instead of user effort.</strong> Sign: one route packing 11 inputs, confirm-password, and an OTP modal gets called "one step". Fix: count required inputs and decisions alongside screens, then trim fields (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form">Lesson 9.3</a>).</p></div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice lab (30 minutes): audit one flow in your project</strong></p>
+<p>When finished, you will have a clean flow map for your project (or Pro checkout below), a verified <code>flow.json</code>, and Offline/401 browser proof if you have a live app.</p>
+<ol>
+  <li>Pick one flow (sign-up, checkout, or submit) and sketch it with the four shapes from Section 2, or use the <code>flow.json</code> skeleton below.</li>
+  <li>Convert your diagram into <code>flow.json</code> using Section 3 (or fill the <code>___</code> blanks in the skeleton below), then run <code>node audit-flow.mjs flow.json</code>.</li>
+  <li>If you have a live app, toggle <strong>Offline</strong> in Chrome DevTools <strong>Network</strong> and submit, then clear your auth cookie to test <code>401</code> and log dead ends or wiped fields.</li>
+  <li>Trim unused fields or detours, wire inline recovery for each failure point, and re-run your checks.</li>
+</ol>
+<pre><code class="language-json">{
+  "start": "pricing",
+  "nodes": {
+    "pricing": { "type": "start", "next": "auth_check" },
+    "auth_check": { "type": "decision", "next": "login_return", "error": "err_auth" },
+    "err_auth": { "type": "error", "recover": "___", "preservesData": ___ },
+    "login_return": { "type": "step", "inputs": 2, "next": "pay_step", "failPoint": true, "error": "err_login" },
+    "err_login": { "type": "error", "recover": "login_return", "preservesData": true },
+    "pay_step": { "type": "step", "inputs": ___, "next": "charge", "failPoint": true, "error": "___" },
+    "err_net": { "type": "error", "recover": "pay_step", "preservesData": true },
+    "charge": { "type": "decision", "next": "done", "error": "err_card" },
+    "err_card": { "type": "error", "recover": "___", "preservesData": ___ },
+    "done": { "type": "end" }
+  }
+}</code></pre>
+<p><strong>Done when:</strong> <code>node audit-flow.mjs flow.json</code> prints <code>MissingErr: 0</code>, <code>DeadEnds: 0</code>, <code>DataLoss: 0</code>, and <code>Steps</code> at most 4 (for your own flow, cut at least 2 unused inputs or detours). With a live app, offline submit shows inline Retry keeping inputs, and a 401 preserves your text draft and returns to the original page.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>If a card fails on payment, which screen should the user stay on? Does every node flagged as a failure point name its matching error node? When an expired session redirects to login, where do typed fields go unless you save them first?</p></details>
+<details><summary>Hint 2: a direction</summary><p>For each error node, ask where the user should return and whether their typed inputs should stay intact. At the payment step, count only required fields and check what failure can happen there. In the browser, keep the form mounted offline, stash text in <code>sessionStorage</code> before redirecting, and verify the return origin.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Six blanks: <code>err_auth</code> gets <code>"recover": "login_return"</code>, <code>"preservesData": true</code>. <code>pay_step</code> gets <code>"inputs": 3</code> (or <code>0</code> for QR), <code>"error": "err_net"</code>. <code>err_card</code> gets <code>"recover": "pay_step"</code>, <code>"preservesData": true</code>. Browser: show <code>.flow-alert</code> (<code>role="alert"</code>) with Retry before a mounted <code>&lt;form&gt;</code> offline. On 401, save text in <code>sessionStorage</code>, pass <code>?next=</code>, follow it only if <code>new URL(next, location.origin).origin === location.origin</code>, and restore.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><p>Complete <code>flow.json</code> (trims 2 steps and 6 fields from the broken version):</p>
+<pre><code class="language-json">{
+  "start": "pricing",
+  "nodes": {
+    "pricing": { "type": "start", "next": "auth_check" },
+    "auth_check": { "type": "decision", "next": "login_return", "error": "err_auth" },
+    "err_auth": { "type": "error", "recover": "login_return", "preservesData": true },
+    "login_return": { "type": "step", "inputs": 2, "next": "pay_step", "failPoint": true, "error": "err_login" },
+    "err_login": { "type": "error", "recover": "login_return", "preservesData": true },
+    "pay_step": { "type": "step", "inputs": 3, "next": "charge", "failPoint": true, "error": "err_net" },
+    "err_net": { "type": "error", "recover": "pay_step", "preservesData": true },
+    "charge": { "type": "decision", "next": "done", "error": "err_card" },
+    "err_card": { "type": "error", "recover": "pay_step", "preservesData": true },
+    "done": { "type": "end" }
+  }
+}</code></pre>
+<p>Running <code>node audit-flow.mjs flow.json</code> prints <code>Steps: 3</code>, <code>Inputs: 5</code>, <code>MissingErr: 0</code>, <code>DeadEnds: 0</code>, <code>DataLoss: 0</code>. With a live app, verify Offline and 401 using the two browser patterns in Hint 3.</p></details>
+
+<details><summary>Numbers for the curious</summary>
+<p>Same audit rules across six before-and-after flows:</p>
+<div class="out">Flow                 | Steps | Inputs | Missing error | Dead ends | Data loss | Status
+---------------------+-------+--------+---------------+-----------+-----------+----------
+Sign-up (before)     |     5 |      8 |             2 |         1 |         0 | Needs fix
+Sign-up (after)      |     2 |      2 |             0 |         0 |         0 | Clean
+Pro upgrade (before) |     5 |     11 |             2 |         0 |         1 | Needs fix
+Pro upgrade (after)  |     3 |      5 |             0 |         0 |         0 | Clean
+Submit work (before) |     3 |      4 |             1 |         0 |         1 | Needs fix
+Submit work (after)  |     2 |      1 |             0 |         0 |         0 | Clean</div>
+<p>Node script and compounding table for <code>r^n</code>:</p>
+<pre><code class="language-js">const pct = (x) =&gt; `${(x * 100).toFixed(1)}%`;
+console.log('Steps |   95% |   90% |   85% | Left/1,000 (90%)');
+console.log('------+-------+-------+-------+-----------------');
+for (const n of [2, 3, 4, 5, 6, 8, 10]) {
+  const v = [0.95, 0.9, 0.85].map((r) =&gt; pct(r ** n).padStart(5)).join(' | ');
+  console.log(`${String(n).padStart(5)} | ${v} | ${String(Math.round(1000 * 0.9 ** n)).padStart(16)}`);
+}
+const a = 0.9 ** 8, b = 0.9 ** 4;
+console.log(`Cutting 8 to 4 steps (at 90%): ${pct(a)} to ${pct(b)} (+${pct((b - a) / a)} relative).`);</code></pre>
+<div class="out">Steps |   95% |   90% |   85% | Left/1,000 (90%)
+------+-------+-------+-------+-----------------
+    2 | 90.3% | 81.0% | 72.2% |              810
+    3 | 85.7% | 72.9% | 61.4% |              729
+    4 | 81.5% | 65.6% | 52.2% |              656
+    5 | 77.4% | 59.0% | 44.4% |              590
+    6 | 73.5% | 53.1% | 37.7% |              531
+    8 | 66.3% | 43.0% | 27.2% |              430
+   10 | 59.9% | 34.9% | 19.7% |              349
+Cutting 8 to 4 steps (at 90%): 43.0% to 65.6% (+52.4% relative).</div>
+</details>
+
+<h3>Questions you will hear at work</h3>
+<ul>
+  <li><strong>"Why draw a flow before opening Figma or React?"</strong> Moving three boxes takes two minutes. Fixing a missing 401 return path after wiring four routes and an API takes a day.</li>
+  <li><strong>"Should we drop confirmation dialogs?"</strong> No. Cut <em>unnecessary</em> friction (shipping address for digital goods), never <em>safety</em> checks on irreversible actions like charging money or deleting data.</li>
+  <li><strong>"How do I flag a missing error branch in review?"</strong> Name the failure, impact, and exit calmly. Example: <em>"Before I start coding the Pro checkout route, can we agree on the recovery path if the session expires or the card fails, so users do not lose their selected plan?"</em></li>
+</ul>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">task flow</span><span class="v">A single linear happy path for one goal with no branches.</span></div>
+  <div class="kv"><span class="k">user flow</span><span class="v">Branching paths with entry points, decisions, and error loops.</span></div>
+  <div class="kv"><span class="k">happy path</span><span class="v">The ideal path when every input and API call succeeds.</span></div>
+  <div class="kv"><span class="k">error branch</span><span class="v">The recovery path when validation, auth, network, or payment fails.</span></div>
+  <div class="kv"><span class="k">decision node</span><span class="v">A yes/no fork such as login status or charge outcome.</span></div>
+  <div class="kv"><span class="k">dead end</span><span class="v">A screen or error state with no clear next action.</span></div>
+  <div class="kv"><span class="k">interaction cost</span><span class="v">Total clicks, typed inputs, loads, and decisions to finish.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Start with a <strong>task flow</strong>, then expand into a <strong>user flow</strong> with decisions and recovery loops.</li>
+  <li>Four shapes (Start/End, Step, Decision, Error) cover sign-up, Pro upgrade, and submission cleanly.</li>
+  <li>Enforce 0 dead ends and 0 wipes on every failure point. Retrying should take at most 1 click.</li>
+  <li>Count screens, required inputs, and detours together because extra steps multiply drop-off.</li>
+  <li>CSS needs <code>:root</code> tokens, <code>aria-current="step"</code>, an error step with "Error" text and dashed border, <code>role="alert"</code> before a mounted form, and separated actions at least 44px tall.</li>
+</ul>
+<p><strong>Sources:</strong> Nielsen Norman Group (<code>nngroup.com</code>, User Flows, Task Flows, Interaction Cost) · Figma Help (<code>help.figma.com</code>, FigJam) · Material Design 3 (<code>m3.material.io</code>) · Apple HIG (<code>developer.apple.com</code>) · MDN Web Docs (<code>developer.mozilla.org</code>, HTML forms, <code>aria-current</code>).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 3.3: Designing every state</span><span class="lc-sub">Empty, loading, error, partial, and success screens inside each step</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/react/learn?lessonSlug=rx-7-2-layout" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">React 7.2: Layouts, route errors, and login gates</span><span class="lc-sub">Protected routes and return URLs in React Router</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

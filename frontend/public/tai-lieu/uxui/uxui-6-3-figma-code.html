@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6.3 — Đồng bộ token từ Figma sang biến CSS và Tailwind</title>
+<meta name="tieu-de-en" content="6.3 — Syncing tokens from Figma to CSS variables and Tailwind">
+<meta name="tieu-de-vi" content="6.3 — Đồng bộ token từ Figma sang biến CSS và Tailwind">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.mo-dau{margin-bottom:var(--s4)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cham-teal{background:#0f6e56}.cham-blue{background:#1d4ed8}.cham-amber{background:#b45309}.cham-mint{background:#4fd1a5}
+.ket-thach{margin-top:var(--s3)}
+.thanh-cong-cu{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);justify-content:space-between;align-items:flex-start;padding-bottom:var(--s4);border-bottom:1px solid var(--ke)}
+.nhom-nut{display:grid;gap:var(--s2);align-content:start}
+.nhan-nho{font-size:13px;font-weight:600;color:var(--phu);letter-spacing:.01em}
+.hang-nut{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.khung-chinh{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);padding:var(--s4) 0;align-items:start}
+@media (max-width:780px){.khung-chinh{grid-template-columns:minmax(0,1fr)}}
+.cot-trai{display:grid;gap:var(--s4);min-width:0}
+.cot-phai{display:grid;gap:var(--s4);min-width:0}
+.hang-mau{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.o-mau{display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s3);min-height:44px;font-size:var(--c1)}
+.cham{width:14px;height:14px;border-radius:999px;border:1px solid var(--ke);flex:0 0 auto}
+.hang-truot{display:grid;gap:var(--s1)}
+.hang-truot-dau{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--c1)}
+.chon-hop{display:flex;align-items:center;gap:var(--s3);min-height:44px;cursor:pointer;font-size:var(--c1)}
+.chon-hop input{width:20px;height:20px;accent-color:var(--nhan);flex:0 0 auto}
+.xem-truoc{border-radius:var(--pv-radius,8px);padding:var(--pv-pad,16px);background:var(--pv-page,#f7f6f2);color:var(--pv-text,#1d2320);border:1px solid var(--ke);display:grid;gap:var(--pv-gap,12px);min-width:0}
+.the-mau{border-radius:var(--pv-radius,8px);padding:var(--pv-pad,16px);background:var(--pv-surface,#f7f6f2);color:var(--pv-text,#1d2320);border:1px solid var(--pv-border,#dcdcd3);display:grid;gap:var(--pv-gap,12px)}
+.the-dau{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s2)}
+.the-tieu-de{font-size:var(--c3);font-weight:650;margin:0;line-height:1.3}
+.the-phu{font-size:var(--c1);color:var(--pv-muted,#59625d);margin:0;max-width:none}
+.huy-hieu{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--pv-badge-bg);color:var(--pv-badge-text);border:1px solid var(--pv-badge-border)}
+.the-nut{display:flex;flex-wrap:wrap;gap:var(--s2);padding-top:var(--s1)}
+.nut-mau-chinh{background:var(--pv-brand,#0f6e56);color:var(--pv-on-brand,#ffffff);border:1px solid var(--pv-brand,#0f6e56);border-radius:var(--pv-radius,8px);padding:0 var(--s4);min-height:44px;font:inherit;font-weight:600;cursor:default}
+.nut-mau-phu{background:transparent;color:var(--pv-text,#1d2320);border:1px solid var(--pv-border,#dcdcd3);border-radius:var(--pv-radius,8px);padding:0 var(--s4);min-height:44px;font:inherit;font-weight:500;cursor:default}
+.chi-so{display:grid;gap:var(--s3) var(--s4);grid-template-columns:repeat(2,minmax(0,1fr));padding-top:var(--s3);border-top:1px solid var(--ke)}
+@media (max-width:460px){.chi-so{grid-template-columns:minmax(0,1fr)}}
+.muc-so{display:grid;gap:2px}
+.muc-so-gia{font-size:var(--c3);font-variant-numeric:tabular-nums;font-weight:650}
+.dat{color:var(--nhan)}
+.truot{color:var(--canh)}
+.khu-ma{padding-top:var(--s4);border-top:1px solid var(--ke);display:grid;gap:var(--s3);min-width:0}
+.thanh-ma{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:space-between;align-items:center}
+.khu-ma pre{margin:0;max-height:300px;font-size:13px;line-height:1.5;max-width:100%}
+.cau-hoi{padding:var(--s4) 0;border-top:1px solid var(--ke);display:grid;gap:var(--s2)}
+.cau-hoi:first-of-type{border-top:0;padding-top:var(--s2)}
+.cau-hoi legend{font-weight:600;padding:0;margin-bottom:var(--s2)}
+.cau-hoi fieldset{border:0;margin:0;padding:0;display:grid;gap:var(--s2)}
+.lua-chon{display:flex;align-items:flex-start;gap:var(--s3);min-height:44px;padding:var(--s2) var(--s3);border-radius:8px;cursor:pointer;font-size:var(--c1)}
+.lua-chon:hover{background:var(--ma)}
+.lua-chon input{margin-top:3px;width:18px;height:18px;accent-color:var(--nhan);flex:0 0 auto}
+.hang-cham{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;padding-top:var(--s3);border-top:1px solid var(--ke)}
+.ket-qua-chi-tiet{margin:var(--s2) 0 0;padding-left:20px;font-size:var(--c1);display:grid;gap:var(--s1)}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<header class="mo-dau">
+  <h1><span data-en>Figma JSON to CSS &amp; Tailwind token pipeline</span><span data-vi>Đường ống token từ Figma JSON sang CSS và Tailwind</span></h1>
+  <p class="phu"><span data-en>Change primitive tokens on the left, compare manual drift against a synced build, and inspect contrast ratios and compiled CSS live.</span><span data-vi>Chỉnh token nguyên thuỷ bên trái, so bản copy tay bị lệch với bản đồng bộ chuẩn, và xem ngay tỉ lệ tương phản cùng mã CSS sinh ra.</span></p>
+</header>
+
+<section class="san" aria-labelledby="tieu-de-mo-phong">
+  <h2 id="tieu-de-mo-phong" class="sr-only"><span data-en>Interactive token sync playground</span><span data-vi>Sân chơi đồng bộ token trực tiếp</span></h2>
+
+  <div class="thanh-cong-cu">
+    <div class="nhom-nut">
+      <span class="nhan-nho"><span data-en>Pipeline state</span><span data-vi>Trạng thái dự án</span></span>
+      <div class="hang-nut" role="group" aria-label="Pipeline state">
+        <button id="btn-hong" type="button" aria-pressed="false"><span data-en>Broken (Manual drift)</span><span data-vi>Bản hỏng (Copy tay lệch)</span></button>
+        <button id="btn-chuan" type="button" aria-pressed="true"><span data-en>Synced (Token pipeline)</span><span data-vi>Bản chuẩn (Đồng bộ token)</span></button>
+      </div>
+    </div>
+
+    <div class="nhom-nut">
+      <span class="nhan-nho"><span data-en>Preview theme</span><span data-vi>Chế độ xem thử</span></span>
+      <div class="hang-nut" role="group" aria-label="Preview theme">
+        <button id="btn-sang" type="button" aria-pressed="true"><span data-en>Light mode</span><span data-vi>Nền sáng</span></button>
+        <button id="btn-toi" type="button" aria-pressed="false"><span data-en>Dark mode</span><span data-vi>Nền tối</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="khung-chinh">
+    <div class="cot-trai">
+      <div class="nhom-nut">
+        <span class="nhan-nho"><span data-en>1. Primitive brand colour (Figma Variables)</span><span data-vi>1. Màu thương hiệu nguyên thuỷ (Figma Variables)</span></span>
+        <div class="hang-mau">
+          <input id="chon-mau" type="color" value="#0f6e56" aria-label="Brand primary hex colour">
+          <button class="o-mau" type="button" data-swatch="#0f6e56"><span class="cham cham-teal"></span><span>#0f6e56</span></button>
+          <button class="o-mau" type="button" data-swatch="#1d4ed8"><span class="cham cham-blue"></span><span>#1d4ed8</span></button>
+          <button class="o-mau" type="button" data-swatch="#b45309"><span class="cham cham-amber"></span><span>#b45309</span></button>
+          <button class="o-mau" type="button" data-swatch="#4fd1a5"><span class="cham cham-mint"></span><span>#4fd1a5</span></button>
+        </div>
+      </div>
+
+      <div class="nhom-nut">
+        <span class="nhan-nho"><span data-en>2. Spacing scale step</span><span data-vi>2. Bước thang khoảng cách</span></span>
+        <div class="hang-nut" role="group" aria-label="Spacing scale step">
+          <button id="sp-4" type="button" aria-pressed="true"><span data-en>Compact (16 px card)</span><span data-vi>Gọn (16 px)</span></button>
+          <button id="sp-6" type="button" aria-pressed="false"><span data-en>Roomy (24 px card)</span><span data-vi>Thoáng (24 px)</span></button>
+        </div>
+      </div>
+
+      <div class="hang-truot">
+        <div class="hang-truot-dau">
+          <label for="bo-goc" class="nhan-nho"><span data-en>3. Radius token (radius.md)</span><span data-vi>3. Token bo góc (radius.md)</span></label>
+          <span id="gia-tri-bo-goc" class="so">8 px</span>
+        </div>
+        <input id="bo-goc" type="range" min="0" max="16" step="2" value="8">
+      </div>
+
+      <div class="nhom-nut">
+        <span class="nhan-nho"><span data-en>4. Compiler options (Style Dictionary)</span><span data-vi>4. Tuỳ chọn biên dịch (Style Dictionary)</span></span>
+        <label class="chon-hop">
+          <input id="opt-ref" type="checkbox" checked>
+          <span><span data-en>Keep CSS <code>var()</code> references (<code>outputReferences: true</code>)</span><span data-vi>Giữ tham chiếu CSS <code>var()</code> (<code>outputReferences: true</code>)</span></span>
+        </label>
+        <label class="chon-hop">
+          <input id="opt-rgb" type="checkbox" checked>
+          <span><span data-en>Emit RGB channels for Tailwind v3 <code>/15</code> opacity</span><span data-vi>Sinh kênh RGB cho hậu tố độ mờ <code>/15</code> trên Tailwind v3</span></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="cot-phai">
+      <div id="khung-xem-truoc" class="xem-truoc">
+        <article class="the-mau">
+          <div class="the-dau">
+            <h3 class="the-tieu-de"><span data-en>Pro plan renewal</span><span data-vi>Gia hạn gói Pro</span></h3>
+            <span id="huy-hieu" class="huy-hieu"><span data-en>bg-brand/15 badge</span><span data-vi>Nhãn bg-brand/15</span></span>
+          </div>
+          <p class="the-phu" id="mo-ta-the"></p>
+          <div class="the-nut">
+            <button type="button" class="nut-mau-chinh" tabindex="-1"><span data-en>Confirm payment</span><span data-vi>Xác nhận thanh toán</span></button>
+            <button type="button" class="nut-mau-phu" tabindex="-1"><span data-en>View invoice</span><span data-vi>Xem hoá đơn</span></button>
+          </div>
+        </article>
+      </div>
+
+      <div class="chi-so" aria-live="polite">
+        <div class="muc-so">
+          <span class="nhan-nho"><span data-en>Button contrast (AA &ge; 4.5:1)</span><span data-vi>Tương phản nút (AA &ge; 4,5:1)</span></span>
+          <span id="so-nut" class="muc-so-gia">6.20:1</span>
+          <span id="nhan-nut" class="phu"></span>
+        </div>
+        <div class="muc-so">
+          <span class="nhan-nho"><span data-en>Body text contrast (AA &ge; 4.5:1)</span><span data-vi>Tương phản chữ (AA &ge; 4,5:1)</span></span>
+          <span id="so-chu" class="muc-so-gia">14.78:1</span>
+          <span id="nhan-chu" class="phu"></span>
+        </div>
+        <div class="muc-so">
+          <span class="nhan-nho"><span data-en>Drifted hardcoded hexes</span><span data-vi>Mã hex cứng bị lệch</span></span>
+          <span id="so-lech" class="muc-so-gia">0</span>
+          <span id="nhan-lech" class="phu"></span>
+        </div>
+        <div class="muc-so">
+          <span class="nhan-nho"><span data-en>Tailwind /15 opacity badge</span><span data-vi>Độ mờ /15 trên Tailwind</span></span>
+          <span id="so-alpha" class="muc-so-gia">OK</span>
+          <span id="nhan-alpha" class="phu"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="khu-ma">
+    <div class="thanh-ma">
+      <div class="hang-nut" role="tablist" aria-label="Generated output format">
+        <button class="tab-ma" type="button" role="tab" data-tab="css" aria-selected="true" aria-pressed="true"><span data-en>CSS Variables</span><span data-vi>Biến CSS</span></button>
+        <button class="tab-ma" type="button" role="tab" data-tab="tw4" aria-selected="false" aria-pressed="false"><span data-en>Tailwind v4 (@theme)</span><span data-vi>Tailwind v4 (@theme)</span></button>
+        <button class="tab-ma" type="button" role="tab" data-tab="tw3" aria-selected="false" aria-pressed="false"><span data-en>Tailwind v3 Config</span><span data-vi>Cấu hình Tailwind v3</span></button>
+        <button class="tab-ma" type="button" role="tab" data-tab="json" aria-selected="false" aria-pressed="false"><span data-en>DTCG JSON</span><span data-vi>JSON định dạng DTCG</span></button>
+      </div>
+      <button id="btn-copy" type="button"><span data-en>Copy output</span><span data-vi>Sao chép mã</span></button>
+    </div>
+    <pre><code id="ma-dau-ra"></code></pre>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-thu-thach">
+  <h2 id="tieu-de-thu-thach"><span data-en>Mini challenge: fix a failing token sync PR</span><span data-vi>Thử thách nhỏ: sửa một PR đồng bộ token đang lỗi</span></h2>
+  <p class="phu"><span data-en>CI blocked this pull request for three real reasons: a hardcoded low-contrast button colour, a broken dark-mode pair, and a failing Tailwind v3 opacity modifier. Pick the right fix for each item and grade it immediately.</span><span data-vi>CI vừa chặn PR này vì ba lỗi thật: nút bị gắn cứng màu kém tương phản, cặp màu dark mode hỏng và hậu tố độ mờ Tailwind v3 không chạy. Chọn cách sửa đúng cho từng mục rồi bấm chấm ngay.</span></p>
+
+  <div class="cau-hoi">
+    <fieldset>
+      <legend><span data-en>1. Fix semantic light brand button (<code>brand.primary</code> with white text <code>#ffffff</code>)</span><span data-vi>1. Sửa token nút chính nền sáng (<code>brand.primary</code> đi với chữ trắng <code>#ffffff</code>)</span></legend>
+      <label class="lua-chon"><input type="radio" name="q1" value="a" checked><span><span data-en>Keep hardcoded <code>#38bdf8</code> directly in semantic JSON</span><span data-vi>Giữ mã cứng <code>#38bdf8</code> thẳng trong tệp semantic JSON</span></span></label>
+      <label class="lua-chon"><input type="radio" name="q1" value="b"><span><span data-en>Alias to <code>{color.teal.400}</code> (<code>#6fd0ae</code>)</span><span data-vi>Trỏ alias sang <code>{color.teal.400}</code> (<code>#6fd0ae</code>)</span></span></label>
+      <label class="lua-chon"><input type="radio" name="q1" value="c"><span><span data-en>Alias to <code>{color.teal.600}</code> (<code>#0f6e56</code>)</span><span data-vi>Trỏ alias sang <code>{color.teal.600}</code> (<code>#0f6e56</code>)</span></span></label>
+    </fieldset>
+  </div>
+
+  <div class="cau-hoi">
+    <fieldset>
+      <legend><span data-en>2. Fix dark mode tokens (<code>surface.page</code> + <code>text.onBrand</code> on <code>#6fd0ae</code>)</span><span data-vi>2. Sửa token chế độ tối (<code>surface.page</code> + <code>text.onBrand</code> trên nền <code>#6fd0ae</code>)</span></legend>
+      <label class="lua-chon"><input type="radio" name="q2" value="a" checked><span><span data-en>Leave dark <code>surface.page</code> as <code>{color.neutral.50}</code> (<code>#f7f6f2</code>) and <code>text.onBrand</code> as <code>#ffffff</code></span><span data-vi>Giữ nguyên dark <code>surface.page</code> là <code>{color.neutral.50}</code> (<code>#f7f6f2</code>) và <code>text.onBrand</code> là <code>#ffffff</code></span></span></label>
+      <label class="lua-chon"><input type="radio" name="q2" value="b"><span><span data-en>Remap dark <code>surface.page</code> to <code>{color.neutral.800}</code> (<code>#1c2225</code>), keep white <code>#ffffff</code> on buttons</span><span data-vi>Đổi dark <code>surface.page</code> sang <code>{color.neutral.800}</code> (<code>#1c2225</code>), vẫn giữ chữ trắng <code>#ffffff</code> trên nút</span></span></label>
+      <label class="lua-chon"><input type="radio" name="q2" value="c"><span><span data-en>Remap dark <code>surface.page</code> to <code>{color.neutral.800}</code> (<code>#1c2225</code>) and <code>text.onBrand</code> to <code>{color.neutral.950}</code> (<code>#14181a</code>)</span><span data-vi>Đổi dark <code>surface.page</code> sang <code>{color.neutral.800}</code> (<code>#1c2225</code>) và <code>text.onBrand</code> sang <code>{color.neutral.950}</code> (<code>#14181a</code>)</span></span></label>
+    </fieldset>
+  </div>
+
+  <div class="cau-hoi">
+    <fieldset>
+      <legend><span data-en>3. Fix Tailwind v3 opacity modifier <code>bg-brand-primary/15</code></span><span data-vi>3. Sửa hậu tố độ mờ <code>bg-brand-primary/15</code> trên Tailwind v3</span></legend>
+      <label class="lua-chon"><input type="radio" name="q3" value="a" checked><span><span data-en>Map <code>brand: 'var(--brand-primary)'</code> where the variable stores <code>#0f6e56</code></span><span data-vi>Ánh xạ <code>brand: 'var(--brand-primary)'</code> khi biến đang chứa <code>#0f6e56</code></span></span></label>
+      <label class="lua-chon"><input type="radio" name="q3" value="b"><span><span data-en>Emit <code>--brand-primary-rgb: 15 110 86</code> and map <code>rgb(var(--brand-primary-rgb) / &lt;alpha-value&gt;)</code></span><span data-vi>Sinh <code>--brand-primary-rgb: 15 110 86</code> rồi ánh xạ <code>rgb(var(--brand-primary-rgb) / &lt;alpha-value&gt;)</code></span></span></label>
+      <label class="lua-chon"><input type="radio" name="q3" value="c"><span><span data-en>Hand-edit <code>generated/tokens.css</code> to hardcode <code>rgba(15, 110, 86, 0.15)</code></span><span data-vi>Sửa tay vào <code>generated/tokens.css</code> để chèn cứng <code>rgba(15, 110, 86, 0.15)</code></span></span></label>
+    </fieldset>
+  </div>
+
+  <div class="hang-cham">
+    <button id="btn-cham" type="button" class="chinh"><span data-en>Check my fix</span><span data-vi>Chấm bài</span></button>
+    <button id="btn-dat-lai" type="button"><span data-en>Reset challenge</span><span data-vi>Làm lại</span></button>
+  </div>
+  <div id="hop-ket-qua" class="ket luu-y ket-thach" aria-live="polite"></div>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+
+  const state = {
+    mode: 'synced',       // 'broken' | 'synced'
+    theme: 'light',       // 'light' | 'dark'
+    brandLight: '#0f6e56',
+    spaceCard: 16,
+    radius: 8,
+    outputRefs: true,
+    rgbChannels: true,
+    tab: 'css',
+    graded: false
+  };
+
+  function loc() {
+    return UX.lang === 'vi' ? 'vi-VN' : 'en-US';
+  }
+
+  function fmt(n, digits = 2) {
+    return n.toLocaleString(loc(), {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits
+    });
+  }
+
+  function fmtInt(n) {
+    return n.toLocaleString(loc(), { maximumFractionDigits: 0 });
+  }
+
+  function hexToRgbArr(hex) {
+    const clean = hex.replace('#', '');
+    const n = parseInt(clean, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function rgbToHex(r, g, b) {
+    const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+    return '#' + [clamp(r), clamp(g), clamp(b)].map((v) => v.toString(16).padStart(2, '0')).join('');
+  }
+
+  function lightenForDark(hex) {
+    const [r, g, b] = hexToRgbArr(hex);
+    if (hex.toLowerCase() === '#0f6e56') return '#6fd0ae';
+    return rgbToHex(r + (255 - r) * 0.45, g + (255 - g) * 0.45, b + (255 - b) * 0.45);
+  }
+
+  function luminance(hex) {
+    const lin = hexToRgbArr(hex).map((v) => {
+      const c = v / 255;
+      return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+  }
+
+  function contrast(a, b) {
+    const l1 = luminance(a);
+    const l2 = luminance(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function resolveTokens() {
+    const brandL = state.brandLight;
+    const brandD = lightenForDark(brandL);
+    const isDark = state.theme === 'dark';
+
+    if (state.mode === 'broken') {
+      const page = '#f7f6f2';
+      const surface = isDark ? '#f7f6f2' : '#ffffff';
+      const text = isDark ? '#e9ecea' : '#1d2320';
+      const muted = isDark ? '#d2d7d4' : '#59625d';
+      const brand = isDark ? brandD : '#3b82f6';
+      const onBrand = '#ffffff';
+      return {
+        brandL: '#3b82f6',
+        brandD,
+        page,
+        surface,
+        text,
+        muted,
+        border: '#dcdcd3',
+        brand,
+        onBrand,
+        driftCount: 4,
+        alphaWorks: false
+      };
+    }
+
+    const page = isDark ? '#14181a' : '#f7f6f2';
+    const surface = isDark ? '#1c2225' : '#f7f6f2';
+    const text = isDark ? '#e9ecea' : '#1d2320';
+    const muted = isDark ? '#a5afa9' : '#59625d';
+    const border = isDark ? '#333c3f' : '#dcdcd3';
+    const brand = isDark ? brandD : brandL;
+    const onBrand = isDark ? '#14181a' : '#ffffff';
+    const alphaWorks = state.tab === 'tw4' ? true : state.rgbChannels;
+
+    return {
+      brandL,
+      brandD,
+      page,
+      surface,
+      text,
+      muted,
+      border,
+      brand,
+      onBrand,
+      driftCount: 0,
+      alphaWorks
+    };
+  }
+
+  function buildOutput(tk) {
+    const rgbL = hexToRgbArr(tk.brandL).join(' ');
+    const rgbD = hexToRgbArr(tk.brandD).join(' ');
+    const gapPx = state.spaceCard === 24 ? 16 : 12;
+
+    if (state.mode === 'broken') {
+      if (state.tab === 'json') {
+        return [
+          '/* Manual workflow: no DTCG JSON source of truth */',
+          '{',
+          '  "warning": "Colours were copied by hand from Figma",',
+          '  "driftedValues": ["#1d4ed8", "#1e40af", "#2563eb", "#3b82f6"]',
+          '}'
+        ].join('\n');
+      }
+      if (state.tab === 'tw3') {
+        return [
+          '// tailwind.config.js (broken v3 wiring)',
+          'export default {',
+          '  theme: {',
+          '    extend: {',
+          '      colors: {',
+          "        brand: 'var(--brand-primary)' // hex variable breaks bg-brand/15",
+          '      }',
+          '    }',
+          '  }',
+          '};'
+        ].join('\n');
+      }
+      return [
+        '/* Manual CSS: drifted hex values + broken dark mode */',
+        ':root {',
+        `  --brand-primary: #3b82f6; /* ignored Figma pick ${state.brandLight} */`,
+        '  --surface-card: #ffffff;',
+        '  --text-primary: #1d2320;',
+        '}',
+        '[data-theme="dark"] {',
+        '  /* bug: forgot to remap --surface-card and --text-on-brand */',
+        '  --text-primary: #e9ecea;',
+        `  --brand-primary: ${tk.brandD};`,
+        '}'
+      ].join('\n');
+    }
+
+    if (state.tab === 'json') {
+      return JSON.stringify({
+        color: {
+          brand: {
+            600: { $value: tk.brandL, $type: 'color' },
+            400: { $value: tk.brandD, $type: 'color' }
+          },
+          neutral: {
+            0: { $value: '#ffffff', $type: 'color' },
+            50: { $value: '#f7f6f2', $type: 'color' },
+            100: { $value: '#e9ecea', $type: 'color' },
+            800: { $value: '#1c2225', $type: 'color' },
+            900: { $value: '#1d2320', $type: 'color' },
+            950: { $value: '#14181a', $type: 'color' }
+          }
+        },
+        space: { card: { $value: `${state.spaceCard}px`, $type: 'dimension' } },
+        radius: { md: { $value: `${state.radius}px`, $type: 'dimension' } },
+        semantic: {
+          light: {
+            surface: { card: { $value: '{color.neutral.50}', $type: 'color' } },
+            text: {
+              primary: { $value: '{color.neutral.900}', $type: 'color' },
+              onBrand: { $value: '{color.neutral.0}', $type: 'color' }
+            },
+            brand: { primary: { $value: '{color.brand.600}', $type: 'color' } }
+          },
+          dark: {
+            surface: { card: { $value: '{color.neutral.800}', $type: 'color' } },
+            text: {
+              primary: { $value: '{color.neutral.100}', $type: 'color' },
+              onBrand: { $value: '{color.neutral.950}', $type: 'color' }
+            },
+            brand: { primary: { $value: '{color.brand.400}', $type: 'color' } }
+          }
+        }
+      }, null, 2);
+    }
+
+    if (state.tab === 'tw4') {
+      return [
+        '/* Tailwind v4 @theme bridge (native color-mix opacity) */',
+        '@import "./generated/tokens.css";',
+        '',
+        '@theme inline {',
+        '  --color-surface-card: var(--surface-card);',
+        '  --color-text-primary: var(--text-primary);',
+        '  --color-brand-primary: var(--brand-primary);',
+        '  --color-text-on-brand: var(--text-on-brand);',
+        `  --spacing-card: var(--space-card); /* ${state.spaceCard}px */`,
+        `  --radius-card: var(--radius-md);   /* ${state.radius}px */`,
+        '}',
+        '/* bg-brand-primary/15 works without extra -rgb variables */'
+      ].join('\n');
+    }
+
+    if (state.tab === 'tw3') {
+      const brandLine = state.rgbChannels
+        ? "        brand: { primary: 'rgb(var(--brand-primary-rgb) / <alpha-value>)' },"
+        : "        brand: { primary: 'var(--brand-primary)' }, // opacity /15 broken with hex";
+      return [
+        '// tailwind.config.js (Tailwind v3)',
+        'export default {',
+        '  theme: {',
+        '    extend: {',
+        '      colors: {',
+        brandLine,
+        "        surface: { card: 'var(--surface-card)' },",
+        "        ink: { primary: 'var(--text-primary)' }",
+        '      },',
+        `      spacing: { card: 'var(--space-card)' },`,
+        `      borderRadius: { card: 'var(--radius-md)' }`,
+        '    }',
+        '  }',
+        '};'
+      ].join('\n');
+    }
+
+    const ref = (alias, raw) => (state.outputRefs ? `var(${alias})` : raw);
+    const lines = [
+      '/* generated/tokens.css (auto-generated: do not edit) */',
+      ':root {',
+      `  --color-brand-600: ${tk.brandL};`,
+      `  --color-brand-400: ${tk.brandD};`,
+      '  --color-neutral-0: #ffffff;',
+      '  --color-neutral-50: #f7f6f2;',
+      '  --color-neutral-100: #e9ecea;',
+      '  --color-neutral-800: #1c2225;',
+      '  --color-neutral-900: #1d2320;',
+      '  --color-neutral-950: #14181a;',
+      `  --space-card: ${state.spaceCard}px;`,
+      `  --space-gap: ${gapPx}px;`,
+      `  --radius-md: ${state.radius}px;`,
+      `  --surface-card: ${ref('--color-neutral-50', '#f7f6f2')};`,
+      `  --text-primary: ${ref('--color-neutral-900', '#1d2320')};`,
+      `  --brand-primary: ${ref('--color-brand-600', tk.brandL)};`,
+      `  --text-on-brand: ${ref('--color-neutral-0', '#ffffff')};`
+    ];
+    if (state.rgbChannels) lines.push(`  --brand-primary-rgb: ${rgbL};`);
+    lines.push('}');
+    lines.push('[data-theme="dark"] {');
+    lines.push(`  --surface-card: ${ref('--color-neutral-800', '#1c2225')};`);
+    lines.push(`  --text-primary: ${ref('--color-neutral-100', '#e9ecea')};`);
+    lines.push(`  --brand-primary: ${ref('--color-brand-400', tk.brandD)};`);
+    lines.push(`  --text-on-brand: ${ref('--color-neutral-950', '#14181a')};`);
+    if (state.rgbChannels) lines.push(`  --brand-primary-rgb: ${rgbD};`);
+    lines.push('}');
+    return lines.join('\n');
+  }
+
+  function render() {
+    const tk = resolveTokens();
+    const box = $('#khung-xem-truoc');
+    const [br, bg, bb] = hexToRgbArr(tk.brand);
+    const gapPx = state.spaceCard === 24 ? 16 : 12;
+
+    box.style.setProperty('--pv-page', tk.page);
+    box.style.setProperty('--pv-surface', tk.surface);
+    box.style.setProperty('--pv-text', tk.text);
+    box.style.setProperty('--pv-muted', tk.muted);
+    box.style.setProperty('--pv-border', tk.border);
+    box.style.setProperty('--pv-brand', tk.brand);
+    box.style.setProperty('--pv-on-brand', tk.onBrand);
+    box.style.setProperty('--pv-pad', `${state.spaceCard}px`);
+    box.style.setProperty('--pv-gap', `${gapPx}px`);
+    box.style.setProperty('--pv-radius', `${state.radius}px`);
+
+    if (tk.alphaWorks) {
+      box.style.setProperty('--pv-badge-bg', `rgba(${br}, ${bg}, ${bb}, 0.15)`);
+      box.style.setProperty('--pv-badge-text', tk.brand);
+      box.style.setProperty('--pv-badge-border', `rgba(${br}, ${bg}, ${bb}, 0.35)`);
+    } else {
+      box.style.setProperty('--pv-badge-bg', 'transparent');
+      box.style.setProperty('--pv-badge-text', tk.muted);
+      box.style.setProperty('--pv-badge-border', tk.border);
+    }
+
+    const btnRatio = contrast(tk.onBrand, tk.brand);
+    const bodyRatio = contrast(tk.text, tk.surface);
+    const btnOk = btnRatio >= 4.5;
+    const bodyOk = bodyRatio >= 4.5;
+
+    $('#gia-tri-bo-goc').textContent = `${fmtInt(state.radius)} px`;
+    $('#mo-ta-the').textContent = UX.t(
+      `Monthly team seat total: ${fmtInt(1190000)} VND. Styled from semantic tokens for light and dark modes.`,
+      `Tổng phí gói nhóm tháng này: ${fmtInt(1190000)} VND. Hiển thị từ token ngữ nghĩa cho cả nền sáng và nền tối.`
+    );
+    $('#so-nut').textContent = `${fmt(btnRatio, 2)}:1`;
+    $('#so-nut').className = `muc-so-gia ${btnOk ? 'dat' : 'truot'}`;
+    $('#nhan-nut').textContent = btnOk
+      ? UX.t('Passes WCAG AA', 'Đạt chuẩn WCAG AA')
+      : UX.t('Fails AA (< 4.5:1)', 'Trượt AA (< 4,5:1)');
+
+    $('#so-chu').textContent = `${fmt(bodyRatio, 2)}:1`;
+    $('#so-chu').className = `muc-so-gia ${bodyOk ? 'dat' : 'truot'}`;
+    $('#nhan-chu').textContent = bodyOk
+      ? UX.t('Passes WCAG AA', 'Đạt chuẩn WCAG AA')
+      : UX.t('Fails AA (unreadable)', 'Trượt AA (khó đọc)');
+
+    $('#so-lech').textContent = fmtInt(tk.driftCount);
+    $('#so-lech').className = `muc-so-gia ${tk.driftCount === 0 ? 'dat' : 'truot'}`;
+    $('#nhan-lech').textContent = tk.driftCount === 0
+      ? UX.t('Single JSON source', 'Một nguồn JSON duy nhất')
+      : UX.t('Drifted across files', 'Lệch rải rác nhiều tệp');
+
+    $('#so-alpha').textContent = tk.alphaWorks
+      ? UX.t('Working', 'Hoạt động')
+      : UX.t('Broken', 'Bị hỏng');
+    $('#so-alpha').className = `muc-so-gia ${tk.alphaWorks ? 'dat' : 'truot'}`;
+    $('#nhan-alpha').textContent = tk.alphaWorks
+      ? (state.tab === 'tw4'
+          ? UX.t('Native color-mix in v4', 'color-mix sẵn trong v4')
+          : UX.t('RGB channels emitted', 'Đã có biến kênh RGB'))
+      : UX.t('Hex breaks /15 alpha', 'Mã hex làm hỏng độ mờ /15');
+
+    $('#btn-hong').setAttribute('aria-pressed', String(state.mode === 'broken'));
+    $('#btn-chuan').setAttribute('aria-pressed', String(state.mode === 'synced'));
+    $('#btn-sang').setAttribute('aria-pressed', String(state.theme === 'light'));
+    $('#btn-toi').setAttribute('aria-pressed', String(state.theme === 'dark'));
+    $('#sp-4').setAttribute('aria-pressed', String(state.spaceCard === 16));
+    $('#sp-6').setAttribute('aria-pressed', String(state.spaceCard === 24));
+    $('#opt-ref').disabled = state.mode === 'broken';
+    $('#opt-rgb').disabled = state.mode === 'broken';
+
+    $$('.tab-ma').forEach((b) => {
+      const on = b.dataset.tab === state.tab;
+      b.setAttribute('aria-selected', String(on));
+      b.setAttribute('aria-pressed', String(on));
+    });
+
+    $('#ma-dau-ra').textContent = buildOutput(tk);
+    renderGrade();
+  }
+
+  function renderGrade() {
+    const box = $('#hop-ket-qua');
+    if (!state.graded) {
+      box.className = 'ket luu-y';
+      box.textContent = UX.t(
+        'Select one fix for each of the 3 PR issues above, then click Check my fix.',
+        'Chọn một cách sửa cho mỗi lỗi trong 3 mục trên rồi bấm Chấm bài.'
+      );
+      return;
+    }
+
+    const q1 = $('input[name="q1"]:checked')?.value;
+    const q2 = $('input[name="q2"]:checked')?.value;
+    const q3 = $('input[name="q3"]:checked')?.value;
+
+    const r1Map = { a: contrast('#ffffff', '#38bdf8'), b: contrast('#ffffff', '#6fd0ae'), c: contrast('#ffffff', '#0f6e56') };
+    const r2SurfaceMap = { a: contrast('#e9ecea', '#f7f6f2'), b: contrast('#e9ecea', '#1c2225'), c: contrast('#e9ecea', '#1c2225') };
+    const r2BtnMap = { a: contrast('#ffffff', '#6fd0ae'), b: contrast('#ffffff', '#6fd0ae'), c: contrast('#14181a', '#6fd0ae') };
+
+    const ok1 = q1 === 'c';
+    const ok2 = q2 === 'c';
+    const ok3 = q3 === 'b';
+    const score = Number(ok1) + Number(ok2) + Number(ok3);
+
+    box.className = score === 3 ? 'ket' : 'ket hong';
+
+    const title = score === 3
+      ? UX.t(`Score: ${fmtInt(score)}/3. PR checks pass and are ready to merge.`, `Điểm: ${fmtInt(score)}/3. Mọi bước kiểm CI đều đạt, PR sẵn sàng merge.`)
+      : UX.t(`Score: ${fmtInt(score)}/3. Fix the remaining failing checks below.`, `Điểm: ${fmtInt(score)}/3. Sửa nốt các lỗi còn lại bên dưới.`);
+
+    const msg1 = ok1
+      ? UX.t(`1. Pass: {color.teal.600} keeps the alias intact with ${fmt(r1Map.c, 2)}:1 contrast.`, `1. Đạt: {color.teal.600} giữ nguyên alias và đạt tương phản ${fmt(r1Map.c, 2)}:1.`)
+      : UX.t(`1. Fail: selected colour gives ${fmt(r1Map[q1], 2)}:1 (below 4.5:1 AA) or drops the alias.`, `1. Chưa đạt: màu vừa chọn chỉ đạt ${fmt(r1Map[q1], 2)}:1 (dưới AA 4,5:1) hoặc mất alias.`);
+
+    const msg2 = ok2
+      ? UX.t(`2. Pass: dark body reaches ${fmt(r2SurfaceMap.c, 2)}:1 and dark button reaches ${fmt(r2BtnMap.c, 2)}:1.`, `2. Đạt: chữ nền tối đạt ${fmt(r2SurfaceMap.c, 2)}:1 và nút nền tối đạt ${fmt(r2BtnMap.c, 2)}:1.`)
+      : UX.t(`2. Fail: body is ${fmt(r2SurfaceMap[q2], 2)}:1 and button is ${fmt(r2BtnMap[q2], 2)}:1 (both must reach 4.5:1).`, `2. Chưa đạt: chữ đang là ${fmt(r2SurfaceMap[q2], 2)}:1 còn nút là ${fmt(r2BtnMap[q2], 2)}:1 (cả hai phải từ 4,5:1).`);
+
+    const msg3 = ok3
+      ? UX.t('3. Pass: RGB channels let Tailwind v3 compute /15 opacity while staying synced to JSON.', '3. Đạt: biến kênh RGB giúp Tailwind v3 tính được độ mờ /15 mà vẫn đồng bộ từ JSON.')
+      : UX.t('3. Fail: hex variables break /15 in v3, and hand-editing generated CSS gets overwritten on the next sync.', '3. Chưa đạt: biến hex làm hỏng /15 ở v3, còn sửa tay tệp sinh ra sẽ bị ghi đè ở lần đồng bộ sau.');
+
+    box.innerHTML = '';
+    const p = document.createElement('p');
+    p.style.margin = '0';
+    p.style.fontWeight = '650';
+    p.textContent = title;
+    const ul = document.createElement('ul');
+    ul.className = 'ket-qua-chi-tiet';
+    [msg1, msg2, msg3].forEach((m) => {
+      const li = document.createElement('li');
+      li.textContent = m;
+      ul.appendChild(li);
+    });
+    box.append(p, ul);
+  }
+
+  $('#btn-hong').addEventListener('click', () => { state.mode = 'broken'; render(); });
+  $('#btn-chuan').addEventListener('click', () => { state.mode = 'synced'; render(); });
+  $('#btn-sang').addEventListener('click', () => { state.theme = 'light'; render(); });
+  $('#btn-toi').addEventListener('click', () => { state.theme = 'dark'; render(); });
+  $('#sp-4').addEventListener('click', () => { state.spaceCard = 16; render(); });
+  $('#sp-6').addEventListener('click', () => { state.spaceCard = 24; render(); });
+  $('#chon-mau').addEventListener('input', (e) => { state.brandLight = e.target.value; render(); });
+  $$('.o-mau').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.brandLight = btn.dataset.swatch;
+      $('#chon-mau').value = state.brandLight;
+      render();
+    });
+  });
+  $('#bo-goc').addEventListener('input', (e) => { state.radius = Number(e.target.value); render(); });
+  $('#opt-ref').addEventListener('change', (e) => { state.outputRefs = e.target.checked; render(); });
+  $('#opt-rgb').addEventListener('change', (e) => { state.rgbChannels = e.target.checked; render(); });
+  $$('.tab-ma').forEach((btn) => {
+    btn.addEventListener('click', () => { state.tab = btn.dataset.tab; render(); });
+  });
+  const copyBtn = $('#btn-copy');
+  const copyDefaultHtml = copyBtn.innerHTML;
+  let copyTimer = null;
+  copyBtn.addEventListener('click', () => {
+    const text = $('#ma-dau-ra').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+    if (copyTimer) clearTimeout(copyTimer);
+    copyBtn.textContent = UX.t('Copied', 'Đã chép');
+    copyTimer = setTimeout(() => {
+      copyBtn.innerHTML = copyDefaultHtml;
+      copyTimer = null;
+    }, 1200);
+  });
+  $('#btn-cham').addEventListener('click', () => { state.graded = true; renderGrade(); });
+  $('#btn-dat-lai').addEventListener('click', () => {
+    $('input[name="q1"][value="a"]').checked = true;
+    $('input[name="q2"][value="a"]').checked = true;
+    $('input[name="q3"][value="a"]').checked = true;
+    state.graded = false;
+    renderGrade();
+  });
+
+  UX.khiDoiTieng(() => render());
+  render();
+})();
+</script>
+</body></html>

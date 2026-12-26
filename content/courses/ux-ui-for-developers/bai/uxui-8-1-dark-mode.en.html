@@ -1,0 +1,156 @@
+<span class="eyebrow">Chapter 8 · Lesson 8.1</span>
+<h2>Dark mode done right</h2>
+<p class="lead">After this lesson, you can turn a light UI into a calm dark theme: pick charcoal over pure black, show depth with lighter layers, tune accents and button ink for WCAG AA, and avoid mismatches like <code>.theme-dark</code> vs Tailwind's <code>dark:</code>. If you built the toggle in <a href="/courses/nextjs/learn?lessonSlug=nextjs-13-3-dark-mode">Next.js 13.3</a> or tokens in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>, keep that plumbing because this lesson covers the design side.</p>
+<h3>A midnight bug: dark mode as inverted colours</h3>
+<p>Picture finishing a project at 11 p.m. and adding dark mode before tomorrow's demo. You set <code>body</code> to pure black <code>#000000</code>, flip text to white <code>#ffffff</code>, leave brand green <code>#0f6e56</code> untouched, and keep every card's <code>box-shadow</code>. Five seconds later the page is dark, yet tiring to look at.</p>
+<p>White letters glow on black, cards merge because black shadows vanish, green links turn dim, and a white-box PNG logo glares like a headlight. Flipping colours mechanically is like looking at a film negative and calling it a night scene. Good dark mode is a second tuned palette built on the same <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">semantic tokens</a>.</p>
+<h3>Step 1: skip pure black, use charcoal and off-white ink</h3>
+<p>Pure white <code>#ffffff</code> on pure black <code>#000000</code> hits 21:1 contrast. On a bright screen in a dim room, that jump triggers <strong>halation</strong>. It feels like staring at a white neon sign in a dark alley, where bright edges bloom into the black and strain your eyes, especially with astigmatism. Starting at pitch black also leaves nowhere darker for recessed inputs.</p>
+<p>Start your dark canvas at 8% to 11% HSL lightness, such as <code>#121518</code> to <code>#181c20</code>. HSL lightness is the third number in <code>hsl()</code>, where 0% is black and 100% is white. On <code>#14181a</code>, off-white ink at 88%–93% lightness like <code>#e6eae8</code> gives 14.72:1 contrast (around 14:1), and muted <code>#9fa9a4</code> hits 7.39:1.</p>
+<p>Both clear <strong>WCAG 1.4.3 level AA</strong>: at least 4.5:1 for normal text and 3:1 for large text. Large text starts at 24px regular or 18.66px bold (see <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">Lesson 5.2</a> and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Lesson 7.2</a>). Pure <code>#000000</code> fits OLED video players or watch faces, not reading-heavy web apps.</p>
+<pre><code class="language-css">/* Before: harsh inversion, native UI stays light, accent fails AA */
+.theme-dark-bad {
+  --bg: #000000; --text: #ffffff; --muted: #59625d;
+  --accent: #0f6e56; --accent-ink: #ffffff;
+}
+/* After: charcoal canvas, off-white ink, lifted accent, dark button ink */
+:root {
+  color-scheme: light;
+  --bg: #f7f6f2; --text: #1d2320; --muted: #59625d;
+  --accent: #0f6e56; --accent-ink: #ffffff;
+}
+.theme-dark {
+  color-scheme: dark;
+  --bg: #14181a; --text: #e6eae8; --muted: #9fa9a4;
+  --accent: #5ec4a2; --accent-ink: #0e1412;
+}</code></pre>
+<h3>Step 2: show elevation with lighter surfaces, not shadows</h3>
+<p>On light <code>#f7f6f2</code>, a 20%-opacity black shadow hits 1.60:1 contrast and separates cards cleanly. On dark <code>#14181a</code>, a 40%-opacity shadow drops to 1.08:1 and nearly vanishes. Borrow Material Design's core <strong>surface elevation</strong> idea: higher surfaces get lighter.</p>
+<p>Picture sheets of charcoal paper stacked under a dim overhead lamp in a dark room. The top sheet sits closer to the light so it looks brighter, while its shadow on the dark desk disappears. As this lesson's CSS rule, step each higher layer up by 3% to 5% lightness. Add a 1px border in <code>#344047</code> to define edges, and cap the ladder at 3 or 4 levels so top dialogs never turn muddy grey.</p>
+<div class="lz-stack"><div class="lz-layer"><span class="lz-k">Level 3 · Modal</span><span class="lz-t"><code>#2d373d</code> + 1px border</span><span class="lz-d">Top dialogs, where body text still holds 10.03:1.</span></div><div class="lz-layer"><span class="lz-k">Level 2 · Popover</span><span class="lz-t"><code>#242c31</code> + 1px border</span><span class="lz-d">Menus and tooltips above cards.</span></div><div class="lz-layer"><span class="lz-k">Level 1 · Card</span><span class="lz-t"><code>#1c2226</code> + 1px border</span><span class="lz-d">Cards, sidebars, and panels.</span></div><div class="lz-layer"><span class="lz-k">Level 0 · Canvas</span><span class="lz-t"><code>#14181a</code></span><span class="lz-d">Base page background.</span></div></div>
+<pre><code class="language-css">/* Before: black shadow disappears on dark charcoal */
+.card-bad { background: #14181a; box-shadow: 0 8px 24px rgba(0,0,0,0.40); }
+/* After: surface and border tokens plus a 1px hairline border */
+:root {
+  --surface-1: #ffffff; --surface-2: #ffffff; --surface-3: #ffffff;
+  --border: #dcdcd3;
+}
+.theme-dark {
+  --surface-1: #1c2226; --surface-2: #242c31; --surface-3: #2d373d;
+  --border: #344047;
+}
+.card  { background: var(--surface-1); border: 1px solid var(--border); }
+.modal { background: var(--surface-3); border: 1px solid var(--border); }</code></pre>
+<h3>Step 3: lift accents, flip button ink, and tame media</h3>
+<p>Brand green <code>#0f6e56</code> hits 6.20:1 on white, yet drops to 2.88:1 on <code>#14181a</code> (failing AA). Saturated colours vibrate on dark grey, like a neon marker on a dark board instead of soft chalk.</p>
+<p>Lift your accent from shade 600–700 to 300–400 on a Tailwind-style scale (higher numbers are darker), paired with <strong>desaturation</strong>. Here saturation drops from 76% to 46% (~30 points). <code>#5ec4a2</code> hits 8.42:1 on <code>#14181a</code>, yet <code>#ffffff</code> on that <code>#5ec4a2</code> button drops to 2.12:1, so flip <code>--accent-ink</code> to <code>#0e1412</code> for 8.78:1.</p>
+<p><strong>Now break it on purpose:</strong> on a primary button with <code>var(--accent)</code> fill and <code>var(--accent-ink)</code> text (from Step 1's <code>.theme-dark</code>), keep <code>--accent: #5ec4a2</code> and set <code>--accent-ink</code> to <code>#ffffff</code>. In dark mode, white text washes out on mint (2.12:1, failing AA). Restore <code>#0e1412</code> afterward (8.78:1).</p>
+<p>For media, use <code>currentColor</code> on icons, provide a dark-mode logo file, and soften bright white photos with <code>filter: brightness(0.9) contrast(1.04)</code> instead of inverting. Step 1's <code>color-scheme</code> acts like a door sign telling the browser whether the page is light or dark so scrollbars, <code>&lt;select&gt;</code> menus, and date pickers match.</p>
+<table><thead><tr><th>Element</th><th>Light mode</th><th>Dark mode</th><th>Why</th></tr></thead><tbody><tr><td>Canvas</td><td><code>#f7f6f2</code> or <code>#ffffff</code></td><td>Charcoal <code>#121518</code>–<code>#181c20</code></td><td>Cuts halation, leaves darker room for recessed inputs</td></tr><tr><td>Cards and modals</td><td>White with soft shadow</td><td>3%–5% lighter with 1px border</td><td>Black shadows drop to 1.08:1 on dark</td></tr><tr><td>Accent links</td><td>Shade 600–700 (<code>#0f6e56</code>)</td><td>Softer 300–400 (<code>#5ec4a2</code>)</td><td>Clears WCAG AA 4.5:1 without harsh glare</td></tr><tr><td>Button ink</td><td>White <code>#ffffff</code></td><td>Dark ink <code>#0e1412</code></td><td>White on lifted accent drops to 2.12:1</td></tr><tr><td>Native controls</td><td><code>color-scheme: light</code></td><td><code>color-scheme: dark</code></td><td>Stops scrollbars and selects flashing white</td></tr></tbody></table>
+<h3>Step 4: one selector contract (the cuongthai.com lesson)</h3>
+<p>A tuned palette still breaks when CSS tokens and Tailwind watch different classes. A <strong>selector contract</strong> (one shared root class for CSS and Tailwind) is like two lamps wired to one switch: flip the switch and a lamp on another wire stays off, so part of the page turns dark while the rest stays light.</p>
+<p>On <strong>cuongthai.com</strong> (see <a href="/courses/tailwind-css/learn?lessonSlug=tw-2-4-che-do-toi">Tailwind 2.4</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-6-1-mot-lop">Tailwind 6.1</a>, and <a href="/courses/nextjs/learn?lessonSlug=nextjs-13-5-scale-va-bay-mau">Next.js 13.5</a>), <code>&lt;html&gt;</code> toggled <code>.theme-dark</code> for CSS variables while Tailwind had class-based dark mode enabled and expected <code>.dark</code>. The canvas switched dark and every <code>dark:text-*</code> missed silently. Reproduced with this lesson's palette, <code>#1d2320</code> on <code>#14181a</code> drops to 1.12:1 contrast vs 14.72:1.</p>
+<div class="lz-flow"><div class="lz-step"><span class="lz-k">1</span><span class="lz-t">OS or toggle</span><span class="lz-d">Default to <code>prefers-color-scheme</code> (OS theme); user choice wins.</span></div><div class="lz-step"><span class="lz-k">2</span><span class="lz-t">One root class</span><span class="lz-d">Pick one class on <code>&lt;html&gt;</code> and sync Tailwind.</span></div><div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Semantic tokens</span><span class="lz-d">Define <code>--bg</code>, <code>--surface-1</code>, <code>--text</code>, <code>--accent</code> per theme.</span></div><div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Theme-safe UI</span><span class="lz-d">One class works in both themes without repeating <code>dark:</code>.</span></div></div>
+<pre><code class="language-css">/* Fix 1: sync Tailwind v4 dark: variant to .theme-dark */
+@custom-variant dark (&amp;:where(.theme-dark, .theme-dark *));
+/* Fix 2 (cleaner): drive components from semantic tokens */
+.card-title { color: var(--text); }</code></pre>
+<p>Lock one selector contract across the codebase. See <a href="/courses/nextjs/learn?lessonSlug=nextjs-13-4-theme-css-variables">Next.js 13.4</a> and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code">Lesson 6.3</a> for full token wiring.</p>
+<div class="link-card codelab"><span class="lc-ico">🎛️</span><div class="lc-body"><span class="lc-title"><a href="/tai-lieu/uxui/uxui-8-1-dark-mode.html?lang=en">Interactive lab: Dark mode workbench &amp; contrast checker</a></span><span class="lc-sub">Compare broken vs fixed dark mode, tune elevation and accent lightness, and pass the 5-rule WCAG challenge.</span><ul><li>Click <strong>Broken (inverted)</strong> then <strong>Fixed (tuned dark)</strong> to compare 21:1 halation, shadows, and accent contrast.</li><li>Click <strong>.theme-dark vs .dark bug</strong> to trigger the dark-on-dark contrast collapse.</li><li>Slide <strong>Card elevation step</strong> from 0% to +10% and watch surface and text contrast update.</li><li>Click <strong>Load broken start</strong> at the bottom and tune controls until <strong>Grade my palette</strong> passes all 5 rules.</li></ul></div></div>
+<h3>Common pitfalls</h3>
+<div class="pitfall co-tieu-de"><p><strong>Trap 1: global <code>filter: invert(1)</code>.</strong> Photos turn negative, brand hues flip, and shadows glow white. Drop global inversion and use explicit semantic tokens.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap 2: missing <code>color-scheme: dark</code>.</strong> Scrollbars, <code>&lt;select&gt;</code> menus, and date pickers flash white on dark pages. Set <code>color-scheme: light</code> on <code>:root</code> and <code>dark</code> on your dark class.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap 3: raw hex or mismatched <code>dark:</code> selectors.</strong> After toggling themes, a modal stays white or copy drops to 1.12:1. Ban raw hex in components and check every screen in dark mode before merging.</p></div>
+<div class="callout ok">
+<p><strong>🧪 Practice (30 min): retrofit a light page into dark mode</strong></p>
+<p>When you finish, you will have a page switching smoothly between light and dark via buttons and OS settings, with layered cards and dialogs, dark native controls, and a choice surviving reload.</p>
+<ol><li>Build a light page with a header, two cards, a primary button, a <code>&lt;select&gt;</code>, a modal with open and close buttons, and System, Light, and Dark buttons.</li><li>Move colours into the 9 tokens on <code>:root</code> shown below, then fill every <code>___</code> blank for dark mode and focus rings.</li><li>Finish the JavaScript helper saving the mode in <code>localStorage</code>. In System mode, use <code>window.matchMedia</code> to read and listen for OS changes and toggle <code>.theme-dark</code> on <code>&lt;html&gt;</code> so Light beats a dark OS and <code>dark:</code> stays synced.</li><li>Audit in DevTools: emulate <code>prefers-color-scheme: dark</code> in Rendering, click swatches in Elements to read contrast, Tab through every control in both modes, and run the Console check below.</li></ol>
+<pre><code class="language-css">/* Starter CSS + JS: replace every ___ blank */
+:root { color-scheme: ___; /* 9 light tokens from Steps 1 and 2 */ }
+.theme-dark { color-scheme: ___; --bg: ___; --surface-1: ___; --surface-2: ___; --surface-3: ___; --border: ___; --text: ___; --muted: ___; --accent: ___; --accent-ink: ___; }
+.card { background: var(--surface-1); border: 1px solid var(___); }
+.modal { background: var(--surface-3); border: 1px solid var(___); }
+:focus-visible { outline: 2px solid var(___); outline-offset: 2px; }
+/* JS */
+const mq = window.matchMedia('(___)');
+function applyTheme(m) {
+  document.documentElement.classList.toggle('___', m === 'dark' || (m === 'system' &amp;&amp; ___));
+  localStorage.setItem('theme-mode', m);
+}
+mq.addEventListener('change', () =&gt; { if ((localStorage.getItem('theme-mode') || 'system') === 'system') ___; });</code></pre>
+<p>Self-check snippet for the DevTools Console in dark mode (6-digit hex):</p>
+<pre><code class="language-js">(() =&gt; {
+  const cs = getComputedStyle(document.documentElement), g = (k) =&gt; cs.getPropertyValue(k).trim();
+  const L = (h) =&gt; [1,3,5].map(i =&gt; parseInt(h.slice(i,i+2),16)/255).map(s =&gt; s&lt;=.04045?s/12.92:((s+.055)/1.055)**2.4).reduce((a,v,i) =&gt; a+v*[.2126,.7152,.0722][i],0);
+  const cr = (a,b) =&gt; ((Math.max(L(a),L(b))+.05)/(Math.min(L(a),L(b))+.05)).toFixed(2);
+  console.table({ scheme: cs.colorScheme, notBlack: g('--bg').toLowerCase()!=='#000000', textBg: cr(g('--text'),g('--bg')), mutedCard: cr(g('--muted'),g('--surface-1')), accentCard: cr(g('--accent'),g('--surface-1')), btnInk: cr(g('--accent-ink'),g('--accent')), textModal: cr(g('--text'),g('--surface-3')) });
+})();</code></pre>
+<p><strong>Done when:</strong> the canvas is not <code>#000000</code>, and cards and dialogs separate via lighter layers plus a 1px border. Every text, muted, link, and button pair clears 4.5:1 in DevTools' colour picker in both modes (3:1 for large text). Focus rings clear 3:1 against their background under WCAG 1.4.11, verified with both hex codes in a contrast checker. Scrollbars and <code>&lt;select&gt;</code> turn dark, and reload keeps your choice.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>Once the dark canvas hides black shadows, what cue separates a card from a dialog? When you lift an accent for dark mode, what happens to white button text? If the OS is dark while a user picks Light, what breaks if a CSS media query overrides tokens?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use a charcoal canvas, step higher surfaces lighter, and add a thin border. Pair off-white text with a lighter desaturated accent, flip button ink to dark, and declare the native theme property in both modes. In JavaScript, check if the OS prefers dark, combine with the saved choice to toggle one root class, and listen for OS changes.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Put <code>color-scheme: light;</code> in <code>:root</code>. In <code>.theme-dark</code> put <code>color-scheme: dark; --bg: #14181a; --surface-1: #1c2226; --surface-2: #242c31; --surface-3: #2d373d; --border: #344047; --text: #e6eae8; --muted: #9fa9a4; --accent: #5ec4a2; --accent-ink: #0e1412;</code>. Use <code>var(--border)</code> on <code>.card</code> and <code>.modal</code>, and <code>var(--accent)</code> on <code>:focus-visible</code>. JS blanks in order: <code>prefers-color-scheme: dark</code>, <code>theme-dark</code>, <code>mq.matches</code>, <code>applyTheme('system')</code>. Mark the three mode buttons with <code>data-m="system|light|dark"</code>, add <code>document.querySelectorAll('[data-m]').forEach(b =&gt; b.onclick = () =&gt; applyTheme(b.dataset.m));</code>, and toggle the modal's <code>hidden</code> attribute from its open and close buttons. Call <code>applyTheme(localStorage.getItem('theme-mode') || 'system')</code> on load to keep your choice.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><p>Save as <code>index.html</code> and open in a browser to test all three mode buttons, saving, the select, and the dialog.</p><pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="en"&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;Dark mode 8.1&lt;/title&gt;&lt;style&gt;
+:root{color-scheme:light;--bg:#f7f6f2;--surface-1:#ffffff;--surface-2:#ffffff;--surface-3:#ffffff;--border:#dcdcd3;--text:#1d2320;--muted:#59625d;--accent:#0f6e56;--accent-ink:#ffffff}
+.theme-dark{color-scheme:dark;--bg:#14181a;--surface-1:#1c2226;--surface-2:#242c31;--surface-3:#2d373d;--border:#344047;--text:#e6eae8;--muted:#9fa9a4;--accent:#5ec4a2;--accent-ink:#0e1412}
+body{margin:18px;font:16px/1.5 system-ui;background:var(--bg);color:var(--text)}
+header,main{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.card,.modal{background:var(--surface-1);border:1px solid var(--border);padding:12px}
+.modal{background:var(--surface-3)}
+.muted{color:var(--muted)}a{color:var(--accent)}
+button,select{font:inherit;padding:6px 10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
+.btn-p{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+[aria-pressed="true"]{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+&lt;/style&gt;
+&lt;header&gt;&lt;strong&gt;Demo&lt;/strong&gt;&lt;button data-m="system"&gt;System&lt;/button&gt;&lt;button data-m="light"&gt;Light&lt;/button&gt;&lt;button data-m="dark"&gt;Dark&lt;/button&gt;&lt;/header&gt;
+&lt;main&gt;
+&lt;section class="card"&gt;&lt;h2&gt;Card 1&lt;/h2&gt;&lt;p class="muted"&gt;Muted copy on dark.&lt;/p&gt;&lt;p&gt;&lt;a href="#x"&gt;Notes&lt;/a&gt;&lt;/p&gt;&lt;button class="btn-p" id="sv"&gt;Save&lt;/button&gt; &lt;span class="muted" id="mg" aria-live="polite"&gt;&lt;/span&gt;&lt;/section&gt;
+&lt;section class="card"&gt;&lt;h2&gt;Card 2&lt;/h2&gt;&lt;select aria-label="Language"&gt;&lt;option&gt;English&lt;/option&gt;&lt;option&gt;Vietnamese&lt;/option&gt;&lt;/select&gt;&lt;p&gt;&lt;button id="op"&gt;Open dialog&lt;/button&gt;&lt;/p&gt;&lt;/section&gt;
+&lt;/main&gt;
+&lt;div class="modal" id="dg" role="dialog" hidden&gt;&lt;h3&gt;Level 3 dialog&lt;/h3&gt;&lt;button id="cl"&gt;Close&lt;/button&gt;&lt;/div&gt;
+&lt;script&gt;
+const $=s=&gt;document.querySelector(s),mq=matchMedia('(prefers-color-scheme: dark)'),bs=document.querySelectorAll('[data-m]');
+function applyTheme(m){document.documentElement.classList.toggle('theme-dark',m==='dark'||(m==='system'&amp;&amp;mq.matches));localStorage.setItem('theme-mode',m);bs.forEach(b=&gt;b.setAttribute('aria-pressed',String(b.dataset.m===m)));}
+bs.forEach(b=&gt;b.onclick=()=&gt;applyTheme(b.dataset.m));
+mq.addEventListener('change',()=&gt;{if((localStorage.getItem('theme-mode')||'system')==='system')applyTheme('system');});
+applyTheme(localStorage.getItem('theme-mode')||'system');
+$('#sv').onclick=()=&gt;{$('#mg').textContent='Saved: '+localStorage.getItem('theme-mode');};
+$('#op').onclick=()=&gt;{$('#dg').hidden=false;$('#cl').focus();};
+$('#cl').onclick=()=&gt;{$('#dg').hidden=true;$('#op').focus();};
+&lt;/script&gt;</code></pre></details>
+<details><summary>Numbers for the curious</summary>
+<p>WCAG 2.1 contrast ratios computed in Node:</p>
+<div class="out">Pure black and pure white (#ffffff on #000000): 21.00:1 (extreme, halation risk)
+Charcoal canvas and off-white (#e6eae8 on #14181a): 14.72:1 (clears AA and AAA, comfortable)
+Charcoal canvas and muted text (#9fa9a4 on #14181a): 7.39:1 (clears AA and AAA, above 4.5:1)
+Light accent on white (#0f6e56 on #ffffff): 6.20:1 (clears AA on light canvas)
+Same accent on dark, unfixed (#0f6e56 on #14181a): 2.88:1 (below AA 4.5:1)
+Lifted accent on dark (#5ec4a2 on #14181a): 8.42:1 (clears AA and AAA on dark)
+White text on lifted accent (#ffffff on #5ec4a2): 2.12:1 (below AA 4.5:1)
+Dark ink on lifted accent (#0e1412 on #5ec4a2): 8.78:1 (clears AA and AAA on button)</div>
+<p>Shadows compared with stepped surfaces and a 1px border:</p>
+<div class="out">Light mode shadow (20% black on #f7f6f2) blends to #c6c5c2: contrast 1.60:1
+Dark mode shadow (40% black on #14181a) blends to #0c0e10: contrast 1.08:1 (barely visible)
+
+Level 0 (page canvas) #14181a: 1.00:1 vs canvas, text #e6eae8 at 14.72:1
+Level 1 (card and sidebar) #1c2226: 1.11:1 vs canvas, text #e6eae8 at 13.24:1
+Level 2 (popover and menu) #242c31: 1.26:1 vs canvas, text #e6eae8 at 11.69:1
+Level 3 (modal and dialog) #2d373d: 1.47:1 vs canvas, text #e6eae8 at 10.03:1
+Hairline 1px border (#344047): 1.68:1 vs canvas, 1.51:1 vs card</div>
+<p>Mismatch between <code>.theme-dark</code> and <code>.dark</code>:</p>
+<div class="out">Class on root html: .theme-dark (Tailwind listens for .dark)
+Broken (dark: missed): text #1d2320 on #14181a drops to 1.12:1 (below AA)
+Fixed (semantic token): text #e6eae8 on #14181a reaches 14.72:1 (clears AA and AAA)</div>
+</details>
+<h3>At work: questions reviewers, designers and interviewers ask</h3>
+<ul><li><strong>"Why not pure <code>#000000</code> for OLED battery?"</strong> For reading UIs, pure black increases halation and leaves nowhere darker for recessed fields. Charcoal <code>#121518</code> still uses minimal OLED power while staying readable and easy to layer.</li><li><strong>"Why change our brand green <code>#0f6e56</code> in dark mode?"</strong> It passes AA on white at 6.20:1, yet drops to 2.88:1 on <code>#14181a</code>. Lifting it to <code>#5ec4a2</code> keeps the brand hue family while hitting 8.42:1.</li><li><strong>"How do we keep new components from breaking dark mode?"</strong> Lock one root selector across CSS and Tailwind, use only semantic tokens in components, and check dark mode in PR review.</li></ul>
+<p><strong>Workplace phrase:</strong> <em>"I lifted the dark-mode accent to a softer tint and flipped the button label to dark ink so links and buttons clear WCAG AA 4.5:1, and separated the modal with a lighter surface plus a 1px border."</em></p>
+<h3>🗂 Key terms</h3>
+<div class="kv-grid"><div class="kv"><span class="k">halation</span><span class="v">Visual glow where pure white text bleeds into pure black.</span></div><div class="kv"><span class="k">surface elevation</span><span class="v">Showing depth in dark mode with lighter layers instead of shadows.</span></div><div class="kv"><span class="k">desaturation</span><span class="v">Lowering accent intensity on dark surfaces so colours do not vibrate.</span></div><div class="kv"><span class="k">contrast ratio</span><span class="v">WCAG 2.1 luminance ratio from 1:1 to 21:1. AA needs 4.5:1 normal and 3:1 large text.</span></div><div class="kv"><span class="k">color-scheme</span><span class="v">CSS property telling the browser to paint native controls light or dark.</span></div><div class="kv"><span class="k">selector contract</span><span class="v">One shared root class like .theme-dark or .dark across CSS and Tailwind.</span></div></div>
+<h3>📌 Summary</h3>
+<ul><li>Dark mode is a second tuned palette, not an inverted light theme.</li><li>Use charcoal with off-white ink around 14:1 contrast instead of pure black and white.</li><li>Replace vanished black shadows on dark with 3%–5% lighter surface steps and a 1px border.</li><li>Lift and soften dark accents, flip button ink to dark, and declare <code>color-scheme: dark</code>.</li><li>Keep one selector contract (<code>.theme-dark</code> or <code>.dark</code> across CSS and Tailwind) and drive UI with semantic tokens.</li></ul>
+<a class="link-card" href="https://www.w3.org/WAI/" target="_blank" rel="noopener"><span class="lc-ico">📘</span><span class="lc-body"><span class="lc-title">W3C WAI (w3.org): WCAG 2.1 Contrast 1.4.3</span><span class="lc-sub">4.5:1 normal and 3:1 large-text thresholds</span></span></a>
+<a class="link-card" href="https://m2.material.io/" target="_blank" rel="noopener"><span class="lc-ico">🎨</span><span class="lc-body"><span class="lc-title">Material Design 2 (m2.material.io): Dark theme</span><span class="lc-sub">Elevation overlays and desaturated accents (see Material Design 3 at m3.material.io for tone-based surface roles, and Apple HIG at developer.apple.com)</span></span></a>
+<a class="link-card" href="https://developer.mozilla.org/" target="_blank" rel="noopener"><span class="lc-ico">📗</span><span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org): color-scheme &amp; prefers-color-scheme</span><span class="lc-sub">Native form control theming and OS preference queries</span></span></a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-2-mobile-first" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Lesson 8.2: Mobile-first and responsive layouts</span><span class="lc-sub">Next lesson: adapting layouts across screens</span></span><span class="lc-cta">Open lesson</span></a>

@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiến trúc thông tin và điều hướng: Mô phỏng</title>
+<meta name="tieu-de-en" content="Information architecture and navigation: Interactive lab">
+<meta name="tieu-de-vi" content="Kiến trúc thông tin và điều hướng: Mô phỏng">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  /* Chỉ viết phần riêng của trang này; không lồng khung trong khung, tách nhóm bằng đường kẻ mảnh và khoảng trắng. */
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .bar-hang{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:start;justify-content:space-between;padding-bottom:var(--s4);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+  .nhom-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+  .nhom-tuy-chon{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:start}
+  .cong-tac{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;font-size:var(--c1);color:var(--chu);cursor:pointer;padding:0 var(--s1)}
+  .cong-tac input{width:18px;height:18px;accent-color:var(--nhan);margin:0;cursor:pointer}
+
+  /* Thanh nhiệm vụ và vùng xem trước điều hướng */
+  .nhiem-vu{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;justify-content:space-between;margin-bottom:var(--s4)}
+  .nhiem-vu-chon{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+  .nhiem-vu-nhan{font-size:var(--c1);color:var(--phu);font-weight:600}
+  .bo-dem{font-size:var(--c1);color:var(--phu);display:flex;gap:var(--s4);flex-wrap:wrap;align-items:center}
+
+  /* Giao diện mô phỏng (tách bằng đường kẻ mảnh, không thêm nền lồng nhau) */
+  .mo-hinh-app{border-top:1px solid var(--ke);border-bottom:1px solid var(--ke);padding:var(--s3) 0 var(--s4);margin-bottom:var(--s4)}
+  .app-dau{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);border-bottom:1px solid var(--ke);padding-bottom:var(--s2)}
+  .app-nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1)}
+  .app-nav.tien-ich{margin-left:auto;color:var(--phu)}
+  .app-nav button{border:none;border-bottom:2px solid transparent;border-radius:0;background:transparent;padding:0 var(--s3);min-height:44px;font-size:var(--c1);font-weight:500;color:inherit}
+  .app-nav button:hover{color:var(--nhan);border-color:transparent}
+  .app-nav button[aria-current]{color:var(--nhan);font-weight:650;border-bottom-color:var(--nhan);background:transparent}
+  .app-nav.xau-phang{gap:2px}
+  .app-nav.xau-phang button{padding:0 var(--s2);font-size:13px;border-bottom-color:transparent;font-weight:400;color:var(--chu)}
+  .app-nav.xau-phang button[aria-current]{color:var(--chu);font-weight:400;border-bottom-color:transparent}
+
+  .app-phu{display:flex;flex-wrap:wrap;gap:var(--s1);padding-top:var(--s2);border-bottom:1px solid var(--ke)}
+  .app-phu button{border:none;border-bottom:2px solid transparent;border-radius:0;background:transparent;padding:0 var(--s3);min-height:44px;font-size:var(--c1);color:var(--phu)}
+  .app-phu button:hover{color:var(--nhan)}
+  .app-phu button[aria-current]{color:var(--nhan);font-weight:650;border-bottom-color:var(--nhan);background:transparent}
+
+  .breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);padding:var(--s3) 0 0;font-size:var(--c1);color:var(--phu)}
+  .breadcrumb button{border:none;background:transparent;padding:0 var(--s1);min-height:44px;color:var(--nhan);text-decoration:underline;font-size:var(--c1)}
+  .breadcrumb span[aria-current=page]{color:var(--chu);font-weight:600}
+
+  .app-than{padding-top:var(--s4)}
+  .app-than h3{margin:0 0 var(--s2);font-size:var(--c3)}
+  .danh-sach-con{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+  .danh-sach-con button{text-align:left}
+
+  /* Hàng chỉ số đo trực tiếp */
+  .chi-so-luoi{display:grid;gap:var(--s3) var(--s5);grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));padding:var(--s3) 0 var(--s4)}
+  .chi-so{display:grid;gap:2px;align-content:start}
+  .chi-so-ten{font-size:var(--c1);color:var(--phu)}
+  .chi-so-gia-tri{font-size:var(--c4);line-height:1.2}
+  .chi-so-goi-y{font-size:13px;color:var(--phu)}
+  .chi-so.dat .chi-so-gia-tri{color:var(--nhan)}
+  .chi-so.loi .chi-so-gia-tri{color:var(--canh)}
+
+  /* Thử thách phân loại thẻ tự chấm */
+  .bang-the{width:100%;border-collapse:collapse;margin:var(--s3) 0 var(--s4)}
+  .bang-the th,.bang-the td{padding:var(--s2) var(--s2);border-bottom:1px solid var(--ke);vertical-align:middle}
+  .bang-the th{font-size:var(--c1);color:var(--phu);font-weight:600}
+  .bang-the select{width:100%;min-width:150px;max-width:240px}
+  .trang-thai-the{font-size:var(--c1);font-weight:600}
+  .trang-thai-the.ok{color:var(--nhan)}
+  .trang-thai-the.sai{color:var(--canh)}
+  .nhan-lua-chon{padding:var(--s4) 0;border-top:1px solid var(--ke);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+  .nhan-lua-chon fieldset{border:0;padding:0;margin:0}
+  .nhan-lua-chon legend{font-weight:600;margin-bottom:var(--s2)}
+  .radio-hang{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
+  .radio-muc{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;cursor:pointer;font-size:var(--c1)}
+  .radio-muc input{width:18px;height:18px;accent-color:var(--nhan);margin:0}
+  .hanh-dong-cham{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-bottom:var(--s3)}
+
+  @media (max-width:640px){
+    .app-nav.tien-ich{margin-left:0}
+    .bang-the td:first-child{min-width:140px}
+  }
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-1-ia"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1>
+  <span data-en>Information architecture and navigation explorer</span>
+  <span data-vi>Khám phá kiến trúc thông tin và điều hướng</span>
+</h1>
+<p class="phu">
+  <span data-en>Click through the same 14-task student portal under a broken menu and a fixed three-tier IA, watch live structural metrics change, then complete the auto-graded card sort below.</span>
+  <span data-vi>Bấm thử trên cùng cổng học tập 14 tác vụ ở trạng thái menu hỏng và IA ba tầng đã sửa, xem số đo cấu trúc đổi ngay, rồi làm thử thách phân loại thẻ tự chấm bên dưới.</span>
+</p>
+
+<section class="san" aria-labelledby="tieu-de-mo-phong">
+  <h2 id="tieu-de-mo-phong" class="sr-only">
+    <span data-en>Interactive navigation simulator</span>
+    <span data-vi>Bộ mô phỏng điều hướng tương tác</span>
+  </h2>
+
+  <div class="bar-hang">
+    <div class="nhom-nut" role="group" aria-label="Preset IA mode">
+      <button type="button" id="che-do-hong" aria-pressed="true">
+        <span data-en>Broken IA</span>
+        <span data-vi>IA hỏng</span>
+      </button>
+      <button type="button" id="che-do-sua" aria-pressed="false">
+        <span data-en>Fixed IA</span>
+        <span data-vi>IA đã sửa</span>
+      </button>
+    </div>
+
+    <div class="nhom-tuy-chon">
+      <label class="cong-tac">
+        <input type="checkbox" id="opt-group">
+        <span data-en>Group by user task (5 + 2 utility)</span>
+        <span data-vi>Gom theo tác vụ (5 chính + 2 tiện ích)</span>
+      </label>
+      <label class="cong-tac">
+        <input type="checkbox" id="opt-labels">
+        <span data-en>Plain 1-2 word labels</span>
+        <span data-vi>Nhãn rõ 1 đến 2 từ</span>
+      </label>
+      <label class="cong-tac">
+        <input type="checkbox" id="opt-cues">
+        <span data-en>Active state and breadcrumbs</span>
+        <span data-vi>Trạng thái chọn và breadcrumb</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="nhiem-vu">
+    <div class="nhiem-vu-chon" role="group" aria-label="Findability tasks">
+      <span class="nhiem-vu-nhan">
+        <span data-en>Find this feature:</span>
+        <span data-vi>Thử tìm tính năng:</span>
+      </span>
+      <button type="button" class="nut-nv" data-task="invoice" aria-pressed="true">
+        <span data-en>PDF Invoice</span>
+        <span data-vi>Hoá đơn PDF</span>
+      </button>
+      <button type="button" class="nut-nv" data-task="apikeys" aria-pressed="false">
+        <span data-en>API Keys</span>
+        <span data-vi>Khoá API</span>
+      </button>
+      <button type="button" class="nut-nv" data-task="alerts" aria-pressed="false">
+        <span data-en>Email Alerts</span>
+        <span data-vi>Thông báo email</span>
+      </button>
+    </div>
+    <div class="bo-dem">
+      <span id="dem-click"></span>
+      <button type="button" id="dat-lai-click">
+        <span data-en>Reset path</span>
+        <span data-vi>Thử lại</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mo-hinh-app" id="vung-app"></div>
+  <div id="ket-qua-tim" class="ket" role="status" aria-live="polite"></div>
+
+  <div class="chi-so-luoi" id="chi-so-luoi"></div>
+  <div id="nhan-xet-ia" class="ket"></div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-thu-thach">
+  <h2 id="tieu-de-thu-thach">
+    <span data-en>Auto-graded challenge: card sort and label fix</span>
+    <span data-vi>Thử thách tự chấm: phân loại thẻ và sửa nhãn</span>
+  </h2>
+  <p class="phu">
+    <span data-en>Assign each of the 8 portal features to the primary domain users expect first, then pick a clear replacement for a vague legacy menu item.</span>
+    <span data-vi>Xếp 8 tính năng của cổng học tập vào nhóm chính mà người dùng sẽ tìm trước tiên, rồi chọn nhãn rõ nghĩa thay cho một mục menu cũ mơ hồ.</span>
+  </p>
+
+  <div class="cuon">
+    <table class="bang-the">
+      <thead>
+        <tr>
+          <th><span data-en>Feature card</span><span data-vi>Thẻ tính năng</span></th>
+          <th><span data-en>Primary group</span><span data-vi>Nhóm chính</span></th>
+          <th><span data-en>Check</span><span data-vi>Kết quả</span></th>
+        </tr>
+      </thead>
+      <tbody id="than-thu-thach"></tbody>
+    </table>
+  </div>
+
+  <div class="nhan-lua-chon">
+    <fieldset>
+      <legend>
+        <span data-en>Replace vague menu item "Misc &gt; Proc_04" (lets users download a PDF receipt):</span>
+        <span data-vi>Chọn nhãn thay cho mục mơ hồ "Misc &gt; Proc_04" (cho phép tải biên lai PDF):</span>
+      </legend>
+      <div class="radio-hang" id="lua-chon-nhan">
+        <label class="radio-muc">
+          <input type="radio" name="label-fix" value="bad1">
+          <span data-en>System parameters</span>
+          <span data-vi>Tham số hệ thống</span>
+        </label>
+        <label class="radio-muc">
+          <input type="radio" name="label-fix" value="good">
+          <span data-en>Invoices</span>
+          <span data-vi>Hoá đơn</span>
+        </label>
+        <label class="radio-muc">
+          <input type="radio" name="label-fix" value="bad2">
+          <span data-en>Legacy ledger dump</span>
+          <span data-vi>Xuất sổ cái cũ</span>
+        </label>
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="hanh-dong-cham">
+    <button type="button" class="chinh" id="nut-cham">
+      <span data-en>Grade my IA</span>
+      <span data-vi>Chấm bài</span>
+    </button>
+    <button type="button" id="nut-lam-lai">
+      <span data-en>Reset</span>
+      <span data-vi>Làm lại</span>
+    </button>
+    <button type="button" id="nut-dap-an">
+      <span data-en>Show reference solution</span>
+      <span data-vi>Xem đáp án gợi ý</span>
+    </button>
+  </div>
+  <div id="ket-qua-cham" class="ket" role="status" aria-live="polite" hidden></div>
+</section>
+</main>
+
+<script>
+(() => {
+  const state = {
+    grouped: false,
+    plainLabels: false,
+    cues: false,
+    taskId: 'invoice',
+    path: [],
+    clicks: 0,
+    found: false,
+    foundClicks: 0,
+    foundDepth: 0,
+    graded: false,
+    answers: {},
+    labelChoice: ''
+  };
+
+  const VAGUE = new Set([
+    'Entities', 'Misc', 'More', 'System', 'Parameters', 'Legacy', 'CSV Dump'
+  ]);
+
+  const fmt = (n, digits = 0) =>
+    Number(n).toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits
+    });
+
+  const TASKS = {
+    invoice: {
+      id: 'invoice',
+      en: 'Export PDF Invoice',
+      vi: 'Xuất hoá đơn PDF'
+    },
+    apikeys: {
+      id: 'apikeys',
+      en: 'Manage API Keys',
+      vi: 'Quản lý khoá API'
+    },
+    alerts: {
+      id: 'alerts',
+      en: 'Change Email Notifications',
+      vi: 'Đổi thông báo email'
+    }
+  };
+
+  function buildTree() {
+    const p = state.plainLabels;
+    const L = (vagueEn, vagueVi, plainEn, plainVi) => {
+      const en = p ? plainEn : vagueEn;
+      return {
+        en,
+        vi: p ? plainVi : vagueVi,
+        vague: VAGUE.has(en)
+      };
+    };
+
+    if (!state.grouped) {
+      return {
+        primary: [
+          { id: 'home', ...L('Home', 'Trang chủ', 'Dashboard', 'Tổng quan') },
+          {
+            id: 'modules',
+            ...L('Modules', 'Mô-đun', 'Courses', 'Khoá học'),
+            children: [
+              { id: 'catalog', ...L('Catalog', 'Danh mục', 'Catalog', 'Danh mục') },
+              { id: 'enroll', ...L('Enrollments', 'Ghi danh', 'Enrollments', 'Ghi danh') }
+            ]
+          },
+          {
+            id: 'entities',
+            ...L('Entities', 'Thực thể', 'People', 'Nhân sự'),
+            children: [
+              { id: 'students', ...L('Students', 'Sinh viên', 'Students', 'Sinh viên') },
+              { id: 'instructors', ...L('Instructors', 'Giảng viên', 'Instructors', 'Giảng viên') }
+            ]
+          },
+          {
+            id: 'tx',
+            ...L('Transactions', 'Giao dịch', 'Billing', 'Thanh toán'),
+            children: [
+              {
+                id: 'ledger',
+                ...L('Ledger', 'Sổ cái', 'Invoices', 'Hoá đơn'),
+                children: [
+                  {
+                    id: 'legacy',
+                    ...L('Legacy', 'Bản cũ', 'Archive', 'Lưu trữ'),
+                    children: [
+                      { id: 'invoice', task: 'invoice', ...L('Export PDF Invoice', 'Xuất hoá đơn PDF', 'PDF Invoices', 'Hoá đơn PDF') }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'sys',
+            ...L('System', 'Hệ thống', 'Settings', 'Cài đặt'),
+            children: [
+              {
+                id: 'params',
+                ...L('Parameters', 'Tham số', 'Developers', 'Nhà phát triển'),
+                children: [
+                  {
+                    id: 'sec',
+                    ...L('Security', 'Bảo mật', 'Credentials', 'Thông tin xác thực'),
+                    children: [
+                      { id: 'apikeys', task: 'apikeys', ...L('API Keys', 'Khoá API', 'API Keys', 'Khoá API') }
+                    ]
+                  }
+                ]
+              },
+              {
+                id: 'prefs',
+                ...L('Preferences', 'Tuỳ chọn', 'Notifications', 'Thông báo'),
+                children: [
+                  { id: 'alerts', task: 'alerts', ...L('Email Alerts', 'Cảnh báo email', 'Email Notifications', 'Thông báo email') }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'misc',
+            ...L('Misc', 'Khác', 'Resources', 'Tài nguyên'),
+            children: [
+              { id: 'certs', ...L('Certificates', 'Chứng chỉ', 'Certificates', 'Chứng chỉ') },
+              { id: 'help', ...L('Help Desk', 'Bàn hỗ trợ', 'Help', 'Trợ giúp') }
+            ]
+          },
+          { id: 'reports', ...L('Reports', 'Báo cáo', 'Reports', 'Báo cáo') },
+          {
+            id: 'tools',
+            ...L('Tools', 'Công cụ', 'Exports', 'Xuất dữ liệu'),
+            children: [
+              { id: 'csv', ...L('CSV Dump', 'Xuất CSV thô', 'CSV Export', 'Xuất CSV') }
+            ]
+          },
+          {
+            id: 'more',
+            ...L('More', 'Thêm', 'Admin', 'Quản trị'),
+            children: [
+              { id: 'roles', ...L('Team Roles', 'Vai trò nhóm', 'Team Roles', 'Vai trò nhóm') },
+              { id: 'profile', ...L('Account Profile', 'Hồ sơ tài khoản', 'Profile', 'Hồ sơ') }
+            ]
+          }
+        ],
+        utility: []
+      };
+    }
+
+    return {
+      primary: [
+        { id: 'home', ...L('Home', 'Trang chủ', 'Dashboard', 'Tổng quan') },
+        {
+          id: 'courses',
+          ...L('Modules', 'Mô-đun', 'Courses', 'Khoá học'),
+          children: [
+            { id: 'catalog', ...L('Catalog', 'Danh mục', 'Catalog', 'Danh mục') },
+            { id: 'enroll', ...L('Enrollments', 'Ghi danh', 'Enrollments', 'Ghi danh') },
+            { id: 'certs', ...L('Certificates', 'Chứng chỉ', 'Certificates', 'Chứng chỉ') }
+          ]
+        },
+        {
+          id: 'people',
+          ...L('Entities', 'Thực thể', 'People', 'Nhân sự'),
+          children: [
+            { id: 'students', ...L('Students', 'Sinh viên', 'Students', 'Sinh viên') },
+            { id: 'instructors', ...L('Instructors', 'Giảng viên', 'Instructors', 'Giảng viên') },
+            { id: 'roles', ...L('Team Roles', 'Vai trò nhóm', 'Team Roles', 'Vai trò nhóm') }
+          ]
+        },
+        {
+          id: 'billing',
+          ...L('Transactions', 'Giao dịch', 'Billing', 'Thanh toán'),
+          children: [
+            { id: 'invoice', task: 'invoice', ...L('Legacy', 'Bản cũ', 'Invoices', 'Hoá đơn') },
+            { id: 'reports', ...L('Reports', 'Báo cáo', 'Reports', 'Báo cáo') }
+          ]
+        },
+        {
+          id: 'dev',
+          ...L('System', 'Hệ thống', 'Developers', 'Nhà phát triển'),
+          children: [
+            { id: 'apikeys', task: 'apikeys', ...L('Parameters', 'Tham số', 'API Keys', 'Khoá API') },
+            { id: 'csv', ...L('CSV Dump', 'Xuất CSV thô', 'CSV Export', 'Xuất CSV') }
+          ]
+        }
+      ],
+      utility: [
+        {
+          id: 'account',
+          ...L('More', 'Thêm', 'Account', 'Tài khoản'),
+          children: [
+            { id: 'profile', ...L('Account Profile', 'Hồ sơ tài khoản', 'Profile', 'Hồ sơ') },
+            { id: 'alerts', task: 'alerts', ...L('Preferences', 'Tuỳ chọn', 'Notifications', 'Thông báo') }
+          ]
+        },
+        { id: 'help', ...L('Misc', 'Khác', 'Help', 'Trợ giúp') }
+      ]
+    };
+  }
+
+  function computeMetrics(tree) {
+    const depths = [];
+    let totalNodes = 0;
+    let vagueCount = 0;
+    function walk(nodes, d) {
+      for (const n of nodes) {
+        totalNodes++;
+        if (n.vague) vagueCount++;
+        if (!n.children || !n.children.length) depths.push(d);
+        else walk(n.children, d + 1);
+      }
+    }
+    walk(tree.primary, 1);
+    walk(tree.utility, 1);
+    const primaryCount = tree.primary.length;
+    const maxDepth = Math.max(...depths);
+    const avgDepth = depths.reduce((a, b) => a + b, 0) / depths.length;
+    const buried = depths.filter((d) => d >= 3).length;
+    const hick = Math.log2(primaryCount + 1);
+    const clarity = Math.round(((totalNodes - vagueCount) / totalNodes) * 100);
+    return { primaryCount, utilCount: tree.utility.length, maxDepth, avgDepth, buried, hick, vagueCount, clarity };
+  }
+
+  function findPathNodes(tree, pathIds) {
+    const out = [];
+    let pool = [...tree.primary, ...tree.utility];
+    for (const id of pathIds) {
+      const match = pool.find((n) => n.id === id);
+      if (!match) break;
+      out.push(match);
+      pool = match.children || [];
+    }
+    return out;
+  }
+
+  function nodeLabel(n) {
+    return UX.lang === 'vi' ? n.vi : n.en;
+  }
+
+  function resetNavigation() {
+    const tree = buildTree();
+    state.path = [tree.primary[0].id];
+    state.clicks = 0;
+    state.found = false;
+    state.foundClicks = 0;
+    state.foundDepth = 0;
+  }
+
+  function navigateTo(newPath) {
+    const tree = buildTree();
+    const nodes = findPathNodes(tree, newPath);
+    if (!nodes.length) return;
+    state.path = nodes.map((n) => n.id);
+    state.clicks++;
+    const last = nodes[nodes.length - 1];
+    if (!state.found && last.task === state.taskId) {
+      state.found = true;
+      state.foundClicks = state.clicks;
+      state.foundDepth = nodes.length;
+    }
+    render();
+  }
+
+  function syncPresets() {
+    const isBroken = !state.grouped && !state.plainLabels && !state.cues;
+    const isFixed = state.grouped && state.plainLabels && state.cues;
+    UX.$('#che-do-hong').setAttribute('aria-pressed', String(isBroken));
+    UX.$('#che-do-sua').setAttribute('aria-pressed', String(isFixed));
+    UX.$('#opt-group').checked = state.grouped;
+    UX.$('#opt-labels').checked = state.plainLabels;
+    UX.$('#opt-cues').checked = state.cues;
+  }
+
+  function renderApp(tree) {
+    const container = UX.$('#vung-app');
+    const hadFocus = container.contains(document.activeElement);
+    const focusKey = hadFocus ? (document.activeElement.dataset.navKey || '') : '';
+    let activeNodes = findPathNodes(tree, state.path);
+    if (!activeNodes.length) {
+      state.path = [tree.primary[0].id];
+      activeNodes = findPathNodes(tree, state.path);
+    }
+    const topNode = activeNodes[0];
+    const currentNode = activeNodes[activeNodes.length - 1];
+    const showCues = state.cues;
+
+    container.innerHTML = '';
+
+    // Header row (Primary + Utility)
+    const header = document.createElement('div');
+    header.className = 'app-dau';
+
+    const navPrimary = document.createElement('nav');
+    navPrimary.className = 'app-nav' + (!state.grouped && !showCues ? ' xau-phang' : '');
+    navPrimary.setAttribute('aria-label', UX.t('Simulated primary navigation', 'Điều hướng chính mô phỏng'));
+    for (const item of tree.primary) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.navKey = `primary:${item.id}`;
+      btn.textContent = nodeLabel(item);
+      if (showCues && topNode.id === item.id) {
+        btn.setAttribute('aria-current', activeNodes.length === 1 ? 'page' : 'true');
+      }
+      btn.addEventListener('click', () => navigateTo([item.id]));
+      navPrimary.appendChild(btn);
+    }
+    header.appendChild(navPrimary);
+
+    if (tree.utility.length) {
+      const navUtil = document.createElement('nav');
+      navUtil.className = 'app-nav tien-ich';
+      navUtil.setAttribute('aria-label', UX.t('Simulated utility navigation', 'Điều hướng tiện ích mô phỏng'));
+      for (const item of tree.utility) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.navKey = `util:${item.id}`;
+        btn.textContent = nodeLabel(item);
+        if (showCues && topNode.id === item.id) {
+          btn.setAttribute('aria-current', activeNodes.length === 1 ? 'page' : 'true');
+        }
+        btn.addEventListener('click', () => navigateTo([item.id]));
+        navUtil.appendChild(btn);
+      }
+      header.appendChild(navUtil);
+    }
+    container.appendChild(header);
+
+    // Secondary tabs (shown when grouped and topNode has children)
+    if (state.grouped && topNode.children && topNode.children.length) {
+      const navSec = document.createElement('nav');
+      navSec.className = 'app-phu';
+      navSec.setAttribute('aria-label', UX.t('Simulated secondary navigation', 'Điều hướng phụ mô phỏng'));
+      for (const child of topNode.children) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.navKey = `sec:${child.id}`;
+        btn.textContent = nodeLabel(child);
+        if (showCues && activeNodes[1] && activeNodes[1].id === child.id) {
+          btn.setAttribute('aria-current', activeNodes.length === 2 ? 'page' : 'true');
+        }
+        btn.addEventListener('click', () => navigateTo([topNode.id, child.id]));
+        navSec.appendChild(btn);
+      }
+      container.appendChild(navSec);
+    }
+
+    // Breadcrumb trail (when cues on and depth >= 3)
+    if (showCues && activeNodes.length >= 3) {
+      const bc = document.createElement('nav');
+      bc.className = 'breadcrumb';
+      bc.setAttribute('aria-label', UX.t('Breadcrumb', 'Đường dẫn phân cấp'));
+      activeNodes.forEach((n, idx) => {
+        if (idx > 0) {
+          const sep = document.createElement('span');
+          sep.textContent = '/';
+          sep.setAttribute('aria-hidden', 'true');
+          bc.appendChild(sep);
+        }
+        if (idx < activeNodes.length - 1) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.navKey = `bc:${n.id}`;
+          b.textContent = nodeLabel(n);
+          b.addEventListener('click', () => navigateTo(activeNodes.slice(0, idx + 1).map((x) => x.id)));
+          bc.appendChild(b);
+        } else {
+          const cur = document.createElement('span');
+          cur.textContent = nodeLabel(n);
+          cur.setAttribute('aria-current', 'page');
+          bc.appendChild(cur);
+        }
+      });
+      container.appendChild(bc);
+    }
+
+    // Body area inside preview
+    const body = document.createElement('div');
+    body.className = 'app-than';
+    const title = document.createElement('h3');
+    title.tabIndex = -1;
+    title.textContent = nodeLabel(currentNode);
+    body.appendChild(title);
+
+    const desc = document.createElement('p');
+    desc.className = 'phu';
+    const hasChildren = currentNode.children && currentNode.children.length > 0;
+    if (currentNode.task === state.taskId) {
+      desc.textContent = UX.t(
+        'Target screen reached. This is where the user completes the task.',
+        'Đã tới đúng màn hình đích. Đây là nơi người dùng thực hiện tác vụ.'
+      );
+    } else if (hasChildren && !(state.grouped && activeNodes.length === 1)) {
+      desc.textContent = UX.t(
+        'Select a sub-section below to keep digging into this branch:',
+        'Chọn mục con bên dưới để đi tiếp sâu hơn trong nhánh này:'
+      );
+    } else if (hasChildren && state.grouped && activeNodes.length === 1) {
+      desc.textContent = UX.t(
+        'Use the secondary tabs above to switch between sub-views in this domain.',
+        'Dùng hàng tab phụ ngay phía trên để chuyển nhanh giữa các mục con trong phân hệ này.'
+      );
+    } else {
+      desc.textContent = UX.t(
+        'Leaf page. Not the target feature yet; try another section.',
+        'Trang cuối nhánh. Chưa phải tính năng bạn đang tìm, hãy thử phân hệ khác.'
+      );
+    }
+    body.appendChild(desc);
+
+    let firstChildBtn = null;
+    if (hasChildren && !(state.grouped && activeNodes.length === 1)) {
+      const list = document.createElement('div');
+      list.className = 'danh-sach-con';
+      for (const child of currentNode.children) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.navKey = `child:${child.id}`;
+        btn.textContent = nodeLabel(child) + (child.children && child.children.length ? ' >' : '');
+        btn.addEventListener('click', () => navigateTo([...state.path, child.id]));
+        if (!firstChildBtn) firstChildBtn = btn;
+        list.appendChild(btn);
+      }
+      body.appendChild(list);
+    }
+
+    container.appendChild(body);
+
+    if (hadFocus) {
+      const navButtons = [...container.querySelectorAll('[data-nav-key]')];
+      const exact = focusKey && navButtons.find((el) => el.dataset.navKey === focusKey);
+      if (exact) {
+        exact.focus();
+      } else if (firstChildBtn) {
+        firstChildBtn.focus();
+      } else {
+        title.focus();
+      }
+    }
+
+    // Click counter & status banner
+    const taskName = UX.lang === 'vi' ? TASKS[state.taskId].vi : TASKS[state.taskId].en;
+    UX.$('#dem-click').innerHTML =
+      UX.t('Clicks: ', 'Số cú bấm: ') + `<span class="so">${fmt(state.clicks)}</span> · ` +
+      UX.t('Depth: ', 'Độ sâu: ') + `<span class="so">${fmt(activeNodes.length)}</span>`;
+
+    const statusBox = UX.$('#ket-qua-tim');
+    if (state.found) {
+      statusBox.className = state.foundClicks <= 2 ? 'ket' : 'ket luu-y';
+      statusBox.textContent = state.foundClicks <= 2
+        ? UX.t(
+            `Found "${taskName}" in ${fmt(state.foundClicks)} clicks (depth ${fmt(state.foundDepth)}). Clear path and zero guesswork.`,
+            `Đã tìm thấy "${taskName}" sau ${fmt(state.foundClicks)} cú bấm (độ sâu ${fmt(state.foundDepth)}). Đường đi gọn, không phải đoán mò.`
+          )
+        : UX.t(
+            `Found "${taskName}" in ${fmt(state.foundClicks)} clicks (depth ${fmt(state.foundDepth)}).`,
+            `Đã tìm thấy "${taskName}" sau ${fmt(state.foundClicks)} cú bấm (độ sâu ${fmt(state.foundDepth)}).`
+          );
+    } else {
+      statusBox.className = 'ket luu-y';
+      statusBox.textContent = UX.t(
+        `Current mission: click the menus above to find "${taskName}".`,
+        `Nhiệm vụ hiện tại: bấm vào các menu phía trên để tìm "${taskName}".`
+      );
+    }
+  }
+
+  function renderMetrics(m) {
+    const grid = UX.$('#chi-so-luoi');
+    const items = [
+      {
+        label: UX.t('Primary items', 'Mục điều hướng chính'),
+        val: `${fmt(m.primaryCount)} (+${fmt(m.utilCount)} ${UX.t('util', 'tiện ích')})`,
+        hint: UX.t('Target: 5 to 7 primary', 'Mục tiêu: 5 đến 7 mục'),
+        ok: m.primaryCount >= 5 && m.primaryCount <= 7
+      },
+      {
+        label: UX.t('Maximum depth', 'Độ sâu tối đa'),
+        val: `${fmt(m.maxDepth)}`,
+        hint: UX.t('Target: 3 levels or fewer', 'Mục tiêu: tối đa 3 cấp'),
+        ok: m.maxDepth <= 3
+      },
+      {
+        label: UX.t('Avg depth (14 tasks)', 'Độ sâu TB (14 tác vụ)'),
+        val: fmt(m.avgDepth, 2),
+        hint: UX.t('Lower means faster access', 'Càng thấp càng dễ tìm'),
+        ok: m.avgDepth <= 2.0
+      },
+      {
+        label: UX.t('Hick index log2(n+1)', 'Chỉ số Hick log2(n+1)'),
+        val: fmt(m.hick, 2),
+        hint: UX.t('Rough top-bar estimate (n = primary)', 'Ước lượng thô thanh chính (n = mục chính)'),
+        ok: m.hick <= 3.0
+      },
+      {
+        label: UX.t('Vague labels', 'Nhãn mơ hồ'),
+        val: `${fmt(m.vagueCount)}`,
+        hint: UX.t(`Target: 0 (${fmt(m.clarity)}% clear)`, `Mục tiêu: 0 (rõ ${fmt(m.clarity)}%)`),
+        ok: m.vagueCount === 0
+      }
+    ];
+    grid.innerHTML = items.map((x) => `
+      <div class="chi-so ${x.ok ? 'dat' : 'loi'}">
+        <span class="chi-so-ten">${x.label}</span>
+        <span class="so chi-so-gia-tri">${x.val}</span>
+        <span class="chi-so-goi-y">${x.hint}</span>
+      </div>
+    `).join('');
+
+    const verdict = UX.$('#nhan-xet-ia');
+    const allPass = m.primaryCount <= 7 && m.maxDepth <= 3 && m.vagueCount === 0 && state.cues;
+    if (allPass) {
+      verdict.className = 'ket';
+      verdict.textContent = UX.t(
+        'Pass: 5 primary domains, 2 utility links, max depth 2, zero vague labels, and visible active orientation.',
+        'Đạt: 5 phân hệ chính, 2 mục tiện ích, độ sâu tối đa 2, không còn nhãn mơ hồ và có dấu hiệu định hướng rõ ràng.'
+      );
+    } else {
+      const issues = [];
+      if (m.primaryCount > 7) issues.push(UX.t(`${fmt(m.primaryCount)} competing top items`, `${fmt(m.primaryCount)} mục tranh nhau trên thanh chính`));
+      if (m.maxDepth > 3) issues.push(UX.t(`${fmt(m.buried)} features buried at depth 3+`, `${fmt(m.buried)} tính năng bị chôn sâu từ cấp 3`));
+      if (m.vagueCount > 0) issues.push(UX.t(`${fmt(m.vagueCount)} vague internal labels remain`, `còn ${fmt(m.vagueCount)} nhãn mơ hồ nội bộ`));
+      if (!state.cues) issues.push(UX.t('no active-state cue or depth-3+ breadcrumbs', 'thiếu dấu hiệu trang hiện tại và breadcrumb từ cấp 3'));
+      verdict.className = 'ket hong';
+      verdict.textContent = UX.t('Issues detected: ', 'Vấn đề phát hiện: ') + issues.join('; ') + '.';
+    }
+  }
+
+  // Challenge data
+  const CHALLENGE_CARDS = [
+    { id: 'c1', en: 'Course catalog', vi: 'Danh mục khoá học', accept: ['Courses'], tipEn: 'Users look for classes under Courses.', tipVi: 'Người dùng tìm danh sách môn trong Khoá học.' },
+    { id: 'c2', en: 'Download PDF invoice', vi: 'Tải hoá đơn PDF', accept: ['Billing'], tipEn: 'Receipts and invoices belong in Billing.', tipVi: 'Hoá đơn và biên lai nằm trong Thanh toán.' },
+    { id: 'c3', en: 'Change password', vi: 'Đổi mật khẩu', accept: ['Account'], tipEn: 'Personal login security lives in Account.', tipVi: 'Bảo mật đăng nhập cá nhân nằm trong Tài khoản.' },
+    { id: 'c4', en: 'Student roster', vi: 'Danh sách sinh viên', accept: ['People'], tipEn: 'Lists of learners belong under People.', tipVi: 'Danh sách người học nằm trong Nhân sự.' },
+    { id: 'c5', en: 'Course certificates', vi: 'Chứng chỉ khoá học', accept: ['Courses'], tipEn: 'Most testers expect certificates next to Courses.', tipVi: 'Phần lớn người thử tìm chứng chỉ ngay trong Khoá học.' },
+    { id: 'c6', en: 'Team permissions', vi: 'Phân quyền nhóm', accept: ['People'], tipEn: 'Roles and member access belong under People.', tipVi: 'Vai trò và quyền thành viên nằm trong Nhân sự.' },
+    { id: 'c7', en: 'Saved credit card', vi: 'Thẻ thanh toán đã lưu', accept: ['Billing'], tipEn: 'Payment methods belong in Billing.', tipVi: 'Phương thức thanh toán nằm trong Thanh toán.' },
+    { id: 'c8', en: 'Billing alerts', vi: 'Thông báo hoá đơn', accept: ['Billing', 'Account'], tipEn: 'Either Billing or Account works; cross-link the other.', tipVi: 'Thanh toán hoặc Tài khoản đều hợp lý, hãy đặt liên kết chéo cho bên còn lại.' }
+  ];
+
+  const BUCKETS = [
+    { value: '', en: '-- Choose group --', vi: '-- Chọn nhóm --' },
+    { value: 'Courses', en: 'Courses', vi: 'Khoá học' },
+    { value: 'People', en: 'People', vi: 'Nhân sự' },
+    { value: 'Billing', en: 'Billing', vi: 'Thanh toán' },
+    { value: 'Account', en: 'Account', vi: 'Tài khoản' }
+  ];
+
+  const challengeRows = new Map();
+
+  function renderChallenge() {
+    const tbody = UX.$('#than-thu-thach');
+    if (!challengeRows.size) {
+      for (const card of CHALLENGE_CARDS) {
+        const tr = document.createElement('tr');
+        const tdName = document.createElement('td');
+        const tdSel = document.createElement('td');
+        const sel = document.createElement('select');
+        const options = BUCKETS.map((b) => {
+          const opt = document.createElement('option');
+          opt.value = b.value;
+          sel.appendChild(opt);
+          return opt;
+        });
+        sel.addEventListener('change', () => {
+          state.answers[card.id] = sel.value;
+          if (state.graded) renderChallenge();
+        });
+        tdSel.appendChild(sel);
+        const tdRes = document.createElement('td');
+        tr.append(tdName, tdSel, tdRes);
+        tbody.appendChild(tr);
+        challengeRows.set(card.id, { tdName, sel, options, tdRes });
+      }
+    }
+
+    for (const card of CHALLENGE_CARDS) {
+      const { tdName, sel, options, tdRes } = challengeRows.get(card.id);
+      const label = UX.lang === 'vi' ? card.vi : card.en;
+      tdName.textContent = label;
+      sel.setAttribute('aria-label', label);
+      BUCKETS.forEach((b, idx) => {
+        options[idx].textContent = UX.lang === 'vi' ? b.vi : b.en;
+      });
+      sel.value = state.answers[card.id] || '';
+
+      tdRes.className = 'trang-thai-the';
+      if (state.graded) {
+        const chosen = state.answers[card.id] || '';
+        const ok = card.accept.includes(chosen);
+        tdRes.classList.add(ok ? 'ok' : 'sai');
+        if (ok) {
+          tdRes.textContent = card.id === 'c8'
+            ? UX.t('Pass (cross-link other)', 'Đúng (nhớ liên kết chéo)')
+            : UX.t('Pass', 'Đúng');
+        } else {
+          tdRes.textContent = UX.lang === 'vi' ? card.tipVi : card.tipEn;
+        }
+      } else {
+        tdRes.textContent = '';
+      }
+    }
+
+    // Sync radio
+    UX.$$('input[name="label-fix"]').forEach((r) => {
+      r.checked = r.value === state.labelChoice;
+    });
+
+    const box = UX.$('#ket-qua-cham');
+    if (!state.graded) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    let score = 0;
+    for (const card of CHALLENGE_CARDS) {
+      if (card.accept.includes(state.answers[card.id] || '')) score++;
+    }
+    const labelOk = state.labelChoice === 'good';
+    if (labelOk) score++;
+    const total = CHALLENGE_CARDS.length + 1;
+    const pct = Math.round((score / total) * 100);
+    box.className = score === total ? 'ket' : 'ket hong';
+    if (score === total) {
+      box.textContent = UX.t(
+        `Score: ${fmt(score)}/${fmt(total)} (${fmt(pct)}%). Clean mental-model grouping and plain labeling.`,
+        `Điểm: ${fmt(score)}/${fmt(total)} (${fmt(pct)}%). Gom nhóm đúng mô hình tư duy người dùng và chọn nhãn rõ nghĩa.`
+      );
+    } else {
+      const extra = labelOk
+        ? ''
+        : UX.t(' Also replace "Misc > Proc_04" with "Invoices".', ' Ngoài ra hãy đổi "Misc > Proc_04" thành "Hoá đơn".');
+      box.textContent = UX.t(
+        `Score: ${fmt(score)}/${fmt(total)} (${fmt(pct)}%). Review the highlighted rows above.${extra}`,
+        `Điểm: ${fmt(score)}/${fmt(total)} (${fmt(pct)}%). Xem lại các dòng báo chưa đúng ở trên.${extra}`
+      );
+    }
+  }
+
+  function render() {
+    syncPresets();
+    const tree = buildTree();
+    renderApp(tree);
+    renderMetrics(computeMetrics(tree));
+    renderChallenge();
+  }
+
+  // Event bindings
+  addEventListener('DOMContentLoaded', () => {
+    UX.$('#che-do-hong').addEventListener('click', () => {
+      state.grouped = false;
+      state.plainLabels = false;
+      state.cues = false;
+      resetNavigation();
+      render();
+    });
+    UX.$('#che-do-sua').addEventListener('click', () => {
+      state.grouped = true;
+      state.plainLabels = true;
+      state.cues = true;
+      resetNavigation();
+      render();
+    });
+    UX.$('#opt-group').addEventListener('change', (e) => {
+      state.grouped = e.target.checked;
+      resetNavigation();
+      render();
+    });
+    UX.$('#opt-labels').addEventListener('change', (e) => {
+      state.plainLabels = e.target.checked;
+      render();
+    });
+    UX.$('#opt-cues').addEventListener('change', (e) => {
+      state.cues = e.target.checked;
+      render();
+    });
+
+    UX.$$('.nut-nv').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.taskId = btn.dataset.task;
+        UX.$$('.nut-nv').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        resetNavigation();
+        render();
+      });
+    });
+
+    UX.$('#dat-lai-click').addEventListener('click', () => {
+      resetNavigation();
+      render();
+    });
+
+    UX.$$('input[name="label-fix"]').forEach((r) => {
+      r.addEventListener('change', () => {
+        state.labelChoice = r.value;
+        if (state.graded) renderChallenge();
+      });
+    });
+
+    UX.$('#nut-cham').addEventListener('click', () => {
+      state.graded = true;
+      renderChallenge();
+    });
+
+    UX.$('#nut-lam-lai').addEventListener('click', () => {
+      state.answers = {};
+      state.labelChoice = '';
+      state.graded = false;
+      renderChallenge();
+    });
+
+    UX.$('#nut-dap-an').addEventListener('click', () => {
+      for (const card of CHALLENGE_CARDS) {
+        state.answers[card.id] = card.accept[0];
+      }
+      state.labelChoice = 'good';
+      state.graded = true;
+      renderChallenge();
+    });
+
+    resetNavigation();
+    UX.khiDoiTieng(render);
+    render();
+  });
+})();
+</script>
+</body></html>

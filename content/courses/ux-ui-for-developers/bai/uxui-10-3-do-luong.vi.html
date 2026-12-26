@@ -1,0 +1,263 @@
+<span class="eyebrow">Chương 10 · Bài 10.3</span>
+<h2>Đo UX: tỉ lệ hoàn thành, thời gian, SUS và analytics</h2>
+<p class="lead">Học xong bài này, bạn chấm được buổi kiểm thử bằng tỉ lệ hoàn thành và trung vị thời gian, tính điểm System Usability Scale (SUS, thang đo độ khả dụng hệ thống) bằng JavaScript, dựng phễu chuyển đổi và biết khi nào A/B test đủ mẫu để tin. Thiếu số đo gốc, câu "thấy thoáng hơn" không chứng minh bản sửa hiệu quả.</p>
+
+<h3>Cảnh quen thuộc: "thấy thoáng hơn" đụng lưu lượng thật</h3>
+<p>Hình dung nhóm bạn vừa sửa trang thanh toán gói Pro và ai duyệt cũng khen gọn. Một tuần sau, analytics báo 2.400 người mở trang giá, 540 người vào biểu mẫu thanh toán nhưng chỉ 216 người trả tiền: 60% bỏ ở bước cuối. Cả nhóm sót lỗi vì đã quá quen chỗ bấm.</p>
+<p>Ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">Bài 10.1</a> và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-2-phan-tich">Bài 10.2</a>, test năm người cho biết <em>vì sao</em> khách vấp. Số liệu định lượng bù nửa còn lại: họ rớt <em>ở đâu</em>, thiệt hại <em>cỡ nào</em> và bản sửa có hiệu quả không.</p>
+
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Chỉ ở đâu</span><span class="lz-d">Phễu khoanh bước rớt nặng nhất (60% rời trang thanh toán).</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Xem vì sao</span><span class="lz-d">Test năm người tìm đúng nút thắt giao diện phía sau cú rớt.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Sửa có mục tiêu</span><span class="lz-d">Sửa phần hỏng gắn với một giả thuyết và một chỉ số rõ.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Kiểm chứng</span><span class="lz-d">So tỉ lệ hoàn thành, trung vị thời gian, SUS, phễu hay A/B với mốc cũ.</span></div>
+</div>
+
+<h3>Bước 1: tỉ lệ hoàn thành tác vụ và thời gian thao tác</h3>
+<p><strong>Tỉ lệ hoàn thành (task success rate)</strong> chấm chặt bằng <code>1</code> khi tự làm xong và <code>0</code> khi thất bại. Chấm thành phần cho <code>0,5</code> với ca xong sau khi đi vòng nhỏ hay cần gợi ý. Giữ cùng một luật trước và sau sửa.</p>
+<p><strong>Thời gian thao tác (time on task)</strong> có hai bẫy. Trước hết, <strong>loại ca thất bại</strong> để người bỏ cuộc lúc 19 giây không làm màn hình hỏng trông nhanh hơn. Thứ hai, dùng <strong>trung vị (median)</strong> hoặc <strong>trung bình nhân (geometric mean)</strong> (căn bậc <em>n</em> của tích <em>n</em> thời gian) thay trung bình cộng. Giống tính thu nhập ở bàn cà phê mười người khi một tỉ phú ghé ngồi: trung bình cộng vọt lên, còn thu nhập người ở giữa vẫn phản ánh mặt bằng chung.</p>
+<p>Cỡ mẫu cũng quan trọng. Test với năm người đủ tốt để phát hiện các lỗi lớn, nhưng 4/5 (80%) trên nhóm nhỏ đó mang sai số rất rộng, như nếm năm quả dâu để đoán cả sọt. Để báo phần trăm chuẩn, Nielsen Norman Group khuyến nghị cỡ 20 tới 40 người:</p>
+<pre><code class="language-js">const sessions = [
+  { user: 'U01', status: 'pass', seconds: 34 }, { user: 'U02', status: 'pass', seconds: 41 },
+  { user: 'U03', status: 'pass', seconds: 38 }, { user: 'U04', status: 'partial', seconds: 67 },
+  { user: 'U05', status: 'pass', seconds: 45 }, { user: 'U06', status: 'fail', seconds: 19 },
+  { user: 'U07', status: 'pass', seconds: 39 }, { user: 'U08', status: 'pass', seconds: 245 },
+  { user: 'U09', status: 'pass', seconds: 44 }, { user: 'U10', status: 'pass', seconds: 42 },
+];
+
+function wilsonCI(successes, n, z = 1.96) {
+  const p = successes / n, d = 1 + (z * z) / n;
+  const c = (p + (z * z) / (2 * n)) / d;
+  const h = (z * Math.sqrt((p * (1 - p) + (z * z) / (4 * n)) / n)) / d;
+  return [Math.max(0, c - h), Math.min(1, c + h)];
+}
+
+const strictPass = sessions.filter((s) =&gt; s.status === 'pass').length;
+const weighted = sessions.reduce((s, r) =&gt; s + (r.status === 'pass' ? 1 : r.status === 'partial' ? 0.5 : 0), 0);
+
+// Chi tinh thoi gian tren ca pass (loai U06 bo cuoc luc 19 s)
+const passTimes = sessions.filter((s) =&gt; s.status === 'pass').map((s) =&gt; s.seconds).sort((a, b) =&gt; a - b);
+const mean = passTimes.reduce((a, b) =&gt; a + b, 0) / passTimes.length;
+const m = Math.floor(passTimes.length / 2);
+const median = passTimes.length % 2 ? passTimes[m] : (passTimes[m - 1] + passTimes[m]) / 2;
+const geoMean = Math.exp(passTimes.reduce((s, t) =&gt; s + Math.log(t), 0) / passTimes.length);</code></pre>
+<p>Trong mười phiên mẫu, tỉ lệ chặt đạt 80,0%, thành phần đạt 85,0%. Ca ngoại lai 245 giây kéo trung bình cộng lên 66,0 giây, cao hơn trung vị 41,5 giây gần 60%; trung bình nhân là 50,5 giây. Cũng là tỉ lệ 80%, nhưng nếu chỉ test 5 người (4 người xong) thì khoảng tin cậy 95% (có khả năng chứa tỉ lệ thật) trải từ 37,6% tới 96,4%, còn ở 30 người (24 ca xong), khoảng này thu về 62,7% tới 90,5%. Test nhỏ nên báo số đếm thô như "4 trên 5 người xong".</p>
+
+<h3>Bước 2: thang điểm System Usability Scale (SUS) trong hai phút</h3>
+<p>Để đo độ dễ dùng theo <em>cảm nhận</em>, dùng <strong>System Usability Scale (SUS)</strong> của John Brooke (1996). Người dùng điền phiếu chưa tới hai phút. Thang này hợp với mọi sản phẩm và cho tín hiệu định hướng tốt khi có từ 8 tới 12 phiếu.</p>
+<p>SUS gồm <strong>mười câu chuẩn</strong> chấm từ <code>1</code> (rất không đồng ý) tới <code>5</code> (rất đồng ý). Năm câu lẻ mang nghĩa thuận ("dễ dùng"), năm câu chẵn mang nghĩa nghịch ("phức tạp không cần thiết") để tránh khoanh máy móc một cột. Tính <code>score - 1</code> cho câu lẻ, <code>5 - score</code> cho câu chẵn, cộng 10 câu (0 tới 40) rồi nhân <strong>2,5</strong> ra thang 0 tới 100.</p>
+<p>Qua hàng trăm nghiên cứu Jeff Sauro tổng hợp (Nielsen Norman Group và Digital.gov trích dẫn), mốc SUS trung bình là <strong>68</strong>. Dưới 50 báo hiệu trục trặc nặng, còn từ <strong>80 trở lên</strong> là rất ổn.</p>
+<pre><code class="language-js">function calcSUS(answers) {
+  if (answers.length !== 10) throw new Error('SUS requires 10 answers (1-5)');
+  const raw = answers.reduce((sum, score, idx) =&gt;
+    sum + (idx % 2 === 0 ? score - 1 : 5 - score), 0);
+  return raw * 2.5;
+}</code></pre>
+<p>Trong ca thanh toán, năm phiếu trước khi sửa đạt trung bình 42,0 (kém mốc 68 tới 26,0 điểm). Sau khi sửa, năm phiếu mới đạt 81,0 (vượt mốc 68 là 13,0 điểm).</p>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>5 - score</code> thành <code>score - 1</code> trong <code>calcSUS</code> rồi truyền <code>[5,1,5,1,5,1,5,1,5,1]</code>. Điểm lập tức tụt từ 100 xuống 50 vì mỗi câu chẵn đáng lẽ góp 4 điểm thô nay lại thành 0. Xem xong thì trả lại <code>5 - score</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: hiểu SUS là phần trăm hoặc quên đảo câu chẵn.</strong> Điểm 68 là mức trung bình ở phân vị 50, không phải "68% hài lòng". Quên <code>5 - score</code> ở câu chẵn biến lời chê thành điểm cộng. Luôn tự kiểm: mười điểm 3 ra <code>50.0</code>, còn <code>[5,1,5,1,5,1,5,1,5,1]</code> ra <code>100.0</code>.</p></div>
+
+<h3>Bước 3: phễu chuyển đổi và sửa thứ ẩn sau cú rớt</h3>
+<p>Tiếp nối <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-2-quan-sat">Bài 2.2</a>, <strong>phễu chuyển đổi (conversion funnel)</strong> ghi chuỗi bước có thứ tự từ lúc vào tới đích, giống bộ đếm đặt ở từng cửa trên cùng một lối đi: bạn thấy số người hụt đi nhiều nhất giữa hai cửa nào dù chưa biết vì sao. Gửi tên sự kiện rõ nghĩa, không kèm dữ liệu cá nhân:</p>
+<pre><code class="language-js">function trackStep(step, meta = {}) {
+  const event = { step, path: location.pathname, at: Date.now(), ...meta };
+  // Bai lab: ghi vao localStorage de kiem tra trong DevTools -&gt; Application
+  const log = JSON.parse(localStorage.getItem('ux_events') || '[]');
+  log.push(event);
+  localStorage.setItem('ux_events', JSON.stringify(log));
+  // Khi dua len production, gui ve endpoint thay cho localStorage:
+  // navigator.sendBeacon?.('/api/events', JSON.stringify(event));
+}
+trackStep('pricing_viewed');
+trackStep('plan_selected', { billing: 'yearly' });
+trackStep('payment_started');
+trackStep('order_paid', { method: 'card' });</code></pre>
+<p>Trong ca thanh toán, 60,0% rời đi giữa biểu mẫu thanh toán (540 lượt) và xác nhận đơn (216 lượt). Analytics chỉ ra bước 3, còn năm buổi test cho thấy nguyên nhân: nút gửi xám nhạt trông như bị khoá (tương phản chữ chỉ đạt 3,19:1, trượt ngưỡng 4,5:1 của WCAG 1.4.3 AA), còn dòng lỗi khuất dưới đáy màn hình.</p>
+<p>Để sửa cả hai, dời phần tử lỗi lên trên nút gửi trong HTML hoặc JSX rồi dùng JS gọi <code>focus()</code> hay <code>scrollIntoView()</code> khi có lỗi. CSS đưa nút chính lên tương phản 6,20:1, cao tối thiểu 44px và làm nổi khung lỗi (<code>scroll-margin-top</code> chỉ có tác dụng khi JS cuộn tới phần tử lỗi):</p>
+<pre><code class="language-css">/* TRUOC: nut xam mo (3.19:1, truot WCAG 1.4.3 AA 4.5:1) + dong loi kem noi bat */
+.pay-btn-bad { background: #cfd5d1; color: #6c7570; padding: 6px 12px; }
+.form-error-bad { color: #c0392b; margin-top: 24px; }
+
+/* SAU: nut chinh ro (6.20:1, &gt;= 44px) + khung loi noi bat (da doi len tren nut trong HTML/JSX va cuon/focus bang JS) */
+.pay-btn-good { background: #0f6e56; color: #ffffff; min-height: 44px; padding: 10px 20px; font-weight: 600; }
+.form-error-good { background: #fbe9e2; color: #7c2610; padding: 12px 16px; border-radius: 8px; scroll-margin-top: 24px; }</code></pre>
+<p>Hai tuần sau, tỉ lệ qua bước thanh toán tăng từ 40,0% lên 69,9% và toàn phễu từ 9,0% lên 17,8%. Bước chọn gói gần như giữ nguyên (45,0% lên 46,0%), còn bước vào biểu mẫu tăng từ 50,0% lên 55,4%. So trước và sau gợi ý bản sửa có tác dụng, nhưng chưa chứng minh nhân quả vì chưa loại trừ mùa vụ, nguồn khách hay thay đổi khác; muốn chắc cần A/B test.</p>
+
+<h3>Bước 4: kiểm thử A/B, cỡ mẫu và khi nào nên bỏ qua</h3>
+<p>Khi hai phương án đều ổn (như hiện giá tháng hay tổng năm trước), <strong>kiểm thử A/B (A/B test)</strong> chia ngẫu nhiên khách thật vào bản gốc A và bản thử B (chỉ khác một yếu tố) để kiểm tra chênh lệch có vượt may rủi không, giống tung đồng xu thử độ cân bằng: mười lần ra sáu mặt ngửa dễ do may rủi, còn lệch đều qua hàng nghìn lần mới khó là ngẫu nhiên.</p>
+<p>Chốt trước cỡ mẫu và thời gian chạy (ít nhất một tới hai tuần tròn), rồi kiểm tra <code>z</code> và <code>p-value</code>. Giá trị <code>z</code> đo chênh lệch theo số lần sai số chuẩn, còn <code>p</code> là xác suất thấy mức chênh ít nhất lớn như vậy nếu A và B thực ra như nhau (thường so với mốc <code>p &lt; 0,05</code>):</p>
+<pre><code class="language-js">function erfc(x) {
+  const z = Math.abs(x), t = 1 / (1 + 0.5 * z);
+  const ans = t * Math.exp(
+    -z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 +
+    t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 +
+    t * (-0.82215223 + t * 0.17087277))))))))
+  );
+  return x &gt;= 0 ? ans : 2 - ans;
+}
+
+function abTest(convA, nA, convB, nB) {
+  const pA = convA / nA, pB = convB / nB, pPool = (convA + convB) / (nA + nB);
+  const z = (pB - pA) / Math.sqrt(pPool * (1 - pPool) * (1 / nA + 1 / nB));
+  return { z, pValue: erfc(Math.abs(z) / Math.SQRT2) }; // kiem dinh z hai phia
+}</code></pre>
+<p>Ngày 1 với 60 người mỗi nhánh, bản B đạt 16,7% còn A là 10,0%. Mức chênh 6,7 điểm phần trăm trông lớn, nhưng <code>z = 1,07</code> và <code>p = 0,2827</code> chưa đủ loại trừ may rủi. Ngày 14 với 2.000 người mỗi nhánh, B đạt 13,0% còn A là 10,0%. Dù chỉ hơn 3 điểm phần trăm, <code>z = 2,97</code> và <code>p = 0,0029</code> đã đủ tin cậy. Trang ít khách (vài trăm lượt mỗi tháng) nên bỏ qua A/B test và chạy test năm người trước. Xem sâu hơn ở khoá <a href="/courses/seo-analytics">SEO và Analytics</a>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: nhìn trộm sớm hoặc chạy theo chỉ số ảo.</strong> Dừng ngay sáng đầu thấy <code>p &lt; 0,05</code> tạo nhiều kết quả thắng giả. Mẹo tích sẵn gói phụ (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-4-tam-ly">Bài 1.4</a>) làm đơn tăng vào thứ Ba nhưng khiến yêu cầu hoàn tiền tăng vọt vào thứ Sáu. Luôn đặt <strong>chỉ số rào chắn (guardrail metric)</strong> như tỉ lệ lỗi, phiếu hỗ trợ hay tỉ lệ hủy sau 7 ngày, giống đồng hồ nhiệt động cơ cạnh đồng hồ tốc độ.</p></div>
+
+<h3>Khi nào dùng thước đo UX nào</h3>
+<table>
+<thead><tr><th>Câu hỏi</th><th>Phương pháp</th><th>Cỡ mẫu thường dùng</th><th>Điều nó bỏ sót một mình</th></tr></thead>
+<tbody>
+<tr><td>Vì sao người dùng vấp?</td><td>Usability test (Bài 10.1)</td><td>5 người / vòng</td><td>Tỉ lệ chuyển đổi thật</td></tr>
+<tr><td>Tác vụ có nhanh, dễ hơn?</td><td>Tỉ lệ hoàn thành và trung vị thời gian</td><td>20 tới 40 người</td><td>Cảm nhận chung về sản phẩm</td></tr>
+<tr><td>Cảm nhận dễ dùng ra sao?</td><td>Thang điểm SUS</td><td>8 tới 12+ (20+ làm chuẩn)</td><td>Chính xác màn hình nào hỏng</td></tr>
+<tr><td>Bước nào rớt nhiều nhất?</td><td>Phễu chuyển đổi</td><td>Vài trăm tới hàng nghìn</td><td>Lý do người dùng rời bước đó</td></tr>
+<tr><td>Bản nào thắng ngoài thực tế?</td><td>A/B test (SEO và Analytics)</td><td>Thường 1.000+ / nhánh</td><td>Tác hại dài hạn nếu thiếu rào chắn</td></tr>
+</tbody>
+</table>
+
+<h3>Mô phỏng tương tác</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <a class="lc-title" href="/tai-lieu/uxui/uxui-10-3-do-luong.html?lang=vi" target="_blank" rel="noopener">Mở phòng đo UX tương tác</a>
+    <span class="lc-sub">So bản hỏng và đã sửa, thử ngoại lai, khoảng tin cậy Wilson, SUS, p-value A/B và bài kiểm 3 câu.</span>
+    <ol>
+      <li>Chuyển giữa <strong>Bản hỏng (Trước)</strong> và <strong>Bản đã sửa (Sau)</strong> để thấy cú rớt thanh toán và toàn phễu thay đổi.</li>
+      <li>Bật, tắt ca 245 giây để thấy trung bình cộng nhảy vọt còn trung vị đứng vững.</li>
+      <li>Kéo cỡ mẫu <code>n</code> từ 5 lên 40 để thấy khoảng tin cậy 95% thu hẹp.</li>
+      <li>Chấm mười câu SUS, so A/B ngày 1 (n = 60) với ngày 14 (n = 2.000) và làm bài kiểm tra.</li>
+    </ol>
+  </span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): đo một luồng trước và sau khi sửa</strong></p>
+<p>Xong bài này, bạn có tệp <code>measure.mjs</code> tự chấm buổi test và bản tóm tắt trước, sau cho portfolio.</p>
+<ol>
+  <li>Chọn luồng ba tới bốn bước trong app và dùng <code>trackStep</code> ghi sự kiện sạch vào <code>localStorage</code>, không lưu dữ liệu cá nhân.</li>
+  <li>Bấm giờ năm người làm tác vụ, ghi <code>pass</code>, <code>partial</code> hay <code>fail</code> cùng số giây, rồi nhờ họ chấm mười câu SUS từ 1 tới 5.</li>
+  <li>Tạo <code>measure.mjs</code> từ khung dưới, điền bốn chỗ <code>___</code>, thêm dữ liệu và phần mã tính rồi in tỉ lệ chặt, trung vị pass và SUS trung bình, sau đó chạy <code>node measure.mjs</code>. Giữ hai dòng <code>console.assert</code> để tự kiểm.</li>
+  <li>Sửa lỗi nặng nhất rồi test ba người mới để so số người xong và lỗi còn sót. Trung vị và SUS chỉ để tham khảo, chưa thể kết luận vì mẫu 5 và 3 người còn nhỏ.</li>
+</ol>
+<pre><code class="language-js">// measure.mjs — dien 4 cho trong ___ roi chay: node measure.mjs
+function calcSUS(answers) {
+  if (answers.length !== 10) throw new Error('Can du 10 cau SUS');
+  const raw = answers.reduce((sum, score, i) =&gt; sum + (i % 2 === 0 ? ___ : ___), 0);
+  return raw * ___;
+}
+function medianPassTime(sessions) {
+  const t = sessions.filter((s) =&gt; ___).map((s) =&gt; s.seconds).sort((a, b) =&gt; a - b);
+  const m = Math.floor(t.length / 2);
+  return t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2;
+}
+console.assert(calcSUS([3,3,3,3,3,3,3,3,3,3]) === 50, 'Toan 3 phai ra 50');
+console.assert(calcSUS([5,1,5,1,5,1,5,1,5,1]) === 100, 'Xen ke 5/1 phai ra 100');</code></pre>
+<p><strong>Đạt khi:</strong> thẻ Application trong DevTools hiện sự kiện sạch trong <code>localStorage</code> không có dữ liệu cá nhân, <code>node measure.mjs</code> qua hai phép tự kiểm (mười điểm 3 = 50 và <code>[5,1,5,1,5,1,5,1,5,1]</code> = 100) rồi in tỉ lệ chặt, trung vị pass, SUS trung bình, kèm tóm tắt trước và sau cho portfolio (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-4-portfolio">Bài 11.4</a>).</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Với câu thuận và câu nghịch, điểm cao nên kéo tổng lên hay hạ xuống? Nếu người dùng bỏ sớm vì lỗi, gộp thời gian của họ làm màn hình hỏng trông ra sao?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Trừ mức đáy câu thuận, đảo từ mức đỉnh câu nghịch để lời chê không thành điểm thưởng, rồi nhân tổng thô lên thang 100. Trước khi tính trung vị, chỉ giữ lượt hoàn thành trọn vẹn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ba chỗ trống trong <code>calcSUS</code> lần lượt là <code>score - 1</code>, <code>5 - score</code> và <code>2.5</code>. Điều kiện lọc trong <code>medianPassTime</code> là <code>s.status === 'pass'</code>. Để in báo cáo, chia số lượt <code>pass</code> cho tổng lượt ra tỉ lệ chặt, gọi <code>medianPassTime</code> tính trung vị và tính trung bình <code>calcSUS</code>.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-js">function calcSUS(answers) {
+  if (answers.length !== 10) throw new Error('Can du 10 cau SUS');
+  const raw = answers.reduce((sum, score, i) =&gt; sum + (i % 2 === 0 ? score - 1 : 5 - score), 0);
+  return raw * 2.5;
+}
+function medianPassTime(sessions) {
+  const t = sessions.filter((s) =&gt; s.status === 'pass').map((s) =&gt; s.seconds).sort((a, b) =&gt; a - b);
+  const m = Math.floor(t.length / 2);
+  return t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2;
+}
+console.assert(calcSUS([3,3,3,3,3,3,3,3,3,3]) === 50, 'Toan 3 phai ra 50');
+console.assert(calcSUS([5,1,5,1,5,1,5,1,5,1]) === 100, 'Xen ke 5/1 phai ra 100');
+
+const truoc = [{ status: 'pass', seconds: 52 }, { status: 'fail', seconds: 18 }, { status: 'pass', seconds: 64 }, { status: 'partial', seconds: 79 }, { status: 'pass', seconds: 58 }];
+const susTruoc = [[3,4,3,3,3,3,3,4,2,3], [3,3,2,4,3,3,3,4,3,3], [2,4,2,3,3,4,3,4,2,3], [3,3,3,3,3,3,3,3,3,3], [3,4,2,3,3,4,3,3,2,3]];
+const sau = [{ status: 'pass', seconds: 36 }, { status: 'pass', seconds: 41 }, { status: 'pass', seconds: 39 }];
+const susSau = [[4,2,4,1,4,2,5,2,4,2], [5,2,4,2,4,2,4,1,5,2], [4,2,4,2,4,2,4,2,4,2]];
+
+for (const [nhan, ss, sus] of [['Truoc', truoc, susTruoc], ['Sau  ', sau, susSau]]) {
+  const pass = ss.filter((s) =&gt; s.status === 'pass').length;
+  const pct = ((pass / ss.length) * 100).toFixed(1).replace('.', ',');
+  const med = medianPassTime(ss).toFixed(1).replace('.', ',');
+  const avgSus = (sus.map(calcSUS).reduce((a, b) =&gt; a + b, 0) / sus.length).toFixed(1).replace('.', ',');
+  console.log(`${nhan}: xong ${pass}/${ss.length} (${pct}%), trung vi ${med} giay, SUS ${avgSus}`);
+}
+console.log('Portfolio: xong tang tu 3/5 len 3/3 sau khi sua nut gui va khung loi, trung vi va SUS chi tham khao vi mau nho.');</code></pre><p>Chạy <code>node measure.mjs</code> sẽ qua cả hai phép tự kiểm và in đủ số đo cùng ghi chú portfolio.</p></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p><strong>1. Tác vụ và khoảng tin cậy:</strong></p>
+<div class="out">Tỉ lệ hoàn thành chặt:        8/10 (80,0%)
+Tỉ lệ tính điểm thành phần:   8,5/10 (85,0%)
+Thời gian các ca xong (giây): 34, 38, 39, 41, 42, 44, 45, 245
+Trung bình cộng:              66,0 giây (bị kéo lên bởi một ca 245 giây)
+Trung vị:                     41,5 giây
+Trung bình nhân:              50,5 giây
+Mức 80% với n = 5  (4/5):     khoảng tin cậy 95% từ 37,6% tới 96,4%
+Mức 80% với n = 30 (24/30):   khoảng tin cậy 95% từ 62,7% tới 90,5%</div>
+<p><strong>2. Điểm SUS:</strong></p>
+<div class="out">Trước khi sửa: 42,5 | 42,5 | 35,0 | 50,0 | 40,0 | trung bình 42,0 (kém mốc 68 tới 26,0 điểm)
+Sau khi sửa:   80,0 | 82,5 | 75,0 | 82,5 | 85,0 | trung bình 81,0 (vượt mốc 68 thêm 13,0 điểm)</div>
+<p><strong>3. Phễu thanh toán:</strong></p>
+<div class="out">Trước khi sửa:
+  1. Mở trang giá         2.400 | toàn phễu 100,0% | bước đầu
+  2. Chọn gói             1.080 | toàn phễu  45,0% | qua bước 45,0% (rớt 55,0%)
+  3. Biểu mẫu thanh toán    540 | toàn phễu  22,5% | qua bước 50,0% (rớt 50,0%)
+  4. Thanh toán xong        216 | toàn phễu   9,0% | qua bước 40,0% (rớt 60,0%)
+Sau khi sửa:
+  1. Mở trang giá         2.400 | toàn phễu 100,0% | bước đầu
+  2. Chọn gói             1.104 | toàn phễu  46,0% | qua bước 46,0% (rớt 54,0%)
+  3. Biểu mẫu thanh toán    612 | toàn phễu  25,5% | qua bước 55,4% (rớt 44,6%)
+  4. Thanh toán xong        428 | toàn phễu  17,8% | qua bước 69,9% (rớt 30,1%)</div>
+<p><strong>4. Kiểm định A/B:</strong></p>
+<div class="out">Ngày 1 (n = 60 mỗi nhánh):     Bản A 10,0% (6/60) và bản B 16,7% (10/60) | z = 1,07, p = 0,2827 | chưa có ý nghĩa thống kê (chưa đủ bằng chứng loại trừ ngẫu nhiên)
+Ngày 14 (n = 2.000 mỗi nhánh): Bản A 10,0% (200/2.000) và bản B 13,0% (260/2.000) | z = 2,97, p = 0,0029 | có ý nghĩa thống kê (p &lt; 0,05)</div>
+</details>
+
+<h3>Hỏi đáp khi đi làm và phỏng vấn</h3>
+<ul>
+  <li><strong>PM hỏi: "4/5 người xong, đưa 80% vào slide nhé?"</strong><br>
+  Năm người là cỡ của test định tính; mẫu nhỏ như vậy nên mức 4/5 có khoảng tin cậy 95% từ 38% tới 96%. Báo "4 trên 5 người" kèm lỗi tìm được, rồi đề xuất đo phễu hay mẫu lớn hơn khi cần phần trăm chuẩn.</li>
+  <li><strong>Designer hỏi: "Thanh toán rớt 60%, chạy A/B đổi màu nút nhé?"</strong><br>
+  Rớt 60% thường do lỗi khả dụng hay thiếu niềm tin, không phải màu nút. Quan sát năm người trước để tìm lý do, sửa luồng rồi mới chạy A/B khi hai phương án ngang cơ và đủ lưu lượng.</li>
+  <li><strong>Câu tiếng Anh dùng trong PR hoặc review:</strong> <em>"The funnel showed a 60% drop on payment, and five usability tests traced it to an off-screen error and low-contrast submit button. After fixing both, step completion rose from 40% to 70% and mean SUS moved from 42 to 81."</em></li>
+</ul>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">task success rate</span><span class="v">Tỉ lệ hoàn thành tác vụ: phần trăm lượt đạt mục tiêu, chấm chặt (0/1) hoặc thành phần (0,5).</span></div>
+  <div class="kv"><span class="k">median time on task</span><span class="v">Trung vị thời gian của riêng các ca thành công, không bị méo bởi một ca quá chậm.</span></div>
+  <div class="kv"><span class="k">confidence interval</span><span class="v">Khoảng có khả năng chứa tỉ lệ thật, rất rộng khi cỡ mẫu nhỏ như năm người.</span></div>
+  <div class="kv"><span class="k">System Usability Scale</span><span class="v">Thang khảo sát mười câu chấm từ 0 tới 100 (mốc trung bình 68) đo độ dễ dùng cảm nhận.</span></div>
+  <div class="kv"><span class="k">conversion funnel</span><span class="v">Phễu chuyển đổi: chuỗi sự kiện theo thứ tự cho thấy tỉ lệ đi tiếp và rớt ở từng bước.</span></div>
+  <div class="kv"><span class="k">A/B test</span><span class="v">Thử nghiệm chia ngẫu nhiên lưu lượng thật giữa bản gốc A và bản thử B.</span></div>
+  <div class="kv"><span class="k">guardrail metric</span><span class="v">Chỉ số rào chắn (lỗi, hoàn tiền, hủy gói) theo dõi song song với chuyển đổi.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Analytics chỉ ra <em>nơi</em> khách rớt, còn usability test chỉ ra <em>vì sao</em>.</li>
+  <li>Test nhỏ (năm người) báo số đếm thô; phần trăm chuẩn cần 20 tới 40+ người.</li>
+  <li>Thời gian tác vụ phải tính bằng <strong>trung vị</strong> của riêng các <strong>ca thành công</strong>.</li>
+  <li>Chấm SUS: câu lẻ <code>score - 1</code>, câu chẵn <code>5 - score</code>, cộng tổng nhân <code>2,5</code>, so với mốc <strong>68</strong> (từ 80 trở lên là tốt).</li>
+  <li>Chờ đủ mẫu A/B định trước, kiểm tra <code>p &lt; 0,05</code> và luôn theo dõi chỉ số rào chắn.</li>
+</ul>
+
+<a class="link-card" href="https://www.nngroup.com" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Nielsen Norman Group (nngroup.com)</span><span class="lc-sub">Đo khả dụng định lượng, chỉ số tác vụ, mốc SUS và cỡ mẫu</span></span>
+</a>
+<a class="link-card" href="https://digital.gov" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">Digital.gov (digital.gov)</span><span class="lc-sub">Tài liệu tham khảo 10 câu hỏi và công thức System Usability Scale (Brooke, 1996)</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/seo-analytics" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Khoá SEO và Analytics</span><span class="lc-sub">Thiết lập sự kiện, phễu đo lường và kiểm thử A/B chuẩn thống kê</span></span>
+  <span class="lc-cta">Mở khoá</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-4-dung-do" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 12.4: Dựng, phát hành và đo</span><span class="lc-sub">Áp dụng bộ chỉ số UX trước và sau trên dự án cuối khoá</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

@@ -8,6 +8,7 @@
  * khả dụng — và bàn giao sang code. Chỗ chạm có bài "Nếu đã học …". Không dạy lại cú pháp Tailwind/React.
  */
 import { khung } from './_chung/khung.mjs';
+import { ghepBai } from './ux-ui-for-developers/_ghep.mjs';
 
 export default {
   category: { slug: 'frontend', name: 'Frontend', icon: 'Layout', sortOrder: 2 },
@@ -26,7 +27,7 @@ export default {
     requirements: 'Biết HTML/CSS cơ bản và đã làm một giao diện web (React là lợi thế). Không cần năng khiếu vẽ. Cần tài khoản Figma miễn phí. Nên học trước Nền tảng Web; học song song hoặc sau React và Tailwind CSS.',
     documentsNote: 'Tài liệu chính: "The Design of Everyday Things" (Don Norman) • nngroup.com (Nielsen Norman Group) • "Refactoring UI" (Wathan & Schoger) • "Don’t Make Me Think" (Steve Krug) • w3.org/WAI/WCAG22 và w3.org/WAI/ARIA/apg • help.figma.com • m3.material.io và developer.apple.com/design/human-interface-guidelines • lawsofux.com • designtokens.org (W3C Design Tokens Community Group).',
   },
-  sections: khung('uxui', [
+  sections: ghepBai(khung('uxui', [
     ['Section 0 — Why developers should learn design', 'Mục 0 — Vì sao lập trình viên nên học thiết kế', 'UX/UI là gì bằng lời đời thường, lịch sử, sự cố thật, và chuẩn bị công cụ.', [
       ['bat-dau-tai-day', 'Start here (1/2) — UX and UI in everyday words, their history, and design failures with real consequences', 'Bắt đầu tại đây (1/2) — UX và UI bằng lời đời thường, lịch sử, và những thất bại thiết kế có hậu quả thật', 'UI là cái nhìn thấy, UX là cảm giác khi dùng · Xerox PARC → Macintosh 1984 → "The Design of Everyday Things" (1988) → 10 heuristics của Nielsen (1994) → iPhone 2007 → Figma (ra mắt công khai 2016) · Hawaii 13/01/2018: báo động tên lửa nhầm, giao diện chọn cảnh báo bị chỉ trích rộng rãi · Robles kiện Domino’s: website không dùng được với trình đọc màn hình (Tối cao Pháp viện Mỹ từ chối thụ lý kháng cáo, 2019)'],
       ['bat-dau-hoc-xong', 'Start here (2/2) — What you can do after this course, and how to study it', 'Bắt đầu tại đây (2/2) — Học xong làm được gì, và học thế nào', 'Tự làm giao diện trông chuyên nghiệp và dễ dùng · Nói chuyện được với designer, đọc được file Figma · Vị trí: frontend, product engineer, UX engineer · Lộ trình: web-foundations → khoá này ↔ react/tailwind-css → seo-analytics · Cách học: mỗi chương thiết kế lại một màn hình thật'],
@@ -103,5 +104,5 @@ export default {
       ['dung-do', 'Build, ship and measure', 'Dựng, phát hành và đo', 'React/Next + Tailwind · Deploy lên Docker + VPS sau Cloudflare · So số liệu trước/sau'],
       ['tong-ket', 'Review and portfolio case study', 'Tổng kết và case study cho portfolio', 'Checklist cả khoá · Viết case study và kể trong phỏng vấn'],
     ]],
-  ]),
+  ])),
 };

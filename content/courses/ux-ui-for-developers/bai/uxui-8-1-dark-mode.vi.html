@@ -1,0 +1,184 @@
+<span class="eyebrow">Chương 8 · Bài 8.1</span>
+<h2>Dark mode làm cho đúng</h2>
+<p class="lead">Học xong bài này, bạn tự chuyển giao diện sáng sang bản tối dịu mắt: chọn nền than thay đen tuyệt đối, tạo độ nổi bằng lớp sáng dần, chỉnh màu nhấn và chữ trên nút đạt WCAG AA, và tránh lệch tên lớp như <code>.theme-dark</code> với <code>dark:</code> của Tailwind. Nếu bạn đã làm nút chuyển ở <a href="/courses/nextjs/learn?lessonSlug=nextjs-13-3-dark-mode">Next.js 13.3</a> hay biến CSS ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>, giữ phần kỹ thuật đó vì bài này bàn phần thiết kế.</p>
+
+<h3>Ca hỏng lúc nửa đêm: dark mode chỉ đảo màu</h3>
+<p>Tưởng tượng bạn làm xong đồ án lúc 11 giờ đêm và thêm dark mode trước buổi demo ngày mai. Bạn đặt <code>body</code> thành đen tuyền <code>#000000</code>, đổi chữ sang trắng <code>#ffffff</code>, giữ nguyên màu xanh thương hiệu <code>#0f6e56</code> và để yên <code>box-shadow</code> trên thẻ. Năm giây sau trang tối đi thật, nhưng nhìn rất mỏi mắt.</p>
+<p>Chữ trắng loá viền trên nền đen, thẻ dính bệt vào nền vì bóng đen chìm mất, link xanh tối thui, còn logo PNG nền trắng chói như đèn pha. Đảo màu máy móc giống như cầm phim âm bản lên xem rồi gọi đó là cảnh ban đêm. Dark mode làm đúng là một bảng màu thứ hai pha riêng trên cùng bộ <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">token ngữ nghĩa (semantic token)</a>.</p>
+
+<h3>Bước 1: bỏ đen tuyệt đối, chọn nền than và chữ trắng ngà</h3>
+<p>Chữ trắng tinh <code>#ffffff</code> trên đen tuyền <code>#000000</code> đạt tương phản kịch trần 21:1. Trên màn hình sáng trong phòng tối, cặp này gây <strong>halation (loá viền chữ)</strong>. Hiện tượng này giống đứng trong hẻm tối nhìn thẳng bảng đèn neon trắng: viền sáng tràn sang nền đen làm mỏi mắt, nhất là với người loạn thị. Đen tuyền cũng khiến bạn hết khoảng tối hơn cho ô nhập lõm.</p>
+<p>Đặt nền tối ở 8%–11% độ sáng HSL, ví dụ <code>#121518</code> đến <code>#181c20</code>. Độ sáng HSL là số thứ ba trong <code>hsl()</code>, với 0% là đen và 100% là trắng. Trên nền than <code>#14181a</code>, chữ chính dùng trắng ngà 88%–93% độ sáng như <code>#e6eae8</code> cho tương phản 14,72:1 (quanh 14:1), còn chữ phụ <code>#9fa9a4</code> đạt 7,39:1.</p>
+<p>Cả hai đều vượt chuẩn <strong>WCAG 1.4.3 mức AA</strong>: tối thiểu 4,5:1 cho chữ thường và 3:1 cho chữ lớn. Chữ lớn tính từ 24px thường hoặc 18,66px đậm (xem <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">Bài 5.2</a> và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Bài 7.2</a>). Nền đen <code>#000000</code> chỉ hợp trình phát video hay mặt đồng hồ OLED, không hợp web đọc nhiều chữ.</p>
+<pre><code class="language-css">/* Trước: đảo màu gắt, thành phần trình duyệt vẫn sáng, màu nhấn rớt AA */
+.theme-dark-bad {
+  --bg: #000000; --text: #ffffff; --muted: #59625d;
+  --accent: #0f6e56; --accent-ink: #ffffff;
+}
+/* Sau: nền than, chữ trắng ngà, màu nhấn nâng sáng, chữ tối trên nút */
+:root {
+  color-scheme: light;
+  --bg: #f7f6f2; --text: #1d2320; --muted: #59625d;
+  --accent: #0f6e56; --accent-ink: #ffffff;
+}
+.theme-dark {
+  color-scheme: dark;
+  --bg: #14181a; --text: #e6eae8; --muted: #9fa9a4;
+  --accent: #5ec4a2; --accent-ink: #0e1412;
+}</code></pre>
+
+<h3>Bước 2: tạo độ nổi bằng bề mặt sáng hơn, không bằng bóng đổ</h3>
+<p>Trên giấy sáng <code>#f7f6f2</code>, bóng đen độ mờ 20% đạt tương phản 1,60:1 nên tách thẻ rất rõ. Sang nền than <code>#14181a</code>, bóng đen độ mờ 40% tụt còn 1,08:1 và gần như biến mất. Hãy mượn ý cốt lõi về <strong>surface elevation (độ nổi bề mặt)</strong> của Material Design: bề mặt càng cao càng sáng.</p>
+<p>Hãy hình dung vài tờ giấy xám than xếp chồng dưới đèn trần dịu trong phòng tối. Tờ trên gần đèn hơn nên sáng hơn tờ dưới, còn bóng rơi xuống bàn tối thì chìm mất. Theo gợi ý CSS của bài này, mỗi tầng cao hơn tăng độ sáng thêm 3%–5%, thêm viền mảnh 1px <code>#344047</code> để làm rõ mép, và giữ 3–4 tầng để hộp thoại trên cùng không hoá xám nhạt.</p>
+<div class="lz-stack"><div class="lz-layer"><span class="lz-k">Tầng 3 · Modal</span><span class="lz-t"><code>#2d373d</code> + viền 1px</span><span class="lz-d">Hộp thoại trên cùng, chữ chính vẫn đạt 10,03:1.</span></div><div class="lz-layer"><span class="lz-k">Tầng 2 · Popover</span><span class="lz-t"><code>#242c31</code> + viền 1px</span><span class="lz-d">Menu và chú giải nổi phía trên thẻ.</span></div><div class="lz-layer"><span class="lz-k">Tầng 1 · Thẻ</span><span class="lz-t"><code>#1c2226</code> + viền 1px</span><span class="lz-d">Thẻ nội dung, thanh bên và bảng điều khiển.</span></div><div class="lz-layer"><span class="lz-k">Tầng 0 · Nền trang</span><span class="lz-t"><code>#14181a</code></span><span class="lz-d">Nền gốc của trang.</span></div></div>
+<pre><code class="language-css">/* Trước: bóng đen biến mất trên nền than tối */
+.card-bad { background: #14181a; box-shadow: 0 8px 24px rgba(0,0,0,0.40); }
+/* Sau: khai báo token bề mặt và viền, nâng sáng từng bậc kèm viền 1px */
+:root {
+  --surface-1: #ffffff; --surface-2: #ffffff; --surface-3: #ffffff;
+  --border: #dcdcd3;
+}
+.theme-dark {
+  --surface-1: #1c2226; --surface-2: #242c31; --surface-3: #2d373d;
+  --border: #344047;
+}
+.card  { background: var(--surface-1); border: 1px solid var(--border); }
+.modal { background: var(--surface-3); border: 1px solid var(--border); }</code></pre>
+
+<h3>Bước 3: nâng màu nhấn, đổi chữ trên nút và hạ chói ảnh</h3>
+<p>Màu xanh <code>#0f6e56</code> đạt tương phản 6,20:1 trên nền trắng nhưng sang nền tối <code>#14181a</code> tụt còn 2,88:1 (rớt AA). Màu quá rực trên nền tối dễ rung mắt, giống viết bút neon chói lên bảng đen thay vì phấn màu dịu.</p>
+<p>Bạn nâng sáng màu nhấn từ nấc 600–700 lên 300–400 theo thang kiểu Tailwind (số càng lớn càng đậm), kết hợp <strong>desaturation (giảm độ bão hoà)</strong>. Ở đây, độ bão hoà giảm từ 76% xuống 46% (khoảng 30 điểm). Màu <code>#5ec4a2</code> đạt 8,42:1 trên <code>#14181a</code>, nhưng chữ trắng <code>#ffffff</code> trên nền nút đó tụt còn 2,12:1, nên bạn đổi <code>--accent-ink</code> sang <code>#0e1412</code> để đạt 8,78:1.</p>
+<p><strong>Thử làm sai xem sao:</strong> với nút chính dùng nền <code>var(--accent)</code> và chữ <code>var(--accent-ink)</code> (từ <code>.theme-dark</code> Bước 1), giữ <code>--accent: #5ec4a2</code> và đổi <code>--accent-ink</code> về <code>#ffffff</code>. Bật dark mode, chữ trắng nhạt nhoà trên nền bạc hà (2,12:1, rớt AA). Xem xong trả lại <code>#0e1412</code> (8,78:1).</p>
+<p>Với đồ hoạ, icon dùng <code>currentColor</code> để ăn theo màu chữ, logo cần tệp riêng cho bản tối, còn ảnh nền trắng gắt thì hạ nhẹ độ sáng bằng <code>filter: brightness(0.9) contrast(1.04)</code> thay vì đảo màu. Thuộc tính <code>color-scheme</code> (Bước 1) giống biển treo cửa báo trình duyệt biết trang sáng hay tối để tự đổi thanh cuộn, <code>&lt;select&gt;</code> và ô ngày.</p>
+<table><thead><tr><th>Thành phần</th><th>Bản sáng</th><th>Bản tối</th><th>Lý do</th></tr></thead><tbody><tr><td>Nền trang</td><td><code>#f7f6f2</code> hay <code>#ffffff</code></td><td>Nền than <code>#121518</code>–<code>#181c20</code></td><td>Giảm loá chữ, còn chỗ tối hơn cho ô nhập lõm</td></tr><tr><td>Thẻ và modal</td><td>Trắng kèm bóng đổ nhẹ</td><td>Sáng hơn 3%–5% kèm viền 1px</td><td>Bóng đen trên nền tối tụt còn 1,08:1</td></tr><tr><td>Màu nhấn link</td><td>Nấc 600–700 (<code>#0f6e56</code>)</td><td>Nấc dịu 300–400 (<code>#5ec4a2</code>)</td><td>Đạt WCAG AA 4,5:1 mà không chói gắt</td></tr><tr><td>Chữ trên nút</td><td>Trắng <code>#ffffff</code></td><td>Chữ tối <code>#0e1412</code></td><td>Chữ trắng trên màu nhấn sáng tụt còn 2,12:1</td></tr><tr><td>Điều khiển gốc</td><td><code>color-scheme: light</code></td><td><code>color-scheme: dark</code></td><td>Tránh thanh cuộn và ô chọn trắng loá</td></tr></tbody></table>
+
+<h3>Bước 4: một hợp đồng selector duy nhất (bài học cuongthai.com)</h3>
+<p>Bảng màu đẹp vẫn vỡ khi biến CSS và Tailwind chờ hai tên lớp khác nhau. <strong>Selector contract (hợp đồng selector)</strong> là quy ước dùng chung một tên lớp gốc cho CSS và Tailwind, giống hai bóng đèn nối chung một công tắc: bạn bật công tắc mà đèn kia nối dây khác thì nó vẫn tắt, nên một phần trang đổi tối còn phần kia giữ màu sáng.</p>
+<p>Trên <strong>cuongthai.com</strong> (xem <a href="/courses/tailwind-css/learn?lessonSlug=tw-2-4-che-do-toi">Tailwind 2.4</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-6-1-mot-lop">Tailwind 6.1</a> và <a href="/courses/nextjs/learn?lessonSlug=nextjs-13-5-scale-va-bay-mau">Next.js 13.5</a>), thẻ <code>&lt;html&gt;</code> bật <code>.theme-dark</code> cho biến CSS còn Tailwind bật chế độ class với tên lớp <code>.dark</code>. Nền đổi tối nhưng mọi lớp <code>dark:text-*</code> âm thầm không khớp. Tái hiện bằng bảng màu của bài, tương phản chữ <code>#1d2320</code> trên <code>#14181a</code> tụt còn 1,12:1 thay vì 14,72:1.</p>
+<div class="lz-flow"><div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Máy hay nút bấm</span><span class="lz-d">Mặc định theo <code>prefers-color-scheme</code> (cài đặt máy), lựa chọn người dùng thắng.</span></div><div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Một lớp gốc</span><span class="lz-d">Chốt một lớp trên <code>&lt;html&gt;</code> và khớp với Tailwind.</span></div><div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Token ngữ nghĩa</span><span class="lz-d">Khai báo <code>--bg</code>, <code>--surface-1</code>, <code>--text</code>, <code>--accent</code> theo theme.</span></div><div class="lz-step"><span class="lz-k">4</span><span class="lz-t">UI tự theo theme</span><span class="lz-d">Một lớp CSS đúng cả hai chế độ, khỏi lặp <code>dark:</code>.</span></div></div>
+<pre><code class="language-css">/* Cách sửa 1: khớp biến thể dark: của Tailwind v4 với .theme-dark */
+@custom-variant dark (&amp;:where(.theme-dark, .theme-dark *));
+/* Cách sửa 2 (gọn hơn): gắn component vào token ngữ nghĩa */
+.card-title { color: var(--text); }</code></pre>
+<p>Chốt một hợp đồng selector cho cả dự án. Bạn xem thêm <a href="/courses/nextjs/learn?lessonSlug=nextjs-13-4-theme-css-variables">Next.js 13.4</a> và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code">Bài 6.3</a> để nối token trọn vẹn.</p>
+
+<div class="link-card codelab"><span class="lc-ico">🎛️</span><div class="lc-body"><span class="lc-title"><a href="/tai-lieu/uxui/uxui-8-1-dark-mode.html?lang=vi">Trang mô phỏng: bàn chỉnh dark mode và bộ đo tương phản</a></span><span class="lc-sub">So bản đảo màu hỏng với bản chuẩn, kéo bậc nâng bề mặt cùng màu nhấn và giải thử thách 5 tiêu chí WCAG.</span><ul><li>Bấm <strong>Bản hỏng (đảo màu)</strong> rồi chuyển sang <strong>Đã sửa (tối chuẩn)</strong> để so ba thứ: chữ bị loá ở tương phản 21:1, bóng đổ và tương phản của màu nhấn.</li><li>Bấm <strong>Lỗi .theme-dark vs .dark</strong> để thấy sự cố chữ tối trên nền tối.</li><li>Kéo thanh <strong>Bậc nâng thẻ</strong> từ 0% tới +10% để xem độ tách lớp và tương phản chữ đổi tức thì.</li><li>Bấm <strong>Nạp đề bài hỏng</strong> ở cuối trang rồi chỉnh tới khi <strong>Chấm bảng màu</strong> báo đạt cả 5 tiêu chí.</li></ul></div></div>
+
+<h3>Những cái bẫy hay gặp</h3>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 1: gắn <code>filter: invert(1)</code> lên cả trang.</strong> Ảnh hoá âm bản, màu thương hiệu lật ngược và bóng đổ thành quầng sáng trắng. Bỏ đảo màu toàn cục, lập bộ token ngữ nghĩa riêng cho sáng và tối.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 2: quên <code>color-scheme: dark</code>.</strong> Thanh cuộn, <code>&lt;select&gt;</code> và ô ngày sẽ trắng loá trên trang tối. Đặt <code>color-scheme: light</code> ở <code>:root</code> và <code>dark</code> ở lớp tối gốc để trình duyệt vẽ khớp.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 3: mã hex cứng hoặc lệch bộ chọn <code>dark:</code>.</strong> Khi đổi theme, một modal vẫn trắng hoặc tương phản chữ tụt còn 1,12:1. Cấm mã màu trần trong component và kiểm từng màn hình ở dark mode trước khi gộp PR.</p></div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): nâng cấp một trang sáng sang dark mode</strong></p>
+<p>Xong bài này, bạn có trang chuyển mượt giữa sáng và tối theo nút bấm lẫn máy, thẻ và modal tách lớp rõ, thanh cuộn cùng ô chọn tự tối và tải lại vẫn nhớ lựa chọn.</p>
+<ol>
+<li>Dựng trang sáng có đầu trang, hai thẻ, nút chính, ô <code>&lt;select&gt;</code>, modal có nút mở và đóng, cùng ba nút Theo máy, Sáng và Tối.</li>
+<li>Đưa mọi màu vào 9 token trên <code>:root</code> như khung dưới đây, rồi điền các chỗ trống <code>___</code> cho bản tối và vòng focus.</li>
+<li>Hoàn thiện hàm JS lưu lựa chọn vào <code>localStorage</code>. Khi chọn Theo máy, dùng <code>window.matchMedia</code> đọc và theo dõi máy để bật hoặc gỡ <code>.theme-dark</code> trên <code>&lt;html&gt;</code>, nhờ vậy chọn Sáng vẫn sáng khi máy tối và <code>dark:</code> luôn khớp.</li>
+<li>Kiểm trong DevTools: giả lập <code>prefers-color-scheme: dark</code> ở Rendering, bấm ô màu trong Elements để đọc tương phản, bấm Tab qua mọi nút ở cả hai chế độ rồi dán đoạn mã tự đo bên dưới vào Console.</li>
+</ol>
+<pre><code class="language-css">/* Khung tự điền CSS + JS: thay mỗi chỗ ___ */
+:root { color-scheme: ___; /* 9 token sáng từ Bước 1 và 2 */ }
+.theme-dark { color-scheme: ___; --bg: ___; --surface-1: ___; --surface-2: ___; --surface-3: ___; --border: ___; --text: ___; --muted: ___; --accent: ___; --accent-ink: ___; }
+.card { background: var(--surface-1); border: 1px solid var(___); }
+.modal { background: var(--surface-3); border: 1px solid var(___); }
+:focus-visible { outline: 2px solid var(___); outline-offset: 2px; }
+/* JS */
+const mq = window.matchMedia('(___)');
+function applyTheme(m) {
+  document.documentElement.classList.toggle('___', m === 'dark' || (m === 'system' &amp;&amp; ___));
+  localStorage.setItem('theme-mode', m);
+}
+mq.addEventListener('change', () =&gt; { if ((localStorage.getItem('theme-mode') || 'system') === 'system') ___; });</code></pre>
+<p>Đoạn mã tự đo dán vào Console ở dark mode (dùng mã hex 6 ký tự):</p>
+<pre><code class="language-js">(() =&gt; {
+  const cs = getComputedStyle(document.documentElement), g = (k) =&gt; cs.getPropertyValue(k).trim();
+  const L = (h) =&gt; [1,3,5].map(i =&gt; parseInt(h.slice(i,i+2),16)/255).map(s =&gt; s&lt;=.04045?s/12.92:((s+.055)/1.055)**2.4).reduce((a,v,i) =&gt; a+v*[.2126,.7152,.0722][i],0);
+  const cr = (a,b) =&gt; ((Math.max(L(a),L(b))+.05)/(Math.min(L(a),L(b))+.05)).toFixed(2);
+  console.table({ scheme: cs.colorScheme, notBlack: g('--bg').toLowerCase()!=='#000000', textBg: cr(g('--text'),g('--bg')), mutedCard: cr(g('--muted'),g('--surface-1')), accentCard: cr(g('--accent'),g('--surface-1')), btnInk: cr(g('--accent-ink'),g('--accent')), textModal: cr(g('--text'),g('--surface-3')) });
+})();</code></pre>
+<p><strong>Đạt khi:</strong> nền trang không là <code>#000000</code>, thẻ và modal tách bằng bề mặt sáng hơn kèm viền 1px. Mọi cặp chữ chính, chữ phụ, link và nút đạt từ 4,5:1 trong bộ chọn màu của DevTools ở cả hai chế độ (chữ lớn từ 3:1). Vòng focus đạt từ 3:1 so với nền kế bên (WCAG 1.4.11, kiểm bằng hai mã màu trong bộ đo tương phản). Thanh cuộn và <code>&lt;select&gt;</code> tự tối, tải lại trang giữ đúng lựa chọn.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi nền tối nuốt mất bóng đen, mắt bạn dựa vào đâu để tách thẻ với hộp thoại? Nâng màu nhấn sáng hơn thì chữ trắng trên nút sẽ ra sao? Nếu chỉ dùng media query CSS, chuyện gì xảy ra khi máy tối mà người dùng chọn Sáng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng nền than dịu, nâng sáng từng bậc cho bề mặt kèm viền mảnh. Chọn chữ trắng ngà, nâng sáng và hạ bão hoà màu nhấn, đổi chữ nút sang màu tối, và khai báo thuộc tính giao diện hệ thống ở cả hai chế độ. Trong JS, kiểm tra máy có đang bật chế độ tối không, kết hợp lựa chọn đã lưu để bật tắt một lớp gốc và lắng nghe khi máy đổi.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>color-scheme: light;</code> ở <code>:root</code>. Trong <code>.theme-dark</code> điền <code>color-scheme: dark; --bg: #14181a; --surface-1: #1c2226; --surface-2: #242c31; --surface-3: #2d373d; --border: #344047; --text: #e6eae8; --muted: #9fa9a4; --accent: #5ec4a2; --accent-ink: #0e1412;</code>. Viền <code>.card</code> và <code>.modal</code> dùng <code>var(--border)</code>, <code>:focus-visible</code> dùng <code>var(--accent)</code>. Bốn chỗ trống JS theo thứ tự: <code>prefers-color-scheme: dark</code>, <code>theme-dark</code>, <code>mq.matches</code>, <code>applyTheme('system')</code>. Gắn ba nút bằng <code>data-m="system|light|dark"</code> rồi viết <code>document.querySelectorAll('[data-m]').forEach(b =&gt; b.onclick = () =&gt; applyTheme(b.dataset.m));</code>, còn nút mở và đóng modal thì đổi thuộc tính <code>hidden</code>. Cuối script gọi <code>applyTheme(localStorage.getItem('theme-mode') || 'system')</code> để giữ lựa chọn khi tải lại.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><p>Lưu thành <code>index.html</code> rồi mở trình duyệt để thử đủ ba nút chế độ, nút lưu, ô chọn và hộp thoại.</p><pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="vi"&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;Dark mode 8.1&lt;/title&gt;&lt;style&gt;
+:root{color-scheme:light;--bg:#f7f6f2;--surface-1:#ffffff;--surface-2:#ffffff;--surface-3:#ffffff;--border:#dcdcd3;--text:#1d2320;--muted:#59625d;--accent:#0f6e56;--accent-ink:#ffffff}
+.theme-dark{color-scheme:dark;--bg:#14181a;--surface-1:#1c2226;--surface-2:#242c31;--surface-3:#2d373d;--border:#344047;--text:#e6eae8;--muted:#9fa9a4;--accent:#5ec4a2;--accent-ink:#0e1412}
+body{margin:18px;font:16px/1.5 system-ui;background:var(--bg);color:var(--text)}
+header,main{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.card,.modal{background:var(--surface-1);border:1px solid var(--border);padding:12px}
+.modal{background:var(--surface-3)}
+.muted{color:var(--muted)}a{color:var(--accent)}
+button,select{font:inherit;padding:6px 10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
+.btn-p{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+[aria-pressed="true"]{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+&lt;/style&gt;
+&lt;header&gt;&lt;strong&gt;Demo&lt;/strong&gt;&lt;button data-m="system"&gt;Theo máy&lt;/button&gt;&lt;button data-m="light"&gt;Sáng&lt;/button&gt;&lt;button data-m="dark"&gt;Tối&lt;/button&gt;&lt;/header&gt;
+&lt;main&gt;
+&lt;section class="card"&gt;&lt;h2&gt;Thẻ 1&lt;/h2&gt;&lt;p class="muted"&gt;Chữ phụ trên nền tối.&lt;/p&gt;&lt;p&gt;&lt;a href="#x"&gt;Ghi chú&lt;/a&gt;&lt;/p&gt;&lt;button class="btn-p" id="sv"&gt;Lưu&lt;/button&gt; &lt;span class="muted" id="mg" aria-live="polite"&gt;&lt;/span&gt;&lt;/section&gt;
+&lt;section class="card"&gt;&lt;h2&gt;Thẻ 2&lt;/h2&gt;&lt;select aria-label="Ngôn ngữ"&gt;&lt;option&gt;Tiếng Việt&lt;/option&gt;&lt;option&gt;English&lt;/option&gt;&lt;/select&gt;&lt;p&gt;&lt;button id="op"&gt;Mở hộp thoại&lt;/button&gt;&lt;/p&gt;&lt;/section&gt;
+&lt;/main&gt;
+&lt;div class="modal" id="dg" role="dialog" hidden&gt;&lt;h3&gt;Hộp thoại tầng 3&lt;/h3&gt;&lt;button id="cl"&gt;Đóng&lt;/button&gt;&lt;/div&gt;
+&lt;script&gt;
+const $=s=&gt;document.querySelector(s),mq=matchMedia('(prefers-color-scheme: dark)'),bs=document.querySelectorAll('[data-m]');
+function applyTheme(m){document.documentElement.classList.toggle('theme-dark',m==='dark'||(m==='system'&amp;&amp;mq.matches));localStorage.setItem('theme-mode',m);bs.forEach(b=&gt;b.setAttribute('aria-pressed',String(b.dataset.m===m)));}
+bs.forEach(b=&gt;b.onclick=()=&gt;applyTheme(b.dataset.m));
+mq.addEventListener('change',()=&gt;{if((localStorage.getItem('theme-mode')||'system')==='system')applyTheme('system');});
+applyTheme(localStorage.getItem('theme-mode')||'system');
+$('#sv').onclick=()=&gt;{$('#mg').textContent='Đã lưu: '+localStorage.getItem('theme-mode');};
+$('#op').onclick=()=&gt;{$('#dg').hidden=false;$('#cl').focus();};
+$('#cl').onclick=()=&gt;{$('#dg').hidden=true;$('#op').focus();};
+&lt;/script&gt;</code></pre></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Tỉ lệ tương phản đo theo công thức độ chói WCAG 2.1 trong Node:</p>
+<div class="out">Đen tuyền và trắng tinh (#ffffff trên #000000): 21,00:1 (quá gắt, dễ loá viền chữ)
+Nền than và chữ trắng ngà (#e6eae8 trên #14181a): 14,72:1 (đạt AA và AAA, dịu mắt)
+Nền than và chữ phụ (#9fa9a4 trên #14181a): 7,39:1 (đạt AA và AAA, trên ngưỡng 4,5:1)
+Màu nhấn sáng trên nền trắng (#0f6e56 trên #ffffff): 6,20:1 (đạt AA trên nền sáng)
+Cùng màu nhấn đó trên nền tối (#0f6e56 trên #14181a): 2,88:1 (rớt AA, dưới 4,5:1)
+Màu nhấn nâng sáng trên nền tối (#5ec4a2 trên #14181a): 8,42:1 (đạt AA và AAA trên nền tối)
+Chữ trắng trên màu nhấn nâng sáng (#ffffff trên #5ec4a2): 2,12:1 (rớt AA, dưới 4,5:1)
+Chữ tối trên màu nhấn nâng sáng (#0e1412 trên #5ec4a2): 8,78:1 (đạt AA và AAA trên nút)</div>
+<p>Bóng đổ so với bậc bề mặt sáng dần và viền 1px:</p>
+<div class="out">Bóng đổ bản sáng (20% đen trên #f7f6f2) ra màu #c6c5c2: tương phản 1,60:1
+Bóng đổ bản tối (40% đen trên #14181a) ra màu #0c0e10: tương phản 1,08:1 (gần như không thấy)
+
+Tầng 0 (nền trang) #14181a: so với nền 1,00:1, chữ #e6eae8 đạt 14,72:1
+Tầng 1 (thẻ và thanh bên) #1c2226: so với nền 1,11:1, chữ #e6eae8 đạt 13,24:1
+Tầng 2 (menu và chú giải nổi) #242c31: so với nền 1,26:1, chữ #e6eae8 đạt 11,69:1
+Tầng 3 (hộp thoại nổi) #2d373d: so với nền 1,47:1, chữ #e6eae8 đạt 10,03:1
+Viền mảnh 1px (#344047): so với nền 1,68:1, so với thẻ 1,51:1</div>
+<p>Lỗi lệch <code>.theme-dark</code> với <code>.dark</code>:</p>
+<div class="out">Lớp trên thẻ gốc html: .theme-dark (Tailwind đang chờ lớp .dark)
+Lúc lỗi (lớp dark: bị trượt): chữ #1d2320 trên nền #14181a chỉ còn 1,12:1 (rớt AA)
+Sau khi sửa (dùng token ngữ nghĩa): chữ #e6eae8 trên nền #14181a đạt 14,72:1 (đạt AA và AAA)</div>
+</details>
+
+<h3>Khi đi làm: câu hỏi reviewer, designer và phỏng vấn hay hỏi</h3>
+<ul>
+<li><strong>"Sao không dùng nền <code>#000000</code> để tiết kiệm pin OLED?"</strong> Với web đọc nhiều chữ, đen tuyền gây loá viền chữ và làm mất chỗ tối hơn cho ô nhập lõm. Nền than <code>#121518</code> vẫn tốn rất ít điện OLED mà đọc êm và dễ chia tầng hơn.</li>
+<li><strong>"Vì sao đổi màu xanh thương hiệu <code>#0f6e56</code> ở dark mode?"</strong> Trên nền trắng màu đó đạt AA (6,20:1), nhưng trên <code>#14181a</code> tụt còn 2,88:1. Nâng sáng sang <code>#5ec4a2</code> vẫn giữ họ màu thương hiệu mà đạt 8,42:1.</li>
+<li><strong>"Làm sao tránh component mới làm vỡ dark mode?"</strong> Chốt một tên lớp gốc cho cả CSS lẫn Tailwind, chỉ dùng token ngữ nghĩa trong component và kiểm dark mode khi review PR.</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng khi review PR hoặc bàn giao:</strong> <em>"I lifted the dark-mode accent to a softer tint and flipped the button label to dark ink so links and buttons clear WCAG AA 4.5:1, and separated the modal with a lighter surface plus a 1px border."</em></p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid"><div class="kv"><span class="k">halation</span><span class="v">Hiện tượng loá viền chữ khi đặt chữ trắng tinh trên nền đen tuyệt đối.</span></div><div class="kv"><span class="k">surface elevation</span><span class="v">Tạo độ nổi ở dark mode bằng các lớp sáng dần thay cho bóng đổ.</span></div><div class="kv"><span class="k">desaturation</span><span class="v">Hạ độ bão hoà màu nhấn trên nền tối để tránh chói và rung mắt.</span></div><div class="kv"><span class="k">contrast ratio</span><span class="v">Tỉ lệ tương phản WCAG 2.1 từ 1:1 đến 21:1. Mức AA đòi 4,5:1 cho chữ thường và 3:1 cho chữ lớn.</span></div><div class="kv"><span class="k">color-scheme</span><span class="v">Thuộc tính CSS báo cho trình duyệt vẽ thanh cuộn và ô nhập theo chế độ sáng hay tối.</span></div><div class="kv"><span class="k">selector contract</span><span class="v">Quy ước dùng chung một tên lớp gốc (.theme-dark hay .dark) giữa CSS và Tailwind.</span></div></div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Dark mode là bảng màu thứ hai được chỉnh riêng, không phải đảo màu máy móc.</li>
+<li>Dùng nền than và chữ trắng ngà đạt tương phản quanh 14:1 thay cho đen trắng tuyệt đối.</li>
+<li>Thay bóng đen biến mất trên nền tối bằng các bậc bề mặt sáng hơn 3%–5% kèm viền 1px.</li>
+<li>Nâng sáng và hạ bão hoà màu nhấn, đổi chữ nút sang màu tối và thêm <code>color-scheme: dark</code>.</li>
+<li>Chốt một hợp đồng selector duy nhất (chọn <code>.theme-dark</code> hay <code>.dark</code> cho CSS và Tailwind) và dùng token ngữ nghĩa.</li>
+</ul>
+
+<a class="link-card" href="https://www.w3.org/WAI/" target="_blank" rel="noopener"><span class="lc-ico">📘</span><span class="lc-body"><span class="lc-title">W3C WAI (w3.org): WCAG 2.1 Contrast 1.4.3</span><span class="lc-sub">Ngưỡng 4,5:1 chữ thường và 3:1 chữ lớn</span></span></a>
+<a class="link-card" href="https://m2.material.io/" target="_blank" rel="noopener"><span class="lc-ico">🎨</span><span class="lc-body"><span class="lc-title">Material Design 2 (m2.material.io): Dark theme</span><span class="lc-sub">Lớp phủ độ nổi và màu nhấn giảm bão hoà (xem thêm Material Design 3 tại m3.material.io cho vai màu bề mặt theo tông và Apple HIG tại developer.apple.com)</span></span></a>
+<a class="link-card" href="https://developer.mozilla.org/" target="_blank" rel="noopener"><span class="lc-ico">📗</span><span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org): color-scheme &amp; prefers-color-scheme</span><span class="lc-sub">Giao diện ô nhập gốc và media query theo hệ điều hành</span></span></a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-2-mobile-first" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Bài 8.2: Mobile-first và bố cục responsive</span><span class="lc-sub">Bài tiếp theo: thích ứng bố cục theo màn hình</span></span><span class="lc-cta">Mở bài</span></a>

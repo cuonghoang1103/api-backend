@@ -1,0 +1,200 @@
+<span class="eyebrow">Chapter 11 · Lesson 11.1</span>
+<h2>Figma Dev Mode, redlines and specs</h2>
+<p class="lead">After this lesson, you can read spacing, layout intent, and tokens in Figma Dev Mode without copying fragile CSS, audit interactive and error states before coding, and write short developer annotations that prevent rework.</p>
+
+<h3>A Friday handoff that turns into three days of messages</h3>
+<p>A designer shares a Figma link for a checkout promo card. You copy Inspect CSS into your project and ship Friday, then find four bugs Monday.</p>
+<p>On a 360px phone, the primary button clips off-screen from <code>position: absolute</code> with <code>width: 342px</code> and <code>left: 32px</code>. Hovering or tabbing gives zero feedback because only the default state existed. An expired code has no reserved slot, so error text hits the absolute-positioned button while light-red text fails contrast. The 20×20px close icon is too tiny to tap.</p>
+<p>A static frame is like a still photo from a film, hiding what happens on click or resize. All four bugs came from copying a picture instead of auditing a spec. Good handoff is a quick audit: read intent, map numbers to system rules, and flag gaps before coding.</p>
+
+<h3>The handoff flow: from Figma frame to buildable spec</h3>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Confirm scope</span><span class="lz-d">Check Ready for dev sections and open Compare changes on updates. Skip outside drafts.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Read redlines and tokens</span><span class="lz-d">Inspect Auto Layout padding, gap, and Variables. Translate to fluid CSS on a 4px/8px grid.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Audit states and numbers</span><span class="lz-d">Verify 7 states, WCAG 1.4.3/1.4.11 contrast, and targets (24×24px AA, 44×44px touch).</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Check or write notes</span><span class="lz-d">Read Annotations for overflow, keyboard, errors, and breakpoints. Batch gaps in one comment.</span></div>
+</div>
+
+<h3>Reading redlines, spacing, and tokens without copying traps</h3>
+<p><strong>Dev Mode</strong> is Figma's inspection workspace for reading measurements without nudging layers, while still allowing annotations and redlines. Like clear glass over a blueprint, you measure and stick notes without shifting lines underneath. Hover for <strong>redlines</strong>, inspect padding, gap, <strong>Variables</strong>, and <strong>Annotations</strong>, toggle <code>px</code>/<code>rem</code>, and see <strong>Code Connect</strong> hints. Dev Mode requires a paid Dev/Full seat or Education plan. On free Starter, duplicate a Community file into drafts and read Auto Layout and colors in the Design panel (hold Alt/Option for distances).</p>
+<p>Inspect CSS describes a fixed canvas instead of fluid browser layout (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-2-box-model">Web Foundations 3.2</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-2-figma-co-ban">Lesson 4.2</a>). Follow four rules:</p>
+<ul>
+<li><strong>Snap to 4px or 8px.</strong> Odd values like <code>11px</code>, <code>17px</code>, or <code>7px</code> come from mouse nudges (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">Lesson 5.3</a>). Round them to <code>12px</code>, <code>16px</code>, and <code>8px</code>.</li>
+<li><strong>Use <code>rem</code> for text.</strong> Divide pixels by 16 for browser scaling (<code>14px = 0.875rem</code>, <code>16px = 1rem</code>).</li>
+<li><strong>Map Variables to tokens.</strong> A variable is like a paint-can label: dark mode swaps the paint once. Turn <code>color/action/bg</code> into <code>var(--color-action-bg)</code> instead of <code>#0F6E56</code> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">Lesson 6.2</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code">6.3</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>).</li>
+<li><strong>Use fluid box rules.</strong> Replace <code>width: 342px; height: 36px</code> with <code>width: 100%; min-height: 44px</code>, except fixed square icons.</li>
+</ul>
+<pre><code class="language-css">/* BEFORE: copied from Dev Mode */
+.pay-btn-raw{position:absolute;left:32px;top:124px;width:342px;height:36px;padding:11px 17px;border-radius:7px;font-size:13px;background:#0F6E56;color:#FFFFFF}
+/* AFTER: tokens, fluid flow, 4px grid, rem */
+:root{--space-2:8px;--space-3:12px;--space-4:16px;--radius-md:8px;--color-action-bg:#0f6e56;--color-action-fg:#fff;--color-border-strong:#727b75;--color-focus-ring:#0f6e56;--color-error-text:#b42318}
+.pay-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:var(--space-3) var(--space-4);border:0;border-radius:var(--radius-md);font:inherit;font-size:.875rem;background:var(--color-action-bg);color:var(--color-action-fg)}</code></pre>
+<p>An internal redline script (not included in the lesson) flags 3 off-4px values, 2 raw hex colors, and 5 fixed-layout rules on raw CSS, plus font-size 13px to 0.8125rem. With tokens, all counts hit 0 (see "Numbers for the curious").</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: pasting Dev Mode CSS verbatim.</strong> Spot it via <code>position: absolute</code>, <code>left/top</code>, fixed width <code>342px</code>, raw hex, and fixed <code>height</code> clipping wrapped text. Fix: read Auto Layout gap and padding, then write fluid token CSS.</p></div>
+
+<h3>Auditing interaction states, contrast, and error specs</h3>
+<p>Static spacing is half the job because live controls move through multiple states (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">Lesson 3.3</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-3-component">4.3</a>). Check five thresholds before coding:</p>
+<ul>
+<li><strong>Seven states:</strong> cover <code>default</code>, <code>hover</code>, <code>focus-visible</code>, <code>active</code>, <code>disabled</code>, <code>loading</code> (lock double submit), and <code>error</code> (text via <code>aria-describedby</code>, not red border alone, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi">Lesson 9.2</a>).</li>
+<li><strong>Text contrast (WCAG 1.4.3 AA):</strong> at least <code>4.5:1</code> for normal text; large text (<code>24px</code> regular or <code>18.66px</code> bold+) needs <code>3:1</code>.</li>
+<li><strong>Non-text contrast (WCAG 1.4.11 AA):</strong> borders and icons identifying a control or state, plus focus rings, need <code>3:1</code> against adjacent background (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Lesson 7.2</a>).</li>
+<li><strong>Target size:</strong> WCAG 2.5.8 AA minimum is <code>24×24px</code> CSS pixels (with spacing exceptions). Aim for <code>44×44px</code> touch per Apple HIG (<code>44×44pt</code>) and Material Design (<code>48×48dp</code>). Like a wall switch paddle around a small dot, wrap a <code>20×20px</code> icon in a <code>44×44px</code> button.</li>
+<li><strong>Edge cases:</strong> wrapping labels, slow API waits, and HTTP 422/500 recovery.</li>
+</ul>
+<pre><code class="language-css">.promo-input{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:var(--space-2) var(--space-3);border:1px solid var(--color-border-strong);border-radius:var(--radius-md)}
+.promo-input:focus-visible,.pay-btn:focus-visible{outline:3px solid var(--color-focus-ring);outline-offset:2px}
+.promo-input[aria-invalid="true"]{border-color:var(--color-error-text)}
+.pay-btn:disabled{opacity:.65;cursor:not-allowed}
+.pay-btn[aria-busy="true"]{cursor:progress}
+.icon-close{min-width:44px;min-height:44px;display:inline-grid;place-items:center}</code></pre>
+<p>An internal state script (not included in the lesson) blocks the static mockup with 14 gaps (2/7 states, 0 notes). Error text <code>#e57373</code> on white measures 2.99:1, helper text and focus fail too, and the 20×20px close icon is below 24px. Adding 7 states, 4 notes, passing colors (<code>#b42318</code>, 6.57:1), and 44px targets clears every gap. Catching 14 issues in ten minutes saves a QA cycle.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: assuming "not in Figma" means "skip it".</strong> Spot it when a form shows only its empty default state. Fix: group missing states in one comment and propose standard system variants.</p></div>
+
+<h3>Developer annotations and when to ask vs. decide</h3>
+<p>Dev Mode pins <strong>Annotations</strong> to layers like blueprint notes marking which way a door swings so nobody guesses. Even solo, four lines settle behavior before building React components in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-2-dung-lai">Lesson 11.2</a>:</p>
+<pre><code class="language-text">[PromoCheckoutCard | Ready for dev]
+1. Layout: Fluid card (max 420px, padding --space-4, gap --space-3); input and button span 100% width with no absolute positioning.
+2. Tokens: Reuse &lt;Button variant="primary"&gt; and &lt;TextField&gt; (--color-action-bg, --color-error-text).
+3. Keyboard &amp; async: Enter submits; block repeat submit in JS (if (isSubmitting) return) or set disabled while using aria-busy="true" for assistive tech; Escape closes and restores focus.
+4. Overflow &amp; errors: Titles wrap naturally (never clip title or price); reserve a 2-line (40px) error slot with aria-describedby.</code></pre>
+<table>
+<thead><tr><th>What you spot in Dev Mode</th><th>Ask or decide?</th><th>Concrete action</th></tr></thead>
+<tbody>
+<tr><td>Padding <code>11px 17px</code> off the 4px grid</td><td>Decide, note in PR</td><td>Snap to <code>12px 16px</code> (<code>--space-3</code>, <code>--space-4</code>) and note it in the PR.</td></tr>
+<tr><td>Raw hex matches a token</td><td>Decide yourself</td><td>Use <code>var(--color-action-bg)</code> so dark mode keeps working.</td></tr>
+<tr><td>Missing <code>hover</code> or <code>focus-visible</code></td><td>System default</td><td>Apply standard hover and a 3:1 focus ring, asking only for new patterns.</td></tr>
+<tr><td>Contrast fails AA</td><td>Ask with a fix</td><td>Share the measured ratio (e.g. 2.99:1) and propose the nearest passing token (6.57:1).</td></tr>
+<tr><td>Missing error copy or mobile stack</td><td>Ask designer / PM</td><td>Propose two options or request exact wording before wiring billing.</td></tr>
+</tbody>
+</table>
+
+<h3>Interactive lab: inspect redlines, tokens, and states</h3>
+<div class="link-card codelab">
+<span class="lc-ico">🛠️</span>
+<span class="lc-body">
+<span class="lc-title"><a href="/tai-lieu/uxui/uxui-11-1-dev-mode.html?lang=en" target="_blank" rel="noopener">Open the Figma Dev Mode &amp; Handoff Simulator</a></span>
+<span class="lc-sub">Compare raw Figma CSS against a tokenized spec with live contrast, target-size, and overflow metrics.</span>
+<ul>
+<li>Toggle <strong>Broken</strong> vs. <strong>Fixed</strong> at <code>360px</code> and watch overflow drop to <code>0 px</code>.</li>
+<li>Turn on <strong>Redlines</strong> and <strong>Dev notes</strong>, then click PayButton, PromoInput, and CloseIcon to inspect targets and off-grid counts.</li>
+<li>Test <strong>Focus</strong>, <strong>Loading</strong>, <strong>Error</strong>, and <strong>Long text</strong>, then finish the 5-item challenge.</li>
+</ul>
+</span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (30 minutes): audit a component before coding</strong></p>
+<p>When finished, you have a clean <code>spec-after.css</code>, a responsive <code>card.html</code> with live controls on narrow phones, and a four-line <code>handoff-note.md</code>.</p>
+<ol>
+<li>Open a screen you designed (or duplicate a Figma Community card) with heading, input or badge, primary button, and icon button. Read raw values in Dev Mode or Starter Design panel (hold Alt/Option) and save to <code>spec-before.css</code>.</li>
+<li>Fill the <code>spec-after.css</code> skeleton below with spacing, radius, and accessible color tokens in <code>:root</code>, replacing fixed sizes with fluid rules and browser-scaled text.</li>
+<li>Create <code>card.html</code> with a <code>viewport</code> meta tag, link <code>spec-after.css</code>, wrap the card in <code>class="card"</code>, use <code>&lt;p id="promo-msg" class="promo-msg"&gt;</code> (adding <code>err</code> on errors) linked by <code>aria-describedby</code>, and wire close, Escape, and a repeat-submit lock. Write <code>handoff-note.md</code> in four lines.</li>
+<li>Open <code>card.html</code> at two narrow phone widths in DevTools, test mouse, Tab, Enter, and Escape, then paste the check below into Console.</li>
+</ol>
+<pre><code class="language-css">/* spec-after.css — fill every ___ blank */
+:root{--space-2:___;--space-3:___;--space-4:___;--radius-md:___;--bg:#fff;--color-action-bg:#0f6e56;--color-action-fg:#fff;--color-border:#727b75;--color-focus-ring:___;--color-error-text:___}
+[hidden]{display:none!important}
+.card{box-sizing:border-box;width:100%;max-width:___;padding:var(--space-4);background:var(--bg);display:grid;gap:var(--space-3)}
+.promo-input{box-sizing:border-box;width:___;min-width:0;min-height:___;padding:var(--space-2) var(--space-3);border:1px solid var(--color-border);border-radius:var(--radius-md)}
+.pay-btn{width:___;min-height:___;padding:var(--space-3) var(--space-4);border:0;border-radius:var(--radius-md);font-size:___;background:var(--color-action-bg);color:var(--color-action-fg)}
+.icon-close{min-width:___;min-height:___;display:inline-grid;place-items:center}</code></pre>
+<pre><code class="language-js">// Paste in Console at 360px and 320px (submit empty first)
+{const L=s=&gt;s.match(/\d+/g).slice(0,3).reduce((a,v,i)=&gt;a+((v/=255)&lt;=.04045?v/12.92:((v+.055)/1.055)**2.4)*[.2126,.7152,.0722][i],0),cr=(a,b)=&gt;+((Math.max(L(a),L(b))+.05)/(Math.min(L(a),L(b))+.05)).toFixed(2),cs=getComputedStyle,q=s=&gt;document.querySelector(s),d=document.documentElement,b=q('.pay-btn');
+console.log({noOverflow:d.scrollWidth&lt;=d.clientWidth,btnCR:cr(cs(b).color,cs(b).backgroundColor),errCR:cr(cs(q('.promo-msg')).color,cs(q('.card')).backgroundColor),describedBy:!!q('.promo-input')?.getAttribute('aria-describedby'),targets:[...document.querySelectorAll('button,input')].filter(e=&gt;!e.hidden&amp;&amp;!e.closest('[hidden]')).map(e=&gt;{const r=e.getBoundingClientRect();return[e.className,Math.round(r.width),Math.round(r.height),r.width&gt;=44&amp;&amp;r.height&gt;=44]})});}</code></pre>
+<p><strong>Done when:</strong> <code>spec-after.css</code> has zero off-4px values, raw hex outside <code>:root</code>, or fixed-layout rules. At <code>360px</code> and <code>320px</code>, <code>noOverflow</code> is <code>true</code>. Button and error contrast reach <code>4.5:1</code>, focus reaches <code>3:1</code>. Visible buttons are at least <code>44px</code> tall with close <code>44×44px</code>, all buttons work, and <code>handoff-note.md</code> has four lines.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>If a button keeps a fixed width, what happens on a narrower screen? When browser font size grows, which unit scales along? If a close button matches the X glyph, can a thumb tap it cleanly?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Round odd spacing and radius to your grid in <code>:root</code>. Cap card width with max-width, stretch input and button to full width with touch-friendly heights, pick darker tokens on white, and guard repeats with a flag.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>In <code>:root</code> set <code>--space-2:8px;--space-3:12px;--space-4:16px;--radius-md:8px;--color-focus-ring:#0f6e56;--color-error-text:#b42318</code>. Set <code>.card{max-width:420px}</code>, <code>.promo-input,.pay-btn{width:100%;min-height:44px}</code>, <code>.pay-btn{font-size:.875rem}</code>, <code>.icon-close{min-width:44px;min-height:44px}</code>, <code>:focus-visible{outline:3px solid var(--color-focus-ring)}</code>, and <code>.err{color:var(--color-error-text)}</code>. In <code>card.html</code>, wrap the card in <code>class="card"</code>, use <code>&lt;p id="promo-msg" class="promo-msg"&gt;</code> linked by <code>aria-describedby="promo-msg"</code>, add <code>err</code> and <code>aria-invalid="true"</code> on errors, guard submits with <code>if (busy) return</code> and <code>aria-busy="true"</code>, and handle <code>Escape</code> to close and focus reopen.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><pre><code class="language-css">/* spec-after.css */
+:root{--space-2:8px;--space-3:12px;--space-4:16px;--radius-md:8px;--bg:#fff;--ink:#1d2320;--mut:#525866;--color-action-bg:#0f6e56;--color-action-fg:#fff;--color-border:#727b75;--color-focus-ring:#0f6e56;--color-error-text:#b42318}
+[hidden]{display:none!important}
+body{margin:0;padding:var(--space-4);font:1rem/1.4 system-ui}
+.card,.f{display:grid;gap:var(--space-3)}
+.card,input,button{box-sizing:border-box;border-radius:var(--radius-md);font:inherit;font-size:.875rem}
+.card,input,.icon-close{border:1px solid var(--color-border);background:var(--bg);color:var(--ink)}
+.card{width:100%;max-width:420px;padding:var(--space-4)}
+.hd{display:flex;justify-content:space-between;gap:var(--space-3)} h1{margin:0;font-size:1.125rem}
+input,button{min-height:44px} input,.pay-btn,.reopen{width:100%}
+input{min-width:0;padding:var(--space-2) var(--space-3)} [aria-invalid="true"]{border-color:var(--color-error-text)}
+.promo-msg{margin:0;min-height:40px;color:var(--mut)} .err{color:var(--color-error-text)}
+.pay-btn,.reopen{padding:var(--space-3) var(--space-4);border:0;background:var(--color-action-bg);color:var(--color-action-fg)}
+button{cursor:pointer} .pay-btn:hover,.reopen:hover,.pay-btn:active{filter:brightness(.88)} [disabled]{opacity:.65;cursor:not-allowed} [aria-busy="true"]{cursor:progress}
+.icon-close{min-width:44px} :is(input,button):focus-visible{outline:3px solid var(--color-focus-ring);outline-offset:2px}</code></pre><pre><code class="language-html">&lt;!-- card.html --&gt;
+&lt;!doctype html&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;link rel="stylesheet" href="spec-after.css"&gt;
+&lt;button class="reopen" type="button" hidden&gt;Reopen card&lt;/button&gt;
+&lt;section class="card"&gt;
+&lt;div class="hd"&gt;&lt;h1&gt;Promo code&lt;/h1&gt;&lt;button class="icon-close" type="button" aria-label="Close"&gt;×&lt;/button&gt;&lt;/div&gt;
+&lt;form class="f" novalidate&gt;
+&lt;label&gt;Code (SAVE10)&lt;input class="promo-input" aria-describedby="promo-msg"&gt;&lt;/label&gt;
+&lt;p id="promo-msg" class="promo-msg" aria-live="polite"&gt;Enter a code and apply.&lt;/p&gt;
+&lt;button class="pay-btn" type="submit"&gt;Apply&lt;/button&gt;
+&lt;/form&gt;
+&lt;/section&gt;&lt;script&gt;
+const q=s=&gt;document.querySelector(s),a=(e,k,v)=&gt;v?e.setAttribute(k,v):e.removeAttribute(k),c=q('.card'),r=q('.reopen'),i=q('.promo-input'),m=q('#promo-msg'),b=q('.pay-btn');let busy=false;
+const off=()=&gt;{c.hidden=true;r.hidden=false;r.focus()};
+q('.icon-close').onclick=off;r.onclick=()=&gt;{c.hidden=false;r.hidden=true;i.focus()};c.onkeydown=e=&gt;e.key==='Escape'&amp;&amp;off();
+q('.f').onsubmit=e=&gt;{e.preventDefault();if(busy)return;const v=i.value.trim().toUpperCase();
+if(v!=='SAVE10'){a(i,'aria-invalid','true');m.className='promo-msg err';m.textContent=v?'Code expired or invalid.':'Enter a code first.';i.focus();return}
+busy=true;b.disabled=true;a(b,'aria-busy','true');b.textContent='Checking…';a(i,'aria-invalid');m.className='promo-msg';
+setTimeout(()=&gt;{busy=false;b.disabled=false;a(b,'aria-busy');b.textContent='Apply';m.textContent='Applied 10% off.'},600)};
+&lt;/script&gt;</code></pre><p>Save both files together, open <code>card.html</code>, and test all buttons. Use the four-line template for <code>handoff-note.md</code>.</p></details>
+<p><strong>Now break it on purpose:</strong> set <code>.pay-btn</code> to <code>width: 342px</code> at <code>320px</code>: the right edge pokes past the card, a horizontal scrollbar appears, and Console prints <code>noOverflow: false</code>. Next, set <code>--color-error-text</code> to <code>#e57373</code> and submit empty: error contrast drops from <code>6.57:1</code> to <code>2.99:1</code>. Revert both when done.</p>
+
+<details><summary>Numbers for the curious</summary>
+<p>Redline check output (internal Node script, not included in this lesson):</p>
+<div class="out">Before (raw Figma CSS): 3 off-4px values, 2 raw hex colors, 5 fixed-layout rules
+  Details: position: absolute | left: 32px | top: 124px | fixed width 342px | fixed height 36px | padding 11px to 12px | padding 17px to 16px | border-radius 7px to 8px | font-size 13px to 0.8125rem | background: #0F6E56 | color: #FFFFFF
+After (tokenized CSS): 0 off-4px values, 0 raw hex colors, 0 fixed-layout rules</div>
+<p>State, WCAG contrast, and target-size check output:</p>
+<div class="out">Before (static mockup): blocked with 14 gaps
+  States 2/7, notes 0/4
+  Contrast: Primary button 6.20:1 (ok), Error text 2.99:1 (too low), Helper text 2.54:1 (too low), Focus ring 1.48:1 (too low)
+  Targets: Primary button 342×36px (under 44px touch), Close icon 20×20px (below 24px minimum)
+After (ready for dev): ready for dev (0 gaps)
+  States 7/7, notes 4/4
+  Contrast: Primary button 6.20:1 (ok), Error text 6.57:1 (ok), Helper text 7.13:1 (ok), Focus ring 6.20:1 (ok)
+  Targets: Primary button 342×44px (ok), Close icon 44×44px (ok)</div>
+</details>
+
+<h3>Questions you will hear at work and in interviews</h3>
+<ul>
+<li><strong>Designer: "Why does the live page differ slightly from Figma?"</strong><br>Compare DevTools numbers like snapping <code>11px</code> to <code>12px</code> or real text wrapping instead of debating by eye.</li>
+<li><strong>Tech lead in PR review: "Why comment on Figma instead of coding?"</strong><br>Ten minutes of review catches missing states, AA contrast fails, and mobile overflow before API wiring, saving QA rework.</li>
+<li><strong>Interviewer: "How do you turn Figma into production code?"</strong><br>Check Ready for dev scope, map Auto Layout and Variables to tokens, audit 7 states plus contrast and targets, and batch gaps in one comment.</li>
+<li><strong>Workplace English template (Figma / Slack):</strong><br><code>"Hi [Name], I reviewed the Checkout card in Dev Mode before branching. Two quick checks: (1) Error text #e57373 measures 2.99:1 on white, okay to use --color-error-text (#b42318, 6.57:1)? (2) For the 20px close icon and missing loading/error states, can I use a 44x44px hit box and our standard Button loading variant?"</code></li>
+</ul>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">Dev Mode</span><span class="v">Figma's read-focused workspace for measurements, tokens, annotations, and diffs.</span></div>
+<div class="kv"><span class="k">redline</span><span class="v">Distance callouts showing exact padding, gap, spacing, and layer sizes.</span></div>
+<div class="kv"><span class="k">Ready for dev</span><span class="v">Status marking a finalized frame ready for engineering.</span></div>
+<div class="kv"><span class="k">Variable / token</span><span class="v">Named semantic value like --color-action-bg shared by Figma and CSS.</span></div>
+<div class="kv"><span class="k">dev annotation</span><span class="v">Layer note specifying interaction, keyboard, overflow, and error rules.</span></div>
+<div class="kv"><span class="k">target size</span><span class="v">Clickable box of a control: 24×24px min (WCAG 2.5.8 AA), 44×44px touch.</span></div>
+<div class="kv"><span class="k">handoff spec</span><span class="v">Layout, token, state, error, and responsive contract before coding.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+<li>Use Dev Mode as a ruler and token reader, never a copy-paste CSS generator.</li>
+<li>Drop <code>position: absolute</code> and fixed widths, snap to 4px/8px, use <code>rem</code>, and map Variables to tokens.</li>
+<li>Audit 7 states (<code>default</code>, <code>hover</code>, <code>focus-visible</code>, <code>active</code>, <code>disabled</code>, <code>loading</code>, <code>error</code>) and overflow before coding.</li>
+<li>Verify WCAG 1.4.3 AA contrast (<code>4.5:1</code> normal text, <code>3:1</code> large text), <code>3:1</code> for WCAG 1.4.11 non-text, and <code>24×24px</code> AA / <code>44×44px</code> touch targets.</li>
+<li>Write four-line annotations and batch designer questions with proposed fixes.</li>
+</ul>
+<p><strong>Official references:</strong> Figma Help Center (Guide to Dev Mode, Annotations, Variables, Code Connect at <code>help.figma.com</code>). W3C WCAG 2.2 (1.4.3, 1.4.11, 2.5.8 at <code>w3.org</code>). MDN Web Docs (Box Model, Custom Properties, ARIA at <code>developer.mozilla.org</code>). Material Design 3 (<code>m3.material.io</code>), Apple HIG (<code>developer.apple.com</code>), and Nielsen Norman Group (<code>nngroup.com</code>).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Lesson 6.3: Syncing tokens from Figma to CSS variables and Tailwind</span><span class="lc-sub">Where the Variable names in Dev Mode come from</span></span>
+<span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-2-dung-lai" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Lesson 11.2: Building the design in React + Tailwind</span><span class="lc-sub">Next: turn this audited spec into reusable React components</span></span>
+<span class="lc-cta">Open lesson</span>
+</a>

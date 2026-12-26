@@ -1,0 +1,278 @@
+<span class="eyebrow">Chương 12 · Bài 12.1</span>
+<h2>Nghiên cứu trước khi sửa: 5 phỏng vấn, phễu hiện tại và danh sách ưu tiên</h2>
+<p class="lead">Học xong bài này, bạn chọn đúng một luồng hỏng, đọc phễu tìm chỗ rò rỉ nhất, chạy năm buổi phỏng vấn ngắn tìm nguyên nhân, soi màn hình bằng heuristic kèm đo CSS, rồi xếp hạng ưu tiên.</p>
+
+<h3>Không lỗi console, nhưng chỉ 16% đi tới cuối</h3>
+<p>Hình dung một luồng đăng ký khoá học bốn bước viết bằng React. Mọi API trả mã 200 và bạn tự bấm xong trong hai mươi giây. Hai tuần sau, trong 1.240 người vào Bước 1, chỉ 198 người đi tới cuối.</p>
+<p>Phản xạ quen tay là mở Figma hay Tailwind để tô đậm nút bấm, nhưng cách đó bỏ qua chẩn đoán. Bạn chưa biết người dùng rời đi vì luật ẩn, phí bất ngờ hay ô nhập chật trên điện thoại. Bài 12.1 lập bản tóm tắt nghiên cứu cho <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-2-thiet-ke">Bài 12.2</a>.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Phễu hiện tại</span><span class="lz-d">Đọc số liệu 14 ngày và thời gian trung vị ở mỗi bước để biết người dùng rời đi ở <em>đâu</em>.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Năm phỏng vấn</span><span class="lz-d">Hỏi năm người quanh bước đó để hiểu <em>vì sao</em> họ rời đi.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Heuristic + CSS</span><span class="lz-d">Soi màn hình rò rỉ bằng heuristic và DevTools để ghi <em>cái gì</em> hỏng.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Danh sách ưu tiên</span><span class="lz-d">Chấm điểm theo bằng chứng để sửa nút thắt lớn nhất trước.</span></div>
+</div>
+
+<h3>Bước 1: đọc phễu hiện tại để tìm chỗ rò rỉ</h3>
+<p>Chọn <strong>một luồng ba đến năm bước</strong> rồi lấy ít nhất <strong>14 ngày nhật ký</strong>, hoặc <strong>100 phiên</strong> trở lên ở Bước 1, để một ngày bất thường không làm méo số liệu. Cách gắn analytics (phân tích hành vi) đã học ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-2-quan-sat">Bài 2.2</a> và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong">Bài 10.3</a>.</p>
+<p>Coi <strong>phễu chuyển đổi</strong> (conversion funnel) như hành lang bốn phòng có người đếm lượt mỗi cửa và bấm giờ từng phòng. Phần hụt giữa hai phòng là <strong>tỉ lệ rơi</strong> (drop-off rate), còn đồng hồ đo <strong>thời gian trung vị</strong> (median time on step). Hai mốc kinh nghiệm thô, chỉ là manh mối cần kiểm lại: trung vị dưới 10 giây gợi ý nhầm link, còn hơn 90 giây báo hiệu người dùng dễ bị kẹt.</p>
+<pre><code class="language-js">const steps = [
+  { id: 'B1', name: 'Chọn gói và suất học', sessions: 1240, sec: 38 },
+  { id: 'B2', name: 'Thông tin tài khoản', sessions: 868, sec: 142 },
+  { id: 'B3', name: 'Thanh toán và tổng tiền', sessions: 312, sec: 54 },
+  { id: 'B4', name: 'Xác nhận hoàn tất', sessions: 198, sec: 19 },
+];
+const vn = (x, d = 1) =&gt; x.toFixed(d).replace('.', ',');
+const start = steps[0].sessions;
+let worst = { from: '', to: '', drop: 0, lost: 0 };
+steps.forEach((s, i) =&gt; {
+  const pct = vn((s.sessions / start) * 100).padStart(5);
+  const head = `${s.id} ${s.name.padEnd(24)} ${String(s.sessions).padStart(4)} (${pct}%)`;
+  if (!i) return console.log(`${head}  trung vị ${s.sec} giây`);
+  const prev = steps[i - 1], lost = prev.sessions - s.sessions, drop = (lost / prev.sessions) * 100;
+  if (drop &gt; worst.drop) worst = { from: prev.id, to: s.id, drop, lost };
+  console.log(`${head}  rơi -${vn(drop)}% (-${lost})  trung vị ${s.sec} giây`);
+});
+const end = steps.at(-1).sessions;
+console.log(`Hoàn tất: ${vn((end / start) * 100)}% (${end}/${start}) | Rò rỉ lớn nhất: ${worst.from} sang ${worst.to} (-${vn(worst.drop)}%, mất ${worst.lost} người)`);</code></pre>
+<p>Bước 1 sang 2 rơi 30,0% với trung vị Bước 1 là 38 giây, mức xem thử bình thường. Bước 2 sang 3 mất <strong>556 người</strong>, tức rơi <strong>64,1%</strong>, khi trung vị Bước 2 vọt lên <strong>142 giây</strong>. Bước 3 sang 4 rơi 36,5%, nên bạn mổ xẻ Bước 2 trước rồi kiểm tra Bước 3.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: sửa giao diện chỉ từ số phễu.</strong> Số liệu phễu nói người dùng rời đi ở <em>đâu</em>, chứ không nói <em>vì sao</em>. Sửa trước khi hỏi người dùng vẫn là đoán mò.</p></div>
+
+<h3>Bước 2: chạy năm cuộc phỏng vấn ngắn quanh chỗ rò rỉ</h3>
+<p>Áp dụng cách hỏi ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-1-phong-van">Bài 2.1</a> và gom ghi chú ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop">Bài 2.3</a>. Khung gọn gồm <strong>năm người dùng mục tiêu</strong>, <strong>15–20 phút</strong> mỗi buổi: hỏi bốn câu quá khứ, xem họ tự bấm Bước 2 trong 5 phút, rồi gắn thẻ trong <strong>30 phút</strong>:</p>
+<ol>
+<li>"Lần gần nhất bạn đăng ký khoá học hay thanh toán online, điều gì khiến bạn bắt đầu?"</li>
+<li>"Trong lúc điền form đó, bạn đã khựng lại, bấm quay lại, hoặc mở thêm tab ở đoạn nào?"</li>
+<li>"Có ô nhập, luật hay khoản phí nào hiện ra bất ngờ khiến bạn chần chừ trước khi trả tiền không?"</li>
+<li>"Cuối cùng điều gì giúp bạn hoàn tất, hoặc điều gì khiến bạn đóng tab luôn?"</li>
+</ol>
+<p>Ví như lối đi có nhiều viên gạch kênh làm một phần ba người qua vấp: khả năng cao (khoảng 85%) năm người đầu đã vấp phải phần lớn, bảy người sau chủ yếu vấp lại những viên đã biết và chỉ lộ thêm ít viên mới. Nielsen và Landauer (1993) mô hình hoá tỉ lệ phát hiện lỗi <code>1 - (1 - p)^n</code> cho <strong>test khả dụng hay heuristic</strong>, với <code>p</code> là xác suất một người làm lộ lỗi (trung bình <code>0,31</code>) và <code>n</code> là số người thử. Ở đây, công thức chỉ áp cho <strong>5 phút tự bấm Bước 2</strong>, không áp cho phần hỏi quá khứ.</p>
+<pre><code class="language-js">const found = (p, n) =&gt; (1 - Math.pow(1 - p, n)) * 100;
+const vn = (x) =&gt; x.toFixed(1).replace('.', ',');
+console.log('Người thử  Lỗi trung bình (p=0,31)  Tăng thêm      Lỗi hiếm (p=0,15)');
+let prev = 0;
+for (const n of [1, 3, 5, 8, 12]) {
+  const c = found(0.31, n), r = found(0.15, n);
+  const g = `+${vn(n === 1 ? c : c - prev)} điểm %`.padStart(14);
+  prev = c;
+  console.log(`${String(n).padStart(9)}  ${`${vn(c)}%`.padStart(23)}  ${g}  ${`${vn(r)}%`.padStart(17)}`);
+}</code></pre>
+<p>Với lỗi trung bình (<code>p = 0,31</code>), năm người phát hiện <strong>84,4%</strong> số lỗi, thêm bảy người chỉ tăng 14,4 điểm %. Lỗi hiếm (<code>p = 0,15</code>) mới đạt 55,6% khi thử năm người. Năm buổi không phải chứng cứ thống kê, mà giúp phát hiện nhanh nút thắt lặp lại:</p>
+<table>
+<thead><tr><th>Chủ đề</th><th>Số gặp</th><th>Hành vi / chia sẻ</th><th>Bước</th></tr></thead>
+<tbody>
+<tr><td>Nút bị khoá không báo lý do</td><td>4 / 5</td><td>Bấm nút Tiếp tục xám ba lần, sót luật số điện thoại</td><td>B2 sang B3</td></tr>
+<tr><td>Ô mã giảm giá như bắt buộc</td><td>4 / 5</td><td>Mở tab tìm mã, hai người kể từng bỏ thanh toán theo cách đó</td><td>B2 sang B3</td></tr>
+<tr><td>Nút Quay lại xoá form</td><td>3 / 5</td><td>Xem lại giá Bước 1, quay lại thấy form xoá trắng</td><td>B2 sang B3</td></tr>
+<tr><td>Phí VAT và xử lý bất ngờ</td><td>3 / 5</td><td>Khựng lại ở Bước 3 khi tổng tiền tăng 15%</td><td>B3 sang B4</td></tr>
+</tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: hỏi dẫn dắt hoặc giả định.</strong> Hỏi "Ẩn ô mã giảm giá đi bạn có mua không?" dễ nhận cái gật đầu xã giao. Hãy hỏi chuyện đã xảy ra và quan sát chỗ họ khựng lại.</p></div>
+
+<h3>Bước 3: đánh giá heuristic và đo phần CSS hỏng</h3>
+<p>Người dùng hiếm khi gọi tên lỗi tương phản hay cỡ nút. Tự soi màn hình giống như cầm bảng kiểm an toàn kèm thước dây: khách chỉ thấy cầu thang khó đi, còn bảng kiểm chỉ ra quy chuẩn nào bị vi phạm và thước dây cho biết bậc lệch bao nhiêu phân.</p>
+<p>Rà màn hình rò rỉ bằng <strong>đánh giá heuristic</strong> (heuristic evaluation) theo 10 nguyên tắc Nielsen (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-2-heuristics">Bài 1.2</a>), form (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form">Bài 9.3</a>) và tiếp cận (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Bài 7.2</a>). Dành <strong>10–15 phút mỗi màn</strong> ghi mã heuristic và chấm <strong>thang nghiêm trọng Nielsen</strong> (Nielsen severity) từ 0 (không lỗi) đến 4 (thảm hoạ).</p>
+<p>Đo thật theo WCAG 2.2 AA: <strong>WCAG 1.4.3</strong> yêu cầu tương phản chữ thường từ <strong>4,5:1</strong> và chữ lớn từ <strong>3:1</strong> (từ <strong>24px</strong> thường hoặc <strong>18,66px</strong> đậm); <strong>WCAG 2.5.8</strong> đặt sàn vùng bấm <strong>24px</strong>, còn mức khuyên dùng là <strong>44px</strong>.</p>
+<pre><code class="language-css">/* Trước: rớt WCAG 1.4.3, ô 30px (dưới 44px khuyên dùng), nút khoá im lìm */
+.step2-before .field-input { height: 30px; padding: 4px 8px; font-size: 13px; }
+.step2-before .field-hint  { color: #9aa0a6; font-size: 11px; }
+.step2-before .field-err   { color: #e06c75; font-size: 12px; }
+.step2-before .submit-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Sau: đạt WCAG AA, vùng bấm 44px, báo lỗi rõ ràng */
+.step2-after .field-input  { min-height: 44px; padding: 10px 12px; font-size: 16px; }
+.step2-after .field-hint   { color: #525a62; font-size: 14px; line-height: 1.5; }
+.step2-after .field-err    { color: #b42318; font-size: 14px; font-weight: 600; }
+.step2-after .submit-btn   { min-height: 44px; padding: 10px 20px; }</code></pre>
+<p>Đoạn mã Node này kiểm tra riêng tương phản chữ trên nền trắng và chiều cao ô nhập:</p>
+<pre><code class="language-js">const lum = (hex) =&gt; {
+  const n = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [n &gt;&gt; 16, (n &gt;&gt; 8) &amp; 255, n &amp; 255].map((v) =&gt; {
+    const s = v / 255;
+    return s &lt;= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const cr = (a, b) =&gt; (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+const vn = (x) =&gt; x.toFixed(2).replace('.', ',');
+for (const [label, fg, bg] of [
+  ['Chữ gợi ý (trước)', '#9aa0a6', '#ffffff'], ['Chữ gợi ý (sau)', '#525a62', '#ffffff'],
+  ['Chữ báo lỗi (trước)', '#e06c75', '#ffffff'], ['Chữ báo lỗi (sau)', '#b42318', '#ffffff'],
+]) {
+  const r = cr(fg, bg);
+  const status = r &gt;= 4.5 ? 'đạt chuẩn AA 4,5:1' : 'chưa đạt chuẩn AA 4,5:1';
+  console.log(`${label.padEnd(20)} ${fg} trên ${bg}  ${vn(r)}:1 (${status})`);
+}
+for (const [label, px] of [['Ô nhập (trước)', 30], ['Ô nhập (sau)', 44]]) {
+  const status = px &gt;= 44 ? 'đạt mức 44px khuyên dùng' : 'đạt sàn 24px của 2.5.8, thấp hơn 44px khuyên dùng';
+  console.log(`${label.padEnd(20)} ${px}px (${status})`);
+}</code></pre>
+<p>Lời chê mơ hồ ("hơi khó đọc") biến thành ticket rõ: chữ gợi ý cũ chỉ đạt <strong>2,64:1</strong> và chữ báo lỗi cũ chỉ đạt <strong>3,20:1</strong>, nên cả hai rớt chuẩn AA. Màu mới đưa tương phản lên <strong>7,01:1</strong> và <strong>6,57:1</strong>. Ô nhập cao <strong>30px</strong> qua mức tối thiểu 24px của 2.5.8 nhưng dưới mức 44px khuyên dùng. Bài 12.1 chốt số đo nền, còn Bài 12.2 mới thiết kế lại.</p>
+
+<h3>Bước 4: đối chiếu ba nguồn và xếp hạng danh sách</h3>
+<p>Ghép ba nguồn bằng <strong>đối chiếu chéo</strong> (triangulation), như bác sĩ kết hợp xét nghiệm, lời kể bệnh nhân và khám trực tiếp trước khi kê đơn. Bảng sau giúp chọn đúng phương pháp ở từng chặng:</p>
+<table>
+<thead><tr><th>Phương pháp</th><th>Trả lời</th><th>Công sức</th><th>Điểm mù</th><th>Khi nào</th></tr></thead>
+<tbody>
+<tr><td>Phễu analytics</td><td>Rơi ở bước nào</td><td>1 đến 2 giờ (14+ ngày)</td><td>Không nói vì sao</td><td>Đầu tiên</td></tr>
+<tr><td>5 phỏng vấn + bấm thử</td><td>Vì sao vướng hay bỏ</td><td>5 x 20 phút + 30 phút</td><td>Sót lỗi hiếm gặp</td><td>Sau phễu</td></tr>
+<tr><td>Heuristic + CSS</td><td>Lỗi UI, tương phản, cỡ nút</td><td>15 phút mỗi màn</td><td>Chỉ theo luật chuyên gia</td><td>Song song phỏng vấn</td></tr>
+<tr><td>Usability test (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">10.1</a>)</td><td>Bản mẫu mới có ổn không</td><td>5 x 20 phút</td><td>Cần prototype trước</td><td>Bài 12.3</td></tr>
+</tbody>
+</table>
+<p>Xếp hạng bằng điểm <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-2-phan-tich">Bài 10.2</a> chia cho công sức: <code>(severity * frequency) / effort</code>. Ví dụ: chỗ mái dột trên giường, vá mất mười phút, phải làm trước khi sơn bức tường bạc màu. Nghiêm trọng từ 1 đến 4, công sức từ 1 đến 3 (1 dưới 2 giờ, 2 một hai ngày, 3 nhiều ngày). Tần suất từ 1 đến 4: 1 là cảm tính hay 0–1/5 người gặp, 2 là 2/5. Mức 3 là 3/5 người gặp, hoặc lỗi phủ cả màn hình, hoặc nằm ở điểm rơi phụ; mức 4 là 4–5/5 người gặp, hoặc nằm ở điểm rơi lớn nhất.</p>
+<p>Điểm từ <strong>10 trở lên</strong> vào P0, <strong>6 đến dưới 10</strong> vào P1, <strong>3 đến dưới 6</strong> vào P2, dưới 3 sang Hoãn. Giữ <strong>P0 tối đa hai đến ba mục</strong>, mỗi mục cần ít nhất hai nguồn bằng chứng.</p>
+<pre><code class="language-js">const issues = [
+  { id: 'F1', sev: 4, freq: 4, eff: 1, src: 'B2+PV(4/5)+H9', title: 'Nút Tiếp tục bị khoá không nêu lý do' },
+  { id: 'F2', sev: 4, freq: 3, eff: 1, src: 'B3+PV(3/5)+H1', title: 'Phí VAT và xử lý chỉ hiện ở Bước 3' },
+  { id: 'F3', sev: 2, freq: 4, eff: 1, src: 'B2+PV(4/5)+H8', title: 'Ô mã giảm giá trông như bắt buộc ở Bước 2' },
+  { id: 'F4', sev: 2, freq: 3, eff: 1, src: 'Heuristic+1.4.3', title: 'Chữ gợi ý mờ và ô nhập cao 30px' },
+  { id: 'F5', sev: 3, freq: 3, eff: 2, src: 'PV(3/5)+H3', title: 'Bấm Quay lại làm mất dữ liệu Bước 2' },
+  { id: 'F6', sev: 1, freq: 1, eff: 2, src: 'Chỉ cảm tính', title: 'Đổi font tiêu đề sang kiểu bo tròn' },
+];
+const vn = (x) =&gt; x.toFixed(1).replace('.', ',');
+const tier = (s) =&gt; (s &gt;= 10 ? 'P0  ' : s &gt;= 6 ? 'P1  ' : s &gt;= 3 ? 'P2  ' : 'Hoãn');
+const ranked = issues
+  .map((x) =&gt; ({ ...x, score: (x.sev * x.freq) / x.eff }))
+  .sort((a, b) =&gt; b.score - a.score || b.sev - a.sev);
+console.log('Hạng Nhóm  Điểm Mã Công  Nguồn           Vấn đề');
+ranked.forEach((x, i) =&gt; {
+  const f = `${x.sev}*${x.freq}/${x.eff}`;
+  console.log(`${String(i + 1).padStart(4)} ${tier(x.score)} ${vn(x.score).padStart(5)} ${x.id} ${f} ${x.src.padEnd(15)} ${x.title}`);
+});</code></pre>
+<p>F1 đạt 16,0 điểm và F2 đạt 12,0 điểm, đều đủ ba nguồn lại ít công nên dẫn đầu P0. F3 và F4 vào P1, F5 vào P2, còn F6 chỉ được 0,5 điểm nên sang Hoãn.</p>
+<p><strong>Thử làm sai xem sao:</strong> Bỏ <code>/ x.eff</code> ở đoạn mã trên để điểm còn <code>x.sev * x.freq</code> rồi chạy lại bằng Node. F5 (9,0 điểm) sẽ nhảy từ hạng 5 lên hạng 3, vượt hai lỗi sửa nhanh F3 và F4. Quên chia công sức dễ kéo nhóm vào việc lớn; xem xong nhớ trả lại <code>/ x.eff</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: sửa mục thẩm mỹ trước.</strong> Đổi font banner trông mới mẻ nhưng vẫn để 64,1% người ở Bước 2 rời đi. Chỉ đưa lỗi vào P0 khi có ít nhất hai nguồn bằng chứng.</p></div>
+
+<div class="link-card codelab">
+<div class="lc-body">
+<p><a href="/tai-lieu/uxui/uxui-12-1-nghien-cuu.html?lang=vi"><strong>Bàn mô phỏng tương tác: Nghiên cứu dự án cuối khoá</strong></a></p>
+<ul>
+<li>Đổi <strong>Hiện tại (hỏng)</strong> sang <strong>Sau 4 bản sửa (F1–F4)</strong> để xem phễu giả định, tương phản và cỡ ô nhập.</li>
+<li>Kéo số người thử từ 1 đến 15 và đổi <code>p</code> để so đường cong lỗi phổ biến với lỗi hiếm.</li>
+<li>Chỉnh mức nghiêm trọng, tần suất và công sức để thấy danh sách tự xếp lại.</li>
+<li>Vượt qua bài tự chấm phân loại ưu tiên trong ngân sách 4 điểm công sức.</li>
+</ul>
+</div>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (khoảng 2,5 giờ, chưa kể hẹn người): bản tóm tắt nghiên cứu một trang</strong></p>
+<p>Xong phần này, bạn sẽ có thư mục <code>capstone-research/</code> và trang <code>research-brief.md</code> chốt nút thắt lớn nhất cho Bài 12.2.</p>
+<ol>
+<li>Chọn luồng 3–5 bước, tạo <code>capstone-research/</code>, lưu 14 ngày số liệu (hoặc log staging ghi rõ) vào <code>funnel.json</code>, rồi chạy script Bước 1 với số liệu của bạn để tìm bước rò rỉ nhất.</li>
+<li>Soi màn hình đó 15 phút trong Chrome DevTools theo heuristic Nielsen: ghi mã heuristic và mức 0–4, tương phản (≥ 4,5:1), chiều cao ô nhập và nút (≥ 44px), rồi Tab đi hết form.</li>
+<li>Chạy 5 buổi 15 phút (4 câu quá khứ kèm 5 phút tự bấm), rồi gắn thẻ trong 30 phút. Nếu chỉ có 40 phút, chạy trước 1 buổi thử.</li>
+<li>Thay <code>list</code> trong <code>rank.mjs</code> bằng lỗi của dự án bạn (có <code>sev</code>, <code>freq</code>, <code>eff</code>, <code>soNguon</code>), điền ba chỗ trống <code>___</code> để chấm điểm, phân nhóm và lọc lỗi đủ nguồn, rồi tóm vào một trang <code>research-brief.md</code>.</li>
+</ol>
+<p>Đo chiều cao <code>px</code> trong Console DevTools:</p>
+<pre><code class="language-js">[...document.querySelectorAll('input, button')].map((el) =&gt; ({
+  the: el.tagName.toLowerCase(), caoPx: Math.round(el.getBoundingClientRect().height),
+}));</code></pre>
+<p>Khung <code>capstone-research/rank.mjs</code>:</p>
+<pre><code class="language-js">const list = [
+  { id: 'F1', sev: 4, freq: 4, eff: 1, soNguon: 3 },
+  { id: 'F2', sev: 4, freq: 3, eff: 1, soNguon: 3 },
+  { id: 'F6', sev: 1, freq: 1, eff: 2, soNguon: 1 },
+];
+const tier = (s) =&gt; (___);
+const ranked = list.map((x) =&gt; ({ ...x, score: ___ })).sort((a, b) =&gt; b.score - a.score);
+console.log(ranked.filter((x) =&gt; tier(x.score) === 'P0' &amp;&amp; x.soNguon &gt;= ___).map((x) =&gt; x.id));</code></pre>
+<p><strong>Đạt khi:</strong> script Bước 1 chỉ ra bước rò rỉ nhất kèm % rơi từ số liệu của bạn, DevTools ghi tương phản và chiều cao <code>px</code> ô nhập, còn <code>research-brief.md</code> gọn một trang với 2–3 mục P0 (≥ 2 nguồn) và ít nhất 1 mục Hoãn.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Với lỗi nặng, hay gặp và sửa nhanh, yếu tố nào ở tử số hay mẫu số? Mốc nào tách nhóm khẩn khỏi nhóm hoãn? Lỗi cảm tính có vào P0 không, và cần mấy nguồn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng công thức điểm và ba ngưỡng (10, 6, 3) chia bốn nhóm ở Bước 4 (từ cao xuống thấp), rồi lọc P0 theo đối chiếu chéo. Nửa trên đặt phễu và DevTools, nửa dưới đặt phỏng vấn và danh sách có mục Hoãn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Chỗ trống 1: <code>s &gt;= 10 ? 'P0' : s &gt;= 6 ? 'P1' : s &gt;= 3 ? 'P2' : 'Hoãn'</code>. Chỗ trống 2: <code>(x.sev * x.freq) / x.eff</code>. Chỗ trống 3: <code>2</code>. Ghi mỗi P0 một dòng kèm % rơi, số người gặp, mã heuristic, và một dòng cho mục Hoãn.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><p>Dùng script Bước 1 với <code>funnel.json</code> để tìm bước rò rỉ nhất, rồi chạy <code>rank.mjs</code>:</p><pre><code class="language-js">const list = [
+  { id: 'F1', sev: 4, freq: 4, eff: 1, soNguon: 3 },
+  { id: 'F2', sev: 4, freq: 3, eff: 1, soNguon: 3 },
+  { id: 'F6', sev: 1, freq: 1, eff: 2, soNguon: 1 },
+];
+const tier = (s) =&gt; (s &gt;= 10 ? 'P0' : s &gt;= 6 ? 'P1' : s &gt;= 3 ? 'P2' : 'Hoãn');
+const ranked = list.map((x) =&gt; ({ ...x, score: (x.sev * x.freq) / x.eff })).sort((a, b) =&gt; b.score - a.score);
+console.log(ranked.filter((x) =&gt; tier(x.score) === 'P0' &amp;&amp; x.soNguon &gt;= 2).map((x) =&gt; x.id));</code></pre><pre><code class="language-md"># research-brief.md (4 bước, 14 ngày, 1.240 phiên)
+- Phễu: rò rỉ nhất B2 sang B3 (-64,1%, -556 người, trung vị 142 giây), hoàn tất 16,0%.
+- DevTools (B2): gợi ý 2,64:1, lỗi 3,20:1, ô nhập 30px, nút khoá im lìm.
+- 5 phỏng vấn: 4/5 bấm nút khoá, 4/5 tìm mã, 3/5 mất form khi Quay lại, 3/5 dừng vì VAT.
+- P0 (3 nguồn): F1 (16,0, B2+PV4/5+H9) báo rõ lỗi nút gửi. F2 (12,0, B3+PV3/5+H1) hiện sớm VAT.
+- P1: F3 (8,0), F4 (6,0). P2: F5 (4,5). Hoãn: F6 (0,5, cảm tính) đổi font.</code></pre></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p><strong>Bước 1:</strong> phễu hiện tại.</p>
+<div class="out">B1 Chọn gói và suất học     1240 (100,0%)  trung vị 38 giây
+B2 Thông tin tài khoản       868 ( 70,0%)  rơi -30,0% (-372)  trung vị 142 giây
+B3 Thanh toán và tổng tiền   312 ( 25,2%)  rơi -64,1% (-556)  trung vị 54 giây
+B4 Xác nhận hoàn tất         198 ( 16,0%)  rơi -36,5% (-114)  trung vị 19 giây
+Hoàn tất: 16,0% (198/1240) | Rò rỉ lớn nhất: B2 sang B3 (-64,1%, mất 556 người)</div>
+<p><strong>Bước 2:</strong> đường cong phát hiện lỗi.</p>
+<div class="out">Người thử  Lỗi trung bình (p=0,31)  Tăng thêm      Lỗi hiếm (p=0,15)
+        1                    31,0%    +31,0 điểm %              15,0%
+        3                    67,1%    +36,1 điểm %              38,6%
+        5                    84,4%    +17,2 điểm %              55,6%
+        8                    94,9%    +10,5 điểm %              72,8%
+       12                    98,8%     +4,0 điểm %              85,8%</div>
+<p><strong>Bước 3:</strong> đo tương phản và chiều cao ô nhập.</p>
+<div class="out">Chữ gợi ý (trước)    #9aa0a6 trên #ffffff  2,64:1 (chưa đạt chuẩn AA 4,5:1)
+Chữ gợi ý (sau)      #525a62 trên #ffffff  7,01:1 (đạt chuẩn AA 4,5:1)
+Chữ báo lỗi (trước)  #e06c75 trên #ffffff  3,20:1 (chưa đạt chuẩn AA 4,5:1)
+Chữ báo lỗi (sau)    #b42318 trên #ffffff  6,57:1 (đạt chuẩn AA 4,5:1)
+Ô nhập (trước)       30px (đạt sàn 24px của 2.5.8, thấp hơn 44px khuyên dùng)
+Ô nhập (sau)         44px (đạt mức 44px khuyên dùng)</div>
+<p><strong>Bước 4:</strong> xếp hạng danh sách ưu tiên.</p>
+<div class="out">Hạng Nhóm  Điểm Mã Công  Nguồn           Vấn đề
+   1 P0    16,0 F1 4*4/1 B2+PV(4/5)+H9   Nút Tiếp tục bị khoá không nêu lý do
+   2 P0    12,0 F2 4*3/1 B3+PV(3/5)+H1   Phí VAT và xử lý chỉ hiện ở Bước 3
+   3 P1     8,0 F3 2*4/1 B2+PV(4/5)+H8   Ô mã giảm giá trông như bắt buộc ở Bước 2
+   4 P1     6,0 F4 2*3/1 Heuristic+1.4.3 Chữ gợi ý mờ và ô nhập cao 30px
+   5 P2     4,5 F5 3*3/2 PV(3/5)+H3      Bấm Quay lại làm mất dữ liệu Bước 2
+   6 Hoãn   0,5 F6 1*1/2 Chỉ cảm tính    Đổi font tiêu đề sang kiểu bo tròn</div>
+</details>
+
+<h3>Hỏi đáp khi đi làm và phỏng vấn</h3>
+<p><strong>1. PM: "Nhìn là biết chưa đẹp, sao phải tốn hai ngày nghiên cứu?"</strong><br>
+Bạn đưa bảng phễu trước. Hai ngày chẩn đoán rẻ hơn nhiều so với hai tuần sửa nhầm màn hình.</p>
+<p><strong>2. Đồng đội: "Phỏng vấn 5 người có ý nghĩa thống kê không?"</strong><br>
+Bạn cứ thừa nhận là không. Analytics cho mẫu lớn để biết rơi ở đâu, còn năm buổi định tính bắt nút thắt lặp lại để hiểu vì sao. Đo mức tăng 1–2 điểm % cần khoảng 5.000+ phiên mỗi nhánh, nên với 1.240 phiên trong 14 ngày, Bài 12.4 so sánh trước và sau thật thận trọng.</p>
+<p><strong>Câu tiếng Anh dùng ở chỗ làm:</strong> "Before we open Figma, let's check the 14-day funnel and run five 15-minute calls on the leakiest step so we rank our P0 blockers with evidence."</p>
+
+<h3>🗂 Thuật ngữ (EN - VI)</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">Conversion funnel</span><span class="v">Phễu chuyển đổi: chuỗi bước đo bằng số phiên qua mỗi chặng.</span></div>
+<div class="kv"><span class="k">Drop-off rate</span><span class="v">Tỉ lệ rơi: phần trăm phiên vào một bước rồi thoát trước bước kế tiếp.</span></div>
+<div class="kv"><span class="k">Triangulation</span><span class="v">Đối chiếu chéo: kiểm tra khớp nhau giữa analytics, phỏng vấn và heuristic.</span></div>
+<div class="kv"><span class="k">Heuristic evaluation</span><span class="v">Đánh giá heuristic: rà UI theo bộ quy tắc như 10 nguyên tắc Nielsen.</span></div>
+<div class="kv"><span class="k">Nielsen severity</span><span class="v">Thang nghiêm trọng Nielsen: 0 (không lỗi) đến 4 (thảm hoạ).</span></div>
+<div class="kv"><span class="k">Research brief</span><span class="v">Bản tóm tắt nghiên cứu một trang gồm phễu, phỏng vấn và danh sách ưu tiên.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Khoanh luồng ba đến năm bước với số liệu phễu từ 14 ngày hoặc 100 phiên trở lên ở Bước 1.</li>
+<li>Đọc tỉ lệ rơi cùng thời gian trung vị để đoán người dùng vào nhầm trang hay bị kẹt, rồi kiểm chứng lại.</li>
+<li>Chạy năm buổi phỏng vấn 15 đến 20 phút quanh bước rò rỉ để bắt nút thắt lặp lại.</li>
+<li>Dành 15 phút đánh giá heuristic và DevTools cho thang 0–4, chuẩn AA 4,5:1 và vùng bấm 44px.</li>
+<li>Xếp hạng bằng <code>(severity * frequency) / effort</code> (P0 từ 10, P1 từ 6, P2 từ 3), giữ P0 ở hai đến ba lỗi nhiều nguồn.</li>
+</ul>
+
+<a class="link-card" href="https://www.nngroup.com/" target="_blank" rel="noopener">
+<span class="lc-ico">📗</span>
+<span class="lc-body"><span class="lc-title">Nielsen Norman Group (nngroup.com)</span><span class="lc-sub">10 heuristics, thang nghiêm trọng và mô hình 5 người dùng</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener">
+<span class="lc-ico">📘</span>
+<span class="lc-body"><span class="lc-title">W3C WAI: WCAG 2.2 Quick Reference (w3.org)</span><span class="lc-sub">1.4.3 Tương phản và 2.5.8 Cỡ vùng bấm</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-2-heuristics" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Bài 1.2: 10 heuristics khả dụng của Nielsen</span><span class="lc-sub">Ôn H1 đến H10 trước khi soi màn hình</span></span>
+<span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-1-phong-van" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Bài 2.1: Phỏng vấn người dùng không bị nói dối</span><span class="lc-sub">Câu hỏi không dẫn dắt và ghi chép</span></span>
+<span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-2-thiet-ke" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Bài tiếp: 12.2: Thiết kế luồng và token</span><span class="lc-sub">Biến danh sách P0 thành bản thiết kế mới</span></span>
+<span class="lc-cta">Mở bài</span>
+</a>

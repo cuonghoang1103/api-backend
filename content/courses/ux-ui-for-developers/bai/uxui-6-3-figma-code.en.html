@@ -1,0 +1,261 @@
+<span class="eyebrow">Chapter 6 · Lesson 6.3</span>
+<h2>Syncing tokens from Figma to CSS variables and Tailwind</h2>
+<p class="lead">Export Figma tokens as DTCG JSON, compile light/dark CSS vars with Style Dictionary or Node, wire Tailwind without breaking opacity, and block bad contrast in CI (automated push checks). If you studied <a href="/courses/tailwind-css/learn?lessonSlug=tw-6-1-mot-lop">Tailwind CSS 6.1</a> or <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>, you already know CSS theme vars; here we build their source.</p>
+
+<h3>The afternoon one brand colour broke four pages</h3>
+<p>Before a Friday release, the designer shifts the brand colour in Figma from blue to deep teal and card corners from 6 px to 8 px. You copy hex into the navbar and checkout button. Two weeks later, the pricing page has four blues across three CSS files, and dark mode puts light grey text on white.</p>
+<p>Copy-paste fails without a shared build step, like a restaurant updating its master board while staff scribble over paper menus. Every hand-typed hex creates silent design drift:</p>
+<pre><code class="language-css">/* Before: hardcoded hex values drift */
+.navbar { background: #1d4ed8; color: #ffffff; }
+.pricing-card { border-color: #1e40af; color: #2563eb; }
+.checkout-btn { background: #1d4ed8; box-shadow: 0 0 0 2px #3b82f6; }
+
+/* After: generated semantic tokens */
+.navbar { background: var(--brand-primary); color: var(--text-on-brand); }
+.pricing-card { border-color: var(--brand-primary); color: var(--brand-primary); }
+.checkout-btn { background: var(--brand-primary); outline: 2px solid var(--brand-primary); }</code></pre>
+<p>Scanning those three files finds 6 hex values (5 colours) and 0 token vars. After syncing, hex drops to 0 and all 6 read semantic vars. From the three layers in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">Lesson 6.2</a>, we wire Figma to Git so one JSON edit updates CSS vars and Tailwind together.</p>
+
+<h3>The pipeline: from Figma Variables to live CSS</h3>
+<p>A clean pipeline flows one way. Devs never hand-edit generated CSS, and Figma never writes CSS selectors.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Author in Figma</span><span class="lz-d">Primitives in one Variables collection, semantic roles (Light, Dark) in a second.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Export DTCG JSON</span><span class="lz-d">Keep <code>$value</code>, <code>$type</code>, and <code>{alias}</code> intact, commit to <code>tokens/</code>.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Build &amp; check</span><span class="lz-d">Style Dictionary (or Node) resolves aliases, writes CSS + RGB, audits contrast.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Consume</span><span class="lz-d">Import <code>generated/tokens.css</code> and bridge semantic vars into Tailwind <code>@theme</code> or config.</span></div>
+</div>
+<p>In Figma, a <strong>Variable</strong> holds a reusable value (color, number, text, boolean), a <strong>collection</strong> groups variables, and a <strong>mode</strong> stores alternate values (Light, Dark). Alias across collections by pointing semantic vars to Primitives instead of hex.</p>
+<p>Keep <strong>1</strong> source folder (<code>tokens/</code>) and <strong>0</strong> edits in <code>generated/</code>. Cap alias chains at <strong>2</strong> hops (component to semantic to primitive) so DevTools tracing takes seconds.</p>
+
+<h3>Step 1: exporting DTCG JSON from Figma</h3>
+<p>The W3C Design Tokens Community Group (DTCG) publishes a JSON format using <code>$value</code> and <code>$type</code> (a Community Group spec, not a W3C Standard). DTCG 2025.10 defines colors as objects (<code>colorSpace</code>, <code>components</code>) and dimensions as <code>{ "value": 16, "unit": "px" }</code>. Examples below use the earlier string syntax, accepted by Style Dictionary v4.</p>
+<p>Semantic tokens reference primitives via a <strong>token alias</strong> like <code>{color.teal.600}</code>, like saving a number under a contact name so one edit updates every shortcut. Figma exports and imports DTCG JSON in Variables (per mode or collection), the Tokens Studio plugin is a fallback, and Enterprise adds the Variables REST API. Free Starter allows <strong>1</strong> mode/collection. Light and Dark in one collection needs paid or Education; otherwise split collections or manage dark mode in JSON.</p>
+<pre><code class="language-json">{
+ "color": {
+  "$type": "color",
+  "teal": {"600": {"$value": "#0f6e56"}, "400": {"$value": "#6fd0ae"}},
+  "neutral": {"0": {"$value": "#ffffff"}, "950": {"$value": "#14181a"}}
+ },
+ "space": {"4": {"$value": "16px", "$type": "dimension"}},
+ "radius": {"md": {"$value": "8px", "$type": "dimension"}},
+ "semantic": {
+  "$type": "color",
+  "light": {"brand": {"primary": {"$value": "{color.teal.600}"}}, "text": {"onBrand": {"$value": "{color.neutral.0}"}}},
+  "dark": {"brand": {"primary": {"$value": "{color.teal.400}"}}, "text": {"onBrand": {"$value": "{color.neutral.950}"}}}
+ }
+}</code></pre>
+<p>Primitives hold the fixed palette and 4 px spacing steps. Light and dark semantic blocks only swap which primitive each role references.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: flattening aliases on export.</strong> Some exporters replace <code>{color.teal.600}</code> with <code>#0f6e56</code>, breaking cascades and hiding intent in PR (pull request) diffs. Search semantic JSON for <code>#</code> to spot it, then enable alias preservation on export.</p></div>
+
+<h3>Step 2: compiling JSON with Style Dictionary</h3>
+<p><strong>Style Dictionary</strong> reads token JSON, runs built-in transforms (kebab-case, units, colors), and writes CSS, JS, iOS, or Android, like converting one master recipe into metric and imperial sheets. Space-separated RGB channels (<code>15 110 86</code>) and Tailwind blocks need custom transforms or formats. v4 reads DTCG via <code>usesDtcg: true</code>, and <code>outputReferences: true</code> preserves <code>var(--color-teal-600)</code>.</p>
+<pre><code class="language-js">// sd.config.mjs (Style Dictionary v4)
+export default {
+ source: ['tokens/*.json'], usesDtcg: true,
+ platforms: { css: { transformGroup: 'css', buildPath: 'src/generated/',
+  files: [{ destination: 'tokens.css', format: 'css/variables', options: { outputReferences: true } }] } }
+};</code></pre>
+<p>This config puts all tokens in one <code>:root</code>. Splitting <code>[data-theme="dark"]</code>, RGB, and <code>@theme</code> needs per-mode formats or a separate 106-line Node script (its CSS is in Numbers for the curious). In that script's CSS, <code>[data-theme="dark"]</code> redefines no primitives and remaps only 4 semantic roles (page, text, brand, button text) and RGB channels.</p>
+
+<h3>Step 3: wiring variables into Tailwind (v3 and v4)</h3>
+<p>In <a href="/courses/tailwind-css/learn?lessonSlug=tw-6-3-cau-truc">Tailwind CSS 6.3</a> and <a href="/courses/nextjs/learn?lessonSlug=nextjs-13-4-theme-css-variables">Next.js 13.4</a>, you mapped utilities like <code>bg-brand-primary</code> to CSS vars. On Tailwind v3, <strong>opacity modifiers</strong> like <code>bg-brand-primary/15</code> fail silently on hex vars (see <a href="/courses/tailwind-css/learn?lessonSlug=tw-6-2-bay-alpha">Tailwind CSS 6.2</a>).</p>
+<p>A CSS var holding hex like <code>#0f6e56</code> is a sealed paint bucket Tailwind v3 cannot thin to 15%. Splitting it into space-separated RGB channels (<code>15 110 86</code>) lets <code>rgb(... / &lt;alpha-value&gt;)</code> mix alpha for v3, while Tailwind v4 <code>@theme inline</code> handles opacity via <code>color-mix()</code>.</p>
+<pre><code class="language-js">// Broken in Tailwind v3: hex variable breaks bg-brand-primary/15
+colors: { brand: { primary: 'var(--brand-primary)' } }
+
+// Fixed in Tailwind v3: consume generated RGB channel triplet
+colors: { brand: { primary: 'rgb(var(--brand-primary-rgb) / &lt;alpha-value&gt;)' } }</code></pre>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: hand-editing <code>generated/tokens.css</code> during a hotfix.</strong> The next Figma export wipes out your tweak and brings the bug back. Catch it by rebuilding in CI and failing if <code>git diff --exit-code src/generated/</code> is non-empty; to fix it, edit the JSON source.</p></div>
+
+<h3>Step 4: catching dark-mode and contrast bugs in CI</h3>
+<p>WCAG 1.4.3 Level AA requires at least <strong>4.5:1</strong> contrast for normal text and <strong>3:1</strong> for large text (from 24 px regular or 18.66 px bold). When dark tokens change (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">Lesson 8.1</a> and <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-1-tuong-phan">Tailwind CSS 9.1</a>), missing one surface or button override breaks legibility.</p>
+<p>A Node CI check catches both bugs before merge. In the broken run (Numbers for the curious), light hits 14.78:1 (body) and 6.20:1 (buttons). In dark mode, a missed page remap drops <code>#e9ecea</code> on <code>#f7f6f2</code> to 1.10:1, and white on <code>#6fd0ae</code> drops to 1.86:1. Setting dark page to <code>#1c2225</code> lifts body to 13.53:1, and <code>text.onBrand</code> to <code>#14181a</code> lifts buttons to 9.62:1.</p>
+
+<h3>When to use which sync setup</h3>
+<table>
+<thead><tr><th>Team &amp; scope</th><th>Setup</th><th>Source</th><th>Trade-off</th></tr></thead>
+<tbody>
+<tr><td>Solo, under 15 tokens</td><td>Handwritten CSS vars and <code>@theme</code></td><td><code>tokens.css</code></td><td>Fastest start, manual Figma checks</td></tr>
+<tr><td>Small web team, 20 to 100 tokens</td><td>Figma JSON + Node or Style Dictionary</td><td><code>tokens/*.json</code></td><td>Starter allows 1 mode/collection (see Step 1), clean diffs</td></tr>
+<tr><td>Web, iOS, and Android</td><td>Style Dictionary v4 multi-platform</td><td>Token package</td><td>One JSON emits CSS, Swift, XML</td></tr>
+<tr><td>Large org, Figma Enterprise</td><td>Variables REST API + CI bot PR</td><td>Figma via CI</td><td>Higher setup, minimal manual work</td></tr>
+</tbody>
+</table>
+
+<div class="link-card codelab">
+<span class="lc-ico">🎛️</span>
+<div class="lc-body">
+<a href="/tai-lieu/uxui/uxui-6-3-figma-code.html?lang=en" target="_blank" rel="noopener"><span class="lc-title">Interactive simulator: Figma JSON to CSS &amp; Tailwind</span></a>
+<span class="lc-sub">Edit primitives, toggle themes, inspect live CSS, and solve the 3-bug PR challenge.</span>
+<ol>
+<li>Switch between <strong>Broken</strong> and <strong>Synced</strong> in <strong>Dark mode</strong> to watch body contrast jump from 1.10:1 to 13.53:1.</li>
+<li>Click the mint swatch (<code>#4fd1a5</code>) and watch button contrast drop below 4.5:1 AA immediately.</li>
+<li>Uncheck <strong>Emit RGB channels</strong> on Tailwind v3 to see the <code>bg-brand/15</code> badge lose its tint.</li>
+<li>Fix all three PR bugs in the bottom challenge and click <strong>Check my fix</strong> until you score 3/3.</li>
+</ol>
+</div>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice lab (30 min): build a Figma-to-Tailwind token sync</strong></p>
+<p>Finish with a Node + Tailwind v4 pipeline where editing the JSON and rebuilding updates light CSS, dark CSS, and translucent badges (each mode points to its own color) while blocking low contrast.</p>
+<ol>
+<li>Create <code>tokens/tokens.json</code> with 8 color primitives (<code>teal 600, 400</code> and <code>neutral 0, 50, 100, 800, 900, 950</code>), spacing, radius, plus 4 light and 4 dark semantic aliases (including <code>text.onBrand</code>).</li>
+<li>Write <code>scripts/build-tokens.mjs</code> (or Style Dictionary v4) that throws on missing <code>{alias}</code> links and emits <code>src/generated/tokens.css</code> with <code>:root</code>, <code>[data-theme="dark"]</code>, RGB channels, and <code>@theme inline</code>.</li>
+<li>Add <code>scripts/check-tokens.mjs</code> auditing WCAG AA contrast (≥ 4.5:1) for body and button pairs in both modes, exiting non-zero on failure.</li>
+<li>Install Tailwind v4 (CLI or Vite), import Tailwind and generated CSS in <code>src/input.css</code>, and build a card page with <code>bg-brand-primary/15</code> and a theme toggle.</li>
+</ol>
+<pre><code class="language-js">// 1. tokens/tokens.json (dark button)
+"dark": { "brand": { "primary": { "$value": "___" } }, "text": { "onBrand": { "$value": "___" } } }
+// 2. scripts/build-tokens.mjs
+if (!map.has(k)) { ___; }
+// 3. scripts/check-tokens.mjs
+if (r &lt; ___) bad++;
+if (bad) ___
+// 4. src/input.css
+@import "___";
+@import "___";</code></pre>
+<p><strong>Console check:</strong> run <code>getComputedStyle(document.documentElement).getPropertyValue('--brand-primary')</code> before and after toggling.</p>
+<p><strong>Done when:</strong> <code>node scripts/build-tokens.mjs &amp;&amp; node scripts/check-tokens.mjs</code> exits 0 with all pairs ≥ 4.5:1, Console flips on <code>data-theme="dark"</code>, and <code>bg-brand-primary/15</code> stays translucent in both modes.</p>
+</div>
+
+<details><summary>Hint 1: a question back</summary><p>When the dark button turns lighter teal, does white text still stand out? If an alias has a typo, should your compiler skip it or halt? In entry CSS, should Tailwind load before or after tokens?</p></details>
+
+<details><summary>Hint 2: a direction</summary><p>In dark mode, pick a button and text pair with enough contrast for normal text. In the build script, look up each alias in the primitive map and decide how to handle missing targets. In the contrast script, compute WCAG relative luminance, compare with normal-text AA, and signal failure to CI. In entry CSS, check which file must load first.</p></details>
+
+<details><summary>Hint 3: the exact line</summary><p>In dark mode of <code>tokens.json</code>, use <code>"{color.teal.400}"</code> and <code>"{color.neutral.950}"</code>. In <code>build-tokens.mjs</code>, walk the tree recursively (skip <code>$type</code>) to store <code>[path, $value]</code> in a <code>Map</code> by <code>path.join('.')</code>. For <code>/^\{(.+)\}$/</code> aliases, look up the key (on miss, <code>throw new Error(`Missing alias: ${k}`)</code>), emit <code>var(--kebab)</code>, and split RGB via <code>[1,3,5].map(i=&gt;parseInt(h.slice(i,i+2),16)).join(' ')</code>. Write three CSS blocks: <code>:root</code> (primitives, light semantics, <code>-rgb</code>), <code>[data-theme="dark"]</code> (dark semantics, <code>-rgb</code>), and <code>@theme inline</code> (<code>--color-*: var(--*)</code>, <code>--spacing-card</code>, <code>--radius-card</code>). In <code>check-tokens.mjs</code>, linearize <code>c=ch/255</code> via <code>c&lt;=0.04045?c/12.92:((c+0.055)/1.055)**2.4</code>, compute <code>L=0.2126*R+0.7152*G+0.0722*B</code>, sort <code>L1&gt;=L2</code>, check <code>(L1+0.05)/(L2+0.05)&lt;4.5</code>, and call <code>process.exit(1);</code>. In <code>src/input.css</code>, write <code>@import "tailwindcss";</code> then <code>@import "./generated/tokens.css";</code>. Toggle via <code>const d=document.documentElement.dataset;d.theme=d.theme?'':'dark'</code>.</p></details>
+
+<details><summary>Open after you have tried: a worked example</summary><pre><code class="language-js">// 1. tokens/tokens.json
+{"color":{"$type":"color","teal":{"600":{"$value":"#0f6e56"},"400":{"$value":"#6fd0ae"}},"neutral":{"0":{"$value":"#ffffff"},"50":{"$value":"#f7f6f2"},"100":{"$value":"#e9ecea"},"800":{"$value":"#1c2225"},"900":{"$value":"#1d2320"},"950":{"$value":"#14181a"}}},"space":{"4":{"$value":"16px","$type":"dimension"}},"radius":{"md":{"$value":"8px","$type":"dimension"}},"semantic":{"$type":"color","light":{"surface":{"page":{"$value":"{color.neutral.50}"}},"text":{"primary":{"$value":"{color.neutral.900}"},"onBrand":{"$value":"{color.neutral.0}"}},"brand":{"primary":{"$value":"{color.teal.600}"}}},"dark":{"surface":{"page":{"$value":"{color.neutral.800}"}},"text":{"primary":{"$value":"{color.neutral.100}"},"onBrand":{"$value":"{color.neutral.950}"}},"brand":{"primary":{"$value":"{color.teal.400}"}}}}}
+
+// 2. scripts/build-tokens.mjs
+import fs from 'node:fs';
+export const {semantic,...pr}=JSON.parse(fs.readFileSync('tokens/tokens.json','utf8'));
+export const flat=(o,p=[],r=[])=&gt;{for(const[k,v]of Object.entries(o))if(k!=='$type')'$value'in v?r.push([[...p,k],v.$value]):flat(v,[...p,k],r);return r;};
+const kb=s=&gt;s.replace(/([a-z0-9])([A-Z])/g,'$1-$2').toLowerCase(),css=p=&gt;'--'+p.map(kb).join('-');
+export const ch=h=&gt;[1,3,5].map(i=&gt;parseInt(h.slice(i,i+2),16));
+const prims=flat(pr),map=new Map(prims.map(([p,v])=&gt;[p.join('.'),v]));
+export const hex=v=&gt;{const m=/^\{(.+)\}$/.exec(v);if(!m)return v;if(!map.has(m[1]))throw new Error(`Missing alias: ${v}`);return map.get(m[1]);};
+const emit=xs=&gt;xs.flatMap(([p,v])=&gt;{const c=css(p),r=v[0]==='{'?`var(${css(v.slice(1,-1).split('.'))})`:v;return[`  ${c}: ${r};`,`  ${c}-rgb: ${ch(hex(v)).join(' ')};`];});
+const l=flat(semantic.light),d=flat(semantic.dark);
+fs.mkdirSync('src/generated',{recursive:true});
+fs.writeFileSync('src/generated/tokens.css',[':root {',...prims.map(([p,v])=&gt;`  ${css(p)}: ${v};`),...emit(l),'}','[data-theme="dark"] {',...emit(d),'}','@theme inline {',...l.map(([p])=&gt;`  --color-${css(p).slice(2)}: var(${css(p)});`),'  --spacing-card: var(--space-4);','  --radius-card: var(--radius-md);','}'].join('\n')+'\n');
+
+// 3. scripts/check-tokens.mjs
+import {semantic,flat,hex,ch} from './build-tokens.mjs';
+const lum=h=&gt;ch(h).map(v=&gt;(v/=255)&lt;=0.04045?v/12.92:((v+0.055)/1.055)**2.4).reduce((s,c,i)=&gt;s+c*[0.2126,0.7152,0.0722][i],0);
+let bad=0;
+for(const mode of['light','dark']){
+  const m=new Map(flat(semantic[mode]).map(([p,v])=&gt;[p.join('.'),v]));
+  for(const[fg,bg]of[['text.primary','surface.page'],['text.onBrand','brand.primary']]){
+    const[l1,l2]=[lum(hex(m.get(fg))),lum(hex(m.get(bg)))].sort((x,y)=&gt;y-x);
+    const r=(l1+0.05)/(l2+0.05);if(r&lt;4.5)bad++;
+    console.log(`${mode} ${fg}/${bg}: ${r.toFixed(2)}:1`);
+  }
+}
+if(bad)process.exit(1);
+
+// 4. src/input.css
+@import "tailwindcss";
+@import "./generated/tokens.css";
+// 5. index.html (npx @tailwindcss/cli -i src/input.css -o dist/output.css)
+&lt;link rel="stylesheet" href="./dist/output.css"&gt;
+&lt;main class="bg-surface-page text-text-primary p-card"&gt;&lt;span class="bg-brand-primary/15 text-brand-primary"&gt;Tinted&lt;/span&gt;&lt;button id="t" type="button" class="bg-brand-primary text-text-on-brand rounded-card"&gt;Toggle&lt;/button&gt;&lt;/main&gt;
+&lt;script&gt;document.getElementById('t').onclick=()=&gt;{const d=document.documentElement.dataset;d.theme=d.theme?'':'dark';};&lt;/script&gt;</code></pre><p>Both scripts print four pairs above 4.5:1 and exit 0. Clicking the button toggles <code>data-theme="dark"</code>, updating <code>--brand-primary</code> and the badge.</p></details>
+
+<p><strong>Now break it on purpose:</strong> In <code>semantic.dark</code>, point <code>text.onBrand</code> to <code>{color.neutral.0}</code> (white) on the <code>#6fd0ae</code> button, run <code>node scripts/build-tokens.mjs</code>, rebuild Tailwind (<code>npx @tailwindcss/cli -i src/input.css -o dist/output.css</code>), run <code>node scripts/check-tokens.mjs</code>, reload the page, and toggle <code>data-theme="dark"</code>. White text fades into the button, while the script reports 1.86:1 (below 4.5:1) and exits non-zero to block the PR. Then restore <code>{color.neutral.950}</code> and rebuild.</p>
+
+<details><summary>Numbers for the curious</summary>
+<p>Three sample CSS files before and after syncing:</p>
+<div class="out">Before (manual) | hardcoded hex:  6 (5 distinct) | token vars: 0
+After (synced)  | hardcoded hex:  0 (0 distinct) | token vars: 6</div>
+<p>CSS from the Node compiler (106 lines):</p>
+<div class="out">/* generated/tokens.css (auto-generated, do not edit) */
+:root {
+  --color-teal-400: #6fd0ae;
+  --color-teal-600: #0f6e56;
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f7f6f2;
+  --color-neutral-100: #e9ecea;
+  --color-neutral-800: #1c2225;
+  --color-neutral-900: #1d2320;
+  --color-neutral-950: #14181a;
+  --space-4: 16px;
+  --radius-md: 8px;
+  --surface-page: var(--color-neutral-50);
+  --surface-page-rgb: 247 246 242;
+  --text-primary: var(--color-neutral-900);
+  --text-primary-rgb: 29 35 32;
+  --text-on-brand: var(--color-neutral-0);
+  --text-on-brand-rgb: 255 255 255;
+  --brand-primary: var(--color-teal-600);
+  --brand-primary-rgb: 15 110 86;
+}
+[data-theme="dark"] {
+  --surface-page: var(--color-neutral-800);
+  --surface-page-rgb: 28 34 37;
+  --text-primary: var(--color-neutral-100);
+  --text-primary-rgb: 233 236 234;
+  --text-on-brand: var(--color-neutral-950);
+  --text-on-brand-rgb: 20 24 26;
+  --brand-primary: var(--color-teal-400);
+  --brand-primary-rgb: 111 208 174;
+}
+
+/* Tailwind v4 @theme bridge */
+@theme inline {
+  --color-surface-page: var(--surface-page);
+  --color-text-primary: var(--text-primary);
+  --color-text-on-brand: var(--text-on-brand);
+  --color-brand-primary: var(--brand-primary);
+  --spacing-card: var(--space-4);
+  --radius-card: var(--radius-md);
+}</div>
+<p>WCAG 1.4.3 Level AA contrast check in CI:</p>
+<div class="out">--- Broken PR ---
+light | body text / page    | #1d2320 on #f7f6f2 | 14.78:1 | meets AA
+light | button text / brand | #ffffff on #0f6e56 |  6.20:1 | meets AA
+dark  | body text / page    | #e9ecea on #f7f6f2 |  1.10:1 | below AA
+dark  | button text / brand | #ffffff on #6fd0ae |  1.86:1 | below AA
+Result: 2 pairs below target (block PR)
+
+--- Fixed PR ---
+light | body text / page    | #1d2320 on #f7f6f2 | 14.78:1 | meets AA
+light | button text / brand | #ffffff on #0f6e56 |  6.20:1 | meets AA
+dark  | body text / page    | #e9ecea on #1c2225 | 13.53:1 | meets AA
+dark  | button text / brand | #14181a on #6fd0ae |  9.62:1 | meets AA
+Result: 0 pairs below target (ready to merge)</div>
+</details>
+
+<h3>At work: questions from designers, reviewers, and interviewers</h3>
+<ul>
+<li><strong>Designer: "Why export JSON instead of the Figma link?"</strong><br>Answer: "Links suit layout, while a one-minute JSON export updates light, dark, and Tailwind everywhere without missing a file."</li>
+<li><strong>Reviewer: "Why emit both <code>--brand-primary</code> and <code>--brand-primary-rgb</code>?"</strong><br>Answer: "Tailwind v3 needs RGB channels in <code>rgb(var(--...) / &lt;alpha-value&gt;)</code> for <code>/15</code> opacity. On v4 with <code>@theme inline</code>, we can drop <code>-rgb</code>."</li>
+<li><strong>Interviewer: "How do you stop style drift between Figma and code?"</strong><br>Answer: "DTCG JSON in Git is our contract. Style Dictionary or Node builds CSS vars (<code>outputReferences: true</code>) for Tailwind, and CI blocks stale builds or contrast under 4.5:1."</li>
+</ul>
+<p><strong>English sentence for a PR or Slack:</strong> <em>"I updated the tokens JSON from Figma, rebuilt the generated CSS variables, and verified that all light and dark semantic pairs pass WCAG AA contrast."</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">DTCG JSON format</span><span class="v">W3C Community Group token JSON (not a W3C Standard) with <code>$value</code>, <code>$type</code>, and <code>{alias}</code>.</span></div>
+<div class="kv"><span class="k">Token alias</span><span class="v">Reference to another token (<code>{color.teal.600}</code>) instead of hex.</span></div>
+<div class="kv"><span class="k">Style Dictionary</span><span class="v">Compiler turning token JSON into CSS, JS, iOS, and Android (RGB and Tailwind need custom transforms/formats).</span></div>
+<div class="kv"><span class="k">outputReferences</span><span class="v">Option keeping CSS <code>var(--primitive)</code> pointers instead of flattening.</span></div>
+<div class="kv"><span class="k">RGB channel triplet</span><span class="v">Space-separated values (<code>15 110 86</code>) for Tailwind v3 opacity.</span></div>
+<div class="kv"><span class="k">Tailwind @theme</span><span class="v">Tailwind v4 directive mapping token vars to utilities with <code>color-mix()</code> alpha.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+<li>Commit DTCG JSON in Git as the single source of truth, since manual hex copying causes silent drift.</li>
+<li>Preserve <code>{alias}</code> on export and set <code>outputReferences: true</code> so semantic vars trace to primitives.</li>
+<li>Emit RGB channels for Tailwind v3 <code>/opacity</code> modifiers, or use <code>@theme inline</code> in Tailwind v4.</li>
+<li>Never edit <code>generated/tokens.css</code>; enforce fresh builds and WCAG 1.4.3 AA in CI (4.5:1 normal text, 3:1 large text).</li>
+<li>Next: build documented components from these tokens in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-4-thu-vien">Lesson 6.4</a>.</li>
+</ul>
+<p><strong>Sources:</strong> Design Tokens Format (<code>designtokens.org</code>) · Style Dictionary (<code>styledictionary.com</code>) · Figma Variables (<code>help.figma.com</code>) · MDN CSS Custom Properties (<code>developer.mozilla.org</code>) · Tailwind Theme (<code>tailwindcss.com</code>).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Lesson 6.2: Design tokens (primitive, semantic, component)</span><span class="lc-sub">Structuring the three token layers before syncing</span></span><span class="lc-cta">Open lesson</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/tailwind-css/learn?lessonSlug=tw-6-2-bay-alpha" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Tailwind CSS 6.2: The alpha-value trap</span><span class="lc-sub">Why hex variables break /opacity modifiers in Tailwind v3</span></span><span class="lc-cta">Open lesson</span></a>

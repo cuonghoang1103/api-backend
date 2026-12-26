@@ -1,0 +1,239 @@
+<span class="eyebrow">Chapter 11 · Lesson 11.2</span>
+<h2>Building the design in React and Tailwind</h2>
+<p class="lead">After this lesson, you can map Figma components to typed React props and Tailwind classes, bind semantic tokens to CSS variables passing WCAG AA in light and dark themes, and verify accuracy with a 1x PNG overlay before opening a PR. Eyeballing misses few-pixel drifts that add up fast.</p>
+
+<h3>The "same" card that still looks off</h3>
+<p>After <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-1-dev-mode">Lesson 11.1</a>, you build a 360px course card by eye. You pick <code>p-4</code> padding, <code>gap-2</code> spacing, a 36px button (<code>h-9</code>), and paste <code>text-[#1d2320]</code> from Dev Mode. Nothing throws an error, so you push.</p>
+<p>Review comments land fast. Copy looks cramped, the phone button feels tiny, the card sits 38px shorter than spec, and dark mode hides the heading. Replace guessing with a four-step loop:</p>
+
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Map props</span><span class="lz-d">Auto Layout to Flex or Grid, Figma properties to typed React props.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Bind tokens</span><span class="lz-d">Wire colours, spacing, and radii to CSS variables and the 4px grid.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Build states</span><span class="lz-d">Include focus-visible, disabled, dark mode, and wrapped text upfront.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Check 1x overlay</span><span class="lz-d">Layer a 1x PNG at 390px and 1280px against a tolerance budget.</span></div>
+</div>
+
+<h3>Step 1: map Figma components to React components</h3>
+<p>Read a Figma component like a TypeScript interface before writing classes. A prop contract works like a parts order between architect and workshop: if the blueprint names <code>Variant</code> and <code>Show Badge</code>, your code reuses <code>variant</code> and <code>showBadge</code> instead of inventing new labels. Refreshers: <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-3-component">Figma components</a>, <a href="/courses/react/learn?lessonSlug=rx-1-2-props">React props</a>, and <a href="/courses/tailwind-css/learn?lessonSlug=tw-4-4-bien-the-cva">Tailwind variants</a>.</p>
+
+<table>
+<thead><tr><th>Figma</th><th>React and Tailwind</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Auto Layout (stacks items in a row or column)</td><td><code>flex flex-col</code> or <code>flex-row</code> with <code>gap-*</code></td><td>Set <code>gap-*</code> on the parent, not margins on children.</td></tr>
+<tr><td>Hug, Fill, Fixed (fit content, stretch to parent, lock size)</td><td><code>w-fit</code> (Hug), <code>flex-1</code> main or <code>self-stretch</code> / <code>w-full</code> cross (Fill), <code>w-90</code> (Fixed)</td><td>For Fixed cards, use capped fluid <code>w-full max-w-90</code> so a 390px screen never overflows. In Tailwind v4, <code>max-w-90</code> is 360px, while v3 uses <code>max-w-[360px]</code>.</td></tr>
+<tr><td>Variant</td><td>Union prop with a static lookup map</td><td>Write full static class strings so Tailwind compiles them.</td></tr>
+<tr><td>Boolean and Text</td><td><code>showBadge?: boolean</code> and <code>string</code></td><td>Never lock text height, and let copy wrap.</td></tr>
+<tr><td>Instance swap (slot for a nested component like an icon)</td><td><code>icon?: ReactNode</code></td><td>Fix the icon box with <code>size-5 shrink-0</code>.</td></tr>
+</tbody>
+</table>
+
+<pre><code class="language-tsx">// Before: broken dynamic class + guessed 36px height
+const BadBtn = ({ color, label }: { color: string; label: string }) =&gt; (
+  &lt;button className={`bg-${color}-700 px-3 py-1.5 rounded text-white`}&gt;{label}&lt;/button&gt;
+);
+// After: typed Figma variants, 44px target (min-h-11), focus ring
+type Variant = 'primary' | 'secondary';
+const STYLES: Record&lt;Variant, string&gt; = { primary: 'bg-[var(--accent)] text-[var(--accent-ink)] border-transparent', secondary: 'bg-[var(--surface)] text-[var(--ink)] border-[var(--border)]' };
+export function ActionButton({ variant = 'primary', label, disabled, onClick }: { variant?: Variant; label: string; disabled?: boolean; onClick?: () =&gt; void }) {
+  return (
+    &lt;button type="button" disabled={disabled} onClick={onClick} className={`inline-flex min-h-11 items-center rounded-lg border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-[var(--accent)] disabled:opacity-50 ${STYLES[variant]}`}&gt;{label}&lt;/button&gt;
+  );
+}</code></pre>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap 1: dynamic Tailwind strings and absolute Dev Mode CSS.</strong> Writing <code>bg-${color}-700</code> drops classes at build time (<a href="/courses/tailwind-css/learn?lessonSlug=tw-10-5-ai">Dynamic classes</a>). Copying <code>position: absolute; top: 88px</code> overlaps text once copy wraps. Search PR diffs for <code>bg-${...}</code> and extra <code>absolute</code> rules, then use a static map and Flex or Grid.</p></div>
+
+<h3>Step 2: wire Figma tokens into CSS variables and Tailwind</h3>
+<p>Token structure is covered in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Design tokens</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code">Figma-to-CSS sync</a>, and <a href="/courses/tailwind-css/learn?lessonSlug=tw-6-1-mot-lop">One class for both themes</a>. Semantic CSS variables act like breaker labels named by room ("kitchen", "hallway") instead of wire colour: switching themes updates <code>--surface</code> and <code>--ink</code> in one place with zero JSX edits. Enforce two rules while coding:</p>
+<ul>
+  <li><strong>4px spacing grid:</strong> Like tiling with one 4px brick, Tailwind step 1 is 4px (<a href="/courses/tailwind-css/learn?lessonSlug=tw-1-1-nhan-bon">Times 4px</a>): <code>p-6</code> is 24px, <code>gap-3</code> is 12px, <code>min-h-11</code> is 44px. Snap stray Figma values like 13px to 12px (<code>gap-3</code>) and confirm with design.</li>
+  <li><strong>Contrast and targets:</strong> WCAG 2.2 1.4.3 (AA) requires <strong>4.5:1</strong>+ against the background for normal text and <strong>3:1</strong>+ for large text (24px regular or 18.66px bold). Criterion 1.4.11 requires <strong>3:1</strong> against adjacent colours for visual cues required to identify UI controls or states (focus rings, input borders), exempting decorative borders. Criterion 2.5.8 sets a 24x24px target minimum; on phones, <strong>44x44px</strong> (<code>min-h-11</code>) fits touch comfortably (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">A11y targets</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-1-tuong-phan">Contrast audit</a>).</li>
+</ul>
+
+<pre><code class="language-css">/* Before: raw Dev Mode hex and off-grid 13px gap */
+.card-bad { background: #ffffff; color: #1d2320; padding: 16px; gap: 13px; border-radius: 8px; }
+
+/* After: semantic tokens for light and dark themes */
+:root { --surface: #ffffff; --ink: #1d2320; --muted: #59625d; --accent: #0f6e56; --accent-ink: #ffffff; --border: #dcdcd3; }
+[data-theme="dark"] { --surface: #1c2225; --ink: #e9ecea; --muted: #a5afa9; --accent: #6fd0ae; --accent-ink: #14181a; --border: #333c3f; }</code></pre>
+
+<p>By the WCAG 2.2 relative luminance formula, hardcoded dark ink on dark plunges to <strong>1.01:1</strong> and muted copy to 2.55:1, failing AA. Semantic tokens pass AA in both themes without JSX branching: <code>--ink</code> hits 15.99:1 light and 13.53:1 dark. Dark buttons flip text to <code>#14181a</code> on <code>#6fd0ae</code> (9.62:1 vs 6.20:1 light; <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">Dark mode</a>).</p>
+
+<p><strong>Now break it on purpose:</strong> In the simulator below, pick "Hardcoded hex (#1d2320)" and switch Preview to "Dark". The heading nearly vanishes at 1.01:1. Switch to "Semantic CSS tokens" to restore readable text.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap 2: pasting raw hex and pixel brackets from Dev Mode.</strong> Classes like <code>text-[#59625d]</code> and <code>p-[15px]</code> break dark mode and the 4px rhythm. Grep diffs for <code>\[#</code> and <code>\[[0-9]+px\]</code> before committing and replace with tokens or Tailwind steps (v4: <code>max-w-90</code> for 360px; v3: allow only container caps like <code>max-w-[360px]</code>).</p></div>
+
+<h3>Step 3: check visual drift with a 1x image overlay</h3>
+<p>Glancing across monitors hides small pixel drifts. A <strong>1x PNG overlay</strong> works like placing tracing paper over a drawing: laying the export right over the live card exposes every shifted edge in a minute.</p>
+<ol>
+  <li>Export your Figma card (or full page) at <code>1x</code> for <strong>390px</strong> and <strong>1280px</strong> widths, saving them in <code>public/</code> as <code>spec-card-390.png</code> and <code>spec-card-1280.png</code>.</li>
+  <li>Set DevTools Device Toolbar to that exact width at 100% zoom, then align the PNG with <code>position: absolute</code>, <code>pointer-events: none</code>, and <code>opacity: 0.45</code> (or <code>mix-blend-mode: difference</code>).</li>
+  <li>Judge every difference against the tolerance budget below.</li>
+</ol>
+
+<pre><code class="language-js">// Save 1x PNGs in public/ (use /spec-card-390.png at 390px), Alt+O toggles
+// For a full-page export, set top: '0', left: '0'
+(() =&gt; {
+  document.getElementById('__ov')?.remove();
+  const r = document.querySelector('article').getBoundingClientRect();
+  const img = Object.assign(document.createElement('img'), { id: '__ov', src: '/spec-card-1280.png' });
+  Object.assign(img.style, { position: 'absolute', top: `${r.top + scrollY}px`, left: `${r.left + scrollX}px`, zIndex: '99999', pointerEvents: 'none', opacity: '0.45' });
+  document.body.append(img);
+  addEventListener('keydown', (e) =&gt; { if (e.altKey &amp;&amp; e.code === 'KeyO') img.hidden = !img.hidden; });
+})();</code></pre>
+
+<p>Including 2px for borders and 4px for footer top margin, the spec card is 232px tall while the eyeballed card lands at 194px. Four vertical misses (padding, gap, body, button) shrink it by 40px and the heading adds 2px back for a net <strong>-38px</strong>, plus a 4px radius miss. After token mapping and overlay QA, structural drift hits 0px at 232px.</p>
+<p>A tolerance budget works like a carpenter's rule: structural joints must sit flush at 0px, while 1 to 2px of OS font variance is normal. Use this table to decide when to match versus deviate:</p>
+
+<table>
+<thead><tr><th>Difference</th><th>Budget</th><th>Decision</th></tr></thead>
+<tbody>
+<tr><td>Padding, gap, alignment, radius</td><td>0px</td><td>Fix to match the 4px token step.</td></tr>
+<tr><td>Text baseline across OS</td><td>1 to 2px</td><td>Accept if font, size, weight, and line-height match.</td></tr>
+<tr><td>Spacing or control off 4px+</td><td>Bug (4px+)</td><td>Fix before PR, checking Tailwind step and <code>box-sizing</code>.</td></tr>
+<tr><td>Long real titles or missing image</td><td>Fluid</td><td>Let the card grow, and never clip or fix height.</td></tr>
+<tr><td>Contrast under 4.5:1 or button under 44px</td><td>A11y wins</td><td>Fix in code and share measured ratios with design.</td></tr>
+<tr><td>Focus ring omitted in Figma</td><td>Keep</td><td>Keep <code>focus-visible</code> (<a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">A11y</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-4-focus">Focus rings</a>).</td></tr>
+</tbody>
+</table>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap 3: locking fixed heights to pass the overlay.</strong> Adding <code>h-[232px] overflow-hidden</code> matches short mock copy, then slices off the button when titles wrap or users zoom text to 125%. Test double-length text before opening a PR, and size cards with <code>padding</code>, <code>gap</code>, and <code>min-h-*</code>.</p></div>
+
+<h3>Interactive simulation: inspect drift and fix a broken build</h3>
+<div class="link-card codelab"><span class="lc-ico">🎛️</span><span class="lc-body"><span class="lc-title"><a href="/tai-lieu/uxui/uxui-11-2-dung-lai.html?lang=en">Open the React + Tailwind handoff and 1x overlay simulator</a></span><span class="lc-sub">Live pixel drift, real WCAG contrast in light and dark mode, generated JSX, and a 5-point QA challenge.</span></span></div>
+<ol>
+<li><strong>Enable Ghost overlay on "Broken build":</strong> See how 12px padding and a 32px button shrink height.</li>
+<li><strong>Switch Preview to Dark with "Hardcoded hex (#1d2320)":</strong> Watch contrast drop to 1.01:1, then switch to "Semantic CSS tokens".</li>
+<li><strong>Toggle Variant and long title:</strong> Check that generated Tailwind classes never lock height.</li>
+<li><strong>Pass the 5-point QA challenge:</strong> Click "Reset broken card", fix every control, and click "Check my build".</li>
+</ol>
+
+<div class="callout ok">
+<p><strong>🧪 Practice lab (30 minutes): rebuild a Figma card with overlay QA</strong></p>
+<p>When you finish, your app renders a <code>CourseCard</code> that aligns under a 1x Figma overlay at 390px and 1280px, stays crisp in both themes, and grows on long titles.</p>
+<ol>
+<li>In your Vite + React + Tailwind project (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-0-1-cai-dat">Lesson 0.1</a>), define the six Step 2 variables (<code>--surface</code>, <code>--ink</code>, <code>--muted</code>, <code>--accent</code>, <code>--accent-ink</code>, <code>--border</code>) in <code>:root</code> and <code>[data-theme="dark"]</code>, plus a working theme toggle in <code>App.tsx</code>.</li>
+<li>Create <code>CourseCard.tsx</code> with typed Figma props (<code>variant</code>, <code>disabled</code>, <code>showBadge</code>, <code>title</code>, <code>description</code>, <code>price</code>, <code>onAction</code>). Fill the <code>___</code> blanks to spec (360px max width, 24px padding, 12px gap, 12px radius, 1.3 title line-height, 44px button) keeping focus and disabled states.</li>
+<li>Export 1x PNGs (from Lesson 11.1 or a 1x capture of the simulator's "Mapped spec" card) into <code>public/spec-card-390.png</code> and <code>public/spec-card-1280.png</code>. Inspect at 45% opacity at 390px and 1280px (100% zoom) and fix every drift of 4px or more.</li>
+<li>Run the Console check below for overflow and button height, verify contrast via DevTools or CSS Overview, and test a 65-character title to make sure nothing clips.</li>
+</ol>
+<pre><code class="language-tsx">type Variant = 'primary' | 'secondary';
+const STYLES: Record&lt;Variant, string&gt; = { primary: '___', secondary: '___' };
+type Props = { variant?: Variant; disabled?: boolean; showBadge?: boolean; title: string; description: string; price: string; onAction?: () =&gt; void };
+export function CourseCard({ variant = 'primary', disabled, showBadge = true, title, description, price, onAction }: Props) {
+  return (
+    &lt;article className="flex flex-col border bg-[var(--surface)] text-[var(--ink)] border-[var(--border)] ___"&gt;
+      {showBadge &amp;&amp; &lt;span className="self-start inline-flex items-center rounded-full min-h-6 px-3 text-xs font-semibold text-[var(--accent)]"&gt;Chapter 11&lt;/span&gt;}
+      &lt;h3 className="text-xl font-semibold ___"&gt;{title}&lt;/h3&gt;
+      &lt;p className="text-base leading-normal text-[var(--muted)]"&gt;{description}&lt;/p&gt;
+      &lt;div className="mt-1 flex flex-wrap items-center justify-between gap-3"&gt;
+        &lt;span className="text-lg font-semibold"&gt;{price}&lt;/span&gt;
+        &lt;button type="button" disabled={disabled} onClick={onAction} className={`inline-flex items-center rounded-lg border px-4 text-sm font-semibold ___ ${STYLES[variant]}`}&gt;{disabled ? 'Enrolled' : 'Enroll now'}&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+  );
+}</code></pre>
+<pre><code class="language-js">// Run in Console after building
+const b = document.querySelector('article button');
+console.log({ noOverflow: document.documentElement.scrollWidth &lt;= innerWidth, buttonHeight: b ? Math.round(b.getBoundingClientRect().height) : null });</code></pre>
+<p><strong>Done when:</strong> the 1x overlay shows 0px structural drift (text baseline at most 2px), zero raw hex or spacing pixel brackets remain, and both themes pass WCAG 1.4.3 AA (4.5:1 or higher). At 390px, Console logs <code>noOverflow: true</code> and <code>buttonHeight</code> of at least 44; a 65-character title wraps cleanly.</p>
+</div>
+
+<details><summary>Hint 1: a question back</summary>
+<p>If the card locks one fixed width, what happens on a narrow screen? Which semantic CSS variables control surface, text, and border for both button variants so theme switching needs no JSX edits? When someone tabs by keyboard or taps on a phone, what states and height rule does the button need?</p>
+</details>
+
+<details><summary>Hint 2: a direction</summary>
+<p>Stretch the card to its parent with a max width cap, then pick grid steps for padding, gap, and radius. Bind each button variant in the static map to semantic tokens instead of hex. Match title line-height to spec, and add a touch-safe min height, focus ring, and disabled opacity.</p>
+</details>
+
+<details><summary>Hint 3: the exact line</summary>
+<ul>
+<li><code>STYLES.primary</code>: <code>bg-[var(--accent)] text-[var(--accent-ink)] border-transparent</code></li>
+<li><code>STYLES.secondary</code>: <code>bg-[var(--surface)] text-[var(--ink)] border-[var(--border)]</code></li>
+<li><code>&lt;article&gt;</code>: <code>w-full max-w-90 p-6 gap-3 rounded-xl</code> (v3: <code>max-w-[360px]</code>)</li>
+<li><code>&lt;h3&gt;</code>: <code>leading-[1.3]</code> and <code>&lt;button&gt;</code>: <code>min-h-11 focus-visible:outline-2 focus-visible:outline-[var(--accent)] disabled:opacity-50</code></li>
+</ul>
+<p>Dark toggle: keep <code>dark</code> in <code>useState(false)</code> in <code>App.tsx</code>, update <code>setDark(!dark)</code> and <code>document.documentElement.dataset.theme = !dark ? 'dark' : ''</code> on click, and add <code>bg-[var(--surface)] text-[var(--ink)]</code> to the wrapper and button.</p>
+</details>
+
+<details><summary>Open after you have tried: a worked example</summary>
+<pre><code class="language-tsx">import { useState } from 'react';
+type Variant = 'primary' | 'secondary';
+const STYLES: Record&lt;Variant, string&gt; = { primary: 'bg-[var(--accent)] text-[var(--accent-ink)] border-transparent', secondary: 'bg-[var(--surface)] text-[var(--ink)] border-[var(--border)]' };
+type Props = { variant?: Variant; disabled?: boolean; showBadge?: boolean; title: string; description: string; price: string; onAction?: () =&gt; void };
+export function CourseCard({ variant = 'primary', disabled, showBadge = true, title, description, price, onAction }: Props) {
+  return (
+    &lt;article className="flex flex-col w-full max-w-90 p-6 gap-3 rounded-xl border bg-[var(--surface)] text-[var(--ink)] border-[var(--border)]"&gt;
+      {showBadge &amp;&amp; &lt;span className="self-start inline-flex items-center rounded-full min-h-6 px-3 text-xs font-semibold text-[var(--accent)]"&gt;Chapter 11&lt;/span&gt;}
+      &lt;h3 className="text-xl leading-[1.3] font-semibold"&gt;{title}&lt;/h3&gt;
+      &lt;p className="text-base leading-normal text-[var(--muted)]"&gt;{description}&lt;/p&gt;
+      &lt;div className="mt-1 flex flex-wrap items-center justify-between gap-3"&gt;
+        &lt;span className="text-lg font-semibold"&gt;{price}&lt;/span&gt;
+        &lt;button type="button" disabled={disabled} onClick={onAction} className={`inline-flex min-h-11 items-center rounded-lg border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-[var(--accent)] disabled:opacity-50 ${STYLES[variant]}`}&gt;{disabled ? 'Enrolled' : 'Enroll now'}&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+  );
+}
+export default function App() {
+  const [dark, setDark] = useState(false);
+  const [done, setDone] = useState(false);
+  const flip = () =&gt; { const n = !dark; setDark(n); document.documentElement.dataset.theme = n ? 'dark' : ''; };
+  return (
+    &lt;main className="min-h-screen bg-[var(--surface)] text-[var(--ink)] p-3 flex flex-col gap-4 items-start"&gt;
+      &lt;button type="button" onClick={flip} className="min-h-11 px-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"&gt;{dark ? 'Light' : 'Dark'}&lt;/button&gt;
+      &lt;CourseCard title="React + Tailwind Handoff" description="Map Figma props cleanly, bind tokens, and run a 1x overlay check." price="1,190,000 VND" disabled={done} onAction={() =&gt; setDone(true)} /&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+<p>Uses Step 2 CSS variables, real button clicks, and fluid height for long titles.</p>
+</details>
+
+<details><summary>Numbers for the curious</summary>
+<p>WCAG 2.2 contrast ratios and 4px grid check (<code>node chay/1-en.mjs</code>):</p>
+<div class="out">Hardcoded ink on dark         1.01:1  fails AA
+Hardcoded muted on dark       2.55:1  fails AA
+Token --ink (light)          15.99:1  passes AA
+Token --ink (dark)           13.53:1  passes AA
+Token --accent btn (light)    6.20:1  passes AA
+Token --accent btn (dark)     9.62:1  passes AA
+padding   24px  on 4px grid (p-6)
+gap       13px  snap to 12px (gap-3)
+buttonH   44px  on 4px grid (min-h-11)</div>
+<p>Box-by-box height comparison against the 232px spec (<code>node chay/2-en.mjs</code>):</p>
+<div class="out">Before (eyeballed): padding 16px, gap 8px, button 36px, radius 8px
+  Total height 194px vs spec 232px (-38px), errors of 4px or more: 5 (padding, gap, bodyH, buttonH, radius)
+After (overlay QA): padding 24px, gap 12px, button 44px, radius 12px
+  Total height 232px vs spec 232px (0px), errors of 4px or more: 0 (none)</div>
+</details>
+
+<h3>At work: questions from designers, reviewers, and interviewers</h3>
+<ul>
+<li><strong>Designer: "Why does this heading sit 1px lower in Chrome than in Figma?"</strong><br>Answer: "Font, size, weight, and line-height match tokens, and the 26px line box plus padding and gap have 0px drift on the 1x overlay. A 1px baseline shift is OS rendering inside our 2px budget. If the line box grew, I would check line-height, fallback fonts, or wrapping."</li>
+<li><strong>Reviewer: "Why CSS variables instead of <code>text-[#1d2320]</code>?"</strong><br>Answer: "Raw hex contrast drops to 1.01:1 on dark surfaces. Semantic variables keep one class list working in both themes and centralize palette updates."</li>
+<li><strong>Interviewer: "How do you avoid five rounds of visual QA?"</strong><br>Answer: "I mirror Figma props in TypeScript, snap spacing to the 4px grid, test dark mode and long copy, and check a 1x PNG overlay at 390px and 1280px before opening the PR."</li>
+</ul>
+<p><strong>Workplace English line for your PR:</strong> <em>"Verified against the 1x Figma overlay at 390px and 1280px (0px structural drift). The only intentional tweaks are a 44px button target and WCAG AA muted contrast."</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">design handoff</span><span class="v">Translating Figma specs, tokens, and states into working code.</span></div>
+<div class="kv"><span class="k">prop contract</span><span class="v">TypeScript props mirroring Figma variants, booleans, text, and slots.</span></div>
+<div class="kv"><span class="k">Hug / Fill / Fixed</span><span class="v">Auto Layout sizing: Hug fits content (w-fit), Fill stretches in parent (flex-1 main axis, w-full or self-stretch cross axis), Fixed locks size (w-90, or capped fluid w-full max-w-90).</span></div>
+<div class="kv"><span class="k">semantic token</span><span class="v">Role-based CSS variable like --surface and --ink adapting across themes.</span></div>
+<div class="kv"><span class="k">4px spacing grid</span><span class="v">Spacing rhythm built from multiples of 4px, where Tailwind step 1 is 4px.</span></div>
+<div class="kv"><span class="k">1x PNG overlay</span><span class="v">Layering a 1x Figma export over the live viewport to measure drift.</span></div>
+<div class="kv"><span class="k">tolerance budget</span><span class="v">0px structural drift, 2px or less for text variance, 4px or more treated as a bug.</span></div>
+</div>
+
+<h3>📌 Summary and sources</h3>
+<ul>
+<li>Mirror Figma properties in typed React props and a static Tailwind variant map.</li>
+<li>Bind semantic CSS variables passing WCAG 1.4.3 AA (4.5:1 or higher) in both themes instead of Dev Mode hex.</li>
+<li>Snap spacing to the 4px grid, keep buttons at 44px or taller (<code>min-h-11</code>), and run a 1x overlay at 390px and 1280px.</li>
+</ul>
+<ul>
+<li><strong>React</strong> (<code>react.dev</code>), <strong>Tailwind CSS</strong> (<code>tailwindcss.com</code>), <strong>Figma Help</strong> (<code>help.figma.com</code>), <strong>MDN</strong> (<code>developer.mozilla.org</code>), <strong>W3C WCAG 2.2</strong> (<code>w3.org</code>: 1.4.3, 1.4.11, 2.5.8).</li>
+</ul>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-1-dev-mode"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Lesson 11.1: Figma Dev Mode and specs</span><span class="lc-sub">Reading tokens, spacing, and states before coding</span></span><span class="lc-cta">Open lesson</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-3-ai-thiet-ke"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Lesson 11.3: AI tools in design</span><span class="lc-sub">Why AI-generated UI still needs human review</span></span><span class="lc-cta">Open lesson</span></a>

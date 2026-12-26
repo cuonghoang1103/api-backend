@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Figma Dev Mode, thông số và đặc tả</title>
+<meta name="tieu-de-en" content="11.1 — Figma Dev Mode, redlines and specs">
+<meta name="tieu-de-vi" content="11.1 — Figma Dev Mode, thông số và đặc tả">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.gioi-thieu{margin-bottom:var(--s4)}
+.an-nhin{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.thanh-che-do{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:start;padding-bottom:var(--s4);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+.nhom{display:grid;gap:var(--s1);align-content:start}
+.nhom-nhan{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--phu)}
+.hang-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.hang-nut button{padding:0 var(--s3);font-size:var(--c1)}
+.nut-nho{padding:0 var(--s3);font-size:var(--c1)}
+.truot-rong{display:grid;gap:var(--s1);min-width:190px;align-content:start}
+.truot-rong label{display:flex;justify-content:space-between;gap:var(--s2);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--phu)}
+.truot-rong input[type=range]{margin:0}
+
+.ban-lam-viec{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+@media (max-width:860px){.ban-lam-viec{grid-template-columns:1fr}}
+
+.cot-trai{display:grid;gap:var(--s3);align-content:start;min-width:0}
+.cot-phai{display:grid;gap:var(--s4);align-content:start;min-width:0;padding-left:var(--s5);border-left:1px solid var(--ke)}
+@media (max-width:860px){.cot-phai{padding-left:0;border-left:0;padding-top:var(--s4);border-top:1px solid var(--ke)}}
+
+.chon-lop{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.chon-lop button{padding:0 var(--s3);font-size:var(--c1)}
+
+.khung-xem-boc{overflow-x:auto;padding:var(--s4) 0 var(--s2)}
+.khung-thiet-bi{margin:0 auto;position:relative;border:1px dashed var(--ke);border-radius:var(--bo);padding:var(--s3);background:var(--nen)}
+.nhan-chieu-rong{position:absolute;top:-11px;left:var(--s3);background:var(--nen);padding:0 var(--s1);font-size:12px;color:var(--phu);font-family:var(--mono)}
+
+/* Simulated Figma Frame Canvas (explicit light paper palette so live WCAG math matches lesson specs in both OS themes) */
+.the-figma{position:relative;background:#ffffff;color:#1d2320;border:1px solid #d4d7d2;border-radius:12px;text-align:left;overflow:visible}
+.the-figma.che-do-sua{padding:16px;display:grid;gap:12px}
+.the-figma.che-do-hong{padding:11px 17px;height:212px;border-radius:7px}
+
+.lop-chon{cursor:pointer;position:relative;transition:outline-color .15s ease}
+.lop-chon[data-selected="true"]{outline:2px solid #0f6e56;outline-offset:2px}
+
+.dau-the{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.tieu-de-the{margin:0;font-size:18px;line-height:1.3;font-weight:650;color:#1d2320}
+.the-figma.che-do-hong .tieu-de-the{font-size:15px}
+.gia-tien{margin:4px 0 0;font-size:15px;font-weight:650;color:#0f6e56;font-variant-numeric:tabular-nums}
+.the-figma.che-do-hong .gia-tien{font-size:13px}
+
+.nut-dong{display:inline-grid;place-items:center;border:1px solid #cbd2cc;background:#ffffff;color:#1d2320;border-radius:8px;padding:0;font-size:16px;line-height:1;flex-shrink:0}
+.the-figma.che-do-sua .nut-dong{width:44px;height:44px;min-height:44px}
+.the-figma.che-do-hong .nut-dong{width:20px;height:20px;min-height:20px;font-size:12px;border-radius:4px}
+
+.khoi-ma{display:grid;gap:4px;min-width:0}
+.nhan-o{font-size:13px;font-weight:600;color:#1d2320}
+.o-nhap-ma{width:100%;min-width:0;border:1px solid #727b75;border-radius:8px;padding:8px 12px;font-size:14px;background:#ffffff;color:#1d2320;min-height:44px}
+.the-figma.che-do-hong .o-nhap-ma{width:342px;max-width:none;min-height:34px;height:34px;padding:7px 11px;border-radius:5px;border-color:#cbd5e1;font-size:13px}
+.o-nhap-ma::placeholder{color:#525866}
+.the-figma.che-do-hong .o-nhap-ma::placeholder{color:#9ca3af}
+
+.dong-phu{font-size:13px;line-height:1.4;min-height:40px;margin:0}
+.dong-phu.binh-thuong{color:#525866}
+.the-figma.che-do-hong .dong-phu{min-height:0}
+.the-figma.che-do-hong .dong-phu.binh-thuong{color:#9ca3af}
+.dong-phu.loi-chu{color:#b42318;font-weight:500}
+.the-figma.che-do-hong .dong-phu.loi-chu{color:#e57373;font-weight:400}
+
+.nut-thanh-toan{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #0f6e56;background:#0f6e56;color:#ffffff;font-weight:600;cursor:pointer;text-align:center}
+.the-figma.che-do-sua .nut-thanh-toan{width:100%;min-height:44px;padding:12px 16px;border-radius:8px;font-size:14px}
+.the-figma.che-do-hong .nut-thanh-toan{position:absolute;left:17px;top:164px;width:342px;height:36px;min-height:36px;padding:11px 17px;border-radius:7px;font-size:13px;white-space:nowrap;overflow:hidden}
+
+/* Interactive states simulated on canvas */
+.the-figma.che-do-sua.st-hover .nut-thanh-toan{background:#0b5643;border-color:#0b5643}
+.the-figma.che-do-sua.st-active .nut-thanh-toan{background:#094435;transform:translateY(1px)}
+.the-figma.che-do-sua.st-focus .nut-thanh-toan,
+.the-figma.che-do-sua.st-focus .o-nhap-ma{outline:3px solid #0f6e56;outline-offset:2px}
+.the-figma.che-do-hong.st-focus .nut-thanh-toan,
+.the-figma.che-do-hong.st-focus .o-nhap-ma{outline:2px solid #cbd5e1;outline-offset:1px}
+.the-figma.st-disabled .nut-thanh-toan{opacity:.58;cursor:not-allowed}
+.the-figma.che-do-sua.st-loading .nut-thanh-toan{cursor:progress}
+.the-figma.che-do-sua.st-error .o-nhap-ma{border-color:#b42318;border-width:2px}
+.the-figma.che-do-hong.st-error .o-nhap-ma{border-color:#e57373}
+
+.vong-tai{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.35);border-top-color:#ffffff;border-radius:50%;animation:quay .7s linear infinite}
+@keyframes quay{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.vong-tai{animation:none;border-top-color:#ffffff}}
+
+/* Redlines and dev note pins */
+.redline-tag{display:none;position:absolute;font:600 11px/1.2 var(--mono);background:#b42318;color:#ffffff;padding:2px 5px;border-radius:4px;pointer-events:none;white-space:nowrap;z-index:3}
+.hien-redline .redline-tag{display:inline-block}
+.rl-pad{top:2px;left:50%;transform:translateX(-50%)}
+.rl-btn{top:-10px;right:6px}
+.rl-close{bottom:-18px;right:0}
+.rl-input{top:-10px;right:6px}
+
+.pin-note{display:none;position:absolute;width:20px;height:20px;border-radius:50%;background:#0f6e56;color:#ffffff;font:700 11px/20px var(--mono);text-align:center;pointer-events:none;z-index:4}
+.hien-note .pin-note{display:block}
+.pin-1{top:-8px;left:-8px}
+.pin-2{top:-8px;right:-8px}
+.pin-3{top:-8px;left:-8px}
+.pin-4{bottom:-8px;right:-8px}
+
+/* Metrics strip (no nested boxes, hairline separated) */
+.chi-so-luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4);padding-bottom:var(--s4);border-bottom:1px solid var(--ke)}
+.chi-so{display:grid;gap:2px}
+.chi-so-ten{font-size:12px;color:var(--phu)}
+.chi-so-gia{font-size:18px;font-weight:650;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
+.nhan-dat{font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--nhan-nen);color:var(--nhan)}
+.nhan-loi{font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--canh-nen);color:var(--canh)}
+.nhan-canh{font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--vang-nen);color:var(--vang)}
+
+.tab-hang{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.tab-hang button{padding:0 var(--s3);font-size:var(--c1)}
+.noi-dung-tab pre{margin:0;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.ghi-chu-dev{font-size:var(--c1);line-height:1.6}
+.ghi-chu-dev p{margin:0 0 var(--s2)}
+
+/* Challenge section */
+.danh-sach-cau{display:grid;gap:0}
+.cau-hoi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3) var(--s4);align-items:center;padding:var(--s4) 0;border-bottom:1px solid var(--ke)}
+.cau-hoi:first-child{padding-top:var(--s2)}
+.cau-hoi:last-child{border-bottom:0}
+@media (max-width:720px){.cau-hoi{grid-template-columns:1fr}}
+.cau-mo-ta{display:grid;gap:var(--s1)}
+.cau-tieu-de{font-weight:600}
+.cau-so-do{font-size:var(--c1);color:var(--phu)}
+.cau-nut{display:flex;gap:var(--s2);flex-wrap:wrap}
+.cau-nut button{padding:0 var(--s3);font-size:var(--c1)}
+.cau-giai{grid-column:1 / -1;font-size:var(--c1);margin-top:var(--s1)}
+.hang-cham{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--ke)}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-1-dev-mode"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1><span data-en>Figma Dev Mode, redlines and specs</span><span data-vi>Figma Dev Mode, thông số và đặc tả</span></h1>
+<p class="phu gioi-thieu">
+  <span data-en>Compare raw Figma copy-paste against a tokenized handoff spec. Inspect live contrast, target sizes, off-grid values, and viewport overflow.</span>
+  <span data-vi>So trực tiếp bản copy CSS thô từ Figma với bản đặc tả dùng token. Xem ngay độ tương phản, vùng bấm, số lệch thang 4px và tràn khung tính thật.</span>
+</p>
+
+<section class="san" aria-labelledby="tieu-de-workbench">
+  <h2 id="tieu-de-workbench" class="an-nhin"><span data-en>Dev Mode Inspector Workbench</span><span data-vi>Bàn soát thông số Dev Mode</span></h2>
+
+  <div class="thanh-che-do">
+    <div class="nhom">
+      <span class="nhom-nhan"><span data-en>Spec mode</span><span data-vi>Chế độ bản dựng</span></span>
+      <div class="hang-nut" role="group" aria-label="Spec mode">
+        <button type="button" id="btn-hong" aria-pressed="true"><span data-en>Broken: raw Figma CSS</span><span data-vi>Hỏng: copy thẳng CSS</span></button>
+        <button type="button" id="btn-sua" aria-pressed="false"><span data-en>Fixed: tokenized spec</span><span data-vi>Đã sửa: theo token</span></button>
+      </div>
+    </div>
+
+    <div class="nhom">
+      <span class="nhom-nhan"><span data-en>Inspector overlays</span><span data-vi>Lớp soi thông số</span></span>
+      <div class="hang-nut" role="group" aria-label="Inspector overlays">
+        <button type="button" id="btn-redline" aria-pressed="true"><span data-en>Redlines</span><span data-vi>Đường đo</span></button>
+        <button type="button" id="btn-notes" aria-pressed="false"><span data-en>Dev notes</span><span data-vi>Ghi chú dev</span></button>
+        <button type="button" id="btn-long" aria-pressed="false"><span data-en>Long text</span><span data-vi>Chữ dài</span></button>
+      </div>
+    </div>
+
+    <div class="truot-rong">
+      <label for="rong-khung">
+        <span><span data-en>Viewport width</span><span data-vi>Chiều rộng khung</span></span>
+        <span class="so" id="gia-tri-rong">360 px</span>
+      </label>
+      <input id="rong-khung" type="range" min="320" max="460" step="10" value="360">
+    </div>
+  </div>
+
+  <div class="nhom" style="margin-bottom:var(--s4)">
+    <span class="nhom-nhan"><span data-en>Interactive &amp; edge states</span><span data-vi>Trạng thái tương tác và biên</span></span>
+    <div class="hang-nut" id="hang-trang-thai" role="group" aria-label="Component states">
+      <button type="button" data-state="default" aria-pressed="true"><span data-en>Default</span><span data-vi>Mặc định</span></button>
+      <button type="button" data-state="hover" aria-pressed="false"><span data-en>Hover</span><span data-vi>Rê chuột</span></button>
+      <button type="button" data-state="focus" aria-pressed="false"><span data-en>Focus</span><span data-vi>Focus</span></button>
+      <button type="button" data-state="active" aria-pressed="false"><span data-en>Active</span><span data-vi>Đang nhấn</span></button>
+      <button type="button" data-state="disabled" aria-pressed="false"><span data-en>Disabled</span><span data-vi>Vô hiệu</span></button>
+      <button type="button" data-state="loading" aria-pressed="false"><span data-en>Loading</span><span data-vi>Đang tải</span></button>
+      <button type="button" data-state="error" aria-pressed="false"><span data-en>Error</span><span data-vi>Lỗi</span></button>
+    </div>
+  </div>
+
+  <div class="ban-lam-viec">
+    <div class="cot-trai">
+      <div class="nhom">
+        <span class="nhom-nhan"><span data-en>Select layer to inspect</span><span data-vi>Chọn lớp để soi trong Inspect</span></span>
+        <div class="chon-lop" id="hang-lop" role="group" aria-label="Inspect layer">
+          <button type="button" data-layer="pay" aria-pressed="true"><span data-en>PayButton</span><span data-vi>Nút thanh toán</span></button>
+          <button type="button" data-layer="input" aria-pressed="false"><span data-en>PromoInput</span><span data-vi>Ô nhập mã</span></button>
+          <button type="button" data-layer="close" aria-pressed="false"><span data-en>CloseIcon</span><span data-vi>Icon đóng</span></button>
+          <button type="button" data-layer="card" aria-pressed="false"><span data-en>CheckoutCard</span><span data-vi>Khung thẻ</span></button>
+        </div>
+      </div>
+
+      <div class="khung-xem-boc">
+        <div class="khung-thiet-bi" id="khung-thiet-bi">
+          <span class="nhan-chieu-rong" id="nhan-rong-khung">390 px</span>
+          <div class="the-figma che-do-hong hien-redline lop-chon" id="the-figma" data-layer-box="card" tabindex="0">
+            <span class="redline-tag rl-pad" id="rl-pad-text">pad 11×17</span>
+            <span class="pin-note pin-1" aria-hidden="true">1</span>
+
+            <div class="dau-the">
+              <div>
+                <h3 class="tieu-de-the" id="the-tieu-de"></h3>
+                <p class="gia-tien" id="the-gia"></p>
+              </div>
+              <button type="button" class="nut-dong lop-chon" id="nut-dong" data-layer-box="close" aria-label="Close">
+                ×
+                <span class="redline-tag rl-close" id="rl-close-text">20×20</span>
+                <span class="pin-note pin-2" aria-hidden="true">2</span>
+              </button>
+            </div>
+
+            <div class="khoi-ma lop-chon" id="khoi-input" data-layer-box="input" tabindex="0">
+              <span class="redline-tag rl-input" id="rl-input-text">h: 34px</span>
+              <span class="pin-note pin-3" aria-hidden="true">3</span>
+              <label class="nhan-o" for="o-ma-mau" id="nhan-o-ma"></label>
+              <input id="o-ma-mau" class="o-nhap-ma" type="text" readonly>
+              <p class="dong-phu binh-thuong" id="dong-thong-bao"></p>
+            </div>
+
+            <button type="button" class="nut-thanh-toan lop-chon" id="nut-thanh-toan" data-layer-box="pay">
+              <span class="redline-tag rl-btn" id="rl-btn-text">342×36</span>
+              <span class="pin-note pin-4" aria-hidden="true">4</span>
+              <span id="noi-dung-nut"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ket hong" id="tom-tat-trang-thai" aria-live="polite"></div>
+    </div>
+
+    <div class="cot-phai">
+      <div class="chi-so-luoi" aria-live="polite">
+        <div class="chi-so">
+          <span class="chi-so-ten"><span data-en>Measured contrast</span><span data-vi>Độ tương phản đo thật</span></span>
+          <span class="chi-so-gia" id="cs-tuong-phan"></span>
+        </div>
+        <div class="chi-so">
+          <span class="chi-so-ten"><span data-en>Rendered target box</span><span data-vi>Kích thước vùng bấm thật</span></span>
+          <span class="chi-so-gia" id="cs-vung-bam"></span>
+        </div>
+        <div class="chi-so">
+          <span class="chi-so-ten"><span data-en>Horizontal overflow</span><span data-vi>Tràn ngang ở khung này</span></span>
+          <span class="chi-so-gia" id="cs-tran"></span>
+        </div>
+        <div class="chi-so">
+          <span class="chi-so-ten"><span data-en>Off-4px-grid &amp; states</span><span data-vi>Lệch thang 4px &amp; trạng thái</span></span>
+          <span class="chi-so-gia" id="cs-thang"></span>
+        </div>
+      </div>
+
+      <div class="tab-hang" role="tablist" aria-label="Inspector details">
+        <button type="button" role="tab" data-tab="css" aria-pressed="true"><span data-en>Inspect CSS</span><span data-vi>Soi CSS</span></button>
+        <button type="button" role="tab" data-tab="redline" aria-pressed="false"><span data-en>Redlines &amp; rem</span><span data-vi>Redline &amp; rem</span></button>
+        <button type="button" role="tab" data-tab="note" aria-pressed="false"><span data-en>Dev annotation</span><span data-vi>Ghi chú dev</span></button>
+      </div>
+
+      <div class="noi-dung-tab" id="noi-dung-tab"></div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-thu-thach">
+  <h2 id="tieu-de-thu-thach"><span data-en>Handoff audit challenge</span><span data-vi>Thử thách soát bàn giao</span></h2>
+  <p class="phu">
+    <span data-en>Five items just arrived in a Figma frame marked "Ready for dev". Decide whether to approve as-is, fix and note in the PR, or flag back to the designer before coding.</span>
+    <span data-vi>Năm hạng mục vừa được gắn nhãn "Ready for dev" trong Figma. Hãy quyết định hạng mục nào chấp nhận dựng ngay, tự chỉnh rồi ghi PR, hay cần hỏi lại designer trước khi code.</span>
+  </p>
+
+  <div class="danh-sach-cau" id="danh-sach-cau"></div>
+
+  <div class="hang-cham">
+    <button type="button" class="chinh" id="btn-cham"><span data-en>Grade my audit</span><span data-vi>Chấm bài soát</span></button>
+    <button type="button" id="btn-lam-lai"><span data-en>Reset</span><span data-vi>Làm lại</span></button>
+    <div class="ket" id="ket-qua-cham" style="margin:0;display:none" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = (s, g = document) => g.querySelector(s);
+  const $$ = (s, g = document) => [...g.querySelectorAll(s)];
+
+  const state = {
+    mode: 'broken',
+    compState: 'default',
+    layer: 'pay',
+    tab: 'css',
+    redlines: true,
+    notes: false,
+    longText: false,
+    width: 360,
+    answers: {}
+  };
+
+  function fmt(n, digits = 0) {
+    const loc = UX.lang === 'vi' ? 'vi-VN' : 'en-US';
+    return n.toLocaleString(loc, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  }
+
+  function hexToRgb(hex) {
+    const h = hex.replace('#', '');
+    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  }
+
+  function luminance(hex) {
+    const [r, g, b] = hexToRgb(hex).map((c) =>
+      c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+    );
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  function contrastRatio(fg, bg) {
+    const l1 = luminance(fg);
+    const l2 = luminance(bg);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function blendOver(fgHex, bgHex, alpha) {
+    const f = hexToRgb(fgHex);
+    const b = hexToRgb(bgHex);
+    const hex = f.map((c, i) =>
+      Math.round((c * alpha + b[i] * (1 - alpha)) * 255).toString(16).padStart(2, '0')
+    ).join('');
+    return `#${hex}`;
+  }
+
+  const LAYER_DATA = {
+    pay: {
+      broken: {
+        fg: '#ffffff', bg: '#0f6e56', minContrast: 4.5,
+        offGrid: 3, statesCount: 2,
+        css: `/* Raw copy-paste from Figma Dev Mode */\n.pay-btn {\n  position: absolute;\n  left: 17px;\n  top: 164px;\n  width: 342px;        /* fixed width overflows <= 380px */\n  height: 36px;        /* below 44px touch guideline */\n  padding: 11px 17px;  /* off 4px grid */\n  border-radius: 7px;  /* off 4px grid */\n  font-size: 13px;\n  background: #0F6E56; /* raw hex, no dark-mode token */\n  color: #FFFFFF;\n}`,
+        redlines: [
+          ['padding', '11px 17px', 'off-grid (nearest 12px 16px)'],
+          ['width / height', '342px × 36px', 'fixed width; < 44px touch'],
+          ['border-radius', '7px', 'off-grid (nearest 8px)'],
+          ['font-size', '13px', '0.8125 rem (raw px)']
+        ],
+        noteEn: 'Missing annotation: no hover/focus/loading variant specified, and fixed 342px width causes horizontal clipping on narrow screens.',
+        noteVi: 'Thiếu ghi chú dev: chưa đặc tả hover, focus hay loading, và chiều rộng cứng 342px làm nút tràn khỏi màn hình hẹp.'
+      },
+      fixed: {
+        fg: '#ffffff', bg: '#0f6e56', minContrast: 4.5,
+        offGrid: 0, statesCount: 7,
+        css: `/* Translated with fluid flow & semantic tokens */\n.pay-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  min-height: 44px;\n  padding: var(--space-3) var(--space-4); /* 12px 16px */\n  border: 0;\n  border-radius: var(--radius-md);        /* 8px */\n  font-family: inherit;\n  font-size: 0.875rem;                    /* 14px */\n  background: var(--color-action-bg);\n  color: var(--color-action-fg);\n}\n.pay-btn[aria-busy="true"] { cursor: progress; /* keep full opacity */ }`,
+        redlines: [
+          ['padding', '12px 16px (--space-3 / --space-4)', 'on 4px grid'],
+          ['width / height', '100% × min 44px', 'fluid; >= 44px touch'],
+          ['border-radius', '8px (--radius-md)', 'on 4px grid'],
+          ['font-size', '14px', '0.875 rem']
+        ],
+        noteEn: 'Note #4: Full width inside card. During Loading, block repeat submits in JS (if (isSubmitting) return) or set disabled; use aria-busy="true" for assistive tech and keep full opacity so contrast stays AA. Keep focus-visible outline 3px (--color-focus-ring, >= 3:1).',
+        noteVi: 'Ghi chú #4: Rộng 100% theo thẻ. Khi Đang tải, chặn gửi lại trong JS (if (isSubmitting) return) hoặc đặt disabled; dùng aria-busy="true" để báo công nghệ hỗ trợ và không làm mờ nút để giữ tương phản AA. Giữ vòng focus-visible 3px (--color-focus-ring, >= 3:1).'
+      }
+    },
+    input: {
+      broken: {
+        fg: '#e57373', bg: '#ffffff', minContrast: 4.5,
+        fgDefault: '#9ca3af',
+        offGrid: 4, statesCount: 2,
+        css: `/* Raw copy-paste from Figma Dev Mode */\n.promo-input {\n  width: 342px;        /* fixed width */\n  height: 34px;        /* off 4px grid; < 44px touch */\n  padding: 7px 11px;   /* off 4px grid */\n  border-radius: 5px;  /* off 4px grid */\n  border: 1px solid #CBD5E1;\n  color: #9CA3AF;      /* 2.54:1 contrast FAIL */\n}\n.error-msg { color: #E57373; } /* 2.99:1 FAIL */`,
+        redlines: [
+          ['padding', '7px 11px', 'off-grid (nearest 8px 12px)'],
+          ['width / height', '342px × 34px', 'fixed width; off-grid; < 44px'],
+          ['border-radius', '5px', 'off-grid (nearest 8px)'],
+          ['helper / error', '#9ca3af / #e57373', 'fails 4.5:1 AA']
+        ],
+        noteEn: 'Missing annotation: no error message copy, no reserved error slot (long error text collides with the fixed button or shifts normal-flow layouts), and placeholder/error colors fail AA.',
+        noteVi: 'Thiếu ghi chú dev: chưa có câu báo lỗi, không chừa sẵn chỗ cho dòng lỗi (dòng lỗi dài đè lên nút cứng hoặc đẩy bố cục thường) và màu chữ trượt chuẩn AA.'
+      },
+      fixed: {
+        fg: '#b42318', bg: '#ffffff', minContrast: 4.5,
+        fgDefault: '#525866',
+        offGrid: 0, statesCount: 7,
+        css: `/* Translated with tokens, box-sizing & accessible contrast */\n.promo-input {\n  box-sizing: border-box;\n  width: 100%;\n  min-width: 0;\n  min-height: 44px;\n  padding: var(--space-2) var(--space-3); /* 8px 12px */\n  border-radius: var(--radius-md);        /* 8px */\n  border: 1px solid var(--color-border-strong);\n  font-size: 0.875rem;\n}\n.promo-input[aria-invalid="true"] { border-color: var(--color-error-text); }`,
+        redlines: [
+          ['padding', '8px 12px (--space-2 / --space-3)', 'on 4px grid'],
+          ['width / height', '100% × min 44px', 'fluid; >= 44px'],
+          ['border-radius', '8px (--radius-md)', 'on 4px grid'],
+          ['helper / error', '#525866 / #b42318', 'passes 4.5:1 AA']
+        ],
+        noteEn: 'Note #3: Enter submits code. Reserve 40px (2 lines) min-height for helper/error slot to prevent layout shift. Link error text with aria-describedby.',
+        noteVi: 'Ghi chú #3: Phím Enter gửi mã. Chừa sẵn min-height 40px (2 dòng) cho dòng thông báo để tránh nhảy bố cục. Gắn chữ lỗi qua aria-describedby.'
+      }
+    },
+    close: {
+      broken: {
+        fg: '#1d2320', bg: '#ffffff', minContrast: 4.5,
+        offGrid: 0, statesCount: 1,
+        css: `/* Raw icon bounds copied directly */\n.icon-close {\n  width: 20px;   /* FAILS WCAG 2.5.8 AA (24x24px) */\n  height: 20px;  /* hard to tap on phones */\n  border-radius: 4px;\n}`,
+        redlines: [
+          ['target box', '20px × 20px', 'FAIL < 24px AA'],
+          ['padding', '0px', 'no transparent hit area'],
+          ['focus state', 'none', 'missing focus-visible'],
+          ['keyboard', 'unspecified', 'no Escape behavior']
+        ],
+        noteEn: 'Missing annotation: icon bounding box is 20×20px, failing WCAG 2.5.8 minimum (24×24px) and 44×44px touch comfort.',
+        noteVi: 'Thiếu ghi chú dev: hộp icon chỉ 20×20px, trượt ngưỡng tối thiểu WCAG 2.5.8 (24×24px) và rất khó chạm trên điện thoại.'
+      },
+      fixed: {
+        fg: '#1d2320', bg: '#ffffff', minContrast: 4.5,
+        offGrid: 0, statesCount: 7,
+        css: `/* 20px visual glyph inside a 44x44px hit box */\n.icon-close {\n  display: inline-grid;\n  place-items: center;\n  width: 44px;\n  height: 44px;\n  border-radius: var(--radius-md);\n}`,
+        redlines: [
+          ['target box', '44px × 44px', 'PASS >= 44px touch'],
+          ['visual glyph', '16px centered', 'clean alignment'],
+          ['focus state', '3px --color-focus-ring', 'PASS >= 3:1'],
+          ['keyboard', 'Escape closes modal', 'returns focus to trigger']
+        ],
+        noteEn: 'Note #2: Keep visual glyph at 16–20px inside a 44×44px button target. Pressing Escape closes the card and returns focus to its opener.',
+        noteVi: 'Ghi chú #2: Giữ nét icon 16–20px nằm giữa vùng bấm 44×44px. Nhấn Escape sẽ đóng thẻ và trả focus về nút đã mở.'
+      }
+    },
+    card: {
+      broken: {
+        fg: '#1d2320', bg: '#ffffff', minContrast: 4.5,
+        offGrid: 3, statesCount: 2,
+        css: `/* No Auto Layout: fixed height, children use absolute coordinates */\n.checkout-card {\n  position: relative;\n  padding: 11px 17px; /* off 4px grid */\n  height: 212px;      /* fixed height breaks on wrap */\n  border-radius: 7px; /* off 4px grid */\n}`,
+        redlines: [
+          ['padding', '11px 17px', 'off-grid (nearest 12px 16px)'],
+          ['gap', 'none (absolute)', 'children overlap on wrap'],
+          ['border-radius', '7px', 'off-grid (nearest 8px)'],
+          ['long text', 'overlaps button', 'fixed height breaks']
+        ],
+        noteEn: 'Missing annotation: container lacks Auto Layout. Toggle "Long text" or shrink width to 380px or narrower to see the button collide or overflow.',
+        noteVi: 'Thiếu ghi chú dev: khung cha không dùng Auto Layout. Bật "Chữ dài" hoặc kéo khung từ 380px trở xuống để thấy nút đè chữ hoặc tràn khung.'
+      },
+      fixed: {
+        fg: '#1d2320', bg: '#ffffff', minContrast: 4.5,
+        offGrid: 0, statesCount: 7,
+        css: `/* Auto Layout -> CSS Grid/Flex flow with tokens */\n.checkout-card {\n  display: grid;\n  gap: var(--space-3);    /* 12px */\n  padding: var(--space-4); /* 16px */\n  border-radius: var(--radius-lg); /* 12px */\n  background: var(--color-surface);\n}`,
+        redlines: [
+          ['padding', '16px (--space-4)', 'on 4px grid'],
+          ['gap', '12px (--space-3)', 'auto-expands cleanly'],
+          ['border-radius', '12px (--radius-lg)', 'on 4px grid'],
+          ['long text', 'wraps cleanly', '0px overflow at 320px']
+        ],
+        noteEn: 'Note #1: Fluid card container (Auto Layout vertical, padding 16px, gap 12px). Titles wrap naturally; price never truncates.',
+        noteVi: 'Ghi chú #1: Khung thẻ co giãn (Auto Layout dọc, padding 16px, gap 12px). Tiêu đề tự xuống dòng; giá tiền không bao giờ bị cắt.'
+      }
+    }
+  };
+
+  const CHALLENGE_ITEMS = [
+    {
+      id: 'q1',
+      answer: 'flag',
+      titleEn: '1. Promo error text uses #e57373 on #ffffff background',
+      titleVi: '1. Chữ báo lỗi mã giảm giá dùng #e57373 trên nền #ffffff',
+      specEn: () => `Measured WCAG 1.4.3 contrast: ${fmt(contrastRatio('#e57373', '#ffffff'), 2)}:1 (14px regular text).`,
+      specVi: () => `Độ tương phản WCAG 1.4.3 đo được: ${fmt(contrastRatio('#e57373', '#ffffff'), 2)}:1 (chữ thường 14px).`,
+      expEn: () => `Flag back: ${fmt(contrastRatio('#e57373', '#ffffff'), 2)}:1 fails WCAG 1.4.3 AA (minimum ${fmt(4.5, 1)}:1 for normal text). Propose a darker semantic error token such as #b42318 (${fmt(contrastRatio('#b42318', '#ffffff'), 2)}:1).`,
+      expVi: () => `Cần hỏi lại: ${fmt(contrastRatio('#e57373', '#ffffff'), 2)}:1 trượt chuẩn WCAG 1.4.3 AA (tối thiểu ${fmt(4.5, 1)}:1 cho chữ thường). Đề xuất đổi sang token lỗi đậm hơn như #b42318 (${fmt(contrastRatio('#b42318', '#ffffff'), 2)}:1).`
+    },
+    {
+      id: 'q2',
+      answer: 'flag',
+      titleEn: '2. Two adjacent header icons are 20×20px with only a 4px gap between them',
+      titleVi: '2. Hai nút icon cạnh nhau trên đầu thẻ chỉ rộng 20×20px và cách nhau 4px',
+      specEn: () => 'Dev Mode shows 20×20px frames packed 4px apart; expanding to 44×44px changes the header layout.',
+      specVi: () => 'Dev Mode hiện khung 20×20px nằm cách nhau 4px; nới lên vùng chạm 44×44px sẽ đổi bố cục phần đầu thẻ.',
+      expEn: () => 'Flag back: 20×20px fails WCAG 2.5.8 AA minimum (24×24px) and 44×44px touch size, and widening adjacent buttons shifts the visual header layout, so confirm spacing with the designer.',
+      expVi: () => 'Cần hỏi lại: 20×20px trượt ngưỡng tối thiểu WCAG 2.5.8 AA (24×24px) lẫn vùng chạm 44×44px, và nới hai nút cạnh nhau làm đổi bố cục đầu thẻ nên cần chốt với designer.'
+    },
+    {
+      id: 'q3',
+      answer: 'approve',
+      titleEn: '3. Card uses Auto Layout, padding 16px, gap 12px, bound Variables, and all 7 states',
+      titleVi: '3. Thẻ dùng Auto Layout, padding 16px, gap 12px, gắn Variable và đủ 7 trạng thái',
+      specEn: () => `Button text #ffffff on #0f6e56 measures ${fmt(contrastRatio('#ffffff', '#0f6e56'), 2)}:1, min-height 44px, error & overflow notes attached.`,
+      specVi: () => `Chữ nút #ffffff trên #0f6e56 đạt ${fmt(contrastRatio('#ffffff', '#0f6e56'), 2)}:1, min-height 44px, có sẵn ghi chú lỗi và tràn chữ.`,
+      expEn: () => `Approve: spacing follows the 4px grid, contrast (${fmt(contrastRatio('#ffffff', '#0f6e56'), 2)}:1) passes AA, touch size is 44px, and every state is documented.`,
+      expVi: () => `Chấp nhận: khoảng cách đúng thang 4px, tương phản (${fmt(contrastRatio('#ffffff', '#0f6e56'), 2)}:1) đạt AA, vùng bấm 44px và đủ đặc tả trạng thái.`
+    },
+    {
+      id: 'q4',
+      answer: 'flag',
+      titleEn: '4. Checkout form only draws the empty Default state, with no Loading or Error spec',
+      titleVi: '4. Biểu mẫu thanh toán chỉ vẽ trạng thái Mặc định, không có đặc tả Đang tải hay Lỗi',
+      specEn: () => 'States present: 1/7. No copy for expired coupon, network timeout, or double-click lock.',
+      specVi: () => 'Trạng thái hiện có: 1/7. Chưa có câu báo mã hết hạn, mất mạng hay cách chặn gửi lại.',
+      expEn: () => 'Flag back: missing error wording and loading behavior are unmade product decisions. Ask in one grouped comment before writing code.',
+      expVi: () => 'Cần hỏi lại: thiếu câu báo lỗi và hành vi khi đang gửi là quyết định chưa chốt. Hãy gom hỏi một lần trước khi bắt đầu code.'
+    },
+    {
+      id: 'q5',
+      answer: 'fix',
+      titleEn: '5. Primary button has position: absolute; width: 342px; padding: 11px 17px; background: #0F6E56',
+      titleVi: '5. Nút chính đặt position: absolute; width: 342px; padding: 11px 17px; background: #0F6E56',
+      specEn: () => 'Canvas CSS from a non-Auto-Layout frame; #0F6E56 matches --color-action-bg, and 11px/17px are 1px off the 4px grid.',
+      specVi: () => 'CSS khung tĩnh không Auto Layout; #0F6E56 khớp sẵn --color-action-bg, còn 11px/17px lệch thang 4px đúng 1px.',
+      expEn: () => 'Fix & note in PR: per the decision table, convert canvas coordinates to fluid width: 100%, map #0F6E56 to var(--color-action-bg), snap 11px/17px to 12px/16px tokens, and mention the snap in your PR.',
+      expVi: () => 'Tự chỉnh, ghi PR: theo bảng quyết định, bỏ tọa độ cứng sang width: 100%, đổi #0F6E56 sang var(--color-action-bg), đưa 11px/17px về token 12px/16px và nhắn một dòng trong PR.'
+    }
+  ];
+
+  function renderCanvasText() {
+    const isVi = UX.lang === 'vi';
+    const isBroken = state.mode === 'broken';
+    const long = state.longText;
+
+    $('#the-tieu-de').textContent = long
+      ? UX.t(
+          'Annual Pro Plan Subscription & Team Design System Seat Upgrade',
+          'Gói Pro hàng năm và nâng cấp tài khoản Design System cho cả nhóm'
+        )
+      : UX.t('Pro Plan Checkout', 'Thanh toán gói Pro');
+
+    const priceNum = fmt(1190000);
+    $('#the-gia').textContent = isVi ? `${priceNum} ₫ / năm` : `${priceNum} VND / year`;
+
+    $('#nhan-o-ma').textContent = long
+      ? UX.t('Corporate promotional discount voucher code', 'Mã giảm giá ưu đãi dành cho sinh viên và doanh nghiệp')
+      : UX.t('Promo code', 'Mã giảm giá');
+
+    const inputEl = $('#o-ma-mau');
+    inputEl.placeholder = UX.t('Enter code (e.g. SAVE20)', 'Nhập mã (vd: GIAM20)');
+    inputEl.value = state.compState === 'error' ? 'EXPIRED2025' : '';
+
+    const msgEl = $('#dong-thong-bao');
+    if (state.compState === 'error') {
+      msgEl.className = 'dong-phu loi-chu';
+      msgEl.textContent = isBroken
+        ? UX.t('Invalid code', 'Mã không hợp lệ')
+        : UX.t('Code EXPIRED2025 expired. Try another code or continue.', 'Mã EXPIRED2025 đã hết hạn. Thử mã khác hoặc tiếp tục.');
+    } else {
+      msgEl.className = 'dong-phu binh-thuong';
+      msgEl.textContent = UX.t('Optional. Applied immediately before payment.', 'Không bắt buộc. Giảm trực tiếp trước khi thanh toán.');
+    }
+
+    const btnText = $('#noi-dung-nut');
+    if (state.compState === 'loading') {
+      if (isBroken) {
+        btnText.textContent = UX.t('Pay now', 'Thanh toán ngay');
+      } else {
+        btnText.innerHTML = `<span class="vong-tai" aria-hidden="true"></span><span>${UX.t('Processing payment...', 'Đang xử lý thanh toán...')}</span>`;
+      }
+    } else if (long) {
+      btnText.textContent = UX.t('Confirm order & complete secure payment', 'Xác nhận đơn hàng và hoàn tất thanh toán');
+    } else {
+      btnText.textContent = UX.t('Pay now', 'Thanh toán ngay');
+    }
+  }
+
+  function renderWorkbench() {
+    const isBroken = state.mode === 'broken';
+    const card = $('#the-figma');
+    const frame = $('#khung-thiet-bi');
+
+    frame.style.width = `${state.width}px`;
+    $('#gia-tri-rong').textContent = `${fmt(state.width)} px`;
+    $('#nhan-rong-khung').textContent = `${fmt(state.width)} px`;
+
+    card.className = `the-figma lop-chon ${isBroken ? 'che-do-hong' : 'che-do-sua'} st-${state.compState}`
+      + (state.redlines ? ' hien-redline' : '')
+      + (state.notes ? ' hien-note' : '');
+
+    $$('[data-layer-box]').forEach((el) => {
+      el.dataset.selected = el.dataset.layerBox === state.layer ? 'true' : 'false';
+    });
+
+    $('#btn-hong').setAttribute('aria-pressed', String(isBroken));
+    $('#btn-sua').setAttribute('aria-pressed', String(!isBroken));
+    $('#btn-redline').setAttribute('aria-pressed', String(state.redlines));
+    $('#btn-notes').setAttribute('aria-pressed', String(state.notes));
+    $('#btn-long').setAttribute('aria-pressed', String(state.longText));
+
+    $$('#hang-trang-thai button').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.state === state.compState));
+    });
+    $$('#hang-lop button').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.layer === state.layer));
+    });
+    $$('[role="tab"]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.tab === state.tab));
+    });
+
+    renderCanvasText();
+
+    // Update redline labels from live measurements
+    const payRect = $('#nut-thanh-toan').getBoundingClientRect();
+    const closeRect = $('#nut-dong').getBoundingClientRect();
+    const inputRect = $('#o-ma-mau').getBoundingClientRect();
+    $('#rl-pad-text').textContent = isBroken ? 'pad 11×17' : 'pad 16 · gap 12';
+    $('#rl-btn-text').textContent = `${Math.round(payRect.width)}×${Math.round(payRect.height)}`;
+    $('#rl-close-text').textContent = `${Math.round(closeRect.width)}×${Math.round(closeRect.height)}`;
+    $('#rl-input-text').textContent = `h: ${Math.round(inputRect.height)}px`;
+
+    // Measure selected layer live metrics (reflecting actual rendered state color)
+    const info = LAYER_DATA[state.layer][state.mode];
+    let fg = info.fg;
+    let bg = info.bg;
+    let minRatio = info.minContrast;
+    let isDisabledExempt = false;
+    if (state.layer === 'input' && state.compState !== 'error') {
+      fg = info.fgDefault;
+    }
+    if (state.layer === 'pay') {
+      if (state.compState === 'disabled') {
+        bg = blendOver('#0f6e56', '#ffffff', 0.58);
+        isDisabledExempt = true;
+      } else if (!isBroken) {
+        if (state.compState === 'hover') bg = '#0b5643';
+        else if (state.compState === 'active') bg = '#094435';
+      }
+    }
+    let ratio = contrastRatio(fg, bg);
+    if (state.compState === 'focus' && (state.layer === 'pay' || state.layer === 'input')) {
+      ratio = contrastRatio(isBroken ? '#cbd5e1' : '#0f6e56', '#ffffff');
+      minRatio = 3.0;
+    }
+    const contrastOk = ratio >= minRatio;
+
+    const targetMap = {
+      pay: payRect,
+      input: inputRect,
+      close: closeRect,
+      card: card.getBoundingClientRect()
+    };
+    const r = targetMap[state.layer];
+    const wPx = Math.round(r.width);
+    const hPx = Math.round(r.height);
+    const targetPass = wPx >= 44 && hPx >= 44;
+    const targetAA = wPx >= 24 && hPx >= 24;
+
+    const overflowPx = Math.max(0, Math.round(card.scrollWidth - card.clientWidth));
+
+    const contrastBadge = isDisabledExempt
+      ? `<span class="nhan-canh">${UX.t('WCAG exempt', 'Miễn (vô hiệu)')}</span>`
+      : `<span class="${contrastOk ? 'nhan-dat' : 'nhan-loi'}">${contrastOk ? UX.t('AA Pass', 'Đạt AA') : UX.t('AA Fail', 'Trượt AA')}</span>`;
+    $('#cs-tuong-phan').innerHTML = `${fmt(ratio, 2)}:1 ${contrastBadge}`;
+
+    const targetBadge = targetPass
+      ? `<span class="nhan-dat">${UX.t('>= 44px', '>= 44px')}</span>`
+      : targetAA
+        ? `<span class="nhan-canh">${UX.t('< 44px touch', '< 44px chạm')}</span>`
+        : `<span class="nhan-loi">${UX.t('< 24px AA', '< 24px AA')}</span>`;
+    $('#cs-vung-bam').innerHTML = `${fmt(wPx)}×${fmt(hPx)} px ${targetBadge}`;
+
+    $('#cs-tran').innerHTML = `${overflowPx > 0 ? '+' : ''}${fmt(overflowPx)} px <span class="${overflowPx === 0 ? 'nhan-dat' : 'nhan-loi'}">${overflowPx === 0 ? UX.t('No clip', 'Không tràn') : UX.t('Overflow', 'Tràn khung')}</span>`;
+
+    const gridOk = info.offGrid === 0 && info.statesCount === 7;
+    $('#cs-thang').innerHTML = `${fmt(info.offGrid)} / ${fmt(info.statesCount)}/7 <span class="${gridOk ? 'nhan-dat' : 'nhan-loi'}">${gridOk ? UX.t('Ready', 'Sẵn sàng') : UX.t('Gaps', 'Còn thiếu')}</span>`;
+
+    // Status summary banner
+    const banner = $('#tom-tat-trang-thai');
+    if (isBroken) {
+      banner.className = 'ket hong';
+      banner.textContent = overflowPx > 0
+        ? UX.t(
+            `Broken copy-paste at ${fmt(state.width)} px: overflows horizontally by ${fmt(overflowPx)} px, ${fmt(info.offGrid)} off-4px-grid values, only ${fmt(info.statesCount)}/7 states specified.`,
+            `Bản copy thô ở ${fmt(state.width)} px: tràn ngang ${fmt(overflowPx)} px, ${fmt(info.offGrid)} số lệch thang 4px, mới có ${fmt(info.statesCount)}/7 trạng thái.`
+          )
+        : UX.t(
+            `Broken copy-paste: still carries ${fmt(info.offGrid)} off-grid values, fixed widths, and missing states (${fmt(info.statesCount)}/7). Drag width to 380 px or narrower, or test Error/Focus/Long text.`,
+            `Bản copy thô: vẫn còn ${fmt(info.offGrid)} số lệch thang 4px, chiều rộng cứng và thiếu trạng thái (${fmt(info.statesCount)}/7). Hãy kéo khung từ 380 px trở xuống, hoặc thử Lỗi/Focus/Chữ dài.`
+          );
+    } else {
+      banner.className = 'ket';
+      banner.textContent = UX.t(
+        `Clean tokenized spec at ${fmt(state.width)} px: 0 px overflow, 0 off-4px-grid values, 7/7 states documented, and contrast passes WCAG AA.`,
+        `Bản đặc tả chuẩn ở ${fmt(state.width)} px: tràn ngang 0 px, 0 số lệch thang 4px, đủ 7/7 trạng thái và độ tương phản đạt WCAG AA.`
+      );
+    }
+
+    renderInspectorTab(info);
+  }
+
+  function renderInspectorTab(info) {
+    const box = $('#noi-dung-tab');
+    if (state.tab === 'css') {
+      box.innerHTML = `<pre><code>${info.css.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</code></pre>`;
+    } else if (state.tab === 'redline') {
+      const rows = info.redlines.map(([prop, val, check]) =>
+        `<tr><td><code>${prop}</code></td><td><code>${val}</code></td><td>${check}</td></tr>`
+      ).join('');
+      box.innerHTML = `<div class="cuon"><table><thead><tr><th>${UX.t('Property', 'Thuộc tính')}</th><th>${UX.t('Measured', 'Giá trị đo')}</th><th>${UX.t('Audit', 'Nhận xét')}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    } else {
+      const note = UX.lang === 'vi' ? info.noteVi : info.noteEn;
+      box.innerHTML = `<div class="ghi-chu-dev"><p>${note}</p><p class="phu">${UX.t(
+        'Tip: turn on "Dev notes" above to see where each numbered pin sits on the canvas.',
+        'Mẹo: bật nút "Ghi chú dev" ở trên để thấy từng chốt số gắn lên vị trí nào trên khung thẻ.'
+      )}</p></div>`;
+    }
+  }
+
+  function renderChallenge(showGrades = false) {
+    const list = $('#danh-sach-cau');
+    list.innerHTML = CHALLENGE_ITEMS.map((item) => {
+      const chosen = state.answers[item.id];
+      let feedback = '';
+      if (showGrades) {
+        const ok = chosen === item.answer;
+        const text = UX.lang === 'vi' ? item.expVi() : item.expEn();
+        feedback = `<div class="cau-giai"><span class="${ok ? 'nhan-dat' : 'nhan-loi'}">${ok ? UX.t('Correct', 'Đúng') : UX.t('Review', 'Xem lại')}</span> ${text}</div>`;
+      }
+      return `<div class="cau-hoi">
+        <div class="cau-mo-ta">
+          <span class="cau-tieu-de">${UX.lang === 'vi' ? item.titleVi : item.titleEn}</span>
+          <span class="cau-so-do">${UX.lang === 'vi' ? item.specVi() : item.specEn()}</span>
+        </div>
+        <div class="cau-nut" role="group" aria-label="${item.id}">
+          <button type="button" data-q="${item.id}" data-val="approve" aria-pressed="${chosen === 'approve'}">${UX.t('Approve', 'Chấp nhận')}</button>
+          <button type="button" data-q="${item.id}" data-val="fix" aria-pressed="${chosen === 'fix'}">${UX.t('Fix & note in PR', 'Tự chỉnh, ghi PR')}</button>
+          <button type="button" data-q="${item.id}" data-val="flag" aria-pressed="${chosen === 'flag'}">${UX.t('Flag back', 'Hỏi lại')}</button>
+        </div>
+        ${feedback}
+      </div>`;
+    }).join('');
+
+    $$('#danh-sach-cau button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.answers[btn.dataset.q] = btn.dataset.val;
+        renderChallenge(false);
+        $('#ket-qua-cham').style.display = 'none';
+      });
+    });
+  }
+
+  function gradeChallenge() {
+    let score = 0;
+    let answered = 0;
+    for (const item of CHALLENGE_ITEMS) {
+      if (state.answers[item.id]) answered++;
+      if (state.answers[item.id] === item.answer) score++;
+    }
+    renderChallenge(true);
+    const box = $('#ket-qua-cham');
+    box.style.display = 'block';
+    if (answered < CHALLENGE_ITEMS.length) {
+      box.className = 'ket luu-y';
+      box.textContent = UX.t(
+        `Answered ${fmt(answered)}/${fmt(CHALLENGE_ITEMS.length)} · Score: ${fmt(score)}/${fmt(CHALLENGE_ITEMS.length)}. Pick an option for every item.`,
+        `Đã chọn ${fmt(answered)}/${fmt(CHALLENGE_ITEMS.length)} · Điểm: ${fmt(score)}/${fmt(CHALLENGE_ITEMS.length)}. Hãy chọn đủ cả năm tình huống.`
+      );
+      return;
+    }
+    box.className = score === CHALLENGE_ITEMS.length ? 'ket' : 'ket hong';
+    box.textContent = score === CHALLENGE_ITEMS.length
+      ? UX.t(
+          `Score: ${fmt(score)}/${fmt(CHALLENGE_ITEMS.length)}: solid handoff audit. You caught every contrast, target-size, state, and layout trap.`,
+          `Điểm: ${fmt(score)}/${fmt(CHALLENGE_ITEMS.length)}: soát bàn giao chuẩn. Bạn đã bắt trọn mọi lỗi tương phản, vùng bấm, trạng thái và bố cục.`
+        )
+      : UX.t(
+          `Score: ${fmt(score)}/${fmt(CHALLENGE_ITEMS.length)}: review the explanations under each item and try again.`,
+          `Điểm: ${fmt(score)}/${fmt(CHALLENGE_ITEMS.length)}: đọc giải thích dưới từng mục rồi thử chấm lại.`
+        );
+  }
+
+  function bindEvents() {
+    $('#btn-hong').addEventListener('click', () => { state.mode = 'broken'; renderWorkbench(); });
+    $('#btn-sua').addEventListener('click', () => { state.mode = 'fixed'; renderWorkbench(); });
+    $('#btn-redline').addEventListener('click', () => { state.redlines = !state.redlines; renderWorkbench(); });
+    $('#btn-notes').addEventListener('click', () => { state.notes = !state.notes; renderWorkbench(); });
+    $('#btn-long').addEventListener('click', () => { state.longText = !state.longText; renderWorkbench(); });
+
+    $('#rong-khung').addEventListener('input', (e) => {
+      state.width = Number(e.target.value);
+      renderWorkbench();
+    });
+
+    $$('#hang-trang-thai button').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.compState = b.dataset.state;
+        renderWorkbench();
+      });
+    });
+
+    $$('#hang-lop button').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.layer = b.dataset.layer;
+        renderWorkbench();
+      });
+    });
+
+    $$('[data-layer-box]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.layer = el.dataset.layerBox;
+        renderWorkbench();
+      });
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          e.stopPropagation();
+          state.layer = el.dataset.layerBox;
+          renderWorkbench();
+        }
+      });
+    });
+
+    $$('[role="tab"]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.tab = b.dataset.tab;
+        renderWorkbench();
+      });
+    });
+
+    $('#btn-cham').addEventListener('click', gradeChallenge);
+    $('#btn-lam-lai').addEventListener('click', () => {
+      state.answers = {};
+      $('#ket-qua-cham').style.display = 'none';
+      renderChallenge(false);
+    });
+  }
+
+  addEventListener('DOMContentLoaded', () => {
+    bindEvents();
+    renderWorkbench();
+    renderChallenge(false);
+    UX.khiDoiTieng(() => {
+      renderWorkbench();
+      renderChallenge($('#ket-qua-cham').style.display === 'block');
+      if ($('#ket-qua-cham').style.display === 'block') gradeChallenge();
+    });
+  });
+})();
+</script>
+</body></html>

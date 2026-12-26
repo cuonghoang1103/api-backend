@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design tokens: primitive, semantic, component</title>
+<meta name="tieu-de-en" content="6.2 Simulator — Design tokens: primitive, semantic, component">
+<meta name="tieu-de-vi" content="Mô phỏng 6.2 — Design token: nguyên thuỷ, ngữ nghĩa, component">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.lead-sim { margin: 0 0 var(--s4); max-width: 72ch; }
+.ctrl-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr) minmax(0, 0.9fr) minmax(0, 1.05fr); gap: var(--s3) var(--s4); align-items: start; margin-bottom: var(--s4); }
+.ctrl-group { display: grid; gap: var(--s1); min-width: 0; }
+.ctrl-label { font-size: var(--c1); color: var(--phu); font-weight: 500; }
+.seg { display: flex; gap: var(--s2); flex-wrap: nowrap; }
+.seg button { flex: 1 1 0; padding: 0 var(--s3); font-size: var(--c1); white-space: nowrap; }
+.ctrl-group select { width: 100%; font-size: var(--c1); padding: 0 var(--s3); }
+.divider { border: 0; border-top: 1px solid var(--ke); margin: var(--s4) 0; }
+.wb-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
+.col-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); margin-bottom: var(--s3); }
+.col-title { font-size: var(--c2); font-weight: 620; margin: 0; }
+.col-sub { font-size: var(--c1); color: var(--phu); }
+
+/* Live preview canvas: isolated styling driven purely by active tokens */
+.preview-canvas { border: 1px solid var(--ke); border-radius: var(--bo); padding: var(--s4); min-width: 0; }
+.pv-card { border-radius: 8px; padding: var(--s4); border: 1px solid transparent; }
+.pv-top { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); flex-wrap: wrap; margin-bottom: var(--s2); }
+.pv-plan { font-weight: 650; font-size: var(--c3); margin: 0; }
+.pv-badge { display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+.pv-price { font-size: var(--c4); font-weight: 700; margin: 0 0 var(--s2); font-variant-numeric: tabular-nums; }
+.pv-body { font-size: var(--c1); line-height: 1.55; margin: 0 0 var(--s3); max-width: none; }
+.pv-link { text-decoration: underline; text-underline-offset: 2px; font-weight: 600; cursor: pointer; background: none; border: 0; padding: 4px 0; min-height: 44px; display: inline-flex; align-items: center; }
+.pv-actions { display: flex; gap: var(--s2); flex-wrap: wrap; margin: var(--s2) 0 var(--s3); }
+.pv-btn-primary, .pv-btn-sec { min-height: 44px; padding: 0 var(--s4); border-radius: 8px; font-weight: 600; font-size: var(--c1); cursor: pointer; }
+.pv-alert { border-radius: 8px; padding: var(--s2) var(--s3); font-size: var(--c1); font-weight: 500; }
+
+/* Inspector & metrics: no nested cards, only hairlines and whitespace */
+.metrics-list { display: grid; gap: var(--s2); margin-bottom: var(--s4); }
+.metric-row { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); padding: var(--s2) 0; border-bottom: 1px solid var(--ke); font-size: var(--c1); flex-wrap: wrap; }
+.metric-val { display: inline-flex; align-items: center; gap: var(--s2); font-variant-numeric: tabular-nums; }
+.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 650; }
+.pill-pass { background: var(--nhan-nen); color: var(--nhan); }
+.pill-fail { background: var(--canh-nen); color: var(--canh); }
+.pill-warn { background: var(--vang-nen); color: var(--vang); }
+
+.inspect-tabs { display: flex; gap: var(--s2); flex-wrap: wrap; margin: var(--s2) 0 var(--s3); }
+.inspect-tabs button { padding: 0 var(--s3); font-size: var(--c1); }
+.chain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.chain-item { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s2); align-items: center; font-size: var(--c1); padding: var(--s1) 0; }
+.chain-tier { color: var(--phu); font-weight: 600; }
+.chain-val { display: flex; align-items: center; gap: var(--s2); min-width: 0; overflow-wrap: anywhere; }
+.swatch { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--ke); flex: 0 0 16px; display: inline-block; }
+
+/* Code output header */
+.code-bar { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap; margin-bottom: var(--s3); }
+.code-tabs { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.code-pre { max-height: 320px; font-size: 13px; line-height: 1.5; margin: 0; }
+
+/* Challenge section */
+.q-list { display: grid; gap: 0; }
+.q-item { padding: var(--s4) 0; border-top: 1px solid var(--ke); display: grid; gap: var(--s2); }
+.q-item:first-child { border-top: 0; padding-top: 0; }
+.q-title { font-weight: 600; margin: 0; max-width: none; }
+.q-opts { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.q-opts button { font-size: var(--c1); padding: var(--s2) var(--s3); text-align: left; }
+.q-fb { font-size: var(--c1); margin: 0; min-height: 1.4em; }
+.q-fb.ok { color: var(--nhan); font-weight: 500; }
+.q-fb.bad { color: var(--canh); font-weight: 500; }
+.challenge-bar { display: flex; gap: var(--s3); flex-wrap: wrap; align-items: center; margin-top: var(--s4); padding-top: var(--s4); border-top: 1px solid var(--ke); }
+
+@media (max-width: 960px) {
+  .ctrl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wb-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .ctrl-grid { grid-template-columns: 1fr; }
+  .seg { flex-wrap: wrap; }
+  .chain-item { grid-template-columns: 1fr; gap: 2px; }
+}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1>
+  <span data-en>Design token workbench: primitive, semantic, component</span>
+  <span data-vi>Bàn thực hành design token: nguyên thuỷ, ngữ nghĩa, component</span>
+</h1>
+<p class="phu lead-sim">
+  <span data-en>Compare a broken 1-tier setup against a 3-tier token chain across Light, Dark, and brand changes, with live WCAG 1.4.3 contrast ratios.</span>
+  <span data-vi>So sánh kiểu 1 tầng dễ vỡ với chuỗi token 3 tầng qua nền Sáng, nền Tối và đổi thương hiệu, kèm tỉ lệ tương phản WCAG 1.4.3 tính trực tiếp.</span>
+</p>
+
+<section class="san" aria-labelledby="wb-heading">
+  <h2 id="wb-heading" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">
+    <span data-en>Interactive token workbench</span>
+    <span data-vi>Bàn thực hành token tương tác</span>
+  </h2>
+
+  <div class="ctrl-grid">
+    <div class="ctrl-group">
+      <span class="ctrl-label"><span data-en>Architecture</span><span data-vi>Kiến trúc token</span></span>
+      <div class="seg" role="group">
+        <button id="arch-broken" type="button" aria-pressed="true"><span data-en>Broken (1 tier)</span><span data-vi>Hỏng (1 tầng)</span></button>
+        <button id="arch-fixed" type="button" aria-pressed="false"><span data-en>Fixed (3 tiers)</span><span data-vi>Đã sửa (3 tầng)</span></button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label"><span data-en>Theme mode</span><span data-vi>Chế độ giao diện</span></span>
+      <div class="seg" role="group">
+        <button id="mode-light" type="button" aria-pressed="true"><span data-en>Light</span><span data-vi>Sáng</span></button>
+        <button id="mode-dark" type="button" aria-pressed="false"><span data-en>Dark</span><span data-vi>Tối</span></button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <label for="brand-sel" class="ctrl-label"><span data-en>Brand accent</span><span data-vi>Màu thương hiệu</span></label>
+      <select id="brand-sel">
+        <option value="blue">Blue</option>
+        <option value="teal">Teal</option>
+        <option value="indigo">Indigo</option>
+        <option value="amber">Amber</option>
+      </select>
+    </div>
+
+    <div class="ctrl-group">
+      <label for="override-sel" class="ctrl-label"><span data-en>Button component token</span><span data-vi>Token tầng component nút</span></label>
+      <select id="override-sel">
+        <option value="inherit">Inherit semantic</option>
+        <option value="charcoal">Override: inverted button</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="status-banner" class="ket hong" role="status" aria-live="polite"></div>
+
+  <hr class="divider">
+
+  <div class="wb-grid">
+    <div>
+      <div class="col-head">
+        <h3 class="col-title"><span data-en>Live UI preview</span><span data-vi>Giao diện chạy thật</span></h3>
+        <span class="col-sub"><span data-en>Click any element or tab to inspect</span><span data-vi>Bấm phần tử để soi chuỗi token</span></span>
+      </div>
+
+      <div id="preview-canvas" class="preview-canvas">
+        <div id="pv-card" class="pv-card">
+          <div class="pv-top">
+            <p id="pv-plan" class="pv-plan"><span data-en>Team Pro Plan</span><span data-vi>Gói Team Pro</span></p>
+            <span id="pv-badge" class="pv-badge"><span data-en>Info · Annual</span><span data-vi>Thông tin · Theo năm</span></span>
+          </div>
+          <p id="pv-price" class="pv-price"></p>
+          <p id="pv-body" class="pv-body">
+            <span data-en>Includes shared Figma variable sync, automated contrast checks, and unlimited theme modes.</span>
+            <span data-vi>Bao gồm đồng bộ biến Figma, kiểm tra tương phản tự động và không giới hạn số mode giao diện.</span>
+          </p>
+          <button id="pv-link" type="button" class="pv-link">
+            <span data-en>Compare plan features</span>
+            <span data-vi>So sánh quyền lợi các gói</span>
+          </button>
+          <div class="pv-actions">
+            <button id="pv-btn-primary" type="button" class="pv-btn-primary">
+              <span data-en>Upgrade now</span>
+              <span data-vi>Nâng cấp ngay</span>
+            </button>
+            <button id="pv-btn-sec" type="button" class="pv-btn-sec">
+              <span data-en>Keep free</span>
+              <span data-vi>Giữ gói miễn phí</span>
+            </button>
+          </div>
+          <div id="pv-alert" class="pv-alert">
+            <span data-en>Saved card expires in 5 days. Update billing to avoid interruption.</span>
+            <span data-vi>Thẻ đã lưu hết hạn sau 5 ngày. Cập nhật thanh toán để không bị gián đoạn.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="col-head">
+        <h3 class="col-title"><span data-en>Measured contrast &amp; blast radius</span><span data-vi>Đo tương phản &amp; phạm vi phải sửa</span></h3>
+        <span class="col-sub">WCAG 1.4.3 AA (&gt;= 4.5)</span>
+      </div>
+
+      <div id="metrics-list" class="metrics-list"></div>
+
+      <div class="col-head" style="margin-top:var(--s3)">
+        <h3 class="col-title"><span data-en>Token resolution chain</span><span data-vi>Chuỗi phân giải token</span></h3>
+      </div>
+
+      <div class="inspect-tabs" role="tablist">
+        <button type="button" class="insp-tab" data-target="button" aria-pressed="true"><span data-en>Primary button</span><span data-vi>Nút chính</span></button>
+        <button type="button" class="insp-tab" data-target="link" aria-pressed="false"><span data-en>Inline link</span><span data-vi>Liên kết</span></button>
+        <button type="button" class="insp-tab" data-target="surface" aria-pressed="false"><span data-en>Card surface</span><span data-vi>Nền thẻ</span></button>
+        <button type="button" class="insp-tab" data-target="alert" aria-pressed="false"><span data-en>Danger alert</span><span data-vi>Cảnh báo lỗi</span></button>
+      </div>
+
+      <ul id="chain-list" class="chain-list"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="code-heading">
+  <div class="code-bar">
+    <h2 id="code-heading" style="margin:0;font-size:var(--c3)">
+      <span data-en>Generated token output</span>
+      <span data-vi>Mã token sinh ra trực tiếp</span>
+    </h2>
+    <div class="code-tabs" role="tablist">
+      <button id="tab-dtcg" type="button" aria-pressed="true"><span data-en>W3C DTCG 2025.10 JSON</span><span data-vi>JSON W3C DTCG 2025.10</span></button>
+      <button id="tab-css" type="button" aria-pressed="false"><span data-en>CSS Custom Properties</span><span data-vi>Biến CSS (:root)</span></button>
+      <button id="btn-copy" type="button"><span data-en>Copy</span><span data-vi>Chép mã</span></button>
+    </div>
+  </div>
+  <pre class="code-pre"><code id="code-out"></code></pre>
+</section>
+
+<section class="san" aria-labelledby="chal-heading">
+  <h2 id="chal-heading" style="margin:0 0 var(--s1);font-size:var(--c3)">
+    <span data-en>Mini challenge: fix four token bugs</span>
+    <span data-vi>Thử thách nhỏ: sửa bốn lỗi kiến trúc token</span>
+  </h2>
+  <p class="phu" style="margin-bottom:var(--s3)">
+    <span data-en>Pick one answer for each real scenario, then run the auto-grader. Contrast values below are computed live.</span>
+    <span data-vi>Chọn một phương án cho mỗi tình huống thật rồi bấm chấm bài. Tỉ lệ tương phản bên dưới được tính trực tiếp bằng mã.</span>
+  </p>
+
+  <div id="q-list" class="q-list"></div>
+
+  <div class="challenge-bar">
+    <button id="btn-grade" type="button" class="chinh"><span data-en>Grade my answers</span><span data-vi>Chấm bài</span></button>
+    <button id="btn-reset" type="button"><span data-en>Reset</span><span data-vi>Làm lại</span></button>
+  </div>
+  <div id="grade-out" class="ket" style="display:none;margin-top:var(--s3)" role="status" aria-live="polite"></div>
+</section>
+</main>
+
+<script>
+(() => {
+  const PRIMITIVES = {
+    blue:   { 300: '#93c5fd', 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' },
+    teal:   { 300: '#5eead4', 500: '#14b8a6', 700: '#0f766e', 800: '#115e59' },
+    indigo: { 300: '#a5b4fc', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca' },
+    amber:  { 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b', 700: '#b45309' },
+    neutral:{ 0: '#ffffff', 50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0', 700: '#334155', 800: '#1e293b', 900: '#0f172a', 950: '#020617' },
+    red:    { 50: '#fef2f2', 300: '#fca5a5', 700: '#b91c1c', 950: '#450a0a' },
+    sky:    { 50: '#e0f2fe', 300: '#7dd3fc', 800: '#075985', 950: '#082f49' }
+  };
+
+  const BRAND_SEMANTIC = {
+    blue: {
+      light: { actionPrim: 'color.blue.600', actionHex: PRIMITIVES.blue[600], onActionPrim: 'color.neutral.0', onActionHex: PRIMITIVES.neutral[0], linkPrim: 'color.blue.700', linkHex: PRIMITIVES.blue[700] },
+      dark:  { actionPrim: 'color.blue.300', actionHex: PRIMITIVES.blue[300], onActionPrim: 'color.neutral.950', onActionHex: PRIMITIVES.neutral[950], linkPrim: 'color.blue.300', linkHex: PRIMITIVES.blue[300] },
+      brokenRaw: PRIMITIVES.blue[600], brokenName: '--blue-600'
+    },
+    teal: {
+      light: { actionPrim: 'color.teal.700', actionHex: PRIMITIVES.teal[700], onActionPrim: 'color.neutral.0', onActionHex: PRIMITIVES.neutral[0], linkPrim: 'color.teal.700', linkHex: PRIMITIVES.teal[700] },
+      dark:  { actionPrim: 'color.teal.300', actionHex: PRIMITIVES.teal[300], onActionPrim: 'color.neutral.950', onActionHex: PRIMITIVES.neutral[950], linkPrim: 'color.teal.300', linkHex: PRIMITIVES.teal[300] },
+      brokenRaw: PRIMITIVES.teal[700], brokenName: '--teal-700'
+    },
+    indigo: {
+      light: { actionPrim: 'color.indigo.600', actionHex: PRIMITIVES.indigo[600], onActionPrim: 'color.neutral.0', onActionHex: PRIMITIVES.neutral[0], linkPrim: 'color.indigo.600', linkHex: PRIMITIVES.indigo[600] },
+      dark:  { actionPrim: 'color.indigo.300', actionHex: PRIMITIVES.indigo[300], onActionPrim: 'color.neutral.950', onActionHex: PRIMITIVES.neutral[950], linkPrim: 'color.indigo.300', linkHex: PRIMITIVES.indigo[300] },
+      brokenRaw: PRIMITIVES.indigo[600], brokenName: '--indigo-600'
+    },
+    amber: {
+      light: { actionPrim: 'color.amber.500', actionHex: PRIMITIVES.amber[500], onActionPrim: 'color.neutral.950', onActionHex: PRIMITIVES.neutral[950], linkPrim: 'color.amber.700', linkHex: PRIMITIVES.amber[700] },
+      dark:  { actionPrim: 'color.amber.300', actionHex: PRIMITIVES.amber[300], onActionPrim: 'color.neutral.950', onActionHex: PRIMITIVES.neutral[950], linkPrim: 'color.amber.300', linkHex: PRIMITIVES.amber[300] },
+      brokenRaw: PRIMITIVES.amber[500], brokenName: '--amber-500'
+    }
+  };
+
+  const state = {
+    arch: 'broken',
+    mode: 'light',
+    brand: 'blue',
+    override: 'inherit',
+    inspect: 'button',
+    codeTab: 'dtcg',
+    answers: {}
+  };
+
+  function lum(hex) {
+    const rgb = [1, 3, 5].map((i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+  }
+
+  function contrast(h1, h2) {
+    const a = lum(h1), b = lum(h2);
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  }
+
+  function fmtNum(n, digits = 2) {
+    const loc = UX.lang === 'vi' ? 'vi-VN' : 'en-US';
+    return n.toLocaleString(loc, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  }
+
+  function fmtInt(n) {
+    return n.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+  }
+
+  function toDtcgColor(hex) {
+    return {
+      colorSpace: 'srgb',
+      components: [1, 3, 5].map((i) => Number((parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(3))),
+      hex
+    };
+  }
+
+  function resolveState() {
+    const b = BRAND_SEMANTIC[state.brand];
+    const isDark = state.mode === 'dark';
+
+    if (state.arch === 'broken') {
+      const canvasBg = isDark ? PRIMITIVES.neutral[950] : PRIMITIVES.neutral[100];
+      const cardBg = isDark ? PRIMITIVES.neutral[900] : PRIMITIVES.neutral[0];
+      const cardBorder = isDark ? PRIMITIVES.neutral[800] : PRIMITIVES.neutral[200];
+      const textPrimary = isDark ? PRIMITIVES.neutral[700] : PRIMITIVES.neutral[900];
+      const textMuted = isDark ? PRIMITIVES.neutral[700] : '#475569';
+      const btnBg = state.override === 'charcoal' ? '#1e293b' : b.brokenRaw;
+      const btnText = PRIMITIVES.neutral[0];
+      const linkColor = state.override === 'charcoal' ? '#1e293b' : b.brokenRaw;
+      const badgeBg = b.brokenRaw;
+      const badgeText = PRIMITIVES.neutral[0];
+      const alertBg = PRIMITIVES.red[50];
+      const alertText = PRIMITIVES.red[700];
+      return {
+        canvasBg, cardBg, cardBorder, textPrimary, textMuted,
+        btnBg, btnText, secBg: 'transparent', secBorder: cardBorder, secText: textPrimary,
+        linkColor, badgeBg, badgeText, alertBg, alertText,
+        chains: {
+          button: [
+            { tierEn: 'Component', tierVi: 'Component', val: '.btn-primary { background: ' + (state.override === 'charcoal' ? '#1e293b' : 'var(' + b.brokenName + ')') + ' }', hex: btnBg },
+            { tierEn: 'Semantic', tierVi: 'Ngữ nghĩa', val: UX.t('Missing (skipped!)', 'Bị bỏ qua!'), hex: null },
+            { tierEn: 'Primitive', tierVi: 'Nguyên thuỷ', val: state.override === 'charcoal' ? UX.t('Hardcoded #1e293b (leaked to links)', 'Ghi cứng #1e293b (rò sang cả liên kết)') : b.brokenName + ' = ' + b.brokenRaw, hex: btnBg },
+            { tierEn: 'Text pair', tierVi: 'Màu chữ đi kèm', val: UX.t('--white = #ffffff (never flips)', '--white = #ffffff (không bao giờ đổi)'), hex: btnText }
+          ],
+          link: [
+            { tierEn: 'Component', tierVi: 'Component', val: '.inline-link { color: ' + (state.override === 'charcoal' ? '#1e293b' : 'var(' + b.brokenName + ')') + ' }', hex: linkColor },
+            { tierEn: 'Semantic', tierVi: 'Ngữ nghĩa', val: UX.t('Missing (same token as button)', 'Thiếu (dùng chung biến với nút)'), hex: null },
+            { tierEn: 'Resolved', tierVi: 'Giá trị cuối', val: linkColor + UX.t(' on ', ' trên ') + cardBg, hex: linkColor }
+          ],
+          surface: [
+            { tierEn: 'Component', tierVi: 'Component', val: '.card { background: ' + cardBg + '; color: ' + textPrimary + ' }', hex: cardBg },
+            { tierEn: 'Semantic', tierVi: 'Ngữ nghĩa', val: UX.t('Missing (text stayed dark in dark mode)', 'Thiếu (chữ không đổi khi bật nền tối)'), hex: null },
+            { tierEn: 'Resolved', tierVi: 'Giá trị cuối', val: cardBg + UX.t(' / text ', ' / chữ ') + textPrimary, hex: textPrimary }
+          ],
+          alert: [
+            { tierEn: 'Component', tierVi: 'Component', val: '.alert { background: #fef2f2; color: #b91c1c }', hex: alertBg },
+            { tierEn: 'Semantic', tierVi: 'Ngữ nghĩa', val: UX.t('Missing (blinding white box in dark mode)', 'Thiếu (chói gắt trên nền tối)'), hex: null },
+            { tierEn: 'Resolved', tierVi: 'Giá trị cuối', val: alertText + UX.t(' on ', ' trên ') + alertBg, hex: alertText }
+          ]
+        }
+      };
+    }
+
+    const sem = isDark ? b.dark : b.light;
+    const canvasBg = isDark ? PRIMITIVES.neutral[950] : PRIMITIVES.neutral[50];
+    const cardBg = isDark ? PRIMITIVES.neutral[900] : PRIMITIVES.neutral[0];
+    const cardBorder = isDark ? PRIMITIVES.neutral[700] : PRIMITIVES.neutral[200];
+    const textPrimary = isDark ? PRIMITIVES.neutral[50] : PRIMITIVES.neutral[900];
+    const textMuted = isDark ? '#cbd5e1' : '#475569';
+    const overrideOn = state.override === 'charcoal';
+    const btnBg = overrideOn ? (isDark ? PRIMITIVES.neutral[50] : PRIMITIVES.neutral[900]) : sem.actionHex;
+    const btnText = overrideOn ? (isDark ? PRIMITIVES.neutral[950] : PRIMITIVES.neutral[0]) : sem.onActionHex;
+    const linkColor = sem.linkHex;
+    const badgeBg = isDark ? PRIMITIVES.sky[950] : PRIMITIVES.sky[50];
+    const badgeText = isDark ? PRIMITIVES.sky[300] : PRIMITIVES.sky[800];
+    const alertBg = isDark ? PRIMITIVES.red[950] : PRIMITIVES.red[50];
+    const alertText = isDark ? PRIMITIVES.red[300] : PRIMITIVES.red[700];
+
+    return {
+      canvasBg, cardBg, cardBorder, textPrimary, textMuted,
+      btnBg, btnText, secBg: 'transparent', secBorder: cardBorder, secText: textPrimary,
+      linkColor, badgeBg, badgeText, alertBg, alertText,
+      chains: {
+        button: [
+          { tierEn: 'Component', tierVi: 'Component', val: '--component-button-primary-bg' + (overrideOn ? UX.t(' (overridden)', ' (đã ghi đè)') : ''), hex: btnBg },
+          { tierEn: 'Semantic', tierVi: 'Ngữ nghĩa', val: overrideOn ? '--semantic-color-surface-inverse' : '--semantic-color-action-primary', hex: btnBg },
+          { tierEn: 'Primitive', tierVi: 'Nguyên thuỷ', val: overrideOn ? (isDark ? 'primitive.color.neutral.50' : 'primitive.color.neutral.900') : 'primitive.' + sem.actionPrim, hex: btnBg },
+          { tierEn: 'Text pair', tierVi: 'Màu chữ đi kèm', val: '--component-button-primary-text -> ' + btnText, hex: btnText }
+        ],
+        link: [
+          { tierEn: 'Component', tierVi: 'Component', val: UX.t('None needed (reads semantic directly)', 'Không cần tầng 3 (dùng thẳng ngữ nghĩa)'), hex: linkColor },
+          { tierEn: 'Semantic', tierVi: 'Ngữ nghĩa', val: '--semantic-color-text-link', hex: linkColor },
+          { tierEn: 'Primitive', tierVi: 'Nguyên thuỷ', val: 'primitive.' + sem.linkPrim, hex: linkColor },
+          { tierEn: 'Resolved', tierVi: 'Giá trị cuối', val: linkColor + UX.t(' on ', ' trên ') + cardBg, hex: linkColor }
+        ],
+        surface: [
+          { tierEn: 'Component', tierVi: 'Component', val: '--component-card-bg', hex: cardBg },
+          { tierEn: 'Semantic', tierVi: 'Ngữ nghĩa', val: '--semantic-color-bg-surface', hex: cardBg },
+          { tierEn: 'Primitive', tierVi: 'Nguyên thuỷ', val: isDark ? 'primitive.color.neutral.900' : 'primitive.color.neutral.0', hex: cardBg },
+          { tierEn: 'Text pair', tierVi: 'Màu chữ đi kèm', val: '--semantic-color-text-primary -> ' + textPrimary, hex: textPrimary }
+        ],
+        alert: [
+          { tierEn: 'Component', tierVi: 'Component', val: '--component-alert-danger-bg', hex: alertBg },
+          { tierEn: 'Semantic', tierVi: 'Ngữ nghĩa', val: '--semantic-color-status-danger-bg / -text', hex: alertText },
+          { tierEn: 'Primitive', tierVi: 'Nguyên thuỷ', val: isDark ? 'primitive.color.red.950 / red.300' : 'primitive.color.red.50 / red.700', hex: alertText },
+          { tierEn: 'Resolved', tierVi: 'Giá trị cuối', val: alertText + UX.t(' on ', ' trên ') + alertBg, hex: alertBg }
+        ]
+      }
+    };
+  }
+
+  function buildCode(res) {
+    const b = BRAND_SEMANTIC[state.brand];
+    const isDark = state.mode === 'dark';
+    const sem = isDark ? b.dark : b.light;
+    const overrideOn = state.override === 'charcoal';
+
+    if (state.arch === 'broken') {
+      if (state.codeTab === 'dtcg') {
+        return JSON.stringify({
+          $description: 'Broken 1-tier setup: no semantic roles, no mode pairs',
+          color: {
+            $type: 'color',
+            primaryHex: { $value: toDtcgColor(res.btnBg) },
+            white: { $value: toDtcgColor('#ffffff') }
+          }
+        }, null, 2);
+      }
+      return [
+        '/* Broken 1-tier CSS: raw palette referenced directly */',
+        ':root {',
+        `  ${b.brokenName}: ${b.brokenRaw};`,
+        '  --white: #ffffff;',
+        '}',
+        '.btn-primary { background: ' + (overrideOn ? '#1e293b' : `var(${b.brokenName})`) + '; color: var(--white); }',
+        '.inline-link { color: ' + (overrideOn ? '#1e293b' : `var(${b.brokenName})`) + '; }',
+        `.badge-info  { background: var(${b.brokenName}); color: var(--white); }` + (state.brand !== 'blue' ? ' /* accidentally rebranded */' : '')
+      ].join('\n');
+    }
+
+    const modeName = isDark ? 'dark' : 'light';
+    const semRefs = {
+      bgSurface: isDark ? 'color.neutral.900' : 'color.neutral.0',
+      textPrimary: isDark ? 'color.neutral.50' : 'color.neutral.900',
+      actionPrimary: sem.actionPrim,
+      textOnAction: sem.onActionPrim,
+      textLink: sem.linkPrim,
+      surfaceInverse: isDark ? 'color.neutral.50' : 'color.neutral.900',
+      textInverse: isDark ? 'color.neutral.950' : 'color.neutral.0'
+    };
+
+    const primPaths = [...new Set(Object.values(semRefs))];
+
+    if (state.codeTab === 'dtcg') {
+      const primColor = { $type: 'color' };
+      for (const p of primPaths) {
+        const [, hue, step] = p.split('.');
+        if (!primColor[hue]) primColor[hue] = {};
+        primColor[hue][step] = { $value: toDtcgColor(PRIMITIVES[hue][step]) };
+      }
+      const semColor = { $type: 'color' };
+      for (const [key, ref] of Object.entries(semRefs)) {
+        semColor[key] = { $value: `{primitive.${ref}}` };
+      }
+      const btnBgRef = overrideOn ? '{semantic.color.surfaceInverse}' : '{semantic.color.actionPrimary}';
+      const btnTextRef = overrideOn ? '{semantic.color.textInverse}' : '{semantic.color.textOnAction}';
+      return JSON.stringify({
+        primitive: { color: primColor },
+        semantic: {
+          $description: `Active mode: ${modeName}`,
+          color: semColor
+        },
+        component: {
+          button: {
+            primaryBg: { $value: btnBgRef, $type: 'color' },
+            primaryText: { $value: btnTextRef, $type: 'color' }
+          }
+        }
+      }, null, 2);
+    }
+
+    const primVar = (p) => `--primitive-${p.replace(/\./g, '-')}`;
+    const primHex = (p) => { const [, hue, step] = p.split('.'); return PRIMITIVES[hue][step]; };
+    const primLines = primPaths.map((p) => `  ${primVar(p)}: ${primHex(p)};`);
+    const semLines = [
+      `  --semantic-color-bg-surface: var(${primVar(semRefs.bgSurface)});`,
+      `  --semantic-color-text-primary: var(${primVar(semRefs.textPrimary)});`,
+      `  --semantic-color-action-primary: var(${primVar(semRefs.actionPrimary)});`,
+      `  --semantic-color-text-on-action: var(${primVar(semRefs.textOnAction)});`,
+      `  --semantic-color-text-link: var(${primVar(semRefs.textLink)});`,
+      ...(overrideOn ? [
+        `  --semantic-color-surface-inverse: var(${primVar(semRefs.surfaceInverse)});`,
+        `  --semantic-color-text-inverse: var(${primVar(semRefs.textInverse)});`
+      ] : [])
+    ];
+    const compLines = [
+      `  --component-button-primary-bg: var(${overrideOn ? '--semantic-color-surface-inverse' : '--semantic-color-action-primary'});`,
+      `  --component-button-primary-text: var(${overrideOn ? '--semantic-color-text-inverse' : '--semantic-color-text-on-action'});`
+    ];
+
+    if (isDark) {
+      return [
+        `/* Fixed 3-tier CSS (${modeName} mode · ${state.brand} brand) */`,
+        ':root {',
+        ...primLines,
+        '}',
+        ':root[data-theme="dark"] {',
+        ...semLines,
+        ...compLines,
+        '}',
+        '.btn-primary { background: var(--component-button-primary-bg); color: var(--component-button-primary-text); }',
+        '.inline-link { color: var(--semantic-color-text-link); }'
+      ].join('\n');
+    }
+
+    return [
+      `/* Fixed 3-tier CSS (${modeName} mode · ${state.brand} brand) */`,
+      ':root {',
+      ...primLines,
+      ...semLines,
+      ...compLines,
+      '}',
+      '.btn-primary { background: var(--component-button-primary-bg); color: var(--component-button-primary-text); }',
+      '.inline-link { color: var(--semantic-color-text-link); }'
+    ].join('\n');
+  }
+
+  function render() {
+    const res = resolveState();
+    const isFixed = state.arch === 'fixed';
+
+    // Update select labels for current language
+    const brandSel = UX.$('#brand-sel');
+    const brandLabels = UX.lang === 'vi'
+      ? { blue: 'Xanh dương (Blue)', teal: 'Xanh cổ vịt (Teal)', indigo: 'Chàm (Indigo)', amber: 'Hổ phách (Amber)' }
+      : { blue: 'Blue', teal: 'Teal', indigo: 'Indigo', amber: 'Amber (contrast trap)' };
+    for (const opt of brandSel.options) opt.textContent = brandLabels[opt.value];
+
+    const ovSel = UX.$('#override-sel');
+    ovSel.options[0].textContent = UX.t('Inherit semantic', 'Kế thừa tầng ngữ nghĩa');
+    ovSel.options[1].textContent = UX.t('Override: inverted button', 'Ghi đè: nút đảo màu');
+
+    // Sync pressed states
+    UX.$('#arch-broken').setAttribute('aria-pressed', String(!isFixed));
+    UX.$('#arch-fixed').setAttribute('aria-pressed', String(isFixed));
+    UX.$('#mode-light').setAttribute('aria-pressed', String(state.mode === 'light'));
+    UX.$('#mode-dark').setAttribute('aria-pressed', String(state.mode === 'dark'));
+    UX.$('#tab-dtcg').setAttribute('aria-pressed', String(state.codeTab === 'dtcg'));
+    UX.$('#tab-css').setAttribute('aria-pressed', String(state.codeTab === 'css'));
+    UX.$$('.insp-tab').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.target === state.inspect)));
+
+    // Apply preview styles
+    const canvas = UX.$('#preview-canvas');
+    const card = UX.$('#pv-card');
+    canvas.style.background = res.canvasBg;
+    card.style.background = res.cardBg;
+    card.style.borderColor = res.cardBorder;
+    card.style.color = res.textPrimary;
+    UX.$('#pv-body').style.color = res.textMuted;
+    UX.$('#pv-price').textContent = UX.lang === 'vi'
+      ? `${fmtInt(1190000)} đ / năm`
+      : `${fmtInt(1190000)} VND / yr`;
+
+    const badge = UX.$('#pv-badge');
+    badge.style.background = res.badgeBg;
+    badge.style.color = res.badgeText;
+
+    const link = UX.$('#pv-link');
+    link.style.color = res.linkColor;
+
+    const btnP = UX.$('#pv-btn-primary');
+    btnP.style.background = res.btnBg;
+    btnP.style.color = res.btnText;
+    btnP.style.border = '1px solid ' + res.btnBg;
+
+    const btnS = UX.$('#pv-btn-sec');
+    btnS.style.background = res.secBg;
+    btnS.style.color = res.secText;
+    btnS.style.border = '1px solid ' + res.secBorder;
+
+    const alertBox = UX.$('#pv-alert');
+    alertBox.style.background = res.alertBg;
+    alertBox.style.color = res.alertText;
+
+    // Contrast calculations
+    const cBtn = contrast(res.btnText, res.btnBg);
+    const cLink = contrast(res.linkColor, res.cardBg);
+    const cBody = contrast(res.textMuted, res.cardBg);
+    const cAlert = contrast(res.alertText, res.alertBg);
+    const failCount = [cBtn, cLink, cBody, cAlert].filter((r) => r < 4.5).length;
+
+    // Status banner
+    const banner = UX.$('#status-banner');
+    const brandNameEn = { blue: 'blue', teal: 'teal', indigo: 'indigo', amber: 'amber' }[state.brand];
+    const brandNameVi = { blue: 'xanh dương', teal: 'teal', indigo: 'chàm', amber: 'hổ phách' }[state.brand];
+    const modeVi = state.mode === 'dark' ? 'tối' : 'sáng';
+    const brandChanged = state.brand !== 'blue';
+    const overrideOn = state.override === 'charcoal';
+
+    if (isFixed) {
+      banner.className = 'ket';
+      banner.textContent = brandChanged
+        ? UX.t(
+            `3-tier tokens active (${state.mode}, ${brandNameEn}): all 4 contrast checks pass WCAG 1.4.3 AA. The info badge stays sky-blue instead of accidentally turning ${brandNameEn}.`,
+            `Đang dùng token 3 tầng (${modeVi}, ${brandNameVi}): cả 4 cặp màu đều đạt WCAG 1.4.3 AA. Nhãn thông tin giữ nguyên màu xanh trời, không bị đổi nhầm sang ${brandNameVi}.`
+          )
+        : UX.t(
+            `3-tier tokens active (${state.mode}, blue): all 4 contrast checks pass WCAG 1.4.3 AA. The info badge keeps its own semantic info token independent of the brand accent.`,
+            `Đang dùng token 3 tầng (${modeVi}, xanh dương): cả 4 cặp màu đều đạt WCAG 1.4.3 AA. Nhãn thông tin dùng token ngữ nghĩa riêng, tách khỏi màu thương hiệu.`
+          );
+    } else if (failCount > 0 && brandChanged) {
+      banner.className = 'ket hong';
+      banner.textContent = UX.t(
+        `Broken 1-tier setup: ${failCount} contrast check(s) fail AA, and the non-brand info badge accidentally turned ${brandNameEn} because it shared a primitive token.`,
+        `Bản 1 tầng bị hỏng: ${failCount} cặp màu rớt chuẩn AA, và nhãn thông tin bị đổi sang ${brandNameVi} oan do dùng chung token nguyên thuỷ với nút chính.`
+      );
+    } else if (failCount > 0) {
+      banner.className = 'ket hong';
+      banner.textContent = UX.t(
+        `Broken 1-tier setup: ${failCount} contrast check(s) fail AA because components point straight to raw light-mode values that do not adapt to Dark mode.`,
+        `Bản 1 tầng bị hỏng: ${failCount} cặp màu rớt chuẩn AA vì component trỏ thẳng vào màu cố định của nền sáng, không tự đổi khi sang nền tối.`
+      );
+    } else if (brandChanged) {
+      banner.className = 'ket luu-y';
+      banner.textContent = UX.t(
+        `1-tier leak (0 AA failures in this mode): the non-brand info badge accidentally turned ${brandNameEn} because it shared the button's primitive token.`,
+        `Bản 1 tầng bị rò rỉ (chưa rớt AA ở chế độ này): nhãn thông tin bị đổi sang ${brandNameVi} oan do dùng chung biến nguyên thuỷ với nút chính.`
+      );
+    } else if (overrideOn) {
+      banner.className = 'ket luu-y';
+      banner.textContent = UX.t(
+        '1-tier leak (0 AA failures in Light mode): hardcoding #1e293b for the button also changed the inline link because there is no component tier.',
+        'Bản 1 tầng bị rò rỉ (nền sáng chưa rớt AA): ghi cứng #1e293b cho nút đã kéo theo liên kết đổi màu theo vì không có tầng component.'
+      );
+    } else {
+      banner.className = 'ket luu-y';
+      banner.textContent = UX.t(
+        '1-tier baseline (Light, blue): all 4 contrast checks pass for now, which is why raw tokens slip into production. Switch to Dark mode or change Brand accent to see it break.',
+        'Bản 1 tầng ở trạng thái gốc (Sáng, xanh dương): cả 4 cặp màu hiện đều đạt AA, nên lỗi dễ lọt lên sản phẩm thật. Hãy bật chế độ Tối hoặc đổi Màu thương hiệu để thấy nó vỡ.'
+      );
+    }
+
+    // Metrics rows: cumulative declarations touched relative to baseline (Light, Blue, Inherit)
+    const darkEdits = state.mode === 'dark' ? (isFixed ? 6 : 12) : 0;
+    const brandEdits = !brandChanged
+      ? 0
+      : (isFixed
+          ? ['actionPrim', 'onActionPrim', 'linkPrim'].filter((k) => BRAND_SEMANTIC[state.brand][state.mode][k] !== BRAND_SEMANTIC.blue[state.mode][k]).length
+          : 8);
+    const ovEdits = overrideOn ? (isFixed ? 2 : 1) : 0;
+    const editsNeeded = darkEdits + brandEdits + ovEdits;
+    const editPillClass = editsNeeded === 0 || isFixed ? 'pill-pass' : 'pill-warn';
+    const editPillText = editsNeeded === 0
+      ? UX.t('Baseline', 'Mặc định')
+      : (isFixed
+          ? UX.t('Scoped', 'Gọn')
+          : (darkEdits === 0 && brandEdits === 0 ? UX.t('Leaked', 'Rò sang liên kết') : UX.t('Scattered', 'Rải nhiều tệp')));
+
+    const rows = [
+      { label: UX.t('Primary button contrast', 'Tương phản nút chính'), ratio: cBtn },
+      { label: UX.t('Inline link on card', 'Tương phản liên kết trên thẻ'), ratio: cLink },
+      { label: UX.t('Body text on card', 'Tương phản chữ nội dung'), ratio: cBody },
+      { label: UX.t('Danger alert contrast', 'Tương phản cảnh báo lỗi'), ratio: cAlert }
+    ];
+
+    const mEl = UX.$('#metrics-list');
+    mEl.innerHTML = rows.map((r) => {
+      const ok = r.ratio >= 4.5;
+      const tag = ok ? UX.t('PASS AA', 'ĐẠT AA') : UX.t('FAIL AA', 'RỚT AA');
+      return `<div class="metric-row"><span>${r.label}</span><span class="metric-val"><span class="so">${fmtNum(r.ratio)}:1</span><span class="pill ${ok ? 'pill-pass' : 'pill-fail'}">${tag}</span></span></div>`;
+    }).join('') +
+      `<div class="metric-row"><span>${UX.t('CSS declarations touched vs baseline', 'Số dòng CSS phải sửa so với gốc')}</span><span class="metric-val"><span class="so">${fmtInt(editsNeeded)}</span><span class="pill ${editPillClass}">${editPillText}</span></span></div>`;
+
+    // Chain list
+    const chain = res.chains[state.inspect];
+    UX.$('#chain-list').innerHTML = chain.map((step) => {
+      const sw = step.hex ? `<span class="swatch" style="background:${step.hex}"></span>` : '';
+      return `<li class="chain-item"><span class="chain-tier">${UX.lang === 'vi' ? step.tierVi : step.tierEn}</span><span class="chain-val">${sw}<code>${step.val}</code></span></li>`;
+    }).join('');
+
+    // Code output
+    UX.$('#code-out').textContent = buildCode(res);
+
+    // Re-render challenge text for current language
+    renderChallenge();
+  }
+
+  // Challenge definition with live computed contrast numbers
+  function getQuestions() {
+    const r400 = fmtNum(contrast('#ffffff', PRIMITIVES.blue[400]));
+    const r500 = fmtNum(contrast('#ffffff', PRIMITIVES.blue[500]));
+    const r600 = fmtNum(contrast('#ffffff', PRIMITIVES.blue[600]));
+    const d700 = fmtNum(contrast(PRIMITIVES.blue[700], PRIMITIVES.neutral[900]));
+    const d600 = fmtNum(contrast(PRIMITIVES.blue[600], PRIMITIVES.neutral[900]));
+    const d300 = fmtNum(contrast(PRIMITIVES.blue[300], PRIMITIVES.neutral[900]));
+
+    return [
+      {
+        id: 'q1',
+        titleEn: '1. Which semantic token name still makes sense when you turn on Dark mode?',
+        titleVi: '1. Tên token ngữ nghĩa nào vẫn đúng nghĩa khi bạn bật chế độ tối (Dark mode)?',
+        correct: 'b',
+        opts: [
+          { k: 'a', en: '--bg-white', vi: '--bg-white' },
+          { k: 'b', en: '--color-bg-surface', vi: '--color-bg-surface' },
+          { k: 'c', en: '--color-blue-600', vi: '--color-blue-600' }
+        ],
+        okEn: 'Correct: role-based names describe intent, never lightness or hue.',
+        okVi: 'Đúng: tên theo vai trò mô tả công dụng, không gắn vào màu sáng hay tối.',
+        badEn: 'Try again: avoid color names or lightness words like white/blue in Tier 2.',
+        badVi: 'Chưa đúng: tránh dùng tên màu hay độ sáng như white/blue ở tầng ngữ nghĩa.'
+      },
+      {
+        id: 'q2',
+        titleEn: '2. A light-mode button uses #ffffff text. Which primitive alias passes WCAG 1.4.3 AA (>= 4.5:1)?',
+        titleVi: '2. Nút chính nền sáng dùng chữ #ffffff. Alias nguyên thuỷ nào đạt chuẩn WCAG 1.4.3 AA (>= 4,5:1)?',
+        correct: 'c',
+        opts: [
+          { k: 'a', en: `blue.400 (${r400}:1)`, vi: `blue.400 (${r400}:1)` },
+          { k: 'b', en: `blue.500 (${r500}:1)`, vi: `blue.500 (${r500}:1)` },
+          { k: 'c', en: `blue.600 (${r600}:1)`, vi: `blue.600 (${r600}:1)` }
+        ],
+        okEn: `Correct: #2563eb reaches ${r600}:1, clearing the 4.5:1 AA threshold.`,
+        okVi: `Đúng: #2563eb đạt ${r600}:1, vượt ngưỡng 4,5:1 của mức AA.`,
+        badEn: `Not enough contrast: normal text requires at least ${fmtNum(4.5, 1)}:1.`,
+        badVi: `Chưa đủ tương phản: chữ thường cần ít nhất ${fmtNum(4.5, 1)}:1.`
+      },
+      {
+        id: 'q3',
+        titleEn: '3. On a dark card surface (#0f172a), which primitive should semantic color.text.link alias?',
+        titleVi: '3. Trên nền thẻ tối (#0f172a), token ngữ nghĩa color.text.link nên trỏ về primitive nào?',
+        correct: 'c',
+        opts: [
+          { k: 'a', en: `blue.700 (${d700}:1)`, vi: `blue.700 (${d700}:1)` },
+          { k: 'b', en: `blue.600 (${d600}:1)`, vi: `blue.600 (${d600}:1)` },
+          { k: 'c', en: `blue.300 (${d300}:1)`, vi: `blue.300 (${d300}:1)` }
+        ],
+        okEn: `Correct: lighter step blue.300 reaches ${d300}:1 on #0f172a.`,
+        okVi: `Đúng: bậc sáng hơn blue.300 đạt ${d300}:1 trên nền #0f172a.`,
+        badEn: 'Too dark on a dark surface: dark mode needs a lighter step from the primitive ramp.',
+        badVi: 'Quá tối trên nền tối: chế độ tối cần chọn bậc sáng hơn trong bảng nguyên thuỷ.'
+      },
+      {
+        id: 'q4',
+        titleEn: '4. Marketing wants only the promo banner button to turn dark charcoal, without changing links or checkboxes. Which tier do you change?',
+        titleVi: '4. Nhóm marketing chỉ muốn đổi riêng nút trên banner khuyến mãi sang màu than đậm, giữ nguyên liên kết và checkbox. Bạn sửa tầng nào?',
+        correct: 'c',
+        opts: [
+          { k: 'a', en: 'Tier 1: Primitive (blue.600)', vi: 'Tầng 1: Nguyên thuỷ (blue.600)' },
+          { k: 'b', en: 'Tier 2: Semantic (color.action.primary)', vi: 'Tầng 2: Ngữ nghĩa (color.action.primary)' },
+          { k: 'c', en: 'Tier 3: Component (button.promo.bg)', vi: 'Tầng 3: Component (button.promo.bg)' }
+        ],
+        okEn: 'Correct: Tier 3 isolates one component without leaking side effects across the app.',
+        okVi: 'Đúng: tầng 3 cô lập đúng một component mà không làm ảnh hưởng dây chuyền.',
+        badEn: 'Changing Tier 1 or Tier 2 would recolor every link and focus ring too.',
+        badVi: 'Sửa tầng 1 hoặc tầng 2 sẽ kéo theo mọi liên kết và vòng focus đổi màu cùng lúc.'
+      }
+    ];
+  }
+
+  let graded = false;
+
+  function renderChallenge() {
+    const qs = getQuestions();
+    const wrap = UX.$('#q-list');
+    wrap.innerHTML = qs.map((q) => {
+      const chosen = state.answers[q.id];
+      const fb = graded && chosen
+        ? (chosen === q.correct
+          ? `<p class="q-fb ok">${UX.lang === 'vi' ? q.okVi : q.okEn}</p>`
+          : `<p class="q-fb bad">${UX.lang === 'vi' ? q.badVi : q.badEn}</p>`)
+        : (graded ? `<p class="q-fb bad">${UX.t('Please pick an answer.', 'Hãy chọn một phương án.')}</p>` : '<p class="q-fb"></p>');
+      return `<div class="q-item">
+        <p class="q-title">${UX.lang === 'vi' ? q.titleVi : q.titleEn}</p>
+        <div class="q-opts">${q.opts.map((o) =>
+          `<button type="button" data-q="${q.id}" data-k="${o.k}" aria-pressed="${chosen === o.k}">${UX.lang === 'vi' ? o.vi : o.en}</button>`
+        ).join('')}</div>
+        ${fb}
+      </div>`;
+    }).join('');
+
+    wrap.querySelectorAll('button[data-q]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.answers[btn.dataset.q] = btn.dataset.k;
+        renderChallenge();
+        if (graded) updateGradeBanner();
+      });
+    });
+
+    if (graded) updateGradeBanner();
+  }
+
+  function updateGradeBanner() {
+    const qs = getQuestions();
+    const score = qs.filter((q) => state.answers[q.id] === q.correct).length;
+    const out = UX.$('#grade-out');
+    out.style.display = 'block';
+    out.className = score === qs.length ? 'ket' : (score >= 2 ? 'ket luu-y' : 'ket hong');
+    out.textContent = UX.t(
+      `Score: ${fmtInt(score)} / ${fmtInt(qs.length)}. ${score === qs.length ? 'All four token rules nailed!' : 'Review the feedback above and adjust your picks.'}`,
+      `Kết quả: ${fmtInt(score)} / ${fmtInt(qs.length)}. ${score === qs.length ? 'Bạn đã nắm trọn cả bốn nguyên tắc token!' : 'Xem gợi ý ở các câu chưa đạt rồi chọn lại nhé.'}`
+    );
+  }
+
+  addEventListener('DOMContentLoaded', () => {
+    UX.$('#arch-broken').addEventListener('click', () => { state.arch = 'broken'; render(); });
+    UX.$('#arch-fixed').addEventListener('click', () => { state.arch = 'fixed'; render(); });
+    UX.$('#mode-light').addEventListener('click', () => { state.mode = 'light'; render(); });
+    UX.$('#mode-dark').addEventListener('click', () => { state.mode = 'dark'; render(); });
+    UX.$('#brand-sel').addEventListener('change', (e) => { state.brand = e.target.value; render(); });
+    UX.$('#override-sel').addEventListener('change', (e) => { state.override = e.target.value; render(); });
+
+    UX.$$('.insp-tab').forEach((btn) => {
+      btn.addEventListener('click', () => { state.inspect = btn.dataset.target; render(); });
+    });
+    UX.$('#pv-btn-primary').addEventListener('click', () => { state.inspect = 'button'; render(); });
+    UX.$('#pv-link').addEventListener('click', () => { state.inspect = 'link'; render(); });
+    UX.$('#pv-card').addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      state.inspect = e.target.closest('#pv-alert') ? 'alert' : 'surface';
+      render();
+    });
+
+    UX.$('#tab-dtcg').addEventListener('click', () => { state.codeTab = 'dtcg'; render(); });
+    UX.$('#tab-css').addEventListener('click', () => { state.codeTab = 'css'; render(); });
+    let copyTimer = null;
+    UX.$('#btn-copy').addEventListener('click', () => {
+      const txt = UX.$('#code-out').textContent;
+      const b = UX.$('#btn-copy');
+      const flash = (en, vi) => {
+        clearTimeout(copyTimer);
+        b.textContent = UX.t(en, vi);
+        copyTimer = setTimeout(() => {
+          b.innerHTML = '<span data-en>Copy</span><span data-vi>Chép mã</span>';
+        }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(
+          () => flash('Copied', 'Đã chép'),
+          () => flash('Copy failed', 'Không chép được')
+        );
+      } else {
+        flash('Clipboard unavailable', 'Không có clipboard');
+      }
+    });
+
+    UX.$('#btn-grade').addEventListener('click', () => {
+      graded = true;
+      renderChallenge();
+    });
+    UX.$('#btn-reset').addEventListener('click', () => {
+      state.answers = {};
+      graded = false;
+      UX.$('#grade-out').style.display = 'none';
+      renderChallenge();
+    });
+
+    UX.khiDoiTieng(render);
+    render();
+  });
+})();
+</script>
+</body></html>

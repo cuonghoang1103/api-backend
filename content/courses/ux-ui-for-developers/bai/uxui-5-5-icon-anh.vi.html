@@ -1,0 +1,244 @@
+<span class="eyebrow">Chương 5 · Bài 5.5</span>
+<h2>Icon, minh hoạ, hình ảnh và chuyển động</h2>
+<p class="lead">Học xong bài này, bạn sẽ giữ icon đồng bộ trên trang, khoá tỉ lệ ảnh để hết nhảy bố cục, chọn chuyển động 100–300 ms gọn gàng, và hỗ trợ giảm chuyển động.</p>
+
+<h3>Một màn hình hỏng rất quen</h3>
+<p>Hình dung một bảng khoá học quen thuộc: icon tìm kiếm nét 1 px từ một bộ, nút lưu tô đặc từ bộ khác, còn nút Xoá dán emoji. Ảnh bìa phía trên không chừa chiều cao nên khi mạng chậm, nó bật ra muộn và đẩy "Bắt đầu học" tụt 200 px đúng lúc bạn chạm. Bấm "Bộ lọc" thì ngăn trượt mất 800 ms kèm nảy. Không lỗi nào làm app sập, nhưng màn hình trông chắp vá; từng lỗi đều có cách sửa đo được.</p>
+
+<h3>1. Icon: một bộ duy nhất, một độ dày nét, một lưới</h3>
+<p>Chọn <strong>một bộ icon</strong> (Lucide, Heroicons, Tabler, Phosphor hoặc Material Symbols) thay vì trộn nhiều bộ. Các icon cùng bộ dùng chung <strong>lưới toạ độ (icon grid / viewBox)</strong> và <strong>độ dày nét (stroke weight)</strong>, như chữ cái cùng một phông: mọi hình chung khung và nét bút nên đứng cạnh nhau tự khớp.</p>
+<ul>
+<li><strong>Một lưới và một nét:</strong> đa số bộ dùng lưới 24×24, nét 1,5 px hoặc 2 px. Các nút cạnh nhau giữ một kiểu, chỉ tô đặc cho trạng thái đang chọn. <code>stroke: currentColor; fill: none</code> chỉ dùng cho bộ vẽ bằng nét (Lucide, Heroicons outline, Tabler outline). Bộ hình tô (Phosphor, Material Symbols) dùng <code>fill: currentColor</code> và chọn độ đậm theo biến thể của bộ.</li>
+<li><strong>Cỡ và vùng bấm:</strong> cạnh chữ 14–16 px dùng icon 16 px hoặc 20 px, còn icon đứng riêng dùng 24 px. Nút chỉ có icon giữ vùng bấm từ 44×44 px trở lên (HIG 44 pt, Material 48 dp), vượt mức tối thiểu 24×24 px của WCAG 2.2 SC 2.5.8.</li>
+<li><strong>Tương phản và nhãn:</strong> WCAG 2.1/2.2 SC 1.4.11 (AA) yêu cầu tương phản từ <strong>3:1</strong> trở lên so với nền cho icon mang ý nghĩa (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">5.2</a>). Trên nền trắng, xám <code>#9ca3af</code> chỉ đạt 2,54:1 nên trượt, còn màu chữ phụ <code>#59625d</code> đạt 6,31:1. Icon trang trí gắn <code>aria-hidden="true"</code>, nút chỉ có icon cần <code>aria-label</code> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-3-ban-phim-screen-reader">7.3</a>, <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>).</li>
+</ul>
+<pre><code class="language-css">/* Trước: lệch cỡ, thiếu tương phản, bị ép bẹp trong flex */
+.bar svg { fill: #9ca3af; }
+.bar .star { width: 14px; stroke-width: 1; }
+.bar .trash { width: 22px; stroke-width: 2.5; }
+
+/* Sau: bộ vẽ bằng nét; Phosphor/Material Symbols dùng fill: currentColor */
+.icon { width: 20px; height: 20px; flex-shrink: 0; stroke: currentColor; stroke-width: 1.75; fill: none; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--text-secondary); }</code></pre>
+<p>Phóng icon 24×24 có nét gốc 2,0 px lên 48 px làm nét dày gấp đôi thành 4,00 px. Khi cỡ vượt 32 px, bạn hạ <code>stroke-width</code> hoặc đổi sang minh hoạ nhỏ.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên <code>flex-shrink: 0</code> khi icon đứng cạnh chữ xuống dòng.</strong> Trong nút hoặc menu Flexbox, nhãn dài ép icon bẹp lại. Gắn <code>flex-shrink: 0</code> vào <code>.icon</code> một lần là xong (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations 3.3</a>).</p></div>
+
+<h3>2. Minh hoạ và ảnh chụp: tỉ lệ cố định để hết nhảy bố cục</h3>
+<p>Dùng <strong>minh hoạ (illustration)</strong> ở chỗ có ích (trạng thái rỗng, mở đầu, báo lỗi; <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">3.3</a>), theo một phong cách và bảng màu trung tính cộng màu nhấn.</p>
+<p>Với <strong>ảnh chụp</strong>, nếu thiếu kích thước, trình duyệt vẽ ảnh cao 0 px trước rồi đẩy nội dung xuống lúc ảnh tải xong. Độ nhảy đó đo bằng <strong>CLS</strong> (Cumulative Layout Shift, dịch chuyển bố cục tích luỹ); Core Web Vitals chấm từ <strong>0,10</strong> trở xuống là tốt (<a href="/courses/web-foundations/learn?lessonSlug=wf-14-4-performance">bài 14.4 khoá Nền tảng web</a>). Khoá tỉ lệ như treo sẵn khung rỗng đúng cỡ lên tường trước khi rửa ảnh, nên chẳng gì bị xô lệch khi lồng ảnh vào. Ví dụ một ảnh thẻ tải trễ, tỉ lệ 16:9 hoặc 4:3, xem trên di động và máy tính: nếu không giữ chỗ, chữ bị đẩy xuống 201–540 px và CLS ước tính là 0,147–0,239 (mức cần cải thiện). Khi khoá tỉ lệ, CLS về 0.</p>
+<p>Chốt tỉ lệ chuẩn: 16:9 cho bìa, 4:3 cho thẻ và 1:1 cho avatar. Điền <code>width</code>, <code>height</code> trong HTML kèm CSS <code>width: 100%</code>, <code>height: auto</code>, <code>aspect-ratio</code> và <code>object-fit: cover</code>. <code>height: auto</code> giúp <code>aspect-ratio</code> ghi đè chiều cao HTML, còn <code>object-fit: cover</code> cắt mép thừa thay vì kéo giãn. Thêm <code>loading="lazy"</code> cho ảnh dưới màn đầu (<a href="/courses/react/learn?lessonSlug=rx-8-3-lazy">React 8.3</a>).</p>
+<pre><code class="language-css">/* Trước: đặt height cứng thiếu cover làm méo ảnh */
+.card-img-bad { width: 100%; height: 220px; }
+
+/* Sau: height: auto để aspect-ratio ghi đè height HTML */
+.card-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 25%; background: var(--surface-muted); }</code></pre>
+<p><strong>Thử làm sai xem sao:</strong> xoá <code>object-fit: cover</code> trong <code>.card-img</code> nhưng giữ <code>aspect-ratio: 16 / 9</code>, rồi nạp ảnh vuông hoặc dọc. Ảnh bị kéo giãn ngang, làm mặt người và logo méo hẳn. Xem xong thì bật lại <code>cover</code>.</p>
+<table>
+<thead><tr><th>Loại hình</th><th>Định dạng</th><th>Cỡ / tỉ lệ</th><th>Tiếp cận (a11y)</th></tr></thead>
+<tbody>
+<tr><td>Icon giao diện</td><td>SVG nội tuyến (một bộ)</td><td>Lưới 24×24, 16–24 px</td><td>SVG luôn <code>aria-hidden="true"</code>, nút chỉ có icon đặt <code>aria-label</code> trên nút</td></tr>
+<tr><td>Minh hoạ</td><td>SVG vector</td><td>160–320 px, có <code>viewBox</code></td><td><code>alt=""</code> khi chỉ trang trí</td></tr>
+<tr><td>Ảnh thẻ / bìa</td><td>WebP hoặc AVIF</td><td>16:9 hoặc 4:3 + <code>cover</code></td><td><code>alt</code> ngắn mô tả nội dung chính</td></tr>
+<tr><td>Avatar</td><td>WebP hoặc AVIF</td><td>1:1 + <code>cover</code></td><td>Tên trong <code>alt</code>, hoặc <code>alt=""</code> khi đứng cạnh tên</td></tr>
+</tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đặt <code>height</code> cứng thiếu <code>object-fit: cover</code>, hoặc cắt giữa ảnh chân dung.</strong> Thiếu <code>cover</code> làm méo mặt người và logo, còn <code>object-position: center</code> mặc định hay cắt mất đầu ở khung 16:9. Với chân dung, dùng <code>object-position: center 20%</code>.</p></div>
+
+<h3>3. Chuyển động có mục đích: 100 đến 300 ms và giảm chuyển động</h3>
+<p>Chuyển động làm rõ trạng thái vừa đổi hay phần tử đến từ đâu. Ba mốc thời lượng quen dùng gồm:</p>
+<ul>
+<li><strong>100–150 ms:</strong> hover, focus và công tắc (Nielsen ghi nhận khoảng 100 ms cho cảm giác tức thì).</li>
+<li><strong>150–250 ms:</strong> menu thả xuống, tooltip, thanh tab và mục đóng mở.</li>
+<li><strong>200–300 ms:</strong> modal và drawer mở vào. Đóng nhanh hơn 20–30% (ví dụ mở 220 ms, đóng 160 ms). Quá 350–400 ms sẽ thấy chậm.</li>
+</ul>
+<p>Ngăn trượt mở ra giống xe phanh êm vào chỗ đỗ: lao nhanh rồi hãm dần để mắt thấy ngay điểm dừng. Lúc đóng giống xe rời bến, nhích nhẹ rồi vọt nhanh khỏi tầm mắt. Dùng đường cong giảm tốc Material <code>cubic-bezier(0, 0, 0.2, 1)</code> lúc mở và tăng tốc <code>cubic-bezier(0.4, 0, 1, 1)</code> lúc đóng. Viết rõ <code>cubic-bezier(...)</code> vì <code>ease-out</code> (0, 0, 0.58, 1) và <code>ease-in</code> (0.42, 0, 1, 1) thoai thoải hơn: trong 25% thời gian đầu, đường cong giảm tốc đi 58% quãng đường, còn <code>ease-out</code> chỉ đi 38%. Giữ <code>linear</code> cho vòng xoay. Với chuyển động vị trí hay kích thước, chỉ dùng <code>transform</code> và <code>opacity</code> (đổi màu ngắn khi hover vẫn được, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">bài 12.2 khoá Nền tảng web</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">15.1</a>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">Tự tay làm giao diện 5.7</a>).</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Thao tác</span><span class="lz-d">Bấm chuột, chạm hoặc nhấn phím.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Vào nhanh</span><span class="lz-d"><code>cubic-bezier(0, 0, 0.2, 1)</code> đi 58% quãng đường trong 25% thời gian đầu.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Chỉ GPU</span><span class="lz-d">Phản hồi nhỏ chạy 100–150 ms, ngăn lớn chạy 150–300 ms, và chỉ chuyển động <code>transform</code>/<code>opacity</code>.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Giảm động</span><span class="lz-d">Bỏ trượt hay phóng, giữ đổi ngay hoặc mờ dần 100 ms.</span></div>
+</div>
+<p><strong>Tôn trọng <code>prefers-reduced-motion</code>:</strong> media feature CSS này đọc cài đặt giảm chuyển động của hệ điều hành. Trượt và phóng to có thể làm người rối loạn tiền đình chóng mặt (WCAG 2.2 SC 2.3.3), nên đổi dịch chuyển không gian sang mờ dần 100 ms để trạng thái vẫn rõ (<a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">Tailwind 9.5</a>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Tự tay làm giao diện 5.6</a>).</p>
+<pre><code class="language-css">/* Trước: chậm, động cả layout, bỏ qua cài đặt */
+.drawer-bad { transition: all 0.7s linear; }
+
+/* Sau: vào 220ms / ra 160ms, ẩn khỏi cú bấm và Tab khi đóng */
+.drawer {
+  visibility: hidden; opacity: 0; transform: translateY(12px);
+  transition: transform 160ms cubic-bezier(0.4, 0, 1, 1), opacity 160ms cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 160ms;
+}
+.drawer[data-open="true"] {
+  visibility: visible; opacity: 1; transform: translateY(0);
+  transition: transform 220ms cubic-bezier(0, 0, 0.2, 1), opacity 180ms cubic-bezier(0, 0, 0.2, 1), visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer { transform: none; transition: opacity 100ms ease-out, visibility 0s linear 100ms; }
+  .drawer[data-open="true"] { transition: opacity 100ms ease-out, visibility 0s; }
+}</code></pre>
+<table>
+<thead><tr><th>Tương tác</th><th>Thời lượng</th><th>Đường cong</th><th>Thuộc tính</th><th>Khi giảm chuyển động</th></tr></thead>
+<tbody>
+<tr><td>Hover / công tắc</td><td>100–150 ms</td><td><code>ease-out</code></td><td><code>opacity</code>, màu</td><td>Đổi màu hoặc đổi ngay</td></tr>
+<tr><td>Menu thả / tooltip</td><td>150–200 ms</td><td><code>cubic-bezier(0, 0, 0.2, 1)</code></td><td><code>transform</code>, <code>opacity</code></td><td>Mờ dần 80–100 ms</td></tr>
+<tr><td>Mở modal / drawer</td><td>200–300 ms</td><td><code>cubic-bezier(0, 0, 0.2, 1)</code></td><td><code>transform</code>, <code>opacity</code></td><td>Mờ dần tại chỗ</td></tr>
+<tr><td>Đóng modal / drawer</td><td>150–200 ms</td><td><code>cubic-bezier(0.4, 0, 1, 1)</code></td><td><code>transform</code>, <code>opacity</code></td><td>Ẩn ngay hoặc mờ nhanh</td></tr>
+</tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: viết <code>transition: all 0.5s ease</code>.</strong> <code>all</code> vô tình làm động cả layout lẫn lúc đổi theme sáng/tối. Chỉ liệt kê <code>transform</code> và <code>opacity</code> cho chuyển động vị trí hay kích thước (đổi màu ngắn khi hover vẫn được), giữ 100–150 ms cho phản hồi nhỏ và 150–300 ms cho menu, modal, drawer, kèm <code>prefers-reduced-motion</code>.</p></div>
+
+<h3>4. Mô phỏng tương tác</h3>
+<div class="link-card codelab">
+<span class="lc-ico">🎛️</span>
+<span class="lc-body">
+<span class="lc-title"><a href="/tai-lieu/uxui/uxui-5-5-icon-anh.html?lang=vi">Mở trang mô phỏng của Bài 5.5</a></span>
+<span class="lc-sub">So trực tiếp thẻ hỏng với thẻ đã sửa cùng số đo tương phản, CLS và easing.</span>
+<ul>
+<li><strong>Bộ icon:</strong> đổi qua lại giữa trộn bộ và đồng bộ lưới 24×24, xem WCAG 1.4.11 nhảy Đạt hay Không đạt.</li>
+<li><strong>Tỉ lệ ảnh và CLS:</strong> tắt giữ chiều cao, bấm "Giả lập tải ảnh", đọc độ nhảy và CLS.</li>
+<li><strong>Chuyển động:</strong> so 750 ms linear với 220 ms giảm tốc, rồi bật giảm chuyển động.</li>
+<li><strong>Thử thách:</strong> sửa đủ bốn lỗi trên thẻ và vượt máy chấm 4/4.</li>
+</ul>
+</span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): kiểm và sửa một màn hình thẻ</strong></p>
+<p>Xong phần này, bạn có màn hình thẻ với icon đều nét, ảnh bìa đứng yên lúc mạng chậm và ngăn lọc đóng mở gọn cả khi giảm chuyển động.</p>
+<ol>
+<li>Chọn một trang đồ án, hoặc tạo lưới ba thẻ gồm thanh bốn nút icon và ngăn lọc.</li>
+<li>Gom icon về một bộ SVG chung lưới, chống ép bẹp trong Flexbox, chọn màu đủ tương phản và giữ vùng bấm kèm nhãn cho nút chỉ có icon.</li>
+<li>Điền kích thước HTML và khoá tỉ lệ ảnh bằng CSS để cắt mép gọn, rồi bật <strong>Disable cache</strong> và tải lại ở DevTools Network preset <strong>3G</strong> (Chrome cũ: Slow 3G).</li>
+<li>Đưa chuyển động ngăn lọc lên lớp ghép GPU, đóng nhanh hơn mở, ẩn khỏi cú bấm và Tab khi đóng, kèm nhánh giảm chuyển động.</li>
+</ol>
+<pre><code class="language-css">.icon { width: ___; height: ___; flex-shrink: ___; stroke: currentColor; stroke-width: ___; fill: none; }
+.icon-btn { min-width: ___; min-height: ___; color: ___; }
+.card-img { width: 100%; height: ___; aspect-ratio: ___; object-fit: ___; }
+.drawer { visibility: ___; opacity: 0; transform: translateY(12px); transition: ___; }
+.drawer[data-open="true"] { visibility: visible; opacity: 1; transform: translateY(0); transition: ___; }
+@media (prefers-reduced-motion: ___) { .drawer { transform: ___; transition: ___; } .drawer[data-open="true"] { transition: ___; } }</code></pre>
+<p><strong>Tự kiểm:</strong> mở Command Menu (<code>Ctrl/Cmd+Shift+P</code>), gõ <code>Show Rendering</code> và giả lập <code>prefers-reduced-motion: reduce</code>. Đo tương phản icon, rồi chạy trong Console:</p>
+<pre><code class="language-js">[...document.querySelectorAll('img')].filter((i) =&gt; !(i.getAttribute('width') &amp;&amp; i.getAttribute('height')) &amp;&amp; getComputedStyle(i).aspectRatio === 'auto')</code></pre>
+<p><strong>Đạt khi:</strong> Console trả về <code>[]</code>, tải lại ở preset 3G (bật Disable cache) không nhảy chữ, icon tương tác đạt tương phản từ 3:1 trở lên, nút chỉ có icon đủ vùng bấm 44×44 px, và giảm chuyển động bỏ trượt nhưng giữ rõ trạng thái mở đóng.</p>
+</div>
+
+<details><summary>Nấc 1: hỏi ngược</summary>
+<p>Trong nút Flexbox có chữ dài, thuộc tính nào làm icon co lại? Khi ảnh chưa tải mà CSS mới có bề rộng, trình duyệt lấy đâu ra chiều cao để chừa chỗ? Với người bật giảm chuyển động, thứ gây khó chịu là việc ngăn hiện lên hay quãng đường nó trượt?</p>
+</details>
+
+<details><summary>Nấc 2: chỉ hướng</summary>
+<p>Với icon, tắt tự co trong Flexbox, chọn cỡ hợp chữ thường, đủ tương phản, và giữ vùng bấm rộng kèm nhãn cho trình đọc màn hình. Với ảnh, để chiều cao theo tỉ lệ ngang chuẩn và cắt mép thừa. Với ngăn lọc, chỉ dùng thuộc tính GPU kèm trì hoãn ẩn lúc đóng, mở giảm tốc, đóng tăng tốc, còn giảm chuyển động thì bỏ trượt và mờ dần ngắn.</p>
+</details>
+
+<details><summary>Nấc 3: chỉ dòng</summary>
+<p><code>.icon</code>: <code>width: 20px; height: 20px; flex-shrink: 0; stroke-width: 1.75</code> (SVG <code>viewBox="0 0 24 24"</code>, <code>aria-hidden="true"</code>). <code>.icon-btn</code>: <code>min-width: 44px; min-height: 44px; color: #59625d</code>, nút gắn <code>aria-label</code>. Ảnh: <code>width="640" height="360"</code>, <code>.card-img</code>: <code>height: auto; aspect-ratio: 16 / 9; object-fit: cover</code>. Ẩn ngăn khỏi Tab sau khi mờ: <code>.drawer</code> đặt <code>visibility: hidden</code> và <code>transition: transform 160ms cubic-bezier(0.4, 0, 1, 1), opacity 160ms cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 160ms</code>, lúc mở <code>transform 220ms cubic-bezier(0, 0, 0.2, 1), opacity 180ms cubic-bezier(0, 0, 0.2, 1), visibility 0s</code>. Trong <code>@media (prefers-reduced-motion: reduce)</code> đặt <code>transform: none</code>, đóng <code>opacity 100ms ease-out, visibility 0s linear 100ms</code>, mở <code>opacity 100ms ease-out, visibility 0s</code>.</p>
+</details>
+
+<details><summary>Mở khi đã thử: bài làm mẫu</summary>
+<p>Lưu thành <code>.html</code> rồi mở trình duyệt để thử bốn nút và ngăn lọc.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="vi"&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;
+.bar{display:flex;gap:8px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.icon{width:20px;height:20px;flex-shrink:0;stroke:currentColor;stroke-width:1.75;fill:none}
+.icon-btn{display:inline-grid;place-items:center;min-width:44px;min-height:44px;color:#59625d;background:#fff}
+.icon-btn,.drawer{border:1px solid #cbd5e1;margin-bottom:8px}
+.drawer{visibility:hidden;opacity:0;transform:translateY(12px);padding:8px;transition:transform 160ms cubic-bezier(0.4,0,1,1),opacity 160ms cubic-bezier(0.4,0,1,1),visibility 0s linear 160ms}
+.drawer[data-open="true"]{visibility:visible;opacity:1;transform:translateY(0);transition:transform 220ms cubic-bezier(0,0,0.2,1),opacity 180ms cubic-bezier(0,0,0.2,1),visibility 0s}
+@media (prefers-reduced-motion:reduce){.drawer{transform:none;transition:opacity 100ms ease-out,visibility 0s linear 100ms}.drawer[data-open="true"]{transition:opacity 100ms ease-out,visibility 0s}}
+.card[hidden]{display:none}.card-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#cbd5e1}
+&lt;/style&gt;
+&lt;div class="bar"&gt;
+&lt;button id="f" class="icon-btn" aria-label="Lọc" aria-expanded="false" data-p="M3 5h18l-7 8v6l-4 1v-7z"&gt;&lt;/button&gt;
+&lt;button id="a" class="icon-btn" aria-label="Tất cả" data-p="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"&gt;&lt;/button&gt;
+&lt;button id="s" class="icon-btn" aria-label="Đã lưu" data-p="M6 4h12v16l-6-4-6 4z"&gt;&lt;/button&gt;
+&lt;button id="r" class="icon-btn" aria-label="Đặt lại" data-p="M4 12a8 8 0 1 0 2-5L4 9V4m0 5h5"&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="d" class="drawer" data-open="false"&gt;&lt;button data-c="1"&gt;Cơ bản&lt;/button&gt;&lt;button data-c="2"&gt;Nâng cao&lt;/button&gt;&lt;/div&gt;
+&lt;div class="grid"&gt;
+&lt;article class="card" data-c="1" data-s="1"&gt;&lt;img class="card-img" src="https://picsum.photos/seed/1/640/360" width="640" height="360" alt="Lưới"&gt;&lt;p&gt;Lưới&lt;/p&gt;&lt;/article&gt;
+&lt;article class="card" data-c="1" data-s="0"&gt;&lt;img class="card-img" src="https://picsum.photos/seed/2/640/360" width="640" height="360" loading="lazy" alt="Màu"&gt;&lt;p&gt;Màu&lt;/p&gt;&lt;/article&gt;
+&lt;article class="card" data-c="2" data-s="1"&gt;&lt;img class="card-img" src="https://picsum.photos/seed/3/640/360" width="640" height="360" loading="lazy" alt="Động"&gt;&lt;p&gt;Động&lt;/p&gt;&lt;/article&gt;
+&lt;/div&gt;
+&lt;script&gt;
+const $=s=&gt;document.querySelector(s),$$=s=&gt;[...document.querySelectorAll(s)],d=$('#d'),f=$('#f'),cs=$$('.card'),go=p=&gt;cs.forEach(c=&gt;c.hidden=!p(c)),tog=v=&gt;{d.dataset.open=v;f.setAttribute('aria-expanded',v)};
+$$('.icon-btn').forEach(b=&gt;b.innerHTML=`&lt;svg class="icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="${b.dataset.p}"/&gt;&lt;/svg&gt;`);
+f.onclick=()=&gt;tog(d.dataset.open!=='true');$('#a').onclick=()=&gt;go(()=&gt;1);$('#s').onclick=()=&gt;go(c=&gt;c.dataset.s==='1');$('#r').onclick=()=&gt;{go(()=&gt;1);tog('false')};
+d.onclick=e=&gt;{const v=e.target.dataset.c;if(v){go(c=&gt;c.dataset.c===v);tog('false')}};
+&lt;/script&gt;&lt;/html&gt;</code></pre>
+</details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Tương phản WCAG 1.4.11 và độ dày nét icon 24×24 (nét gốc 2,0 px):</p>
+<div class="out">Tương phản phi văn bản WCAG 1.4.11 (mức AA &gt;= 3,0:1)
+Nền sáng: xám nhạt   #9ca3af trên #ffffff: 2,54:1 (không đạt)
+Nền sáng: chữ phụ    #59625d trên #ffffff: 6,31:1 (đạt AA)
+Nền sáng: chữ chính  #1d2320 trên #ffffff: 15,99:1 (đạt AA)
+Nền tối: xám mờ      #525b60 trên #1c2225: 2,32:1 (không đạt)
+Nền tối: chữ phụ     #a5afa9 trên #1c2225: 7,13:1 (đạt AA)
+
+Độ dày nét khi đổi cỡ icon 24x24 (nét gốc 2,0 px)
+Hiển thị 16 px: nét thực tế 1,33 px
+Hiển thị 20 px: nét thực tế 1,67 px
+Hiển thị 24 px: nét thực tế 2,00 px
+Hiển thị 32 px: nét thực tế 2,67 px
+Hiển thị 48 px: nét thực tế 4,00 px</div>
+<p>Ước tính CLS theo công thức bản nháp WICG Layout Instability, giả định khối dưới ảnh rộng 358/720 px, bắt đầu ở y = 72/80 px và cao 420/360 px:</p>
+<div class="out">Khung nhìn                    Tỉ lệ  Độ tụt   CLS chưa giữ  Đánh giá       CLS đã khoá
+Điện thoại 390x844 (1 cột)    16:9   201 px   0,161         cần cải thiện  0,000
+Điện thoại 390x844 (1 cột)    4:3    269 px   0,239         cần cải thiện  0,000
+Máy tính 1280x720 (bài viết)  16:9   405 px   0,147         cần cải thiện  0,000
+Máy tính 1280x720 (bài viết)  4:3    540 px   0,152         cần cải thiện  0,000</div>
+<p>Số khung hình ở 60 Hz, 120 Hz và tiến độ của từng đường cong:</p>
+<div class="out">Thời lượng  Khung 60 Hz  Khung 120 Hz  Vai trò
+   100 ms       6 khung      12 khung   phản hồi tức thì (hover, focus)
+   180 ms      11 khung      22 khung   khối nhỏ (menu thả, tooltip, tab)
+   250 ms      15 khung      30 khung   bảng phụ (panel), modal, drawer mở vào
+   600 ms      36 khung      72 khung   chậm chạp với thao tác thường ngày
+
+Quãng đường đi được tại mốc 25%, 50%, 75% thời gian
+Giảm tốc (0; 0; 0,2; 1)       mốc 25%: 58%, mốc 50%: 84%, mốc 75%: 96%
+CSS ease-out (0; 0; 0,58; 1)  mốc 25%: 38%, mốc 50%: 68%, mốc 75%: 91%
+Tuyến tính (0; 0; 1; 1)       mốc 25%: 25%, mốc 50%: 50%, mốc 75%: 75%
+Tăng tốc (0,4; 0; 1; 1)       mốc 25%: 10%, mốc 50%: 32%, mốc 75%: 63%</div>
+</details>
+
+<h3>5. Đi làm: review và phỏng vấn</h3>
+<p><strong>Reviewer: "CSS có <code>width: 100%</code> rồi, thêm <code>aspect-ratio</code> và <code>width</code>/<code>height</code> làm gì?"</strong><br>
+<code>width: 100%</code> chỉ báo bề rộng. Thiếu tỉ lệ, chiều cao ban đầu bằng 0 px nên nội dung bị đẩy xuống khi ảnh tải xong. Khai báo tỉ lệ giữ sẵn khung ở lần vẽ đầu, đưa CLS về 0.</p>
+<p><strong>Phỏng vấn: "Làm sao xử lý <code>prefers-reduced-motion</code> mà UX không bị cụt?"</strong><br>
+Bỏ dịch chuyển không gian như trượt, phóng to hay cuộn lệch lớp chứ không xoá phản hồi. Giữ vòng focus, đổi màu hover và mờ dần ngắn để người dùng thấy thao tác đã ăn.</p>
+<p><strong>Câu tiếng Anh cho PR hoặc review thiết kế:</strong><br>
+<em>"I standardised the toolbar icons onto a single 24px set, locked the card thumbnails to a 16:9 aspect ratio to eliminate layout shift, and capped the drawer transition at 220ms with a prefers-reduced-motion fallback."</em></p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">Icon grid / viewBox</span><span class="v">Lưới toạ độ chung (24×24) giúp các icon đều lề và độ nặng.</span></div>
+<div class="kv"><span class="k">Stroke weight</span><span class="v">Độ dày nét (1,5–2 px ở cỡ 24 px) giữ đều trong một bộ.</span></div>
+<div class="kv"><span class="k">Non-text contrast</span><span class="v">WCAG 2.1/2.2 SC 1.4.11 (AA): tương phản từ 3:1 trở lên cho icon.</span></div>
+<div class="kv"><span class="k">Aspect ratio</span><span class="v">Tỉ lệ rộng trên cao giữ chỗ trước khi ảnh tải xong.</span></div>
+<div class="kv"><span class="k">object-fit: cover</span><span class="v">Lấp khung tỉ lệ cố định bằng cách cắt mép thay vì kéo méo.</span></div>
+<div class="kv"><span class="k">CLS</span><span class="v">Dịch chuyển bố cục tích luỹ; Core Web Vitals chấm từ 0,10 trở xuống là tốt.</span></div>
+<div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">Media feature CSS cho người muốn hạn chế chuyển động.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Một bộ icon lưới 24×24, đều nét, <code>flex-shrink: 0</code>, tương phản từ 3:1 trở lên (WCAG 1.4.11 AA).</li>
+<li><code>aria-hidden="true"</code> cho icon trang trí, <code>aria-label</code> và vùng bấm 44×44 px cho nút chỉ có icon.</li>
+<li><code>width</code>, <code>height</code> kèm <code>height: auto</code>, <code>aspect-ratio</code> và <code>object-fit: cover</code> giữ CLS = 0.</li>
+<li>100–150 ms cho phản hồi nhỏ, 150–300 ms cho menu, modal, drawer. Mở giảm tốc <code>cubic-bezier(0, 0, 0.2, 1)</code>, đóng tăng tốc <code>cubic-bezier(0.4, 0, 1, 1)</code>; với chuyển động vị trí, kích thước chỉ dùng <code>transform</code> và <code>opacity</code> (đổi màu ngắn khi hover vẫn được).</li>
+<li>Thêm <code>@media (prefers-reduced-motion: reduce)</code> để giữ phản hồi trạng thái mà không dịch chuyển.</li>
+</ul>
+
+<h3>Nguồn tham khảo và bài liên quan</h3>
+<ul>
+<li>W3C WCAG 2.2: SC 1.4.11, 2.3.3, 2.5.8 (w3.org) · MDN: <code>aspect-ratio</code>, <code>object-fit</code>, <code>prefers-reduced-motion</code> (developer.mozilla.org)</li>
+<li>web.dev: Cumulative Layout Shift (web.dev) · Material Design 3: Motion và Iconography (m3.material.io)</li>
+<li>Apple HIG: Motion và Icons (developer.apple.com) · NN/g: Response Time Limits (nngroup.com)</li>
+</ul>
+<a class="link-card lien-ket-cheo" href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Web Foundations 12.2: Chuyển cảnh và hoạt hình</span><span class="lc-sub">Vì sao transform và opacity chạy mượt trên lớp ghép</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Tự tay làm giao diện 5.7: Chuyển động có nghĩa (chuyên sâu)</span><span class="lc-sub">Thứ tự xuất hiện, đường cong lò xo và bảng token chuyển động</span></span>
+</a>

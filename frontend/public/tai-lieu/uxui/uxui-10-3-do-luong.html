@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phòng đo UX: Tác vụ, SUS, Phễu và A/B</title>
+<meta name="tieu-de-en" content="UX Measurement Lab: Task Metrics, SUS, Funnel and A/B">
+<meta name="tieu-de-vi" content="Phòng đo UX: Tác vụ, SUS, Phễu và A/B">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .lead-phu { margin-bottom: var(--s5); }
+  .hang-nut { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin: 0 0 var(--s4); }
+  .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: var(--s4); padding: var(--s4) 0; border-top: 1px solid var(--ke); border-bottom: 1px solid var(--ke); margin-bottom: var(--s4); align-items: start; }
+  .kpi-item { min-width: 0; }
+  .kpi-label { font-size: var(--c1); color: var(--phu); margin: 0 0 var(--s1); }
+  .kpi-val { font-size: var(--c4); line-height: 1.2; margin: 0 0 var(--s1); }
+  .kpi-note { font-size: var(--c1); color: var(--phu); margin: 0; }
+  .kpi-val.tot { color: var(--nhan); }
+  .kpi-val.xau { color: var(--canh); }
+  .kpi-val.vua { color: var(--vang); }
+  .hai.top { align-items: start; }
+  .nhom { min-width: 0; }
+  .nhom h2, .nhom h3 { margin-top: 0; }
+  .phan-cach { border-top: 1px solid var(--ke); padding-top: var(--s4); margin-top: var(--s4); }
+  .buoc-pheu { margin-bottom: var(--s3); }
+  .buoc-dau { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); font-size: var(--c1); margin-bottom: var(--s1); flex-wrap: wrap; }
+  .thanh-nen { height: 12px; background: var(--ma); border-radius: 6px; overflow: hidden; }
+  .thanh-lap { height: 100%; background: var(--nhan); border-radius: 6px; transition: width .2s ease; }
+  .thanh-lap.rot-nang { background: var(--canh); }
+  .buoc-chi-tiet { font-size: var(--c1); color: var(--phu); margin-top: var(--s1); display: flex; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; }
+  .dk-doc { display: grid; gap: var(--s3); margin-top: var(--s4); padding-top: var(--s4); border-top: 1px solid var(--ke); }
+  .dk-dong { display: grid; gap: var(--s1); font-size: var(--c1); color: var(--phu); }
+  .dk-dong-dau { display: flex; justify-content: space-between; gap: var(--s2); color: var(--chu); }
+  .ci-track { position: relative; height: 14px; background: var(--ma); border-radius: 7px; margin: var(--s2) 0; overflow: hidden; }
+  .ci-band { position: absolute; top: 0; bottom: 0; background: var(--nhan-nen); box-shadow: inset 0 0 0 1px var(--nhan); }
+  .ci-point { position: absolute; top: 0; bottom: 0; width: 4px; background: var(--nhan); transform: translateX(-2px); }
+  .ci-ticks { display: flex; justify-content: space-between; font-size: var(--c1); color: var(--phu); }
+  .check-dong { display: flex; align-items: center; gap: var(--s3); min-height: 44px; cursor: pointer; font-size: var(--c1); color: var(--chu); margin: var(--s2) 0; }
+  .check-dong input { width: 20px; height: 20px; accent-color: var(--nhan); flex: 0 0 auto; }
+  .bang-so { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: var(--s3); margin: var(--s3) 0; }
+  .o-so { min-width: 0; }
+  .o-so .nhan { font-size: var(--c1); color: var(--phu); display: block; }
+  .o-so .tri { font-size: var(--c3); display: block; }
+  .sus-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: var(--s4); margin-bottom: var(--s4); }
+  .sus-score-wrap { min-width: 0; }
+  .sus-big { font-size: var(--c5); line-height: 1.1; margin: 0 0 var(--s1); }
+  .sus-list { border-top: 1px solid var(--ke); }
+  .sus-row { display: grid; grid-template-columns: 1fr auto; gap: var(--s3); align-items: center; padding: var(--s3) 0; border-bottom: 1px solid var(--ke); }
+  .sus-q { font-size: var(--c1); min-width: 0; }
+  .sus-tag { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 5px; background: var(--ma); color: var(--phu); margin-right: var(--s2); font-weight: 600; }
+  .sus-radios { display: flex; gap: var(--s1); flex-wrap: nowrap; }
+  .sus-opt { position: relative; }
+  .sus-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .sus-opt label { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border: 1px solid var(--ke); border-radius: 8px; background: var(--mat); cursor: pointer; font-size: var(--c1); font-weight: 600; }
+  .sus-opt input:checked + label { background: var(--nhan); border-color: var(--nhan); color: var(--mat); }
+  .sus-opt input:focus-visible + label { outline: 3px solid var(--nhan); outline-offset: 2px; }
+  .dieu-khien.top { align-items: start; }
+  .dieu-khien.top label { flex: 1 1 200px; }
+  .quiz-q { border: 0; padding: var(--s4) 0; margin: 0; border-top: 1px solid var(--ke); }
+  .quiz-q legend { font-weight: 600; padding: 0; margin-bottom: var(--s2); font-size: var(--c2); float: left; width: 100%; }
+  .quiz-q::after { content: ""; display: table; clear: both; }
+  .quiz-opts { display: grid; gap: var(--s2); clear: both; }
+  .quiz-opt { display: flex; align-items: center; gap: var(--s3); min-height: 44px; padding: var(--s2) var(--s3); border-radius: 8px; border: 1px solid var(--ke); cursor: pointer; font-size: var(--c1); }
+  .quiz-opt:hover { border-color: var(--nhan); }
+  .quiz-opt input { width: 18px; height: 18px; accent-color: var(--nhan); flex: 0 0 auto; }
+  .quiz-fb { font-size: var(--c1); margin-top: var(--s2); }
+  @media (max-width: 720px) {
+    .sus-row { grid-template-columns: 1fr; gap: var(--s2); }
+    .sus-radios { justify-content: space-between; }
+  }
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1><span data-en>UX Measurement Lab</span><span data-vi>Phòng đo UX</span></h1>
+<p class="phu lead-phu">
+  <span data-en>Compare a broken release against a fixed release, test how outliers and sample size distort task metrics, score all 10 SUS items, and check A/B statistical significance.</span>
+  <span data-vi>So sánh bản phát hành hỏng với bản đã sửa, thử xem ca ngoại lai và cỡ mẫu làm lệch số liệu tác vụ ra sao, tự chấm 10 câu SUS và kiểm tra ý nghĩa thống kê A/B.</span>
+</p>
+
+<!-- SECTION 1: IMMEDIATE ABOVE-THE-FOLD DASHBOARD + FUNNEL + TASK METRICS -->
+<section class="san" aria-labelledby="s1-title">
+  <h2 id="s1-title" class="sr-only"><span data-en>Release comparison</span><span data-vi>So sánh bản phát hành</span></h2>
+  <div class="hang-nut" role="group" aria-label="Release presets">
+    <button type="button" id="btn-before" aria-pressed="true"><span data-en>Broken version (Before)</span><span data-vi>Bản hỏng (Trước)</span></button>
+    <button type="button" id="btn-after" aria-pressed="false"><span data-en>Fixed version (After)</span><span data-vi>Bản đã sửa (Sau)</span></button>
+  </div>
+
+  <div class="kpi-strip" aria-live="polite">
+    <div class="kpi-item">
+      <p class="kpi-label"><span data-en>Overall funnel conversion</span><span data-vi>Chuyển đổi toàn phễu</span></p>
+      <p class="kpi-val so" id="kpi-conv">9.0%</p>
+      <p class="kpi-note" id="kpi-conv-note"></p>
+    </div>
+    <div class="kpi-item">
+      <p class="kpi-label"><span data-en>Heaviest drop-off step</span><span data-vi>Bước rớt mạnh nhất</span></p>
+      <p class="kpi-val so" id="kpi-drop">60.0%</p>
+      <p class="kpi-note" id="kpi-drop-note"></p>
+    </div>
+    <div class="kpi-item">
+      <p class="kpi-label"><span data-en>Median vs mean task time</span><span data-vi>Trung vị và trung bình thời gian</span></p>
+      <p class="kpi-val so" id="kpi-time">41.5 s</p>
+      <p class="kpi-note" id="kpi-time-note"></p>
+    </div>
+    <div class="kpi-item">
+      <p class="kpi-label"><span data-en>Current SUS score</span><span data-vi>Điểm SUS hiện tại</span></p>
+      <p class="kpi-val so" id="kpi-sus">42.5</p>
+      <p class="kpi-note" id="kpi-sus-note"></p>
+    </div>
+  </div>
+
+  <div class="hai top">
+    <div class="nhom">
+      <h3><span data-en>1. Checkout conversion funnel</span><span data-vi>1. Phễu chuyển đổi thanh toán</span></h3>
+      <div id="funnel-bars"></div>
+      <div class="dk-doc">
+        <label class="dk-dong">
+          <span class="dk-dong-dau"><span><span data-en>Step 2: Select plan (of 2,400)</span><span data-vi>Bước 2: Chọn gói (trên 2.400)</span></span><span class="so" id="val-s2">1,080</span></span>
+          <input type="range" id="in-s2" min="400" max="2000" step="4" value="1080">
+        </label>
+        <label class="dk-dong">
+          <span class="dk-dong-dau"><span><span data-en>Step 3: Payment form</span><span data-vi>Bước 3: Biểu mẫu thanh toán</span></span><span class="so" id="val-s3">540</span></span>
+          <input type="range" id="in-s3" min="150" max="1500" step="6" value="540">
+        </label>
+        <label class="dk-dong">
+          <span class="dk-dong-dau"><span><span data-en>Step 4: Order paid</span><span data-vi>Bước 4: Đã thanh toán</span></span><span class="so" id="val-s4">216</span></span>
+          <input type="range" id="in-s4" min="40" max="1200" step="4" value="216">
+        </label>
+      </div>
+    </div>
+
+    <div class="nhom">
+      <h3><span data-en>2. Task success CI and time outlier</span><span data-vi>2. Khoảng tin cậy và ngoại lai thời gian</span></h3>
+      <p class="phu"><span data-en>Observed success rate stays at 80%. Drag sample size n from 5 to 40 to see how trustworthy the percentage really is.</span><span data-vi>Giữ nguyên tỉ lệ thành công 80%. Kéo cỡ mẫu n từ 5 lên 40 để xem độ tin cậy của con số phần trăm.</span></p>
+      <label class="dk-dong">
+        <span class="dk-dong-dau"><span><span data-en>Test sample size (n)</span><span data-vi>Cỡ mẫu kiểm thử (n)</span></span><span class="so" id="val-n">5</span></span>
+        <input type="range" id="in-n" min="5" max="40" step="5" value="5">
+      </label>
+      <div class="ci-track" aria-hidden="true">
+        <div class="ci-band" id="ci-band"></div>
+        <div class="ci-point" id="ci-point"></div>
+      </div>
+      <div class="ci-ticks"><span>0%</span><span>50%</span><span>100%</span></div>
+      <div class="ket" id="ci-msg" aria-live="polite"></div>
+
+      <div class="phan-cach">
+        <label class="check-dong">
+          <input type="checkbox" id="chk-outlier" checked>
+          <span><span data-en>Include 1 distracted user who took 245 s</span><span data-vi>Bao gồm 1 người bị phân tâm mất 245 giây</span></span>
+        </label>
+        <label class="check-dong">
+          <input type="checkbox" id="chk-fail">
+          <span><span data-en>Mistake: include 1 failed user who quit at 19 s</span><span data-vi>Lỗi hay gặp: gộp 1 người bỏ cuộc ở giây thứ 19</span></span>
+        </label>
+        <div class="bang-so" aria-live="polite">
+          <div class="o-so"><span class="nhan"><span data-en>Arithmetic mean</span><span data-vi>Trung bình cộng</span></span><span class="tri so" id="out-mean">66.0 s</span></div>
+          <div class="o-so"><span class="nhan"><span data-en>Median</span><span data-vi>Trung vị</span></span><span class="tri so" id="out-median">41.5 s</span></div>
+          <div class="o-so"><span class="nhan"><span data-en>Geometric mean</span><span data-vi>Trung bình nhân</span></span><span class="tri so" id="out-geo">50.5 s</span></div>
+        </div>
+        <p class="phu" id="time-explain"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: INTERACTIVE SUS CALCULATOR -->
+<section class="san" aria-labelledby="s2-title">
+  <div class="sus-head">
+    <div class="sus-score-wrap">
+      <h2 id="s2-title"><span data-en>3. System Usability Scale (SUS) calculator</span><span data-vi>3. Bộ tính thang điểm SUS</span></h2>
+      <p class="phu"><span data-en>Rate each statement from 1 (strongly disagree) to 5 (strongly agree). Odd items score (value - 1); even items invert as (5 - value).</span><span data-vi>Chấm từng câu từ 1 (rất không đồng ý) tới 5 (rất đồng ý). Câu lẻ tính (điểm - 1); câu chẵn đảo thành (5 - điểm).</span></p>
+    </div>
+    <div class="sus-score-wrap" aria-live="polite">
+      <p class="sus-big so" id="sus-total">42.5 / 100</p>
+      <p class="phu" id="sus-formula"></p>
+    </div>
+  </div>
+
+  <div class="hang-nut" role="group" aria-label="SUS presets">
+    <button type="button" id="sus-pre-bad"><span data-en>Broken UI (42.5)</span><span data-vi>Bản hỏng (42,5)</span></button>
+    <button type="button" id="sus-pre-mid"><span data-en>All 3s check (50)</span><span data-vi>Toàn điểm 3 (50)</span></button>
+    <button type="button" id="sus-pre-avg"><span data-en>Near average (67.5)</span><span data-vi>Sát mốc (67,5)</span></button>
+    <button type="button" id="sus-pre-good"><span data-en>Fixed UI (82.5)</span><span data-vi>Bản sửa (82,5)</span></button>
+  </div>
+
+  <div class="ket" id="sus-verdict" aria-live="polite"></div>
+  <div class="sus-list" id="sus-list"></div>
+</section>
+
+<!-- SECTION 3: A/B SIGNIFICANCE CHECKER -->
+<section class="san" aria-labelledby="s3-title">
+  <h2 id="s3-title"><span data-en>4. A/B test significance checker</span><span data-vi>4. Kiểm tra ý nghĩa thống kê A/B test</span></h2>
+  <p class="phu"><span data-en>Compare an early Day 1 peek against a properly powered Day 14 sample. Watch how a smaller lift with more traffic beats a flashy jump on tiny traffic.</span><span data-vi>So sánh việc xem sớm ở ngày 1 với mẫu đủ lực ở ngày 14. Xem cách chênh lệch nhỏ trên mẫu lớn đáng tin hơn cú nhảy lớn trên mẫu tí hon.</span></p>
+
+  <div class="hang-nut" role="group" aria-label="A/B presets">
+    <button type="button" id="ab-day1" aria-pressed="true"><span data-en>Day 1 peek (n = 60 per arm)</span><span data-vi>Xem sớm ngày 1 (n = 60 mỗi nhánh)</span></button>
+    <button type="button" id="ab-day14" aria-pressed="false"><span data-en>Day 14 full sample (n = 2,000 per arm)</span><span data-vi>Đủ mẫu ngày 14 (n = 2.000 mỗi nhánh)</span></button>
+  </div>
+
+  <div class="dieu-khien top">
+    <label>
+      <span><span data-en>Visitors per arm (n)</span><span data-vi>Lượt truy cập mỗi nhánh (n)</span>: <strong class="so" id="ab-n-val">60</strong></span>
+      <input type="range" id="ab-n" min="40" max="4000" step="20" value="60">
+    </label>
+    <label>
+      <span><span data-en>Control A rate (%)</span><span data-vi>Tỉ lệ bản gốc A (%)</span>: <strong class="so" id="ab-a-val">10.0%</strong></span>
+      <input type="range" id="ab-a" min="2" max="40" step="0.1" value="10">
+    </label>
+    <label>
+      <span><span data-en>Variant B rate (%)</span><span data-vi>Tỉ lệ bản thử B (%)</span>: <strong class="so" id="ab-b-val">16.7%</strong></span>
+      <input type="range" id="ab-b" min="2" max="40" step="0.1" value="16.7">
+    </label>
+  </div>
+
+  <div class="bang-so" aria-live="polite">
+    <div class="o-so"><span class="nhan"><span data-en>Control A</span><span data-vi>Bản gốc A</span></span><span class="tri so" id="ab-out-a"></span></div>
+    <div class="o-so"><span class="nhan"><span data-en>Variant B</span><span data-vi>Bản thử B</span></span><span class="tri so" id="ab-out-b"></span></div>
+    <div class="o-so"><span class="nhan"><span data-en>z-score</span><span data-vi>Điểm z</span></span><span class="tri so" id="ab-out-z"></span></div>
+    <div class="o-so"><span class="nhan"><span data-en>Two-tailed p-value</span><span data-vi>Giá trị p hai phía</span></span><span class="tri so" id="ab-out-p"></span></div>
+  </div>
+  <div class="ket" id="ab-verdict" aria-live="polite"></div>
+</section>
+
+<!-- SECTION 4: AUTO-GRADED CHALLENGE -->
+<section class="san" aria-labelledby="s4-title">
+  <h2 id="s4-title"><span data-en>5. Quick diagnostic challenge</span><span data-vi>5. Thử thách chẩn đoán nhanh</span></h2>
+  <p class="phu"><span data-en>Apply what you just measured to three real workplace decisions. Check your answers immediately.</span><span data-vi>Áp dụng ngay những gì vừa đo vào ba tình huống đi làm thực tế, có máy chấm tức thì.</span></p>
+
+  <form id="quiz-form">
+    <fieldset class="quiz-q">
+      <legend><span data-en>Q1. A user picks 3 (neutral) on all 10 SUS items. What exact SUS score must your code return?</span><span data-vi>Câu 1. Một người chọn mức 3 (trung lập) cho cả 10 câu SUS. Hàm tính của bạn phải trả về đúng bao nhiêu điểm?</span></legend>
+      <div class="quiz-opts">
+        <label class="quiz-opt"><input type="radio" name="q1" value="a"><span><span data-en>50.0 (each item contributes 2, raw sum 20 x 2.5)</span><span data-vi>50,0 (mỗi câu góp 2 điểm, tổng thô 20 x 2,5)</span></span></label>
+        <label class="quiz-opt"><input type="radio" name="q1" value="b"><span><span data-en>60.0 (3 out of 5 is 60%)</span><span data-vi>60,0 (3 trên 5 là 60%)</span></span></label>
+        <label class="quiz-opt"><input type="radio" name="q1" value="c"><span><span data-en>68.0 (the industry average)</span><span data-vi>68,0 (mốc trung bình ngành)</span></span></label>
+      </div>
+      <p class="quiz-fb" id="fb-q1"></p>
+    </fieldset>
+
+    <fieldset class="quiz-q">
+      <legend><span data-en>Q2. Your student app has 300 monthly visitors and loses 60% of them on the payment form. What should you do next?</span><span data-vi>Câu 2. App của nhóm có 300 lượt truy cập mỗi tháng và rớt 60% ở form thanh toán. Việc tiếp theo nên làm là gì?</span></legend>
+      <div class="quiz-opts">
+        <label class="quiz-opt"><input type="radio" name="q2" value="a"><span><span data-en>Run an A/B test on two button shades for one week</span><span data-vi>Chạy A/B test hai sắc độ màu nút trong một tuần</span></span></label>
+        <label class="quiz-opt"><input type="radio" name="q2" value="b"><span><span data-en>Run a 5-user usability test on the payment step to watch why people stop</span><span data-vi>Chạy kiểm thử 5 người ngay tại bước thanh toán để xem vì sao họ dừng lại</span></span></label>
+        <label class="quiz-opt"><input type="radio" name="q2" value="c"><span><span data-en>Include failed attempts in mean time on task to check page speed</span><span data-vi>Gộp các ca bỏ cuộc vào trung bình thời gian để đo tốc độ trang</span></span></label>
+      </div>
+      <p class="quiz-fb" id="fb-q2"></p>
+    </fieldset>
+
+    <fieldset class="quiz-q">
+      <legend><span data-en>Q3. After 1 day of an A/B test (60 visitors per arm), Variant B leads 16.7% vs 10.0% with p = 0.28. What is the right call?</span><span data-vi>Câu 3. Sau 1 ngày chạy A/B test (60 người mỗi nhánh), bản B dẫn 16,7% so với 10,0% với p = 0,28. Quyết định nào đúng?</span></legend>
+      <div class="quiz-opts">
+        <label class="quiz-opt"><input type="radio" name="q3" value="a"><span><span data-en>Ship Variant B immediately because +6.7 points is huge</span><span data-vi>Phát hành ngay bản B vì mức tăng +6,7 điểm phần trăm quá lớn</span></span></label>
+        <label class="quiz-opt"><input type="radio" name="q3" value="b"><span><span data-en>Keep running until the pre-planned sample size and duration are reached</span><span data-vi>Tiếp tục chạy cho tới khi đủ cỡ mẫu và thời lượng đã định từ đầu</span></span></label>
+        <label class="quiz-opt"><input type="radio" name="q3" value="c"><span><span data-en>Discard Variant B because p is above 0.05 so B is proven worse</span><span data-vi>Bỏ luôn bản B vì p lớn hơn 0,05 chứng minh B tệ hơn</span></span></label>
+      </div>
+      <p class="quiz-fb" id="fb-q3"></p>
+    </fieldset>
+
+    <div class="hang-nut phan-cach">
+      <button type="submit" class="chinh"><span data-en>Check answers</span><span data-vi>Chấm bài</span></button>
+      <button type="button" id="quiz-reset"><span data-en>Reset</span><span data-vi>Làm lại</span></button>
+    </div>
+    <div class="ket" id="quiz-summary" hidden aria-live="polite"></div>
+  </form>
+</section>
+</main>
+<script>
+(() => {
+  const { $, $$, t, khiDoiTieng } = window.UX;
+
+  const loc = () => (window.UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+  const fmt = (n, d = 1) => Number(n).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmtInt = (n) => Math.round(n).toLocaleString(loc());
+
+  // State
+  const state = {
+    s1: 2400, s2: 1080, s3: 540, s4: 216,
+    n: 5,
+    includeOutlier: true,
+    includeFail: false,
+    sus: [3, 4, 3, 3, 3, 3, 3, 4, 2, 3],
+    abN: 60, abA: 10.0, abB: 16.7,
+    graded: false
+  };
+
+  const basePassTimes = [34, 38, 39, 41, 42, 44, 45];
+  const outlierTime = 245;
+  const failTime = 19;
+
+  const susItems = [
+    { odd: true,  en: '1. I think that I would like to use this system frequently.', vi: '1. Tôi muốn sử dụng hệ thống này thường xuyên.' },
+    { odd: false, en: '2. I found the system unnecessarily complex.', vi: '2. Tôi thấy hệ thống phức tạp không cần thiết.' },
+    { odd: true,  en: '3. I thought the system was easy to use.', vi: '3. Tôi thấy hệ thống dễ sử dụng.' },
+    { odd: false, en: '4. I think that I would need support from a technical person to use this system.', vi: '4. Tôi nghĩ mình cần người kỹ thuật hỗ trợ mới dùng được hệ thống.' },
+    { odd: true,  en: '5. I found the various functions in this system were well integrated.', vi: '5. Tôi thấy các chức năng trong hệ thống kết nối tốt với nhau.' },
+    { odd: false, en: '6. I thought there was too much inconsistency in this system.', vi: '6. Tôi thấy hệ thống có quá nhiều chỗ thiếu nhất quán.' },
+    { odd: true,  en: '7. I would imagine that most people would learn to use this system very quickly.', vi: '7. Tôi tin phần lớn mọi người sẽ học dùng hệ thống rất nhanh.' },
+    { odd: false, en: '8. I found the system very cumbersome to use.', vi: '8. Tôi thấy hệ thống rất cồng kềnh khi sử dụng.' },
+    { odd: true,  en: '9. I felt very confident using the system.', vi: '9. Tôi cảm thấy tự tin khi sử dụng hệ thống.' },
+    { odd: false, en: '10. I needed to learn a lot of things before I could get going with this system.', vi: '10. Tôi phải học quá nhiều thứ mới bắt đầu dùng được hệ thống.' }
+  ];
+
+  function erfc(x) {
+    const z = Math.abs(x);
+    const k = 1 / (1 + 0.5 * z);
+    const ans = k * Math.exp(
+      -z * z - 1.26551223 + k * (1.00002368 + k * (0.37409196 + k * (0.09678418 +
+      k * (-0.18628806 + k * (0.27886807 + k * (-1.13520398 + k * (1.48851587 +
+      k * (-0.82215223 + k * 0.17087277))))))))
+    );
+    return x >= 0 ? ans : 2 - ans;
+  }
+
+  function wilsonCI(successes, n, z = 1.96) {
+    const p = successes / n;
+    const denom = 1 + (z * z) / n;
+    const center = (p + (z * z) / (2 * n)) / denom;
+    const half = (z * Math.sqrt((p * (1 - p) + (z * z) / (4 * n)) / n)) / denom;
+    return [Math.max(0, center - half), Math.min(1, center + half)];
+  }
+
+  function calcSUS(arr) {
+    let oddSum = 0, evenSum = 0;
+    arr.forEach((v, i) => {
+      if (i % 2 === 0) oddSum += (v - 1);
+      else evenSum += (5 - v);
+    });
+    const raw = oddSum + evenSum;
+    return { oddSum, evenSum, raw, score: raw * 2.5 };
+  }
+
+  function buildSUSRows() {
+    const host = $('#sus-list');
+    host.innerHTML = '';
+    susItems.forEach((item, idx) => {
+      const row = document.createElement('div');
+      row.className = 'sus-row';
+      const q = document.createElement('div');
+      q.className = 'sus-q';
+      const tag = document.createElement('span');
+      tag.className = 'sus-tag';
+      tag.textContent = item.odd ? t('Odd (+)', 'Lẻ (+)') : t('Even (-)', 'Chẵn (-)');
+      q.append(tag, document.createTextNode(t(item.en, item.vi)));
+
+      const group = document.createElement('div');
+      group.className = 'sus-radios';
+      group.setAttribute('role', 'radiogroup');
+      group.setAttribute('aria-label', t(item.en, item.vi));
+
+      for (let v = 1; v <= 5; v++) {
+        const wrap = document.createElement('span');
+        wrap.className = 'sus-opt';
+        const id = `sus-${idx}-${v}`;
+        const inp = document.createElement('input');
+        inp.type = 'radio';
+        inp.name = `sus-${idx}`;
+        inp.id = id;
+        inp.value = String(v);
+        inp.checked = state.sus[idx] === v;
+        inp.addEventListener('change', () => {
+          state.sus[idx] = v;
+          render();
+        });
+        const lbl = document.createElement('label');
+        lbl.htmlFor = id;
+        lbl.textContent = String(v);
+        wrap.append(inp, lbl);
+        group.append(wrap);
+      }
+      row.append(q, group);
+      host.append(row);
+    });
+  }
+
+  function renderFunnel() {
+    // Keep funnel monotonic
+    if (state.s3 > state.s2) state.s3 = state.s2;
+    if (state.s4 > state.s3) state.s4 = state.s3;
+    $('#in-s2').value = state.s2;
+    $('#in-s3').value = state.s3;
+    $('#in-s4').value = state.s4;
+    $('#val-s2').textContent = fmtInt(state.s2);
+    $('#val-s3').textContent = fmtInt(state.s3);
+    $('#val-s4').textContent = fmtInt(state.s4);
+
+    const steps = [
+      { label: t('1. Pricing page', '1. Trang bảng giá'), count: state.s1 },
+      { label: t('2. Select plan', '2. Chọn gói'), count: state.s2 },
+      { label: t('3. Payment form', '3. Biểu mẫu thanh toán'), count: state.s3 },
+      { label: t('4. Order paid', '4. Đã thanh toán'), count: state.s4 }
+    ];
+
+    let maxDrop = -1, maxDropIdx = 1;
+    for (let i = 1; i < steps.length; i++) {
+      const drop = (1 - steps[i].count / steps[i - 1].count) * 100;
+      if (drop > maxDrop) { maxDrop = drop; maxDropIdx = i; }
+    }
+
+    const host = $('#funnel-bars');
+    host.innerHTML = '';
+    steps.forEach((st, i) => {
+      const overall = (st.count / state.s1) * 100;
+      const stepConv = i === 0 ? 100 : (st.count / steps[i - 1].count) * 100;
+      const drop = 100 - stepConv;
+      const isWorst = i === maxDropIdx && drop >= 45;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'buoc-pheu';
+      wrap.innerHTML = `
+        <div class="buoc-dau">
+          <strong>${st.label}</strong>
+          <span class="so">${fmtInt(st.count)} (${fmt(overall, 1)}%)</span>
+        </div>
+        <div class="thanh-nen"><div class="thanh-lap${isWorst ? ' rot-nang' : ''}" style="width:${overall.toFixed(1)}%"></div></div>
+        <div class="buoc-chi-tiet">
+          <span>${i === 0 ? t('Entry milestone', 'Điểm vào phễu') : t(`Step pass: ${fmt(stepConv, 1)}%`, `Qua bước: ${fmt(stepConv, 1)}%`)}</span>
+          <span>${i === 0 ? '' : t(`Drop-off: ${fmt(drop, 1)}%`, `Rớt: ${fmt(drop, 1)}%`)}${isWorst ? ' · ' + t('Biggest drop', 'Rớt mạnh nhất') : ''}</span>
+        </div>
+      `;
+      host.append(wrap);
+    });
+
+    const totalConv = (state.s4 / state.s1) * 100;
+    const convEl = $('#kpi-conv');
+    convEl.textContent = `${fmt(totalConv, 1)}%`;
+    convEl.className = 'kpi-val so ' + (totalConv >= 15 ? 'tot' : totalConv >= 11 ? 'vua' : 'xau');
+    $('#kpi-conv-note').textContent = t(`${fmtInt(state.s4)} of ${fmtInt(state.s1)} paid`, `${fmtInt(state.s4)} trên ${fmtInt(state.s1)} đã trả tiền`);
+
+    const dropEl = $('#kpi-drop');
+    dropEl.textContent = `${fmt(maxDrop, 1)}%`;
+    dropEl.className = 'kpi-val so ' + (maxDrop >= 55 ? 'xau' : maxDrop >= 40 ? 'vua' : 'tot');
+    $('#kpi-drop-note').textContent = steps[maxDropIdx].label;
+  }
+
+  function renderTaskMetrics() {
+    $('#val-n').textContent = fmtInt(state.n);
+    const succ = Math.round(state.n * 0.8);
+    const [lo, hi] = wilsonCI(succ, state.n);
+    const loPct = lo * 100, hiPct = hi * 100, width = hiPct - loPct;
+
+    $('#ci-band').style.left = `${loPct.toFixed(1)}%`;
+    $('#ci-band').style.width = `${width.toFixed(1)}%`;
+    $('#ci-point').style.left = '80%';
+
+    const ciEl = $('#ci-msg');
+    ciEl.className = 'ket' + (state.n < 20 ? ' luu-y' : '');
+    ciEl.textContent = state.n < 20
+      ? t(
+          `${fmtInt(succ)}/${fmtInt(state.n)} (80.0%) has a 95% CI from ${fmt(loPct, 1)}% to ${fmt(hiPct, 1)}% (span ${fmt(width, 1)} pts). Report as raw count, not a benchmark %.`,
+          `${fmtInt(succ)}/${fmtInt(state.n)} (80,0%) có khoảng tin cậy 95% từ ${fmt(loPct, 1)}% tới ${fmt(hiPct, 1)}% (rộng ${fmt(width, 1)} điểm). Hãy báo số đếm thô, đừng báo % chuẩn.`
+        )
+      : t(
+          `${fmtInt(succ)}/${fmtInt(state.n)} (80.0%) narrows the 95% CI to ${fmt(loPct, 1)}% - ${fmt(hiPct, 1)}% (span ${fmt(width, 1)} pts). Narrower, yet still fairly wide; always report the confidence interval alongside the percentage.`,
+          `${fmtInt(succ)}/${fmtInt(state.n)} (80,0%) thu hẹp khoảng tin cậy 95% còn ${fmt(loPct, 1)}% tới ${fmt(hiPct, 1)}% (rộng ${fmt(width, 1)} điểm). Khoảng đã hẹp hơn nhưng còn rộng; hãy luôn báo kèm khoảng tin cậy.`
+        );
+
+    const times = [...basePassTimes];
+    if (state.includeOutlier) times.push(outlierTime);
+    if (state.includeFail) times.push(failTime);
+    times.sort((a, b) => a - b);
+
+    const mean = times.reduce((a, b) => a + b, 0) / times.length;
+    const mid = Math.floor(times.length / 2);
+    const median = times.length % 2 ? times[mid] : (times[mid - 1] + times[mid]) / 2;
+    const geo = Math.exp(times.reduce((s, v) => s + Math.log(v), 0) / times.length);
+
+    $('#out-mean').textContent = `${fmt(mean, 1)} s`;
+    $('#out-median').textContent = `${fmt(median, 1)} s`;
+    $('#out-geo').textContent = `${fmt(geo, 1)} s`;
+
+    const kpiTime = $('#kpi-time');
+    kpiTime.textContent = `${fmt(median, 1)} s`;
+    kpiTime.className = 'kpi-val so ' + (Math.abs(mean - median) > 10 ? 'vua' : 'tot');
+    $('#kpi-time-note').textContent = t(`Mean: ${fmt(mean, 1)} s · Geo: ${fmt(geo, 1)} s`, `Trung bình: ${fmt(mean, 1)} s · TB nhân: ${fmt(geo, 1)} s`);
+
+    const parts = [];
+    if (state.includeOutlier) {
+      parts.push(t('One 245 s outlier inflates the arithmetic mean sharply, while median stays steady.', 'Một ca ngoại lai 245 giây kéo trung bình cộng vọt lên, trong khi trung vị vẫn ổn định.'));
+    } else {
+      parts.push(t('Without the 245 s outlier, mean and median sit close together.', 'Khi bỏ ca 245 giây, trung bình cộng và trung vị gần sát nhau.'));
+    }
+    if (state.includeFail) {
+      parts.push(t('Warning: mixing in the 19 s dropout artificially lowers completion time.', 'Cảnh báo: gộp ca bỏ cuộc ở giây 19 làm thời gian hoàn thành giảm giả tạo.'));
+    }
+    $('#time-explain').textContent = parts.join(' ');
+  }
+
+  function renderSUS() {
+    const res = calcSUS(state.sus);
+    const diff = res.score - 68;
+    const sign = diff >= 0 ? '+' : '';
+    $('#sus-total').textContent = `${fmt(res.score, 1)} / 100`;
+    $('#sus-formula').textContent = t(
+      `Odd (${fmtInt(res.oddSum)}) + Even (${fmtInt(res.evenSum)}) = ${fmtInt(res.raw)} x 2.5 = ${fmt(res.score, 1)} (${sign}${fmt(diff, 1)} vs 68 benchmark)`,
+      `Câu lẻ (${fmtInt(res.oddSum)}) + Câu chẵn (${fmtInt(res.evenSum)}) = ${fmtInt(res.raw)} x 2,5 = ${fmt(res.score, 1)} (${sign}${fmt(diff, 1)} so với mốc 68)`
+    );
+
+    const kpiSus = $('#kpi-sus');
+    kpiSus.textContent = fmt(res.score, 1);
+    let bandEn, bandVi, cls, kpiCls;
+    if (res.score >= 80) {
+      bandEn = 'Strong usability (80+): users find the flow smooth and clear.';
+      bandVi = 'Khả dụng tốt (80+): người dùng thấy luồng rõ ràng và dễ dùng.';
+      cls = 'ket'; kpiCls = 'tot';
+    } else if (res.score >= 68) {
+      bandEn = 'Above average (68 to 79.9): usable, with room to polish friction points.';
+      bandVi = 'Trên mức trung bình (68 tới 79,9): dùng ổn, vẫn còn điểm để tinh chỉnh.';
+      cls = 'ket'; kpiCls = 'tot';
+    } else if (res.score >= 50) {
+      bandEn = 'Below average (50 to 67.9): noticeable friction; run qualitative tests to locate root causes.';
+      bandVi = 'Dưới trung bình (50 tới 67,9): có độ cấn rõ; nên chạy test định tính tìm nguyên nhân.';
+      cls = 'ket luu-y'; kpiCls = 'vua';
+    } else {
+      bandEn = 'Poor usability (under 50): major usability problems need fixing before scaling traffic.';
+      bandVi = 'Khả dụng kém (dưới 50): lỗi nghiêm trọng cần sửa trước khi đẩy thêm lưu lượng.';
+      cls = 'ket hong'; kpiCls = 'xau';
+    }
+    kpiSus.className = 'kpi-val so ' + kpiCls;
+    $('#kpi-sus-note').textContent = t(`${sign}${fmt(diff, 1)} vs 68 average`, `${sign}${fmt(diff, 1)} so với mốc 68`);
+
+    const vEl = $('#sus-verdict');
+    vEl.className = cls;
+    vEl.textContent = t(bandEn, bandVi);
+  }
+
+  function renderAB() {
+    const n = state.abN;
+    const convA = Math.round((state.abA / 100) * n);
+    const convB = Math.round((state.abB / 100) * n);
+    const pA = convA / n;
+    const pB = convB / n;
+    const pPool = (convA + convB) / (2 * n);
+    const se = Math.sqrt(Math.max(1e-12, pPool * (1 - pPool) * (2 / n)));
+    const z = (pB - pA) / se;
+    const pVal = erfc(Math.abs(z) / Math.SQRT2);
+    const absLift = (pB - pA) * 100;
+
+    $('#ab-n-val').textContent = fmtInt(n);
+    $('#ab-a-val').textContent = `${fmt(pA * 100, 1)}%`;
+    $('#ab-b-val').textContent = `${fmt(pB * 100, 1)}%`;
+    $('#ab-out-a').textContent = `${fmt(pA * 100, 1)}% (${fmtInt(convA)}/${fmtInt(n)})`;
+    $('#ab-out-b').textContent = `${fmt(pB * 100, 1)}% (${fmtInt(convB)}/${fmtInt(n)})`;
+    $('#ab-out-z').textContent = fmt(z, 2);
+    $('#ab-out-p').textContent = fmt(pVal, 4);
+
+    const vEl = $('#ab-verdict');
+    const sign = absLift >= 0 ? '+' : '';
+    if (pVal < 0.05) {
+      vEl.className = 'ket';
+      vEl.textContent = t(
+        `Statistically significant (p = ${fmt(pVal, 4)} < 0.05): ${sign}${fmt(absLift, 1)} percentage points is unlikely to be random noise at n = ${fmtInt(n)} per arm.`,
+        `Có ý nghĩa thống kê (p = ${fmt(pVal, 4)} < 0,05): chênh lệch ${sign}${fmt(absLift, 1)} điểm phần trăm khó do ngẫu nhiên ở mức n = ${fmtInt(n)} mỗi nhánh.`
+      );
+    } else {
+      vEl.className = 'ket luu-y';
+      vEl.textContent = t(
+        `Not statistically significant (p = ${fmt(pVal, 4)} >= 0.05): a ${sign}${fmt(absLift, 1)} point gap at n = ${fmtInt(n)} per arm is not enough evidence to rule out chance. Keep running only if you have not reached your pre-planned sample; if you have, conclude no difference was detected.`,
+        `Chưa có ý nghĩa thống kê (p = ${fmt(pVal, 4)} >= 0,05): chênh lệch ${sign}${fmt(absLift, 1)} điểm ở mức n = ${fmtInt(n)} mỗi nhánh chưa đủ bằng chứng để loại trừ ngẫu nhiên. Nếu chưa đủ mẫu đã định thì chạy tiếp; nếu đã đủ thì kết luận là chưa phát hiện khác biệt.`
+      );
+    }
+  }
+
+  function renderQuizFeedback() {
+    if (!state.graded) return;
+    const key = {
+      q1: {
+        ans: 'a',
+        okEn: 'Correct: odd items give (3 - 1) = 2 and even items give (5 - 3) = 2, so 10 x 2 x 2.5 = 50.0.',
+        okVi: 'Đúng: câu lẻ cho (3 - 1) = 2 và câu chẵn cho (5 - 3) = 2, nên 10 x 2 x 2,5 = 50,0.',
+        badEn: 'Not quite. SUS is not a raw percentage: each neutral 3 contributes 2 points (total 20), and 20 x 2.5 = 50.0.',
+        badVi: 'Chưa đúng. SUS không phải phần trăm thô: mỗi điểm 3 góp 2 điểm (tổng 20), nhân 2,5 ra 50,0.'
+      },
+      q2: {
+        ans: 'b',
+        okEn: 'Correct: 300 visits/month makes it hard to detect small or medium lifts in a reasonable time, and a 60% drop signals a usability blocker that 5-user testing uncovers fast.',
+        okVi: 'Đúng: 300 lượt/tháng rất khó đủ mẫu để phát hiện chênh lệch nhỏ hoặc vừa trong thời gian hợp lý, còn mức rớt 60% báo hiệu lỗi khả dụng mà kiểm thử 5 người sẽ chỉ ra rất nhanh.',
+        badEn: 'Not quite. With 300 visits/month an A/B test struggles to reach enough sample to detect small or medium lifts in a reasonable time, and failed times must stay out of completion time. Watch 5 users first.',
+        badVi: 'Chưa đúng. Với 300 lượt/tháng, A/B test khó đủ mẫu để phát hiện chênh lệch nhỏ hoặc vừa trong thời gian hợp lý, còn ca bỏ cuộc không được gộp vào thời gian hoàn thành. Hãy quan sát 5 người trước.'
+      },
+      q3: {
+        ans: 'b',
+        okEn: 'Correct: p = 0.28 means there is not enough evidence yet (neither a proven win nor a proven loss). Wait for the pre-planned sample.',
+        okVi: 'Đúng: p = 0,28 nghĩa là chưa đủ bằng chứng (chưa chứng minh thắng cũng chưa chứng minh thua). Cần chờ đủ mẫu đã định.',
+        badEn: 'Not quite. Stopping early on noisy data (p = 0.28) causes false wins, and p > 0.05 means inconclusive, not proven worse.',
+        badVi: 'Chưa đúng. Dừng sớm khi dữ liệu còn nhiễu (p = 0,28) dễ gây thắng giả, còn p > 0,05 nghĩa là chưa đủ kết luận chứ không phải chứng minh tệ hơn.'
+      }
+    };
+
+    let score = 0;
+    Object.entries(key).forEach(([q, info]) => {
+      const picked = $(`input[name="${q}"]:checked`)?.value;
+      const fb = $(`#fb-${q}`);
+      if (picked === info.ans) {
+        score++;
+        fb.textContent = t(info.okEn, info.okVi);
+        fb.style.color = 'var(--nhan)';
+      } else {
+        fb.textContent = t(info.badEn, info.badVi);
+        fb.style.color = 'var(--canh)';
+      }
+    });
+
+    const sum = $('#quiz-summary');
+    sum.hidden = false;
+    sum.className = score === 3 ? 'ket' : 'ket luu-y';
+    sum.textContent = score === 3
+      ? t(`Score: ${fmtInt(score)}/3. Solid grasp of UX measurement fundamentals.`, `Điểm: ${fmtInt(score)}/3. Bạn nắm vững nền tảng đo lường UX.`)
+      : t(`Score: ${fmtInt(score)}/3. Review the notes above and adjust the simulators to verify each point.`, `Điểm: ${fmtInt(score)}/3. Xem lại giải thích ở trên và thử kéo lại mô phỏng để kiểm chứng.`);
+  }
+
+  function render() {
+    renderFunnel();
+    renderTaskMetrics();
+    renderSUS();
+    renderAB();
+    renderQuizFeedback();
+  }
+
+  // Top release presets
+  function setReleasePreset(mode) {
+    const isBefore = mode === 'before';
+    $('#btn-before').setAttribute('aria-pressed', String(isBefore));
+    $('#btn-after').setAttribute('aria-pressed', String(!isBefore));
+    if (isBefore) {
+      state.s2 = 1080; state.s3 = 540; state.s4 = 216;
+      state.sus = [3, 4, 3, 3, 3, 3, 3, 4, 2, 3];
+      state.includeOutlier = true;
+    } else {
+      state.s2 = 1104; state.s3 = 612; state.s4 = 428;
+      state.sus = [5, 2, 4, 1, 4, 2, 5, 2, 4, 2];
+      state.includeOutlier = false;
+    }
+    $('#chk-outlier').checked = state.includeOutlier;
+    buildSUSRows();
+    render();
+  }
+
+  $('#btn-before').addEventListener('click', () => setReleasePreset('before'));
+  $('#btn-after').addEventListener('click', () => setReleasePreset('after'));
+
+  $('#in-s2').addEventListener('input', (e) => { state.s2 = Number(e.target.value); render(); });
+  $('#in-s3').addEventListener('input', (e) => { state.s3 = Math.min(state.s2, Number(e.target.value)); render(); });
+  $('#in-s4').addEventListener('input', (e) => { state.s4 = Math.min(state.s3, Number(e.target.value)); render(); });
+  $('#in-n').addEventListener('input', (e) => { state.n = Number(e.target.value); render(); });
+  $('#chk-outlier').addEventListener('change', (e) => { state.includeOutlier = e.target.checked; render(); });
+  $('#chk-fail').addEventListener('change', (e) => { state.includeFail = e.target.checked; render(); });
+
+  // SUS presets
+  const applySUS = (vals) => { state.sus = [...vals]; buildSUSRows(); render(); };
+  $('#sus-pre-bad').addEventListener('click', () => applySUS([3, 4, 3, 3, 3, 3, 3, 4, 2, 3]));
+  $('#sus-pre-mid').addEventListener('click', () => applySUS([3, 3, 3, 3, 3, 3, 3, 3, 3, 3]));
+  $('#sus-pre-avg').addEventListener('click', () => applySUS([4, 2, 4, 3, 3, 2, 4, 3, 4, 2]));
+  $('#sus-pre-good').addEventListener('click', () => applySUS([5, 2, 4, 1, 4, 2, 5, 2, 4, 2]));
+
+  // A/B controls
+  function setABPreset(which) {
+    const isDay1 = which === 'day1';
+    $('#ab-day1').setAttribute('aria-pressed', String(isDay1));
+    $('#ab-day14').setAttribute('aria-pressed', String(!isDay1));
+    if (isDay1) { state.abN = 60; state.abA = 10.0; state.abB = 16.7; }
+    else { state.abN = 2000; state.abA = 10.0; state.abB = 13.0; }
+    $('#ab-n').value = state.abN;
+    $('#ab-a').value = state.abA;
+    $('#ab-b').value = state.abB;
+    render();
+  }
+  $('#ab-day1').addEventListener('click', () => setABPreset('day1'));
+  $('#ab-day14').addEventListener('click', () => setABPreset('day14'));
+  $('#ab-n').addEventListener('input', (e) => { state.abN = Number(e.target.value); render(); });
+  $('#ab-a').addEventListener('input', (e) => { state.abA = Number(e.target.value); render(); });
+  $('#ab-b').addEventListener('input', (e) => { state.abB = Number(e.target.value); render(); });
+
+  // Quiz
+  $('#quiz-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    state.graded = true;
+    renderQuizFeedback();
+  });
+  $('#quiz-reset').addEventListener('click', () => {
+    state.graded = false;
+    $('#quiz-form').reset();
+    ['q1', 'q2', 'q3'].forEach((q) => { $(`#fb-${q}`).textContent = ''; });
+    $('#quiz-summary').hidden = true;
+  });
+
+  khiDoiTieng(() => {
+    buildSUSRows();
+    render();
+  });
+
+  buildSUSRows();
+  render();
+})();
+</script>
+</body></html>

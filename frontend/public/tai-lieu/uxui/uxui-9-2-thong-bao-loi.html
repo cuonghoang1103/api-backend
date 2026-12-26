@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9.2 · Thông báo lỗi, xác nhận và trạng thái rỗng</title>
+<meta name="tieu-de-en" content="9.2 · Error messages, confirmations and empty states">
+<meta name="tieu-de-vi" content="9.2 · Thông báo lỗi, xác nhận và trạng thái rỗng">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .mo-dau{margin-bottom:var(--s4)}
+  .thanh-che-do{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);justify-content:space-between;align-items:center;padding-bottom:var(--s3);margin-bottom:var(--s4);border-bottom:1px solid var(--ke)}
+  .nhom-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+  .nhom-nut button{white-space:nowrap}
+  .khung-chinh{display:grid;gap:var(--s6);grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start}
+  @media (max-width:820px){.khung-chinh{grid-template-columns:1fr;gap:var(--s5)}}
+  .cot-xem{padding-inline-start:var(--s5);border-inline-start:1px solid var(--ke)}
+  @media (max-width:820px){.cot-xem{padding-inline-start:0;border-inline-start:0;padding-top:var(--s4);border-top:1px solid var(--ke)}}
+  .nhan-nho{font-size:13px;font-weight:600;color:var(--phu);letter-spacing:.02em;margin:0 0 var(--s2)}
+  .khoi-dk{padding:var(--s3) 0;border-top:1px solid var(--ke)}
+  .khoi-dk:first-child{padding-top:0;border-top:0}
+  .cong-tac{display:flex;align-items:center;gap:var(--s3);min-height:44px;cursor:pointer;font-size:var(--c1);color:var(--chu)}
+  .cong-tac input{width:20px;height:20px;accent-color:var(--nhan);flex:0 0 auto;margin:0}
+  .chon-nho{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s2)}
+  .chon-nho button{font-size:var(--c1);padding:0 var(--s3)}
+  .chon-doc{display:grid;gap:var(--s2);margin-top:var(--s2)}
+  .chon-doc button{font-size:var(--c1);padding:0 var(--s3);text-align:left;justify-content:flex-start}
+  .bang-chi-so{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);padding-top:var(--s4);margin-top:var(--s4);border-top:1px solid var(--ke)}
+  @media (max-width:560px){.bang-chi-so{grid-template-columns:1fr}}
+  .chi-so{display:grid;gap:2px;align-content:start}
+  .chi-so .ten{font-size:13px;color:var(--phu)}
+  .chi-so .gia-tri{font-size:18px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.3}
+  .chi-so .ghi-chu{font-size:13px;color:var(--phu)}
+  .dat{color:var(--nhan)}.loi-chu{color:var(--canh)}.canh-bao{color:var(--vang)}
+  .form-mau{display:grid;gap:var(--s3);max-width:460px}
+  .truong{display:grid;gap:var(--s1)}
+  .truong label{font-size:var(--c1);font-weight:600;color:var(--chu)}
+  .truong input{width:100%}
+  .o-loi{border-width:2px;border-color:var(--canh)}
+  .cau-loi{margin:0;font-size:var(--c1);line-height:1.5;max-width:65ch}
+  .cau-loi .tag{font-weight:700;margin-right:4px}
+  .hang-hanh-dong{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s2)}
+  .nut-nguy{background:var(--canh);border-color:var(--canh);color:var(--mat);font-weight:600}
+  .nut-nguy:disabled{opacity:.45;cursor:not-allowed}
+  .muc-ds{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--ke)}
+  .muc-ds.da-xoa{opacity:.5;text-decoration:line-through}
+  .hop-xac-nhan{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--ke);max-width:460px}
+  .hop-xac-nhan h3{margin:0 0 var(--s2);font-size:var(--c3)}
+  .thanh-undo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s3);margin-top:var(--s3);padding:var(--s3) var(--s4);border-radius:8px;background:var(--ma);font-size:var(--c1)}
+  .khung-rong{padding:var(--s5) var(--s2);max-width:44ch;margin:0 auto;text-align:center}
+  .khung-rong h3{margin:0 0 var(--s2);font-size:var(--c3)}
+  .khung-rong p{margin:0 auto var(--s4);font-size:var(--c1);color:var(--phu)}
+  .bang-hoa-don{margin-top:var(--s2)}
+  .cau-hoi{padding:var(--s4) 0;border-top:1px solid var(--ke)}
+  .cau-hoi:first-of-type{border-top:0;padding-top:var(--s2)}
+  .cau-hoi p{margin:0 0 var(--s2);font-weight:600;max-width:74ch}
+  .lua-chon{display:grid;gap:var(--s2);margin:0 0 var(--s2)}
+  .lua-chon label{display:flex;align-items:center;gap:var(--s3);min-height:44px;padding:var(--s2) var(--s3);border:1px solid var(--ke);border-radius:8px;cursor:pointer;font-size:var(--c1)}
+  .lua-chon label:has(input:checked){border-color:var(--nhan);background:var(--nhan-nen)}
+  .lua-chon input{width:18px;height:18px;accent-color:var(--nhan);flex:0 0 auto;margin:0}
+  .giai-thich{font-size:var(--c1);margin:var(--s2) 0 0;max-width:72ch}
+  .chi-doc{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<div class="mo-dau">
+  <h1><span data-en>Error messages, confirmations and empty states</span><span data-vi>Thông báo lỗi, xác nhận và trạng thái rỗng</span></h1>
+  <p class="phu"><span data-en>Flip between broken and fixed interfaces, tweak individual rules, and read the live contrast, copy and risk scores.</span><span data-vi>Chuyển qua lại giữa bản hỏng và bản đã sửa, bật tắt từng quy tắc và xem ngay chỉ số tương phản, độ dài câu và mức rủi ro.</span></p>
+</div>
+
+<section class="san" aria-label="Interactive lab">
+  <div class="thanh-che-do">
+    <div class="nhom-nut" role="tablist" aria-label="Simulator sections">
+      <button type="button" role="tab" id="tab-err" aria-selected="true" aria-pressed="true"><span data-en>1. Error messages</span><span data-vi>1. Thông báo lỗi</span></button>
+      <button type="button" role="tab" id="tab-cfm" aria-selected="false" aria-pressed="false"><span data-en>2. Confirmations</span><span data-vi>2. Xác nhận</span></button>
+      <button type="button" role="tab" id="tab-emp" aria-selected="false" aria-pressed="false"><span data-en>3. Empty states</span><span data-vi>3. Trạng thái rỗng</span></button>
+    </div>
+    <div class="nhom-nut">
+      <button type="button" id="preset-hong" aria-pressed="false"><span data-en>Broken version</span><span data-vi>Bản hỏng</span></button>
+      <button type="button" id="preset-sua" aria-pressed="true"><span data-en>Fixed version</span><span data-vi>Bản đã sửa</span></button>
+    </div>
+  </div>
+
+  <!-- PANEL 1: ERROR MESSAGES -->
+  <div id="panel-err" class="khung-chinh" role="tabpanel" aria-labelledby="tab-err">
+    <div>
+      <div class="khoi-dk">
+        <p class="nhan-nho"><span data-en>Scenario</span><span data-vi>Tình huống</span></p>
+        <div class="chon-nho" id="err-scenarios">
+          <button type="button" data-sc="email" aria-pressed="true"><span data-en>Email typo</span><span data-vi>Sai email</span></button>
+          <button type="button" data-sc="pass" aria-pressed="false"><span data-en>Short password</span><span data-vi>Mật khẩu ngắn</span></button>
+          <button type="button" data-sc="card" aria-pressed="false"><span data-en>Payment declined</span><span data-vi>Thẻ bị từ chối</span></button>
+        </div>
+      </div>
+      <div class="khoi-dk">
+        <p class="nhan-nho"><span data-en>Rules to toggle</span><span data-vi>Các quy tắc bật tắt</span></p>
+        <label class="cong-tac"><input type="checkbox" id="opt-no-jargon" checked><span><span data-en>Plain words instead of HTTP / error codes</span><span data-vi>Lời đời thường thay cho mã HTTP / mã lỗi</span></span></label>
+        <label class="cong-tac"><input type="checkbox" id="opt-no-blame" checked><span><span data-en>Neutral tone (do not blame the user)</span><span data-vi>Giọng trung tính (không đổ lỗi người dùng)</span></span></label>
+        <label class="cong-tac"><input type="checkbox" id="opt-next-step" checked><span><span data-en>Include one concrete next step</span><span data-vi>Nêu rõ một bước làm tiếp cụ thể</span></span></label>
+        <label class="cong-tac"><input type="checkbox" id="opt-keep-input" checked><span><span data-en>Preserve typed input on submit</span><span data-vi>Giữ nguyên chữ vừa gõ khi báo lỗi</span></span></label>
+        <label class="cong-tac"><input type="checkbox" id="opt-aa-color" checked><span><span data-en>AA-safe error colour + non-colour label</span><span data-vi>Màu lỗi đạt chuẩn AA + nhãn phụ ngoài màu</span></span></label>
+      </div>
+    </div>
+
+    <div class="cot-xem">
+      <p class="nhan-nho"><span data-en>Live form preview (click Submit to test)</span><span data-vi>Xem trước trực tiếp (bấm Gửi để thử)</span></p>
+      <form id="err-form" class="form-mau" novalidate>
+        <div class="truong">
+          <label id="err-field-label" for="err-field-input"></label>
+          <input id="err-field-input" type="text" autocomplete="off">
+          <p id="err-msg-box" class="cau-loi" role="alert"></p>
+        </div>
+        <div class="hang-hanh-dong">
+          <button type="submit" class="chinh" id="err-submit-btn"></button>
+          <button type="button" id="err-reset-btn"><span data-en>Reset sample input</span><span data-vi>Đặt lại dữ liệu mẫu</span></button>
+        </div>
+      </form>
+      <p id="err-submit-note" class="phu" aria-live="polite" style="font-size:14px;margin-top:12px"></p>
+
+      <div class="bang-chi-so" id="err-metrics">
+        <div class="chi-so">
+          <span class="ten"><span data-en>Error text contrast</span><span data-vi>Tương phản chữ lỗi</span></span>
+          <span class="gia-tri" id="m-contrast"></span>
+          <span class="ghi-chu" id="m-contrast-note"></span>
+        </div>
+        <div class="chi-so">
+          <span class="ten"><span data-en>Copy length</span><span data-vi>Độ dài câu lỗi</span></span>
+          <span class="gia-tri" id="m-length"></span>
+          <span class="ghi-chu" id="m-length-note"></span>
+        </div>
+        <div class="chi-so">
+          <span class="ten"><span data-en>Recovery score</span><span data-vi>Điểm phục hồi</span></span>
+          <span class="gia-tri" id="m-score"></span>
+          <span class="ghi-chu" id="m-score-note"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 2: CONFIRMATIONS -->
+  <div id="panel-cfm" class="khung-chinh" role="tabpanel" aria-labelledby="tab-cfm" hidden>
+    <div>
+      <div class="khoi-dk">
+        <p class="nhan-nho"><span data-en>Choose a user action</span><span data-vi>Chọn một hành động</span></p>
+        <div class="chon-doc" id="cfm-actions">
+          <button type="button" data-act="archive" aria-pressed="true"><span data-en>Archive 1 note (reversible)</span><span data-vi>Lưu trữ 1 ghi chú (hoàn tác được)</span></button>
+          <button type="button" data-act="revoke" aria-pressed="false"><span data-en>Revoke API key (permanent)</span><span data-vi>Thu hồi khoá API (vĩnh viễn)</span></button>
+          <button type="button" data-act="workspace" aria-pressed="false"><span data-en>Delete workspace (14 members)</span><span data-vi>Xoá workspace (14 thành viên)</span></button>
+        </div>
+      </div>
+      <div class="khoi-dk">
+        <p class="nhan-nho"><span data-en>Pattern applied by your UI</span><span data-vi>Mẫu xác nhận bạn chọn</span></p>
+        <div class="chon-doc" id="cfm-patterns">
+          <button type="button" data-pat="none" aria-pressed="false"><span data-en>Instant (no undo)</span><span data-vi>Làm ngay (không hoàn tác)</span></button>
+          <button type="button" data-pat="undo" aria-pressed="true"><span data-en>Instant + 5s Undo</span><span data-vi>Làm ngay + Hoàn tác 5s</span></button>
+          <button type="button" data-pat="generic" aria-pressed="false"><span data-en>"Are you sure?" OK</span><span data-vi>Popup "Có chắc?" OK</span></button>
+          <button type="button" data-pat="named" aria-pressed="false"><span data-en>Named verb modal</span><span data-vi>Modal gọi tên + động từ</span></button>
+          <button type="button" data-pat="typed" aria-pressed="false"><span data-en>Typed-name guard</span><span data-vi>Bắt gõ lại tên</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cot-xem">
+      <p class="nhan-nho"><span data-en>Interactive preview</span><span data-vi>Xem trước tương tác</span></p>
+      <div class="muc-ds" id="cfm-item-row">
+        <div>
+          <strong id="cfm-item-name"></strong>
+          <div class="phu" id="cfm-item-meta" style="font-size:14px"></div>
+        </div>
+        <div class="nhom-nut">
+          <button type="button" id="cfm-trigger-btn" class="nut-nguy"></button>
+          <button type="button" id="cfm-restore-btn" hidden><span data-en>Restore item</span><span data-vi>Khôi phục mẫu</span></button>
+        </div>
+      </div>
+
+      <span id="cfm-live" class="chi-doc" role="status" aria-live="polite"></span>
+      <div id="cfm-toast" class="thanh-undo" hidden>
+        <span><span id="cfm-toast-msg"></span><span id="cfm-toast-cd" aria-hidden="true"></span></span>
+        <button type="button" id="cfm-undo-btn" class="chinh"><span data-en>Undo</span><span data-vi>Hoàn tác</span></button>
+      </div>
+
+      <div id="cfm-dialog" class="hop-xac-nhan" role="region" aria-live="polite" hidden>
+        <h3 id="cfm-dlg-title"></h3>
+        <p id="cfm-dlg-body" class="phu" style="font-size:14px"></p>
+        <div id="cfm-typed-wrap" class="truong" hidden>
+          <label for="cfm-typed-input" id="cfm-typed-label"></label>
+          <input id="cfm-typed-input" type="text" autocomplete="off">
+        </div>
+        <div class="hang-hanh-dong">
+          <button type="button" id="cfm-cancel-btn"></button>
+          <button type="button" id="cfm-confirm-btn" class="nut-nguy"></button>
+        </div>
+      </div>
+
+      <div class="bang-chi-so">
+        <div class="chi-so">
+          <span class="ten"><span data-en>Friction vs risk</span><span data-vi>Độ cản so với rủi ro</span></span>
+          <span class="gia-tri" id="m-cfm-match"></span>
+          <span class="ghi-chu" id="m-cfm-note"></span>
+        </div>
+        <div class="chi-so">
+          <span class="ten"><span data-en>Button clarity</span><span data-vi>Độ rõ nhãn nút</span></span>
+          <span class="gia-tri" id="m-cfm-label"></span>
+          <span class="ghi-chu" id="m-cfm-label-note"></span>
+        </div>
+        <div class="chi-so">
+          <span class="ten"><span data-en>Steps to permanent loss</span><span data-vi>Bước tới mất vĩnh viễn</span></span>
+          <span class="gia-tri" id="m-cfm-steps"></span>
+          <span class="ghi-chu" id="m-cfm-steps-note"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 3: EMPTY STATES -->
+  <div id="panel-emp" class="khung-chinh" role="tabpanel" aria-labelledby="tab-emp" hidden>
+    <div>
+      <div class="khoi-dk">
+        <p class="nhan-nho"><span data-en>Why is this list empty?</span><span data-vi>Vì sao danh sách đang trống?</span></p>
+        <div class="chon-doc" id="emp-types">
+          <button type="button" data-emp="first" aria-pressed="true"><span data-en>First use (0 items)</span><span data-vi>Lần đầu dùng (0 mục)</span></button>
+          <button type="button" data-emp="filter" aria-pressed="false"><span data-en>Filtered search (0 matches)</span><span data-vi>Lọc / tìm kiếm (0 khớp)</span></button>
+          <button type="button" data-emp="done" aria-pressed="false"><span data-en>All caught up</span><span data-vi>Đã xử lý hết</span></button>
+          <button type="button" data-emp="apierr" aria-pressed="false"><span data-en>API 503 failure</span><span data-vi>Lỗi API 503</span></button>
+        </div>
+      </div>
+      <div class="khoi-dk">
+        <p class="nhan-nho"><span data-en>Empty-state checklist</span><span data-vi>Tiêu chí trạng thái rỗng</span></p>
+        <label class="cong-tac"><input type="checkbox" id="emp-explain" checked><span><span data-en>Explain why it is empty (or failed)</span><span data-vi>Nói rõ lý do trống (hoặc tải lỗi)</span></span></label>
+        <label class="cong-tac"><input type="checkbox" id="emp-action" checked><span><span data-en>Offer one tailored next step</span><span data-vi>Đặt đúng một nút hành động phù hợp</span></span></label>
+        <label class="cong-tac"><input type="checkbox" id="emp-sep-err" checked><span><span data-en>Keep API errors separate from empty lists</span><span data-vi>Tách lỗi API khỏi trạng thái chưa có dữ liệu</span></span></label>
+      </div>
+    </div>
+
+    <div class="cot-xem">
+      <p class="nhan-nho"><span data-en>Live list view</span><span data-vi>Xem trước danh sách</span></p>
+      <div id="emp-stage"></div>
+      <div class="bang-chi-so">
+        <div class="chi-so">
+          <span class="ten"><span data-en>Dead-end check</span><span data-vi>Kiểm tra ngõ cụt</span></span>
+          <span class="gia-tri" id="m-emp-dead"></span>
+          <span class="ghi-chu" id="m-emp-dead-note"></span>
+        </div>
+        <div class="chi-so">
+          <span class="ten"><span data-en>Copy size</span><span data-vi>Độ gọn câu chữ</span></span>
+          <span class="gia-tri" id="m-emp-len"></span>
+          <span class="ghi-chu" id="m-emp-len-note"></span>
+        </div>
+        <div class="chi-so">
+          <span class="ten"><span data-en>Truthful state</span><span data-vi>Đúng bản chất trạng thái</span></span>
+          <span class="gia-tri" id="m-emp-truth"></span>
+          <span class="ghi-chu" id="m-emp-truth-note"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="quiz-heading">
+  <h2 id="quiz-heading" style="margin-top:0"><span data-en>Quick challenge: 4 real decisions</span><span data-vi>Thử thách tự chấm: 4 tình huống thật</span></h2>
+  <p class="phu"><span data-en>Pick the strongest UX choice for each screen, then grade your answers.</span><span data-vi>Chọn phương án UX tốt nhất cho từng màn hình rồi bấm chấm bài.</span></p>
+  <div id="quiz-list"></div>
+  <div class="hang-hanh-dong" style="margin-top:var(--s4)">
+    <button type="button" id="quiz-grade" class="chinh"><span data-en>Grade my answers</span><span data-vi>Chấm bài</span></button>
+    <button type="button" id="quiz-reset"><span data-en>Try again</span><span data-vi>Làm lại</span></button>
+  </div>
+  <div id="quiz-result" class="ket" style="margin-top:var(--s3)" hidden></div>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$, $$ = UX.$$;
+  const fmt = (n, dec = 0) => n.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+    minimumFractionDigits: dec, maximumFractionDigits: dec
+  });
+
+  // Real WCAG 2.x relative luminance contrast calculation
+  const hexRgb = (h) => [0, 2, 4].map((i) => parseInt(h.slice(1 + i, 3 + i), 16) / 255);
+  const lum = (h) => {
+    const [r, g, b] = hexRgb(h).map((c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const ratio = (fg, bg) => {
+    const l1 = lum(fg), l2 = lum(bg);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  };
+  const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const state = {
+    tab: 'err',
+    preset: 'sua',
+    errSc: 'email',
+    errSubmitted: false,
+    errValue: 'an.nguyen',
+    cfmAct: 'archive',
+    cfmPat: 'undo',
+    cfmDeleted: false,
+    cfmDialogOpen: false,
+    cfmUndoLeft: 0,
+    cfmTimer: null,
+    cfmPaused: false,
+    empType: 'first',
+    empResolved: false,
+    quizAns: {},
+    quizGraded: false
+  };
+
+  // --- DATA FOR TAB 1: ERROR MESSAGES ---
+  const ERR_SCENARIOS = {
+    email: {
+      sample: 'an.nguyen',
+      label: ['Work email', 'Email công việc'],
+      cta: () => UX.t('Save email', 'Lưu email'),
+      code: 'Error 422:',
+      jargon: ['Error 422: EMAIL_REGEX_FAIL.', 'Error 422: EMAIL_REGEX_FAIL.'],
+      blame: ['You entered an invalid email address.', 'Bạn đã nhập sai địa chỉ email rồi.'],
+      neutral: (v) => v.reason === 'incomplete'
+        ? ['Email looks incomplete.', 'Email này chưa đầy đủ.']
+        : ['This email is missing an @ sign.', 'Email này đang thiếu ký tự @.'],
+      next: () => ['Enter an address like name@example.com.', 'Nhập địa chỉ có @, ví dụ ten@example.com.']
+    },
+    pass: {
+      sample: 'abc12',
+      label: ['New password', 'Mật khẩu mới'],
+      cta: () => UX.t('Create account', 'Tạo tài khoản'),
+      code: 'ERR_AUTH_400:',
+      jargon: ['ERR_AUTH_400: Password validation failed.', 'ERR_AUTH_400: Kiểm tra mật khẩu thất bại.'],
+      blame: ['You forgot to choose a valid password.', 'Bạn quên đặt mật khẩu hợp lệ rồi.'],
+      neutral: () => ['Password needs at least 8 characters.', 'Mật khẩu cần tối thiểu 8 ký tự.'],
+      next: (v) => [
+        `Add ${v.missing} more character${v.missing === 1 ? '' : 's'}.`,
+        `Hãy thêm ${v.missing} ký tự nữa.`
+      ]
+    },
+    card: {
+      sample: '4242 4242 4242 0002',
+      label: ['Card number', 'Số thẻ thanh toán'],
+      cta: () => UX.t('Pay ' + fmt(1190000) + ' VND', 'Thanh toán ' + fmt(1190000) + ' đ'),
+      code: 'HTTP 402:',
+      jargon: ['HTTP 402: PAYMENT_GATEWAY_DECLINED.', 'HTTP 402: PAYMENT_GATEWAY_DECLINED.'],
+      blame: ['You used a bad card number.', 'Bạn đã dùng số thẻ không hợp lệ.'],
+      neutral: (v) => v.reason === 'length'
+        ? ['Card number needs 13 to 19 digits.', 'Số thẻ cần 13 đến 19 chữ số.']
+        : ['Your bank declined card 0002.', 'Ngân hàng từ chối thẻ đuôi 0002.'],
+      next: (v) => v.reason === 'length'
+        ? ['Enter a full card number to continue.', 'Nhập đủ số thẻ để tiếp tục.']
+        : ['Try another card or check your bank app.', 'Thử thẻ khác hoặc mở app ngân hàng.']
+    }
+  };
+
+  function validateErr(scKey, rawVal) {
+    const val = String(rawVal ?? '');
+    if (scKey === 'email') {
+      const trimmed = val.trim();
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
+      return { valid, reason: trimmed.includes('@') ? 'incomplete' : 'no_at' };
+    }
+    if (scKey === 'pass') {
+      const valid = val.length >= 8;
+      return { valid, missing: Math.max(1, 8 - val.length) };
+    }
+    const digits = val.replace(/\D/g, '');
+    if (digits.endsWith('0002') && digits.length >= 13 && digits.length <= 19) {
+      return { valid: false, reason: 'declined' };
+    }
+    if (digits.length < 13 || digits.length > 19) {
+      return { valid: false, reason: 'length' };
+    }
+    return { valid: true };
+  }
+
+  function buildErrorMessage(validation) {
+    const sc = ERR_SCENARIOS[state.errSc];
+    const noJargon = $('#opt-no-jargon').checked;
+    const noBlame = $('#opt-no-blame').checked;
+    const hasNext = $('#opt-next-step').checked;
+    const pick = (pair) => UX.t(pair[0], pair[1]);
+    let text = '';
+    if (!noJargon && !noBlame) {
+      text = `${sc.code} ${pick(sc.blame)}`;
+    } else if (!noJargon) {
+      text = pick(sc.jargon);
+    } else if (!noBlame) {
+      text = pick(sc.blame);
+    } else {
+      text = pick(sc.neutral(validation));
+    }
+    if (hasNext) text += ' ' + pick(sc.next(validation));
+    return text;
+  }
+
+  function renderErr() {
+    const sc = ERR_SCENARIOS[state.errSc];
+    const isDark = darkMQ.matches;
+    const aaColor = $('#opt-aa-color').checked;
+    const noJargon = $('#opt-no-jargon').checked;
+    const noBlame = $('#opt-no-blame').checked;
+    const hasNext = $('#opt-next-step').checked;
+    const keepInput = $('#opt-keep-input').checked;
+
+    const bgHex = isDark ? '#1c2225' : '#ffffff';
+    const fgHex = aaColor ? (isDark ? '#f2a08a' : '#b42318') : (isDark ? '#b42318' : '#ef4444');
+    const cr = ratio(fgHex, bgHex);
+    const crPass = cr >= 4.5;
+
+    $('#err-field-label').textContent = UX.t(sc.label[0], sc.label[1]);
+    const inp = $('#err-field-input');
+    if (document.activeElement !== inp) inp.value = state.errValue;
+
+    const validation = validateErr(state.errSc, state.errValue);
+    const box = $('#err-msg-box');
+    const note = $('#err-submit-note');
+
+    $('#err-submit-btn').textContent = sc.cta();
+
+    if (validation.valid) {
+      inp.classList.remove('o-loi');
+      inp.style.borderColor = '';
+      inp.setAttribute('aria-invalid', 'false');
+      inp.removeAttribute('aria-describedby');
+      box.hidden = true;
+      box.textContent = '';
+
+      note.className = state.errSubmitted ? 'dat' : 'phu';
+      note.textContent = state.errSubmitted
+        ? UX.t('Submitted! Your input passed validation.', 'Gửi thành công! Dữ liệu đã hợp lệ.')
+        : UX.t(
+            'Input is valid. Click Submit to verify, or reset sample input to test error copy.',
+            'Dữ liệu đã hợp lệ. Bấm Gửi để kiểm tra, hoặc đặt lại dữ liệu mẫu để thử câu lỗi.'
+          );
+    } else {
+      inp.classList.add('o-loi');
+      inp.style.borderColor = fgHex;
+      inp.setAttribute('aria-invalid', 'true');
+      inp.setAttribute('aria-describedby', 'err-msg-box');
+
+      const msg = buildErrorMessage(validation);
+      box.hidden = false;
+      box.style.color = fgHex;
+      box.innerHTML = (aaColor ? `<span class="tag" aria-hidden="true">${UX.t('Error:', 'Lỗi:')}</span>` : '') + msg;
+
+      note.className = 'phu';
+      if (!state.errSubmitted) {
+        note.textContent = UX.t(
+          'Click the submit button above to see whether your typed input survives.',
+          'Bấm nút gửi ở trên để xem chữ bạn gõ có được giữ lại hay bị xoá trắng.'
+        );
+      } else if (!keepInput) {
+        note.textContent = UX.t(
+          'Submit failed and wiped the input. The user now has to retype from scratch.',
+          'Gửi thất bại và ô nhập vừa bị xoá trắng. Người dùng phải gõ lại từ đầu.'
+        );
+      } else {
+        note.textContent = UX.t(
+          'Submit failed, your typed text stayed intact, and focus returned to the field.',
+          'Gửi thất bại, chữ bạn gõ vẫn giữ nguyên và con trỏ đã quay lại đúng ô cần sửa.'
+        );
+      }
+    }
+
+    // Metrics
+    const mC = $('#m-contrast');
+    mC.textContent = fmt(cr, 2) + ':1';
+    mC.className = 'gia-tri ' + (crPass ? 'dat' : 'loi-chu');
+    $('#m-contrast-note').textContent = (crPass ? UX.t('Pass WCAG AA', 'Đạt WCAG AA') : UX.t('Fail AA (< 4.5:1)', 'Trượt AA (< 4,5:1)')) + ` (${fgHex})`;
+
+    const mL = $('#m-length');
+    if (validation.valid) {
+      mL.textContent = UX.t('No error', 'Không có lỗi');
+      mL.className = 'gia-tri dat';
+      $('#m-length-note').textContent = UX.t('Reset sample to measure error copy', 'Đặt lại mẫu để đo câu lỗi');
+    } else {
+      const msg = buildErrorMessage(validation);
+      const chars = msg.length;
+      const words = msg.trim().split(/\s+/).length;
+      mL.textContent = UX.t(`${fmt(chars)} ch · ${fmt(words)} w`, `${fmt(chars)} ký tự · ${fmt(words)} từ`);
+      mL.className = 'gia-tri ' + (chars <= 75 ? 'dat' : 'canh-bao');
+      $('#m-length-note').textContent = chars <= 75
+        ? UX.t('Scannable (<= 75 ch)', 'Đọc nhanh (<= 75 ký tự)')
+        : UX.t('Too long (> 75 ch)', 'Hơi dài (> 75 ký tự)');
+    }
+
+    const score = [noJargon, noBlame, hasNext, keepInput].filter(Boolean).length;
+    const mS = $('#m-score');
+    mS.textContent = `${fmt(score)} / ${fmt(4)}`;
+    mS.className = 'gia-tri ' + (score === 4 ? 'dat' : score >= 2 ? 'canh-bao' : 'loi-chu');
+    $('#m-score-note').textContent = score === 4
+      ? UX.t('Clear, calm, recoverable', 'Rõ ràng, trung tính, sửa được ngay')
+      : UX.t('Missing recovery rules', 'Còn thiếu quy tắc phục hồi');
+  }
+
+  // --- DATA FOR TAB 2: CONFIRMATIONS ---
+  const CFM_ACTIONS = {
+    archive: {
+      name: ['Sprint 12 meeting notes', 'Ghi chú họp Sprint 12'],
+      meta: ['Reversible · moves to Trash for 30 days', 'Hoàn tác được · chuyển vào Thùng rác 30 ngày'],
+      btn: ['Archive note', 'Lưu trữ ghi chú'],
+      best: 'undo',
+      reversible: true,
+      blast: 'low',
+      targetWord: 'sprint-12',
+      dlgTitle: ['Archive "Sprint 12 meeting notes"?', 'Lưu trữ "Ghi chú họp Sprint 12"?'],
+      dlgBody: ['You can restore this note from Trash within 30 days.', 'Bạn vẫn khôi phục được ghi chú này trong Thùng rác suốt 30 ngày.'],
+      safeBtn: ['Keep note', 'Giữ ghi chú'],
+      dangerBtn: ['Archive note', 'Lưu trữ ghi chú']
+    },
+    revoke: {
+      name: ['API key "prod-checkout"', 'Khoá API "prod-checkout"'],
+      meta: ['Irreversible · 1 service key', 'Không hoàn tác được · 1 khoá dịch vụ'],
+      btn: ['Revoke key', 'Thu hồi khoá'],
+      best: 'named',
+      reversible: false,
+      blast: 'medium',
+      targetWord: 'prod-checkout',
+      dlgTitle: ['Revoke API key "prod-checkout"?', 'Thu hồi khoá API "prod-checkout"?'],
+      dlgBody: ['Apps using this key lose access right away. You cannot undo this.', 'Ứng dụng dùng khoá này sẽ mất quyền truy cập ngay. Không thể hoàn tác.'],
+      safeBtn: ['Keep key', 'Giữ khoá'],
+      dangerBtn: ['Revoke key', 'Thu hồi khoá']
+    },
+    workspace: {
+      name: ['Workspace "acme-web"', 'Workspace "acme-web"'],
+      meta: ['Irreversible · affects 14 members and 1,240 tasks', 'Không hoàn tác được · ảnh hưởng 14 thành viên và 1.240 đầu việc'],
+      btn: ['Delete workspace', 'Xoá workspace'],
+      best: 'typed',
+      reversible: false,
+      blast: 'high',
+      targetWord: 'acme-web',
+      dlgTitle: ['Delete workspace "acme-web"?', 'Xoá vĩnh viễn workspace "acme-web"?'],
+      dlgBody: ['All 14 members lose access to 1,240 tasks immediately. This cannot be undone.', 'Cả 14 thành viên sẽ mất quyền truy cập 1.240 đầu việc ngay lập tức. Không thể hoàn tác.'],
+      safeBtn: ['Keep workspace', 'Giữ workspace'],
+      dangerBtn: ['Delete workspace', 'Xoá workspace']
+    }
+  };
+
+  function stopUndoTimer() {
+    if (state.cfmTimer) { clearInterval(state.cfmTimer); state.cfmTimer = null; }
+  }
+
+  function startUndoTimer() {
+    stopUndoTimer();
+    const act = CFM_ACTIONS[state.cfmAct];
+    state.cfmUndoLeft = 5.0;
+    state.cfmPaused = false;
+    $('#cfm-live').textContent = UX.t(
+      `${act.name[0]} removed. Undo available for 5 seconds.`,
+      `Đã gỡ ${act.name[1]}. Có thể hoàn tác trong 5 giây.`
+    );
+    updateToastText();
+    state.cfmTimer = setInterval(() => {
+      if (state.cfmPaused) return;
+      state.cfmUndoLeft = Math.max(0, state.cfmUndoLeft - 0.1);
+      updateToastCountdown();
+      if (state.cfmUndoLeft <= 0) {
+        stopUndoTimer();
+        $('#cfm-toast').hidden = true;
+      }
+    }, 100);
+  }
+
+  function updateToastText() {
+    const act = CFM_ACTIONS[state.cfmAct];
+    $('#cfm-toast-msg').textContent = UX.t(`${act.name[0]} removed`, `Đã gỡ ${act.name[1]}`);
+    updateToastCountdown();
+  }
+
+  function updateToastCountdown() {
+    $('#cfm-toast-cd').textContent = UX.t(
+      ` · Undo closes in ${fmt(state.cfmUndoLeft, 1)} s`,
+      ` · Hoàn tác đóng sau ${fmt(state.cfmUndoLeft, 1)} giây`
+    );
+  }
+
+  function renderCfm() {
+    const act = CFM_ACTIONS[state.cfmAct];
+    const pat = state.cfmPat;
+
+    $('#cfm-item-name').textContent = UX.t(act.name[0], act.name[1]);
+    $('#cfm-item-meta').textContent = UX.t(act.meta[0], act.meta[1]);
+    $('#cfm-item-row').classList.toggle('da-xoa', state.cfmDeleted);
+    $('#cfm-trigger-btn').textContent = UX.t(act.btn[0], act.btn[1]);
+    $('#cfm-trigger-btn').hidden = state.cfmDeleted;
+    $('#cfm-restore-btn').hidden = !state.cfmDeleted;
+
+    const dlg = $('#cfm-dialog');
+    dlg.hidden = !state.cfmDialogOpen;
+    if (state.cfmDialogOpen) {
+      const isGeneric = pat === 'generic';
+      const isTyped = pat === 'typed';
+      $('#cfm-dlg-title').textContent = isGeneric
+        ? UX.t('Confirm', 'Xác nhận')
+        : UX.t(act.dlgTitle[0], act.dlgTitle[1]);
+      $('#cfm-dlg-body').textContent = isGeneric
+        ? UX.t('Are you sure you want to continue?', 'Bạn có chắc muốn tiếp tục không?')
+        : UX.t(act.dlgBody[0], act.dlgBody[1]);
+      $('#cfm-typed-wrap').hidden = !isTyped;
+      $('#cfm-typed-label').textContent = UX.t(
+        `Type "${act.targetWord}" to unlock deletion`,
+        `Gõ "${act.targetWord}" để mở khoá nút xoá`
+      );
+      $('#cfm-cancel-btn').textContent = isGeneric ? UX.t('Cancel', 'Huỷ') : UX.t(act.safeBtn[0], act.safeBtn[1]);
+      $('#cfm-confirm-btn').textContent = isGeneric ? UX.t('OK', 'OK') : UX.t(act.dangerBtn[0], act.dangerBtn[1]);
+      $('#cfm-confirm-btn').disabled = isTyped && $('#cfm-typed-input').value.trim() !== act.targetWord;
+    }
+
+    if (!$('#cfm-toast').hidden) updateToastText();
+
+    // Sync active buttons
+    $$('#cfm-actions button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.act === state.cfmAct)));
+    $$('#cfm-patterns button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pat === state.cfmPat)));
+
+    // Metrics
+    const CFM_PAIR_FEEDBACK = {
+      archive: {
+        none: ['warn', ['Missing Undo toast', 'Thiếu thanh Hoàn tác'], ['Still in Trash for 30 days, but users must hunt to restore', 'Còn trong Thùng rác 30 ngày nhưng phải tìm để khôi phục']],
+        undo: ['ok', ['Matched to risk', 'Khớp mức rủi ro'], ['Fast and reversible with a 5-second Undo window', 'Nhanh và hoàn tác ngay trong cửa sổ 5 giây']],
+        generic: ['bad', ['Alert fatigue', 'Chai lì cảnh báo'], ['Generic "OK" trains autopilot clicks on safe actions', 'Nút "OK" chung chung gây bấm theo quán tính ở việc nhẹ']],
+        named: ['warn', ['Too much friction', 'Cản trở quá mức'], ['Modal interrupts a reversible note; Undo toast is faster', 'Modal cắt ngang việc hoàn tác được; thanh Hoàn tác nhanh hơn']],
+        typed: ['warn', ['Too much friction', 'Cản trở quá mức'], ['Typing a name to archive 1 note slows users needlessly', 'Bắt gõ tên chỉ để lưu trữ 1 ghi chú làm chậm vô ích']]
+      },
+      revoke: {
+        none: ['bad', ['Under-protected', 'Thiếu lớp bảo vệ'], ['One mis-click revokes the API key permanently', 'Một cú bấm nhầm sẽ thu hồi khoá API vĩnh viễn']],
+        undo: ['bad', ['Unsafe: cannot undo', 'Nguy hiểm: không hoàn tác được'], ['Key revocation is permanent; an Undo toast is misleading', 'Thu hồi khoá là vĩnh viễn, không thể chỉ dùng Undo']],
+        generic: ['bad', ['Alert fatigue', 'Chai lì cảnh báo'], ['Generic "OK" hides which key stops working', 'Nút "OK" chung chung không rõ khoá nào bị ngắt']],
+        named: ['ok', ['Matched to risk', 'Khớp mức rủi ro'], ['Named verb modal protects a permanent single-key action', 'Modal gọi tên bảo vệ vừa đủ cho thao tác vĩnh viễn 1 khoá']],
+        typed: ['warn', ['Too much friction', 'Hơi dư lớp cản'], ['Named verb modal is usually enough for a single key', 'Modal gọi tên thường đã đủ cho một khoá API']]
+      },
+      workspace: {
+        none: ['bad', ['Under-protected', 'Thiếu lớp bảo vệ'], ['One mis-click wipes tasks for all 14 members', 'Một cú bấm nhầm sẽ xoá việc của cả 14 thành viên']],
+        undo: ['bad', ['Unsafe: cannot undo', 'Nguy hiểm: không hoàn tác được'], ['Workspace deletion is permanent; Undo cannot restore it', 'Xoá workspace là vĩnh viễn, không thể dùng Undo']],
+        generic: ['bad', ['Alert fatigue', 'Chai lì cảnh báo'], ['Generic "OK" lets autopilot clicks wipe 14 members', 'Nút "OK" chung chung dễ bị bấm nhầm gây mất dữ liệu 14 người']],
+        named: ['bad', ['Under-protected', 'Chưa đủ lớp bảo vệ'], ['2 clicks is still too light for 14 members; require typed name', '2 cú bấm vẫn nhẹ cho 14 thành viên; nên bắt gõ lại tên']],
+        typed: ['ok', ['Matched to risk', 'Khớp mức rủi ro'], ['Typed-name guard blocks accidental multi-user loss', 'Bắt gõ lại tên chặn xoá nhầm ảnh hưởng nhiều người']]
+      }
+    };
+    const [matchStatus, mTitlePair, mNotePair] = CFM_PAIR_FEEDBACK[state.cfmAct][pat];
+    const matchText = UX.t(mTitlePair[0], mTitlePair[1]);
+    const matchNote = UX.t(mNotePair[0], mNotePair[1]);
+
+    const mM = $('#m-cfm-match');
+    mM.textContent = matchText;
+    mM.className = 'gia-tri ' + (matchStatus === 'ok' ? 'dat' : matchStatus === 'warn' ? 'canh-bao' : 'loi-chu');
+    $('#m-cfm-note').textContent = matchNote;
+
+    const clearLabels = pat === 'named' || pat === 'typed' || pat === 'undo';
+    const mL = $('#m-cfm-label');
+    mL.textContent = pat === 'generic'
+      ? UX.t('Vague (Cancel / OK)', 'Mơ hồ (Huỷ / OK)')
+      : pat === 'none'
+        ? UX.t('No follow-up', 'Không có bước nối')
+        : UX.t('Specific verb', 'Động từ cụ thể');
+    mL.className = 'gia-tri ' + (clearLabels ? 'dat' : 'loi-chu');
+    $('#m-cfm-label-note').textContent = clearLabels
+      ? UX.t('Outcome is clear without re-reading', 'Nhìn nút là biết ngay kết quả')
+      : UX.t('Forces guesswork or misses safety', 'Phải đoán hoặc thiếu an toàn');
+
+    const stepsMap = {
+      none: act.reversible
+        ? [UX.t('1 click (in Trash)', '1 cú bấm (vào Thùng rác)'), UX.t('Recoverable only by opening Trash', 'Chỉ khôi phục được khi mở Thùng rác'), 'canh-bao']
+        : [UX.t('1 click', '1 cú bấm'), UX.t('Immediate permanent loss on mis-tap', 'Chạm nhầm là mất vĩnh viễn ngay'), 'loi-chu'],
+      undo: [act.reversible ? UX.t('5 s grace', '5 giây hoàn tác') : UX.t('1 click', '1 cú bấm'),
+             act.reversible ? UX.t('Recoverable in one tap', 'Khôi phục bằng một bấm') : UX.t('Cannot actually undo', 'Thật ra không hoàn tác được'),
+             act.reversible ? 'dat' : 'loi-chu'],
+      generic: [UX.t('2 fast clicks', '2 bấm theo quán tính'), UX.t('Easy to click through', 'Dễ bấm xuyên qua'), 'canh-bao'],
+      named: [UX.t('2 deliberate clicks', '2 bấm có chủ đích'), UX.t('Focus starts on safe button', 'Focus đặt ở nút an toàn'), 'dat'],
+      typed: [UX.t(`${fmt(act.targetWord.length + 2)} inputs`, `${fmt(act.targetWord.length + 2)} thao tác`), UX.t('Blocks accidental deletion', 'Chặn hoàn toàn xoá nhầm'), 'dat']
+    };
+    const [stVal, stNote, stCls] = stepsMap[pat];
+    const mS = $('#m-cfm-steps');
+    mS.textContent = stVal;
+    mS.className = 'gia-tri ' + stCls;
+    $('#m-cfm-steps-note').textContent = stNote;
+  }
+
+  // --- DATA FOR TAB 3: EMPTY STATES ---
+  const EMP_DATA = {
+    first: {
+      title: ['No invoices yet', 'Chưa có hoá đơn nào'],
+      body: ['Create your first invoice to track paid and overdue client balances in one place.', 'Tạo hoá đơn đầu tiên để theo dõi khoản đã thu và quá hạn ở cùng một chỗ.'],
+      cta: ['Create first invoice', 'Tạo hoá đơn đầu tiên'],
+      resolvedRow: ['INV-001 · Design sprint deposit · ' + '1,190,000 VND', 'INV-001 · Tạm ứng dự án · ' + '1.190.000 đ'],
+      needsAction: true
+    },
+    filter: {
+      title: ['No invoices match "q3-report"', 'Không có hoá đơn nào khớp "q3-report"'],
+      body: ['Check the spelling or clear the 2 active status filters to view all 18 invoices.', 'Kiểm tra chính tả hoặc gỡ 2 bộ lọc đang bật để xem cả 18 hoá đơn.'],
+      cta: ['Clear 2 filters', 'Gỡ 2 bộ lọc'],
+      resolvedRow: ['Showing 3 of 18 invoices (filters cleared)', 'Đang hiện 3 trong 18 hoá đơn (đã gỡ bộ lọc)'],
+      needsAction: true
+    },
+    done: {
+      title: ['All caught up', 'Bạn đã xem hết thông báo'],
+      body: ['No unread alerts right now, and new mentions or review requests will appear here.', 'Chưa có thông báo mới, và lượt nhắc tên hay yêu cầu duyệt sẽ hiện ở đây.'],
+      cta: null,
+      resolvedRow: null,
+      needsAction: false
+    },
+    apierr: {
+      title: ['Could not load your invoices', 'Chưa tải được danh sách hoá đơn'],
+      body: ['A temporary server hiccup stopped the list from loading, but your invoices are safe.', 'Máy chủ đang tạm gián đoạn nên chưa tải được, nhưng hoá đơn vẫn an toàn.'],
+      cta: ['Try again', 'Thử lại'],
+      resolvedRow: ['Reconnected · Loaded 18 invoices safely', 'Đã kết nối lại · Tải thành công 18 hoá đơn'],
+      needsAction: true
+    }
+  };
+
+  function renderEmp() {
+    const d = EMP_DATA[state.empType];
+    const explain = $('#emp-explain').checked;
+    const hasAct = $('#emp-action').checked;
+    const sepErr = $('#emp-sep-err').checked;
+    const stage = $('#emp-stage');
+    const pretendEmpty = state.empType === 'apierr' && !sepErr;
+    const src = pretendEmpty ? EMP_DATA.first : d;
+
+    $$('#emp-types button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.emp === state.empType)));
+
+    if (state.empResolved && src.resolvedRow) {
+      const rowText = (state.empType === 'first' || pretendEmpty)
+        ? UX.t(`INV-001 · Design sprint deposit · ${fmt(1190000)} VND`, `INV-001 · Tạm ứng dự án · ${fmt(1190000)} đ`)
+        : UX.t(src.resolvedRow[0], src.resolvedRow[1]);
+      stage.innerHTML = `
+        <div class="muc-ds">
+          <span>${rowText}</span>
+          <button type="button" id="emp-back-empty">${UX.t('Reset to empty', 'Quay về rỗng')}</button>
+        </div>`;
+      $('#emp-back-empty').addEventListener('click', () => { state.empResolved = false; renderEmp(); });
+    } else {
+      const head = explain ? UX.t(src.title[0], src.title[1]) : UX.t('No data', 'Không có dữ liệu');
+      const body = explain ? UX.t(src.body[0], src.body[1]) : '';
+      const showBtn = hasAct && src.cta;
+      stage.innerHTML = `
+        <div class="khung-rong">
+          <h3>${head}</h3>
+          ${body ? `<p>${body}</p>` : ''}
+          ${showBtn ? `<button type="button" class="chinh" id="emp-cta-btn">${UX.t(src.cta[0], src.cta[1])}</button>` : ''}
+        </div>`;
+      if (showBtn) {
+        $('#emp-cta-btn').addEventListener('click', () => { state.empResolved = true; renderEmp(); });
+      }
+    }
+
+    // Metrics
+    const deadEnd = d.needsAction && !hasAct;
+    const mD = $('#m-emp-dead');
+    mD.textContent = deadEnd ? UX.t('Dead end', 'Ngõ cụt') : UX.t('Actionable', 'Có lối đi tiếp');
+    mD.className = 'gia-tri ' + (deadEnd ? 'loi-chu' : 'dat');
+    $('#m-emp-dead-note').textContent = deadEnd
+      ? UX.t('0 actions to move forward', '0 nút để người dùng đi tiếp')
+      : d.needsAction
+        ? UX.t('1 focused primary action', '1 hành động chính rõ ràng')
+        : UX.t('Calm completion, no forced CTA', 'Hoàn thành gọn, không ép bấm');
+
+    const activeHead = explain ? UX.t((state.empType === 'apierr' && !sepErr ? EMP_DATA.first : d).title[0], (state.empType === 'apierr' && !sepErr ? EMP_DATA.first : d).title[1]) : UX.t('No data', 'Không có dữ liệu');
+    const activeBody = explain ? UX.t((state.empType === 'apierr' && !sepErr ? EMP_DATA.first : d).body[0], (state.empType === 'apierr' && !sepErr ? EMP_DATA.first : d).body[1]) : '';
+    const totalWords = (activeHead + ' ' + activeBody).trim().split(/\s+/).length;
+    const mL = $('#m-emp-len');
+    mL.textContent = UX.t(`${fmt(totalWords)} words`, `${fmt(totalWords)} từ`);
+    mL.className = 'gia-tri ' + (explain && totalWords <= 28 ? 'dat' : 'canh-bao');
+    $('#m-emp-len-note').textContent = explain
+      ? UX.t('Concise headline + 1 sentence', 'Tiêu đề gọn + 1 câu giải thích')
+      : UX.t('Too vague to explain why', 'Quá mơ hồ, không rõ lý do');
+
+    const truthful = !(state.empType === 'apierr' && !sepErr) && explain;
+    const mT = $('#m-emp-truth');
+    mT.textContent = truthful ? UX.t('Accurate', 'Đúng bản chất') : UX.t('Misleading', 'Gây hiểu nhầm');
+    mT.className = 'gia-tri ' + (truthful ? 'dat' : 'loi-chu');
+    $('#m-emp-truth-note').textContent = state.empType === 'apierr' && !sepErr
+      ? UX.t('Tells user data is gone during outage', 'Báo trống dữ liệu khi máy chủ đang lỗi')
+      : truthful
+        ? UX.t('Matches real system state', 'Khớp trạng thái thật của hệ thống')
+        : UX.t('Hides the real cause', 'Giấu mất lý do thật');
+  }
+
+  // --- CHALLENGE QUIZ ---
+  const QUIZ = [
+    {
+      id: 'q1',
+      q: [
+        '1. A signup form receives a 7-character password when 8 are required. Which inline error is best?',
+        '1. Form đăng ký nhận mật khẩu 7 ký tự trong khi yêu cầu tối thiểu 8. Câu lỗi nội tuyến nào tốt nhất?'
+      ],
+      opts: [
+        ['Error 422: Invalid password length.', 'Error 422: Độ dài mật khẩu không hợp lệ.'],
+        ['You forgot to enter a valid password!', 'Bạn quên nhập mật khẩu hợp lệ rồi!'],
+        ['Password needs at least 8 characters. Add 1 more.', 'Mật khẩu cần ít nhất 8 ký tự. Hãy thêm 1 ký tự nữa.']
+      ],
+      ans: 2,
+      why: [
+        'It states the rule in plain words, skips blaming language and HTTP codes, and gives an exact next step.',
+        'Câu này nói rõ quy tắc bằng lời thường, không đổ lỗi hay lộ mã HTTP, và chỉ đúng việc cần làm tiếp.'
+      ]
+    },
+    {
+      id: 'q2',
+      q: [
+        '2. A user clicks Archive on one note (moved to Trash for 30 days). Which pattern avoids alert fatigue?',
+        '2. Người dùng bấm Lưu trữ một ghi chú (chuyển vào Thùng rác 30 ngày). Mẫu nào tránh chai lì cảnh báo?'
+      ],
+      opts: [
+        ['Archive right away and show a 6-second Undo toast.', 'Lưu trữ ngay và hiện thanh Hoàn tác trong 6 giây.'],
+        ['Open a modal asking "Are you sure? [Cancel] [OK]".', 'Mở modal hỏi "Bạn có chắc không? [Huỷ] [OK]".'],
+        ['Ask the user to type the note title before archiving.', 'Bắt người dùng gõ lại tiêu đề ghi chú trước khi lưu trữ.']
+      ],
+      ans: 0,
+      why: [
+        'Reversible, low-risk actions should run immediately with a clear Undo window instead of interrupting flow.',
+        'Hành động hoàn tác được và rủi ro thấp nên chạy ngay kèm nút Hoàn tác thay vì chặn ngang luồng làm việc.'
+      ]
+    },
+    {
+      id: 'q3',
+      q: [
+        '3. A dialog asks whether to cancel an active Pro plan. Which button pair is clearest?',
+        '3. Hộp thoại xác nhận việc huỷ gói Pro đang dùng. Cặp nút nào rõ ràng nhất?'
+      ],
+      opts: [
+        ['Cancel / Cancel subscription', 'Huỷ / Huỷ gói Pro'],
+        ['No / Yes', 'Không / Có'],
+        ['Keep Pro plan / Cancel Pro plan', 'Giữ gói Pro / Huỷ gói Pro']
+      ],
+      ans: 2,
+      why: [
+        'Specific verb pairs eliminate the double-Cancel trap and make both outcomes unmistakable.',
+        'Cặp động từ cụ thể tránh bẫy hai nút đều có chữ "Huỷ" và giúp đọc nút là hiểu ngay hậu quả.'
+      ]
+    },
+    {
+      id: 'q4',
+      q: [
+        '4. The orders API returns HTTP 503 during a brief outage. What should the orders list show?',
+        '4. API đơn hàng trả lỗi 503 khi máy chủ gặp sự cố ngắn. Danh sách đơn hàng nên hiện gì?'
+      ],
+      opts: [
+        ['"You have no orders yet." + "Shop now" button.', '"Bạn chưa có đơn hàng nào." + nút "Mua ngay".'],
+        ['"Could not load your orders right now." + "Try again" button.', '"Chưa tải được đơn hàng lúc này." + nút "Thử lại".'],
+        ['A blank white box until the user refreshes the browser.', 'Một khoảng trắng cho tới khi người dùng tự tải lại trang.']
+      ],
+      ans: 1,
+      why: [
+        'Never treat a failed fetch as an empty account; reassure the user and offer a one-click Retry.',
+        'Không bao giờ gộp lỗi tải vào trạng thái chưa có dữ liệu; cần báo rõ chưa tải được và cho nút Thử lại.'
+      ]
+    }
+  ];
+
+  function renderQuiz() {
+    const wrap = $('#quiz-list');
+    wrap.innerHTML = QUIZ.map((item) => {
+      const chosen = state.quizAns[item.id];
+      const optsHtml = item.opts.map((o, idx) => `
+        <label>
+          <input type="radio" name="${item.id}" value="${idx}" ${chosen === idx ? 'checked' : ''}>
+          <span>${UX.t(o[0], o[1])}</span>
+        </label>`).join('');
+      let fb = '';
+      if (state.quizGraded) {
+        const right = chosen === item.ans;
+        fb = `<p class="giai-thich ${right ? 'dat' : 'loi-chu'}"><strong>${
+          right ? UX.t('Correct:', 'Đúng:') : UX.t('Not quite:', 'Chưa đúng:')
+        }</strong> ${UX.t(item.why[0], item.why[1])}</p>`;
+      }
+      return `<div class="cau-hoi"><p>${UX.t(item.q[0], item.q[1])}</p><div class="lua-chon">${optsHtml}</div>${fb}</div>`;
+    }).join('');
+
+    $$('#quiz-list input[type=radio]').forEach((r) => {
+      r.addEventListener('change', (e) => {
+        state.quizAns[e.target.name] = Number(e.target.value);
+      });
+    });
+
+    const res = $('#quiz-result');
+    if (!state.quizGraded) {
+      res.hidden = true;
+    } else {
+      const correct = QUIZ.filter((it) => state.quizAns[it.id] === it.ans).length;
+      const pct = Math.round((correct / QUIZ.length) * 100);
+      res.hidden = false;
+      res.className = 'ket' + (correct === QUIZ.length ? '' : correct >= 2 ? ' luu-y' : ' hong');
+      res.textContent = UX.t(
+        `Score: ${fmt(correct)} / ${fmt(QUIZ.length)} (${fmt(pct)}%). ${correct === QUIZ.length ? 'All four patterns nailed.' : 'Review the explanations above and try again.'}`,
+        `Kết quả: ${fmt(correct)} / ${fmt(QUIZ.length)} (${fmt(pct)}%). ${correct === QUIZ.length ? 'Bạn nắm chắc cả bốn tình huống rồi.' : 'Xem lại giải thích phía trên rồi thử lại nhé.'}`
+      );
+    }
+  }
+
+  // --- PRESETS & NAVIGATION ---
+  function applyPreset(mode) {
+    state.preset = mode;
+    $('#preset-hong').setAttribute('aria-pressed', String(mode === 'hong'));
+    $('#preset-sua').setAttribute('aria-pressed', String(mode === 'sua'));
+    const good = mode === 'sua';
+
+    // Tab 1
+    $('#opt-no-jargon').checked = good;
+    $('#opt-no-blame').checked = good;
+    $('#opt-next-step').checked = good;
+    $('#opt-keep-input').checked = good;
+    $('#opt-aa-color').checked = good;
+    state.errSubmitted = false;
+    state.errValue = ERR_SCENARIOS[state.errSc].sample;
+
+    // Tab 2
+    stopUndoTimer();
+    $('#cfm-toast').hidden = true;
+    state.cfmDeleted = false;
+    state.cfmDialogOpen = !good ? true : (state.cfmAct !== 'archive');
+    state.cfmPat = good ? CFM_ACTIONS[state.cfmAct].best : (state.cfmAct === 'archive' ? 'generic' : 'none');
+    if (state.cfmPat === 'none') state.cfmDialogOpen = false;
+    $('#cfm-typed-input').value = '';
+
+    // Tab 3
+    $('#emp-explain').checked = good;
+    $('#emp-action').checked = good;
+    $('#emp-sep-err').checked = good;
+    state.empResolved = false;
+
+    renderAll();
+  }
+
+  function switchTab(t) {
+    state.tab = t;
+    ['err', 'cfm', 'emp'].forEach((k) => {
+      const btn = $('#tab-' + k);
+      const active = k === t;
+      btn.setAttribute('aria-selected', String(active));
+      btn.setAttribute('aria-pressed', String(active));
+      $('#panel-' + k).hidden = !active;
+    });
+    renderAll();
+  }
+
+  function renderAll() {
+    renderErr();
+    renderCfm();
+    renderEmp();
+    renderQuiz();
+  }
+
+  // --- EVENTS ---
+  $('#tab-err').addEventListener('click', () => switchTab('err'));
+  $('#tab-cfm').addEventListener('click', () => switchTab('cfm'));
+  $('#tab-emp').addEventListener('click', () => switchTab('emp'));
+  $('#preset-hong').addEventListener('click', () => applyPreset('hong'));
+  $('#preset-sua').addEventListener('click', () => applyPreset('sua'));
+
+  $$('#err-scenarios button').forEach((b) => b.addEventListener('click', () => {
+    state.errSc = b.dataset.sc;
+    state.errValue = ERR_SCENARIOS[state.errSc].sample;
+    state.errSubmitted = false;
+    $$('#err-scenarios button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    renderErr();
+  }));
+  ['#opt-no-jargon', '#opt-no-blame', '#opt-next-step', '#opt-aa-color'].forEach((sel) => {
+    $(sel).addEventListener('change', renderErr);
+  });
+  $('#opt-keep-input').addEventListener('change', () => {
+    state.errSubmitted = false;
+    renderErr();
+  });
+  $('#err-field-input').addEventListener('input', (e) => {
+    state.errValue = e.target.value;
+    state.errSubmitted = false;
+    renderErr();
+  });
+  $('#err-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const validation = validateErr(state.errSc, state.errValue);
+    state.errSubmitted = true;
+    if (!validation.valid) {
+      if (!$('#opt-keep-input').checked) {
+        state.errValue = '';
+        $('#err-field-input').value = '';
+      }
+      $('#err-field-input').focus();
+    }
+    renderErr();
+  });
+  $('#err-reset-btn').addEventListener('click', () => {
+    state.errValue = ERR_SCENARIOS[state.errSc].sample;
+    state.errSubmitted = false;
+    renderErr();
+  });
+
+  $$('#cfm-actions button').forEach((b) => b.addEventListener('click', () => {
+    state.cfmAct = b.dataset.act;
+    state.cfmDeleted = false;
+    stopUndoTimer();
+    $('#cfm-toast').hidden = true;
+    state.cfmPat = state.preset === 'sua' ? CFM_ACTIONS[state.cfmAct].best : (state.cfmAct === 'archive' ? 'generic' : 'none');
+    state.cfmDialogOpen = state.cfmPat === 'generic' || state.cfmPat === 'named' || state.cfmPat === 'typed';
+    $('#cfm-typed-input').value = '';
+    renderCfm();
+  }));
+  $$('#cfm-patterns button').forEach((b) => b.addEventListener('click', () => {
+    state.cfmPat = b.dataset.pat;
+    state.cfmDeleted = false;
+    stopUndoTimer();
+    $('#cfm-toast').hidden = true;
+    state.cfmDialogOpen = state.cfmPat === 'generic' || state.cfmPat === 'named' || state.cfmPat === 'typed';
+    $('#cfm-typed-input').value = '';
+    renderCfm();
+  }));
+  $('#cfm-trigger-btn').addEventListener('click', () => {
+    if (state.cfmPat === 'none') {
+      state.cfmDeleted = true;
+      state.cfmDialogOpen = false;
+      renderCfm();
+    } else if (state.cfmPat === 'undo') {
+      state.cfmDeleted = true;
+      state.cfmDialogOpen = false;
+      $('#cfm-toast').hidden = false;
+      startUndoTimer();
+      renderCfm();
+    } else {
+      state.cfmDialogOpen = true;
+      $('#cfm-typed-input').value = '';
+      renderCfm();
+      (state.cfmPat === 'generic' ? $('#cfm-confirm-btn') : $('#cfm-cancel-btn')).focus();
+    }
+  });
+  $('#cfm-cancel-btn').addEventListener('click', () => {
+    state.cfmDialogOpen = false;
+    renderCfm();
+    $('#cfm-trigger-btn').focus();
+  });
+  $('#cfm-confirm-btn').addEventListener('click', () => {
+    state.cfmDeleted = true;
+    state.cfmDialogOpen = false;
+    renderCfm();
+  });
+  $('#cfm-typed-input').addEventListener('input', renderCfm);
+  $('#cfm-undo-btn').addEventListener('click', () => {
+    stopUndoTimer();
+    const act = CFM_ACTIONS[state.cfmAct];
+    $('#cfm-toast').hidden = true;
+    state.cfmDeleted = false;
+    $('#cfm-live').textContent = UX.t(`${act.name[0]} restored.`, `Đã khôi phục ${act.name[1]}.`);
+    renderCfm();
+  });
+  $('#cfm-toast').addEventListener('mouseenter', () => { state.cfmPaused = true; });
+  $('#cfm-toast').addEventListener('mouseleave', () => { state.cfmPaused = false; });
+  $('#cfm-toast').addEventListener('focusin', () => { state.cfmPaused = true; });
+  $('#cfm-toast').addEventListener('focusout', () => { state.cfmPaused = false; });
+  $('#cfm-restore-btn').addEventListener('click', () => {
+    stopUndoTimer();
+    $('#cfm-toast').hidden = true;
+    state.cfmDeleted = false;
+    renderCfm();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && state.tab === 'cfm' && state.cfmDialogOpen) {
+      state.cfmDialogOpen = false;
+      renderCfm();
+      $('#cfm-trigger-btn').focus();
+    }
+  });
+
+  $$('#emp-types button').forEach((b) => b.addEventListener('click', () => {
+    state.empType = b.dataset.emp;
+    state.empResolved = false;
+    renderEmp();
+  }));
+  ['#emp-explain', '#emp-action', '#emp-sep-err'].forEach((sel) => {
+    $(sel).addEventListener('change', () => { state.empResolved = false; renderEmp(); });
+  });
+
+  $('#quiz-grade').addEventListener('click', () => { state.quizGraded = true; renderQuiz(); });
+  $('#quiz-reset').addEventListener('click', () => { state.quizAns = {}; state.quizGraded = false; renderQuiz(); });
+
+  darkMQ.addEventListener('change', renderAll);
+  UX.khiDoiTieng(renderAll);
+  addEventListener('DOMContentLoaded', () => applyPreset('sua'));
+})();
+</script>
+</body>
+</html>

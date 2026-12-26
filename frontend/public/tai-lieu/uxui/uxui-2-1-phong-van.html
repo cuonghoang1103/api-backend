@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô phỏng: Phỏng vấn người dùng không bị nói dối</title>
+<meta name="tieu-de-en" content="Simulator: User interviews that do not lie">
+<meta name="tieu-de-vi" content="Mô phỏng: Phỏng vấn người dùng không bị nói dối">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.phu-dau{margin-bottom:var(--s4);color:var(--phu)}
+.san-dau{margin-top:0}
+.buoc-mo-ta{font-size:var(--c1);margin-bottom:var(--s2)}
+.nhan-nhap{font-size:var(--c1)}
+.thanh-cham{margin-top:var(--s4);margin-bottom:var(--s3)}
+.thanh-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:start;margin:0 0 var(--s4)}
+.sim-grid{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+@media (max-width:840px){.sim-grid{grid-template-columns:minmax(0,1fr)}}
+.cot-phai{border-left:1px solid var(--ke);padding-left:var(--s5);min-width:0}
+@media (max-width:840px){.cot-phai{border-left:0;border-top:1px solid var(--ke);padding-left:0;padding-top:var(--s4)}}
+.cot-trai{min-width:0}
+.buoc-nav{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s3);align-items:start}
+.buoc-nav button{padding:0 var(--s3);font-size:var(--c1)}
+.chon-cau{display:grid;gap:var(--s2);margin:0 0 var(--s4)}
+.chon-cau button{text-align:left;padding:var(--s3) var(--s4);line-height:1.45;height:auto;white-space:normal}
+.cau-nhan{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;opacity:.82;margin-bottom:2px}
+.hoi-thoai{border-top:1px solid var(--ke);padding-top:var(--s3);display:grid;gap:var(--s3)}
+.luot{padding-bottom:var(--s3);border-bottom:1px solid var(--ke)}
+.luot:last-child{border-bottom:0;padding-bottom:0}
+.luot-dau{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:space-between;align-items:baseline;font-size:var(--c1);color:var(--phu);margin-bottom:var(--s1)}
+.luot p{margin:0 0 var(--s1);max-width:none;overflow-wrap:break-word}
+.luot p:last-child{margin-bottom:0}
+.vai{font-weight:650;color:var(--chu)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--nhan-nen);color:var(--nhan)}
+.tag.xau-tag{background:var(--canh-nen);color:var(--canh)}
+.tag.luu-tag{background:var(--vang-nen);color:var(--vang)}
+.chi-so{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4);margin:0 0 var(--s4)}
+.chi-so-muc{padding-top:var(--s2);border-top:1px solid var(--ke);min-width:0}
+.chi-so-nhan{font-size:var(--c1);color:var(--phu);margin-bottom:2px}
+.chi-so-gia{font-size:var(--c4);line-height:1.2}
+.chi-so-gia.tot{color:var(--nhan)}
+.chi-so-gia.xau-gia{color:var(--canh)}
+.thanh-do-wrap{margin:0 0 var(--s4)}
+.thanh-do-dau{display:flex;justify-content:space-between;gap:var(--s2);font-size:var(--c1);margin-bottom:var(--s1)}
+.thanh-do{position:relative;height:12px;border-radius:6px;background:var(--ma);overflow:hidden}
+.thanh-do-fill{height:100%;background:var(--nhan);transition:width .2s ease}
+.thanh-do-fill.vuot{background:var(--canh)}
+.moc-30{position:absolute;top:0;bottom:0;left:30%;width:2px;background:var(--chu);opacity:.65}
+.moc-chu{font-size:12px;color:var(--phu);margin-top:var(--s1)}
+.dong-thoi-gian{display:grid;gap:var(--s2);margin:0 0 var(--s4);padding-top:var(--s3);border-top:1px solid var(--ke);font-size:var(--c1)}
+.dong-tg{display:flex;justify-content:space-between;gap:var(--s2)}
+.soat-form{display:grid;gap:var(--s3);margin:0 0 var(--s3)}
+.soat-form input[type=text]{width:100%;min-width:0}
+.soat-mau{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:start}
+.soat-mau button{font-size:var(--c1);padding:0 var(--s3)}
+.soat-ket{display:grid;gap:var(--s2);padding-top:var(--s3);border-top:1px solid var(--ke)}
+.thu-thach{display:grid;gap:var(--s4)}
+.cau-hoi{padding-top:var(--s4);border-top:1px solid var(--ke)}
+.cau-hoi:first-child{padding-top:0;border-top:0}
+.cau-hoi legend{font-weight:600;margin-bottom:var(--s2);padding:0}
+.cau-hoi fieldset{border:0;margin:0;padding:0;min-width:0}
+.lua-chon{display:grid;gap:var(--s2)}
+.lua-chon label{display:flex;gap:var(--s3);align-items:center;min-height:44px;padding:var(--s2) var(--s3);border:1px solid var(--ke);border-radius:8px;cursor:pointer;line-height:1.4}
+.lua-chon label:hover{border-color:var(--nhan)}
+.lua-chon input[type=radio]{width:18px;height:18px;margin:0;accent-color:var(--nhan);flex-shrink:0}
+.giai-thich{margin-top:var(--s2);font-size:var(--c1);color:var(--phu)}
+.giai-thich.dung{color:var(--nhan)}
+.giai-thich.sai{color:var(--canh)}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-1-phong-van"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+<h1><span data-en>User interview simulator: polite lies vs real facts</span><span data-vi>Mô phỏng phỏng vấn: lời khen xã giao so với sự thật</span></h1>
+<p class="phu-dau"><span data-en>Compare a broken 20-minute interview against a Mom Test script, watch talk ratio and fact counts update live, lint your own questions, and pass the 5-scenario check.</span><span data-vi>So trực tiếp buổi phỏng vấn 20 phút hỏng với kịch bản The Mom Test, xem tỉ lệ nói và số dữ kiện đổi ngay lập tức, tự soát câu hỏi của bạn và vượt qua bài kiểm 5 tình huống.</span></p>
+
+<section class="san" aria-labelledby="tieu-de-sim">
+  <h2 id="tieu-de-sim" class="san-dau"><span data-en>1. Live 20-minute interview with Linh (3rd-year student)</span><span data-vi>1. Phỏng vấn 20 phút với Linh (sinh viên năm ba)</span></h2>
+  <div class="thanh-nut" role="group" aria-label="Presets">
+    <button type="button" id="btn-hong"><span data-en>Load broken interview</span><span data-vi>Nạp phỏng vấn hỏng</span></button>
+    <button type="button" id="btn-tot"><span data-en>Load Mom Test interview</span><span data-vi>Nạp phỏng vấn The Mom Test</span></button>
+    <button type="button" id="btn-step-prev"><span data-en>Previous stage</span><span data-vi>Giai đoạn trước</span></button>
+    <button type="button" id="btn-step-next"><span data-en>Next stage</span><span data-vi>Giai đoạn sau</span></button>
+  </div>
+
+  <div class="sim-grid">
+    <div class="cot-trai">
+      <div class="buoc-nav" id="buoc-nav" role="tablist"></div>
+      <div id="huong-dan-buoc" class="phu buoc-mo-ta"></div>
+      <div class="chon-cau" id="chon-cau"></div>
+      <div class="hoi-thoai" id="hoi-thoai" aria-live="polite"></div>
+    </div>
+
+    <div class="cot-phai">
+      <div class="chi-so">
+        <div class="chi-so-muc">
+          <div class="chi-so-nhan"><span data-en>Interviewer talk share</span><span data-vi>Tỉ lệ nói của bạn</span></div>
+          <div class="chi-so-gia so" id="m-talk">0%</div>
+        </div>
+        <div class="chi-so-muc">
+          <div class="chi-so-nhan"><span data-en>Evidence score</span><span data-vi>Điểm bằng chứng</span></div>
+          <div class="chi-so-gia so" id="m-score">0</div>
+        </div>
+        <div class="chi-so-muc">
+          <div class="chi-so-nhan"><span data-en>Verifiable past facts</span><span data-vi>Dữ kiện quá khứ thật</span></div>
+          <div class="chi-so-gia so" id="m-facts">0</div>
+        </div>
+        <div class="chi-so-muc">
+          <div class="chi-so-nhan"><span data-en>Polite praise / guesses</span><span data-vi>Lời khen / suy đoán</span></div>
+          <div class="chi-so-gia so" id="m-lies">0</div>
+        </div>
+      </div>
+
+      <div class="thanh-do-wrap">
+        <div class="thanh-do-dau">
+          <span><span data-en>Talk-to-listen split</span><span data-vi>Tỉ lệ nói và nghe</span></span>
+          <span class="so" id="m-words">0 / 0</span>
+        </div>
+        <div class="thanh-do" role="img" aria-label="Talk ratio bar">
+          <div class="thanh-do-fill" id="bar-talk" style="width:0%"></div>
+          <div class="moc-30" title="30%"></div>
+        </div>
+        <div class="moc-chu" id="moc-chu"></div>
+      </div>
+
+      <div class="dong-thoi-gian" id="tg-bang"></div>
+      <div class="ket" id="ket-sim" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-soat">
+  <h2 id="tieu-de-soat"><span data-en>2. Question linter: test your own interview prompt</span><span data-vi>2. Bộ soát câu hỏi: kiểm thử câu hỏi của chính bạn</span></h2>
+  <p class="phu"><span data-en>Type any English or Vietnamese interview question below, or load a sample to see how future traps, praise fishing, and past anchors affect the score.</span><span data-vi>Gõ bất kỳ câu hỏi tiếng Việt hoặc tiếng Anh nào bên dưới, hoặc bấm mẫu sẵn để xem bẫy tương lai, câu xin khen và neo quá khứ ảnh hưởng điểm số ra sao.</span></p>
+  <div class="soat-form">
+    <div class="soat-mau" id="soat-mau"></div>
+    <label for="o-cau-hoi" class="phu nhan-nhap"><span data-en>Your interview question</span><span data-vi>Câu hỏi phỏng vấn của bạn</span></label>
+    <input id="o-cau-hoi" type="text" autocomplete="off">
+  </div>
+  <div class="soat-ket" id="soat-ket" aria-live="polite"></div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-quiz">
+  <h2 id="tieu-de-quiz"><span data-en>3. Quick challenge: five real interview moments</span><span data-vi>3. Thử thách nhanh: năm tình huống phỏng vấn thật</span></h2>
+  <p class="phu"><span data-en>Pick the best interviewer move in each situation. Pass at 4 out of 5.</span><span data-vi>Chọn cách xử lý tốt nhất của người phỏng vấn trong từng tình huống. Đạt từ 4 trên 5 câu.</span></p>
+  <div class="thu-thach" id="thu-thach"></div>
+  <div class="thanh-nut thanh-cham">
+    <button type="button" class="chinh" id="btn-cham"><span data-en>Grade my answers</span><span data-vi>Chấm điểm</span></button>
+    <button type="button" id="btn-lam-lai"><span data-en>Reset challenge</span><span data-vi>Làm lại</span></button>
+  </div>
+  <div class="ket" id="ket-quiz" hidden role="status"></div>
+</section>
+</main>
+<script>
+(() => {
+  const STAGES = [
+    {
+      id: 'consent',
+      min: 2,
+      slotEn: '0–2 min',
+      slotVi: '0–2 phút',
+      goalEn: 'Stage 1 (Consent): set expectations and ask recording permission before anything else.',
+      goalVi: 'Giai đoạn 1 (Xin phép): đặt kỳ vọng rõ và xin phép ghi âm trước khi bắt đầu.',
+      options: [
+        {
+          kind: 'bad',
+          labelEn: 'Skip consent & pitch app',
+          labelVi: 'Bỏ xin phép, giới thiệu app ngay',
+          askEn: 'Hey Linh! I am building a smart student deadline app with React and AI reminders, and I want to show you my idea so you can tell me if you like it. Let me hit record quickly so I do not miss your feedback.',
+          askVi: 'Chào Linh! Mình đang code một app nhắc deadline cho sinh viên bằng React có cả AI nhắc học, mình muốn khoe ý tưởng để bạn xem có thích không. Mình bấm ghi âm luôn nha cho khỏi sót góp ý.',
+          replyEn: 'Oh, sure, go ahead. A deadline app sounds super useful, I always say I should be more organized.',
+          replyVi: 'À ừ, cứ ghi đi bạn. App nhắc deadline nghe hữu ích lắm, mình cũng hay bảo phải sống ngăn nắp hơn.',
+          tagEn: 'COMPLIMENT',
+          tagVi: 'LỜI KHEN',
+          tagType: 'bad',
+          facts: 0, lies: 1, artifacts: 0, referrals: 0, storyMin: 0, pitchMin: 2
+        },
+        {
+          kind: 'good',
+          labelEn: 'Clear consent & no pitch',
+          labelVi: 'Xin phép rõ ràng, không giới thiệu app',
+          askEn: 'Thanks for 20 minutes. I am learning how students track deadlines, with no wrong answers. May I record audio so I can listen? Only I will hear it, notes use P1, and I delete it in 14 days. Saying no is fine.',
+          askVi: 'Cảm ơn bạn dành 20 phút. Mình tìm hiểu cách sinh viên theo dõi bài tập, không có đúng sai. Mình xin ghi âm để nghe kỹ nhé? Chỉ mình nghe, ghi chú dùng P1 và xoá sau 14 ngày. Bạn từ chối cũng không sao.',
+          replyEn: 'Yes, totally fine as long as my real name stays out of your slides. Honestly this semester has been chaos for me with six classes, two lab sessions, and a part-time tutoring job, so I have plenty of messy stories to share.',
+          replyVi: 'Ừ được bạn, miễn đừng đưa tên thật của mình lên slide là ổn. Kỳ này lịch của mình rối tung luôn với sáu môn học, hai buổi lab với việc dạy kèm buổi tối, nên có cả đống chuyện dở khóc dở cười để kể.',
+          tagEn: 'CONSENT OK',
+          tagVi: 'ĐÃ XIN PHÉP',
+          tagType: 'good',
+          facts: 1, lies: 0, artifacts: 0, referrals: 0, storyMin: 0, pitchMin: 0
+        }
+      ]
+    },
+    {
+      id: 'warmup',
+      min: 3,
+      slotEn: '2–5 min',
+      slotVi: '2–5 phút',
+      goalEn: 'Stage 2 (Context): ground the conversation in their real weekly routine.',
+      goalVi: 'Giai đoạn 2 (Bối cảnh): đưa câu chuyện về lịch sinh hoạt và công cụ thật hằng tuần.',
+      options: [
+        {
+          kind: 'bad',
+          labelEn: 'Ask a leading question',
+          labelVi: 'Đặt câu hỏi dẫn dắt',
+          askEn: 'Do you not hate how professors post deadlines in five different places? Would you love one clean dashboard that collects every course and sends push notifications every morning?',
+          askVi: 'Bạn có thấy bực không khi giảng viên đăng hạn nộp ở năm chỗ khác nhau? Nếu có một bảng điều khiển gọn đẹp tự gom mọi môn rồi báo mỗi sáng thì bạn thích chứ?',
+          replyEn: 'Haha yes, it is annoying! A single dashboard with morning reminders would definitely be way better.',
+          replyVi: 'Haha đúng rồi, bực thật! Có một trang gom hết rồi báo mỗi sáng thì chắc chắn tiện hơn nhiều.',
+          tagEn: 'HYPOTHETICAL',
+          tagVi: 'GIẢ ĐỊNH',
+          tagType: 'bad',
+          facts: 0, lies: 1, artifacts: 0, referrals: 0, storyMin: 0, pitchMin: 2
+        },
+        {
+          kind: 'good',
+          labelEn: 'Ask about last week',
+          labelVi: 'Hỏi về tuần vừa rồi',
+          askEn: 'Walk me through how you tracked assignments last week.',
+          askVi: 'Tuần vừa rồi bạn theo dõi hạn nộp các môn bằng cách nào?',
+          replyEn: 'Three professors post on the school LMS, two drop deadlines inside busy Zalo class groups, and my lab TA edits a shared Google Doc. On my phone the LMS logs me out every single day and requires two-factor approval, so before bed I just scroll Zalo and screenshot anything that looks like a due date into my photo gallery.',
+          replyVi: 'Ba thầy đăng trên cổng học tập online (LMS), hai cô nhắn hạn nộp thẳng trong nhóm Zalo lớp đông nghịt, còn trợ giảng lab thì sửa trên một tệp Google Doc chung. Trên điện thoại cổng LMS ngày nào cũng bắt đăng nhập lại hai bước, nên tối trước khi ngủ mình toàn lướt Zalo rồi chụp màn hình mọi tin có ngày nộp lưu tạm vào thư viện ảnh.',
+          tagEn: 'FACT',
+          tagVi: 'DỮ KIỆN',
+          tagType: 'good',
+          facts: 2, lies: 0, artifacts: 0, referrals: 0, storyMin: 3, pitchMin: 0
+        }
+      ]
+    },
+    {
+      id: 'past',
+      min: 10,
+      slotEn: '5–15 min',
+      slotVi: '5–15 phút',
+      goalEn: 'Stage 3 (Past story): spend half the call unpacking one concrete recent failure.',
+      goalVi: 'Giai đoạn 3 (Chuyện quá khứ): dành nửa buổi đào sâu một sự cố cụ thể gần đây.',
+      options: [
+        {
+          kind: 'bad',
+          labelEn: 'Ask "would you use it?"',
+          labelVi: 'Hỏi "bạn có dùng không?"',
+          askEn: 'If we launch this app next month with a calendar view, priority tags, and weekly progress charts, would you use it every day? Would you also pay 30,000 VND a month for AI study plans?',
+          askVi: 'Nếu tháng sau tụi mình ra app này có lịch tuần, nhãn ưu tiên và biểu đồ tiến độ, bạn có dùng mỗi ngày không? Bạn có sẵn sàng trả 30.000 đồng một tháng cho lịch học AI không?',
+          replyEn: 'Oh yeah, I would totally try it! 30,000 VND is like one milk tea, so if it saves my grades I would probably pay.',
+          replyVi: 'Có chứ, ra mắt là mình dùng thử liền! 30.000 đồng chỉ bằng một ly trà sữa thôi, nếu cứu được điểm thì chắc mình trả được.',
+          tagEn: 'FUTURE GUESS',
+          tagVi: 'ĐOÁN TƯƠNG LAI',
+          tagType: 'bad',
+          facts: 0, lies: 2, artifacts: 0, referrals: 0, storyMin: 0, pitchMin: 7
+        },
+        {
+          kind: 'good',
+          labelEn: 'Unpack the last missed deadline',
+          labelVi: 'Đào sâu lần trễ hạn gần nhất',
+          askEn: 'Tell me about the last time you missed or nearly missed a due date. What happened?',
+          askVi: 'Kể mình nghe lần gần nhất bạn nộp trễ hoặc suýt trễ bài đi. Hôm đó chuyện gì xảy ra?',
+          replyEn: 'Last Tuesday at 9:40 PM a classmate asked in chat if anyone finished Lab 3. I froze because I still thought it was due Friday. It turned out the TA moved the deadline up three days in a reply buried under 180 messages about room changes. I stopped my tutoring prep, rushed for two hours, uploaded 14 minutes past midnight, and lost 20% of the lab grade.',
+          replyVi: 'Tối thứ Ba tuần rồi lúc 9 giờ 40, một bạn hỏi trong nhóm chat có ai làm xong Lab 3 chưa. Mình đứng hình vì cứ đinh ninh thứ Sáu mới nộp. Hoá ra trợ giảng đẩy hạn sớm lên ba ngày trong một tin nhắn chìm dưới 180 tin bàn chuyện đổi phòng. Mình bỏ ngang giáo án dạy kèm, cắm đầu code hai tiếng, nộp trễ 14 phút sau nửa đêm và bị trừ 20% điểm bài lab.',
+          tagEn: 'FACT + QUOTE',
+          tagVi: 'DỮ KIỆN + TRÍCH DẪN',
+          tagType: 'good',
+          facts: 2, lies: 0, artifacts: 0, referrals: 0, storyMin: 10, pitchMin: 0
+        }
+      ]
+    },
+    {
+      id: 'workaround',
+      min: 3,
+      slotEn: '15–18 min',
+      slotVi: '15–18 phút',
+      goalEn: 'Stage 4 (Workarounds): check what they already tried, and ask to see it.',
+      goalVi: 'Giai đoạn 4 (Cách chữa cháy): xem họ đã thử gì và xin xem tận mắt vật chứng.',
+      options: [
+        {
+          kind: 'bad',
+          labelEn: 'Ask for a feature wishlist',
+          labelVi: 'Hỏi muốn thêm tính năng gì',
+          askEn: 'What extra features should I add so our app beats every other calendar app? Dark mode, Pomodoro timer, or AI notes?',
+          askVi: 'Mình nên thêm tính năng gì để app này ăn đứt mấy app lịch khác? Dark mode, đồng hồ Pomodoro hay ghi chú AI?',
+          replyEn: 'Definitely dark mode and AI summaries! Maybe a streak counter like Duolingo too, that sounds fun.',
+          replyVi: 'Chắc chắn phải có dark mode với tóm tắt AI rồi! Thêm chuỗi ngày giống Duolingo nữa nghe vui phết.',
+          tagEn: 'WISHLIST',
+          tagVi: 'ƯỚC MƠ TÍNH NĂNG',
+          tagType: 'warn',
+          facts: 0, lies: 1, artifacts: 0, referrals: 0, storyMin: 0, pitchMin: 2
+        },
+        {
+          kind: 'good',
+          labelEn: 'Ask to see current workaround',
+          labelVi: 'Xin xem cách chữa cháy hiện tại',
+          askEn: 'What have you tried since then? Can you show me?',
+          askVi: 'Từ hôm đó bạn đã thử cách nào chưa? Cho mình xem với.',
+          replyEn: 'Look at the bottom bezel of my laptop: I taped three yellow sticky notes with lab dates and cross them off with a red pen. I actually installed two fancy calendar apps last semester, spent 25 minutes typing every course code in manually, and uninstalled both after three days because whenever a teacher changed a date I forgot to update the app anyway.',
+          replyVi: 'Nhìn mép dưới màn hình laptop mình nè: mình dán ba tờ giấy note vàng ghi hạn lab rồi gạch bút đỏ mỗi lần nộp xong. Kỳ trước mình tải hẳn hai app lịch xịn, ngồi gõ từng mã môn mất 25 phút, xong ba ngày sau gỡ cả hai vì hễ thầy cô đổi ngày là mình cũng quên mở app lên sửa.',
+          tagEn: 'ARTIFACT + FACT',
+          tagVi: 'VẬT CHỨNG + DỮ KIỆN',
+          tagType: 'good',
+          facts: 2, lies: 0, artifacts: 1, referrals: 0, storyMin: 3, pitchMin: 0
+        }
+      ]
+    },
+    {
+      id: 'wrap',
+      min: 2,
+      slotEn: '18–20 min',
+      slotVi: '18–20 phút',
+      goalEn: 'Stage 5 (Wrap-up): catch blind spots and ask for one referral.',
+      goalVi: 'Giai đoạn 5 (Khép lại): bắt những chỗ bạn hỏi sót và nhờ giới thiệu người tiếp theo.',
+      options: [
+        {
+          kind: 'bad',
+          labelEn: 'Ask for final validation',
+          labelVi: 'Chốt bằng câu xin khen',
+          askEn: 'Awesome, so overall you think my app idea is worth building, right? Thanks so much, I will text you the launch link!',
+          askVi: 'Tuyệt quá, vậy nhìn chung bạn thấy ý tưởng app của mình đáng để code đúng không? Cảm ơn nhiều nha, làm xong mình gửi link!',
+          replyEn: 'Yeah for sure, good luck with the project!',
+          replyVi: 'Ừ chắc chắn rồi, chúc bạn làm đồ án thành công nha!',
+          tagEn: 'POLITE EXIT',
+          tagVi: 'CHÀO XÃ GIAO',
+          tagType: 'bad',
+          facts: 0, lies: 1, artifacts: 0, referrals: 0, storyMin: 0, pitchMin: 1
+        },
+        {
+          kind: 'good',
+          labelEn: 'Open close & referral',
+          labelVi: 'Hỏi sót & xin giới thiệu',
+          askEn: 'What did I forget to ask? Who else handles this differently?',
+          askVi: 'Mình còn quên hỏi gì không? Ai khác trong lớp làm khác bạn không?',
+          replyEn: 'Group projects are actually twice as painful as solo labs because someone creates a shared Google Sheet in week 1, nobody updates it after week 4, and then everyone panics on Sunday night. You should talk to Minh, our team lead: he set up a private Discord channel where he forwards every teacher message and pins the final dates.',
+          replyVi: 'Thật ra đồ án nhóm còn khổ gấp đôi bài cá nhân vì tuần đầu có bạn tạo trang tính Google Sheet chung, qua tuần 4 chẳng ai chịu cập nhật nữa, rồi tối Chủ nhật cả nhóm nháo nhào lên. Bạn nên hẹn nói chuyện với Minh nhóm trưởng tụi mình: cậu ấy lập hẳn một kênh Discord riêng để chuyển tiếp tin của giảng viên rồi ghim hạn cuối.',
+          tagEn: 'FACT + REFERRAL',
+          tagVi: 'DỮ KIỆN + GIỚI THIỆU',
+          tagType: 'good',
+          facts: 1, lies: 0, artifacts: 0, referrals: 1, storyMin: 2, pitchMin: 0
+        }
+      ]
+    }
+  ];
+
+  const LINTER_SAMPLES = [
+    {
+      en: 'Would you use a student expense app if we added bank sync?',
+      vi: 'Nếu tụi mình làm app chia tiền trọ có đồng bộ ngân hàng, bạn có dùng không?'
+    },
+    {
+      en: 'Do you think this new booking screen looks clean and useful?',
+      vi: 'Bạn thấy màn hình đặt lịch mới này nhìn gọn và hữu ích không?'
+    },
+    {
+      en: "Don't you hate splitting electricity bills manually every month?",
+      vi: 'Bạn có thấy phiền không khi tháng nào cũng phải chia tiền điện bằng tay?'
+    },
+    {
+      en: 'Walk me through the last time your dorm split the monthly bills. Show me the sheet or chat you used.',
+      vi: 'Kể mình nghe lần gần nhất phòng bạn chia tiền trọ tháng rồi đi. Bạn mở cho mình xem trang tính hay đoạn chat hôm đó được không?'
+    }
+  ];
+
+  const QUIZ = [
+    {
+      qEn: '1. You want to know if students care about splitting dorm bills. Which opening question follows The Mom Test?',
+      qVi: '1. Bạn muốn biết sinh viên có gặp rắc rối khi chia tiền trọ không. Câu mở đầu nào đúng chuẩn The Mom Test?',
+      choices: [
+        { en: '"Would you download a free app that splits rent and utilities automatically?"', vi: '"Bạn có tải app miễn phí tự chia tiền phòng và điện nước không?"', ok: false },
+        { en: '"Do you think splitting dorm bills is a painful problem?"', vi: '"Bạn có thấy việc chia tiền phòng trọ là một vấn đề đau đầu không?"', ok: false },
+        { en: '"Tell me about the last time your room settled the monthly bills. How did you calculate each share?"', vi: '"Kể mình nghe lần gần nhất phòng bạn chốt tiền tháng vừa rồi đi. Mọi người tính phần từng người thế nào?"', ok: true }
+      ],
+      expEn: 'Asking about the last specific bill settlement pulls real steps and tools from memory instead of triggering a polite yes.',
+      expVi: 'Hỏi về lần chốt tiền gần nhất kéo ra quy trình và công cụ có thật trong trí nhớ thay vì một cái gật đầu xã giao.'
+    },
+    {
+      qEn: '2. At minute 8, the participant pauses for two seconds after saying "Yeah, our shared spreadsheet kind of broke." What should you do?',
+      qVi: '2. Ở phút thứ 8, người tham gia ngừng hai giây sau khi nói "Ừ, file tính chung của nhóm cũng hay hỏng." Bạn nên làm gì?',
+      choices: [
+        { en: 'Wait 3 to 5 seconds quietly, then ask "What happened the last time it broke?"', vi: 'Im lặng chờ 3 tới 5 giây, rồi hỏi "Lần gần nhất nó hỏng thì chuyện gì xảy ra?"', ok: true },
+        { en: 'Immediately explain how your React app prevents spreadsheet conflicts.', vi: 'Giải thích ngay app React của bạn chống xung đột trang tính thế nào.', ok: false },
+        { en: 'Move on to the next question on your list so you finish early.', vi: 'Chuyển sang câu hỏi tiếp theo trong danh sách để kết thúc sớm.', ok: false }
+      ],
+      expEn: 'A 3 to 5 second pause gives them room to share the real story, and a past-anchored follow-up uncovers the concrete failure.',
+      expVi: 'Khoảng lặng 3 tới 5 giây mở chỗ cho suy nghĩ thứ hai, còn câu hỏi nối về quá khứ giúp đào ra đúng chỗ hỏng thật.'
+    },
+    {
+      qEn: '3. A participant says "You should definitely add an AI chat assistant." How do you log and handle that?',
+      qVi: '3. Người tham gia nói "Bạn nhất định phải thêm trợ lý chat AI nhé." Bạn ghi nhận và xử lý thế nào?',
+      choices: [
+        { en: 'Tag it as [FACT] and add an AI chatbot epic to next week\'s sprint.', vi: 'Gắn nhãn [FACT] và đưa ngay tính năng chatbot AI vào sprint tuần tới.', ok: false },
+        { en: 'Tag it as [OPINION] and ask what task they struggled with the last time they wished for help.', vi: 'Gắn nhãn [OPINION] và hỏi lại lần gần nhất họ cần trợ giúp thì đang kẹt ở việc gì.', ok: true },
+        { en: 'Argue that AI APIs cost too much for a student project.', vi: 'Giải thích rằng API AI quá đắt cho đồ án sinh viên.', ok: false }
+      ],
+      expEn: 'Feature wishes are opinions until backed by past behavior. Dig for the underlying workflow problem behind the wish.',
+      expVi: 'Lời gợi ý tính năng mới chỉ là ý kiến. Cần đào vào công việc thật bị vướng phía sau mong muốn đó.'
+    },
+    {
+      qEn: '4. Before pressing Record on your phone, which consent statement is complete and respectful?',
+      qVi: '4. Trước khi bấm nút ghi âm trên điện thoại, câu xin phép nào đầy đủ và tôn trọng người tham gia?',
+      choices: [
+        { en: 'Record quietly first, then tell them at the end so they do not feel nervous.', vi: 'Bấm ghi âm kín trước, cuối buổi mới báo để họ khỏi ngại.', ok: false },
+        { en: '"I am recording this for our public GitHub portfolio so future employers can watch."', vi: '"Mình ghi lại để đăng lên GitHub công khai cho nhà tuyển dụng xem luôn nhé."', ok: false },
+        { en: '"Is it okay if I record audio? Only our 2-person team will hear it, notes use P2, and I will delete the file in 14 days. Saying no is totally fine."', vi: '"Mình xin phép ghi âm nhé? Chỉ nhóm 2 người tụi mình nghe, ghi chú ẩn tên P2 và mình xoá sau 14 ngày. Bạn từ chối cũng không sao hết."', ok: true }
+      ],
+      expEn: 'Informed consent happens before recording and states who hears it, how it is anonymized, when it is deleted, and an easy opt-out.',
+      expVi: 'Đồng thuận có thông tin phải hỏi trước khi bấm ghi, nói rõ ai nghe, ẩn danh ra sao, hạn xoá và cho quyền từ chối thoải mái.'
+    },
+    {
+      qEn: '5. After 5 interviews, your script notes show: interviewer talk share averaged 54%, and you logged 11 [OPINION] lines with 1 [FACT]. What does that mean?',
+      qVi: '5. Sau 5 buổi phỏng vấn, ghi chú cho thấy tỉ lệ nói trung bình của bạn là 54%, có 11 dòng [OPINION] và chỉ 1 dòng [FACT]. Điều này báo hiệu gì?',
+      choices: [
+        { en: 'You talked too much and collected weak evidence; rewrite questions to focus on past events and run fresh interviews.', vi: 'Bạn nói quá nhiều và thu dữ liệu yếu; cần viết lại câu hỏi bám quá khứ và phỏng vấn lại.', ok: true },
+        { en: 'You validated the product and are ready to start coding immediately.', vi: 'Bạn đã xác thực xong sản phẩm và có thể bắt tay code ngay.', ok: false },
+        { en: 'User interviews never work for software projects.', vi: 'Phỏng vấn người dùng không hiệu quả với dự án phần mềm.', ok: false }
+      ],
+      expEn: 'Talk share above 30% paired with almost zero past facts means you pitched instead of listening. Fix the script before building.',
+      expVi: 'Tỉ lệ nói vượt 30% đi kèm gần như không có dữ kiện quá khứ nghĩa là bạn đã thuyết trình thay vì nghe. Hãy sửa kịch bản trước khi code.'
+    }
+  ];
+
+  // State: default starts in "broken" mode on first click? Let's start on "broken" so learners immediately see a problem, or start mixed?
+  // Starting in "broken" makes the contrast super clear when they click "Load Mom Test interview" (1 click to compare!).
+  const state = {
+    activeStage: 2, // Start on 5-15 min Past Story so the biggest contrast is front and center
+    choices: [0, 0, 0, 0, 0], // 0 = broken, 1 = Mom Test
+    quizAnswers: Array(QUIZ.length).fill(-1),
+    quizGraded: false
+  };
+
+  const fmt = (n, d = 0) => n.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+    minimumFractionDigits: d,
+    maximumFractionDigits: d
+  });
+
+  const countWords = (s) => s.trim().split(/\s+/).filter(Boolean).length;
+
+  function renderSim() {
+    const isVi = UX.lang === 'vi';
+    const nav = UX.$('#buoc-nav');
+    nav.innerHTML = '';
+    STAGES.forEach((st, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(idx === state.activeStage));
+      b.setAttribute('aria-pressed', String(idx === state.activeStage));
+      b.textContent = isVi ? st.slotVi : st.slotEn;
+      b.addEventListener('click', () => { state.activeStage = idx; renderSim(); });
+      nav.appendChild(b);
+    });
+
+    const cur = STAGES[state.activeStage];
+    UX.$('#huong-dan-buoc').textContent = isVi ? cur.goalVi : cur.goalEn;
+
+    const chon = UX.$('#chon-cau');
+    chon.innerHTML = '';
+    cur.options.forEach((opt, oi) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      const selected = state.choices[state.activeStage] === oi;
+      b.setAttribute('aria-pressed', String(selected));
+      const label = document.createElement('span');
+      label.className = 'cau-nhan';
+      label.textContent = (oi === 0 ? 'A · ' : 'B · ') + (isVi ? opt.labelVi : opt.labelEn);
+      const txt = document.createElement('span');
+      txt.textContent = isVi ? opt.askVi : opt.askEn;
+      b.appendChild(label);
+      b.appendChild(txt);
+      b.addEventListener('click', () => { state.choices[state.activeStage] = oi; renderSim(); });
+      chon.appendChild(b);
+    });
+
+    // Render active turn + compute full 20-minute telemetry
+    let intWords = 0, userWords = 0, facts = 0, lies = 0, artifacts = 0, referrals = 0, storyMin = 0, pitchMin = 0;
+    const log = UX.$('#hoi-thoai');
+    log.innerHTML = '';
+    STAGES.forEach((st, idx) => {
+      const opt = st.options[state.choices[idx]];
+      const ask = isVi ? opt.askVi : opt.askEn;
+      const reply = isVi ? opt.replyVi : opt.replyEn;
+      intWords += countWords(ask);
+      userWords += countWords(reply);
+      facts += opt.facts;
+      lies += opt.lies;
+      artifacts += opt.artifacts;
+      referrals += opt.referrals;
+      storyMin += opt.storyMin;
+      pitchMin += opt.pitchMin;
+
+      // Show active stage prominently first, plus compact summary of all 5 turns
+      if (idx === state.activeStage) {
+        const div = document.createElement('div');
+        div.className = 'luot';
+        const head = document.createElement('div');
+        head.className = 'luot-dau';
+        const left = document.createElement('span');
+        left.textContent = (isVi ? 'Đang xem: ' : 'Active stage: ') + (isVi ? st.slotVi : st.slotEn);
+        const tag = document.createElement('span');
+        tag.className = 'tag' + (opt.tagType === 'bad' ? ' xau-tag' : opt.tagType === 'warn' ? ' luu-tag' : '');
+        tag.textContent = isVi ? opt.tagVi : opt.tagEn;
+        head.append(left, tag);
+
+        const p1 = document.createElement('p');
+        const v1 = document.createElement('span');
+        v1.className = 'vai';
+        v1.textContent = isVi ? 'Bạn: ' : 'You: ';
+        p1.append(v1, document.createTextNode(ask));
+
+        const p2 = document.createElement('p');
+        const v2 = document.createElement('span');
+        v2.className = 'vai';
+        v2.textContent = 'Linh: ';
+        p2.append(v2, document.createTextNode(reply));
+
+        div.append(head, p1, p2);
+        log.appendChild(div);
+      }
+    });
+
+    const totalWords = intWords + userWords;
+    const talkPct = totalWords ? (intWords / totalWords) * 100 : 0;
+    const listenPct = 100 - talkPct;
+    let rawScore = Math.round(facts * 9 + artifacts * 8 + referrals * 5 - lies * 15 - pitchMin * 3 + (talkPct <= 30 ? 15 : 0));
+    if (lies > 0 || pitchMin > 0) rawScore = Math.min(rawScore, 80);
+    rawScore = Math.max(0, Math.min(100, rawScore));
+
+    const elTalk = UX.$('#m-talk');
+    elTalk.textContent = fmt(talkPct, 1) + '%';
+    elTalk.className = 'chi-so-gia so ' + (talkPct <= 30 ? 'tot' : 'xau-gia');
+
+    const elScore = UX.$('#m-score');
+    elScore.textContent = fmt(rawScore) + ' / ' + fmt(100);
+    elScore.className = 'chi-so-gia so ' + (rawScore >= 75 ? 'tot' : 'xau-gia');
+
+    const elFacts = UX.$('#m-facts');
+    elFacts.textContent = fmt(facts);
+    elFacts.className = 'chi-so-gia so ' + (facts >= 5 ? 'tot' : 'xau-gia');
+
+    const elLies = UX.$('#m-lies');
+    elLies.textContent = fmt(lies);
+    elLies.className = 'chi-so-gia so ' + (lies === 0 ? 'tot' : 'xau-gia');
+
+    UX.$('#m-words').textContent = isVi
+      ? `${fmt(intWords)} từ bạn / ${fmt(userWords)} từ Linh`
+      : `${fmt(intWords)} you / ${fmt(userWords)} Linh`;
+
+    const bar = UX.$('#bar-talk');
+    bar.style.width = Math.min(100, talkPct).toFixed(1) + '%';
+    bar.className = 'thanh-do-fill' + (talkPct > 30 ? ' vuot' : '');
+
+    UX.$('#moc-chu').textContent = isVi
+      ? `Mục tiêu: người hỏi ≤ ${fmt(30)}% (hiện tại: bạn ${fmt(talkPct, 1)}%, Linh ${fmt(listenPct, 1)}%).`
+      : `Target: interviewer <= ${fmt(30)}% (now: you ${fmt(talkPct, 1)}%, Linh ${fmt(listenPct, 1)}%).`;
+
+    // Time budget summary across all 5 stages
+    const tg = UX.$('#tg-bang');
+    tg.innerHTML = '';
+    const rows = [
+      [isVi ? 'Thời lượng lắng nghe chuyện thật' : 'Minutes spent on real past stories', `${fmt(storyMin)} / ${fmt(20)} ` + (isVi ? 'phút' : 'min')],
+      [isVi ? 'Thời lượng lãng phí cho quảng cáo app' : 'Minutes lost to pitching / hypotheticals', `${fmt(pitchMin)} ` + (isVi ? 'phút' : 'min')],
+      [isVi ? 'Vật chứng & người được giới thiệu' : 'Concrete artifacts & referrals', isVi
+        ? `${fmt(artifacts)} vật chứng · ${fmt(referrals)} giới thiệu`
+        : `${fmt(artifacts)} ${artifacts === 1 ? 'artifact' : 'artifacts'} · ${fmt(referrals)} ${referrals === 1 ? 'referral' : 'referrals'}`]
+    ];
+    rows.forEach(([k, v]) => {
+      const r = document.createElement('div');
+      r.className = 'dong-tg';
+      const s1 = document.createElement('span'); s1.className = 'phu'; s1.textContent = k;
+      const s2 = document.createElement('span'); s2.className = 'so'; s2.textContent = v;
+      r.append(s1, s2);
+      tg.appendChild(r);
+    });
+
+    // Preset highlight
+    const allBad = state.choices.every((c) => c === 0);
+    const allGood = state.choices.every((c) => c === 1);
+    UX.$('#btn-hong').setAttribute('aria-pressed', String(allBad));
+    UX.$('#btn-tot').setAttribute('aria-pressed', String(allGood));
+
+    const ket = UX.$('#ket-sim');
+    if (lies === 0 && talkPct <= 30 && facts >= 6) {
+      ket.className = 'ket';
+      ket.textContent = isVi
+        ? `Đạt chuẩn The Mom Test: bạn thu được ${fmt(facts)} dữ kiện quá khứ, ${fmt(artifacts)} vật chứng và ${fmt(referrals)} người được giới thiệu, không dính lời khen giả. Đủ cơ sở để mang sang bài 2.3 tổng hợp.`
+        : `Mom Test pass: you collected ${fmt(facts)} past facts, ${fmt(artifacts)} concrete ${artifacts === 1 ? 'artifact' : 'artifacts'}, and ${fmt(referrals)} ${referrals === 1 ? 'referral' : 'referrals'} with 0 polite lies. Ready to synthesize in Lesson 2.3.`;
+    } else if (lies >= 3 || talkPct > 45) {
+      ket.className = 'ket hong';
+      ket.textContent = isVi
+        ? `Nguy cơ dương tính giả cao: ${fmt(lies)} lời khen hoặc dự đoán tương lai và bạn nói tới ${fmt(talkPct, 1)}%. Nếu code theo buổi này, bạn đang đoán mò.`
+        : `High false-positive risk: ${fmt(lies)} compliments or future guesses and ${fmt(talkPct, 1)}% interviewer talk. Building from this transcript means guessing.`;
+    } else {
+      ket.className = 'ket luu-y';
+      const enLies = lies === 1 ? '1 compliment or future guess remains' : `${fmt(lies)} compliments or future guesses remain`;
+      ket.textContent = isVi
+        ? `Mới đạt một phần: vẫn còn ${fmt(lies)} lời khen hoặc suy đoán, tỉ lệ nói ${fmt(talkPct, 1)}%. Hãy bấm qua từng giai đoạn ở bên trái và đổi các câu A sang câu B.`
+        : `Mixed transcript: ${enLies}, and talk share is ${fmt(talkPct, 1)}%. Step through the stages on the left and switch A prompts to B.`;
+    }
+  }
+
+  // Section 2: Live Question Linter
+  const LINT_RULES = [
+    {
+      id: 'future',
+      re: /\b(would you|will you|if we|could you see yourself|going to use|do you usually|what features? should)\b|bạn có dùng|nếu mình làm|nếu tụi mình|sẽ dùng|có tải|sẵn sàng trả|sẽ trả|bạn có hay|bạn có thường|thêm tính năng gì/i,
+      penalty: 40,
+      en: 'Future, hypothetical, or generic-habit trap: asks for guesses or wishlists instead of one real past event.',
+      vi: 'Bẫy tương lai, giả định hoặc thói quen chung: kéo ra phỏng đoán hay ước mơ thay vì một sự việc quá khứ.'
+    },
+    {
+      id: 'praise',
+      re: /\b(do you like|good idea|looks? clean|useful|worth building|how much would you pay)\b|hay không|hữu ích không|nhìn gọn|đẹp không|trả bao nhiêu|đáng làm/i,
+      penalty: 35,
+      en: 'Compliment fishing: polite people agree so they do not hurt your feelings.',
+      vi: 'Câu xin lời khen: người lịch sự sẽ gật đầu để khỏi làm bạn buồn.'
+    },
+    {
+      id: 'leading',
+      re: /\b(don't you hate|do you not hate|isn't it annoying|wouldn't it be better|painful problem)\b|có ghét|có thấy phiền không|có thấy bực không|có khó chịu không|đau đầu không/i,
+      penalty: 30,
+      en: 'Leading wording: pushes your own assumption into their answer.',
+      vi: 'Câu hỏi dẫn dắt: nhét sẵn giả định của bạn vào miệng người trả lời.'
+    }
+  ];
+  const PAST_RE = /\b(last time|last week|last month|walk me through|show me|what did you|how did you|where did|have you|tell me about)\b|lần .*gần nhất|tuần rồi|tháng rồi|kể mình nghe|mở cho mình xem|cho mình xem|bạn đã làm|cách nào|từng/i;
+
+  function renderLinterSamples() {
+    const isVi = UX.lang === 'vi';
+    const box = UX.$('#soat-mau');
+    box.innerHTML = '';
+    LINTER_SAMPLES.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = (isVi ? `Mẫu ${i + 1}` : `Sample ${i + 1}`);
+      b.addEventListener('click', () => {
+        UX.$('#o-cau-hoi').value = isVi ? s.vi : s.en;
+        lintQuestion();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function lintQuestion() {
+    const isVi = UX.lang === 'vi';
+    const text = UX.$('#o-cau-hoi').value.trim();
+    const out = UX.$('#soat-ket');
+    out.innerHTML = '';
+    if (!text) {
+      const p = document.createElement('p');
+      p.className = 'phu';
+      p.textContent = isVi ? 'Hãy nhập một câu hỏi hoặc bấm một nút mẫu ở trên.' : 'Type a question above or click one of the sample buttons.';
+      out.appendChild(p);
+      return;
+    }
+    let score = 70;
+    const flags = [];
+    for (const r of LINT_RULES) {
+      if (r.re.test(text)) {
+        score -= r.penalty;
+        flags.push(isVi ? r.vi : r.en);
+      }
+    }
+    const hasPast = PAST_RE.test(text);
+    if (hasPast) score += 30;
+    else {
+      score -= 15;
+      flags.push(isVi
+        ? 'Thiếu mốc quá khứ: hãy thêm "lần gần nhất...", "tuần rồi..." hoặc "cho mình xem...".'
+        : 'Missing past anchor: add "last time...", "last week...", or "show me...".');
+    }
+    score = Math.max(0, Math.min(100, score));
+
+    const banner = document.createElement('div');
+    banner.className = 'ket' + (score < 50 ? ' hong' : score < 80 ? ' luu-y' : '');
+    const status = score >= 80
+      ? (isVi ? 'Đạt chuẩn The Mom Test' : 'Strong Mom Test question')
+      : score >= 50
+        ? (isVi ? 'Cần neo rõ hơn vào quá khứ' : 'Needs a stronger past anchor')
+        : (isVi ? 'Dễ kéo ra lời nói dối lịch sự' : 'High risk of polite lies');
+    banner.textContent = `${isVi ? 'Điểm tín hiệu' : 'Signal score'}: ${fmt(score)} / ${fmt(100)} · ${status}`;
+    out.appendChild(banner);
+
+    if (flags.length) {
+      const ul = document.createElement('ul');
+      ul.style.margin = '0';
+      ul.style.paddingLeft = '20px';
+      flags.forEach((f) => {
+        const li = document.createElement('li');
+        li.textContent = f;
+        ul.appendChild(li);
+      });
+      out.appendChild(ul);
+    } else {
+      const p = document.createElement('p');
+      p.style.margin = '0';
+      p.textContent = isVi
+        ? 'Tốt: câu hỏi bám vào sự kiện quá khứ, không dẫn dắt và không xin lời khen.'
+        : 'Good: grounded in a real past event with zero leading or compliment traps.';
+      out.appendChild(p);
+    }
+  }
+
+  // Section 3: Auto-graded challenge
+  function renderQuiz() {
+    const isVi = UX.lang === 'vi';
+    const box = UX.$('#thu-thach');
+    box.innerHTML = '';
+    QUIZ.forEach((item, qi) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'cau-hoi';
+      const fs = document.createElement('fieldset');
+      const lg = document.createElement('legend');
+      lg.textContent = isVi ? item.qVi : item.qEn;
+      fs.appendChild(lg);
+
+      const opts = document.createElement('div');
+      opts.className = 'lua-chon';
+      item.choices.forEach((ch, ci) => {
+        const lb = document.createElement('label');
+        const inp = document.createElement('input');
+        inp.type = 'radio';
+        inp.name = 'q-' + qi;
+        inp.value = String(ci);
+        inp.checked = state.quizAnswers[qi] === ci;
+        inp.addEventListener('change', () => {
+          state.quizAnswers[qi] = ci;
+          if (state.quizGraded) gradeQuiz();
+        });
+        const sp = document.createElement('span');
+        sp.textContent = isVi ? ch.vi : ch.en;
+        lb.append(inp, sp);
+        opts.appendChild(lb);
+      });
+      fs.appendChild(opts);
+
+      if (state.quizGraded) {
+        const picked = state.quizAnswers[qi];
+        const correct = picked >= 0 && item.choices[picked].ok;
+        const exp = document.createElement('div');
+        exp.className = 'giai-thich ' + (correct ? 'dung' : 'sai');
+        exp.textContent = (correct ? (isVi ? 'Đúng: ' : 'Correct: ') : (isVi ? 'Chưa đúng: ' : 'Not quite: ')) + (isVi ? item.expVi : item.expEn);
+        fs.appendChild(exp);
+      }
+
+      wrap.appendChild(fs);
+      box.appendChild(wrap);
+    });
+  }
+
+  function gradeQuiz() {
+    const isVi = UX.lang === 'vi';
+    state.quizGraded = true;
+    let right = 0;
+    QUIZ.forEach((item, qi) => {
+      const p = state.quizAnswers[qi];
+      if (p >= 0 && item.choices[p].ok) right++;
+    });
+    const pct = (right / QUIZ.length) * 100;
+    const ket = UX.$('#ket-quiz');
+    ket.hidden = false;
+    ket.className = 'ket' + (right >= 4 ? '' : right >= 3 ? ' luu-y' : ' hong');
+    ket.textContent = right >= 4
+      ? (isVi
+        ? `Đạt: ${fmt(right)} / ${fmt(QUIZ.length)} (${fmt(pct, 1)}%). Bạn đã sẵn sàng chạy buổi phỏng vấn 20 phút ngoài đời.`
+        : `Passed: ${fmt(right)} / ${fmt(QUIZ.length)} (${fmt(pct, 1)}%). You are ready to run a real 20-minute interview.`)
+      : (isVi
+        ? `Điểm hiện tại: ${fmt(right)} / ${fmt(QUIZ.length)} (${fmt(pct, 1)}%). Đọc giải thích bên dưới từng câu rồi thử lại để đạt từ 4 trên 5.`
+        : `Current score: ${fmt(right)} / ${fmt(QUIZ.length)} (${fmt(pct, 1)}%). Read the notes under each question and try again for at least 4 out of 5.`);
+    renderQuiz();
+  }
+
+  function veTatCa() {
+    renderSim();
+    renderLinterSamples();
+    if (!UX.$('#o-cau-hoi').value.trim()) {
+      UX.$('#o-cau-hoi').value = UX.lang === 'vi' ? LINTER_SAMPLES[0].vi : LINTER_SAMPLES[0].en;
+    }
+    lintQuestion();
+    renderQuiz();
+    if (state.quizGraded) gradeQuiz();
+  }
+
+  addEventListener('DOMContentLoaded', () => {
+    UX.$('#btn-hong').addEventListener('click', () => { state.choices = [0, 0, 0, 0, 0]; renderSim(); });
+    UX.$('#btn-tot').addEventListener('click', () => { state.choices = [1, 1, 1, 1, 1]; renderSim(); });
+    UX.$('#btn-step-prev').addEventListener('click', () => {
+      state.activeStage = (state.activeStage + STAGES.length - 1) % STAGES.length;
+      renderSim();
+    });
+    UX.$('#btn-step-next').addEventListener('click', () => {
+      state.activeStage = (state.activeStage + 1) % STAGES.length;
+      renderSim();
+    });
+    UX.$('#o-cau-hoi').addEventListener('input', lintQuestion);
+    UX.$('#btn-cham').addEventListener('click', gradeQuiz);
+    UX.$('#btn-lam-lai').addEventListener('click', () => {
+      state.quizAnswers = Array(QUIZ.length).fill(-1);
+      state.quizGraded = false;
+      UX.$('#ket-quiz').hidden = true;
+      renderQuiz();
+    });
+    UX.khiDoiTieng(() => {
+      const curVal = UX.$('#o-cau-hoi').value.trim();
+      const idx = LINTER_SAMPLES.findIndex((s) => s.en === curVal || s.vi === curVal);
+      if (idx >= 0) UX.$('#o-cau-hoi').value = UX.lang === 'vi' ? LINTER_SAMPLES[idx].vi : LINTER_SAMPLES[idx].en;
+      veTatCa();
+    });
+    veTatCa();
+  });
+})();
+</script>
+</body></html>

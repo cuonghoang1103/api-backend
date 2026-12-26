@@ -1,0 +1,196 @@
+<span class="eyebrow">Chương 12 · Bài 12.4</span>
+<h2>Dựng, phát hành và đo</h2>
+<p class="lead">Bài này hướng dẫn chuyển prototype cuối khoá thành mã React/Next và Tailwind đúng thiết kế, deploy bằng Docker lên VPS sau Cloudflare mà không dính lỗi chunk cũ, rồi so trung thực số liệu trước và sau.</p>
+<h3>Một ca hỏng giả định: prototype mượt nhưng vỡ sau khi phát hành</h3>
+<p>Luồng thanh toán vừa qua kiểm thử 5 người ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-3-kiem-thu">Bài 12.3</a>. Bạn dựng bằng Next.js, Tailwind, đưa lên VPS sau Cloudflare rồi gửi cho nhóm thử. Năm phút sau, nửa số người thấy màn hình trắng vì Cloudflare trả HTML cũ trong cache trỏ tới mã băm JS đã xoá.</p>
+<p>Trên điện thoại, ảnh tóm tắt chưa đặt sẵn chiều cao lại tải trễ nên đẩy biểu mẫu xuống ~220 px, kéo CLS (Cumulative Layout Shift: độ nhảy bố cục) lên 0,24. Ở nền tối, chữ phụ, viền ô nhập và nút thanh toán xanh lá trượt tương phản WCAG AA vì viết màu cứng thay token ngữ nghĩa. Một tuần sau, không ai biết tỉ lệ hoàn thành có tăng không vì chưa ghi sự kiện nền trước lúc phát hành.</p>
+<div class="lz-flow"><div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Dựng theo token</span><span class="lz-d">Bạn ánh xạ token và khoá chiều cao khung.</span></div><div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Cổng kiểm UI</span><span class="lz-d">Bạn soát tương phản AA, cỡ nút, thứ tự Tab và màn 390 px.</span></div><div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Docker trên VPS</span><span class="lz-d">Bạn build standalone, gắn tag Git SHA và thêm <code>/api/health</code>.</span></div><div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Tách cache Cloudflare</span><span class="lz-d">Bạn bỏ cache HTML/API, cache chunk 1 năm <code>immutable</code>.</span></div><div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Đo trung thực</span><span class="lz-d">Bạn so phễu và CWV p75 trên hai khung 14 ngày.</span></div></div>
+<h3>Bước 1: dựng bằng React/Next và Tailwind mà không bị lệch</h3>
+<p>Ánh xạ component, đồng bộ token, tương phản và a11y ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-2-dung-lai">11.2</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code">6.3</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-1-tuong-phan">Tailwind 9.1</a> và <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>. Token ngữ nghĩa giống biển "Lối ra" thay vì "Cửa sơn xanh": sơn lại cửa màu khác, biển theo vai trò vẫn đúng. Chừa chiều cao ảnh giống giữ ghế cho khách đến muộn trong rạp để cả hàng khỏi xê dịch. Giữ bốn mốc trước khi đẩy mã:</p><ul><li><strong>Tương phản (WCAG 2.2 AA, 1.4.3 và 1.4.11):</strong> ở cả hai nền, chữ thường cần từ <code>4,5:1</code> trở lên. Chữ lớn (24 px thường hoặc 18,66 px đậm) cùng viền ô nhập và viền trạng thái cần để nhận diện điều khiển cần từ <code>3:1</code> trở lên. Đường kẻ chỉ để trang trí được miễn.</li><li><strong>Vùng bấm (touch target):</strong> WCAG 2.2 2.5.8 yêu cầu tối thiểu <code>24x24</code> px. Nút chính và ô nhập trên di động giữ từ <code>44x44</code> px trở lên.</li><li><strong>Ổn định bố cục:</strong> đặt sẵn <code>min-height</code> hoặc <code>aspect-ratio</code> cho khung ảnh, thanh ghim để giữ <code>CLS &lt;= 0,1</code>.</li><li><strong>Màn hình hẹp:</strong> ở <code>390 px</code>, kiểm tra <code>document.documentElement.scrollWidth &lt;= document.documentElement.clientWidth</code> để không tràn ngang.</li></ul>
+<pre><code class="language-css">:root {
+  --surface: #ffffff;
+  --ink-muted: #525b56;
+  --border: #7a8580;
+  --accent: #0f6e56;
+  --accent-fg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #1c2225;
+    --ink-muted: #a8b3ad;
+    --border: #6b797e;
+    --accent: #6fd0ae;
+    --accent-fg: #14181a; /* chữ tối trên nền xanh sáng (9,62:1); trắng chỉ được 1,86:1 */
+  }
+}
+
+/* TRƯỚC: màu cứng trượt ở nền tối, nút 36px quá chật */
+.checkout-old { color: #6b7280; }
+.checkout-old input { border: 1px solid #374151; }
+.checkout-old .pay-btn { height: 36px; background: #16a34a; color: #ffffff; }
+
+/* SAU: token ngữ nghĩa đạt hai chế độ, khoá chiều cao chặn CLS */
+.checkout-bar { min-height: 76px; background: var(--surface); color: var(--ink-muted); }
+.checkout-bar input { min-height: 44px; border: 1px solid var(--border); background: var(--surface); }
+.checkout-bar .pay-btn { min-height: 44px; padding: 0 20px; background: var(--accent); color: var(--accent-fg); }</code></pre>
+<pre><code class="language-tsx">export function PayButton({ pending, price }: { pending: boolean; price: string }) {
+  return (
+    &lt;button type="submit" disabled={pending}
+      className="min-h-11 w-full rounded-lg bg-[var(--accent)] px-5 font-semibold text-[var(--accent-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60"&gt;
+      {pending ? 'Đang xử lý...' : `Xác nhận và thanh toán ${price}`}
+    &lt;/button&gt;
+  );
+}</code></pre>
+<p>Đừng đoán tương phản bằng mắt. Bạn lưu đoạn mã sau thành <code>check-tokens.mjs</code> rồi chạy <code>node check-tokens.mjs</code> trước khi commit:</p>
+<pre><code class="language-js">// check-tokens.mjs
+const lum = (h) =&gt; [1, 3, 5].map((i) =&gt; {
+  const c = parseInt(h.slice(i, i + 2), 16) / 255;
+  return c &lt;= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+}).reduce((s, v, i) =&gt; s + v * [0.2126, 0.7152, 0.0722][i], 0);
+const ratio = (a, b) =&gt; (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+
+const pairs = [
+  ['text-gray-500 on #1c2225', '#6b7280', '#1c2225', 4.5],
+  ['input border #374151', '#374151', '#1c2225', 3.0],
+  ['btn text #ffffff on #16a34a', '#ffffff', '#16a34a', 4.5],
+  ['--ink-muted light on #ffffff', '#525b56', '#ffffff', 4.5],
+  ['--ink-muted dark  on #1c2225', '#a8b3ad', '#1c2225', 4.5],
+  ['--border (input) light', '#7a8580', '#ffffff', 3.0],
+  ['--border (input) dark', '#6b797e', '#1c2225', 3.0],
+  ['--accent-fg #ffffff on #0f6e56', '#ffffff', '#0f6e56', 4.5],
+  ['--accent-fg #14181a on #6fd0ae', '#14181a', '#6fd0ae', 4.5],
+];
+for (const [name, fg, bg, min] of pairs) {
+  const r = ratio(fg, bg);
+  console.log(`${name.padEnd(30)} ${r.toFixed(2).padStart(5)}:1  ${r &gt;= min ? 'PASS' : `FAIL (&lt; ${min.toFixed(1)}:1)`}`);
+}</code></pre>
+<p>Với màu cứng ở nền tối, cả ba cặp đầu đều trượt. Chữ trắng trên nút xanh <code>#16a34a</code> chỉ đạt <code>3,30:1</code> (dưới <code>4,5:1</code> của chữ thường). Token ngữ nghĩa đạt hai nền. Ở nền tối, <code>--accent-fg</code> đổi sang <code>#14181a</code> trên <code>#6fd0ae</code> đạt <code>9,62:1</code> (xem bảng ở "Số đo cho người tò mò").</p>
+<p><strong>Thử làm sai xem sao:</strong> trong <code>pairs</code> của <code>check-tokens.mjs</code>, đổi màu chữ <code>#14181a</code> thành <code>#ffffff</code> rồi chạy lại <code>node check-tokens.mjs</code>. Dòng nút nền tối tụt từ <code>9,62:1</code> xuống <code>1,86:1</code> và báo <code>FAIL (&lt; 4.5:1)</code>. Xem xong thì trả lại <code>#14181a</code>.</p>
+<h3>Bước 2: deploy bằng Docker và VPS sau Cloudflare</h3>
+<p>Chi tiết Docker, VPS và lùi bản ở <a href="/courses/nextjs/learn?lessonSlug=nextjs-20-3-docker">Next.js 20.3</a>, <a href="/courses/nextjs/learn?lessonSlug=nextjs-20-4-vps-stale-build">20.4</a> và <a href="/courses/nextjs/learn?lessonSlug=nextjs-20-5-quy-trinh-an-toan">20.5</a>. Bạn bật <code>output: 'standalone'</code> trong <code>next.config.ts</code>, tạo <code>app/api/health/route.ts</code> trả <code>200</code> cùng <code>no-store</code>, thêm <code>.dockerignore</code> chặn tệp host, chạy user không phải root và gán chủ sở hữu với <code>--chown=app:app</code>. Gắn tag ảnh Docker theo Git SHA như <code>capstone:$(git rev-parse --short HEAD)</code> (ví dụ <code>capstone:a1b2c3</code>) và giữ tag cũ để lùi bản dưới 30 giây, giống giữ lại bản cài cũ có ghi số phiên bản để cài lại khi bản mới lỗi.</p>
+<pre><code class="language-ts">// next.config.ts
+import type { NextConfig } from 'next';
+const nextConfig: NextConfig = {
+  output: 'standalone',
+  deploymentId: process.env.NEXT_DEPLOYMENT_ID, // tuỳ chọn: tải lại tab đang mở khi lệch bản
+};
+export default nextConfig;
+
+// app/api/health/route.ts
+import { NextResponse } from 'next/server';
+export const dynamic = 'force-dynamic';
+export function GET() {
+  return NextResponse.json({ ok: true }, { status: 200, headers: { 'Cache-Control': 'no-store' } });
+}</code></pre>
+<pre><code class="language-text"># .dockerignore (tránh chép node_modules máy host và tệp bí mật vào ảnh build)
+node_modules
+.next
+.env*
+.git</code></pre>
+<pre><code class="language-dockerfile">FROM node:22-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+FROM node:22-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
+RUN addgroup -S app &amp;&amp; adduser -S app -G app
+COPY --from=builder --chown=app:app /app/.next/standalone ./
+COPY --from=builder --chown=app:app /app/.next/static ./.next/static
+COPY --from=builder --chown=app:app /app/public ./public
+USER app
+EXPOSE 3000
+HEALTHCHECK --interval=15s --timeout=3s CMD wget -qO- http://127.0.0.1:3000/api/health || exit 1
+CMD ["node", "server.js"]</code></pre>
+<p>Đặt Nginx/Caddy trước cổng 3000, Cloudflare phía trước với TLS <strong>Full (strict)</strong> rồi tách cache ba nhóm. Coi HTML là mục lục sách còn chunk mã băm là trang rời đóng dấu phiên bản: mục lục luôn phải mới, còn trang đóng dấu giữ cả năm vẫn đúng:</p><ul><li><strong>HTML (<code>/checkout</code>):</strong> dùng <code>export const dynamic = 'force-dynamic'</code> trả <code>Cache-Control: private, no-cache, must-revalidate</code> (hoặc ghi đè ở Nginx/Caddy vì Next.js đặt <code>s-maxage</code> cho trang prerender và không cho <code>headers()</code> trong <code>next.config</code> ghi đè <code>Cache-Control</code> của trang ở production), kèm Cloudflare <strong>Bypass cache</strong> để HTML khớp container hiện tại.</li><li><strong>Chunk mã băm (<code>/_next/static/*</code>):</strong> trả <code>Cache-Control: public, max-age=31536000, immutable</code> để cache 1 năm.</li><li><strong>API (<code>/api/*</code>):</strong> trả <code>Cache-Control: no-store</code> để dữ liệu động không vào cache chung.</li></ul>
+<p>Bỏ cache HTML chỉ cứu <em>lượt tải mới</em> sau deploy. Tab mở trước lúc deploy vẫn chạy mã cũ và dễ gọi chunk đã xoá, nên bạn giữ chunk cũ lúc chuyển bản trên thư mục chung hay object storage, hoặc đặt <code>deploymentId</code> trong <code>next.config.ts</code> để trang tự tải lại khi lệch bản. Bảng kiểm header ở "Số đo cho người tò mò" ghi 3 lỗi với Cache Everything và 0 lỗi khi tách chính sách.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: bật Cloudflare "Cache Everything" cho cả tên miền.</strong> HTML cũ trong cache sẽ gọi mã băm JS đã xoá và gây 404. Kiểm tra bằng <code>curl -I https://ten-mien.example/checkout</code>: thấy <code>cf-cache-status: HIT</code> trên HTML luồng tương tác là sai, còn trang đọc công khai nếu cache ở edge thì phải purge sau mỗi deploy. Dùng chính sách tách cache ở trên và bảo vệ tab đang mở.</p></div>
+<h3>Bước 3: so số liệu trước và sau mà không tự lừa mình</h3>
+<p>Ghép chỉ số UX (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong">Bài 10.3</a>) với Core Web Vitals (<a href="/courses/web-foundations/learn?lessonSlug=wf-14-4-performance">Web Foundations 14.4</a>) theo bốn nguyên tắc:</p><ol><li><strong>Cùng sự kiện:</strong> ghi đúng cùng bốn bước phễu (<code>checkout_viewed</code>, <code>checkout_started</code>, <code>checkout_submitted</code>, <code>checkout_completed</code>) từ trước khi phát hành.</li><li><strong>Cùng chu kỳ lịch:</strong> so 7 hoặc 14 ngày Thứ Hai tới Chủ Nhật trước và sau.</li><li><strong>Core Web Vitals ở p75:</strong> phân vị thứ 75 nghĩa là 75% lượt truy cập thật đạt từ mức này trở xuống, giống xếp thời gian giao 100 đơn từ nhanh tới chậm rồi nhìn đơn thứ 75. Ngưỡng Tốt của web.dev: <strong>LCP</strong> (Largest Contentful Paint: thời gian hiện nội dung lớn nhất) <code>&lt;= 2,5 s</code>, <strong>INP</strong> (Interaction to Next Paint: độ trễ phản hồi thao tác) <code>&lt;= 200 ms</code>, và <strong>CLS</strong> (độ nhảy bố cục) <code>&lt;= 0,1</code>.</li><li><strong>Kiểm cỡ mẫu:</strong> chạy kiểm định z hai tỉ lệ vì mẫu nhỏ dao động mạnh. Giống tung đồng xu 16 lần thấy 9 lần ngửa dễ do ăn may, còn mẫu lớn mới cho tín hiệu đáng tin.</li></ol>
+<p>Trên dữ liệu mẫu hai tuần, tỉ lệ hoàn thành tăng từ <code>44,0%</code> (<code>176/400</code>) lên <code>55,0%</code> (<code>231/420</code>), tức <code>+11,0 pp</code> (điểm phần trăm), với <code>z = 3,15</code>, <code>p = 0,0016</code>. Các chỉ số p75 đều Tốt: LCP từ <code>3,6 s</code> xuống <code>1,8 s</code>, INP từ <code>290 ms</code> xuống <code>120 ms</code>, CLS từ <code>0,24</code> xuống <code>0,03</code>.</p>
+<p>Trong kiểm định z hai tỉ lệ, <code>z</code> đo khoảng cách theo sai số chuẩn, còn <code>p</code> là xác suất thấy mức chênh ít nhất bằng chừng đó do ngẫu nhiên nếu thực tế không đổi. Khi <code>p &lt; 0,05</code> trên mẫu đủ lớn (ví dụ tối thiểu 50 phiên mỗi bên), khả năng ăn may dưới 5%. Bạn mở máy tính Mục 2 trong bàn thử bên dưới rồi nhập bốn số đếm.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: deploy tối Thứ Sáu rồi Chủ Nhật báo thắng.</strong> Mẫu 16 phiên mỗi bên có thể nhảy 12,5 pp do may rủi (<code>7/16</code> lên <code>9/16</code> cho <code>p = 0,4795</code>, chưa đủ tin cậy), lại lệch khách cuối tuần. Đừng tin báo cáo giấu ngày hay cỡ mẫu N: luôn ghi ngày, số đếm gốc cùng pp, còn ứng dụng ít khách thì ghép usability test 5 người trên URL thật.</p></div>
+<h3>Bảng quyết định: khi nào dùng gì</h3>
+<table><thead><tr><th>Quyết định</th><th>Phương án A</th><th>Phương án B</th><th>Khi nào chọn phương án nào</th></tr></thead><tbody><tr><td><strong>Host</strong></td><td>Xuất tĩnh</td><td>Docker standalone trên VPS</td><td>Xuất tĩnh cho trang tài liệu. Docker cho SSR, API hay auth.</td></tr><tr><td><strong>Cloudflare</strong></td><td>Bỏ cache HTML, giữ chunk <code>immutable</code></td><td>Cache trang công khai tại edge</td><td>Bỏ cache cho luồng tương tác. Cache edge cho trang đọc công khai rồi purge sau mỗi deploy.</td></tr><tr><td><strong>Tốc độ</strong></td><td>Lab (Lighthouse)</td><td>Thực tế (RUM: người dùng thật, p75)</td><td>Đo lab trước deploy. Đo p75 từ người thật sau deploy.</td></tr><tr><td><strong>Bằng chứng UX</strong></td><td>Test 5 người bản thật</td><td>Phễu 14 ngày</td><td>Test 5 người khi dưới ~100 lượt/tuần. Phễu 14 ngày khi đủ mẫu.</td></tr></tbody></table>
+<h3>Bàn thử tương tác</h3>
+<div class="link-card codelab"><span class="lc-ico">🛠️</span><span class="lc-body"><span class="lc-title"><a href="/tai-lieu/uxui/uxui-12-4-dung-do.html?lang=vi">Mở bàn thử 12.4: Dựng, phát hành và đo</a></span><span class="lc-sub">So bản hỏng với bản sửa, giả lập deploy Cloudflare và tính ý nghĩa thống kê.</span><ul><li>Chọn <strong>Bản phát hành hỏng</strong> ở nền tối để xem tương phản dưới 4,5:1, rồi bấm <strong>Giả lập deploy bản mới</strong> để thấy 404 chunk cũ.</li><li>Sửa token màu, chiều cao nút (&gt;= 44 px), giữ chỗ khung ảnh và header Cloudflare tới khi qua 5 cổng.</li><li>So N=16 với N=400 trong máy tính rồi bấm chấm thử thách 5 cổng.</li></ul></span></div>
+<div class="callout ok">
+<p><strong>🧪 Thực hành (35 phút): phát hành luồng cuối khoá và ghi bộ số liệu nền</strong></p>
+<p>Xong phần này, bạn có ảnh Docker gắn tag commit chạy cục bộ, header cache đã kiểm và biên bản cho <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-5-tong-ket">Bài 12.5</a>.</p><ol><li><strong>Cổng UI (10 phút):</strong> bạn kiểm tương phản hai chế độ, đi hết luồng bằng Tab và dán đoạn mã dưới đây vào Console ở 390 px để xác nhận không tràn ngang và kiểm cỡ nút.</li><li><strong>Docker và header (10 phút):</strong> điền chỗ trống <code>___</code> dưới đây để gắn tag ảnh từ Git, chạy container rồi dùng <code>curl -I</code> kiểm route sức khoẻ, tệp tĩnh mã băm và HTML sau Cloudflare.</li><li><strong>Tốc độ nền (10 phút):</strong> chạy Lighthouse Mobile (CPU 4x) trên nhánh cũ và mới để ghi LCP, CLS và TBT. Đo INP từ RUM hoặc tự thao tác trong DevTools Performance.</li><li><strong>Biên bản (5 phút):</strong> lưu commit SHA, tag ảnh, lệnh lùi bản và bảng trước/sau cho bài tổng kết.</li></ol>
+<pre><code class="language-bash">SHA=$(___)
+docker build -t capstone:$SHA .
+docker run -d --name capstone -p 3000:3000 capstone:$SHA
+
+curl -I http://127.0.0.1:3000/api/health # mã ___ và Cache-Control: ___
+curl -I http://127.0.0.1:3000/_next/static/... # chỉ thị ___
+curl -I https://ten-mien.example/checkout # cấm thấy ___</code></pre>
+<pre><code class="language-js">// Dán vào Console ở 390 px để tự đo
+const noOverflow = document.documentElement.scrollWidth &lt;= document.documentElement.clientWidth;
+const btnHeight = Math.round(document.querySelector('button[type="submit"]')?.getBoundingClientRect().height ?? 0);
+console.log({ noOverflow, btnHeight });</code></pre>
+<p><strong>Đạt khi:</strong> <code>/api/health</code> qua, Console in ra <code>noOverflow: true</code> ở 390 px, DevTools không có 404. Nút chính từ 44 px trở lên, đạt tương phản WCAG AA hai chế độ. Biên bản ghi đủ ngày, cỡ mẫu N và số trước/sau.</p></div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Để lùi bản mà không dựng lại ảnh, bạn lấy mã nào từ Git? Giữa HTML đổi mỗi deploy, tệp JS mã băm và route sức khoẻ, thứ nào an toàn để cache lâu? Khi Lighthouse chỉ đo lúc tải trang, bạn đo độ trễ tương tác ở đâu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Lấy mã băm ngắn của commit hiện tại để gắn tag ảnh và giữ tag cũ để lùi bản. So <code>curl -I</code> với Bước 2: route sức khoẻ báo thành công và cấm cache, tệp mã băm lưu cache dài hạn, còn HTML không trả từ cache Cloudflare. Chạy Lighthouse Mobile (CPU 4x) rồi tự thao tác trong DevTools Performance.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ô đầu là <code>git rev-parse --short HEAD</code>. Với <code>/api/health</code>, cần <code>200</code> và <code>Cache-Control: no-store</code>. Với <code>/_next/static/*</code>, cần <code>public, max-age=31536000, immutable</code>. Với <code>/checkout</code> sau Cloudflare, cấm thấy <code>cf-cache-status: HIT</code>. Phần khó nhất: đo LCP, CLS, TBT (Total Blocking Time) bằng Lighthouse Mobile CPU 4x, lấy INP ở Performance hoặc RUM, và lưu lệnh lùi <code>docker rm -f capstone &amp;&amp; docker run -d --name capstone -p 3000:3000 capstone:&lt;SHA-cũ&gt;</code>.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-bash">SHA=$(git rev-parse --short HEAD)
+docker build -t capstone:$SHA .
+docker run -d --name capstone -p 3000:3000 capstone:$SHA
+curl -I http://127.0.0.1:3000/api/health # 200 OK, Cache-Control: no-store
+curl -I http://127.0.0.1:3000/_next/static/chunks/app-8f3c.js # thay tên chunk thật ở tab Network hoặc .next/static/chunks: public, max-age=31536000, immutable
+curl -I https://ten-mien.example/checkout # cf-cache-status: BYPASS
+# Biên bản (06–19/04 vs 20/04–03/05/2026): SHA a1b2c3, capstone:a1b2c3 | Lùi: docker rm -f capstone &amp;&amp; docker run -d --name capstone -p 3000:3000 capstone:9e8d7c
+# UI 390px: noOverflow=true, btnHeight=44, 0 lỗi 404, WCAG AA sáng/tối
+# N=400 vs 420: 176/400 -> 231/420 (+11,0 pp) | LCP 3,6->1,8s, CLS 0,24->0,03, INP 290->120ms</code></pre><p>Lệnh và biên bản trên đủ mọi mục ở Đạt khi.</p></details>
+<details><summary>Số đo cho người tò mò</summary>
+<p>Tương phản màu cứng so với token ngữ nghĩa (đã Việt hoá <code>PASS</code>/<code>FAIL</code> từ <code>check-tokens.mjs</code>):</p>
+<div class="out">Cổng kiểm token trước khi phát hành (WCAG 2.2 AA: chữ &gt;= 4,5:1, viền ô nhập và trạng thái &gt;= 3,0:1)
+Trước khi sửa (màu viết cứng trên nền tối #1c2225):
+  text-gray-500 trên #1c2225         3,33:1  Trượt (dưới 4,5:1)
+  viền ô nhập #374151                1,56:1  Trượt (dưới 3,0:1)
+  chữ nút #ffffff trên #16a34a       3,30:1  Trượt (dưới 4,5:1)
+Sau khi sửa (token ngữ nghĩa, nền sáng #ffffff và tối #1c2225):
+  --ink-muted sáng trên #ffffff      7,02:1  Đạt
+  --ink-muted tối trên #1c2225       7,45:1  Đạt
+  --border (ô nhập) nền sáng         3,82:1  Đạt
+  --border (ô nhập) nền tối          3,57:1  Đạt
+  --accent-fg #ffffff trên #0f6e56   6,20:1  Đạt
+  --accent-fg #14181a trên #6fd0ae   9,62:1  Đạt</div>
+<p>Header <code>Cache-Control</code> sau Cloudflare:</p>
+<div class="out">Trước khi sửa (bật Cache Everything cho toàn tên miền):
+  /checkout                         Trượt     HTML bị lưu ở CDN, dễ dính 404 chunk cũ sau deploy
+  /_next/static/chunks/app-8f3c.js  Cảnh báo  thiếu cache immutable 1 năm cho tệp có mã băm
+  /api/health                       Trượt     API động phải trả header no-store
+  Tổng số lỗi tìm thấy: 3
+Sau khi sửa (tách chính sách: bỏ cache HTML và API, giữ immutable cho chunk có mã băm):
+  /checkout                         Đạt       luôn kiểm lại với máy chủ, khớp container hiện tại
+  /_next/static/chunks/app-8f3c.js  Đạt       lưu an toàn 1 năm vì tên tệp đã gắn mã băm nội dung
+  /api/health                       Đạt       không lưu ở proxy lẫn trình duyệt
+  Tổng số lỗi tìm thấy: 0</div>
+<p>Phễu 14 ngày, mẫu cuối tuần và CWV p75:</p>
+<div class="out">Bộ dữ liệu mẫu: 14 ngày trước so với 14 ngày sau (hai tuần Thứ Hai tới Chủ Nhật)
+  Tỉ lệ hoàn thành: 44,0% (176/400) lên 55,0% (231/420) [+11,0 pp]
+  Kiểm định z hai tỉ lệ: z = 3,15, p = 0,0016 (tín hiệu rõ, p &lt; 0,05)
+Mức nhảy +12,5 pp trên mẫu nhỏ cuối tuần (16 phiên mỗi bên):
+  Tỉ lệ hoàn thành: 43,8% (7/16) lên 56,3% (9/16) [+12,5 pp]
+  Kiểm định z hai tỉ lệ: z = 0,71, p = 0,4795 (chưa đủ tin cậy, cần đợi thêm dữ liệu)
+Core Web Vitals (p75 so với ngưỡng Tốt của web.dev):
+  LCP (p75)    3,6 s xuống  1,8 s  (ngưỡng &lt;= 2,5 s )  Tốt
+  INP (p75)   290 ms xuống 120 ms  (ngưỡng &lt;= 200 ms)  Tốt
+  CLS (p75)     0,24 xuống   0,03  (ngưỡng &lt;= 0,10  )  Tốt</div>
+</details>
+<h3>Hỏi đáp khi đi làm</h3>
+<p><strong>Tech lead:</strong> "Vì sao vừa deploy sau Cloudflare thì nút thanh toán bị treo?"<br>
+<strong>Trả lời tốt:</strong> "HTML cũ trong cache gọi mã băm JS đã xoá nên dính 404. Mình bỏ cache HTML và API, giữ cache 1 năm <code>immutable</code> cho <code>/_next/static/*</code>, và giữ chunk cũ hoặc bật <code>deploymentId</code> cho tab đang mở."</p>
+<p><strong>Người phỏng vấn:</strong> "Bạn chứng minh thiết kế mới hiệu quả thế nào?"<br>
+<strong>Trả lời tốt:</strong> "Mình so hai khung 14 ngày khớp nhau trên cùng sự kiện phễu, chạy kiểm định hai tỉ lệ và xác nhận LCP, INP, CLS ở p75 đều đạt ngưỡng Tốt."</p>
+<p><strong>Câu tiếng Anh dùng trong PR hoặc standup:</strong> "Shipped redesigned checkout as <code>capstone:a1b2c3</code> behind Cloudflare with HTML bypass verified. Lighthouse Mobile lab LCP dropped from 3.6 s to 1.8 s and CLS to 0.03. Field p75 CWV and 14-day funnel results follow Monday."</p>
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid"><div class="kv"><span class="k">standalone build</span><span class="v">bản dựng gọn của Next.js cho ảnh Docker nhỏ.</span></div><div class="kv"><span class="k">immutable asset</span><span class="v">tệp tĩnh có mã băm nội dung, an toàn để cache 1 năm.</span></div><div class="kv"><span class="k">stale-chunk 404</span><span class="v">lỗi khi HTML cũ trong cache hoặc tab đang mở gọi mã băm chunk bị bản mới xoá.</span></div><div class="kv"><span class="k">rollback tag</span><span class="v">tag ảnh Docker giữ lại trên VPS để lùi bản nhanh.</span></div><div class="kv"><span class="k">p75 Core Web Vitals</span><span class="v">phân vị thứ 75 từ người dùng thật của LCP (thời gian hiện nội dung chính), INP (độ trễ tương tác) và CLS (độ nhảy bố cục).</span></div><div class="kv"><span class="k">percentage points (pp)</span><span class="v">hiệu số trực tiếp giữa hai tỉ lệ (44% lên 55% là +11 pp).</span></div></div>
+<h3>📌 Tóm tắt</h3><ul><li>Trước khi đẩy mã, bạn soát tương phản WCAG AA hai nền (chữ <code>&gt;= 4,5:1</code>, viền điều khiển <code>&gt;= 3:1</code>). Nút chính từ <code>44 px</code> trở lên, không tràn ngang ở <code>390 px</code>.</li><li>Đóng gói Next.js standalone bằng Docker gắn tag Git SHA, có <code>.dockerignore</code>, <code>--chown=app:app</code>, <code>/api/health</code> và giữ tag cũ để lùi bản.</li><li>Sau Cloudflare, bạn bỏ cache HTML luồng tương tác và API, cache <code>/_next/static/*</code> 1 năm <code>immutable</code>, giữ chunk cũ hoặc bật <code>deploymentId</code> cho tab đang mở.</li><li>Bạn so hai khung 7 hoặc 14 ngày khớp nhau trên cùng sự kiện, ghi số đếm gốc, kiểm cỡ mẫu và soát CWV p75.</li></ul>
+<a class="link-card" href="https://nextjs.org/docs" target="_blank" rel="noopener"><span class="lc-ico">📘</span><span class="lc-body"><span class="lc-title">Tài liệu Next.js, Docker và Cloudflare (nextjs.org, docs.docker.com, developers.cloudflare.com)</span><span class="lc-sub">Build standalone, healthcheck, Cache Rules và TLS Full (strict)</span></span></a>
+<a class="link-card" href="https://web.dev/" target="_blank" rel="noopener"><span class="lc-ico">📗</span><span class="lc-body"><span class="lc-title">web.dev và W3C WAI (web.dev, w3.org)</span><span class="lc-sub">Ngưỡng Core Web Vitals chính thức và tiêu chí WCAG 2.2</span></span></a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-5-tong-ket" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Bài 12.5: Tổng kết và case study cho portfolio</span><span class="lc-sub">Đưa biên bản số liệu trước/sau vào case study thuyết phục</span></span><span class="lc-cta">Mở bài</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/nextjs/learn?lessonSlug=nextjs-20-4-vps-stale-build" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Next.js 20.4: Deploy lên VPS và họ bug build cũ</span><span class="lc-sub">Đi sâu vào triển khai máy chủ và gỡ lỗi lệch tệp tĩnh</span></span><span class="lc-cta">Mở bài</span></a>

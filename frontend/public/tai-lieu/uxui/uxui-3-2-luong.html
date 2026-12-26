@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.2 — Mô phỏng luồng người dùng và luồng tác vụ</title>
+<meta name="tieu-de-en" content="3.2 — User flows and task flows simulator">
+<meta name="tieu-de-vi" content="3.2 — Mô phỏng luồng người dùng và luồng tác vụ">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.thanh-chon{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:var(--s3) var(--s4);margin-bottom:var(--s4)}
+.nhom-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:start}
+.chi-so{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:var(--s3) var(--s4);padding:var(--s4) 0;border-top:1px solid var(--ke);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+.o-so{min-width:0}
+.o-so .nhan{display:block;font-size:var(--c1);color:var(--phu);margin-bottom:var(--s1)}
+.o-so .gia-tri{font-size:var(--c4);line-height:1.2}
+.o-so .phu-nho{display:block;font-size:var(--c1);color:var(--phu);margin-top:2px}
+.gia-tri.loi{color:var(--canh)}
+.gia-tri.tot{color:var(--nhan)}
+.luong-track{display:flex;flex-wrap:wrap;align-items:stretch;gap:var(--s2);margin:0 0 var(--s4);padding:0;list-style:none}
+.luong-item{display:flex;align-items:center;gap:var(--s2);min-width:0;max-width:100%}
+.nut-buoc{display:grid;gap:2px;text-align:left;padding:var(--s2) var(--s3);min-height:44px;min-width:132px;max-width:210px;border:1px solid var(--ke);border-radius:8px;background:var(--mat);color:var(--chu);line-height:1.3}
+.nut-buoc .loai{font-size:12px;color:var(--phu);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.nut-buoc .ten{font-size:var(--c1);font-weight:600;color:var(--chu)}
+.nut-buoc .meta{font-size:12px;color:var(--phu)}
+.nut-buoc[aria-current="step"]{border-color:var(--nhan);background:var(--nhan-nen);color:var(--chu)}
+.nut-buoc[aria-current="step"] .loai{color:var(--nhan)}
+.nut-buoc.da-qua{border-color:var(--nhan)}
+.nut-buoc.dang-loi{border:2px dashed var(--canh);background:var(--canh-nen);color:var(--chu)}
+.nut-buoc.dang-loi .loai{color:var(--canh)}
+.mui-ten{color:var(--phu);font-weight:600;user-select:none}
+.vung-chay{padding-top:var(--s4);border-top:1px solid var(--ke);display:grid;gap:var(--s3)}
+.dau-buoc{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s2) var(--s4)}
+.dau-buoc h2{margin:0;font-size:var(--c3)}
+.bang-nhap{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:var(--c1);color:var(--phu)}
+.bang-nhap strong{color:var(--chu)}
+.hang-hanh-dong{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:start}
+button.nguy-hiem{border-color:var(--canh);color:var(--canh)}
+button.nguy-hiem:hover{background:var(--canh-nen);border-color:var(--canh)}
+button:disabled{opacity:.48;cursor:not-allowed}
+.tuy-chinh{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--ke);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s3) var(--s5);align-items:start}
+.chon-bat{display:flex;align-items:center;gap:var(--s2);min-height:44px;font-size:var(--c1);cursor:pointer}
+.chon-bat input{width:20px;height:20px;accent-color:var(--nhan);flex:0 0 auto;margin:0}
+.thanh-truot{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+.thanh-truot strong{color:var(--chu)}
+.cau-hoi-list{display:grid;gap:var(--s4);margin:var(--s4) 0}
+.cau-hoi{padding-top:var(--s3);border-top:1px solid var(--ke);display:grid;gap:var(--s2)}
+.cau-hoi:first-child{padding-top:0;border-top:0}
+.cau-hoi label{font-weight:600;font-size:var(--c2);display:block}
+.cau-hoi select{width:100%;max-width:560px}
+.ket-danh-sach{margin:var(--s2) 0 0;padding-left:var(--s5);font-size:var(--c1)}
+.khoang-tren{margin-top:var(--s3)}
+@media (max-width:640px){
+  .nut-buoc{min-width:0;width:100%;max-width:none}
+  .luong-item{width:100%}
+  .mui-ten{display:none}
+}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+<h1><span data-en>User flows and step-count simulator</span><span data-vi>Mô phỏng luồng người dùng và đếm bước</span></h1>
+<p class="phu"><span data-en>Walk through three real product flows, inject failures at external boundaries, and compare broken vs fixed recovery paths live.</span><span data-vi>Đi thử ba luồng sản phẩm thật, kích hoạt lỗi tại các điểm rẽ và so sánh trực tiếp bản hỏng với bản đã sửa.</span></p>
+
+<section class="san" aria-labelledby="tieu-de-mp">
+  <h2 id="tieu-de-mp" class="sr-only"><span data-en>Interactive flow workspace</span><span data-vi>Khu vực mô phỏng luồng</span></h2>
+  <div class="thanh-chon">
+    <div class="nhom-nut" role="group" aria-label="Flow">
+      <button type="button" data-flow="signup" aria-pressed="false"><span data-en>Sign up</span><span data-vi>Đăng ký</span></button>
+      <button type="button" data-flow="pro" aria-pressed="true"><span data-en>Buy Pro plan</span><span data-vi>Mua gói Pro</span></button>
+      <button type="button" data-flow="submit" aria-pressed="false"><span data-en>Submit work</span><span data-vi>Nộp bài</span></button>
+    </div>
+    <div class="nhom-nut" role="group" aria-label="Preset">
+      <button type="button" id="btn-broken" aria-pressed="true"><span data-en>Broken flow</span><span data-vi>Bản hỏng</span></button>
+      <button type="button" id="btn-fixed" aria-pressed="false"><span data-en>Fixed flow</span><span data-vi>Bản đã sửa</span></button>
+    </div>
+  </div>
+
+  <div class="chi-so" aria-live="polite">
+    <div class="o-so">
+      <span class="nhan"><span data-en>Required steps</span><span data-vi>Số bước bắt buộc</span></span>
+      <span class="gia-tri so" id="m-steps">0</span>
+      <span class="phu-nho" id="m-inputs"></span>
+    </div>
+    <div class="o-so">
+      <span class="nhan"><span data-en>Unprotected failure points</span><span data-vi>Điểm lỗi chưa an toàn</span></span>
+      <span class="gia-tri so" id="m-issues">0</span>
+      <span class="phu-nho" id="m-issues-sub"></span>
+    </div>
+    <div class="o-so">
+      <span class="nhan"><span data-en>Modeled completion</span><span data-vi>Hoàn thành theo mô hình</span></span>
+      <span class="gia-tri so" id="m-rate">0%</span>
+      <span class="phu-nho" id="m-per-k"></span>
+    </div>
+    <div class="o-so">
+      <span class="nhan"><span data-en>Lost inputs / dead ends hit</span><span data-vi>Số lần mất dữ liệu / điểm cụt</span></span>
+      <span class="gia-tri so" id="m-hits">0</span>
+      <span class="phu-nho" id="m-hits-sub"></span>
+    </div>
+  </div>
+
+  <ol class="luong-track" id="flow-track" aria-label="Flow steps"></ol>
+
+  <div class="vung-chay">
+    <div class="dau-buoc">
+      <h2 id="step-heading"></h2>
+      <span class="phu" id="step-route"></span>
+    </div>
+    <p id="step-desc"></p>
+    <div class="bang-nhap" id="draft-state"></div>
+    <div id="walk-banner" aria-live="polite"></div>
+    <div class="hang-hanh-dong">
+      <button type="button" class="chinh" id="act-next"><span data-en>Next step</span><span data-vi>Bước tiếp</span></button>
+      <button type="button" class="nguy-hiem" id="act-fail"><span data-en>Trigger failure here</span><span data-vi>Giả lập lỗi tại bước này</span></button>
+      <button type="button" id="act-recover" hidden><span data-en>Recover (keep inputs)</span><span data-vi>Phục hồi (giữ dữ liệu)</span></button>
+      <button type="button" id="act-reset"><span data-en>Restart flow</span><span data-vi>Đi lại từ đầu</span></button>
+    </div>
+  </div>
+
+  <div class="tuy-chinh">
+    <label class="chon-bat">
+      <input type="checkbox" id="opt-trim">
+      <span><span data-en>Cut unnecessary steps and fields</span><span data-vi>Cắt các bước và ô nhập thừa</span></span>
+    </label>
+    <label class="chon-bat">
+      <input type="checkbox" id="opt-recover">
+      <span><span data-en>Add inline error recovery (0 dead ends)</span><span data-vi>Nối nhánh phục hồi tại chỗ (0 điểm cụt)</span></span>
+    </label>
+    <label class="chon-bat">
+      <input type="checkbox" id="opt-preserve">
+      <span><span data-en>Preserve inputs and ?next= return URL</span><span data-vi>Giữ nguyên dữ liệu và địa chỉ ?next=</span></span>
+    </label>
+    <label class="thanh-truot" for="opt-rate">
+      <span><span data-en>Per-step retention model:</span><span data-vi>Tỉ lệ giữ chân mỗi bước:</span> <strong class="so" id="rate-label">90%</strong></span>
+      <input type="range" id="opt-rate" min="75" max="98" step="1" value="90">
+    </label>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-tt">
+  <h2 id="tieu-de-tt"><span data-en>Challenge: fix a broken checkout and submission flow</span><span data-vi>Thử thách: sửa luồng mua gói và nộp bài đang hỏng</span></h2>
+  <p class="phu"><span data-en>Make five flow decisions below so the audit hits 0 dead ends, 0 data wipes, and no redundant steps.</span><span data-vi>Chọn năm quyết định bên dưới để bản kiểm luồng đạt 0 điểm cụt, 0 lần xoá dữ liệu và không còn bước thừa.</span></p>
+  <div class="cau-hoi-list">
+    <div class="cau-hoi">
+      <label for="q1"><span data-en>1. Digital Pro course checkout asks for a home street address (5 fields). What do you do?</span><span data-vi>1. Màn mua khoá Pro trực tuyến đang hỏi địa chỉ nhà (5 ô). Bạn xử lý thế nào?</span></label>
+      <select id="q1"><option value=""></option><option value="bad"></option><option value="ok"></option></select>
+    </div>
+    <div class="cau-hoi">
+      <label for="q2"><span data-en>2. A guest clicks "Upgrade to Pro" and is sent to /login. Where should sign-in take them?</span><span data-vi>2. Khách chưa đăng nhập bấm "Mua gói Pro" và qua /login. Đăng nhập xong nên đưa đi đâu?</span></label>
+      <select id="q2"><option value=""></option><option value="ok"></option><option value="bad"></option></select>
+    </div>
+    <div class="cau-hoi">
+      <label for="q3"><span data-en>3. The payment gateway declines the card at checkout. What is the right error branch?</span><span data-vi>3. Cổng thanh toán từ chối thẻ ở bước trả tiền. Nhánh lỗi đúng là gì?</span></label>
+      <select id="q3"><option value=""></option><option value="bad"></option><option value="ok"></option></select>
+    </div>
+    <div class="cau-hoi">
+      <label for="q4"><span data-en>4. A student picks a 15 MB zip file for an assignment with a 10 MB limit. When should the flow warn them?</span><span data-vi>4. Sinh viên chọn tệp zip 15 MB cho bài tập giới hạn 10 MB. Luồng nên báo lỗi lúc nào?</span></label>
+      <select id="q4"><option value=""></option><option value="ok"></option><option value="bad"></option></select>
+    </div>
+    <div class="cau-hoi">
+      <label for="q5"><span data-en>5. The network drops while submitting the assignment. What happens to the GitHub URL and notes?</span><span data-vi>5. Mạng rớt đúng lúc bấm Nộp bài. Link GitHub và ghi chú sinh viên đã gõ sẽ ra sao?</span></label>
+      <select id="q5"><option value=""></option><option value="ok"></option><option value="bad"></option></select>
+    </div>
+  </div>
+  <div class="hang-hanh-dong">
+    <button type="button" class="chinh" id="btn-grade"><span data-en>Check my flow</span><span data-vi>Chấm bài</span></button>
+    <button type="button" id="btn-reset-ch"><span data-en>Reset answers</span><span data-vi>Làm lại</span></button>
+  </div>
+  <div id="grade-out" class="khoang-tren" aria-live="polite"></div>
+</section>
+</main>
+<script>
+(() => {
+  const state = {
+    flowId: 'pro',
+    trim: false,
+    recover: false,
+    preserve: false,
+    retention: 90,
+    stepIdx: 0,
+    failed: false,
+    bouncedMsg: null,
+    deadEndHits: 0,
+    wipeHits: 0,
+    draftCleared: false,
+    graded: false,
+  };
+
+  const challengeOptions = {
+    q1: {
+      bad: ['Keep all 5 address fields just in case', 'Giữ cả 5 ô địa chỉ phòng khi cần'],
+      ok: ['Remove shipping fields for digital access', 'Bỏ toàn bộ ô địa chỉ giao hàng với khoá học số'],
+    },
+    q2: {
+      bad: ['Always redirect to the homepage (/)', 'Luôn đưa về trang chủ (/)'],
+      ok: ['Return to /checkout/pro via ?next= after checking same origin', 'Quay về /checkout/pro bằng ?next= sau khi kiểm đúng đường dẫn nội bộ'],
+    },
+    q3: {
+      bad: ['Send the user back to Pricing and clear selections', 'Đẩy người dùng về Bảng giá và xoá lựa chọn'],
+      ok: ['Stay on Payment, keep the selected plan, offer retry or QR', 'Ở lại Thanh toán, giữ gói đã chọn, cho thử lại hoặc đổi QR'],
+    },
+    q4: {
+      bad: ['Wait until the 15 MB upload finishes, then fail', 'Chờ tải hết 15 MB lên máy chủ rồi mới báo lỗi'],
+      ok: ['Check file size and type immediately on file select', 'Kiểm dung lượng và đuôi tệp ngay khi vừa chọn tệp'],
+    },
+    q5: {
+      bad: ['Reload the page so the form resets cleanly', 'Tải lại trang cho biểu mẫu sạch sẽ'],
+      ok: ['Keep every typed field intact and show an inline Retry button', 'Giữ nguyên mọi ô đã gõ và hiện nút Thử lại ngay trên trang'],
+    },
+  };
+
+  const fmtInt = (n) => n.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+  const fmtDec = (n, d = 1) => n.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmtPrice = (n) => UX.lang === 'vi' ? fmtInt(n) + ' \u20ab' : fmtInt(n) + ' VND';
+
+  function buildSteps(flowId, trim, preserve) {
+    if (flowId === 'signup') {
+      const steps = [
+        { id: 'start', kind: ['Start', 'Bắt đầu'], title: ['Click Sign up', 'Bấm Đăng ký'], route: '/courses', inputs: 0, fail: null,
+          desc: ['Entry point from the navigation bar or a locked lesson.', 'Điểm vào từ thanh điều hướng hoặc một bài học bị khoá.'] },
+        { id: 'form', kind: ['Step', 'Bước'], title: trim ? ['Email + password', 'Email + mật khẩu'] : ['Account form (3 fields)', 'Form tài khoản (3 ô)'],
+          route: '/signup', inputs: trim ? 2 : 3,
+          fail: {
+            mode: 'dead',
+            label: ['Email already exists', 'Email đã tồn tại'],
+            brokenDead: ['Generic red text: "Registration failed." No link to Log in, so the user hits a dead end.', 'Báo đỏ chung chung: "Đăng ký thất bại." Không có nút sang Đăng nhập, người dùng gặp điểm cụt.'],
+            brokenWipe: ['Redirects back to /courses and wipes the email address.', 'Đẩy về /courses và xoá trắng địa chỉ email đã gõ.'],
+            fixed: ['Inline notice with a Log in action (or a neutral notice plus emailed steps for sensitive apps to avoid account enumeration).', 'Thông báo tại chỗ kèm nút sang Đăng nhập (hoặc báo chung kèm hướng dẫn qua email với sản phẩm nhạy cảm để tránh lộ tài khoản).']
+          },
+          desc: [trim ? 'Only email and password required. No confirm-password wall.' : 'Requires email, password, and re-type password.',
+                 trim ? 'Chỉ cần email và mật khẩu. Không bắt gõ lại mật khẩu.' : 'Bắt nhập email, mật khẩu và gõ lại mật khẩu.'] },
+      ];
+      if (!trim) {
+        steps.push(
+          { id: 'otp', kind: ['Step', 'Bước'], title: ['Email OTP wall', 'Chặn xác minh OTP'], route: '/signup/verify', inputs: 1,
+            fail: {
+              mode: 'dead',
+              label: ['OTP expired', 'Mã OTP hết hạn'],
+              brokenDead: ['Code expired with no Resend button visible.', 'Mã hết hạn nhưng không có nút gửi lại mã.'],
+              brokenWipe: ['Resets back to Sign-up start and clears entered fields.', 'Đẩy về đầu luồng Đăng ký và xoá sạch ô đã gõ.'],
+              fixed: ['Inline "Resend code" button keeps the account session active.', 'Nút "Gửi lại mã" tại chỗ giữ nguyên phiên đang tạo.']
+            },
+            desc: ['Forces inbox switching before seeing any value in the app.', 'Bắt chuyển sang hộp thư trước khi thấy bất kỳ giá trị nào trong ứng dụng.'] },
+          { id: 'extra', kind: ['Step', 'Bước'], title: ['Extra profile (4 fields)', 'Hồ sơ phụ (4 ô)'], route: '/onboarding', inputs: 4, fail: null,
+            desc: ['Asks for phone, university, role, and referral source before dashboard access.', 'Hỏi số điện thoại, trường học, vai trò và nguồn biết tới trước khi cho vào trang chính.'] },
+          { id: 'tour', kind: ['Step', 'Bước'], title: ['Forced tour modal', 'Hộp thoại giới thiệu'], route: '/dashboard?tour=1', inputs: 0, fail: null,
+            desc: ['Blocks the dashboard with a mandatory 4-slide popup.', 'Chặn trang chính bằng hộp thoại 4 trang bắt buộc bấm qua.'] }
+        );
+      }
+      steps.push({ id: 'done', kind: ['Goal', 'Đích'], title: ['Dashboard ready', 'Vào trang học'], route: '/dashboard', inputs: 0, fail: null,
+        desc: [trim ? 'User reaches learning content immediately; optional email verification banner sits non-blocking at the top.' : 'User finally reaches the dashboard after 5 required stops.',
+               trim ? 'Người dùng vào học ngay; dải xác minh email nằm gọn phía trên mà không chặn thao tác.' : 'Người dùng cuối cùng cũng vào được trang học sau 5 chặng bắt buộc.'] });
+      return steps;
+    }
+
+    if (flowId === 'pro') {
+      const priceText = fmtPrice(1190000);
+      const steps = [
+        { id: 'start', kind: ['Start', 'Bắt đầu'], title: ['Pricing page', 'Trang bảng giá'], route: '/pricing', inputs: 0, fail: null,
+          desc: ['Guest chooses Pro plan (' + priceText + '/year) and clicks Upgrade.', 'Khách chọn gói Pro (' + priceText + '/năm) và bấm Nâng cấp.'] },
+        { id: 'login', kind: ['Step', 'Bước'], title: [preserve ? 'Login gate (?next=)' : 'Login gate', preserve ? 'Cổng đăng nhập (?next=)' : 'Cổng đăng nhập'],
+          route: preserve ? '/login?next=/checkout/pro' : '/login', inputs: 2,
+          fail: {
+            mode: 'wipe',
+            label: ['Session expired (401)', 'Hết phiên (401)'],
+            brokenDead: ['Login error leaves Submit disabled with no retry path.', 'Lỗi đăng nhập làm nút Gửi đứng im không có lối thử lại.'],
+            brokenWipe: ['After login, forgets /checkout/pro and bounces the user back to step 1 with cleared selections.', 'Đăng nhập xong quên mất /checkout/pro và đẩy ngược về bước 1 kèm xoá lựa chọn.'],
+            fixed: ['Validates same-origin ?next=/checkout/pro so signing in returns straight to the selected Pro plan.', 'Kiểm ?next=/checkout/pro cùng origin nên đăng nhập xong quay thẳng về đúng gói Pro đã chọn.']
+          },
+          desc: [preserve ? 'Guest signs in with validated ?next=/checkout/pro so the selected Pro plan stays intact.' : 'Guest must log in first. Without ?next=, the selected Pro plan is lost.',
+                 preserve ? 'Khách đăng nhập kèm ?next=/checkout/pro (đã kiểm cùng origin) để giữ nguyên gói Pro đã chọn.' : 'Khách phải đăng nhập trước. Thiếu ?next= thì gói Pro vừa chọn bị quên mất.'] },
+      ];
+      if (!trim) {
+        steps.push(
+          { id: 'detour', kind: ['Step', 'Bước'], title: ['Homepage detour', 'Đi vòng trang chủ'], route: '/', inputs: 0, fail: null,
+            desc: ['User was dropped on / after login and must hunt for Pricing again.', 'Người dùng bị thả về / sau khi đăng nhập và phải tự tìm lại Bảng giá.'] },
+          { id: 'addr', kind: ['Step', 'Bước'], title: ['Shipping address (5 fields)', 'Địa chỉ giao hàng (5 ô)'], route: '/checkout/address', inputs: 5, fail: null,
+            desc: ['Unnecessary street, ward, district, city, and postal fields for a digital course.', 'Bắt nhập số nhà, phường, quận, thành phố và mã bưu chính cho một khoá học số.'] }
+        );
+      }
+      const payMethodEn = trim ? '3 card fields (number, expiry, CVC), or 0 typed fields via QR.' : 'Requires 4 card fields (number, name, expiry, CVC) with no QR fallback.';
+      const payMethodVi = trim ? '3 ô thẻ (số thẻ, hạn, CVC), hoặc 0 ô nhập nếu quét QR.' : 'Nhập đủ 4 ô thẻ (số thẻ, tên, hạn thẻ, CVC) và không có phương án QR thay thế.';
+      const payKeepEn = preserve ? 'Pro (' + priceText + ') preserved via ?next=/checkout/pro.' : 'No ?next= or plan state saved if an error triggers.';
+      const payKeepVi = preserve ? 'Gói Pro (' + priceText + ') được giữ sẵn qua ?next=/checkout/pro.' : 'Chưa lưu ?next= hay lựa chọn gói nếu gặp lỗi.';
+      steps.push(
+        { id: 'pay', kind: ['Step', 'Bước'], title: [trim ? 'Payment (3 card / QR)' : 'Card payment (4 fields)', trim ? 'Thanh toán (3 ô thẻ / QR)' : 'Nhập thẻ (4 ô)'],
+          route: '/checkout/pro', inputs: trim ? 3 : 4,
+          fail: {
+            mode: 'wipe',
+            label: ['Card declined / QR expired', 'Thẻ từ chối / QR hết giờ'],
+            brokenDead: ['Shows "Payment error 402" with no button to retry or switch to QR.', 'Hiện "Lỗi thanh toán 402" mà không có nút thử lại hay chuyển sang QR.'],
+            brokenWipe: ['Bounces user back to /pricing and clears plan and card inputs.', 'Đẩy ngược về /pricing và xoá trắng gói cùng thông tin vừa nhập.'],
+            fixed: ['Stays on /checkout/pro, keeps Pro (' + priceText + ') intact, and offers instant Retry or QR switch.', 'Giữ nguyên tại /checkout/pro, giữ gói Pro (' + priceText + ') và cho Thử lại hoặc đổi sang QR ngay.']
+          },
+          desc: [payMethodEn + ' ' + payKeepEn, payMethodVi + ' ' + payKeepVi] },
+        { id: 'done', kind: ['Goal', 'Đích'], title: ['Pro active + receipt', 'Kích hoạt Pro + biên nhận'], route: '/checkout/receipt', inputs: 0, fail: null,
+          desc: ['Pro unlocked immediately with invoice ID and a direct button back to the course.', 'Mở khoá Pro ngay kèm mã hoá đơn và nút quay thẳng về bài học.'] }
+      );
+      return steps;
+    }
+
+    const pickFieldsEn = trim ? 'Only the zip file is required (type and 10 MB checked immediately); repo link and notes stay optional.' : 'Requires zip file, repo URL, and notes without pre-checking size.';
+    const pickFieldsVi = trim ? 'Chỉ bắt buộc tệp zip (kiểm đuôi và giới hạn 10 MB ngay khi chọn); link repo và ghi chú là ô tuỳ chọn.' : 'Bắt buộc đủ tệp zip, link repo và ghi chú nhưng không kiểm dung lượng trước.';
+    const pickSaveEn = preserve ? 'Repo link and notes auto-save in sessionStorage (a chosen file cannot be saved there).' : 'Repo link and notes live only in memory and are not saved to sessionStorage.';
+    const pickSaveVi = preserve ? 'Link repo và ghi chú tự lưu trong sessionStorage (tệp đã chọn không lưu được vào đây).' : 'Link repo và ghi chú chỉ nằm trong bộ nhớ, chưa lưu vào sessionStorage.';
+    const steps = [
+      { id: 'start', kind: ['Start', 'Bắt đầu'], title: ['Assignment page', 'Trang bài tập'], route: '/labs/3-2', inputs: 0, fail: null,
+        desc: ['Deadline 23:59. Student opens the submission section.', 'Hạn nộp 23:59. Sinh viên mở khu vực nộp bài.'] },
+      { id: 'pick', kind: ['Step', 'Bước'], title: [trim ? 'File + optional link/notes' : 'File + repo + notes', trim ? 'Tệp + link/ghi chú tuỳ chọn' : 'Tệp + repo + ghi chú'],
+        route: '/labs/3-2/submit', inputs: trim ? 1 : 3,
+        fail: {
+          mode: 'wipe',
+          label: ['12 MB file / Offline drop', 'Tệp 12 MB / Rớt mạng'],
+          brokenDead: ['Upload fails silently or spins forever with no Retry control.', 'Tải lên lỗi im lặng hoặc quay mãi không có nút Thử lại.'],
+          brokenWipe: ['Reloads /labs/3-2 and wipes the GitHub link and notes.', 'Tải lại /labs/3-2 và xoá sạch link GitHub cùng ghi chú.'],
+          fixed: ['Checks 10 MB limit immediately before upload, keeps the form mounted so repo link + notes stay intact, and shows inline Retry.', 'Kiểm giới hạn 10 MB ngay trước khi tải, không gỡ form nên giữ nguyên link repo và ghi chú kèm nút Thử lại tại chỗ.']
+        },
+        desc: [pickFieldsEn + ' ' + pickSaveEn, pickFieldsVi + ' ' + pickSaveVi] },
+    ];
+    if (!trim) {
+      steps.push({ id: 'confirm', kind: ['Step', 'Bước'], title: ['Extra confirm page', 'Trang xác nhận thừa'], route: '/labs/3-2/confirm', inputs: 1,
+        fail: {
+          mode: 'wipe',
+          label: ['Session expired (401)', 'Hết phiên (401)'],
+          brokenDead: ['Shows raw 401 error text with no login action.', 'Hiện dòng lỗi 401 thô không có nút đăng nhập.'],
+          brokenWipe: ['Redirects to /login without ?next= and loses the attached file and notes.', 'Chuyển sang /login thiếu ?next= làm mất tệp đính kèm và ghi chú.'],
+          fixed: ['Saves link and notes in sessionStorage, opens login with validated ?next=, and returns to submit (the file must be re-selected unless login uses a modal).', 'Lưu link và ghi chú vào sessionStorage, mở đăng nhập kèm ?next= nội bộ rồi quay về bước nộp (tệp phải chọn lại trừ khi đăng nhập bằng modal).']
+        },
+        desc: ['Separate page asking the user to tick a redundant confirmation checkbox before uploading.', 'Tách hẳn trang riêng bắt tích thêm ô xác nhận thừa trước khi tải tệp.'] });
+    }
+    steps.push({ id: 'done', kind: ['Goal', 'Đích'], title: ['Receipt with timestamp', 'Biên nhận có giờ nộp'], route: '/labs/3-2/done', inputs: 0, fail: null,
+      desc: ['Shows exact submission timestamp and file name so the student can close the tab safely.', 'Hiện chính xác giờ nộp và tên tệp để sinh viên yên tâm đóng tab.'] });
+    return steps;
+  }
+
+  function draftSummary() {
+    if (state.draftCleared) {
+      return UX.t('Saved user inputs: <strong>cleared (wiped by error reset)</strong>', 'Dữ liệu người dùng đã nhập: <strong>bị xoá trắng do lỗi đẩy về đầu</strong>');
+    }
+    if (state.flowId === 'signup') {
+      if (state.preserve) {
+        return UX.t('Saved inputs: <strong>email: student@uni.edu</strong>', 'Dữ liệu đang giữ: <strong>email: student@uni.edu</strong>');
+      }
+      return UX.t('Unsaved inputs: <strong>email: student@uni.edu</strong> (not preserved on error)', 'Dữ liệu chưa lưu: <strong>email: student@uni.edu</strong> (chưa được bảo vệ khi lỗi)');
+    }
+    if (state.flowId === 'pro') {
+      if (state.preserve) {
+        return UX.t('Saved selection: <strong>Pro (' + fmtPrice(1190000) + ')</strong> · <strong>?next=/checkout/pro</strong>',
+                    'Lựa chọn đang giữ: <strong>Gói Pro (' + fmtPrice(1190000) + ')</strong> · <strong>?next=/checkout/pro</strong>');
+      }
+      return UX.t('Selection (not saved): <strong>Pro (' + fmtPrice(1190000) + ')</strong> · <strong>no ?next=</strong>',
+                  'Lựa chọn (chưa lưu): <strong>Gói Pro (' + fmtPrice(1190000) + ')</strong> · <strong>không có ?next=</strong>');
+    }
+    if (state.preserve) {
+      return UX.t('Saved in sessionStorage: <strong>github.com/student/ui-lab</strong> · <strong>notes</strong> (zip file cannot be stored in sessionStorage)',
+                  'Lưu trong sessionStorage: <strong>github.com/student/ui-lab</strong> · <strong>ghi chú</strong> (tệp zip không lưu được vào sessionStorage)');
+    }
+    return UX.t('Unsaved draft: <strong>github.com/student/ui-lab</strong> · <strong>notes</strong> (not saved in sessionStorage)',
+                'Nháp chưa lưu: <strong>github.com/student/ui-lab</strong> · <strong>ghi chú</strong> (chưa lưu vào sessionStorage)');
+  }
+
+  function renderSelectLang() {
+    Object.entries(challengeOptions).forEach(([id, texts]) => {
+      const sel = UX.$('#' + id);
+      if (!sel) return;
+      Array.from(sel.options).forEach((opt) => {
+        if (opt.value === '') opt.textContent = UX.t('Choose an answer…', 'Chọn phương án…');
+        else if (opt.value === 'bad') opt.textContent = UX.t(texts.bad[0], texts.bad[1]);
+        else if (opt.value === 'ok') opt.textContent = UX.t(texts.ok[0], texts.ok[1]);
+      });
+    });
+  }
+
+  function render() {
+    const steps = buildSteps(state.flowId, state.trim, state.preserve);
+    if (state.stepIdx >= steps.length) state.stepIdx = steps.length - 1;
+    const cur = steps[state.stepIdx];
+
+    UX.$$('[data-flow]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.flow === state.flowId)));
+    const isFixed = state.trim && state.recover && state.preserve;
+    const isBroken = !state.trim && !state.recover && !state.preserve;
+    UX.$('#btn-fixed').setAttribute('aria-pressed', String(isFixed));
+    UX.$('#btn-broken').setAttribute('aria-pressed', String(isBroken));
+    UX.$('#opt-trim').checked = state.trim;
+    UX.$('#opt-recover').checked = state.recover;
+    UX.$('#opt-preserve').checked = state.preserve;
+    UX.$('#opt-rate').value = String(state.retention);
+    UX.$('#rate-label').textContent = fmtInt(state.retention) + '%';
+
+    const reqSteps = steps.length - 1;
+    const totalInputs = steps.reduce((s, x) => s + x.inputs, 0);
+    let deadEnds = 0;
+    let dataLoss = 0;
+    steps.forEach((x) => {
+      if (!x.fail) return;
+      const wipes = !state.preserve && (x.fail.mode === 'wipe' || state.recover);
+      if (wipes) dataLoss += 1;
+      else if (!state.recover) deadEnds += 1;
+    });
+    const issues = deadEnds + dataLoss;
+    const rate = Math.pow(state.retention / 100, reqSteps) * 100;
+    const perThousand = Math.round(1000 * Math.pow(state.retention / 100, reqSteps));
+
+    UX.$('#m-steps').textContent = fmtInt(reqSteps);
+    UX.$('#m-inputs').textContent = UX.t(fmtInt(totalInputs) + ' required inputs', fmtInt(totalInputs) + ' ô nhập bắt buộc');
+
+    const mIssues = UX.$('#m-issues');
+    mIssues.textContent = fmtInt(issues);
+    mIssues.className = 'gia-tri so ' + (issues === 0 ? 'tot' : 'loi');
+    UX.$('#m-issues-sub').textContent = UX.t(
+      fmtInt(deadEnds) + ' dead ends, ' + fmtInt(dataLoss) + ' data wipes',
+      fmtInt(deadEnds) + ' điểm cụt, ' + fmtInt(dataLoss) + ' lần mất dữ liệu'
+    );
+
+    UX.$('#m-rate').textContent = fmtDec(rate, 1) + '%';
+    UX.$('#m-per-k').textContent = UX.t(
+      fmtInt(perThousand) + ' of ' + fmtInt(1000) + ' finish',
+      fmtInt(perThousand) + ' / ' + fmtInt(1000) + ' người tới đích'
+    );
+
+    const hits = state.deadEndHits + state.wipeHits;
+    const mHits = UX.$('#m-hits');
+    mHits.textContent = fmtInt(hits);
+    mHits.className = 'gia-tri so ' + (hits > 0 ? 'loi' : 'tot');
+    UX.$('#m-hits-sub').textContent = UX.t(
+      fmtInt(state.deadEndHits) + ' dead ends · ' + fmtInt(state.wipeHits) + ' wipes',
+      fmtInt(state.deadEndHits) + ' điểm cụt · ' + fmtInt(state.wipeHits) + ' mất dữ liệu'
+    );
+
+    const track = UX.$('#flow-track');
+    track.innerHTML = '';
+    steps.forEach((st, idx) => {
+      const li = document.createElement('li');
+      li.className = 'luong-item';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nut-buoc';
+      const isErr = idx === state.stepIdx && state.failed;
+      if (idx === state.stepIdx) {
+        btn.setAttribute('aria-current', 'step');
+        if (isErr) btn.classList.add('dang-loi');
+      } else if (idx < state.stepIdx) {
+        btn.classList.add('da-qua');
+      }
+      const metaParts = [];
+      if (st.inputs > 0) metaParts.push(UX.t(fmtInt(st.inputs) + ' inputs', fmtInt(st.inputs) + ' ô'));
+      if (st.fail) metaParts.push(state.recover && state.preserve ? UX.t('safe exit', 'lối thoát an toàn') : UX.t('risk point', 'điểm rủi ro'));
+      const prefix = isErr ? UX.t('Error · ', 'Lỗi · ') : '';
+      btn.innerHTML =
+        '<span class="loai">' + prefix + UX.t(st.kind[0], st.kind[1]) + ' ' + fmtInt(idx + 1) + '</span>' +
+        '<span class="ten">' + UX.t(st.title[0], st.title[1]) + '</span>' +
+        '<span class="meta">' + (metaParts.join(' · ') || st.route) + '</span>';
+      btn.addEventListener('click', () => {
+        state.stepIdx = idx;
+        state.failed = false;
+        state.bouncedMsg = null;
+        render();
+      });
+      li.appendChild(btn);
+      if (idx < steps.length - 1) {
+        const arr = document.createElement('span');
+        arr.className = 'mui-ten';
+        arr.setAttribute('aria-hidden', 'true');
+        arr.textContent = '→';
+        li.appendChild(arr);
+      }
+      track.appendChild(li);
+    });
+
+    UX.$('#step-heading').textContent = fmtInt(state.stepIdx + 1) + '. ' + UX.t(cur.title[0], cur.title[1]);
+    UX.$('#step-route').textContent = cur.route;
+    UX.$('#step-desc').textContent = UX.t(cur.desc[0], cur.desc[1]);
+    UX.$('#draft-state').innerHTML = draftSummary();
+
+    const banner = UX.$('#walk-banner');
+    const actNext = UX.$('#act-next');
+    const actFail = UX.$('#act-fail');
+    const actRec = UX.$('#act-recover');
+
+    if (state.bouncedMsg) {
+      banner.innerHTML = '<div class="ket hong" role="alert"><strong>' + UX.t('Bounced back to step 1: ', 'Bị đẩy ngược về bước 1: ') + UX.t(state.bouncedMsg.label[0], state.bouncedMsg.label[1]) + '.</strong> ' + UX.t(state.bouncedMsg.text[0], state.bouncedMsg.text[1]) + '</div>';
+      actRec.hidden = true;
+      actNext.disabled = false;
+    } else if (state.failed && cur.fail) {
+      if (!state.recover) {
+        banner.innerHTML = '<div class="ket hong" role="alert"><strong>' + UX.t('Dead end: ', 'Điểm cụt: ') + UX.t(cur.fail.label[0], cur.fail.label[1]) + '.</strong> ' + UX.t(cur.fail.brokenDead[0], cur.fail.brokenDead[1]) + '</div>';
+        actRec.hidden = true;
+        actNext.disabled = true;
+      } else {
+        banner.innerHTML = '<div class="ket luu-y" role="alert"><strong>' + UX.t('Inline recovery branch: ', 'Nhánh phục hồi tại chỗ: ') + UX.t(cur.fail.label[0], cur.fail.label[1]) + '.</strong> ' + UX.t(cur.fail.fixed[0], cur.fail.fixed[1]) + '</div>';
+        actRec.hidden = false;
+        actNext.disabled = true;
+      }
+    } else if (state.stepIdx === steps.length - 1) {
+      banner.innerHTML = '<div class="ket"><strong>' + UX.t('Goal reached.', 'Đã tới đích.') + '</strong> ' + UX.t('Required steps crossed: ', 'Tổng bước đã qua: ') + fmtInt(reqSteps) + '.</div>';
+      actRec.hidden = true;
+      actNext.disabled = true;
+    } else {
+      banner.innerHTML = '';
+      actRec.hidden = true;
+      actNext.disabled = false;
+    }
+
+    actFail.disabled = !cur.fail || state.failed;
+    if (cur.fail) {
+      actFail.textContent = UX.t('Trigger: ' + cur.fail.label[0], 'Giả lập: ' + cur.fail.label[1]);
+    } else {
+      actFail.textContent = UX.t('No failure boundary here', 'Bước này không gọi ra ngoài');
+    }
+
+    renderSelectLang();
+    if (state.graded) runGrade();
+  }
+
+  function runGrade() {
+    state.graded = true;
+    const checks = [
+      { id: 'q1', fix: ['Remove the 5 home-address fields for a digital course.', 'Bỏ 5 ô địa chỉ nhà đối với khoá học số.'] },
+      { id: 'q2', fix: ['Return directly to /checkout/pro using ?next= after login.', 'Quay thẳng về /checkout/pro bằng ?next= sau khi đăng nhập.'] },
+      { id: 'q3', fix: ['Keep the user on Payment with their plan intact when a card declines.', 'Giữ người dùng ở màn Thanh toán cùng gói đã chọn khi thẻ bị từ chối.'] },
+      { id: 'q4', fix: ['Validate the 10 MB file size limit on the client before uploading.', 'Kiểm tra giới hạn 10 MB ngay phía trình duyệt trước khi tải tệp.'] },
+      { id: 'q5', fix: ['Preserve typed fields on network drop and offer an inline Retry button.', 'Giữ nguyên dữ liệu đã gõ khi rớt mạng và hiện nút Thử lại tại chỗ.'] },
+    ];
+    let ok = 0;
+    const wrong = [];
+    checks.forEach((c) => {
+      const sel = UX.$('#' + c.id);
+      if (sel.value === 'ok') ok += 1;
+      else wrong.push(UX.t(c.fix[0], c.fix[1]));
+    });
+    const out = UX.$('#grade-out');
+    if (ok === checks.length) {
+      out.innerHTML = '<div class="ket"><strong>' + UX.t('Pass (' + fmtInt(ok) + '/5).', 'Đạt (' + fmtInt(ok) + '/5).') + '</strong> ' +
+        UX.t('0 dead ends, 0 data-wiping resets, and no redundant steps.', '0 điểm cụt, 0 lần xoá dữ liệu và không còn bước thừa.') + '</div>';
+    } else {
+      const list = wrong.map((w) => '<li>' + w + '</li>').join('');
+      out.innerHTML = '<div class="ket hong"><strong>' + UX.t('Score: ' + fmtInt(ok) + '/5. Fix the remaining branches:', 'Điểm: ' + fmtInt(ok) + '/5. Cần sửa các điểm sau:') + '</strong><ul class="ket-danh-sach">' + list + '</ul></div>';
+    }
+  }
+
+  addEventListener('DOMContentLoaded', () => {
+    UX.$$('[data-flow]').forEach((b) => b.addEventListener('click', () => {
+      state.flowId = b.dataset.flow;
+      state.stepIdx = 0;
+      state.failed = false;
+      state.bouncedMsg = null;
+      state.draftCleared = false;
+      state.deadEndHits = 0;
+      state.wipeHits = 0;
+      render();
+    }));
+    UX.$('#btn-broken').addEventListener('click', () => {
+      state.trim = false; state.recover = false; state.preserve = false;
+      state.stepIdx = 0; state.failed = false; state.bouncedMsg = null; state.draftCleared = false;
+      state.deadEndHits = 0; state.wipeHits = 0;
+      render();
+    });
+    UX.$('#btn-fixed').addEventListener('click', () => {
+      state.trim = true; state.recover = true; state.preserve = true;
+      state.stepIdx = 0; state.failed = false; state.bouncedMsg = null; state.draftCleared = false;
+      state.deadEndHits = 0; state.wipeHits = 0;
+      render();
+    });
+    ['trim', 'recover', 'preserve'].forEach((k) => {
+      UX.$('#opt-' + k).addEventListener('change', (e) => {
+        state[k] = e.target.checked;
+        state.failed = false;
+        state.bouncedMsg = null;
+        state.draftCleared = false;
+        render();
+      });
+    });
+    UX.$('#opt-rate').addEventListener('input', (e) => {
+      state.retention = Number(e.target.value);
+      render();
+    });
+    UX.$('#act-next').addEventListener('click', () => {
+      const steps = buildSteps(state.flowId, state.trim, state.preserve);
+      if (state.stepIdx < steps.length - 1) {
+        state.stepIdx += 1;
+        state.failed = false;
+        state.bouncedMsg = null;
+      }
+      render();
+    });
+    UX.$('#act-fail').addEventListener('click', () => {
+      const steps = buildSteps(state.flowId, state.trim, state.preserve);
+      const cur = steps[state.stepIdx];
+      if (!cur || !cur.fail) return;
+      const shouldWipe = (!state.preserve && (cur.fail.mode === 'wipe' || state.recover));
+      if (shouldWipe) {
+        state.wipeHits += 1;
+        state.draftCleared = true;
+        state.stepIdx = 0;
+        state.failed = false;
+        state.bouncedMsg = { label: cur.fail.label, text: cur.fail.brokenWipe };
+      } else if (!state.recover) {
+        state.deadEndHits += 1;
+        state.failed = true;
+        state.bouncedMsg = null;
+      } else {
+        state.failed = true;
+        state.bouncedMsg = null;
+      }
+      render();
+    });
+    UX.$('#act-recover').addEventListener('click', () => {
+      state.failed = false;
+      state.bouncedMsg = null;
+      render();
+    });
+    UX.$('#act-reset').addEventListener('click', () => {
+      state.stepIdx = 0;
+      state.failed = false;
+      state.bouncedMsg = null;
+      state.draftCleared = false;
+      state.deadEndHits = 0;
+      state.wipeHits = 0;
+      render();
+    });
+    UX.$('#btn-grade').addEventListener('click', runGrade);
+    UX.$('#btn-reset-ch').addEventListener('click', () => {
+      state.graded = false;
+      UX.$$('.cau-hoi select').forEach((sel) => { sel.selectedIndex = 0; });
+      UX.$('#grade-out').innerHTML = '';
+    });
+    UX.khiDoiTieng(render);
+    render();
+  });
+})();
+</script>
+</body></html>

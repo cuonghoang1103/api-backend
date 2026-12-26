@@ -1,0 +1,251 @@
+<span class="eyebrow">Chương 7 · Bài 7.3</span>
+<h2>Trải nghiệm bàn phím và trình đọc màn hình</h2>
+<p class="lead">Học xong bài này, bạn tự thiết kế thứ tự <code>Tab</code> hợp lý, tránh bẫy bàn phím trong modal, mở VoiceOver hoặc NVDA nghe trang như người dùng thật duyệt web, và viết chú thích ảnh (<code>alt text</code>) đúng mục đích. Màn hình nhìn gọn với chuột vẫn có thể kẹt cứng khi bỏ chuột. Nếu đã học <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a> và <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-4-focus">Tailwind CSS 9.4</a>, bạn đã biết mã ARIA và vòng focus, nên bài này tập trung vào thiết kế và kiểm thử.</p>
+
+<h3>Một màn hình, không có chuột: thứ gì hỏng trước tiên</h3>
+<p>Thử rút chuột trên trang đăng ký khoá học rồi lọc khoá miễn phí chỉ bằng bàn phím. Bấm <code>Tab</code> lần đầu, focus nhảy sang nút Tìm kiếm bên phải vì nút này có <code>tabindex="2"</code>. Bấm tiếp thì nó vòng về logo, rồi bỏ qua chip "Khoá miễn phí" vì đó là thẻ <code>&lt;div&gt;</code> gắn click. Trên thẻ khoá học, "Lưu" ở bên trái "Đăng ký", nhưng <code>Tab</code> dừng ở "Đăng ký" trước rồi nhảy ngược về "Lưu" do CSS <code>order: -1</code> đảo vị trí.</p>
+<p>Bật trình đọc màn hình (screen reader) lên thì lộ thêm ba lỗi. Nút đóng chỉ có icon X đọc là <code>"button"</code>. Ảnh thiếu <code>alt</code> có thể bị đọc tên tệp hoặc URL (như <code>"IMG_4821_final.webp"</code>), chỉ được đọc là <code>"image"</code> hoặc bị bỏ qua tuỳ trình đọc và ngữ cảnh. Đóng hộp thoại xong, focus rơi mất thay vì quay về nút mở hộp thoại, và lỗi này xảy ra cả khi tắt trình đọc.</p>
+
+<h3>Bước 1: thiết kế thứ tự Tab trước khi viết mã</h3>
+<p>Người dùng bàn phím đi qua các điều khiển bằng <code>Tab</code> và <code>Shift + Tab</code>. CSS <code>order</code> chỉ đổi chỗ các nút trên màn hình, còn <code>Tab</code> vẫn đi theo thứ tự trong DOM. Thiết kế theo bốn tiêu chí WCAG 2.2 và một quy ước thực hành:</p>
+<ul>
+  <li><strong>Dùng được bằng bàn phím (WCAG 2.1.1, mức A):</strong> mọi thao tác bằng chuột phải chạy với <code>Tab</code>, <code>Enter</code>, <code>Space</code>, mũi tên hoặc <code>Escape</code>.</li>
+  <li><strong>Thứ tự focus hợp lý (WCAG 2.4.3, mức A):</strong> thứ tự focus phải giữ ý nghĩa và khả năng thao tác, nên ở bố cục trái sang phải thường trùng thứ tự hiển thị. Như <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations 3.3</a> nêu, CSS <code>order</code> và <code>row-reverse</code> không đổi thứ tự DOM, nên cần sắp lại HTML.</li>
+  <li><strong>Tránh <code>tabindex</code> dương:</strong> chỉ đặt <code>0</code> để đưa phần tử vào luồng Tab tự nhiên của DOM, hoặc <code>-1</code> để JavaScript gọi <code>.focus()</code>. Dùng số dương như <code>tabindex="2"</code> đúng <strong>0 lần</strong>.</li>
+  <li><strong>Bỏ qua khối lặp (WCAG 2.4.1, mức A):</strong> cách phổ biến là đặt skip link (liên kết bỏ qua menu) "Chuyển tới nội dung chính" ở điểm dừng đầu, hiện khi focus, như thang máy thẳng lên tầng bạn cần thay vì dừng từng tầng. Theo kinh nghiệm, nên thêm khi menu quá 5 tới 8 liên kết để vào <code>&lt;main&gt;</code> trong 2 phím (<code>Tab</code>, <code>Enter</code>).</li>
+  <li><strong>Tránh thanh dính che focus (WCAG 2.4.11, mức AA):</strong> ví dụ với header dính cao <code>64px</code>, đặt <code>scroll-margin-top: 80px</code> (64 + 16px khoảng thở) cho các phần tử nhận focus, để phần tử đang focus luôn lộ rõ. Tương phản vòng focus xem ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Bài 7.2</a>.</li>
+</ul>
+<p>Trước khi bàn giao từ Figma, thêm lớp ghi chú thứ tự focus: đánh số điểm dừng từ 1, đánh dấu điểm đáp của skip link và vẽ mũi tên vào/ra từng modal.</p>
+<pre><code class="language-html">&lt;!-- TRƯỚC: HTML đặt Enroll trước Save, rồi CSS order: -1 đảo ngược --&gt;
+&lt;div class="card-actions"&gt;
+  &lt;button&gt;Enroll&lt;/button&gt;
+  &lt;button class="save"&gt;Save&lt;/button&gt; &lt;!-- .save { order: -1; } --&gt;
+&lt;/div&gt;
+
+&lt;!-- SAU: skip link nối tới #main; HTML đặt Save trước Enroll --&gt;
+&lt;a class="skip-link" href="#main"&gt;Skip to main content&lt;/a&gt;
+&lt;main id="main" tabindex="-1"&gt;
+  &lt;div class="card-actions"&gt;
+    &lt;button&gt;Save&lt;/button&gt;
+    &lt;button&gt;Enroll&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/main&gt;
+&lt;style&gt;
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus-visible {
+  position: fixed; top: 12px; left: 12px; z-index: 50;
+  padding: 8px 12px; background: #111827; color: #ffffff;
+}
+a, button, input { scroll-margin-top: 80px; } /* chừa cho header dính 64px */
+&lt;/style&gt;</code></pre>
+<p>Chạy script mô phỏng trên dữ liệu khai sẵn của màn hình mẫu, bản hỏng chỉ chạm 6 trên 7 điều khiển, sót chip lọc, có 1 <code>tabindex</code> dương và nhảy ngược 2 lần. Bản đã sửa (thêm skip link) đi đủ 8 điều khiển từ trái sang phải (chi tiết cuối bài).</p>
+<p><strong>Thử làm sai xem sao:</strong> thêm <code>tabindex="2"</code> vào nút <code>Enroll</code> ở phần Sau, tải lại trang rồi bấm <code>Tab</code> ngay, không nhấp vào trang. Focus nhảy tới <code>Enroll</code> trước, rồi giật ngược lên <code>Skip to main content</code> và <code>Save</code> ở hai lần sau. Xem xong thì xoá <code>tabindex="2"</code>.</p>
+
+<h3>Bước 2: trình đọc màn hình thật sự duyệt trang thế nào</h3>
+<p>Người dùng trình đọc không bấm <code>Tab</code> để đọc bài vì <code>Tab</code> bỏ qua văn bản thường. Họ duyệt như mở mục lục sách dày: nhảy theo <strong>tiêu đề</strong> (<code>h1</code> tới <code>h6</code>) và <strong>vùng mốc (landmark)</strong> như <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>. Mỗi phần tử qua năm bước trước khi thành lời đọc; ở bước 3, trình duyệt dựng <strong>cây tiếp cận</strong>, bản mô tả trang cho công nghệ hỗ trợ, trong đó mỗi nút cây có vai trò, tên, trạng thái:</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Thiết kế &amp; chữ</span><span class="lz-d">Dàn ý tiêu đề, động từ trên nút và chú thích ảnh.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">HTML ngữ nghĩa</span><span class="lz-d">Thẻ thật <code>&lt;button&gt;</code>, landmark, <code>alt</code>, <code>aria-live</code>.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Cây tiếp cận</span><span class="lz-d">Tính <strong>vai trò (role)</strong>, <strong>tên</strong> và <strong>trạng thái</strong> (WCAG 4.1.2 A).</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Điều hướng trình đọc</span><span class="lz-d">VoiceOver Rotor hoặc NVDA Elements List nhảy theo cấu trúc.</span></div>
+<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Giọng đọc / Braille</span><span class="lz-d">Đọc tên + vai trò + trạng thái ("Khoá miễn phí, nút bật tắt, đang chọn").</span></div>
+</div>
+<p>Giữ đúng <strong>1</strong> <code>&lt;h1&gt;</code> mỗi trang, đi đúng bậc từ <code>h1</code> xuống <code>h2</code> rồi <code>h3</code>, và bọc đủ landmark (<a href="/courses/web-foundations/learn?lessonSlug=wf-2-3-semantic-html">Web Foundations 2.3</a>). Thông báo tự hiện như "Đã lưu" cần gắn <code>role="status"</code> (WCAG 4.1.3 AA).</p>
+<p>Thử với <strong>VoiceOver</strong> (macOS) hay <strong>NVDA</strong> miễn phí (Windows), bật <strong>Caption Panel</strong> (VoiceOver) hoặc <strong>Speech Viewer</strong> (NVDA) để xem lời đọc trên màn hình. Trên Safari macOS, bật "Press Tab to highlight each item on a webpage" (hoặc <code>Option + Tab</code>) để <code>Tab</code> vào liên kết, vì mục "Keyboard navigation" trong System Settings chỉ áp dụng cho các điều khiển của macOS. Dưới đây, <code>VO</code> là giữ <code>Ctrl + Option</code>, phím <code>NVDA</code> là <code>Insert</code> (hay <code>Caps Lock</code> nếu đã đổi), còn <strong>Browse mode</strong> là chế độ đọc trang của NVDA.</p>
+<table>
+<thead><tr><th>Thao tác</th><th>VoiceOver (macOS)</th><th>NVDA (Windows)</th><th>Kiểm tra</th></tr></thead>
+<tbody>
+<tr><td>Bật / tắt</td><td><code>Cmd + F5</code></td><td><code>Ctrl + Alt + N</code> / <code>Insert + Q</code></td><td>Mở nhanh và tắt gọn</td></tr>
+<tr><td>Mục kế / trước</td><td><code>VO + Phải / Trái</code></td><td><code>Mũi tên Xuống / Lên</code> (Browse mode)</td><td>Thứ tự đọc chữ và ảnh</td></tr>
+<tr><td>Tiêu đề / vùng mốc</td><td><code>VO + U</code> (Web Rotor)</td><td><code>H</code>, <code>D</code> hoặc <code>NVDA + F7</code></td><td>Dàn ý rõ, không hổng vùng</td></tr>
+<tr><td>Nút / ngắt giọng</td><td><code>Tab</code>, <code>VO + Space</code> / <code>Ctrl</code></td><td><code>Tab</code>, <code>Enter</code> / <code>Ctrl</code></td><td>Chạm đủ nút, ngắt giọng tức thì</td></tr>
+</tbody>
+</table>
+
+<h3>Bước 3: hộp thoại và bẫy bàn phím</h3>
+<p><strong>Bẫy bàn phím (keyboard trap, WCAG 2.1.2, mức A)</strong> giống phòng khoá cửa không tay nắm bên trong: focus bị nhốt cứng, không thoát bằng bàn phím được. Ngược lại, hộp thoại (modal) quên quản lý focus giống phòng không vách ngăn, khiến <code>Tab</code> trôi ra nền mờ. Giữ bốn luật focus cho modal:</p>
+<ol>
+  <li>Đưa focus vào trong modal khi mở.</li>
+  <li>Không để <code>Tab</code> trôi ra nền. <code>&lt;dialog&gt;</code> cùng <code>showModal()</code> tự đặt nền thành <code>inert</code> (không focus, không bấm được), nhưng <code>Tab</code> vẫn ra thanh địa chỉ và giao diện trình duyệt được. Modal tự dựng cần JS xoay vòng <code>Tab</code>.</li>
+  <li>Đóng bằng <code>Escape</code> hoặc nút Đóng có nhãn rõ.</li>
+  <li>Khi đóng, trả focus về đúng nút mở modal.</li>
+</ol>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: dựng nút bằng thẻ <code>&lt;div&gt;</code>.</strong> <code>&lt;div&gt;</code> gắn click không có điểm dừng Tab, không nhận <code>Enter</code> hay <code>Space</code> và không báo vai trò nút. Bấm Tab quét một lượt sẽ thấy ngay; hãy đổi sang <code>&lt;button type="button"&gt;</code> cho hành động và <code>&lt;a href&gt;</code> cho liên kết.</p></div>
+
+<h3>Bước 4: viết chú thích ảnh</h3>
+<p>Chú thích <code>alt</code> tốt nêu <strong>đúng mục đích</strong> ảnh (WCAG 1.1.1, mức A), như bạn tả ảnh qua điện thoại. Viết ngắn nhất mà đủ ý (không có độ dài tối thiểu), bỏ cụm "Hình ảnh của" vì trình đọc tự báo là ảnh. Như lúc tả ảnh ta bỏ qua giấy dán tường quanh khung, ảnh trang trí đặt <code>alt=""</code> để máy bỏ qua. Với SVG trang trí hay icon cạnh chữ, gắn <code>aria-hidden="true"</code> để ẩn khỏi trình đọc nhưng vẫn hiện trên màn hình.</p>
+<table>
+<thead><tr><th>Vai trò hình</th><th>Quy tắc</th><th>Ví dụ tốt</th><th>Lỗi hay gặp</th></tr></thead>
+<tbody>
+<tr><td>Ảnh thông tin</td><td>Nêu đúng ý cần biết</td><td><code>alt="Sinh viên điền form bằng phím Tab"</code></td><td><code>alt="Hình ảnh bức ảnh sinh viên"</code></td></tr>
+<tr><td>Hoạ tiết trang trí</td><td>Chuỗi rỗng để bỏ qua</td><td><code>alt=""</code> (hoặc <code>aria-hidden="true"</code> trên SVG)</td><td>Bỏ hẳn <code>alt</code> (có thể bị đọc tên tệp/URL, "image" hoặc bị bỏ qua)</td></tr>
+<tr><td>Ảnh trong link/nút</td><td>Nêu đích đến/hành động</td><td><code>alt="Trang chủ CuongThai"</code> trên logo</td><td><code>alt="Logo chữ C màu xanh"</code></td></tr>
+<tr><td>Biểu đồ phức tạp</td><td>Tóm tắt + bảng gần đó</td><td><code>alt="Đăng ký Q3 tăng từ 120 lên 340, bảng dưới"</code></td><td>Nhồi 600 ký tự vào <code>alt</code></td></tr>
+<tr><td>Icon cạnh chữ</td><td>Ẩn icon khỏi trình đọc</td><td><code>aria-hidden="true"</code> cạnh "Tìm kiếm"</td><td>Icon <code>alt="Tìm kiếm"</code> cạnh "Tìm kiếm"</td></tr>
+</tbody>
+</table>
+<pre><code class="language-html">&lt;!-- TRƯỚC: nút icon không nhãn, thiếu alt, câu chữ lặp thừa --&gt;
+&lt;button&gt;&lt;span class="icon-x"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;img src="/uploads/IMG_4821_final.webp"&gt;
+&lt;img src="/uploads/typing.webp" alt="Image of a photo showing a student typing on a laptop keyboard"&gt;
+
+&lt;!-- SAU: nhãn rõ, alt gọn, ảnh trang trí để rỗng --&gt;
+&lt;button type="button" aria-label="Close dialog"&gt;&lt;span class="icon-x" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;img src="/uploads/typing.webp" alt="Student navigating a checkout form with the Tab key"&gt;
+&lt;img src="/icons/sparkle-divider.svg" alt=""&gt;</code></pre>
+<p>Mô phỏng sáu mẫu tương tự, viết bằng tiếng Việt, cho thấy ba mẫu hỏng lần lượt bị thiếu tên, bị đọc ra tên tệp và thừa cụm mở đầu. Ở ba mẫu đã sửa, nút và ảnh thông tin được đọc gọn, còn ảnh trang trí được bỏ qua (chi tiết cuối bài).</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: bỏ <code>alt</code> thay vì viết <code>alt=""</code>, và nút icon không nhãn.</strong> Bỏ <code>alt</code> gây hành vi không ổn định: tuỳ trình đọc và ngữ cảnh, máy có thể đọc tên tệp/URL (như <code>IMG_4821_final.webp</code>), chỉ đọc "image/graphic", hoặc bỏ qua. Nút chỉ có icon thiếu chữ hay <code>aria-label</code> chỉ đọc là <code>"button"</code>. Soát nhanh ở DevTools Elements &gt; Accessibility: mọi điều khiển phải có Name, còn hình trang trí phải vắng mặt trong cây tiếp cận.</p></div>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <div class="lc-body">
+    <p class="lc-title">Mô phỏng tương tác: thứ tự Tab &amp; trình đọc màn hình</p>
+    <ul>
+      <li><strong>Chạy từng bước bản Hỏng</strong> bằng <code>Tab</code> hoặc nút "Bước Tab" để thấy focus nhảy ngược và bỏ qua chip lọc giả.</li>
+      <li><strong>Đổi mục Rotor</strong> (Tiêu đề, Vùng mốc, Nút &amp; Link, Hình ảnh) giữa Bản hỏng và Bản đã sửa.</li>
+      <li><strong>Mở hộp thoại Xoá</strong> rồi bấm <code>Tab</code> và <code>Escape</code> để thử giữ focus và trả focus.</li>
+      <li><strong>Làm thử thách 4 câu</strong> ở cuối trang để máy chấm ngay theo WCAG 2.2.</li>
+    </ul>
+    <p><a href="/tai-lieu/uxui/uxui-7-3-ban-phim-screen-reader.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng tương tác (VI)</a></p>
+  </div>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): tự kiểm một màn hình thật</strong></p>
+<p>Xong bài tập này, trang bạn chạy trọn luồng chính không cần chuột, đủ tên tiếp cận thật trong DevTools và nghe rõ trên trình đọc màn hình.</p>
+<ol>
+  <li><strong>Hoàn thành luồng chính bằng bàn phím:</strong> mở trang bạn tự dựng, cất chuột 5 phút và làm trọn một tác vụ chính cùng mọi modal chỉ bằng <code>Tab</code>, <code>Shift + Tab</code>, <code>Enter</code>, <code>Space</code>, phím mũi tên và <code>Escape</code>.</li>
+  <li><strong>Soát DevTools và lọc Console:</strong> kiểm tra ba nút icon và ba ảnh trong DevTools Elements &gt; Accessibility (nguồn chuẩn cho tên tiếp cận, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-4-kiem-a11y">Bài 7.4</a> bổ sung axe và Lighthouse), rồi chạy đoạn lọc thô này ở Console:</li>
+</ol>
+<pre><code class="language-js">const btnName = (b) =&gt; {
+  const lbl = b.getAttribute('aria-label')?.trim();
+  if (lbl) return lbl;
+  const by = (b.getAttribute('aria-labelledby') || '').split(/\s+/)
+    .map((id) =&gt; document.getElementById(id)?.textContent.trim()).filter(Boolean).join(' ');
+  if (by) return by;
+  const c = b.cloneNode(true);
+  c.querySelectorAll('[aria-hidden="true"]').forEach((n) =&gt; n.remove());
+  return c.textContent.trim()
+    || [...c.querySelectorAll('img[alt]')].map((i) =&gt; i.alt.trim()).find(Boolean)
+    || b.getAttribute('title')?.trim() || '';
+};
+console.table({
+  missingAlt: document.querySelectorAll('img:not([alt])').length,
+  positiveTabindex: [...document.querySelectorAll('[tabindex]')]
+    .filter((el) =&gt; Number(el.getAttribute('tabindex')) &gt; 0).length,
+  unnamedButtons: [...document.querySelectorAll('button')].filter((b) =&gt; !btnName(b)).length,
+});</code></pre>
+<ol start="3">
+  <li><strong>Nghe bằng VoiceOver hoặc NVDA:</strong> bật Caption Panel hoặc Speech Viewer để rà tiêu đề, nút và ảnh, rồi sửa hết lỗi.</li>
+  <li><strong>Điền khung sửa và kiểm lại:</strong> tự điền các chỗ trống <code>___</code> dưới đây (header dính <code>64px</code>) rồi kiểm lại bằng bàn phím và Console:</li>
+</ol>
+<pre><code class="language-html">&lt;main id="main" tabindex="___"&gt;&lt;img src="/icons/sparkle-divider.svg" alt="___"&gt;&lt;button type="button" id="op"&gt;Xoá&lt;/button&gt;&lt;/main&gt;
+&lt;dialog id="del"&gt;&lt;button type="button" id="cx" aria-label="___"&gt;&lt;span aria-hidden="___"&gt;×&lt;/span&gt;&lt;/button&gt;&lt;/dialog&gt;
+&lt;style&gt;a,button,input{scroll-margin-top:___}&lt;/style&gt;
+&lt;script&gt;
+const $=id=&gt;document.getElementById(id),dialog=$('del'),trigger=$('op');
+trigger.onclick=()=&gt;dialog.showModal();$('cx').onclick=()=&gt;dialog.close();
+dialog.addEventListener('close',()=&gt;trigger.___());
+&lt;/script&gt;</code></pre>
+<p><strong>Đạt khi:</strong> đoạn lọc Console in <code>0</code> cả ba dòng và khung Accessibility trong DevTools xác nhận mọi nút đã soát có Name thật. Luồng chính cùng mọi modal chạy không cần chuột, và modal trả focus khi đóng. VoiceOver hoặc NVDA đọc rõ tiêu đề, nút và ảnh, không dính tên tệp hay "hình ảnh của".</p>
+</div>
+
+<details><summary>Nấc 1: hỏi ngược</summary><p>Với nút chỉ có dấu X hay ảnh trang trí, trình đọc lấy tên từ đâu và vì sao ảnh trang trí cần bị bỏ qua? Khi nhảy vào vùng chính hay nhấn <code>Escape</code> để đóng modal, focus nên đáp xuống đâu?</p></details>
+
+<details><summary>Nấc 2: chỉ hướng</summary><p>Vùng chính cần nhận focus bằng mã nhưng không thêm điểm dừng <code>Tab</code>. Khoảng chừa khi cuộn phải lớn hơn chiều cao header dính. Nút icon cần nhãn hành động, còn ký hiệu × cần ẩn khỏi cây tiếp cận. Ảnh trang trí giữ thuộc tính chú thích ở giá trị bỏ qua. Sự kiện đóng hộp thoại đưa focus về nút mở hộp thoại.</p></details>
+
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>tabindex="-1"</code> cho <code>&lt;main&gt;</code> và <code>alt=""</code> cho ảnh trang trí. Nút icon dùng <code>aria-label="Đóng hộp thoại"</code> và <code>aria-hidden="true"</code> trên ký hiệu ×. Đặt <code>scroll-margin-top: 80px</code> (chừa cho header <code>64px</code>), và gọi <code>trigger.focus()</code> trong sự kiện <code>close</code> của <code>&lt;dialog&gt;</code> để cả nút Đóng lẫn <code>Escape</code> đều trả focus.</p></details>
+
+<details><summary>Mở khi đã thử: bài làm mẫu</summary>
+<p>Trang mẫu chạy được dưới đây có skip link, nút lọc, Lưu, Đăng ký, Xoá và <code>&lt;dialog&gt;</code>; mọi nút chạy thật và đoạn lọc Console in <code>0</code> cả ba dòng.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="vi"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;Mẫu khoá học&lt;/title&gt;
+&lt;style&gt;
+.skip-link{position:absolute;left:-9999px}
+.skip-link:focus-visible{position:fixed;top:12px;left:12px;z-index:50;padding:8px 12px;background:#111827;color:#fff}
+header{position:sticky;top:0;height:64px;background:#fff}
+a,button,input{scroll-margin-top:80px}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;a class="skip-link" href="#main"&gt;Chuyển tới nội dung chính&lt;/a&gt;
+&lt;header&gt;&lt;a href="#main"&gt;Trang chủ&lt;/a&gt;&lt;nav aria-label="Chính"&gt;&lt;a href="#ds"&gt;Khoá học&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;
+&lt;main id="main" tabindex="-1"&gt;
+  &lt;h1&gt;Danh sách khoá học&lt;/h1&gt;
+  &lt;button type="button" id="loc" aria-pressed="false"&gt;Khoá miễn phí&lt;/button&gt;
+  &lt;section id="ds"&gt;&lt;h2&gt;Thiết kế tiếp cận (Miễn phí)&lt;/h2&gt;
+    &lt;img src="/uploads/typing.webp" alt="Sinh viên điền form bằng phím Tab"&gt;&lt;img src="/icons/sparkle-divider.svg" alt=""&gt;
+    &lt;div&gt;&lt;button type="button" id="luu"&gt;Lưu&lt;/button&gt;&lt;button type="button" id="dk"&gt;Đăng ký&lt;/button&gt;&lt;button type="button" id="xoa"&gt;Xoá&lt;/button&gt;&lt;/div&gt;
+    &lt;h2 id="tp"&gt;Hệ thống thiết kế (Trả phí)&lt;/h2&gt;
+  &lt;/section&gt;&lt;p id="tb" role="status"&gt;&lt;/p&gt;
+&lt;/main&gt;
+&lt;dialog id="hop" aria-labelledby="td"&gt;
+  &lt;button type="button" id="dx" aria-label="Đóng hộp thoại"&gt;&lt;span aria-hidden="true"&gt;×&lt;/span&gt;&lt;/button&gt;
+  &lt;h2 id="td"&gt;Xoá khoá học này?&lt;/h2&gt;
+  &lt;button type="button" id="huy"&gt;Huỷ&lt;/button&gt;&lt;button type="button" id="ok"&gt;Xác nhận&lt;/button&gt;
+&lt;/dialog&gt;
+&lt;script&gt;
+const $=id=&gt;document.getElementById(id),tb=$('tb'),loc=$('loc'),hop=$('hop'),tp=$('tp');let nut=null;
+loc.onclick=()=&gt;{const b=loc.getAttribute('aria-pressed')==='true';loc.setAttribute('aria-pressed',String(!b));tp.hidden=!b;tb.textContent=b?'Hiện mọi khoá.':'Đang lọc khoá miễn phí.';};
+$('luu').onclick=()=&gt;{tb.textContent='Đã lưu.';};
+$('dk').onclick=()=&gt;{tb.textContent='Đã đăng ký.';};
+$('xoa').onclick=(e)=&gt;{nut=e.currentTarget;hop.showModal();};
+$('dx').onclick=()=&gt;hop.close();
+$('huy').onclick=()=&gt;hop.close();
+$('ok').onclick=()=&gt;{tb.textContent='Đã xoá.';hop.close();};
+hop.addEventListener('close',()=&gt;nut?.focus());
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre>
+</details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Chạy script mô phỏng thứ tự Tab trên dữ liệu khai sẵn của màn hình đăng ký khoá học:</p>
+<div class="out">[Trước khi sửa]
+  Điều khiển tới được: 6/7 | Bỏ sót: 1 | tabindex dương: 1 | Nhảy giật lùi: 2
+  Thứ tự Tab: nút Tìm kiếm → Logo trang chủ → Khoá học → Blog → nút Đăng ký → nút Lưu (CSS order: -1)
+[Sau khi sửa]
+  Điều khiển tới được: 8/8 | Bỏ sót: 0 | tabindex dương: 0 | Nhảy giật lùi: 0
+  Thứ tự Tab: liên kết bỏ qua menu → Logo trang chủ → Khoá học → Blog → nút Tìm kiếm → chip Khoá miễn phí → nút Lưu → nút Đăng ký</div>
+<p>Mô phỏng lời đọc cho sáu mẫu tương tự, viết bằng tiếng Việt (không phải lời đọc thật của VoiceOver hay NVDA):</p>
+<div class="out">Nút icon thiếu nhãn: "button" | Lỗi (thiếu tên tiếp cận)
+Nút icon đã đặt nhãn: "Đóng hộp thoại, button" | Đạt
+Ảnh thiếu alt: "IMG_4821_final.webp, image" | Lỗi (thiếu alt, có thể đọc tên tệp hoặc URL, chỉ đọc "image" hoặc bỏ qua)
+Ảnh alt rườm rà: "Hình ảnh bức ảnh sinh viên gõ phím trên máy tính, image" | Cảnh báo (thừa cụm mở đầu "Hình ảnh")
+Ảnh thông tin gọn: "Sinh viên điền form thanh toán bằng phím Tab, image" | Đạt
+Ảnh trang trí rỗng: "(bỏ qua trong im lặng)" | Đạt (ẩn hình trang trí)</div>
+</details>
+
+<h3>Hỏi đáp khi đi làm</h3>
+<ul>
+  <li><strong>"Lighthouse chấm 100 điểm Accessibility rồi, sao còn phải thử bàn phím và VoiceOver?"</strong><br>Công cụ tự động chỉ bắt lỗi suy ra từ mã như thiếu <code>alt</code> hay tương phản. Chúng không biết <code>alt="anh1"</code> có nghĩa không, không thấy CSS làm Tab nhảy ngược, và không kiểm được modal đóng xong có mất focus không.</li>
+  <li><strong>"Khác nhau giữa <code>tabindex="0"</code>, <code>-1</code> và <code>1</code> là gì?"</strong><br><code>0</code> đưa phần tử vào luồng Tab tự nhiên theo DOM. <code>-1</code> cho phép JS gọi <code>.focus()</code> mà không tạo điểm dừng Tab. Số dương cướp thứ tự cả trang và rất dễ hỏng nên cần tránh.</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng khi báo cáo PR:</strong> "I ran a keyboard and VoiceOver pass on the checkout dialog: Tab order follows the visual layout, Escape returns focus to the trigger button, and every icon button and image has an explicit accessible name."</p>
+
+<h3>🗂 Thuật ngữ (EN - VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Tab order</span><span class="v">thứ tự Tab: trình tự các điều khiển nhận focus khi bấm Tab.</span></div>
+  <div class="kv"><span class="k">skip link</span><span class="v">liên kết nhảy nhanh để bỏ qua menu, vào thẳng nội dung chính.</span></div>
+  <div class="kv"><span class="k">keyboard trap</span><span class="v">bẫy bàn phím: vùng giữ chặt focus không có phím thoát.</span></div>
+  <div class="kv"><span class="k">accessibility tree</span><span class="v">cây tiếp cận của trình duyệt, cung cấp vai trò, tên và trạng thái.</span></div>
+  <div class="kv"><span class="k">accessible name</span><span class="v">tên tiếp cận mà trình đọc báo cho điều khiển hay ảnh.</span></div>
+  <div class="kv"><span class="k">landmark</span><span class="v">vùng mốc (header, nav, main, footer) giúp nhảy nhanh.</span></div>
+  <div class="kv"><span class="k">alt text</span><span class="v">chú thích nêu mục đích ảnh, hoặc chuỗi rỗng nếu là ảnh trang trí.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Giữ thứ tự DOM khớp với thứ tự hiển thị, tránh <code>tabindex</code> dương và thêm skip link cho menu dài.</li>
+  <li>Đặt <code>scroll-margin-top</code> để thanh tiêu đề dính không che phần tử đang focus (WCAG 2.4.11 AA).</li>
+  <li>Thử bằng VoiceOver hoặc NVDA qua tiêu đề, vùng mốc và Caption Panel / Speech Viewer.</li>
+  <li>Modal cần bốn luật focus: đưa focus vào, giữ Tab không trôi ra nền, đóng bằng Escape, trả về nút mở modal.</li>
+  <li>Dùng <code>&lt;button&gt;</code> và <code>&lt;a&gt;</code> chuẩn, đặt tên cho nút icon, và viết <code>alt</code> theo đúng mục đích.</li>
+</ul>
+<p><strong>Nguồn chính thức:</strong> W3C WAI WCAG 2.2, ARIA Authoring Practices Guide (APG) và Alt Decision Tree (<code>w3.org</code>), MDN Accessibility và thành phần điều hướng bằng bàn phím (<code>developer.mozilla.org</code>), web.dev Learn Accessibility (<code>web.dev</code>), cùng NVDA User Guide (<code>nvaccess.org</code>).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 7.2: Tương phản, vòng focus và cỡ vùng bấm</span><span class="lc-sub">Đặc tả thị giác đi cặp với luồng bàn phím</span></span>
+  <span class="lc-cta">Mở bài học</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-4-kiem-a11y">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 7.4: Kiểm khả năng tiếp cận</span><span class="lc-sub">Kết hợp axe, Lighthouse và checklist thủ công</span></span>
+  <span class="lc-cta">Mở bài học</span>
+</a>

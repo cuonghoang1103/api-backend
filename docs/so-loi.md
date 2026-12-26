@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 26/12/2026 — Web khoá học — bài "Bộ công cụ" có video mà trang ghi thiếu (THIEUGIAY2612)
+- **Triệu chứng:** Java Core ghi 68/69 video, PostgreSQL 86/87…; video vẫn mở được.
+- **Nguyên nhân:** bộ đo thời lượng chỉ đọc `content/course-videos/*.mjs`. Video Bộ công cụ khai ở `content/bo-cong-cu/video.json` nên không bao giờ được đo, bài mang 0 giây. Phép kiểm "chưa đo" cũng dùng đúng danh sách thiếu đó nên luôn báo đủ.
+- **Cách sửa (commit cùng mục này):** bộ đo đọc thêm `video.json`, đo 17 video (nhiều hơn 7 bài được báo); thêm test đòi mọi video Bộ công cụ có thời lượng.
+- **Ảnh hưởng:** chỉ con số trên trang; số đúng lên trang ở lần deploy kế tiếp (`thoi-luong-seed`).
+- **Bài học:** thêm một nguồn video mới thì phải thêm vào bộ đo; phép kiểm dùng chung danh sách với thứ nó kiểm thì không thấy phần cả hai cùng bỏ sót.
+
+### 26/12/2026 — Web khoá học — video có `?v=3` trong link báo 404 (KHOAR22612)
+- **Triệu chứng:** FER202 bài "Đề PE Fall26 · V10": khung video đen, máy chủ kho tệp trả 404; mở thẳng link gốc thì có.
+- **Nguyên nhân:** `keyFromUrl()` cắt tên tệp từ link nhưng giữ cả `?v=3`, rồi link có chữ ký xin đúng tệp tên "…mp4?v=3", tệp đó không tồn tại.
+- **Cách sửa (commit cùng mục này):** bỏ phần từ `?` hoặc `#` khỏi tên tệp; test 5 dạng link.
+- **Ảnh hưởng:** đúng một video đang dùng link kiểu này; mọi chỗ khác lấy tên tệp từ link cũng được sửa theo.
+- **Bài học:** link và tên tệp là hai thứ khác nhau; đổi link sang tên tệp thì phải bỏ phần tham số.
+
 ### 26/12/2026 — Khoá học — khoá nháp mới thêm làm đỏ bộ kiểm trước khi deploy (KHOANHAP2612)
 - **Triệu chứng:** gộp khoá "Tự tay làm giao diện đẹp" (DRAFT) vào nhánh deploy thì `npm test` đỏ: `bangHoc.test.ts`, `moTaEn.test.ts`, `khoaDaSoan.khai.test.ts`.
 - **Nguyên nhân:** khoá mới chỉ có tệp nội dung, chưa khai ở ba chỗ đi kèm: nhánh học (`src/config/bangHoc.ts`), bản tiếng Anh của phần mô tả (`content/courses-en/<slug>.json`), nhãn đang soạn (`content/courses/_dang-soan.json`).

@@ -30,6 +30,19 @@ describe('storage sandbox (đợt 6)', () => {
   });
   after(() => { net.Socket.prototype.connect = origConnect; });
 
+  it('link có ?v=… (đổi bản để khỏi dính bộ nhớ đệm) ⇒ khoá R2 không mang phần sau dấu ?', async () => {
+    const { keyFromUrl } = await import('./r2.js');
+    const { config } = await import('./env.js');
+    const cu = config.r2.publicUrl;
+    config.r2.publicUrl = 'https://media.cuongthai.com'; // chạy test thì cấu hình R2 bị bỏ trống
+    try {
+    const k = 'files/exam-attachments/rieng-a/fer202-tham-dinh-V10.mp4';
+      for (const duoi of ['', '?v=3', '?v=3&x=1', '#t=10', '?v=3#t=10']) assert.equal(keyFromUrl(`https://media.cuongthai.com/${k}${duoi}`), k);
+      assert.equal(keyFromUrl('https://media.cuongthai.com/a%20b.pdf'), 'a%20b.pdf');
+      assert.equal(keyFromUrl(`https://media.cuongthai.com.evil.test/${k}`), null);
+    } finally { config.r2.publicUrl = cu; }
+  });
+
   it('sandboxMode: test run ⇒ memory; STORAGE_SANDBOX=0 trong test ⇒ ném lỗi; production ⇒ không bao giờ', async () => {
     const { sandboxMode, StorageSandboxError } = await import('./storageSandbox.js');
     assert.equal(sandboxMode({ WORK_DB_TEST: '1' } as NodeJS.ProcessEnv), 'memory');

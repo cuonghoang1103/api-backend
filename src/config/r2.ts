@@ -452,7 +452,8 @@ export function keyFromUrl(url: string | null | undefined): string | null {
   const base = config.r2.publicUrl;
   if (!base) return null;
   if (!url.startsWith(base + '/')) return null;
-  return url.slice(base.length + 1);
+  // `?v=3` (đổi bản để khỏi dính bộ nhớ đệm) và `#t=…` không thuộc tên tệp: để lọt vào khoá thì link ký ra 404.
+  return url.slice(base.length + 1).split(/[?#]/)[0] || null;
 }
 
 /**

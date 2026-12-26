@@ -14,11 +14,10 @@ export function NhacVideoChung({ course, bai, track, locale, onChonBai, v2 = fal
   const en = locale === 'en';
   return (
     <p className={v2 ? 'text-ct-sm text-ct-text-2' : 'mt-2 text-sm text-text-secondary'}>
-      {en ? 'This is the same video as ' : 'Video này cũng là video của bài '}
+      {en ? 'You may have seen this video already. If so, skip it and read the text below. It is shared with: ' : 'Có thể bạn đã xem video này rồi. Nếu vậy, bạn bỏ qua video và đọc phần chữ bên dưới. Video dùng chung với bài: '}
       {goc
         ? <button type="button" onClick={() => onChonBai(goc)} className={`text-left font-semibold underline underline-offset-2 ${v2 ? 'text-ct-accent-text' : 'text-neon-violet'}`}>{ten}</button>
         : <span className="font-semibold">{ten}</span>}
-      {en ? '. If you watched it there, skip the video and read the text below.' : '. Nếu đã xem ở đó, bạn bỏ qua video và đọc phần chữ bên dưới.'}
     </p>
   );
 }

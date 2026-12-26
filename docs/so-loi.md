@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 27/12/2026 — Web (trang học) — dòng nhắc video dùng chung bị rơi dấu chấm xuống dòng riêng (NHACVIDEO2712)
+- **Triệu chứng:** tên bài dài thì câu sau bắt đầu bằng dấu chấm ở đầu một dòng mới.
+- **Nguyên nhân:** tên bài là nút bấm nằm giữa câu. Trình duyệt vẽ nút thành một khối, không ngắt theo chữ như đường dẫn thường.
+- **Cách sửa (commit cùng mục này):** đưa tên bài xuống cuối câu, sau nút không còn chữ. Bài kiểm đòi nút đứng cuối đoạn.
+- **Ảnh hưởng:** chỉ xấu mắt, dòng nhắc vẫn đọc và bấm được. Có trên web từ sáng 27/12/2026.
+- **Bài học:** thử câu có tên bài dài nhất chứ không chỉ tên mẫu ngắn; đừng đặt nút giữa câu.
+
 ### 27/12/2026 — Web (trang học) — khung kết quả bị chèn một dòng trống giữa mọi dòng (BRDOI2712)
 - **Triệu chứng:** ô kết quả hai dòng vẽ thành ba dòng, bảng kết quả SQL thưa gấp đôi.
 - **Nguyên nhân:** nhiều bài viết `<br>` rồi xuống dòng thật. Từ khi `.out` có `white-space: pre-wrap` (OUTDONG2212), trình duyệt vẽ cả hai.

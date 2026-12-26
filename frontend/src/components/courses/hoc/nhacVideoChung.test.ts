@@ -12,8 +12,8 @@ const khoa = { sections: [{ lessons: [goc] }] } as never;
 const ve = (p: object) => renderToStaticMarkup(React.createElement(NhacVideoChung, { course: khoa, bai: { videoChungVoi: goc }, track: 'VI', locale: 'vi', onChonBai: () => {}, ...p } as never));
 
 test('hiện tên bài gốc theo ngôn ngữ, bấm được', () => {
-  assert.match(ve({}), /cũng là video của bài.*<button[^>]*>2\.B — Học theo slide<\/button>/);
-  assert.match(ve({ locale: 'en' }), /same video as.*<button[^>]*>2\.B — Slide<\/button>/);
+  assert.match(ve({}), /dùng chung với bài: <button[^>]*>2\.B — Học theo slide<\/button><\/p>$/);
+  assert.match(ve({ locale: 'en' }), /shared with: <button[^>]*>2\.B — Slide<\/button><\/p>$/);
 });
 test('không dùng chung, hoặc đang xem YouTube ⇒ không vẽ gì; bài gốc không có trong mục lục ⇒ chữ thường', () => {
   assert.equal(ve({ bai: { videoChungVoi: null } }), '');

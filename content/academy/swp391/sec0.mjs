@@ -1504,7 +1504,7 @@ const L06 = {
 <li><strong>MailTrap</strong> — create a sandbox inbox; put its SMTP host, port, user and password in a config file that is <em>not</em> committed.</li>
 <li><strong>Design tools</strong> — draw.io for diagrams; MockFlow (recommended in the Policies sheet) for wireframes.</li>
 </ol>
-<div class="pitfall co-tieu-de"><strong>Do not change the stack on your own.</strong> Spring Boot, React or PostgreSQL may be better tools, but the guides say "framework &amp; DBMS as assigned/agreed by the teacher". A stack the teacher cannot run is a stack the teacher cannot grade.</div>
+<div class="pitfall co-tieu-de"><strong>Do not change the stack on your own.</strong> Spring Boot, React or PostgreSQL may be better tools, but the guides say "framework &amp; DBMS as assigned/agreed by the teacher". A stack the teacher cannot run is a stack the teacher cannot grade. If your teacher has approved React + Spring Boot + PostgreSQL, follow <a href="/courses/software-development-project/learn?lessonSlug=swp391-r-1-chon-nhanh">track R</a> at the end of this course.</div>
 <div class="callout"><strong>★ Beyond the syllabus — pick one UI theme on day 1.</strong> The 7 themes in the zip exist so that every screen of the product looks like one system. Choose one in week 1, build the shared layout (header, menu by role, footer, CSS) as the first common module, and let every member import it. It avoids the "five different apps glued together" look that the Policies sheet forbids.</div>`,
     `<span class="eyebrow">Mục 0 · Bài 0.6</span>
 <h2>Tài liệu, template, công cụ &amp; tech stack</h2>
@@ -1558,7 +1558,7 @@ const L06 = {
 <li><strong>MailTrap</strong> — tạo một sandbox inbox; ghi SMTP host, port, user, password vào file cấu hình <em>không</em> commit lên.</li>
 <li><strong>Công cụ thiết kế</strong> — draw.io cho sơ đồ; MockFlow (sheet Policies khuyên dùng) cho wireframe.</li>
 </ol>
-<div class="pitfall co-tieu-de"><strong>Đừng tự ý đổi stack.</strong> Spring Boot, React hay PostgreSQL có thể là công cụ tốt hơn, nhưng hướng dẫn ghi "framework &amp; DBMS do thầy/cô giao/đồng ý". Stack thầy/cô không chạy được là stack thầy/cô không chấm được.</div>
+<div class="pitfall co-tieu-de"><strong>Đừng tự ý đổi stack.</strong> Spring Boot, React hay PostgreSQL có thể là công cụ tốt hơn, nhưng hướng dẫn ghi "framework &amp; DBMS do thầy/cô giao/đồng ý". Stack thầy/cô không chạy được là stack thầy/cô không chấm được. Nếu thầy/cô đã duyệt React + Spring Boot + PostgreSQL, hãy theo <a href="/courses/software-development-project/learn?lessonSlug=swp391-r-1-chon-nhanh">nhánh R</a> ở cuối khóa.</div>
 <div class="callout"><strong>★ Ngoài giáo trình — chọn một UI theme ngay ngày đầu.</strong> 7 theme trong file zip có mặt để mọi màn hình của sản phẩm trông như một hệ thống. Chọn một theme ở tuần 1, dựng layout chung (header, menu theo vai trò, footer, CSS) làm module chung đầu tiên, và cho mọi người import vào. Tránh được kiểu "năm ứng dụng khác nhau dán lại" mà sheet Policies cấm.</div>`),
     books([
       ['sommerville', 'ch. 1–4 (introduction, processes, agile, requirements engineering) before iteration 1', 'chương 1–4 (giới thiệu, quy trình, agile, kỹ nghệ yêu cầu) trước iteration 1'],

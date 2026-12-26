@@ -24,6 +24,7 @@ import finalExam from './swp391/final.mjs';
 // Dự án xuyên suốt khoá (22/11/2026, docs/du-an-hop-dong.md): mục "Dự án nhóm thật" đặt CUỐI danh sách sections
 // (exam_chapter_map lưu sortOrder section — chèn giữa làm lệch). Bài 0.1 mang cờ dangKyDuAn + lời mời đăng ký.
 import playbook from './swp391/playbook.mjs';
+import nhanhSpring from './swp391/nhanhSpring.mjs';   // 26/12/2026: React + Spring Boot + PostgreSQL, cũng đặt cuối
 import { duAn, moiDangKy } from './swp391/duAn.mjs';
 
 const sec0DuAn = {
@@ -50,5 +51,5 @@ export default {
     documentsNote: 'Tài liệu của môn (đều có ảnh từng trang + giải thích trong khoá): Slide1 Subject Guides, SWP391 Student Guides, Slide2 Software Requirement, Slide3 System Design, Slide4 Database Design, Slide5 GitLab Guides, Slide6 Presentation, GitLab Student Guides (PDF), Claude_Prompts.txt; Templates: SRS, SDS, System Test, AI Usage Report, Weekly Report, Project Presentation, Project Tracking, 7 UI themes; Sample: dự án G5 (RDS, tracking, SQL, slide) và một báo cáo capstone. Sách tham khảo: Sommerville — Software Engineering; Wiegers & Beatty — Software Requirements; Gomaa — Software Modeling and Design (COMET); Pro Git. Thông tin cá nhân của sinh viên trong tài liệu mẫu đã được loại bỏ.',
   },
   duAn,
-  sections: [sec0DuAn, ch1, ch2, ch3, ch4, ch5, ch6, ch7, sample, ch8, ch9, finalExam, playbook],
+  sections: [sec0DuAn, ch1, ch2, ch3, ch4, ch5, ch6, ch7, sample, ch8, ch9, finalExam, playbook, nhanhSpring],
 };

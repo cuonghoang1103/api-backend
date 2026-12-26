@@ -28,6 +28,18 @@ import ch9aSlides from './prf192/ch9a-slides.mjs';
 import ch9bSlides from './prf192/ch9b-slides.mjs';
 import ch10aSlides from './prf192/ch10a-slides.mjs';
 import ch10bSlides from './prf192/ch10b-slides.mjs';
+// 27/12/2026: phần đọc viết tay cho 37 bài ngắn; mã C trong đó đã biên dịch và chạy thật (scripts/prf192-chay-c.mjs)
+import * as C1 from './prf192/docThem-c1.mjs';
+import * as C2 from './prf192/docThem-c2.mjs';
+import * as C3 from './prf192/docThem-c3.mjs';
+import * as C4 from './prf192/docThem-c4.mjs';
+import * as C5 from './prf192/docThem-c5.mjs';
+import * as C6 from './prf192/docThem-c6.mjs';
+import * as C7 from './prf192/docThem-c7.mjs';
+import * as C8 from './prf192/docThem-c8.mjs';
+import * as C9 from './prf192/docThem-c9.mjs';
+import * as C10 from './prf192/docThem-c10.mjs';
+import * as NC from './prf192/docThem-nc.mjs';
 import { themLab } from './prf192/_lab-bo-sung.mjs'; // 06/12/2026: lab theo chương + đề PE bổ sung (scratchpad agy-a-lab-prf192)
 
 export default {
@@ -542,6 +554,7 @@ gcc hello.c -o hello
 <span class="eyebrow">Chapter 1 · Lesson 1.1</span>
 <h2>What is programming?</h2>
 <p class="lead"><strong>Programming</strong> is writing a clear, ordered sequence of instructions for a computer to carry out a task. A computer is very fast but "can't think" — it does <em>exactly</em> what you tell it, even when you tell it something wrong.</p>
+${C1.b11.mt.en}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">Step 1</div><div class="lz-t">Real problem</div><div class="lz-d">"Compute the average of 3 subjects"</div></div>
   <div class="lz-step"><div class="lz-k">Step 2</div><div class="lz-t">Algorithm</div><div class="lz-d">Add the 3 numbers, divide by 3</div></div>
@@ -566,6 +579,7 @@ gcc hello.c -o hello
 <div class="out"><b>Output:</b> Xin chao PRF192!</div>
 <div class="pitfall">Beginners often forget the <code>;</code> at the end of a statement, or write <code>Printf</code> (capital P). C is case-sensitive and requires <code>;</code> — missing it is an immediate compile error.</div>
 <div class="note-ct">Don't rush to fully understand <code>#include</code> or <code>return 0</code> — lesson 1.3 dissects them. For now just: type it correctly, compile, see the text appear. That feeling of "the machine obeys me" is your first motivation.</div>
+${C1.b11.than.en}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-278" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Try it now: print your own line</span><span class="lc-sub">The C version of "Hello, World" — type &amp; run on CodeLab.</span></span>
@@ -576,6 +590,7 @@ gcc hello.c -o hello
 <span class="eyebrow">Chương 1 · Bài 1.1</span>
 <h2>Lập trình là gì?</h2>
 <p class="lead"><strong>Lập trình</strong> là viết ra một dãy chỉ thị rõ ràng, tuần tự để máy tính thực hiện một công việc. Máy tính rất nhanh nhưng "không biết suy nghĩ" — nó làm <em>đúng y</em> những gì bạn bảo, kể cả khi bạn bảo sai.</p>
+${C1.b11.mt.vi}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">Bước 1</div><div class="lz-t">Bài toán thực tế</div><div class="lz-d">"Tính điểm trung bình 3 môn"</div></div>
   <div class="lz-step"><div class="lz-k">Bước 2</div><div class="lz-t">Thuật toán</div><div class="lz-d">Cộng 3 số rồi chia cho 3</div></div>
@@ -605,6 +620,7 @@ gcc hello.c -o hello
 
 <div class="note-ct">Đừng vội hiểu hết dòng <code>#include</code> hay <code>return 0</code> — bài 1.3 sẽ mổ xẻ. Bây giờ chỉ cần: gõ đúng, biên dịch, thấy chữ hiện ra. Cảm giác "máy làm theo lời mình" chính là động lực đầu tiên.</div>
 
+${C1.b11.than.vi}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-278" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Thử ngay: in dòng chữ của bạn</span><span class="lc-sub">Bài "Hello, World" phiên bản C — gõ & chạy trên CodeLab.</span></span>
@@ -623,6 +639,7 @@ gcc hello.c -o hello
 <span class="eyebrow">Chapter 1 · Lesson 1.2</span>
 <h2>The steps of developing a program</h2>
 <p class="lead">Professional programmers don't "just type". They follow a process that reduces bugs and makes fixes easy.</p>
+${C1.b12.mt.en}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">01</div><div class="lz-t">Analyze</div><div class="lz-d">Understand the problem, the input/output</div></div>
   <div class="lz-step"><div class="lz-k">02</div><div class="lz-t">Design</div><div class="lz-d">Think of the algorithm, the steps</div></div>
@@ -641,11 +658,13 @@ gcc hello.c -o hello
 </table>
 <div class="callout">C is a <strong>compiled</strong> language. So every time you change the code you must recompile (Compile/Build) before running — with practice you'll use the <kbd>F9</kbd>/<kbd>F11</kbd> shortcuts in DevC++.</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>"Compile" is really 4 steps.</b> Clicking Build actually runs: <b>preprocessing</b> (expand <code>#include</code>/<code>#define</code>) → <b>compiling</b> (C source → assembly) → <b>assembling</b> (assembly → machine code <code>.o</code>) → <b>linking</b> (combine your <code>.o</code> with library code into one <code>.exe</code>). <em>Chapter N4 (multi-file projects) revisits this pipeline — a "compile error" and a "linker error" are different stages failing.</em></div>
+${C1.b12.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Bài 1.2</span>
 <h2>Các bước phát triển một chương trình</h2>
 <p class="lead">Lập trình viên chuyên nghiệp không "gõ đại". Họ đi theo một quy trình, giúp giảm lỗi và dễ sửa.</p>
+${C1.b12.mt.vi}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">01</div><div class="lz-t">Phân tích</div><div class="lz-d">Hiểu đề, dữ liệu vào/ra</div></div>
   <div class="lz-step"><div class="lz-k">02</div><div class="lz-t">Thiết kế</div><div class="lz-d">Nghĩ thuật toán, các bước</div></div>
@@ -664,6 +683,7 @@ gcc hello.c -o hello
 </table>
 <div class="callout">C là ngôn ngữ <strong>biên dịch</strong>. Vì vậy mỗi lần sửa code, bạn phải biên dịch lại (Compile/Build) rồi mới chạy — quen tay dần sẽ dùng phím tắt <kbd>F9</kbd>/<kbd>F11</kbd> trong DevC++.</div>
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>"Biên dịch" thực ra là 4 bước.</b> Bấm Build thực chất chạy: <b>tiền xử lý</b> (mở rộng <code>#include</code>/<code>#define</code>) → <b>biên dịch</b> (mã C → hợp ngữ) → <b>hợp dịch</b> (hợp ngữ → mã máy <code>.o</code>) → <b>liên kết</b> (ghép <code>.o</code> của bạn với code thư viện thành 1 file <code>.exe</code>). <em>Chương N4 (dự án nhiều file) sẽ quay lại pipeline này — "lỗi biên dịch" và "lỗi liên kết" là hai giai đoạn khác nhau thất bại.</em></div>
+${C1.b12.than.vi}
 </div>
 `,
         },
@@ -677,6 +697,7 @@ gcc hello.c -o hello
 <span class="eyebrow">Chapter 1 · Lesson 1.3</span>
 <h2>The structure of a C program</h2>
 <p class="lead">Now let's dissect the program from lesson 1.1 and understand the role of each part.</p>
+${C1.b13.mt.en}
 <pre><code class="language-c"><span class="tok-comment">// (1) Preprocessor directive — load a library</span>
 <span class="tok-keyword">#include</span> &lt;stdio.h&gt;
 
@@ -693,13 +714,15 @@ gcc hello.c -o hello
   <li><strong>(3) Function body</strong> — inside <code>{ }</code>, statements run top to bottom in order.</li>
   <li><strong>(4) <code>return 0;</code></strong> — tells the OS the program ended normally.</li>
 </ul>
-<div class="pitfall">Missing one of <code>{</code> or <code>}</code>, or forgetting <code>#include &lt;stdio.h&gt;</code> when using <code>printf</code> — both are compile errors. Read the compiler's first error line carefully; it only points near the mistake.</div>
+<div class="pitfall">Missing one of <code>{</code> or <code>}</code>, or forgetting <code>#include &lt;stdio.h&gt;</code> when using <code>printf</code> — both are compile errors on recent compilers (some older ones only warn about the missing <code>#include</code>). Read the compiler's first error line carefully; it only points near the mistake.</div>
 <div class="note-ct">Formatting convention: indent each <code>{ }</code> level by 4 spaces. Nicely indented code doesn't run faster, but the grader (and you a week later) reads it far more easily — this is the "presentation" score in the Workshops.</div>
+${C1.b13.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Bài 1.3</span>
 <h2>Cấu trúc một chương trình C</h2>
 <p class="lead">Giờ ta mổ xẻ chương trình ở bài 1.1, hiểu vai trò từng phần.</p>
+${C1.b13.mt.vi}
 <pre><code class="language-c"><span class="tok-comment">// (1) Chỉ thị tiền xử lý — nạp thư viện</span>
 <span class="tok-keyword">#include</span> &lt;stdio.h&gt;
 
@@ -716,8 +739,9 @@ gcc hello.c -o hello
   <li><strong>(3) Thân hàm</strong> — nằm trong <code>{ }</code>, gồm các câu lệnh chạy tuần tự từ trên xuống.</li>
   <li><strong>(4) <code>return 0;</code></strong> — báo cho hệ điều hành: chương trình kết thúc bình thường.</li>
 </ul>
-<div class="pitfall">Thiếu một trong hai dấu <code>{</code> hoặc <code>}</code>, hoặc quên <code>#include &lt;stdio.h&gt;</code> khi dùng <code>printf</code> — đều là lỗi biên dịch. Đọc kỹ dòng lỗi đầu tiên compiler báo, nó chỉ gần đúng chỗ sai.</div>
+<div class="pitfall">Thiếu một trong hai dấu <code>{</code> hoặc <code>}</code>, hoặc quên <code>#include &lt;stdio.h&gt;</code> khi dùng <code>printf</code> — đều là lỗi biên dịch trên trình biên dịch mới (một số bản cũ chỉ cảnh báo khi thiếu <code>#include</code>). Đọc kỹ dòng lỗi đầu tiên compiler báo, nó chỉ gần đúng chỗ sai.</div>
 <div class="note-ct">Quy ước trình bày: thụt lề mỗi cấp <code>{ }</code> bằng 4 dấu cách. Code thụt lề đẹp không chạy nhanh hơn, nhưng người chấm (và chính bạn 1 tuần sau) đọc dễ hơn nhiều — đây là điểm "trình bày" trong Workshop.</div>
+${C1.b13.than.vi}
 </div>
 `,
         },
@@ -757,6 +781,7 @@ gcc hello.c -o hello
 <span class="eyebrow">Chapter 2 · Lesson 2.1</span>
 <h2>Variables &amp; constants</h2>
 <p class="lead">A <strong>variable</strong> is a named memory cell that holds data the program can read and change. Picture memory as a row of cabinets with drawers; declaring a variable is "renting" a drawer and sticking a name label on it.</p>
+${C2.b21.mt.en}
 <p style="font-size:.8rem;color:var(--text-muted);margin-bottom:.3rem">Memory (RAM) — each variable is a named cell holding a value:</p>
 <table>
   <thead><tr><th>Variable →</th><th><code>age</code></th><th><code>score</code></th><th><code>grade</code></th></tr></thead>
@@ -777,11 +802,13 @@ age = age + 1;         <span class="tok-comment">// a variable's value can chang
   <li>Don't clash with keywords (<code>int</code>, <code>return</code>…). Prefer meaningful names: <code>studentCount</code> beats <code>x</code>.</li>
 </ul>
 <div class="pitfall">Using a variable <em>before assigning it</em> → it holds "garbage" (a random value), causing hard-to-predict wrong results. Always initialise on declaration: <code>int sum = 0;</code>.</div>
+${C2.b21.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.1</span>
 <h2>Biến &amp; hằng số</h2>
 <p class="lead"><strong>Biến (variable)</strong> là một ô nhớ có tên, dùng để chứa dữ liệu mà chương trình có thể đọc và thay đổi. Hình dung bộ nhớ như một dãy tủ có ngăn; khai báo biến là "thuê" một ngăn và dán nhãn tên lên đó.</p>
+${C2.b21.mt.vi}
 <p style="font-size:.8rem;color:var(--text-muted);margin-bottom:.3rem">Bộ nhớ (RAM) — mỗi biến là một ô có tên, chứa một giá trị:</p>
 <table>
   <thead><tr><th>Tên biến →</th><th><code>age</code></th><th><code>score</code></th><th><code>grade</code></th></tr></thead>
@@ -802,6 +829,7 @@ age = age + 1;         <span class="tok-comment">// giá trị biến có thể 
   <li>Không trùng từ khoá (<code>int</code>, <code>return</code>…). Nên đặt tên có nghĩa: <code>studentCount</code> tốt hơn <code>x</code>.</li>
 </ul>
 <div class="pitfall">Dùng biến khi <em>chưa gán giá trị</em> → biến chứa "rác" (giá trị ngẫu nhiên), gây kết quả sai khó đoán. Luôn khởi tạo biến khi khai báo: <code>int sum = 0;</code>.</div>
+${C2.b21.than.vi}
 </div>
 `,
         },
@@ -815,6 +843,7 @@ age = age + 1;         <span class="tok-comment">// giá trị biến có thể 
 <span class="eyebrow">Chapter 2 · Lesson 2.2</span>
 <h2>Data types</h2>
 <p class="lead">Each variable has a <strong>type</strong> that decides: what kind of data it holds, how many bytes it takes, and its value range. Pick the wrong type → overflow or lost precision.</p>
+${C2.b22.mt.en}
 <table>
   <thead><tr><th>Type</th><th>Used for</th><th>Size (typical)</th><th>Example</th></tr></thead>
   <tbody>
@@ -832,11 +861,13 @@ age = age + 1;         <span class="tok-comment">// giá trị biến có thể 
 <div class="out"><b>Output:</b> 3<br>3.500000</div>
 <div class="pitfall">Dividing two <code>int</code>s always gives an <code>int</code> (drops the decimals). For a real result, cast at least one operand to <code>float</code>/<code>double</code>.</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Why 0.1 + 0.2 is not exactly 0.3.</b> <code>float</code>/<code>double</code> store numbers in binary (IEEE-754), and 0.1 has no exact binary representation — just like 1/3 has no exact decimal one. <code>printf("%.20f", 0.1)</code> actually prints <code>0.10000000000000000555…</code>. <em>Never compare floats with <code>==</code>; compare <code>fabs(a - b) &lt; 1e-9</code> instead. This bites almost every beginner once.</em></div>
+${C2.b22.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.2</span>
 <h2>Kiểu dữ liệu</h2>
 <p class="lead">Mỗi biến có một <strong>kiểu</strong> quyết định: nó chứa loại dữ liệu gì, chiếm bao nhiêu byte, và phạm vi giá trị. Chọn sai kiểu → tràn số hoặc mất độ chính xác.</p>
+${C2.b22.mt.vi}
 <table>
   <thead><tr><th>Kiểu</th><th>Dùng cho</th><th>Kích thước (thường)</th><th>Ví dụ</th></tr></thead>
   <tbody>
@@ -854,6 +885,7 @@ age = age + 1;         <span class="tok-comment">// giá trị biến có thể 
 <div class="out"><b>Output:</b> 3<br>3.500000</div>
 <div class="pitfall">Chia hai số <code>int</code> luôn cho kết quả <code>int</code> (bỏ phần thập phân). Muốn kết quả thực, ép ít nhất một toán hạng sang <code>float</code>/<code>double</code>.</div>
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Vì sao 0.1 + 0.2 không đúng bằng 0.3.</b> <code>float</code>/<code>double</code> lưu số ở dạng nhị phân (IEEE-754), và 0.1 không có biểu diễn nhị phân chính xác — giống 1/3 không có biểu diễn thập phân chính xác. <code>printf("%.20f", 0.1)</code> thực ra in ra <code>0.10000000000000000555…</code>. <em>Đừng bao giờ so sánh số thực bằng <code>==</code>; hãy so <code>fabs(a - b) &lt; 1e-9</code>. Hầu như người mới nào cũng dính lỗi này một lần.</em></div>
+${C2.b22.than.vi}
 </div>
 `,
         },
@@ -867,6 +899,7 @@ age = age + 1;         <span class="tok-comment">// giá trị biến có thể 
 <span class="eyebrow">Chapter 2 · Lesson 2.3</span>
 <h2>Input/output: <code>scanf</code> &amp; <code>printf</code></h2>
 <p class="lead">A useful program must take input and return output. <code>printf</code> prints to the screen, <code>scanf</code> reads from the keyboard. Both use a <strong>format string</strong> with "placeholders".</p>
+${C2.b23.mt.en}
 <table>
   <thead><tr><th>Placeholder</th><th>Type</th></tr></thead>
   <tbody>
@@ -880,8 +913,9 @@ age = age + 1;         <span class="tok-comment">// giá trị biến có thể 
 <span class="tok-function">printf</span>(<span class="tok-string">"Nhap tuoi: "</span>);
 <span class="tok-function">scanf</span>(<span class="tok-string">"%d"</span>, &amp;tuoi);        <span class="tok-comment">// NOTE the &amp; before the variable name</span>
 <span class="tok-function">printf</span>(<span class="tok-string">"Nam sau ban %d tuoi"</span>, tuoi + 1);</code></pre>
-<div class="pitfall">Forgetting the <code>&amp;</code> in <code>scanf("%d", &amp;tuoi)</code> is the most classic beginner mistake — the program runs but reads input wrong / crashes. <code>&amp;</code> means "address of the variable" — you'll fully understand it in chapter 6 (pointers). <code>printf</code>, however, does <strong>not</strong> need <code>&amp;</code>.</div>
+<div class="pitfall">Forgetting the <code>&amp;</code> in <code>scanf("%d", &amp;tuoi)</code> is the most classic beginner mistake — the compiler only gives a warning, then the program reads input wrong or crashes. <code>&amp;</code> means "address of the variable" — you'll fully understand it in chapter 6 (pointers). <code>printf</code>, however, does <strong>not</strong> need <code>&amp;</code>.</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>scanf("%s", …) has no bounds check.</b> <code>scanf("%s", name)</code> keeps writing characters until it sees whitespace, even past the end of your array — a classic <strong>buffer overflow</strong>. The safe form limits the width: <code>scanf("%19s", name)</code> for a 20-byte array (reserve 1 byte for the terminator). <em>This exact bug family (unchecked input length) is behind decades of real-world security exploits.</em></div>
+${C2.b23.than.en}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-279" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Practice: an input &amp; compute program</span><span class="lc-sub">Read 2 numbers then print sum/difference/product — auto-graded on CodeLab.</span></span>
@@ -892,6 +926,7 @@ age = age + 1;         <span class="tok-comment">// giá trị biến có thể 
 <span class="eyebrow">Chương 2 · Bài 2.3</span>
 <h2>Nhập/xuất: <code>scanf</code> &amp; <code>printf</code></h2>
 <p class="lead">Chương trình có ích phải nhận dữ liệu vào và trả kết quả ra. <code>printf</code> in ra màn hình, <code>scanf</code> đọc từ bàn phím. Cả hai dùng <strong>chuỗi định dạng</strong> với các "placeholder".</p>
+${C2.b23.mt.vi}
 <table>
   <thead><tr><th>Placeholder</th><th>Kiểu</th></tr></thead>
   <tbody>
@@ -905,8 +940,9 @@ age = age + 1;         <span class="tok-comment">// giá trị biến có thể 
 <span class="tok-function">printf</span>(<span class="tok-string">"Nhap tuoi: "</span>);
 <span class="tok-function">scanf</span>(<span class="tok-string">"%d"</span>, &amp;tuoi);        <span class="tok-comment">// LƯU Ý dấu &amp; trước tên biến</span>
 <span class="tok-function">printf</span>(<span class="tok-string">"Nam sau ban %d tuoi"</span>, tuoi + 1);</code></pre>
-<div class="pitfall">Quên dấu <code>&amp;</code> trong <code>scanf("%d", &amp;tuoi)</code> là lỗi kinh điển nhất của người mới — chương trình chạy nhưng nhập liệu sai/crash. <code>&amp;</code> nghĩa là "địa chỉ của biến" — bạn sẽ hiểu rõ ở chương 6 (con trỏ). Còn <code>printf</code> thì <strong>không</strong> cần <code>&amp;</code>.</div>
+<div class="pitfall">Quên dấu <code>&amp;</code> trong <code>scanf("%d", &amp;tuoi)</code> là lỗi kinh điển nhất của người mới — trình biên dịch chỉ cảnh báo, rồi chương trình nhập liệu sai hoặc bị sập. <code>&amp;</code> nghĩa là "địa chỉ của biến" — bạn sẽ hiểu rõ ở chương 6 (con trỏ). Còn <code>printf</code> thì <strong>không</strong> cần <code>&amp;</code>.</div>
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>scanf("%s", …) không kiểm tra giới hạn.</b> <code>scanf("%s", name)</code> cứ ghi ký tự tới khi gặp khoảng trắng, kể cả vượt quá cuối mảng — một <strong>tràn bộ đệm (buffer overflow)</strong> kinh điển. Cách an toàn là giới hạn độ rộng: <code>scanf("%19s", name)</code> cho mảng 20 byte (chừa 1 byte cho ký tự kết thúc). <em>Đúng họ lỗi này (độ dài đầu vào không kiểm tra) đứng sau hàng chục năm lỗ hổng bảo mật thực tế.</em></div>
+${C2.b23.than.vi}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-279" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Luyện: chương trình nhập & tính toán</span><span class="lc-sub">Nhập 2 số rồi in tổng/hiệu/tích — bài chấm tự động ở CodeLab.</span></span>
@@ -950,6 +986,7 @@ age = age + 1;         <span class="tok-comment">// giá trị biến có thể 
 <span class="eyebrow">Chapter 3 · Lesson 3.1</span>
 <h2>Operator groups</h2>
 <p class="lead">An operator is a symbol that tells the machine to perform a computation. C has several groups — knowing what each group does is enough to write any expression.</p>
+${C3.b31.mt.en}
 <table>
   <thead><tr><th>Group</th><th>Operators</th><th>Result</th></tr></thead>
   <tbody>
@@ -967,11 +1004,13 @@ age = age + 1;         <span class="tok-comment">// giá trị biến có thể 
 a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></code></pre>
 <div class="out"><b>Output:</b> 1<br>1<br>0</div>
 <div class="note-ct">The <code>%</code> (remainder) operator is extremely useful: <code>n % 2 == 0</code> to test for even numbers, <code>n % 10</code> to get the last digit. You'll use it constantly in numeric problems.</div>
+${C3.b31.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Bài 3.1</span>
 <h2>Các nhóm toán tử</h2>
 <p class="lead">Toán tử là ký hiệu bảo máy thực hiện một phép tính. C có nhiều nhóm — nắm được nhóm nào làm gì là đủ để viết mọi biểu thức.</p>
+${C3.b31.mt.vi}
 <table>
   <thead><tr><th>Nhóm</th><th>Toán tử</th><th>Kết quả</th></tr></thead>
   <tbody>
@@ -989,6 +1028,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></code></pre>
 <div class="out"><b>Output:</b> 1<br>1<br>0</div>
 <div class="note-ct">Toán tử <code>%</code> (chia lấy dư) cực kỳ hữu ích: <code>n % 2 == 0</code> để kiểm tra số chẵn, <code>n % 10</code> để lấy chữ số hàng đơn vị. Bạn sẽ dùng nó liên tục ở các bài toán số học.</div>
+${C3.b31.than.vi}
 </div>
 `,
         },
@@ -1002,6 +1042,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <span class="eyebrow">Chapter 3 · Lesson 3.2</span>
 <h2>Type casting &amp; precedence</h2>
 <p class="lead">When an expression mixes several types and operators, C has clear rules about evaluation order. Miss them and you get surprising results.</p>
+${C3.b32.mt.en}
 <h3>Precedence (highest to lowest)</h3>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">( )</span><span class="lz-lnote">parentheses — always first</span></div>
@@ -1016,12 +1057,14 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <pre><code class="language-c"><span class="tok-function">printf</span>(<span class="tok-string">"%d"</span>, 2 + 3 * 4);     <span class="tok-comment">// 14, NOT 20 (multiply first)</span>
 <span class="tok-function">printf</span>(<span class="tok-string">"%d"</span>, (2 + 3) * 4);   <span class="tok-comment">// 20 (parentheses change order)</span></code></pre>
 <div class="callout">Practical tip: <strong>when in doubt, add parentheses</strong>. They don't slow the program and make your intent clear to you (and the grader). Don't force the reader to memorise the precedence table.</div>
-<div class="pitfall">Assignment <code>=</code> and comparison <code>==</code> are completely different. Accidentally writing <code>if (x = 5)</code> (one =) <em>assigns</em> 5 to x and is always true — a logic bug the compiler usually won't flag. Always use <code>==</code> to compare.</div>
+<div class="pitfall">Assignment <code>=</code> and comparison <code>==</code> are completely different. Accidentally writing <code>if (x = 5)</code> (one =) <em>assigns</em> 5 to x and is always true — a logic bug. The program still compiles; clang and <code>gcc -Wall</code> only give a warning, so read the warnings. Always use <code>==</code> to compare.</div>
+${C3.b32.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Bài 3.2</span>
 <h2>Ép kiểu &amp; thứ tự ưu tiên</h2>
 <p class="lead">Khi một biểu thức trộn nhiều kiểu và nhiều toán tử, C có quy tắc rõ ràng về thứ tự tính. Không nắm sẽ ra kết quả bất ngờ.</p>
+${C3.b32.mt.vi}
 <h3>Thứ tự ưu tiên (từ cao xuống thấp)</h3>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">( )</span><span class="lz-lnote">ngoặc — luôn tính trước</span></div>
@@ -1036,7 +1079,8 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <pre><code class="language-c"><span class="tok-function">printf</span>(<span class="tok-string">"%d"</span>, 2 + 3 * 4);     <span class="tok-comment">// 14, KHÔNG phải 20 (nhân trước)</span>
 <span class="tok-function">printf</span>(<span class="tok-string">"%d"</span>, (2 + 3) * 4);   <span class="tok-comment">// 20 (ngoặc đổi thứ tự)</span></code></pre>
 <div class="callout">Mẹo thực dụng: <strong>khi nghi ngờ, thêm ngoặc</strong>. Ngoặc không làm chậm chương trình mà giúp bạn (và người chấm) đọc rõ ý định. Đừng bắt người đọc phải nhớ bảng ưu tiên.</div>
-<div class="pitfall">Gán <code>=</code> và so sánh <code>==</code> khác nhau hoàn toàn. Viết nhầm <code>if (x = 5)</code> (một dấu =) sẽ <em>gán</em> 5 cho x và luôn đúng — lỗi logic mà compiler thường không báo. Luôn dùng <code>==</code> khi so sánh.</div>
+<div class="pitfall">Gán <code>=</code> và so sánh <code>==</code> khác nhau hoàn toàn. Viết nhầm <code>if (x = 5)</code> (một dấu =) sẽ <em>gán</em> 5 cho x và luôn đúng — một lỗi logic. Chương trình vẫn biên dịch được; clang và <code>gcc -Wall</code> chỉ đưa ra cảnh báo, nên hãy đọc cảnh báo. Luôn dùng <code>==</code> khi so sánh.</div>
+${C3.b32.than.vi}
 </div>
 `,
         },
@@ -1077,6 +1121,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <span class="eyebrow">Chapter 4 · Lesson 4.1</span>
 <h2>Branching: <code>if</code> / <code>else</code> / <code>switch</code></h2>
 <p class="lead">So far the program runs top to bottom. <strong>Branching</strong> lets it <em>decide</em>: if a condition is true do this, otherwise do that.</p>
+${C4.b41.mt.en}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">if ( … )</div><div class="lz-t">Check a condition</div><div class="lz-d">e.g. diem &gt;= 5 ?</div></div>
 </div>
@@ -1103,11 +1148,13 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 }</code></pre>
 <div class="pitfall">Forgetting <code>break;</code> in a <code>switch</code> → the program "falls through" to the following cases, running branches you didn't want. Unless intentional, always end each case with <code>break;</code>.</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>An if is not free at the hardware level.</b> Every <code>if</code> compiles to a conditional jump; the CPU (CEA201, chapter 12) <em>guesses</em> which way it will go and starts executing ahead of time. A wrong guess flushes the pipeline and costs real cycles — which is why unpredictable branches (e.g. checking random data) run slower than predictable ones (e.g. checking a sorted array), even with identical C code. <em>The syllabus stops at "if chooses a path"; the hardware course explains why the choice has a cost.</em></div>
+${C4.b41.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Bài 4.1</span>
 <h2>Rẽ nhánh: <code>if</code> / <code>else</code> / <code>switch</code></h2>
 <p class="lead">Đến giờ chương trình chạy tuần tự từ trên xuống. <strong>Rẽ nhánh</strong> cho phép nó <em>quyết định</em>: nếu điều kiện đúng thì làm việc này, ngược lại làm việc kia.</p>
+${C4.b41.mt.vi}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">if ( … )</div><div class="lz-t">Kiểm tra điều kiện</div><div class="lz-d">ví dụ: diem &gt;= 5 ?</div></div>
 </div>
@@ -1134,6 +1181,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 }</code></pre>
 <div class="pitfall">Quên <code>break;</code> trong <code>switch</code> → chương trình "rơi" (fall-through) xuống các case sau, chạy cả những nhánh không mong muốn. Trừ khi cố ý, luôn kết thúc mỗi case bằng <code>break;</code>.</div>
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>if không miễn phí ở tầng phần cứng.</b> Mỗi <code>if</code> dịch ra một lệnh nhảy có điều kiện; CPU (CEA201, chương 12) <em>đoán</em> nó sẽ đi hướng nào và chạy trước. Đoán sai làm xả pipeline và tốn chu kỳ thật — đó là lý do nhánh khó đoán (vd kiểm dữ liệu ngẫu nhiên) chạy chậm hơn nhánh dễ đoán (vd kiểm mảng đã sắp xếp), dù code C giống hệt nhau. <em>Giáo trình dừng ở "if chọn một nhánh"; môn phần cứng giải thích vì sao lựa chọn đó có cái giá.</em></div>
+${C4.b41.than.vi}
 </div>
 `,
         },
@@ -1147,6 +1195,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <span class="eyebrow">Chapter 4 · Lesson 4.2</span>
 <h2>Loops: <code>for</code>, <code>while</code>, <code>do-while</code></h2>
 <p class="lead">A computer is best at <strong>repetition</strong>. Instead of writing 100 identical lines, you tell it "do this 100 times". C has three loop kinds, differing in <em>when the condition is checked</em>.</p>
+${C4.b42.mt.en}
 <h3>1. <code>for</code> — when you know the count in advance</h3>
 <pre><code class="language-c"><span class="tok-keyword">for</span> (<span class="tok-type">int</span> i = 1; i &lt;= 5; i++) {
     <span class="tok-function">printf</span>(<span class="tok-string">"%d "</span>, i);
@@ -1168,9 +1217,10 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <h3><code>break</code> &amp; <code>continue</code></h3>
 <ul><li><code>break</code> — exit the loop immediately.</li><li><code>continue</code> — skip the rest, go to the next pass.</li></ul>
 <div class="pitfall">Forgetting to update the condition variable → an <strong>infinite loop</strong>. e.g. <code>while(n&gt;1){ printf("%d",n); }</code> missing <code>n=n/2</code> prints forever. Always ask: "which variable makes the condition become false?".</div>
-<div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Loop order can change speed 10× with zero algorithm change.</b> Looping over a 2D array row-by-row (<code>for i, for j: a[i][j]</code>) matches how C stores it in memory (row-major, chapter 8.2), so each access is next to the last one — cache-friendly (CEA201). Swapping the loops to column-by-column touches memory far apart every step, causing far more cache misses. <em>Same output, same Big-O, measurably different real speed.</em></div>
+<div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Loop order can change speed several times with zero algorithm change.</b> Looping over a 2D array row-by-row (<code>for i, for j: a[i][j]</code>) matches how C stores it in memory (row-major, chapter 8.2), so each access is next to the last one — cache-friendly (CEA201). Swapping the loops to column-by-column touches memory far apart every step, causing far more cache misses. <em>Same output, same Big-O, different real speed: on an Apple Silicon Mac (27/12/2026), adding up an 8000 × 8000 <code>int</code> array took about 0.06 s by rows and 0.37 s by columns without optimisation. The ratio changes with the machine, the size and the compiler options.</em></div>
 
 <div class="note-ct">The counting <code>for</code> loop is the backbone of every array traversal (chapter 8) and every algorithm in CSD201. Master the 3 parts of <code>for</code> now and reading sort/search code later is easy.</div>
+${C4.b42.than.en}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-280" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Practice: multiplication table / sum 1..n</span><span class="lc-sub">Loop exercises, auto-graded on CodeLab.</span></span>
@@ -1181,6 +1231,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <span class="eyebrow">Chương 4 · Bài 4.2</span>
 <h2>Vòng lặp: <code>for</code>, <code>while</code>, <code>do-while</code></h2>
 <p class="lead">Máy tính giỏi nhất việc <strong>lặp đi lặp lại</strong>. Thay vì viết 100 dòng giống nhau, ta bảo máy "làm việc này 100 lần". C có ba loại vòng lặp, khác nhau ở <em>thời điểm kiểm tra điều kiện</em>.</p>
+${C4.b42.mt.vi}
 <h3>1. <code>for</code> — khi biết trước số lần</h3>
 <pre><code class="language-c"><span class="tok-keyword">for</span> (<span class="tok-type">int</span> i = 1; i &lt;= 5; i++) {
     <span class="tok-function">printf</span>(<span class="tok-string">"%d "</span>, i);
@@ -1202,9 +1253,10 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <h3><code>break</code> &amp; <code>continue</code></h3>
 <ul><li><code>break</code> — thoát ngay khỏi vòng lặp.</li><li><code>continue</code> — bỏ qua phần còn lại, sang vòng kế.</li></ul>
 <div class="pitfall">Quên cập nhật biến điều kiện → <strong>vòng lặp vô hạn</strong>. Ví dụ <code>while(n&gt;1){ printf("%d",n); }</code> thiếu <code>n=n/2</code> sẽ in mãi. Luôn tự hỏi: "biến nào làm điều kiện tiến tới sai?".</div>
-<div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Thứ tự vòng lặp có thể đổi tốc độ 10× dù thuật toán không đổi.</b> Duyệt mảng 2D theo hàng (<code>for i, for j: a[i][j]</code>) khớp với cách C lưu nó trong bộ nhớ (row-major, chương 8.2), nên mỗi lần truy cập nằm sát lần trước — thân thiện cache (CEA201). Đổi vòng lặp thành duyệt theo cột chạm bộ nhớ cách xa nhau mỗi bước, gây nhiều cache miss hơn hẳn. <em>Cùng kết quả, cùng Big-O, nhưng tốc độ thực đo được khác hẳn.</em></div>
+<div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Thứ tự vòng lặp có thể làm tốc độ chênh nhiều lần dù thuật toán không đổi.</b> Duyệt mảng 2D theo hàng (<code>for i, for j: a[i][j]</code>) khớp với cách C lưu nó trong bộ nhớ (row-major, chương 8.2), nên mỗi lần truy cập nằm sát lần trước — thân thiện cache (CEA201). Đổi vòng lặp thành duyệt theo cột chạm bộ nhớ cách xa nhau mỗi bước, gây nhiều cache miss hơn hẳn. <em>Cùng kết quả, cùng Big-O, tốc độ thật lại khác: đo trên một máy Mac chip Apple (27/12/2026), cộng mảng <code>int</code> 8000 × 8000 mất khoảng 0,06 giây theo hàng và 0,37 giây theo cột khi không bật tối ưu. Tỉ lệ này đổi theo máy, kích thước mảng và tuỳ chọn biên dịch.</em></div>
 
 <div class="note-ct">Vòng <code>for</code> đếm là xương sống của mọi bài duyệt mảng (chương 8) và mọi thuật toán ở CSD201. Nắm chắc 3 phần của <code>for</code> bây giờ, sau này đọc code sắp xếp/tìm kiếm sẽ nhàn.</div>
+${C4.b42.than.vi}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-280" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Luyện: in bảng cửu chương / tính tổng 1..n</span><span class="lc-sub">Bài vòng lặp có chấm tự động ở CodeLab.</span></span>
@@ -1223,6 +1275,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <span class="eyebrow">Workshop 1</span>
 <h2>Workshop 1 — Calculator &amp; grade classifier</h2>
 <p class="lead">Apply variables, I/O, expressions and branching/loops.</p>
+${C4.ws1.mt.en}
 <h3>Problem</h3>
 <ul>
   <li><strong>Part A.</strong> Read 2 real numbers, print their sum, difference, product and quotient (handle divide-by-zero).</li>
@@ -1238,6 +1291,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
     <tr><td>Clear variable names, nice indentation</td><td>25%</td></tr>
   </tbody>
 </table>
+${C4.ws1.than.en}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-280" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Submit &amp; auto-grade</span><span class="lc-sub">Do it on CodeLab; the model solution opens after you submit.</span></span>
@@ -1248,6 +1302,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <span class="eyebrow">Workshop 1</span>
 <h2>Workshop 1 — Máy tính bỏ túi &amp; phân loại điểm</h2>
 <p class="lead">Vận dụng biến, nhập/xuất, biểu thức và rẽ nhánh/vòng lặp.</p>
+${C4.ws1.mt.vi}
 <h3>Đề bài</h3>
 <ul>
   <li><strong>Phần A.</strong> Nhập 2 số thực, in tổng, hiệu, tích, thương (xử lý chia 0).</li>
@@ -1263,6 +1318,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
     <tr><td>Đặt tên biến rõ, thụt lề đẹp</td><td>25%</td></tr>
   </tbody>
 </table>
+${C4.ws1.than.vi}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-280" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Nộp & chấm tự động</span><span class="lc-sub">Làm trực tiếp trên CodeLab; lời giải mẫu mở sau khi nộp.</span></span>
@@ -1308,6 +1364,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <span class="eyebrow">Chapter 5 · Lesson 5.1</span>
 <h2>Modules &amp; the decomposition mindset</h2>
 <p class="lead">A big program crammed into <code>main</code> is messy and hard to fix. <strong>Modularisation</strong> means splitting the problem into small parts, each doing <em>one thing</em> — in C, each such part is a <strong>function</strong>.</p>
+${C5.b51.mt.en}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">Big problem</div><div class="lz-t">Manage student scores</div><div class="lz-d">hard if crammed together</div></div>
   <div class="lz-step"><div class="lz-k">Break down</div><div class="lz-t">Sub-tasks</div><div class="lz-d">input · average · find max</div></div>
@@ -1320,11 +1377,13 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
   <li><strong>Easy to fix &amp; test:</strong> wherever the bug is, fix that one function.</li>
 </ul>
 <div class="note-ct">This skill is weighted heavily in the Workshops and in later courses (PRO192, LAB211). Beginners tend to stuff everything into <code>main</code>; build the "one function — one job" habit right now.</div>
+${C5.b51.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Bài 5.1</span>
 <h2>Module &amp; tư duy chia nhỏ</h2>
 <p class="lead">Một chương trình lớn viết dồn trong <code>main</code> sẽ rối và khó sửa. <strong>Module hoá</strong> là chia bài toán thành các phần nhỏ, mỗi phần làm <em>một việc</em> — trong C, mỗi phần đó là một <strong>hàm (function)</strong>.</p>
+${C5.b51.mt.vi}
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">Bài toán lớn</div><div class="lz-t">Quản lý điểm SV</div><div class="lz-d">khó nếu viết dồn</div></div>
   <div class="lz-step"><div class="lz-k">Chia nhỏ</div><div class="lz-t">Các việc con</div><div class="lz-d">nhập · tính TB · tìm max</div></div>
@@ -1337,6 +1396,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
   <li><strong>Dễ sửa &amp; kiểm thử:</strong> lỗi ở đâu, sửa đúng hàm đó.</li>
 </ul>
 <div class="note-ct">Đây là kỹ năng được chấm điểm nặng ở Workshop và cả các môn sau (PRO192, LAB211). Người mới hay nhồi tất cả vào <code>main</code>; hãy tập thói quen "một hàm — một việc" ngay từ bây giờ.</div>
+${C5.b51.than.vi}
 </div>
 `,
         },
@@ -1350,6 +1410,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <span class="eyebrow">Chapter 5 · Lesson 5.2</span>
 <h2>Defining &amp; calling functions</h2>
 <p class="lead">A function has: a <strong>return type</strong>, a <strong>name</strong>, <strong>parameters</strong> (inputs) and a <strong>body</strong>.</p>
+${C5.b52.mt.en}
 <pre><code class="language-c"><span class="tok-keyword">#include</span> <span class="tok-string">&lt;stdio.h&gt;</span>
 
 <span class="tok-comment">// return type · name · parameters</span>
@@ -1376,11 +1437,13 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <span class="tok-function">printf</span>(<span class="tok-string">"%d"</span>, n);   <span class="tok-comment">// still 5 !</span></code></pre>
 <div class="pitfall">This confuses many people: the function "changes" the variable but nothing changes outside. To let a function modify the original variable, use a <strong>pointer</strong> (chapter 6).</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Where do parameters actually live? The stack frame.</b> Every call pushes a new <strong>stack frame</strong>: a block holding the parameters, local variables and the return address, stacked on top of the caller's frame. That is exactly why the copy in "pass by value" disappears when the function returns — its frame is popped off and that memory is gone. <em>Chapter N2 (Stack vs Heap) draws this frame-by-frame; keep this call in mind when you get there.</em></div>
+${C5.b52.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Bài 5.2</span>
 <h2>Định nghĩa &amp; gọi hàm</h2>
 <p class="lead">Một hàm gồm: <strong>kiểu trả về</strong>, <strong>tên</strong>, <strong>tham số</strong> (đầu vào) và <strong>thân hàm</strong>.</p>
+${C5.b52.mt.vi}
 <pre><code class="language-c"><span class="tok-keyword">#include</span> <span class="tok-string">&lt;stdio.h&gt;</span>
 
 <span class="tok-comment">// kiểu trả về · tên · tham số</span>
@@ -1407,6 +1470,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <span class="tok-function">printf</span>(<span class="tok-string">"%d"</span>, n);   <span class="tok-comment">// vẫn là 5 !</span></code></pre>
 <div class="pitfall">Đây là lý do nhiều người bối rối: hàm "sửa" biến nhưng ra ngoài không đổi. Muốn hàm thay đổi được biến gốc, phải dùng <strong>con trỏ</strong> (chương 6).</div>
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Tham số thực ra sống ở đâu? Stack frame.</b> Mỗi lần gọi hàm đẩy thêm một <strong>stack frame</strong>: một khối chứa tham số, biến cục bộ và địa chỉ trả về, xếp chồng lên frame của hàm gọi. Đó chính xác là lý do bản sao trong "truyền theo giá trị" biến mất khi hàm return — frame của nó bị gỡ khỏi stack và vùng nhớ đó mất đi. <em>Chương N2 (Stack vs Heap) sẽ vẽ chi tiết từng frame; nhớ lại chỗ này khi tới đó.</em></div>
+${C5.b52.than.vi}
 </div>
 `,
         },
@@ -1420,6 +1484,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <span class="eyebrow">Chapter 5 · Lesson 5.3</span>
 <h2>Variable scope</h2>
 <p class="lead"><strong>Scope</strong> is the region of code where a variable "exists" and can be used. A variable declared inside a function only lives in that function (a <em>local</em> variable).</p>
+${C5.b53.mt.en}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Local variable</span><span class="lz-lnote">declared in a function → usable only in that function</span></div>
   <div class="lz-layer"><span class="lz-lname">Global variable</span><span class="lz-lnote">declared outside every function → usable everywhere (use sparingly)</span></div>
@@ -1437,11 +1502,13 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
   <li><strong>User-defined:</strong> functions you write, like <code>tong()</code> above.</li>
 </ul>
 <div class="callout">Prefer to avoid global variables — they make it hard to track "who changed the value". Passing data through function parameters is far clearer.</div>
+${C5.b53.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Bài 5.3</span>
 <h2>Phạm vi biến (scope)</h2>
 <p class="lead"><strong>Phạm vi</strong> là vùng code mà một biến "tồn tại" và dùng được. Biến khai báo trong một hàm chỉ sống trong hàm đó (biến <em>cục bộ</em>).</p>
+${C5.b53.mt.vi}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Biến cục bộ (local)</span><span class="lz-lnote">khai trong hàm → chỉ dùng trong hàm đó</span></div>
   <div class="lz-layer"><span class="lz-lname">Biến toàn cục (global)</span><span class="lz-lnote">khai ngoài mọi hàm → dùng khắp nơi (hạn chế dùng)</span></div>
@@ -1459,6 +1526,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
   <li><strong>Tự định nghĩa:</strong> hàm bạn viết như <code>tong()</code> ở trên.</li>
 </ul>
 <div class="callout">Nên hạn chế biến toàn cục — chúng khiến khó theo dõi "ai đã đổi giá trị". Truyền dữ liệu qua tham số hàm rõ ràng hơn nhiều.</div>
+${C5.b53.than.vi}
 </div>
 `,
         },
@@ -1472,6 +1540,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <span class="eyebrow">Workshop 2</span>
 <h2>Workshop 2 — Student score manager (menu)</h2>
 <p class="lead">Apply functions, parameters, loops and branching.</p>
+${C5.ws2.mt.en}
 <h3>Problem</h3>
 <p>Write a <strong>menu</strong> program that repeats using <code>do-while</code>, where each feature is its own function:</p>
 <div class="lz-map">
@@ -1490,6 +1559,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
     <tr><td>Presentation, naming</td><td>10%</td></tr>
   </tbody>
 </table>
+${C5.ws2.than.en}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-280" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Do &amp; auto-grade</span><span class="lc-sub">Submit the menu program on CodeLab; the model solution opens after you submit.</span></span>
@@ -1500,6 +1570,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <span class="eyebrow">Workshop 2</span>
 <h2>Workshop 2 — Quản lý điểm sinh viên (menu)</h2>
 <p class="lead">Vận dụng hàm, tham số, vòng lặp và rẽ nhánh.</p>
+${C5.ws2.mt.vi}
 <h3>Đề bài</h3>
 <p>Viết chương trình <strong>menu</strong> lặp lại bằng <code>do-while</code>, mỗi chức năng là một hàm riêng:</p>
 <div class="lz-map">
@@ -1518,6 +1589,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
     <tr><td>Trình bày, đặt tên</td><td>10%</td></tr>
   </tbody>
 </table>
+${C5.ws2.than.vi}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-280" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Làm & chấm tự động</span><span class="lc-sub">Nộp bài menu gọi hàm trên CodeLab; lời giải mẫu mở sau khi nộp.</span></span>
@@ -1562,6 +1634,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <span class="eyebrow">Chapter 6 · Lesson 6.1</span>
 <h2>What is a pointer?</h2>
 <p class="lead">Every variable sits at an <strong>address</strong> in memory (like a house number). A <strong>pointer</strong> is a special variable: it holds the <em>address</em> of another variable, instead of holding a value directly.</p>
+${C6.b61.mt.en}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">int n = 5;</span><span class="lz-lnote">n holds the value 5, at address (e.g.) 0x100</span></div>
   <div class="lz-layer"><span class="lz-lname">int *p = &amp;n;</span><span class="lz-lnote">pointer p holds 0x100 — "points to" n</span></div>
@@ -1580,11 +1653,13 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <div class="out"><b>Output:</b> 5<br>10</div>
 <div class="note-ct">Remember the <code>&amp;</code> in <code>scanf("%d", &amp;n)</code> from chapter 2 — it is exactly "address of n". Now you see why: <code>scanf</code> needs the address to write the input into n's memory cell.</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Pointer arithmetic scales by the type's size.</b> <code>p + 1</code> does not add 1 byte — it adds <code>sizeof(*p)</code> bytes, so for <code>int *p</code> it jumps 4 bytes (typically), landing on the next <code>int</code>. This is exactly how array indexing (chapter 8) really works: <code>a[i]</code> is compiler sugar for <code>*(a + i)</code>. <em>Understanding this now makes chapter N3's array-pointer equivalence click instantly instead of feeling like magic.</em></div>
+${C6.b61.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 6 · Bài 6.1</span>
 <h2>Con trỏ là gì?</h2>
 <p class="lead">Mỗi biến nằm ở một <strong>địa chỉ</strong> trong bộ nhớ (giống số nhà). <strong>Con trỏ (pointer)</strong> là một biến đặc biệt: nó chứa <em>địa chỉ</em> của biến khác, thay vì chứa giá trị trực tiếp.</p>
+${C6.b61.mt.vi}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">int n = 5;</span><span class="lz-lnote">biến n chứa giá trị 5, ở địa chỉ (vd) 0x100</span></div>
   <div class="lz-layer"><span class="lz-lname">int *p = &amp;n;</span><span class="lz-lnote">con trỏ p chứa 0x100 — "trỏ tới" n</span></div>
@@ -1603,6 +1678,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <div class="out"><b>Output:</b> 5<br>10</div>
 <div class="note-ct">Nhớ lại dấu <code>&amp;</code> trong <code>scanf("%d", &amp;n)</code> ở chương 2 — chính là "địa chỉ của n". Giờ bạn hiểu vì sao: <code>scanf</code> cần địa chỉ để ghi giá trị nhập vào đúng ô nhớ của n.</div>
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Phép toán con trỏ co giãn theo kích thước kiểu.</b> <code>p + 1</code> không cộng 1 byte — nó cộng <code>sizeof(*p)</code> byte, nên với <code>int *p</code> nó nhảy 4 byte (thường vậy), rơi đúng vào <code>int</code> kế tiếp. Đây chính xác là cách chỉ số mảng (chương 8) hoạt động thật: <code>a[i]</code> là cú pháp đường của <code>*(a + i)</code>. <em>Hiểu điều này ngay bây giờ giúp sự tương đương mảng-con trỏ ở chương N3 sáng tỏ ngay lập tức thay vì cảm thấy như phép màu.</em></div>
+${C6.b61.than.vi}
 </div>
 `,
         },
@@ -1616,31 +1692,35 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <span class="eyebrow">Chapter 6 · Lesson 6.2</span>
 <h2>Pointers as parameters — pass by reference</h2>
 <p class="lead">In chapter 5 we saw a function can't change the original variable (pass by value). Passing the <strong>address</strong> (a pointer) solves it: the function receives the address and writes straight into the original cell.</p>
+${C6.b62.mt.en}
 <pre><code class="language-c"><span class="tok-type">void</span> <span class="tok-function">tang</span>(<span class="tok-type">int</span> *x) { *x = *x + 1; }  <span class="tok-comment">// edit through the pointer</span>
 <span class="tok-type">int</span> n = 5;
 <span class="tok-function">tang</span>(&amp;n);              <span class="tok-comment">// pass the ADDRESS of n</span>
 <span class="tok-function">printf</span>(<span class="tok-string">"%d"</span>, n);      <span class="tok-comment">// 6 — n changed !</span></code></pre>
 <div class="out"><b>Output:</b> 6</div>
 <h3>The classic use: a swap function</h3>
-<pre><code class="language-java"><span class="tok-type">void</span> <span class="tok-function">swap</span>(<span class="tok-type">int</span> *a, <span class="tok-type">int</span> *b) {
+<pre><code class="language-c"><span class="tok-type">void</span> <span class="tok-function">swap</span>(<span class="tok-type">int</span> *a, <span class="tok-type">int</span> *b) {
     <span class="tok-type">int</span> t = *a; *a = *b; *b = t;
 }</code></pre>
 <div class="pitfall">You cannot write a working <code>swap</code> with pass by value — inside it would only swap two copies. Pointers are required. This is a very common interview/exam question.</div>
+${C6.b62.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 6 · Bài 6.2</span>
 <h2>Con trỏ làm tham số — truyền theo tham chiếu</h2>
 <p class="lead">Ở chương 5 ta thấy hàm không sửa được biến gốc (pass by value). Truyền <strong>địa chỉ</strong> (con trỏ) giải quyết điều đó: hàm nhận địa chỉ và ghi thẳng vào ô nhớ gốc.</p>
+${C6.b62.mt.vi}
 <pre><code class="language-c"><span class="tok-type">void</span> <span class="tok-function">tang</span>(<span class="tok-type">int</span> *x) { *x = *x + 1; }  <span class="tok-comment">// sửa qua con trỏ</span>
 <span class="tok-type">int</span> n = 5;
 <span class="tok-function">tang</span>(&amp;n);              <span class="tok-comment">// truyền ĐỊA CHỈ của n</span>
 <span class="tok-function">printf</span>(<span class="tok-string">"%d"</span>, n);      <span class="tok-comment">// 6 — n đã đổi !</span></code></pre>
 <div class="out"><b>Output:</b> 6</div>
 <h3>Ứng dụng kinh điển: hàm hoán đổi</h3>
-<pre><code class="language-java"><span class="tok-type">void</span> <span class="tok-function">swap</span>(<span class="tok-type">int</span> *a, <span class="tok-type">int</span> *b) {
+<pre><code class="language-c"><span class="tok-type">void</span> <span class="tok-function">swap</span>(<span class="tok-type">int</span> *a, <span class="tok-type">int</span> *b) {
     <span class="tok-type">int</span> t = *a; *a = *b; *b = t;
 }</code></pre>
 <div class="pitfall">Không thể viết hàm <code>swap</code> hoạt động đúng nếu truyền theo giá trị — bên trong sẽ chỉ đổi hai bản sao. Bắt buộc dùng con trỏ. Đây là câu hỏi phỏng vấn/kiểm tra rất hay gặp.</div>
+${C6.b62.than.vi}
 </div>
 `,
         },
@@ -1654,6 +1734,7 @@ a += 5;                    <span class="tok-comment">// a = a + 5 = 15</span></c
 <span class="eyebrow">Chapter 6 · Lesson 6.3</span>
 <h2>Dynamic allocation — <code>malloc</code> &amp; <code>free</code></h2>
 <p class="lead">Sometimes while writing code you <em>don't yet know</em> how many cells you need (e.g. how many elements the user enters at run time). <strong>Dynamic allocation</strong> lets you request memory at run time via <code>malloc</code>, and give it back with <code>free</code>.</p>
+${C6.b63.mt.en}
 <pre><code class="language-c"><span class="tok-keyword">#include</span> &lt;stdlib.h&gt;
 <span class="tok-type">int</span> n = 5;
 <span class="tok-type">int</span> *a = (<span class="tok-type">int</span>*) <span class="tok-function">malloc</span>(n * <span class="tok-keyword">sizeof</span>(<span class="tok-type">int</span>)); <span class="tok-comment">// request an array of 5 ints</span>
@@ -1666,11 +1747,13 @@ a[0] = 10;               <span class="tok-comment">// use it like a normal array
 </div>
 <div class="pitfall">Requesting without <code>free</code> → a <strong>memory leak</strong>. Calling <code>free</code> twice on the same region, or using it after <code>free</code> → serious bugs. Advanced chapter N2 digs into this.</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Tools that catch leaks for you.</b> Real projects do not hunt leaks by reading code — they run under <strong>Valgrind</strong> (Linux) or enable <strong>AddressSanitizer</strong> (<code>-fsanitize=address</code> in gcc), which report exactly which <code>malloc</code> line's memory was never freed, or was used after being freed. <em>You will not spot every leak by eye once programs grow past a few hundred lines — professional C developers lean on these tools, not memorization.</em></div>
+${C6.b63.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 6 · Bài 6.3</span>
 <h2>Cấp phát động — <code>malloc</code> &amp; <code>free</code></h2>
 <p class="lead">Đôi khi lúc viết code ta <em>chưa biết</em> cần bao nhiêu ô nhớ (vd: số phần tử người dùng nhập lúc chạy). <strong>Cấp phát động</strong> cho phép xin bộ nhớ khi chạy, qua <code>malloc</code>, và trả lại bằng <code>free</code>.</p>
+${C6.b63.mt.vi}
 <pre><code class="language-c"><span class="tok-keyword">#include</span> &lt;stdlib.h&gt;
 <span class="tok-type">int</span> n = 5;
 <span class="tok-type">int</span> *a = (<span class="tok-type">int</span>*) <span class="tok-function">malloc</span>(n * <span class="tok-keyword">sizeof</span>(<span class="tok-type">int</span>)); <span class="tok-comment">// xin mảng 5 int</span>
@@ -1683,6 +1766,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 </div>
 <div class="pitfall">Xin mà không <code>free</code> → <strong>rò rỉ bộ nhớ (memory leak)</strong>. <code>free</code> hai lần cùng một vùng, hoặc dùng sau khi đã <code>free</code> → lỗi nghiêm trọng. Chương nâng cao N2 sẽ đào sâu chủ đề này.</div>
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Có công cụ bắt rò rỉ giúp bạn.</b> Dự án thật không săn rò rỉ bằng cách đọc code — họ chạy dưới <strong>Valgrind</strong> (Linux) hoặc bật <strong>AddressSanitizer</strong> (<code>-fsanitize=address</code> trong gcc), báo chính xác dòng <code>malloc</code> nào chưa từng được free, hoặc bị dùng sau khi đã free. <em>Bạn sẽ không thấy hết rò rỉ bằng mắt khi chương trình lớn quá vài trăm dòng — dev C chuyên nghiệp dựa vào công cụ, không phải trí nhớ.</em></div>
+${C6.b63.than.vi}
 </div>
 `,
         },
@@ -1723,6 +1807,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <span class="eyebrow">Chapter 7 · Lesson 7.1</span>
 <h2><code>stdlib.h</code> &amp; <code>time.h</code></h2>
 <p class="lead">The standard library gives you a wealth of ready-made functions — no reinventing the wheel. Just <code>#include</code> the right header.</p>
+${C7.b71.mt.en}
 <h3>Random numbers</h3>
 <pre><code class="language-c"><span class="tok-keyword">#include</span> &lt;stdlib.h&gt;
 <span class="tok-keyword">#include</span> &lt;time.h&gt;
@@ -1738,11 +1823,13 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
     <tr><td><code>malloc()</code>, <code>free()</code></td><td>memory allocation (ch.6)</td></tr>
   </tbody>
 </table>
+${C7.b71.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 7 · Bài 7.1</span>
 <h2><code>stdlib.h</code> &amp; <code>time.h</code></h2>
 <p class="lead">Thư viện chuẩn cho bạn hàng loạt hàm dùng sẵn — không phải phát minh lại bánh xe. Chỉ cần <code>#include</code> đúng header.</p>
+${C7.b71.mt.vi}
 <h3>Số ngẫu nhiên</h3>
 <pre><code class="language-c"><span class="tok-keyword">#include</span> &lt;stdlib.h&gt;
 <span class="tok-keyword">#include</span> &lt;time.h&gt;
@@ -1758,6 +1845,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
     <tr><td><code>malloc()</code>, <code>free()</code></td><td>cấp phát bộ nhớ (ch.6)</td></tr>
   </tbody>
 </table>
+${C7.b71.than.vi}
 </div>
 `,
         },
@@ -1770,6 +1858,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <div class="ml-en">
 <span class="eyebrow">Chapter 7 · Lesson 7.2</span>
 <h2><code>math.h</code> &amp; <code>ctype.h</code></h2>
+${C7.b72.mt.en}
 <pre><code class="language-c"><span class="tok-keyword">#include</span> &lt;math.h&gt;
 <span class="tok-function">printf</span>(<span class="tok-string">"%.2f\\n"</span>, <span class="tok-function">sqrt</span>(2));   <span class="tok-comment">// 1.41 — square root</span>
 <span class="tok-function">printf</span>(<span class="tok-string">"%.0f\\n"</span>, <span class="tok-function">pow</span>(2, 10)); <span class="tok-comment">// 1024 — power</span></code></pre>
@@ -1789,10 +1878,12 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 </ul>
 <div class="pitfall"><b>Absolute value lives in two headers, and they are not interchangeable.</b> <code>fabs()</code> (and <code>fabsf</code>, <code>fabsl</code>) returns a <code>double</code> and is declared in <code>&lt;math.h&gt;</code>. The integer <code>abs()</code> (and <code>labs</code>, <code>llabs</code>) is declared in <code>&lt;stdlib.h&gt;</code> — see lesson 7.1. Calling <code>abs(-2.7)</code> converts the argument to <code>int</code> and gives <b>2</b>, not 2.7. Header questions are a classic exam trap: <code>abs</code> &rarr; stdlib.h, <code>fabs</code> &rarr; math.h.</div>
 <div class="note-ct">Column alignment with <code>%5d</code>, <code>%-10s</code> is very useful for printing neat data tables — used a lot in the student-manager Workshop.</div>
+${C7.b72.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 7 · Bài 7.2</span>
 <h2><code>math.h</code> &amp; <code>ctype.h</code></h2>
+${C7.b72.mt.vi}
 <pre><code class="language-c"><span class="tok-keyword">#include</span> &lt;math.h&gt;
 <span class="tok-function">printf</span>(<span class="tok-string">"%.2f\\n"</span>, <span class="tok-function">sqrt</span>(2));   <span class="tok-comment">// 1.41 — căn bậc hai</span>
 <span class="tok-function">printf</span>(<span class="tok-string">"%.0f\\n"</span>, <span class="tok-function">pow</span>(2, 10)); <span class="tok-comment">// 1024 — luỹ thừa</span></code></pre>
@@ -1812,6 +1903,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 </ul>
 <div class="pitfall"><b>Giá trị tuyệt đối nằm ở hai header, và chúng không thay nhau được.</b> <code>fabs()</code> (cùng <code>fabsf</code>, <code>fabsl</code>) trả về <code>double</code> và được khai báo trong <code>&lt;math.h&gt;</code>. Còn <code>abs()</code> cho số nguyên (cùng <code>labs</code>, <code>llabs</code>) khai báo trong <code>&lt;stdlib.h&gt;</code> — xem bài 7.1. Gọi <code>abs(-2.7)</code> sẽ ép tham số về <code>int</code> và cho <b>2</b>, không phải 2,7. Câu hỏi về header là bẫy thi kinh điển: <code>abs</code> &rarr; stdlib.h, <code>fabs</code> &rarr; math.h.</div>
 <div class="note-ct">Canh cột bằng <code>%5d</code>, <code>%-10s</code> cực hữu ích khi in bảng dữ liệu đẹp — dùng nhiều ở Workshop quản lý sinh viên.</div>
+${C7.b72.than.vi}
 </div>
 `,
         },
@@ -1854,6 +1946,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <span class="eyebrow">Chapter 8 · Lesson 8.1</span>
 <h2>One-dimensional arrays</h2>
 <p class="lead">An <strong>array</strong> is a run of consecutive memory cells of the same type, accessed by an <strong>index</strong> starting at 0.</p>
+${C8.b81.mt.en}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">a[0]</span><span class="lz-lnote">the first element</span></div>
   <div class="lz-layer"><span class="lz-lname">a[1] … a[n-2]</span><span class="lz-lnote">the middle elements</span></div>
@@ -1864,11 +1957,13 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
     <span class="tok-function">printf</span>(<span class="tok-string">"%d "</span>, a[i]);   <span class="tok-comment">// traverse the array</span></code></pre>
 <div class="out"><b>Output:</b> 10 20 30 40 50</div>
 <div class="pitfall">Array <code>a[5]</code> has valid indices 0..4. Accessing <code>a[5]</code> is <strong>out of bounds</strong> — C doesn't error, it just reads/writes some other memory cell, causing hard-to-find bugs. Always keep loops within <code>i &lt; n</code>.</div>
+${C8.b81.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Bài 8.1</span>
 <h2>Mảng một chiều</h2>
 <p class="lead"><strong>Mảng (array)</strong> là một dãy ô nhớ liên tiếp cùng kiểu, truy cập qua <strong>chỉ số</strong> bắt đầu từ 0.</p>
+${C8.b81.mt.vi}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">a[0]</span><span class="lz-lnote">phần tử đầu tiên</span></div>
   <div class="lz-layer"><span class="lz-lname">a[1] … a[n-2]</span><span class="lz-lnote">các phần tử giữa</span></div>
@@ -1879,6 +1974,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
     <span class="tok-function">printf</span>(<span class="tok-string">"%d "</span>, a[i]);   <span class="tok-comment">// duyệt mảng</span></code></pre>
 <div class="out"><b>Output:</b> 10 20 30 40 50</div>
 <div class="pitfall">Mảng <code>a[5]</code> có chỉ số hợp lệ 0..4. Truy cập <code>a[5]</code> là <strong>tràn mảng</strong> (out of bounds) — C không báo lỗi mà đọc/ghi bừa vào ô nhớ khác, gây bug khó tìm. Luôn kiểm soát vòng lặp <code>i &lt; n</code>.</div>
+${C8.b81.than.vi}
 </div>
 `,
         },
@@ -1892,6 +1988,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <span class="eyebrow">Chapter 8 · Lesson 8.2</span>
 <h2>Matrices — 2D arrays</h2>
 <p class="lead">A 2D array <code>a[row][col]</code> stores data as a table — like a grid of many subjects' scores for many students.</p>
+${C8.b82.mt.en}
 <pre><code class="language-c"><span class="tok-type">int</span> m[2][3] = {{1,2,3},{4,5,6}};
 <span class="tok-keyword">for</span> (<span class="tok-type">int</span> i = 0; i &lt; 2; i++) {
     <span class="tok-keyword">for</span> (<span class="tok-type">int</span> j = 0; j &lt; 3; j++)
@@ -1900,11 +1997,13 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 }</code></pre>
 <div class="out"><b>Output:</b><br>1 2 3<br>4 5 6</div>
 <div class="note-ct">Traversing a matrix needs <strong>nested loops</strong>: the outer loop over rows, the inner over columns. Master this pattern and you can do every matrix problem (add, transpose, find max…).</div>
+${C8.b82.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Bài 8.2</span>
 <h2>Ma trận — mảng hai chiều</h2>
 <p class="lead">Mảng 2 chiều <code>a[hàng][cột]</code> lưu dữ liệu dạng bảng — như bảng điểm nhiều môn của nhiều sinh viên.</p>
+${C8.b82.mt.vi}
 <pre><code class="language-c"><span class="tok-type">int</span> m[2][3] = {{1,2,3},{4,5,6}};
 <span class="tok-keyword">for</span> (<span class="tok-type">int</span> i = 0; i &lt; 2; i++) {
     <span class="tok-keyword">for</span> (<span class="tok-type">int</span> j = 0; j &lt; 3; j++)
@@ -1913,6 +2012,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 }</code></pre>
 <div class="out"><b>Output:</b><br>1 2 3<br>4 5 6</div>
 <div class="note-ct">Duyệt ma trận cần <strong>vòng lặp lồng nhau</strong>: vòng ngoài đi qua hàng, vòng trong đi qua cột. Nắm mẫu này là làm được mọi bài ma trận (cộng, chuyển vị, tìm max…).</div>
+${C8.b82.than.vi}
 </div>
 `,
         },
@@ -1925,6 +2025,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.3</span>
 <h2>Linear search &amp; selection sort</h2>
+${C8.b83.mt.en}
 <h3>Linear search</h3>
 <p>Scan each element in turn until you meet the value you're looking for.</p>
 <pre><code class="language-c"><span class="tok-keyword">for</span> (<span class="tok-type">int</span> i = 0; i &lt; n; i++)
@@ -1937,6 +2038,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 </div>
 <div class="note-ct">These are the first algorithms you meet — they are studied in much more depth in <span class="badge">CSD201</span> Data Structures &amp; Algorithms. A solid grasp here lightens the load later.</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Counting comparisons, not just watching it run.</b> Linear search checks up to n elements (worst case = O(n)); selection sort compares roughly n²/2 pairs (O(n²)) because it re-scans the shrinking unsorted part each round. For n=10 that is only ~45 comparisons — fine. For n=1,000,000 it is ~500 billion — a program that finishes instantly at n=10 can take minutes at scale. <em>The formal name for this (Big-O) comes later in CSD201/MAD101; the intuition — count the operations, not the seconds — starts here.</em></div>
+${C8.b83.than.en}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-281" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Practice: find max/min, count, sort</span><span class="lc-sub">A set of array problems auto-graded on CodeLab.</span></span>
@@ -1946,6 +2048,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Bài 8.3</span>
 <h2>Tìm kiếm tuyến tính &amp; sắp xếp chọn</h2>
+${C8.b83.mt.vi}
 <h3>Tìm kiếm tuyến tính (linear search)</h3>
 <p>Duyệt lần lượt từng phần tử tới khi gặp giá trị cần tìm.</p>
 <pre><code class="language-c"><span class="tok-keyword">for</span> (<span class="tok-type">int</span> i = 0; i &lt; n; i++)
@@ -1958,6 +2061,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 </div>
 <div class="note-ct">Đây là các thuật toán đầu tiên bạn gặp — chúng được học kỹ hơn nhiều ở <span class="badge">CSD201</span> Cấu trúc dữ liệu &amp; giải thuật. Hiểu chắc ở đây sẽ nhẹ gánh về sau.</div>
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Đếm số phép so sánh, không chỉ nhìn nó chạy.</b> Tìm tuyến tính kiểm tối đa n phần tử (xấu nhất O(n)); selection sort so sánh khoảng n²/2 cặp (O(n²)) vì mỗi vòng nó quét lại phần chưa sắp đang co nhỏ dần. Với n=10 chỉ ~45 phép so sánh — ổn. Với n=1.000.000 là ~500 tỷ — chương trình chạy tức thì ở n=10 có thể mất vài phút ở quy mô lớn. <em>Tên chính thức (Big-O) học sau ở CSD201/MAD101; trực giác — đếm số phép toán, không đếm giây — bắt đầu từ đây.</em></div>
+${C8.b83.than.vi}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-281" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Luyện: tìm max/min, đếm, sắp xếp</span><span class="lc-sub">Bộ bài mảng có chấm tự động trên CodeLab.</span></span>
@@ -1976,6 +2080,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <span class="eyebrow">Chapter 8 · Lesson 8.4</span>
 <h2><code>struct</code> — organising composite data</h2>
 <p class="lead">Arrays store many elements of the <em>same type</em>. But a "student" has several fields of <em>different types</em>: name (string), age (int), score (float). A <strong>struct</strong> groups them into a new type.</p>
+${C8.b84.mt.en}
 <pre><code class="language-c"><span class="tok-keyword">struct</span> SinhVien {
     <span class="tok-type">char</span> ten[50];
     <span class="tok-type">int</span> tuoi;
@@ -1987,11 +2092,13 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <div class="out"><b>Output:</b> An - 8.5</div>
 <div class="callout">The most powerful combo: an <strong>array of structs</strong> — <code>struct SinhVien ds[100];</code> to manage a whole list of students. That is exactly the Workshop 3 task.</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>sizeof(struct) is not always the sum of its fields.</b> A <code>struct { char c; int n; }</code> looks like 1+4=5 bytes, but <code>sizeof</code> usually reports 8: the compiler inserts <strong>padding</strong> so <code>int n</code> starts at a 4-byte-aligned address (CPUs read aligned memory faster — CEA201). <em>Reordering fields from biggest to smallest often shrinks a struct's memory footprint with zero behavior change — a real technique in memory-constrained code like IOT102.</em></div>
+${C8.b84.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Bài 8.4</span>
 <h2><code>struct</code> — tổ chức dữ liệu phức hợp</h2>
 <p class="lead">Mảng lưu nhiều phần tử <em>cùng kiểu</em>. Nhưng một "sinh viên" gồm nhiều thông tin <em>khác kiểu</em>: tên (chuỗi), tuổi (int), điểm (float). <strong>struct</strong> gom chúng thành một kiểu mới.</p>
+${C8.b84.mt.vi}
 <pre><code class="language-c"><span class="tok-keyword">struct</span> SinhVien {
     <span class="tok-type">char</span> ten[50];
     <span class="tok-type">int</span> tuoi;
@@ -2003,6 +2110,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <div class="out"><b>Output:</b> An - 8.5</div>
 <div class="callout">Kết hợp mạnh nhất: <strong>mảng struct</strong> — <code>struct SinhVien ds[100];</code> để quản lý cả danh sách sinh viên. Đây chính là đề Workshop 3.</div>
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>sizeof(struct) không phải luôn bằng tổng các trường.</b> Một <code>struct { char c; int n; }</code> trông như 1+4=5 byte, nhưng <code>sizeof</code> thường báo 8: compiler chèn <strong>padding</strong> để <code>int n</code> bắt đầu tại địa chỉ căn 4 byte (CPU đọc bộ nhớ căn chỉnh nhanh hơn — CEA201). <em>Sắp xếp lại các trường từ to tới nhỏ thường thu nhỏ dung lượng struct mà hành vi không đổi — một kỹ thuật thật trong code hạn chế bộ nhớ như IOT102.</em></div>
+${C8.b84.than.vi}
 </div>
 `,
         },
@@ -2016,6 +2124,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <span class="eyebrow">Workshop 3</span>
 <h2>Workshop 3 — Student list manager</h2>
 <p class="lead">Combine arrays, structs, functions and loops.</p>
+${C8.ws3.mt.en}
 <h3>Problem</h3>
 <ul>
   <li>Define <code>struct SinhVien</code> (name, age, score).</li>
@@ -2032,6 +2141,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
     <tr><td>Split into functions, neat table layout</td><td>30%</td></tr>
   </tbody>
 </table>
+${C8.ws3.than.en}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-283" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Do &amp; auto-grade</span><span class="lc-sub">Submit the array-of-structs task on CodeLab.</span></span>
@@ -2042,6 +2152,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <span class="eyebrow">Workshop 3</span>
 <h2>Workshop 3 — Quản lý danh sách sinh viên</h2>
 <p class="lead">Kết hợp mảng, struct, hàm và vòng lặp.</p>
+${C8.ws3.mt.vi}
 <h3>Đề bài</h3>
 <ul>
   <li>Định nghĩa <code>struct SinhVien</code> (tên, tuổi, điểm).</li>
@@ -2058,6 +2169,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
     <tr><td>Tách hàm, trình bày bảng đẹp</td><td>30%</td></tr>
   </tbody>
 </table>
+${C8.ws3.than.vi}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-283" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Làm & chấm tự động</span><span class="lc-sub">Nộp bài mảng struct trên CodeLab.</span></span>
@@ -2102,6 +2214,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <span class="eyebrow">Chapter 9 · Lesson 9.1</span>
 <h2>Strings are char arrays</h2>
 <p class="lead">In C, a <strong>string</strong> is not its own type but a <strong><code>char</code> array</strong> ending in the special character <code>'\\0'</code> (the null terminator).</p>
+${C9.b91.mt.en}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">'A' 'n' 'h'</span><span class="lz-lnote">the characters of the string "Anh"</span></div>
   <div class="lz-layer"><span class="lz-lname">'\\0'</span><span class="lz-lnote">null — marks the END of the string</span></div>
@@ -2110,11 +2223,13 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <span class="tok-function">printf</span>(<span class="tok-string">"%s"</span>, ten);         <span class="tok-comment">// prints until it meets '\\0'</span>
 <span class="tok-function">scanf</span>(<span class="tok-string">"%s"</span>, ten);          <span class="tok-comment">// reads 1 word (stops at a space)</span></code></pre>
 <div class="pitfall"><code>scanf("%s", ten)</code> only reads up to the first space — entering "Nguyen Van A" gets only "Nguyen". To read a full line with spaces, use <code>fgets(ten, 50, stdin)</code>. Note <code>%s</code> needs no <code>&amp;</code> because an array name is already an address.</div>
+${C9.b91.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.1</span>
 <h2>Chuỗi là mảng ký tự</h2>
 <p class="lead">Trong C, <strong>chuỗi (string)</strong> không phải kiểu riêng mà là một <strong>mảng <code>char</code></strong> kết thúc bằng ký tự đặc biệt <code>'\\0'</code> (null terminator).</p>
+${C9.b91.mt.vi}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">'A' 'n' 'h'</span><span class="lz-lnote">các ký tự của chuỗi "Anh"</span></div>
   <div class="lz-layer"><span class="lz-lname">'\\0'</span><span class="lz-lnote">null — đánh dấu KẾT THÚC chuỗi</span></div>
@@ -2123,6 +2238,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <span class="tok-function">printf</span>(<span class="tok-string">"%s"</span>, ten);         <span class="tok-comment">// in tới khi gặp '\\0'</span>
 <span class="tok-function">scanf</span>(<span class="tok-string">"%s"</span>, ten);          <span class="tok-comment">// đọc 1 từ (dừng ở dấu cách)</span></code></pre>
 <div class="pitfall"><code>scanf("%s", ten)</code> chỉ đọc tới dấu cách đầu tiên — nhập "Nguyen Van A" chỉ lấy "Nguyen". Muốn đọc cả dòng có dấu cách, dùng <code>fgets(ten, 50, stdin)</code>. Lưu ý <code>%s</code> không cần <code>&amp;</code> vì tên mảng đã là địa chỉ.</div>
+${C9.b91.than.vi}
 </div>
 `,
         },
@@ -2136,6 +2252,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <span class="eyebrow">Chapter 9 · Lesson 9.2</span>
 <h2>The <code>string.h</code> library</h2>
 <p class="lead">Don't rewrite them — <code>string.h</code> provides the common string functions.</p>
+${C9.b92.mt.en}
 <table>
   <thead><tr><th>Function</th><th>Purpose</th></tr></thead>
   <tbody>
@@ -2147,15 +2264,17 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 </table>
 <pre><code class="language-c"><span class="tok-keyword">#include</span> &lt;string.h&gt;
 <span class="tok-type">char</span> s[50] = <span class="tok-string">"Hello"</span>;
-<span class="tok-function">printf</span>(<span class="tok-string">"%d"</span>, <span class="tok-function">strlen</span>(s));  <span class="tok-comment">// 5</span></code></pre>
+<span class="tok-function">printf</span>(<span class="tok-string">"%zu"</span>, <span class="tok-function">strlen</span>(s));  <span class="tok-comment">// 5</span></code></pre>
 <div class="out"><b>Output:</b> 5</div>
 <div class="pitfall">To compare two strings you must use <code>strcmp(a, b) == 0</code>, NOT <code>a == b</code> (that compares addresses and is almost always wrong). A very common trap.</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>strcpy has no bounds check — a real security bug family.</b> <code>strcpy(a, b)</code> copies until it hits <code>b</code>'s <code>'\\0'</code>, no matter how small <code>a</code> is — if <code>b</code> is longer than <code>a</code>'s buffer, it overwrites whatever memory comes after, which can corrupt other variables or even the return address on the stack. Modern C prefers <code>strncpy(a, b, sizeof(a)-1)</code> (and still must manually add the <code>'\\0'</code>). <em>This exact bug — an unchecked copy — is the root cause behind decades of real-world buffer-overflow exploits.</em></div>
+${C9.b92.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.2</span>
 <h2>Thư viện <code>string.h</code></h2>
 <p class="lead">Đừng tự viết lại — <code>string.h</code> có sẵn các hàm xử lý chuỗi thông dụng.</p>
+${C9.b92.mt.vi}
 <table>
   <thead><tr><th>Hàm</th><th>Công dụng</th></tr></thead>
   <tbody>
@@ -2167,10 +2286,11 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 </table>
 <pre><code class="language-c"><span class="tok-keyword">#include</span> &lt;string.h&gt;
 <span class="tok-type">char</span> s[50] = <span class="tok-string">"Hello"</span>;
-<span class="tok-function">printf</span>(<span class="tok-string">"%d"</span>, <span class="tok-function">strlen</span>(s));  <span class="tok-comment">// 5</span></code></pre>
+<span class="tok-function">printf</span>(<span class="tok-string">"%zu"</span>, <span class="tok-function">strlen</span>(s));  <span class="tok-comment">// 5</span></code></pre>
 <div class="out"><b>Output:</b> 5</div>
 <div class="pitfall">So sánh hai chuỗi phải dùng <code>strcmp(a, b) == 0</code>, KHÔNG dùng <code>a == b</code> (cái đó so sánh địa chỉ, gần như luôn sai). Đây là bẫy rất phổ biến.</div>
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>strcpy không kiểm giới hạn — cả một họ lỗi bảo mật thật.</b> <code>strcpy(a, b)</code> chép tới khi gặp <code>'\\0'</code> của <code>b</code>, bất kể <code>a</code> nhỏ cỡ nào — nếu <code>b</code> dài hơn bộ đệm của <code>a</code>, nó ghi đè lên bất cứ vùng nhớ nào phía sau, có thể phá hỏng biến khác hoặc cả địa chỉ trả về trên stack. C hiện đại ưu tiên <code>strncpy(a, b, sizeof(a)-1)</code> (và vẫn phải tự thêm <code>'\\0'</code>). <em>Đúng lỗi này — copy không kiểm tra — là gốc rễ sau hàng chục năm lỗ hổng tràn bộ đệm thực tế.</em></div>
+${C9.b92.than.vi}
 </div>
 `,
         },
@@ -2183,6 +2303,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <div class="ml-en">
 <span class="eyebrow">Workshop 4</span>
 <h2>Workshop 4 — String operations</h2>
+${C9.ws4.mt.en}
 <h3>Problem</h3>
 <ul>
   <li>Read a full name (with spaces) using <code>fgets</code>.</li>
@@ -2190,6 +2311,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
   <li>Convert everything to UPPERCASE (using <code>toupper</code>).</li>
   <li>Check whether the string is a palindrome.</li>
 </ul>
+${C9.ws4.than.en}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-281" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Do &amp; auto-grade</span><span class="lc-sub">String-processing task on CodeLab.</span></span>
@@ -2199,6 +2321,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <div class="ml-vi">
 <span class="eyebrow">Workshop 4</span>
 <h2>Workshop 4 — Thao tác trên chuỗi</h2>
+${C9.ws4.mt.vi}
 <h3>Đề bài</h3>
 <ul>
   <li>Nhập một họ tên đầy đủ (có dấu cách) bằng <code>fgets</code>.</li>
@@ -2206,6 +2329,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
   <li>Chuyển toàn bộ thành CHỮ HOA (dùng <code>toupper</code>).</li>
   <li>Kiểm tra chuỗi có phải "đối xứng" (palindrome) không.</li>
 </ul>
+${C9.ws4.than.vi}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-281" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Làm & chấm tự động</span><span class="lc-sub">Bài xử lý chuỗi trên CodeLab.</span></span>
@@ -2250,6 +2374,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <span class="eyebrow">Chapter 10 · Lesson 10.1</span>
 <h2>File concepts</h2>
 <p class="lead">Data in variables/arrays lives in RAM — <strong>lost when the program exits</strong>. To store it long term (a student list, scores…), you write it to a <strong>file</strong> on disk.</p>
+${C10.b101.mt.en}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Text file</span><span class="lz-lnote">readable characters (.txt, .csv) — opens in Notepad</span></div>
   <div class="lz-layer"><span class="lz-lname">Binary file</span><span class="lz-lnote">raw bytes (.bin, images) — compact, fast, not directly readable</span></div>
@@ -2260,11 +2385,13 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
   <div class="lz-step"><div class="lz-k">Read / Write</div><div class="lz-t">fscanf / fprintf</div><div class="lz-d">work with the data</div></div>
   <div class="lz-step"><div class="lz-k">Close</div><div class="lz-t">fclose()</div><div class="lz-d">save &amp; release</div></div>
 </div>
+${C10.b101.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 10 · Bài 10.1</span>
 <h2>Khái niệm tệp tin</h2>
 <p class="lead">Dữ liệu trong biến/mảng nằm ở RAM — <strong>mất hết khi chương trình tắt</strong>. Muốn lưu lâu dài (danh sách sinh viên, điểm số…), ta ghi ra <strong>tệp tin</strong> trên ổ đĩa.</p>
+${C10.b101.mt.vi}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Text file</span><span class="lz-lnote">chứa ký tự đọc được (.txt, .csv) — mở bằng Notepad</span></div>
   <div class="lz-layer"><span class="lz-lname">Binary file</span><span class="lz-lnote">chứa byte thô (.bin, ảnh) — gọn, nhanh, không đọc trực tiếp</span></div>
@@ -2275,6 +2402,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
   <div class="lz-step"><div class="lz-k">Đọc / Ghi</div><div class="lz-t">fscanf / fprintf</div><div class="lz-d">thao tác dữ liệu</div></div>
   <div class="lz-step"><div class="lz-k">Đóng</div><div class="lz-t">fclose()</div><div class="lz-d">lưu &amp; giải phóng</div></div>
 </div>
+${C10.b101.than.vi}
 </div>
 `,
         },
@@ -2287,6 +2415,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Lesson 10.2</span>
 <h2>Open, read, write, close a file</h2>
+${C10.b102.mt.en}
 <h3>Writing to a file</h3>
 <pre><code class="language-c">FILE *f = <span class="tok-function">fopen</span>(<span class="tok-string">"diem.txt"</span>, <span class="tok-string">"w"</span>); <span class="tok-comment">// "w" = write (overwrite)</span>
 <span class="tok-keyword">if</span> (f != NULL) {
@@ -2295,8 +2424,9 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 }</code></pre>
 <h3>Reading from a file</h3>
 <pre><code class="language-c">FILE *f = <span class="tok-function">fopen</span>(<span class="tok-string">"diem.txt"</span>, <span class="tok-string">"r"</span>); <span class="tok-comment">// "r" = read</span>
+<span class="tok-keyword">if</span> (f == NULL) <span class="tok-keyword">return</span> 1; <span class="tok-comment">// stop when the file cannot be opened</span>
 <span class="tok-type">char</span> ten[50]; <span class="tok-type">float</span> d;
-<span class="tok-keyword">while</span> (<span class="tok-function">fscanf</span>(f, <span class="tok-string">"%s %f"</span>, ten, &amp;d) == 2)
+<span class="tok-keyword">while</span> (<span class="tok-function">fscanf</span>(f, <span class="tok-string">"%49s %f"</span>, ten, &amp;d) == 2)
     <span class="tok-function">printf</span>(<span class="tok-string">"%s: %.1f\\n"</span>, ten, d);
 <span class="tok-function">fclose</span>(f);</code></pre>
 <table>
@@ -2308,10 +2438,12 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
   </tbody>
 </table>
 <div class="pitfall">Always check <code>fopen</code> is not <code>NULL</code> before using it — the file may not exist or you may lack permission. And <strong>don't forget <code>fclose</code></strong>, or written data may not be flushed to disk.</div>
+${C10.b102.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 10 · Bài 10.2</span>
 <h2>Mở, đọc, ghi, đóng file</h2>
+${C10.b102.mt.vi}
 <h3>Ghi ra file</h3>
 <pre><code class="language-c">FILE *f = <span class="tok-function">fopen</span>(<span class="tok-string">"diem.txt"</span>, <span class="tok-string">"w"</span>); <span class="tok-comment">// "w" = ghi (ghi đè)</span>
 <span class="tok-keyword">if</span> (f != NULL) {
@@ -2320,8 +2452,9 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 }</code></pre>
 <h3>Đọc từ file</h3>
 <pre><code class="language-c">FILE *f = <span class="tok-function">fopen</span>(<span class="tok-string">"diem.txt"</span>, <span class="tok-string">"r"</span>); <span class="tok-comment">// "r" = đọc</span>
+<span class="tok-keyword">if</span> (f == NULL) <span class="tok-keyword">return</span> 1; <span class="tok-comment">// không mở được thì dừng</span>
 <span class="tok-type">char</span> ten[50]; <span class="tok-type">float</span> d;
-<span class="tok-keyword">while</span> (<span class="tok-function">fscanf</span>(f, <span class="tok-string">"%s %f"</span>, ten, &amp;d) == 2)
+<span class="tok-keyword">while</span> (<span class="tok-function">fscanf</span>(f, <span class="tok-string">"%49s %f"</span>, ten, &amp;d) == 2)
     <span class="tok-function">printf</span>(<span class="tok-string">"%s: %.1f\\n"</span>, ten, d);
 <span class="tok-function">fclose</span>(f);</code></pre>
 <table>
@@ -2333,6 +2466,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
   </tbody>
 </table>
 <div class="pitfall">Luôn kiểm tra <code>fopen</code> khác <code>NULL</code> trước khi dùng — file có thể không tồn tại hoặc không có quyền. Và <strong>đừng quên <code>fclose</code></strong>, nếu không dữ liệu ghi có thể chưa được lưu xuống đĩa.</div>
+${C10.b102.than.vi}
 </div>
 `,
         },
@@ -2345,12 +2479,14 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <div class="ml-en">
 <span class="eyebrow">Workshop 5</span>
 <h2>Workshop 5 — Save a list to a file</h2>
+${C10.ws5.mt.en}
 <h3>Problem</h3>
 <ul>
   <li>Read a list of students (array of structs) then <strong>write</strong> it to <code>sinhvien.txt</code>.</li>
   <li>Read the file back and print it as a table.</li>
   <li>Add an "append" feature to add a new student without erasing the old data.</li>
 </ul>
+${C10.ws5.than.en}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-283" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Do &amp; auto-grade</span><span class="lc-sub">File read/write task on CodeLab.</span></span>
@@ -2360,12 +2496,14 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <div class="ml-vi">
 <span class="eyebrow">Workshop 5</span>
 <h2>Workshop 5 — Lưu danh sách ra file</h2>
+${C10.ws5.mt.vi}
 <h3>Đề bài</h3>
 <ul>
   <li>Nhập danh sách sinh viên (mảng struct) rồi <strong>ghi ra</strong> <code>sinhvien.txt</code>.</li>
   <li>Đọc lại file, in ra màn hình dạng bảng.</li>
   <li>Thêm chức năng "ghi thêm" (append) một sinh viên mới mà không xoá dữ liệu cũ.</li>
 </ul>
+${C10.ws5.than.vi}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-283" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Làm & chấm tự động</span><span class="lc-sub">Bài đọc/ghi file trên CodeLab.</span></span>
@@ -2410,6 +2548,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <span class="eyebrow">Advanced · Lesson N1.1</span>
 <h2>Debugging &amp; the debugging mindset</h2>
 <p class="lead">Writing buggy code is normal — even for great programmers. What sets people apart is the skill to <strong>find and fix bugs fast</strong>. First, tell the three kinds of error apart:</p>
+${NC.n11.mt.en}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Syntax error</span><span class="lz-lnote">the compiler reports it at once — missing ; } , wrong name</span></div>
   <div class="lz-layer"><span class="lz-lname">Runtime error</span><span class="lz-lnote">crashes when running — divide by 0, out of bounds, NULL</span></div>
@@ -2420,6 +2559,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <h3>Debugging with printf</h3>
 <pre><code class="language-c"><span class="tok-function">printf</span>(<span class="tok-string">"DEBUG: i=%d, tong=%d\\n"</span>, i, tong); <span class="tok-comment">// print the state mid-way</span></code></pre>
 <div class="note-ct">A simple but powerful technique: sprinkle <code>printf</code> to see variable values at each step and pin down where a value first goes wrong. Later you'll learn a debugger with breakpoints, but the "print to inspect" mindset is always useful.</div>
+${NC.n11.than.en}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-579" target="_blank" rel="noopener">
   <span class="lc-ico">🐞</span>
   <span class="lc-body"><span class="lc-title">Debug &amp; test C</span><span class="lc-sub">The "Debugging, Testing & Static Analysis" module on Code Lab — practice breakpoints and inspecting variables.</span></span>
@@ -2430,6 +2570,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <span class="eyebrow">Nâng cao · Bài N1.1</span>
 <h2>Gỡ lỗi &amp; tư duy debug</h2>
 <p class="lead">Viết code sai là chuyện thường — kể cả lập trình viên giỏi. Điều tạo ra khác biệt là kỹ năng <strong>tìm và sửa lỗi nhanh</strong>. Trước hết, phân biệt ba loại lỗi:</p>
+${NC.n11.mt.vi}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Lỗi cú pháp</span><span class="lz-lnote">compiler báo ngay — thiếu ; } , sai tên</span></div>
   <div class="lz-layer"><span class="lz-lname">Lỗi thời gian chạy</span><span class="lz-lnote">crash khi chạy — chia 0, tràn mảng, NULL</span></div>
@@ -2439,7 +2580,8 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <p>Compiler báo lỗi kèm <strong>số dòng</strong>. Luôn đọc <em>lỗi đầu tiên</em> trước — các lỗi sau thường là hệ quả. Lỗi thật có thể ở dòng <em>ngay trước</em> dòng báo (vd thiếu <code>;</code>).</p>
 <h3>Debug bằng printf</h3>
 <pre><code class="language-c"><span class="tok-function">printf</span>(<span class="tok-string">"DEBUG: i=%d, tong=%d\\n"</span>, i, tong); <span class="tok-comment">// in trạng thái giữa chừng</span></code></pre>
-<div class="note-ct">Kỹ thuật đơn giản mà mạnh: rải <code>printf</code> để xem giá trị biến ở từng bước, khoanh vùng chỗ giá trị bắt đầu sai. Sau này bạn sẽ học trình gỡ lỗi (debugger) đặt breakpoint, nhưng tư duy "in ra để soi" luôn hữu dụng.</p></div>
+<div class="note-ct">Kỹ thuật đơn giản mà mạnh: rải <code>printf</code> để xem giá trị biến ở từng bước, khoanh vùng chỗ giá trị bắt đầu sai. Sau này bạn sẽ học trình gỡ lỗi (debugger) đặt breakpoint, nhưng tư duy "in ra để soi" luôn hữu dụng.</div>
+${NC.n11.than.vi}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh#module-579" target="_blank" rel="noopener">
   <span class="lc-ico">🐞</span>
   <span class="lc-body"><span class="lc-title">Gỡ lỗi & kiểm thử C</span><span class="lc-sub">Module "Debugging, Testing & Static Analysis" trên Code Lab — thực hành đặt breakpoint và soi biến.</span></span>
@@ -2458,6 +2600,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <span class="eyebrow">Advanced · Lesson N1.2</span>
 <h2>10 classic C mistakes</h2>
 <p class="lead">Recognising these traps in advance saves you hours of debugging.</p>
+${NC.n12.mt.en}
 <div class="lz-map">
   <div class="lz-node"><div class="lz-badge">1</div><div class="lz-nbody"><div class="lz-ntitle">Confusing = and ==</div><div class="lz-nsub">if (x = 5) is always true</div></div></div>
   <div class="lz-node"><div class="lz-badge">2</div><div class="lz-nbody"><div class="lz-ntitle">Forgetting &amp; in scanf</div><div class="lz-nsub">scanf("%d", n) → broken</div></div></div>
@@ -2470,11 +2613,13 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
   <div class="lz-node"><div class="lz-badge">9</div><div class="lz-nbody"><div class="lz-ntitle">Memory leak</div><div class="lz-nsub">malloc without free</div></div></div>
   <div class="lz-node"><div class="lz-badge">10</div><div class="lz-nbody"><div class="lz-ntitle">Forgetting fclose</div><div class="lz-nsub">data not flushed to disk</div></div></div>
 </div>
+${NC.n12.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Nâng cao · Bài N1.2</span>
 <h2>10 lỗi C kinh điển</h2>
 <p class="lead">Nhận diện sẵn các bẫy này giúp bạn tiết kiệm hàng giờ debug.</p>
+${NC.n12.mt.vi}
 <div class="lz-map">
   <div class="lz-node"><div class="lz-badge">1</div><div class="lz-nbody"><div class="lz-ntitle">Nhầm = và ==</div><div class="lz-nsub">if (x = 5) luôn đúng</div></div></div>
   <div class="lz-node"><div class="lz-badge">2</div><div class="lz-nbody"><div class="lz-ntitle">Quên &amp; trong scanf</div><div class="lz-nsub">scanf("%d", n) → hỏng</div></div></div>
@@ -2487,6 +2632,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
   <div class="lz-node"><div class="lz-badge">9</div><div class="lz-nbody"><div class="lz-ntitle">Rò rỉ bộ nhớ</div><div class="lz-nsub">malloc không free</div></div></div>
   <div class="lz-node"><div class="lz-badge">10</div><div class="lz-nbody"><div class="lz-ntitle">Quên fclose</div><div class="lz-nsub">dữ liệu chưa lưu xuống đĩa</div></div></div>
 </div>
+${NC.n12.than.vi}
 </div>
 `,
         },
@@ -2506,6 +2652,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <span class="eyebrow">Advanced · Lesson N2.1</span>
 <h2>Memory deep-dive: Stack &amp; Heap</h2>
 <p class="lead">A C program uses two main memory regions. Understanding them tells you why a variable "vanishes" after a function returns, and when you must <code>malloc</code>.</p>
+${NC.n21.mt.en}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Stack</span><span class="lz-lnote">local variables · auto-created/destroyed per function · fast, small</span></div>
   <div class="lz-layer"><span class="lz-lname">Heap</span><span class="lz-lnote">malloc-allocated · you manage it (free) · large, flexible</span></div>
@@ -2523,11 +2670,13 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
   <div class="lz-node"><div class="lz-badge">3</div><div class="lz-nbody"><div class="lz-ntitle">Buffer overflow</div><div class="lz-nsub">writing past the array/string size</div></div></div>
 </div>
 <div class="note-ct">Golden rule: every <code>malloc</code> must have exactly one <code>free</code>; after <code>free</code>, set the pointer to <code>NULL</code> to avoid misuse. These ideas come back a lot in PRO192 and the systems courses.</div>
+${NC.n21.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Nâng cao · Bài N2.1</span>
 <h2>Bộ nhớ sâu: Stack &amp; Heap</h2>
 <p class="lead">Chương trình C dùng hai vùng bộ nhớ chính. Hiểu chúng giúp bạn biết vì sao biến "biến mất" khi ra khỏi hàm, và khi nào phải <code>malloc</code>.</p>
+${NC.n21.mt.vi}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Stack</span><span class="lz-lnote">biến cục bộ · tự sinh/tự huỷ theo hàm · nhanh, nhỏ</span></div>
   <div class="lz-layer"><span class="lz-lname">Heap</span><span class="lz-lnote">malloc cấp · bạn tự quản lý (free) · lớn, linh hoạt</span></div>
@@ -2545,6 +2694,7 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
   <div class="lz-node"><div class="lz-badge">3</div><div class="lz-nbody"><div class="lz-ntitle">Buffer overflow</div><div class="lz-nsub">ghi quá kích thước mảng/chuỗi</div></div></div>
 </div>
 <div class="note-ct">Quy tắc vàng: mỗi <code>malloc</code> phải có đúng một <code>free</code>; sau khi <code>free</code> nên gán con trỏ về <code>NULL</code> để tránh dùng nhầm. Những khái niệm này quay lại rất nhiều ở PRO192 và các môn hệ thống.</div>
+${NC.n21.than.vi}
 </div>
 `,
         },
@@ -2563,8 +2713,9 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <div class="ml-en">
 <span class="eyebrow">Advanced · Lesson N3.1</span>
 <h2>Advanced pointers</h2>
+${NC.n31.mt.en}
 <h3>The array &amp; pointer relationship</h3>
-<p class="lead">An array name is really the <strong>address of the first element</strong>. So <code>a[i]</code> is equivalent to <code>*(a + i)</code>.</p>
+<p class="lead">In almost every expression, an array name is converted to the <strong>address of the first element</strong>. So <code>a[i]</code> is equivalent to <code>*(a + i)</code>.</p>
 <pre><code class="language-c"><span class="tok-type">int</span> a[3] = {10, 20, 30};
 <span class="tok-function">printf</span>(<span class="tok-string">"%d"</span>, *(a + 1)); <span class="tok-comment">// 20 — same as a[1]</span></code></pre>
 <h3>Multi-level pointers (pointer to pointer)</h3>
@@ -2576,13 +2727,15 @@ a[0] = 10;               <span class="tok-comment">// dùng như mảng bình th
 <p>A pointer can also point to a <em>function</em>, letting you "pass behaviour" as a parameter — the basis of callbacks, very handy for custom sorting.</p>
 <pre><code class="language-c"><span class="tok-type">void</span> (*fp)(<span class="tok-type">int</span>) = &amp;<span class="tok-function">tang</span>; <span class="tok-comment">// fp points to the tang function</span>
 fp(5);                        <span class="tok-comment">// call through the function pointer</span></code></pre>
-<div class="note-ct">This goes beyond PRF192 requirements but is very valuable: understanding array = pointer lets you read others' C code fluently, and function pointers are a stepping stone to higher-order thinking in modern languages.</div>
+<div class="note-ct">This goes beyond PRF192 requirements but is very valuable: understanding how arrays and pointers relate lets you read others' C code fluently, and function pointers are a stepping stone to higher-order thinking in modern languages.</div>
+${NC.n31.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Nâng cao · Bài N3.1</span>
 <h2>Con trỏ nâng cao</h2>
+${NC.n31.mt.vi}
 <h3>Quan hệ mảng &amp; con trỏ</h3>
-<p class="lead">Tên mảng thực chất là <strong>địa chỉ phần tử đầu</strong>. Vì vậy <code>a[i]</code> tương đương <code>*(a + i)</code>.</p>
+<p class="lead">Trong hầu hết biểu thức, tên mảng được đổi thành <strong>địa chỉ phần tử đầu</strong>. Vì vậy <code>a[i]</code> tương đương <code>*(a + i)</code>.</p>
 <pre><code class="language-c"><span class="tok-type">int</span> a[3] = {10, 20, 30};
 <span class="tok-function">printf</span>(<span class="tok-string">"%d"</span>, *(a + 1)); <span class="tok-comment">// 20 — giống a[1]</span></code></pre>
 <h3>Con trỏ đa cấp (con trỏ tới con trỏ)</h3>
@@ -2594,7 +2747,8 @@ fp(5);                        <span class="tok-comment">// call through the func
 <p>Con trỏ còn có thể trỏ tới một <em>hàm</em>, cho phép "truyền hành vi" như tham số — nền tảng của callback, rất hay dùng khi sắp xếp tuỳ biến.</p>
 <pre><code class="language-c"><span class="tok-type">void</span> (*fp)(<span class="tok-type">int</span>) = &amp;<span class="tok-function">tang</span>; <span class="tok-comment">// fp trỏ tới hàm tang</span>
 fp(5);                        <span class="tok-comment">// gọi qua con trỏ hàm</span></code></pre>
-<div class="note-ct">Đây là kiến thức vượt yêu cầu PRF192 nhưng cực giá trị: hiểu mảng = con trỏ giúp bạn đọc code C của người khác trôi chảy, và con trỏ hàm là bước đệm tới tư duy hàm bậc cao ở các ngôn ngữ hiện đại.</div>
+<div class="note-ct">Đây là kiến thức vượt yêu cầu PRF192 nhưng cực giá trị: hiểu quan hệ giữa mảng và con trỏ giúp bạn đọc code C của người khác trôi chảy, và con trỏ hàm là bước đệm tới tư duy hàm bậc cao ở các ngôn ngữ hiện đại.</div>
+${NC.n31.than.vi}
 </div>
 `,
         },
@@ -2614,6 +2768,7 @@ fp(5);                        <span class="tok-comment">// gọi qua con trỏ h
 <span class="eyebrow">Advanced · Lesson N4.1</span>
 <h2>Real-world C project structure</h2>
 <p class="lead">For exercises one <code>.c</code> file is enough, but a real project splits code into several files for manageability. This is how the profession does it.</p>
+${NC.n41.mt.en}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">main.c</span><span class="lz-lnote">entry point, calls the functions</span></div>
   <div class="lz-layer"><span class="lz-lname">sinhvien.h</span><span class="lz-lnote">struct &amp; function prototype declarations</span></div>
@@ -2640,11 +2795,13 @@ fp(5);                        <span class="tok-comment">// gọi qua con trỏ h
   <span class="lc-cta">CODE LAB →</span>
 </a>
 <div class="note-ct">Master file-splitting + Makefile and you're ready for group projects (SWP391, WDP301) — where code no longer fits in a single file.</div>
+${NC.n41.than.en}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Nâng cao · Bài N4.1</span>
 <h2>Tổ chức dự án C thực chiến</h2>
 <p class="lead">Bài tập thì một file <code>.c</code> là đủ, nhưng dự án thật chia code thành nhiều file để dễ quản lý. Đây là cách nghề nghiệp làm.</p>
+${NC.n41.mt.vi}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">main.c</span><span class="lz-lnote">điểm bắt đầu, gọi các hàm</span></div>
   <div class="lz-layer"><span class="lz-lname">sinhvien.h</span><span class="lz-lnote">khai báo struct &amp; nguyên mẫu hàm</span></div>
@@ -2671,6 +2828,7 @@ fp(5);                        <span class="tok-comment">// gọi qua con trỏ h
   <span class="lc-cta">CODE LAB →</span>
 </a>
 <div class="note-ct">Nắm được cách chia file + Makefile, bạn đã sẵn sàng cho các đồ án nhóm (SWP391, WDP301) — nơi code không thể nhét trong một file được nữa.</div>
+${NC.n41.than.vi}
 </div>
 `,
         },
@@ -2684,6 +2842,7 @@ fp(5);                        <span class="tok-comment">// gọi qua con trỏ h
 <span class="eyebrow">Wrap-up</span>
 <h2>Final review &amp; exam strategy</h2>
 <p class="lead">You've finished PRF192. Here is a revision map and tips for the Practical Exam (30%) + Final (30%).</p>
+${NC.onTap.mt.en}
 <h3>Knowledge checklist</h3>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Foundations</span><span class="lz-lnote">variables, types, operators, if/switch, loops</span></div>
@@ -2696,6 +2855,7 @@ fp(5);                        <span class="tok-comment">// gọi qua con trỏ h
   <li><strong>Final (multiple choice):</strong> master the traps — integer division, <code>=</code> vs <code>==</code>, array indices, string comparison.</li>
   <li>Redo all chapter Quizzes and the 2 Progress Tests.</li>
 </ul>
+${NC.onTap.than.en}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Mixed practice set</span><span class="lc-sub">C problems from easy to hard on CodeLab to build exam speed.</span></span>
@@ -2707,6 +2867,7 @@ fp(5);                        <span class="tok-comment">// gọi qua con trỏ h
 <span class="eyebrow">Tổng kết</span>
 <h2>Ôn tập cuối kỳ &amp; định hướng thi</h2>
 <p class="lead">Bạn đã đi hết PRF192. Đây là bản đồ ôn tập và mẹo cho Practical Exam (30%) + Final (30%).</p>
+${NC.onTap.mt.vi}
 <h3>Checklist kiến thức</h3>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">Nền tảng</span><span class="lz-lnote">biến, kiểu, toán tử, if/switch, vòng lặp</span></div>
@@ -2719,6 +2880,7 @@ fp(5);                        <span class="tok-comment">// gọi qua con trỏ h
   <li><strong>Final (trắc nghiệm):</strong> nắm chắc bẫy — chia số nguyên, <code>=</code> vs <code>==</code>, chỉ số mảng, so sánh chuỗi.</li>
   <li>Ôn lại toàn bộ Quiz các chương và 2 Progress Test.</li>
 </ul>
+${NC.onTap.than.vi}
 <a class="link-card codelab" href="/code-lab/c?ref=%2Fcourses%2Fprogramming-fundamentals%2Flearn&reflabel=PRF192%20%E2%80%94%20C%C6%A1%20s%E1%BB%9F%20l%E1%BA%ADp%20tr%C3%ACnh" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
   <span class="lc-body"><span class="lc-title">Luyện đề tổng hợp</span><span class="lc-sub">Bộ bài C từ dễ đến khó trên CodeLab để luyện tốc độ thi.</span></span>

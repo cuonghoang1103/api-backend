@@ -69,7 +69,7 @@ ${tep('backend/src/main/resources/db/migration/V1__create_library.sql', sql)}
 <p>${t('The database is the last guard. Even if the Java code has a bug, <code>ck_book_available</code> never lets the number of copies go below zero. More in', 'Cơ sở dữ liệu là chốt chặn cuối. Dù mã Java có lỗi, <code>ck_book_available</code> không bao giờ để số bản xuống dưới 0. Xem thêm')} ${L.pg('postgresql-3-3-rang-buoc-cot', 'PostgreSQL 3.3')}.</p>
 <p>${t('The second file holds demo data. It is made so that every rule can be shown:', 'Tệp thứ hai chứa dữ liệu demo. Nó được chọn sao cho luật nào cũng trình diễn được:')}</p>
 ${moMa('V2__demo_data.sql', sql(MA['backend/src/main/resources/db/migration/V2__demo_data.sql']))}
-<div class="pitfall co-tieu-de"><strong>${t('Check that the numbers fit together.', 'Kiểm các con số có khớp nhau không.')}</strong><p>${t('Copies left must equal total copies minus open loans. Our first version did not, and the page showed nonsense. This query must return no rows:', 'Số bản còn lại phải bằng tổng số bản trừ số lượt đang mượn. Bản đầu của chúng tôi sai chỗ này và trang hiện số vô lý. Câu lệnh sau phải không trả về dòng nào:')}</p>
+<div class="pitfall co-tieu-de"><strong>${t('Check that the numbers fit together.', 'Kiểm các con số có khớp nhau không.')}</strong><p>${t('Copies left must equal total copies minus open loans. The first version of this file got it wrong. This query must return no rows:', 'Số bản còn lại phải bằng tổng số bản trừ số lượt đang mượn. Bản đầu của tệp này đã sai đúng chỗ đó. Câu lệnh sau phải không trả về dòng nào:')}</p>
 ${sql(`
 select b.title, b.total_copies, b.available_copies, count(l.id) as open_loans
 from book b left join loan l on l.book_id = b.id and l.returned_on is null
@@ -180,6 +180,7 @@ ${ds([
     t('The same loan cannot be returned twice, even when two people click together.', 'Không trả được hai lần cùng một lượt mượn, kể cả khi hai người cùng bấm.'),
     t('A member whose overdue book was returned can borrow again.', 'Bạn đọc đã trả cuốn quá hạn thì mượn lại được.'),
   ], 'ol')}
+<p>${t('One gap is left in the sample for you: no test checks "due today: allowed" against the real database. Add it to <code>LoanApiTest</code>.', 'Mẫu còn chừa cho bạn một chỗ trống: chưa có test nào kiểm ca "hạn hôm nay: được" trên cơ sở dữ liệu thật. Hãy thêm vào <code>LoanApiTest</code>.')}</p>
 ${mo(t('Hint 1: the API', 'Gợi ý 1: API'), `<p>${t('<code>POST /api/loans/{id}/return</code>. Which status for an unknown loan? Which for a loan that is already returned?', '<code>POST /api/loans/{id}/return</code>. Lượt mượn không tồn tại thì trả mã nào? Đã trả rồi thì mã nào?')}</p>`)}
 ${mo(t('Hint 2: twice', 'Gợi ý 2: trả hai lần'), `<p>${t('Look at how <code>takeOneCopy</code> uses the number of changed rows. An UPDATE with <code>where returned_on is null</code> can do the same job.', 'Xem <code>takeOneCopy</code> dùng số dòng bị đổi thế nào. Một câu UPDATE có <code>where returned_on is null</code> làm được việc tương tự.')}</p>`)}
 ${mo(t('Hint 3: tests', 'Gợi ý 3: test'), `<p>${t('Write the test for the second click first. It must be red before you write the rule.', 'Viết test cho lần bấm thứ hai trước. Nó phải đỏ trước khi bạn viết luật.')}</p>`)}

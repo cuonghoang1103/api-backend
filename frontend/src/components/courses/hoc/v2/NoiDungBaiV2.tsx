@@ -46,6 +46,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import KhoaBaiHoc, { NhacHocThu } from '@/components/courses/hoc/KhoaBaiHoc';
+import { NhacVideoChung } from '@/components/courses/hoc/NhacVideoChung';
 import GopYNhanhBai from '@/components/courses/gop-y/GopYNhanhBai';
 import { CourseTutor } from '@/components/academy/CourseTutor';
 import { CourseRoadmapPanel } from '@/components/academy/CourseRoadmap';
@@ -665,6 +666,7 @@ export function NoiDungBaiV2({
           </div>
 
           <div className="mt-4 space-y-4 [&>*]:mt-0">
+            <NhacVideoChung v2 course={course} bai={currentLesson} track={activeTrack} locale={locale} onChonBai={onChonBai} />
             {/* Mục lục + lệnh trong video đọc /api/v1/video/* — cần đăng nhập. */}
             {!xemThu && (
               <MucLucVideo

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 26/12/2026 — Web trang học — dòng nhắc "video trùng bài X" không hiện (HAIGIAODIEN2612)
+- **Triệu chứng:** PRO192 bài 2.1 phát đúng video của bài 2.B, máy chủ có gửi `videoChungVoi`, nhưng trang không có dòng nhắc nào.
+- **Nguyên nhân:** trang học có hai giao diện. Dòng nhắc chỉ được viết trong `LearnPageClient.tsx` (giao diện cũ); người dùng đang ở v2 (`NoiDungBaiV2.tsx`).
+- **Cách sửa (commit cùng mục này):** tách thành `NhacVideoChung` dùng chung cho cả hai; thêm test đòi cả hai tệp đều gắn thành phần này.
+- **Ảnh hưởng:** người học có thể xem lại một video đã xem; không mất dữ liệu.
+- **Bài học:** thêm thứ gì vào trang học thì sửa cả hai giao diện, và mở trang thật để nhìn thấy nó, đừng dừng ở "API đã trả đúng".
+
 ### 26/12/2026 — Web khoá học — đề PE PostgreSQL có hàm mẫu chép ra là lỗi cú pháp (DOLLAR2612)
 - **Triệu chứng:** bài `postgresql-pe2-chua-tron-de`, mục "BẪY Q9: AFTER": chép khối SQL vào psql thì báo `syntax error at or near "$"`.
 - **Nguyên nhân:** thân hàm mất một dấu `$` mỗi đầu (`AS $ … $;` thay vì `AS $$ … $$;`). Nhiều khả năng do `String.replace` của JavaScript: trong chuỗi thay thế, `$$` nghĩa là một dấu `$`.

@@ -29,3 +29,9 @@ it('ghi rồi đọc lại đúng, xếp theo khoá, một dòng một video', (
     assert.deepEqual(docBoDem(path.join(thu, 'khong-co.json')), {});
   } finally { rmSync(thu, { recursive: true, force: true }); }
 });
+it('mọi video "Bộ công cụ" đều có thời lượng đã đo — thiếu là bài mang 0 giây và trang ghi 86/87 video', () => {
+  const goc = path.resolve(import.meta.dirname, '../../..');
+  const dem = docBoDem(path.join(goc, 'content/course-videos/_thoi-luong.json'));
+  const video = JSON.parse(readFileSync(path.join(goc, 'content/bo-cong-cu/video.json'), 'utf8')) as Record<string, { url: string }>;
+  assert.deepEqual(Object.keys(video).filter((ma) => !giayCua(dem, video[ma].url)), []);
+});

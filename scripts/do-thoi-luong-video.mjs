@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Đo thời lượng mọi video mình làm (vi + en) trong content/course-videos/*.mjs, ghi content/course-videos/_thoi-luong.json.
+ * Đo thời lượng mọi video mình làm (vi + en) trong content/course-videos/*.mjs và content/bo-cong-cu/video.json, ghi content/course-videos/_thoi-luong.json.
  *
  *   node scripts/do-thoi-luong-video.mjs                    # đo những video CHƯA có số (thường vài giây)
  *   node scripts/do-thoi-luong-video.mjs --khoa git         # chỉ một khoá
@@ -12,7 +12,7 @@
  * Thoát 2 khi có tệp không đọc được — số của tệp đó để trống chứ không giữ số cũ.
  */
 import { execFile } from 'node:child_process';
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
@@ -29,6 +29,14 @@ const LUONG = Math.min(8, Math.max(1, Number(lay('luong', 4)) || 4));
 const MIEN = lay('mien', 'https://media.cuongthai.com').replace(/\/$/, '');
 
 const canCo = new Map(); // khoá R2 → { url, bai[] }
+// Video "Bộ công cụ" đứng đầu mỗi khoá nằm ở tệp riêng, không thuộc bản đồ khoá nào: bỏ sót là bài đó mang 0 giây và trang ghi thiếu video.
+const TEP_CONG_CU = path.join(GOC, 'content/bo-cong-cu/video.json');
+if (!lay('khoa') && !lay('thu-muc') && existsSync(TEP_CONG_CU)) {
+  for (const [ma, v] of Object.entries(JSON.parse(readFileSync(TEP_CONG_CU, 'utf8')))) {
+    const k = khoaR2(v?.url);
+    if (k) canCo.set(k, { url: v.url, bai: [`bo-cong-cu/${ma}`] });
+  }
+}
 for (const f of readdirSync(THU_MUC).filter((t) => t.endsWith('.mjs')).sort()) {
   const map = (await import(pathToFileURL(path.join(THU_MUC, f)).href)).default;
   if (lay('khoa') && map.courseSlug !== lay('khoa')) continue;

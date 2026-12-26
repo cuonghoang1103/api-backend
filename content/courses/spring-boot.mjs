@@ -32,6 +32,12 @@ import s18 from './spring-boot/s18-capstone.mjs';
 import s19 from './spring-boot/s19-thymeleaf.mjs';
 import s20 from './spring-boot/s20-mongodb.mjs';
 import s21 from './spring-boot/s21-react-spring.mjs';
+// Bổ sung 26/12/2026: bài thêm vào chương có sẵn, không đánh số lại bài cũ (ghép ở dưới, sau khi chèn bài mốc).
+import banDo from './spring-boot/s03a-ban-do.mjs';
+import taiAnh from './spring-boot/s05b-tai-anh.mjs';
+import xoaMem from './spring-boot/s08b-xoa-mem.mjs';
+import nhatKy from './spring-boot/s09b-nhat-ky.mjs';
+import guiEmail from './spring-boot/s14b-gui-email.mjs';
 // Dự án xuyên suốt khoá (docs/du-an-hop-dong.md v1, 22/11/2026): duAn + bài mốc sb-moc-N + bài bảo vệ sb-bao-ve-du-an.
 import duAn, { baiMoc, baiBaoVe, MOC_THEO_CHUONG } from './spring-boot/_du-an.mjs';
 
@@ -234,6 +240,13 @@ for (let i = 0; i < sections.length; i++) {
   lessons.splice(iQuiz >= 0 ? iQuiz : lessons.length, 0, baiMoc(so));
   sections[i] = { ...sections[i], lessons };
 }
+// Bài bổ sung: 3.0 đứng trước 3.1 (seeder nhận ra chương 3 bằng TÊN chương, nên đừng đổi tên chương đó cùng lượt); các bài kia nối vào cuối chương.
+const noi = (i, truoc, sau) => { sections[i] = { ...sections[i], lessons: [...truoc, ...sections[i].lessons, ...sau] }; };
+noi(3, [banDo], []);
+noi(5, [], taiAnh);
+noi(8, [], xoaMem);
+noi(9, [], nhatKy);
+noi(14, [], guiEmail);
 // Bài bảo vệ: cuối chương cuối cùng của khoá.
 sections[sections.length - 1] = { ...sections[sections.length - 1], lessons: [...sections[sections.length - 1].lessons, baiBaoVe()] };
 

@@ -30,6 +30,21 @@ const L61_EN = `
 <h2>Entities and repositories</h2>
 <p class="lead">In Chapter 4 and 5 we wrote SQL by hand with <code>JdbcClient</code>. That is honest and fast, but every new table means another <code>INSERT</code>, another row mapper, another <code>WHERE</code> typed as a string. <strong>JPA</strong> (Jakarta Persistence) lets you describe a table once as a Java class — an <em>entity</em> — and <strong>Spring Data JPA</strong> writes the repository for you, even turning a method name like <code>findByCode</code> into SQL. This lesson builds LabFlow's first entities on PostgreSQL 16 and, more importantly, makes Hibernate <em>show</em> every SQL statement it sends, so nothing is magic.</p>
 
+<h3>Before you start: what changes after Chapters 4 and 5, and what stays</h3>
+<p>You may ask: "I just learned <code>JdbcClient</code>. Was that wasted?" No. JPA replaces one layer only, the one that talks to the database. Everything the client of your API sees stays the same.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>From Chapters 4 and 5</th><th>From now on</th></tr></thead>
+<tbody>
+<tr><td>Controller, addresses, status codes, DTOs</td><td><strong>Kept.</strong> A DTO is even more useful now: never return an entity directly (<a href="/courses/spring-boot/learn?lessonSlug=sb-4-2-dto">lesson 4.2</a>).</td></tr>
+<tr><td><code>@Valid</code>, one error format with <code>ProblemDetail</code></td><td><strong>Kept.</strong> Not one line changes.</td></tr>
+<tr><td>Checking uniqueness with a constraint in the database</td><td><strong>Kept.</strong> The exception still arrives as <code>DataIntegrityViolationException</code>.</td></tr>
+<tr><td><code>insert</code>, <code>update</code>, <code>select ... where id</code> written by hand</td><td><strong>Replaced</strong> by an entity and a repository.</td></tr>
+<tr><td>Turning a row into a record by hand</td><td><strong>Replaced</strong> by the entity mapping.</td></tr>
+<tr><td>Reports, bulk updates, special PostgreSQL features</td><td><strong>Still SQL.</strong> <code>JdbcClient</code> and JPA live side by side and share one transaction.</td></tr>
+</tbody>
+</table></div>
+<p>Why change at all? With 3 tables, SQL by hand is fine. With 20 tables that point to each other, you would write the same six statements 20 times. The price is that SQL is now written by somebody else, so you must be able to read what it wrote. That is why this chapter prints every statement. The SQL you learned is what lets you judge it.</p>
+
 <h3>In everyday life first</h3>
 <p>The Alpha building has a records office. You don't walk into the archive and search the cabinets yourself; you fill in a request slip — "the lab with code NET-02" — and a clerk who knows the filing system fetches the folder. The <strong>entity</strong> is the agreed shape of a folder (which fields it has). The <strong>repository</strong> is the clerk. <strong>Hibernate</strong> is the clerk's training: it knows how to turn your slip into the right drawer and the right cards (SQL). A good office still lets you look over the clerk's shoulder — that is what SQL logging is for.</p>
 
@@ -206,6 +221,21 @@ const L61_VI = `
 <span class="eyebrow">Chương 6 · Bài 6.1</span>
 <h2>Entity và repository</h2>
 <p class="lead">Ở Chương 4 và 5 ta viết SQL bằng tay qua <code>JdbcClient</code>. Cách đó minh bạch và nhanh, nhưng mỗi bảng mới lại thêm một câu <code>INSERT</code>, một bộ ánh xạ dòng, một <code>WHERE</code> gõ dưới dạng chuỗi. <strong>JPA</strong> (Jakarta Persistence) cho bạn mô tả bảng một lần bằng một lớp Java — gọi là <em>entity</em> — và <strong>Spring Data JPA</strong> viết repository giúp bạn, kể cả biến tên phương thức như <code>findByCode</code> thành SQL. Bài này dựng những entity đầu tiên của LabFlow trên PostgreSQL 16 và, quan trọng hơn, bắt Hibernate <em>in ra</em> mọi câu SQL nó gửi đi, để không có gì là phép màu.</p>
+
+<h3>Trước khi bắt đầu: sau Chương 4 và 5, cái gì đổi, cái gì giữ</h3>
+<p>Có thể bạn sẽ hỏi: "Vừa học <code>JdbcClient</code> xong, vậy là phí công à?" Không. JPA chỉ thay đúng một tầng, là tầng nói chuyện với cơ sở dữ liệu. Mọi thứ mà bên gọi API nhìn thấy vẫn y nguyên.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Từ Chương 4 và 5</th><th>Từ giờ trở đi</th></tr></thead>
+<tbody>
+<tr><td>Controller, địa chỉ, mã trạng thái, DTO</td><td><strong>Giữ.</strong> DTO giờ còn cần hơn: đừng bao giờ trả thẳng entity (<a href="/courses/spring-boot/learn?lessonSlug=sb-4-2-dto">bài 4.2</a>).</td></tr>
+<tr><td><code>@Valid</code>, một định dạng lỗi với <code>ProblemDetail</code></td><td><strong>Giữ.</strong> Không đổi dòng nào.</td></tr>
+<tr><td>Kiểm tính duy nhất bằng ràng buộc trong cơ sở dữ liệu</td><td><strong>Giữ.</strong> Ngoại lệ vẫn tới dưới tên <code>DataIntegrityViolationException</code>.</td></tr>
+<tr><td><code>insert</code>, <code>update</code>, <code>select ... where id</code> gõ tay</td><td><strong>Thay</strong> bằng entity và repository.</td></tr>
+<tr><td>Tự đổi một dòng thành record</td><td><strong>Thay</strong> bằng ánh xạ của entity.</td></tr>
+<tr><td>Báo cáo, cập nhật hàng loạt, tính năng riêng của PostgreSQL</td><td><strong>Vẫn dùng SQL.</strong> <code>JdbcClient</code> và JPA ở cạnh nhau, dùng chung một giao dịch.</td></tr>
+</tbody>
+</table></div>
+<p>Vậy đổi để làm gì? Có 3 bảng thì gõ SQL tay vẫn ổn. Có 20 bảng trỏ qua trỏ lại thì bạn phải viết sáu câu lệnh giống nhau 20 lần. Cái giá là SQL giờ do người khác viết, nên bạn phải đọc được nó viết gì. Vì vậy chương này in ra mọi câu lệnh. Chính phần SQL đã học giúp bạn nhận xét được nó.</p>
 
 <h3>Đời thường trước đã</h3>
 <p>Toà Alpha có phòng lưu trữ hồ sơ. Bạn không tự vào kho lục tủ; bạn điền phiếu yêu cầu — "hồ sơ phòng lab mã NET-02" — và một nhân viên thuộc cách xếp kho sẽ lấy ra. <strong>Entity</strong> là mẫu hồ sơ đã thống nhất (có những ô nào). <strong>Repository</strong> là nhân viên kho. <strong>Hibernate</strong> là nghiệp vụ của nhân viên đó: biết biến phiếu của bạn thành đúng ngăn, đúng thẻ (SQL). Một phòng lưu trữ tử tế vẫn cho bạn đứng sau quan sát nhân viên làm — đó là việc của log SQL.</p>

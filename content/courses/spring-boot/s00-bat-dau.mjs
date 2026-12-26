@@ -990,6 +990,9 @@ ${OUT_JAVA_V}
 <p>Nobody writes a Spring Boot project skeleton by hand. Go to <a href="https://start.spring.io" target="_blank" rel="noopener">start.spring.io</a> and choose: <em>Project</em> Maven · <em>Language</em> Java · <em>Spring Boot</em> 4.1.2 · <em>Group</em> <code>com.cuongthai</code> · <em>Artifact</em> <code>labflow</code> · <em>Packaging</em> Jar · <em>Java</em> 21 · <em>Dependencies</em>: Spring Web, JDBC API, PostgreSQL Driver. Click <em>GENERATE</em> and unzip. The site is also an API, so the same thing from a terminal — real output:</p>
 ${CMD_INIT}
 ${OUT_INIT}
+<div class="callout"><p><strong>The site offers a newer version, for example 4.2.1?</strong> Choose it. We ran small projects from this course again on 4.2.1 on 26 December 2026: a REST API, a file upload, JPA with Flyway, and soft delete. The code did not need any change. One answer was different:</p>
+<ul><li>With 4.1.2, an error body made with <code>ProblemDetail</code> contains <code>"instance":"/books/9"</code>. With 4.2.1 that field is not there. If your front end or a test reads <code>instance</code>, set it yourself.</li></ul>
+<p>Not tried on 4.2.1: Spring Security, email, Redis, RabbitMQ and the other chapters. Outputs in the lessons come from 4.1.2 unless a lesson says otherwise. Do not choose a version with <code>SNAPSHOT</code>, <code>M</code> or <code>RC</code> in its name.</p></div>
 <div class="kv-grid">
   <div class="kv"><span class="k">pom.xml</span><span class="v">The project description: parent <code>spring-boot-starter-parent</code> 4.1.2, Java 21, and the three starters you picked (lesson 0.2 reads it line by line).</span></div>
   <div class="kv"><span class="k">mvnw, mvnw.cmd, .mvn/</span><span class="v">The <strong>Maven Wrapper</strong>: a script that downloads the exact Maven version the project expects. Teammates need only a JDK.</span></div>
@@ -1090,6 +1093,9 @@ ${OUT_JAVA_V}
 <p>Không ai tự gõ khung dự án Spring Boot bằng tay. Vào <a href="https://start.spring.io" target="_blank" rel="noopener">start.spring.io</a> và chọn: <em>Project</em> Maven · <em>Language</em> Java · <em>Spring Boot</em> 4.1.2 · <em>Group</em> <code>com.cuongthai</code> · <em>Artifact</em> <code>labflow</code> · <em>Packaging</em> Jar · <em>Java</em> 21 · <em>Dependencies</em>: Spring Web, JDBC API, PostgreSQL Driver. Bấm <em>GENERATE</em> rồi giải nén. Trang này cũng là một API, nên làm từ terminal cũng được — output thật:</p>
 ${CMD_INIT}
 ${OUT_INIT}
+<div class="callout"><p><strong>Trang đó đưa ra bản mới hơn, ví dụ 4.2.1?</strong> Cứ chọn. Ngày 26/12/2026 chúng tôi chạy lại vài dự án nhỏ của khoá trên 4.2.1: REST API, tải ảnh lên, JPA với Flyway và xoá mềm. Mã không phải sửa gì. Chỉ có một câu trả lời khác đi:</p>
+<ul><li>Với 4.1.2, thân lỗi tạo bằng <code>ProblemDetail</code> có <code>"instance":"/books/9"</code>. Với 4.2.1 thì không có trường đó. Nếu frontend hoặc test của bạn đọc <code>instance</code>, hãy tự đặt nó.</li></ul>
+<p>Chưa thử trên 4.2.1: Spring Security, gửi email, Redis, RabbitMQ và các chương khác. Kết quả in trong bài là của 4.1.2, trừ khi bài ghi khác. Đừng chọn bản có chữ <code>SNAPSHOT</code>, <code>M</code> hay <code>RC</code> trong tên.</p></div>
 <div class="kv-grid">
   <div class="kv"><span class="k">pom.xml</span><span class="v">Bản mô tả dự án: parent <code>spring-boot-starter-parent</code> 4.1.2, Java 21, và ba starter bạn đã chọn (bài 0.2 đọc từng dòng).</span></div>
   <div class="kv"><span class="k">mvnw, mvnw.cmd, .mvn/</span><span class="v"><strong>Maven Wrapper</strong>: script tự tải đúng phiên bản Maven mà dự án cần. Bạn cùng nhóm chỉ cần có JDK.</span></div>

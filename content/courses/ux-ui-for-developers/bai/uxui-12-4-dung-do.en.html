@@ -1,0 +1,212 @@
+<span class="eyebrow">Chapter 12 · Lesson 12.4</span>
+<h2>Build, ship and measure</h2>
+<p class="lead">Turn your capstone prototype into clean React/Next and Tailwind code without drift, deploy it in Docker on a VPS behind Cloudflare without stale-chunk bugs, and compare before/after numbers honestly.</p>
+
+<h3>A hypothetical failure: a clean prototype that broke after launch</h3>
+<p>Your checkout redesign passed 5-user testing in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-3-kiem-thu">Lesson 12.3</a>. You build it in Next.js and Tailwind, push to a VPS behind Cloudflare, and share the link. Five minutes later, half your testers hit a blank screen because Cloudflare served cached HTML pointing to deleted JS chunks.</p>
+<p>On phones, an unreserved banner loads late and shoves the form down ~220 px, pushing CLS (Cumulative Layout Shift) to 0.24. In dark mode, muted text, input borders, and the green Pay button fail WCAG AA contrast because raw colors replaced semantic tokens. A week later, nobody knows if completion rose because no baseline events exist.</p>
+
+<div class="lz-flow"><div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Build with tokens</span><span class="lz-d">You map tokens and lock slot heights.</span></div><div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Pre-ship UI gate</span><span class="lz-d">You check AA contrast, button size, Tab order, 390 px.</span></div><div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Docker on VPS</span><span class="lz-d">You ship standalone, tag Git SHA, add <code>/api/health</code>.</span></div><div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Cloudflare split</span><span class="lz-d">You bypass HTML/API, cache chunks 1 yr <code>immutable</code>.</span></div><div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Measure honestly</span><span class="lz-d">You compare funnel and p75 CWV over two 14-day windows.</span></div></div>
+
+<h3>Step 1: build in React/Next and Tailwind without drift</h3>
+<p>Component mapping, token sync, contrast, and a11y live in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-2-dung-lai">11.2</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code">6.3</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-1-tuong-phan">Tailwind 9.1</a>, and <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>. Semantic tokens act like a sign that says "Exit" rather than "Green door": repaint the door and the role sign stays right. Reserving height works like holding a theater seat for a latecomer so nobody shifts. Keep four checks before shipping:</p><ul><li><strong>Contrast (WCAG 2.2 AA, 1.4.3 and 1.4.11):</strong> in both themes, normal text needs <code>&gt;= 4.5:1</code>; large text (24 px regular or 18.66 px bold) and input/state borders needed to identify controls need <code>&gt;= 3:1</code>; purely decorative dividers are exempt.</li><li><strong>Touch target:</strong> WCAG 2.2 2.5.8 requires <code>&gt;= 24x24</code> px; keep mobile primary buttons and inputs <code>&gt;= 44x44</code> px.</li><li><strong>Layout stability:</strong> set explicit <code>min-height</code> or <code>aspect-ratio</code> on banners and sticky bars to keep <code>CLS &lt;= 0.1</code>.</li><li><strong>Narrow width:</strong> at <code>390 px</code>, verify <code>document.documentElement.scrollWidth &lt;= document.documentElement.clientWidth</code> for zero overflow.</li></ul>
+<pre><code class="language-css">:root {
+  --surface: #ffffff;
+  --ink-muted: #525b56;
+  --border: #7a8580;
+  --accent: #0f6e56;
+  --accent-fg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #1c2225;
+    --ink-muted: #a8b3ad;
+    --border: #6b797e;
+    --accent: #6fd0ae;
+    --accent-fg: #14181a; /* dark text on mint accent (9.62:1); white reaches only 1.86:1 */
+  }
+}
+
+/* BEFORE: raw colors fail dark mode, 36px button is cramped */
+.checkout-old { color: #6b7280; }
+.checkout-old input { border: 1px solid #374151; }
+.checkout-old .pay-btn { height: 36px; background: #16a34a; color: #ffffff; }
+
+/* AFTER: semantic tokens pass both themes, fixed slot stops CLS */
+.checkout-bar { min-height: 76px; background: var(--surface); color: var(--ink-muted); }
+.checkout-bar input { min-height: 44px; border: 1px solid var(--border); background: var(--surface); }
+.checkout-bar .pay-btn { min-height: 44px; padding: 0 20px; background: var(--accent); color: var(--accent-fg); }</code></pre>
+<pre><code class="language-tsx">export function PayButton({ pending, price }: { pending: boolean; price: string }) {
+  return (
+    &lt;button type="submit" disabled={pending}
+      className="min-h-11 w-full rounded-lg bg-[var(--accent)] px-5 font-semibold text-[var(--accent-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60"&gt;
+      {pending ? 'Processing...' : `Confirm and pay ${price}`}
+    &lt;/button&gt;
+  );
+}</code></pre>
+<p>Never eyeball contrast. Save this script as <code>check-tokens.mjs</code> and run <code>node check-tokens.mjs</code> before committing:</p>
+<pre><code class="language-js">// check-tokens.mjs
+const lum = (h) =&gt; [1, 3, 5].map((i) =&gt; {
+  const c = parseInt(h.slice(i, i + 2), 16) / 255;
+  return c &lt;= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+}).reduce((s, v, i) =&gt; s + v * [0.2126, 0.7152, 0.0722][i], 0);
+const ratio = (a, b) =&gt; (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+
+const pairs = [
+  ['text-gray-500 on #1c2225', '#6b7280', '#1c2225', 4.5],
+  ['input border #374151', '#374151', '#1c2225', 3.0],
+  ['btn text #ffffff on #16a34a', '#ffffff', '#16a34a', 4.5],
+  ['--ink-muted light on #ffffff', '#525b56', '#ffffff', 4.5],
+  ['--ink-muted dark  on #1c2225', '#a8b3ad', '#1c2225', 4.5],
+  ['--border (input) light', '#7a8580', '#ffffff', 3.0],
+  ['--border (input) dark', '#6b797e', '#1c2225', 3.0],
+  ['--accent-fg #ffffff on #0f6e56', '#ffffff', '#0f6e56', 4.5],
+  ['--accent-fg #14181a on #6fd0ae', '#14181a', '#6fd0ae', 4.5],
+];
+for (const [name, fg, bg, min] of pairs) {
+  const r = ratio(fg, bg);
+  console.log(`${name.padEnd(30)} ${r.toFixed(2).padStart(5)}:1  ${r &gt;= min ? 'PASS' : `FAIL (&lt; ${min.toFixed(1)}:1)`}`);
+}</code></pre>
+<p>With hardcoded dark colors, all three pairs fail; white on <code>#16a34a</code> hits only <code>3.30:1</code> (below <code>4.5:1</code> normal text). Semantic tokens pass both themes: dark <code>--accent-fg</code> flips to <code>#14181a</code> on <code>#6fd0ae</code> at <code>9.62:1</code> (full table in "Numbers for the curious").</p>
+<p><strong>Now break it on purpose:</strong> in <code>pairs</code> of <code>check-tokens.mjs</code>, swap foreground <code>#14181a</code> to <code>#ffffff</code> and rerun <code>node check-tokens.mjs</code>. That dark button drops from <code>9.62:1</code> to <code>1.86:1</code> and prints <code>FAIL (&lt; 4.5:1)</code>. Restore <code>#14181a</code> after viewing.</p>
+
+<h3>Step 2: deploy on Docker and VPS behind Cloudflare</h3>
+<p>Docker, VPS, and rollback live in <a href="/courses/nextjs/learn?lessonSlug=nextjs-20-3-docker">Next.js 20.3</a>, <a href="/courses/nextjs/learn?lessonSlug=nextjs-20-4-vps-stale-build">20.4</a>, and <a href="/courses/nextjs/learn?lessonSlug=nextjs-20-5-quy-trinh-an-toan">20.5</a>. Enable <code>output: 'standalone'</code> in <code>next.config.ts</code>, add <code>app/api/health/route.ts</code> returning <code>200</code> with <code>no-store</code>, block host files with <code>.dockerignore</code>, and run non-root with <code>--chown=app:app</code> file ownership. Tag Docker images by Git SHA like <code>capstone:$(git rev-parse --short HEAD)</code> (e.g. <code>capstone:a1b2c3</code>) and keep the prior tag for sub-30s rollback, like keeping a versioned prior installer to reinstall if the new release fails.</p>
+<pre><code class="language-ts">// next.config.ts
+import type { NextConfig } from 'next';
+const nextConfig: NextConfig = {
+  output: 'standalone',
+  deploymentId: process.env.NEXT_DEPLOYMENT_ID, // optional: reload open tabs on version skew
+};
+export default nextConfig;
+
+// app/api/health/route.ts
+import { NextResponse } from 'next/server';
+export const dynamic = 'force-dynamic';
+export function GET() {
+  return NextResponse.json({ ok: true }, { status: 200, headers: { 'Cache-Control': 'no-store' } });
+}</code></pre>
+<pre><code class="language-text"># .dockerignore (prevents copying host node_modules and secrets into the build stage)
+node_modules
+.next
+.env*
+.git</code></pre>
+<pre><code class="language-dockerfile">FROM node:22-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+FROM node:22-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
+RUN addgroup -S app &amp;&amp; adduser -S app -G app
+COPY --from=builder --chown=app:app /app/.next/standalone ./
+COPY --from=builder --chown=app:app /app/.next/static ./.next/static
+COPY --from=builder --chown=app:app /app/public ./public
+USER app
+EXPOSE 3000
+HEALTHCHECK --interval=15s --timeout=3s CMD wget -qO- http://127.0.0.1:3000/api/health || exit 1
+CMD ["node", "server.js"]</code></pre>
+<p>Place Nginx or Caddy before port 3000, put Cloudflare out front with <strong>Full (strict)</strong> TLS, and split caching cleanly. Think of HTML as a book's table of contents and hashed chunks as version-stamped pages: the contents must stay fresh while stamped pages stay valid all year:</p><ul><li><strong>HTML (<code>/checkout</code>):</strong> use <code>export const dynamic = 'force-dynamic'</code> for <code>Cache-Control: private, no-cache, must-revalidate</code> (or override in Nginx/Caddy, since Next.js adds <code>s-maxage</code> on prerendered pages and blocks <code>headers()</code> in <code>next.config</code> from overriding page <code>Cache-Control</code> in production), plus Cloudflare <strong>Bypass cache</strong> so HTML matches the active container.</li><li><strong>Hashed chunks (<code>/_next/static/*</code>):</strong> send <code>Cache-Control: public, max-age=31536000, immutable</code> to cache 1 year.</li><li><strong>API (<code>/api/*</code>):</strong> return <code>Cache-Control: no-store</code> so dynamic state never enters a shared cache.</li></ul>
+<p>Bypassing HTML cache protects <em>new loads</em> after deploy. Tabs opened beforehand still run old code and may request deleted chunks, so keep prior chunks during rollout on shared storage, or set <code>deploymentId</code> in <code>next.config.ts</code> to reload mismatched tabs. The header audit in "Numbers for the curious" flags 3 issues under Cache Everything and 0 under the split policy.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: enabling Cloudflare "Cache Everything" site-wide.</strong> Cached HTML requests deleted JS chunk hashes and hits 404s. Run <code>curl -I https://your-domain.example/checkout</code>: seeing <code>cf-cache-status: HIT</code> on interactive HTML is wrong, while edge-cached public read-only pages must be purged after every deploy. Apply the split policy above and protect open tabs.</p></div>
+
+<h3>Step 3: measure before and after without fooling yourself</h3>
+<p>Pair UX metrics (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong">Lesson 10.3</a>) with Core Web Vitals (<a href="/courses/web-foundations/learn?lessonSlug=wf-14-4-performance">Web Foundations 14.4</a>) using four rules:</p><ol><li><strong>Same events:</strong> log the same four funnel steps (<code>checkout_viewed</code>, <code>checkout_started</code>, <code>checkout_submitted</code>, <code>checkout_completed</code>) starting before launch.</li><li><strong>Same calendar cycle:</strong> compare 7 or 14 full Monday-to-Sunday days before and after.</li><li><strong>Core Web Vitals at p75:</strong> the 75th percentile means 75% of real visits hit this value or better, like sorting 100 delivery times fastest to slowest and checking the 75th. web.dev Good targets: <strong>LCP</strong> (Largest Contentful Paint: main render) <code>&lt;= 2.5 s</code>, <strong>INP</strong> (Interaction to Next Paint: input delay) <code>&lt;= 200 ms</code>, and <strong>CLS</strong> (layout shift) <code>&lt;= 0.1</code>.</li><li><strong>Check sample size:</strong> run a two-proportion z-test because tiny samples swing wildly. Flipping a coin 16 times and seeing 9 heads is easy luck, whereas larger samples reveal real shifts.</li></ol>
+<p>On the 14-day sample dataset, completion rises from <code>44.0%</code> (<code>176/400</code>) to <code>55.0%</code> (<code>231/420</code>), or <code>+11.0 pp</code> (percentage points), with <code>z = 3.15</code>, <code>p = 0.0016</code>. Field p75 scores all hit Good: LCP <code>3.6 s</code> to <code>1.8 s</code>, INP <code>290 ms</code> to <code>120 ms</code>, CLS <code>0.24</code> to <code>0.03</code>.</p>
+<p>In a two-proportion z-test, <code>z</code> measures the gap in standard errors, and <code>p</code> is the chance of seeing a gap at least that big by luck if nothing changed. When <code>p &lt; 0.05</code> on an adequate sample (for example, at least 50 sessions per side), fluke risk stays under 5%. Open the workbench Section 2 calculator below to enter your four counts.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: shipping Friday night and claiming victory Sunday.</strong> Sixteen sessions per side can swing 12.5 pp by chance (<code>7/16</code> to <code>9/16</code> gives <code>p = 0.4795</code>, unreliable) with weekend skew. Distrust reports hiding dates or sample size N: share dates, raw counts, and pp, and pair low-traffic apps with a 5-user live test.</p></div>
+
+<h3>Decision table: when to use what</h3>
+<table><thead><tr><th>Decision</th><th>Option A</th><th>Option B</th><th>When to pick which</th></tr></thead><tbody><tr><td><strong>Hosting</strong></td><td>Static export</td><td>Docker standalone on VPS</td><td>Pick static for docs. Pick Docker for SSR, API, or auth.</td></tr><tr><td><strong>Cloudflare</strong></td><td>Bypass HTML, <code>immutable</code> chunks</td><td>Edge-cached public page</td><td>Bypass interactive flows. Edge-cache read-only pages and purge per deploy.</td></tr><tr><td><strong>Speed</strong></td><td>Lab (Lighthouse)</td><td>Field (RUM: real users, p75)</td><td>Run lab before ship. Read real-user p75 after ship.</td></tr><tr><td><strong>UX proof</strong></td><td>5-user live test</td><td>14-day funnel log</td><td>Use 5-user test under ~100 visits/wk. Use 14-day funnel with volume.</td></tr></tbody></table>
+
+<h3>Interactive workbench</h3>
+<div class="link-card codelab"><span class="lc-ico">🛠️</span><span class="lc-body"><span class="lc-title"><a href="/tai-lieu/uxui/uxui-12-4-dung-do.html?lang=en">Open the 12.4 Build, Ship and Measure Workbench</a></span><span class="lc-sub">Toggle broken vs fixed releases, simulate Cloudflare deploys, and check significance.</span><ul><li>Pick <strong>Broken release</strong> on dark mode to see contrast under 4.5:1, then click <strong>Simulate deploy v2</strong> for a stale-chunk 404.</li><li>Fix tokens, button (&gt;= 44 px), reserved slots, and Cloudflare headers to pass all 5 gates.</li><li>Compare N=16 vs N=400 in the calculator, then run the auto-graded 5-gate check.</li></ul></span></div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice lab (35 minutes): ship your capstone flow and record a baseline</strong></p>
+<p>Finish this lab with a commit-tagged Docker image running locally, verified cache headers, and a release note for <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-5-tong-ket">Lesson 12.5</a>.</p><ol><li><strong>UI gate (10 min):</strong> audit both themes, walk through with Tab, and run the snippet below in Console at 390 px to verify zero overflow and button height.</li><li><strong>Docker and headers (10 min):</strong> fill each <code>___</code> blank to tag your image from Git, run the container, and <code>curl -I</code> health, hashed chunks, and checkout HTML behind Cloudflare.</li><li><strong>Speed baseline (10 min):</strong> run Lighthouse Mobile (4x CPU) on old vs new branches to log LCP, CLS, and TBT, then check INP via RUM or DevTools Performance.</li><li><strong>Release note (5 min):</strong> save commit SHA, image tag, rollback command, and before/after table for the review lesson.</li></ol>
+<pre><code class="language-bash">SHA=$(___)
+docker build -t capstone:$SHA .
+docker run -d --name capstone -p 3000:3000 capstone:$SHA
+
+curl -I http://127.0.0.1:3000/api/health       # status ___ and Cache-Control: ___
+curl -I http://127.0.0.1:3000/_next/static/... # directive ___
+curl -I https://your-domain.example/checkout   # never return ___</code></pre>
+<pre><code class="language-js">// Paste into Console at 390 px to measure
+const noOverflow = document.documentElement.scrollWidth &lt;= document.documentElement.clientWidth;
+const btnHeight = Math.round(document.querySelector('button[type="submit"]')?.getBoundingClientRect().height ?? 0);
+console.log({ noOverflow, btnHeight });</code></pre>
+<p><strong>Done when:</strong> <code>/api/health</code> passes, Console prints <code>noOverflow: true</code> at 390 px, and DevTools logs zero 404s. Primary buttons are &gt;= 44 px with WCAG AA contrast in both themes, and your note logs dates, N, and before/after numbers.</p></div>
+
+<details><summary>Hint 1: a question back</summary><p>To roll back without rebuilding, which ID comes from Git? Between HTML changing every deploy, hashed JS files, and a health route, which one belongs in long-term cache? When Lighthouse only measures page load, where do you measure interaction delay?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Fetch the short Git commit hash for your image tag and keep the prior tag to roll back. Match <code>curl -I</code> to Step 2: health succeeds with no cache, hashed chunks cache long-term, and HTML skips Cloudflare cache. Run Lighthouse Mobile (4x CPU), then interact in DevTools Performance.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>First blank: <code>git rev-parse --short HEAD</code>. Expect <code>200</code> + <code>Cache-Control: no-store</code> on <code>/api/health</code>; <code>public, max-age=31536000, immutable</code> on <code>/_next/static/*</code>; never <code>cf-cache-status: HIT</code> on <code>/checkout</code>. Hardest part: run Lighthouse Mobile 4x CPU for LCP, CLS, TBT (Total Blocking Time), interact in Performance (or RUM) for INP, and save <code>docker rm -f capstone &amp;&amp; docker run -d --name capstone -p 3000:3000 capstone:&lt;prev-SHA&gt;</code>.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><pre><code class="language-bash">SHA=$(git rev-parse --short HEAD)
+docker build -t capstone:$SHA .
+docker run -d --name capstone -p 3000:3000 capstone:$SHA
+curl -I http://127.0.0.1:3000/api/health # 200 OK, Cache-Control: no-store
+curl -I http://127.0.0.1:3000/_next/static/chunks/app-8f3c.js # replace with a real chunk (Network tab or .next/static/chunks): public, max-age=31536000, immutable
+curl -I https://your-domain.example/checkout # cf-cache-status: BYPASS
+# Note (Apr 6–19 vs Apr 20–May 3, 2026): SHA a1b2c3, capstone:a1b2c3 | Rollback: docker rm -f capstone &amp;&amp; docker run -d --name capstone -p 3000:3000 capstone:9e8d7c
+# UI 390px: noOverflow=true, btnHeight=44, 0 404s, WCAG AA light/dark pass
+# N=400 vs 420: 176/400 -&gt; 231/420 (+11.0 pp) | LCP 3.6-&gt;1.8s, CLS 0.24-&gt;0.03, INP 290-&gt;120ms</code></pre><p>These commands and sample note satisfy every check in Done when.</p></details>
+
+<details><summary>Numbers for the curious</summary>
+<p>Raw colors vs semantic tokens:</p>
+<div class="out">Pre-ship token gate (WCAG 2.2 AA: &gt;= 4.5:1 text, &gt;= 3.0:1 input/state border)
+BEFORE (hardcoded classes, dark surface #1c2225):
+  text-gray-500 on #1c2225        3.33:1  FAIL (&lt; 4.5:1)
+  input border #374151            1.56:1  FAIL (&lt; 3.0:1)
+  btn text #ffffff on #16a34a     3.30:1  FAIL (&lt; 4.5:1)
+AFTER (semantic tokens, light #ffffff / dark #1c2225):
+  --ink-muted light on #ffffff    7.02:1  PASS
+  --ink-muted dark  on #1c2225    7.45:1  PASS
+  --border (input) light          3.82:1  PASS
+  --border (input) dark           3.57:1  PASS
+  --accent-fg #ffffff on #0f6e56  6.20:1  PASS
+  --accent-fg #14181a on #6fd0ae  9.62:1  PASS</div>
+<p>Cloudflare <code>Cache-Control</code> audit:</p>
+<div class="out">BEFORE (blanket Cloudflare Cache Everything):
+  /checkout                        FAIL  HTML cached at CDN -&gt; stale chunk 404 after deploy
+  /_next/static/chunks/app-8f3c.js WARN  missing immutable 1-year cache on hashed asset
+  /api/health                      FAIL  dynamic API response must use no-store
+  -&gt; issues found: 3
+AFTER (split policy: bypass HTML/API, immutable hashed chunks):
+  /checkout                        PASS  always revalidated -&gt; matches current container
+  /_next/static/chunks/app-8f3c.js PASS  cached 1 year safely (filename has content hash)
+  /api/health                      PASS  never cached by proxy or browser
+  -&gt; issues found: 0</div>
+<p>14-day funnel, weekend sample, and p75 CWV:</p>
+<div class="out">Sample capstone dataset: 14-day before vs 14-day after (Mon-Sun x2)
+  Completion rate:  44.0% (176/400) -&gt; 55.0% (231/420)  [+11.0 pp]
+  Two-prop z-test:  z = 3.15, p = 0.0016  -&gt; clear signal (p &lt; 0.05)
+A +12.5 pp jump on a tiny weekend sample (16 vs 16 sessions):
+  Completion rate:  43.8% (7/16) -&gt; 56.3% (9/16)  [+12.5 pp]
+  Two-prop z-test:  z = 0.71, p = 0.4795  -&gt; not reliable yet (wait for more data)
+Core Web Vitals (p75 vs web.dev Good thresholds):
+  LCP (p75)    3.6 s -&gt;  1.8 s  (target &lt;= 2.5 s )  GOOD
+  INP (p75)   290 ms -&gt; 120 ms  (target &lt;= 200 ms)  GOOD
+  CLS (p75)     0.24 -&gt;   0.03  (target &lt;= 0.10  )  GOOD</div>
+</details>
+
+<h3>At work: questions reviewers and interviewers ask</h3>
+<p><strong>Tech lead:</strong> "Why did buttons break right after deploying behind Cloudflare?"<br>
+<strong>Good answer:</strong> "Cached HTML requested deleted JS chunks and hit 404s. We bypassed HTML and API cache, kept 1-year <code>immutable</code> on <code>/_next/static/*</code>, and protected open tabs with prior chunks or <code>deploymentId</code>."</p>
+<p><strong>Interviewer:</strong> "How did you prove the redesign worked?"<br>
+<strong>Good answer:</strong> "I compared two matched 14-day windows on identical funnel events, ran a two-proportion test, and verified p75 LCP, INP, and CLS stayed Good."</p>
+<p><strong>PR or standup sentence:</strong> "Shipped redesigned checkout as <code>capstone:a1b2c3</code> behind Cloudflare with HTML bypass verified. Lighthouse Mobile lab LCP dropped from 3.6 s to 1.8 s and CLS to 0.03. Field p75 CWV and 14-day funnel results follow Monday."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid"><div class="kv"><span class="k">standalone build</span><span class="v">Minimal Next.js runtime bundle for small Docker images.</span></div><div class="kv"><span class="k">immutable asset</span><span class="v">Content-hashed static file safe to cache for 1 year.</span></div><div class="kv"><span class="k">stale-chunk 404</span><span class="v">Crash when cached HTML or an open tab requests chunk hashes removed by a new deploy.</span></div><div class="kv"><span class="k">rollback tag</span><span class="v">Versioned Docker image tag kept on the VPS for quick recovery.</span></div><div class="kv"><span class="k">p75 Core Web Vitals</span><span class="v">75th percentile of real-user LCP (main content render), INP (input latency), and CLS (layout shift).</span></div><div class="kv"><span class="k">percentage points (pp)</span><span class="v">Direct difference between two rates (44% to 55% is +11 pp).</span></div></div>
+
+<h3>📌 Summary</h3><ul><li>Check WCAG AA contrast in both themes (text <code>&gt;= 4.5:1</code>, control borders <code>&gt;= 3:1</code>), buttons <code>&gt;= 44 px</code>, and zero overflow at <code>390 px</code>.</li><li>Ship Next.js standalone in Docker tagged by Git SHA with <code>.dockerignore</code>, <code>--chown=app:app</code>, <code>/api/health</code>, and the prior tag for rollback.</li><li>Behind Cloudflare, bypass interactive HTML/API cache, cache <code>/_next/static/*</code> 1 yr <code>immutable</code>, and protect open tabs with prior chunks or <code>deploymentId</code>.</li><li>Compare matched 7- or 14-day windows on identical events, report raw counts, check sample size, and verify p75 CWV.</li></ul>
+
+<a class="link-card" href="https://nextjs.org/docs" target="_blank" rel="noopener"><span class="lc-ico">📘</span><span class="lc-body"><span class="lc-title">Next.js, Docker, Cloudflare Docs (nextjs.org, docs.docker.com, developers.cloudflare.com)</span><span class="lc-sub">Standalone builds, healthchecks, Cache Rules, Full (strict) TLS</span></span></a>
+<a class="link-card" href="https://web.dev/" target="_blank" rel="noopener"><span class="lc-ico">📗</span><span class="lc-body"><span class="lc-title">web.dev and W3C WAI (web.dev, w3.org)</span><span class="lc-sub">Official Core Web Vitals thresholds and WCAG 2.2 criteria</span></span></a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-5-tong-ket" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Lesson 12.5: Review and portfolio case study</span><span class="lc-sub">Turn your before/after release log into a case study</span></span><span class="lc-cta">Open lesson</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/nextjs/learn?lessonSlug=nextjs-20-4-vps-stale-build" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Next.js 20.4: Deploying to a VPS and stale-build bugs</span><span class="lc-sub">Server deploys and asset mismatch debugging</span></span><span class="lc-cta">Open lesson</span></a>

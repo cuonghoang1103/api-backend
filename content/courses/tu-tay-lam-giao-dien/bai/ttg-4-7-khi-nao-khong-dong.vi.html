@@ -1,0 +1,321 @@
+<span class="eyebrow">Chương 4 · Bài 4.7</span>
+<h2>Khi nào không cho động</h2>
+<p class="lead">Xong bài này, bạn sẽ có hộp việc hằng ngày do chính tay bạn gỡ chuyển động thừa, rút gọn thao tác lặp và bọc rào <code>prefers-reduced-motion</code> ở cả CSS lẫn JavaScript.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong/mau.html" target="_blank" rel="noopener">Hộp việc hôm nay</a>, bấm vài ô tích, bật <strong>So bản cũ</strong>, đổi đơn và bật <strong>Giảm động</strong>. Ghi ra giấy ba câu đoán bằng mắt trước khi đọc tiếp:</p>
+<ol>
+  <li>Khi đổi đơn, khung chi tiết bên phải trượt bao nhiêu điểm ảnh: hơn chục, năm chục hay gần một trăm?</li>
+  <li>Bấm ô tích ở mẫu rồi bật <strong>So bản cũ</strong> bấm lại, mẫu nhanh gấp mấy lần bản cũ: hai, gần năm hay hơn mười lần?</li>
+  <li>Bật <strong>Giảm động</strong> rồi đổi đơn, khung chi tiết mờ dần trong bao lâu: hơn một trăm mili giây, nửa giây hay gần một giây?</li>
+</ol>
+<p>Giữ tờ giấy lại, cuối bài mình đối chiếu.</p>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1 · Đứng yên</span><span class="lz-t">Nhãn và hàng rê chuột</span><span class="lz-d">Nhãn cố định nằm yên để không kéo mắt khỏi danh sách.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2 · Thao tác lặp</span><span class="lz-t">Ô tích và thẻ lọc</span><span class="lz-d">Nút bấm nhiều chỉ đổi màu tại chỗ, không xoay hay nảy.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3 · Dẫn mắt</span><span class="lz-t">Khung chi tiết</span><span class="lz-d">Cả trang giữ một bước trượt ngắn khi bạn đổi đơn.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4 · Rào an toàn</span><span class="lz-t">CSS và JS giảm động</span><span class="lz-d">Khi máy giảm động hay thẻ ẩn, khung mờ tại chỗ và hẹn giờ dừng.</span></div>
+</div>
+<p>Tải <a href="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong/bat-dau.html" target="_blank" rel="noopener">bat-dau.html</a> về máy: tệp có sẵn HTML, dữ liệu mẫu, màu sáng tối và CSS cũ ở trên <code>/* Your code starts here */</code>. Cần ôn <code>transition</code>, bạn xem <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Bài 12.2 Nền tảng Web</a>.</p>
+
+<h3>Bước 1: gỡ chuyển động trang trí bằng bốn câu hỏi</h3>
+<p>Trước khi cho một thứ cử động, bạn hỏi bốn câu: nó có giải thích thay đổi, dẫn mắt, xác nhận cú bấm, và lặp nhiều vẫn dễ chịu không? Chấm tròn phập phồng, nhãn nhấp nhô và hàng nhảy lúc rê chuột trượt sạch bốn câu này, giống người ngồi cạnh cứ hai giây lại vỗ vai bạn chỉ để nhắc họ còn đó. Xong bước này, chấm và nhãn đứng im, hàng việc không nhô lên khi bạn rê chuột.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong/buoc-1.webp" width="1120" height="790" loading="lazy" alt="Hộp việc sau bước 1 với ô đầu tiên của dải khung hình chỉ còn một chấm xanh đứng yên"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút dưới dòng <code>/* Your code starts here */</code>. Dùng <code>animation</code> tắt vòng lặp trên chấm trạng thái và nhãn chờ. Với hàng việc lúc rê chuột, dùng <code>transform</code> và <code>box-shadow</code> giữ hàng nằm yên.</p>
+<pre><code>/* Step 1: Stop decorative loops and hover jumps */
+.live-dot,
+.new-tag {
+  animation: ___;
+}
+
+.task-row:hover {
+  transform: ___;
+  box-shadow: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> chấm xanh và nhãn đứng im, rê qua các hàng không nhảy lên, và ô đầu dưới đáy chỉ còn một chấm xanh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Chấm tròn phập phồng sau giây thứ ba có cho bạn thêm tin mới nào không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Mỗi thuộc tính đều có một từ khoá nghĩa là không có gì cả, bạn tra giá trị mặc định tắt hiệu ứng của chúng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>animation: none</code> cho <code>.live-dot, .new-tag</code>, rồi <code>transform: none</code> và <code>box-shadow: none</code> cho <code>.task-row:hover</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>/* Step 1: Stop decorative loops and hover jumps */
+.live-dot,
+.new-tag {
+  animation: none; /* ambient badges should never compete with reading */
+}
+
+.task-row:hover {
+  transform: none; /* keep the list steady while scanning */
+  box-shadow: none;
+}</code></pre><p>Hàng việc vẫn giữ lớp đổi nền nhạt có sẵn để báo vị trí con trỏ mà chữ không rung.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá tạm <code>transform: none</code> rồi lướt chuột dọc danh sách. Từng hàng nhô lên 4 điểm ảnh làm mắt khó dò; xem xong đặt lại.</p>
+
+<h3>Bước 2: làm nhẹ thao tác lặp trăm lần một ngày</h3>
+<p>Ô tích và thẻ lọc bị bấm cả trăm lần mỗi ca, nhưng bản đầu lại xoay nửa vòng mới dừng. Nút bấm lặp hằng ngày phải giống công tắc đèn: bấm là đèn sáng ngay, không ai chờ bóng đèn ấm dần nửa giây. Xong bước này, bạn bấm ô tích là màu đổi ngay tại chỗ.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong/buoc-2.webp" width="1120" height="790" loading="lazy" alt="Hộp việc sau bước 2 với ô đánh dấu ở dải khung hình chỉ còn hai ô xanh chồng sát nhau"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Trên <code>.check-btn</code> và <code>.tab-btn</code>, đặt <code>transition-property</code> cho các màu cần đổi và chọn <code>transition-duration</code> thật gọn. Ở trạng thái chọn, dùng <code>transform</code> bỏ xoay và nảy. Với <code>.task-row</code>, đặt <code>transition-property</code> và <code>transition-duration</code> tương tự.</p>
+<pre><code>/* Step 2: Make 100x-a-day controls crisp and color-only */
+.check-btn,
+.tab-btn {
+  transition-property: ___;
+  transition-duration: ___;
+  transition-timing-function: ease-out;
+}
+
+.check-btn[aria-checked="true"],
+.tab-btn[aria-selected="true"] {
+  transform: ___;
+}
+
+.task-row {
+  transition-property: ___;
+  transition-duration: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> bấm liền ba ô tích thấy màu đổi tại chỗ không xoay, và ô thứ hai dưới đáy còn hai hình xanh chồng sát.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Tích trăm việc một ngày, bạn muốn màu đổi ngay dưới tay hay chờ ô vuông xoay nửa vòng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nghĩ xem khi tích một ô hay lướt qua một hàng, thứ gì cần đổi màu và thứ gì không được nhúc nhích. Giữ hai nút bấm nhiều nhất thật nhanh để không bị trễ tay, hàng việc chậm hơn ô tích một chút, và bỏ biến hình ở trạng thái đang chọn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>transition-property: background-color, border-color, color</code> và <code>transition-duration: 90ms</code> cho <code>.check-btn, .tab-btn</code>; <code>transform: none</code> ở trạng thái chọn; <code>transition-property: background-color, border-color</code> và <code>transition-duration: 100ms</code> cho <code>.task-row</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>/* Step 2: Make 100x-a-day controls crisp and color-only */
+.check-btn,
+.tab-btn {
+  transition-property: background-color, border-color, color;
+  transition-duration: 90ms; /* under 100ms feels immediate on repeated clicks */
+  transition-timing-function: ease-out;
+}
+
+.check-btn[aria-checked="true"],
+.tab-btn[aria-selected="true"] {
+  transform: none; /* remove the 180deg spin and tab lift */
+}
+
+.task-row {
+  transition-property: background-color, border-color;
+  transition-duration: 100ms;
+}</code></pre><p>Dưới ngưỡng 100 ms, thao tác lặp lại không tạo cảm giác trễ tay.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>transition-duration</code> của <code>.check-btn</code> lên <code>500ms</code> rồi bấm ba hàng liền. Tay sang hàng ba mà hàng một mới tô xong; thử xong trả lại.</p>
+
+<div class="pitfall co-tieu-de">
+  <p><strong>Bẫy: viết <code>transition: all</code> trên nút lặp hằng ngày.</strong> Nó kéo theo cả biến hình và vòng sáng <code>outline</code> lúc bấm Tab làm nút trễ nhịp. Bạn hãy ghi rõ từng thuộc tính màu cần chuyển.</p>
+</div>
+
+<h3>Bước 3: giữ một chuyển động dẫn mắt và thu ngắn quãng đường</h3>
+<p>Khi đổi đơn, khung chi tiết thay toàn bộ nội dung nên một bước trượt ngắn giúp mắt nhận ra khung mới. Bản đầu bay xa kèm thu phóng dễ gây chóng mặt (khó chịu tiền đình, tiếng Anh là vestibular discomfort). Hãy hình dung bạn nhích cuốn sổ qua bàn một đốt ngón tay, thay vì ném nó bay ngang bàn.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong/buoc-3.webp" width="1120" height="790" loading="lazy" alt="Hộp việc sau bước 3 với ô Khung chi tiết ở dải khung hình gồm năm hình xanh khít nhau trượt ngắn"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Ở <code>.detail-panel</code> lúc đóng, dùng <code>transform</code> dịch ngang ngắn và bỏ thu phóng. Đặt <code>transition-duration</code> đủ thấy hướng cùng <code>transition-timing-function</code> chậm dần không bật lùi. Trên <code>.detail-panel.is-open</code>, dùng <code>transform</code> đưa khung về điểm gốc.</p>
+<pre><code>/* Step 3: Restrain the detail panel to a short glide without zoom */
+.detail-panel {
+  transform: ___;
+  transition-property: transform, opacity;
+  transition-duration: ___;
+  transition-timing-function: ___;
+}
+
+.detail-panel.is-open {
+  transform: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> đổi hai đơn thấy khung nhích nhẹ không co giãn, và ô thứ ba dưới đáy thành năm hình xanh khít nhau.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khung chi tiết chỉ cần báo nhẹ nội dung mới vừa mở, nó có cần bay xa kèm thu phóng không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng dịch ngang rất ngắn lúc đóng và bỏ thu phóng. Chọn thời lượng gọn với đường cong chậm dần mượt như Bài 4.2, rồi trả về mốc không lúc mở.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>transform: translateX(12px)</code>, <code>transition-duration: 200ms</code>, <code>transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1)</code>, và <code>transform: translateX(0)</code> lúc mở.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>/* Step 3: Restrain the detail panel to a short glide without zoom */
+.detail-panel {
+  transform: translateX(12px); /* short spatial cue avoids vestibular discomfort */
+  transition-property: transform, opacity;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); /* smooth deceleration, no overshoot */
+}
+
+.detail-panel.is-open {
+  transform: translateX(0);
+}</code></pre><p>Bước trượt ngắn đủ báo thay đổi mà không tạo cảm giác vật thể lao tới mắt.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi giá trị vừa điền thành <code>translateX(120px) scale(0.85)</code> rồi đổi ba đơn liền. Nửa phải co giãn làm mắt nhanh mệt; xong thì trả lại.</p>
+
+<h3>Bước 4: tôn trọng người dễ chóng mặt với prefers-reduced-motion</h3>
+<p>Người dễ chóng mặt thường bật chế độ giảm chuyển động trên máy, và trình duyệt báo qua <code>prefers-reduced-motion</code> (xem thêm ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>). Chế độ này giống toa tàu yên tĩnh: bạn không tắt đèn, chỉ dừng loa to và xe đẩy. Xong bước này, khi bật giảm động, khung chi tiết chỉ mờ dần mà không trượt.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong/buoc-4.webp" width="1120" height="790" loading="lazy" alt="Hộp việc sau bước 4 với ô Khi giảm động chuyển thành ba lớp xanh mờ dần đứng yên tại chỗ"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Mở khối <code>@media</code> kiểm tra chế độ giảm động. Trên <code>.detail-panel</code>, dùng <code>transform</code> tắt dịch chuyển và đặt <code>transition-property</code> chỉ giữ độ mờ. Chọn <code>transition-duration</code> vừa mắt cho khung, rồi hạ <code>transition-duration</code> của ba nút lặp xuống sát không.</p>
+<pre><code>/* Step 4: Respect prefers-reduced-motion with cross-fade instead of travel */
+@media (___) {
+  .detail-panel {
+    transform: ___;
+    transition-property: ___;
+    transition-duration: ___;
+  }
+
+  .check-btn,
+  .tab-btn,
+  .task-row {
+    transition-duration: ___;
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> bật <strong>Giảm động</strong> rồi chọn đơn khác thấy khung mờ dần tại chỗ, và ô thứ tư không còn mũi tên cam.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Với người dễ chóng mặt, khung bật lên chớp nhoáng hay mờ dần êm ái tại chỗ dễ chịu hơn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hỏi hệ điều hành có đang chọn giảm động không. Bên trong tắt dịch chuyển vị trí và chỉ giữ độ trong suốt trong nhịp vừa mắt, còn nút lặp hạ sát không nhưng vẫn dương.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Dùng <code>prefers-reduced-motion: reduce</code>; trên <code>.detail-panel</code> đặt <code>transform: none</code>, <code>transition-property: opacity</code>, <code>transition-duration: 120ms</code>; ba nút lặp đặt <code>transition-duration: 0.01ms</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>/* Step 4: Respect prefers-reduced-motion with cross-fade instead of travel */
+@media (prefers-reduced-motion: reduce) {
+  .detail-panel {
+    transform: none; /* remove spatial travel, keep gentle opacity feedback */
+    transition-property: opacity;
+    transition-duration: 120ms;
+  }
+
+  .check-btn,
+  .tab-btn,
+  .task-row {
+    transition-duration: 0.01ms; /* effectively instant while still firing transitionend */
+  }
+}</code></pre><p>Dùng <code>0.01ms</code> thay vì <code>0s</code> để các bộ lắng nghe <code>transitionend</code> vẫn chạy bình thường.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá tạm <code>transform: none</code> và <code>transition-property: opacity</code> trong <code>@media</code>, bật <strong>Giảm động</strong> rồi đổi đơn. Khung lại nhích ngang; xem xong đặt lại.</p>
+
+<div class="pitfall co-tieu-de">
+  <p><strong>Bẫy: hiểu "giảm chuyển động" là "tắt sạch mọi phản hồi".</strong> Đặt <code>transition: none !important</code> cả trang làm khung giật cục và dễ làm kẹt đoạn mã đang chờ hiệu ứng chạy xong. Thứ gây chóng mặt là dịch chuyển lớn và thu phóng, không phải mờ dần tại chỗ.</p>
+</div>
+
+<h3>Bước 5: chốt lớp JavaScript khi giảm động hoặc ẩn tab</h3>
+<p>Nút <strong>Chạy lại</strong> dùng hẹn giờ JavaScript, nên khi máy bật giảm động hoặc sang thẻ khác thì mã phải dừng ngay để khỏi chạy ngầm tốn pin. Lớp chốt này giống công tắc tự ngắt của ấm đun nước: nhấc ấm khỏi đế là điện ngắt liền.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong/buoc-5.webp" width="1120" height="790" loading="lazy" alt="Hộp việc hoàn chỉnh sau bước 5 với cả năm ô trên dải khung hình đều chuyển sang màu xanh êm"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút trong <code>&lt;script id="bai-lam"&gt;</code> dưới <code>/* Your JS starts here */</code>. Trong <code>canRunMotion</code>, cờ <code>matches</code> của <code>reducedMotionQuery</code> báo máy đang bật giảm động. Cờ <code>hidden</code> của <code>document</code> báo thẻ trình duyệt đang ẩn. Hãy điền logic để hàm chỉ trả về đúng khi cả hai cờ đều tắt. Khi sự kiện <code>visibilitychange</code> chạy, hãy kiểm điều kiện để gọi <code>window.stopDemo</code> dừng hẹn giờ.</p>
+<pre><code>/* Step 5: Guard scripted motion for reduced motion, hidden tabs, and page exit */
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function canRunMotion() {
+  return ___reducedMotionQuery.matches ___ ___document.hidden;
+}
+
+window.canRunMotion = canRunMotion;
+
+document.addEventListener('visibilitychange', () =&gt; {
+  if (___ &amp;&amp; window.stopDemo) {
+    window.stopDemo();
+  }
+});
+
+window.addEventListener('pagehide', () =&gt; {
+  if (window.stopDemo) {
+    window.stopDemo();
+  }
+});</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 5.6 và Bài 7.7:</strong> <code>window.matchMedia</code> đọc cùng điều kiện <code>prefers-reduced-motion</code> với CSS (Bài 5.6). Sự kiện <code>pagehide</code> chạy khi người dùng rời hoặc đóng trang để xoá các hẹn giờ còn treo (Bài 7.7).</p></div>
+<p><strong>Đúng rồi khi:</strong> tải lại trang thấy ô cuối dưới đáy đổi thành ký hiệu tạm dừng màu xanh, và bật <code>prefers-reduced-motion: reduce</code> trong tab Rendering của DevTools khiến <strong>Chạy lại</strong> đổi đơn ngay lập tức.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi người dùng bật giảm động hoặc sang thẻ khác, hẹn giờ tự chạy có nên chạy ngầm nữa không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chuyển động chỉ được chạy khi máy không bật giảm động và thẻ không bị ẩn, nên bạn phủ định từng cờ rồi nối bằng phép và. Trong bộ nghe sự kiện, khi hàm trả về sai thì gọi hàm dừng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Viết <code>return !reducedMotionQuery.matches &amp;&amp; !document.hidden;</code>, rồi đặt điều kiện <code>!canRunMotion()</code> trong bộ nghe <code>visibilitychange</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>/* Step 5: Guard scripted motion for reduced motion, hidden tabs, and page exit */
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function canRunMotion() {
+  return !reducedMotionQuery.matches &amp;&amp; !document.hidden;
+}
+
+window.canRunMotion = canRunMotion;
+
+document.addEventListener('visibilitychange', () =&gt; {
+  if (!canRunMotion() &amp;&amp; window.stopDemo) {
+    window.stopDemo();
+  }
+});
+
+window.addEventListener('pagehide', () =&gt; {
+  if (window.stopDemo) {
+    window.stopDemo();
+  }
+});</code></pre><p>Hàm <code>matchMedia</code> giúp JavaScript nghe cùng cài đặt với CSS, còn hai sự kiện dọn sạch hẹn giờ ngay khi rời thẻ hoặc đóng trang.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> cho <code>canRunMotion</code> trả về <code>true</code>, bật giảm động trong DevTools rồi bấm <strong>Chạy lại</strong>. Hẹn giờ vẫn tự tích; xem xong trả lại rồi bấm <strong>So bản cũ</strong>.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body"><span class="lc-title">Mô phỏng bài 4.7: kéo thử, tìm 7 lỗi và tự chấm</span><span class="lc-sub">Thử thời lượng, quãng trượt và giảm động</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Đáp án ba câu đoán đầu bài:</p>
+<ol>
+  <li><strong>Quãng trượt khung chi tiết:</strong> đúng <strong>12 px</strong>, ngắn hơn 87,5% so với 96 px bản cũ.</li>
+  <li><strong>Ô đánh dấu:</strong> <strong>90 ms</strong> so với <strong>420 ms</strong> bản cũ, nhanh gấp <strong>4,7 lần</strong>.</li>
+  <li><strong>Khi bật Giảm động:</strong> khung mờ tại chỗ <strong>120 ms</strong>, nút lặp <strong>0,01 ms</strong>.</li>
+</ol>
+<p>Bảng số đo của mẫu (xem thêm ngân sách chuyển động ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">Bài 5.7</a>):</p>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo mẫu</th><th>Vì sao chọn</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Chấm và nhãn chờ</td><td><code>animation: none</code></td><td>Trượt bốn câu hỏi, đứng yên để dễ đọc.</td></tr>
+    <tr><td>Ô tích, thẻ lọc</td><td>90 ms, <code>ease-out</code>, chỉ màu</td><td>Dưới 100 ms nên bấm trăm lần vẫn tức thì.</td></tr>
+    <tr><td>Hàng việc</td><td>100 ms, không nhảy hover</td><td>Báo con trỏ êm mà không làm danh sách rung.</td></tr>
+    <tr><td>Khung chi tiết</td><td>Trượt 12 px, 200 ms</td><td>Đủ dẫn mắt, ngắn gọn, không thu phóng.</td></tr>
+    <tr><td>Rào giảm động</td><td>Mờ 120 ms, nút 0,01 ms, <code>matchMedia</code></td><td>Bỏ dịch chuyển và dừng khi ẩn thẻ.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Vòng lặp trang trí chạy vô hạn: bản cũ có 2 vòng, bản xấu có 3 vòng, bản sau khi gỡ còn 0 vòng.
+Thời lượng ô đánh dấu: giảm từ 420 ms xuống 90 ms, ngắn hơn 78,6% và chạy nhanh gấp 4,7 lần bản cũ.
+Cộng dồn thời gian hiệu ứng còn đang chạy qua 100 lần tích: bản cũ 42,0 giây, bản sau còn 9,0 giây (giảm 33,0 giây hiệu ứng chạy kéo dài mỗi trăm lần bấm).
+Khung chi tiết: quãng trượt giảm từ 96 px xuống 12 px (ít hơn 87,5%), thời lượng từ 640 ms xuống 200 ms, bỏ hẳn thu phóng.
+Khi bật chế độ giảm chuyển động: khung chi tiết mờ dần tại chỗ trong 120 ms, nút lặp lại dùng 0,01 ms.
+Tương phản nền sáng: chữ chính đạt 16,21 lần, chữ phụ đạt 6,85 lần, nút nhấn đạt 7,18 lần (đều đạt chuẩn AA).
+Tương phản nền tối: chữ chính đạt 14,35 lần, chữ phụ đạt 6,99 lần, nút nhấn đạt 8,99 lần (đều đạt chuẩn AA).
+Nút chính ở bản xấu (chữ trắng trên nền xanh chói): chỉ đạt 2,28 lần, trượt chuẩn AA.</div></details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và tự tìm <strong>7 lỗi trong 5 phút</strong> trước khi mở đáp án.</p>
+<details><summary>Đáp án 7 lỗi ở phiên bản xấu</summary><ol>
+  <li><strong>Chấm trạng thái và nhãn số việc chờ (lỗi 1):</strong> phập phồng và nhấp nhô vô hạn gây phân tán mắt.</li>
+  <li><strong>Ba thẻ lọc (lỗi 2):</strong> nảy trong 480 ms quá đà làm chậm thao tác lọc.</li>
+  <li><strong>Ô đánh dấu (lỗi 3):</strong> xoay 180 độ và phình to trong 460 ms mỗi lần bấm.</li>
+  <li><strong>Hàng việc (lỗi 4):</strong> nhảy lên 5 px kèm bóng dày khi rê chuột.</li>
+  <li><strong>Khung chi tiết (lỗi 5):</strong> bay xa 120 px kèm thu phóng từ 0,82 trong 680 ms.</li>
+  <li><strong>Nút Giảm động (lỗi 6):</strong> thiếu hẳn luật <code>@media (prefers-reduced-motion: reduce)</code>.</li>
+  <li><strong>Nút Đánh dấu xong (lỗi 7):</strong> phập phồng mãi và chữ trắng trên xanh chói chỉ đạt 2,28 lần, trượt AA.</li>
+</ol></details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Dán trọn tệp HTML vào mục 3 trên <a href="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong.html?lang=vi#tu-cham" target="_blank" rel="noopener">trang mô phỏng</a> để máy đo tám tiêu chí và chồng hình lên mẫu. Đạt 8 trên 8 rồi bạn mới so với <a href="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Bài làm chính (30 đến 45 phút, không dùng AI):</strong> đổi hộp việc sang bối cảnh của bạn và sửa ít nhất <strong>ba quyết định</strong> mà vẫn qua đủ 8 tiêu chí.</p>
+  <p>Giữ các lớp <code>.live-dot</code>, <code>.new-tag</code>, <code>.task-row</code>, <code>.check-btn</code>, <code>.tab-btn</code>, <code>.detail-panel</code>, <code>.is-open</code> và <code>window.canRunMotion</code>. Máy chấm cho bạn khá nhiều chỗ để chỉnh. Ô tích và thẻ lọc được chuyển màu tối đa 120 ms. Hàng việc được tối đa 140 ms. Cả ba không được dùng <code>transform</code> hay <code>all</code>. Khung chi tiết được trượt ngang hoặc dọc từ 4 đến 24 px và giữ nguyên kích thước. Thời lượng của khung nằm từ 140 đến 280 ms, với đường cong không bật lùi và không phải <code>linear</code>. Khi giảm động, khung mờ dần tối đa 200 ms. Các nút lặp được tối đa 10 ms. Màu sắc, bo góc và nội dung thì bạn tự chọn.</p>
+  <p><strong>Đạt khi:</strong> qua 8 trên 8 tiêu chí, không tràn ngang ở 390 và 1280 px, đạt AA hai nền, và viết <strong>nhật ký thiết kế</strong> ba dòng:</p>
+  <ol>
+    <li>Bạn chọn giữ và đổi những số nào?</li>
+    <li>Vì sao chọn vậy cho bối cảnh này?</li>
+    <li>Bạn bỏ hiệu ứng nào từng định giữ?</li>
+  </ol>
+  <p><em>Ví dụ:</em></p>
+  <ol>
+    <li>Mình đổi khung chi tiết sang <code>translateY(8px)</code> trong 170 ms và ô tích còn 60 ms cho bảng duyệt phòng.</li>
+    <li>Theo mắt mình, nhích dọc 8 px hợp luồng đọc từ trên xuống và 60 ms không làm khựng tay.</li>
+    <li>Mình bỏ chấm nhấp nháy ở mục sắp tới giờ vì nhìn một phút đã rối mắt.</li>
+  </ol>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Trong công cụ dùng hằng ngày, bạn quyết định chỗ nào cho động và chỗ nào đứng yên ra sao?"</p>
+<p><strong>Trả lời 30 giây:</strong> "Theo kinh nghiệm tự làm, mình soát bốn câu: chuyển động có giải thích thay đổi, dẫn mắt, xác nhận cú bấm và lặp trăm lần có mệt không. Ở hộp việc này, mình bỏ vòng lặp trang trí và rút ô tích từ 420 ms còn 90 ms đổi màu, giảm 33 giây hiệu ứng chạy mỗi trăm lần bấm. Mình giữ bước trượt 12 px trong 200 ms ở khung chi tiết để dẫn mắt, đánh đổi sự bắt mắt lấy cảm giác êm tay, và bọc <code>prefers-reduced-motion</code> ở cả CSS lẫn JS."</p>
+<p><strong>Tiếng Anh ngắn:</strong> "I check four questions: explain change, guide eyes, confirm clicks, and stay calm on repetition. I cut checkboxes from 420 ms to 90 ms, kept one 12 px glide, and guarded CSS and JS."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">truy vấn giảm chuyển động theo cài đặt hệ điều hành.</span></div>
+  <div class="kv"><span class="k">vestibular discomfort</span><span class="v">khó chịu tiền đình gây chóng mặt khi khối lớn trượt xa hay thu phóng.</span></div>
+  <div class="kv"><span class="k">cross-fade</span><span class="v">mờ dần tại chỗ thay cho dịch chuyển vị trí.</span></div>
+  <div class="kv"><span class="k">window.matchMedia</span><span class="v">hàm JavaScript đọc truy vấn phương tiện của CSS.</span></div>
+  <div class="kv"><span class="k">visibilitychange</span><span class="v">sự kiện báo thẻ vừa ẩn hoặc hiện để dừng hoạt ảnh.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Chỉ giữ chuyển động khi nó giải thích thay đổi, dẫn mắt hoặc xác nhận cú bấm mà không gây mệt khi lặp.</li>
+  <li>Thao tác lặp trăm lần mỗi ngày nên ở dưới 100 ms và chỉ đổi màu tại chỗ.</li>
+  <li>Luôn thu ngắn quãng trượt, bỏ thu phóng và bọc <code>prefers-reduced-motion</code> ở cả CSS lẫn JavaScript.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: prefers-reduced-motion</span><span class="lc-sub">Tài liệu cú pháp CSS tại developer.mozilla.org</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WAI: WCAG 2.1 Animation from Interactions (2.3.3)</span><span class="lc-sub">Chuẩn tiếp cận cho chuyển động tương tác tại w3.org</span></span>
+</a>

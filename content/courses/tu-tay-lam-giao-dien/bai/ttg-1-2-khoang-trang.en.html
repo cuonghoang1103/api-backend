@@ -1,0 +1,342 @@
+<span class="eyebrow">Chapter 1 · Lesson 1.2</span>
+<h2>White space and the 4/8 rhythm</h2>
+<p class="lead">By the end of this lesson you will have a calm schedule page that holds up in light and dark modes, from phones to desktops. You will not change colors, font sizes, or borders: all the clarity comes from white space with a steady rhythm.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-1-2-khoang-trang/mau.html" target="_blank" rel="noopener">November schedule model page</a> in a separate tab, wide and narrow. Leave DevTools closed, guess these three questions by eye, and jot your answers down for the end.</p>
+<ol>
+  <li>Roughly how many times wider is the gap between two major sections than the space directly below a section heading?</li>
+  <li>Inside one session card, which two lines of text sit closest together?</li>
+  <li>On the green button with the arrow, do the left padding next to the text and the right padding next to the arrow look equal?</li>
+</ol>
+
+<h3>Break the model into spacing layers</h3>
+<p>Instead of random pixel values, the page stacks white space into four clear layers from outside in.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Page frame</span><span class="lz-d">Pulls content off the window edges and separates the three big blocks cleanly.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Heading grouping</span><span class="lz-d">Locks titles to their subtitles and steps the action row below the intro text.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Cards and list</span><span class="lz-d">Separates cards cleanly, cushions text from borders, and pins every card footer.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Optical polish</span><span class="lz-d">Run a final visual check on spots where the math is right but the eye still feels off-balance.</span></div>
+</div>
+<p>Download the <a href="/tai-lieu/ttg/ttg-1-2-khoang-trang/bat-dau.html" target="_blank" rel="noopener">starter file</a> and open it in your browser. It already includes the HTML, light and dark colors, type, borders, and three-column grid (review <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a> or <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">CSS Grid</a> if needed; fonts and colors come in Lessons 1.3 and 1.4). Start at <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: set the 4/8 scale and open up the page</h3>
+<p>Picking spacing by mood leaves scattered odd numbers. Think of piano keys: pressing fixed keys instead of sliding freely keeps the whole piece in one rhythm. In interfaces, that keyboard is a spacing scale. After this step, the page centers cleanly and splits into three distinct sections.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-2-khoang-trang/buoc-1.webp" width="1120" height="900" loading="lazy" alt="Schedule page centered with generous outer margins and wide bands separating the three main sections"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Define eight tokens from <code>--s1</code> to <code>--s8</code> on the 4/8 ladder. On <code>.page</code>, set <code>padding</code> taller vertically than horizontally and <code>gap</code> to separate the three big sections.</p>
+<pre><code>:root {
+  --s1: ___;
+  --s2: ___;
+  --s3: ___;
+  --s4: ___;
+  --s5: ___;
+  --s6: ___;
+  --s7: ___;
+  --s8: ___;
+}
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: ___ ___;
+  display: flex;
+  flex-direction: column;
+  gap: ___;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: var(--s6) var(--s4);
+    gap: var(--s6);
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 2.5 and 10.1:</strong> Variables in <code>:root</code> and <code>var()</code> give the eight stops shared names (Lesson 10.1). The <code>@media (max-width: 640px)</code> block with <code>max-width</code> and <code>margin: 0 auto</code> adapts the frame to screen width (Lesson 2.5). Column stacking uses <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a>.</p></div>
+<p><strong>You got it when:</strong> the page leaves the browser edges, centers cleanly, and separates into three sections even while text inside stays cramped.</p>
+<details><summary>Hint 1: a question back</summary><p>Should small steps and large steps sit the same distance apart, or grow farther apart as the scale climbs?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick eight rising stops on the 4/8 ladder whose jumps grow wider as values climb. On <code>.page</code>, pick two stops for taller vertical than horizontal padding and a wide stop to separate the three main sections.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>4px</code>, <code>8px</code>, <code>12px</code>, <code>16px</code>, <code>24px</code>, <code>32px</code>, <code>48px</code>, <code>64px</code>. On <code>.page</code> set <code>padding: var(--s8) var(--s6)</code> and <code>gap: var(--s7)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>/* Step 1: 4/8 spacing scale and outer page breathing room */
+:root {
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+}
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--s8) var(--s6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s7);
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: var(--s6) var(--s4);
+    gap: var(--s6);
+  }
+}</code></pre><p>Storing all eight steps as variables keeps every later step locked to one shared rhythm.</p></details>
+<p><strong>Now break it on purpose:</strong> set <code>.page</code> <code>padding</code> to <code>12px</code> and <code>gap</code> to <code>16px</code> to see the page hug the top edge and pack together. Next, set <code>gap: 45px</code> on <code>.page</code> and add <code>gap: 51px</code> on <code>.sessions</code>, then compare those neighboring gaps: they look nearly equal yet drift by a few pixels, which feels accidental. Undo both tests afterward.</p>
+
+<h3>Step 2: group by proximity in the header and section heads</h3>
+<p>Across a campus courtyard, you tell instantly who belongs together because friends stand closer than separate groups. That rule is the law of proximity. After this step, the header separates cleanly and each heading pulls away from its content by a clear gap narrower than the space above.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-2-khoang-trang/buoc-2.webp" width="1120" height="990" loading="lazy" alt="Header and section headings grouped cleanly by proximity, sitting closer to their own content below"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Set a small <code>margin-top</code> on <code>.hero-lead</code>, and a larger <code>margin-top</code> plus a two-value <code>gap</code> on <code>.hero-actions</code>. On <code>.block-head</code>, add a tight <code>gap</code> between the title and subtitle and set <code>margin-bottom</code> smaller than the section gap.</p>
+<pre><code>.hero-lead {
+  margin-top: ___;
+}
+
+.hero-actions {
+  margin-top: ___;
+  gap: ___ ___;
+}
+
+.block-head {
+  display: flex;
+  flex-direction: column;
+  gap: ___;
+  margin-bottom: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> the button row steps below the lead text, the note leaves the button edge, and each heading sits closer to its own content than to the block above.</p>
+<details><summary>Hint 1: a question back</summary><p>To pair the preparation heading with the list below rather than the cards above, should the space below it be wider or tighter than the space above it?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep tightly paired lines on a small step, step the button row farther below the lead paragraph, and add row and column gaps between button and note. On <code>.block-head</code>, use a very tight inner gap and a bottom margin clearly smaller than the section gap from Step 1.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>.hero-lead { margin-top: var(--s3); }</code>, <code>.hero-actions { margin-top: var(--s5); gap: var(--s3) var(--s4); }</code>, and <code>.block-head { gap: var(--s1); margin-bottom: var(--s5); }</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>/* Step 2: Proximity grouping in the header and section heads */
+.hero-lead {
+  margin-top: var(--s3);
+}
+
+.hero-actions {
+  margin-top: var(--s5);
+  gap: var(--s3) var(--s4);
+}
+
+.block-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  margin-bottom: var(--s5); /* half of the 48px section gap above */
+}</code></pre><p>Twice as much space above each section as below its heading anchors every title to its own block immediately.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>.block-head</code> <code>margin-bottom</code> to <code>var(--s7)</code>. The preparation heading immediately floats halfway between the cards and its own list. Restore <code>var(--s5)</code> afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: equal space above and below a heading.</strong> Symmetric margins make headings drift between blocks; always leave more space above than below.</p></div>
+
+<h3>Step 3: inner spacing smaller than outer spacing on cards and list</h3>
+<p>On any book page, letter spacing is smaller than word spacing, line spacing, and page margins. Interfaces follow the same ladder: gaps inside a card stay smaller than its padding, and padding never exceeds the outer gap between cards. After this step, every card breathes, all three footers align along the bottom, and the checklist lines up with the card above.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-2-khoang-trang/buoc-3.webp" width="1120" height="1200" loading="lazy" alt="Three session cards separated cleanly with aligned footers and preparation list text aligned vertically below"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Set the outer <code>gap</code> on <code>.sessions</code>, plus <code>padding</code> and a smaller <code>gap</code> on <code>.session</code>. Set tighter <code>gap</code> values on <code>.session-body</code> and <code>.session-head</code>. On <code>.session-foot</code>, set <code>padding-top</code> and <code>gap</code>. On <code>.prep-item</code>, set a small <code>gap</code> and <code>padding</code> matching the cards.</p>
+<pre><code>.sessions {
+  gap: ___;
+}
+
+.session {
+  padding: ___;
+  gap: ___;
+}
+
+.session-body {
+  display: flex;
+  flex-direction: column;
+  gap: ___;
+}
+
+.session-head {
+  display: flex;
+  flex-direction: column;
+  gap: ___;
+}
+
+.session-foot {
+  margin-top: auto;
+  padding-top: ___;
+  gap: ___ ___;
+}
+
+.prep-item {
+  display: flex;
+  flex-direction: column;
+  gap: ___;
+  padding: ___;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 2.2:</strong> Setting <code>margin-top: auto</code> absorbs extra space in the <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a> column so all three card footers align along the bottom regardless of text length.</p></div>
+<p><strong>You got it when:</strong> the three cards stand clearly apart, all three footers align at the bottom, and the preparation rows align beneath the first card's text.</p>
+<details><summary>Hint 1: a question back</summary><p>Listing date to title, title to description, card padding, and gap between cards from inside out, should the scale steps climb or shrink?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Rank every pair from closest to widest (date to title, head to description, body to footer, card padding, then outer card gap) and assign rising stops along the scale. Give the footer top padding and a small gap, and match <code>.prep-item</code> padding to the cards with a smaller inner gap.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>.sessions { gap: var(--s6); }</code>, <code>.session { padding: var(--s5); gap: var(--s4); }</code>, <code>.session-body { gap: var(--s2); }</code>, <code>.session-head { gap: var(--s1); }</code>, <code>.session-foot { padding-top: var(--s4); gap: var(--s2) var(--s3); }</code>, and <code>.prep-item { gap: var(--s2); padding: var(--s5); }</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>/* Step 3: Inner spacing smaller than outer spacing on cards and list */
+.sessions {
+  gap: var(--s6); /* outer gap between cards: 32px */
+}
+
+.session {
+  padding: var(--s5); /* card inner cushion: 24px */
+  gap: var(--s4); /* separation between body and footer: 16px */
+}
+
+.session-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2); /* title block to description: 8px */
+}
+
+.session-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1); /* date to title, tightest pair: 4px */
+}
+
+.session-foot {
+  margin-top: auto; /* pins every footer to the bottom edge */
+  padding-top: var(--s4);
+  gap: var(--s2) var(--s3);
+}
+
+.prep-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s5); /* matches card padding so left text edges line up */
+}</code></pre><p>Every nesting layer grows wider than the layer inside it, and sharing 24-pixel padding draws one clean alignment rail down the left.</p></details>
+<p><strong>Now break it on purpose:</strong> drop <code>.sessions</code> <code>gap</code> to <code>var(--s2)</code> and raise <code>.session-body</code> <code>gap</code> to <code>var(--s5)</code>. Immediately the three cards fuse into a strip while each card's title and description split apart. Restore both values afterward.</p>
+
+<h3>Step 4: adjust by eye after doing the math</h3>
+<p>When you hang a framed print, you level it first and still step back to nudge it a few millimeters by eye. In interfaces, that check is optical adjustment. After this step, the button looks balanced and the headline's "L" sits flush with the lead paragraph.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-2-khoang-trang/buoc-4.webp" width="1120" height="1200" loading="lazy" alt="Completed page with optically balanced primary button, centered arrow icon, and headline ink flush with the lead paragraph"></p>
+<p><strong>Try it first</strong> for about 6 minutes. On <code>.btn</code>, set <code>gap</code> between text and arrow and four-value <code>padding</code> that is wider horizontally, with the arrow side tighter than the text side.</p>
+<pre><code>.btn {
+  gap: ___;
+  padding: ___ ___ ___ ___;
+}
+
+.btn-icon {
+  transform: translateY(1px);
+}
+
+.hero-title {
+  margin-left: -2px;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 1.3 and 5.2:</strong> Setting <code>margin-left: -2px</code> offsets the built-in space beside large letters so the stroke aligns with the lead text (Lesson 1.3). Using <code>transform: translateY(1px)</code> nudges the arrow onto the text midline without shifting layout (Lesson 5.2).</p></div>
+<p><strong>You got it when:</strong> both ends of the green button look balanced, the arrow rides along the text midline, and the headline's left stroke aligns with the lead paragraph.</p>
+<details><summary>Hint 1: a question back</summary><p>Why does the side next to a thin pointed arrow need slightly less padding than the side next to a solid capital letter to look equally spaced?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a small scale stop between text and arrow. Keep vertical and left padding on the scale with sides wider than top and bottom, then trim the right padding gradually until both ends look balanced.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>.btn { gap: var(--s2); padding: 12px 18px 12px 24px; }</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>/* Step 4: Optical adjustment after the 4/8 numbers */
+.btn {
+  gap: var(--s2);
+  padding: 12px 18px 12px 24px; /* 6px tighter on the arrow side than the letter side */
+}
+
+.btn-icon {
+  transform: translateY(1px); /* nudges the shaft onto the optical center of the capitals */
+}
+
+.hero-title {
+  margin-left: -2px; /* offsets large display sidebearing so ink aligns with body text */
+}</code></pre><p>Only after the whole structure sits on the 4/8 scale do we step off the scale on three micro-details: the button's right padding, the arrow icon, and the headline.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>.btn</code> <code>padding</code> to <code>12px</code> all around, then try <code>12px 24px</code>. Equal padding pinches the sides because line height already pads vertically, while equal horizontal padding leaves the arrow end loose. Next, remove <code>margin-left: -2px</code> on <code>.hero-title</code> and look down the left stroke of "L": it sits indented by about two pixels from the lead paragraph even though both boxes share one left edge. Restore Step 4 afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: breaking the scale too early.</strong> Typing odd numbers across cards and grids makes matching gaps drift and edges misalign; finish the layout on 4/8 first and save eye nudges for the final details.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-1-2-khoang-trang.html?lang=en" target="_blank" rel="noopener">Open Lab 1.2: Drag six spacing controls live</a></span>
+    <span class="lc-sub">Slide each spacing rule to watch grouping hold or break in real time, with live CSS output.</span>
+  </span>
+</div>
+<p>Check your three guesses against the model. The 48-pixel section gap is twice the 24-pixel margin below each heading. Inside each card, date and title sit closest at 4 pixels, tighter than the 8-pixel gap to the description. On the button, the left side uses 24 pixels while the arrow side trims to 18.</p>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Value</th><th>Why this value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Outer <code>.page</code></td><td><code>64px 32px</code>, gap <code>48px</code></td><td>Widest breathing room outside, stepping down to <code>32px</code> and <code>16px</code> on phones.</td></tr>
+    <tr><td>Heading <code>.block-head</code></td><td>Inner <code>4px</code>, bottom <code>24px</code></td><td>Locks to its subtitle and sits half as far from its content as from the section above.</td></tr>
+    <tr><td>Grid <code>.sessions</code> and padding</td><td>Outer <code>32px</code>, padding <code>24px</code></td><td>Keeps cards distinct and shares one vertical alignment rail with the list below.</td></tr>
+    <tr><td>Inside cards</td><td><code>4px</code>, <code>8px</code>, <code>16px</code></td><td>Climbs cleanly from date-title pair to paragraph and footer.</td></tr>
+    <tr><td>Optical polish</td><td>Button <code>12px 18px 12px 24px</code>, title <code>-2px</code></td><td>Balances line height, trims the arrow end, and aligns display ink with body text.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary><div class="out">Spacing scale in the solution: 4, 8, 12, 16, 24, 32, 48, 64 px (8 of 8 steps are multiples of 4).
+The rough version has only 2 of 26 spacing values on a 4 px multiple.
+Ratio of outer card gap (32 px) to inner text gap (8 px): 4.0x.
+Ratio of card padding (24 px) to inner text gap (8 px): 3.0x.
+Ratio of section gap (48 px) to heading bottom margin (24 px): 2.0x.
+Primary text contrast on light card surface: 16.95:1, meeting AA.
+Muted text contrast on light card surface: 6.74:1, meeting AA.
+Primary button text contrast in light and dark modes: 7.96:1 and 8.00:1, both meeting AA.</div></details>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-1-2-khoang-trang/xau.html" target="_blank" rel="noopener">rough version</a> or hunt interactively in Part 2 of the lab. Same colors, type, and copy with seven realistic spacing bugs; spend five minutes spotting them before opening the key.</p>
+<details><summary>Open after inspecting: the 7 mistakes</summary>
+<ol>
+  <li>Mistake 1 (<code>.page</code>): odd outer padding (14 and 11 pixels) and a tight section gap crowd the edges.</li>
+  <li>Mistake 2 (<code>.hero-actions</code>): the button jams 7 pixels below the intro text and the seat note sits 5 pixels off the button.</li>
+  <li>Mistake 3 (<code>.btn</code>): equal 10-pixel padding pinches the sides while a 2-pixel gap rams the arrow into text.</li>
+  <li>Mistake 4 (<code>#chuan-bi .block-head</code>): a 29-pixel bottom margin exceeds the 18-pixel gap above, pulling the heading upward.</li>
+  <li>Mistake 5 (<code>.sessions</code>): cards sit 6 pixels apart while internal gaps hit 19 pixels, inverting inner and outer spacing.</li>
+  <li>Mistake 6 (<code>.session-foot</code>): thin card padding and missing <code>margin-top: auto</code> leave footers ragged.</li>
+  <li>Mistake 7 (<code>.prep-list</code>): a 15-pixel inner gap exceeds the 8-pixel outer padding, blurring row boundaries.</li>
+</ol>
+</details>
+
+<h3>Grade your work and compare</h3>
+<p>Open Part 3 of <a href="/tai-lieu/ttg/ttg-1-2-khoang-trang.html?lang=en" target="_blank" rel="noopener">Lab 1.2</a>, paste your file to measure all 8 checks, and slide the overlay over the model. Once fixed, open the <a href="/tai-lieu/ttg/ttg-1-2-khoang-trang/loi-giai.html" target="_blank" rel="noopener">reference solution</a> to review structure and notes.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Main practice (30 to 45 minutes, no AI) · Make the rhythm yours</strong></p>
+<p>Keep the measured classes (<code>.page</code>, <code>.hero-title</code>, <code>.hero-lead</code>, <code>.hero-actions</code>, <code>.btn</code>, <code>.btn-icon</code>, <code>.block-head</code>, <code>#chuan-bi</code>, <code>.sessions</code>, <code>.session</code>, <code>.session-body</code>, <code>.session-head</code>, <code>.session-foot</code>, <code>.prep-list</code>, <code>.prep-item</code>), swap in your own schedule, and change at least three decisions. Colors and border radii are yours; spacing stays within these grader ranges:</p>
+<ul>
+  <li><strong>Scale rhythm:</strong> at least 85% of structural spacing values must be multiples of 4 pixels.</li>
+  <li><strong>Page frame:</strong> center <code>.page</code> at least 680 pixels wide yet narrower than the grading viewport. Keep top padding at least 32, side padding at least 16, and section gaps from 32 to 64 pixels.</li>
+  <li><strong>Header:</strong> space title to lead from 8 to 20 pixels. Set lead to actions from 16 to 36 pixels, larger than above, and button to note from 8 to 32 pixels.</li>
+  <li><strong>Section heads:</strong> keep the heading inner gap from 2 to 8 pixels. Space below each heading runs from 16 to 32 pixels and stays smaller than the section gap.</li>
+  <li><strong>Session cards:</strong> keep date to title from 2 to 8 pixels, and title to description at least 4 pixels, no smaller than date to title and smaller than card padding. Card padding runs from 16 to 32 pixels, with the outer card gap at least as wide.</li>
+  <li><strong>Card footers:</strong> space card body to footer from 12 to 32 pixels. Keep footer top padding at least 12 pixels, with all three footers aligned at the bottom.</li>
+  <li><strong>Preparation list:</strong> pad each item from 16 to 32 pixels, and keep its inner gap from 4 to 12 pixels.</li>
+  <li><strong>Button and headline:</strong> keep the button at least 44 pixels tall, text-to-arrow gap at least 6 pixels, left padding wider than top, and right padding 2 to 8 pixels tighter than left. Nudge the arrow down 0.5 to 3 pixels and pull the headline left minus 1 to minus 4 pixels.</li>
+</ul>
+<p>For example, you can use 16-pixel card padding with a 24-pixel card gap, or a 32-pixel section gap with 16 pixels below headings, and still pass all 8 checks.</p>
+<p><strong>Done when:</strong> your file works on phones and desktops, reads cleanly in light and dark mode, passes all 8 checks, and includes a three-line design journal.</p>
+</div>
+<p>Write a three-line <strong>design journal</strong>:</p>
+<ol>
+  <li>What did you choose to change?</li>
+  <li>Why does it fit your content and your eye?</li>
+  <li>What did you try and cut?</li>
+</ol>
+<p>Example: 1. I adapted the page for my study group with 16-pixel card padding, a 24-pixel card gap, and an indigo accent. 2. That compact density fits four sessions on one laptop screen. 3. I tried a 16-pixel card gap, but neighboring borders felt crowded, so I kept 24 pixels.</p>
+
+<h3>If an interviewer asks</h3>
+<p><em>"When a screen feels cluttered even though colors and type are fine, how do you fix its spacing?"</em></p>
+<p>Sample 30-second answer: <em>"I work outside in across three passes. First I snap margins, padding, and gaps onto a 4/8 scale so stray numbers disappear. Next I keep headings closer to their own content than to the block above, and inner gaps smaller than padding and outer card gaps. On a schedule page I built, that clarified the grouping without extra borders, to my eye. Finally I trim arrow-button right padding from 24 to 18 pixels, accepting one off-scale number so the button looks balanced."</em></p>
+
+<h3>🗂 Key terms (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">white space</span><span class="v">Intentional empty background space that separates groups and rests the eye.</span></div>
+  <div class="kv"><span class="k">spacing scale</span><span class="v">A fixed set of distances built on multiples of four and eight pixels.</span></div>
+  <div class="kv"><span class="k">law of proximity</span><span class="v">The visual rule that nearby items are perceived as belonging to one group.</span></div>
+  <div class="kv"><span class="k">inner vs outer</span><span class="v">The nesting rule keeping internal gaps smaller than padding and outer sibling gaps.</span></div>
+  <div class="kv"><span class="k">optical adjustment</span><span class="v">Fine pixel tweaks judged by eye after the mathematical grid is set.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Snap structural spacing to a fixed 4/8 scale so the whole page shares one rhythm.</li>
+  <li>Keep headings closer to their own content than to the block above, and inner gaps smaller than outer ones.</li>
+  <li>Save optical nudges for the very end on small details like icon buttons and display titles.</li>
+</ul>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN · The CSS box model (developer.mozilla.org)</span><span class="lc-sub">Official guide to padding, borders, and margins</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📐</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2 · Target Size (www.w3.org)</span><span class="lc-sub">Minimum touch and pointer target dimensions</span></span>
+</a>

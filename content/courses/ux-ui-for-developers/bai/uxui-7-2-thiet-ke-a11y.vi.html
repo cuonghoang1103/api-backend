@@ -1,0 +1,225 @@
+<span class="eyebrow">Chương 7 · Bài 7.2</span>
+<h2>Thiết kế cho tương phản, focus, cỡ vùng bấm và không chỉ dựa vào màu</h2>
+<p class="lead">Học xong bài này, bạn tự đo tương phản cho chữ và thành phần UI, viết vòng focus rõ trên nền sáng, nền tối và không bị thanh dính che, đặt cỡ vùng bấm đạt WCAG 2.2 mục 2.5.8 và báo lỗi form không chỉ dựa vào màu đỏ. <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-1-wcag">Bài 7.1</a> nêu POUR và các mức WCAG, còn bài này biến chúng thành quy tắc CSS đo được.</p>
+
+<h3>Một form quen, bốn lỗi âm thầm</h3>
+<p>Hình dung bạn mở form đăng ký ngoài nắng. Viền ô email tiệp vào nền thẻ. Bấm Gửi không hiện chữ nào mà chỉ đổi viền sang đỏ. Bấm Tab mất dấu vị trí đang chọn vì CSS reset xóa vòng focus (focus ring). Icon đóng 16 px cách nút Gửi 2 px nên chạm vội dễ bấm nhầm. Console sạch trơn, nhưng bốn chuẩn tiếp cận đã trượt.</p>
+
+<h3>1. Tương phản cho chữ và thành phần UI (WCAG 1.4.3 và 1.4.11)</h3>
+<p><a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">Bài 5.2</a> nêu ngưỡng 4,5:1 cho chữ. <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-1-tuong-phan">Tailwind 9.1</a> soát tương phản trên bảng màu thật. Khi làm tiếp cận (accessibility), bạn cần kiểm cả <strong>thành phần phi văn bản (non-text UI)</strong> như viền, icon và vòng focus. Hãy ví tương phản như biển báo ngoài nắng: chữ nhỏ cần độ chênh sáng tối cao, còn viền hay icon chỉ cần tách rõ khỏi nền sát cạnh.</p>
+<ul>
+<li><strong>Chữ thường (1.4.3 AA):</strong> tối thiểu <strong>4,5:1</strong> so với màu nền.</li>
+<li><strong>Chữ lớn (1.4.3 AA):</strong> tối thiểu <strong>3:1</strong> so với màu nền. Chuẩn tính chữ lớn từ <strong>24 px</strong> nét thường hoặc <strong>18,66 px</strong> nét đậm.</li>
+<li><strong>Viền ô nhập, icon và vòng focus (1.4.11 AA):</strong> tối thiểu <strong>3:1</strong> so với màu kế cận.</li>
+</ul>
+<pre><code class="language-css">/* Trước: trượt 1.4.11 (viền) và 1.4.3 (placeholder, chữ lỗi) */
+.field-bad { border: 1px solid #d1d5db; }
+.field-bad::placeholder { color: #9ca3af; }
+.error-bad { color: #ef4444; }
+
+/* Sau: đạt 1.4.11 và 1.4.3 trên #ffffff */
+.field-good { border: 1px solid #858b90; }
+.field-good::placeholder { color: #6b7280; }
+.error-good { color: #b91c1c; }</code></pre>
+<p>Trên nền trắng <code>#ffffff</code>, ba màu cũ trượt chuẩn còn ba màu mới đạt (xem đủ số đo ở mục gập bên dưới). Vòng focus <code>#1d4ed8</code> đạt <strong>6,70:1</strong> trên nền trắng nhưng tụt còn <strong>2,67:1</strong> trên nền tối <code>#14181a</code>. Đổi sang <code>#60a5fa</code> nâng tỉ lệ lên <strong>7,03:1</strong>. Luôn đổi token viền và focus theo theme (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">Bài 8.1</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>).</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: ước lượng đỏ tươi và xám nhạt bằng mắt.</strong> Đỏ tươi <code>#ef4444</code> đạt 3:1 cho icon nhưng trượt 4,5:1 khi làm chữ báo lỗi cỡ thường. Viền nhạt <code>#d1d5db</code> trượt 1.4.11 nếu viền là dấu hiệu cần thiết để nhận ra ô nhập. Bạn luôn cần đo bằng công cụ tương phản.</p></div>
+
+<h3>2. Vòng focus luôn thấy được (WCAG 2.4.7 và 2.4.11)</h3>
+<p>Người dùng bàn phím, công tắc hay kính lúp dựa vào <strong>vòng focus (focus indicator)</strong>. Nó giống vệt đèn pin trong rạp tối: xóa nó bằng <code>outline: none</code> là phá hỏng điều hướng (<a href="/courses/tailwind-css/learn?lessonSlug=tw-9-4-focus">Tailwind 9.4</a>), còn thanh dính che lên thì như tấm rèm chắn vệt sáng. Dùng <code>:focus-visible</code> để nút và link gọn khi bấm chuột, còn bấm Tab hay bấm ô nhập chữ vẫn hiện vòng rõ.</p>
+<ul>
+<li><strong>2.4.7 Focus Visible (AA):</strong> mọi phần tử tương tác phải hiện dấu hiệu focus rõ.</li>
+<li><strong>2.4.11 Focus Not Obscured, Minimum (AA, WCAG 2.2):</strong> thanh dính hay banner không được che hết phần tử đang focus.</li>
+<li><strong>Thông số nên dùng (theo 2.4.13 AAA):</strong> dày tối thiểu <strong>2 px</strong>, tương phản từ <strong>3:1</strong> giữa trạng thái có và không có focus (2.4.13); theo 1.4.11, vòng cũng cần <strong>3:1</strong> so với màu kế cận. Thêm <code>outline-offset: 2px</code> để tách vòng khỏi mép nút.</li>
+</ul>
+<pre><code class="language-css">/* Trước */
+button:focus { outline: none; }
+
+/* Sau: gọn khi bấm chuột, rõ khi bấm Tab, tránh thanh dính che */
+:root { --focus: #1d4ed8; --surface: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { --focus: #60a5fa; --surface: #14181a; } }
+:is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--surface);
+  scroll-margin-top: 80px;
+}</code></pre>
+<p>Hãy giữ <code>outline</code> thật dù đã thêm <code>box-shadow</code>, vì chế độ Tương phản cao (Forced Colors mode) trên Windows bỏ bóng nhưng giữ outline.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: xén vòng focus bằng <code>overflow: hidden</code> hoặc chỉ dùng <code>box-shadow</code>.</strong> Khung đặt <code>overflow: hidden</code> sát nút sẽ cắt vòng ngoài, còn vòng chỉ dùng bóng sẽ biến mất ở Forced Colors mode. Chừa <code>4px</code> padding (hoặc đặt <code>outline-offset: -2px</code>) và giữ <code>outline</code>.</p></div>
+
+<h3>3. Vùng bấm tối thiểu và cách nới vùng chạm (WCAG 2.2 mục 2.5.8)</h3>
+<p><a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-3-dinh-luat">Bài 1.3</a> nêu định luật Fitts: đích nhỏ rất dễ bấm trượt. Hai nút icon đặt sát nhau giống hai công tắc đèn bé xíu trên tường: ký hiệu có thể nhỏ, nhưng vùng chạm phải rộng như mặt công tắc đầy đủ để ngón tay không bấm nhầm.</p>
+<ul>
+<li><strong>2.5.8 Target Size, Minimum (AA):</strong> tối thiểu <strong>24 × 24 CSS px</strong>. Nếu nút nhỏ hơn, một <strong>hình tròn đường kính 24 px</strong> đặt tâm tại nút không được cắt nút khác hay vòng 24 px của nút khác. Ngoại lệ gồm link trong câu văn, nút mặc định trình duyệt, vị trí thiết yếu như ghim bản đồ, hoặc đã có nút tương đương lớn hơn.</li>
+<li><strong>Ngưỡng chạm thoải mái (2.5.5 AAA):</strong> cỡ nút an toàn là <strong>44 × 44 CSS px</strong>. Apple HIG khuyến nghị <strong>44 pt</strong>, còn Material Design đặt <strong>48 dp</strong>.</li>
+</ul>
+<p>Với hai nút nhỏ bằng nhau, khoảng cách tâm bằng cỡ nút cộng khoảng hở và đạt sàn AA từ <strong>24 px</strong> trở lên. Hai nút vuông <strong>16 px</strong> cách <strong>4 px</strong> (cách tâm <strong>20 px</strong>) bị trượt vì hai vòng 24 px cắt nhau. Nới khoảng hở lên <strong>10 px</strong> đưa cách tâm lên <strong>26 px</strong> nên đạt AA dù trượt AAA. Giữ icon ở <code>18px</code> tới <code>20px</code> và nới <strong>vùng nhận chạm (hit area)</strong> bằng padding hoặc phần tử giả <code>::after</code>.</p>
+<pre><code class="language-css">/* Trước: nút 16x16 cách 4px trượt 2.5.8 */
+.icon-bad { width: 16px; height: 16px; padding: 0; }
+
+/* Cách A (ưu tiên): icon 20px trong hộp 44x44 */
+.icon-good { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+.icon-good svg { width: 20px; height: 20px; }
+
+/* Cách B (nhìn gọn, khoảng hở giữa nút &gt;= 20px): nhìn 24x24, vùng bấm 44x44 */
+.icon-compact { position: relative; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 0; }
+.icon-compact svg { width: 18px; height: 18px; }
+.icon-compact::after { content: ""; position: absolute; inset: -10px; }</code></pre>
+
+<h3>4. Không chỉ dựa vào màu sắc (WCAG 1.4.1)</h3>
+<p><strong>1.4.1 Use of Color (mức A)</strong> cấm dùng màu làm kênh duy nhất mang nghĩa. Hãy nhìn cột đèn giao thông: in ảnh đen trắng bạn vẫn biết lúc dừng nhờ vị trí đèn (trên cùng là dừng), chứ không chỉ nhờ màu. Người mù màu đỏ-lục hay người dùng dưới nắng chói dễ bỏ sót ô chỉ đổi viền đỏ, nên hãy ghép bốn tín hiệu sau cho lỗi form.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Màu tương phản</span><span class="lz-d">Viền đỏ đậm từ 3:1 so với nền, chữ lỗi từ 4,5:1 như <code>#b91c1c</code>.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Icon hoặc hình dạng</span><span class="lz-d">Dấu cảnh báo cạnh câu lỗi vẫn nổi khi nhìn đơn sắc.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Chữ rõ ràng</span><span class="lz-d">Nói rõ lỗi gì và cách sửa ngay dưới ô nhập.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Liên kết HTML</span><span class="lz-d">Nối ô nhập và lỗi qua <code>aria-invalid</code> và <code>aria-describedby</code>.</span></div>
+</div>
+<p>Giữ gạch chân cho link trong đoạn văn. Nếu bỏ gạch chân, màu link phải đạt tương phản từ <strong>3:1</strong> so với chữ thường và có dấu hiệu không phải màu khi hover hay focus. Chấm trạng thái cũng cần ghép chữ ngắn hoặc dùng hình khác nhau.</p>
+<pre><code class="language-html">&lt;!-- Trước: chỉ đổi viền đỏ, trượt 1.4.1 --&gt;
+&lt;input id="email-bad" type="email" class="border-red-only" /&gt;
+
+&lt;!-- Sau: màu + ký hiệu + chữ + ARIA --&gt;
+&lt;label for="email"&gt;Email công việc (bắt buộc)&lt;/label&gt;
+&lt;input id="email" type="email" aria-invalid="true" aria-describedby="email-err" /&gt;
+&lt;p id="email-err"&gt;&lt;span aria-hidden="true"&gt;[!]&lt;/span&gt; Nhập email có ký tự @.&lt;/p&gt;</code></pre>
+<p>Phần trình đọc màn hình học ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-3-ban-phim-screen-reader">Bài 7.3</a> và <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>. Cách viết câu lỗi và form xem ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi">Bài 9.2</a> và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form">Bài 9.3</a>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: bảng chấm xanh đỏ và dấu sao chỉ tô đỏ.</strong> Chấm màu đứng một mình trông giống nhau dưới mắt người mù màu đỏ-lục. Hãy ghép chữ ngắn ("Hoạt động", "Lỗi") hoặc dùng hình khác nhau, còn trường bắt buộc thì ghi "(bắt buộc)" hay chú thích rõ.</p></div>
+
+<h3>5. Bảng quyết định</h3>
+<table>
+<thead>
+<tr><th>Thành phần UI</th><th>WCAG</th><th>Tối thiểu</th><th>Lựa chọn CSS / thiết kế</th></tr>
+</thead>
+<tbody>
+<tr><td>Chữ thường, nhãn, placeholder, lỗi</td><td>1.4.3 AA</td><td>Từ 4,5:1 với nền</td><td>Kiểm token đạt từ 4,5:1 ở cả hai theme.</td></tr>
+<tr><td>Chữ lớn (từ 24 px hoặc 18,66 px đậm)</td><td>1.4.3 AA</td><td>Từ 3:1 với nền</td><td>Sàn 3:1, ưu tiên từ 4,5:1 để rõ ngoài nắng.</td></tr>
+<tr><td>Viền ô nhập, checkbox, icon</td><td>1.4.11 AA</td><td>Từ 3:1 so với màu kế cận</td><td>Đo so với màu kế cận sát nó.</td></tr>
+<tr><td>Vòng focus trên phần tử tương tác</td><td>2.4.7, 1.4.11</td><td>Thấy rõ, từ 3:1</td><td><code>:focus-visible</code>, <code>outline</code> 2 px, offset 2 px.</td></tr>
+<tr><td>Focus gần header hay banner dính</td><td>2.4.11 AA (2.2)</td><td>Không bị che hết</td><td><code>scroll-margin-top</code> lớn hơn chiều cao thanh dính.</td></tr>
+<tr><td>Nút bấm, nút icon, ô chọn</td><td>2.5.8 AA (2.2)</td><td>24 × 24 px hoặc vòng 24 px không cắt nhau</td><td>Mặc định 44 × 44 px, sàn 24 px ở thanh chật.</td></tr>
+<tr><td>Lỗi form, link đoạn văn, trạng thái</td><td>1.4.1 A</td><td>Màu kèm 1 tín hiệu phi màu</td><td>Icon và chữ, gạch chân link, nhãn trạng thái.</td></tr>
+</tbody>
+</table>
+
+<h3>6. Trang mô phỏng tương tác</h3>
+<div class="link-card codelab">
+<span class="lc-ico">🎛️</span>
+<div class="lc-body">
+<span class="lc-title"><a href="/tai-lieu/uxui/uxui-7-2-thiet-ke-a11y.html?lang=vi" target="_blank" rel="noopener">Phòng thí nghiệm: tương phản, focus, vùng bấm và tín hiệu màu</a></span>
+<span class="lc-sub">Thử nhanh bốn thí nghiệm trên bàn thử trực tiếp:</span>
+<ul>
+<li><strong>Tương phản:</strong> đổi nền từ Sáng sang Tối, giữ nguyên vòng xanh, để thấy tỉ lệ tương phản không còn đạt trên nền tối.</li>
+<li><strong>Vòng focus:</strong> bấm Tab ở Bản hỏng và Bản đã sửa để thấy thanh dính che nút khi tắt <code>scroll-margin-top</code>.</li>
+<li><strong>Vùng bấm:</strong> hạ icon về 16 px, bật vòng 24 px và nới khoảng cách tới khi hai vòng tách rời.</li>
+<li><strong>Không chỉ màu và Thử thách:</strong> bật giả lập mù màu đỏ-lục, rồi lấy 4/4 ở mục Thử thách.</li>
+</ul>
+</div>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): tự soát và sửa một màn hình</strong></p>
+<p>Xong bài thực hành này, bạn có trang gồm thanh dính, form email và thanh bốn icon: chữ đọc rõ, bấm Tab luôn thấy vòng sáng, chạm không trượt và tắt màu vẫn hiểu lỗi. Bạn sửa một form sẵn có hoặc dựng tệp HTML nhỏ và điền các chỗ trống <code>___</code> dưới đây.</p>
+<ol>
+<li><strong>Soát tương phản:</strong> đo <code>color</code> của nhãn và chữ lỗi trong DevTools, rồi đưa mã màu placeholder, viền, icon và vòng focus vào bộ đo để chữ và đồ họa đều đạt AA.</li>
+<li><strong>Dựng vòng focus:</strong> xóa dòng CSS đang làm mất <code>outline</code> mặc định, viết <code>:focus-visible</code> kèm <code>outline</code>, <code>outline-offset</code> và <code>scroll-margin-top</code>, rồi bấm Tab đi hết trang.</li>
+<li><strong>Nới vùng bấm và đo bằng Console:</strong> giữ icon gọn nhưng nới vùng chạm bằng padding hoặc <code>::after</code>, rồi chạy đoạn mã dưới đây. Vì <code>getBoundingClientRect()</code> chỉ đo hộp phần tử, bạn kiểm tay nút nới bằng <code>::after</code> và ngoại lệ khoảng cách.</li>
+<li><strong>Kiểm khi tắt màu:</strong> gắn dấu cảnh báo, câu lỗi, <code>aria-invalid</code> và <code>aria-describedby</code> cho ô sai, rồi bật <em>Emulate vision deficiencies</em> (Deuteranopia, Achromatopsia) trong ngăn Rendering của DevTools.</li>
+</ol>
+<pre><code class="language-css">/* Điền chỗ trống ___ cho nền trắng #ffffff */
+.field { border: 1px solid ___; }
+.field::placeholder { color: ___; }
+.error-msg { color: ___; }
+:is(a, button, input):focus-visible { outline: ___ solid ___; outline-offset: ___; scroll-margin-top: ___; }
+.icon-btn { min-width: ___; min-height: ___; }</code></pre>
+<p>Đoạn mã đo vùng bấm dán vào Console:</p>
+<pre><code class="language-js">for (const el of document.querySelectorAll('a,button,input,select,[role=button]')) {
+  const r = el.getBoundingClientRect();
+  if (r.width &amp;&amp; (r.width &lt; 24 || r.height &lt; 24)) console.log('UNDER 24:', Math.round(r.width), Math.round(r.height), el);
+  else if (r.width &amp;&amp; (r.width &lt; 44 || r.height &lt; 44)) console.log('UNDER 44:', Math.round(r.width), Math.round(r.height), el);
+}</code></pre>
+<p><strong>Đạt khi:</strong> DevTools báo từ 4,5:1 cho chữ, còn bộ đo xác nhận từ 4,5:1 cho placeholder. Viền, icon và vòng focus đạt từ 3:1 so với màu kế cận. Bấm Tab luôn thấy vòng rõ, không bị che. Console không còn mục ngoài ý muốn báo <code>UNDER 24</code> sau khi kiểm tay nút nới bằng <code>::after</code> và ngoại lệ khoảng cách, còn nút chạm đạt từ 44 × 44 px. Lỗi, link và trạng thái rõ ở chế độ đơn sắc. Xem tiếp <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-4-kiem-a11y">Bài 7.4</a>.</p>
+</div>
+
+<details><summary>Nấc 1: hỏi ngược</summary><p>Viền ô nhập và chữ lỗi theo cùng một ngưỡng tương phản hay hai ngưỡng khác nhau? Khi bấm Tab ngược lên nút gần đầu trang, vì sao thanh dính che nó? Nếu mất hết màu, người dùng dựa vào đâu để biết ô email sai?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đo chữ nhãn, chữ lỗi và placeholder theo chuẩn chữ, còn viền và vòng focus theo chuẩn đồ họa. Chừa khoảng cuộn trên lớn hơn chiều cao thanh dính, mở rộng hộp nút icon tới cỡ chạm thoải mái, và nối ô sai với dòng lỗi có ký hiệu qua ARIA.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trên <code>#ffffff</code>, điền <code>#858b90</code> cho <code>.field</code>, <code>#6b7280</code> cho <code>::placeholder</code> và <code>#b91c1c</code> cho <code>.error-msg</code>. Ở <code>:focus-visible</code>, điền <code>outline: 2px solid #1d4ed8</code>, <code>outline-offset: 2px</code> và <code>scroll-margin-top: 80px</code> (nền tối <code>#14181a</code> đổi sang <code>#60a5fa</code>). Đặt <code>min-width: 44px</code> và <code>min-height: 44px</code> cho <code>.icon-btn</code>. Khi JS thấy thiếu <code>@</code>, bật <code>aria-invalid="true"</code> cùng <code>aria-describedby="err"</code> và hiện câu lỗi có <code>[!]</code>.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><p>Lưu thành tệp <code>.html</code> và mở để bấm thử mọi nút rồi chạy đoạn đo Console.</p><pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="vi"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;Mẫu 7.2&lt;/title&gt;&lt;style&gt;
+:root{--bg:#fff;--ink:#1f2937;--fc:#1d4ed8;--bd:#858b90;--ph:#6b7280;--er:#b91c1c}
+@media(prefers-color-scheme:dark){:root{--bg:#14181a;--ink:#f3f4f6;--fc:#60a5fa;--bd:#9ca3af;--ph:#9ca3af;--er:#fca5a5}}
+body{margin:0;font:16px/1.5 system-ui;background:var(--bg);color:var(--ink)}
+a{color:var(--fc);padding:0 8px}
+.bar{position:sticky;top:0;height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);border-bottom:1px solid var(--bd)}
+.bar a,.btn{min-height:44px;display:inline-flex;align-items:center}
+main{max-width:420px;margin:16px auto;padding:0 16px}
+.field{width:100%;box-sizing:border-box;min-height:44px;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.field::placeholder{color:var(--ph)}.field[aria-invalid="true"]{border:2px solid var(--er)}
+.error-msg{color:var(--er);margin:6px 0 0}.btn{padding:0 16px;margin-top:10px;border:0;border-radius:6px;background:var(--fc);color:var(--bg);font:inherit;cursor:pointer}
+.tools{display:flex;gap:8px;margin-top:14px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.ico{width:20px;height:20px;line-height:20px;text-align:center}
+:is(a,button,input):focus-visible{outline:2px solid var(--fc);outline-offset:2px;box-shadow:0 0 0 2px var(--bg);scroll-margin-top:80px}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;header class="bar"&gt;&lt;strong&gt;Bản tin&lt;/strong&gt;&lt;a href="#f"&gt;Tới form&lt;/a&gt;&lt;/header&gt;
+&lt;main&gt;&lt;form id="f" novalidate&gt;&lt;label for="em"&gt;Email (bắt buộc)&lt;/label&gt;&lt;input id="em" class="field" type="email" placeholder="ten@congty.vn"/&gt;&lt;p id="err" class="error-msg" hidden&gt;&lt;span aria-hidden="true"&gt;[!]&lt;/span&gt; Nhập email có @.&lt;/p&gt;&lt;button class="btn" type="submit"&gt;Gửi&lt;/button&gt;&lt;/form&gt;
+&lt;div class="tools" role="toolbar" aria-label="Công cụ"&gt;&lt;button type="button" class="icon-btn" data-a="fill" aria-label="Mẫu"&gt;&lt;span class="ico" aria-hidden="true"&gt;+&lt;/span&gt;&lt;/button&gt;&lt;button type="button" class="icon-btn" data-a="clear" aria-label="Xóa"&gt;&lt;span class="ico" aria-hidden="true"&gt;×&lt;/span&gt;&lt;/button&gt;&lt;button type="button" class="icon-btn" data-a="check" aria-label="Kiểm"&gt;&lt;span class="ico" aria-hidden="true"&gt;✓&lt;/span&gt;&lt;/button&gt;&lt;button type="button" class="icon-btn" data-a="help" aria-label="Gợi ý"&gt;&lt;span class="ico" aria-hidden="true"&gt;?&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;p id="st" role="status"&gt;Sẵn sàng.&lt;/p&gt;&lt;/main&gt;
+&lt;script&gt;
+const $=id=&gt;document.getElementById(id),f=$('f'),em=$('em'),er=$('err'),st=$('st');
+const ck=()=&gt;{const ok=em.value.trim().includes('@');em.setAttribute('aria-invalid',String(!ok));er.hidden=ok;ok?em.removeAttribute('aria-describedby'):em.setAttribute('aria-describedby','err');st.textContent=ok?'Hợp lệ.':'Thiếu @.';};
+f.onsubmit=e=&gt;{e.preventDefault();ck();};
+document.querySelectorAll('.icon-btn').forEach(b=&gt;b.onclick=()=&gt;{const a=b.dataset.a;if(a==='fill'){em.value='an@congty.vn';st.textContent='Đã điền mẫu.';}if(a==='clear'){em.value='';em.removeAttribute('aria-invalid');em.removeAttribute('aria-describedby');er.hidden=true;st.textContent='Đã xóa.';}if(a==='check')ck();if(a==='help')st.textContent='Nhập email có @ rồi bấm Gửi.';});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre></details>
+
+<p><strong>Thử làm sai xem sao:</strong> ở bài làm mẫu trên, bạn xóa <code>min-width: 44px</code> và <code>min-height: 44px</code> ở <code>.icon-btn</code> rồi tải lại trang. Chạy đoạn mã đo trong Console, cả bốn nút icon lập tức hiện ở nhóm <code>UNDER 24</code> vì hộp mỗi nút co về 22 × 22 px. Xem xong thì khôi phục hai thuộc tính đó.</p>
+
+<details>
+<summary>Số đo cho người tò mò</summary>
+<p>Tỉ lệ tương phản theo công thức WCAG 2.1 và 2.2:</p>
+<div class="out">Chữ gợi ý  #9ca3af trên #ffffff :  2,54:1 | trượt chuẩn chữ 1.4.3 AA (từ 4,5:1)
+Chữ phụ    #6b7280 trên #ffffff :  4,83:1 | đạt chuẩn chữ 1.4.3 AA (từ 4,5:1)
+Chữ lỗi    #ef4444 trên #ffffff :  3,76:1 | trượt chuẩn chữ 1.4.3 AA (từ 4,5:1)
+Chữ lỗi    #b91c1c trên #ffffff :  6,47:1 | đạt chuẩn chữ 1.4.3 AA (từ 4,5:1)
+Viền ô     #d1d5db trên #ffffff :  1,47:1 | trượt chuẩn đồ họa 1.4.11 AA (từ 3,0:1)
+Viền ô     #858b90 trên #ffffff :  3,45:1 | đạt chuẩn đồ họa 1.4.11 AA (từ 3,0:1)
+Vòng focus #1d4ed8 trên #ffffff :  6,70:1 | đạt chuẩn đồ họa 1.4.11 AA (từ 3,0:1)
+Vòng focus #1d4ed8 trên #14181a :  2,67:1 | trượt chuẩn đồ họa 1.4.11 AA (từ 3,0:1)
+Vòng focus #60a5fa trên #14181a :  7,03:1 | đạt chuẩn đồ họa 1.4.11 AA (từ 3,0:1)</div>
+<p>Khoảng cách tâm (cỡ nút cộng khoảng hở) cho năm hàng nút icon ngang:</p>
+<div class="out">Hàng icon chật       16x16 px, hở  4 px, cách tâm 20 px | 2.5.8 AA: trượt (vòng 24 px cắt nhau) | 2.5.5 AAA: trượt
+Icon nhỏ đặt thưa    16x16 px, hở 10 px, cách tâm 26 px | 2.5.8 AA: đạt (cách tâm từ 24 px)     | 2.5.5 AAA: trượt
+Nút sàn chuẩn AA     24x24 px, hở  4 px, cách tâm 28 px | 2.5.8 AA: đạt (hộp từ 24 px)          | 2.5.5 AAA: trượt
+Nút màn hình dày     32x32 px, hở  8 px, cách tâm 40 px | 2.5.8 AA: đạt (hộp từ 24 px)          | 2.5.5 AAA: trượt
+Nút chạm thoải mái   44x44 px, hở  8 px, cách tâm 52 px | 2.5.8 AA: đạt (hộp từ 24 px)          | 2.5.5 AAA: đạt</div>
+</details>
+
+<h3>7. Hỏi đáp đi làm</h3>
+<p><strong>Câu 1 (Designer): "Bỏ vòng focus được không? Bấm chuột thấy viền rối quá."</strong><br />
+<strong>Trả lời:</strong> Đổi <code>:focus</code> sang <code>:focus-visible</code> để khi bấm chuột vẫn gọn mà người dùng bàn phím vẫn có vòng đạt WCAG 2.4.7 theo màu nhấn sản phẩm.</p>
+<p><strong>Câu 2 (Reviewer): "Icon 16 px có phải phóng to thành 44 px không?"</strong><br />
+<strong>Trả lời:</strong> Giữ icon 16 đến 20 px và nới vùng bấm bằng padding hoặc <code>::after</code>. Mục 2.5.8 đặt sàn 24 × 24 px, hoặc nút nhỏ hơn miễn vòng tròn 24 px tại tâm không cắt nút khác hay vòng của nút khác. Nới vùng bấm lên 44 px giúp tránh bấm trượt trên điện thoại.</p>
+<p><strong>Câu 3 (Phỏng vấn): "WCAG 2.2 thêm tiêu chí nào tác động trực tiếp tới CSS?"</strong><br />
+<strong>Trả lời:</strong> Mục 2.5.8 Target Size yêu cầu 24 × 24 px, hoặc nút nhỏ hơn miễn vòng tròn 24 px tại tâm không cắt nút khác hay vòng của nút khác. Mục 2.4.11 Focus Not Obscured cấm thanh dính che hết phần tử đang focus.</p>
+<p><strong>Câu tiếng Anh dùng trên PR:</strong> <em>"I switched this to <code>:focus-visible</code> so mouse clicks stay clean while keyboard focus passes WCAG 2.4.7. I also expanded the icon hit area to 44 px square for SC 2.5.8."</em></p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">Contrast ratio</span><span class="v">Tỉ lệ tương phản từ 1:1 tới 21:1. Mức AA cần tối thiểu 4,5:1 cho chữ thường và 3:1 cho chữ lớn hay thành phần UI.</span></div>
+<div class="kv"><span class="k">Non-text contrast (1.4.11)</span><span class="v">Chuẩn AA cần từ 3:1 cho viền, icon, checkbox và vòng focus so với màu kế cận.</span></div>
+<div class="kv"><span class="k">:focus-visible</span><span class="v">Lớp giả CSS hiện vòng focus khi điều hướng bằng bàn phím, nhưng ẩn khi bấm chuột vào nút và link. Ô nhập chữ vẫn hiện vòng khi bấm chuột.</span></div>
+<div class="kv"><span class="k">Focus Not Obscured (2.4.11)</span><span class="v">Chuẩn WCAG 2.2 AA cấm thanh dính che khuất hết phần tử đang focus.</span></div>
+<div class="kv"><span class="k">Target Size Minimum (2.5.8)</span><span class="v">Chuẩn WCAG 2.2 AA yêu cầu vùng bấm từ 24 × 24 CSS px hoặc vòng tròn 24 px tại tâm không cắt nhau.</span></div>
+<div class="kv"><span class="k">Use of Color (1.4.1)</span><span class="v">Chuẩn mức A cấm dùng màu làm dấu hiệu duy nhất cho lỗi, link hay trạng thái.</span></div>
+</div>
+
+<h3>📌 Tóm tắt &amp; nguồn</h3>
+<ul>
+<li>Kiểm tương phản ở mọi theme: chữ thường từ 4,5:1, chữ lớn từ 3:1 (1.4.3). Chữ lớn là chữ từ 24 px nét thường hoặc 18,66 px nét đậm. Viền, icon và vòng focus cần đạt từ 3:1 so với màu kế cận (1.4.11).</li>
+<li>Dùng <code>:focus-visible</code>, <code>outline</code> 2 px kèm <code>outline-offset: 2px</code> và <code>scroll-margin-top</code> (2.4.7 và 2.4.11).</li>
+<li>Giữ sàn 24 × 24 px của WCAG 2.2 mục 2.5.8, hoặc nút nhỏ hơn miễn vòng tròn 24 px tại tâm không cắt nút khác hay vòng của nút khác. Nới vùng chạm lên 44 × 44 px bằng padding hoặc <code>::after</code>.</li>
+<li>Ghép màu với icon và chữ cho lỗi form, giữ gạch chân cho link đoạn văn, và ghép nhãn hay hình dạng cho trạng thái (1.4.1).</li>
+</ul>
+<p><strong>Nguồn chính thức:</strong> W3C WCAG 2.2 (w3.org), MDN Color contrast và <code>:focus-visible</code> (developer.mozilla.org), web.dev Learn Accessibility (web.dev), Apple HIG (developer.apple.com), Material Design 3 (m3.material.io).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-3-ban-phim-screen-reader">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Bài 7.3: Trải nghiệm bàn phím và trình đọc màn hình</span><span class="lc-sub">Thứ tự Tab, thử VoiceOver/NVDA và chú thích ảnh</span></span>
+<span class="lc-cta">Mở bài</span>
+</a>

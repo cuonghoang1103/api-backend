@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô phỏng — Chuỗi chuyển động</title>
+<meta name="tieu-de-en" content="Lab — Choreography: several things moving together">
+<meta name="tieu-de-vi" content="Mô phỏng — Chuỗi chuyển động: nhiều thứ cùng cử động">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .hang-nut{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4);align-items:center}
+  .dieu-khien label{min-width:0;flex:1 1 150px;max-width:100%}
+  .dieu-khien select{width:100%;max-width:100%}
+  .san-trinh{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+  .san-trinh>*{min-width:0}
+  @media (max-width:860px){.san-trinh{grid-template-columns:minmax(0,1fr)}}
+  .san-giai{border:1px solid var(--ke);border-radius:var(--bo);padding:var(--s4);background:var(--nen);min-width:0;max-width:100%}
+  .san-luoi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0}
+  @media (max-width:520px){.san-luoi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .san-sankhau{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+  .san-luoi,.san-chitiet{grid-area:1/1;min-width:0}
+  .the-demo{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--ke);border-radius:12px;background:var(--mat);color:var(--chu);text-align:left;cursor:pointer;min-height:44px;min-width:0}
+  .the-demo:hover{border-color:var(--nhan)}
+  .the-anh{width:100%;aspect-ratio:15/8;border-radius:6px;background:var(--ma);display:grid;place-items:center;overflow:hidden}
+  .the-anh svg{width:100%;height:100%;max-width:100%;display:block}
+  .the-ten{font-size:13px;font-weight:600;line-height:1.25}
+  .the-phu{font-size:12px;color:var(--phu);font-variant-numeric:tabular-nums}
+  .san-luoi.is-entering .the-demo{opacity:0;transform:translateY(16px);transition:none!important}
+  .san-sankhau.is-detail .san-luoi{pointer-events:none}
+  .san-sankhau.is-detail .the-demo:not(.is-other){opacity:0;transition:none!important}
+  .san-chitiet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;align-self:start;padding:14px;border:1px solid transparent;border-radius:12px;background:transparent;opacity:0;visibility:hidden;pointer-events:none;max-width:100%}
+  .san-chitiet>*{min-width:0}
+  @media (max-width:520px){.san-chitiet{grid-template-columns:minmax(0,1fr)}}
+  .san-sankhau.is-detail .san-chitiet{opacity:1;visibility:visible;pointer-events:auto;background:var(--mat);border-color:var(--ke);transition:background-color 200ms ease-out 80ms,border-color 200ms ease-out 80ms}
+  .ct-anh{width:100%;max-width:100%;aspect-ratio:15/8;border-radius:8px;background:var(--ma);display:grid;place-items:center;overflow:hidden}
+  .ct-anh svg{width:100%;height:100%;max-width:100%;display:block}
+  .ct-buoc{transition-property:transform,opacity;transition-duration:240ms;transition-timing-function:cubic-bezier(0.22,1,0.36,1)}
+  .san-chitiet.is-preparing .ct-buoc{opacity:0;transform:translateY(10px);transition:none!important}
+  .ct-ten{margin:0 0 6px;font-size:18px;font-weight:650;line-height:1.25}
+  .ct-mota{margin:0 0 12px;font-size:13px;color:var(--phu);line-height:1.5}
+  .dong-thoi{margin-top:var(--s4);display:grid;gap:6px}
+  .thanh-hang{display:grid;grid-template-columns:64px minmax(0,1fr) 56px;gap:8px;align-items:center;font-size:12px;color:var(--phu);font-variant-numeric:tabular-nums}
+  .thanh-nen{height:10px;border-radius:999px;background:var(--ma);position:relative;overflow:hidden}
+  .thanh-chay{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--nhan)}
+  .thanh-chay.qua{background:var(--canh)}
+  .lech-ds{margin:0 0 var(--s3);padding-left:18px;font-size:var(--c1);color:var(--phu)}
+  .ma-hop{position:relative;min-width:0;max-width:100%}
+  .ma-hop pre{max-height:260px;font-size:13px;line-height:1.5;max-width:100%}
+  /* Find flaws section */
+  [data-xau]{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+  [data-xau]>*{min-width:0}
+  @media (max-width:780px){[data-xau]{grid-template-columns:minmax(0,1fr)}}
+  .xau-khoi{border:1px solid var(--ke);border-radius:var(--bo);padding:var(--s3);background:var(--nen);display:grid;gap:10px;min-width:0}
+  .xau-dau{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .xau-luoi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+  @media (max-width:520px){.xau-luoi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .xau-vung{position:relative;border:1px dashed var(--ke);border-radius:10px;padding:10px;background:var(--mat);cursor:pointer;text-align:left;color:var(--chu);font:inherit;min-height:44px;width:100%;min-width:0}
+  .xau-vung:hover{border-color:var(--nhan)}
+  .xau-vung.tim-thay{border-style:solid;border-color:var(--nhan);background:var(--nhan-nen)}
+  .xau-vung.goi-y{outline:3px solid var(--vang);outline-offset:2px}
+  .xau-nhan{display:block;font-size:12px;color:var(--phu);margin-top:4px}
+  .xau-the{transition:transform 700ms linear,opacity 700ms linear}
+  .xau-the:nth-child(2){transition-delay:220ms}
+  .xau-the:nth-child(3){transition-delay:440ms}
+  .xau-luoi.is-playing .xau-the{opacity:.15;transform:translateY(36px);transition:none}
+  .xau-the.is-slow-exit{opacity:.3;transform:scale(0.85);transition:opacity 700ms linear 200ms,transform 700ms linear 200ms}
+  .xau-nhap{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;border:1px solid var(--ke);background:var(--mat);font-size:13px;font-weight:600}
+  @keyframes xau-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .xau-nhap.is-bob{animation:xau-bob 1.1s ease-in-out infinite}
+  .xau-ct{display:grid;gap:10px;padding:12px;border:1px solid var(--ke);border-radius:var(--bo);background:var(--mat);min-width:0;transition:opacity 900ms linear}
+  .xau-ct.is-closing{opacity:.2}
+  .xau-anh{width:100%;height:84px;border-radius:8px;background:var(--ma);display:grid;place-items:center;overflow:hidden;transition:width 600ms linear}
+  .xau-anh.is-squish{width:65%;transition:none}
+  .xau-anh svg{width:120px;height:76px;max-width:100%}
+  .loi-list{display:grid;gap:8px;margin-top:var(--s3)}
+  /* Self grader */
+  textarea.o-ma{width:100%;min-height:190px;padding:var(--s3);border:1px solid var(--ke);border-radius:8px;background:var(--nen);color:var(--chu);font:400 13px/1.5 var(--mono);resize:vertical;margin-bottom:var(--s3)}
+  .cham-ds{display:grid;gap:8px;margin-top:var(--s3)}
+  .cham-muc{padding:10px 14px;border-radius:8px;border:1px solid var(--ke);background:var(--nen);font-size:var(--c1)}
+  .cham-muc.dat{background:var(--nhan-nen);border-color:transparent}
+  .cham-muc.truot{background:var(--canh-nen);border-color:transparent}
+  .cham-muc strong{display:block;margin-bottom:2px}
+  .chong-khung{position:relative;width:100%;height:500px;border:1px solid var(--ke);border-radius:var(--bo);overflow:hidden;background:var(--mat)}
+  .chong-khung iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  #cham-frame{position:fixed;left:0;top:0;width:1060px;height:760px;border:0;opacity:0;pointer-events:none;z-index:-1}
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-4-5-chuoi-chuyen-dong"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+  <h1><span data-en>Choreography: several things moving together</span><span data-vi>Chuỗi chuyển động: nhiều thứ cùng cử động</span></h1>
+  <p class="phu"><span data-en>Adjust stagger, cap, FLIP duration, and sibling exit speed, hunt seven choreography mistakes, then grade your own file in an isolated sandbox.</span><span data-vi>Kéo thử nhịp lệch, mức chặn trần, thời lượng FLIP và tốc độ thẻ khác rời đi, tìm bảy lỗi trong bản xấu, rồi tự chấm mã của bạn trong khung cách ly.</span></p>
+
+  <!-- Section 1: Kéo thử -->
+  <section class="san" aria-labelledby="t-keo">
+    <h2 id="t-keo"><span data-en>1. Tune the choreography</span><span data-vi>1. Kéo thử chuỗi chuyển động</span></h2>
+    <div class="dieu-khien">
+      <label>
+        <span><span data-en>Stagger step</span><span data-vi>Độ trễ mỗi thẻ</span>: <span class="so" id="v-stagger">50 ms</span></span>
+        <input id="r-stagger" type="range" min="0" max="180" step="5" value="50">
+      </label>
+      <label>
+        <span><span data-en>Delay cap</span><span data-vi>Trần độ trễ</span>: <span class="so" id="v-cap">150 ms</span></span>
+        <input id="r-cap" type="range" min="0" max="500" step="10" value="150">
+      </label>
+      <label>
+        <span><span data-en>Card enter</span><span data-vi>Thời lượng thẻ vào</span>: <span class="so" id="v-dur">280 ms</span></span>
+        <input id="r-dur" type="range" min="100" max="700" step="10" value="280">
+      </label>
+      <label>
+        <span><span data-en>Hero FLIP</span><span data-vi>Thời lượng FLIP</span>: <span class="so" id="v-flip">340 ms</span></span>
+        <input id="r-flip" type="range" min="120" max="700" step="10" value="340">
+      </label>
+      <label>
+        <span><span data-en>Sibling exit</span><span data-vi>Thẻ khác rời đi</span>: <span class="so" id="v-exit">150 ms</span></span>
+        <input id="r-exit" type="range" min="80" max="600" step="10" value="150">
+      </label>
+      <label>
+        <span><span data-en>Enter curve</span><span data-vi>Đường cong vào</span></span>
+        <select id="s-curve">
+          <option value="cubic-bezier(0.22, 1, 0.36, 1)">cubic-bezier(0.22, 1, 0.36, 1)</option>
+          <option value="linear">linear</option>
+          <option value="cubic-bezier(0.4, 0, 1, 1)">cubic-bezier(0.4, 0, 1, 1)</option>
+          <option value="cubic-bezier(0.34, 1.56, 0.64, 1)">cubic-bezier(0.34, 1.56, 0.64, 1)</option>
+        </select>
+      </label>
+      <label>
+        <span><span data-en>Cards in list</span><span data-vi>Số thẻ trong lưới</span></span>
+        <select id="s-count">
+          <option value="4">4</option>
+          <option value="6" selected>6</option>
+          <option value="10">10</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="hang-nut">
+      <button class="chinh" id="b-replay" type="button"><span data-en>Replay list entrance</span><span data-vi>Chạy lại lượt vào</span></button>
+      <button id="b-toggle" type="button"><span data-en>Open / close item 2</span><span data-vi>Mở / đóng món số 2</span></button>
+      <button id="b-reset" type="button"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+    </div>
+
+    <div class="san-trinh">
+      <div>
+        <div class="san-giai">
+          <div class="san-sankhau" id="demo-stage">
+            <div class="san-luoi" id="demo-grid"></div>
+            <div class="san-chitiet" id="demo-detail" aria-hidden="true">
+              <div class="ct-anh" id="demo-detail-art"></div>
+              <div>
+                <p class="ct-ten ct-buoc" id="demo-detail-title"></p>
+                <p class="ct-mota ct-buoc" id="demo-detail-desc"></p>
+                <button class="ct-buoc" id="demo-back" type="button"><span data-en>Back to list</span><span data-vi>Quay lại danh sách</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="dong-thoi" id="timeline"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="ket" id="diff-box"></div>
+        <div class="ma-hop">
+          <pre><code id="live-code"></code></pre>
+          <button id="b-copy" type="button"><span data-en>Copy CSS &amp; JS lines</span><span data-vi>Chép đoạn mã đang đổi</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Tìm lỗi -->
+  <section class="san" aria-labelledby="t-xau">
+    <h2 id="t-xau"><span data-en>2. Find seven flaws in the ugly version</span><span data-vi>2. Tìm bảy lỗi trong phiên bản xấu</span></h2>
+    <p class="phu"><span data-en>Play the clumsy motion once, then click any part below that breaks good choreography.</span><span data-vi>Bấm xem thử chuyển động xấu một lượt, rồi bấm trực tiếp vào từng vùng mà bạn thấy làm hỏng chuỗi chuyển động.</span></p>
+    <div class="hang-nut">
+      <button id="b-play-xau" type="button"><span data-en>Play ugly motion</span><span data-vi>Xem thử chuyển động xấu</span></button>
+      <button id="b-hint-xau" type="button"><span data-en>Hint</span><span data-vi>Gợi ý</span></button>
+      <span class="so" id="xau-count">0 / 7</span>
+      <a href="ttg-4-5-chuoi-chuyen-dong/xau.html" target="_blank" rel="noopener"><span data-en>Open full ugly page</span><span data-vi>Mở trọn trang bản xấu</span></a>
+    </div>
+
+    <div data-xau id="xau-board">
+      <div class="xau-khoi">
+        <div class="xau-dau">
+          <strong>Xưởng Đất Mộc</strong>
+          <button type="button" class="xau-vung" data-loi="7" style="width:auto">
+            <span class="xau-nhap" id="xau-bob-btn">Chạy lại</span>
+            <span class="xau-nhan"><span data-en>Top replay button</span><span data-vi>Nút chạy lại đầu trang</span></span>
+          </button>
+        </div>
+
+        <button type="button" class="xau-vung" data-loi="1">
+          <strong><span data-en>Six-card gallery row</span><span data-vi>Dãy sáu thẻ gốm</span></strong>
+          <span class="xau-nhan"><span data-en>Collection entrance timing</span><span data-vi>Nhịp vào của cả dãy thẻ</span></span>
+        </button>
+
+        <div class="xau-luoi" id="xau-grid">
+          <button type="button" class="xau-vung xau-the" data-loi="2">
+            <strong>Bình men tro</strong>
+            <span class="xau-nhan"><span data-en>Ash-glaze vase card</span><span data-vi>Thẻ bình men tro</span></span>
+          </button>
+          <button type="button" class="xau-vung xau-the" data-loi="3" id="xau-other-card">
+            <strong>Chén dáng chuông</strong>
+            <span class="xau-nhan"><span data-en>Neighboring card</span><span data-vi>Thẻ bên cạnh</span></span>
+          </button>
+          <div class="xau-vung xau-the" aria-hidden="true">
+            <strong>Đĩa men rêu</strong>
+            <span class="xau-nhan">420.000 đ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="xau-ct" id="xau-ct">
+        <button type="button" class="xau-vung" data-loi="4">
+          <span class="xau-anh" id="xau-art">
+            <svg viewBox="0 0 240 150" aria-hidden="true">
+              <ellipse cx="116" cy="128" rx="52" ry="7" fill="var(--ke)"/>
+              <path d="M78 72c0-18 16-28 38-28s38 10 38 28v26c0 16-14 28-38 28s-38-12-38-28z" fill="#a65838"/>
+              <ellipse cx="116" cy="48" rx="28" ry="8" fill="#c67855"/>
+            </svg>
+          </span>
+          <span class="xau-nhan"><span data-en>Detail artwork frame</span><span data-vi>Ảnh chi tiết món gốm</span></span>
+        </button>
+
+        <button type="button" class="xau-vung" data-loi="5">
+          <strong>Ấm trà đất đỏ quai ngang</strong>
+          <span class="xau-nhan"><span data-en>Detail text block</span><span data-vi>Khối chữ chi tiết</span></span>
+        </button>
+
+        <button type="button" class="xau-vung" data-loi="6">
+          <strong>Quay lại danh sách</strong>
+          <span class="xau-nhan"><span data-en>Back to list button</span><span data-vi>Nút đóng chi tiết</span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="loi-list" id="xau-feedback" aria-live="polite"></div>
+  </section>
+
+  <!-- Section 3: Tự chấm & Chồng hình -->
+  <section class="san" aria-labelledby="t-cham">
+    <h2 id="t-cham"><span data-en>3. Grade your code and compare over the model</span><span data-vi>3. Tự chấm mã và chồng hình lên mẫu</span></h2>
+    <p class="phu"><span data-en>Paste your complete HTML file (with style and script). Your code runs inside a restricted sandbox iframe with a timeout guard and sends measured timings back.</span><span data-vi>Dán toàn bộ tệp HTML của bạn (đủ thẻ style và script). Mã chạy trong khung cách ly có giờ hết hạn rồi gửi số đo thật ra để chấm bảy tiêu chí.</span></p>
+    <textarea class="o-ma" id="o-ma" spellcheck="false" aria-label="HTML code"></textarea>
+    <div class="hang-nut">
+      <button class="chinh" id="b-grade" type="button"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+      <button id="b-paste-ok" type="button"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+      <button id="b-paste-bad" type="button"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+    </div>
+    <div class="ket" id="cham-tong" hidden></div>
+    <div class="cham-ds" id="cham-ds"></div>
+    <iframe id="cham-frame" sandbox="allow-scripts" title="Sandbox grader"></iframe>
+
+    <h3><span data-en>Overlay against the model</span><span data-vi>Chồng bản của bạn lên mẫu</span></h3>
+    <div class="dieu-khien">
+      <label>
+        <span><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span>: <span class="so" id="v-op">50 %</span></span>
+        <input id="r-op" type="range" min="0" max="100" value="50">
+      </label>
+    </div>
+    <div class="chong-khung">
+      <iframe id="chong-mau" src="ttg-4-5-chuoi-chuyen-dong/mau.html" title="Model"></iframe>
+      <iframe id="chong-ban" sandbox="allow-scripts" title="Yours" style="opacity:0.5"></iframe>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const $$ = UX.$$;
+  const fmt = (n, d = 0) => n.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmtMs = (n) => `${fmt(Math.round(n))} ms`;
+
+  const MODEL = { stagger: 50, cap: 150, dur: 280, flip: 340, exit: 150, curve: 'cubic-bezier(0.22, 1, 0.36, 1)', count: 6 };
+  const PIECES = [
+    { name: 'Bình men tro', price: '680.000 đ', desc: 'Nung củi ba ngày ở góc lò thấp, lớp tro bay bám tự nhiên quanh vai bình.', color: '#7c7469', top: '#b7afa3' },
+    { name: 'Ấm trà đất đỏ', price: '890.000 đ', desc: 'Đất sét lọc mịn không tráng men trong lòng để giữ hương trà ô long.', color: '#a65838', top: '#c67855' },
+    { name: 'Chén dáng chuông', price: '210.000 đ', desc: 'Miệng chén hơi loe cho hương trà mở nhanh, chân chén tiện gờ cao.', color: '#6b8273', top: '#96ab9d' },
+    { name: 'Đĩa men rêu', price: '420.000 đ', desc: 'Lớp men xanh rêu đọng dày ở đáy đĩa, mép vê tay hơi lượn sóng.', color: '#576e5a', top: '#8ca68f' },
+    { name: 'Lọ miệng lệch', price: '340.000 đ', desc: 'Chỉ cắm một cành lá nhỏ, bề mặt giữ nguyên vết xước nhẹ của lược tre.', color: '#8c7d6b', top: '#b4a694' },
+    { name: 'Bát men ngà', price: '180.000 đ', desc: 'Trọng lượng nhẹ vừa lòng bàn tay, lớp men ngà có chấm sắt li ti.', color: '#c4baa8', top: '#e2dacc' },
+    { name: 'Khay trà gốm sậm', price: '510.000 đ', desc: 'Đất pha cát thô giữ độ nhám nhẹ khi đặt ấm chén.', color: '#5d534a', top: '#85786c' },
+    { name: 'Chum nước nhỏ', price: '760.000 đ', desc: 'Dáng vai tròn cổ ngắn, tráng men tro một nửa thân trên.', color: '#736d64', top: '#a7a095' },
+    { name: 'Cốc cà phê phin', price: '240.000 đ', desc: 'Thành gốm dày giữ nhiệt tốt cho ly cà phê buổi sáng.', color: '#945b3f', top: '#bc8164' },
+    { name: 'Hũ đựng trà kín', price: '470.000 đ', desc: 'Nắp gỗ sồi ép khít miệng hũ để trà không bị ẩm.', color: '#647366', top: '#8b9d8d' }
+  ];
+
+  const artSvg = (p) => `<svg viewBox="0 0 180 96" aria-hidden="true"><ellipse cx="90" cy="82" rx="36" ry="5" fill="var(--ke)"/><path d="M64 34c0-10 12-16 26-16s26 6 26 16v30c0 10-12 18-26 18s-26-8-26-18z" fill="${p.color}"/><ellipse cx="90" cy="34" rx="26" ry="7" fill="${p.top}"/></svg>`;
+
+  const rStagger = $('#r-stagger');
+  const rCap = $('#r-cap');
+  const rDur = $('#r-dur');
+  const rFlip = $('#r-flip');
+  const rExit = $('#r-exit');
+  const sCurve = $('#s-curve');
+  const sCount = $('#s-count');
+  const demoStage = $('#demo-stage');
+  const demoGrid = $('#demo-grid');
+  const demoDetail = $('#demo-detail');
+  const demoDetailArt = $('#demo-detail-art');
+  const demoDetailTitle = $('#demo-detail-title');
+  const demoDetailDesc = $('#demo-detail-desc');
+  const demoBack = $('#demo-back');
+  const timeline = $('#timeline');
+  const diffBox = $('#diff-box');
+  const liveCode = $('#live-code');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let demoOpenIdx = -1;
+  let demoRaf = 0;
+
+  const state = () => ({
+    stagger: Number(rStagger.value),
+    cap: Number(rCap.value),
+    dur: Number(rDur.value),
+    flip: Number(rFlip.value),
+    exit: Number(rExit.value),
+    curve: sCurve.value,
+    count: Number(sCount.value)
+  });
+
+  function applyCardStyles() {
+    const st = state();
+    $$('.the-demo', demoGrid).forEach((card, i) => {
+      const delay = Math.min(i * st.stagger, st.cap);
+      card.style.setProperty('--i', i);
+      if (card.classList.contains('is-other')) {
+        card.style.transition = `opacity ${st.exit}ms cubic-bezier(0.4, 0, 1, 1), transform ${st.exit}ms cubic-bezier(0.4, 0, 1, 1)`;
+        card.style.transitionDelay = '0ms';
+        card.style.opacity = '0';
+        card.style.transform = 'scale(0.96)';
+      } else {
+        card.style.transition = `transform ${st.dur}ms ${st.curve}, opacity ${st.dur}ms ${st.curve}`;
+        card.style.transitionDelay = `${delay}ms`;
+        card.style.opacity = '';
+        card.style.transform = '';
+      }
+    });
+  }
+
+  function buildDemoCards() {
+    const st = state();
+    demoOpenIdx = -1;
+    demoStage.classList.remove('is-detail');
+    demoDetail.setAttribute('aria-hidden', 'true');
+    demoGrid.innerHTML = '';
+    for (let i = 0; i < st.count; i++) {
+      const p = PIECES[i];
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'the-demo';
+      b.innerHTML = `<span class="the-anh">${artSvg(p)}</span><span class="the-ten">${p.name}</span><span class="the-phu">${p.price}</span>`;
+      b.addEventListener('click', () => openDemo(i));
+      demoGrid.appendChild(b);
+    }
+    applyCardStyles();
+  }
+
+  function demoFlip(firstRect, el, duration, curve) {
+    if (reduceMotion.matches || document.hidden) return;
+    const lastRect = el.getBoundingClientRect();
+    if (!lastRect.width || !lastRect.height) return;
+    const dx = firstRect.left - lastRect.left;
+    const dy = firstRect.top - lastRect.top;
+    const sx = firstRect.width / lastRect.width;
+    const sy = firstRect.height / lastRect.height;
+    el.style.transformOrigin = 'top left';
+    el.style.transition = 'none';
+    el.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+    void el.offsetWidth;
+    el.style.transition = `transform ${duration}ms ${curve}`;
+    el.style.transform = 'none';
+    el.addEventListener('transitionend', () => {
+      el.style.transition = '';
+      el.style.transform = '';
+      el.style.transformOrigin = '';
+    }, { once: true });
+  }
+
+  function openDemo(idx) {
+    const st = state();
+    const cards = $$('.the-demo', demoGrid);
+    const card = cards[idx];
+    if (!card) return;
+    const art = card.querySelector('.the-anh');
+    const firstRect = art.getBoundingClientRect();
+    demoOpenIdx = idx;
+    const p = PIECES[idx];
+    demoDetailArt.innerHTML = artSvg(p);
+    demoDetailTitle.textContent = p.name;
+    demoDetailDesc.textContent = p.desc;
+    cards.forEach((c, i) => c.classList.toggle('is-other', i !== idx));
+    applyCardStyles();
+    $$('.ct-buoc', demoDetail).forEach((el, k) => {
+      el.style.transitionDelay = `${90 + k * 50}ms`;
+    });
+    demoDetail.classList.add('is-preparing');
+    demoStage.classList.add('is-detail');
+    demoDetail.setAttribute('aria-hidden', 'false');
+    void demoDetail.offsetWidth;
+    demoFlip(firstRect, demoDetailArt, st.flip, st.curve);
+    cancelAnimationFrame(demoRaf);
+    demoRaf = requestAnimationFrame(() => demoDetail.classList.remove('is-preparing'));
+  }
+
+  function closeDemo() {
+    if (demoOpenIdx < 0) return;
+    const st = state();
+    const cards = $$('.the-demo', demoGrid);
+    const card = cards[demoOpenIdx];
+    const firstRect = demoDetailArt.getBoundingClientRect();
+    if (card) card.style.transition = 'none';
+    demoStage.classList.remove('is-detail');
+    demoDetail.setAttribute('aria-hidden', 'true');
+    cards.forEach((c) => c.classList.remove('is-other'));
+    if (card) {
+      void card.offsetWidth;
+      applyCardStyles();
+      const art = card.querySelector('.the-anh');
+      void art.offsetWidth;
+      demoFlip(firstRect, art, Math.max(120, st.flip - 40), st.curve);
+    } else {
+      applyCardStyles();
+    }
+    demoOpenIdx = -1;
+  }
+
+  function replayDemo() {
+    if (demoOpenIdx >= 0) closeDemo();
+    applyCardStyles();
+    cancelAnimationFrame(demoRaf);
+    demoGrid.classList.add('is-entering');
+    void demoGrid.offsetWidth;
+    demoRaf = requestAnimationFrame(() => demoGrid.classList.remove('is-entering'));
+  }
+
+  function renderControls() {
+    const st = state();
+    $('#v-stagger').textContent = fmtMs(st.stagger);
+    $('#v-cap').textContent = fmtMs(st.cap);
+    $('#v-dur').textContent = fmtMs(st.dur);
+    $('#v-flip').textContent = fmtMs(st.flip);
+    $('#v-exit').textContent = fmtMs(st.exit);
+
+    const lastDelay = Math.min((st.count - 1) * st.stagger, st.cap);
+    const total = lastDelay + st.dur;
+    const scaleMax = Math.max(600, total);
+    let bars = '';
+    for (let i = 0; i < st.count; i++) {
+      const d = Math.min(i * st.stagger, st.cap);
+      const left = (d / scaleMax) * 100;
+      const width = (st.dur / scaleMax) * 100;
+      const over = d + st.dur > 500;
+      bars += `<div class="thanh-hang"><span>${UX.t('Card', 'Thẻ')} ${i + 1}</span><span class="thanh-nen"><span class="thanh-chay${over ? ' qua' : ''}" style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%"></span></span><span>${fmtMs(d + st.dur)}</span></div>`;
+    }
+    const overText = total > 500
+      ? UX.t(`Total list entrance: ${fmtMs(total)} (over the 500 ms comfort ceiling).`, `Tổng thời gian vào lưới: ${fmtMs(total)} (vượt ngưỡng gọn 500 ms).`)
+      : UX.t(`Total list entrance: ${fmtMs(total)} (within 500 ms).`, `Tổng thời gian vào lưới: ${fmtMs(total)} (gọn dưới 500 ms).`);
+    timeline.innerHTML = bars + `<div class="ket${total > 500 ? ' hong' : ''}" style="margin:6px 0 0">${overText}</div>`;
+
+    const diffs = [];
+    const addDiff = (label, cur, mod) => {
+      if (cur !== mod) {
+        const sign = cur > mod ? '+' : '-';
+        diffs.push(`${label}: ${sign}${fmtMs(Math.abs(cur - mod))}`);
+      }
+    };
+    addDiff(UX.t('Stagger step', 'Độ trễ mỗi thẻ'), st.stagger, MODEL.stagger);
+    addDiff(UX.t('Delay cap', 'Trần độ trễ'), st.cap, MODEL.cap);
+    addDiff(UX.t('Card enter', 'Thẻ vào'), st.dur, MODEL.dur);
+    addDiff(UX.t('Hero FLIP', 'FLIP ảnh'), st.flip, MODEL.flip);
+    addDiff(UX.t('Sibling exit', 'Thẻ khác rời'), st.exit, MODEL.exit);
+    if (st.curve !== MODEL.curve) diffs.push(`${UX.t('Curve', 'Đường cong')}: ${st.curve}`);
+    if (st.count !== MODEL.count) diffs.push(`${UX.t('Cards', 'Số thẻ')}: ${st.count} (${UX.t('model', 'mẫu')} ${MODEL.count})`);
+
+    if (!diffs.length) {
+      diffBox.className = 'ket';
+      diffBox.textContent = UX.t('Matches the model on every parameter.', 'Khớp mẫu ở mọi thông số.');
+    } else {
+      diffBox.className = 'ket luu-y';
+      diffBox.innerHTML = `<strong>${UX.t('Deviating from model:', 'Đang lệch mẫu:')}</strong><ul class="lech-ds">${diffs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    }
+
+    liveCode.textContent = `.card {
+  transition: transform ${st.dur}ms ${st.curve}, opacity ${st.dur}ms ${st.curve};
+  --stagger: ${st.stagger}ms;
+  --delay-cap: ${st.cap}ms;
+  transition-delay: min(calc(var(--i) * var(--stagger)), var(--delay-cap));
+}
+.card.is-other {
+  transition-property: opacity, transform;
+  transition-duration: ${st.exit}ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
+}
+/* JS: runFlip(firstRect, detailArt, 'open'); // open ${st.flip}ms, close ${Math.max(120, st.flip - 40)}ms */`;
+
+    applyCardStyles();
+  }
+
+  [rStagger, rCap, rDur, rFlip, rExit, sCurve].forEach((el) => el.addEventListener('input', renderControls));
+  sCount.addEventListener('change', () => { buildDemoCards(); renderControls(); });
+  $('#b-replay').addEventListener('click', replayDemo);
+  $('#b-toggle').addEventListener('click', () => (demoOpenIdx >= 0 ? closeDemo() : openDemo(1)));
+  demoBack.addEventListener('click', closeDemo);
+  $('#b-reset').addEventListener('click', () => {
+    rStagger.value = MODEL.stagger;
+    rCap.value = MODEL.cap;
+    rDur.value = MODEL.dur;
+    rFlip.value = MODEL.flip;
+    rExit.value = MODEL.exit;
+    sCurve.value = MODEL.curve;
+    const countChanged = Number(sCount.value) !== MODEL.count;
+    sCount.value = MODEL.count;
+    if (countChanged) buildDemoCards();
+    renderControls();
+  });
+  $('#b-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(liveCode.textContent); } catch {}
+    const btn = $('#b-copy');
+    const old = btn.innerHTML;
+    btn.textContent = UX.t('Copied', 'Đã chép');
+    setTimeout(() => { btn.innerHTML = old; }, 1200);
+  });
+
+  /* Section 2: Find 7 flaws */
+  const FLAWS = {
+    1: {
+      en: ['Uncapped stagger drags to 1,800 ms', 'Waiting 220 ms per card with no ceiling forces the last item to settle nearly two seconds late.', 'Keep stagger near 40–60 ms and cap delay with min(calc(var(--i) * 50ms), 150ms).'],
+      vi: ['Nhịp lệch không chặn trần kéo tới 1,8 giây', 'Mỗi thẻ đợi thêm 220 ms mà không chặn trần khiến thẻ cuối đứng yên chậm gần hai giây.', 'Giữ nhịp khoảng 40–60 ms và chặn trần bằng min(calc(var(--i) * 50ms), 150ms).']
+    },
+    2: {
+      en: ['Linear 700 ms travel over 72 px', 'A long distance at constant speed makes cards feel mechanical and sluggish.', 'Shorten travel to 16 px over 280 ms with a deceleration curve cubic-bezier(0.22, 1, 0.36, 1).'] ,
+      vi: ['Trượt quá xa (72 px) bằng đường cong đều linear', 'Quãng đường dài cùng vận tốc đều suốt 700 ms khiến thẻ nặng nề và máy móc.', 'Rút quãng nhích còn 16 px trong 280 ms với đường cong hãm êm cubic-bezier(0.22, 1, 0.36, 1).']
+    },
+    3: {
+      en: ['Siblings exit too slowly and clash behind detail', 'Other cards wait 200 ms and take 700 ms to fade, lingering behind the open detail view.', 'Clear siblings immediately (0 ms delay) in 150 ms using an ease-in exit curve.'] ,
+      vi: ['Thẻ khác rời quá chậm, đè lên lớp chi tiết', 'Các thẻ còn lại đợi 200 ms rồi mới mờ dần suốt 700 ms nên vướng ngay sau trang chi tiết.', 'Cho thẻ khác lùi ngay (trễ 0 ms) trong 150 ms bằng đường cong rời nhanh.']
+    },
+    4: {
+      en: ['No FLIP bridge, and animating width/height', 'The hero snaps in without spatial continuity while transitioning expensive layout properties.', 'Measure First and Last rects and glide with transform and transform-origin: top left.'] ,
+      vi: ['Thiếu FLIP và còn động thuộc tính width/height', 'Ảnh chi tiết bật ngang không nối từ ô thẻ cũ, lại còn gắn transition vào thuộc tính kích thước đắt đỏ.', 'Đo khung đầu và cuối rồi trượt bằng transform với tâm top left.']
+    },
+    5: {
+      en: ['Detail copy blocks arrive all at once at 0 ms', 'Title, specs, paragraph, and button pop in simultaneously before the eye lands on the hero.', 'Delay detail blocks to start around 90 ms and stagger each by 50 ms.'] ,
+      vi: ['Chữ chi tiết hiện đồng loạt ngay mốc 0 ms', 'Tiêu đề, thông số, mô tả và nút bật cùng một lúc, tranh sự chú ý với ảnh chính.', 'Cho các khối chữ bắt đầu sau khoảng 90 ms và nối tiếp nhau cách 50 ms.']
+    },
+    6: {
+      en: ['Closing transition is slower than opening (900 ms)', 'A 900 ms linear return punishes users every time they step back to pick another piece.', 'Make the return FLIP slightly quicker than opening (300 ms vs 340 ms).'] ,
+      vi: ['Đóng chi tiết chậm hơn lúc mở (900 ms chạy đều)', 'Mỗi lần bấm quay lại để xem món khác mà phải chờ gần một giây sẽ gây sốt ruột.', 'Cho chiều quay lại nhanh hơn chiều mở một chút (300 ms so với 340 ms).']
+    },
+    7: {
+      en: ['Missing prefers-reduced-motion and endless bobbing', 'An infinite bounce distracts readers and ignores people who asked for reduced motion.', 'Remove perpetual animations and collapse transitions inside @media (prefers-reduced-motion: reduce).'] ,
+      vi: ['Thiếu prefers-reduced-motion và nút nhấp nhô vô tận', 'Nút nhảy lên xuống mãi làm rối mắt khi đọc, lại bỏ qua lựa chọn giảm chuyển động của hệ thống.', 'Bỏ hoạt hình lặp vô hạn và rút gọn chuyển động trong @media (prefers-reduced-motion: reduce).']
+    }
+  };
+
+  const found = new Set();
+  const xauBoard = $('#xau-board');
+  const xauCount = $('#xau-count');
+  const xauFb = $('#xau-feedback');
+  const xauBobBtn = $('#xau-bob-btn');
+  const xauGrid = $('#xau-grid');
+  const xauOther = $('#xau-other-card');
+  const xauArt = $('#xau-art');
+  const xauCt = $('#xau-ct');
+  let xauTimer = 0;
+  let xauTimer2 = 0;
+
+  function renderFlawList() {
+    xauCount.textContent = `${found.size} / 7`;
+    const arr = [...found].sort((a, b) => a - b);
+    xauFb.innerHTML = arr.map((id) => {
+      const [title, why, fix] = UX.lang === 'vi' ? FLAWS[id].vi : FLAWS[id].en;
+      return `<div class="ket"><strong>${id}. ${title}</strong><br>${why} <em>${UX.t('Fix:', 'Cách sửa:')}</em> ${fix}</div>`;
+    }).join('');
+  }
+
+  $$('[data-loi]', xauBoard).forEach((el) => {
+    el.addEventListener('click', () => {
+      const id = Number(el.getAttribute('data-loi'));
+      found.add(id);
+      el.classList.add('tim-thay');
+      el.classList.remove('goi-y');
+      renderFlawList();
+    });
+  });
+
+  $('#b-hint-xau').addEventListener('click', () => {
+    $$('[data-loi]', xauBoard).forEach((el) => el.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) {
+        const target = $(`[data-loi="${i}"]`, xauBoard);
+        if (target) {
+          target.classList.add('goi-y');
+          target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
+        }
+        break;
+      }
+    }
+  });
+
+  $('#b-play-xau').addEventListener('click', () => {
+    if (reduceMotion.matches) return;
+    clearTimeout(xauTimer);
+    clearTimeout(xauTimer2);
+    xauBobBtn.classList.add('is-bob');
+    xauGrid.classList.add('is-playing');
+    xauOther.classList.remove('is-slow-exit');
+    xauCt.classList.remove('is-closing');
+    xauArt.classList.add('is-squish');
+    void xauGrid.offsetWidth;
+    requestAnimationFrame(() => {
+      xauGrid.classList.remove('is-playing');
+      xauArt.classList.remove('is-squish');
+      xauOther.classList.add('is-slow-exit');
+    });
+    xauTimer2 = setTimeout(() => xauCt.classList.add('is-closing'), 1400);
+    xauTimer = setTimeout(() => {
+      xauBobBtn.classList.remove('is-bob');
+      xauOther.classList.remove('is-slow-exit');
+      xauCt.classList.remove('is-closing');
+    }, 2600);
+  });
+
+  /* Section 3: Self-grader in sandbox="allow-scripts" (NO allow-same-origin) */
+  const oMa = $('#o-ma');
+  const chamFrame = $('#cham-frame');
+  const chamTong = $('#cham-tong');
+  const chamDs = $('#cham-ds');
+  const chongBan = $('#chong-ban');
+  const rOp = $('#r-op');
+  const vOp = $('#v-op');
+  let activeToken = '';
+  let gradeTimeout = 0;
+  let lastChecks = null;
+
+  const PROBE_SCRIPT = (token) => '<' + 'script data-probe>' + `
+(function(){
+  const TOKEN = ${JSON.stringify(token)};
+  const send = (checks, err) => parent.postMessage({ type: 'ttg45-grade', token: TOKEN, checks, err }, '*');
+  const toMs = (s) => {
+    const first = String(s || '0s').split(',')[0].trim();
+    if (first.endsWith('ms')) return parseFloat(first) || 0;
+    return (parseFloat(first) || 0) * 1000;
+  };
+  const BAD_PROPS = new Set([
+    'all', 'width', 'height', 'top', 'right', 'bottom', 'left',
+    'margin', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left',
+    'padding', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left'
+  ]);
+  const NON_PROP = /^(none|ease|ease-in|ease-out|ease-in-out|linear|step-start|step-end|normal|allow-discrete|steps\\(|cubic-bezier\\(|\\d|\\.)/;
+  const extractTransitionProps = (st) => {
+    const out = [];
+    if (st.transitionProperty) {
+      for (const p of st.transitionProperty.split(',')) {
+        const name = p.trim().toLowerCase();
+        if (name) out.push(name);
+      }
+      return out;
+    }
+    if (st.transition) {
+      for (const item of st.transition.split(',')) {
+        const cleaned = item.replace(/cubic-bezier\\([^)]*\\)|steps\\([^)]*\\)/gi, ' ').trim();
+        for (const tok of cleaned.split(/\\s+/)) {
+          const t = tok.trim().toLowerCase();
+          if (t && !NON_PROP.test(t)) {
+            out.push(t);
+            break;
+          }
+        }
+      }
+    }
+    return out;
+  };
+  const waitFrames = (n) => new Promise((resolve) => {
+    let done = false;
+    const finish = () => { if (!done) { done = true; resolve(); } };
+    setTimeout(finish, Math.max(80, n * 30));
+    const step = (k) => (k <= 0 ? finish() : requestAnimationFrame(() => step(k - 1)));
+    step(n);
+  });
+  window.addEventListener('load', () => {
+    setTimeout(async () => {
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          send([], 'reduced-motion');
+          return;
+        }
+        const cards = [...document.querySelectorAll('.card')];
+        const stage = document.querySelector('.stage');
+        const grid = document.querySelector('.grid');
+        const detail = document.querySelector('.detail');
+        const detailArt = document.querySelector('.detail-art');
+        const detailSteps = [...document.querySelectorAll('.detail-step')];
+        const btnBack = document.querySelector('#btn-back');
+        if (cards.length < 6 || !stage || !grid || !detail || !detailArt || detailSteps.length < 4) {
+          send([], 'missing-structure');
+          return;
+        }
+
+        // 1. Card stagger + .grid.is-entering state
+        const cs0 = getComputedStyle(cards[0]);
+        const cs1 = getComputedStyle(cards[1]);
+        const cs4 = getComputedStyle(cards[4]);
+        const cs5 = getComputedStyle(cards[5]);
+        const cardDur = toMs(cs0.transitionDuration);
+        const cardProp = cs0.transitionProperty || '';
+        const cardEase = cs0.transitionTimingFunction || '';
+        const d0 = toMs(cs0.transitionDelay);
+        const d1 = toMs(cs1.transitionDelay);
+        const d4 = toMs(cs4.transitionDelay);
+        const d5 = toMs(cs5.transitionDelay);
+        const stepGap = d1 - d0;
+        const propList = cardProp.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+        const propOk = propList.includes('transform') && propList.includes('opacity') && propList.every((p) => !BAD_PROPS.has(p));
+        const nonLinear = cardEase !== 'linear' && cardEase !== 'cubic-bezier(0, 0, 1, 1)';
+
+        grid.classList.add('is-entering');
+        void grid.offsetWidth;
+        const csEnter = getComputedStyle(cards[0]);
+        const enterHiddenOk = parseFloat(csEnter.opacity) <= 0.05 && csEnter.transform && csEnter.transform !== 'none' && toMs(csEnter.transitionDuration) <= 1;
+        grid.classList.remove('is-entering');
+        void grid.offsetWidth;
+
+        const c1Pass = cardDur >= 180 && cardDur <= 420 && stepGap >= 25 && stepGap <= 90 && propOk && nonLinear && enterHiddenOk;
+
+        // 2. Cap & total budget
+        const totalEnter = d5 + cardDur;
+        const capped = d5 <= d4 + 1;
+        const c2Pass = d5 >= 60 && d5 <= 220 && totalEnter <= 500 && capped && stepGap > 0;
+
+        // Inspect stylesheets for reduced-motion & expensive properties
+        let hasReduceBlock = false;
+        let hasNoPrefMotion = false;
+        let hasUnguardedCardMotion = false;
+        let hasBadProp = false;
+        let hasInfinite = false;
+        const scanRules = (rules, mode) => {
+          for (const r of rules) {
+            if (r.type === 4) {
+              const cond = (r.conditionText || r.media?.mediaText || '').toLowerCase();
+              let nextMode = mode;
+              if (/prefers-reduced-motion\\s*:\\s*no-preference/.test(cond)) nextMode = 'no-preference';
+              else if (/prefers-reduced-motion\\s*:\\s*reduce/.test(cond) || (cond.includes('prefers-reduced-motion') && !cond.includes('no-preference'))) nextMode = 'reduce';
+              scanRules(r.cssRules || [], nextMode);
+            } else if (r.type === 1) {
+              const st = r.style;
+              const sel = (r.selectorText || '').toLowerCase();
+              if (mode === 'reduce') {
+                const td = st.transitionDuration || st.transition || '';
+                const tr = st.transform || '';
+                if ((td && toMs(td) <= 1) || td === 'none' || tr === 'none') hasReduceBlock = true;
+              } else {
+                const props = extractTransitionProps(st);
+                if (props.some((p) => BAD_PROPS.has(p))) hasBadProp = true;
+                const an = (st.animation || st.animationIterationCount || '').toLowerCase();
+                if (an.includes('infinite')) hasInfinite = true;
+                const tdVal = st.transitionDuration || st.transition || '';
+                if (sel.includes('.card') && !sel.includes('is-entering') && tdVal && toMs(tdVal) > 1) {
+                  if (mode === 'no-preference') hasNoPrefMotion = true;
+                  else hasUnguardedCardMotion = true;
+                }
+              }
+            }
+          }
+        };
+        for (const sheet of document.styleSheets) {
+          try { scanRules(sheet.cssRules || [], 'none'); } catch {}
+        }
+        const hasReducedRule = hasReduceBlock || (hasNoPrefMotion && !hasUnguardedCardMotion);
+
+        // 3a, 3b & 4. Click card 2 (index 1) to test sibling exit (on card 6), detail cascade, and FLIP
+        const cardArt1 = cards[1].querySelector('.card-art');
+        const startRect = cardArt1 ? cardArt1.getBoundingClientRect() : cards[1].getBoundingClientRect();
+        cards[1].click();
+
+        // Check .detail.is-preparing initial state BEFORE removing it
+        const hadPrep = detail.classList.contains('is-preparing');
+        if (!hadPrep) detail.classList.add('is-preparing');
+        void detail.offsetWidth;
+        const csPrep = getComputedStyle(detailSteps[0]);
+        const prepOk = parseFloat(csPrep.opacity) <= 0.05 && csPrep.transform && csPrep.transform !== 'none' && toMs(csPrep.transitionDuration) <= 1;
+        if (!hadPrep) detail.classList.remove('is-preparing');
+
+        // Wait 3 frames so double-rAF FLIP and .is-preparing removal have settled
+        await waitFrames(3);
+        if (detail.classList.contains('is-preparing')) {
+          detail.classList.remove('is-preparing');
+          void detail.offsetWidth;
+        }
+
+        // Measure sibling exit on card 6 (largest --i) + check opacity becomes 0
+        const otherCard = cards[5];
+        const otherCs = getComputedStyle(otherCard);
+        const exitDur = toMs(otherCs.transitionDuration);
+        const exitDelay = toMs(otherCs.transitionDelay);
+        const otherHasClass = otherCard.classList.contains('is-other');
+        const prevT = otherCard.style.transition;
+        otherCard.style.transition = 'none';
+        void otherCard.offsetWidth;
+        const otherOp = parseFloat(getComputedStyle(otherCard).opacity);
+        otherCard.style.transition = prevT;
+        const otherHidden = otherOp <= 0.05;
+        const c3Pass = otherHasClass && otherHidden && exitDur >= 80 && exitDur <= 220 && exitDelay <= 40;
+
+        // Measure detail copy cascade with .is-preparing removed
+        const sd0 = getComputedStyle(detailSteps[0]);
+        const sd1 = getComputedStyle(detailSteps[1]);
+        const sdLast = getComputedStyle(detailSteps[detailSteps.length - 1]);
+        const detailBase = toMs(sd0.transitionDelay);
+        const detailGap = toMs(sd1.transitionDelay) - detailBase;
+        const detailDur = toMs(sd0.transitionDuration);
+        const detailTotal = toMs(sdLast.transitionDelay) + detailDur;
+        const c4Pass = prepOk && detailBase >= 50 && detailBase <= 160 && detailGap >= 25 && detailGap <= 90 && detailDur >= 150 && detailDur <= 360 && detailTotal <= 560;
+
+        // Measure FLIP by real running animation & first-frame bounding box (supports ms/s, double-rAF, WAAPI, center-origin math)
+        const opened = stage.classList.contains('is-detail');
+        const hasFlipFn = typeof window.runFlip === 'function';
+        const anims = (detailArt.getAnimations ? detailArt.getAnimations() : []).filter((a) => {
+          if (a.transitionProperty) return a.transitionProperty === 'transform';
+          return true;
+        });
+        const anim = anims[0] || null;
+        let flipDur = 0;
+        let firstFrameOk = false;
+        let endMovedOk = false;
+        if (anim && anim.effect && typeof anim.effect.getTiming === 'function') {
+          const timing = anim.effect.getTiming();
+          flipDur = Number(timing.duration) || 0;
+          const savedTime = anim.currentTime;
+          anim.pause();
+          anim.currentTime = 0;
+          const r0 = detailArt.getBoundingClientRect();
+          firstFrameOk = Math.abs(r0.left - startRect.left) <= 12
+            && Math.abs(r0.top - startRect.top) <= 12
+            && Math.abs(r0.width - startRect.width) <= 12
+            && Math.abs(r0.height - startRect.height) <= 12;
+          anim.currentTime = flipDur;
+          const rEnd = detailArt.getBoundingClientRect();
+          endMovedOk = Math.hypot(rEnd.left - r0.left, rEnd.top - r0.top) > 20 || Math.abs(rEnd.width - r0.width) > 20;
+          if (savedTime != null) anim.currentTime = savedTime;
+          anim.play();
+        }
+        let closedOk = false;
+        if (btnBack) {
+          btnBack.click();
+          closedOk = !stage.classList.contains('is-detail');
+        }
+        const c5Pass = opened && closedOk && hasFlipFn && flipDur >= 180 && flipDur <= 450 && firstFrameOk && endMovedOk;
+
+        // 6. Reduced motion CSS + JS
+        const scriptsText = [...document.querySelectorAll('script:not([data-probe])')].map((s) => s.textContent).join('\\n');
+        const hasJsReduce = typeof window.shouldSkipMotion === 'function' || /prefers-reduced-motion/.test(scriptsText);
+        const c6Pass = hasReducedRule && hasJsReduce;
+
+        // 7. Cheap properties + cleanup
+        const hasCleanup = /visibilitychange/.test(scriptsText) && /transitionend|pagehide/.test(scriptsText);
+        const c7Pass = !hasBadProp && !hasInfinite && hasCleanup;
+
+        send([
+          { id: 1, pass: c1Pass, val: { cardDur, stepGap, propOk, nonLinear, enterHiddenOk } },
+          { id: 2, pass: c2Pass, val: { d4, d5, totalEnter, capped } },
+          { id: 3, pass: c3Pass, val: { exitDur, exitDelay, otherHasClass, otherHidden } },
+          { id: 4, pass: c4Pass, val: { detailBase, detailGap, detailDur, detailTotal, prepOk } },
+          { id: 5, pass: c5Pass, val: { hasFlipFn, flipDur, firstFrameOk, endMovedOk, closedOk } },
+          { id: 6, pass: c6Pass, val: { hasReducedRule, hasJsReduce } },
+          { id: 7, pass: c7Pass, val: { hasBadProp, hasInfinite, hasCleanup } }
+        ], null);
+      } catch (e) {
+        send([], String(e && e.message || e));
+      }
+    }, 60);
+  });
+})();
+` + '<' + '/script>';
+
+  function describeCheck(c) {
+    const v = c.val;
+    const vi = UX.lang === 'vi';
+    switch (c.id) {
+      case 1:
+        return {
+          title: vi ? 'Bước 1 — Nhịp lệch vào danh sách' : 'Step 1 — Staggered list entrance',
+          detail: vi
+            ? `Đo được: thời lượng ${fmtMs(v.cardDur)}, lệch mỗi thẻ ${fmtMs(v.stepGap)}, thuộc tính ${v.propOk ? 'transform và opacity' : 'chưa đúng'}, đường cong ${v.nonLinear ? 'có hãm tốc' : 'đang là linear'}, trạng thái .grid.is-entering ${v.enterHiddenOk ? 'đủ ẩn và dịch' : 'chưa ẩn hoặc dịch'}. Cần: 180–420 ms, lệch 25–90 ms, chỉ transform và opacity, không dùng linear, có trạng thái .grid.is-entering .card.`
+            : `Measured: duration ${fmtMs(v.cardDur)}, stagger ${fmtMs(v.stepGap)}, properties ${v.propOk ? 'transform and opacity' : 'not compositor-only'}, easing ${v.nonLinear ? 'non-linear' : 'linear'}, .grid.is-entering state ${v.enterHiddenOk ? 'ok' : 'missing'}. Need: 180–420 ms, 25–90 ms step, transform + opacity only, non-linear curve, and hidden/shifted .grid.is-entering .card.`
+        };
+      case 2:
+        return {
+          title: vi ? 'Bước 2 — Chặn trần tổng thời gian' : 'Step 2 — Capped total duration',
+          detail: vi
+            ? `Đo được: trễ thẻ 5 là ${fmtMs(v.d4)}, thẻ 6 là ${fmtMs(v.d5)}, tổng vào lưới ${fmtMs(v.totalEnter)}. Cần: có chặn trần (thẻ 6 không trễ hơn thẻ 5), trần 60–220 ms và tổng không quá 500 ms. Sửa ở .grid .card với hàm min().`
+            : `Measured: card 5 delay ${fmtMs(v.d4)}, card 6 delay ${fmtMs(v.d5)}, total entrance ${fmtMs(v.totalEnter)}. Need: active cap (card 6 <= card 5), cap 60–220 ms, total <= 500 ms. Fix in .grid .card using min().`
+        };
+      case 3:
+        return {
+          title: vi ? 'Bước 3a — Thẻ khác lùi nhanh khi mở chi tiết' : 'Step 3a — Siblings exit quickly',
+          detail: vi
+            ? `Đo được trên thẻ 6: thời lượng rời ${fmtMs(v.exitDur)}, độ trễ ${fmtMs(v.exitDelay)}, độ mờ ${v.otherHidden ? 'về 0' : 'chưa ẩn'}. Cần: rời trong 80–220 ms, trễ tối đa 40 ms và opacity bằng 0 trên .card.is-other.`
+            : `Measured on card 6: exit duration ${fmtMs(v.exitDur)}, delay ${fmtMs(v.exitDelay)}, opacity ${v.otherHidden ? '0' : 'still visible'}. Need: 80–220 ms duration, delay <= 40 ms, and opacity 0 on .card.is-other.`
+        };
+      case 4:
+        return {
+          title: vi ? 'Bước 3b — Chữ chi tiết hiện nối tiếp' : 'Step 3b — Detail copy cascade',
+          detail: vi
+            ? `Đo được: trạng thái .detail.is-preparing ${v.prepOk ? 'đạt' : 'thiếu'}, khối đầu trễ ${fmtMs(v.detailBase)}, cách nhau ${fmtMs(v.detailGap)}, thời lượng ${fmtMs(v.detailDur)}, xong ở ${fmtMs(v.detailTotal)}. Cần: đủ .detail.is-preparing .detail-step, khối đầu 50–160 ms, cách nhau 25–90 ms, thời lượng 150–360 ms, xong trong 560 ms.`
+            : `Measured: .detail.is-preparing ${v.prepOk ? 'ok' : 'missing'}, first block delay ${fmtMs(v.detailBase)}, step gap ${fmtMs(v.detailGap)}, duration ${fmtMs(v.detailDur)}, finishes at ${fmtMs(v.detailTotal)}. Need: .detail.is-preparing .detail-step, start 50–160 ms, gap 25–90 ms, duration 150–360 ms, finish <= 560 ms.`
+        };
+      case 5:
+        return {
+          title: vi ? 'Bước 4 — Kỹ thuật FLIP tự viết' : 'Step 4 — Hand-written FLIP',
+          detail: vi
+            ? `Đo được: hàm runFlip ${v.hasFlipFn ? 'có mặt' : 'chưa có'}, thời lượng trượt ${fmtMs(v.flipDur)}, khung đầu khớp ô thẻ ${v.firstFrameOk ? 'đúng' : 'chưa khớp'}, trượt tới khung đích ${v.endMovedOk ? 'có' : 'không'}, đóng về lưới ${v.closedOk ? 'được' : 'lỗi'}. Cần: window.runFlip chạy hoạt hình transform 180–450 ms có khung đầu khớp ô cũ rồi trượt tới khung chi tiết.`
+            : `Measured: runFlip ${v.hasFlipFn ? 'present' : 'missing'}, glide ${fmtMs(v.flipDur)}, first frame matches card slot ${v.firstFrameOk ? 'yes' : 'no'}, reaches hero box ${v.endMovedOk ? 'yes' : 'no'}, return to grid ${v.closedOk ? 'ok' : 'failed'}. Need: window.runFlip animating transform over 180–450 ms from card slot to hero box.`
+        };
+      case 6:
+        return {
+          title: vi ? 'Bước 5a — Tôn trọng prefers-reduced-motion' : 'Step 5a — Respects prefers-reduced-motion',
+          detail: vi
+            ? `Đo được: luật CSS giảm chuyển động ${v.hasReducedRule ? 'có' : 'thiếu'}, kiểm tra trong JS ${v.hasJsReduce ? 'có' : 'thiếu'}. Cần: đủ @media cho prefers-reduced-motion (reduce hoặc no-preference) và kiểm tra trong JS.`
+            : `Measured: CSS reduced-motion rule ${v.hasReducedRule ? 'found' : 'missing'}, JS guard ${v.hasJsReduce ? 'found' : 'missing'}. Need: CSS prefers-reduced-motion media query (reduce or no-preference) and JS guard.`
+        };
+      default:
+        return {
+          title: vi ? 'Bước 5b — Thuộc tính rẻ và dọn dẹp khi rời tab' : 'Step 5b — Cheap properties and cleanup',
+          detail: vi
+            ? `Đo được: ${v.hasBadProp ? 'còn động thuộc tính bố cục hoặc all' : 'không động thuộc tính bố cục'}, ${v.hasInfinite ? 'còn hoạt hình lặp vô hạn' : 'không lặp vô hạn'}, dọn dẹp visibilitychange ${v.hasCleanup ? 'có' : 'thiếu'}. Cần: chỉ động transform/opacity, không lặp vô hạn, có dọn dẹp khi ẩn tab.`
+            : `Measured: ${v.hasBadProp ? 'animates layout or all' : 'no layout properties animated'}, ${v.hasInfinite ? 'has infinite loop' : 'no infinite loop'}, visibilitychange cleanup ${v.hasCleanup ? 'present' : 'missing'}. Need: transform/opacity only, no infinite loop, cleanup on hide.`
+        };
+    }
+  }
+
+  function renderGrade(checks, err) {
+    lastChecks = { checks, err };
+    chamTong.hidden = false;
+    if (err === 'reduced-motion') {
+      chamTong.className = 'ket luu-y';
+      chamTong.textContent = UX.t(
+        'Your system or browser has prefers-reduced-motion: reduce enabled, so transitions are collapsed and real durations cannot be measured. Temporarily disable reduced motion in OS settings or DevTools Rendering (Emulate CSS media feature prefers-reduced-motion), then click Grade my code again.',
+        'Máy hoặc trình duyệt đang bật giảm chuyển động (prefers-reduced-motion: reduce), nên chuyển động bị tắt và máy chấm không đo được thời lượng thật. Hãy tạm tắt trong cài đặt máy hoặc bảng Rendering của DevTools (mục Emulate CSS media feature prefers-reduced-motion) rồi bấm Chấm bài lại.'
+      );
+      chamDs.innerHTML = '';
+      return;
+    }
+    if (err === 'timeout') {
+      chamTong.className = 'ket hong';
+      chamTong.textContent = UX.t('Timed out after 3.5 seconds. Check for an infinite loop or syntax error in your script.', 'Quá 3,5 giây chưa phản hồi. Hãy kiểm tra xem mã JS có vòng lặp vô hạn hay lỗi cú pháp không.');
+      chamDs.innerHTML = '';
+      return;
+    }
+    if (err === 'missing-structure') {
+      chamTong.className = 'ket hong';
+      chamTong.textContent = UX.t('Could not find the starter structure (.stage, six .card items, .detail, .detail-art, four .detail-step blocks). Paste your full HTML file built from bat-dau.html.', 'Không tìm thấy đủ khung bắt đầu (.stage, sáu thẻ .card, .detail, .detail-art, bốn khối .detail-step). Hãy dán trọn tệp HTML dựng từ bat-dau.html.');
+      chamDs.innerHTML = '';
+      return;
+    }
+    if (err) {
+      chamTong.className = 'ket hong';
+      chamTong.textContent = UX.t(`Script error while grading: ${err}`, `Có lỗi JS khi chạy chấm: ${err}`);
+      chamDs.innerHTML = '';
+      return;
+    }
+    const passed = checks.filter((c) => c.pass).length;
+    chamTong.className = passed === checks.length ? 'ket' : 'ket hong';
+    chamTong.textContent = UX.t(`Passed ${passed} of ${checks.length} criteria.`, `Đạt ${passed} trên ${checks.length} tiêu chí.`);
+    chamDs.innerHTML = checks.map((c) => {
+      const info = describeCheck(c);
+      return `<div class="cham-muc ${c.pass ? 'dat' : 'truot'}"><strong>${c.pass ? UX.t('Pass', 'Đạt') : UX.t('Needs fix', 'Chưa đạt')} · ${info.title}</strong>${info.detail}</div>`;
+    }).join('');
+  }
+
+  function runGrade() {
+    const html = oMa.value.trim();
+    if (!html) return;
+    chongBan.srcdoc = html;
+    if (reduceMotion.matches) {
+      clearTimeout(gradeTimeout);
+      activeToken = '';
+      renderGrade([], 'reduced-motion');
+      return;
+    }
+    clearTimeout(gradeTimeout);
+    activeToken = String(Date.now()) + '-' + Math.random().toString(36).slice(2);
+    const probe = PROBE_SCRIPT(activeToken);
+    const injected = /<\/body>/i.test(html) ? html.replace(/<\/body>/i, probe + '</body>') : html + probe;
+    chamFrame.srcdoc = injected;
+    gradeTimeout = setTimeout(() => {
+      activeToken = '';
+      chamFrame.srcdoc = '';
+      renderGrade([], 'timeout');
+    }, 3500);
+  }
+
+  window.addEventListener('message', (ev) => {
+    if (ev.source !== chamFrame.contentWindow) return;
+    if (!ev.data || ev.data.type !== 'ttg45-grade' || ev.data.token !== activeToken) return;
+    clearTimeout(gradeTimeout);
+    activeToken = '';
+    renderGrade(ev.data.checks || [], ev.data.err || null);
+  });
+
+  async function pasteSample(file) {
+    try {
+      const res = await fetch(`ttg-4-5-chuoi-chuyen-dong/${file}`);
+      if (!res.ok) throw new Error(res.statusText);
+      oMa.value = await res.text();
+      runGrade();
+    } catch {
+      chamTong.hidden = false;
+      chamTong.className = 'ket hong';
+      chamTong.textContent = UX.t(`Could not load ${file}. Open this page through a local server or copy the file manually.`, `Không nạp được ${file}. Hãy mở trang qua máy chủ nội bộ hoặc dán mã trực tiếp.`);
+    }
+  }
+
+  $('#b-grade').addEventListener('click', runGrade);
+  $('#b-paste-ok').addEventListener('click', () => pasteSample('loi-giai.html'));
+  $('#b-paste-bad').addEventListener('click', () => pasteSample('xau.html'));
+  rOp.addEventListener('input', () => {
+    const v = Number(rOp.value);
+    vOp.textContent = `${fmt(v)} %`;
+    chongBan.style.opacity = String(v / 100);
+  });
+
+  UX.khiDoiTieng(() => {
+    renderControls();
+    renderFlawList();
+    if (lastChecks) renderGrade(lastChecks.checks, lastChecks.err);
+    vOp.textContent = `${fmt(Number(rOp.value))} %`;
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      clearTimeout(xauTimer);
+      xauBobBtn.classList.remove('is-bob');
+    }
+  });
+
+  buildDemoCards();
+  renderControls();
+})();
+</script>
+</body>
+</html>

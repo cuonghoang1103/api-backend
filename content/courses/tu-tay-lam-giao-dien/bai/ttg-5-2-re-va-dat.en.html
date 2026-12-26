@@ -1,0 +1,504 @@
+<span class="eyebrow">Chapter 5 · Lesson 5.2</span>
+<h2>Cheap and expensive properties: why transform and opacity</h2>
+<p class="lead">After this lesson, you can inspect any CSS <code>transition</code> and tell whether it hits Layout, Paint, or only Composite. You will know how to rewrite heavy animations (<code>left</code>, <code>height</code>, <code>box-shadow</code>, <code>backdrop-filter</code>) for smooth frames, keep VRAM (GPU memory) under control when using <code>will-change</code>, and use <code>contain</code> with <code>content-visibility</code> on long feeds.</p>
+
+<h3>A UI that looks smooth until a slower device opens it</h3>
+<p>Picture a dashboard you just built. A 280 px sidebar slides from <code>left: -280px</code> to <code>0</code>. A filter expands from <code>height: 0</code> to <code>240px</code>. Below them, 60 cards deepen <code>box-shadow</code> on hover, and a sticky header uses <code>backdrop-filter: blur(16px)</code>. Everything glides on a fast laptop, yet on a mid-range phone or GPU-less machine, every click stutters.</p>
+<p>From <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">Lesson 5.1</a> and <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">WF 15.1</a>, each frame has a 16.7 ms budget at 60 Hz. On a 120 Hz screen, that budget drops to 8.3 ms. Each CSS property restarts the rendering pipeline from a different stage, much like updating a room with posters: Layout moves a wall, Paint repaints the wall, and Composite simply slides a finished poster along a track.</p>
+
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Layout + Paint + Composite</span><span class="lz-t">Most expensive</span><span class="lz-d"><code>left</code>, <code>top</code>, <code>width</code>, <code>height</code>, and <code>margin</code> recalculate geometry, repaint pixels, and then composite layers.</span></div>
+<div class="lz-layer"><span class="lz-k">Paint + Composite</span><span class="lz-t">Medium to heavy</span><span class="lz-d"><code>box-shadow</code>, <code>background-color</code>, and <code>color</code> skip Layout but redraw pixels every frame. <code>filter</code> and <code>backdrop-filter</code> usually run during compositing, yet the blur itself stays heavy (see section 4).</span></div>
+<div class="lz-layer"><span class="lz-k">Composite only</span><span class="lz-t">Cheapest</span><span class="lz-d"><code>transform</code> and <code>opacity</code> move or fade a painted texture directly on the compositor thread.</span></div>
+</div>
+
+<h3>1. Moving elements: left and top vs transform</h3>
+<p>Positioning and transition syntax are in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">WF 12.1</a> and <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">12.2</a>. Animating <code>left</code> or <code>top</code> hits Layout and Paint every frame on the main thread, like rebuilding a doorframe as the door opens. By contrast, <code>transform: translateX()</code> stays on the compositor with sub-pixel smoothness, like sliding a finished door along a rail.</p>
+<pre><code class="language-css">/* Before: Layout + Paint every frame */
+.drawer-bad {
+  position: fixed;
+  top: 0;
+  left: -280px;
+  width: 280px;
+  transition: left 240ms ease-out;
+}
+.drawer-bad.is-open {
+  left: 0;
+}
+
+/* After: Composite only */
+.drawer-good {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  transform: translateX(-100%);
+  transition: transform 240ms ease-out;
+}
+.drawer-good.is-open {
+  transform: translateX(0);
+}</code></pre>
+<p><strong>Rule:</strong> keep drawers and toasts at 150 to 250 ms, use <code>translate()</code>, and avoid <code>transition: all</code> because it animates layout properties by accident. See Tailwind animations and reduced-motion guards in <a href="/courses/tailwind-css/learn?lessonSlug=tw-5-4-hoat-anh">Tailwind 5.4</a> and <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">9.5</a>.</p>
+
+<h3>2. Changing size: height vs scale and grid-template-rows</h3>
+<p>Animating <code>width</code> or <code>height</code> pushes siblings around and triggers reflow (re-layout) every frame. Pick the fix by content:</p>
+<ul>
+  <li><strong>Bars and underlines:</strong> use <code>transform: scaleX()</code> or <code>scaleY()</code> with <code>transform-origin</code> (Composite only), like stretching a plain rubber ribbon.</li>
+  <li><strong>Text accordions:</strong> scaling squashes letters, so wrap one direct child with <code>overflow: hidden</code> and transition <code>grid-template-rows</code> from <code>0fr</code> to <code>1fr</code>, like raising a blind over printed text.</li>
+</ul>
+<pre><code class="language-css">/* Progress bar: Composite only */
+.progress-fill {
+  transform-origin: left center;
+  transform: scaleX(0.35);
+  transition: transform 200ms ease-out;
+}
+
+/* Text accordion: clean reveal without hardcoded max-height (.accordion must wrap one child) */
+.accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms ease-out;
+}
+.accordion.is-open {
+  grid-template-rows: 1fr;
+}
+.accordion-inner {
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s linear 220ms;
+}
+.accordion.is-open .accordion-inner {
+  visibility: visible;
+  transition-delay: 0s;
+}</code></pre>
+<p>The trade-off is that <code>grid-template-rows</code> still runs Layout because content below shifts down. Give <code>.accordion</code> one direct child (a second child will not collapse), and toggle <code>inert</code> or transitioned <code>visibility: hidden</code> when closed so <code>Tab</code> skips hidden links. It beats <code>max-height: 999px</code> for one clicked panel, though never run it on 50 panels at once or on scroll.</p>
+
+<h3>3. Elevating cards: box-shadow vs opacity on a shadow layer</h3>
+<p>Animating <code>box-shadow</code> skips Layout, yet repainting a soft blur every frame is heavy Paint, like airbrushing a shadow 60 times a second. Paint the target shadow <strong>once</strong> on <code>::after</code> at <code>opacity: 0</code> like tucking a shadow sheet behind the card, then animate only <code>opacity</code> and <code>transform</code> on hover.</p>
+<pre><code class="language-css">/* Before: repaints shadow every frame */
+.card-bad {
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.08);
+  transition: box-shadow 200ms ease-out;
+}
+.card-bad:hover {
+  box-shadow: 0 12px 24px rgb(0 0 0 / 0.16);
+}
+
+/* After: shadow painted once, hover animates opacity + transform */
+.card-good {
+  position: relative;
+  isolation: isolate;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.08);
+  transition: transform 200ms ease-out;
+}
+.card-good::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 12px 24px rgb(0 0 0 / 0.16);
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 200ms ease-out;
+}
+.card-good:hover {
+  transform: translateY(-2px);
+}
+.card-good:hover::after {
+  opacity: 1;
+}</code></pre>
+
+<h3>4. Where filter and backdrop-filter get expensive</h3>
+<p>Blur samples neighboring pixels for every output pixel. A static <code>filter: blur()</code> pays once like printing a frosted photo, whereas a sticky <code>backdrop-filter: blur()</code> is like holding frosted glass in front of a moving train and re-blurring fresh background pixels on every scroll frame.</p>
+<p>Real Chromium numbers on <code>cuongthai.com</code> show a sticky <code>backdrop-filter: blur(16px)</code> bar had near 0% slow frames on a GPU laptop, even with fourfold CPU throttling. On software rendering (SwiftShader), frames over 25 ms jumped to <strong>12% to 35%</strong>. On a test page, blur caused <strong>26% to 32%</strong> slow frames, and removing it cut that to <strong>0% to 0.3%</strong>. See <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">Lesson 5.5</a> and <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">5.6</a>.</p>
+<p><strong>Rule:</strong> never animate blur radii. As a rule of thumb, keep blurred areas small and light, still measure without GPU, and prepare a solid fallback.</p>
+
+<h3>5. Layers cost memory: using will-change safely</h3>
+<p>Each promoted layer stores an uncompressed RGBA bitmap in VRAM (GPU memory) sized up to <code>width × height × dpr² × 4</code> bytes, where DPR (device pixel ratio) is physical pixels per CSS pixel on each axis. Promoting early with <code>will-change</code> is like printing giant posters of every card and piling them on your desk: a few fit fine, while hundreds crowd out all space.</p>
+<p>Putting permanent <code>will-change: transform</code> on 200 cards (320×420 px each) adds up fast if every layer is rasterized. At 2x DPR, the upper-bound estimate hits 410 MB. At 3x DPR it passes 922 MB, risking jank or tab kills on low-memory devices. The full table sits in <strong>Numbers for the curious</strong> below.</p>
+<p>Browsers already promote active transitions automatically. Add <code>will-change</code> only when profiling shows first-frame jank, and reset it to <code>auto</code> on <code>transitionend</code>.</p>
+<pre><code class="language-css">/* Per-card hint: .card-slot wraps one card, so only the hovered card promotes and returns to auto on leave */
+.card-slot:hover .card-next {
+  will-change: transform;
+}</code></pre>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: permanent <code>will-change: transform</code> on every card or <code>*</code>.</strong> It wastes VRAM, blurs scaled text, and stalls phone scroll. Open DevTools Layers or Layer Borders to audit, delete static <code>will-change</code>, and let transitions promote on demand.</p></div>
+
+<h3>6. Containing the work: contain and content-visibility</h3>
+<ul>
+  <li><strong><code>contain: layout paint</code> (or <code>content</code>):</strong> works like a glass display case around each card so inner changes never ripple to the whole page.</li>
+  <li><strong><code>content-visibility: auto</code>:</strong> works like a stage crew building only scenes near the spotlight, skipping off-screen Layout and Paint. Always pair with <code>contain-intrinsic-size</code> to reserve scrollbar height.</li>
+</ul>
+<pre><code class="language-css">/* .feed-item wraps one 260 px card; padding clears the 0 12px 24px shadow (total 24 + 260 + 36 = 320 px) */
+.feed-item {
+  padding: 24px 24px 36px;
+  contain: layout paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+}</code></pre>
+<p>Put these lines on a wrapper rather than directly on the card, because paint containment clips anything drawn outside the box, including the <code>::after</code> shadow from section 3. That shadow spreads 24 px past the top and sides. At the bottom, it shifts 12 px down and blurs 24 px wider. You therefore need 36 px of bottom clearance. Because <code>contain-intrinsic-size</code> sets only content height while <code>padding</code> adds outside it, keep <code>auto 260px</code> so the reserved wrapper totals 320 px.</p>
+<p><strong>Now break it on purpose:</strong> change <code>.feed-item</code> padding to <code>0</code> and hover over a card. The hover shadow gets sliced off right along the card border. Restore the original padding and the soft shadow returns.</p>
+<p>Consider a vertical feed of 260 px cards separated by a 16 px gap. At the top of the page, a 900 px viewport shows only 4 cards. By the math in <strong>Numbers for the curious</strong>, 80% of a 20-card list sits below the viewport. At 500 cards, that share climbs to 99.2% (real skipped work is lower because browsers render a proximity buffer). For hundreds of cards CSS is enough, while thousands of rows call for DOM virtualization (<a href="/courses/react/learn?lessonSlug=rx-13-3-danh-sach-dai">React 13.3</a>).</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: <code>content-visibility: auto</code> without <code>contain-intrinsic-size</code>.</strong> Off-screen blocks collapse to 0 px tall and jump the scrollbar. Pair with <code>contain-intrinsic-size: auto 260px</code> (content height, with padding added outside) so the browser reserves space and remembers real size once painted.</p></div>
+
+<h3>7. Reference table: want effect X, animate which property</h3>
+<table>
+<thead><tr><th>Effect</th><th>Avoid</th><th>Use instead</th><th>Stage and rule</th></tr></thead>
+<tbody>
+<tr><td>Slide drawer / toast</td><td><code>left</code>, <code>top</code>, <code>margin</code></td><td><code>transform: translate()</code></td><td>Composite, 150 to 250 ms.</td></tr>
+<tr><td>Card hover shadow</td><td><code>box-shadow</code></td><td><code>transform</code> + <code>::after</code> <code>opacity</code></td><td>Composite, paint shadow once.</td></tr>
+<tr><td>Progress / zoom</td><td><code>width</code>, <code>height</code></td><td><code>transform: scaleX()</code> / <code>scale()</code></td><td>Composite, set <code>transform-origin</code>.</td></tr>
+<tr><td>Text accordion</td><td><code>height</code>, <code>max-height</code></td><td><code>grid-template-rows: 0fr</code> to <code>1fr</code></td><td>Layout, single clicked panel.</td></tr>
+<tr><td>Modal fade</td><td><code>display</code> alone</td><td><code>opacity</code> (0 to 1)</td><td>Composite, add <code>visibility: hidden</code> or <code>inert</code> when hidden.</td></tr>
+<tr><td>Sticky frosted bar</td><td>Large <code>backdrop-filter</code></td><td>Solid surface (or light blur + fallback)</td><td>Re-blurs on scroll (Lesson 5.5).</td></tr>
+<tr><td>Long feed (100+)</td><td>Eager off-screen paint</td><td><code>content-visibility: auto</code> + <code>contain-intrinsic-size</code></td><td>Skips off-screen Layout and Paint.</td></tr>
+</tbody>
+</table>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🕹️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-2-re-va-dat.html?lang=en">Interactive lab: Cheap vs Expensive CSS Properties</a></span>
+    <span class="lc-sub">Measure real frame times, compute VRAM, and pass the 5-question check.</span>
+    <ul>
+      <li>Run <strong>Slide</strong> (60 items) in <strong>Broken</strong> then <strong>Fixed</strong> mode to compare average and worst frame times.</li>
+      <li>Switch to <strong>Shadow</strong> to watch Paint vanish in Fixed mode.</li>
+      <li>Set the <strong>VRAM calculator</strong> to 200 cards at 3x DPR to see the upper bound pass 900 MB, then take the 5-question check.</li>
+    </ul>
+  </span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (30 min): fix a janky page</strong></p>
+<p>When you finish, you have a 120-card page that scrolls steadily, a sidebar sliding without Paint flashing, unclipped hover shadows, and a Console check printing <code>0</code>.</p>
+<ol>
+  <li>Build an HTML page with a 280 px fixed sidebar animating <code>left</code> and one FAQ accordion animating <code>height</code>. Add 120 cards (260 px tall) using <code>transition: all</code> plus hover <code>box-shadow</code>, then enable <strong>Paint flashing</strong> and <strong>Layer borders</strong> in DevTools <strong>Rendering</strong> (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">5.4</a>) to see continuous green flashes.</li>
+  <li>Switch the sidebar to <code>transform</code>, remove <code>transition: all</code>, and move the hover shadow onto <code>::after</code> so hover animates only <code>opacity</code> and <code>transform</code>.</li>
+  <li>Rebuild the accordion with <code>grid-template-rows</code> around one child so closed text stays clipped and <code>Tab</code> skips hidden links.</li>
+  <li>Wrap each card in <code>.feed-item</code> using <code>contain</code> and <code>content-visibility</code>, leaving enough <code>padding</code> for the shadow and reserving content height.</li>
+</ol>
+<p>Fill in every <code>___</code> blank in this CSS skeleton:</p>
+<pre><code class="language-css">.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  transform: ___;
+  transition: ___;
+}
+.drawer.is-open {
+  transform: ___;
+}
+
+.card {
+  position: relative;
+  isolation: ___;
+  height: 260px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.08);
+  transition: ___;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 12px 24px rgb(0 0 0 / 0.16);
+  opacity: ___;
+  z-index: ___;
+  pointer-events: ___;
+  transition: ___;
+}
+.card:hover {
+  transform: ___;
+}
+.card:hover::after {
+  opacity: ___;
+}
+
+.accordion {
+  display: grid;
+  grid-template-rows: ___;
+  transition: ___;
+}
+.accordion.is-open {
+  grid-template-rows: ___;
+}
+.accordion-inner {
+  overflow: ___;
+  visibility: ___;
+  transition: ___;
+}
+.accordion.is-open .accordion-inner {
+  visibility: ___;
+  transition-delay: ___;
+}
+
+.feed-item {
+  padding: ___;
+  contain: ___;
+  content-visibility: ___;
+  contain-intrinsic-size: ___;
+}</code></pre>
+<p>Paste this check into Console:</p>
+<pre><code class="language-js">[...document.querySelectorAll('.card')].filter(
+  (e) =&gt; getComputedStyle(e).willChange !== 'auto'
+    || getComputedStyle(e).transitionProperty.includes('all')
+).length</code></pre>
+<p><strong>Done when:</strong> sidebar toggle and card hover show zero continuous green Paint flashing, hover shadows stay unclipped, Console prints <code>0</code>, scrolling 120 cards stays steady, <code>Tab</code> skips the closed accordion link, and Performance shows no Layout blocks during slide or hover.</p>
+</div>
+<details><summary>Hint 1: a question back</summary>
+<p>Which horizontal transform hides the sidebar by its own full width without touching Layout? What breaks on a <code>::after</code> shadow layer if you skip a separate stacking context and leave mouse events enabled? What clips overflowing text and blocks <code>Tab</code> when the accordion closes? How do you compute wrapper padding for a downward blurred shadow under paint containment, and does intrinsic sizing include padding?</p>
+</details>
+<details><summary>Hint 2: a direction</summary>
+<p>Keep the sidebar pinned to the left edge, shift it negatively by its full width in percent, and transition only its transform back to zero when open. On each card, create a dedicated stacking context, transition only transform, place the shadow layer behind the card hidden with mouse events disabled, then lift the card and reveal the shadow on hover. For the accordion, collapse one fractional grid track when closed while the inner child clips overflow and hides visibility after a closing delay (or an attribute that disables interaction). On the wrapper, contain both geometry and drawing, turn on automatic off-screen skipping, match top and side padding to blur radius and bottom padding to vertical offset plus blur, and reserve only card content height with real-size memory.</p>
+</details>
+<details><summary>Hint 3: the exact line</summary>
+<p>Fill in these exact lines for every blank (you can also toggle <code>inert</code> in JS when the accordion toggles):</p>
+<pre><code class="language-css">.drawer { transform: translateX(-100%); transition: transform 220ms ease-out; }
+.drawer.is-open { transform: translateX(0); }
+
+.card { isolation: isolate; transition: transform 220ms ease-out; }
+.card::after { opacity: 0; z-index: -1; pointer-events: none; transition: opacity 220ms ease-out; }
+.card:hover { transform: translateY(-2px); }
+.card:hover::after { opacity: 1; }
+
+.accordion { grid-template-rows: 0fr; transition: grid-template-rows 220ms ease-out; }
+.accordion.is-open { grid-template-rows: 1fr; }
+.accordion-inner { overflow: hidden; visibility: hidden; transition: visibility 0s linear 220ms; }
+.accordion.is-open .accordion-inner { visibility: visible; transition-delay: 0s; }
+
+.feed-item {
+  padding: 24px 24px 36px;
+  contain: layout paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+}</code></pre>
+</details>
+<details><summary>Open after you have tried: a worked example</summary>
+<p>Save as an HTML file and open it in your browser to test every button, scroll 120 cards, and run the Console check:</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Fixed 120-card page&lt;/title&gt;
+  &lt;style&gt;
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #f5f5f4;
+      color: #1c1917;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      gap: 12px;
+      padding: 12px 24px;
+      background: #ffffff;
+      border-bottom: 1px solid #e7e5e4;
+    }
+    button {
+      padding: 8px 14px;
+      border: 1px solid #d6d3d1;
+      border-radius: 8px;
+      background: #ffffff;
+      cursor: pointer;
+    }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 20;
+      width: 280px;
+      height: 100vh;
+      padding: 24px;
+      background: #ffffff;
+      border-right: 1px solid #e7e5e4;
+      transform: translateX(-100%);
+      transition: transform 220ms ease-out;
+    }
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+    main {
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .faq-box {
+      margin-bottom: 24px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+    }
+    .accordion {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 220ms ease-out;
+    }
+    .accordion.is-open {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+      visibility: hidden;
+      transition: visibility 0s linear 220ms;
+    }
+    .accordion.is-open .accordion-inner {
+      visibility: visible;
+      transition-delay: 0s;
+    }
+    .feed-item {
+      padding: 24px 24px 36px;
+      contain: layout paint;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 260px;
+    }
+    .card {
+      position: relative;
+      isolation: isolate;
+      height: 260px;
+      padding: 20px;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.08);
+      transition: transform 220ms ease-out;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: 0 12px 24px rgb(0 0 0 / 0.16);
+      opacity: 0;
+      z-index: -1;
+      pointer-events: none;
+      transition: opacity 220ms ease-out;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+    }
+    .card:hover::after {
+      opacity: 1;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;button id="toggle-drawer" type="button" aria-expanded="false"&gt;Open sidebar&lt;/button&gt;
+  &lt;/header&gt;
+  &lt;aside id="drawer" class="drawer" aria-hidden="true" inert&gt;
+    &lt;h2&gt;Navigation&lt;/h2&gt;
+    &lt;p&gt;This sidebar slides with transform on the compositor thread.&lt;/p&gt;
+    &lt;button id="close-drawer" type="button"&gt;Close sidebar&lt;/button&gt;
+  &lt;/aside&gt;
+  &lt;main&gt;
+    &lt;section class="faq-box"&gt;
+      &lt;button id="toggle-faq" type="button" aria-expanded="false"&gt;Frequently asked question&lt;/button&gt;
+      &lt;div id="faq" class="accordion"&gt;
+        &lt;div id="faq-inner" class="accordion-inner" inert&gt;
+          &lt;p&gt;This panel expands with grid-template-rows and blocks Tab focus when closed. &lt;a href="#feed"&gt;Jump to cards&lt;/a&gt;&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section id="feed"&gt;&lt;/section&gt;
+  &lt;/main&gt;
+  &lt;script&gt;
+    const drawer = document.getElementById('drawer');
+    const toggleDrawer = document.getElementById('toggle-drawer');
+    const closeDrawer = document.getElementById('close-drawer');
+    function setDrawer(open) {
+      drawer.classList.toggle('is-open', open);
+      drawer.inert = !open;
+      drawer.setAttribute('aria-hidden', String(!open));
+      toggleDrawer.setAttribute('aria-expanded', String(open));
+    }
+    toggleDrawer.addEventListener('click', () =&gt; setDrawer(!drawer.classList.contains('is-open')));
+    closeDrawer.addEventListener('click', () =&gt; setDrawer(false));
+
+    const faq = document.getElementById('faq');
+    const faqInner = document.getElementById('faq-inner');
+    const toggleFaq = document.getElementById('toggle-faq');
+    toggleFaq.addEventListener('click', () =&gt; {
+      const open = faq.classList.toggle('is-open');
+      faqInner.inert = !open;
+      toggleFaq.setAttribute('aria-expanded', String(open));
+    });
+
+    const feed = document.getElementById('feed');
+    const frag = document.createDocumentFragment();
+    for (let i = 1; i &lt;= 120; i++) {
+      const wrap = document.createElement('div');
+      wrap.className = 'feed-item';
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML = `&lt;h3&gt;Card #${i}&lt;/h3&gt;&lt;p&gt;Hover to see the pre-painted ::after shadow fade in cleanly without clipping.&lt;/p&gt;`;
+      wrap.appendChild(card);
+      frag.appendChild(wrap);
+    }
+    feed.appendChild(frag);
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</details>
+
+<details><summary>Numbers for the curious</summary>
+<p>Upper-bound VRAM estimate for uncompressed RGBA compositor layers (4 bytes per physical pixel):</p>
+<div class="out">Icon button (48x48, 2x DPR, x1)                96x96 px |   36.0 KB
+Product card (320x420, 2x DPR, x1)           640x840 px |   2.05 MB
+Mobile drawer (390x844, 3x DPR, x1)        1170x2532 px |  11.30 MB
+Desktop overlay (1440x900, 2x DPR, x1)     2880x1800 px |  19.78 MB
+200 cards permanent will-change (2x DPR)     640x840 px | 410.16 MB
+200 cards permanent will-change (3x DPR)    960x1260 px | 922.85 MB</div>
+<p>Theoretical count of cards below a 900 px viewport at the top of a feed (260 px cards, 16 px gap):</p>
+<div class="out"> 20 cards | total height    5504 px | in viewport:  4 | below viewport (est.):  16 (80.0%)
+100 cards | total height   27584 px | in viewport:  4 | below viewport (est.):  96 (96.0%)
+200 cards | total height   55184 px | in viewport:  4 | below viewport (est.): 196 (98.0%)
+500 cards | total height  137984 px | in viewport:  4 | below viewport (est.): 496 (99.2%)</div>
+</details>
+
+<h3>At work and in interviews</h3>
+<p><strong>Reviewer: "Why add <code>::after</code> instead of <code>transition: box-shadow</code>?"</strong><br>
+Animating <code>box-shadow</code> repaints a blurred bitmap every frame. Painting the shadow once on <code>::after</code> and fading <code>opacity</code> stays on the compositor with the same look.</p>
+<p><strong>Interviewer: "Why not put <code>will-change: transform</code> on every card?"</strong><br>
+Each layer takes <code>w × h × dpr² × 4</code> bytes of VRAM. On 200 permanent product-card layers, the upper bound reaches 400 to 900+ MB depending on DPR (2x or 3x), risking jank or tab kills on low-memory devices. Meanwhile, browsers already promote active transitions automatically.</p>
+<p><strong>PR comment line:</strong> <em>"I switched this transition from <code>left</code> and <code>box-shadow</code> to <code>transform</code> and a pre-painted <code>::after</code> opacity layer so it stays on the compositor thread and avoids per-frame Layout and Paint."</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">compositor layer</span><span class="v">A GPU bitmap moved or faded without repainting behind it.</span></div>
+  <div class="kv"><span class="k">layout (reflow)</span><span class="v">Computing box geometry when properties like <code>left</code>, <code>width</code>, or <code>height</code> change.</span></div>
+  <div class="kv"><span class="k">paint</span><span class="v">Rasterizing colors and shadows onto a layer (for example, <code>box-shadow</code>).</span></div>
+  <div class="kv"><span class="k">transform</span><span class="v">Translating, scaling, or rotating on the compositor.</span></div>
+  <div class="kv"><span class="k">will-change</span><span class="v">Early layer-promotion hint that costs VRAM, so reset it to <code>auto</code> when done.</span></div>
+  <div class="kv"><span class="k">backdrop-filter</span><span class="v">Filters pixels behind an element and re-blurs on scroll.</span></div>
+  <div class="kv"><span class="k">content-visibility</span><span class="v">Skips off-screen layout and paint when paired with an intrinsic size.</span></div>
+</div>
+
+<h3>📌 Summary and sources</h3>
+<ul>
+  <li>Animate <code>transform</code> and <code>opacity</code> to stay on Composite and skip Layout and Paint.</li>
+  <li>Use <code>translate()</code> to move, <code>scaleX()</code> for progress bars, <code>::after</code> <code>opacity</code> for hover shadows, and <code>grid-template-rows</code> for single text accordions.</li>
+  <li>Test <code>backdrop-filter: blur()</code> without GPU, and avoid permanent <code>will-change</code> or <code>transition: all</code>.</li>
+  <li>Add <code>contain: layout paint</code> and <code>content-visibility: auto</code> with <code>contain-intrinsic-size</code> on long feeds. Next: timing and easing in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">Lesson 5.7</a>.</li>
+</ul>
+<p><strong>Sources:</strong> MDN Web Docs (<code>developer.mozilla.org</code>: CSS performance optimization, <code>will-change</code>, <code>content-visibility</code>), web.dev (<code>web.dev</code>: Stick to compositor-only properties, <code>content-visibility</code>), W3C CSS Containment &amp; Will Change (<code>w3.org</code>).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">5.1: Frame pipeline and 16.7 ms budget</span><span class="lc-sub">Pipeline stages, refresh rates, compositor thread</span></span>
+  <span class="lc-cta">Open</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">5.5: Real case, blurred sticky header</span><span class="lc-sub">Isolating and fixing backdrop-filter: blur(16px)</span></span>
+  <span class="lc-cta">Open</span>
+</a>

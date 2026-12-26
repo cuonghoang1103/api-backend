@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Một nút bấm, ba nhịp chạm — Tệp bắt đầu</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --ink: #1a1f1c;
+    --muted: #525c56;
+    --line: #e2dfd7;
+    --guide: #c8c4b8;
+    --accent: #0e6650;
+    --accent-hover: #0a5240;
+    --accent-active: #073f31;
+    --accent-ink: #ffffff;
+    --ring: rgba(14, 102, 80, 0.36);
+    --shadow: rgba(18, 36, 28, 0.16);
+    --focus: #0e6650;
+    --quiet-bg: #efede6;
+    --quiet-hover: #e5e2d8;
+    --quiet-border: #cbc7ba;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131716;
+      --surface: #1b2120;
+      --ink: #edf1ef;
+      --muted: #9ea9a3;
+      --line: #2d3634;
+      --guide: #44524e;
+      --accent: #5cc4a3;
+      --accent-hover: #71d2b4;
+      --accent-active: #3fa686;
+      --accent-ink: #0b1c17;
+      --ring: rgba(92, 196, 163, 0.42);
+      --shadow: rgba(0, 0, 0, 0.42);
+      --focus: #71d2b4;
+      --quiet-bg: #242c2a;
+      --quiet-hover: #2d3735;
+      --quiet-border: #3c4845;
+      color-scheme: dark;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.5 var(--font);
+  }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 20px 32px;
+  }
+
+  .head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .head h1 {
+    margin: 0 0 4px;
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 680;
+    letter-spacing: -0.01em;
+  }
+
+  .sub {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .btn-tool {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    font: 600 14px/1 var(--font);
+    cursor: pointer;
+  }
+
+  .btn-tool:hover {
+    border-color: var(--accent);
+  }
+
+  .btn-tool:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .stage {
+    display: grid;
+    gap: 12px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 224px 1fr;
+    gap: 20px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 20px;
+  }
+
+  .demo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .brand {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .note {
+    margin: -6px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .strip {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 18px 12px 16px;
+    border-radius: 10px;
+    background: var(--bg);
+  }
+
+  .strip::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 16px;
+    border-bottom: 1px dashed var(--guide);
+    pointer-events: none;
+  }
+
+  .frame {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .f1 { --p: 0; opacity: 0.42; }
+  .f2 { --p: 0.25; opacity: 0.68; }
+  .f3 { --p: 0.5; opacity: 0.96; }
+  .f4 { --p: 0.75; opacity: 0.78; }
+  .f5 { --p: 1; opacity: 1; }
+
+  .arrow {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    color: var(--muted);
+    opacity: 0.55;
+  }
+
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: 600 15px/1.2 var(--font);
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 2px 6px var(--shadow);
+  }
+
+  .btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+  }
+
+  .btn-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid var(--ring);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .btn-quiet {
+    background: var(--quiet-bg);
+    color: var(--ink);
+    border: 1px solid var(--quiet-border);
+    box-shadow: none;
+  }
+
+  .strip .btn {
+    min-height: 34px;
+    padding: 7px 10px;
+    font-size: 11.5px;
+    gap: 5px;
+    border-radius: 8px;
+    pointer-events: none;
+  }
+
+  .strip .btn-icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .strip .frame .btn {
+    animation-play-state: paused;
+    animation-delay: calc(var(--dur, 0ms) * var(--p) * -1);
+  }
+
+  .strip .frame .btn-icon {
+    animation-play-state: paused;
+    animation-delay: calc(var(--dur, 0ms) * var(--p) * -1 + var(--lag, 0ms));
+  }
+
+  .strip .frame .btn-ring {
+    animation-play-state: paused;
+    animation-delay: calc(var(--dur, 0ms) * var(--p) * -1);
+  }
+
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .row-compact {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px 18px;
+  }
+
+  .compact-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .compact-head .note {
+    margin-top: 2px;
+  }
+
+  @media (max-width: 780px) {
+    .wrap {
+      padding: 18px 14px 28px;
+    }
+
+    .head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .bottom-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .strip .btn-label {
+      display: none;
+    }
+
+    .strip .btn {
+      padding: 7px 12px;
+    }
+  }
+
+  /* Your code starts here */
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <div>
+      <h1>Một nút bấm, ba nhịp chạm</h1>
+      <p class="sub">Bấm vào từng nút để cảm nhận nhịp phản hồi. Dải phim bên phải ghi lại năm khoảnh khắc của một cú bấm.</p>
+    </div>
+    <button id="replay-all" class="btn-tool" type="button">Chạy lại cả ba</button>
+  </header>
+
+  <section class="stage" aria-label="Bảng thử nhịp chuyển động trên nút bấm">
+    <article class="row mood-calm">
+      <div class="demo">
+        <div>
+          <h2 class="brand">Tiệm trà Mộc Lan</h2>
+          <p class="note">Cửa hàng thủ công, nhịp êm và thư thả</p>
+        </div>
+        <button class="btn" type="button" data-mood="calm">
+          <span class="btn-label">Đặt hộp trà</span>
+          <span class="btn-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="btn-ring" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="strip" aria-hidden="true">
+        <div class="frame f1"><span class="btn"><span class="btn-label">Đặt hộp trà</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+        <span class="arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="frame f2"><span class="btn"><span class="btn-label">Đặt hộp trà</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+        <span class="arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="frame f3"><span class="btn"><span class="btn-label">Đặt hộp trà</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+        <span class="arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="frame f4"><span class="btn"><span class="btn-label">Đặt hộp trà</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+        <span class="arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="frame f5"><span class="btn"><span class="btn-label">Đặt hộp trà</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+      </div>
+    </article>
+
+    <article class="row mood-playful">
+      <div class="demo">
+        <div>
+          <h2 class="brand">Ứng dụng Giai Điệu</h2>
+          <p class="note">Luyện đàn mỗi ngày, nhịp bật vui tay</p>
+        </div>
+        <button class="btn" type="button" data-mood="playful">
+          <span class="btn-label">Hoàn thành bài</span>
+          <span class="btn-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="btn-ring" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="strip" aria-hidden="true">
+        <div class="frame f1"><span class="btn"><span class="btn-label">Hoàn thành bài</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+        <span class="arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="frame f2"><span class="btn"><span class="btn-label">Hoàn thành bài</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+        <span class="arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="frame f3"><span class="btn"><span class="btn-label">Hoàn thành bài</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+        <span class="arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="frame f4"><span class="btn"><span class="btn-label">Hoàn thành bài</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+        <span class="arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="frame f5"><span class="btn"><span class="btn-label">Hoàn thành bài</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+      </div>
+    </article>
+
+    <article class="row mood-crisp">
+      <div class="demo">
+        <div>
+          <h2 class="brand">Kho Vận Bắc</h2>
+          <p class="note">Công cụ xử lý đơn, nhịp gọn tức thì</p>
+        </div>
+        <button class="btn" type="button" data-mood="crisp">
+          <span class="btn-label">Xác nhận đơn</span>
+          <span class="btn-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="btn-ring" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="strip" aria-hidden="true">
+        <div class="frame f1"><span class="btn"><span class="btn-label">Xác nhận đơn</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+        <span class="arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="frame f2"><span class="btn"><span class="btn-label">Xác nhận đơn</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+        <span class="arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="frame f3"><span class="btn"><span class="btn-label">Xác nhận đơn</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+        <span class="arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="frame f4"><span class="btn"><span class="btn-label">Xác nhận đơn</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+        <span class="arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="frame f5"><span class="btn"><span class="btn-label">Xác nhận đơn</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+      </div>
+    </article>
+
+    <div class="bottom-grid">
+      <article class="row row-compact quiet-box">
+        <div class="compact-head">
+          <div>
+            <h2 class="brand">Tác vụ lặp lại hằng ngày</h2>
+            <p class="note">Bấm hàng chục lần mỗi buổi</p>
+          </div>
+          <button class="btn btn-quiet" type="button" data-mood="quiet">
+            <span class="btn-label">Lưu nháp</span>
+            <span class="btn-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="btn-ring" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="strip" aria-hidden="true">
+          <div class="frame f1"><span class="btn btn-quiet"><span class="btn-label">Lưu nháp</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+          <span class="arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="frame f2"><span class="btn btn-quiet"><span class="btn-label">Lưu nháp</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+          <span class="arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="frame f3"><span class="btn btn-quiet"><span class="btn-label">Lưu nháp</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+          <span class="arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="frame f5"><span class="btn btn-quiet"><span class="btn-label">Lưu nháp</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+        </div>
+      </article>
+
+      <article class="row row-compact is-reduced">
+        <div class="compact-head">
+          <div>
+            <h2 class="brand">Khi tắt hiệu ứng động</h2>
+            <p class="note">Vẫn phản hồi rõ ràng mà không di chuyển</p>
+          </div>
+          <button class="btn" type="button" data-mood="reduced">
+            <span class="btn-label">Lưu bài</span>
+            <span class="btn-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="btn-ring" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="strip" aria-hidden="true">
+          <div class="frame f1"><span class="btn"><span class="btn-label">Lưu bài</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+          <span class="arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="frame f2"><span class="btn"><span class="btn-label">Lưu bài</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+          <span class="arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="frame f3"><span class="btn"><span class="btn-label">Lưu bài</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+          <span class="arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="frame f5"><span class="btn"><span class="btn-label">Lưu bài</span><span class="btn-icon"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-ring"></span></span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<script>
+  (() => {
+    const timers = new Map();
+    const liveButtons = [...document.querySelectorAll('button.btn')];
+    const replayBtn = document.getElementById('replay-all');
+
+    function stopButton(btn) {
+      const id = timers.get(btn);
+      if (id) {
+        clearTimeout(id);
+        timers.delete(btn);
+      }
+      btn.classList.remove('is-playing');
+    }
+
+    function playButton(btn) {
+      stopButton(btn);
+      void btn.offsetWidth;
+      btn.classList.add('is-playing');
+      const raw = getComputedStyle(btn).getPropertyValue('--dur').trim();
+      const ms = Math.max(180, (parseFloat(raw) || 400) + 120);
+      timers.set(btn, setTimeout(() => stopButton(btn), ms));
+    }
+
+    function onClickButton(event) {
+      playButton(event.currentTarget);
+    }
+
+    function onReplayAll() {
+      liveButtons.slice(0, 3).forEach((btn) => playButton(btn));
+    }
+
+    function onVisibilityChange() {
+      if (document.hidden) {
+        liveButtons.forEach((btn) => stopButton(btn));
+      }
+    }
+
+    function cleanup() {
+      liveButtons.forEach((btn) => {
+        stopButton(btn);
+        btn.removeEventListener('click', onClickButton);
+      });
+      if (replayBtn) replayBtn.removeEventListener('click', onReplayAll);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('pagehide', cleanup);
+    }
+
+    liveButtons.forEach((btn) => btn.addEventListener('click', onClickButton));
+    if (replayBtn) replayBtn.addEventListener('click', onReplayAll);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('pagehide', cleanup);
+  })();
+</script>
+</body>
+</html>

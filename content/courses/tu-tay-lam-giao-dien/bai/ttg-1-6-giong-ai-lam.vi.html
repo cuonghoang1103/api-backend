@@ -1,0 +1,484 @@
+<span class="eyebrow">Chương 1 · Bài 1.6</span>
+<h2>Vì sao nhiều giao diện trông như máy làm, và cách tránh</h2>
+<p class="lead">Học xong bài này, bạn sẽ có trang giới thiệu ứng dụng Sổ Đọc tự tay gõ bằng HTML và CSS thuần, biết gọi tên các thói quen mặc định và sửa chúng trong hai mươi phút.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-1-6-giong-ai-lam/mau.html" target="_blank" rel="noopener">trang mẫu Sổ Đọc</a> ở cả máy tính lẫn điện thoại, chưa mở DevTools. Đoán bằng mắt ba câu sau rồi ghi ra giấy để cuối bài so:</p>
+<ol>
+  <li>Cả trang có bao nhiêu khối đóng khung với nền riêng và viền quanh bốn cạnh?</li>
+  <li>Ở hai lựa chọn dưới đoạn mở đầu, vì sao mắt nhận ra ngay nút chính trước khi đọc chữ?</li>
+  <li>Ở nửa dưới trang, người làm dùng gì để chia ba cột thay cho khung thẻ và biểu tượng tròn?</li>
+</ol>
+
+<h3>Mổ trang mẫu thành bốn lớp</h3>
+<p>Giao diện trông như máy làm khi mọi quyết định giữ nguyên mặc định. Mình chia Sổ Đọc thành bốn lớp rõ việc:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Khung và giọng chữ</span><span class="lz-t">mở câu chuyện</span><span class="lz-d">Giữ vùng đọc gọn để tiêu đề dẫn mắt trước và đoạn dẫn bổ sung bên dưới.</span></div>
+  <div class="lz-layer"><span class="lz-k">Hành động</span><span class="lz-t">chỉ bước bấm trước</span><span class="lz-d">Đặt hai lựa chọn cạnh nhau với thứ bậc rõ để biết ngay nên bấm mục nào.</span></div>
+  <div class="lz-layer"><span class="lz-k">Tờ ghi chú</span><span class="lz-t">xem thử sản phẩm</span><span class="lz-d">Hiển thị một trang ghi chú sách thật kèm câu trích và tiến độ đọc.</span></div>
+  <div class="lz-layer"><span class="lz-k">Ba điểm chính</span><span class="lz-t">tóm tắt lợi ích</span><span class="lz-d">Trình bày ba ý ngắn ở nửa dưới mà không tranh sự chú ý với phần trên.</span></div>
+</div>
+<p>Mở <a href="/tai-lieu/ttg/ttg-1-6-giong-ai-lam/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy. Khung HTML, thanh đầu trang và biến màu đã có sẵn; bạn gõ tiếp dưới <code>/* Your code starts here */</code>. Cần ôn bố cục thì xem <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">bài CSS Grid</a> và <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">bài Flexbox</a>. Trang này dùng phông riêng, nên bạn <a href="/tai-lieu/ttg/phong.zip" download>tải gói phông</a>, giải nén rồi đặt thư mục <code>phong</code> nằm cạnh thư mục chứa bài. Thiếu nó thì chữ hiện bằng phông hệ thống.</p>
+
+<h3>Bước 1: khung trang và giọng chữ dẫn mắt</h3>
+<p>Trang máy làm hay căn giữa mọi dòng trên bề rộng lớn bằng một phông không chân. Như cuốn sổ mở trên bàn gỗ, hai lề trống giữ mắt vào giữa, tiêu đề chữ có chân mở lời bên trái còn tờ ghi chú đứng bên phải (nối tiếp Bài 1.1 và Bài 1.3). Xong bước này, trang nằm gọn giữa màn hình với hai cột cân đối và tiêu đề sắc nét.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-6-giong-ai-lam/buoc-1.webp" width="1120" height="880" loading="lazy" alt="Trang Sổ Đọc sau bước 1: bố cục hai cột đứng giữa màn hình với tiêu đề chữ có chân gọn trong hai dòng và đoạn dẫn màu phụ"></p>
+<p><strong>Bạn thử trước</strong> 5 phút. Đặt <code>max-width</code> cho <code>.page</code> khớp đầu trang, chỉnh khoảng hở <code>gap</code> giữa hai cột của <code>.hero</code>, chọn <code>font-family</code> và <code>line-height</code> cho <code>.hero h1</code>, rồi hạ <code>color</code> của <code>.lead</code> (ôn điểm ngắt ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive">bài responsive</a>).</p>
+<pre><code>.page {
+  max-width: ___;
+  margin: 0 auto;
+  padding: 44px 24px 52px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: ___;
+  align-items: center;
+}
+.hero h1 {
+  font-family: ___;
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 500;
+  line-height: ___;
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+  max-width: 16ch;
+}
+.lead {
+  font-size: 17px;
+  line-height: 1.6;
+  color: ___;
+  margin: 0 0 28px;
+  max-width: 46ch;
+}
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 2.5:</strong> <code>minmax(0, 1.15fr)</code> đặt sàn và trần cho cột lưới để nội dung dài không đẩy lệch hai bên. <code>clamp(32px, 4.2vw, 48px)</code> cho cỡ chữ co giãn theo bề rộng màn hình (<code>vw</code>) nhưng khoá trong khoảng 32px đến 48px. Đơn vị <code>ch</code> đo bề rộng theo chữ số <code>0</code> để chặn dòng bằng số ký tự.</p></div>
+<p><strong>Đúng rồi khi:</strong> trang rời mép trái, tiêu đề chữ có chân gọn trong hai dòng đứng cạnh tờ ghi chú, đoạn dẫn dịu màu và co về cỡ điện thoại thì xếp một cột.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao tiêu đề cỡ lớn cần chiều cao dòng hẹp hơn đoạn văn, và trang cần giới hạn bề rộng tối đa thay vì trải kín màn hình?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt <code>.page</code> rộng hơn thanh <code>.top</code> đúng hai lần phần đệm ngang. Cho khoảng hở hai cột <code>.hero</code> rộng hơn bản điện thoại, lấy biến phông có chân và biến chữ phụ sẵn có, rồi siết chiều cao dòng tiêu đề sát trên mức một.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>max-width: 1040px</code>, <code>gap: 48px</code>, <code>font-family: var(--font-serif)</code>, <code>line-height: 1.12</code> và <code>color: var(--muted)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 44px 24px 52px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 48px;
+  align-items: center;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+  max-width: 16ch;
+}
+.lead {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 28px;
+  max-width: 46ch;
+}
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}</code></pre><p>Khung <code>1040px</code> thẳng mép đầu trang, còn chiều cao dòng 1,12 gom hai hàng chữ thành khối neo mắt rõ ràng.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>.hero</code> thành một cột <code>1fr</code> căn giữa rồi tăng <code>line-height</code> tiêu đề lên <code>1.65</code>; cả khối giãn lỏng giữa trang như mẫu dựng sẵn. Xem xong trả lại như cũ.</p>
+
+<h3>Bước 2: một nút chính trầm màu và một liên kết phụ</h3>
+<p>Nhiều mẫu tự động phủ chuyển màu tím xanh lên nút chính rồi đặt thêm nút đóng hộp to ngang bên cạnh. Giống hai người đứng nói to bằng nhau trong cùng căn phòng, người nghe không biết nhìn ai. Xong bước này, trang chỉ còn một nút đất nung đặc đứng cạnh liên kết gạch chân mảnh.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-6-giong-ai-lam/buoc-2.webp" width="1120" height="900" loading="lazy" alt="Trang Sổ Đọc sau bước 2: nút chính nền đất nung nổi bật đứng cạnh liên kết phụ gạch chân mảnh"></p>
+<p><strong>Bạn thử trước</strong> 4 phút. Ở <code>.btn-primary</code>, đặt <code>min-height</code> đủ vùng chạm, tô <code>background</code> màu nhấn đặc và <code>color</code> chữ trên nút. Ở <code>.btn-link</code>, đặt cùng <code>min-height</code> và giữ <code>text-decoration</code> gạch chân. Ở <code>:focus-visible</code>, thêm <code>outline</code> rõ cho bàn phím.</p>
+<pre><code>.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: ___;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: ___;
+  color: ___;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: ___;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: ___;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line);
+}
+.btn-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+.btn-primary:focus-visible,
+.btn-link:focus-visible {
+  outline: ___;
+  outline-offset: 3px;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> mắt dừng ngay ở nút đất nung đặc, liên kết phụ đứng lùi gọn bên cạnh và bấm Tab thấy vòng chọn sáng rõ quanh từng mục.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu nhìn trang bằng ảnh trắng đen, bạn có còn phân biệt ngay được hành động nào là nút chính không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt cùng chiều cao tối thiểu đạt mức vùng chạm WCAG AAA cho cả hai. Dùng cặp biến nền nhấn và màu chữ nút sẵn có, giữ liên kết phụ gạch chân, và vẽ vòng chọn bàn phím bằng đường viền ngoài màu nhấn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>min-height: 44px</code> cho cả <code>.btn-primary</code> và <code>.btn-link</code>, <code>background: var(--accent)</code>, <code>color: var(--accent-ink)</code>, <code>text-decoration: underline</code> và <code>outline: 3px solid var(--accent)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line);
+}
+.btn-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+.btn-primary:focus-visible,
+.btn-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}</code></pre><p>Biến <code>--accent-ink</code> tự đổi màu chữ giữa nền sáng và tối để tương phản luôn đạt AA.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> thêm <code>background: var(--ink); color: var(--bg); padding: 0 20px; border-radius: 8px; text-decoration: none;</code> vào <code>.btn-link</code>. Hai hành động lập tức tranh nhau kéo mắt. Xem xong bạn bỏ đi.</p>
+
+<h3>Bước 3: tờ ghi chú một lớp, không hộp lồng hộp và không bóng dày</h3>
+<p>Bản máy làm hay thả bóng đen dày dưới thẻ và bọc thêm khung quanh câu trích. Như tờ bưu thiếp đặt phẳng trên mặt bàn, mép giấy chỉ in vệt mờ rất mảnh sát cạnh chứ không có quầng xám lơ lửng; đó là bóng tiếp xúc (contact shadow). Xong bước này, tờ ghi chú là bề mặt có viền duy nhất trên trang kèm thanh tiến độ đất nung.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-6-giong-ai-lam/buoc-3.webp" width="1120" height="900" loading="lazy" alt="Trang Sổ Đọc sau bước 3: tờ ghi chú bên phải thành tấm giấy sáng nhẹ có viền mảnh, câu trích nghiêng và thanh tiến độ 67 phần trăm"></p>
+<p><strong>Bạn thử trước</strong> 5 phút. Ở <code>.preview</code>, thêm <code>border</code> mảnh và <code>box-shadow</code> tiếp xúc. Ở <code>.book-quote</code>, đặt <code>font-family</code> có chân và <code>font-style</code> nghiêng để tách câu trích không cần hộp con. Ở <code>.progress-row</code>, kẻ vạch ngang bằng <code>border-top</code>. Ở <code>.progress-fill</code>, điền <code>width</code> khớp 4 trên 6 chương.</p>
+<pre><code>.preview {
+  background: var(--surface);
+  border: ___;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: ___;
+}
+.book-meta {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+.book-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+.book-quote {
+  font-family: ___;
+  font-style: ___;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0 0 20px;
+}
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 16px;
+  border-top: ___;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.progress-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ink);
+}
+.progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  overflow: hidden;
+}
+.progress-fill {
+  width: ___;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> tờ ghi chú tách nền bằng viền mảnh và bóng nhẹ, câu trích nghiêng thoáng không bị nhốt trong hộp con, và thanh đất nung dài hai phần ba.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi chữ có chân in nghiêng đã tách hẳn câu trích khỏi tên sách, vẽ thêm khung viền quanh nó có thêm thông tin gì không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng biến đường kẻ mảnh cho viền thẻ lẫn vạch ngang hàng tiến độ, và biến bóng tiếp xúc cho bóng thẻ. Cho câu trích dùng biến phông có chân in nghiêng, còn bề rộng thanh tô lấy bốn chia sáu làm tròn tới phần trăm nguyên.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>border: 1px solid var(--line)</code>, <code>box-shadow: var(--shadow)</code>, <code>font-family: var(--font-serif)</code>, <code>font-style: italic</code>, <code>border-top: 1px solid var(--line)</code> và <code>width: 67%</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>.preview {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.book-meta {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+.book-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+.book-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0 0 20px;
+}
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.progress-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ink);
+}
+.progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  overflow: hidden;
+}
+.progress-fill {
+  width: 67%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}</code></pre><p>Viền <code>1px</code> kèm bóng tiếp xúc <code>2px</code> giữ tờ giấy sát nền, còn <code>67%</code> khớp 4 trên 6 chương.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>box-shadow</code> của <code>.preview</code> thành <code>0 24px 48px rgba(0, 0, 0, 0.28)</code> rồi bọc <code>.book-quote</code> bằng nền <code>var(--bg)</code>, viền <code>1px solid var(--line)</code>, đệm <code>12px</code> và bo góc <code>12px</code>. Tờ ghi chú lập tức như lơ lửng trong màn xám, còn khung viền mới chen vào cắt ngang mạch đọc. Xem xong trả lại như cũ.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: hộp lồng hộp.</strong> Như món quà bọc hai lần hộp, mở mãi chưa thấy đồ. Vẽ thêm khung viền trong thẻ chỉ tạo thêm bốn đường biên nhiễu mắt. Trước khi chỉnh viền hộp con, bạn hãy hỏi chiếc hộp đó có cần tồn tại không.</p></div>
+
+<h3>Bước 4: ba cột tính năng không đóng hộp</h3>
+<p>Nửa dưới trang hay bị nhét ba thẻ viền kín kèm vòng tròn biểu tượng. Như mục lục sách in, đường kẻ mảnh và khoảng trắng chia ba cột, còn số 01, 02, 03 chỉ thứ tự. Xong bước này, nửa dưới thành ba cột mở đều nhau dưới một vạch mảnh.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-6-giong-ai-lam/buoc-4.webp" width="1120" height="720" loading="lazy" alt="Trang Sổ Đọc hoàn chỉnh sau bước 4: đường kẻ mảnh tách phần trên với ba cột tính năng không đóng hộp có số 01, 02, 03 màu đất nung"></p>
+<p><strong>Bạn thử trước</strong> 3 phút. Ở <code>.features</code>, đặt <code>gap</code> thoáng giữa ba cột và kẻ vạch phân cách bằng <code>border-top</code>. Ở <code>.feature-num</code>, tô <code>color</code> màu nhấn.</p>
+<pre><code>.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: ___;
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: ___;
+}
+.feature-num {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: ___;
+  margin-bottom: 8px;
+}
+.feature h2 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 8px;
+}
+.feature p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .features {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 36px;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 2.5 và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">bài Chữ</a>:</strong> <code>repeat(3, minmax(0, 1fr))</code> chia ba cột bằng nhau và giữ mỗi cột không bị chữ dài đẩy phình. <code>font-variant-numeric: tabular-nums</code> giữ mọi chữ số chiếm cùng bề rộng ngang để dãy số và phần trăm không bị xô lệch.</p></div>
+<p><strong>Đúng rồi khi:</strong> một đường kẻ ngang mảnh tách sạch ba cột đều nhau, dãy số 01, 02, 03 màu đất nung chỉ thứ tự mà không có hộp hay biểu tượng thừa.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao bỏ hết khung viền quanh ba cột lại giúp tờ ghi chú ở trên nổi bật hơn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn khoảng hở theo bội số của tám, tìm biến đường kẻ mảnh cho vạch trên và biến màu nhấn cho số thứ tự.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>gap: 32px</code>, <code>border-top: 1px solid var(--line)</code> và <code>color: var(--accent)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.feature-num {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.feature h2 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 8px;
+}
+.feature p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .features {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 36px;
+  }
+}</code></pre><p>Khoảng hở <code>32px</code> và đường kẻ mảnh đủ chia cột mà vẫn giữ tổng số hộp cả trang là một.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> thêm <code>background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px;</code> vào <code>.feature</code>; số hộp tăng từ một lên bốn và trang nặng hẳn. Xem xong trả lại như cũ.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: biểu tượng rải khắp và chuyển màu tím xanh.</strong> Ngôi sao hay tia sét không giúp đọc nhanh hơn vì mắt vẫn phải đọc chữ. Còn dải chuyển màu tím xanh làm chữ trắng tụt xuống dưới mức tương phản AA 4,5 lần ở cả hai đầu. Chi tiết nào không giúp đọc hay bấm dễ hơn thì cắt bỏ.</p></div>
+
+<h3>So với mẫu</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-1-6-giong-ai-lam.html?lang=vi" target="_blank" rel="noopener">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body"><span class="lc-title">Mở trang mô phỏng bài 1.6</span><span class="lc-sub">Kéo thông số lệch khỏi mẫu, tìm 7 lỗi và tự chấm mã</span></span>
+  <span class="lc-cta">Mở mô phỏng</span>
+</a>
+<p>So ba câu đoán đầu bài: cả trang có đúng 1 khối đóng hộp là tờ ghi chú, chỉ nút chính mang nền đặc, và ba cột dưới tách bằng đường kẻ mảnh, khoảng trắng cùng số thứ tự.</p>
+<table>
+  <thead><tr><th>Phần</th><th>Số đo ở mẫu</th><th>Vì sao số đó</th></tr></thead>
+  <tbody>
+    <tr><td>Khung và chữ</td><td>Khung trang rộng tối đa <code>1040px</code>. Tiêu đề co giãn trong khoảng <code>32–48px</code> với chiều cao dòng 1,12.</td><td>Khung thẳng mép đầu trang và giữ hai dòng chữ có chân làm điểm neo.</td></tr>
+    <tr><td>Nút chính</td><td>Nút cao tối thiểu <code>44px</code> và dùng nền đặc màu <code>#9a3b1c</code>.</td><td>Nút đạt chuẩn 44px của WCAG AAA (mức AA là 24px) và có tương phản 6,79 lần.</td></tr>
+    <tr><td>Tờ ghi chú</td><td>Tờ ghi chú có viền dày <code>1px</code>, bóng chỉ nhoè <code>2px</code> và không có hộp nào bên trong.</td><td>Tờ giấy đứng sát nền như đặt trên bàn, còn chữ nghiêng tự tách phần trích dẫn.</td></tr>
+    <tr><td>Ba cột dưới</td><td>Ba cột cách nhau <code>32px</code> và tách phần trên bằng một nét kẻ dày <code>1px</code>.</td><td>Cách chia này giữ tổng số hộp là 1 và bỏ hẳn biểu tượng thừa.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Chữ chính trên nền giấy sáng: 15,83 lần, đạt mức cao nhất
+Chữ phụ trên nền giấy sáng: 6,56 lần, đạt mức AA
+Chữ trên nút chính nền đất nung (nền sáng): 6,79 lần, đạt mức AA
+Chữ trên nút chính nền đất nung (nền tối): 6,25 lần, đạt mức AA
+Chữ trắng trên dải tím xanh của nút bản xấu: 3,96 lần ở nửa tím nhạt và 4,47 lần ở nửa chàm đậm, cả hai đều không đạt mức AA (cần tối thiểu 4,50 lần)
+Số hộp đóng khung có viền bốn cạnh: bản mẫu có 1 hộp, bản xấu có 11 hộp</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-1-6-giong-ai-lam/xau.html" target="_blank" rel="noopener">phiên bản xấu của Sổ Đọc</a> hoặc vào thẻ "2. Tìm 7 lỗi" trên mô phỏng. Tìm đủ 7 lỗi trong 5 phút trước khi mở đáp án.</p>
+<details><summary>Đáp án 7 lỗi của phiên bản xấu</summary>
+<ol>
+  <li>Lỗi 1: nhãn in hoa trang trí trên tiêu đề làm phân tán ánh nhìn.</li>
+  <li>Lỗi 2: nút chính phủ chuyển màu tím xanh khiến chữ trắng trượt mức AA ở cả hai đầu dải màu.</li>
+  <li>Lỗi 3: nút phụ đóng hộp tối màu viền dày nên hai nút tranh nhau làm chính.</li>
+  <li>Lỗi 4: hàng ba con số khoe 12.000+, 99,8 % và 24/7 chen giữa trang mà không có bằng chứng thật.</li>
+  <li>Lỗi 5: bóng mờ 48px làm tờ ghi chú lơ lửng giả tạo trong màn xám.</li>
+  <li>Lỗi 6: câu trích bị bọc thêm một khung viền giữa tờ ghi chú, tạo thêm bốn đường biên nhiễu mắt.</li>
+  <li>Lỗi 7: ba thẻ viền kín kèm vòng tròn biểu tượng chung chung không thêm nghĩa ngoài tiêu đề.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Vào thẻ "3. Tự chấm &amp; chồng hình" trên mô phỏng, dán mã vừa gõ rồi bấm Chấm bài. Bạn bấm thử "Dán lời giải mẫu" và "Dán bản xấu", kéo thanh độ rõ ở khung chồng hình, rồi mới mở <a href="/tai-lieu/ttg/ttg-1-6-giong-ai-lam/loi-giai.html" target="_blank" rel="noopener">tệp lời giải mẫu</a> để so chú thích.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 đến 45 phút, không dùng AI): đổi tính cách trang mà vẫn sạch</strong></p>
+<p>Từ bản vừa dựng, hãy đổi nội dung sang sản phẩm nhỏ của bạn và sửa ít nhất ba quyết định thị giác mà vẫn đạt 7/7 tiêu chí.</p>
+<p>Giữ nguyên tên các lớp, đổi gì xong thì bấm Chấm bài trên mô phỏng.</p>
+<details><summary>Máy chấm đòi gì</summary>
+<ul>
+  <li>Khung <code>.page</code> rộng từ 720px đến 1120px và <code>.hero</code> chia hai cột cạnh nhau.</li>
+  <li>Tiêu đề <code>h1</code> dùng phông có chân cỡ 32px đến 56px, tối thiểu gấp 1,8 lần <code>.lead</code>. Chiều cao dòng từ 1,00 đến 1,28, không căn giữa và khác màu <code>.lead</code>.</li>
+  <li>Nút <code>.btn-primary</code> có nền đặc cao từ 44px; <code>.btn-link</code> cũng cao từ 44px, không nền, không viền và có gạch chân. Cả hai đều hiện <code>outline</code> khi <code>:focus-visible</code>.</li>
+  <li>Thẻ <code>.preview</code> có nền và viền mảnh, bóng mọi lớp không quá 12px, không hộp lồng và câu trích <code>.book-quote</code> (hoặc <code>blockquote</code>) in nghiêng. Thanh <code>.progress-track</code> và <code>.progress-fill</code> dùng màu đặc, cao 4px đến 12px và dài 64 % đến 70 %.</li>
+  <li>Khối <code>.features</code> có viền trên (hoặc thẻ <code>hr</code>), ba cột không nền không viền, ba <code>.feature-num</code> màu nhấn và không dùng <code>svg</code>.</li>
+</ul>
+</details>
+<p><strong>Đạt khi:</strong> qua 7/7 tiêu chí, gọn ở 390px và 1280px, rõ ở sáng tối, và có <strong>nhật ký thiết kế</strong> ba dòng:</p>
+<ol>
+  <li><strong>Chọn gì:</strong> ba quyết định bạn tự đổi so với mẫu.</li>
+  <li><strong>Vì sao:</strong> mỗi lựa chọn phục vụ nội dung ra sao.</li>
+  <li><strong>Bỏ gì:</strong> một chi tiết mặc định bạn đã thử hoặc định thêm rồi xoá.</li>
+</ol>
+<p><em>Ví dụ sổ phim:</em> 1. Đổi màu nhấn sang xanh rêu <code>#1b5e4a</code>, bo 6px, tiêu đề Fraunces 44px. 2. Tông xanh và góc sắc hợp phòng chiếu hơn giấy đất nung. 3. Bỏ hàng ba số tổng phim vì làm rối mắt.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Nhiều trang sinh viên trông giống mẫu AI sinh ra. Bạn đã sửa gì để giao diện này có chủ đích hơn?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Mình so một bản xấu nhiều hộp viền, bóng dày và nút tím xanh với bản tự gõ lại. Mình chỉ giữ một khung mảnh cho tờ mẫu, bỏ số khoe cùng biểu tượng thừa, và hạ nút phụ thành liên kết gạch chân. Trang trầm hơn nhưng theo mắt mình người đọc nắm ý chính nhanh hơn, còn tương phản nút chính tăng từ 3,96 lần lên 6,79 lần. Nếu có dùng AI lúc phác thảo, mình vẫn tự cắt hộp và đo tương phản bằng tay."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I compared a cluttered template against a page I hand-coded myself. I kept one hairline card, cut decorative icons and vanity stats, and turned the second button into a plain link, lifting contrast from 3.96:1 to 6.79:1."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">focal point</span><span class="v">Điểm neo mắt: nơi duy nhất bạn muốn người xem nhìn đầu tiên.</span></div>
+  <div class="kv"><span class="k">nested boxes</span><span class="v">Hộp lồng hộp: đặt khung viền trong khung viền làm nhiễu mắt.</span></div>
+  <div class="kv"><span class="k">contact shadow</span><span class="v">Bóng tiếp xúc: bóng mảnh sát mép giúp khối đứng vững trên nền.</span></div>
+  <div class="kv"><span class="k">hairline border</span><span class="v">Đường kẻ mảnh: nét 1px dịu màu chia vùng không cần đóng hộp.</span></div>
+  <div class="kv"><span class="k">tabular numerals</span><span class="v">Chữ số thẳng cột: mỗi số chiếm một ô ngang bằng nhau như trên đồng hồ điện tử.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Giao diện trông như máy làm vì giữ mặc định ở mọi bước: hộp lồng hộp, chuyển màu tím xanh, bóng dày và biểu tượng rải khắp.</li>
+  <li>Muốn tránh, hãy giữ một ý chính, dùng ít hộp và chỉ giữ chi tiết giúp đọc nhanh hơn.</li>
+  <li>Khoảng trắng, đường kẻ 1px và giọng chữ rõ luôn nhẹ mắt hơn việc đóng khung mọi khối.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs · CSS Grid Layout</span><span class="lc-sub">developer.mozilla.org · Tài liệu chuẩn về lưới hai chiều và minmax</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2 · Contrast (Minimum)</span><span class="lc-sub">w3.org · Chuẩn độ tương phản 4,5:1 cho chữ thường</span></span>
+</a>

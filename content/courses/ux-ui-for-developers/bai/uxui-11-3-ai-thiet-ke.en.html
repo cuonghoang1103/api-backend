@@ -1,0 +1,210 @@
+<span class="eyebrow">Chapter 11 · Lesson 11.3</span>
+<h2>AI tools in design: what they are good and bad at</h2>
+<p class="lead">After this lesson, you split UI work between AI and yourself, prompt with real design tokens, and run a 5-minute script and human audit before a PR. AI builds UI fast, yet shipping it unreviewed breaks contrast and dark mode and drops error states.</p>
+
+<h3>A shiny Monday screen that breaks on the first click</h3>
+<p>On a Sunday clinic deadline, you ask AI for "a modern SaaS appointment card in React and Tailwind." Seconds later you get indigo accents, a "99.9% AI Match" badge, and a "Supercharge Your Campus Wellness" heading.</p>
+<p>Monday morning a teammate opens your PR on a 390px phone, hits Tab, and triggers HTTP 500. The gray subtitle drops to 2.56:1 on white, below the 4.5:1 AA bar of WCAG 2.2 (web accessibility standard). The close icon is a 20px <code>&lt;div&gt;</code> with <code>outline: none</code>, so Tab skips it and thumbs miss. Padding and margins mix 27px, 22px, and 13px off the 4px scale. Loading, empty, and error states are missing, and three other teams show almost the same purple card.</p>
+
+<h3>Step 1: where AI helps, and where it breaks</h3>
+<p>AI helps with ideas, images, and UI scaffolding (rough UI code). Think of AI as a carpenter raising a frame fast from clear specs, while you, as the homeowner, check sticking doors, dark stairs, and whether the house suits daily life. Review <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations 3.3</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">12.4</a>, <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>, and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-2-dung-lai">11.2</a>.</p>
+<table>
+<thead><tr><th>Task</th><th>AI helps</th><th>AI breaks</th><th>Your job</th></tr></thead>
+<tbody>
+<tr><td>Ideas</td><td>5 layouts, edge cases, rough copy.</td><td>User priorities, fake stats or features.</td><td>Pick for real tasks (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-1-phong-van">2.1</a>), cut filler.</td></tr>
+<tr><td>Images</td><td>Moodboards, sketches, placeholders.</td><td>Icon strokes, tiny text, brand fit, licensing.</td><td>Use one icon set (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-5-icon-anh">5.5</a>), real photos or SVG.</td></tr>
+<tr><td>UI code</td><td>Turn specs into React, Tailwind.</td><td>Raw hexes, odd spacing, clickable <code>&lt;div&gt;</code>, lost focus, dynamic Tailwind (<a href="/courses/tailwind-css/learn?lessonSlug=tw-10-5-ai">Tailwind CSS 10.5</a>).</td><td>Pass tokens, run script, check Tab and 390px.</td></tr>
+<tr><td>UX judgment</td><td>Listing empty, loading, error states.</td><td>Judging hierarchy or whether a flow confuses real users.</td><td>Test with real users (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">10.1</a>), review by eye.</td></tr>
+</tbody>
+</table>
+
+<h3>Step 2: why AI interfaces all look the same</h3>
+<p>Many AI-generated screens share purple-indigo accents, nested boxes, heavy shadows, fake stats ("99.9% uptime", "10x faster"), and buzzwords. Teams call this AI slop.</p>
+<p>Models learn from public templates, so vague prompts ("clean card") pull apps to one average, like asking a print shop for "a nice menu" and getting a stock template. Ask loosely for a clinic, bike shop, or lab, and AI often returns indigo, three fake stat boxes, and zero CSS tokens. Semantic tokens and real fields break that default.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: mistaking polish for product fit.</strong> Swap the logo and title to another industry: if the screen still works just as well, it is mostly filler. Cut fake stats and buzzwords, and show doctor, room, time, and fee.</p></div>
+
+<h3>Step 3: constrain the prompt before you generate</h3>
+<p>Write a constraint-first prompt like a compact spec (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-1-dev-mode">Lesson 11.1</a>), like giving a tailor measurements, fabric, and buttons before cutting instead of asking for "a nice shirt" and ripping seams later.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Set constraints</span><span class="lz-d">CSS tokens, 4/8px scale, semantic HTML, real copy.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Generate one piece</span><span class="lz-d">One component with default, loading, empty, error.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Run script checks</span><span class="lz-d">Catch contrast, raw hexes, odd px, missing focus.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Human review</span><span class="lz-d">Check hierarchy, copy, Tab, 390px, dark mode.</span></div>
+</div>
+<p>CSS before and after tokens (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">6.2</a>), 4/8px (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">5.3</a>), and targets (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">7.2</a>):</p>
+<pre><code class="language-css">/* BEFORE: raw AI draft */
+.card{background:#ffffff;border:1px solid #e2e8f0;border-radius:22px;padding:27px 22px}
+.badge{background:#f3e8ff;color:#a855f7;padding:5px 13px}
+.sub{color:#94a3b8;margin-top:13px}
+.cta{background:#818cf8;color:#ffffff;height:34px;padding:0 18px;outline:none}
+.close{width:20px;height:20px;color:#94a3b8;outline:none}
+
+/* AFTER: human-reviewed with tokens */
+:root{--surface:#fff;--border:#dcdcd3;--accent:#0f6e56;--accent-soft:#e2f1ea;--on-accent:#fff;--ink-muted:#59625d}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px}
+.badge{background:var(--accent-soft);color:var(--accent);padding:4px 12px}
+.sub{color:var(--ink-muted);margin-top:8px}
+.cta{background:var(--accent);color:var(--on-accent);min-height:44px;padding:0 16px}
+.close{min-width:44px;min-height:44px;color:var(--ink-muted)}
+.cta:focus-visible,.close:focus-visible{outline:3px solid var(--accent);outline-offset:2px}</code></pre>
+<p>A separate Node script (not <code>audit.mjs</code> from Practice) shows the raw draft fails all 3 color pairs under 4.5:1 (lowest is the subtitle at 2.56:1) and 6/6 spacings miss 4px. CSS has 8 hexes and strips focus; HTML has 2 clickable <code>&lt;div&gt;</code> tags, a 20px target, and 1/4 states. The reviewed card clears 5:1 on all 3 pairs, aligns spacing to 4px, uses 6 <code>:root</code> tokens, hits 44px targets, and covers 4/4 states. Full output is in "Numbers for the curious"; color pairs are declared manually, while target size and state lists are entered by hand per sample.</p>
+<p>Verify five thresholds during review. Under WCAG 2.2 SC (Success Criterion) 1.4.3 AA, normal text (including buttons) needs at least <strong>4.5:1</strong> and large text (24px, or 18.66px bold) <strong>3:1</strong> on its background. SC 1.4.11 needs <strong>3:1</strong> against adjacent colors for borders, icons, and control state cues. SC 2.5.8 AA sets a <strong>24×24 CSS px</strong> min target (smaller passes with spacing or exceptions like inline links); for touch, Apple HIG advises <strong>44×44pt</strong>, Material <strong>48×48dp</strong>. Layout keeps <strong>4px</strong> multiples and <strong>45 to 75 characters</strong> per line (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">5.1</a>).</p>
+<p>Fifth, data views need <strong>4 states</strong>: default, loading, empty, error (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">3.3</a>). AI often stops at the happy path (ideal branch where data loads fast), like trying a raincoat at sunny noon without stepping into rain or zipping it with wet hands.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: letting AI invent hexes or dynamic Tailwind classes.</strong> Raw hexes outside <code>:root</code> break dark mode (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">8.1</a>). Dynamic strings like <code>bg-${color}-500</code> vanish at build (<a href="/courses/tailwind-css/learn?lessonSlug=tw-10-5-ai">Tailwind CSS 10.5</a>). Search diffs for <code>#</code> outside <code>:root</code> and map to semantic tokens.</p></div>
+
+<h3>Step 4: the five-minute human review checklist</h3>
+<p>Strong models still miss clarity on cheap phones and brand tone. Scripts and eyes act like a thermometer and chef's tongue: one checks heat, tasting catches saltiness. Scripts catch math bugs; human eyes check hierarchy, copy, and fit (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-4-kiem-a11y">7.4</a>).</p>
+<table>
+<thead><tr><th>Check</th><th>Threshold</th><th>Who</th><th>Common AI failure</th></tr></thead>
+<tbody>
+<tr><td>1. Contrast, tokens</td><td>Normal text (including buttons) &gt;= 4.5:1 on background. Large text, control borders, icons &gt;= 3:1. Zero hexes outside <code>:root</code>.</td><td>Script, DevTools</td><td>Pale gray 2.5:1, broken dark mode.</td></tr>
+<tr><td>2. Spacing, hierarchy</td><td>100% on 4/8px scale, 1 primary CTA (call-to-action), no nested boxes.</td><td>Script, eye</td><td>Odd px 13px or 22px, competing buttons.</td></tr>
+<tr><td>3. Semantics, targets</td><td><code>&lt;button&gt;</code>, <code>:focus-visible</code>, &gt;= 24px (AA), 44px touch.</td><td>Script, Tab</td><td>Clickable <code>&lt;div&gt;</code>, no outline, 20px icon buttons.</td></tr>
+<tr><td>4. Copy, 4 states</td><td>Real text lengths, no fake stats, 4 states wired.</td><td>Human eye</td><td>Hype (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-1-ux-writing">9.1</a>), happy path only.</td></tr>
+<tr><td>5. Narrow screen, fit</td><td>Zero horizontal scroll at 390px and matches app look.</td><td>Eye, DevTools</td><td>Fixed widths overflowing phones.</td></tr>
+</tbody>
+</table>
+
+<h3>Try it in the interactive audit studio</h3>
+<div class="link-card codelab">
+<span class="lc-ico">🎛️</span>
+<div class="lc-body">
+<span class="lc-title"><a href="/tai-lieu/uxui/uxui-11-3-ai-thiet-ke.html?lang=en">Open the AI UI Audit Studio (simulation)</a></span>
+<span class="lc-sub">Compare a raw AI card and reviewed build with live WCAG contrast, spacing, and target numbers.</span>
+<ul>
+<li>Switch <strong>Raw AI draft</strong> to <strong>Human-reviewed</strong> to see lowest contrast jump from 2.56:1 to over 5:1.</li>
+<li>Toggle the 5 fix boxes one by one to see preview and metrics update live.</li>
+<li>Test <strong>Loading</strong>, <strong>Empty</strong>, <strong>Error</strong> at <strong>390px</strong> and pass the PR challenge (5/5).</li>
+</ul>
+</div>
+</div>
+<div class="callout ok">
+<p><strong>🧪 Practice (30 minutes): audit and fix an AI card</strong></p>
+<p>After this lab, you have a booking card that fits a phone, switches across 4 states on click, shows a Tab focus ring, and clears the script with 0 issues.</p>
+<ol>
+<li>Prompt AI vaguely for an HTML/CSS booking card and save as <code>draft.html</code>, or copy the <code>___</code> starter below.</li>
+<li>Save <code>audit.mjs</code> below and run <code>node audit.mjs draft.html</code>. If run with no file, the script tests two built-in samples. Hex codes are allowed only inside <code>:root</code>.</li>
+<li>Move colors to <code>:root</code> tokens via <code>var(...)</code>, pick passing text-contrast pairs, and snap spacing and radius to the grid.</li>
+<li>Swap both <code>&lt;div&gt;</code> tags for native HTML buttons with <code>:focus-visible</code> and 44×44px targets, cut any hype copy, and wire 4 states so every button reacts. Test at phone width and with Tab.</li>
+</ol>
+<pre><code class="language-html">&lt;!-- draft.html: swap divs, fill ___ then wire 4 states --&gt;
+&lt;style&gt;
+:root{--surface:___;--ink:___;--ink-muted:___;--accent:___;--on-accent:___;--border:___}
+.card{max-width:100%;padding:___;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:___}
+.sub{color:___;margin-top:___}
+.cta{background:var(--accent);color:var(--on-accent);min-height:___;padding:___}
+.close{min-width:___;min-height:___;color:var(--ink-muted)}
+button:focus-visible{outline:___;outline-offset:2px}
+&lt;/style&gt;
+&lt;article class="card" data-states="___"&gt;
+&lt;div class="close" onclick="closeCard()" aria-label="Close"&gt;×&lt;/div&gt;
+&lt;h4&gt;Dr. Tran Minh, Room 204&lt;/h4&gt;&lt;p class="sub"&gt;Tomorrow, 09:30, 150,000 VND&lt;/p&gt;
+&lt;div class="cta" onclick="confirmSlot()"&gt;Confirm slot&lt;/div&gt;
+&lt;/article&gt;</code></pre>
+<pre><code class="language-js">// audit.mjs: node audit.mjs draft.html (no args = demo)
+import fs from 'node:fs';
+const lum=x=&gt;{
+ const h=x.slice(1),n=parseInt(h.length&lt;4?h.replace(/./g,'$&amp;$&amp;'):h,16);
+ return[n&gt;&gt;16,n&gt;&gt;8,n].reduce((t,c,i)=&gt;t+[.2126,.7152,.0722][i]*((c=(c&amp;255)/255)&lt;=.04045?c/12.92:((c+.055)/1.055)**2.4),0);
+},cr=(a,b)=&gt;{const[x,y]=[lum(a),lum(b)].sort((p,q)=&gt;q-p);return(x+.05)/(y+.05);};
+const all=(s,r)=&gt;[...s.matchAll(r)],rx=p=&gt;RegExp(`${p}:\\s*(#[0-9a-f]{3,6}|var\\(--[\\w-]+\\))`,'i'),st=/&lt;style[^&gt;]*&gt;([\s\S]*?)&lt;\/style&gt;/gi;
+function audit(s){
+ const w=s.replace(/&lt;!--[\s\S]*?--&gt;/g,''),css=all(w,st).map(m=&gt;m[1]).join('\n'),html=w.replace(st,''),
+ vars=Object.fromEntries(all(css.match(/:root\s*\{([^}]*)\}/)?.[1]??'',/(--[\w-]+):\s*(#[0-9a-f]{3,6})\b/gi).map(m=&gt;[m[1],m[2]])),
+ v=x=&gt;x?.startsWith('var(')?vars[x.slice(4,-1).trim()]:x,b=css.replace(/:root\s*\{[^}]*\}/g,''),e=[];
+ if(/___/.test(w))e.push('Unfilled ___ placeholder');
+ for(const[,sel,blk]of all(b,/([^{}@]+)\{([^}]+)\}/g)){
+  const fg=v(blk.match(rx('(?:^|[;\\s])color'))?.[1]);if(!fg)continue;
+  const r=cr(fg,v(blk.match(rx('background(?:-color)?'))?.[1])??vars['--surface']??'#fff');
+  if(r&lt;4.5)e.push(`Contrast (${sel.trim()}): ${r.toFixed(2)}:1 under 4.5:1`);
+ }
+ const hx=b.replace(/[^{}]+(?=\{)/g,'').match(/#[0-9a-f]{3}(?:[0-9a-f]{3})?\b/gi)??[],
+ off=all(b,/(?:^|[;{\s])(?:padding|margin|gap)[^:]*:([^;}]+)/g).flatMap(m=&gt;all(m[1],/(\d+)px/g).map(x=&gt;+x[1])).filter(p=&gt;p&gt;2&amp;&amp;p%4),
+ d=all(b,/(?:^|[;{\s])(?:min-)?(?:width|height):\s*(\d+)px/g).map(m=&gt;+m[1]),m=Math.min(...d),
+ ms=['loading','empty','error'].filter(x=&gt;!RegExp(`\\b${x}\\b`,'i').test(html));
+ if(hx.length)e.push(`Raw hex outside :root: ${hx.length}`);
+ if(off.length)e.push(`Off 4px scale: ${off.join('px, ')}px`);
+ if(/&lt;div\b[^&gt;]*\bonclick=/i.test(html))e.push('Clickable &lt;div&gt; found');
+ if(/outline:\s*none/i.test(b)&amp;&amp;!/:focus-visible/.test(b))e.push('Missing :focus-visible');
+ if(d.length&amp;&amp;m&lt;24)e.push(`Target ${m}px under 24px (AA)`);
+ if(ms.length)e.push(`Missing states: ${ms.join(', ')}`);
+ return e;
+}
+const run=(k,s)=&gt;{const e=audit(s);console.log(`${k} (${e.length} issues):\n`+(e.length?e.map(x=&gt;'  - '+x).join('\n'):'  All clean.'));},f=process.argv[2];
+f?run(f,fs.readFileSync(f,'utf8')):(
+ run('Before','&lt;style&gt;.c{padding:18px;color:#94a3b8;background:#fff}.b{width:20px;outline:none}&lt;/style&gt;&lt;div onclick="save()"&gt;Save&lt;/div&gt;'),
+ run('After','&lt;style&gt;:root{--surface:#fff;--ink:#1d2320;--accent:#0f6e56}.c{padding:16px;color:var(--ink)}.b{min-width:44px;min-height:44px}.b:focus-visible{outline:3px solid var(--accent)}&lt;/style&gt;&lt;section data-states="default loading empty error"&gt;&lt;button type="button" class="b"&gt;Save&lt;/button&gt;&lt;/section&gt;')
+);</code></pre>
+<p><strong>Done when:</strong> no <code>___</code> remains and <code>node audit.mjs draft.html</code> prints <code>0 issues</code> and <code>All clean.</code> DevTools reads at least <code>4.5:1</code> on every text/background pair, targets are 44×44px, <code>document.documentElement.scrollWidth &lt;= document.documentElement.clientWidth</code> is <code>true</code> at 390px, Tab reaches every control with focus, and all 4 states respond.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>When dark mode flips themes, which block holds raw colors while lower rules call names? With Tab alone, which HTML tag takes focus automatically? When data is slow, empty, or fails, what should show and which buttons keep users unstuck?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Declare a palette in the root block and call variables below so no raw hex stays outside. Pick muted text and accent dark enough on white; keep padding, margin, radius on one grid. Swap clickable containers for semantic touch buttons, draw focus, wire state buttons and handlers.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>In <code>:root</code> set <code>--surface:#fff;--ink:#1d2320;--ink-muted:#59625d;--accent:#0f6e56;--on-accent:#fff;--border:#dcdcd3</code>. Give <code>.card</code> <code>padding:24px;border-radius:12px</code>, <code>.sub</code> <code>color:var(--ink-muted);margin-top:8px</code>, <code>.cta</code> <code>min-height:44px;padding:0 16px</code>, <code>.close</code> <code>min-width:44px;min-height:44px</code>, <code>button:focus-visible</code> <code>outline:3px solid var(--accent)</code>. Swap both <code>&lt;div&gt;</code> to <code>&lt;button type="button"&gt;</code>, set <code>data-states="default loading empty error"</code>. Add 4 state buttons calling <code>show(k)</code>, store 4 branches in <code>v</code> for <code>show(s)</code> to render into a content container, wire <code>onclick</code> for confirm, retry, close, reopen.</p></details>
+
+<details><summary>Open after you have tried: a worked example</summary><pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="en"&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;style&gt;:root{--surface:#fff;--ink:#1d2320;--ink-muted:#59625d;--accent:#0f6e56;--on-accent:#fff;--border:#dcdcd3}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:var(--surface);color:var(--ink);font:16px/1.5 system-ui}
+.bar,.top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.top{justify-content:space-between}
+.card{max-width:420px;padding:24px;border:1px solid var(--border);border-radius:12px}.sub{color:var(--ink-muted);margin-top:8px}
+button{min-width:44px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink-muted);background:var(--surface);color:var(--ink)}
+.cta{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}&lt;/style&gt;
+&lt;div class="bar" id="bar"&gt;&lt;/div&gt;
+&lt;article class="card" id="c" data-states="default loading empty error"&gt;
+&lt;div class="top"&gt;&lt;strong&gt;General checkup&lt;/strong&gt;&lt;button type="button" id="x" aria-label="Close"&gt;×&lt;/button&gt;&lt;/div&gt;
+&lt;div id="b"&gt;&lt;/div&gt;&lt;p class="sub" id="n" role="status"&gt;&lt;/p&gt;
+&lt;/article&gt;&lt;button type="button" id="o" hidden&gt;Reopen&lt;/button&gt;
+&lt;script&gt;const $=i=&gt;document.getElementById(i),B=(t,id,cl='')=&gt;`&lt;button type="button" id="${id}" class="${cl}"&gt;${t}&lt;/button&gt;`;
+const v={default:'&lt;h4&gt;Dr. Tran Minh, Room 204&lt;/h4&gt;&lt;p class="sub"&gt;Tomorrow, 09:30, 150,000 VND&lt;/p&gt;'+B('Confirm slot','k','cta'),loading:'&lt;p class="sub"&gt;Loading...&lt;/p&gt;',empty:'&lt;p class="sub"&gt;No open slots.&lt;/p&gt;'+B('Refresh','r'),error:'&lt;p class="sub"&gt;Could not load.&lt;/p&gt;'+B('Try again','r','cta')};
+const show=s=&gt;{$('c').hidden=false;$('o').hidden=true;$('n').textContent='';$('b').innerHTML=v[s];if($('k'))$('k').onclick=()=&gt;$('n').textContent='Slot reserved for 09:30.';if($('r'))$('r').onclick=()=&gt;show('default');};
+for(const [k,t] of [['default','Default'],['loading','Loading'],['empty','Empty'],['error','Error']]){const e=document.createElement('button');e.type='button';e.textContent=t;e.onclick=()=&gt;show(k);$('bar').append(e);}
+$('x').onclick=()=&gt;{$('c').hidden=true;$('o').hidden=false;$('o').focus();};$('o').onclick=()=&gt;show('default');show('default');&lt;/script&gt;&lt;/html&gt;</code></pre><p>All colors use <code>:root</code> tokens, spacing follows 4px, buttons hit 44px, and <code>node audit.mjs draft.html</code> prints 0 issues.</p></details>
+
+<p><strong>Now break it on purpose:</strong> in passing <code>draft.html</code>, change <code>color:var(--ink-muted)</code> on <code>.sub</code> to <code>#94a3b8</code>, delete <code>button:focus-visible</code>, and add <code>outline:none</code> to <code>.cta</code>. Save, run <code>node audit.mjs draft.html</code>, then open the page and press Tab. It flags 3 issues: <code>.sub</code> drops to 2.56:1, a hex sits outside <code>:root</code>, and <code>:focus-visible</code> is missing. The time fades into white and tabbing to "Confirm slot" shows no outline. Restore afterward.</p>
+
+<details><summary>Numbers for the curious</summary>
+<p>Node output comparing both samples from Step 3:</p>
+<div class="out">[Raw AI draft]
+  Contrast (AA &gt;= 4.5:1): subtitle 2.56:1, badge 3.35:1, cta 2.98:1 (below threshold: 3)
+  Spacing off 4px scale:  6/6 (27px, 22px, 5px, 13px, 13px, 18px)
+  Colors:                 8 hardcoded hex, 0 CSS tokens
+  Semantics and focus:    2 clickable &lt;div&gt;, focus ring stripped: yes
+  Smallest tap target:    20px (WCAG 2.2 AA min 24px, touch guide 44px)
+  UI states handled:      1/4 (default)
+
+[Human-reviewed]
+  Contrast (AA &gt;= 4.5:1): subtitle 6.31:1, badge 5.32:1, cta 6.20:1 (below threshold: 0)
+  Spacing off 4px scale:  0/5 (none)
+  Colors:                 0 hardcoded hex, 6 CSS tokens
+  Semantics and focus:    0 clickable &lt;div&gt;, focus ring stripped: no
+  Smallest tap target:    44px (WCAG 2.2 AA min 24px, touch guide 44px)
+  UI states handled:      4/4 (default, loading, empty, error)</div>
+<p>Output from <code>node audit.mjs</code> on the built-in demo:</p>
+<div class="out">Before (7 issues):
+  - Contrast (.c): 2.56:1 under 4.5:1
+  - Raw hex outside :root: 2
+  - Off 4px scale: 18px
+  - Clickable &lt;div&gt; found
+  - Missing :focus-visible
+  - Target 20px under 24px (AA)
+  - Missing states: loading, empty, error
+After (0 issues):
+  All clean.</div>
+</details>
+
+<h3>Questions you will hear at work</h3>
+<ul>
+<li><strong>PR reviewer: "Why raw hexes and no error state?"</strong> Own the PR, swap hexes to semantic tokens, add loading, empty, error states, and check contrast and Tab.</li>
+<li><strong>Designer: "Should we ban AI UI tools?"</strong> Keep AI for boilerplate, paste tokens into prompts, and run the same checklist as hand-written UI.</li>
+<li><strong>Interviewer: "How do you use AI for UI safely?"</strong> State the 4 steps: constraints first, one component, script checks, then hierarchy, Tab, 390px, 4 states.</li>
+</ul>
+<p><strong>English sentence for a PR:</strong> "I used AI to scaffold the initial layout, then swapped in our design tokens, added the loading and error states, and verified 4.5:1 contrast and keyboard navigation at 390px."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid"><div class="kv"><span class="k">UI scaffolding</span><span class="v">Generating rough markup fast so you can refine tokens and UX.</span></div><div class="kv"><span class="k">AI slop</span><span class="v">Generic look when vague prompts pull models to averages.</span></div><div class="kv"><span class="k">constraint-first prompt</span><span class="v">Giving tokens, spacing, semantic HTML, and real copy up front.</span></div><div class="kv"><span class="k">happy path</span><span class="v">Ideal state where data loads instantly, where AI drafts often stop.</span></div><div class="kv"><span class="k">contrast (WCAG 1.4.3)</span><span class="v">Text-to-background ratio (AA): at least 4.5:1 normal (including buttons), 3:1 large text.</span></div><div class="kv"><span class="k">target size (WCAG 2.5.8)</span><span class="v">Min 24x24 CSS px (AA, e.g. spacing or inline-link exceptions), touch guides advise 44pt (Apple HIG) or 48dp (Material).</span></div></div>
+<h3>📌 Summary</h3>
+<ul><li>AI helps with ideas, placeholders, and scaffolding, but fails on priority, brand fit, error states, and UX.</li><li>Vague prompts pull products to cliches; semantic tokens and real data break sameness.</li><li>Prompt with tokens, 4/8px spacing, semantic HTML, real copy, and 4 UI states up front.</li><li>Check at least 4.5:1 AA contrast, 24px AA targets (44px touch), 4px spacing, 45 to 75 characters per line, and zero 390px overflow.</li><li>Scripts catch math bugs, and human eyes judge if the screen truly works.</li></ul>
+<a class="link-card" href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener"><span class="lc-ico">📘</span><span class="lc-body"><span class="lc-title">W3C WCAG 2.2 (w3.org) &amp; MDN (developer.mozilla.org)</span><span class="lc-sub">Contrast 1.4.3, target size 2.5.8, semantic HTML, :focus-visible</span></span></a>
+<a class="link-card" href="https://www.nngroup.com/" target="_blank" rel="noopener"><span class="lc-ico">📗</span><span class="lc-body"><span class="lc-title">NN/g (nngroup.com) &amp; Material (m3.material.io)</span><span class="lc-sub">AI in UX research and 48dp / 44pt (Apple HIG) touch targets</span></span></a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-1-dev-mode" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Lesson 11.1: Figma Dev Mode and specs</span><span class="lc-sub">Specs and tokens to paste into AI prompts</span></span><span class="lc-cta">Open</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/tailwind-css/learn?lessonSlug=tw-10-5-ai" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Tailwind 10.5: Dynamic classes and AI</span><span class="lc-sub">Why dynamic Tailwind strings break builds</span></span><span class="lc-cta">Open</span></a>

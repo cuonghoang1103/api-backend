@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Component Library Workbench</title>
+<meta name="tieu-de-en" content="6.4 · Component Library &amp; Storybook Workbench">
+<meta name="tieu-de-vi" content="6.4 · Bàn thử thư viện component &amp; Storybook">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  [hidden] { display: none !important; }
+  .thanh-che-do { display: flex; flex-wrap: wrap; gap: var(--s3); justify-content: space-between; align-items: center; padding-bottom: var(--s4); border-bottom: 1px solid var(--ke); margin-bottom: var(--s4); }
+  .nhom-nut { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+  .luoi-chinh { display: grid; gap: var(--s5); grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; }
+  @media (max-width: 840px) { .luoi-chinh { grid-template-columns: minmax(0, 1fr); } }
+  .khung-xem { padding: var(--s5) var(--s4); border-radius: var(--bo); display: grid; place-items: center; min-height: 168px; border: 1px solid var(--ke); transition: background-color 140ms ease, color 140ms ease; }
+  .khung-xem[data-surface="light"] { background: #ffffff; color: #1d2320; }
+  .khung-xem[data-surface="dark"] { background: #181e21; color: #e9ecea; }
+  .khung-hep { width: 100%; max-width: 100%; border: 1px dashed var(--ke); border-radius: 8px; padding: var(--s4); display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; justify-content: center; }
+  .chi-so { display: grid; gap: 0; }
+  .dong-so { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--ke); font-size: var(--c1); }
+  .dong-so:first-child { padding-top: 0; }
+  .dong-so:last-child { border-bottom: 0; padding-bottom: 0; }
+  .nhan-so { color: var(--phu); }
+  .gia-tri-so { text-align: right; font-variant-numeric: tabular-nums; font-weight: 650; }
+  .ok-txt { color: var(--nhan); }
+  .loi-txt { color: var(--canh); }
+  .luu-txt { color: var(--vang); }
+  .phan-tach { border-top: 1px solid var(--ke); margin-top: var(--s4); padding-top: var(--s4); }
+  .luoi-dk { display: grid; gap: var(--s4) var(--s5); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  @media (max-width: 760px) { .luoi-dk { grid-template-columns: minmax(0, 1fr); } }
+  .nhom-dk { display: grid; gap: var(--s2); align-content: start; min-width: 0; }
+  .nhom-dk-stack { display: grid; gap: var(--s3); align-content: start; min-width: 0; }
+  .tieu-de-dk { font-size: var(--c1); font-weight: 600; color: var(--phu); margin: 0; }
+  .hang-chon { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .hang-chon button { padding: 0 var(--s3); font-size: var(--c1); }
+  .ma-jsx { margin-top: var(--s3); margin-bottom: var(--s3); font-size: 13px; white-space: pre-wrap; word-break: break-word; }
+
+  /* Preview button under test: clean fixed variants vs broken ad-hoc styles */
+  .demo-btn { font-family: var(--font); font-weight: 600; border-radius: 8px; border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; text-align: center; line-height: 1.3; max-width: 100%; }
+  .demo-btn:focus-visible { outline: 3px solid var(--nhan); outline-offset: 2px; }
+  .demo-btn[disabled] { opacity: 0.58; cursor: not-allowed; }
+  .demo-btn.fix-sm { min-height: 32px; padding: 4px 12px; font-size: 14px; }
+  .demo-btn.fix-md { min-height: 40px; padding: 6px 16px; font-size: 15px; }
+  .demo-btn.fix-lg { min-height: 44px; padding: 8px 20px; font-size: 16px; }
+  .demo-btn.xau-base { border-radius: 5px; white-space: nowrap; overflow: hidden; min-height: 0; }
+  .demo-badge { display: inline-flex; align-items: center; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid transparent; }
+
+  /* Challenge list */
+  .cau-hoi { padding: var(--s4) 0; border-top: 1px solid var(--ke); }
+  .cau-hoi:first-of-type { border-top: 0; padding-top: 0; }
+  .cau-hoi p.de { font-weight: 600; margin-bottom: var(--s3); max-width: none; }
+  .lua-chon { display: grid; gap: var(--s2); }
+  .lua-chon button { text-align: left; justify-content: flex-start; padding: var(--s2) var(--s3); height: auto; min-height: 44px; font-size: var(--c1); }
+  .phan-hoi-cau { margin-top: var(--s2); font-size: var(--c1); }
+  .hang-cham { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; margin-top: var(--s4); padding-top: var(--s4); border-top: 1px solid var(--ke); }
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-4-thu-vien">
+    <span data-en>Back to the lesson</span><span data-vi>Về bài học</span>
+  </a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1>
+  <span data-en>Component Library &amp; Storybook Workbench</span>
+  <span data-vi>Bàn thử thư viện component &amp; Storybook</span>
+</h1>
+<p class="phu">
+  <span data-en>Compare a fragile boolean-prop button against a token-driven variant matrix. Measure real contrast, height, and overflow live, then pass the PR audit challenge.</span>
+  <span data-vi>So sánh nút dùng prop boolean dễ hỏng với ma trận biến thể bám token. Xem số đo tương phản, chiều cao và tràn khung trực tiếp, rồi làm thử thách soát PR.</span>
+</p>
+
+<section class="san" aria-label="Component workbench">
+  <div class="thanh-che-do">
+    <div class="nhom-nut" role="group" aria-label="API mode">
+      <button type="button" id="mode-broken" aria-pressed="true">
+        <span data-en>Broken API (booleans)</span><span data-vi>API hỏng (boolean)</span>
+      </button>
+      <button type="button" id="mode-fixed" aria-pressed="false">
+        <span data-en>Fixed API (variant matrix)</span><span data-vi>API đã sửa (ma trận biến thể)</span>
+      </button>
+    </div>
+    <div class="nhom-nut" role="group" aria-label="Preview surface">
+      <button type="button" id="surf-light" aria-pressed="true">
+        <span data-en>Light surface</span><span data-vi>Nền sáng</span>
+      </button>
+      <button type="button" id="surf-dark" aria-pressed="false">
+        <span data-en>Dark surface</span><span data-vi>Nền tối</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="luoi-chinh">
+    <div>
+      <div class="khung-xem" id="stage-wrap" data-surface="light">
+        <div class="khung-hep" id="story-box">
+          <button type="button" id="preview-btn" class="demo-btn">Save changes</button>
+          <span id="preview-badge" class="demo-badge">Active</span>
+        </div>
+      </div>
+      <pre class="ma-jsx"><code id="jsx-out"></code></pre>
+      <div class="ket" id="status-banner" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="chi-so" aria-label="Live measurements">
+      <div class="dong-so">
+        <span class="nhan-so"><span data-en>API state space</span><span data-vi>Không gian trạng thái API</span></span>
+        <span class="gia-tri-so" id="m-states"></span>
+      </div>
+      <div class="dong-so">
+        <span class="nhan-so"><span data-en>Active conflicts / broken combos</span><span data-vi>Xung đột đang bật / tổ hợp lỗi</span></span>
+        <span class="gia-tri-so" id="m-invalid"></span>
+      </div>
+      <div class="dong-so">
+        <span class="nhan-so"><span data-en>WCAG 1.4.3 contrast</span><span data-vi>Tương phản WCAG 1.4.3</span></span>
+        <span class="gia-tri-so" id="m-contrast"></span>
+      </div>
+      <div class="dong-so">
+        <span class="nhan-so"><span data-en>Measured button height</span><span data-vi>Chiều cao nút đo thật</span></span>
+        <span class="gia-tri-so" id="m-height"></span>
+      </div>
+      <div class="dong-so">
+        <span class="nhan-so"><span data-en>Overflow / text clip check</span><span data-vi>Kiểm tràn khung / cắt chữ</span></span>
+        <span class="gia-tri-so" id="m-overflow"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phan-tach luoi-dk">
+    <div class="nhom-dk" id="panel-broken">
+      <p class="tieu-de-dk"><span data-en>Toggle stacked boolean props</span><span data-vi>Bật/tắt các prop boolean chồng chéo</span></p>
+      <div class="hang-chon">
+        <button type="button" data-flag="isBlue" aria-pressed="true">isBlue</button>
+        <button type="button" data-flag="isRed" aria-pressed="false">isRed</button>
+        <button type="button" data-flag="isOutline" aria-pressed="false">isOutline</button>
+        <button type="button" data-flag="isSmall" aria-pressed="true">isSmall</button>
+        <button type="button" data-flag="isBig" aria-pressed="false">isBig</button>
+      </div>
+    </div>
+
+    <div class="nhom-dk-stack" id="panel-fixed" hidden>
+      <div class="nhom-dk">
+        <p class="tieu-de-dk"><span data-en>Semantic variant (role)</span><span data-vi>Biến thể ngữ nghĩa (vai trò)</span></p>
+        <div class="hang-chon">
+          <button type="button" data-variant="primary" aria-pressed="true">primary</button>
+          <button type="button" data-variant="secondary" aria-pressed="false">secondary</button>
+          <button type="button" data-variant="destructive" aria-pressed="false">destructive</button>
+          <button type="button" data-variant="ghost" aria-pressed="false">ghost</button>
+        </div>
+      </div>
+      <div class="nhom-dk">
+        <p class="tieu-de-dk"><span data-en>Size &amp; independent state</span><span data-vi>Cỡ nút &amp; trạng thái độc lập</span></p>
+        <div class="hang-chon">
+          <button type="button" data-size="sm" aria-pressed="false">sm (32px)</button>
+          <button type="button" data-size="md" aria-pressed="false">md (40px)</button>
+          <button type="button" data-size="lg" aria-pressed="true">lg (44px)</button>
+        </div>
+        <div class="hang-chon">
+          <button type="button" data-state="default" aria-pressed="true"><span data-en>default</span><span data-vi>mặc định</span></button>
+          <button type="button" data-state="loading" aria-pressed="false"><span data-en>loading</span><span data-vi>đang tải</span></button>
+          <button type="button" data-state="disabled" aria-pressed="false"><span data-en>disabled</span><span data-vi>vô hiệu</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nhom-dk">
+      <p class="tieu-de-dk"><span data-en>Storybook stress test: label &amp; container width</span><span data-vi>Bài thử Storybook: nhãn chữ &amp; bề rộng khung</span></p>
+      <div class="hang-chon">
+        <button type="button" data-label="short" aria-pressed="false"><span data-en>Short</span><span data-vi>Ngắn</span></button>
+        <button type="button" data-label="normal" aria-pressed="true"><span data-en>Normal</span><span data-vi>Vừa</span></button>
+        <button type="button" data-label="long" aria-pressed="false"><span data-en>Long Vietnamese</span><span data-vi>Tiếng Việt dài</span></button>
+      </div>
+      <label for="width-range" class="tieu-de-dk">
+        <span data-en>Story container width:</span><span data-vi>Bề rộng khung story:</span>
+        <span class="so" id="width-val">320 px</span>
+      </label>
+      <input id="width-range" type="range" min="220" max="480" step="10" value="320">
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-thu-thach">
+  <h2 id="tieu-de-thu-thach">
+    <span data-en>PR Audit Challenge (auto-graded)</span>
+    <span data-vi>Thử thách soát PR thư viện (chấm điểm ngay)</span>
+  </h2>
+  <p class="phu">
+    <span data-en>Pick the strongest library decision for each real review case, then run the grader.</span>
+    <span data-vi>Chọn phương án thiết kế thư viện đúng nhất cho từng tình huống review PR, rồi bấm chấm bài.</span>
+  </p>
+
+  <div id="quiz-root"></div>
+
+  <div class="hang-cham">
+    <button type="button" class="chinh" id="btn-grade">
+      <span data-en>Check answers</span><span data-vi>Chấm bài</span>
+    </button>
+    <button type="button" id="btn-reset">
+      <span data-en>Reset</span><span data-vi>Làm lại</span>
+    </button>
+    <span class="so" id="grade-score" aria-live="polite"></span>
+  </div>
+  <div class="ket" id="grade-summary" hidden role="status"></div>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const $$ = UX.$$;
+
+  const state = {
+    mode: 'broken',
+    surface: 'light',
+    flags: { isBlue: true, isRed: false, isOutline: false, isSmall: true, isBig: false },
+    variant: 'primary',
+    size: 'lg',
+    btnState: 'default',
+    label: 'normal',
+    width: 320,
+    answers: {}
+  };
+
+  function fmt(num, dec = 0) {
+    return num.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+      minimumFractionDigits: dec,
+      maximumFractionDigits: dec
+    });
+  }
+
+  function hexToRgb(hex) {
+    const c = hex.replace('#', '');
+    const n = parseInt(c, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function relLum(hex) {
+    const [r, g, b] = hexToRgb(hex).map((v) => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  function contrastRatio(fg, bg) {
+    const l1 = relLum(fg);
+    const l2 = relLum(bg);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function getLabelText() {
+    if (state.mode === 'fixed' && state.btnState === 'loading') {
+      return UX.t('Saving changes...', 'Đang lưu thay đổi...');
+    }
+    if (state.label === 'short') return UX.t('Save', 'Lưu');
+    if (state.label === 'normal') return UX.t('Save changes', 'Lưu thay đổi');
+    return 'Xác nhận cập nhật hồ sơ người dùng ngay';
+  }
+
+  function getFlagConflicts(f) {
+    const conflicts = [];
+    if (f.isBlue && f.isRed) conflicts.push(UX.t('isBlue + isRed clash', 'isBlue + isRed xung đột màu'));
+    if (f.isSmall && f.isBig) conflicts.push(UX.t('isSmall + isBig clash', 'isSmall + isBig xung đột cỡ'));
+    if (!f.isBlue && !f.isRed && !f.isOutline) conflicts.push(UX.t('no style flag active', 'không có cờ màu nào bật'));
+    return conflicts;
+  }
+
+  function countBrokenFlagCombos() {
+    const names = ['isBlue', 'isRed', 'isOutline', 'isSmall', 'isBig'];
+    const total = 1 << names.length;
+    let broken = 0;
+    for (let mask = 0; mask < total; mask++) {
+      const f = {};
+      names.forEach((n, i) => { f[n] = Boolean(mask & (1 << i)); });
+      if (getFlagConflicts(f).length > 0) broken++;
+    }
+    return { broken, total };
+  }
+
+  function getBrokenSpec() {
+    const f = state.flags;
+    const surfaceBg = state.surface === 'dark' ? '#181e21' : '#ffffff';
+    const conflicts = getFlagConflicts(f);
+
+    let bg = '#60a5fa';
+    let fg = '#ffffff';
+    let border = '#60a5fa';
+
+    if (f.isOutline) {
+      bg = surfaceBg;
+      fg = f.isRed ? '#fca5a5' : '#93c5fd';
+      border = fg;
+    } else if (f.isRed && !f.isBlue) {
+      bg = '#f87171';
+      fg = '#ffffff';
+      border = '#f87171';
+    } else if (f.isRed && f.isBlue) {
+      bg = '#93c5fd';
+      fg = '#fef08a';
+      border = '#f87171';
+    } else if (!f.isBlue && !f.isRed) {
+      bg = '#e5e7eb';
+      fg = '#9ca3af';
+      border = '#d1d5db';
+    }
+
+    let pad = '7px 13px';
+    let fs = '14px';
+    if (f.isSmall && !f.isBig) { pad = '3px 8px'; fs = '12px'; }
+    else if (f.isBig && !f.isSmall) { pad = '12px 22px'; fs = '18px'; }
+    else if (f.isSmall && f.isBig) { pad = '4px 10px'; fs = '12px'; }
+
+    const onFlags = Object.keys(f).filter((k) => f[k]);
+    const jsx = `<BlueBtn${onFlags.length ? ' ' + onFlags.join(' ') : ''}>\n  ${getLabelText()}\n</BlueBtn>`;
+    return { bg, fg, border, pad, fs, conflicts, jsx };
+  }
+
+  function getFixedSpec() {
+    const dark = state.surface === 'dark';
+    const surfaceBg = dark ? '#181e21' : '#ffffff';
+    const palette = {
+      primary:     dark ? { bg: '#6fd0ae', fg: '#1c2225', border: '#6fd0ae' } : { bg: '#0f6e56', fg: '#ffffff', border: '#0f6e56' },
+      secondary:   dark ? { bg: '#262e31', fg: '#e9ecea', border: '#465256' } : { bg: '#f0efe8', fg: '#1d2320', border: '#c9c9be' },
+      destructive: dark ? { bg: '#f2a08a', fg: '#1c2225', border: '#f2a08a' } : { bg: '#a33b1f', fg: '#ffffff', border: '#a33b1f' },
+      ghost:       dark ? { bg: surfaceBg, fg: '#e9ecea', border: 'transparent' } : { bg: surfaceBg, fg: '#1d2320', border: 'transparent' }
+    };
+    const colors = palette[state.variant];
+    const props = [`variant="${state.variant}"`, `size="${state.size}"`];
+    if (state.btnState === 'loading') props.push('loading');
+    if (state.btnState === 'disabled') props.push('disabled');
+    const jsx = `<Button ${props.join(' ')}>\n  ${getLabelText()}\n</Button>`;
+    return { ...colors, jsx };
+  }
+
+  function renderWorkbench() {
+    const isBroken = state.mode === 'broken';
+    $('#mode-broken').setAttribute('aria-pressed', String(isBroken));
+    $('#mode-fixed').setAttribute('aria-pressed', String(!isBroken));
+    $('#surf-light').setAttribute('aria-pressed', String(state.surface === 'light'));
+    $('#surf-dark').setAttribute('aria-pressed', String(state.surface === 'dark'));
+
+    $('#panel-broken').hidden = !isBroken;
+    $('#panel-fixed').hidden = isBroken;
+
+    $$('[data-flag]').forEach((b) => b.setAttribute('aria-pressed', String(state.flags[b.dataset.flag])));
+    $$('[data-variant]').forEach((b) => b.setAttribute('aria-pressed', String(state.variant === b.dataset.variant)));
+    $$('[data-size]').forEach((b) => b.setAttribute('aria-pressed', String(state.size === b.dataset.size)));
+    $$('[data-state]').forEach((b) => b.setAttribute('aria-pressed', String(state.btnState === b.dataset.state)));
+    $$('[data-label]').forEach((b) => b.setAttribute('aria-pressed', String(state.label === b.dataset.label)));
+
+    $('#width-val').textContent = `${fmt(state.width)} px`;
+    $('#stage-wrap').dataset.surface = state.surface;
+    const box = $('#story-box');
+    box.style.width = `min(100%, ${state.width}px)`;
+
+    const btn = $('#preview-btn');
+    const badge = $('#preview-badge');
+    const text = getLabelText();
+    btn.textContent = text;
+    badge.textContent = UX.t('Synced token', 'Token đồng bộ');
+
+    let ratio = 0;
+    let conflicts = [];
+
+    if (isBroken) {
+      const spec = getBrokenSpec();
+      conflicts = spec.conflicts;
+      btn.className = 'demo-btn xau-base';
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
+      btn.style.backgroundColor = spec.bg;
+      btn.style.color = spec.fg;
+      btn.style.borderColor = spec.border;
+      btn.style.padding = spec.pad;
+      btn.style.fontSize = spec.fs;
+      ratio = contrastRatio(spec.fg, spec.bg);
+
+      badge.textContent = UX.t('Hardcoded hex', 'Mã màu cứng');
+      badge.style.backgroundColor = '#dcfce7';
+      badge.style.color = '#4ade80';
+      badge.style.borderColor = '#bbf7d0';
+      $('#jsx-out').textContent = spec.jsx;
+    } else {
+      const spec = getFixedSpec();
+      btn.className = `demo-btn fix-${state.size}`;
+      btn.disabled = state.btnState !== 'default';
+      if (state.btnState === 'loading') btn.setAttribute('aria-busy', 'true');
+      else btn.removeAttribute('aria-busy');
+      btn.style.backgroundColor = spec.bg;
+      btn.style.color = spec.fg;
+      btn.style.borderColor = spec.border === 'transparent' ? 'transparent' : spec.border;
+      btn.style.padding = '';
+      btn.style.fontSize = '';
+      ratio = contrastRatio(spec.fg, spec.bg);
+
+      const dark = state.surface === 'dark';
+      badge.style.backgroundColor = dark ? '#17382f' : '#e2f1ea';
+      badge.style.color = dark ? '#6fd0ae' : '#0f5132';
+      badge.style.borderColor = dark ? '#2a5a4c' : '#b7decb';
+      $('#jsx-out').textContent = spec.jsx;
+    }
+
+    // Measure actual rendered height and overflow synchronously after style update
+    const rect = btn.getBoundingClientRect();
+    const rawH = rect.height;
+    const displayH = Math.abs(rawH - Math.round(rawH)) < 0.05 ? fmt(Math.round(rawH), 0) : fmt(rawH, 1);
+    const clipped = btn.scrollWidth > btn.clientWidth + 1 || box.scrollWidth > box.clientWidth + 1;
+
+    // Populate live metrics
+    const mStates = $('#m-states');
+    const mInvalid = $('#m-invalid');
+    const mContrast = $('#m-contrast');
+    const mHeight = $('#m-height');
+    const mOverflow = $('#m-overflow');
+    const { broken: brokenTotal, total: flagTotal } = countBrokenFlagCombos();
+    const brokenPct = (brokenTotal / flagTotal) * 100;
+
+    if (isBroken) {
+      mStates.textContent = UX.t(`${fmt(flagTotal)} combos (2^5)`, `${fmt(flagTotal)} tổ hợp (2^5)`);
+      mInvalid.className = 'gia-tri-so ' + (conflicts.length > 0 ? 'loi-txt' : 'luu-txt');
+      mInvalid.textContent = UX.t(
+        `${fmt(conflicts.length)} active · ${fmt(brokenTotal)}/${fmt(flagTotal)} (${fmt(brokenPct, 1)}%)`,
+        `${fmt(conflicts.length)} đang bật · ${fmt(brokenTotal)}/${fmt(flagTotal)} (${fmt(brokenPct, 1)}%)`
+      );
+    } else {
+      mStates.textContent = UX.t(`${fmt(12)} combos (4 x 3)`, `${fmt(12)} tổ hợp (4 x 3)`);
+      mInvalid.className = 'gia-tri-so ok-txt';
+      mInvalid.textContent = UX.t(
+        `${fmt(0)} active · ${fmt(0)}/${fmt(12)} (${fmt(0, 1)}%)`,
+        `${fmt(0)} đang bật · ${fmt(0)}/${fmt(12)} (${fmt(0, 1)}%)`
+      );
+    }
+
+    const isInactive = !isBroken && state.btnState !== 'default';
+    const passAA = ratio >= 4.5;
+    if (isInactive) {
+      mContrast.className = 'gia-tri-so luu-txt';
+      mContrast.textContent = UX.t(
+        `${fmt(ratio, 2)}:1 (base, opacity 0.58) · exempt (inactive)`,
+        `${fmt(ratio, 2)}:1 (gốc, opacity 0,58) · miễn 1.4.3 (vô hiệu)`
+      );
+    } else {
+      mContrast.className = 'gia-tri-so ' + (passAA ? 'ok-txt' : 'loi-txt');
+      mContrast.textContent = `${fmt(ratio, 2)}:1 · ${passAA ? UX.t('AA pass', 'Đạt AA') : UX.t('AA fail (< 4.5)', 'Trượt AA (< 4,5)')}`;
+    }
+
+    const heightClass = rawH >= 44 ? 'ok-txt' : (rawH >= 24 ? 'luu-txt' : 'loi-txt');
+    const heightNote = rawH >= 44
+      ? UX.t('touch-ready (>= 44px)', 'đạt vùng chạm (>= 44px)')
+      : (rawH >= 24 ? UX.t('meets 24px AA min', 'đạt sàn 24px AA') : UX.t('below 24px AA min', 'dưới sàn 24px AA'));
+    mHeight.className = 'gia-tri-so ' + heightClass;
+    mHeight.textContent = `${displayH} px · ${heightNote}`;
+
+    mOverflow.className = 'gia-tri-so ' + (clipped ? 'loi-txt' : 'ok-txt');
+    mOverflow.textContent = clipped
+      ? UX.t('Text clipped / overflow', 'Bị cắt chữ / tràn khung')
+      : UX.t('Clean wrap, 0 overflow', 'Hiển thị gọn, 0 tràn');
+
+    const banner = $('#status-banner');
+    if (isBroken) {
+      const issues = [...conflicts];
+      if (!passAA) issues.push(UX.t(`contrast ${fmt(ratio, 2)}:1 fails WCAG AA`, `tương phản ${fmt(ratio, 2)}:1 trượt WCAG AA`));
+      if (clipped) issues.push(UX.t('label clips in narrow box', 'nhãn bị cắt trong khung hẹp'));
+      if (rawH < 24) issues.push(UX.t(`height ${displayH}px below 24px minimum`, `cao ${displayH}px dưới sàn 24px`));
+      banner.className = 'ket hong';
+      banner.textContent = issues.length
+        ? UX.t('Broken API issues: ', 'Lỗi của API hỏng: ') + issues.join(' · ') + '.'
+        : UX.t(
+            `This combo has no active flag conflict, but ${fmt(brokenTotal)} of ${fmt(flagTotal)} boolean combinations still conflict.`,
+            `Tổ hợp này không xung đột cờ, nhưng vẫn còn ${fmt(brokenTotal)}/${fmt(flagTotal)} tổ hợp boolean khác gây xung đột.`
+          );
+    } else {
+      banner.className = 'ket';
+      banner.textContent = UX.t(
+        'Clean API: semantic tokens keep AA contrast on both surfaces, enum props block conflicts, and long Vietnamese labels wrap cleanly.',
+        'API chuẩn: token ngữ nghĩa giữ tương phản AA cả hai nền, prop enum chặn xung đột, và nhãn tiếng Việt dài xuống dòng gọn.'
+      );
+    }
+  }
+
+  // PR Audit Challenge data (varied answer positions so each option must be read)
+  const quizData = [
+    {
+      id: 'q1',
+      en: '1. A teammate writes <Button isRed isSmall>Delete</Button>. Which API replaces it cleanly?',
+      vi: '1. Đồng đội viết <Button isRed isSmall>Xoá</Button>. Kiểu API nào thay thế đúng chuẩn?',
+      correct: 'b',
+      options: [
+        { k: 'a', en: '<Button color="red" height={32}>Delete</Button>', vi: '<Button color="red" height={32}>Xoá</Button>' },
+        { k: 'b', en: '<Button variant="destructive" size="sm">Delete</Button>', vi: '<Button variant="destructive" size="sm">Xoá</Button>' },
+        { k: 'c', en: '<Button isDanger small>Delete</Button>', vi: '<Button isDanger small>Xoá</Button>' }
+      ],
+      okEn: 'Semantic role ("destructive") survives rebrands, and t-shirt size ("sm") maps cleanly to your height scale.',
+      okVi: 'Tên vai trò ("destructive") không gãy khi đổi màu thương hiệu, còn cỡ "sm" khớp đúng thang chiều cao.',
+      badEn: 'Avoid colour names ("red"), raw pixel props, or stacked booleans ("isDanger" + "small").',
+      badVi: 'Tránh tên màu ("red"), prop số pixel thô hoặc chồng nhiều cờ boolean ("isDanger" + "small").'
+    },
+    {
+      id: 'q2',
+      en: '2. A Badge has 4 semantic tones and 2 sizes (sm, md). How many states exist in an enum matrix?',
+      vi: '2. Một Badge có 4 tông ngữ nghĩa và 2 cỡ (sm, md). Ma trận enum tạo ra bao nhiêu trạng thái?',
+      correct: 'c',
+      options: [
+        { k: 'a', en: '32 states with 16 tone conflicts', vi: '32 trạng thái với 16 xung đột tông màu' },
+        { k: 'b', en: '6 states because tones and sizes add up', vi: '6 trạng thái vì cộng hai trục lại' },
+        { k: 'c', en: '8 valid states and 0 invalid combinations', vi: '8 trạng thái hợp lệ và 0 tổ hợp lỗi' }
+      ],
+      okEn: '4 tones x 2 sizes = 8 intentional combinations, with impossible states blocked by TypeScript.',
+      okVi: '4 tông x 2 cỡ = 8 tổ hợp có chủ đích, TypeScript chặn hẳn trạng thái vô lý.',
+      badEn: 'Crossing two finite enums multiplies their sizes (4 x 2 = 8) and produces zero invalid overlaps.',
+      badVi: 'Ghép hai enum hữu hạn là phép nhân (4 x 2 = 8) và không sinh ra tổ hợp xung đột nào.'
+    },
+    {
+      id: 'q3',
+      en: '3. Beyond Default and AllVariants, which Storybook additions catch the most real mobile bugs?',
+      vi: '3. Ngoài Default và AllVariants, nhóm story Storybook nào bắt được nhiều lỗi thực tế nhất?',
+      correct: 'a',
+      options: [
+        { k: 'a', en: 'Disabled/Loading, a long Vietnamese label in a 240px box, and keyboard focus check', vi: 'Disabled/Loading, nhãn tiếng Việt dài trong khung 240px và kiểm tra focus bàn phím' },
+        { k: 'b', en: 'A static screenshot pasted into README.md once a quarter', vi: 'Một ảnh chụp màn hình dán vào README.md mỗi quý một lần' },
+        { k: 'c', en: 'Ten decorative colour-theme demos using hardcoded hex codes', vi: 'Mười bản mẫu đổi màu trang trí bằng mã màu hex ghi cứng' }
+      ],
+      okEn: 'Edge-case stories expose clipped diacritics, horizontal overflow, and missing focus rings before merge.',
+      okVi: 'Story ca biên giúp lòi ngay lỗi cắt dấu tiếng Việt, tràn ngang và mất vòng focus trước khi gộp PR.',
+      badEn: 'Static screenshots drift fast, and hardcoded decorative themes do not test real accessibility or layout stress.',
+      badVi: 'Ảnh chụp tĩnh nhanh lỗi thời, còn đổi màu cứng không kiểm được lỗi tràn khung hay khả năng tiếp cận.'
+    },
+    {
+      id: 'q4',
+      en: '4. Where should DeleteAccountModal (Dialog + Input + password API call) live?',
+      vi: '4. DeleteAccountModal (ghép Dialog + Input + gọi API xác nhận mật khẩu) nên đặt ở đâu?',
+      correct: 'b',
+      options: [
+        { k: 'a', en: 'Inside src/components/ui/Dialog.tsx as a boolean prop isDeleteAccount', vi: 'Ngay trong src/components/ui/Dialog.tsx qua prop boolean isDeleteAccount' },
+        { k: 'b', en: 'In src/features/account/, composing pure primitives from src/components/ui/', vi: 'Trong src/features/account/, ghép lại từ các component gốc ở src/components/ui/' },
+        { k: 'c', en: 'Duplicated inline inside every settings page', vi: 'Viết lại trực tiếp trong từng trang cài đặt' }
+      ],
+      okEn: 'Keeping ui/ domain-free lets every feature reuse Dialog cleanly without coupling it to account APIs.',
+      okVi: 'Giữ ui/ thuần giao diện giúp mọi tính năng dùng lại Dialog mà không dính vào API tài khoản.',
+      badEn: 'Never stuff API calls into ui/ primitives, and avoid copy-pasting modal markup across pages.',
+      badVi: 'Không nhét lệnh gọi API vào thư mục ui/, và cũng không copy-paste mã modal khắp nơi.'
+    }
+  ];
+
+  let graded = false;
+
+  function renderQuiz() {
+    const root = $('#quiz-root');
+    root.innerHTML = '';
+    for (const q of quizData) {
+      const wrap = document.createElement('div');
+      wrap.className = 'cau-hoi';
+
+      const p = document.createElement('p');
+      p.className = 'de';
+      p.textContent = UX.t(q.en, q.vi);
+      wrap.appendChild(p);
+
+      const list = document.createElement('div');
+      list.className = 'lua-chon';
+      list.setAttribute('role', 'group');
+      list.setAttribute('aria-label', UX.t(q.en, q.vi));
+
+      for (const opt of q.options) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', String(state.answers[q.id] === opt.k));
+        b.textContent = UX.t(opt.en, opt.vi);
+        b.addEventListener('click', () => {
+          state.answers[q.id] = opt.k;
+          graded = false;
+          $('#grade-summary').hidden = true;
+          $('#grade-score').textContent = '';
+          renderQuiz();
+        });
+        list.appendChild(b);
+      }
+      wrap.appendChild(list);
+
+      if (graded) {
+        const fb = document.createElement('div');
+        const isOk = state.answers[q.id] === q.correct;
+        fb.className = 'phan-hoi-cau ' + (isOk ? 'ok-txt' : 'loi-txt');
+        fb.textContent = isOk
+          ? UX.t('Correct: ' + q.okEn, 'Đúng: ' + q.okVi)
+          : UX.t('Needs fix: ' + q.badEn, 'Cần sửa: ' + q.badVi);
+        wrap.appendChild(fb);
+      }
+
+      root.appendChild(wrap);
+    }
+
+    if (graded) {
+      const score = quizData.filter((q) => state.answers[q.id] === q.correct).length;
+      const pct = (score / quizData.length) * 100;
+      $('#grade-score').textContent = `${fmt(score)} / ${fmt(quizData.length)} (${fmt(pct)}%)`;
+      const sum = $('#grade-summary');
+      sum.hidden = false;
+      if (score === quizData.length) {
+        sum.className = 'ket';
+        sum.textContent = UX.t(
+          '4/4 passed. Your PR review instincts match a clean, maintainable component library.',
+          'Đạt 4/4. Tư duy review PR của bạn đã chuẩn cho một thư viện component gọn và bền.'
+        );
+      } else {
+        sum.className = 'ket luu-y';
+        sum.textContent = UX.t(
+          `You got ${fmt(score)} of ${fmt(quizData.length)}. Review the notes under each question and try again.`,
+          `Bạn đúng ${fmt(score)} trên ${fmt(quizData.length)} câu. Đọc gợi ý dưới từng câu rồi chọn lại nhé.`
+        );
+      }
+    }
+  }
+
+  // Event bindings
+  $('#mode-broken').addEventListener('click', () => { state.mode = 'broken'; renderWorkbench(); });
+  $('#mode-fixed').addEventListener('click', () => { state.mode = 'fixed'; renderWorkbench(); });
+  $('#surf-light').addEventListener('click', () => { state.surface = 'light'; renderWorkbench(); });
+  $('#surf-dark').addEventListener('click', () => { state.surface = 'dark'; renderWorkbench(); });
+
+  $$('[data-flag]').forEach((b) => b.addEventListener('click', () => {
+    state.flags[b.dataset.flag] = !state.flags[b.dataset.flag];
+    renderWorkbench();
+  }));
+  $$('[data-variant]').forEach((b) => b.addEventListener('click', () => {
+    state.variant = b.dataset.variant;
+    renderWorkbench();
+  }));
+  $$('[data-size]').forEach((b) => b.addEventListener('click', () => {
+    state.size = b.dataset.size;
+    renderWorkbench();
+  }));
+  $$('[data-state]').forEach((b) => b.addEventListener('click', () => {
+    state.btnState = b.dataset.state;
+    renderWorkbench();
+  }));
+  $$('[data-label]').forEach((b) => b.addEventListener('click', () => {
+    state.label = b.dataset.label;
+    renderWorkbench();
+  }));
+  $('#width-range').addEventListener('input', (e) => {
+    state.width = Number(e.target.value);
+    renderWorkbench();
+  });
+
+  $('#btn-grade').addEventListener('click', () => {
+    graded = true;
+    renderQuiz();
+  });
+  $('#btn-reset').addEventListener('click', () => {
+    state.answers = {};
+    graded = false;
+    $('#grade-summary').hidden = true;
+    $('#grade-score').textContent = '';
+    renderQuiz();
+  });
+
+  // Preview click feedback (interactive Storybook action log, no idle motion)
+  let previewClicks = 0;
+  $('#preview-btn').addEventListener('click', () => {
+    previewClicks += 1;
+    const banner = $('#status-banner');
+    const note = UX.t(
+      ` [Action fired: onClick #${fmt(previewClicks)}]`,
+      ` [Sự kiện chạy: onClick lần ${fmt(previewClicks)}]`
+    );
+    if (!banner.textContent.includes('onClick')) banner.textContent += note;
+    else banner.textContent = banner.textContent.replace(/ \[.*onClick.*\]$/, note);
+  });
+
+  function renderAll() {
+    renderWorkbench();
+    renderQuiz();
+  }
+
+  UX.khiDoiTieng(renderAll);
+  addEventListener('DOMContentLoaded', renderAll);
+  addEventListener('resize', renderWorkbench);
+})();
+</script>
+</body></html>

@@ -1,0 +1,248 @@
+<span class="eyebrow">Section 0 · Lesson 0.1</span>
+<h2>Tools: Figma, plugins, and a React + Tailwind playground</h2>
+<p class="lead">After this lesson, you will have a free design-to-code setup ready on your machine: Excalidraw for fast flows, Figma (Starter or Education) with a contrast checker and Iconify, and a React + Tailwind playground. Build this setup before visual theory because guessing colors and spacing straight in code is why developer UIs look off without an obvious bug.</p>
+
+<h3>A familiar scene: working code that still looks off</h3>
+<p>Picture a third-year student building a course registration card in React. The API works and the Console stays clean, yet on a classroom projector the page looks homemade. Nobody spots a broken line of code, so the team shrugs and blames design talent.</p>
+<p>In practice, the cause is rarely talent. It comes from four measurable habits when you jump straight to code:</p>
+<ul>
+  <li>Muted text picked by eye (<code>#94a3b8</code> on white) drops to a 2.56:1 contrast ratio, below the 4.5:1 floor.</li>
+  <li>A <code>#60a5fa</code> button with white text lands at 2.54:1 and 30px tall, easy to miss on mobile.</li>
+  <li>Icons copied from separate sites pair a thin 15px glyph with a heavy 22px glyph and a blurry PNG.</li>
+  <li>Spacing typed by feel (<code>13px</code>, <code>19px</code>, <code>7px</code>, <code>22px</code>) leaves edges out of alignment.</li>
+</ul>
+<p>Good tools do not replace judgment, but they put guardrails around those four mistakes before any pull request opens.</p>
+
+<h3>The four-stage workbench: rough flow to running code</h3>
+<p>Four free tools cover the whole path from rough idea to verified CSS:</p>
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Excalidraw (5 to 15 min)</span><span class="lz-d">Monochrome boxes, arrows, error branches.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Figma (Starter or Education)</span><span class="lz-d">4px or 8px grid, reusable frames.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Two Figma plugins</span><span class="lz-d">Contrast checks and one Iconify pack.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">React + Tailwind</span><span class="lz-d">Real fonts, Vietnamese diacritics, Tab, hover, 390px width.</span></div>
+</div>
+
+<table>
+  <thead>
+    <tr><th>Tool</th><th>Best used for</th><th>Skip it when</th><th>Time</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Excalidraw</td><td>Flows, error branches, rough wireframes</td><td>You need pixel specs or color tokens</td><td>5 to 15 min</td></tr>
+    <tr><td>Figma + plugins</td><td>Layout, 4px spacing, contrast, icons, prototypes</td><td>You need CSS wrapping or live Tab order</td><td>30 to 90 min</td></tr>
+    <tr><td>Vite + React + Tailwind</td><td>Fast UI sandbox, rebuilding a Figma screen</td><td>You need Next.js App Router or SSR</td><td>15 to 45 min</td></tr>
+    <tr><td>Next.js + Tailwind</td><td>Full apps, <code>next/font</code>, routing, server data</td><td>You just want a quick UI sandbox</td><td>Whole project</td></tr>
+  </tbody>
+</table>
+
+<h3>Step 1: Excalidraw for flows before pixels</h3>
+<p>Opening Figma too early wastes 40 minutes tuning shadows on a flow missing its error screen. Excalidraw's sketchy look works like drawing a room layout in pencil on scrap paper: everyone critiques the doorway instead of debating wall paint.</p>
+<ul>
+  <li><strong>10 to 15 minutes max:</strong> spending an hour on a rough flow means chasing detail too early.</li>
+  <li><strong>0 brand colors:</strong> use black outlines, white boxes, and at most one light highlight.</li>
+  <li><strong>At least 2 unhappy branches:</strong> always place an empty state and an error state beside the happy path.</li>
+</ul>
+<p>Save the <code>.excalidraw</code> file or embedded-scene SVG in <code>docs/</code>. See full flows in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong">Lesson 3.2</a>, wireframes in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-1-phac-thao">Lesson 4.1</a>, and dev wireframes in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5b-wireframes">Web Foundations 3.5b</a>.</p>
+
+<h3>Step 2: Figma Starter (free) and Education</h3>
+<p>Figma runs in modern browsers plus a macOS and Windows desktop app with cloud autosave. Because menus shift often, learn tools by name rather than button positions: Drafts, Frames, Auto Layout, Variables, Plugins, and Dev Mode (the developer view for inspecting sizes, colors, and starter code from a design).</p>
+<p>Students and educators can apply for <strong>Figma Education</strong> with a school email or student ID for $0 to unlock Professional features. Quotas change occasionally, so check the latest limits at <code>figma.com/pricing</code> and <code>figma.com/education</code>. Key differences:</p>
+
+<table>
+  <thead>
+    <tr><th>Feature</th><th>Starter (Free)</th><th>Education (Free verified)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cost</td><td>$0</td><td>$0 for verified students and educators</td></tr>
+    <tr><td>Drafts and team files</td><td>Unlimited personal drafts, capped team files</td><td>Unlimited drafts, team files, and projects</td></tr>
+    <tr><td>Team libraries</td><td>Cannot publish shared libraries</td><td>Full shared component libraries</td></tr>
+    <tr><td>Dev Mode</td><td>Restricted on Starter seats</td><td>Included once verified</td></tr>
+    <tr><td>Community plugins</td><td>Full access</td><td>Full access</td></tr>
+  </tbody>
+</table>
+
+<p>Starter Drafts alone cover this course. See Auto Layout in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-2-figma-co-ban">Lesson 4.2</a> and Dev Mode in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-1-dev-mode">Lesson 11.1</a>. Install only two plugins first.</p>
+
+<h3>Step 3: Contrast checker and Iconify plugins</h3>
+<p><strong>1. Contrast checker (WCAG 2.2 AA).</strong> Contrast ratio measures brightness separation between text and background from 1:1 to 21:1, like light gray pencil on white paper versus white chalk on a dark board. Criterion 1.4.3 (AA) requires at least <strong>4.5:1</strong> for normal text against its background. Large text needs at least <strong>3:1</strong>, applying at <strong>24px</strong> or larger (regular) or <strong>18.66px</strong> or larger (bold). Criterion 1.4.11 (AA) requires at least <strong>3:1</strong> against the adjacent background for visual cues needed to identify interactive controls or their states (such as input borders and focus rings). Decorative card borders are exempt.</p>
+<p>Compare the hurried draft CSS against a fixed version on Tailwind's Slate and Blue scales:</p>
+<pre><code class="language-css">/* Before: eyeballed colors, off-scale spacing, low-contrast input, short button */
+.card-draft { padding: 13px 19px; gap: 7px; border: 1px solid #e2e8f0; background: #ffffff; }
+.card-draft .meta  { color: #94a3b8; font-size: 14px; }
+.card-draft .input { border: 1px solid #cbd5e1; background: #ffffff; }
+.card-draft .btn   { background: #60a5fa; color: #ffffff; height: 30px; }
+
+/* After: 4px spacing scale, WCAG AA text and input contrast, 44px target */
+.card-fixed { padding: 24px; gap: 12px; border: 1px solid #e2e8f0; background: #ffffff; }
+.card-fixed .meta  { color: #475569; font-size: 14px; }
+.card-fixed .input { border: 1px solid #64748b; background: #ffffff; }
+.card-fixed .btn   { background: #1d4ed8; color: #ffffff; min-height: 44px; }</code></pre>
+<p>Measured with W3C's relative luminance formula, all three draft color pairs miss their floors. Stepping two or three Tailwind shades darker lifts muted text from 2.56:1 to 7.58:1 and the input border from 1.48:1 to 4.76:1 against white. White text on the button jumps from 2.54:1 to 6.70:1. Full numbers sit in the fold below, and color systems continue in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">Lesson 5.2</a> and <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-1-tuong-phan">Tailwind 9.1</a>.</p>
+<p><strong>2. Iconify with one pack and locked sizes.</strong> Mixing icons from separate sites looks like setting a table with a plastic fork, a soup ladle, and a silver spoon: each works alone, yet together they clash. Pick <strong>1 icon family</strong> such as Lucide or Heroicons. Use <strong>16px</strong> in compact inputs and <strong>20px</strong> beside body text or in buttons. Reserve <strong>24px</strong> for primary nav. For Lucide, keep <strong>1 stroke weight</strong> at 1.75px or 2px. For Heroicons, 16px micro and 20px mini are solid. The 24px outline variant uses a 1.5px stroke. In React, install the matching package like <code>lucide-react</code> or set <code>stroke="currentColor"</code> on inline SVGs. Full rules live in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-5-icon-anh">Lesson 5.5</a>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: checking contrast on a bright laptop in a dark room.</strong> Text at 2.56:1 looks subtle at 90% brightness yet vanishes outdoors or on a projector. You spot it by dropping brightness to 40%. Fix it by measuring every text pair and interactive control border (inputs, focus rings) with a contrast plugin or Node script.</p></div>
+
+<h3>Step 4: Your React + Tailwind playground</h3>
+<p>Figma cannot test CSS line wrapping, Tab order, or Vietnamese diacritics in a real browser, so pair it with Vite + React + Tailwind. Setup lives in <a href="/courses/react/learn?lessonSlug=rx-0-1-cai-dat">React 0.1</a> and <a href="/courses/tailwind-css/learn?lessonSlug=tw-0-3-bon-bo-phan">Tailwind 0.3</a>, or pick Next.js for App Router or SSR per <a href="/courses/nextjs/learn?lessonSlug=nextjs-0-2-react-vs-nextjs">Next.js 0.2</a> and <a href="/courses/nextjs/learn?lessonSlug=nextjs-0-3-cai-dat">0.3</a>.</p>
+<pre><code class="language-bash">npm create vite@latest uxui-playground -- --template react-ts
+cd uxui-playground
+npm install &amp;&amp; npm install -D tailwindcss @tailwindcss/vite</code></pre>
+<p>Add <code>tailwindcss()</code> from <code>@tailwindcss/vite</code> to <code>plugins</code> in <code>vite.config.ts</code>, put <code>@import "tailwindcss";</code> at the top of <code>src/index.css</code>, and run <code>npm run dev</code>. Without both steps, <code>p-6</code>, <code>gap-3</code>, and <code>min-h-11</code> will not apply.</p>
+<p>Keep three guardrails active here. First, stick to the <strong>4px scale</strong>, like Lego bricks sharing one stud grid so edges align: <code>p-6</code> equals 24px and <code>gap-3</code> equals 12px (see <a href="/courses/tailwind-css/learn?lessonSlug=tw-1-1-nhan-bon">Tailwind 1.1</a> and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">Lesson 5.3</a>). Second, keep buttons at least <strong>44px</strong> tall (<code>min-h-11</code>), above WCAG 2.2 criterion 2.5.8's 24×24px floor. Third, inspect both <strong>390px</strong> and <strong>1280px</strong> viewports.</p>
+<p>In a Node audit, the draft card hits four issues from off-scale spacing, scattered icon sizes across three stroke weights, and a 30px button. The playground card uses 4px multiples, three 20px icons at a 1.75px stroke, and a 44px button with zero issues. Raw output sits in the fold below. Bookmark <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a> for CSS variables and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-2-dung-lai">Lesson 11.2</a> for full Figma-to-React builds.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: copying messy Figma pixels into Tailwind brackets like <code>p-[13px]</code>.</strong> Arbitrary spacing breaks the 4px rhythm so edges drift apart. Catch it by searching components for <code>p-[</code> or <code>gap-[</code>. Round off-scale values to the nearest 4px step (like 12px or 16px) and notify the designer.</p></div>
+
+<h3>Interactive workbench: inspect and fix a broken card</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-0-1-cai-dat.html?lang=en" target="_blank" rel="noopener">Open simulation: Developer UI Toolkit Workbench</a></span>
+    <span class="lc-sub">Compare a broken draft and an audited card with live WCAG math, icon checks, 4px scale checks, and an auto-grader.</span>
+  </span>
+</div>
+<ol>
+  <li>Open <strong>Broken dev draft</strong> to watch muted text at 2.56:1 and the button at 2.54:1.</li>
+  <li>Switch icons from <strong>Mixed</strong> to <strong>Iconify (20px)</strong> so size spread drops from 7px to 0px.</li>
+  <li>Drag padding between <code>13px</code> and <code>24px</code> to see Tailwind flip between <code>p-[13px]</code> and <code>p-6</code>.</li>
+  <li>Click <strong>Challenge: fix it yourself</strong> and pass all five checks (text/border contrast, button contrast, icons, 4px spacing, 44px+ button height) for 5/5. Watch the estimated line length too: for wide paragraphs, about 45 to 75 characters per line is easiest to read.</li>
+</ol>
+
+<div class="callout ok">
+  <p><strong>🧪 Practice (30 minutes): build your setup end to end</strong></p>
+  <p>By the end of this lab, you will have three finished pieces: a course enrollment flow sketch, an audited Figma card, and that same card running in Vite + React + Tailwind.</p>
+  <ol>
+    <li><strong>Excalidraw:</strong> Sketch a four-box monochrome Course Enrollment flow with network-error and seat-full branches, then export to <code>docs/enrollment-flow.svg</code>.</li>
+    <li><strong>Figma and plugins:</strong> Create a Figma account (apply for Education if eligible), install a contrast checker and Iconify, and draw a 360px card with muted copy, three icons from one pack, an email input, and a 44px button clearing WCAG AA contrast.</li>
+    <li><strong>Vite + Tailwind:</strong> Scaffold a Vite React + TypeScript app, wire Tailwind in <code>vite.config.ts</code> and <code>src/index.css</code>, then complete each <code>___</code> blank in <code>src/App.tsx</code>.</li>
+    <li><strong>Self-check:</strong> Test phone (390px) and desktop (1280px) widths and run the measurement snippet below in DevTools Console.</li>
+  </ol>
+<pre><code class="language-tsx">// src/App.tsx — fill each ___ blank before opening hints
+import { useState, type FormEvent } from 'react';
+const Icon = ({ d }: { d: string }) =&gt; (
+  &lt;svg width={___} height={___} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={___} aria-hidden="true"&gt;
+    &lt;path d={d} strokeLinecap="round" strokeLinejoin="round" /&gt;
+  &lt;/svg&gt;
+);
+export default function App() {
+  const [email, setEmail] = useState('');
+  const [msg, setMsg] = useState('');
+  const submit = (e: FormEvent&lt;HTMLFormElement&gt;) =&gt; {
+    e.preventDefault();
+    setMsg(email.trim() ? `Seat reserved for ${email.trim()}.` : 'Enter an email before enrolling.');
+  };
+  return (
+    &lt;main className="min-h-screen bg-slate-50 p-4 flex items-center justify-center"&gt;
+      &lt;form onSubmit={submit} className="w-full max-w-sm bg-white border border-slate-200 rounded-xl flex flex-col p-___ gap-___"&gt;
+        &lt;div className="flex justify-between text-sm text-___"&gt;
+          &lt;span className="inline-flex items-center gap-2"&gt;&lt;Icon d="M12 2L2 7l10 5 10-5-10-5z" /&gt;Section 0&lt;/span&gt;
+          &lt;span className="inline-flex items-center gap-2"&gt;&lt;Icon d="M12 6v6l4 2" /&gt;30 min&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;h1 className="text-xl font-semibold text-slate-900"&gt;UI Toolkit Setup&lt;/h1&gt;
+        &lt;p className="inline-flex items-center gap-2 text-sm text-___"&gt;&lt;Icon d="M20 6L9 17l-5-5" /&gt;Passes WCAG 2.2 AA&lt;/p&gt;
+        &lt;input type="email" value={email} onChange={(e) =&gt; setEmail(e.target.value)} placeholder="student@school.edu" aria-label="Student email" className="min-h-11 px-3 rounded-lg border border-___ bg-white text-slate-900" /&gt;
+        &lt;button type="submit" className="min-h-___ px-4 rounded-lg bg-___ text-white font-semibold cursor-pointer"&gt;Reserve a seat&lt;/button&gt;
+        {msg &amp;&amp; &lt;p role="status" className="text-sm text-slate-700"&gt;{msg}&lt;/p&gt;}
+      &lt;/form&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+<pre><code class="language-javascript">const btn = document.querySelector('button');
+const h = btn ? Math.round(btn.getBoundingClientRect().height) : 0;
+console.log({ buttonHeightPx: h, targetOk: h &gt;= 44, noOverflow: document.documentElement.scrollWidth &lt;= document.documentElement.clientWidth });</code></pre>
+  <p><strong>Done when:</strong> <code>docs/enrollment-flow.svg</code> has four main boxes and at least two error branches (network error, seat full). Your 360px Figma card uses one Iconify pack, has a button at least 44px tall, and clears at least 4.5:1 text and 3:1 input-border contrast against the card background. Vite has zero spacing brackets (<code>p-[</code>, <code>gap-[</code>), clicking the button shows immediate feedback, and Console prints <code>targetOk: true</code> and <code>noOverflow: true</code> at 390px and 1280px.</p>
+</div>
+
+<details><summary>Hint 1: a question back</summary><p>Do your muted label and input border separate cleanly from the white card, and does white text stand out cleanly on the button fill? Do your padding, vertical gap, and button height share one spacing grid? Do all three icons share one square size and stroke weight?</p></details>
+
+<details><summary>Hint 2: a direction</summary><p>Check the Tailwind setup in both the Vite config file and main CSS file so classes compile. Divide your Figma pixels by the base grid step instead of typing square brackets. Pick darker neutral grays for muted text and the input border, a deep blue fill for the button, and lock one icon size with one consistent stroke weight.</p></details>
+
+<details><summary>Hint 3: the exact line</summary><p>Add <code>tailwindcss()</code> from <code>@tailwindcss/vite</code> to <code>plugins</code> in <code>vite.config.ts</code> and place <code>@import "tailwindcss";</code> at the top of <code>src/index.css</code>. In <code>Icon</code>, set <code>width={20}</code>, <code>height={20}</code>, <code>strokeWidth={1.75}</code>. On <code>&lt;form&gt;</code>, use <code>p-6</code> and <code>gap-3</code>. Use <code>text-slate-600</code> in both muted-text slots, <code>border-slate-500</code> for the input, and <code>min-h-11</code> with <code>bg-blue-700</code> on the button.</p></details>
+
+<details><summary>Open after you have tried: a worked example</summary><p>The file <code>docs/enrollment-flow.svg</code> links four boxes (Course page, Enter email, Confirm, Done) with Network error and Seat full branches. The 360px Figma card uses 24px padding, 12px gap, a 44px button, three 20px Lucide icons at a 1.75px stroke, and passing colors matching <code>src/App.tsx</code>:</p>
+<pre><code class="language-tsx">import { useState, type FormEvent } from 'react';
+const Icon = ({ d }: { d: string }) =&gt; (
+  &lt;svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} aria-hidden="true"&gt;
+    &lt;path d={d} strokeLinecap="round" strokeLinejoin="round" /&gt;
+  &lt;/svg&gt;
+);
+export default function App() {
+  const [email, setEmail] = useState('');
+  const [msg, setMsg] = useState('');
+  const submit = (e: FormEvent&lt;HTMLFormElement&gt;) =&gt; {
+    e.preventDefault();
+    setMsg(email.trim() ? `Seat reserved for ${email.trim()}.` : 'Enter an email before enrolling.');
+  };
+  return (
+    &lt;main className="min-h-screen bg-slate-50 p-4 flex items-center justify-center"&gt;
+      &lt;form onSubmit={submit} className="w-full max-w-sm bg-white border border-slate-200 rounded-xl flex flex-col p-6 gap-3"&gt;
+        &lt;div className="flex justify-between text-sm text-slate-600"&gt;
+          &lt;span className="inline-flex items-center gap-2"&gt;&lt;Icon d="M12 2L2 7l10 5 10-5-10-5z" /&gt;Section 0&lt;/span&gt;
+          &lt;span className="inline-flex items-center gap-2"&gt;&lt;Icon d="M12 6v6l4 2" /&gt;30 min&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;h1 className="text-xl font-semibold text-slate-900"&gt;UI Toolkit Setup&lt;/h1&gt;
+        &lt;p className="inline-flex items-center gap-2 text-sm text-slate-600"&gt;&lt;Icon d="M20 6L9 17l-5-5" /&gt;Passes WCAG 2.2 AA&lt;/p&gt;
+        &lt;input type="email" value={email} onChange={(e) =&gt; setEmail(e.target.value)} placeholder="student@school.edu" aria-label="Student email" className="min-h-11 px-3 rounded-lg border border-slate-500 bg-white text-slate-900" /&gt;
+        &lt;button type="submit" className="min-h-11 px-4 rounded-lg bg-blue-700 text-white font-semibold cursor-pointer"&gt;Reserve a seat&lt;/button&gt;
+        {msg &amp;&amp; &lt;p role="status" className="text-sm text-slate-700"&gt;{msg}&lt;/p&gt;}
+      &lt;/form&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></details>
+
+<p><strong>Now break it on purpose:</strong> replace <code>min-h-11</code> on the button with <code>h-[30px]</code> and <code>bg-blue-700</code> with <code>bg-blue-400</code> in <code>src/App.tsx</code>. Save, view at 390px width, and re-run the Console snippet: the button shrinks, white text washes out, and <code>targetOk</code> turns <code>false</code> with <code>buttonHeightPx: 30</code>. Leave email blank and click submit to see the error prompt, then restore the classes.</p>
+
+<details><summary>Numbers for the curious</summary>
+<p>W3C WCAG 2.2 relative luminance ratios:</p>
+<div class="out">Before | muted text  (#94a3b8 on #ffffff): 2.56:1 (needs 4.5:1, below floor)
+Before | button text (#ffffff on #60a5fa): 2.54:1 (needs 4.5:1, below floor)
+Before | input edge  (#cbd5e1 on #ffffff): 1.48:1 (needs 3.0:1, below floor)
+After  | muted text  (#475569 on #ffffff): 7.58:1 (needs 4.5:1, meets floor)
+After  | button text (#ffffff on #1d4ed8): 6.70:1 (needs 4.5:1, meets floor)
+After  | input edge  (#64748b on #ffffff): 4.76:1 (needs 3.0:1, meets floor)</div>
+<p>Node audit comparing both sample cards:</p>
+<div class="out">Draft card (before tools)
+  spacing : 13px, 19px, 7px, 22px (4 off the 4px scale)
+  icons   : sizes 15px, 22px, 19px and strokes 1.2px, 2px, 2.5px
+  target  : 30px (below 44px guide)
+  result  : needs fixes, 4 issues: off 4px scale (13px, 19px, 7px, 22px), mixed icon sizes (15px to 22px), mixed 3 stroke weights, button height 30px, below 44px
+Playground card (after tools)
+  spacing : 16px, 12px, 8px, 24px (on 4px scale)
+  icons   : sizes 20px, 20px, 20px and strokes 1.75px, 1.75px, 1.75px
+  target  : 44px (meets 44px guide)
+  result  : meets all checks, 0 issues</div>
+</details>
+
+<h3>At work: questions you will hear</h3>
+<p><strong>1. "Why spend 10 minutes in Excalidraw when you know React?"</strong><br>
+Answer: "Deleting a box takes two seconds, refactoring three components takes an hour. Sketching catches missing empty and error states first."</p>
+<p><strong>2. "The mock uses <code>#94a3b8</code> text on white. Code it verbatim?"</strong><br>
+Answer: "No, I measure first. At 2.56:1 it fails WCAG AA (4.5:1), so I propose <code>#475569</code> (7.58:1) for the designer to approve."</p>
+<p><strong>Workplace English phrase (Figma comment or PR review):</strong><br>
+<em>"Quick accessibility check on the secondary label: #94a3b8 on white measures 2.56:1, below WCAG AA (4.5:1). Would #475569 work so it stays muted and passes at 7.58:1?"</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Excalidraw</span><span class="v">Browser whiteboard for fast monochrome user flows and wireframes.</span></div>
+  <div class="kv"><span class="k">Figma Education</span><span class="v">Free verified student and educator plan unlocking team libraries and Dev Mode.</span></div>
+  <div class="kv"><span class="k">Contrast ratio</span><span class="v">Foreground-to-background luminance ratio, from 1:1 to 21:1.</span></div>
+  <div class="kv"><span class="k">WCAG 2.2 AA</span><span class="v">Practical baseline: 4.5:1 normal text, 3:1 large text and visual cues for UI controls or states.</span></div>
+  <div class="kv"><span class="k">Iconify</span><span class="v">Plugin and library ecosystem for consistent open-source SVG icon sets.</span></div>
+  <div class="kv"><span class="k">4px spacing scale</span><span class="v">Multiples of 4px (4, 8, 12, 16, 24, 32) shared across Figma and Tailwind.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Follow four steps: Excalidraw, Figma, contrast and Iconify plugins, then React + Tailwind.</li>
+  <li>Keep Excalidraw to 10 to 15 minutes in monochrome with at least 2 error branches.</li>
+  <li>Use Figma Starter for solo drafts, or verify for Education to unlock team libraries and Dev Mode.</li>
+  <li>Install two plugins: contrast checker (4.5:1 normal text, 3:1 UI) and one Iconify pack at 16px, 20px, 24px.</li>
+  <li>Check screens built in Vite: follow the 4px spacing scale, keep buttons at least 44px tall, and test at both 390px and 1280px widths.</li>
+</ul>
+
+<p><strong>Official references:</strong> Figma Help (<code>help.figma.com</code>, <code>figma.com/pricing</code>, <code>figma.com/education</code>), W3C WCAG 2.2 (<code>w3.org</code>), Excalidraw (<code>excalidraw.com</code>), Iconify (<code>iconify.design</code>), Vite (<code>vite.dev</code>), Tailwind CSS (<code>tailwindcss.com</code>).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-0-2-mat-nhin">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Next lesson: 0.2 Training your eye</span><span class="lc-sub">Spot 10 flaws on your own screen and redesign it in 30 minutes</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

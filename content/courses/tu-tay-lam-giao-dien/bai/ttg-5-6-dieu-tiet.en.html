@@ -1,0 +1,601 @@
+<span class="eyebrow">Chapter 5 · Lesson 5.6</span>
+<h2>Adapting to the device: quality levels and reduced motion</h2>
+<p class="lead">By the end of this lesson, you will build a four-tier quality governor. It defaults to full quality, steps down only on measured stutter, prevents flicker, spots software rendering, swaps slides for fades under <code>prefers-reduced-motion</code>, and lets user choice win.</p>
+
+<h3>Two visitors, one page, two broken experiences</h3>
+<p>On your laptop, the page runs at 60&nbsp;fps. On an office PC without a GPU, scroll frames exceed 30&nbsp;ms because the frosted bar re-blurs every frame. A teammate with "Reduce Motion" gets a 40&nbsp;px slide, or hits global <code>animation: none</code> that freezes spinners. Adapt from real signals instead of stripping effects for everyone.</p>
+
+<h3>Default to full quality, measure before you cut</h3>
+<p>Do not guess from <code>navigator.hardwareConcurrency &lt;= 4</code> or <code>navigator.deviceMemory</code>. A four-core phone with a GPU composites smoothly, while an eight-core VM without one still stutters. Like a video player measuring real download speed before lowering resolution instead of judging by phone model, a <strong>quality governor</strong> cuts quality only on measured slowdowns.</p>
+<p>In scroll tests on <code>cuongthai.com</code> (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">5.5</a>), every GPU machine stayed near 0% slow frames (&gt; 25&nbsp;ms) even at 4x CPU throttle. Only software rendering (SwiftShader) hit 12–35%. So <strong>ship full quality by default and step down only on measured stutter</strong>, or when WebGL reports software rendering. See <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">5.1</a>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">5.4</a>, and <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">rendering pipeline</a>.</p>
+
+<h3>Four quality tiers: cut what costs most and shows least</h3>
+<p>Our example site (<code>cuongthai.com</code>) has a frosted sticky bar, falling snow <strong>particles</strong> plus <strong>settled</strong> snow, and animated characters. Here, <strong>interval</strong> is the gap between character frames, so <code>1.35x</code> updates less often. Dropping sticky <code>backdrop-filter: blur(16px)</code> cut slow frames from 26–32% to 0–0.3% with tiny visual change:</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Tier 0</span><span class="lz-t">Full default</span><span class="lz-d">Sticky bar keeps <code>backdrop-filter: blur(16px)</code>. Characters keep 1x cadence, and snow keeps 100% density (24 particles on scroll).</span></div>
+<div class="lz-layer"><span class="lz-k">Tier 1</span><span class="lz-t">Solid nav</span><span class="lz-d">Solid surface token replaces blur. Interval widens to 1.35x with 14 scroll particles.</span></div>
+<div class="lz-layer"><span class="lz-k">Tier 2</span><span class="lz-t">Lighter</span><span class="lz-d">Keeps solid nav and widens interval to 1.8x. Decorative particles drop to 60% (8 on scroll).</span></div>
+<div class="lz-layer"><span class="lz-k">Tier 3</span><span class="lz-t">Calmest</span><span class="lz-d">Interval widens to 2.4x and settled snow stays still. Particles drop to 30% (5 on scroll).</span></div>
+</div>
+<p>Expose <code>data-quality="0"</code> through <code>"3"</code> on <code>&lt;html&gt;</code> so CSS swaps tokens cleanly (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">5.2</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">tokens</a>):</p>
+<pre><code class="language-css">:root {
+  --surface-nav-solid: #fff;
+}
+/* Before */
+.top-nav {
+  position: sticky;
+  top: 0;
+  background: rgb(255 255 255 / 0.78);
+  backdrop-filter: blur(16px);
+}
+/* After: Tier 1+ */
+html[data-quality="1"] .top-nav,
+html[data-quality="2"] .top-nav,
+html[data-quality="3"] .top-nav {
+  background: var(--surface-nav-solid);
+  backdrop-filter: none;
+}</code></pre>
+
+<h3>Downgrade fast, upgrade slow, and stop flickering</h3>
+<p>During scroll, <code>requestAnimationFrame</code> gathers frame gaps (<code>t - prev</code>, ms) into a <strong>scroll burst</strong> (~700&nbsp;ms, stopping if scroll pauses &gt; 220&nbsp;ms). Sort durations shortest to longest: <code>p10</code> is the 10th percentile (fast), <strong>median</strong> is the middle, and <code>p90</code> is the 90th (slow). When <code>p90 / p10 &lt; 1.3</code>, frame spacing is very steady.</p>
+<p>Like an air conditioner waiting for a room to warm up before restarting, <strong>hysteresis</strong> separates down and up rules to stop flicker. A <strong>tier floor</strong> works like climbing a hill: once shifting up stalls right away, stay in the lower gear instead of shifting every minute. Four rules from <code>luatMuot.ts</code>:</p>
+<ol>
+<li><strong>30&nbsp;Hz displays:</strong> a burst needs at least 12 frames. If <code>p90 / p10 &lt; 1.3</code> and the median sits at 25–36&nbsp;ms, it may be 30&nbsp;Hz. Raise the slow-frame cutoff from 25&nbsp;ms to <code>median * 1.5</code> (~50&nbsp;ms), though frame times alone cannot separate it from 60&nbsp;Hz dropping half its frames.</li>
+<li><strong>Downgrade fast:</strong> by slow-frame ratio in a burst, under <code>3%</code> is <code>smooth</code>, and <code>3%</code> to under <code>10%</code> is <code>mild</code> (hold). From <code>10%</code> to under <code>34%</code> is <code>janky</code> and drops after 2 consecutive bursts. At <code>34%</code> or higher, <code>severe</code> drops in 1 burst.</li>
+<li><strong>Upgrade slow and lock the floor:</strong> climb one tier after <code>60,000 ms</code> smooth. Stutter within <code>90,000 ms</code> of upgrading drops back, locks <code>floor</code>, and persists it across visits up to 7 days.</li>
+<li><strong>Stop if innocent:</strong> at Tier 2+, if two downgrades fail to cut jank below <code>75%</code> of the previous ratio, hold steady because the device is busy or the page itself is heavy.</li>
+</ol>
+<pre><code class="language-js">const MAX_TIER = 3, CALM_MS = 60_000, PROBE_MS = 90_000;
+const init = (tier = 0, floor = 0) =&gt; ({
+  tier, floor, streak: 0, calmSince: null, upgradedAt: null, prevRatio: null, noRelief: 0
+});
+function measureBurst(frames) {
+  if (frames.length &lt; 12) return null;
+  const s = [...frames].sort((a, b) =&gt; a - b);
+  const at = (q) =&gt; s[Math.min(s.length - 1, Math.floor(q * s.length))];
+  const med = at(0.5);
+  const steady = at(0.9) / Math.max(1, at(0.1)) &lt; 1.3;
+  const threshold = steady &amp;&amp; med &gt; 25 &amp;&amp; med &lt; 36 ? med * 1.5 : 25;
+  return { ratio: frames.filter((ms) =&gt; ms &gt; threshold).length / frames.length, max: s[s.length - 1], threshold };
+}
+const classify = (b) =&gt; (b.ratio &gt;= 0.34 ? 'severe' : b.ratio &gt;= 0.10 ? 'janky' : b.ratio &gt;= 0.03 ? 'mild' : 'smooth');
+function downgrade(st, ratio, now) {
+  if (st.tier &gt;= MAX_TIER) return { ...st, streak: 0, calmSince: null };
+  const tier = st.tier + 1;
+  const bounced = st.upgradedAt !== null &amp;&amp; now - st.upgradedAt &lt; PROBE_MS;
+  return { ...st, tier, floor: bounced ? tier : st.floor, streak: 0, calmSince: null, upgradedAt: null, prevRatio: ratio };
+}
+function step(st, burst, now) {
+  const g = classify(burst);
+  if (g === 'smooth' || g === 'mild') {
+    const calmSince = g === 'smooth' ? (st.calmSince ?? now) : st.calmSince;
+    const n = { ...st, streak: 0, calmSince, ...(g === 'smooth' ? { prevRatio: null, noRelief: 0 } : {}) };
+    return g === 'smooth' &amp;&amp; n.tier &gt; n.floor &amp;&amp; calmSince !== null &amp;&amp; now - calmSince &gt;= CALM_MS
+      ? { ...n, tier: n.tier - 1, calmSince: now, upgradedAt: now }
+      : n;
+  }
+  const c = st.prevRatio !== null
+    ? { ...st, prevRatio: null, noRelief: burst.ratio &lt; st.prevRatio * 0.75 ? 0 : st.noRelief + 1 }
+    : st;
+  if (c.noRelief &gt;= 2 &amp;&amp; c.tier &gt;= 2) return { ...c, streak: 0, calmSince: null };
+  if (g === 'severe' || c.streak + 1 &gt;= 2) return downgrade(c, burst.ratio, now);
+  return { ...c, streak: c.streak + 1, calmSince: null };
+}
+function watchScroll(onBurst, isLocked) {
+  let last = 0, on = false;
+  addEventListener('scroll', () =&gt; {
+    last = performance.now();
+    if (on || isLocked()) return;
+    on = true;
+    const f = [], t0 = last;
+    let p = 0;
+    const tick = (t) =&gt; {
+      if (p) f.push(t - p);
+      p = t;
+      if (!document.hidden &amp;&amp; t - t0 &lt; 700 &amp;&amp; performance.now() - last &lt; 220) requestAnimationFrame(tick);
+      else {
+        on = false;
+        const b = document.hidden ? null : measureBurst(f);
+        if (b) onBurst(b, performance.now());
+      }
+    };
+    requestAnimationFrame(tick);
+  }, { passive: true, capture: true });
+}</code></pre>
+<p>The test run (full numbers in the collapsible readout below) lifts a steady 30&nbsp;Hz cutoff to 50.3&nbsp;ms and holds Tier 0. A machine that stutters within 90&nbsp;s after climbing locks <code>floor</code> at Tier 2 and stops flickering.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: fixed 20&nbsp;ms cutoff without hysteresis.</strong> Steady 33.3&nbsp;ms frames on a 30&nbsp;Hz phone look like 100% stutter (though frame times alone cannot separate 30&nbsp;Hz from 60&nbsp;Hz dropping half its frames). Without a floor lock, the nav flickers every minute. Check <code>p90 / p10</code> and lock <code>floor</code> on bounce.</p></div>
+
+<h3>Spotting software rendering and remembering across visits</h3>
+<p>A <strong>software renderer</strong> draws on the CPU, like painting a wall with a tiny brush instead of a wide GPU roller, so even a multi-core CPU falls behind on frosted blur. Query WebGL once when idle via <code>requestIdleCallback</code> (<code>setTimeout</code> fallback for Safari). Read <code>UNMASKED_RENDERER_WEBGL</code> via <code>WEBGL_debug_renderer_info</code>, fall back to <code>gl.getParameter(gl.RENDERER)</code> if blocked, and release the context with <code>WEBGL_lose_context</code>; return <code>null</code> only when context creation fails. If WebGL is unavailable or the renderer name matches <code>swiftshader|llvmpipe|softpipe|software|basic render</code>, start at <code>tier = 1</code> and <code>floor = 1</code>.</p>
+<p>Save <code>"tier,floor,timestamp"</code> and user choice in <code>localStorage</code> (<code>try/catch</code> with a RAM <code>Map</code> fallback), mirror to <code>html[data-quality]</code>, and expire the floor back to 0 after <strong>7 days</strong>:</p>
+<pre><code class="language-js">const MEMORY_TTL_MS = 7 * 86_400_000, ram = new Map();
+const readK = (k) =&gt; { try { return localStorage.getItem(k); } catch { return ram.get(k) ?? null; } };
+const writeK = (k, v) =&gt; { ram.set(k, v); try { localStorage.setItem(k, v); } catch {} };
+const isSoftwareRenderer = (n) =&gt; n === null || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(n);
+function startFromStorage(raw, isSw, now) {
+  const base = isSw ? 1 : 0;
+  const m = /^([0-3]),([0-3]),(\d{1,15})$/.exec(raw ?? '');
+  if (!m) return { tier: base, floor: base };
+  const floor = now - Number(m[3]) &gt;= 0 &amp;&amp; now - Number(m[3]) &lt; MEMORY_TTL_MS ? Number(m[2]) : 0;
+  return { tier: Math.max(Number(m[1]), base), floor: Math.max(floor, base) };
+}
+const saveState = (st, now = Date.now()) =&gt; writeK('q.state', `${st.tier},${st.floor},${Math.round(now)}`);
+const getChoice = () =&gt; { const c = readK('q.choice'); return c === 'full' || c === 'light' ? c : null; };
+const resolveTier = (choice, measured) =&gt; (choice === 'light' ? 3 : choice === 'full' ? 0 : measured);
+const applyTier = (st) =&gt; { document.documentElement.dataset.quality = String(resolveTier(getChoice(), st.tier)); };
+const setChoice = (c, st) =&gt; { writeK('q.choice', c ?? 'auto'); applyTier(st); };
+function detectRenderer(onDone) {
+  const run = () =&gt; {
+    let n = null;
+    try {
+      const gl = document.createElement('canvas').getContext('webgl', { powerPreference: 'low-power' });
+      if (gl) {
+        const e = gl.getExtension('WEBGL_debug_renderer_info');
+        n = String(gl.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? '');
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+      }
+    } catch { n = null; }
+    onDone(isSoftwareRenderer(n));
+  };
+  'requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 6000 }) : setTimeout(run, 2500);
+}</code></pre>
+<p>The readout below confirms SwiftShader starts at Tier 1, floors older than 7 days reset to 0, and Full or Light always overrides measurement.</p>
+
+<h3>prefers-reduced-motion: fade instead of deleting everything</h3>
+<p>Tiers protect frame rate, while <code>prefers-reduced-motion: reduce</code> protects comfort against vestibular dizziness and distraction (WCAG 2.2 2.3.3 AAA). It asks for <strong>reduced</strong> motion rather than zero feedback, like dimming a strobe light to a soft lamp instead of cutting room power. Swap slides for a <code>150–200 ms</code> opacity <strong>cross-fade</strong> and stop decorative loops. See <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">CSS transitions</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-5-icon-anh">UX/UI 5.5</a>, and <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">Tailwind 9.5</a>.</p>
+<pre><code class="language-css">.drawer {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: transform 220ms ease-out, opacity 220ms ease-out, visibility 220ms;
+}
+.drawer[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer {
+    transform: none;
+    transition: opacity 180ms ease-out, visibility 180ms;
+  }
+  .ambient-snow,
+  .parallax-layer {
+    animation: none;
+  }
+}</code></pre>
+<p>In JS, listen to <code>change</code> on <code>window.matchMedia('(prefers-reduced-motion: reduce)')</code> so OS toggles apply live.</p>
+<p><strong>Now break it on purpose:</strong> change <code>transition</code> inside <code>@media (prefers-reduced-motion: reduce)</code> to <code>transition: none</code>, enable reduced motion in DevTools, and toggle the drawer. It snaps in and out in one frame and never fires <code>transitionend</code>. Restore <code>opacity 180ms ease-out, visibility 180ms</code> when done.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: global <code>* { animation: none !important; transition: none !important; }</code>.</strong> Spinners freeze dead and modals waiting on <code>transitionend</code> or <code>animationend</code> hang. Remove travel and decorative loops selectively, keep short fades for drawers, and swap spinners for a gentle opacity pulse plus status text.</p></div>
+
+<h3>Let the user choose, and let their choice win</h3>
+<p>Offer <strong>Auto</strong> (default), <strong>Full</strong>, and <strong>Light</strong> in Settings, and guard scroll bursts with <code>if (getChoice() !== null) return;</code> so measurement never overrides a manual pick. Precedence for the <strong>quality tier</strong>:</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">User choice</span><span class="lz-d">Full (0) or Light (3) applies right away and pauses auto mode.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Software renderer</span><span class="lz-d">SwiftShader, llvmpipe, or no WebGL starts at Tier 1, floor 1.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Scroll governor</span><span class="lz-d">Drops fast, climbs after 60 s calm, and locks a floor up to 7 days.</span></div>
+</div>
+<p><strong>Separate axis: OS reduced motion (<code>prefers-reduced-motion: reduce</code>)</strong> always applies even when the user picks <strong>Full</strong>. Tier 0 stays active, while slides become 150–200&nbsp;ms fades and decorative loops stop.</p>
+<table>
+<thead><tr><th>Situation</th><th>Action</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Normal GPU, Auto</td><td>Tier 0 (full)</td><td>Never punish capable hardware from guesses.</td></tr>
+<tr><td>Software renderer / no WebGL</td><td>Tier 1, floor 1</td><td>Cuts 12–35% slow scroll frames at once.</td></tr>
+<tr><td>30&nbsp;Hz battery saver (33.3&nbsp;ms)</td><td>Cutoff = <code>median * 1.5</code></td><td>May be 30&nbsp;Hz (cannot separate from 60&nbsp;Hz dropping half its frames).</td></tr>
+<tr><td>Stutter within 90&nbsp;s of upgrade</td><td>Drop &amp; lock <code>floor</code></td><td>Stops flicker, remembers floor up to 7 days.</td></tr>
+<tr><td><code>prefers-reduced-motion: reduce</code></td><td>Zero travel, 180&nbsp;ms fade</td><td>Avoids dizziness while keeping state cues clear.</td></tr>
+<tr><td>User picks Full or Light</td><td>Lock Tier 0 or 3</td><td>User intent always beats auto-heuristics.</td></tr>
+</tbody>
+</table>
+
+<h3>Interactive simulation</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-6-dieu-tiet.html?lang=en">Open the interactive lab: Quality governor &amp; reduced motion</a></span>
+    <span class="lc-sub">Compare broken guessing vs a 4-tier governor, test 30&nbsp;Hz, SwiftShader, reduced motion, and grade 4 rules.</span>
+  </span>
+</div>
+<ol>
+<li>Run a scroll burst in <strong>Broken</strong> + <strong>30&nbsp;Hz</strong> to see false panic at 33.3&nbsp;ms, then switch to <strong>Fixed</strong> to hold Tier 0.</li>
+<li>In <strong>Borderline laptop</strong>, drop to Tier 2, click <strong>Simulate 60s calm</strong> (climbs to 1), then run one burst to watch <code>floor</code> lock at 2.</li>
+<li>Pick <strong>Full</strong> on SwiftShader to confirm it wins, then toggle <code>prefers-reduced-motion: reduce</code> below.</li>
+</ol>
+
+<div class="callout ok">
+<p><strong>🧪 Practice lab (30 min): quality and reduced-motion controller</strong></p>
+<p>When you finish, you will have an 80-card page that drops sticky blur on software renderers, fades its drawer under reduced motion, and keeps the user's mode across reloads.</p>
+<ol>
+<li>Build an 80-card page with a frosted sticky bar, a drawer with loading text, and <code>Auto</code>, <code>Full</code>, and <code>Light</code> buttons.</li>
+<li>Fill in the CSS starter so lower tiers switch to a solid bar, while reduced motion fades the drawer in place and swaps the spinner for an opacity pulse plus "Loading...".</li>
+<li>Wire <code>watchScroll</code>, <code>step</code>, <code>saveState</code>, <code>setChoice</code>, <code>applyTier</code>, and <code>detectRenderer</code> with <code>try/catch</code> <code>localStorage</code>, then fill in the JS blanks for override priority and scroll locking.</li>
+<li>Verify in DevTools <strong>Rendering</strong> (reduced motion), paste the Console check below, and launch Chrome with the software-renderer flag.</li>
+</ol>
+<pre><code class="language-css">html[data-quality="1"] .top-nav,
+html[data-quality="2"] .top-nav,
+html[data-quality="3"] .top-nav {
+  background: ___;
+  backdrop-filter: ___;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer {
+    transform: ___;
+    transition: ___;
+  }
+}</code></pre>
+<pre><code class="language-js">function resolveTier(choice, measured) {
+  if (choice === 'light') return ___;
+  if (choice === 'full') return ___;
+  return measured;
+}
+
+watchScroll(
+  (burst, now) =&gt; {
+    state = step(state, burst, now);
+    saveState(state);
+    applyTier(state);
+  },
+  () =&gt; ___
+);</code></pre>
+<p>Paste into Console to self-check:</p>
+<pre><code class="language-js">console.log({
+  quality: document.documentElement.dataset.quality,
+  backdrop: getComputedStyle(document.querySelector('.top-nav')).backdropFilter,
+  fullWins: window.resolveTier('full', 2) === 0,
+  lightWins: window.resolveTier('light', 0) === 3,
+  savedChoice: localStorage.getItem('q.choice')
+});</code></pre>
+<p><strong>Done when:</strong> clicking <code>Auto</code>, <code>Full</code>, and <code>Light</code> persists <code>html[data-quality]</code> across reloads. Console logs <code>fullWins: true</code> (<code>resolveTier('full', 2) === 0</code>) and <code>lightWins: true</code>. Reduced motion swaps slide for fade next to "Loading...", and Chrome with <code>--use-angle=swiftshader</code> starts at <code>data-quality="1"</code>.</p>
+</div>
+
+<details><summary>Hint 1: a question back</summary>
+<p>On lower tiers, which background variable should the sticky bar use and what value turns off blur? Under reduced motion, what value removes movement and which properties still need a transition so open and close stay clear? With a manual pick, which tiers map to Light and Full, and should the scroll lock callback return <code>true</code> or <code>false</code>?</p>
+</details>
+
+<details><summary>Hint 2: a direction</summary>
+<p>In the lower-tier CSS rule, point the bar background to your solid surface token and turn off the backdrop filter. In the reduced-motion query, clear drawer travel and keep transitions for opacity and visibility only. In JS, return the calmest tier for Light, full default for Full, and lock the watcher whenever a manual choice exists.</p>
+</details>
+
+<details><summary>Hint 3: the exact line</summary>
+<p>The seven blanks are <code>background: var(--surface-nav-solid);</code>, <code>backdrop-filter: none;</code>, <code>transform: none;</code>, <code>transition: opacity 180ms ease-out, visibility 180ms;</code>, <code>return 3;</code>, <code>return 0;</code>, and <code>() =&gt; getChoice() !== null</code>. For the rest, initialize state from <code>startFromStorage(readK('q.state'), false, Date.now())</code>, merge <code>isSw</code> inside <code>detectRenderer</code>, swap the spinner for an opacity pulse next to "Loading..." inside <code>@media (prefers-reduced-motion: reduce)</code>, listen to <code>change</code> on <code>matchMedia</code>, expose <code>window.resolveTier = resolveTier</code>, and launch Chrome with <code>--use-angle=swiftshader</code>.</p>
+</details>
+
+<details><summary>Open after you have tried: a worked example</summary>
+<p>Save as <code>index.html</code> and open directly to test every button and run the Console check.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en" data-quality="0"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Lab 5.6: Quality governor and reduced motion&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --surface-nav-solid: #ffffff;
+      --border: #d8dde6;
+      --ink: #18202c;
+      --accent: #0f62fe;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      color: var(--ink);
+      background: #f5f7fb;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgb(255 255 255 / 0.78);
+      backdrop-filter: blur(16px);
+    }
+    html[data-quality="1"] .top-nav,
+    html[data-quality="2"] .top-nav,
+    html[data-quality="3"] .top-nav {
+      background: var(--surface-nav-solid);
+      backdrop-filter: none;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .drawer {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: 280px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      transition: transform 220ms ease-out, opacity 220ms ease-out, visibility 220ms;
+    }
+    .drawer[data-open="true"] {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .loader {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin-right: 6px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 750ms linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .drawer {
+        transform: none;
+        transition: opacity 180ms ease-out, visibility 180ms;
+      }
+      .loader {
+        border: 0;
+        background: var(--accent);
+        animation: pulse 1400ms ease-in-out infinite;
+      }
+      .ambient-snow,
+      .parallax-layer {
+        animation: none;
+      }
+    }
+    .cards {
+      display: grid;
+      gap: 12px;
+      max-width: 720px;
+      margin: 16px auto;
+      padding: 0 16px 80px;
+    }
+    .card {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="top-nav"&gt;
+    &lt;strong id="status"&gt;Tier 0 · Auto mode&lt;/strong&gt;
+    &lt;div class="controls"&gt;
+      &lt;button type="button" data-choice="auto" aria-pressed="true"&gt;Auto&lt;/button&gt;
+      &lt;button type="button" data-choice="full" aria-pressed="false"&gt;Full&lt;/button&gt;
+      &lt;button type="button" data-choice="light" aria-pressed="false"&gt;Light&lt;/button&gt;
+      &lt;button type="button" id="toggle-drawer" aria-expanded="false"&gt;Open drawer&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+  &lt;main class="cards" id="cards"&gt;&lt;/main&gt;
+  &lt;aside class="drawer" id="drawer" data-open="false"&gt;
+    &lt;p&gt;&lt;span class="loader" aria-hidden="true"&gt;&lt;/span&gt;&lt;span id="load-text"&gt;Loading...&lt;/span&gt;&lt;/p&gt;
+    &lt;p id="motion-note"&gt;Normal motion&lt;/p&gt;
+  &lt;/aside&gt;
+  &lt;script&gt;
+    const MAX_TIER = 3, CALM_MS = 60_000, PROBE_MS = 90_000;
+    const MEMORY_TTL_MS = 7 * 86_400_000, ram = new Map();
+    const readK = (k) =&gt; { try { return localStorage.getItem(k); } catch { return ram.get(k) ?? null; } };
+    const writeK = (k, v) =&gt; { ram.set(k, v); try { localStorage.setItem(k, v); } catch {} };
+    const isSoftwareRenderer = (n) =&gt; n === null || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(n);
+    const init = (tier = 0, floor = 0) =&gt; ({
+      tier, floor, streak: 0, calmSince: null, upgradedAt: null, prevRatio: null, noRelief: 0
+    });
+    function measureBurst(frames) {
+      if (frames.length &lt; 12) return null;
+      const s = [...frames].sort((a, b) =&gt; a - b);
+      const at = (q) =&gt; s[Math.min(s.length - 1, Math.floor(q * s.length))];
+      const med = at(0.5);
+      const steady = at(0.9) / Math.max(1, at(0.1)) &lt; 1.3;
+      const threshold = steady &amp;&amp; med &gt; 25 &amp;&amp; med &lt; 36 ? med * 1.5 : 25;
+      return { ratio: frames.filter((ms) =&gt; ms &gt; threshold).length / frames.length, max: s[s.length - 1], threshold };
+    }
+    const classify = (b) =&gt; (b.ratio &gt;= 0.34 ? 'severe' : b.ratio &gt;= 0.10 ? 'janky' : b.ratio &gt;= 0.03 ? 'mild' : 'smooth');
+    function downgrade(st, ratio, now) {
+      if (st.tier &gt;= MAX_TIER) return { ...st, streak: 0, calmSince: null };
+      const tier = st.tier + 1;
+      const bounced = st.upgradedAt !== null &amp;&amp; now - st.upgradedAt &lt; PROBE_MS;
+      return { ...st, tier, floor: bounced ? tier : st.floor, streak: 0, calmSince: null, upgradedAt: null, prevRatio: ratio };
+    }
+    function step(st, burst, now) {
+      const g = classify(burst);
+      if (g === 'smooth' || g === 'mild') {
+        const calmSince = g === 'smooth' ? (st.calmSince ?? now) : st.calmSince;
+        const n = { ...st, streak: 0, calmSince, ...(g === 'smooth' ? { prevRatio: null, noRelief: 0 } : {}) };
+        return g === 'smooth' &amp;&amp; n.tier &gt; n.floor &amp;&amp; calmSince !== null &amp;&amp; now - calmSince &gt;= CALM_MS
+          ? { ...n, tier: n.tier - 1, calmSince: now, upgradedAt: now }
+          : n;
+      }
+      const c = st.prevRatio !== null
+        ? { ...st, prevRatio: null, noRelief: burst.ratio &lt; st.prevRatio * 0.75 ? 0 : st.noRelief + 1 }
+        : st;
+      if (c.noRelief &gt;= 2 &amp;&amp; c.tier &gt;= 2) return { ...c, streak: 0, calmSince: null };
+      if (g === 'severe' || c.streak + 1 &gt;= 2) return downgrade(c, burst.ratio, now);
+      return { ...c, streak: c.streak + 1, calmSince: null };
+    }
+    function startFromStorage(raw, isSw, now) {
+      const base = isSw ? 1 : 0;
+      const m = /^([0-3]),([0-3]),(\d{1,15})$/.exec(raw ?? '');
+      if (!m) return { tier: base, floor: base };
+      const floor = now - Number(m[3]) &gt;= 0 &amp;&amp; now - Number(m[3]) &lt; MEMORY_TTL_MS ? Number(m[2]) : 0;
+      return { tier: Math.max(Number(m[1]), base), floor: Math.max(floor, base) };
+    }
+    const saveState = (st, now = Date.now()) =&gt; writeK('q.state', `${st.tier},${st.floor},${Math.round(now)}`);
+    const getChoice = () =&gt; { const c = readK('q.choice'); return c === 'full' || c === 'light' ? c : null; };
+    const resolveTier = (choice, measured) =&gt; (choice === 'light' ? 3 : choice === 'full' ? 0 : measured);
+    window.resolveTier = resolveTier;
+    function applyTier(st) {
+      const choice = getChoice();
+      const active = resolveTier(choice, st.tier);
+      document.documentElement.dataset.quality = String(active);
+      const label = choice === 'full' ? 'Full' : choice === 'light' ? 'Light' : 'Auto';
+      document.getElementById('status').textContent = `Tier ${active} · ${label} mode`;
+      document.querySelectorAll('[data-choice]').forEach((btn) =&gt; {
+        const key = choice ?? 'auto';
+        btn.setAttribute('aria-pressed', String(btn.dataset.choice === key));
+      });
+    }
+    const setChoice = (c, st) =&gt; { writeK('q.choice', c ?? 'auto'); applyTier(st); };
+    function detectRenderer(onDone) {
+      const run = () =&gt; {
+        let n = null;
+        try {
+          const gl = document.createElement('canvas').getContext('webgl', { powerPreference: 'low-power' });
+          if (gl) {
+            const e = gl.getExtension('WEBGL_debug_renderer_info');
+            n = String(gl.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? '');
+            gl.getExtension('WEBGL_lose_context')?.loseContext();
+          }
+        } catch { n = null; }
+        onDone(isSoftwareRenderer(n));
+      };
+      'requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 6000 }) : setTimeout(run, 2500);
+    }
+    function watchScroll(onBurst, isLocked) {
+      let last = 0, on = false;
+      addEventListener('scroll', () =&gt; {
+        last = performance.now();
+        if (on || isLocked()) return;
+        on = true;
+        const f = [], t0 = last;
+        let p = 0;
+        const tick = (t) =&gt; {
+          if (p) f.push(t - p);
+          p = t;
+          if (!document.hidden &amp;&amp; t - t0 &lt; 700 &amp;&amp; performance.now() - last &lt; 220) requestAnimationFrame(tick);
+          else {
+            on = false;
+            const b = document.hidden ? null : measureBurst(f);
+            if (b) onBurst(b, performance.now());
+          }
+        };
+        requestAnimationFrame(tick);
+      }, { passive: true, capture: true });
+    }
+    const cardsEl = document.getElementById('cards');
+    for (let i = 1; i &lt;= 80; i++) {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.textContent = `Content card ${i}`;
+      cardsEl.appendChild(card);
+    }
+    const saved = startFromStorage(readK('q.state'), false, Date.now());
+    let state = init(saved.tier, saved.floor);
+    applyTier(state);
+    detectRenderer((isSw) =&gt; {
+      if (!isSw) return;
+      const merged = startFromStorage(readK('q.state'), true, Date.now());
+      state = init(Math.max(state.tier, merged.tier), Math.max(state.floor, merged.floor));
+      saveState(state);
+      applyTier(state);
+    });
+    watchScroll((burst, now) =&gt; {
+      state = step(state, burst, now);
+      saveState(state);
+      applyTier(state);
+    }, () =&gt; getChoice() !== null);
+    document.querySelectorAll('[data-choice]').forEach((btn) =&gt; {
+      btn.addEventListener('click', () =&gt; {
+        const val = btn.dataset.choice === 'auto' ? null : btn.dataset.choice;
+        setChoice(val, state);
+      });
+    });
+    const drawer = document.getElementById('drawer');
+    const toggleBtn = document.getElementById('toggle-drawer');
+    toggleBtn.addEventListener('click', () =&gt; {
+      const next = drawer.dataset.open !== 'true';
+      drawer.dataset.open = String(next);
+      toggleBtn.setAttribute('aria-expanded', String(next));
+      toggleBtn.textContent = next ? 'Close drawer' : 'Open drawer';
+    });
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncMotion = () =&gt; {
+      document.getElementById('motion-note').textContent = mq.matches
+        ? 'Reduced motion is on: fading in place'
+        : 'Normal motion';
+    };
+    syncMotion();
+    mq.addEventListener('change', syncMotion);
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</details>
+
+<details><summary>Numbers for the curious</summary>
+<p>Scroll governor (30&nbsp;Hz, fast drop, slow climb, floor lock):</p>
+<div class="out">30 Hz steady: cutoff 50.3 ms, slow 0%, grade smooth, tier 0
+t=  1 s (jank 16%): tier 0, floor 0, streak 1
+t=  2 s (jank 18%): tier 1, floor 0, streak 0
+t=  4 s (jank 40%): tier 2, floor 0 (severe drops in 1 burst)
+t= 70 s (smooth 60 s): tier 1, floor 0 (slow upgrade)
+t= 90 s (jank 36%): tier 2, floor 2 (floor locked, no flicker)
+t=170 s (smooth 70 s): tier 2, floor 2 (respects floor)</div>
+<p>Renderer detection, 7-day expiry, and manual override:</p>
+<div class="out">Apple M2 GPU, fresh visit: software no, start (0, 0), choice Auto, final tier 0
+SwiftShader, fresh visit: software yes, start (1, 1), choice Auto, final tier 1
+GPU, saved tier 2 (2 days ago): software no, start (2, 2), choice Auto, final tier 2
+GPU, saved tier 2 (9 days ago): software no, start (2, 0), choice Auto, final tier 2
+SwiftShader, user picks Full: software yes, start (1, 1), choice Full, final tier 0
+Fast GPU, user picks Light: software no, start (0, 0), choice Light, final tier 3</div>
+</details>
+
+<h3>At work: questions reviewers, designers, and interviewers ask</h3>
+<ul>
+<li><strong>Designer: "Won't tiers ruin my design?"</strong> Tier 0 keeps the full design on capable machines. Tier 1 swaps sticky blur for your solid token, widens cadence to 1.35x, and cuts scroll particles to 14 (software renderers start here).</li>
+<li><strong>Reviewer: "Why not check <code>navigator.hardwareConcurrency</code>?"</strong> Core count misses GPU support. Software renderers had up to 35% slow frames (&gt; 25&nbsp;ms), while GPU machines stayed near 0% even with the CPU throttled.</li>
+<li><strong>Interviewer: "How do you handle <code>prefers-reduced-motion</code>?"</strong> Avoid global <code>animation: none</code> because it freezes loaders and breaks <code>transitionend</code>. Remove travel, keep 150–200&nbsp;ms fades, and honor user overrides.</li>
+</ul>
+<p>PR line: <em>"We default to full visual fidelity and step down when more than 10% of scroll frames are slow in two consecutive bursts, or 34%+ in one; software renderers start at Tier 1, a bounce within 90 s locks a floor, and Settings provides an explicit user override."</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">quality governor</span><span class="v">Controller stepping tiers from measured frame times.</span></div>
+  <div class="kv"><span class="k">hysteresis</span><span class="v">Asymmetric drop and climb rules stopping flicker.</span></div>
+  <div class="kv"><span class="k">tier floor</span><span class="v">Limit locked on bounce, remembered up to 7 days.</span></div>
+  <div class="kv"><span class="k">software renderer</span><span class="v">CPU rendering without GPU (SwiftShader, llvmpipe).</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">OS setting asking sites to cut non-essential motion.</span></div>
+  <div class="kv"><span class="k">cross-fade</span><span class="v">Opacity transition showing state change without travel.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+<li>Default to full quality and measure scroll frames instead of guessing from CPU cores.</li>
+<li>Cut by cost-to-visibility, with Tier 1 swapping sticky <code>backdrop-filter</code> for a solid token.</li>
+<li>Drop fast, climb after 60&nbsp;s calm, lock a floor on a 90&nbsp;s bounce, and handle 30&nbsp;Hz screens.</li>
+<li>Check WebGL once when idle so software renderers start at Tier 1, and expire floors in 7 days.</li>
+<li>Under <code>prefers-reduced-motion: reduce</code>, fade smoothly and let user choice win.</li>
+</ul>
+<p><strong>Sources:</strong> MDN (<code>prefers-reduced-motion</code>, <code>WEBGL_debug_renderer_info</code>) at <code>developer.mozilla.org</code>, W3C WCAG 2.2 (2.3.3) at <code>w3.org</code>, <code>web.dev</code>, Apple HIG (Motion) at <code>developer.apple.com</code>. Also <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>.</p>
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 5.7: Meaningful motion</span><span class="lc-sub">Timing, easing, and order once your frame budget is safe</span></span>
+  <span class="lc-cta">Open</span>
+</a>

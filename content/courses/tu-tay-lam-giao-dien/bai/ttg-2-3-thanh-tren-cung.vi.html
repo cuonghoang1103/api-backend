@@ -1,0 +1,603 @@
+<span class="eyebrow">Chương 2 · Bài 2.3</span>
+<h2>Dựng lại thanh trên cùng</h2>
+<p class="lead">Cuối bài này, bạn sẽ có một tệp HTML tự tay gõ với thanh trên cùng đẹp ở cả hai nền sáng tối, chạy gọn từ máy tính tới điện thoại và giải thích được từng lựa chọn. Cần ôn <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">CSS Grid</a> hay <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">position</a> thì bạn lướt qua rồi quay lại đây.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-2-3-thanh-tren-cung/mau.html" target="_blank" rel="noopener">tệp mẫu Trang Giấy</a> và khoan bật DevTools. Bấm thử mục "Bài đọc", kéo cửa sổ hẹp xuống cỡ điện thoại rồi ghi ba câu đoán sau để cuối bài mình so:</p>
+<ol>
+  <li>Thanh trên cùng cao khoảng bao nhiêu điểm ảnh: 48, 64 hay 80?</li>
+  <li>Ở mốc bề rộng nào thì hàng mục ẩn đi để hiện nút "Mục lục": 640, 780 hay 920 điểm ảnh?</li>
+  <li>Khi bấm "Bài đọc", đường kẻ phía trên mục dừng cách đáy thanh khoảng bao nhiêu, còn chữ tiêu đề cách đáy thanh khoảng bao nhiêu?</li>
+</ol>
+
+<h3>Mổ thanh trên cùng thành bốn lớp</h3>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Khung dính</span><span class="lz-t">bám mép trên</span><span class="lz-d">Giữ thanh đi theo lúc cuộn trang và tách thanh khỏi nội dung bằng một đường kẻ mảnh.</span></div>
+  <div class="lz-layer"><span class="lz-k">Hàng ba vùng</span><span class="lz-t">logo, mục, nút</span><span class="lz-d">Chia thanh thành ba khu vực để cụm mục giữa đứng cân trang dù hai cánh dài ngắn khác nhau.</span></div>
+  <div class="lz-layer"><span class="lz-k">Trạng thái</span><span class="lz-t">chọn, rê, phím</span><span class="lz-d">Báo rõ vị trí hiện tại và phản hồi khi rê chuột mà không xô lệch các mục bên cạnh.</span></div>
+  <div class="lz-layer"><span class="lz-k">Điện thoại</span><span class="lz-t">nút mở và ngăn kéo</span><span class="lz-d">Giấu hàng ngang khi màn hình hẹp và thay bằng nút đủ lớn để mở danh sách dọc.</span></div>
+</div>
+<p>Mở <a href="/tai-lieu/ttg/ttg-2-3-thanh-tren-cung/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy. Tệp đã có sẵn khung HTML, biến màu sáng tối, phần bài đọc và đoạn script nhỏ giúp đổi mục đang chọn cùng tự khép ngăn kéo khi bấm; bạn gõ mã sau dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: dựng hàng ba vùng và căn giữa thật sự</h3>
+<p>Xong bước này, ba vùng nằm trên một hàng ngang thoáng mắt và cụm liên kết đứng đúng tâm trang. Hãy hình dung bạn treo bức tranh giữa kệ nhỏ bên trái và tủ lớn bên phải: chia hai khe bằng nhau sẽ kéo tranh lệch trái, còn chia tường thành hai cánh bằng nhau quanh tranh thì mắt thấy cân ngay. Trong Grid, đơn vị <code>1fr</code> chia đều khoảng trống thừa cho hai cột biên.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-3-thanh-tren-cung/buoc-1.webp" width="1120" height="1810" loading="lazy" alt="Thanh trên cùng xếp thành hàng ba vùng với cụm liên kết nằm giữa, chữ chưa tạo kiểu"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trên <code>.topbar-inner</code>, bạn đặt chiều cao bằng <code>min-height</code>, bật lưới với <code>display</code>, rồi chia ba cột qua <code>grid-template-columns</code>.</p>
+<pre><code>.topbar-inner {
+  max-width: 1120px;
+  min-height: ___;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: ___;
+  grid-template-columns: ___;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 8px;
+}
+
+.mobile-menu {
+  display: none;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Bài 3.4 khoá Nền tảng Web</a>:</strong> <code>justify-self: end</code> đẩy cụm nút sát mép phải trong ô lưới của nó.</p></div>
+<p><strong>Đúng rồi khi:</strong> dấu chấm tròn biến mất, logo áp trái, cặp nút áp phải và cụm bốn liên kết đứng cân đúng giữa trang.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao chia đều hai khoảng hở lại kéo cụm mục lệch trái khi logo ngắn hơn cặp nút phải?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn chiều cao thanh vừa vặn, bật bố cục lưới rồi nghĩ xem cột nào ôm nội dung, hai cột nào cần bằng nhau.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>min-height: 64px</code>, <code>display: grid</code> và <code>grid-template-columns: 1fr auto 1fr</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>.topbar-inner {
+  max-width: 1120px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* equal side tracks keep the nav centered */
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 8px;
+}
+
+.mobile-menu {
+  display: none;
+}</code></pre><p>Hai cột biên cùng nhận <code>1fr</code> nên luôn rộng bằng nhau, giữ cột <code>auto</code> ở giữa đứng đúng tâm thanh.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>display: grid</code> thành <code>display: flex</code>, xoá <code>grid-template-columns</code> và thêm <code>justify-content: space-between</code>. Cụm mục trôi lệch hẳn sang trái so với tiêu đề bên dưới. Xem xong thì trả lại.</p>
+
+<h3>Bước 2: căn giữa theo mắt cho logo và cặp nút</h3>
+<p>Xong bước này, biểu tượng nằm ngang mắt với tên trang, và nút "Tạo tủ sách" nổi hơn "Đăng nhập". Đặt hình vuông cạnh chữ hoa có dấu, căn giữa theo số thường làm hình hơi chìm xuống, giống treo khung vuông cạnh bảng tên mà phải nhích lên một chút mắt mới thấy ngang. Cách chỉnh đó gọi là căn giữa theo mắt, tiếng Anh là optical alignment; <code>translateY</code> dịch nhẹ hình theo trục dọc mà không xô bố cục.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-3-thanh-tren-cung/buoc-2.webp" width="1120" height="1810" loading="lazy" alt="Logo Trang Giấy thẳng mắt cùng hai nút bên phải, hàng mục giữa chưa tạo kiểu"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Dùng <code>transform</code> nhích nhẹ <code>.brand-mark</code> lên ngang thân chữ, chỉnh <code>line-height</code> của hai nút để hộp chữ bớt khoảng thừa trên dưới, và cho <code>.btn-primary</code> đệm <code>padding</code> ngang rộng hơn dọc.</p>
+<pre><code>.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  flex-shrink: 0;
+  transform: ___;
+}
+
+.btn-ghost,
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: ___;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.btn-ghost {
+  color: var(--muted);
+}
+
+.btn-ghost:hover {
+  background-color: var(--hover-bg);
+  color: var(--ink);
+}
+
+.btn-primary {
+  padding: ___;
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> logo hết gạch chân với biểu tượng ngang thân chữ, còn nút "Tạo tủ sách" nổi bật và thoáng hai mép trái phải.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì chữ hoa và dấu thanh đẩy mực lên cao hơn tâm hộp dòng, biểu tượng đứng cạnh nên nhích lên hay hạ xuống?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dịch biểu tượng lên một đoạn nhỏ, rút chiều cao dòng hai nút cho gọn và nới đệm ngang nút chính rộng hơn đệm dọc.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>transform: translateY(-1px)</code>, <code>line-height: 1</code> và <code>padding: 10px 18px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  flex-shrink: 0;
+  transform: translateY(-1px); /* lifts the mark to match cap-height center */
+}
+
+.btn-ghost,
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.btn-ghost {
+  color: var(--muted);
+}
+
+.btn-ghost:hover {
+  background-color: var(--hover-bg);
+  color: var(--ink);
+}
+
+.btn-primary {
+  padding: 10px 18px; /* wider side padding keeps rectangular buttons balanced */
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}</code></pre><p>Theo mắt mình, nhích biểu tượng lên 1 px giúp nó ngang chữ hoa có dấu, còn đệm ngang rộng hơn đệm dọc giữ nút không bị bó hai đầu.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi đệm <code>.btn-primary</code> thành <code>10px 10px</code> và đẩy <code>.brand-mark</code> thành <code>translateY(4px)</code>. Hai mép nút bó sát chữ còn biểu tượng tụt xuống dưới dòng. Xem xong thì trả lại.</p>
+
+<h3>Bước 3: mục đang chọn và phản hồi khi rê chuột</h3>
+<p>Xong bước này, từng mục sáng nền dịu khi rê chuột mà chữ đứng yên, còn mục "Tủ sách" có thêm vạch mảnh phía dưới như dải ruy-băng kẹp sách báo trang đang mở. Nhờ vậy, người khó phân biệt màu vẫn nhìn ra trang hiện tại ngay mà hàng chữ không bị xô lệch. Trong CSS, ta đặt <code>.nav-link</code> làm mốc định vị rồi dùng phần tử giả <code>::after</code> để vẽ vạch mảnh đó ngay dưới chữ mà không cần thêm thẻ HTML.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-3-thanh-tren-cung/buoc-3.webp" width="1120" height="1810" loading="lazy" alt="Bốn liên kết giữa gọn gàng, mục Tủ sách đậm hơn kèm vạch màu nhấn bên dưới"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Đặt <code>position</code> trên <code>.nav-link</code> làm mốc, tăng nhẹ <code>font-weight</code> cho <code>[aria-current="page"]</code>, rồi dùng <code>position</code> và <code>height</code> vẽ vạch <code>::after</code>.</p>
+<pre><code>.nav-link {
+  position: ___;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.nav-link:hover {
+  background-color: var(--hover-bg);
+  color: var(--ink);
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--ink);
+  font-weight: ___;
+}
+
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: ___;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: ___;
+  border-radius: 2px;
+  background-color: var(--accent);
+}
+
+.brand:focus-visible,
+.nav-link:focus-visible,
+.btn-ghost:focus-visible,
+.btn-primary:focus-visible,
+.menu-toggle:focus-visible,
+.drawer-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 10.3:</strong> Thuộc tính <code>aria-current="page"</code> báo trang đang mở cho trình đọc màn hình. Bộ chọn <code>:focus-visible</code> chỉ bật vòng <code>outline</code> khi bạn di chuyển bằng phím Tab thay vì lúc bấm chuột.</p></div>
+<p><strong>Đúng rồi khi:</strong> bốn mục hết gạch chân, rê chuột hiện nền nhẹ mà chữ đứng yên, và "Tủ sách" có vạch mảnh dưới chân.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu mục đang chọn chỉ khác màu chữ, người khó phân biệt màu làm sao nhận ra trang đang mở?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt liên kết làm mốc định vị, tăng nhẹ độ đậm cho mục hiện tại rồi tách một vạch mảnh nằm dưới chữ khỏi luồng bình thường.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>position: relative</code>, <code>font-weight: 600</code>, <code>position: absolute</code> và <code>height: 2px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.nav-link:hover {
+  background-color: var(--hover-bg);
+  color: var(--ink);
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--accent);
+}
+
+.brand:focus-visible,
+.nav-link:focus-visible,
+.btn-ghost:focus-visible,
+.btn-primary:focus-visible,
+.menu-toggle:focus-visible,
+.drawer-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}</code></pre><p>Vạch <code>::after</code> thụt vào bằng đệm ngang nên dài vừa khít hàng chữ mà không đẩy chiều cao liên kết.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> thử hai chỗ rồi trả lại. Thêm <code>font-weight: 700</code> vào <code>.nav-link:hover</code> rồi rê chuột, chữ phình làm các mục bên cạnh xê nhẹ. Xoá <code>position: relative</code> trên <code>.nav-link</code>, vạch <code>::after</code> mất mốc nên rời "Tủ sách" và kéo dài ngang đáy màn hình.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: tăng độ đậm khi rê chuột.</strong> Đổi <code>font-weight</code> trong <code>:hover</code> làm các mục rung ngang. Lúc rê chỉ đổi màu hoặc nền nhẹ, giữ độ đậm cho <code>[aria-current="page"]</code>.</p></div>
+
+<h3>Bước 4: dính trên đầu mà không che nội dung</h3>
+<p>Xong bước này, thanh bám đỉnh khi cuộn và bấm mục lục không che tiêu đề. Hãy hình dung tiêu đề chữ cái trong danh bạ điện thoại: lúc đầu nó đứng đúng hàng, cuộn tới đỉnh màn hình thì bám lại ở đó; <code>position: sticky</code> làm đúng như vậy. Để khi bấm liên kết neo, tiêu đề bên dưới không chui ra sau thanh, ta thêm khoảng chừa <code>scroll-margin-top</code> lớn hơn chiều cao thanh.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-3-thanh-tren-cung/buoc-4.webp" width="1120" height="1810" loading="lazy" alt="Thanh trên cùng bán trong suốt có đường kẻ mảnh dưới đáy, bám gọn phía trên tiêu đề trang"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Trên <code>.topbar</code>, đặt <code>position</code> bám dính và kẻ đường mảnh <code>border-bottom</code> bằng biến đường kẻ. Trên <code>.hero, .section</code>, đặt <code>scroll-margin-top</code> lớn hơn chiều cao thanh một khoảng thở.</p>
+<pre><code>.topbar {
+  position: ___;
+  top: 0;
+  z-index: 20;
+  background-color: var(--bar-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: ___;
+}
+
+.hero,
+.section {
+  scroll-margin-top: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 3.3 và <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">Bài 5.5</a>:</strong> <code>backdrop-filter: blur(10px)</code> làm mờ nhẹ lớp chữ trượt phía sau thanh. <code>z-index: 20</code> giữ thanh nổi trên nội dung trang (xem kỹ hơn ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Bài 12.1 khoá Nền tảng Web</a>).</p></div>
+<p><strong>Đúng rồi khi:</strong> cuộn tới cuối trang thanh vẫn bám đỉnh với đường kẻ mảnh, và bấm "Bài đọc" thì cả đường ngăn lẫn tiêu đề hiện trọn dưới thanh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao <code>position: fixed</code> hay kéo đỉnh trang chui xuống dưới thanh, còn bấm liên kết neo mặc định kéo mục tới mép nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn kiểu định vị giữ chỗ trong luồng rồi bám mép trên, kẻ viền dưới bằng biến đường kẻ và cộng thêm khoảng thở vào chiều cao thanh cho đệm cuộn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>position: sticky</code>, <code>border-bottom: 1px solid var(--line)</code> và <code>scroll-margin-top: 84px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--bar-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero,
+.section {
+  scroll-margin-top: 84px; /* 65px bar (64px + 1px border) plus 19px top clearance */
+}</code></pre><p><code>sticky</code> giữ chỗ nên <code>body</code> không cần bù đệm, còn đệm cuộn <code>84px</code> chừa khoảng thở gọn phía dưới thanh.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>scroll-margin-top</code> thành <code>0</code> rồi bấm "Ghi chú dài", phần trên tiêu đề sẽ chui ra sau thanh đang bám. Xem xong thì trả lại <code>84px</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên <code>scroll-margin-top</code> trên thanh dính.</strong> Cuộn tay vẫn ổn, nhưng bấm mục lục hay mở link <code>#</code> là tiêu đề bị thanh che mất. Thêm <code>scroll-margin-top</code> trên các mục sẽ chặn lỗi này.</p></div>
+
+<h3>Bước 5: thu gọn gọn gàng trên điện thoại</h3>
+<p>Ở 390 px, hàng ngang sẽ làm trang tràn. Xong bước này, thanh thu gọn còn logo và nút "Mục lục" mở ngăn kéo dọc như chiếc bàn gấp trong phòng nhỏ: rộng thì bày ngang, hẹp thì cất xuống ngăn dưới. Bạn có thể ôn cú pháp <code>@media</code> ở bài <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive">Thiết kế responsive</a>.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-3-thanh-tren-cung/buoc-5.webp" width="390" height="2240" loading="lazy" alt="Thanh trên cùng ở cỡ 390 px thu gọn còn logo bên trái và nút Mục lục bên phải, không tràn ngang"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Viết mốc <code>@media (max-width: ___)</code> cho màn hình hẹp. Bên trong, rút <code>grid-template-columns</code> thành hai cột, neo <code>.mobile-drawer</code> sát đáy thanh bằng <code>top</code>; thêm đường <code>border-bottom</code> như Bước 4 vào <code>.mobile-drawer</code> và <code>font-weight</code> như Bước 3 vào <code>.menu-toggle</code> cùng <code>.drawer-link[aria-current="page"]</code>.</p>
+<pre><code>@media (max-width: ___) {
+  .topbar-inner {
+    grid-template-columns: ___;
+    padding: 0 16px;
+  }
+
+  .nav,
+  .actions {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background-color: var(--surface);
+    color: var(--ink);
+    font-size: 14px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .mobile-drawer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: ___;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 16px 16px;
+    background-color: var(--surface);
+  }
+
+  .drawer-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .drawer-link[aria-current="page"] {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .drawer-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .drawer-actions a {
+    min-height: 44px;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Bài 7.2 khoá UX/UI cho lập trình viên</a>:</strong> <code>min-height: 44px</code> trên nút và các dòng ngăn kéo giữ vùng chạm đủ rộng cho ngón tay (đạt chuẩn AAA, còn AA đòi từ 24 px). Thẻ <code>&lt;details&gt;</code> có sẵn trong tệp bắt đầu tự đóng mở ngăn kéo mà không cần JavaScript.</p></div>
+<p><strong>Đúng rồi khi:</strong> ở 390 px không tràn ngang, chỉ còn logo và nút "Mục lục", bấm vào thì ngăn kéo hiện ra ngay dưới thanh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Ở bề rộng nào hàng ngang bắt đầu lệch tâm, và ngăn kéo cần cách đỉnh thanh bao nhiêu để nằm sát dưới đáy?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt ngưỡng màn hình trước khi hai cánh lưới mất cân bằng, rút lưới thành hai cột rồi ghim ngăn kéo sát ngay dưới toàn bộ chiều cao thanh.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>@media (max-width: 920px)</code>, <code>grid-template-columns: 1fr auto</code> và <code>top: 100%</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>@media (max-width: 920px) {
+  .topbar-inner {
+    grid-template-columns: 1fr auto;
+    padding: 0 16px;
+  }
+
+  .nav,
+  .actions {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background-color: var(--surface);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .mobile-drawer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 16px 16px;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .drawer-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .drawer-link[aria-current="page"] {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .drawer-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .drawer-actions a {
+    min-height: 44px;
+  }
+}</code></pre><p>Nhờ <code>.topbar</code> có <code>position: sticky</code>, <code>top: 100%</code> ghim ngăn kéo sát đáy thanh. Mốc 920 px thu gọn trước khi cột phải ép cụm giữa lệch tâm, còn 44 px đạt chuẩn khuyến nghị AAA (WCAG AA đòi 24 px).</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>top: 100%</code> thành <code>top: 0</code> rồi mở "Mục lục" ở cỡ điện thoại. Ngăn kéo sẽ đè lên logo và nút. Xem xong thì trả lại.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Trang mô phỏng: kéo thử thanh trên cùng</span><span class="lc-sub">Kéo chiều cao, độ nâng biểu tượng, so grid với space-between và thử mốc thu gọn</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-2-3-thanh-tren-cung.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>So lại ba câu đoán ở đầu bài. Thanh cao 64 px (cả viền dưới là 65 px), còn mốc thu gọn điện thoại là 920 px. Với đệm cuộn 84 px, đường ngăn dừng cách đáy thanh 19 px. Nhờ mục có đệm trên 48 px, chữ tiêu đề đứng cách thanh 67 px.</p>
+<table>
+  <thead><tr><th>Phần</th><th>Số đo</th><th>Vì sao chọn số đó</th></tr></thead>
+  <tbody>
+    <tr><td>Chiều cao <code>.topbar-inner</code></td><td><code>64px</code></td><td>Chừa 12 px trên dưới quanh nút 40 px.</td></tr>
+    <tr><td>Lưới <code>grid-template-columns</code></td><td><code>1fr auto 1fr</code></td><td>Giữ cụm mục giữa đứng đúng tâm trên màn máy tính dù hai cánh khác độ rộng.</td></tr>
+    <tr><td>Biểu tượng và nút chính</td><td><code>-1px</code>, <code>10px 18px</code></td><td>Theo mắt mình, nhích lên 1 px hợp chữ có dấu và đệm ngang rộng giúp nút thoáng.</td></tr>
+    <tr><td>Vạch chọn <code>::after</code></td><td>Cao <code>2px</code></td><td>Báo mục đang mở ngoài màu sắc và dài khớp bề rộng chữ.</td></tr>
+    <tr><td>Đệm cuộn và mốc thu gọn</td><td><code>84px</code>, <code>920px</code></td><td>Mép mục cách đáy thanh 19 px, thu gọn trước khi hai cánh mất cân.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Nền sáng, chữ chính trên nền thanh: 15,30 lần, đạt mức AA.
+Nền sáng, chữ mục thường trên nền thanh: 6,35 lần, đạt mức AA.
+Nền sáng, chữ trắng trên nút chính: 6,35 lần, đạt mức AA.
+Nền tối, chữ chính trên nền thanh: 15,23 lần, đạt mức AA.
+Nền tối, chữ mục thường trên nền thanh: 7,73 lần, đạt mức AA.
+Nền tối, chữ tối trên nút chính: 6,47 lần, đạt mức AA.
+Bản xấu, chữ trắng trên nút cam sáng: 2,61 lần, trượt mức AA.
+Bản xấu, chữ nút Đăng nhập trên nền trắng: 2,57 lần, trượt mức AA.
+Thanh cao 64 px kèm viền dưới 1 px thành 65 px; với đệm cuộn 84 px, mép trên mục dừng cách đáy thanh 19 px còn chữ tiêu đề cách 67 px (do mục có đệm trên 48 px).
+Mốc thu gọn điện thoại là 920 px và nút mở mục lục cao tối thiểu 44 px.</div></details>
+
+<h3>Phiên bản xấu</h3>
+<p>Bạn hãy mở <a href="/tai-lieu/ttg/ttg-2-3-thanh-tren-cung/xau.html" target="_blank" rel="noopener">phiên bản xấu của Trang Giấy</a>, tự tìm bảy lỗi trong năm phút hoặc bấm trực tiếp ở mục 2 trang mô phỏng rồi mở đáp án.</p>
+<details><summary>Đáp án bảy lỗi ở bản xấu</summary><ol>
+  <li>Thanh dùng bóng đổ đen dày nặng nề thay cho đường kẻ mảnh 1 px.</li>
+  <li>Biểu tượng logo tụt xuống dưới và dính sát vào chữ thương hiệu.</li>
+  <li>Dùng <code>space-between</code> kéo cụm bốn liên kết lệch hẳn sang trái.</li>
+  <li>Mục "Tủ sách" đang chọn giống hệt các liên kết còn lại.</li>
+  <li>Liên kết chật đệm và tăng <code>font-weight</code> khi rê chuột làm các mục bên cạnh xê nhẹ theo con trỏ.</li>
+  <li>Nút "Đăng nhập" chữ quá nhạt (2,57 lần), còn nút chính bóp sát mép, bo góc chọi nhau và cam sáng chỉ đạt 2,61 lần.</li>
+  <li>Thanh dùng <code>position: fixed</code> không bù chỗ nên cắt đỉnh tiêu đề và thiếu đệm cuộn.</li>
+</ol></details>
+
+<h3>Tự chấm và chồng hình lên mẫu</h3>
+<p>Mở mục 3 của <a href="/tai-lieu/ttg/ttg-2-3-thanh-tren-cung.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a>, dán mã để chấm tám tiêu chí và kéo thanh chồng hình soi độ lệch. Sửa xong, bạn mới mở <a href="/tai-lieu/ttg/ttg-2-3-thanh-tren-cung/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a> để so từng dòng.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành chính (30–45 phút, tự tay làm, không dùng AI)</strong></p>
+  <p>Giữ bộ lớp khung của tệp bắt đầu nhưng đổi ít nhất ba quyết định theo gu riêng. Màu sắc đạt tương phản, phông chữ, bo góc và nội dung đều tùy bạn chọn.</p>
+  <details><summary>Tên lớp cần giữ và ngưỡng máy chấm</summary>
+  <p>Giữ <code>.topbar</code>, <code>.topbar-inner</code>, <code>.brand</code>, <code>.brand-mark</code>, <code>.nav</code>, <code>.nav-link</code> có <code>aria-current="page"</code>, <code>.actions</code>, <code>.btn-primary</code>, <code>.mobile-menu</code>, <code>.menu-toggle</code>, <code>.mobile-drawer</code>, <code>.drawer-link</code> và <code>.section</code>. Tám điều kiện máy chấm nhận:</p>
+  <ul>
+    <li>Thanh cao 56–76 px, nằm một hàng và ẩn nút điện thoại trên máy tính.</li>
+    <li>Cụm mục giữa lệch tâm tối đa 6 px.</li>
+    <li>Biểu tượng nhích lên 0,5–3 px so với tên trang.</li>
+    <li>Nút chính cao 36–48 px với <code>line-height</code> tối đa 1,25. Đệm ngang của nút từ 17 px trở lên và gấp 1,65 lần đệm dọc.</li>
+    <li>Chữ trên thanh và nút chính đạt tương phản từ 4,5 lần.</li>
+    <li>Mục chọn có dấu ngoài màu, có vòng <code>:focus-visible</code> và không đậm lên khi rê.</li>
+    <li>Thanh dính mép trên có viền mảnh. Đệm cuộn <code>scroll-margin-top</code> nằm giữa chiều cao thanh cộng 8 px và 140 px.</li>
+    <li>Ở 390 px, trang không tràn ngang, ngăn kéo áp đáy thanh và vùng chạm cao từ 44 px.</li>
+  </ul>
+  </details>
+  <p><strong>Đạt khi:</strong> qua 8 trên 8 tiêu chí ở sáng tối, không tràn ở 390 px, và viết <strong>nhật ký thiết kế</strong> ba dòng:</p>
+  <ol>
+    <li>Bạn đã đổi gì so với mẫu.</li>
+    <li>Vì sao mắt bạn thấy hợp hơn.</li>
+    <li>Bạn đã thử phương án nào rồi bỏ.</li>
+  </ol>
+  <p><em>Ví dụ nhật ký:</em> (1) Mình nâng thanh lên 72 px với đệm cuộn 96 px. Mình cũng tô nền nhẹ cho mục chọn và đổi mốc thu gọn sang 940 px. (2) Mình đổi màu nhấn sang xanh lá đậm vì trang mình là sổ trồng cây. (3) Mình thử nút viên thuốc rồi bỏ về góc 8 px cho gọn.</p>
+  <details><summary>Mã màu và tỉ lệ tương phản của ví dụ trên</summary><p>Nền sáng dùng <code>#1f6a4f</code> (6,50 lần với chữ trắng) và <code>--accent-hover: #17523d</code>. Nền tối dùng <code>#5cb896</code> (7,57 lần với chữ <code>#141615</code>) và <code>--accent-hover: #73c7a7</code>. Mục chọn dùng nền <code>var(--accent-soft)</code>.</p></details>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Thanh điều hướng chỉ có một hàng, sao em dùng Grid thay cho <code>flex</code> với <code>space-between</code>, và sao chọn <code>sticky</code> thay cho <code>fixed</code>?"</p>
+<p><strong>Trả lời mẫu trong 30 giây:</strong> "Logo ngắn hơn cặp nút phải nên <code>space-between</code> kéo cụm giữa lệch trái gần năm chục điểm ảnh. Lưới <code>1fr auto 1fr</code> chia đều hai cánh để cụm giữa đúng tâm, đánh đổi là em thu gọn ở 920 px trước khi mất cân. Còn <code>sticky</code> giữ chỗ trong luồng trang nên khỏi bù đệm <code>body</code>, kèm <code>scroll-margin-top: 84px</code> để không che tiêu đề."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "Because the logo is narrower than the right buttons, <code>space-between</code> pulled the nav almost fifty pixels left. A <code>1fr auto 1fr</code> grid keeps it centered and collapses at 920 px. I chose <code>sticky</code> over <code>fixed</code> to keep flow space, plus <code>scroll-margin-top: 84px</code> to keep headings clear."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">optical alignment</span><span class="v">chỉnh nhẹ vài điểm ảnh để hình và chữ cân mắt hơn phép tính hình học.</span></div>
+  <div class="kv"><span class="k">grid track (1fr)</span><span class="v">đơn vị chia đều khoảng trống thừa giữa các cột trong Grid.</span></div>
+  <div class="kv"><span class="k">aria-current</span><span class="v">thuộc tính báo mục đang mở cho người nhìn lẫn trình đọc màn hình.</span></div>
+  <div class="kv"><span class="k">position: sticky</span><span class="v">định vị giữ chỗ trong luồng trang rồi bám đỉnh khi cuộn tới.</span></div>
+  <div class="kv"><span class="k">scroll-margin-top</span><span class="v">khoảng chừa trên thẻ neo để thanh dính không che tiêu đề.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Dùng lưới <code>1fr auto 1fr</code> khi hai cánh dài ngắn khác nhau để cụm mục đứng đúng tâm.</li>
+  <li>Chỉnh theo mắt cho biểu tượng, đánh dấu mục đang chọn ngoài màu và không đổi <code>font-weight</code> lúc rê.</li>
+  <li>Ghép <code>position: sticky</code> với <code>scroll-margin-top</code> và thu gọn thành ngăn kéo vùng chạm 44 px ở điện thoại.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/position" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: position (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về sticky và fixed</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-margin-top" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: scroll-margin-top (developer.mozilla.org)</span><span class="lc-sub">Cách chừa khoảng thở khi cuộn tới liên kết neo</span></span>
+</a>

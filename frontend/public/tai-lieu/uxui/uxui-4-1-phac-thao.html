@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.1 — Phác thảo và wireframe xám</title>
+<meta name="tieu-de-en" content="4.1 — Grayscale Wireframe & Crazy 8s Lab">
+<meta name="tieu-de-vi" content="4.1 — Mô phỏng Wireframe xám & Crazy 8s">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.dau{margin-bottom:var(--s4)}
+.mo-dau{margin-bottom:var(--s4)}
+.bo-cuc-chinh{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1.25fr) minmax(270px,1fr);align-items:start}
+@media (max-width:860px){.bo-cuc-chinh{grid-template-columns:1fr}}
+.cot-trai,.cot-phai{min-width:0}
+.cot-phai{border-left:1px solid var(--ke);padding-left:var(--s5)}
+@media (max-width:860px){.cot-phai{border-left:0;border-top:1px solid var(--ke);padding-left:0;padding-top:var(--s4)}}
+.hang-nut{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4)}
+.hang-nut.khong-le{margin:0}
+.hang-nut button{padding:0 var(--s3);font-size:var(--c1);white-space:nowrap;max-width:100%}
+@media (max-width:480px){.hang-nut button{white-space:normal}}
+.nhom-dk{display:grid;gap:var(--s3);padding-top:var(--s3);border-top:1px solid var(--ke)}
+.nhom-dk:first-child{border-top:0;padding-top:0}
+.dk-dong{display:grid;gap:var(--s1)}
+.dk-nhan{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);font-size:var(--c1);color:var(--phu)}
+.dk-nhan .so{color:var(--chu)}
+.chon-doan{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.chon-doan button{flex:1 1 auto;min-width:78px;padding:0 var(--s3);font-size:var(--c1)}
+.khung-xem{background:#ffffff;color:#1a1a1a;border:1px solid var(--ke);border-radius:var(--bo);padding:var(--s4);transition:filter .15s ease}
+.khung-xem.nheo{filter:blur(3.5px)}
+.wf-header{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding-bottom:var(--s3);border-bottom:1px solid #d4d4d4;margin-bottom:var(--s3);font-size:14px}
+.wf-brand{font-weight:700}
+.wf-step{font-size:14px}
+.wf-title{font-size:24px;line-height:1.25;font-weight:700;margin:0 0 var(--s2)}
+.wf-meta{font-size:14px;margin:0 0 var(--s3)}
+.wf-box{background:#f2f2f2;padding:var(--s3);border-radius:6px;margin:0 0 var(--s3)}
+.wf-row{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);font-size:16px}
+.wf-row+.wf-row{margin-top:var(--s2);padding-top:var(--s2);border-top:1px solid #d4d4d4}
+.wf-price{font-weight:700;font-variant-numeric:tabular-nums}
+.wf-coupon{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s2)}
+.khung-xem input.wf-input{flex:1 1 160px;min-width:0;padding:0 12px;border-radius:6px;border:1px solid #767676;background:#ffffff;color:#1a1a1a;font:inherit;font-size:16px}
+.wf-note{font-size:14px;margin:0 0 var(--s3)}
+.wf-actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+.wf-btn{padding:0 14px;border-radius:6px;font-weight:600;font-size:16px;cursor:default;display:inline-flex;align-items:center;justify-content:center;border:1px solid #595959;background:#ffffff;color:#1a1a1a}
+.wf-btn.chinh-wf{background:#1a1a1a;border-color:#1a1a1a;color:#ffffff}
+.wf-btn:hover{border-color:#1a1a1a}
+.wf-state-tag{margin-top:var(--s3);padding-top:var(--s2);border-top:1px dashed #767676;font-size:14px;color:#595959}
+.chi-so{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:var(--s3);padding-top:var(--s4);margin-top:var(--s4);border-top:1px solid var(--ke)}
+.chi-so-item{display:grid;gap:2px;font-size:var(--c1)}
+.chi-so-ten{color:var(--phu)}
+.chi-so-gt{font-size:18px;font-variant-numeric:tabular-nums;font-weight:650}
+.chi-so-gt.dat{color:var(--nhan)}
+.chi-so-gt.loi{color:var(--canh)}
+.nhan-xet{margin-top:var(--s3);margin-bottom:0}
+.thanh-c8{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s4);align-items:center;justify-content:space-between;padding-bottom:var(--s3);margin-bottom:var(--s4);border-bottom:1px solid var(--ke)}
+.c8-thong-so{display:flex;flex-wrap:wrap;gap:var(--s4);font-size:var(--c1);color:var(--phu)}
+.c8-thong-so .so{color:var(--chu)}
+.luoi-8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+@media (max-width:860px){.luoi-8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.luoi-8{grid-template-columns:1fr}}
+.o-8{display:grid;gap:var(--s2);padding:var(--s3) 0;border-top:1px solid var(--ke);min-width:0}
+.o-8.dang-ve{border-top:2px solid var(--nhan)}
+.o-8-dau{display:flex;justify-content:space-between;align-items:center;font-size:var(--c1);color:var(--phu)}
+.o-8 select,.o-8 input[type=text]{width:100%;min-width:0;padding:0 var(--s3);font-size:var(--c1)}
+.danh-sach-cham{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s2);font-size:var(--c1)}
+.danh-sach-cham li{display:flex;justify-content:space-between;gap:var(--s3);padding-top:var(--s2);border-top:1px solid var(--ke)}
+.danh-sach-cham li:first-child{border-top:0;padding-top:0}
+.tt-dat{color:var(--nhan);font-weight:650}
+.tt-loi{color:var(--canh);font-weight:650}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-1-phac-thao"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+<h1><span data-en>Grayscale Wireframe &amp; Crazy 8s Lab</span><span data-vi>Mô phỏng Wireframe xám &amp; Crazy 8s</span></h1>
+<p class="phu mo-dau"><span data-en>Test how removing brand color, Lorem ipsum, and competing buttons shifts a review from taste back to structure, then run an 8-panel Crazy 8s round.</span><span data-vi>Thử bỏ màu thương hiệu, chữ giả và các nút tranh nhau để xem buổi góp ý chuyển từ tranh cãi màu sang cấu trúc, rồi luyện bấm giờ Crazy 8s tám ô.</span></p>
+
+<section class="san" aria-labelledby="tieu-de-1">
+  <h2 id="tieu-de-1"><span data-en>1. Wireframe structure inspector</span><span data-vi>1. Bộ kiểm cấu trúc wireframe</span></h2>
+  <div class="hang-nut" role="group" aria-label="Presets">
+    <button id="mau-hong" type="button" aria-pressed="false"><span data-en>Broken: decorated early</span><span data-vi>Hỏng: trang trí sớm</span></button>
+    <button id="mau-chuan" type="button" aria-pressed="true"><span data-en>Fixed: grayscale wireframe</span><span data-vi>Đã sửa: wireframe xám</span></button>
+    <button id="nut-nheo" type="button" aria-pressed="false"><span data-en>Squint test (blur)</span><span data-vi>Thử nheo mắt (làm mờ)</span></button>
+  </div>
+
+  <div class="bo-cuc-chinh">
+    <div class="cot-trai">
+      <div id="xem-truoc" class="khung-xem" aria-label="Wireframe preview">
+        <div class="wf-header" id="wf-header">
+          <span class="wf-brand" id="wf-brand"></span>
+          <span class="wf-step" id="wf-step"></span>
+        </div>
+        <div class="wf-title" id="wf-title"></div>
+        <p class="wf-meta" id="wf-meta"></p>
+        <div class="wf-box" id="wf-box">
+          <div class="wf-row"><span id="wf-item-name"></span><span class="wf-price" id="wf-price"></span></div>
+          <div class="wf-row"><span id="wf-access-label"></span><span id="wf-access-val"></span></div>
+        </div>
+        <div class="wf-coupon">
+          <input id="wf-coupon-input" class="wf-input" type="text" readonly tabindex="-1">
+          <button id="wf-btn-apply" class="wf-btn" type="button" tabindex="-1"></button>
+        </div>
+        <p class="wf-note" id="wf-note"></p>
+        <div class="wf-actions">
+          <button id="wf-btn-main" class="wf-btn chinh-wf" type="button" tabindex="-1"></button>
+          <button id="wf-btn-save" class="wf-btn" type="button" tabindex="-1"></button>
+        </div>
+        <div class="wf-state-tag" id="wf-state-tag"></div>
+      </div>
+
+      <div class="chi-so" aria-live="polite">
+        <div class="chi-so-item"><span class="chi-so-ten"><span data-en>Non-gray colors</span><span data-vi>Màu không phải xám</span></span><span id="m-colors" class="chi-so-gt"></span></div>
+        <div class="chi-so-item"><span class="chi-so-ten"><span data-en>Secondary text contrast</span><span data-vi>Tương phản chữ phụ</span></span><span id="m-contrast" class="chi-so-gt"></span></div>
+        <div class="chi-so-item"><span class="chi-so-ten"><span data-en>Primary CTAs</span><span data-vi>Nút CTA chính</span></span><span id="m-ctas" class="chi-so-gt"></span></div>
+        <div class="chi-so-item"><span class="chi-so-ten"><span data-en>Text copy</span><span data-vi>Nội dung chữ</span></span><span id="m-copy" class="chi-so-gt"></span></div>
+        <div class="chi-so-item"><span class="chi-so-ten"><span data-en>Control height</span><span data-vi>Chiều cao nút</span></span><span id="m-height" class="chi-so-gt"></span></div>
+      </div>
+
+      <div id="hop-nhan-xet" class="ket nhan-xet" aria-live="polite"></div>
+    </div>
+
+    <div class="cot-phai">
+      <div class="nhom-dk">
+        <div class="dk-dong">
+          <div class="dk-nhan"><span><span data-en>Color palette</span><span data-vi>Bảng màu</span></span><span id="v-colors" class="so"></span></div>
+          <div class="chon-doan" role="group" aria-label="Color mode">
+            <button type="button" data-color="gray" aria-pressed="true"><span data-en>Grayscale</span><span data-vi>Chỉ màu xám</span></button>
+            <button type="button" data-color="accent" aria-pressed="false"><span data-en>Brand accent</span><span data-vi>Màu điểm nhấn</span></button>
+            <button type="button" data-color="full" aria-pressed="false"><span data-en>Full brand</span><span data-vi>Đầy màu</span></button>
+          </div>
+        </div>
+
+        <div class="dk-dong">
+          <div class="dk-nhan"><span><span data-en>Text copy</span><span data-vi>Nội dung chữ</span></span><span id="v-copy" class="so"></span></div>
+          <div class="chon-doan" role="group" aria-label="Copy type">
+            <button type="button" data-copy="real" aria-pressed="true"><span data-en>Real copy</span><span data-vi>Chữ thật</span></button>
+            <button type="button" data-copy="lorem" aria-pressed="false"><span data-en>Lorem ipsum</span><span data-vi>Lorem ipsum</span></button>
+          </div>
+        </div>
+
+        <div class="dk-dong">
+          <div class="dk-nhan"><span><span data-en>Primary CTAs</span><span data-vi>Số nút chính</span></span><span id="v-ctas" class="so"></span></div>
+          <div class="chon-doan" role="group" aria-label="Primary CTA count">
+            <button type="button" data-cta="1" aria-pressed="true">1</button>
+            <button type="button" data-cta="2" aria-pressed="false">2</button>
+            <button type="button" data-cta="3" aria-pressed="false">3</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="nhom-dk">
+        <label class="dk-dong" for="r-gray">
+          <span class="dk-nhan"><span><span data-en>Secondary gray shade</span><span data-vi>Sắc xám chữ phụ</span></span><span id="v-gray" class="so"></span></span>
+          <input id="r-gray" type="range" min="64" max="176" step="1" value="89">
+        </label>
+
+        <label class="dk-dong" for="r-height">
+          <span class="dk-nhan"><span><span data-en>Button &amp; input height</span><span data-vi>Chiều cao nút &amp; ô nhập</span></span><span id="v-height" class="so"></span></span>
+          <input id="r-height" type="range" min="28" max="48" step="2" value="44">
+        </label>
+
+        <div class="dk-dong">
+          <div class="dk-nhan"><span><span data-en>Edge-state note</span><span data-vi>Ghi chú trạng thái lỗi</span></span></div>
+          <div class="chon-doan" role="group" aria-label="State note">
+            <button type="button" data-state="1" aria-pressed="true"><span data-en>Annotated</span><span data-vi>Có ghi chú</span></button>
+            <button type="button" data-state="0" aria-pressed="false"><span data-en>Missing</span><span data-vi>Bỏ trống</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-2">
+  <h2 id="tieu-de-2"><span data-en>2. Crazy 8s timer &amp; 8-panel sketch board</span><span data-vi>2. Bấm giờ Crazy 8s &amp; bảng phác thảo 8 ô</span></h2>
+  <p class="phu"><span data-en>Explore eight different layout structures for the same checkout screen. Start the timer only when ready.</span><span data-vi>Thử tám cách bố trí khác nhau cho cùng một màn hình thanh toán. Chỉ bấm chạy đồng hồ khi bạn sẵn sàng.</span></p>
+  <div class="thanh-c8">
+    <div class="hang-nut khong-le">
+      <button id="c8-start" class="chinh" type="button"><span data-en>Start round</span><span data-vi>Bắt đầu</span></button>
+      <button id="c8-reset" type="button"><span data-en>Reset</span><span data-vi>Làm lại</span></button>
+      <button id="c8-pace" type="button" aria-pressed="false"><span data-en>Pace: 60 s / panel</span><span data-vi>Nhịp: 60 giây / ô</span></button>
+    </div>
+    <div class="c8-thong-so" aria-live="polite">
+      <span><span data-en>Active panel:</span><span data-vi>Ô hiện tại:</span> <span id="c8-cur" class="so"></span></span>
+      <span><span data-en>Time left:</span><span data-vi>Còn lại:</span> <span id="c8-clock" class="so"></span></span>
+      <span><span data-en>Distinct layouts:</span><span data-vi>Bố cục khác nhau:</span> <span id="c8-uniq" class="so"></span></span>
+    </div>
+  </div>
+  <div id="luoi-c8" class="luoi-8"></div>
+  <div id="c8-ket" class="ket nhan-xet" aria-live="polite"></div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-3">
+  <h2 id="tieu-de-3"><span data-en>3. Challenge: fix this broken wireframe</span><span data-vi>3. Thử thách: sửa wireframe bị trật hướng</span></h2>
+  <p class="phu"><span data-en>A teammate shared a "Project Submission" screen that got stuck in a color debate. Fix all five structural rules and check your score.</span><span data-vi>Đồng đội gửi màn hình "Nộp bài tập lớn" khiến cả nhóm chỉ bàn màu sắc. Hãy sửa đủ năm lỗi cấu trúc rồi bấm chấm bài.</span></p>
+  <div class="bo-cuc-chinh">
+    <div class="cot-trai">
+      <div id="ch-preview" class="khung-xem" aria-label="Challenge wireframe preview">
+        <div class="wf-header"><span class="wf-brand" id="ch-brand"></span><span class="wf-step" id="ch-step"></span></div>
+        <div class="wf-title" id="ch-title"></div>
+        <p class="wf-meta" id="ch-meta"></p>
+        <div class="wf-box" id="ch-box">
+          <div class="wf-row"><span id="ch-file-label"></span><span class="wf-price" id="ch-file-val"></span></div>
+        </div>
+        <div class="wf-actions">
+          <button id="ch-b1" class="wf-btn chinh-wf" type="button" tabindex="-1"></button>
+          <button id="ch-b2" class="wf-btn" type="button" tabindex="-1"></button>
+          <button id="ch-b3" class="wf-btn" type="button" tabindex="-1"></button>
+        </div>
+      </div>
+      <div id="ch-result" class="ket luu-y nhan-xet" aria-live="polite"></div>
+      <ul id="ch-list" class="danh-sach-cham"></ul>
+    </div>
+
+    <div class="cot-phai">
+      <div class="nhom-dk">
+        <div class="dk-dong">
+          <div class="dk-nhan"><span><span data-en>1. Palette</span><span data-vi>1. Bảng màu</span></span></div>
+          <div class="chon-doan">
+            <button type="button" data-ch-color="brand" aria-pressed="true"><span data-en>Brand colors</span><span data-vi>Màu thương hiệu</span></button>
+            <button type="button" data-ch-color="gray" aria-pressed="false"><span data-en>Grayscale only</span><span data-vi>Chỉ màu xám</span></button>
+          </div>
+        </div>
+        <div class="dk-dong">
+          <div class="dk-nhan"><span><span data-en>2. Copy</span><span data-vi>2. Chữ hiển thị</span></span></div>
+          <div class="chon-doan">
+            <button type="button" data-ch-copy="lorem" aria-pressed="true"><span data-en>Lorem ipsum</span><span data-vi>Lorem ipsum</span></button>
+            <button type="button" data-ch-copy="real" aria-pressed="false"><span data-en>Real copy</span><span data-vi>Chữ thật</span></button>
+          </div>
+        </div>
+        <div class="dk-dong">
+          <div class="dk-nhan"><span><span data-en>3. Primary buttons</span><span data-vi>3. Số nút chính</span></span></div>
+          <div class="chon-doan">
+            <button type="button" data-ch-cta="3" aria-pressed="true">3</button>
+            <button type="button" data-ch-cta="2" aria-pressed="false">2</button>
+            <button type="button" data-ch-cta="1" aria-pressed="false">1</button>
+          </div>
+        </div>
+        <label class="dk-dong" for="ch-gray">
+          <span class="dk-nhan"><span><span data-en>4. Secondary text gray</span><span data-vi>4. Sắc xám chữ phụ</span></span><span id="ch-gray-val" class="so"></span></span>
+          <input id="ch-gray" type="range" min="64" max="176" step="1" value="154">
+        </label>
+        <label class="dk-dong" for="ch-height">
+          <span class="dk-nhan"><span><span data-en>5. Button height</span><span data-vi>5. Chiều cao nút</span></span><span id="ch-height-val" class="so"></span></span>
+          <input id="ch-height" type="range" min="28" max="48" step="2" value="30">
+        </label>
+      </div>
+      <div class="nhom-dk">
+        <div class="hang-nut khong-le">
+          <button id="ch-grade" class="chinh" type="button"><span data-en>Check my wireframe</span><span data-vi>Chấm bài</span></button>
+          <button id="ch-reset" type="button"><span data-en>Reset challenge</span><span data-vi>Đặt lại</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(() => {
+  const $ = (s) => UX.$(s);
+  const $$ = (s) => UX.$$(s);
+  const loc = () => (UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+  const fmt = (n, d = 0) => n.toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  function grayHex(v) {
+    const h = v.toString(16).padStart(2, '0');
+    return '#' + h + h + h;
+  }
+  function lin(c) {
+    const x = c / 255;
+    return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+  }
+  function lumHex(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  }
+  function contrastRatio(a, b) {
+    const l1 = lumHex(a), l2 = lumHex(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function isPureGrayHex(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return r === g && g === b;
+  }
+
+  // --- Section 1: Wireframe Inspector ---
+  const st = { palette: 'gray', copy: 'real', ctas: 1, gray: 89, height: 44, stateNote: 1, squint: false };
+
+  function renderInspector() {
+    const hexSec = grayHex(st.gray);
+    const preview = $('#xem-truoc');
+    preview.classList.toggle('nheo', st.squint);
+
+    const header = $('#wf-header');
+    const box = $('#wf-box');
+    const title = $('#wf-title');
+    const meta = $('#wf-meta');
+    const note = $('#wf-note');
+    const input = $('#wf-coupon-input');
+    const bMain = $('#wf-btn-main');
+    const bApply = $('#wf-btn-apply');
+    const bSave = $('#wf-btn-save');
+    const stateTag = $('#wf-state-tag');
+
+    // Text copy
+    const isReal = st.copy === 'real';
+    $('#wf-brand').textContent = isReal ? 'CuongThai' : 'LogoBrand';
+    $('#wf-step').textContent = isReal ? UX.t('Step 2 of 2: Review', 'Bước 2/2: Xác nhận') : 'Step X / Y';
+    title.textContent = isReal ? UX.t('Enroll in UX/UI for Developers', 'Đăng ký khoá UX/UI cho lập trình viên') : 'Lorem ipsum dolor sit amet';
+    meta.textContent = isReal ? UX.t('48 lessons · Interactive labs · Lifetime access', '48 bài học · Mô phỏng tương tác · Học trọn đời') : 'Consectetur adipiscing elit, sed do eiusmod.';
+    $('#wf-item-name').textContent = isReal ? UX.t('Course tuition', 'Học phí trọn khoá') : 'Item summary';
+    $('#wf-price').textContent = fmt(1190000) + (UX.lang === 'vi' ? ' đ' : ' VND');
+    $('#wf-access-label').textContent = isReal ? UX.t('Invoice email', 'Email nhận hoá đơn') : 'Field label';
+    $('#wf-access-val').textContent = isReal ? 'minh.nguyen@uni.edu.vn' : 'user@placeholder.tld';
+    input.value = isReal ? UX.t('Code: STUDENT20', 'Mã: SINHVIEN20') : 'Lorem code';
+    bApply.textContent = isReal ? UX.t('Apply discount code', 'Áp dụng mã giảm giá') : 'Click here';
+    note.textContent = isReal
+      ? UX.t('Discount updates total before payment.', 'Mã giảm giá sẽ cập nhật tổng tiền trước khi thanh toán.')
+      : 'Ut enim ad minim veniam, quis nostrud.';
+    bMain.textContent = isReal ? UX.t('Confirm enrollment', 'Xác nhận đăng ký') : 'Submit now';
+    bSave.textContent = isReal ? UX.t('Save for later', 'Lưu xem sau') : 'Action two';
+
+    // Colors (flat colors only, zero gradients) + live non-gray count
+    const used = new Set();
+    const isGray = st.palette === 'gray';
+    const isFull = st.palette === 'full';
+    const previewBg = isFull ? '#f8fafc' : '#ffffff';
+    const ink = isGray ? '#1a1a1a' : '#1e3a8a';
+    const headerBorder = isFull ? '#93c5fd' : '#d4d4d4';
+    const boxBg = isFull ? '#fef3c7' : '#f2f2f2';
+    const inputBorder = isFull ? '#93c5fd' : '#767676';
+    [previewBg, ink, headerBorder, boxBg, inputBorder, hexSec].forEach((c) => used.add(c));
+
+    const ratio = contrastRatio(hexSec, boxBg);
+    preview.style.backgroundColor = previewBg;
+    preview.style.color = ink;
+    header.style.borderBottomColor = headerBorder;
+    box.style.backgroundColor = boxBg;
+    meta.style.color = hexSec;
+    note.style.color = hexSec;
+    $('#wf-access-label').style.color = hexSec;
+    input.style.borderColor = inputBorder;
+
+    const hPx = st.height + 'px';
+    [input, bMain, bApply, bSave].forEach((el) => { el.style.minHeight = hPx; el.style.height = hPx; });
+
+    function styleBtn(btn, isPrimary, idx) {
+      if (isPrimary) {
+        const bg = isGray ? '#1a1a1a' : (idx === 0 ? '#2563eb' : (idx === 1 ? '#ea580c' : '#15803d'));
+        btn.style.backgroundColor = bg;
+        btn.style.borderColor = bg;
+        btn.style.color = '#ffffff';
+        used.add(bg);
+      } else {
+        const border = isGray ? '#595959' : '#2563eb';
+        const fg = isGray ? '#1a1a1a' : '#1e3a8a';
+        btn.style.backgroundColor = '#ffffff';
+        btn.style.borderColor = border;
+        btn.style.color = fg;
+        used.add(border);
+        used.add(fg);
+      }
+    }
+    styleBtn(bMain, true, 0);
+    styleBtn(bApply, st.ctas >= 2, 1);
+    styleBtn(bSave, st.ctas >= 3, 2);
+
+    const nonGrayCount = [...used].filter((h) => !isPureGrayHex(h)).length;
+
+    stateTag.style.display = st.stateNote ? 'block' : 'none';
+    stateTag.textContent = UX.t(
+      'State note: invalid code shows inline error below input; slow network disables Confirm button.',
+      'Ghi chú trạng thái: mã sai hiện lỗi ngay dưới ô nhập; mạng chậm sẽ khoá nút Xác nhận.'
+    );
+
+    // Control value labels
+    $('#v-colors').textContent = fmt(nonGrayCount) + ' ' + UX.t('non-gray', 'màu');
+    $('#v-copy').textContent = isReal ? UX.t('Real', 'Chữ thật') : 'Lorem';
+    $('#v-ctas').textContent = fmt(st.ctas);
+    $('#v-gray').textContent = hexSec + ' (' + fmt(ratio, 1) + ':1)';
+    $('#v-height').textContent = fmt(st.height) + ' px';
+
+    // Update pressed states
+    $$('[data-color]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.color === st.palette)));
+    $$('[data-copy]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.copy === st.copy)));
+    $$('[data-cta]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.cta) === st.ctas)));
+    $$('[data-state]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.state) === st.stateNote)));
+    $('#nut-nheo').setAttribute('aria-pressed', String(st.squint));
+    const isClean = nonGrayCount === 0 && isReal && st.ctas === 1 && ratio >= 4.5 && st.height >= 44 && st.stateNote === 1;
+    $('#mau-chuan').setAttribute('aria-pressed', String(isClean));
+    $('#mau-hong').setAttribute('aria-pressed', String(isFull && !isReal && st.ctas === 3));
+
+    // Metrics
+    const setM = (id, text, ok) => {
+      const el = $(id);
+      el.textContent = text;
+      el.className = 'chi-so-gt ' + (ok ? 'dat' : 'loi');
+    };
+    setM('#m-colors', fmt(nonGrayCount), nonGrayCount === 0);
+    setM('#m-contrast', fmt(ratio, 1) + ':1', ratio >= 4.5);
+    setM('#m-ctas', fmt(st.ctas), st.ctas === 1);
+    setM('#m-copy', isReal ? UX.t('Real', 'Chữ thật') : 'Lorem', isReal);
+    setM('#m-height', fmt(st.height) + ' px', st.height >= 44);
+
+    // Simulated review feedback
+    const fb = $('#hop-nhan-xet');
+    const issues = [];
+    if (nonGrayCount > 0) issues.push(isFull
+      ? UX.t('Team gets distracted: "Change the blue to teal and soften the yellow box."', 'Cả nhóm lệch hướng: "Đổi màu xanh sang xanh ngọc đi, hộp vàng hơi chói."')
+      : UX.t('Team gets distracted: "Change the blue button to teal and lighten the navy heading."', 'Cả nhóm lệch hướng: "Đổi nút xanh sang xanh ngọc đi, tiêu đề hơi đậm."'));
+    if (!isReal) issues.push(UX.t('Hidden layout risk: "What goes in this Latin block? Will the Vietnamese button wrap?"', 'Che lỗi bố cục: "Đoạn chữ Latin này ghi gì? Nhãn tiếng Việt có bị rớt dòng không?"'));
+    if (st.ctas > 1) issues.push(UX.t('Priority clash: "Which of these solid buttons is the main action?"', 'Tranh trọng tâm: "Trong mấy nút tô đậm kia, nút nào là hành động chính?"'));
+    if (ratio < 4.5) issues.push(UX.t('Readability issue: secondary text fails WCAG AA (4.5:1) on the summary card.', 'Khó đọc: chữ phụ không đạt tương phản WCAG AA (4,5:1) trên nền thẻ tóm tắt.'));
+    if (st.height < 44) issues.push(UX.t('Cramped target: buttons under 44 px feel tight on phones.', 'Vùng bấm hẹp: nút thấp hơn 44 px sẽ chật khi mở trên điện thoại.'));
+    if (!st.stateNote) issues.push(UX.t('Missing state: nobody noted what happens when a coupon code fails.', 'Thiếu trạng thái: chưa ai ghi chú chuyện gì xảy ra khi mã giảm giá lỗi.'));
+
+    if (issues.length === 0) {
+      fb.className = 'ket nhan-xet';
+      fb.textContent = UX.t(
+        'Structure-focused review: "Hierarchy is clear. Let us add a final total row after the coupon input and check the expired-code message before adding brand color."',
+        'Buổi góp ý đi đúng cấu trúc: "Phân cấp đã rõ. Thêm dòng tổng phải trả sau ô mã giảm giá và rà lại câu báo mã hết hạn rồi hãy lên màu."'
+      );
+    } else {
+      fb.className = 'ket hong nhan-xet';
+      fb.textContent = issues[0] + (issues.length > 1 ? ' (' + fmt(issues.length) + ' ' + UX.t('issues detected)', 'vấn đề đang bật)') : '');
+    }
+  }
+
+  $('#mau-hong').addEventListener('click', () => {
+    Object.assign(st, { palette: 'full', copy: 'lorem', ctas: 3, gray: 154, height: 30, stateNote: 0 });
+    $('#r-gray').value = String(st.gray);
+    $('#r-height').value = String(st.height);
+    renderInspector();
+  });
+  $('#mau-chuan').addEventListener('click', () => {
+    Object.assign(st, { palette: 'gray', copy: 'real', ctas: 1, gray: 89, height: 44, stateNote: 1 });
+    $('#r-gray').value = String(st.gray);
+    $('#r-height').value = String(st.height);
+    renderInspector();
+  });
+  $('#nut-nheo').addEventListener('click', () => { st.squint = !st.squint; renderInspector(); });
+  $$('[data-color]').forEach((b) => b.addEventListener('click', () => { st.palette = b.dataset.color; renderInspector(); }));
+  $$('[data-copy]').forEach((b) => b.addEventListener('click', () => { st.copy = b.dataset.copy; renderInspector(); }));
+  $$('[data-cta]').forEach((b) => b.addEventListener('click', () => { st.ctas = Number(b.dataset.cta); renderInspector(); }));
+  $$('[data-state]').forEach((b) => b.addEventListener('click', () => { st.stateNote = Number(b.dataset.state); renderInspector(); }));
+  $('#r-gray').addEventListener('input', (e) => { st.gray = Number(e.target.value); renderInspector(); });
+  $('#r-height').addEventListener('input', (e) => { st.height = Number(e.target.value); renderInspector(); });
+
+  // --- Section 2: Crazy 8s Board ---
+  const PATTERNS = [
+    ['', 'Choose layout pattern...', 'Chọn kiểu bố cục...'],
+    ['single', 'Single vertical column', 'Một cột dọc đơn giản'],
+    ['split', 'Two-column split summary', 'Chia hai cột kèm tóm tắt'],
+    ['sticky', 'Sticky bottom total bar', 'Thanh tổng tiền ghim đáy'],
+    ['stepper', 'Two-step checkout flow', 'Tách hai bước xác nhận'],
+    ['expand', 'Expandable coupon row', 'Ô mã giảm giá mở rộng'],
+    ['checklist', 'Checklist before confirm', 'Danh sách kiểm trước khi mua'],
+    ['drawer', 'Focused card + syllabus drawer', 'Thẻ tập trung + ngăn đề cương'],
+    ['minimal', 'Minimal price + one button', 'Tối giản giá + một nút chính']
+  ];
+  const c8 = { running: false, demoFast: false, panel: 0, secLeft: 60, timer: null, slots: Array.from({ length: 8 }, () => ({ pat: '', note: '' })) };
+
+  function buildC8Grid() {
+    const grid = $('#luoi-c8');
+    grid.innerHTML = '';
+    c8.slots.forEach((slot, i) => {
+      const box = document.createElement('div');
+      box.className = 'o-8' + (c8.running && c8.panel === i ? ' dang-ve' : '');
+      box.id = 'c8-o-' + i;
+      const head = document.createElement('div');
+      head.className = 'o-8-dau';
+      head.innerHTML = '<strong>#' + fmt(i + 1) + '</strong><span>' + (i < 3 ? UX.t('Obvious', 'Quen tay') : UX.t('Fresh idea', 'Ý tưởng mới')) + '</span>';
+      const sel = document.createElement('select');
+      sel.setAttribute('aria-label', UX.t('Panel ' + (i + 1) + ' layout pattern', 'Kiểu bố cục ô ' + (i + 1)));
+      PATTERNS.forEach(([val, en, vi]) => {
+        const opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = UX.t(en, vi);
+        if (val === slot.pat) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener('change', () => { slot.pat = sel.value; updateC8Stats(); });
+
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.value = slot.note;
+      inp.placeholder = UX.t('1-line sketch note...', 'Ghi chú 1 dòng...');
+      inp.setAttribute('aria-label', UX.t('Panel ' + (i + 1) + ' note', 'Ghi chú ô ' + (i + 1)));
+      inp.addEventListener('input', () => { slot.note = inp.value; updateC8Stats(); });
+
+      box.append(head, sel, inp);
+      grid.appendChild(box);
+    });
+    updateC8Stats();
+  }
+
+  function updateC8Stats() {
+    const filled = c8.slots.filter((s) => s.pat !== '').length;
+    const uniq = new Set(c8.slots.map((s) => s.pat).filter(Boolean)).size;
+    $('#c8-cur').textContent = fmt(c8.panel + 1) + ' / ' + fmt(8);
+    $('#c8-clock').textContent = fmt(c8.secLeft) + ' s';
+    $('#c8-uniq').textContent = fmt(uniq) + ' / ' + fmt(8);
+    $('#c8-start').textContent = c8.running
+      ? UX.t('Pause', 'Tạm dừng')
+      : (c8.panel === 7 && c8.secLeft === 0 ? UX.t('Start new round', 'Chạy vòng mới') : UX.t('Start round', 'Bắt đầu'));
+    const paceSec = c8.demoFast ? 10 : 60;
+    $('#c8-pace').textContent = UX.t('Pace: ' + fmt(paceSec) + ' s / panel', 'Nhịp: ' + fmt(paceSec) + ' giây / ô');
+    $('#c8-pace').setAttribute('aria-pressed', String(c8.demoFast));
+
+    c8.slots.forEach((_, i) => {
+      const el = $('#c8-o-' + i);
+      if (el) el.classList.toggle('dang-ve', c8.running && c8.panel === i);
+    });
+
+    const msg = $('#c8-ket');
+    if (filled === 0) {
+      msg.className = 'ket luu-y nhan-xet';
+      msg.textContent = UX.t('Pick a layout pattern in each panel (or press Start) to practice diverging past your first idea.', 'Chọn kiểu bố cục cho từng ô (hoặc bấm Bắt đầu) để luyện tách khỏi ý tưởng đầu tiên.');
+    } else if (filled >= 4 && uniq <= 2) {
+      msg.className = 'ket hong nhan-xet';
+      msg.textContent = UX.t('You reused the same structure across ' + fmt(filled) + ' panels. Force panels 4 to 8 into different patterns.', 'Bạn đang lặp cùng một cấu trúc qua ' + fmt(filled) + ' ô. Hãy ép ô 4 tới ô 8 thử kiểu khác hẳn.');
+    } else if (uniq >= 6) {
+      msg.className = 'ket nhan-xet';
+      msg.textContent = UX.t('Strong exploration: ' + fmt(uniq) + ' distinct structures recorded. Circle the clearest one to turn into a grayscale wireframe.', 'Khám phá tốt: đã có ' + fmt(uniq) + ' cấu trúc khác nhau. Khoanh tròn phương án rõ nhất để dựng wireframe xám.');
+    } else {
+      msg.className = 'ket luu-y nhan-xet';
+      msg.textContent = UX.t(fmt(filled) + ' of 8 panels filled (' + fmt(uniq) + ' distinct). Keep pushing to reach at least 6 distinct structures.', 'Đã điền ' + fmt(filled) + '/8 ô (' + fmt(uniq) + ' kiểu khác nhau). Cố đạt ít nhất 6 cấu trúc khác nhau.');
+    }
+  }
+
+  function stopC8() {
+    c8.running = false;
+    if (c8.timer) { clearInterval(c8.timer); c8.timer = null; }
+  }
+
+  $('#c8-start').addEventListener('click', () => {
+    if (c8.running) { stopC8(); updateC8Stats(); return; }
+    if (c8.panel === 7 && c8.secLeft === 0) {
+      c8.panel = 0;
+      c8.secLeft = c8.demoFast ? 10 : 60;
+    }
+    c8.running = true;
+    c8.timer = setInterval(() => {
+      c8.secLeft -= 1;
+      if (c8.secLeft <= 0) {
+        if (c8.panel < 7) {
+          c8.panel += 1;
+          c8.secLeft = c8.demoFast ? 10 : 60;
+        } else {
+          stopC8();
+          c8.secLeft = 0;
+        }
+      }
+      updateC8Stats();
+    }, 1000);
+    updateC8Stats();
+  });
+
+  $('#c8-reset').addEventListener('click', () => {
+    stopC8();
+    c8.panel = 0;
+    c8.secLeft = c8.demoFast ? 10 : 60;
+    c8.slots.forEach((s) => { s.pat = ''; s.note = ''; });
+    buildC8Grid();
+  });
+
+  $('#c8-pace').addEventListener('click', () => {
+    stopC8();
+    c8.demoFast = !c8.demoFast;
+    c8.secLeft = c8.demoFast ? 10 : 60;
+    updateC8Stats();
+  });
+
+  // --- Section 3: Graded Challenge ---
+  const ch = { color: 'brand', copy: 'lorem', cta: 3, gray: 154, height: 30, graded: false };
+
+  function renderChallenge() {
+    const hex = grayHex(ch.gray);
+    const isGray = ch.color === 'gray';
+    const isReal = ch.copy === 'real';
+    const box = $('#ch-preview');
+    const used = new Set();
+
+    const previewBg = isGray ? '#ffffff' : '#f0f9ff';
+    const ink = isGray ? '#1a1a1a' : '#1e3a8a';
+    const boxBg = isGray ? '#f2f2f2' : '#fef3c7';
+    [previewBg, ink, boxBg, hex].forEach((c) => used.add(c));
+    const ratio = contrastRatio(hex, boxBg);
+
+    box.style.backgroundColor = previewBg;
+    box.style.color = ink;
+    $('#ch-box').style.backgroundColor = boxBg;
+    $('#ch-meta').style.color = hex;
+    $('#ch-file-label').style.color = hex;
+
+    $('#ch-brand').textContent = isReal ? UX.t('Course Portal', 'Cổng nộp bài') : 'AppName';
+    $('#ch-step').textContent = isReal ? UX.t('Due: 23:59 Sunday', 'Hạn: 23:59 Chủ nhật') : 'Meta info';
+    $('#ch-title').textContent = isReal ? UX.t('Submit Chapter 4 Wireframe', 'Nộp bài Wireframe Chương 4') : 'Lorem ipsum dolor';
+    $('#ch-meta').textContent = isReal ? UX.t('Upload PDF or share your read-only wireframe link.', 'Tải lên PDF hoặc dán đường dẫn chỉ đọc của wireframe.') : 'Sed do eiusmod tempor incididunt ut labore.';
+    $('#ch-file-label').textContent = isReal ? UX.t('Selected file', 'Tệp đã chọn') : 'Row item';
+    $('#ch-file-val').textContent = isReal ? 'checkout-wireframe.pdf (420 KB)' : 'placeholder.bin';
+
+    const b1 = $('#ch-b1'), b2 = $('#ch-b2'), b3 = $('#ch-b3');
+    b1.textContent = isReal ? UX.t('Submit assignment', 'Nộp bài ngay') : 'Click here';
+    b2.textContent = isReal ? UX.t('Save draft', 'Lưu nháp') : 'Action B';
+    b3.textContent = isReal ? UX.t('Cancel', 'Huỷ') : 'Action C';
+
+    const hPx = ch.height + 'px';
+    [b1, b2, b3].forEach((b, i) => {
+      b.style.minHeight = hPx;
+      b.style.height = hPx;
+      const primary = i < ch.cta;
+      if (primary) {
+        const bg = isGray ? '#1a1a1a' : (i === 0 ? '#2563eb' : (i === 1 ? '#ea580c' : '#15803d'));
+        b.style.backgroundColor = bg;
+        b.style.borderColor = bg;
+        b.style.color = '#ffffff';
+        used.add(bg);
+      } else {
+        const border = isGray ? '#595959' : '#2563eb';
+        const fg = isGray ? '#1a1a1a' : '#1e3a8a';
+        b.style.backgroundColor = '#ffffff';
+        b.style.borderColor = border;
+        b.style.color = fg;
+        used.add(border);
+        used.add(fg);
+      }
+    });
+
+    const chNonGray = [...used].filter((h) => !isPureGrayHex(h)).length;
+
+    $('#ch-gray-val').textContent = hex + ' (' + fmt(ratio, 1) + ':1)';
+    $('#ch-height-val').textContent = fmt(ch.height) + ' px';
+    $$('[data-ch-color]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.chColor === ch.color)));
+    $$('[data-ch-copy]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.chCopy === ch.copy)));
+    $$('[data-ch-cta]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.chCta) === ch.cta)));
+
+    const res = $('#ch-result');
+    const list = $('#ch-list');
+    if (!ch.graded) {
+      res.className = 'ket luu-y nhan-xet';
+      res.textContent = UX.t('Adjust all five controls on the right, then click "Check my wireframe".', 'Chỉnh cả năm mục bên phải rồi bấm "Chấm bài".');
+      list.innerHTML = '';
+      return;
+    }
+
+    const rules = [
+      { ok: chNonGray === 0, en: '0 brand colors (strict grayscale)', vi: '0 màu thương hiệu (chỉ thang xám)', val: fmt(chNonGray) },
+      { ok: isReal, en: 'Real copy, 0 Lorem ipsum', vi: 'Chữ thật, 0 dòng Lorem ipsum', val: isReal ? UX.t('Real', 'Chữ thật') : 'Lorem' },
+      { ok: ch.cta === 1, en: 'Exactly 1 primary CTA', vi: 'Đúng 1 nút CTA chính', val: fmt(ch.cta) },
+      { ok: ratio >= 4.5, en: 'Secondary text contrast >= 4.5:1 (AA)', vi: 'Tương phản chữ phụ >= 4,5:1 (AA)', val: fmt(ratio, 1) + ':1' },
+      { ok: ch.height >= 44, en: 'Control height >= 44 px', vi: 'Chiều cao nút >= 44 px', val: fmt(ch.height) + ' px' }
+    ];
+    const score = rules.filter((r) => r.ok).length;
+    res.className = 'ket ' + (score === 5 ? '' : 'hong ') + 'nhan-xet';
+    res.textContent = score === 5
+      ? UX.t('Passed (5 / 5): this wireframe is ready for a structure-first team review.', 'Đạt (5 / 5): wireframe này đã sẵn sàng cho buổi góp ý cấu trúc.')
+      : UX.t('Score: ' + fmt(score) + ' / 5. Fix the failing items below and check again.', 'Điểm: ' + fmt(score) + ' / 5. Sửa các mục chưa đạt bên dưới rồi chấm lại.');
+
+    list.innerHTML = rules.map((r) =>
+      '<li><span>' + UX.t(r.en, r.vi) + '</span><span class="' + (r.ok ? 'tt-dat' : 'tt-loi') + '">' +
+      r.val + ' · ' + (r.ok ? UX.t('PASS', 'ĐẠT') : UX.t('FAIL', 'CHƯA ĐẠT')) + '</span></li>'
+    ).join('');
+  }
+
+  $$('[data-ch-color]').forEach((b) => b.addEventListener('click', () => { ch.color = b.dataset.chColor; renderChallenge(); }));
+  $$('[data-ch-copy]').forEach((b) => b.addEventListener('click', () => { ch.copy = b.dataset.chCopy; renderChallenge(); }));
+  $$('[data-ch-cta]').forEach((b) => b.addEventListener('click', () => { ch.cta = Number(b.dataset.chCta); renderChallenge(); }));
+  $('#ch-gray').addEventListener('input', (e) => { ch.gray = Number(e.target.value); renderChallenge(); });
+  $('#ch-height').addEventListener('input', (e) => { ch.height = Number(e.target.value); renderChallenge(); });
+  $('#ch-grade').addEventListener('click', () => { ch.graded = true; renderChallenge(); });
+  $('#ch-reset').addEventListener('click', () => {
+    Object.assign(ch, { color: 'brand', copy: 'lorem', cta: 3, gray: 154, height: 30, graded: false });
+    $('#ch-gray').value = String(ch.gray);
+    $('#ch-height').value = String(ch.height);
+    renderChallenge();
+  });
+
+  function renderAll() {
+    renderInspector();
+    buildC8Grid();
+    renderChallenge();
+  }
+  UX.khiDoiTieng(renderAll);
+  addEventListener('DOMContentLoaded', renderAll);
+})();
+</script>
+</body></html>

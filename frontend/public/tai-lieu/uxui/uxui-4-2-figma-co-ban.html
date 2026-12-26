@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.2 — Figma Auto Layout &amp; Constraints</title>
+<meta name="tieu-de-en" content="4.2 — Interactive Workbench: Figma Auto Layout and Constraints">
+<meta name="tieu-de-vi" content="4.2 — Xưởng mô phỏng: Figma Auto Layout và Constraint">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.bar-top{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);justify-content:space-between;align-items:center;padding-bottom:var(--s4);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+.btn-row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.slider-row{display:grid;grid-template-columns:1fr auto;gap:var(--s3) var(--s4);align-items:center;margin-bottom:var(--s4)}
+.slider-wrap{display:grid;gap:var(--s1)}
+.slider-head{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--c1);color:var(--phu)}
+.stage-wrap{overflow-x:auto;padding:var(--s4) 2px var(--s3);border-top:1px solid var(--ke);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+.frame-label{font-family:var(--mono);font-size:13px;color:var(--phu);margin-bottom:var(--s2);display:flex;justify-content:space-between;gap:var(--s3);max-width:100%}
+.figma-frame{position:relative;outline:1px dashed var(--nhan);border-radius:var(--bo);background:var(--nen);transition:width 120ms ease-out;min-height:80px}
+.figma-frame.is-bad{outline-color:var(--canh)}
+.al-card{display:flex;align-items:center;box-sizing:border-box;width:100%}
+.al-card.mode-group{display:block;position:relative;height:80px}
+.al-avatar{width:44px;height:44px;border-radius:999px;background:var(--nhan-nen);color:var(--nhan);display:grid;place-items:center;font-weight:700;font-size:14px;flex-shrink:0}
+.al-text{min-width:0}
+.al-title{font-weight:650;font-size:15px;line-height:1.3;margin:0;color:var(--chu)}
+.al-sub{font-size:13px;line-height:1.35;margin:2px 0 0;color:var(--phu)}
+.al-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:8px;background:var(--nhan);color:var(--mat);font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;box-sizing:border-box}
+.al-cta.clipped{background:var(--canh)}
+.al-overflow-mark{position:absolute;top:0;right:0;bottom:0;width:3px;background:var(--canh);pointer-events:none}
+.con-bar{position:relative;height:64px;width:100%;overflow:visible}
+.con-item{position:absolute;top:50%;transform:translateY(-50%);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;box-sizing:border-box;overflow:hidden;white-space:nowrap}
+.con-logo{height:36px;background:var(--nhan-nen);color:var(--nhan);border:1px solid var(--nhan)}
+.con-search{height:36px;background:var(--mat);color:var(--phu);border:1px solid var(--ke);justify-content:flex-start;padding:0 12px;font-weight:400}
+.con-close{height:44px;background:var(--ma);color:var(--chu);border:1px solid var(--ke)}
+.con-item.is-bad{border-color:var(--canh);background:var(--canh-nen);color:var(--canh)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:var(--s3) var(--s4);margin-bottom:var(--s4)}
+.metric-k{font-size:13px;color:var(--phu);display:block}
+.metric-v{font-size:var(--c3);font-variant-numeric:tabular-nums;font-weight:650;color:var(--chu)}
+.metric-v.ok{color:var(--nhan)}.metric-v.bad{color:var(--canh)}.metric-v.warn{color:var(--vang)}
+.ctrl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--s3) var(--s5);align-items:start;padding-top:var(--s4);border-top:1px solid var(--ke);margin-bottom:var(--s4)}
+.ctrl-group{display:grid;gap:var(--s1);align-content:start}
+.ctrl-group label,.ctrl-title{font-size:var(--c1);color:var(--phu);font-weight:500}
+.ctrl-group select{width:100%}
+.css-block{padding-top:var(--s4);border-top:1px solid var(--ke)}
+.css-block h3{margin:0 0 var(--s2);font-size:var(--c2)}
+.css-block pre{margin:0}
+.hidden{display:none!important}
+.check-list{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s2)}
+.check-list li{display:flex;justify-content:space-between;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--ke);font-size:var(--c1)}
+.tag{font-family:var(--mono);font-size:13px;font-weight:650;white-space:nowrap}
+.tag.ok{color:var(--nhan)}.tag.bad{color:var(--canh)}
+.mb4{margin-bottom:var(--s4)}.mt4{margin-top:var(--s4)}
+@media (max-width:640px){.slider-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-2-figma-co-ban"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+<h1><span data-en>Figma Auto Layout and Constraints Workbench</span><span data-vi>Xưởng mô phỏng Auto Layout và Constraint</span></h1>
+<p class="phu"><span data-en>Resize the frame, toggle Broken vs. Fixed states, inspect real pixel math and CSS output, then pass the setup check below.</span><span data-vi>Kéo chiều rộng Frame, so sánh trạng thái Hỏng và Đã sửa, xem số đo pixel thật cùng mã CSS tương ứng, rồi vượt qua bài kiểm tra bên dưới.</span></p>
+
+<section class="san" aria-labelledby="wb-heading">
+  <h2 id="wb-heading" class="hidden"><span data-en>Interactive Workbench</span><span data-vi>Xưởng tương tác</span></h2>
+  <div class="bar-top">
+    <div class="btn-row" role="tablist" aria-label="Workbench mode">
+      <button id="tab-al" type="button" role="tab" aria-selected="true" aria-pressed="true"><span data-en>1. Auto Layout (Flexbox)</span><span data-vi>1. Auto Layout (Flexbox)</span></button>
+      <button id="tab-con" type="button" role="tab" aria-selected="false" aria-pressed="false"><span data-en>2. Constraints (Pinning)</span><span data-vi>2. Constraint (Ghim mép)</span></button>
+    </div>
+    <div class="btn-row">
+      <button id="preset-broken" type="button"><span data-en>Load Broken</span><span data-vi>Nạp bản hỏng</span></button>
+      <button id="preset-scale" type="button" class="hidden"><span data-en>Load Scale Trap</span><span data-vi>Nạp bẫy Scale</span></button>
+      <button id="preset-fixed" type="button"><span data-en>Load Fixed</span><span data-vi>Nạp bản đã sửa</span></button>
+    </div>
+  </div>
+
+  <div class="slider-row">
+    <div class="slider-wrap">
+      <div class="slider-head">
+        <label for="frame-width"><span data-en>Parent Frame width</span><span data-vi>Chiều rộng Frame cha</span></label>
+        <span id="width-readout" class="so">640 px</span>
+      </div>
+      <input id="frame-width" type="range" min="320" max="800" step="2" value="640">
+    </div>
+    <div class="btn-row" aria-label="Quick widths">
+      <button type="button" class="w-preset" data-w="320">320</button>
+      <button type="button" class="w-preset" data-w="358">358</button>
+      <button type="button" class="w-preset" data-w="480">480</button>
+      <button type="button" class="w-preset" data-w="640">640</button>
+      <button type="button" class="w-preset" data-w="768">768</button>
+    </div>
+  </div>
+
+  <div id="status-banner" class="ket" role="status" aria-live="polite"></div>
+
+  <div class="stage-wrap">
+    <div class="frame-label">
+      <span id="frame-name">CourseCard / Auto Layout</span>
+      <span id="frame-dims" class="so">640 × 80 px</span>
+    </div>
+    <div id="stage-al" class="figma-frame">
+      <div id="al-card" class="al-card">
+        <div id="al-avatar" class="al-avatar">UX</div>
+        <div id="al-text" class="al-text">
+          <p class="al-title"><span data-en>Figma Auto Layout</span><span data-vi>Auto Layout trong Figma</span></p>
+          <p class="al-sub"><span data-en>Frames, gap, padding, Fill and Hug</span><span data-vi>Frame, gap, padding, Fill và Hug</span></p>
+        </div>
+        <div id="al-cta" class="al-cta">Enroll now</div>
+      </div>
+      <div id="al-overflow-mark" class="al-overflow-mark hidden"></div>
+    </div>
+
+    <div id="stage-con" class="figma-frame hidden">
+      <div id="con-bar" class="con-bar">
+        <div id="con-logo" class="con-item con-logo">CT</div>
+        <div id="con-search" class="con-item con-search"><span data-en>Search lessons...</span><span data-vi>Tìm bài học...</span></div>
+        <div id="con-close" class="con-item con-close" aria-label="Close">X</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="metrics-row" class="metrics"></div>
+
+  <div id="controls-al" class="ctrl-grid">
+    <div class="ctrl-group">
+      <label for="al-flow"><span data-en>Container mode</span><span data-vi>Kiểu khung chứa</span></label>
+      <select id="al-flow">
+        <option value="row">Auto Layout: Row</option>
+        <option value="column">Auto Layout: Column</option>
+        <option value="group">Group (no Auto Layout)</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <label for="al-text-mode"><span data-en>Text block resizing</span><span data-vi>Cỡ khối chữ</span></label>
+      <select id="al-text-mode">
+        <option value="fixed">Fixed (320 px)</option>
+        <option value="hug">Hug contents (210 px)</option>
+        <option value="fill">Fill container (min 140 px)</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <label for="al-cta-mode"><span data-en>Button resizing</span><span data-vi>Cỡ nút bấm</span></label>
+      <select id="al-cta-mode">
+        <option value="fixed">Fixed (120 px)</option>
+        <option value="hug">Hug contents</option>
+        <option value="fill">Fill container</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <label for="al-wrap"><span data-en>Wrap (flex-wrap)</span><span data-vi>Xuống dòng (Wrap)</span></label>
+      <select id="al-wrap">
+        <option value="off">Off (nowrap)</option>
+        <option value="on">On (wrap)</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <label for="al-pad"><span data-en>Padding</span><span data-vi>Đệm trong (Padding)</span></label>
+      <select id="al-pad">
+        <option value="0">0 px</option>
+        <option value="12">12 px</option>
+        <option value="16" selected>16 px</option>
+        <option value="24">24 px</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <label for="al-gap"><span data-en>Gap</span><span data-vi>Khoảng cách (Gap)</span></label>
+      <select id="al-gap">
+        <option value="0">0 px</option>
+        <option value="8">8 px</option>
+        <option value="12" selected>12 px</option>
+        <option value="16">16 px</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <label for="al-copy"><span data-en>Button label length</span><span data-vi>Độ dài chữ trên nút</span></label>
+      <select id="al-copy">
+        <option value="short">Short (84 px)</option>
+        <option value="normal" selected>Normal (112 px)</option>
+        <option value="long">Long (176 px)</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="controls-con" class="ctrl-grid hidden">
+    <div class="ctrl-group">
+      <label for="con-logo-sel"><span data-en>Logo (36 × 36) constraint</span><span data-vi>Constraint của Logo (36 × 36)</span></label>
+      <select id="con-logo-sel">
+        <option value="left">Left</option>
+        <option value="right">Right</option>
+        <option value="left-right">Left &amp; Right</option>
+        <option value="center">Center</option>
+        <option value="scale">Scale</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <label for="con-search-sel"><span data-en>Search box constraint</span><span data-vi>Constraint của ô tìm kiếm</span></label>
+      <select id="con-search-sel">
+        <option value="left">Left</option>
+        <option value="right">Right</option>
+        <option value="left-right">Left &amp; Right</option>
+        <option value="center">Center</option>
+        <option value="scale">Scale</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <label for="con-close-sel"><span data-en>Close button (44 × 44) constraint</span><span data-vi>Constraint của nút đóng (44 × 44)</span></label>
+      <select id="con-close-sel">
+        <option value="left">Left</option>
+        <option value="right">Right</option>
+        <option value="left-right">Left &amp; Right</option>
+        <option value="center">Center</option>
+        <option value="scale">Scale</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="con-table-wrap" class="cuon hidden mb4">
+    <table>
+      <thead>
+        <tr>
+          <th><span data-en>Layer</span><span data-vi>Lớp</span></th>
+          <th><span data-en>Constraint</span><span data-vi>Constraint</span></th>
+          <th><span data-en>Left x</span><span data-vi>Toạ độ x</span></th>
+          <th><span data-en>Width</span><span data-vi>Bề rộng</span></th>
+          <th><span data-en>Right gap</span><span data-vi>Cách mép phải</span></th>
+        </tr>
+      </thead>
+      <tbody id="con-tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="css-block">
+    <h3><span data-en>Equivalent CSS generated from your Figma settings</span><span data-vi>Mã CSS tương đương từ thiết lập Figma của bạn</span></h3>
+    <pre><code id="css-out"></code></pre>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="ch-heading">
+  <h2 id="ch-heading"><span data-en>Setup Challenge: make both layouts pass every viewport</span><span data-vi>Thử thách cấu hình: làm cả hai bố cục đạt mọi kích thước</span></h2>
+  <p><span data-en>Configure Mode 1 (Auto Layout) and Mode 2 (Constraints) above, then click Check. The grader tests your Auto Layout card at 640, 358, and 320 px (including a long 176 px button label), and tests your Constraints top bar at 320, 390, and 768 px.</span><span data-vi>Tự chỉnh chế độ 1 (Auto Layout) và chế độ 2 (Constraint) ở trên rồi bấm Kiểm tra. Máy chấm sẽ chạy thử thẻ Auto Layout ở 640, 358 và 320 px (kèm nhãn nút dài 176 px), và chạy thử thanh Constraint ở 320, 390 và 768 px.</span></p>
+  <div class="btn-row">
+    <button id="run-check" type="button" class="chinh"><span data-en>Check my setup</span><span data-vi>Kiểm tra cấu hình</span></button>
+    <button id="jump-al" type="button"><span data-en>Edit Auto Layout</span><span data-vi>Sửa Auto Layout</span></button>
+    <button id="jump-con" type="button"><span data-en>Edit Constraints</span><span data-vi>Sửa Constraint</span></button>
+  </div>
+  <div id="check-summary" class="ket hidden mt4" role="status" aria-live="polite"></div>
+  <ul id="check-list" class="check-list"></ul>
+</section>
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const fmt = (n, d = 0) => Number(n).toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
+
+  const COPY_WIDTHS = { short: 84, normal: 112, long: 176 };
+  const COPY_LABELS = {
+    short: ['Enroll', 'Học'],
+    normal: ['Enroll now', 'Đăng ký học'],
+    long: ['Enroll in course', 'Đăng ký khoá học']
+  };
+  const CON_BASE = 390;
+  const CON_LAYERS = [
+    { key: 'logo', en: 'Logo', vi: 'Logo', x: 16, w: 36 },
+    { key: 'search', en: 'Search box', vi: 'Ô tìm kiếm', x: 68, w: 246 },
+    { key: 'close', en: 'Close button', vi: 'Nút đóng', x: 330, w: 44 }
+  ];
+
+  const state = {
+    mode: 'al',
+    width: 358,
+    al: { flow: 'row', textMode: 'fixed', ctaMode: 'fixed', wrap: 'off', pad: 16, gap: 12, copy: 'normal' },
+    con: { logo: 'left', search: 'left', close: 'left' },
+    checkedOnce: false
+  };
+
+  function solveAutoLayout(cfg, containerW, overrideCopyW) {
+    const pad = cfg.pad;
+    const gap = cfg.gap;
+    const inner = Math.max(0, containerW - pad * 2);
+    const labelW = overrideCopyW ?? COPY_WIDTHS[cfg.copy];
+    const avatarW = 44;
+
+    if (cfg.flow === 'group') {
+      const ratio = containerW / 640;
+      const aW = Math.round(avatarW * ratio);
+      const tW = Math.round(320 * ratio);
+      const cW = Math.round(120 * ratio);
+      const clipped = cW < labelW;
+      const distorted = aW !== 44;
+      return { inner, lines: 1, widths: [aW, tW, cW], overflow: 0, clipped, distorted, labelW };
+    }
+
+    const ctaIntrinsic = cfg.ctaMode === 'fixed' ? 120 : labelW;
+    const textIntrinsic = cfg.textMode === 'fixed' ? 320 : (cfg.textMode === 'hug' ? 210 : 140);
+
+    if (cfg.flow === 'column') {
+      const aW = avatarW;
+      const tW = cfg.textMode === 'fill' ? inner : textIntrinsic;
+      const cW = cfg.ctaMode === 'fill' ? inner : ctaIntrinsic;
+      const maxChild = Math.max(aW, tW, cW);
+      const overflow = Math.max(0, maxChild - inner);
+      const clipped = cW < labelW;
+      return { inner, lines: 3, widths: [aW, tW, cW], overflow, clipped, distorted: false, labelW };
+    }
+
+    // Row mode (matches chay/1-autolayout-math.mjs)
+    const items = [
+      { mode: 'fixed', width: avatarW, minWidth: avatarW },
+      { mode: cfg.textMode, width: textIntrinsic, minWidth: 140 },
+      { mode: cfg.ctaMode, width: ctaIntrinsic, minWidth: labelW }
+    ];
+
+    function distributeRow(rowItems) {
+      const rGaps = gap * Math.max(0, rowItems.length - 1);
+      const rFills = rowItems.filter((i) => i.mode === 'fill');
+      const baseSum = rowItems.reduce((s, i) => s + (i.mode === 'fill' ? i.minWidth : i.width), 0) + rGaps;
+      const free = Math.max(0, inner - baseSum);
+      const baseExtra = rFills.length ? Math.floor(free / rFills.length) : 0;
+      let remPx = rFills.length ? free - baseExtra * rFills.length : 0;
+      const rowWidths = [];
+      let used = rGaps;
+      for (const i of rowItems) {
+        let w;
+        if (i.mode === 'fill') {
+          const bonus = remPx > 0 ? 1 : 0;
+          if (remPx > 0) remPx--;
+          w = i.minWidth + baseExtra + bonus;
+        } else {
+          w = i.width;
+        }
+        rowWidths.push(w);
+        used += w;
+      }
+      return { widths: rowWidths, overflow: Math.max(0, used - inner) };
+    }
+
+    const wrap = cfg.wrap === 'on';
+    if (!wrap) {
+      const res = distributeRow(items);
+      const clipped = res.widths[2] < labelW;
+      return { inner, lines: 1, widths: res.widths, overflow: res.overflow, clipped, distorted: false, labelW };
+    }
+
+    const rows = [];
+    let row = [];
+    let rowMin = 0;
+    for (const item of items) {
+      const need = item.mode === 'fill' ? item.minWidth : item.width;
+      const extraGap = row.length ? gap : 0;
+      if (row.length && rowMin + extraGap + need > inner) {
+        rows.push(row);
+        row = [item];
+        rowMin = need;
+      } else {
+        row.push(item);
+        rowMin += extraGap + need;
+      }
+    }
+    if (row.length) rows.push(row);
+
+    let maxOverflow = 0;
+    const widths = [];
+    for (const r of rows) {
+      const res = distributeRow(r);
+      widths.push(...res.widths);
+      maxOverflow = Math.max(maxOverflow, res.overflow);
+    }
+    const clipped = widths[2] < labelW;
+    return { inner, lines: rows.length, widths, overflow: maxOverflow, clipped, distorted: false, labelW };
+  }
+
+  function applyConstraint(layer, mode, toW) {
+    const rightMargin = CON_BASE - (layer.x + layer.w);
+    const centerOffset = (layer.x + layer.w / 2) - CON_BASE / 2;
+    if (mode === 'left') return { x: layer.x, w: layer.w };
+    if (mode === 'right') return { x: toW - rightMargin - layer.w, w: layer.w };
+    if (mode === 'left-right') return { x: layer.x, w: Math.max(0, toW - layer.x - rightMargin) };
+    if (mode === 'center') return { x: Math.round(toW / 2 + centerOffset - layer.w / 2), w: layer.w };
+    const ratio = toW / CON_BASE;
+    return { x: Math.round(layer.x * ratio), w: Math.round(layer.w * ratio) };
+  }
+
+  function solveConstraints(cfg, toW) {
+    const out = CON_LAYERS.map((l) => {
+      const m = cfg[l.key];
+      const r = applyConstraint(l, m, toW);
+      return { ...l, mode: m, rx: r.x, rw: r.w, rightGap: toW - (r.x + r.w) };
+    });
+    let overlaps = 0;
+    for (let i = 0; i < out.length; i++) {
+      for (let j = i + 1; j < out.length; j++) {
+        const a = out[i], b = out[j];
+        if (a.rx < b.rx + b.rw && b.rx < a.rx + a.rw) overlaps++;
+      }
+    }
+    const outOfBounds = out.some((it) => it.rx < 0 || it.rx + it.rw > toW);
+    const distorted = out[0].rw !== 36 || out[2].rw !== 44;
+    const rightDrift = Math.abs(out[2].rightGap - 16);
+    const leftDrift = Math.abs(out[0].rx - 16);
+    const searchGapL = out[1].rx - (out[0].rx + out[0].rw);
+    const searchGapR = out[2].rx - (out[1].rx + out[1].rw);
+    return { items: out, overlaps, outOfBounds, distorted, rightDrift, leftDrift, searchGapL, searchGapR };
+  }
+
+  function buildAutoLayoutCSS(cfg) {
+    if (cfg.flow === 'group') {
+      return `/* Group has no CSS layout equivalent: resizing scales children along the resized axis and can distort them */\n.group-scaled { transform: scaleX(${(state.width / 640).toFixed(2)}); }`;
+    }
+    const isCol = cfg.flow === 'column';
+    const dir = isCol ? 'column' : 'row';
+    const wrapLine = isCol ? '' : `\n  flex-wrap: ${cfg.wrap === 'on' ? 'wrap' : 'nowrap'};`;
+    const avatarRule = isCol ? 'width: 44px; height: 44px; flex-shrink: 0;' : 'flex: 0 0 44px;';
+    const textRule = cfg.textMode === 'fill'
+      ? (isCol ? 'align-self: stretch;' : 'flex: 1 1 140px; min-width: 140px;')
+      : (cfg.textMode === 'hug'
+        ? (isCol ? 'width: fit-content;' : 'flex: 0 0 auto; width: fit-content;')
+        : (isCol ? 'width: 320px;' : 'flex: 0 0 320px; width: 320px;'));
+    const ctaRule = cfg.ctaMode === 'fill'
+      ? (isCol ? 'align-self: stretch;' : 'flex: 1 1 auto;')
+      : (cfg.ctaMode === 'hug'
+        ? (isCol ? 'width: fit-content;' : 'flex: 0 0 auto; width: fit-content;')
+        : (isCol ? 'width: 120px;' : 'flex: 0 0 120px; width: 120px;'));
+    return `.card {\n  display: flex;\n  flex-direction: ${dir};${wrapLine}\n  align-items: ${isCol ? 'flex-start' : 'center'};\n  padding: ${cfg.pad}px;\n  gap: ${cfg.gap}px;\n}\n.card .avatar { ${avatarRule} }\n.card .text   { ${textRule} }\n.card .cta    { ${ctaRule} min-height: 44px; }`;
+  }
+
+  function buildConstraintsCSS(cfg) {
+    const rule = (l) => {
+      const m = cfg[l.key];
+      const rm = CON_BASE - (l.x + l.w);
+      if (m === 'left') return `left: ${l.x}px; width: ${l.w}px;`;
+      if (m === 'right') return `right: ${rm}px; width: ${l.w}px;`;
+      if (m === 'left-right') return `left: ${l.x}px; right: ${rm}px;`;
+      if (m === 'center') {
+        const offset = (l.x + l.w / 2) - CON_BASE / 2;
+        const half = l.w / 2;
+        const sign = offset >= 0 ? '+' : '-';
+        return `left: calc(50% ${sign} ${Math.abs(offset)}px - ${half}px); width: ${l.w}px;`;
+      }
+      return `left: ${((l.x / CON_BASE) * 100).toFixed(1)}%; width: ${((l.w / CON_BASE) * 100).toFixed(1)}%; /* Scale */`;
+    };
+    return `.topbar { position: relative; height: 64px; }\n.topbar .logo   { position: absolute; ${rule(CON_LAYERS[0])} }\n.topbar .search { position: absolute; ${rule(CON_LAYERS[1])} }\n.topbar .close  { position: absolute; ${rule(CON_LAYERS[2])} }`;
+  }
+
+  function syncInputs() {
+    $('#frame-width').value = state.width;
+    $('#al-flow').value = state.al.flow;
+    $('#al-text-mode').value = state.al.textMode;
+    $('#al-cta-mode').value = state.al.ctaMode;
+    $('#al-wrap').value = state.al.wrap;
+    $('#al-pad').value = String(state.al.pad);
+    $('#al-gap').value = String(state.al.gap);
+    $('#al-copy').value = state.al.copy;
+    $('#al-wrap').disabled = state.al.flow !== 'row';
+    const isGroup = state.al.flow === 'group';
+    $('#al-text-mode').disabled = isGroup;
+    $('#al-cta-mode').disabled = isGroup;
+    $('#al-pad').disabled = isGroup;
+    $('#al-gap').disabled = isGroup;
+
+    $('#con-logo-sel').value = state.con.logo;
+    $('#con-search-sel').value = state.con.search;
+    $('#con-close-sel').value = state.con.close;
+
+    const isAL = state.mode === 'al';
+    $('#tab-al').setAttribute('aria-selected', String(isAL));
+    $('#tab-al').setAttribute('aria-pressed', String(isAL));
+    $('#tab-con').setAttribute('aria-selected', String(!isAL));
+    $('#tab-con').setAttribute('aria-pressed', String(!isAL));
+    $('#stage-al').classList.toggle('hidden', !isAL);
+    $('#stage-con').classList.toggle('hidden', isAL);
+    $('#controls-al').classList.toggle('hidden', !isAL);
+    $('#controls-con').classList.toggle('hidden', isAL);
+    $('#con-table-wrap').classList.toggle('hidden', isAL);
+    $('#preset-scale').classList.toggle('hidden', isAL);
+
+    document.querySelectorAll('.w-preset').forEach((b) => {
+      b.setAttribute('aria-pressed', String(Number(b.dataset.w) === state.width));
+    });
+  }
+
+  function render() {
+    syncInputs();
+    $('#width-readout').textContent = `${fmt(state.width)} px`;
+    const banner = $('#status-banner');
+    const metrics = $('#metrics-row');
+
+    if (state.mode === 'al') {
+      const r = solveAutoLayout(state.al, state.width);
+      const frame = $('#stage-al');
+      const card = $('#al-card');
+      const avatar = $('#al-avatar');
+      const text = $('#al-text');
+      const cta = $('#al-cta');
+      frame.style.width = `${state.width}px`;
+
+      cta.textContent = UX.t(COPY_LABELS[state.al.copy][0], COPY_LABELS[state.al.copy][1]);
+      cta.classList.toggle('clipped', r.clipped);
+
+      if (state.al.flow === 'group') {
+        card.className = 'al-card mode-group';
+        card.style.padding = '0';
+        card.style.gap = '0';
+        card.style.flexDirection = '';
+        card.style.flexWrap = '';
+        const ratio = state.width / 640;
+        avatar.style.cssText = `position:absolute;left:${Math.round(16 * ratio)}px;top:18px;width:${r.widths[0]}px;height:44px;`;
+        text.style.cssText = `position:absolute;left:${Math.round(72 * ratio)}px;top:18px;width:${r.widths[1]}px;overflow:hidden;`;
+        cta.style.cssText = `position:absolute;left:${Math.round(404 * ratio)}px;top:18px;width:${r.widths[2]}px;`;
+      } else {
+        card.className = 'al-card';
+        card.style.flexDirection = state.al.flow === 'column' ? 'column' : 'row';
+        card.style.flexWrap = state.al.flow === 'row' && state.al.wrap === 'on' ? 'wrap' : 'nowrap';
+        card.style.alignItems = state.al.flow === 'column' ? 'flex-start' : 'center';
+        card.style.padding = `${state.al.pad}px`;
+        card.style.gap = `${state.al.gap}px`;
+        avatar.style.cssText = `width:44px;height:44px;flex:0 0 44px;`;
+        text.style.cssText = `width:${r.widths[1]}px;flex:0 0 auto;`;
+        cta.style.cssText = `width:${r.widths[2]}px;flex:0 0 auto;`;
+      }
+
+      const isGroup = state.al.flow === 'group';
+      const hasProblem = isGroup || r.overflow > 0 || r.clipped || r.distorted;
+      frame.classList.toggle('is-bad', hasProblem);
+      $('#al-overflow-mark').classList.toggle('hidden', r.overflow === 0);
+
+      $('#frame-name').textContent = isGroup
+        ? UX.t('CourseCard / Group (not Auto Layout)', 'CourseCard / Group (không phải Auto Layout)')
+        : UX.t(`CourseCard / Auto Layout (${state.al.flow})`, `CourseCard / Auto Layout (${state.al.flow})`);
+      $('#frame-dims').textContent = `${fmt(state.width)} × ${fmt(Math.round(frame.offsetHeight || 80))} px`;
+
+      if (isGroup) {
+        banner.className = (r.distorted || r.clipped) ? 'ket hong' : 'ket luu-y';
+        if (r.distorted && r.clipped) {
+          banner.textContent = UX.t(
+            `Group scales children with the frame: the 44 px avatar distorted to ${fmt(r.widths[0])} px and the button changed to ${fmt(r.widths[2])} px, clipping the ${fmt(r.labelW)} px label. Switch to an Auto Layout Frame.`,
+            `Group kéo các lớp con co giãn theo khung: avatar 44 px bị méo thành ${fmt(r.widths[0])} px và nút đổi thành ${fmt(r.widths[2])} px, cắt nhãn ${fmt(r.labelW)} px. Hãy chuyển sang Auto Layout Frame.`
+          );
+        } else if (r.distorted) {
+          banner.textContent = UX.t(
+            `Group scales children with the frame: the 44 px avatar distorted to ${fmt(r.widths[0])} px wide. Switch to an Auto Layout Frame.`,
+            `Group kéo các lớp con co giãn theo khung: avatar 44 px bị méo thành ${fmt(r.widths[0])} px. Hãy chuyển sang Auto Layout Frame.`
+          );
+        } else if (r.clipped) {
+          banner.textContent = UX.t(
+            `Group has no Auto Layout or Hug: the button stays at ${fmt(r.widths[2])} px and clips the ${fmt(r.labelW)} px label. Switch to an Auto Layout Frame.`,
+            `Group không có Auto Layout hay Hug: nút giữ nguyên ${fmt(r.widths[2])} px và cắt nhãn ${fmt(r.labelW)} px. Hãy chuyển sang Auto Layout Frame.`
+          );
+        } else {
+          banner.textContent = UX.t(
+            `Group mode (no Auto Layout, padding, or Hug/Fill): layers only look intact at the 640 px starting width. Resize the frame or lengthen the button label to see them distort and clip. Switch to an Auto Layout Frame.`,
+            `Chế độ Group (không có Auto Layout, padding hay Hug/Fill): các lớp chỉ trông nguyên vẹn ở bề rộng gốc 640 px. Kéo đổi cỡ khung hoặc tăng độ dài nhãn nút sẽ thấy méo và cắt chữ. Hãy chuyển sang Auto Layout Frame.`
+          );
+        }
+      } else {
+        banner.className = hasProblem ? 'ket hong' : 'ket';
+        if (r.overflow > 0) {
+          banner.textContent = UX.t(
+            `Broken layout: children overflow the inner frame by +${fmt(r.overflow)} px. Set text to Fill and enable Wrap.`,
+            `Bố cục vỡ: các lớp con tràn khỏi khung trong +${fmt(r.overflow)} px. Hãy đặt khối chữ là Fill và bật Wrap.`
+          );
+        } else if (r.clipped) {
+          banner.textContent = UX.t(
+            `Button label clipped: button is Fixed at ${fmt(r.widths[2])} px, narrower than the ${fmt(r.labelW)} px label. Set button to Hug.`,
+            `Chữ trên nút bị cắt: nút đang Fixed ở ${fmt(r.widths[2])} px, hẹp hơn nhãn ${fmt(r.labelW)} px. Hãy đổi nút sang Hug.`
+          );
+        } else {
+          banner.textContent = UX.t(
+            `Clean Auto Layout: 0 px overflow across ${fmt(r.lines)} line(s); text adapts to ${fmt(r.widths[1])} px and button fits at ${fmt(r.widths[2])} px.`,
+            `Auto Layout gọn gàng: tràn 0 px trên ${fmt(r.lines)} dòng; khối chữ tự chỉnh còn ${fmt(r.widths[1])} px và nút vừa vặn ở ${fmt(r.widths[2])} px.`
+          );
+        }
+      }
+
+      metrics.innerHTML = [
+        [UX.t('Inner width', 'Bề rộng trong'), `${fmt(r.inner)} px`, ''],
+        [UX.t('Overflow', 'Độ tràn'), r.overflow > 0 ? `+${fmt(r.overflow)} px` : `0 px`, r.overflow > 0 ? 'bad' : 'ok'],
+        [UX.t('Lines / Rows', 'Số dòng'), `${fmt(r.lines)}`, ''],
+        [UX.t('Text / CTA width', 'Rộng chữ / nút'), `${fmt(r.widths[1])} / ${fmt(r.widths[2])} px`, r.clipped ? 'bad' : '']
+      ].map(([k, v, cls]) => `<div><span class="metric-k">${k}</span><span class="metric-v ${cls}">${v}</span></div>`).join('');
+
+      $('#css-out').textContent = buildAutoLayoutCSS(state.al);
+    } else {
+      const r = solveConstraints(state.con, state.width);
+      const frame = $('#stage-con');
+      frame.style.width = `${state.width}px`;
+
+      const modeName = (m) => ({ left: 'Left', right: 'Right', 'left-right': 'Left & Right', center: 'Center', scale: 'Scale' }[m] || m);
+      const isProperConfig = state.con.logo === 'left' && state.con.search === 'left-right' && state.con.close === 'right';
+      const searchGapBad = r.searchGapL !== 16 || r.searchGapR !== 16;
+
+      const els = [$('#con-logo'), $('#con-search'), $('#con-close')];
+      r.items.forEach((it, idx) => {
+        const el = els[idx];
+        el.style.left = `${it.rx}px`;
+        el.style.width = `${it.rw}px`;
+        const itemOob = it.rx < 0 || it.rx + it.rw > state.width;
+        const badItem = itemOob ||
+                        (idx === 0 && (it.rw !== 36 || it.rx !== 16)) ||
+                        (idx === 2 && (it.rw !== 44 || it.rightGap !== 16)) ||
+                        (idx === 1 && (r.overlaps > 0 || searchGapBad || it.rw < 120));
+        el.classList.toggle('is-bad', badItem);
+      });
+
+      const hasProblem = r.overlaps > 0 || r.outOfBounds || r.distorted || r.rightDrift > 0 || r.leftDrift > 0 || searchGapBad || r.items[1].rw < 140;
+      frame.classList.toggle('is-bad', hasProblem);
+      $('#frame-name').textContent = UX.t('TopBar / Regular Frame (base 390 px)', 'TopBar / Frame thường (gốc 390 px)');
+      $('#frame-dims').textContent = `${fmt(state.width)} × 64 px (${fmt(state.width / CON_BASE, 2)}×)`;
+
+      banner.className = hasProblem ? 'ket hong' : (isProperConfig ? 'ket' : 'ket luu-y');
+      if (r.distorted) {
+        const badCtrls = [
+          { it: r.items[0], expected: 36 },
+          { it: r.items[2], expected: 44 }
+        ].filter((c) => c.it.rw !== c.expected);
+        const hasScale = badCtrls.some((c) => c.it.mode === 'scale');
+        const hasLR = badCtrls.some((c) => c.it.mode === 'left-right');
+        const descEn = badCtrls.map((c) => `${c.it.en} is ${fmt(c.it.rw)} px (expected ${fmt(c.expected)} px, set to ${modeName(c.it.mode)})`).join(' and ');
+        const descVi = badCtrls.map((c) => `${c.it.vi} thành ${fmt(c.it.rw)} px (chuẩn ${fmt(c.expected)} px, đang đặt ${modeName(c.it.mode)})`).join(' và ');
+        if (hasScale && !hasLR) {
+          banner.textContent = UX.t(
+            `Scale distortion: ${descEn}. Avoid Scale on UI controls; pin Logo Left and Close Right.`,
+            `Bị kéo méo do Scale: ${descVi}. Tránh dùng Scale cho nút UI; ghim Logo Left và nút đóng Right.`
+          );
+        } else if (!hasScale && hasLR) {
+          banner.textContent = UX.t(
+            `Control resized by Left & Right: ${descEn}. Pin Logo Left and Close Right so fixed controls keep their size.`,
+            `Nút UI bị giãn do Left & Right: ${descVi}. Hãy ghim Logo Left và nút đóng Right để giữ nguyên kích thước.`
+          );
+        } else {
+          banner.textContent = UX.t(
+            `Control size distorted: ${descEn}. Avoid Scale or Left & Right on fixed UI controls; pin Logo Left and Close Right.`,
+            `Kích thước nút UI bị méo: ${descVi}. Tránh đặt Scale hay Left & Right cho nút UI cố định; ghim Logo Left và nút đóng Right.`
+          );
+        }
+      } else if (r.overlaps > 0 && r.outOfBounds) {
+        banner.textContent = UX.t(
+          `Collision and out-of-bounds: ${fmt(r.overlaps)} overlapping layer pair(s) and layer(s) outside the ${fmt(state.width)} px frame. Pin Logo Left, Search Left & Right, and Close Right.`,
+          `Va chạm và ngoài khung: ${fmt(r.overlaps)} cặp lớp đè lên nhau và có lớp nằm ngoài khung ${fmt(state.width)} px. Hãy ghim Logo Left, Ô tìm kiếm Left & Right và Nút đóng Right.`
+        );
+      } else if (r.overlaps > 0) {
+        banner.textContent = UX.t(
+          `Collision detected: ${fmt(r.overlaps)} overlapping layer pair(s). Pin Logo Left, Search Left & Right, and Close Right.`,
+          `Có va chạm: ${fmt(r.overlaps)} cặp lớp đè lên nhau. Hãy ghim Logo Left, Ô tìm kiếm Left & Right và Nút đóng Right.`
+        );
+      } else if (r.outOfBounds) {
+        const oob = r.items.filter((it) => it.rx < 0 || it.rx + it.rw > state.width);
+        banner.textContent = UX.t(
+          `Layer outside frame: ${oob.map((it) => it.en).join(', ')} extends outside the ${fmt(state.width)} px frame. Pin Logo Left, Search Left & Right, and Close Right.`,
+          `Lớp nằm ngoài khung: ${oob.map((it) => it.vi).join(', ')} vượt ra ngoài khung ${fmt(state.width)} px. Hãy ghim Logo Left, Ô tìm kiếm Left & Right và Nút đóng Right.`
+        );
+      } else if (r.rightDrift > 0 && r.leftDrift > 0) {
+        banner.textContent = UX.t(
+          `Outer layers drifted: Logo sits at x = ${fmt(r.items[0].rx)} px (expected 16 px) and Close button sits ${fmt(r.items[2].rightGap)} px from the right edge (expected 16 px). Pin Logo Left and Close Right.`,
+          `Hai lớp mép bị lệch: Logo ở x = ${fmt(r.items[0].rx)} px (cần 16 px) và nút đóng cách mép phải ${fmt(r.items[2].rightGap)} px (cần 16 px). Hãy ghim Logo Left và nút đóng Right.`
+        );
+      } else if (r.rightDrift > 0) {
+        banner.textContent = UX.t(
+          `Stranded button: Close button sits ${fmt(r.items[2].rightGap)} px from the right edge instead of 16 px. Pin Close to Right.`,
+          `Nút bị bỏ rơi: nút đóng đang cách mép phải ${fmt(r.items[2].rightGap)} px thay vì 16 px. Hãy ghim nút đóng sang Right.`
+        );
+      } else if (r.leftDrift > 0) {
+        banner.textContent = UX.t(
+          `Logo drifted: Logo sits at x = ${fmt(r.items[0].rx)} px from the left edge instead of 16 px. Pin Logo to Left.`,
+          `Logo bị lệch khỏi mép trái: Logo đang ở x = ${fmt(r.items[0].rx)} px thay vì 16 px. Hãy ghim Logo sang Left.`
+        );
+      } else if (!isProperConfig || searchGapBad) {
+        if (state.width === CON_BASE) {
+          banner.textContent = UX.t(
+            `Base width (390 px) hides constraint issues: layers match at 390 px, but this setup will not stretch properly on resize. Pin Logo Left, Search Left & Right, and Close Right.`,
+            `Bề rộng gốc (390 px) đang che lỗi Constraint: các lớp vẫn khớp ở 390 px nhưng sẽ không giãn đúng khi đổi cỡ. Hãy ghim Logo Left, Ô tìm kiếm Left & Right và Nút đóng Right.`
+          );
+        } else {
+          banner.textContent = UX.t(
+            `Search box does not stretch properly: it sits at ${fmt(r.items[1].rw)} px wide with ${fmt(r.searchGapL)} / ${fmt(r.searchGapR)} px side gaps instead of 16 px. Pin Search to Left & Right.`,
+            `Ô tìm kiếm không giãn đúng: ô đang rộng ${fmt(r.items[1].rw)} px với hai khe hở ${fmt(r.searchGapL)} / ${fmt(r.searchGapR)} px thay vì 16 px. Hãy ghim ô tìm kiếm là Left & Right.`
+          );
+        }
+      } else {
+        banner.textContent = UX.t(
+          `Proper responsive pinning: both outer margins stay at 16 px, Close stays 44 px, and Search stretches cleanly to ${fmt(r.items[1].rw)} px.`,
+          `Ghim responsive chuẩn: hai lề ngoài giữ đúng 16 px, nút đóng giữ nguyên 44 px và ô tìm kiếm giãn mượt thành ${fmt(r.items[1].rw)} px.`
+        );
+      }
+
+      metrics.innerHTML = [
+        [UX.t('Scale ratio vs 390', 'Tỉ lệ so với 390'), `${fmt(state.width / CON_BASE, 2)}×`, ''],
+        [UX.t('Close right gap', 'Lề phải nút đóng'), `${fmt(r.items[2].rightGap)} px`, r.rightDrift > 0 ? 'bad' : 'ok'],
+        [UX.t('Close width', 'Rộng nút đóng'), `${fmt(r.items[2].rw)} px`, r.items[2].rw !== 44 ? 'bad' : 'ok'],
+        [UX.t('Overlaps', 'Số chỗ đè nhau'), `${fmt(r.overlaps)}`, r.overlaps > 0 ? 'bad' : 'ok']
+      ].map(([k, v, cls]) => `<div><span class="metric-k">${k}</span><span class="metric-v ${cls}">${v}</span></div>`).join('');
+
+      $('#con-tbody').innerHTML = r.items.map((it) => `<tr>
+        <td>${UX.t(it.en, it.vi)}</td>
+        <td><code>${it.mode}</code></td>
+        <td class="so">${fmt(it.rx)} px</td>
+        <td class="so">${fmt(it.rw)} px</td>
+        <td class="so">${fmt(it.rightGap)} px</td>
+      </tr>`).join('');
+
+      $('#css-out').textContent = buildConstraintsCSS(state.con);
+    }
+
+    if (state.checkedOnce) runChallengeCheck();
+  }
+
+  function runChallengeCheck() {
+    state.checkedOnce = true;
+    const al640 = solveAutoLayout(state.al, 640, 176);
+    const al358 = solveAutoLayout(state.al, 358, 176);
+    const al320 = solveAutoLayout(state.al, 320, 176);
+
+    const c320 = solveConstraints(state.con, 320);
+    const c390 = solveConstraints(state.con, 390);
+    const c768 = solveConstraints(state.con, 768);
+
+    const checks = [
+      {
+        pass: state.al.flow === 'row',
+        en: 'Auto Layout: Container uses Auto Layout Row (not Group)',
+        vi: 'Auto Layout: Khung dùng Auto Layout ngang (không phải Group)'
+      },
+      {
+        pass: al640.overflow === 0 && al358.overflow === 0 && al320.overflow === 0,
+        en: `Auto Layout: 0 px overflow at 640, 358, and 320 px (worst: +${fmt(Math.max(al640.overflow, al358.overflow, al320.overflow))} px)`,
+        vi: `Auto Layout: tràn 0 px ở 640, 358 và 320 px (lớn nhất: +${fmt(Math.max(al640.overflow, al358.overflow, al320.overflow))} px)`
+      },
+      {
+        pass: state.al.textMode === 'fill' && al640.widths[1] >= 300,
+        en: `Auto Layout: Text block set to Fill (desktop width: ${fmt(al640.widths[1])} px)`,
+        vi: `Auto Layout: Khối chữ đặt Fill (bề rộng desktop: ${fmt(al640.widths[1])} px)`
+      },
+      {
+        pass: state.al.ctaMode === 'hug' && !al640.clipped && !al320.clipped,
+        en: 'Auto Layout: Button uses Hug so a long 176 px label never clips',
+        vi: 'Auto Layout: Nút bấm dùng Hug để nhãn dài 176 px không bao giờ bị cắt'
+      },
+      {
+        pass: state.al.pad >= 12 && state.al.gap >= 8,
+        en: `Auto Layout: Spacing on 4/8 scale (padding ${fmt(state.al.pad)} px, gap ${fmt(state.al.gap)} px)`,
+        vi: `Auto Layout: Khoảng cách theo thang 4/8 (padding ${fmt(state.al.pad)} px, gap ${fmt(state.al.gap)} px)`
+      },
+      {
+        pass: c320.items[0].rx === 16 && c768.items[0].rx === 16 && c768.items[0].rw === 36,
+        en: `Constraints: Logo stays 36 px wide at x = 16 px on 320 and 768 px`,
+        vi: `Constraint: Logo giữ rộng 36 px tại x = 16 px ở cả 320 và 768 px`
+      },
+      {
+        pass: c320.items[2].rightGap === 16 && c768.items[2].rightGap === 16 && c768.items[2].rw === 44,
+        en: `Constraints: Close button stays 44 px wide and 16 px from right (768 px: ${fmt(c768.items[2].rw)} px, gap ${fmt(c768.items[2].rightGap)} px)`,
+        vi: `Constraint: Nút đóng giữ rộng 44 px, cách phải 16 px (ở 768 px: ${fmt(c768.items[2].rw)} px, lề ${fmt(c768.items[2].rightGap)} px)`
+      },
+      {
+        pass: c320.overlaps === 0 && c390.overlaps === 0 && c768.overlaps === 0 && c768.items[1].rw === 624,
+        en: `Constraints: Search box stretches to 624 px at 768 px with 0 overlaps (actual: ${fmt(c768.items[1].rw)} px)`,
+        vi: `Constraint: Ô tìm kiếm giãn thành 624 px ở 768 px và 0 chỗ đè (thực tế: ${fmt(c768.items[1].rw)} px)`
+      }
+    ];
+
+    const passed = checks.filter((c) => c.pass).length;
+    const summary = $('#check-summary');
+    summary.classList.remove('hidden');
+    summary.className = passed === checks.length ? 'ket' : (passed >= 5 ? 'ket luu-y' : 'ket hong');
+    summary.textContent = passed === checks.length
+      ? UX.t(`All ${fmt(passed)}/${fmt(checks.length)} checks passed across every viewport width.`, `Đạt trọn vẹn ${fmt(passed)}/${fmt(checks.length)} tiêu chí trên mọi kích thước màn hình.`)
+      : UX.t(`${fmt(passed)}/${fmt(checks.length)} checks passed. Adjust the remaining red items in Mode 1 or Mode 2 above.`, `Đạt ${fmt(passed)}/${fmt(checks.length)} tiêu chí. Hãy chỉnh các mục còn đỏ ở chế độ 1 hoặc 2 phía trên.`);
+
+    $('#check-list').innerHTML = checks.map((c) => `<li>
+      <span>${UX.t(c.en, c.vi)}</span>
+      <span class="tag ${c.pass ? 'ok' : 'bad'}">${c.pass ? UX.t('PASS', 'ĐẠT') : UX.t('FIX', 'CHƯA ĐẠT')}</span>
+    </li>`).join('');
+  }
+
+  // Event wiring
+  $('#tab-al').addEventListener('click', () => { state.mode = 'al'; render(); });
+  $('#tab-con').addEventListener('click', () => { state.mode = 'con'; render(); });
+  $('#frame-width').addEventListener('input', (e) => { state.width = Number(e.target.value); render(); });
+  document.querySelectorAll('.w-preset').forEach((b) => {
+    b.addEventListener('click', () => { state.width = Number(b.dataset.w); render(); });
+  });
+
+  $('#preset-broken').addEventListener('click', () => {
+    if (state.mode === 'al') {
+      state.al = { flow: 'row', textMode: 'fixed', ctaMode: 'fixed', wrap: 'off', pad: 16, gap: 12, copy: 'normal' };
+      state.width = 358;
+    } else {
+      state.con = { logo: 'left', search: 'left', close: 'left' };
+      state.width = 768;
+    }
+    render();
+  });
+  $('#preset-scale').addEventListener('click', () => {
+    state.con = { logo: 'scale', search: 'scale', close: 'scale' };
+    state.width = 768;
+    render();
+  });
+  $('#preset-fixed').addEventListener('click', () => {
+    if (state.mode === 'al') {
+      state.al = { flow: 'row', textMode: 'fill', ctaMode: 'hug', wrap: 'on', pad: 16, gap: 12, copy: 'normal' };
+    } else {
+      state.con = { logo: 'left', search: 'left-right', close: 'right' };
+    }
+    render();
+  });
+
+  $('#al-flow').addEventListener('change', (e) => { state.al.flow = e.target.value; render(); });
+  $('#al-text-mode').addEventListener('change', (e) => { state.al.textMode = e.target.value; render(); });
+  $('#al-cta-mode').addEventListener('change', (e) => { state.al.ctaMode = e.target.value; render(); });
+  $('#al-wrap').addEventListener('change', (e) => { state.al.wrap = e.target.value; render(); });
+  $('#al-pad').addEventListener('change', (e) => { state.al.pad = Number(e.target.value); render(); });
+  $('#al-gap').addEventListener('change', (e) => { state.al.gap = Number(e.target.value); render(); });
+  $('#al-copy').addEventListener('change', (e) => { state.al.copy = e.target.value; render(); });
+
+  $('#con-logo-sel').addEventListener('change', (e) => { state.con.logo = e.target.value; render(); });
+  $('#con-search-sel').addEventListener('change', (e) => { state.con.search = e.target.value; render(); });
+  $('#con-close-sel').addEventListener('change', (e) => { state.con.close = e.target.value; render(); });
+
+  $('#run-check').addEventListener('click', runChallengeCheck);
+  $('#jump-al').addEventListener('click', () => { state.mode = 'al'; render(); $('#wb-heading').scrollIntoView({ behavior: 'auto' }); });
+  $('#jump-con').addEventListener('click', () => { state.mode = 'con'; render(); $('#wb-heading').scrollIntoView({ behavior: 'auto' }); });
+
+  UX.khiDoiTieng(() => render());
+  addEventListener('DOMContentLoaded', () => render());
+})();
+</script>
+</body></html>

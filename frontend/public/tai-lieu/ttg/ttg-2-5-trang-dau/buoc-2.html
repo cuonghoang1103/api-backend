@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="chup" content="1280x2150">
+<title>Gác Hai — Bước 2</title>
+<link rel="stylesheet" href="../phong/phong.css">
+<style>
+:root {
+  --bg: #f6f3ec;
+  --surface: #fffdf9;
+  --surface-alt: #ede8dc;
+  --ink: #1d1b18;
+  --muted: #575249;
+  --line: #dcd5c7;
+  --accent: #9c3d1e;
+  --accent-hover: #7f2f15;
+  --accent-ink: #fffdf9;
+  --art-wall: #ebe5d8;
+  --art-window: #fbf7ee;
+  --art-sun: #f3e4ca;
+  --art-wood: #b88b5a;
+  --art-book-a: #9c3d1e;
+  --art-book-b: #3e5c4c;
+  --art-book-c: #c99b49;
+  --radius: 12px;
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-body: 'Be Vietnam Pro', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151412;
+    --surface: #1e1c19;
+    --surface-alt: #272420;
+    --ink: #f0ece3;
+    --muted: #b0a99c;
+    --line: #34302a;
+    --accent: #e07b55;
+    --accent-hover: #ec916e;
+    --accent-ink: #151412;
+    --art-wall: #22201c;
+    --art-window: #2c2822;
+    --art-sun: #3b3124;
+    --art-wood: #8c6640;
+    --art-book-a: #e07b55;
+    --art-book-b: #68947c;
+    --art-book-c: #d6ac63;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 16px;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.site-nav a:hover {
+  color: var(--ink);
+}
+
+.site-nav .nav-cta {
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.site-nav .nav-cta:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-ghost {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hero-art {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+
+.hero-art svg {
+  height: 100%;
+}
+
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.more-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.book {
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.book-meta {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.book-title {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.book-desc {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.book-foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.book-price {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.session-inner {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.session-desc {
+  margin-top: 8px;
+  max-width: 52ch;
+  color: var(--muted);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 24px;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 24px 40px;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Step 1: page frame and vertical rhythm */
+.page {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.hero,
+.picks,
+.session {
+  padding-block: 40px;
+  border-top: 1px solid var(--line);
+}
+
+/* Step 2: fluid typography with limits */
+.hero-title {
+  font-size: clamp(2rem, 1.25rem + 2.5vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.2;
+}
+
+.hero-lead {
+  margin-top: 16px;
+  max-width: 48ch;
+  font-size: 1.0625rem;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="brand" href="#dau">Gác Hai</a>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <a href="#sach-chon">Sách mới</a>
+      <a href="#buoi-doc">Buổi đọc</a>
+      <a href="#lien-he">Về tiệm</a>
+      <a class="nav-cta" href="#buoi-doc">Giữ chỗ</a>
+    </nav>
+  </header>
+
+  <main id="dau">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1 class="hero-title">Những cuốn sách in nhỏ, đọc chậm giữa chiều cuối tuần.</h1>
+        <p class="hero-lead">Gác Hai chọn mỗi tháng ba tựa sách nổi bật từ tủ mười hai cuốn in độc lập về kiến trúc, thủ công và đời sống phố thị. Bạn ghé đọc tại bàn gỗ tầng hai hoặc đặt gửi tận nhà.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#sach-chon">Xem sách tháng này</a>
+          <a class="btn btn-ghost" href="#buoi-doc">Lịch buổi đọc thứ Bảy</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh hoạ góc đọc sách tầng hai với cửa sổ vòm và chồng sách">
+          <rect width="480" height="360" fill="var(--art-wall)"/>
+          <path d="M96 258V130C96 80 136 42 186 42C236 42 276 80 276 130V258Z" fill="var(--art-window)" stroke="var(--line)" stroke-width="2"/>
+          <path d="M186 42V258M96 154H276" stroke="var(--line)" stroke-width="2"/>
+          <polygon points="154,258 276,258 370,360 200,360" fill="var(--art-sun)" opacity="0.72"/>
+          <rect x="44" y="256" width="392" height="14" rx="4" fill="var(--art-wood)"/>
+          <rect x="74" y="270" width="14" height="90" fill="var(--art-wood)" opacity="0.7"/>
+          <rect x="392" y="270" width="14" height="90" fill="var(--art-wood)" opacity="0.7"/>
+          <rect x="108" y="232" width="128" height="24" rx="3" fill="var(--art-book-b)"/>
+          <rect x="118" y="210" width="106" height="22" rx="3" fill="var(--art-book-c)"/>
+          <rect x="128" y="190" width="88" height="20" rx="3" fill="var(--art-book-a)"/>
+          <path d="M266 256C284 244 304 244 322 254C340 244 360 244 378 256H266Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="322" y1="254" x2="322" y2="236" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M358 256V138C358 120 344 108 326 108H312" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M292 126C292 110 304 98 320 98C336 98 348 110 348 126Z" fill="var(--art-book-a)"/>
+          <rect x="336" y="250" width="44" height="6" rx="3" fill="var(--ink)"/>
+        </svg>
+      </figure>
+    </section>
+
+    <section class="picks" id="sach-chon">
+      <div class="section-head">
+        <h2 class="section-title">Sách chọn tháng này</h2>
+        <a class="more-link" href="#buoi-doc">Xem cả 12 tựa</a>
+      </div>
+      <div class="picks-grid">
+        <article class="book">
+          <p class="book-meta">Kiến trúc · 2025</p>
+          <h3 class="book-title">Ánh sáng trong nhà ống</h3>
+          <p class="book-desc">Tám ngôi nhà hẹp mặt tiền giữ được gió trời và khoảng sân nhỏ giữa phố đông.</p>
+          <div class="book-foot">
+            <span>Minh Khôi</span>
+            <span class="book-price">185.000 đ</span>
+          </div>
+        </article>
+        <article class="book">
+          <p class="book-meta">Thủ công · 2026</p>
+          <h3 class="book-title">Người làm giấy dó bên bờ sông Đuống và những tờ giấy trăm năm</h3>
+          <p class="book-desc">Ghi chép suốt hai mùa mưa nắng về vỏ cây dó, khuôn seo tre và những xưởng thủ công vẫn giữ nhịp làm chậm giữa vùng ven Hà Nội.</p>
+          <div class="book-foot">
+            <span>Thuỳ Linh</span>
+            <span class="book-price">220.000 đ</span>
+          </div>
+        </article>
+        <article class="book">
+          <p class="book-meta">Đời sống · 2025</p>
+          <h3 class="book-title">Sổ tay vẽ ký hoạ quán cà phê cũ</h3>
+          <p class="book-desc">Bốn mươi bức ký hoạ bằng bút sắt và màu nước về những góc bàn quen, kèm ghi chú nhỏ về ánh sáng buổi sáng.</p>
+          <div class="book-foot">
+            <span>Quốc Bảo</span>
+            <span class="book-price">160.000 đ</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="session" id="buoi-doc">
+      <div class="session-inner">
+        <div class="session-copy">
+          <h2 class="section-title">Buổi đọc chậm sáng thứ Bảy</h2>
+          <p class="session-desc">9:00 đến 11:30 tại gác hai, số 14 ngõ Tràng Tiền. Mười hai ghế quanh bàn gỗ dài, trà sen ấm và một giờ đọc im lặng trước khi trò chuyện.</p>
+        </div>
+        <a class="btn btn-primary" href="#lien-he">Giữ một chỗ ngồi</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="lien-he">
+    <p>Gác Hai · 14 ngõ Tràng Tiền, Hoàn Kiếm, Hà Nội</p>
+    <p>Mở cửa thứ Tư đến Chủ nhật, 9:00 – 20:00</p>
+  </footer>
+</div>
+</body>
+</html>

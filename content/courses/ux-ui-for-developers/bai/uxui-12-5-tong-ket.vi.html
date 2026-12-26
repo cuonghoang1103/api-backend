@@ -1,0 +1,199 @@
+<span class="eyebrow">Chương 12 · Bài 12.5</span>
+<h2>Tổng kết và case study cho portfolio</h2>
+<p class="lead">Học xong bài này, bạn sẽ soát dự án cuối khoá qua checklist sáu cổng và gói thành case study một trang có số đo thật. Code chạy được mới là một nửa việc, vì đội tuyển dụng nhìn tay nghề bạn qua cách kiểm chất lượng và bảo vệ lựa chọn trong ba phút.</p>
+
+<h3>Một cảnh quen thuộc: dự án chạy ngon nhưng vẫn rớt phỏng vấn</h3>
+<p>Một bạn sinh viên năm ba xin thực tập frontend sau ba tuần làm lại luồng thanh toán bằng React và Tailwind. Trên portfolio (hồ sơ năng lực), bạn ấy dán sáu ảnh kèm link GitHub và viết rằng giao diện mới hiện đại hơn. Người phỏng vấn mở demo trên điện thoại thấy cuộn ngang, bấm Tab hai lần không thấy vòng focus, lướt bài 1.200 từ kể về plugin Figma rồi đóng tab sau 90 giây. Dự án không tệ, chỉ thiếu vòng kiểm cuối và một câu chuyện có bằng chứng. Bài này gom những gì bạn học từ Chương 0 đến 12 để bù hai chỗ đó.</p>
+
+<h3>Bước 1: bộ checklist sáu cổng tổng hợp cả khoá</h3>
+<p>Bảng kiểm sẵn sàng phát hành (ship-readiness checklist) giống bảng kiểm trước giờ bay của phi công: không đoán bằng mắt mà soát từng ngưỡng theo thứ tự. Trước khi mở PR, bạn đi qua sáu cổng sau.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Cổng 1 · Bằng chứng</span><span class="lz-t">Vấn đề, luồng, trạng thái (Ch. 1 tới 3, 12.1)</span><span class="lz-d">Chốt một vấn đề đã phỏng vấn thật, vẽ rõ từng bước và đủ trạng thái rỗng, tải, một phần, lỗi, xong.</span></div>
+<div class="lz-layer"><span class="lz-k">Cổng 2 · Thị giác</span><span class="lz-t">Chữ, màu, khoảng cách (Ch. 5, 12.2)</span><span class="lz-d">Dòng 45 đến 75 ch. Thang khoảng cách 4px hoặc 8px. Tiêu đề h1 gấp ít nhất 1,5 lần chữ thân, mỗi màn hình một nút chính.</span></div>
+<div class="lz-layer"><span class="lz-k">Cổng 3 · Token</span><span class="lz-t">Token ngữ nghĩa (Ch. 6)</span><span class="lz-d">Biến Figma theo vai trò đồng bộ sang biến CSS (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">6.2</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">bài 12.4 khoá Nền tảng web</a>), bỏ mã màu lẻ.</span></div>
+<div class="lz-layer"><span class="lz-k">Cổng 4 · Tiếp cận</span><span class="lz-t">WCAG 2.2 AA và bàn phím (Ch. 7)</span><span class="lz-d">Theo WCAG 1.4.3, chữ thường cần từ 4,5:1, chữ lớn từ 3:1 (từ 24px nét thường hoặc 18,66px đậm). Mức 3:1 dùng cho cả UI và vòng focus rõ. Theo WCAG 2.5.8, vùng bấm từ 24px. Đặt nút từ 44px cho dễ chạm và không báo lỗi chỉ bằng màu.</span></div>
+<div class="lz-layer"><span class="lz-k">Cổng 5 · Ngữ cảnh</span><span class="lz-t">Nền tối, reflow 390px, chữ (Ch. 8 tới 9)</span><span class="lz-d">Theo chuẩn reflow (tự sắp dòng khung hẹp) WCAG 1.4.10, giữ 0px cuộn ngang từ 320px đến 390px, nền tối đạt AA, nhãn nút dùng động từ và lỗi chỉ cách sửa.</span></div>
+<div class="lz-layer"><span class="lz-k">Cổng 6 · Kiểm chứng</span><span class="lz-t">Thử nghiệm và số đo thật (Ch. 10, 12.3 tới 12.4)</span><span class="lz-d">Giữ ghi chép test năm người có một lần sửa thật kèm số đo trước và sau trung thực.</span></div>
+</div>
+<p>Về CSS và React cho Cổng 3 đến 5, xem <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-1-tuong-phan">Tailwind CSS 9.1</a> và <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>.</p>
+
+<h3>Bước 2: soát trước và sau bằng CSS thật</h3>
+<p>Trước khi sửa CSS, hãy ghi chỉ số mốc gốc (baseline metric, số đo đầu), như bước lên cân trước khi tập để chứng minh mức thay đổi thật. So thẻ thanh toán gốc với bản năm token ngữ nghĩa (biến theo vai trò nền, chữ, màu nhấn):</p>
+<pre><code class="language-css">/* TRƯỚC: lỗi quen gặp ở bản gốc */
+.card-before { background: #ffffff; color: #555555; font-size: 14px; padding: 13px 19px; max-width: 96ch; }
+.card-before h1 { font-size: 18px; }                   /* 1,29 lần chữ thân 14px */
+.card-before .hint { color: #999999; font-size: 14px; }
+.card-before .cta { background: #38bdf8; color: #ffffff; height: 30px; outline: none; }
+@media (prefers-color-scheme: dark) {
+  .card-before { background: #000000; color: #b8b8b8; }
+  .card-before .hint { color: #525252; }
+}
+
+/* SAU: token ngữ nghĩa sẵn sàng phát hành (5 token cho cả nền sáng và tối) */
+:root { --bg: #f7f6f2; --text: #1d2320; --muted: #59625d; --accent: #0f6e56; --on-accent: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14181a; --text: #e9ecea; --muted: #a5afa9; --accent: #6fd0ae; --on-accent: #14181a; }
+}
+.card-after { background: var(--bg); color: var(--text); font-size: 16px; padding: 24px; max-width: 64ch; }
+.card-after h1 { font-size: 28px; line-height: 1.25; } /* 1,75 lần chữ thân 16px */
+.card-after .hint { color: var(--muted); font-size: 16px; }
+.card-after .cta { background: var(--accent); color: var(--on-accent); min-height: 44px; padding: 12px 16px; }
+.card-after .cta:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }</code></pre>
+<p>Kiểm tương phản theo W3C cùng lưới 4px, cỡ nút, độ dài dòng và tỉ lệ tiêu đề cho thấy bản gốc chỉ đạt 2/10 phép kiểm. Nút xanh sáng chữ trắng đạt 2,14:1 (dưới sàn 4,5:1 của WCAG 1.4.3 AA), khoảng đệm lệch lưới 4px và nút cao 30px. Khi chuyển sang năm token ngữ nghĩa, bản đạt chuẩn qua 10/10 phép kiểm. Đổi nút nền sáng sang <code>#0f6e56</code> kéo tương phản lên 6,20:1. Chữ phụ đạt 5,83:1 trên nền sáng và 7,92:1 trên nền tối. Màu nhấn nền tối <code>#6fd0ae</code> kèm chữ <code>#14181a</code> đưa cả nút lẫn viền focus lên 9,62:1 (xem mục số đo bên dưới).</p>
+<p><strong>Thử làm sai xem sao:</strong> Trong <code>prefers-color-scheme: dark</code>, giữ <code>--accent: #0f6e56</code> và <code>--on-accent: #ffffff</code>, bật nền tối trong DevTools rồi bấm Tab vào <code>.cta</code>. Chữ trên nút vẫn rõ. Vòng focus 3px vẫn nhìn thấy nhưng tối và mờ hơn hẳn trên nền <code>#14181a</code>: tương phản viền tụt còn 2,88:1, dưới ngưỡng 3:1 của UI. Trả lại <code>#6fd0ae</code> và <code>#14181a</code> để viền focus sáng lại ở 9,62:1.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ kiểm luồng đẹp ở nền sáng 1440px.</strong> Chỉ xem màn hình rộng dễ sót lỗi tương phản nền tối, tràn 390px và mất vòng focus. Thu hẹp cửa sổ và bấm Tab là thấy ngay. Kiểm bốn góc nhìn trước khi merge: máy tính nền sáng, nền tối, điện thoại 390px và Tab khi biểu mẫu lỗi.</p></div>
+
+<h3>Bước 3: biến ghi chép cuối khoá thành case study một trang</h3>
+<p><a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-4-portfolio">Bài 11.4</a> nêu khung portfolio chung. Ở đây bạn gói dự án từ <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-1-nghien-cuu">12.1</a> đến <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-4-dung-do">12.4</a> thành bài case study (phân tích tình huống) một trang. Case study giống hồ sơ khám bệnh hơn là nhật ký: bác sĩ cần triệu chứng, xét nghiệm, phác đồ và chỉ số hồi phục, không hỏi bạn dùng bút gì. Canh lượt đọc 2 đến 3 phút, năm khối kèm ba hình chú thích: nếu viết tiếng Anh thì giữ cỡ <strong>400 đến 750 từ</strong>, còn viết tiếng Việt thì canh theo thời gian đọc, vì tiếng Việt đếm từng tiếng nên số từ không so được với tiếng Anh.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Vấn đề và mốc gốc</span><span class="lz-d">Luồng hỏng, ai gặp khó và số ban đầu.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Tín hiệu nghiên cứu</span><span class="lz-d">Năm phỏng vấn lộ ra gì, kèm trích lời.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Đánh đổi và vòng sửa</span><span class="lz-d">Phương án đã bỏ và lỗi sửa sau test.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Dựng mã và tiếp cận</span><span class="lz-d">Token, WCAG AA, code responsive, link thật.</span></div>
+<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Kết quả trung thực</span><span class="lz-d">Số trước sau, cỡ mẫu, bước tiếp theo.</span></div>
+</div>
+<p>Ở khối ba, đánh đổi thiết kế (design trade-off) là chọn một phương án kèm lý do bỏ phương án kia, như xếp ba lô leo núi: mang áo mưa thì phải để lại đôi giày dự phòng.</p>
+<pre><code class="language-markdown"># Sửa luồng thanh toán · Link: Demo · GitHub · Figma
+- Mốc gốc: 3/5 bạn chững ở bước thanh toán; đạt 2/10 phép kiểm CSS (nút 2,14:1, chữ phụ 2,85:1) và tràn ngang ở 390px.
+- Nghiên cứu: "Mình bấm Thanh toán vì tưởng còn bước xem lại tổng đơn."
+- Đánh đổi &amp; kết quả: Chọn một cột thay hai cột; 5 token sáng/tối (10/10 phép kiểm CSS); 5/5 tự hoàn thành, trung vị 94s -&gt; 48s.</code></pre>
+<p>Ở tốc độ đọc thầm ước lượng 230 từ tiếng Anh/phút, bản nháp A (nhật ký công cụ) dài 1.240 từ mất hơn năm phút mà chỉ phủ 1/5 khối. Ở nhịp nói 140 từ/phút, bài kể 630 từ của bản A vượt khung ba phút thêm 90 giây. Bản nháp B (case study cuối khoá) gọn 540 từ và phủ đủ 5/5 khối. Bài kể 390 từ của bản này dừng ở 167 giây.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: bịa phần trăm to cho bài test năm người.</strong> Viết "tăng chuyển đổi 42%" thiếu mẫu số sẽ mất uy tín khi bị hỏi cỡ mẫu. Báo số thật: 5/5 người tự hoàn thành (tăng từ 2/5 ở bản gốc), phép kiểm CSS tăng từ 2/10 lên 10/10.</p></div>
+
+<h3>Bước 4: kể dự án trong ba phút phỏng vấn</h3>
+<p>Chốt phần mở màn trong <strong>180 giây</strong> rồi mời đặt câu hỏi. Ở nhịp 140 từ tiếng Anh/phút, khung 150 đến 180 giây cỡ 390 từ, còn kể tiếng Việt thì tự bấm giờ. Chia bài kể thành bốn chặng: 0:00 đến 0:30 nêu mốc gốc. Từ 0:30 đến 1:15 kể phát hiện người dùng. Từ 1:15 đến 2:15 nêu bố cục đã bỏ và chỗ sửa sau test. Từ 2:15 đến 3:00 chốt bằng mã React, token và kết quả. Chọn khuôn theo bối cảnh (xem <a href="/courses/react/learn?lessonSlug=rx-14-4-phong-van">React 14.4</a>):</p>
+<table>
+<thead><tr><th>Tình huống</th><th>Khuôn nên dùng</th><th>Ngân sách độ dài</th><th>Mở đầu bằng gì</th></tr></thead>
+<tbody>
+<tr><td>Link CV / tuyển dụng</td><td>Case study một trang</td><td>400 đến 750 từ tiếng Anh (2 đến 3 phút)</td><td>Ảnh trước sau, link demo, số đo</td></tr>
+<tr><td>Phỏng vấn vòng đầu</td><td>Bài kể bấm giờ 3 phút</td><td>Cỡ 390 từ tiếng Anh (150 đến 180 giây)</td><td>Vấn đề, phát hiện, đánh đổi, kết quả</td></tr>
+<tr><td>Vòng kỹ thuật / hội đồng</td><td>Demo trực tiếp 10 phút</td><td>3 phút tổng quan cộng 7 phút hỏi đáp</td><td>Khung 390px, Tab, tệp token</td></tr>
+<tr><td>Pull request trong nhóm</td><td>Mô tả PR ngắn gọn</td><td>5 đến 8 gạch đầu dòng kèm 2 ảnh</td><td>Chỗ sửa cho người dùng, trạng thái, kiểm a11y</td></tr>
+</tbody>
+</table>
+<p>Giữ ít nhất một wireframe nháp hoặc một lỗi từ buổi test năm người, vì câu chuyện không vấp chỗ nào dễ bị nghi là chép mẫu hoặc chưa thử thật.</p>
+
+<h3>Mô phỏng tương tác: soát dự án cuối khoá và canh nhịp kể bài</h3>
+<div class="link-card codelab">
+  <div class="lc-body">
+    <p><strong>Trang mô phỏng: Bộ soát chuẩn giao bài và Phòng dựng case study</strong></p>
+    <p><a href="/tai-lieu/uxui/uxui-12-5-tong-ket.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng bài 12.5</a> để soi thẻ thanh toán, đo tương phản và độ tràn 390px, canh nhịp ba phút và làm bài chấm tự động.</p>
+    <ul>
+      <li>Bấm <strong>Bản gốc hỏng</strong>, đổi nền sáng tối và khung 390px để thấy tương phản và tràn ngang báo đỏ.</li>
+      <li>Chỉnh tương phản, độ dài dòng, nút 44px, khoảng cách, focus và bề rộng tới khi đạt 6/6 phép kiểm.</li>
+      <li>Bật tắt năm khối và kéo thanh trượt số từ để xem thời gian đọc cùng thanh 3:00 đổi ngay.</li>
+      <li>Chấm thử thách cuối trang để kiểm phần sửa giao diện và hai câu hỏi phỏng vấn.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): soát lần cuối và viết case study một trang</strong></p>
+<p>Xong phần này, bạn sẽ có dự án ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-4-dung-do">Bài 12.4</a> đã được sửa hết lỗi ở cả nền sáng lẫn nền tối, một trang case study có số đo thật và bản ghi âm đúng nhịp.</p>
+<ol>
+  <li>Mở dự án đã deploy trên Chrome, đặt Device Toolbar rộng <code>390px</code>, dán đoạn mã đo sau vào Console để kiểm tràn ngang, nút nhỏ và tỉ lệ tiêu đề:
+<pre><code class="language-js">(() =&gt; {
+  const overflowPx = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+  const under44 = [...document.querySelectorAll('button,a[role="button"],input[type="submit"]')]
+    .filter((el) =&gt; { const r = el.getBoundingClientRect(); return r.width &gt; 0 &amp;&amp; (r.height &lt; 44 || r.width &lt; 44); }).length;
+  const h1 = document.querySelector('h1');
+  const ratio = h1 ? +(parseFloat(getComputedStyle(h1).fontSize) / parseFloat(getComputedStyle(document.body).fontSize)).toFixed(2) : 0;
+  console.log({ overflowPx, under44, h1BodyRatio: ratio });
+})();</code></pre>
+  </li>
+  <li>Mở DevTools Rendering, giả lập <code>prefers-color-scheme</code> sáng và tối, chạy Lighthouse Accessibility từng nền rồi bấm Tab kiểm vòng focus, tương phản UI và lỗi không chỉ dùng màu.</li>
+  <li>Điền khung năm khối sau kèm ảnh trước sau và số đo thật:
+<pre><code class="language-markdown"># ___ · Link: Demo · GitHub · Figma
+- Mốc gốc: ___ gặp khó ở ___, đạt ___ phép kiểm CSS và tràn ngang ở ___.
+- Nghiên cứu: "___"
+- Đánh đổi và sửa: Bỏ ___ chọn ___, rồi sửa ___ sau thử nghiệm.
+- Mã và tiếp cận: Dùng ___ token sáng/tối, đạt chuẩn ___ ở hai nền và rõ vòng focus khi bấm Tab.
+- Kết quả và bước tiếp: ___ tự hoàn thành, thời gian trung vị từ ___ xuống ___, bước tiếp là ___.</code></pre>
+  </li>
+  <li>Ghi âm bài kể trên điện thoại từ khung vừa viết rồi cắt câu thừa cho vừa nhịp.</li>
+</ol>
+<p><strong>Đạt khi:</strong> Ở khung <code>390px</code>, Console in <code>overflowPx: 0</code>, <code>under44: 0</code> và <code>h1BodyRatio</code> từ 1.5 trở lên. Chữ, nút, focus và UI đạt WCAG AA hai nền, lỗi có chữ hướng dẫn sửa. Case study đủ năm khối kèm ảnh trước sau, đọc 2 đến 3 phút (tiếng Anh 400 đến 750 từ). Ghi âm gọn trong 150 đến 180 giây.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Thu màn hình về khổ điện thoại, bật nền tối rồi bấm Tab, chi tiết nào chìm màu hoặc chật trước? Nếu người phỏng vấn chỉ nghe vài phút, bằng chứng nào thuyết phục họ rằng bạn đã giải đúng vấn đề?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Kiểm lần lượt bốn góc nhìn hay giấu lỗi: máy tính nền sáng, nền tối, điện thoại hẹp và phím Tab lúc biểu mẫu lỗi. Thay lời khen đẹp bằng số đo thật. Khi thu âm, bám thứ tự mốc gốc, nghiên cứu, đánh đổi kèm chỗ sửa, rồi mã và kết quả.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt Device Toolbar ở <code>390px</code> rồi dùng các dòng sau để tìm phần tử tràn khung và sửa CSS (khi chữ thân là 16px):</p><pre><code class="language-css">/* Chạy trong Console để tìm phần tử rộng hơn khung:
+   [...document.querySelectorAll('*')].filter((el) =&gt; el.getBoundingClientRect().right &gt; innerWidth) */
+img { max-width: 100%; }
+button, a[role="button"], input[type="submit"] { min-height: 44px; min-width: 44px; }
+h1 { font-size: 1.75rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) {
+  :root { --accent: #6fd0ae; --on-accent: #14181a; }
+}</code></pre><p>Trong Rendering, bật <code>Emulate CSS media feature prefers-color-scheme</code> cho <code>light</code> và <code>dark</code>, giữ chữ từ 4,5:1, UI từ 3:1 và thêm chữ hướng dẫn sửa lỗi. Ở khung năm khối, điền số bạn tự đo được: số người bị chững, số phép kiểm đạt, trích lời người dùng, đánh đổi và chỗ sửa, số token đạt <code>WCAG 2.2 AA</code>, số người tự hoàn thành cùng thời gian trước và sau. Kèm ảnh trước sau và thu âm theo bốn chặng.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><p>Mẫu sau chỉ là dàn ý case study cho một dự án giả định đã sửa xong, chưa đạt đủ mục Đạt khi. Số Console là minh hoạ, bạn phải tự chạy trên trang của mình ở <code>390px</code> và hai nền:</p><pre><code class="language-markdown">// Kết quả Console minh hoạ ở 390px
+{ overflowPx: 0, under44: 0, h1BodyRatio: 1.75 }
+
+# Thiết kế lại luồng thanh toán khoá học · Link: Demo · GitHub · Figma
+- Mốc gốc: 3/5 bạn cùng lớp chững ở bước thanh toán; CSS gốc đạt 2/10 phép kiểm (nút 2,14:1, chữ phụ 2,85:1, nút 30px) và cuộn ngang ở 390px.
+- Nghiên cứu: Năm cuộc phỏng vấn cho thấy người học thiếu bảng tổng tiền: "Mình bấm Thanh toán vì tưởng còn bước xem lại tổng đơn."
+- Đánh đổi và sửa: Bỏ hai cột chọn một cột dù trang dài hơn một chút, rồi đưa ô mã giảm giá lên trên tổng đơn sau khi ba bạn bỏ sót trên màn hẹp.
+- Mã và tiếp cận: 5 token ngữ nghĩa sáng/tối; bản sau đạt 10/10 phép kiểm CSS, chữ và nút đạt tương phản WCAG 2.2 AA (nút 6,20:1 sáng, nút và focus 9,62:1 tối), nút 44px, 0px tràn ngang từ 320px đến 390px, vòng focus 3px và thông báo lỗi hướng dẫn cách sửa.
+- Kết quả và bước tiếp: 5/5 người tự hoàn thành (tăng từ 2/5), thời gian trung vị từ 94s xuống 48s; bước tiếp theo là gắn analytics khi ra mắt thật.</code></pre><p>Để đủ Đạt khi, hãy mở rộng dàn ý này thành bài đọc 2 đến 3 phút (tiếng Anh 400 đến 750 từ), kèm ảnh trước sau và lời kể bốn chặng để thu âm. Nếu lời kể dài khoảng 390 từ tiếng Anh ở nhịp 140 từ/phút thì ước tính mất khoảng 167 giây.</p></details>
+<details><summary>Số đo cho người tò mò</summary><p>Số đo Bước 2:</p><div class="out">Bản gốc trước khi sửa (đạt 2/10 phép kiểm)
+  Tương phản nền sáng: chữ thân 7,46:1 | chữ phụ 2,85:1 | nút 2,14:1 (ngưỡng AA từ 4,50:1)
+  Tương phản nền tối: chữ thân 10,59:1 | chữ phụ 2,69:1 | nút 2,14:1 (ngưỡng AA từ 4,50:1)
+  Khoảng cách bội số 4px: 13px, 19px (chưa đạt)
+  Vùng bấm và chữ: nút cao 30px (cần từ 44px) | dòng 96ch (khung 45 đến 75ch) | tiêu đề/chữ thân 1,29 lần
+
+Bản đạt chuẩn sau khi sửa (đạt 10/10 phép kiểm)
+  Tương phản nền sáng: chữ thân 14,78:1 | chữ phụ 5,83:1 | nút 6,20:1 (ngưỡng AA từ 4,50:1)
+  Tương phản nền tối: chữ thân 15,02:1 | chữ phụ 7,92:1 | nút 9,62:1 (ngưỡng AA từ 4,50:1)
+  Khoảng cách bội số 4px: 24px, 12px, 16px (đạt)
+  Vùng bấm và chữ: nút cao 44px (cần từ 44px) | dòng 64ch (khung 45 đến 75ch) | tiêu đề/chữ thân 1,75 lần</div><p>Số đo Bước 3:</p><div class="out">Bản nháp A (nhật ký công cụ và ảnh chụp)
+  Độ dài bài viết: 1.240 từ tiếng Anh (khoảng 323 giây đọc ở tốc độ 230 từ/phút, quá dài so với khung 400 đến 750 từ)
+  Bài kể 3 phút: 630 từ tiếng Anh (khoảng 270 giây ở nhịp 140 từ/phút, vượt 90 giây)
+  Khối bằng chứng: 1/5 khối (mốc gốc, nghiên cứu, đánh đổi, mã và tiếp cận, độ lệch)
+
+Bản nháp B (case study cuối khoá)
+  Độ dài bài viết: 540 từ tiếng Anh (khoảng 141 giây đọc ở tốc độ 230 từ/phút, gọn trong khung 400 đến 750 từ)
+  Bài kể 3 phút: 390 từ tiếng Anh (khoảng 167 giây ở nhịp 140 từ/phút, vừa khung 150 đến 180 giây)
+  Khối bằng chứng: 5/5 khối (mốc gốc, nghiên cứu, đánh đổi, mã và tiếp cận, độ lệch)</div></details>
+
+<h3>Hỏi đáp đi làm: câu reviewer, designer và người phỏng vấn hay hỏi</h3>
+<ul>
+  <li><strong>"Sao bạn đổi từ hai cột sang một cột?"</strong> "Trong test năm người, ba bạn bỏ sót ô mã giảm giá trên màn hẹp. Bố cục một cột bỏ hẳn cuộn ngang ở 390px và giảm thời gian trung vị từ 94 xuống 48 giây."</li>
+  <li><strong>"Test năm người đâu có ý nghĩa thống kê?"</strong> "Đúng ạ, năm người là test định tính để bắt sớm điểm nghẽn lớn. Mình báo đúng 5/5 lượt hoàn thành chứ không phóng đại kết quả thật, và sẽ gắn analytics khi ra mắt."</li>
+  <li><strong>"Làm sao code React khớp đúng token Figma?"</strong> "Mình ánh xạ biến ngữ nghĩa Figma sang CSS custom properties cho nền, chữ, chữ phụ và màu nhấn, rồi kiểm tương phản AA ở cả hai nền trước khi mở PR."</li>
+  <li><strong>Câu tiếng Anh dùng ở chỗ làm:</strong> <em>"Before shipping, I ran a six-gate pass covering WCAG AA contrast in both themes, 390px reflow, and keyboard focus, then verified the main fix with five quick usability tests."</em></li>
+</ul>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">ship-readiness checklist</span><span class="v">Bảng kiểm sẵn sàng phát hành gồm các cổng chất lượng đo được trước khi deploy.</span></div>
+  <div class="kv"><span class="k">case study</span><span class="v">Bài phân tích tình huống gồm vấn đề, nghiên cứu, đánh đổi, mã và kết quả.</span></div>
+  <div class="kv"><span class="k">baseline metric</span><span class="v">Chỉ số mốc gốc ghi trước khi sửa để so sánh trung thực.</span></div>
+  <div class="kv"><span class="k">design trade-off</span><span class="v">Đánh đổi thiết kế khi chọn một phương án kèm lý do bỏ phương án kia.</span></div>
+  <div class="kv"><span class="k">reflow (WCAG 1.4.10)</span><span class="v">Tự sắp dòng ở khung hẹp, co gọn xuống 320 CSS px mà không cuộn hai chiều.</span></div>
+  <div class="kv"><span class="k">target size (WCAG 2.5.8)</span><span class="v">Vùng bấm tối thiểu 24x24 CSS px mức AA, nên dùng 44x44 px để chạm thoải mái.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Soát dự án qua sáu cổng: bằng chứng, phân cấp, token, WCAG 2.2 AA, nền tối với reflow 390px và số đo thật.</li>
+  <li>Dùng số thay cảm tính: chữ thường từ 4,5:1, chữ lớn từ 3:1 (từ 24px nét thường hoặc 18,66px đậm), dòng 45 đến 75 ch, thang 4px hoặc 8px, nút từ 44px và 0px tràn ngang.</li>
+  <li>Giữ case study năm khối đọc trong 2 đến 3 phút (tiếng Anh 400 đến 750 từ) và luôn báo kèm mẫu số thật.</li>
+  <li>Tập kể trong 150 đến 180 giây (tiếng Việt tự bấm giờ, tiếng Anh cỡ 390 từ ở 140 từ/phút), nhấn phát hiện, đánh đổi và kết quả đo được.</li>
+</ul>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">W3C WAI: WCAG 2.2 Quick Reference</span><span class="lc-sub">w3.org: mức AA cho tương phản, focus, reflow, vùng bấm</span></span>
+</a>
+<a class="link-card" href="https://www.nngroup.com/" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">NN/g, web.dev &amp; MDN</span><span class="lc-sub">nngroup.com, web.dev, developer.mozilla.org: portfolio và soát lỗi</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-4-portfolio" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 11.4: Nền tảng portfolio</span><span class="lc-sub">Cấu trúc portfolio tổng quát và cách kể chuyện</span></span>
+  <span class="lc-cta">Mở</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-4-kiem-a11y" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 7.4: Kiểm khả năng tiếp cận</span><span class="lc-sub">Quét tự động kết hợp kiểm thử bàn phím thủ công</span></span>
+  <span class="lc-cta">Mở</span>
+</a>

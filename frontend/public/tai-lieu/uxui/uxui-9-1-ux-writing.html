@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9.1 — UX writing in Vietnamese: interactive studio</title>
+<meta name="tieu-de-en" content="9.1 — UX writing in Vietnamese: interactive studio">
+<meta name="tieu-de-vi" content="9.1 — Viết chữ UX tiếng Việt: xưởng mô phỏng">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.thanh-tren{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);justify-content:space-between;align-items:center;padding-bottom:var(--s4);margin-bottom:var(--s4);border-bottom:1px solid var(--ke)}
+.nhom-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.studio{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);align-items:start}
+@media (max-width:860px){.studio{grid-template-columns:1fr}}
+.cot-dieu-khien{display:grid;gap:var(--s3);align-content:start;padding-left:var(--s5);border-left:1px solid var(--ke)}
+@media (max-width:860px){.cot-dieu-khien{padding-left:0;padding-top:var(--s4);border-left:0;border-top:1px solid var(--ke)}}
+.cot-dieu-khien label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+.cot-dieu-khien select,.cot-dieu-khien input[type=range]{width:100%}
+.thuoc{display:flex;justify-content:space-between;align-items:center;font-size:var(--c1);color:var(--phu);padding-bottom:var(--s2);margin-bottom:var(--s3);border-bottom:1px dashed var(--ke)}
+.khung-xem{width:min(100%,var(--rong,360px));margin:0 0 var(--s4);transition:width .16s ease}
+.khung-xem.la-song-song{width:100%}
+.song-song{display:flex;flex-wrap:wrap;gap:var(--s4);align-items:start}
+.song-song .man-hinh{width:min(100%,var(--rong,360px));flex:0 0 auto;transition:width .16s ease}
+.man-hinh{padding:var(--s4) 0;border-top:1px solid var(--ke);border-bottom:1px solid var(--ke)}
+.nhan-nho{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--phu);margin-bottom:var(--s1);font-weight:600}
+.man-hinh h3{margin:0 0 var(--s2);font-size:var(--c3)}
+.man-hinh p{margin:0 0 var(--s3);font-size:var(--c2)}
+.gia{font-size:var(--c3);font-weight:650;font-variant-numeric:tabular-nums;margin-bottom:var(--s3)}
+.hang-hanh-dong{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.hang-hanh-dong button{flex:0 1 auto}
+.hang-hanh-dong.chat-hep button{width:112px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 var(--s2)}
+.chi-so{display:grid;gap:var(--s3) var(--s4);grid-template-columns:repeat(auto-fit,minmax(130px,1fr));padding:var(--s3) 0;margin:0 0 var(--s3);border-top:1px solid var(--ke);border-bottom:1px solid var(--ke)}
+.chi-so dt{font-size:13px;color:var(--phu);margin:0 0 2px}
+.chi-so dd{margin:0;font-size:var(--c3);font-variant-numeric:tabular-nums;font-weight:650}
+.ok-chu{color:var(--nhan)}
+.loi-chu{color:var(--canh)}
+.canh-chu{color:var(--vang)}
+.phan-tu-thu{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--ke)}
+.o-nhap-doi{display:grid;gap:var(--s3) var(--s4);grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;margin:0 0 var(--s3)}
+@media (max-width:720px){.o-nhap-doi{grid-template-columns:1fr}}
+.o-nhap-doi label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+.o-nhap-doi input[type=text]{width:100%}
+.mau-nut-thu{display:flex;flex-wrap:wrap;gap:var(--s4);align-items:center;margin:0 0 var(--s3)}
+.nut-mau-hep{max-width:140px;line-height:1.3;padding:var(--s2) var(--s3)}
+.cau-hoi{border:0;padding:var(--s4) 0;margin:0;border-top:1px solid var(--ke)}
+.cau-hoi:first-of-type{border-top:0;padding-top:0}
+.cau-hoi legend{font-weight:600;font-size:var(--c2);padding:0;margin-bottom:var(--s2);max-width:68ch}
+.lua-chon{display:grid;gap:var(--s2)}
+.lua-chon label{display:flex;gap:var(--s3);align-items:center;min-height:44px;padding:var(--s2) var(--s3);border:1px solid var(--ke);border-radius:8px;cursor:pointer;font-size:var(--c1)}
+.lua-chon label:hover{border-color:var(--nhan)}
+.lua-chon input[type=radio]{width:18px;height:18px;margin:0;accent-color:var(--nhan);flex:0 0 auto}
+.giai-thich{font-size:var(--c1);margin-top:var(--s2);color:var(--phu)}
+.giai-thich.dung{color:var(--nhan)}
+.giai-thich.sai{color:var(--canh)}
+.an-mat{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.an-khoi{display:none}
+.cach-tren{margin-top:var(--s3)}
+.hang-cham{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-top:var(--s4)}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-1-ux-writing"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1><span data-en>UX writing studio: Vietnamese and bilingual copy</span><span data-vi>Xưởng viết chữ UX tiếng Việt và song ngữ</span></h1>
+<p class="phu"><span data-en>Compare broken copy against rewritten copy, adjust width and voice rules, and read real measurements from the live buttons.</span><span data-vi>So sánh chữ hỏng với chữ đã sửa, chỉnh chiều rộng và giọng văn, rồi đọc số đo thật tính trực tiếp từ các nút trên màn hình.</span></p>
+
+<section class="san" aria-labelledby="tieu-de-xuong">
+  <h2 id="tieu-de-xuong" class="an-mat"><span data-en>Interactive copy studio</span><span data-vi>Xưởng thử chữ giao diện</span></h2>
+  <div class="thanh-tren">
+    <div class="nhom-nut" role="group" aria-label="Scenario">
+      <button type="button" data-sc="checkout" aria-pressed="true"><span data-en>Checkout</span><span data-vi>Thanh toán</span></button>
+      <button type="button" data-sc="leave" aria-pressed="false"><span data-en>Leave group</span><span data-vi>Rời nhóm</span></button>
+      <button type="button" data-sc="session" aria-pressed="false"><span data-en>Session timeout</span><span data-vi>Hết phiên</span></button>
+    </div>
+    <div class="nhom-nut" role="group" aria-label="Preset">
+      <button type="button" id="che-do-hong" aria-pressed="true"><span data-en>Broken copy</span><span data-vi>Chữ hỏng</span></button>
+      <button type="button" id="che-do-sua" aria-pressed="false"><span data-en>Rewritten copy</span><span data-vi>Chữ đã sửa</span></button>
+    </div>
+  </div>
+
+  <div class="studio">
+    <div>
+      <div class="thuoc">
+        <span data-en>Live preview container</span><span data-vi>Khung xem trước trực tiếp</span>
+        <span class="so" id="hien-rong">360 px</span>
+      </div>
+      <div class="khung-xem" id="khung-xem"></div>
+      <dl class="chi-so" id="bang-chi-so"></dl>
+      <div class="ket" id="nhan-xet" aria-live="polite"></div>
+    </div>
+
+    <div class="cot-dieu-khien">
+      <label>
+        <span><span data-en>Vietnamese pronoun pair</span><span data-vi>Cặp xưng hô tiếng Việt</span></span>
+        <select id="chon-xung-ho">
+          <option value="mixed"></option>
+          <option value="ban-minh"></option>
+          <option value="ban-chung-toi"></option>
+          <option value="quy-khach"></option>
+        </select>
+      </label>
+      <label>
+        <span><span data-en>Button label style</span><span data-vi>Kiểu nhãn nút</span></span>
+        <select id="chon-nut">
+          <option value="generic"></option>
+          <option value="verb"></option>
+        </select>
+      </label>
+      <label>
+        <span><span data-en>Technical vocabulary</span><span data-vi>Thuật ngữ kỹ thuật</span></span>
+        <select id="chon-jargon">
+          <option value="raw"></option>
+          <option value="plain"></option>
+        </select>
+      </label>
+      <label>
+        <span><span data-en>Layout and language view</span><span data-vi>Chế độ hiển thị ngôn ngữ</span></span>
+        <select id="chon-che-do-xem">
+          <option value="single"></option>
+          <option value="both"></option>
+          <option value="fixed"></option>
+        </select>
+      </label>
+      <label>
+        <span><span data-en>Container width</span><span data-vi>Chiều rộng khung</span>: <strong class="so" id="nhan-rong">360 px</strong></span>
+        <input type="range" id="keo-rong" min="260" max="500" step="10" value="360">
+      </label>
+    </div>
+  </div>
+
+  <div class="phan-tu-thu">
+    <h3><span data-en>Test your own bilingual button label</span><span data-vi>Tự kiểm nhãn nút song ngữ của bạn</span></h3>
+    <div class="o-nhap-doi">
+      <label>
+        <span><span data-en>English button</span><span data-vi>Nhãn tiếng Anh</span></span>
+        <input type="text" id="nhap-en" value="Edit">
+      </label>
+      <label>
+        <span><span data-en>Vietnamese button</span><span data-vi>Nhãn tiếng Việt</span></span>
+        <input type="text" id="nhap-vi" value="Chỉnh sửa">
+      </label>
+      <button type="button" id="dat-lai-thu"><span data-en>Reset</span><span data-vi>Đặt lại</span></button>
+    </div>
+    <div class="mau-nut-thu">
+      <button type="button" class="chinh nut-mau-hep" id="mau-en">Edit</button>
+      <button type="button" class="chinh nut-mau-hep" id="mau-vi">Chỉnh sửa</button>
+      <span class="phu" id="ket-tu-thu" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-thu-thach">
+  <h2 id="tieu-de-thu-thach"><span data-en>Challenge: fix 4 real UX writing bugs</span><span data-vi>Thử thách: sửa 4 lỗi chữ UX gặp hằng ngày</span></h2>
+  <p class="phu"><span data-en>Pick the clearest option for each screen, then grade your answers right here.</span><span data-vi>Chọn phương án rõ ràng nhất cho từng tình huống rồi bấm chấm điểm ngay tại đây.</span></p>
+  <form id="form-thu-thach"></form>
+  <div class="hang-cham">
+    <button type="button" class="chinh" id="nut-cham"><span data-en>Check answers</span><span data-vi>Chấm điểm</span></button>
+    <button type="button" id="nut-lam-lai"><span data-en>Try again</span><span data-vi>Làm lại</span></button>
+  </div>
+  <div class="ket an-khoi cach-tren" id="ket-qua-cham" aria-live="polite"></div>
+</section>
+</main>
+
+<script>
+(() => {
+  const seg = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('vi', { granularity: 'grapheme' }) : null;
+  const demKyTu = (s) => (seg ? [...seg.segment(s)].length : [...s].length);
+  const demTu = (s) => s.trim().split(/\s+/).filter(Boolean).length;
+  const fmt = (n, frac = 0) => n.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', { minimumFractionDigits: frac, maximumFractionDigits: frac });
+
+  const GENERIC = new Set([
+    'ok', 'yes', 'no', 'submit', 'confirm', 'cancel', 'click here', 'next',
+    'đồng ý', 'có', 'không', 'gửi', 'xác nhận', 'huỷ', 'hủy', 'bấm vào đây', 'tiếp'
+  ]);
+  const laChungChung = (s) => GENERIC.has(s.trim().normalize('NFC').toLowerCase());
+  const USER_PRONOUNS = ['quý khách', 'anh/chị', 'người dùng', 'bạn'];
+  const JARGON_PATTERNS = [
+    /\b(?:lỗi|error|http)\s*(?:4\d\d|5\d\d)\b/gi,
+    /\b(?:ERR_[A-Z0-9_]+|[A-Z]{2,}_[A-Z0-9_]+)\b/g,
+    /\b(?:tokens?|sessions?|null|entit(?:y|ies)|records?|sync|validate|databases?|endpoints?)\b/gi
+  ];
+  const timJargon = (raw) => [...new Set(JARGON_PATTERNS.flatMap((re) =>
+    [...raw.normalize('NFC').matchAll(re)].map((m) => (re.flags.includes('i') ? m[0].toLowerCase() : m[0]))
+  ))];
+
+  const SCENARIOS = {
+    checkout: {
+      price: 1190000,
+      title: {
+        raw: { en: 'Payment record validation', vi: 'Validate record thanh toán' },
+        plain: { en: 'Upgrade to Pro plan', vi: 'Nâng cấp gói Pro' }
+      },
+      body: {
+        mixed: {
+          raw: {
+            en: 'Dear customer, the system will validate your payment entity and sync your account record. Your billing token is ready.',
+            vi: 'Quý khách vui lòng kiểm tra để hệ thống validate payment entity. Sau đó bạn xác nhận để người dùng hoàn tất sync record.'
+          },
+          plain: {
+            en: 'Dear customer, we will activate your Pro access right after payment. You can cancel anytime from billing settings.',
+            vi: 'Quý khách vui lòng kiểm tra gói học. Sau khi thanh toán, bạn sẽ mở khoá toàn bộ bài tập và người dùng có thể huỷ bất cứ lúc nào.'
+          }
+        },
+        'ban-minh': {
+          raw: {
+            en: 'We will validate your payment entity and sync your account record right after this step.',
+            vi: 'Mình sẽ validate payment entity và sync record tài khoản của bạn ngay sau bước này.'
+          },
+          plain: {
+            en: 'You get full access to every lesson right away. We will email your receipt and you can stop renewing anytime.',
+            vi: 'Bạn mở khoá toàn bộ bài học ngay lập tức. Mình sẽ gửi hoá đơn qua email và bạn dừng gia hạn lúc nào cũng được.'
+          }
+        },
+        'ban-chung-toi': {
+          raw: {
+            en: 'Our system will validate your payment entity and sync your record after checkout.',
+            vi: 'Chúng tôi sẽ validate payment entity và sync record của bạn sau khi thanh toán.'
+          },
+          plain: {
+            en: 'Your Pro access starts immediately after checkout. We send an invoice by email and you can stop renewing anytime.',
+            vi: 'Quyền học Pro của bạn kích hoạt ngay sau khi thanh toán. Chúng tôi gửi hoá đơn qua email và bạn có thể dừng gia hạn bất cứ lúc nào.'
+          }
+        },
+        'quy-khach': {
+          raw: {
+            en: 'Dear customer, our system will validate your payment entity and sync your record.',
+            vi: 'Quý khách vui lòng xác nhận để chúng tôi validate payment entity và sync record.'
+          },
+          plain: {
+            en: 'Dear customer, Pro access activates immediately after payment. We will send an invoice to your email address.',
+            vi: 'Gói Pro của quý khách được kích hoạt ngay sau khi thanh toán. Chúng tôi sẽ gửi hoá đơn về địa chỉ email đã đăng ký.'
+          }
+        }
+      },
+      buttons: {
+        generic: { primary: { en: 'Submit', vi: 'Gửi' }, secondary: { en: 'Cancel', vi: 'Huỷ' } },
+        verb: { primary: { en: 'Pay for Pro', vi: 'Thanh toán gói Pro' }, secondary: { en: 'Back to plans', vi: 'Xem lại các gói' } }
+      }
+    },
+    leave: {
+      title: {
+        raw: { en: 'Unlink user entity', vi: 'Gỡ liên kết user entity' },
+        plain: { en: 'Leave UI study group?', vi: 'Rời nhóm học UI?' }
+      },
+      body: {
+        mixed: {
+          raw: {
+            en: 'Confirm removing your user record from this workspace entity. Sync will stop immediately.',
+            vi: 'Quý khách có chắc muốn gỡ record của bạn khỏi workspace entity? Người dùng sẽ ngừng sync ngay.'
+          },
+          plain: {
+            en: 'Dear customer, leaving removes you from this group, though your personal notes stay safe.',
+            vi: 'Quý khách sẽ rời khỏi nhóm học này. Ghi chú cá nhân của bạn vẫn giữ nguyên nhưng người dùng sẽ cần lời mời mới để vào lại.'
+          }
+        },
+        'ban-minh': {
+          raw: {
+            en: 'We will detach your user record from this workspace entity and stop sync.',
+            vi: 'Mình sẽ gỡ user record của bạn khỏi workspace entity và dừng sync.'
+          },
+          plain: {
+            en: 'You will leave this group, while your personal notes stay in your account. Ask a host if you want to join again.',
+            vi: 'Bạn sẽ rời nhóm học này. Mình vẫn giữ ghi chú cá nhân trong tài khoản. Muốn vào lại, bạn hãy nhờ trưởng nhóm.'
+          }
+        },
+        'ban-chung-toi': {
+          raw: {
+            en: 'We will remove your user record from this workspace entity and stop sync.',
+            vi: 'Chúng tôi sẽ gỡ user record của bạn khỏi workspace entity và dừng sync.'
+          },
+          plain: {
+            en: 'You will leave this group, and your personal notes remain in your account. You will need a new invite to rejoin.',
+            vi: 'Bạn sẽ rời khỏi nhóm này và ghi chú cá nhân vẫn được chúng tôi giữ lại. Bạn cần lời mời mới nếu muốn tham gia lại.'
+          }
+        },
+        'quy-khach': {
+          raw: {
+            en: 'Dear customer, we will remove your user record from this entity.',
+            vi: 'Chúng tôi sẽ gỡ user record của quý khách khỏi workspace entity này.'
+          },
+          plain: {
+            en: 'Dear customer, you will leave this group while your personal notes stay saved in your account.',
+            vi: 'Quý khách sẽ rời khỏi nhóm học này. Ghi chú cá nhân của quý khách vẫn được chúng tôi lưu giữ nguyên vẹn.'
+          }
+        }
+      },
+      buttons: {
+        generic: { primary: { en: 'Yes', vi: 'Có' }, secondary: { en: 'No', vi: 'Không' } },
+        verb: { primary: { en: 'Leave group', vi: 'Rời khỏi nhóm' }, secondary: { en: 'Stay in group', vi: 'Ở lại nhóm' } }
+      }
+    },
+    session: {
+      title: {
+        raw: { en: 'Error 403: session token null', vi: 'Lỗi 403: session token null' },
+        plain: { en: 'Your sign-in expired', vi: 'Phiên đăng nhập đã hết hạn' }
+      },
+      body: {
+        mixed: {
+          raw: {
+            en: 'Endpoint returned 403 because your session token is null. Re-authenticate to sync your draft record.',
+            vi: 'Endpoint trả về 403 vì session token của quý khách là null. Bạn đăng nhập lại để người dùng tiếp tục sync record.'
+          },
+          plain: {
+            en: 'Dear customer, you were signed out for safety. Sign in again so your draft stays saved.',
+            vi: 'Quý khách đã tự động đăng xuất để bảo mật. Bạn đăng nhập lại để người dùng tiếp tục lưu bản nháp.'
+          }
+        },
+        'ban-minh': {
+          raw: {
+            en: 'Endpoint returned 403 because your session token is null. Sign in to sync your draft.',
+            vi: 'Endpoint báo 403 vì session token của bạn đang null. Mình cần bạn đăng nhập lại để sync.'
+          },
+          plain: {
+            en: 'We signed you out after a long pause to keep your account safe. Your draft is still here once you sign back in.',
+            vi: 'Mình tạm đăng xuất sau một lúc không hoạt động để giữ an toàn cho tài khoản của bạn. Bản nháp vẫn còn nguyên khi bạn đăng nhập lại.'
+          }
+        },
+        'ban-chung-toi': {
+          raw: {
+            en: 'Endpoint returned 403 because your session token is null. Sign in to resume sync.',
+            vi: 'Endpoint báo 403 vì session token của bạn đang null. Chúng tôi cần bạn đăng nhập lại để sync.'
+          },
+          plain: {
+            en: 'We signed you out for security after inactivity. Sign in again to keep editing your saved draft.',
+            vi: 'Chúng tôi tạm đăng xuất để bảo vệ tài khoản của bạn. Bạn đăng nhập lại để tiếp tục sửa bản nháp đang lưu.'
+          }
+        },
+        'quy-khach': {
+          raw: {
+            en: 'Dear customer, endpoint returned 403 because your session token is null.',
+            vi: 'Endpoint báo 403 do session token của quý khách là null. Chúng tôi yêu cầu đăng nhập lại.'
+          },
+          plain: {
+            en: 'Dear customer, you were signed out for security. Please sign in again to continue with your saved draft.',
+            vi: 'Phiên làm việc của quý khách đã kết thúc để bảo mật. Quý khách vui lòng đăng nhập lại để chúng tôi khôi phục bản nháp.'
+          }
+        }
+      },
+      buttons: {
+        generic: { primary: { en: 'OK', vi: 'Đồng ý' }, secondary: { en: 'Cancel', vi: 'Huỷ' } },
+        verb: { primary: { en: 'Sign in again', vi: 'Đăng nhập lại' }, secondary: { en: 'Back to home', vi: 'Về trang chủ' } }
+      }
+    }
+  };
+
+  const state = {
+    sc: 'checkout',
+    pronoun: 'mixed',
+    buttonStyle: 'generic',
+    jargon: 'raw',
+    viewMode: 'single',
+    width: 360
+  };
+
+  const QUIZ = [
+    {
+      id: 'q1',
+      q: {
+        en: '1. A user clicks Back while editing an unsaved article. Which button pair is clearest?',
+        vi: '1. Người dùng bấm Quay lại khi đang sửa bài viết chưa lưu. Cặp nút nào rõ nhất?'
+      },
+      opts: [
+        { v: 'a', en: 'OK / Cancel', vi: 'Đồng ý / Huỷ' },
+        { v: 'b', en: 'Discard draft / Keep editing', vi: 'Bỏ bản nháp / Tiếp tục viết' },
+        { v: 'c', en: 'Yes / No', vi: 'Có / Không' }
+      ],
+      ans: 'b',
+      why: {
+        en: 'Verb + Object labels let the user know the exact outcome without re-reading the modal paragraph.',
+        vi: 'Nhãn Động từ + Đối tượng cho biết chính xác chuyện gì sẽ xảy ra mà không phải đọc lại cả đoạn mô tả.'
+      }
+    },
+    {
+      id: 'q2',
+      q: {
+        en: '2. Which Vietnamese checkout message keeps pronoun voice consistent?',
+        vi: '2. Câu thông báo thanh toán tiếng Việt nào giữ nhất quán xưng hô?'
+      },
+      opts: [
+        { v: 'a', en: 'Quý khách bấm tiếp để bạn hoàn tất đơn cho người dùng.', vi: 'Quý khách bấm tiếp để bạn hoàn tất đơn cho người dùng.' },
+        { v: 'b', en: 'Mình đã gửi hoá đơn vào email của bạn.', vi: 'Mình đã gửi hoá đơn vào email của bạn.' },
+        { v: 'c', en: 'Anh/chị kiểm tra lại email của quý khách nhé.', vi: 'Anh/chị kiểm tra lại email của quý khách nhé.' }
+      ],
+      ans: 'b',
+      why: {
+        en: 'Option B sticks to one pair (mình / bạn). Options A and C mix multiple pronouns in a single sentence.',
+        vi: 'Phương án B giữ đúng một cặp xưng hô (mình / bạn). Phương án A và C trộn nhiều cách xưng hô trong cùng một câu.'
+      }
+    },
+    {
+      id: 'q3',
+      q: {
+        en: '3. The server returns HTTP 409 because an email is already registered. What should the user see?',
+        vi: '3. Máy chủ trả về mã HTTP 409 vì email đã có tài khoản. Người dùng nên thấy câu nào?'
+      },
+      opts: [
+        { v: 'a', en: 'Error 409: Duplicate email entity in users table.', vi: 'Lỗi 409: Duplicate email entity trong bảng users.' },
+        { v: 'b', en: 'Email validation failed: constraint violation.', vi: 'Validate email thất bại: vi phạm constraint.' },
+        { v: 'c', en: 'This email already has an account. Sign in instead or use another email.', vi: 'Email này đã có tài khoản. Bạn đăng nhập hoặc dùng email khác nhé.' }
+      ],
+      ans: 'c',
+      why: {
+        en: 'Option C hides the raw HTTP code and database terms, and tells the user the real situation and next step.',
+        vi: 'Phương án C bỏ mã HTTP và thuật ngữ cơ sở dữ liệu, nói thẳng tình huống thật và bước tiếp theo.'
+      }
+    },
+    {
+      id: 'q4',
+      q: {
+        en: '4. In a team settings list, the English button says "Remove member" (they keep their account). Which Vietnamese label avoids meaning drift?',
+        vi: '4. Trong danh sách nhóm, nút tiếng Anh ghi "Remove member" (tài khoản người đó vẫn còn). Nhãn tiếng Việt nào không lệch nghĩa?'
+      },
+      opts: [
+        { v: 'a', en: 'Xoá vĩnh viễn tài khoản', vi: 'Xoá vĩnh viễn tài khoản' },
+        { v: 'b', en: 'Gỡ khỏi nhóm', vi: 'Gỡ khỏi nhóm' },
+        { v: 'c', en: 'Huỷ bỏ', vi: 'Huỷ bỏ' }
+      ],
+      ans: 'b',
+      why: {
+        en: '"Remove" unlinks the person from the team without deleting their account, so "Gỡ khỏi nhóm" preserves the exact risk level.',
+        vi: '"Remove" chỉ gỡ liên kết khỏi nhóm chứ không xoá tài khoản, nên "Gỡ khỏi nhóm" giữ đúng mức rủi ro như bản tiếng Anh.'
+      }
+    }
+  ];
+
+  const chonXungHo = UX.$('#chon-xung-ho');
+  const chonNut = UX.$('#chon-nut');
+  const chonJargon = UX.$('#chon-jargon');
+  const chonCheDoXem = UX.$('#chon-che-do-xem');
+  const keoRong = UX.$('#keo-rong');
+  const khungXem = UX.$('#khung-xem');
+  const bangChiSo = UX.$('#bang-chi-so');
+  const nhanXet = UX.$('#nhan-xet');
+  const hienRong = UX.$('#hien-rong');
+  const nhanRong = UX.$('#nhan-rong');
+  const nutHong = UX.$('#che-do-hong');
+  const nutSua = UX.$('#che-do-sua');
+
+  function capNhatSelect() {
+    const sets = [
+      [chonXungHo, [
+        ['mixed', UX.t('Mixed pronouns (broken)', 'Trộn nhiều xưng hô (hỏng)')],
+        ['ban-minh', UX.t('bạn / mình (friendly)', 'bạn / mình (gần gũi)')],
+        ['ban-chung-toi', UX.t('bạn / chúng tôi (direct)', 'bạn / chúng tôi (lịch sự)')],
+        ['quy-khach', UX.t('quý khách / chúng tôi (formal)', 'quý khách / chúng tôi (trang trọng)')]
+      ]],
+      [chonNut, [
+        ['generic', UX.t('Generic (OK / Submit / Yes)', 'Chung chung (OK / Gửi / Có)')],
+        ['verb', UX.t('Specific (Verb + Object)', 'Cụ thể (Động từ + Đối tượng)')]
+      ]],
+      [chonJargon, [
+        ['raw', UX.t('Raw developer jargon', 'Thuật ngữ kỹ thuật thô')],
+        ['plain', UX.t('Plain user language', 'Ngôn ngữ người dùng')]
+      ]],
+      [chonCheDoXem, [
+        ['single', UX.t('Current language', 'Theo ngôn ngữ đang chọn')],
+        ['both', UX.t('Side-by-side EN + VI', 'Song song Anh + Việt')],
+        ['fixed', UX.t('Fixed 112px buttons (clipping test)', 'Khoá nút 112px (thử cắt chữ)')]
+      ]]
+    ];
+    for (const [el, items] of sets) {
+      items.forEach(([val, txt], idx) => {
+        el.options[idx].value = val;
+        el.options[idx].textContent = txt;
+      });
+    }
+    chonXungHo.value = state.pronoun;
+    chonNut.value = state.buttonStyle;
+    chonJargon.value = state.jargon;
+    chonCheDoXem.value = state.viewMode;
+  }
+
+  function taoManHinh(langCode, sc, fixed) {
+    const title = sc.title[state.jargon][langCode];
+    const body = sc.body[state.pronoun][state.jargon][langCode];
+    const btn = sc.buttons[state.buttonStyle];
+    const priceHtml = sc.price
+      ? `<div class="gia">${sc.price.toLocaleString(langCode === 'vi' ? 'vi-VN' : 'en-US')} ${langCode === 'vi' ? 'đ / năm' : 'VND / year'}</div>`
+      : '';
+    const badge = langCode === 'vi' ? 'VI' : 'EN';
+    return `
+      <div class="man-hinh" data-preview-lang="${langCode}">
+        <div class="nhan-nho">${badge}</div>
+        <h3>${title}</h3>
+        <p>${body}</p>
+        ${priceHtml}
+        <div class="hang-hanh-dong${fixed ? ' chat-hep' : ''}">
+          <button type="button" class="chinh" data-role="primary">${btn.primary[langCode]}</button>
+          <button type="button" data-role="secondary">${btn.secondary[langCode]}</button>
+        </div>
+      </div>`;
+  }
+
+  function veStudio() {
+    capNhatSelect();
+    const sc = SCENARIOS[state.sc];
+    const isBroken = state.pronoun === 'mixed' && state.buttonStyle === 'generic' && state.jargon === 'raw';
+    const isClean = state.pronoun !== 'mixed' && state.buttonStyle === 'verb' && state.jargon === 'plain';
+    nutHong.setAttribute('aria-pressed', String(isBroken));
+    nutSua.setAttribute('aria-pressed', String(isClean));
+    UX.$$('[data-sc]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sc === state.sc)));
+
+    const wTxt = `${fmt(state.width)} px`;
+    nhanRong.textContent = wTxt;
+    khungXem.style.setProperty('--rong', `${state.width}px`);
+    khungXem.classList.toggle('la-song-song', state.viewMode === 'both');
+
+    if (state.viewMode === 'both') {
+      hienRong.textContent = UX.t(`${fmt(state.width)} px each`, `${fmt(state.width)} px / khung`);
+      khungXem.innerHTML = `<div class="song-song">${taoManHinh('en', sc, false)}${taoManHinh('vi', sc, false)}</div>`;
+    } else {
+      hienRong.textContent = wTxt;
+      khungXem.innerHTML = taoManHinh(UX.lang, sc, state.viewMode === 'fixed');
+    }
+
+    // Real measurements computed from live strings and rendered DOM
+    const viAll = `${sc.title[state.jargon].vi} ${sc.body[state.pronoun][state.jargon].vi}`.normalize('NFC').toLowerCase();
+    const foundPronouns = USER_PRONOUNS.filter((p) => viAll.includes(p));
+
+    const visibleLangs = state.viewMode === 'both' ? ['en', 'vi'] : [UX.lang];
+    const visibleText = visibleLangs
+      .map((lc) => `${sc.title[state.jargon][lc]} ${sc.body[state.pronoun][state.jargon][lc]}`)
+      .join(' ');
+    const foundJargon = timJargon(visibleText);
+
+    const btn = sc.buttons[state.buttonStyle];
+    const enChars = demKyTu(btn.primary.en) + demKyTu(btn.secondary.en);
+    const viChars = demKyTu(btn.primary.vi) + demKyTu(btn.secondary.vi);
+    const expandPct = ((viChars - enChars) / enChars) * 100;
+
+    const allBtns = [...khungXem.querySelectorAll('.hang-hanh-dong button')];
+    const clippedBtns = allBtns.filter((el) => el.scrollWidth > el.clientWidth + 1);
+    const wrappedBtns = allBtns.filter((el) => el.getBoundingClientRect().height > 54);
+    let fitLabel = UX.t('Fits 1 line', 'Vừa 1 dòng');
+    let fitCls = 'ok-chu';
+    if (clippedBtns.length > 0) {
+      fitLabel = UX.t(`Clipped (${fmt(clippedBtns.length)})`, `Bị cắt chữ (${fmt(clippedBtns.length)})`);
+      fitCls = 'loi-chu';
+    } else if (wrappedBtns.length > 0) {
+      fitLabel = UX.t('Wraps 2+ lines', 'Xuống dòng');
+      fitCls = 'canh-chu';
+    }
+
+    const activePrimary = btn.primary[UX.lang];
+    const isGen = laChungChung(activePrimary);
+    const sign = expandPct >= 0 ? '+' : '';
+
+    bangChiSo.innerHTML = `
+      <div><dt>${UX.t('Pronoun sets (VI)', 'Kiểu xưng hô (VI)')}</dt><dd class="${foundPronouns.length === 1 ? 'ok-chu' : 'loi-chu'}">${fmt(foundPronouns.length)}</dd></div>
+      <div><dt>${UX.t('Tech jargon hits', 'Thuật ngữ kỹ thuật')}</dt><dd class="${foundJargon.length === 0 ? 'ok-chu' : 'loi-chu'}">${fmt(foundJargon.length)}</dd></div>
+      <div><dt>${UX.t('Primary button', 'Nút chính')}</dt><dd class="${isGen ? 'loi-chu' : 'ok-chu'}">${isGen ? UX.t('Generic', 'Chung chung') : `${fmt(demTu(activePrimary))} ${UX.t('words', 'tiếng')}`}</dd></div>
+      <div><dt>${UX.t('EN -> VI buttons', 'Giãn nút Anh -> Việt')}</dt><dd>${sign}${fmt(expandPct, 1)}%</dd></div>
+      <div><dt>${UX.t('Button fit', 'Độ vừa của nút')}</dt><dd class="${fitCls}">${fitLabel}</dd></div>
+    `;
+
+    const issues = [];
+    if (foundPronouns.length > 1) {
+      issues.push(UX.t(
+        `Vietnamese text mixes ${fmt(foundPronouns.length)} user pronouns (${foundPronouns.join(', ')}).`,
+        `Đoạn tiếng Việt đang trộn ${fmt(foundPronouns.length)} cách gọi người dùng (${foundPronouns.join(', ')}).`
+      ));
+    }
+    if (foundJargon.length > 0) {
+      issues.push(UX.t(
+        `${fmt(foundJargon.length)} developer terms leak to the screen (${foundJargon.slice(0, 4).join(', ')}).`,
+        `Còn ${fmt(foundJargon.length)} thuật ngữ kỹ thuật lộ ra màn hình (${foundJargon.slice(0, 4).join(', ')}).`
+      ));
+    }
+    if (isGen) {
+      issues.push(UX.t(
+        `Button "${activePrimary}" is generic and hides what happens on click.`,
+        `Nút "${activePrimary}" quá chung chung, không nói rõ bấm vào sẽ làm gì.`
+      ));
+    }
+    if (clippedBtns.length > 0) {
+      const names = clippedBtns.map((el) => `"${el.textContent.trim()}"`).join(', ');
+      issues.push(UX.t(
+        `Button label clipped (${names}). Remove fixed button widths or allow wrapping so text fits.`,
+        `Nhãn nút bị cắt chữ (${names}). Hãy bỏ chiều rộng cố định hoặc cho xuống dòng để chữ không cụt.`
+      ));
+    }
+
+    if (issues.length === 0) {
+      nhanXet.className = 'ket';
+      nhanXet.textContent = UX.t(
+        'Pass: clear Verb + Object buttons, one consistent Vietnamese pronoun pair, zero backend jargon, and no clipped labels.',
+        'Đạt: nút dùng Động từ + Đối tượng rõ ràng, giữ đúng một cặp xưng hô tiếng Việt, sạch thuật ngữ kỹ thuật và không bị cắt chữ.'
+      );
+    } else {
+      nhanXet.className = 'ket hong';
+      nhanXet.textContent = issues.join(' ');
+    }
+  }
+
+  const nhapEn = UX.$('#nhap-en');
+  const nhapVi = UX.$('#nhap-vi');
+  const mauEn = UX.$('#mau-en');
+  const mauVi = UX.$('#mau-vi');
+  const ketTuThu = UX.$('#ket-tu-thu');
+
+  function veTuThu() {
+    const en = nhapEn.value.trim() || 'Save';
+    const vi = nhapVi.value.trim() || 'Lưu';
+    mauEn.textContent = en;
+    mauVi.textContent = vi;
+    const cEn = demKyTu(en);
+    const cVi = demKyTu(vi);
+    const wEn = demTu(en);
+    const wVi = demTu(vi);
+    const pct = cEn > 0 ? ((cVi - cEn) / cEn) * 100 : 0;
+    const sign = pct >= 0 ? '+' : '';
+    const flags = [];
+    if (laChungChung(en) || laChungChung(vi)) {
+      flags.push(UX.t('generic label detected (use Verb + Object)', 'dính nhãn chung chung (hãy dùng Động từ + Đối tượng)'));
+    }
+    if (wEn > 3 || wVi > 4) {
+      flags.push(UX.t('label is long for a button', 'nhãn hơi dài cho một nút'));
+    }
+    if (cVi > 20) {
+      flags.push(UX.t('Vietnamese label exceeds 20 chars', 'nhãn tiếng Việt vượt 20 ký tự'));
+    }
+    const base = UX.t(
+      `EN: ${fmt(wEn)} words (${fmt(cEn)} chars) · VI: ${fmt(wVi)} syllables (${fmt(cVi)} chars) · expansion: ${sign}${fmt(pct, 1)}%`,
+      `EN: ${fmt(wEn)} từ (${fmt(cEn)} ký tự) · VI: ${fmt(wVi)} tiếng (${fmt(cVi)} ký tự) · độ giãn: ${sign}${fmt(pct, 1)}%`
+    );
+    ketTuThu.textContent = flags.length ? `${base} · ${flags.join('; ')}` : `${base} · ${UX.t('no issues found in checklist', 'không thấy lỗi trong danh sách kiểm')}`;
+  }
+
+  const formThuThach = UX.$('#form-thu-thach');
+  const ketQuaCham = UX.$('#ket-qua-cham');
+  const chonDapAn = {};
+  let daCham = false;
+
+  function veThuThach() {
+    formThuThach.innerHTML = QUIZ.map((item) => {
+      const chon = chonDapAn[item.id] || '';
+      let fb = '';
+      if (daCham) {
+        const dung = chon === item.ans;
+        fb = `<div class="giai-thich ${dung ? 'dung' : 'sai'}">${dung ? UX.t('Correct: ', 'Đúng: ') : UX.t('Not quite: ', 'Chưa đúng: ')}${item.why[UX.lang]}</div>`;
+      }
+      return `
+        <fieldset class="cau-hoi">
+          <legend>${item.q[UX.lang]}</legend>
+          <div class="lua-chon">
+            ${item.opts.map((o) => `
+              <label>
+                <input type="radio" name="${item.id}" value="${o.v}"${chon === o.v ? ' checked' : ''}>
+                <span>${o[UX.lang]}</span>
+              </label>`).join('')}
+          </div>
+          ${fb}
+        </fieldset>`;
+    }).join('');
+    formThuThach.querySelectorAll('input[type=radio]').forEach((inp) => {
+      inp.addEventListener('change', () => { chonDapAn[inp.name] = inp.value; });
+    });
+    if (daCham) hienDiem();
+  }
+
+  function hienDiem() {
+    let diem = 0;
+    for (const item of QUIZ) if (chonDapAn[item.id] === item.ans) diem++;
+    ketQuaCham.className = (diem === QUIZ.length ? 'ket' : 'ket luu-y') + ' cach-tren';
+    ketQuaCham.textContent = diem === QUIZ.length
+      ? UX.t(`Score: ${fmt(diem)} / ${fmt(QUIZ.length)}. Every UX writing rule passed.`, `Kết quả: ${fmt(diem)} / ${fmt(QUIZ.length)}. Bạn nắm trọn cả bốn nguyên tắc viết chữ UX.`)
+      : UX.t(`Score: ${fmt(diem)} / ${fmt(QUIZ.length)}. Read the notes under each question and try again.`, `Kết quả: ${fmt(diem)} / ${fmt(QUIZ.length)}. Xem giải thích dưới mỗi câu rồi thử lại nhé.`);
+  }
+
+  UX.$$('[data-sc]').forEach((b) => b.addEventListener('click', () => { state.sc = b.dataset.sc; veStudio(); }));
+  nutHong.addEventListener('click', () => { state.pronoun = 'mixed'; state.buttonStyle = 'generic'; state.jargon = 'raw'; veStudio(); });
+  nutSua.addEventListener('click', () => { state.pronoun = 'ban-minh'; state.buttonStyle = 'verb'; state.jargon = 'plain'; if (state.viewMode === 'fixed') state.viewMode = 'single'; veStudio(); });
+  chonXungHo.addEventListener('change', () => { state.pronoun = chonXungHo.value; veStudio(); });
+  chonNut.addEventListener('change', () => { state.buttonStyle = chonNut.value; veStudio(); });
+  chonJargon.addEventListener('change', () => { state.jargon = chonJargon.value; veStudio(); });
+  chonCheDoXem.addEventListener('change', () => { state.viewMode = chonCheDoXem.value; veStudio(); });
+  keoRong.addEventListener('input', () => { state.width = Number(keoRong.value); veStudio(); });
+  nhapEn.addEventListener('input', veTuThu);
+  nhapVi.addEventListener('input', veTuThu);
+  UX.$('#dat-lai-thu').addEventListener('click', () => { nhapEn.value = 'Edit'; nhapVi.value = 'Chỉnh sửa'; veTuThu(); });
+  UX.$('#nut-cham').addEventListener('click', () => { daCham = true; veThuThach(); });
+  UX.$('#nut-lam-lai').addEventListener('click', () => {
+    daCham = false;
+    for (const k of Object.keys(chonDapAn)) delete chonDapAn[k];
+    ketQuaCham.className = 'ket an-khoi cach-tren';
+    veThuThach();
+  });
+
+  function veTatCa() {
+    veStudio();
+    veTuThu();
+    veThuThach();
+  }
+  UX.khiDoiTieng(veTatCa);
+  addEventListener('DOMContentLoaded', veTatCa);
+})();
+</script>
+</body>
+</html>

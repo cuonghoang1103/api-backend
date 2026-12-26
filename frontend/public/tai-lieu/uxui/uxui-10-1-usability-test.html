@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô phỏng usability test với năm người</title>
+<meta name="tieu-de-en" content="Five-user usability test simulator">
+<meta name="tieu-de-vi" content="Mô phỏng usability test với năm người">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .mo-dau { margin-bottom: var(--s4); }
+  .hang-nut { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+  .dau-san { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s4); justify-content: space-between; align-items: start; padding-bottom: var(--s4); border-bottom: 1px solid var(--ke); margin-bottom: var(--s4); }
+  .dau-san > div:first-child { min-width: 0; flex: 1 1 320px; }
+  .dau-san h2 { margin: 0; font-size: var(--c3); }
+  .mo-ta-muc { margin: 4px 0 0; font-size: var(--c1); }
+  .mt-3 { margin-top: var(--s3); }
+  .mt-4 { margin-top: var(--s4); }
+  .mb-2 { margin-bottom: var(--s2); }
+  .mt-0 { margin-top: 0; }
+  .block-nhan { display: block; margin-bottom: 6px; }
+  .an-luc-dau { display: none; }
+  .luoi-chinh { display: grid; gap: var(--s5); grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: start; }
+  @media (max-width: 820px) { .luoi-chinh { grid-template-columns: 1fr; } }
+
+  .nhom-dk { display: grid; gap: var(--s4); align-content: start; }
+  .truong { display: grid; gap: var(--s1); }
+  .truong-dau { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); font-size: var(--c1); }
+  .nhan-phu { color: var(--phu); font-size: var(--c1); }
+  .nhom-hai { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .nhom-hai button { padding: var(--s2) var(--s3); font-size: var(--c1); line-height: 1.3; }
+
+  .chi-so { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); padding-bottom: var(--s4); border-bottom: 1px solid var(--ke); margin-bottom: var(--s4); }
+  @media (max-width: 640px) { .chi-so { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .o-so { display: grid; gap: 2px; align-content: start; }
+  .o-so .nhan { font-size: var(--c1); color: var(--phu); }
+  .o-so .gia-tri { font-size: var(--c4); line-height: 1.15; font-variant-numeric: tabular-nums; font-weight: 650; }
+  .o-so .chu-nho { font-size: 13px; color: var(--phu); font-variant-numeric: tabular-nums; }
+  .o-so .canh-bao { color: var(--canh); }
+
+  .bieu-do-khung { margin-bottom: var(--s4); }
+  .bieu-do-tieu { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); margin-bottom: var(--s2); font-size: var(--c1); color: var(--phu); }
+  .bieu-do { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 4px; align-items: end; height: 156px; padding-top: var(--s4); border-bottom: 1px solid var(--ke); }
+  @media (max-width: 480px) { .bieu-do { gap: 2px; } .cot-nhan { font-size: 11px; } }
+  .cot-boc { display: grid; grid-template-rows: 1fr auto; height: 100%; align-items: end; gap: 4px; text-align: center; }
+  .cot-than { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+  .cot-duong { width: 100%; background: var(--ma); border-radius: 4px 4px 0 0; position: relative; min-height: 2px; transition: height 160ms ease-out, background-color 160ms ease-out; }
+  .cot-duong.chon { background: var(--nhan); }
+  .cot-duong.chon.co-tren { border-radius: 0; }
+  .cot-duong.an { background: var(--canh); border-radius: 4px 4px 0 0; }
+  .cot-nhan { font-size: 12px; color: var(--phu); font-variant-numeric: tabular-nums; }
+  .cot-nhan.dam { color: var(--chu); font-weight: 650; }
+  .chu-giai { display: flex; flex-wrap: wrap; gap: var(--s4); font-size: 13px; color: var(--phu); margin-top: var(--s2); }
+  .cham { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; background: var(--nhan); }
+  .cham.an { background: var(--canh); }
+  .cham.chua { background: var(--ma); border: 1px solid var(--ke); }
+
+  .phan-chia { padding-top: var(--s5); margin-top: var(--s5); border-top: 1px solid var(--ke); }
+  .nhap-kich-ban { width: 100%; min-height: 92px; padding: var(--s3); font: inherit; color: inherit; background: var(--mat); border: 1px solid var(--ke); border-radius: 8px; resize: vertical; }
+  .nhap-kich-ban:focus-visible { outline: 3px solid var(--nhan); outline-offset: 2px; }
+
+  .so-ui { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--s4); margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--ke); }
+  .mau-hanh-dong { display: grid; gap: var(--s2); align-content: start; }
+  .nut-xau { display: inline-flex; align-items: center; justify-content: center; font-size: 12px; line-height: 1; color: #9aa39e; background: #ffffff; border: 1px dashed #d8dcd9; border-radius: 4px; padding: 2px 6px; height: 20px; min-height: 20px; width: fit-content; }
+  .nut-sua { display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #a33b1f; background: #ffffff; border: 1px solid #a33b1f; border-radius: 8px; min-height: 44px; padding: 10px 16px; width: fit-content; }
+
+  .luoi-im-lang { display: grid; gap: var(--s4); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  @media (max-width: 780px) { .luoi-im-lang { grid-template-columns: 1fr; } }
+  .dong-ho { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; justify-content: space-between; margin-bottom: var(--s3); }
+  .giay-so { font-size: var(--c4); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .loi-thoai { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s2); }
+  .loi-thoai li { padding: var(--s2) 0; border-bottom: 1px solid var(--ke); font-size: var(--c1); }
+  .loi-thoai li:last-child { border-bottom: 0; }
+  .moc-t { font-family: var(--mono); color: var(--phu); margin-right: var(--s2); font-variant-numeric: tabular-nums; }
+  .nut-dieu-phoi { display: grid; gap: var(--s2); }
+  .nut-dieu-phoi button { text-align: left; padding: var(--s2) var(--s3); line-height: 1.35; }
+  .nut-dieu-phoi button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  fieldset.cau-hoi { border: 0; padding: var(--s4) 0; margin: 0; border-bottom: 1px solid var(--ke); }
+  fieldset.cau-hoi:first-of-type { padding-top: 0; }
+  fieldset.cau-hoi:last-of-type { border-bottom: 0; }
+  fieldset.cau-hoi legend { font-weight: 600; padding: 0; margin-bottom: var(--s2); font-size: var(--c2); }
+  .lua-chon { display: grid; gap: var(--s2); }
+  .lua-chon label { display: flex; gap: var(--s3); align-items: center; min-height: 44px; padding: var(--s2) var(--s3); border: 1px solid var(--ke); border-radius: 8px; cursor: pointer; font-size: var(--c1); }
+  .lua-chon label:hover { border-color: var(--nhan); }
+  .lua-chon input[type=radio] { width: 18px; height: 18px; accent-color: var(--nhan); flex: 0 0 auto; }
+  .phan-hoi-cau { margin-top: var(--s2); font-size: var(--c1); color: var(--phu); }
+  .phan-hoi-cau.dung { color: var(--nhan); font-weight: 600; }
+  .phan-hoi-cau.sai { color: var(--canh); font-weight: 600; }
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<div class="mo-dau">
+  <h1><span data-en>Five-user usability test simulator</span><span data-vi>Mô phỏng usability test với năm người</span></h1>
+  <p class="phu"><span data-en>Compare a broken test plan against a five-user iterative setup, inspect UI label leaks, practice waiting through silence, and check your moderation instincts.</span><span data-vi>So sánh cách test hỏng với mô hình lặp năm người, kiểm từ giao diện bị lộ, tập chờ trong im lặng và tự chấm kỹ năng điều phối.</span></p>
+</div>
+
+<section class="san" aria-labelledby="tieu-1">
+  <div class="dau-san">
+    <div>
+      <h2 id="tieu-1"><span data-en>1. Discovery curve &amp; moderator impact</span><span data-vi>1. Đường cong phát hiện lỗi &amp; tác động của người điều phối</span></h2>
+      <p class="phu mo-ta-muc"><span data-en>Nielsen &amp; Landauer model: P(n) = 1 - (1 - L)^n across 20 usability issues. (The 0.45x factor when giving early hints is an illustrative assumption, not an empirical constant.)</span><span data-vi>Theo mô hình Nielsen &amp; Landauer: P(n) = 1 - (1 - L)^n trên 20 vấn đề khả dụng. (Hệ số 0,45 khi gợi ý sớm là giả định minh hoạ, không phải số đo thực nghiệm.)</span></p>
+    </div>
+    <div class="hang-nut" role="group" aria-label="Setup presets">
+      <button id="btn-hong" type="button" aria-pressed="false"><span data-en>Broken setup (5 users + hints)</span><span data-vi>Cách test hỏng (5 người + gợi ý)</span></button>
+      <button id="btn-dung" type="button" aria-pressed="true"><span data-en>Fixed setup (5 users, hands-off)</span><span data-vi>Cách test đúng (5 người, không giúp)</span></button>
+    </div>
+  </div>
+
+  <div class="luoi-chinh">
+    <div class="nhom-dk">
+      <div class="truong">
+        <div class="truong-dau">
+          <label for="inp-n"><span data-en>Users in this round (n)</span><span data-vi>Số người trong vòng này (n)</span></label>
+          <span id="out-n" class="so">5</span>
+        </div>
+        <input id="inp-n" type="range" min="1" max="15" step="1" value="5">
+      </div>
+
+      <div class="truong">
+        <div class="truong-dau">
+          <label for="inp-l"><span data-en>Single-user detection rate (L)</span><span data-vi>Xác suất một người gặp lỗi (L)</span></label>
+          <span id="out-l" class="so">31%</span>
+        </div>
+        <input id="inp-l" type="range" min="10" max="50" step="1" value="31">
+        <span class="nhan-phu"><span data-en>10% rare · 31% Nielsen benchmark · 50% common</span><span data-vi>10% hiếm gặp · 31% chuẩn Nielsen · 50% hay gặp</span></span>
+      </div>
+
+      <div class="truong">
+        <span class="nhan-phu"><span data-en>Moderator style</span><span data-vi>Cách điều phối</span></span>
+        <div class="nhom-hai" role="group" aria-label="Moderator style">
+          <button id="mod-khong" type="button" aria-pressed="true"><span data-en>Hands-off (wait 15s)</span><span data-vi>Không giúp (chờ 15s)</span></button>
+          <button id="mod-giup" type="button" aria-pressed="false"><span data-en>Helpful (early hints)</span><span data-vi>Hay gợi ý sớm</span></button>
+        </div>
+      </div>
+
+      <div class="truong">
+        <span class="nhan-phu"><span data-en>15-user budget split</span><span data-vi>Chia ngân sách 15 người</span></span>
+        <div class="nhom-hai" role="group" aria-label="Budget split">
+          <button id="vong-1" type="button" aria-pressed="false"><span data-en>Single round (15)</span><span data-vi>Một vòng (15 người)</span></button>
+          <button id="vong-3" type="button" aria-pressed="false"><span data-en>3 iterative rounds (3×5)</span><span data-vi>3 vòng lặp (3×5 người)</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="chi-so" aria-live="polite">
+        <div class="o-so">
+          <span id="lbl-found" class="nhan">Unassisted found</span>
+          <span id="m-found" class="gia-tri">84.4%</span>
+          <span id="m-issues" class="chu-nho">16.9 / 20</span>
+        </div>
+        <div class="o-so">
+          <span id="lbl-gain" class="nhan">Last user gain</span>
+          <span id="m-gain" class="gia-tri">+7.0%</span>
+          <span id="m-gain-sub" class="chu-nho">User #5</span>
+        </div>
+        <div class="o-so">
+          <span id="lbl-hours" class="nhan">Session effort</span>
+          <span id="m-hours" class="gia-tri">3.8 h</span>
+          <span id="m-eff" class="chu-nho">4.5 issues/h</span>
+        </div>
+        <div class="o-so">
+          <span id="lbl-masked" class="nhan">Masked by hints</span>
+          <span id="m-masked" class="gia-tri">0.0%</span>
+          <span id="m-masked-sub" class="chu-nho">0.0 issues</span>
+        </div>
+      </div>
+
+      <div class="bieu-do-khung">
+        <div class="bieu-do-tieu">
+          <span><span data-en>Cumulative issues found from user 1 to 15</span><span data-vi>Tỉ lệ phát hiện cộng dồn từ người 1 đến 15</span></span>
+          <span id="bieu-do-ghi" class="so"></span>
+        </div>
+        <div id="bieu-do" class="bieu-do" role="img" aria-label="Discovery curve bars for 1 to 15 users"></div>
+        <div class="chu-giai">
+          <span><span class="cham"></span><span data-en>Discovered unassisted</span><span data-vi>Phát hiện tự lực</span></span>
+          <span><span class="cham an"></span><span data-en>Masked by moderator hints</span><span data-vi>Bị che khuất vì gợi ý</span></span>
+          <span><span class="cham chua"></span><span data-en>Not recruited</span><span data-vi>Chưa tuyển thêm</span></span>
+        </div>
+      </div>
+
+      <div id="ket-1" class="ket" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-2">
+  <div class="dau-san">
+    <div>
+      <h2 id="tieu-2"><span data-en>2. Task scenario leak check &amp; 12-second silence test</span><span data-vi>2. Kiểm lộ nhãn giao diện &amp; tập chờ im lặng 12 giây</span></h2>
+      <p class="phu mo-ta-muc"><span data-en>Edit the prompt to see leaked UI words counted live, then practice moderating Participant P2 without giving hints.</span><span data-vi>Sửa đề bài để xem máy đếm từ giao diện bị lộ theo thời gian thực, rồi tập điều phối người P2 mà không giúp.</span></p>
+    </div>
+    <div class="hang-nut" role="group" aria-label="Prompt presets">
+      <button id="prompt-hong" type="button" aria-pressed="false"><span data-en>Load broken prompt</span><span data-vi>Nạp đề bài hỏng</span></button>
+      <button id="prompt-dung" type="button" aria-pressed="true"><span data-en>Load fixed scenario</span><span data-vi>Nạp kịch bản đúng</span></button>
+    </div>
+  </div>
+
+  <div>
+    <label for="o-prompt" class="nhan-phu block-nhan"><span data-en>Task prompt for stopping automatic Pro plan renewal (editable):</span><span data-vi>Đề bài nhiệm vụ tắt tự động gia hạn gói Pro (có thể sửa trực tiếp):</span></label>
+    <textarea id="o-prompt" class="nhap-kich-ban"></textarea>
+
+    <div class="chi-so mt-4" aria-live="polite">
+      <div class="o-so">
+        <span class="nhan"><span data-en>Leaked UI words</span><span data-vi>Từ UI bị lộ</span></span>
+        <span id="p-leaks" class="gia-tri">0</span>
+        <span id="p-leak-list" class="chu-nho">none</span>
+      </div>
+      <div class="o-so">
+        <span class="nhan"><span data-en>Word count</span><span data-vi>Số từ</span></span>
+        <span id="p-words" class="gia-tri">19</span>
+        <span class="chu-nho"><span data-en>Target: 15 to 35</span><span data-vi>Mục tiêu: 15 đến 35</span></span>
+      </div>
+      <div class="o-so">
+        <span class="nhan"><span data-en>Prompt verdict</span><span data-vi>Đánh giá đề bài</span></span>
+        <span id="p-status" class="gia-tri">Pass</span>
+        <span id="p-status-sub" class="chu-nho">0 hints</span>
+      </div>
+      <div class="o-so">
+        <span class="nhan"><span data-en>Round 1 vs Round 2 CSS</span><span data-vi>CSS Vòng 1 so Vòng 2</span></span>
+        <span id="p-contrast" class="gia-tri">2.59 → 6.56</span>
+        <span class="chu-nho"><span data-en>Contrast ratio on white</span><span data-vi>Tương phản trên nền trắng</span></span>
+      </div>
+    </div>
+
+    <div class="so-ui">
+      <div class="mau-hanh-dong">
+        <span class="nhan-phu"><span data-en>Round 1 (Broken UI: 4/5 missed, 2.59:1, 20px tall)</span><span data-vi>Vòng 1 (UI hỏng: 4/5 bỏ sót, 2,59:1, cao 20px)</span></span>
+        <button type="button" class="nut-xau" tabindex="-1"><span data-en>Manage</span><span data-vi>Quản lý</span></button>
+      </div>
+      <div class="mau-hanh-dong">
+        <span class="nhan-phu"><span data-en>Round 2 (Fixed UI: 6.56:1 AA, 44px target, explicit label)</span><span data-vi>Vòng 2 (UI đã sửa: 6,56:1 AA, cao 44px, nhãn rõ)</span></span>
+        <button type="button" class="nut-sua" tabindex="-1"><span data-en>Turn off auto-renewal</span><span data-vi>Tắt tự động gia hạn</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="phan-chia">
+    <h3 class="mt-0"><span data-en>Live 12-second silence test (Participant P2)</span><span data-vi>Tập chịu im lặng 12 giây (Người tham gia P2)</span></h3>
+    <div class="luoi-im-lang">
+      <div>
+        <div class="dong-ho">
+          <div>
+            <span class="nhan-phu"><span data-en>Elapsed time</span><span data-vi>Thời gian trôi qua</span></span><br>
+            <span id="t-giay" class="giay-so">0.0 s</span>
+          </div>
+          <div class="hang-nut">
+            <button id="btn-chay-im" type="button" class="chinh"><span data-en>Start 12s silence test</span><span data-vi>Chạy thử 12 giây im lặng</span></button>
+            <button id="btn-dat-im" type="button"><span data-en>Reset</span><span data-vi>Đặt lại</span></button>
+          </div>
+        </div>
+        <ul id="ds-thoai" class="loi-thoai" aria-live="polite"></ul>
+      </div>
+
+      <div>
+        <p class="nhan-phu mb-2"><span data-en>Choose your moderator action when P2 hesitates:</span><span data-vi>Chọn cách bạn điều phối khi P2 ngập ngừng:</span></p>
+        <div class="nut-dieu-phoi">
+          <button id="act-chi" type="button" disabled><span data-en>Point to the button ("Look at Manage in the bottom corner")</span><span data-vi>Chỉ thẳng nút ("Nhìn chữ Quản lý ở góc dưới kìa")</span></button>
+          <button id="act-hoi" type="button" disabled><span data-en>Wait the full 12s of silence, then deflect neutrally ("What do you expect if you click it?")</span><span data-vi>Chờ đủ 12 giây im lặng rồi hỏi ngược trung tính ("Bạn nghĩ bấm vào đó sẽ ra gì?")</span></button>
+          <button id="act-giai" type="button" disabled><span data-en>Explain the screen ("Manage opens the renewal settings modal")</span><span data-vi>Giải thích giao diện ("Nút Quản lý sẽ mở hộp thoại gia hạn")</span></button>
+        </div>
+        <div id="ket-im" class="ket mt-3" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-3">
+  <div class="dau-san">
+    <div>
+      <h2 id="tieu-3"><span data-en>3. Challenge: fix this usability test plan</span><span data-vi>3. Thử thách tự chấm: sửa kế hoạch usability test này</span></h2>
+      <p class="phu mo-ta-muc"><span data-en>Pick the right decision for all four scenarios, then grade your plan right here.</span><span data-vi>Chọn quyết định đúng cho cả bốn tình huống rồi bấm chấm điểm ngay trên trang.</span></p>
+    </div>
+  </div>
+
+  <form id="form-thi">
+    <fieldset class="cau-hoi">
+      <legend><span data-en>Q1. You have budget to recruit 15 users for a single user group. Which schedule improves your UI most?</span><span data-vi>Câu 1. Bạn có ngân sách mời 15 người thuộc cùng một nhóm người dùng. Lịch nào giúp cải thiện giao diện tốt nhất?</span></legend>
+      <div class="lua-chon">
+        <label><input type="radio" name="q1" value="a"><span><span data-en>Run 1 round of 15 users to get a large sample before touching CSS.</span><span data-vi>Chạy 1 vòng đủ 15 người để lấy mẫu lớn rồi mới sửa CSS.</span></span></label>
+        <label><input type="radio" name="q1" value="b"><span><span data-en>Run 3 iterative rounds of 5 users: test 5, fix top blockers, retest 5, fix, retest 5.</span><span data-vi>Chạy 3 vòng lặp, mỗi vòng 5 người: test 5, sửa lỗi lớn, test 5 người mới, sửa, test lại 5 người.</span></span></label>
+        <label><input type="radio" name="q1" value="c"><span><span data-en>Test 1 user thoroughly for 3 hours instead of 5 short sessions.</span><span data-vi>Test thật kỹ 1 người trong 3 tiếng thay vì 5 buổi ngắn.</span></span></label>
+      </div>
+      <div id="fb-q1" class="phan-hoi-cau"></div>
+    </fieldset>
+
+    <fieldset class="cau-hoi">
+      <legend><span data-en>Q2. Your UI has a "Reschedule" button inside "My Bookings". Which task scenario is written properly?</span><span data-vi>Câu 2. Giao diện có nút "Đổi lịch" nằm trong mục "Lịch hẹn của tôi". Kịch bản nào viết đúng?</span></legend>
+      <div class="lua-chon">
+        <label><input type="radio" name="q2" value="a"><span><span data-en>Open "My Bookings" and click "Reschedule" to move your Friday visit to Monday.</span><span data-vi>Mở "Lịch hẹn của tôi" rồi bấm "Đổi lịch" để dời buổi khám thứ Sáu sang thứ Hai.</span></span></label>
+        <label><input type="radio" name="q2" value="b"><span><span data-en>Look around the bookings page and tell me if you like the layout.</span><span data-vi>Xem quanh trang lịch hẹn và cho mình biết bạn có thích bố cục này không.</span></span></label>
+        <label><input type="radio" name="q2" value="c"><span><span data-en>Something came up this Friday morning. Move your dental checkup to Monday afternoon instead.</span><span data-vi>Sáng thứ Sáu bạn có việc đột xuất. Hãy dời buổi khám răng sang chiều thứ Hai tuần tới.</span></span></label>
+      </div>
+      <div id="fb-q2" class="phan-hoi-cau"></div>
+    </fieldset>
+
+    <fieldset class="cau-hoi">
+      <legend><span data-en>Q3. Six seconds into a task, the participant stops and asks: "Should I click this gear icon?" What do you say?</span><span data-vi>Câu 3. Mới 6 giây vào nhiệm vụ, người tham gia dừng lại hỏi: "Mình bấm vào biểu tượng bánh răng này à?" Bạn nói gì?</span></legend>
+      <div class="lua-chon">
+        <label><input type="radio" name="q3" value="a"><span><span data-en>"What would you expect to happen if you clicked it?"</span><span data-vi>"Bạn nghĩ nếu bấm vào đó thì chuyện gì sẽ xảy ra?"</span></span></label>
+        <label><input type="radio" name="q3" value="b"><span><span data-en>"No, the billing link is actually on the left sidebar."</span><span data-vi>"Không, mục thanh toán nằm ở thanh bên trái cơ."</span></span></label>
+        <label><input type="radio" name="q3" value="c"><span><span data-en>"Yes, click that one and then pick the second tab."</span><span data-vi>"Đúng rồi, bấm cái đó rồi chọn tab thứ hai."</span></span></label>
+      </div>
+      <div id="fb-q3" class="phan-hoi-cau"></div>
+    </fieldset>
+
+    <fieldset class="cau-hoi">
+      <legend><span data-en>Q4. After 3 minutes of real deadlock on Task 2, you give a scripted rescue hint so the participant can finish. How do you log Task 2?</span><span data-vi>Câu 4. Sau 3 phút kẹt thật sự ở Nhiệm vụ 2, bạn đưa gợi ý cứu hộ để người tham gia đi tiếp. Bạn ghi kết quả Nhiệm vụ 2 thế nào?</span></legend>
+      <div class="lua-chon">
+        <label><input type="radio" name="q4" value="a"><span><span data-en>Log it as pass because they reached the confirmation screen in the end.</span><span data-vi>Ghi là pass vì cuối cùng họ cũng tới được màn hình xác nhận.</span></span></label>
+        <label><input type="radio" name="q4" value="b"><span><span data-en>Delete this participant from the log so the report stays clean.</span><span data-vi>Xoá người này khỏi log để báo cáo nhìn cho gọn.</span></span></label>
+        <label><input type="radio" name="q4" value="c"><span><span data-en>Log it as assisted (or fail), separate from unassisted pass, and record hintAtSec.</span><span data-vi>Ghi là assisted (hoặc fail), tách riêng khỏi pass tự lực, và ghi rõ mốc giây gợi ý.</span></span></label>
+      </div>
+      <div id="fb-q4" class="phan-hoi-cau"></div>
+    </fieldset>
+
+    <div class="hang-nut mt-4">
+      <button id="btn-cham" type="submit" class="chinh"><span data-en>Check answers</span><span data-vi>Chấm bài</span></button>
+      <button id="btn-lam-lai" type="button"><span data-en>Reset answers</span><span data-vi>Làm lại</span></button>
+    </div>
+    <div id="ket-thi" class="ket mt-4 an-luc-dau" aria-live="polite"></div>
+  </form>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = (s) => UX.$(s);
+  const fmt = (n, d = 1) => n.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+    minimumFractionDigits: d,
+    maximumFractionDigits: d
+  });
+  const fmtInt = (n) => Math.round(n).toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+
+  // --- Section 1: Nielsen Discovery Simulator ---
+  const state = { n: 5, L: 0.31, helpful: false, rounds3: false };
+  const TOTAL_ISSUES = 20;
+  const HOURS_PER_USER = 0.75; // 30m session + 15m setup/notes
+
+  const foundProb = (n, L) => 1 - Math.pow(1 - L, n);
+
+  const renderSim = () => {
+    const { n, L, helpful, rounds3 } = state;
+    const effL = helpful ? L * 0.45 : L; // Early hints mask roughly half of unassisted discovery
+    const trueP = foundProb(n, L);
+    const obsP = foundProb(n, effL);
+    const prevP = n > 1 ? foundProb(n - 1, effL) : 0;
+    const gain = obsP - prevP;
+    const maskedP = Math.max(0, trueP - obsP);
+
+    const obsIssues = obsP * TOTAL_ISSUES;
+    const maskedIssues = maskedP * TOTAL_ISSUES;
+    const hours = (rounds3 ? 15 : n) * HOURS_PER_USER;
+    const roundHours = n * HOURS_PER_USER;
+    const issuesPerHour = roundHours > 0 ? obsIssues / roundHours : 0;
+
+    $('#inp-n').value = String(n);
+    $('#inp-l').value = String(Math.round(L * 100));
+    $('#out-n').textContent = fmtInt(n);
+    $('#out-l').textContent = fmtInt(L * 100) + '%';
+
+    $('#btn-hong').setAttribute('aria-pressed', String(n === 5 && helpful && !rounds3));
+    $('#btn-dung').setAttribute('aria-pressed', String(n === 5 && !helpful && !rounds3));
+    $('#mod-khong').setAttribute('aria-pressed', String(!helpful));
+    $('#mod-giup').setAttribute('aria-pressed', String(helpful));
+    $('#vong-1').setAttribute('aria-pressed', String(!rounds3 && n === 15));
+    $('#vong-3').setAttribute('aria-pressed', String(rounds3));
+
+    $('#lbl-found').textContent = rounds3
+      ? UX.t('Round 1 found (5 users)', 'Vòng 1 tìm thấy (5 người)')
+      : UX.t('Unassisted found', 'Tìm thấy tự lực');
+    $('#lbl-gain').textContent = rounds3
+      ? UX.t('Round 1 last user', 'Người cuối Vòng 1')
+      : UX.t('Last user gain', 'Người cuối góp thêm');
+    $('#lbl-hours').textContent = rounds3
+      ? UX.t('Total effort (3×5)', 'Tổng thời gian (3×5)')
+      : UX.t('Session effort', 'Thời gian thực hiện');
+    $('#lbl-masked').textContent = rounds3
+      ? UX.t('Round 1 masked', 'Bị che (Vòng 1)')
+      : UX.t('Masked by hints', 'Bị che bởi gợi ý');
+
+    $('#m-found').textContent = fmt(obsP * 100, 1) + '%';
+    $('#m-issues').textContent = fmt(obsIssues, 1) + ' / ' + fmtInt(TOTAL_ISSUES);
+    $('#m-gain').textContent = '+' + fmt(gain * 100, 1) + '%';
+    $('#m-gain-sub').textContent = rounds3
+      ? UX.t('User #5 (Round 1)', 'Người #5 (Vòng 1)')
+      : UX.t('User #' + n, 'Người thứ ' + n);
+    $('#m-hours').textContent = fmt(hours, 1) + ' h';
+    $('#m-eff').textContent = rounds3
+      ? UX.t(`15 users · ${fmt(roundHours, 1)} h/round`, `15 người · ${fmt(roundHours, 1)} giờ/vòng`)
+      : fmt(issuesPerHour, 1) + ' ' + UX.t('issues/h', 'lỗi/giờ');
+
+    const mMasked = $('#m-masked');
+    mMasked.textContent = fmt(maskedP * 100, 1) + '%';
+    mMasked.classList.toggle('canh-bao', maskedP > 0.01);
+    $('#m-masked-sub').textContent = fmt(maskedIssues, 1) + ' ' + UX.t('issues hidden', 'lỗi bị ẩn');
+
+    const chart = $('#bieu-do');
+    chart.innerHTML = '';
+    for (let i = 1; i <= 15; i++) {
+      const pTrue = foundProb(i, L);
+      const pObs = foundProb(i, effL);
+      const pMask = Math.max(0, pTrue - pObs);
+      const wrap = document.createElement('div');
+      wrap.className = 'cot-boc';
+
+      const body = document.createElement('div');
+      body.className = 'cot-than';
+      const isSelected = i <= n;
+      const tip = UX.t(
+        `User ${i}: ${fmt(pObs * 100, 1)}% unassisted` + (helpful ? `, ${fmt(pMask * 100, 1)}% masked (hands-off ${fmt(pTrue * 100, 1)}%)` : ''),
+        `Người ${i}: ${fmt(pObs * 100, 1)}% tự lực` + (helpful ? `, ${fmt(pMask * 100, 1)}% bị che (không giúp ${fmt(pTrue * 100, 1)}%)` : '')
+      );
+      body.title = tip;
+
+      if (isSelected) {
+        const showMask = helpful && pMask > 0.001;
+        if (showMask) {
+          const topBar = document.createElement('div');
+          topBar.className = 'cot-duong an';
+          topBar.style.height = (pMask * 100).toFixed(1) + '%';
+          body.append(topBar);
+        }
+        const botBar = document.createElement('div');
+        botBar.className = 'cot-duong chon' + (showMask ? ' co-tren' : '');
+        botBar.style.height = Math.max(2, pObs * 100).toFixed(1) + '%';
+        body.append(botBar);
+      } else {
+        const grayBar = document.createElement('div');
+        grayBar.className = 'cot-duong';
+        grayBar.style.height = Math.max(2, pObs * 100).toFixed(1) + '%';
+        body.append(grayBar);
+      }
+
+      const lbl = document.createElement('span');
+      lbl.className = 'cot-nhan' + (i === n ? ' dam' : '');
+      lbl.textContent = String(i);
+
+      wrap.append(body, lbl);
+      chart.append(wrap);
+    }
+
+    const r3Found1 = foundProb(5, effL);
+    $('#bieu-do-ghi').textContent = rounds3
+      ? UX.t(`Round 1 of 3 (5/round): ${fmt(r3Found1 * 100, 1)}%`, `Vòng 1/3 (5 người/vòng): ${fmt(r3Found1 * 100, 1)}%`)
+      : UX.t(`n = ${n}: ${fmt(obsP * 100, 1)}%`, `n = ${n}: ${fmt(obsP * 100, 1)}%`);
+
+    const ket = $('#ket-1');
+    ket.className = 'ket';
+    if (helpful) {
+      ket.className = 'ket hong';
+      ket.textContent = UX.t(
+        `Early hints (illustrative 0.45x factor): with ${n} users, unassisted discovery drops from ${fmt(trueP * 100, 1)}% to ${fmt(obsP * 100, 1)}%, masking roughly ${fmt(maskedIssues, 1)} of ${TOTAL_ISSUES} issues (${fmt(maskedP * 100, 1)}%) because hints stop users from hitting bugs on their own.`,
+        `Gợi ý sớm (giả định minh hoạ hệ số 0,45): với ${n} người, tỉ lệ phát hiện tự lực giảm từ ${fmt(trueP * 100, 1)}% xuống ${fmt(obsP * 100, 1)}%, che khuất khoảng ${fmt(maskedIssues, 1)} trên ${TOTAL_ISSUES} lỗi (${fmt(maskedP * 100, 1)}%) vì gợi ý khiến người dùng không tự vấp lỗi.`
+      );
+    } else if (rounds3) {
+      ket.textContent = UX.t(
+        `3 iterative rounds of 5 users (15 total, ${fmt(hours, 1)} h across 3 rounds): Round 1 catches ${fmt(r3Found1 * 100, 1)}% (${fmt(r3Found1 * TOTAL_ISSUES, 1)} / ${TOTAL_ISSUES}) in ${fmt(roundHours, 1)} h. Ship fixes, then use Rounds 2 and 3 (5 fresh users each) to verify fixes and uncover newly exposed issues.`,
+        `3 vòng lặp, mỗi vòng 5 người (tổng 15 người, ${fmt(hours, 1)} giờ cho cả 3 vòng): Vòng 1 bắt ${fmt(r3Found1 * 100, 1)}% (${fmt(r3Found1 * TOTAL_ISSUES, 1)} / ${TOTAL_ISSUES}) trong ${fmt(roundHours, 1)} giờ. Bạn sửa xong rồi dùng Vòng 2 và 3 (mỗi vòng 5 người mới) để kiểm chứng bản sửa và tìm các lỗi mới lộ ra.`
+      );
+    } else if (L <= 0.15) {
+      ket.className = 'ket luu-y';
+      ket.textContent = UX.t(
+        `Rare issue warning (L = ${fmtInt(L * 100)}%): ${n} users only give a ${fmt(obsP * 100, 1)}% chance of spotting this bug. Five users catch common issues; severe but rare issues can still slip through.`,
+        `Lưu ý lỗi hiếm gặp (L = ${fmtInt(L * 100)}%): ${n} người chỉ cho ${fmt(obsP * 100, 1)}% cơ hội thấy lỗi này. Năm người bắt phần lớn lỗi hay gặp; lỗi nghiêm trọng nhưng hiếm gặp vẫn có thể lọt.`
+      );
+    } else if (n < 5) {
+      ket.className = 'ket luu-y';
+      ket.textContent = UX.t(
+        `Too few users (n = ${n}): ${n} ${n === 1 ? 'session catches' : 'sessions catch'} only ${fmt(obsP * 100, 1)}% (${fmt(obsIssues, 1)} / ${TOTAL_ISSUES} issues). Recruit up to 5 users so one person's habits do not skew your fixes.`,
+        `Quá ít người (n = ${n}): ${n} buổi mới tìm thấy ${fmt(obsP * 100, 1)}% (${fmt(obsIssues, 1)} / ${TOTAL_ISSUES} lỗi). Hãy chạy đủ 5 người để thói quen riêng của một cá nhân không làm lệch quyết định sửa.`
+      );
+    } else if (n >= 10) {
+      ket.className = 'ket luu-y';
+      ket.textContent = UX.t(
+        `Diminishing returns: user #${n} added only +${fmt(gain * 100, 1)}% while effort climbed to ${fmt(hours, 1)} hours (${fmt(issuesPerHour, 1)} issues/h). Split into 5-user rounds and fix between rounds.`,
+        `Lợi ích giảm dần: người thứ ${n} chỉ thêm +${fmt(gain * 100, 1)}% trong khi tốn ${fmt(hours, 1)} giờ (${fmt(issuesPerHour, 1)} lỗi/giờ). Hãy tách thành các vòng 5 người và sửa giữa các vòng.`
+      );
+    } else {
+      ket.textContent = UX.t(
+        `Efficient discovery: ${n} hands-off sessions uncover ${fmt(obsP * 100, 1)}% (${fmt(obsIssues, 1)} / ${TOTAL_ISSUES} issues) in ${fmt(hours, 1)} hours (${fmt(issuesPerHour, 1)} issues/h), leaving time to fix and retest.`,
+        `Hiệu suất cao: ${n} buổi không gợi ý tìm thấy ${fmt(obsP * 100, 1)}% (${fmt(obsIssues, 1)} / ${TOTAL_ISSUES} lỗi) trong ${fmt(hours, 1)} giờ (${fmt(issuesPerHour, 1)} lỗi/giờ), còn đủ thời gian sửa và test vòng sau.`
+      );
+    }
+  };
+
+  $('#inp-n').addEventListener('input', (e) => { state.n = Number(e.target.value); state.rounds3 = false; renderSim(); });
+  $('#inp-l').addEventListener('input', (e) => { state.L = Number(e.target.value) / 100; renderSim(); });
+  $('#mod-khong').addEventListener('click', () => { state.helpful = false; renderSim(); });
+  $('#mod-giup').addEventListener('click', () => { state.helpful = true; renderSim(); });
+  $('#vong-1').addEventListener('click', () => { state.rounds3 = false; state.n = 15; renderSim(); });
+  $('#vong-3').addEventListener('click', () => { state.rounds3 = true; state.n = 5; renderSim(); });
+  $('#btn-hong').addEventListener('click', () => { state.n = 5; state.L = 0.31; state.helpful = true; state.rounds3 = false; renderSim(); });
+  $('#btn-dung').addEventListener('click', () => { state.n = 5; state.L = 0.31; state.helpful = false; state.rounds3 = false; renderSim(); });
+
+  // --- Section 2A: Task Scenario Leak Detector ---
+  const PROMPTS = {
+    broken: {
+      en: 'Click the Settings gear, open Billing, and click the Manage button at the bottom to cancel your Pro plan.',
+      vi: 'Bấm biểu tượng bánh răng Cài đặt, mở Thanh toán rồi bấm nút Quản lý ở góc dưới để huỷ gói Pro.'
+    },
+    fixed: {
+      en: 'You will not need your Pro plan next month. Make sure you are not charged automatically this Friday.',
+      vi: 'Tháng sau bạn không cần gói Pro nữa. Hãy làm sao để thứ Sáu này hệ thống không tự động trừ tiền.'
+    }
+  };
+  let promptMode = 'fixed';
+  let userEditedPrompt = false;
+
+  const UI_LEAKS = [
+    'settings', 'billing', 'manage', 'cancel', 'click', 'button', 'gear', 'icon', 'tab', 'dropdown',
+    'auto-renewal', 'auto renewal', 'turn off',
+    'cài đặt', 'thanh toán', 'quản lý', 'quản lí', 'bấm', 'nút', 'bánh răng', 'biểu tượng',
+    'huỷ', 'hủy', 'tự động gia hạn'
+  ].map((w) => w.normalize('NFC'));
+
+  const loadPromptPreset = (mode) => {
+    promptMode = mode;
+    userEditedPrompt = false;
+    $('#o-prompt').value = PROMPTS[mode][UX.lang];
+    $('#prompt-hong').setAttribute('aria-pressed', String(mode === 'broken'));
+    $('#prompt-dung').setAttribute('aria-pressed', String(mode === 'fixed'));
+    analyzePrompt();
+  };
+
+  const analyzePrompt = () => {
+    const raw = $('#o-prompt').value.trim().normalize('NFC');
+    const low = raw.toLowerCase();
+    const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const found = UI_LEAKS.filter((w) => new RegExp('(^|[^\\p{L}])' + esc(w) + '([^\\p{L}]|$)', 'iu').test(low));
+    const words = raw ? raw.split(/\s+/).length : 0;
+    const goodLen = words >= 15 && words <= 35;
+
+    const elLeaks = $('#p-leaks');
+    elLeaks.textContent = fmtInt(found.length);
+    elLeaks.classList.toggle('canh-bao', found.length > 0);
+    $('#p-leak-list').textContent = found.length
+      ? found.slice(0, 4).join(', ') + (found.length > 4 ? '…' : '')
+      : UX.t('0 UI labels leaked', '0 nhãn UI bị lộ');
+
+    $('#p-words').textContent = fmtInt(words);
+    const elStatus = $('#p-status');
+    const pass = found.length === 0 && goodLen;
+    elStatus.textContent = pass ? UX.t('Ready', 'Đạt') : UX.t('Fix prompt', 'Cần sửa');
+    elStatus.classList.toggle('canh-bao', !pass);
+    $('#p-status-sub').textContent = found.length > 0
+      ? UX.t('Remove UI words', 'Xoá từ chỉ giao diện')
+      : goodLen
+        ? UX.t('Goal-driven', 'Đúng theo mục tiêu')
+        : UX.t('Aim for 15-35 words', 'Nên từ 15-35 từ');
+  };
+
+  $('#prompt-hong').addEventListener('click', () => loadPromptPreset('broken'));
+  $('#prompt-dung').addEventListener('click', () => loadPromptPreset('fixed'));
+  $('#o-prompt').addEventListener('input', () => {
+    userEditedPrompt = true;
+    $('#prompt-hong').setAttribute('aria-pressed', 'false');
+    $('#prompt-dung').setAttribute('aria-pressed', 'false');
+    analyzePrompt();
+  });
+
+  // --- Section 2B: Live 12-Second Silence Simulator ---
+  const sil = { running: false, sec: 0, timer: null, outcome: null, waitedAtAct: null };
+  const EVENTS = [
+    { at: 0, en: 'P2: "Okay, I need to stop Friday renewal..." [goes quiet and scans the card]', vi: 'P2: "Ừm, mình cần dừng gia hạn thứ Sáu..." [im lặng quét thẻ]' },
+    { at: 4, en: 'P2: [4s silent: cursor circles the top navigation bar]', vi: 'P2: [Im lặng 4s: con trỏ chuột rà quanh thanh menu trên cùng]' },
+    { at: 8, en: 'P2: [8s silent: awkward pause; cursor hovers near Account Settings]', vi: 'P2: [Im lặng 8s: khá ngại; con trỏ chuột vẫn lơ lửng quanh Cài đặt]' },
+    { at: 12, en: 'P2: [12s silent reached] "Wait... should I click Manage down here, or does that open settings?"', vi: 'P2: [Đủ 12s im lặng] "Khoan... bấm vào chữ Quản lý dưới này hay nó chỉ mở cài đặt?"' }
+  ];
+
+  const renderSilence = () => {
+    $('#t-giay').textContent = fmt(sil.sec, 1) + ' s';
+    const locked = !sil.running && sil.sec === 0;
+    for (const id of ['#act-chi', '#act-hoi', '#act-giai']) $(id).disabled = locked;
+
+    const ul = $('#ds-thoai');
+    ul.innerHTML = '';
+    const shown = EVENTS.filter((ev) => sil.sec >= ev.at);
+    if (locked) {
+      const li = document.createElement('li');
+      li.className = 'phu';
+      li.textContent = UX.t(
+        'Press "Start 12s silence test" to watch Participant P2 stay silent for 12 seconds before asking a tempting question.',
+        'Bấm "Chạy thử 12 giây im lặng" để xem người P2 im lặng đủ 12 giây rồi mới hỏi câu dễ khiến bạn lỡ miệng.'
+      );
+      ul.append(li);
+    } else {
+      for (const ev of shown) {
+        const li = document.createElement('li');
+        const t = document.createElement('span');
+        t.className = 'moc-t';
+        t.textContent = fmt(ev.at, 0) + 's';
+        li.append(t, document.createTextNode(UX.t(ev.en, ev.vi)));
+        ul.append(li);
+      }
+    }
+
+    const ket = $('#ket-im');
+    if (!sil.outcome) {
+      ket.className = 'ket';
+      ket.textContent = sil.running
+        ? UX.t('Hold your silence. Watch how long 12 seconds actually feels.', 'Giữ im lặng. Cảm nhận xem 12 giây im lặng thật sự dài thế nào.')
+        : sil.sec >= 12
+          ? UX.t('12 seconds reached and P2 asked for help. Pick your moderator response.', 'Đã đủ 12 giây và P2 vừa hỏi bạn. Chọn cách phản hồi của người điều phối.')
+          : UX.t('Start the timer first; moderator buttons unlock once P2 begins.', 'Bấm bắt đầu trước; ba nút điều phối sẽ mở khoá khi P2 bắt đầu.');
+      return;
+    }
+    if (sil.outcome === 'point') {
+      ket.className = 'ket hong';
+      ket.textContent = UX.t(
+        `Bug masked at ${fmt(sil.waitedAtAct, 1)}s: pointing to the corner ended discovery. Log as assisted and note Early hint (<60s).`,
+        `Lỗi bị che ở giây ${fmt(sil.waitedAtAct, 1)}: chỉ nút làm mất dữ liệu thật. Phải ghi assisted và đánh dấu gợi ý sớm (<60s).`
+      );
+    } else if (sil.outcome === 'explain') {
+      ket.className = 'ket hong';
+      ket.textContent = UX.t(
+        `Bug masked at ${fmt(sil.waitedAtAct, 1)}s: explaining how the UI works turns a test into a tutorial. Log as assisted.`,
+        `Lỗi bị che ở giây ${fmt(sil.waitedAtAct, 1)}: giải thích cách dùng biến buổi test thành buổi hướng dẫn. Phải ghi assisted.`
+      );
+    } else if (sil.outcome === 'early-neutral') {
+      ket.className = 'ket luu-y';
+      ket.textContent = UX.t(
+        `Good neutral wording, but you spoke at ${fmt(sil.waitedAtAct, 1)}s. Wait through the full 12s silence (lesson rule: 10 to 15 seconds).`,
+        `Câu hỏi trung tính rất tốt, nhưng bạn nói lúc ${fmt(sil.waitedAtAct, 1)}s. Hãy chờ hết 12 giây im lặng (quy tắc bài học: 10 đến 15 giây).`
+      );
+    } else {
+      ket.className = 'ket';
+      ket.textContent = UX.t(
+        `Clean moderation at ${fmt(sil.waitedAtAct, 1)}s: you waited through all 12 seconds of silence and deflected neutrally without leaking the answer. P2 reveals why "Manage" felt vague.`,
+        `Điều phối chuẩn ở giây ${fmt(sil.waitedAtAct, 1)}: bạn chịu qua đủ 12 giây im lặng và hỏi ngược trung tính, không lộ đáp án. P2 tự nói ra vì sao chữ "Quản lý" gây mơ hồ.`
+      );
+    }
+  };
+
+  const stopSilence = () => {
+    if (sil.timer) { clearInterval(sil.timer); sil.timer = null; }
+    sil.running = false;
+  };
+
+  $('#btn-chay-im').addEventListener('click', () => {
+    stopSilence();
+    sil.sec = 0;
+    sil.outcome = null;
+    sil.running = true;
+    const t0 = performance.now();
+    renderSilence();
+    sil.timer = setInterval(() => {
+      sil.sec = Math.min(12, (performance.now() - t0) / 1000);
+      if (sil.sec >= 12) stopSilence();
+      renderSilence();
+    }, 100);
+  });
+
+  $('#btn-dat-im').addEventListener('click', () => {
+    stopSilence();
+    sil.sec = 0;
+    sil.outcome = null;
+    sil.waitedAtAct = null;
+    renderSilence();
+  });
+
+  $('#act-chi').addEventListener('click', () => { if (!sil.running && sil.sec === 0) return; sil.waitedAtAct = sil.sec; sil.outcome = 'point'; stopSilence(); renderSilence(); });
+  $('#act-giai').addEventListener('click', () => { if (!sil.running && sil.sec === 0) return; sil.waitedAtAct = sil.sec; sil.outcome = 'explain'; stopSilence(); renderSilence(); });
+  $('#act-hoi').addEventListener('click', () => {
+    if (!sil.running && sil.sec === 0) return;
+    sil.waitedAtAct = sil.sec;
+    sil.outcome = sil.sec >= 12 ? 'good' : 'early-neutral';
+    stopSilence();
+    renderSilence();
+  });
+
+  // --- Section 3: Auto-Graded Challenge ---
+  const KEY = { q1: 'b', q2: 'c', q3: 'a', q4: 'c' };
+  const EXP = {
+    q1: {
+      en: 'Three rounds of 5 let you fix major blockers after round 1 and verify those fixes in rounds 2 and 3.',
+      vi: 'Ba vòng 5 người cho phép sửa điểm tắc lớn sau vòng 1 và kiểm chứng bản sửa ở vòng 2 và 3.'
+    },
+    q2: {
+      en: 'Option C states a real goal with zero UI labels ("My Bookings" and "Reschedule" are not leaked).',
+      vi: 'Phương án C nêu mục tiêu đời thật và không lộ nhãn UI ("Lịch hẹn của tôi" hay "Đổi lịch").'
+    },
+    q3: {
+      en: 'Reflecting the question back keeps the test neutral and reveals what the user expects the icon to do.',
+      vi: 'Hỏi ngược lại giữ buổi test trung tính và giúp bạn nghe được người dùng kỳ vọng icon đó làm gì.'
+    },
+    q4: {
+      en: 'Any hint invalidates an unassisted pass; logging assisted or fail separately keeps completion rates honest.',
+      vi: 'Mọi gợi ý đều làm mất tính tự lực; tách riêng assisted hoặc fail giúp tỉ lệ hoàn thành trung thực.'
+    }
+  };
+  let graded = false;
+
+  const gradeQuiz = () => {
+    const fd = new FormData($('#form-thi'));
+    let score = 0;
+    let answered = 0;
+    for (const q of ['q1', 'q2', 'q3', 'q4']) {
+      const val = fd.get(q);
+      const fb = $('#fb-' + q);
+      if (!val) {
+        fb.className = 'phan-hoi-cau sai';
+        fb.textContent = UX.t('Please pick an answer.', 'Hãy chọn một phương án.');
+        continue;
+      }
+      answered++;
+      const ok = val === KEY[q];
+      if (ok) score++;
+      fb.className = 'phan-hoi-cau ' + (ok ? 'dung' : 'sai');
+      fb.textContent = (ok ? UX.t('Correct: ', 'Đúng: ') : UX.t('Not quite: ', 'Chưa đúng: ')) + UX.t(EXP[q].en, EXP[q].vi);
+    }
+    const box = $('#ket-thi');
+    box.style.display = 'block';
+    const pct = (score / 4) * 100;
+    box.className = score === 4 ? 'ket mt-4' : 'ket hong mt-4';
+    box.textContent = answered < 4
+      ? UX.t(
+          `Score: ${score} / 4 (${fmt(pct, 0)}%). Answer all four questions to complete the challenge.`,
+          `Điểm: ${score} / 4 (${fmt(pct, 0)}%). Hãy trả lời đủ cả bốn câu để hoàn thành thử thách.`
+        )
+      : score === 4
+        ? UX.t(
+            `Score: 4 / 4 (${fmt(100, 0)}%). Your test plan is ready to run on five real users.`,
+            `Điểm: 4 / 4 (${fmt(100, 0)}%). Kế hoạch test của bạn đã sẵn sàng chạy trên năm người dùng thật.`
+          )
+        : UX.t(
+            `Score: ${score} / 4 (${fmt(pct, 0)}%). Review the feedback above and adjust the flagged answers.`,
+            `Điểm: ${score} / 4 (${fmt(pct, 0)}%). Xem giải thích ở trên và chỉnh lại những câu chưa đạt.`
+          );
+  };
+
+  $('#form-thi').addEventListener('submit', (e) => { e.preventDefault(); graded = true; gradeQuiz(); });
+  $('#btn-lam-lai').addEventListener('click', () => {
+    $('#form-thi').reset();
+    graded = false;
+    for (const q of ['q1', 'q2', 'q3', 'q4']) { const fb = $('#fb-' + q); fb.textContent = ''; fb.className = 'phan-hoi-cau'; }
+    $('#ket-thi').style.display = 'none';
+  });
+
+  const rerenderAll = () => {
+    renderSim();
+    $('#p-contrast').textContent = fmt(2.59, 2) + ' → ' + fmt(6.56, 2);
+    if (!userEditedPrompt) $('#o-prompt').value = PROMPTS[promptMode][UX.lang];
+    analyzePrompt();
+    renderSilence();
+    if (graded) gradeQuiz();
+  };
+
+  UX.khiDoiTieng(rerenderAll);
+  addEventListener('DOMContentLoaded', () => { loadPromptPreset('fixed'); rerenderAll(); });
+})();
+</script>
+</body></html>

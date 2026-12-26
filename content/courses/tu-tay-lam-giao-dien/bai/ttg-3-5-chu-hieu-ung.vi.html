@@ -1,0 +1,369 @@
+<span class="eyebrow">Chương 3 · Bài 3.5</span>
+<h2>Chữ có hiệu ứng mà vẫn đọc được</h2>
+<p class="lead">Cuối bài này, bạn sẽ có tấm áp phích triển lãm tự tay gõ bằng HTML và CSS thuần, gồm chữ đổ ảnh, chữ viền, chữ khắc và chữ hiện từng từ vẫn dễ đọc.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Trước khi đọc tiếp, bạn mở <a href="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung/mau.html" target="_blank" rel="noopener">tấm áp phích mẫu</a>, bật nền tối, thu về cỡ điện thoại rồi bấm nút xem chữ hiện lại. Ghi ba câu đoán ra giấy, cuối bài mình so:</p>
+<ol>
+  <li>Ở tiêu đề "Mực trên giấy dó", ngay tại dải mực đỏ đất nhạt nhất, độ tương phản với nền giấy gần 3 lần, 5 lần hay 7 lần?</li>
+  <li>Ở dòng "Bản in 04", nhất là quanh dấu hỏi chữ "ả", bề rộng nét viền đen thấy ở mép ngoài gần 1,5 px, 3 px hay 5 px?</li>
+  <li>Ở dòng "Chữ khắc đá" trông dịu hơn chữ đen thường, độ tương phản của nó trên mặt thẻ đá dừng quanh 3 lần, 4,5 lần hay hơn 6 lần?</li>
+</ol>
+<p>Cất ba ghi chú đó lại và đừng mở DevTools vội nhé.</p>
+
+<h3>Mổ tấm áp phích thành bốn lớp</h3>
+<p>Ta chia tấm áp phích thành bốn lớp chữ riêng biệt:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Tiêu đề đổ chất liệu</span><span class="lz-d">Cắt tấm vân mực theo đúng nét chữ lớn, kèm màu mực phẳng dự phòng.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Tiêu đề chữ viền</span><span class="lz-d">Vẽ khung viền quanh chữ mà vẫn giữ ruột chữ thoáng và dấu tiếng Việt sắc rõ.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Tiêu đề khắc chìm</span><span class="lz-d">Đặt cặp bóng mỏng đúng chiều đèn để chữ trông như ép lõm xuống thẻ giấy.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Tiêu đề hiện từng từ</span><span class="lz-d">Giữ bản chữ liền câu cho trình đọc màn hình, còn lớp tách từ chỉ để mắt nhìn.</span></div>
+</div>
+<p>Mở <a href="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy. Tệp dùng Fraunces và Be Vietnam Pro, nên bạn tải <a href="/tai-lieu/ttg/phong.zip">gói phông chữ</a>, giải nén rồi đặt thư mục <code>phong</code> cạnh thư mục bài. Khung HTML, biến màu, vân mực SVG và nút bấm đã sẵn; bạn gõ dưới <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: Đổ chất liệu ảnh vào chữ, kèm bản dự phòng</h3>
+<p>Ở tệp bắt đầu, "Mực trên giấy dó" mới là chữ đen phẳng. Hãy nghĩ tới cách cắt rập giấy trên tranh màu nước: tấm vân mực nằm phía sau, nét chữ mở cửa sổ cho màu lọt qua, còn lớp sơn chữ không được che tấm vân. Khối <code>@supports</code> kiểm tra trình duyệt có hiểu thuộc tính được hỏi hay không rồi mới áp các dòng bên trong, giữ an toàn cho màu dự phòng phía ngoài. Tiêu đề đứng yên nên trình duyệt ít phải vẽ lại. Nếu muốn nhẹ hơn nữa, bạn cứ để chữ một màu.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung/buoc-1.webp" width="1120" height="840" loading="lazy" alt="Áp phích sau bước 1: tiêu đề chính mang vân mực xanh chàm, đỏ đất và lục thẫm, các phần khác còn phẳng"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Đặt đệm trên dưới <code>padding-block</code> trên <code>.hero-title</code> để không cắt cụt đuôi chữ "g", "y" và dấu nặng của chữ "ự". Trong <code>@supports</code>, trỏ <code>background-image</code> vào vân mực sẵn có, điền cùng từ khoá cho <code>-webkit-background-clip</code> và <code>background-clip</code>, rồi chọn giá trị <code>color</code> để tấm vân lộ ra.</p>
+<pre><code>.hero-title {
+  color: var(--accent);
+  padding-block: ___;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .hero-title {
+    background-image: ___;
+    background-size: cover;
+    background-position: center;
+    -webkit-background-clip: ___;
+    background-clip: ___;
+    color: ___;
+  }
+}
+
+.hero-title::selection {
+  background: var(--accent);
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 2.5:</strong> <code>clamp()</code> trong tệp bắt đầu giữ cỡ chữ trong khoảng nhỏ nhất và lớn nhất. Ngoài ra, <code>::selection</code> (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-1-css-basics">CSS cơ bản</a>) đổi nền và màu chữ khi bạn bôi đen tiêu đề. Dòng <code>-webkit-text-fill-color: #ffffff</code> giữ chữ đang bôi đen màu trắng, bạn cứ gõ nguyên.</p></div>
+<p><strong>Đúng rồi khi:</strong> dòng "Mực trên giấy dó" hiện các dải mực chàm, nâu, đỏ đất và lục thẫm trong nét chữ, còn đuôi chữ "g", "y" và dấu nặng của chữ "ự" nguyên vẹn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu vân mực nằm phía sau còn chữ phía trước đặc màu thì mắt thấy lớp nào? Và vì sao đuôi chữ "g", "y" hay dấu nặng dưới dòng cần thêm đệm dọc?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Thêm đệm dọc rất nhỏ tỉ lệ theo cỡ chữ để chừa chỗ cho đuôi chữ và dấu nặng phía dưới. Trong khối kiểm tra tính năng, hãy nghĩ ba việc: tấm ảnh lấy từ đâu, nền được phép hiện ở vùng nào, và lớp sơn chữ nên che bao nhiêu?</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>padding-block: 0.1em</code>, <code>background-image: var(--ink-texture)</code>, <code>-webkit-background-clip: text</code>, <code>background-clip: text</code> và <code>color: transparent</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>.hero-title {
+  color: var(--accent);
+  padding-block: 0.1em;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .hero-title {
+    background-image: var(--ink-texture);
+    background-size: cover;
+    background-position: center;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.hero-title::selection {
+  background: var(--accent);
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+}</code></pre><p>Màu mực ngoài <code>@supports</code> giữ chữ không bao giờ biến mất, còn đệm dọc giữ đuôi chữ và dấu nặng khỏi bị cắt cụt.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tạm xoá <code>color: transparent</code> rồi tải lại. Vân mực biến mất và chữ quay về màu đỏ đất phẳng vì lớp sơn chữ che nền sau. Xem xong thì trả lại.</p>
+
+<h3>Bước 2: Vẽ chữ viền sắc nét mà không bít dấu tiếng Việt</h3>
+<p>Ở thẻ bên trái, "Bản in 04" đang đặc màu. Hãy nghĩ tới sợi len dán đè đúng lên đường bút chì, rồi đặt miếng giấy cắt theo hình chữ lên trên: nửa sợi phía trong bị che, nửa ngoài còn thấy nên dấu vẫn thoáng. Các trình duyệt hiện nay đều hiểu <code>-webkit-text-stroke</code> và <code>paint-order</code>. Mình vẫn bọc chúng trong <code>@supports</code>, để máy nào không hiểu thì còn thấy chữ đặc.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung/buoc-2.webp" width="1120" height="840" loading="lazy" alt="Áp phích sau bước 2: tiêu đề Bản in 04 thành chữ viền rỗng sắc nét với dấu hỏi rõ ràng"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trong <code>@supports</code>, chọn <code>color</code> để ruột chữ trông như rỗng. Tiếp đó, dùng <code>-webkit-text-stroke</code> đặt nét viền màu mực chính, rồi dùng <code>paint-order</code> quyết định lớp nào đè lên lớp nào.</p>
+<pre><code>.stroke-title {
+  color: var(--ink);
+}
+
+@supports (-webkit-text-stroke: 1px #000) {
+  .stroke-title {
+    color: ___;
+    -webkit-text-stroke: ___;
+    paint-order: ___;
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> dòng "Bản in 04" rỗng tiệp mặt thẻ với viền mảnh đều quanh mép ngoài, còn lỗ chữ "B" và dấu hỏi chữ "ả" vẫn thoáng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Để che nửa đường viền ăn lẹm vào trong nét chữ, lớp nào cần vẽ trước và lớp nào cần đè lên trên?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ruột chữ trông rỗng khi nó giống thứ gì phía sau? Đặt một nét viền mảnh bằng biến màu mực chính, rồi nghĩ xem trong hai lớp viền và ruột, lớp nào phải vẽ sau?</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>color: var(--surface)</code>, <code>-webkit-text-stroke: 3px var(--ink)</code> và <code>paint-order: stroke fill</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>.stroke-title {
+  color: var(--ink);
+}
+
+@supports (-webkit-text-stroke: 1px #000) {
+  .stroke-title {
+    color: var(--surface);
+    -webkit-text-stroke: 3px var(--ink);
+    paint-order: stroke fill;
+  }
+}</code></pre><p>Ruột chữ tô sau che nửa trong đường viền, giúp dấu tiếng Việt thoáng và mép chữ sắc gọn.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tạm xoá <code>paint-order: stroke fill</code> và tăng viền lên <code>6px</code>. Viền đen ăn sâu vào lòng chữ khiến dấu hỏi chữ "ả" và hai vòng trong chữ "B" gần như bít kín. Xem xong thì trả lại.</p>
+
+<h3>Bước 3: Khắc chữ chìm xuống mặt giấy bằng hai vệt sáng tối</h3>
+<p>Sang thẻ bên phải, "Chữ khắc đá" vẫn phẳng. Hãy tưởng tượng vết khắc nông trên phiến đá dưới đèn treo từ trên đầu (cùng hướng sáng Bài 3.1): hai vách đối diện đón sáng ngược nhau, một bên tối và bên kia bắt sáng. Trình duyệt nào cũng hiểu <code>text-shadow</code>, nên bạn không cần viết bản dự phòng. Đừng dùng bóng mờ to vì máy vẽ lại tốn sức hơn. Nếu nền phía sau rối, bạn cứ bỏ bóng đi.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung/buoc-3.webp" width="1120" height="840" loading="lazy" alt="Áp phích sau bước 3: tiêu đề Chữ khắc đá có chiều sâu ấn chìm vào mặt thẻ đá"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Đổi <code>color</code> trên <code>.engrave-title</code> sang biến màu khắc trong <code>:root</code>, rồi điền ba số lệch ngang, lệch dọc và độ mờ cho hai lớp <code>text-shadow</code>.</p>
+<pre><code>.engrave-title {
+  color: ___;
+  letter-spacing: -0.01em;
+  text-shadow:
+    ___ var(--engrave-dark),
+    ___ var(--engrave-light);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> dòng "Chữ khắc đá" trông như ấn lún xuống mặt thẻ với cạnh sắc gọn, và vẫn đọc rõ ở nền tối.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Dưới đèn chiếu từ trên xuống một rãnh lõm, vách trên hay vách dưới bị khuất sáng? Và mép rãnh khắc có nên bị nhòe không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn biến màu chữ khắc đã chuẩn bị ở đầu tệp. Với hai lớp bóng, hãy nghĩ xem ánh đèn chiếu thẳng từ trên đầu thì bóng có lệch ngang hay không, cạnh đá khắc nhòe hay sắc, và vách nào nằm ở phía khuất sáng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>color: var(--engrave-ink)</code>, lớp tối là <code>0 -1px 0</code> và lớp sáng là <code>0 1px 0</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>.engrave-title {
+  color: var(--engrave-ink);
+  letter-spacing: -0.01em;
+  text-shadow:
+    0 -1px 0 var(--engrave-dark),
+    0 1px 0 var(--engrave-light);
+}</code></pre><p>Hai vệt lệch ngược nhau một điểm ảnh với độ mờ bằng không tạo chiều sâu lún mà nét chữ vẫn sắc.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đảo dấu thành <code>0 1px 0</code> cho lớp tối và <code>0 -1px 0</code> cho lớp sáng. Dòng chữ lập tức bật nổi lên thay vì chìm xuống vì chiều ánh sáng đã lật ngược. Xem xong thì trả lại.</p>
+
+<h3>Bước 4: Hiện từng chữ một mà trình đọc màn hình vẫn đọc liền câu</h3>
+<p>Sau Bước 3, dòng "Gìn giữ nghề in cũ" lặp hai lần vì HTML in hai bản kịch bản cho cùng một sân khấu: câu liền trong <code>.sr-only</code> dành cho trình đọc màn hình, còn lớp tách từ gắn <code>aria-hidden="true"</code> để máy đọc bỏ qua phần chữ chỉ dành cho mắt. Ta chỉ động <code>opacity</code> và <code>transform</code> để trình duyệt không phải tính lại bố cục (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Chuyển cảnh và hoạt hình</a>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Thuộc tính rẻ và đắt</a>), và tắt chuyển động trong <code>prefers-reduced-motion</code>.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung/buoc-4.webp" width="1120" height="800" loading="lazy" alt="Áp phích hoàn chỉnh sau bước 4: câu khẩu hiệu ở đáy chỉ hiện một lần gọn gàng trên nút bấm"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Đặt <code>position</code> trên <code>.sr-only</code> để rút bản đọc khỏi luồng bố cục, và đặt <code>display</code> trên <code>.reveal-word</code> để mỗi từ nhận <code>transform</code>. Trong <code>@keyframes</code> (nơi ghi khung đầu <code>from</code> và khung cuối <code>to</code> của một chuyển động đặt tên), điền <code>opacity</code> cùng <code>translateY()</code> lúc khởi đầu, rồi tắt <code>animation</code> khi giảm chuyển động.</p>
+<pre><code>.sr-only {
+  position: ___;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.reveal-word {
+  display: ___;
+}
+
+@keyframes word-rise {
+  from {
+    opacity: ___;
+    transform: translateY(___);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-title.is-playing .reveal-word {
+  animation: word-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-title.is-playing .reveal-word:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.reveal-title.is-playing .reveal-word:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.reveal-title.is-playing .reveal-word:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+.reveal-title.is-playing .reveal-word:nth-child(5) {
+  animation-delay: 280ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-title.is-playing .reveal-word {
+    animation: ___;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 4.2 và 4.5:</strong> <code>clip-path: inset(50%)</code> (Bài 3.4) thu vùng hiển thị vào tâm để mắt không thấy mà máy vẫn đọc. <code>cubic-bezier(0.22, 1, 0.36, 1)</code> (Bài 4.2) vào nhanh rồi hãm êm. <code>:nth-child(n)</code> (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-1-css-basics">CSS cơ bản</a>) chọn từ theo thứ tự, còn <code>animation-delay</code> (Bài 4.5) lùi giờ để các từ hiện nối đuôi.</p></div>
+<p><strong>Đúng rồi khi:</strong> dòng "Gìn giữ nghề in cũ" chỉ còn hiện một lần, và khi bấm nút, các từ lần lượt trồi nhẹ lên mà không xô lệch đoạn văn dưới.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao thẻ <code>span</code> mặc định không chịu nhúc nhích khi gắn <code>transform</code>? Và nếu ẩn <code>.sr-only</code> bằng <code>display: none</code> thì trình đọc màn hình có còn đọc được không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Rút lớp đọc khỏi luồng bố cục để mắt không bị lặp chữ mà máy vẫn đọc được. Đổi mỗi từ sang kiểu hiển thị nhận được biến hình, nghĩ xem trước khi vào, mắt nên thấy từ đó chưa và nó đi tới từ phía nào, rồi tắt hoạt hình khi người dùng giảm chuyển động.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>position: absolute</code>, <code>display: inline-block</code>, <code>opacity: 0</code>, <code>transform: translateY(12px)</code> và <code>animation: none</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.reveal-word {
+  display: inline-block;
+}
+
+@keyframes word-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-title.is-playing .reveal-word {
+  animation: word-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-title.is-playing .reveal-word:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.reveal-title.is-playing .reveal-word:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.reveal-title.is-playing .reveal-word:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+.reveal-title.is-playing .reveal-word:nth-child(5) {
+  animation-delay: 280ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-title.is-playing .reveal-word {
+    animation: none;
+  }
+}</code></pre><p>Trình đọc màn hình đọc gọn một câu từ <code>.sr-only</code>, còn lớp chữ động chỉ dùng hai thuộc tính rẻ.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tạm thêm <code>display: none</code> vào <code>.sr-only</code>. Mắt không thấy gì khác, nhưng mở cây Accessibility trong DevTools sẽ thấy cả câu đã mất. Xem xong thì trả lại.</p>
+
+<h3>So với mẫu</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung.html?lang=vi" target="_blank" rel="noopener">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Trang mô phỏng bài 3.5</span><span class="lc-sub">Kéo thử sáu thông số thật, tìm bảy lỗi và tự chấm tệp của bạn</span></span>
+  <span class="lc-cta">Mở mô phỏng</span>
+</a>
+<p>Đối chiếu ba câu đoán: sắc mực nhạt nhất trong tiêu đề đổ ảnh đạt 6,93 lần trên nền giấy, sát mức 7 lần. Viền ngoài quanh "Bản in 04" thực chất chỉ dày 1,5 px vì ruột chữ che nửa trong. Còn "Chữ khắc đá" trông dịu mắt nhưng vẫn đạt tới 6,23 lần trên mặt thẻ đá, vượt xa mốc 4,5 lần.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Phần</th>
+      <th>Số đo</th>
+      <th>Vì sao chọn số đó</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Đệm chữ đổ ảnh</td>
+      <td><code>padding-block: 0.1em</code></td>
+      <td>Giữ đuôi chữ "g", "y" và dấu nặng của chữ "ự" gọn trong hộp cắt.</td>
+    </tr>
+    <tr>
+      <td>Màu dự phòng</td>
+      <td><code>#8b3620</code> · <code>#df886a</code></td>
+      <td>Đạt trên 6,8 lần ở cả hai nền nếu thiếu hỗ trợ cắt nền.</td>
+    </tr>
+    <tr>
+      <td>Chữ viền</td>
+      <td><code>3px</code> + <code>stroke fill</code></td>
+      <td>Che nửa viền trong, chừa mép ngoài 1,5 px không bít dấu hỏi.</td>
+    </tr>
+    <tr>
+      <td>Chữ khắc</td>
+      <td><code>0 -1px 0</code> · <code>0 1px 0</code></td>
+      <td>Không nhòe nên sắc, nhẹ khi vẽ lại và đạt trên 6,2 lần.</td>
+    </tr>
+    <tr>
+      <td>Hiện từng từ</td>
+      <td><code>70ms</code> · 2 tới 5 từ</td>
+      <td>Trọn lượt mất 700 ms; chỉ dùng cho tiêu đề ngắn, thân chữ phẳng.</td>
+    </tr>
+  </tbody>
+</table>
+<details>
+  <summary>Số đo cho người tò mò</summary>
+  <div class="out">Nền sáng: màu dự phòng của tiêu đề đổ ảnh đạt 6,93 lần, sắc mực nhạt nhất trong ảnh đổ đạt 6,93 lần, đều vượt mức AA.
+Nền sáng: viền chữ trên thẻ giấy đạt 13,08 lần, chữ khắc chìm đạt 6,23 lần, chữ chú thích đạt 5,88 lần.
+Nền tối: màu dự phòng đạt 6,84 lần, sắc mực thấp nhất trong ảnh đổ đạt 6,84 lần, chữ khắc chìm đạt 7,43 lần.
+Bản xấu: ảnh đổ bệt chỉ còn 1,48 lần và chú thích nhạt còn 1,79 lần, trượt cả mức chữ lớn 3,00 lần.
+Độ dài bốn tiêu đề có hiệu ứng lần lượt là 4, 3, 3 và 5 từ; toàn bộ lượt hiện chữ kết thúc sau 700 ms.</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đặt <code>color: transparent</code> ngoài <code>@supports</code> hoặc bỏ đệm dọc.</strong> Trình duyệt không hiểu cắt nền sẽ làm mất trắng tiêu đề, còn thiếu <code>padding-block</code> sẽ cắt cụt đuôi chữ "g", "y" và dấu nặng của chữ "ự". Luôn giữ màu đặc mặc định và thêm đệm dọc quanh <code>0.1em</code>.</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: áp hiệu ứng chữ lên đoạn văn dài hoặc chạy hoạt hình nền.</strong> Đổ ảnh hay viền lên nhiều dòng chữ nhỏ làm mắt mỏi, còn động <code>background-position</code> hay <code>filter: blur()</code> buộc trình duyệt vẽ lại liên tục. Chỉ dùng cho tiêu đề ngắn và chỉ động <code>opacity</code> cùng <code>transform</code>.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> (hoặc mục Tìm 7 lỗi) và tìm đủ 7 lỗi trong 5 phút trước khi xem đáp án.</p>
+<details>
+  <summary>Đáp án 7 lỗi ở bản xấu</summary>
+  <ol>
+    <li>Tiêu đề đổ ảnh quá nhạt (1,48 lần), dòng sít 0,88 cắt cụt dấu và đuôi chữ, lại thiếu khối <code>@supports</code>.</li>
+    <li>Đoạn mở đầu dài ba dòng bị đổ ảnh lên toàn bộ thân chữ, gây mỏi mắt.</li>
+    <li>Chữ viền dày 6 px nhưng thiếu <code>paint-order: stroke fill</code> nên ăn vào trong, bít dấu hỏi chữ "ả".</li>
+    <li>Chữ khắc dùng bóng mờ 10 px hướng xuống dưới khiến chữ đục và nổi lơ lửng.</li>
+    <li>Chú thích thẻ khắc đá quá nhạt (1,79 lần), trượt chuẩn tương phản AA.</li>
+    <li>Tiêu đề cuối tách từng chữ cái bằng <code>span</code> trần, thiếu <code>.sr-only</code> và <code>aria-hidden</code> nên trình đọc màn hình đọc vụn.</li>
+    <li>Nút chạy lại chỉ cao 26 px, dưới mức 44 px, lại xoá vòng focus bằng <code>outline: none</code>.</li>
+  </ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Vào mục 3 của <a href="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a>, dán mã để máy đo 7 tiêu chí và chồng lên mẫu. Đạt đủ rồi mới mở <a href="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung/loi-giai.html" target="_blank" rel="noopener">tệp lời giải</a> để so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành (35 phút, không dùng AI) — áp phích cho sự kiện hư cấu của bạn</strong></p>
+  <p>Từ tệp vừa dựng, bạn đổi sang xưởng gốm hay hội sách hư cấu với ít nhất ba quyết định riêng:</p>
+  <ul>
+    <li>Viết lại bốn tiêu đề từ 2 tới 5 từ và giữ thân chữ phẳng. Nhớ sửa khớp <code>.sr-only</code> với các <code>span.reveal-word</code>.</li>
+    <li>Đổi màu sáng tối cùng vân mực SVG, giữ chữ khắc và chú thích từ 4,5 lần.</li>
+    <li>Chỉnh đệm chữ đổ ảnh từ <code>0.1em</code> tới <code>0.22em</code>. Bạn cũng có thể đổi viền từ <code>2px</code> tới <code>4px</code>, miễn giữ <code>paint-order: stroke fill</code>.</li>
+  </ul>
+  <p>Giữ nguyên các lớp <code>.hero-title</code>, <code>.hero-lead</code>, <code>.stroke-title</code>, <code>.engrave-title</code>, <code>.panel-engrave</code>, <code>.panel-note</code>, <code>.reveal-title</code>, <code>.sr-only</code>, <code>.reveal-visual</code>, <code>.reveal-word</code> và <code>.replay-btn</code> (từ 44 px); màu, phông và họa tiết tự do.</p>
+  <p><strong>Đạt khi:</strong> qua 7 trên 7 tiêu chí Tự chấm, đẹp ở sáng tối, không tràn ngang ở 390 px, và viết <strong>nhật ký thiết kế</strong> 3 dòng:</p>
+  <ol>
+    <li>Bạn chọn đổi gì?</li>
+    <li>Vì sao chọn hướng đó?</li>
+    <li>Bạn bỏ thử nghiệm nào?</li>
+  </ol>
+  <p><em>Ví dụ:</em> (1) Mình đổi vân mực sang chàm và vàng nghệ trên giấy ngà, đặt viền 3,5 px. (2) Theo mắt mình, tông chàm hợp gốm hơn và viền 3,5 px vẫn thoáng dấu. (3) Mình bỏ bản xanh lá nhạt vì tương phản chỉ còn 2,4 lần.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Khi làm tiêu đề đổ ảnh và hiện từng chữ một, bạn giữ khả năng đọc, hiệu năng và trợ năng thế nào?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Chữ đổ ảnh luôn có màu đặc đạt AA ngoài <code>@supports</code>, bật <code>background-clip: text</code> bên trong và thêm đệm dọc giữ đuôi chữ và dấu nặng. Chữ hiện từng từ giữ trọn câu trong <code>.sr-only</code>, gắn <code>aria-hidden="true"</code> cho lớp động, chỉ chạy <code>opacity</code> với <code>transform</code> và tắt theo <code>prefers-reduced-motion</code>. Mình chỉ áp lên tiêu đề ngắn rồi đo lại tương phản ở cả hai nền."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I keep an AA fallback outside <code>@supports</code> with vertical padding, put the full phrase in <code>.sr-only</code>, mark animated spans <code>aria-hidden="true"</code>, animate only <code>opacity</code> and <code>transform</code> under <code>prefers-reduced-motion</code>, and style only short headings."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">background-clip: text</span><span class="v">cắt nền theo chữ: chỉ hiện ảnh nền bên trong nét chữ.</span></div>
+  <div class="kv"><span class="k">@supports</span><span class="v">truy vấn hỗ trợ: chỉ áp CSS khi trình duyệt hiểu thuộc tính đó.</span></div>
+  <div class="kv"><span class="k">paint-order</span><span class="v">thứ tự vẽ: chọn vẽ viền trước hay tô ruột chữ trước.</span></div>
+  <div class="kv"><span class="k">sr-only</span><span class="v">ẩn thị giác: giấu khỏi mắt nhìn nhưng giữ nguyên cho trình đọc màn hình.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">giảm chuyển động: nhận biết người dùng muốn tắt hoạt hình.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Chữ đổ ảnh và chữ viền cần màu đặc ngoài <code>@supports</code>, kèm <code>padding-block</code> giữ đuôi chữ và dấu nặng, cùng <code>paint-order: stroke fill</code> tránh bít ruột.</li>
+  <li>Chữ khắc tạo chiều sâu bằng hai vệt <code>text-shadow</code> không nhòe đúng chiều sáng, tránh bóng mờ dày.</li>
+  <li>Chữ hiện từng từ giữ câu liền trong <code>.sr-only</code>, gắn <code>aria-hidden="true"</code> cho lớp động, chỉ động <code>opacity</code> với <code>transform</code>, và chỉ áp cho tiêu đề ngắn.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/background-clip" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về background-clip và giá trị text</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/paint-order" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về paint-order và prefers-reduced-motion</span></span>
+</a>

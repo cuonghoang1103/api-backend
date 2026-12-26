@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.6 — Cuộn trang kể chuyện · Mô phỏng</title>
+<meta name="tieu-de-en" content="4.6 — Telling a story with scroll · Interactive lab">
+<meta name="tieu-de-vi" content="4.6 — Cuộn trang kể chuyện · Mô phỏng">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+.khung-keo{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}
+.khung-keo>*{min-width:0}
+.khung-keo pre{max-width:100%;overflow-x:auto}
+@media (max-width:860px){.khung-keo{grid-template-columns:minmax(0,1fr)}}
+.bang-nut{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-bottom:var(--s4)}
+.bang-nut label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+.dong-nhan{display:flex;justify-content:space-between;gap:var(--s2);align-items:baseline}
+.hang-nut{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4);align-items:center}
+.nut-link{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s4);border:1px solid var(--ke);border-radius:8px;background:var(--mat);color:var(--chu);text-decoration:none}
+.nut-link:hover{border-color:var(--nhan)}
+.hop-cuon{height:410px;overflow-y:auto;border:1px solid var(--ke);border-radius:var(--bo);background:var(--nen);padding:var(--s4);position:relative}
+.mo-track{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--s4);align-items:start}
+@media (max-width:560px){.mo-track{grid-template-columns:minmax(0,1fr)}}
+.mo-stage{position:sticky;top:var(--mo-top,24px);align-self:start;background:var(--mat);border:1px solid var(--ke);border-radius:16px;padding:12px}
+.mo-rail{height:4px;background:var(--ke);border-radius:999px;overflow:hidden;margin-bottom:10px}
+.mo-fill{width:100%;height:100%;background:var(--nhan);transform-origin:left center;transform:scaleX(var(--p,0))}
+.mo-shead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;font-size:var(--c1);font-variant-numeric:tabular-nums}
+.mo-frame{border:1px solid var(--ke);border-radius:6px;background:var(--nen);overflow:hidden}
+.mo-svg{display:block;width:100%;height:auto}
+.mo-beats{display:grid;gap:14px}
+.mo-beat{background:var(--mat);border:1px solid var(--ke);border-radius:12px;padding:14px;min-height:140px;opacity:var(--mo-op,0.22);transform:translateY(var(--mo-dy,20px));transition:opacity var(--mo-dur,420ms) cubic-bezier(.22,1,.36,1),transform var(--mo-dur,420ms) cubic-bezier(.22,1,.36,1),border-color 200ms ease}
+.mo-beat.hien{opacity:1;transform:translateY(0)}
+.mo-beat.dang{border-color:var(--nhan)}
+.mo-beat h4{margin:0 0 6px;font-size:15px;line-height:1.3}
+.mo-beat p{margin:0;font-size:13px;color:var(--phu);line-height:1.5}
+.lech-ds{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s3);font-size:var(--c1)}
+.the-lech{background:var(--vang-nen);color:var(--chu);padding:4px 10px;border-radius:999px}
+.the-khop{background:var(--nhan-nen);color:var(--chu);padding:4px 10px;border-radius:999px}
+
+/* Section 2: Spot the 7 bugs ([data-xau]) */
+[data-xau]{border:1px solid var(--ke);border-radius:var(--bo);padding:var(--s3);background:var(--nen)}
+[data-xau] .xau-scroll{height:350px;overflow-y:auto;padding:var(--s2)}
+[data-xau] .xau-track{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:24px;overflow:hidden;position:relative;padding:10px;border:1px dashed var(--ke);border-radius:10px}
+@media (max-width:680px){[data-xau] .xau-track{grid-template-columns:minmax(0,1fr)}}
+[data-xau] .xau-stage{position:sticky;top:12px;align-self:start;background:#ffffff;color:#1c2220;border:1px solid #ddd8cc;border-radius:20px;padding:14px;box-shadow:0 18px 42px rgba(0,0,0,.26)}
+[data-xau] .xau-frame{border-radius:8px;border:1px solid #ddd8cc;background:#f6f3ec;overflow:hidden;margin-top:8px}
+[data-xau] .xau-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+[data-xau] .xau-btn-boc{min-height:44px;min-width:44px;padding:7px 0;border:0;border-radius:8px;background:transparent;display:inline-flex;align-items:center;justify-content:center;color:#1c2220;box-shadow:none}
+[data-xau] .xau-btn-boc:hover{background:transparent;border-color:transparent}
+[data-xau] .xau-btn-nho{display:inline-flex;align-items:center;min-height:30px;padding:2px 8px;border-radius:6px;border:1px solid #ddd8cc;background:#ffffff;color:#1c2220;font-size:12px;line-height:1.2}
+[data-xau] .xau-beats{display:grid;gap:8px}
+[data-xau] .xau-beat{background:#ffffff;color:#1c2220;border:1px solid #ddd8cc;border-radius:14px;padding:8px 10px;min-height:132px;display:flex;flex-direction:column;justify-content:center}
+[data-xau] .xau-beat:nth-child(2){margin-top:30px}
+[data-xau] .xau-beat h4{margin:0 0 4px;font-size:15px;line-height:1.3}
+[data-xau] .xau-beat p{margin:0;font-size:13px;color:#525b56;line-height:1.45}
+[data-xau] .xau-cham{opacity:.38;transform:translateY(30px);transition:opacity 1400ms linear,transform 1400ms linear}
+[data-xau] .xau-cham.xau-hien{opacity:1;transform:translateY(0)}
+[data-xau] .xau-mo p{color:#9ca3af}
+[data-xau] [data-loi]{cursor:pointer;position:relative}
+[data-xau] [data-loi]:hover{outline:2px dashed var(--nhan);outline-offset:2px}
+[data-xau] [data-loi].da-tim{outline:2px solid var(--nhan);outline-offset:2px}
+[data-xau] [data-loi].goi-y{outline:3px solid var(--canh);outline-offset:3px}
+.loi-ds{display:grid;gap:var(--s2);margin-top:var(--s4)}
+.loi-muc{background:var(--mat);border:1px solid var(--ke);border-radius:8px;padding:var(--s3)}
+.loi-muc strong{display:block;margin-bottom:2px}
+
+/* Section 3: Self-grader & Overlay */
+.o-ma{width:100%;min-height:220px;font:400 13px/1.5 var(--mono);padding:var(--s3);border:1px solid var(--ke);border-radius:8px;background:var(--mat);color:var(--chu);resize:vertical;margin-bottom:var(--s3)}
+.cham-ds{display:grid;gap:var(--s2);margin:var(--s3) 0 var(--s4)}
+.cham-dong{display:grid;gap:4px;padding:var(--s3);border-radius:8px;background:var(--nhan-nen)}
+.cham-dong.truot{background:var(--canh-nen)}
+.cham-dong small{color:var(--phu);font-size:13px}
+.khung-chong{position:relative;height:440px;border:1px solid var(--ke);border-radius:var(--bo);overflow:hidden;background:var(--mat)}
+.khung-chong iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+.iframe-do{position:fixed;left:0;top:0;width:min(100vw,1080px);height:min(100vh,640px);border:0;opacity:0.001;pointer-events:none;z-index:1}
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-4-6-cuon-ke-chuyen">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>4.6 — Telling a story with scroll</span>
+    <span data-vi>4.6 — Cuộn trang kể chuyện</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Adjust the scroll parameters live, hunt down seven real scroll bugs, then grade your own file in a sandboxed frame.</span>
+    <span data-vi>Kéo thử thông số cuộn trực tiếp, tìm bảy lỗi hay gặp trên bản xấu, rồi chấm chính tệp bạn tự gõ trong khung cô lập.</span>
+  </p>
+
+  <!-- SECTION 1: KEO THU -->
+  <section class="san" aria-labelledby="t1">
+    <h2 id="t1">
+      <span data-en>1. Try the parameters live</span>
+      <span data-vi>1. Kéo thử các thông số</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Scroll inside the miniature story or scrub the progress slider. Every slider updates the stage and code immediately.</span>
+      <span data-vi>Cuộn trực tiếp bên trong khung truyện nhỏ hoặc kéo thanh tiến độ. Kéo tới đâu hình và mã đổi ngay tới đó.</span>
+    </p>
+
+    <div class="bang-nut">
+      <label>
+        <span class="dong-nhan">
+          <span><span data-en>Scroll progress (--p)</span><span data-vi>Tiến độ cuộn (--p)</span></span>
+          <span class="so" id="v-p">0,00</span>
+        </span>
+        <input id="r-p" type="range" min="0" max="100" step="1" value="0">
+      </label>
+
+      <label>
+        <span class="dong-nhan">
+          <span><span data-en>Sticky top offset</span><span data-vi>Khoảng cách ghim (top)</span></span>
+          <span class="so" id="v-top">24 px</span>
+        </span>
+        <input id="r-top" type="range" min="0" max="72" step="4" value="24">
+      </label>
+
+      <label>
+        <span class="dong-nhan">
+          <span><span data-en>Reveal slide (translateY)</span><span data-vi>Độ trượt hiện dần</span></span>
+          <span class="so" id="v-dy">20 px</span>
+        </span>
+        <input id="r-dy" type="range" min="0" max="80" step="4" value="20">
+      </label>
+
+      <label>
+        <span class="dong-nhan">
+          <span><span data-en>Reveal duration</span><span data-vi>Thời lượng hiện dần</span></span>
+          <span class="so" id="v-dur">420 ms</span>
+        </span>
+        <input id="r-dur" type="range" min="120" max="1500" step="20" value="420">
+      </label>
+
+      <label>
+        <span class="dong-nhan">
+          <span><span data-en>Observer threshold</span><span data-vi>Ngưỡng kích hoạt</span></span>
+          <span class="so" id="v-th">0,25</span>
+        </span>
+        <input id="r-th" type="range" min="5" max="100" step="5" value="25">
+      </label>
+
+      <label>
+        <span class="dong-nhan">
+          <span><span data-en>Resting opacity</span><span data-vi>Độ mờ trước khi vào</span></span>
+          <span class="so" id="v-op">0,22</span>
+        </span>
+        <input id="r-op" type="range" min="0" max="90" step="2" value="22">
+      </label>
+    </div>
+
+    <div class="hang-nut">
+      <button type="button" id="b-ov" aria-pressed="false">
+        <span data-en>Parent overflow: visible</span>
+        <span data-vi>Khung cha overflow: visible</span>
+      </button>
+      <button type="button" id="b-chay">
+        <span data-en>Play story preview</span>
+        <span data-vi>Chạy thử câu chuyện</span>
+      </button>
+      <button type="button" id="b-hien">
+        <span data-en>Replay beat reveal</span>
+        <span data-vi>Chạy lại hiệu ứng hiện dần</span>
+      </button>
+      <button type="button" id="b-ve">
+        <span data-en>Reset to model</span>
+        <span data-vi>Về mẫu</span>
+      </button>
+    </div>
+
+    <div class="lech-ds" id="lech-ds" aria-live="polite"></div>
+
+    <div class="khung-keo">
+      <div>
+        <div class="hop-cuon" id="hop-cuon" tabindex="0" aria-label="Khung truyện cuộn thử">
+          <div class="mo-track" id="mo-track">
+            <div class="mo-stage" id="mo-stage">
+              <div class="mo-rail"><div class="mo-fill" id="mo-fill"></div></div>
+              <div class="mo-shead">
+                <strong id="mo-time">07:30</strong>
+                <span class="phu" id="mo-angle">Góc nắng 28°</span>
+              </div>
+              <div class="mo-frame">
+                <svg class="mo-svg" viewBox="0 0 520 300" aria-hidden="true">
+                  <rect x="0" y="248" width="520" height="52" fill="var(--ma)" />
+                  <line x1="20" y1="248" x2="500" y2="248" stroke="var(--ke)" stroke-width="1.5" />
+                  <path d="M 113.4 128.1 A 166 166 0 0 1 406.6 128.1" fill="none" stroke="var(--ke)" stroke-width="1.5" stroke-dasharray="4 6" />
+                  <path id="mo-arc" d="M 113.4 128.1 A 166 166 0 0 1 406.6 128.1" fill="none" stroke="var(--nhan)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="359.3" stroke-dashoffset="359.3" />
+                  <circle cx="113.4" cy="128.1" r="6" fill="var(--nhan)" opacity="0.16" />
+                  <circle cx="174.5" cy="63.7" r="6" fill="var(--nhan)" opacity="0.22" />
+                  <circle cx="260" cy="40" r="6" fill="var(--nhan)" opacity="0.28" />
+                  <circle cx="345.5" cy="63.7" r="6" fill="var(--nhan)" opacity="0.22" />
+                  <circle cx="406.6" cy="128.1" r="6" fill="var(--nhan)" opacity="0.16" />
+                  <rect x="196" y="148" width="160" height="100" fill="var(--mat)" stroke="var(--ke)" stroke-width="1.5" />
+                  <polygon id="mo-beam" points="" fill="var(--nhan)" opacity="0.2" />
+                  <rect x="148" y="136" width="236" height="12" rx="2" fill="var(--chu)" opacity="0.82" />
+                  <g id="mo-orb" transform="translate(113.4 128.1)">
+                    <circle cx="0" cy="0" r="14" fill="var(--nhan)" opacity="0.22" />
+                    <circle cx="0" cy="0" r="8" fill="var(--nhan)" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="mo-beats" id="mo-beats">
+              <article class="mo-beat hien dang" data-i="0">
+                <h4>07:30 · <span data-en>Low morning sun</span><span data-vi>Nắng sớm nghiêng thấp</span></h4>
+                <p><span data-en>Rays pass under the 1.2 m overhang and reach 3.5 m across the tile floor.</span><span data-vi>Tia nắng lọt dưới mái hiên 1,2 mét, trải sâu 3,5 mét vào nền gạch.</span></p>
+              </article>
+              <article class="mo-beat" data-i="1">
+                <h4>10:00 · <span data-en>Overhang trims glare</span><span data-vi>Mái hiên bắt đầu cắt nắng</span></h4>
+                <p><span data-en>At 52 degrees, sunlit floor narrows to 0.75 m near the glass.</span><span data-vi>Mặt trời lên 52 độ, vệt nắng trong phòng thu gọn còn 0,75 mét.</span></p>
+              </article>
+              <article class="mo-beat" data-i="2">
+                <h4>12:30 · <span data-en>Full shade at noon</span><span data-vi>Đứng bóng giữa trưa</span></h4>
+                <p><span data-en>Sunlight stops 0.85 m outside the glass on the veranda.</span><span data-vi>Vệt nắng dừng ngoài thềm cách cửa kính 0,85 mét, phòng mát trọn vẹn.</span></p>
+              </article>
+              <article class="mo-beat" data-i="3">
+                <h4>16:30 · <span data-en>West louver filters light</span><span data-vi>Lam gỗ lọc nắng tây</span></h4>
+                <p><span data-en>Vertical timber slats break low western glare while letting breeze through.</span><span data-vi>Hàng lam gỗ nghiêng chia nhỏ tia nắng chiều thấp, giữ gió lùa qua.</span></p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <pre><code id="ma-keo"></code></pre>
+        <div class="hang-nut">
+          <button type="button" id="b-chep">
+            <span data-en>Copy these lines</span>
+            <span data-vi>Chép các dòng này</span>
+          </button>
+          <a class="nut-link" href="ttg-4-6-cuon-ke-chuyen/mau.html" target="_blank" rel="noopener">
+            <span data-en>Open full model</span>
+            <span data-vi>Mở trang mẫu đầy đủ</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: TIM LOI -->
+  <section class="san" aria-labelledby="t2">
+    <h2 id="t2">
+      <span data-en>2. Find all 7 bugs in the ugly version</span>
+      <span data-vi>2. Tìm 7 lỗi trên phiên bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Scroll inside the broken preview below and click directly on every defect you notice. You can also open the full ugly page.</span>
+      <span data-vi>Cuộn thử bên trong khung bản xấu dưới đây rồi bấm trực tiếp vào từng chỗ bạn thấy sai. Bạn cũng có thể mở trang bản xấu đầy đủ.</span>
+    </p>
+
+    <div class="hang-nut">
+      <div class="ket" id="dem-loi" style="margin:0"></div>
+      <button type="button" id="b-goiy">
+        <span data-en>Hint (highlight area)</span>
+        <span data-vi>Gợi ý (khoanh vùng)</span>
+      </button>
+      <button type="button" id="b-lamlai">
+        <span data-en>Reset hunt</span>
+        <span data-vi>Tìm lại từ đầu</span>
+      </button>
+      <a class="nut-link" href="ttg-4-6-cuon-ke-chuyen/xau.html" target="_blank" rel="noopener">
+        <span data-en>Open full ugly page</span>
+        <span data-vi>Mở trang bản xấu</span>
+      </a>
+    </div>
+
+    <div data-xau id="san-xau">
+      <div class="xau-scroll" id="xau-scroll" tabindex="0" aria-label="Khung bản xấu để cuộn thử">
+        <div class="xau-track" data-loi="1" tabindex="0" role="button" aria-label="Khung rãnh cuộn">
+          <div class="xau-stage" data-loi="6" tabindex="0" role="button" aria-label="Khung sân khấu">
+            <div class="xau-head">
+              <strong>07:30 · 28°</strong>
+              <button type="button" class="xau-btn-boc" data-loi="7">
+                <span class="xau-btn-nho">
+                  <span data-en>Auto-playing</span>
+                  <span data-vi>Đang tự chạy</span>
+                </span>
+              </button>
+            </div>
+            <div class="xau-frame">
+              <svg class="mo-svg" viewBox="0 0 520 220" aria-hidden="true">
+                <rect x="0" y="180" width="520" height="40" fill="#e8e2d5" />
+                <path d="M 113 105 A 160 160 0 0 1 407 105" fill="none" stroke="#ddd8cc" stroke-width="1.5" stroke-dasharray="4 6" />
+                <rect x="196" y="106" width="160" height="74" fill="#fbfaf6" stroke="#ddd8cc" stroke-width="1.5" />
+                <polygon points="75,65 148,106 310,180 205,180 15,65" fill="rgba(226,139,54,0.24)" />
+                <circle cx="174" cy="58" r="10" fill="#b3421c" />
+                <rect x="148" y="96" width="236" height="10" fill="#3c423f" />
+              </svg>
+            </div>
+            <p style="margin:8px 0 0;font-size:12px;color:#525b56">
+              <span data-en>Low morning rays pass under the 1.2 m overhang across the tile floor.</span>
+              <span data-vi>Nắng sớm nghiêng thấp, trải sâu 3,5 mét vào nền gạch phòng khách.</span>
+            </p>
+          </div>
+
+          <div class="xau-beats">
+            <div class="xau-beat" data-loi="2" tabindex="0" role="button" aria-label="Thẻ 07:30">
+              <h4>07:30 · <span data-en>Morning sun under the overhang</span><span data-vi>Nắng sớm đi sâu dưới mái hiên</span></h4>
+              <p><span data-en>Early rays enter from the east beneath the 1.2 m roof overhang and reach 3.5 m across the living room tiles.</span><span data-vi>Đầu buổi sáng, mặt trời còn ở thấp phía đông nên tia nắng lọt thẳng qua khoảng trống dưới mái hiên dài 1,2 mét vào nền gạch.</span></p>
+            </div>
+
+            <div class="xau-beat xau-cham" id="xau-cham" data-loi="3" tabindex="0" role="button" aria-label="Thẻ 10:00">
+              <h4>10:00 · <span data-en>The overhang trims mid-morning glare</span><span data-vi>Mái hiên bắt đầu cắt bớt tia gắt</span></h4>
+              <p><span data-en>Once the sun climbs past fifty degrees, the projecting roof edge acts like a fixed blind and trims indoor light to 0.75 m.</span><span data-vi>Khi mặt trời lên cao quá năm mươi độ, mép mái vươn ra phía trước đóng vai tấm rèm cố định, thu vệt nắng còn 0,75 mét.</span></p>
+            </div>
+
+            <div class="xau-beat xau-mo" data-loi="4" tabindex="0" role="button" aria-label="Thẻ 12:30">
+              <h4>12:30 · <span data-en>Full shade across the room at noon</span><span data-vi>Giữa trưa cả gian phòng râm mát</span></h4>
+              <p><span data-en>At peak midday heat, sunlight stops on the outdoor veranda 0.85 m in front of the glass, keeping the room naturally cool.</span><span data-vi>Lúc nắng đứng bóng và gay gắt nhất trong ngày, tia sáng dừng ngay trên thềm gạch bên ngoài, cách mặt kính 0,85 mét.</span></p>
+            </div>
+
+            <div class="xau-beat" data-loi="5" tabindex="0" role="button" aria-label="Thẻ 16:30">
+              <h4>16:30 · <span data-en>Timber louvers filter late western rays</span><span data-vi>Hàng lam gỗ lọc nắng chiều phía tây</span></h4>
+              <p><span data-en>Late afternoon sun drops low in the west, so angled wooden slats outside the rear glass break direct glare while keeping the breeze.</span><span data-vi>Buổi chiều mặt trời hạ thấp về phía tây, hàng lam gỗ nghiêng ngoài vách kính sau bẻ gãy tia nắng gắt mà vẫn giữ gió lùa qua.</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="loi-ds" id="loi-ds" aria-live="polite"></div>
+  </section>
+
+  <!-- SECTION 3: TU CHAM -->
+  <section class="san" aria-labelledby="t3">
+    <h2 id="t3">
+      <span data-en>3. Grade your own file and overlay on the model</span>
+      <span data-vi>3. Tự chấm mã của bạn và chồng hình lên mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file (HTML, CSS and JS). Your code runs inside an isolated sandboxed iframe (allow-scripts only, no same-origin access) with a 4.5-second timeout.</span>
+      <span data-vi>Dán trọn tệp HTML của bạn (gồm HTML, CSS và JS). Mã chạy trong khung cô lập (chỉ allow-scripts, không allow-same-origin) có giới hạn 4,5 giây để vòng lặp lỗi không làm treo trang.</span>
+    </p>
+
+    <textarea id="o-ma" class="o-ma" spellcheck="false" aria-label="Ô dán mã HTML, CSS và JS của bạn" placeholder="<!doctype html>..."></textarea>
+
+    <div class="hang-nut">
+      <button type="button" class="chinh" id="b-cham">
+        <span data-en>Grade my code</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button type="button" id="b-dan-mau">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button type="button" id="b-dan-xau">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+      <button type="button" id="b-xoa">
+        <span data-en>Clear</span>
+        <span data-vi>Xoá</span>
+      </button>
+    </div>
+
+    <div id="tom-cham" aria-live="polite"></div>
+    <div class="cham-ds" id="cham-ds"></div>
+
+    <h3>
+      <span data-en>Visual overlay: your page over the model</span>
+      <span data-vi>Chồng hình: bản của bạn trên bản mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label style="min-width:240px">
+        <span class="dong-nhan">
+          <span><span data-en>Your layer opacity</span><span data-vi>Độ trong suốt lớp của bạn</span></span>
+          <span class="so" id="v-chong">50%</span>
+        </span>
+        <input id="r-chong" type="range" min="0" max="100" step="5" value="50">
+      </label>
+    </div>
+    <div class="khung-chong">
+      <iframe id="chong-mau" title="Bản mẫu Nhà Hiên Trưa" src="ttg-4-6-cuon-ke-chuyen/mau.html"></iframe>
+      <iframe id="chong-ban" title="Bản của bạn" sandbox="allow-scripts" style="opacity:0.5"></iframe>
+    </div>
+  </section>
+
+  <iframe id="khung-do" class="iframe-do" title="Khung đo mã" sandbox="allow-scripts"></iframe>
+</main>
+
+<script>
+(() => {
+  const { $, $$, t, khiDoiTieng } = window.UX;
+  const fmt = (n, d = 0) => {
+    const s = Number(n).toFixed(d);
+    return window.UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- 1. LIVE PLAYGROUND ---------- */
+  const MODEL = { top: 24, dy: 20, dur: 420, th: 25, op: 22, ov: false };
+  const state = { p: 0, top: 24, dy: 20, dur: 420, th: 25, op: 22, ov: false };
+  const SCENES = [
+    { time: '07:30', en: 'Sun angle 28°', vi: 'Góc nắng 28°' },
+    { time: '10:00', en: 'Sun angle 52°', vi: 'Góc nắng 52°' },
+    { time: '12:30', en: 'Sun angle 82°', vi: 'Góc nắng 82°' },
+    { time: '16:30', en: 'Sun angle 28°', vi: 'Góc nắng 28°' }
+  ];
+  const ARC_LEN = 359.3;
+  let playRaf = 0;
+
+  function beamPoints(p) {
+    if (p <= 0.67) {
+      const alpha = 28 + (p / 0.67) * 54;
+      const rad = (alpha * Math.PI) / 180;
+      const tanA = Math.tan(rad);
+      const xFloorTop = Math.min(354, 148 + 100 / tanA);
+      const xFloorBot = Math.max(40, xFloorTop - 130);
+      const xTopSrc = 148 - 110 * Math.cos(rad);
+      const yTopSrc = 148 - 110 * Math.sin(rad);
+      const xBotSrc = xFloorBot - (248 - yTopSrc) / tanA;
+      return `${xTopSrc.toFixed(1)},${yTopSrc.toFixed(1)} 148,148 ${xFloorTop.toFixed(1)},248 ${xFloorBot.toFixed(1)},248 ${xBotSrc.toFixed(1)},${yTopSrc.toFixed(1)}`;
+    }
+    const u = (p - 0.67) / 0.33;
+    const alpha = 82 - u * 54;
+    const rad = (alpha * Math.PI) / 180;
+    const tanA = Math.tan(rad);
+    const xTopSrc = 384 + 110 * Math.cos(rad);
+    const yTopSrc = 148 - 110 * Math.sin(rad);
+    const yLouver = Math.min(248, 148 + 16 * tanA);
+    const xTerrace = Math.min(492, 368 + (248 - yLouver) / tanA + 68);
+    const xBotSrc = xTerrace + (248 - yTopSrc) / tanA;
+    return `${xTopSrc.toFixed(1)},${yTopSrc.toFixed(1)} 384,148 368,${yLouver.toFixed(1)} 368,248 ${xTerrace.toFixed(1)},248 ${xBotSrc.toFixed(1)},${yTopSrc.toFixed(1)}`;
+  }
+
+  function veGiaiDoan(p) {
+    state.p = Math.min(1, Math.max(0, p));
+    $('#r-p').value = Math.round(state.p * 100);
+    $('#v-p').textContent = fmt(state.p, 2);
+    $('#mo-track').style.setProperty('--p', state.p.toFixed(4));
+    $('#mo-arc').style.strokeDashoffset = (ARC_LEN * (1 - state.p)).toFixed(1);
+    const deg = 152 - state.p * 124;
+    const rad = (deg * Math.PI) / 180;
+    const sx = 260 + 166 * Math.cos(rad);
+    const sy = 206 - 166 * Math.sin(rad);
+    $('#mo-orb').setAttribute('transform', `translate(${sx.toFixed(1)} ${sy.toFixed(1)})`);
+    $('#mo-beam').setAttribute('points', beamPoints(state.p));
+    const idx = Math.min(3, Math.floor(state.p * 4));
+    $('#mo-time').textContent = SCENES[idx].time;
+    $('#mo-angle').textContent = t(SCENES[idx].en, SCENES[idx].vi);
+    $$('.mo-beat').forEach((el, i) => el.classList.toggle('dang', i === idx));
+  }
+
+  let miniObs = null;
+  function datObserver() {
+    if (miniObs) miniObs.disconnect();
+    const box = $('#hop-cuon');
+    const cards = $$('.mo-beat');
+    cards.forEach((b) => b.classList.remove('hien'));
+    miniObs = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) e.target.classList.add('hien');
+      }
+    }, { root: box, threshold: state.th / 100 });
+    cards.forEach((b) => miniObs.observe(b));
+  }
+
+  function chayLaiHien() {
+    const cards = $$('.mo-beat');
+    cards.forEach((c) => c.classList.remove('hien'));
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        cards.forEach((c) => c.classList.add('hien'));
+      });
+    });
+  }
+
+  function xemDangCho() {
+    $$('.mo-beat').forEach((c, i) => c.classList.toggle('hien', i === 0));
+  }
+
+  function capNhatKeo() {
+    $('#v-top').textContent = `${state.top} px`;
+    $('#v-dy').textContent = `${state.dy} px`;
+    $('#v-dur').textContent = `${state.dur} ms`;
+    $('#v-th').textContent = fmt(state.th / 100, 2);
+    $('#v-op').textContent = fmt(state.op / 100, 2);
+
+    const tr = $('#mo-track');
+    tr.style.setProperty('--mo-top', `${state.top}px`);
+    tr.style.setProperty('--mo-dy', `${state.dy}px`);
+    tr.style.setProperty('--mo-dur', `${state.dur}ms`);
+    tr.style.setProperty('--mo-op', (state.op / 100).toFixed(2));
+    tr.style.overflow = state.ov ? 'hidden' : 'visible';
+
+    const btnOv = $('#b-ov');
+    btnOv.setAttribute('aria-pressed', String(state.ov));
+    btnOv.textContent = state.ov
+      ? t('Parent overflow: hidden (sticky broken)', 'Khung cha overflow: hidden (ghim bị vỡ)')
+      : t('Parent overflow: visible', 'Khung cha overflow: visible');
+
+    $('#ma-keo').textContent =
+`.story-track {
+  overflow: ${state.ov ? 'hidden' : 'visible'};
+}
+.stage-card {
+  position: sticky;
+  top: ${state.top}px;
+  align-self: start;
+}
+.beat {
+  opacity: ${(state.op / 100).toFixed(2)};
+  transform: translateY(${state.dy}px);
+  transition: opacity ${state.dur}ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform ${state.dur}ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* IntersectionObserver */
+{ threshold: ${(state.th / 100).toFixed(2)}, rootMargin: '0px 0px -10% 0px' }`;
+
+    const lech = [];
+    const diff = (tenEn, tenVi, val, mod, unit, d = 0) => {
+      if (val === mod) return;
+      const delta = val - mod;
+      const dau = delta > 0 ? '+' : '';
+      lech.push(`${t(tenEn, tenVi)}: ${dau}${fmt(delta, d)}${unit}`);
+    };
+    diff('top', 'top', state.top, MODEL.top, ' px');
+    diff('translateY', 'độ trượt', state.dy, MODEL.dy, ' px');
+    diff('duration', 'thời lượng', state.dur, MODEL.dur, ' ms');
+    diff('threshold', 'ngưỡng', state.th / 100, MODEL.th / 100, '', 2);
+    diff('opacity', 'độ mờ', state.op / 100, MODEL.op / 100, '', 2);
+    if (state.ov !== MODEL.ov) lech.push(t('overflow: hidden (breaks sticky)', 'overflow: hidden (làm hỏng sticky)'));
+
+    const boxL = $('#lech-ds');
+    if (!lech.length) {
+      boxL.innerHTML = `<span class="the-khop">${t('Matches the model exactly', 'Đang khớp hoàn toàn với mẫu')}</span>`;
+    } else {
+      boxL.innerHTML = lech.map((x) => `<span class="the-lech">${x}</span>`).join('');
+    }
+    veGiaiDoan(state.p);
+  }
+
+  function dungChay() {
+    if (playRaf) {
+      cancelAnimationFrame(playRaf);
+      playRaf = 0;
+    }
+  }
+
+  $('#r-p').addEventListener('input', (e) => {
+    dungChay();
+    const p = Number(e.target.value) / 100;
+    const box = $('#hop-cuon');
+    const maxS = Math.max(0, box.scrollHeight - box.clientHeight);
+    box.scrollTop = p * maxS;
+    veGiaiDoan(p);
+  });
+  $('#r-top').addEventListener('input', (e) => { state.top = Number(e.target.value); capNhatKeo(); });
+  $('#r-dy').addEventListener('input', (e) => { state.dy = Number(e.target.value); xemDangCho(); capNhatKeo(); });
+  $('#r-dur').addEventListener('input', (e) => { state.dur = Number(e.target.value); capNhatKeo(); });
+  $('#r-dur').addEventListener('change', () => { if (!reduced.matches) chayLaiHien(); });
+  $('#r-th').addEventListener('input', (e) => { state.th = Number(e.target.value); datObserver(); capNhatKeo(); });
+  $('#r-op').addEventListener('input', (e) => { state.op = Number(e.target.value); xemDangCho(); capNhatKeo(); });
+  $('#b-ov').addEventListener('click', () => { state.ov = !state.ov; capNhatKeo(); });
+
+  $('#hop-cuon').addEventListener('scroll', () => {
+    dungChay();
+    const box = $('#hop-cuon');
+    const maxS = Math.max(1, box.scrollHeight - box.clientHeight);
+    veGiaiDoan(box.scrollTop / maxS);
+  });
+
+  $('#b-chay').addEventListener('click', () => {
+    if (reduced.matches) {
+      const next = ((Math.floor(state.p * 3) + 1) % 4) / 3;
+      veGiaiDoan(next);
+      return;
+    }
+    if (playRaf) { dungChay(); return; }
+    const start = performance.now();
+    const dur = 3600;
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      veGiaiDoan(p);
+      if (p < 1) playRaf = requestAnimationFrame(step);
+      else playRaf = 0;
+    };
+    playRaf = requestAnimationFrame(step);
+  });
+
+  $('#b-hien').addEventListener('click', chayLaiHien);
+
+  $('#b-ve').addEventListener('click', () => {
+    dungChay();
+    Object.assign(state, MODEL, { p: 0 });
+    $('#r-top').value = MODEL.top;
+    $('#r-dy').value = MODEL.dy;
+    $('#r-dur').value = MODEL.dur;
+    $('#r-th').value = MODEL.th;
+    $('#r-op').value = MODEL.op;
+    $('#hop-cuon').scrollTop = 0;
+    datObserver();
+    capNhatKeo();
+  });
+
+  $('#b-chep').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#ma-keo').textContent);
+      const b = $('#b-chep');
+      const old = b.textContent;
+      b.textContent = t('Copied', 'Đã chép');
+      setTimeout(() => { b.textContent = old; }, 1200);
+    } catch {}
+  });
+
+  document.addEventListener('visibilitychange', () => { if (document.hidden) dungChay(); });
+  window.addEventListener('pagehide', (e) => {
+    if (e.persisted) return;
+    dungChay();
+    if (miniObs) miniObs.disconnect();
+  });
+
+  /* ---------- 2. SPOT THE 7 BUGS ---------- */
+  const BUGS = {
+    1: {
+      en: ['1. overflow: hidden on the scroll track', 'Any ancestor with overflow: hidden traps position: sticky so the visual stage scrolls out of sight.', 'Change .story-track to overflow: visible (or clip).'],
+      vi: ['1. Đặt overflow: hidden trên khung chứa .story-track', 'Phần tử cha cắt tràn làm hỏng position: sticky, khiến khung hình trôi mất khi cuộn xuống.', 'Đổi .story-track sang overflow: visible (hoặc clip).']
+    },
+    2: {
+      en: ['2. Cramped padding and erratic gaps', '8 px card padding pushes text against borders while an inconsistent 38 px gap breaks reading rhythm.', 'Keep card padding at 24 px and one steady 24 px gap between beats.'],
+      vi: ['2. Đệm chữ chật chội và khe giữa các thẻ lộn xộn', 'Đệm 8 px làm chữ sát mép viền, còn khe nhảy từ 8 px lên 38 px phá nhịp đọc.', 'Giữ đệm thẻ 24 px và một nhịp khoảng cách 24 px đều nhau.']
+    },
+    3: {
+      en: ['3. Sluggish 1400 ms reveal and 80 px travel', 'Waiting 1.4 seconds for paragraphs to crawl 80 px forces readers to stop and wait for animation.', 'Shorten reveal to 420 ms with ease-out and a gentle 20 px translateY.'],
+      vi: ['3. Hiện dần chậm 1400 ms và trượt tới 80 px', 'Bắt người đọc chờ gần một giây rưỡi cho đoạn chữ bò lên 80 px khiến chuyển động cản trở việc đọc.', 'Rút về 420 ms theo đường cong chậm dần cuối và độ trượt gọn 20 px.']
+    },
+    4: {
+      en: ['4. Low body text contrast (2.54:1)', 'Pale gray #9ca3af on white fails WCAG AA (4.5:1) and blurs while scrolling.', 'Darken body text to #525b56 (7.02:1 on white).'],
+      vi: ['4. Tương phản chữ quá thấp (2,54 lần)', 'Chữ xám nhạt #9ca3af trên nền trắng thấp hơn ngưỡng AA (4,5 lần) nên khó đọc khi cuộn.', 'Tăng độ đậm chữ phụ lên #525b56 (tương phản 7,02 lần trên nền trắng).']
+    },
+    5: {
+      en: ['5. Scroll hijacking with wheel preventDefault()', 'Overriding native mouse wheel turns smooth trackpad inertia into stiff 180 px jumps.', 'Remove the wheel hijack and read native scroll progress inside requestAnimationFrame.'],
+      vi: ['5. Cướp quyền cuộn bằng wheel và preventDefault()', 'Chặn con lăn chuột làm mất đà cuộn tự nhiên của bàn di chuột và biến cú cuộn thành từng nấc nhảy cứng.', 'Gỡ bộ nghe chặn wheel và đọc tiến độ từ sự kiện scroll tự nhiên trong requestAnimationFrame.']
+    },
+    6: {
+      en: ['6. Heavy, pasted-on drop shadow', 'A thick 42 px dark shadow detaches the stage card from the page and looks artificial.', 'Use a subtle 1–2 px contact shadow that fits the flat architectural style.'],
+      vi: ['6. Bóng đổ dày nặng và tối', 'Bóng mờ dày 42 px làm khung sân khấu như dán nổi giả lên trang.', 'Dùng bóng mảnh nhẹ 1–2 px để khung hài hoà với nền trang.']
+    },
+    7: {
+      en: ['7. Endless auto-looping, tiny button, and no reduced-motion guard', 'Running an infinite sun animation on load with a button under 44 px and no prefers-reduced-motion tires readers.', 'Move the visual only on scroll or click, keep the button at least 44 px tall, and add @media (prefers-reduced-motion: reduce).'],
+      vi: ['7. Tự chạy lặp vô hạn, nút nhỏ và bỏ qua prefers-reduced-motion', 'Hoạt hình chạy nền liên tục cùng nút bấm nhỏ dưới 44 px và thiếu prefers-reduced-motion gây mỏi mắt khó bấm.', 'Chỉ cho hình chạy khi cuộn hoặc bấm nút, giữ nút cao từ 44 px và thêm luật @media (prefers-reduced-motion: reduce).']
+    }
+  };
+  const found = new Set();
+
+  /* Simulate the sluggish beat reveal & stiff wheel jump inside Section 2's broken box */
+  const xauScroll = $('#xau-scroll');
+  const xauCham = $('#xau-cham');
+  xauScroll.addEventListener('scroll', () => {
+    if (xauScroll.scrollTop > 30) xauCham.classList.add('xau-hien');
+    else xauCham.classList.remove('xau-hien');
+  });
+  xauScroll.addEventListener('wheel', (e) => {
+    const canDown = e.deltaY > 0 && xauScroll.scrollTop + xauScroll.clientHeight < xauScroll.scrollHeight - 1;
+    const canUp = e.deltaY < 0 && xauScroll.scrollTop > 1;
+    if (canDown || canUp) {
+      e.preventDefault();
+      xauScroll.scrollTop += e.deltaY > 0 ? 180 : -180;
+    }
+  }, { passive: false });
+
+  function veLoi() {
+    $('#dem-loi').textContent = t(`Found ${found.size}/7 bugs`, `Đã tìm thấy ${found.size}/7 lỗi`);
+    const ds = $('#loi-ds');
+    ds.innerHTML = [...found].sort((a, b) => a - b).map((id) => {
+      const [ten, taiSao, sua] = BUGS[id][window.UX.lang];
+      return `<div class="loi-muc"><strong>${ten}</strong><p style="margin:0 0 4px">${taiSao}</p><p class="phu" style="margin:0">${t('Fix:', 'Cách sửa:')} ${sua}</p></div>`;
+    }).join('');
+  }
+
+  function chonLoi(el) {
+    const id = Number(el.dataset.loi);
+    if (!id) return;
+    found.add(id);
+    el.classList.add('da-tim');
+    el.classList.remove('goi-y');
+    veLoi();
+  }
+
+  $('#san-xau').addEventListener('click', (e) => {
+    const el = e.target.closest('[data-loi]');
+    if (!el) return;
+    e.stopPropagation();
+    chonLoi(el);
+  });
+  $('#san-xau').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const el = e.target.closest('[data-loi]');
+    if (!el) return;
+    e.preventDefault();
+    chonLoi(el);
+  });
+
+  $('#b-goiy').addEventListener('click', () => {
+    $$('[data-loi]', $('#san-xau')).forEach((el) => el.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) {
+        const el = $(`[data-loi="${i}"]`, $('#san-xau'));
+        if (el) {
+          el.classList.add('goi-y');
+          el.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'nearest' });
+        }
+        break;
+      }
+    }
+  });
+
+  $('#b-lamlai').addEventListener('click', () => {
+    found.clear();
+    $$('[data-loi]', $('#san-xau')).forEach((el) => el.classList.remove('da-tim', 'goi-y'));
+    veLoi();
+  });
+
+  /* ---------- 3. SANDBOXED JS SELF-GRADER ---------- */
+  let runSeq = 0;
+  let activeRun = 0;
+  let timer = 0;
+  let lastReport = null;
+  const gradeFrame = $('#khung-do');
+
+  function harnessScript(runId, rawSrc) {
+    const safeSrc = JSON.stringify(rawSrc).replace(/</g, '\\u003c');
+    return `<script>(function(){
+const RUN_ID=${runId};
+const RAW=${safeSrc};
+function parseRgb(s){
+  const m=String(s||'').match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);
+  return m?[+m[1],+m[2],+m[3]]:[255,255,255];
+}
+function lum(rgb){
+  return rgb.map(v=>{const x=v/255;return x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4);})
+    .reduce((a,b,i)=>a+b*[0.2126,0.7152,0.0722][i],0);
+}
+function contrast(a,b){
+  const l1=lum(parseRgb(a)),l2=lum(parseRgb(b));
+  return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
+}
+function parseDurationMs(s){
+  const str=String(s||'').trim();
+  const m=str.match(/^(\\d+(?:\\.\\d+)?)(ms|s)$/);
+  if(!m) return 0;
+  return m[2]==='s'?parseFloat(m[1])*1000:parseFloat(m[1]);
+}
+function inspectReduced(){
+  let hasReduced=false;
+  for(const sheet of document.styleSheets){
+    let rules; try{rules=sheet.cssRules;}catch{continue;}
+    for(const r of rules){
+      const txt=r.cssText||'';
+      if(r.type===4&&/prefers-reduced-motion/i.test(r.conditionText||txt)){
+        if(/transition\\s*:\\s*none|animation\\s*:\\s*none/i.test(txt)) hasReduced=true;
+      }
+    }
+  }
+  return hasReduced;
+}
+function inspectTransition(el){
+  if(!el) return {beatDur:0,transformDur:0,hasOpacityTrans:false,hasTransformTrans:false,hasLayoutTrans:false};
+  const st=getComputedStyle(el);
+  const props=String(st.transitionProperty||'').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+  const durs=String(st.transitionDuration||'').split(',').map(parseDurationMs);
+  let beatDur=0,transformDur=0,hasOpacityTrans=false,hasTransformTrans=false,hasLayoutTrans=false;
+  props.forEach((p,i)=>{
+    const d=durs.length?durs[i%durs.length]:0;
+    if(p==='opacity'){hasOpacityTrans=true;beatDur=d;}
+    else if(p==='transform'){hasTransformTrans=true;transformDur=d;}
+    else if(/^(top|left|right|bottom|margin|margin-top|margin-left|width|height|padding|all)$/.test(p)){
+      if(d>0) hasLayoutTrans=true;
+    }
+  });
+  return {beatDur,transformDur,hasOpacityTrans,hasTransformTrans,hasLayoutTrans};
+}
+function runCheck(){
+  const track=document.querySelector('#story-track, .story-track');
+  const stage=document.querySelector('#stage-card, .stage-card');
+  const beats=[...document.querySelectorAll('.beat')];
+  const beat=beats[0]||null;
+  const beatP=document.querySelector('.beat p');
+  const orb=document.querySelector('#sun-orb');
+  const stageBtn=stage?stage.querySelector('button'):document.querySelector('.stage-btn, #replay-btn');
+  const stStage=stage?getComputedStyle(stage):null;
+  const stTrack=track?getComputedStyle(track):null;
+  const stBeat=beat?getComputedStyle(beat):null;
+  const stP=beatP?getComputedStyle(beatP):null;
+
+  const stickyPos=stStage?stStage.position:'none';
+  const stickyTop=stStage?parseFloat(stStage.top):NaN;
+  const stickySelf=stStage?stStage.alignSelf:'auto';
+  const trackAlign=stTrack?stTrack.alignItems:'normal';
+  const stageH=stage?stage.getBoundingClientRect().height:0;
+  const trackH=track?track.getBoundingClientRect().height:0;
+  const trackOv=stTrack?(stTrack.overflowY||stTrack.overflow):'';
+  const hasReduced=inspectReduced();
+  const trInfo=inspectTransition(beat);
+  const sheetInfo={hasReduced,...trInfo};
+
+  const p0=parseFloat(track?getComputedStyle(track).getPropertyValue('--p'):'0')||0;
+  const orb0=orb?(orb.getAttribute('transform')||getComputedStyle(orb).transform):'';
+
+  const w1=new WheelEvent('wheel',{deltaY:120,cancelable:true,bubbles:true});
+  window.dispatchEvent(w1);
+  const w2=new WheelEvent('wheel',{deltaY:120,cancelable:true,bubbles:true});
+  if(track) track.dispatchEvent(w2);
+  const wheelBlocked=w1.defaultPrevented||w2.defaultPrevented;
+
+  const t1=new Event('touchmove',{cancelable:true,bubbles:true});
+  window.dispatchEvent(t1);
+  const t2=new Event('touchmove',{cancelable:true,bubbles:true});
+  if(track) track.dispatchEvent(t2);
+  const touchBlocked=t1.defaultPrevented||t2.defaultPrevented;
+
+  const maxY=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+  window.scrollTo(0,Math.round(maxY*0.65));
+  window.dispatchEvent(new Event('scroll'));
+
+  const waitMs=Math.max(720,Math.min(1100,(trInfo.beatDur||420)+180));
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      setTimeout(()=>{
+        const p1=parseFloat(track?getComputedStyle(track).getPropertyValue('--p'):'0')||0;
+        const orb1=orb?(orb.getAttribute('transform')||getComputedStyle(orb).transform):'';
+        let beatVisible=false;
+        let beatOp=0;
+        for(const b of beats){
+          const vis=b.classList.contains('is-visible');
+          const op=parseFloat(getComputedStyle(b).opacity)||0;
+          if(vis){
+            beatVisible=true;
+            if(op>beatOp) beatOp=op;
+          }
+        }
+        if(!beatVisible&&beat){
+          beatOp=parseFloat(getComputedStyle(beat).opacity)||0;
+        }
+        const beatContrast=(stP&&stBeat)?contrast(stP.color,stBeat.backgroundColor):0;
+        const beatPad=stBeat?parseFloat(stBeat.paddingLeft):0;
+        const btnHeight=stageBtn?stageBtn.getBoundingClientRect().height:0;
+        const cleanRaw=RAW.replace(/\\/\\*[\\s\\S]*?\\*\\/|\\/\\/.*/g,'');
+        const hasIO=/IntersectionObserver/.test(cleanRaw);
+        const hasRaf=/requestAnimationFrame/.test(cleanRaw);
+        const hasVis=/visibilitychange/.test(cleanRaw);
+        const hasClean=/addEventListener\\s*\\(\\s*['"]pagehide['"]/.test(cleanRaw)&&/removeEventListener\\s*\\(/.test(cleanRaw)&&/disconnect\\s*\\(/.test(cleanRaw);
+        window.parent.postMessage({
+          type:'ttg46-grade',id:RUN_ID,
+          stickyPos,stickyTop,stickySelf,trackAlign,stageH,trackH,trackOv,
+          sheetInfo,beatOp,beatVisible,hasIO,
+          p0,p1,orbMoved:orb0!==orb1,hasRaf,
+          wheelBlocked,touchBlocked,hasVis,hasClean,
+          beatContrast,beatPad,btnHeight
+        },'*');
+      },waitMs);
+    });
+  });
+}
+window.addEventListener('load',()=>{setTimeout(runCheck,180);});
+})();<\/script>`;
+  }
+
+  function buildChecks(r) {
+    const startAligned = r.stickySelf === 'start' || r.stickySelf === 'flex-start'
+      || r.trackAlign === 'start' || r.trackAlign === 'flex-start'
+      || (r.trackH > 0 && r.stageH > 0 && r.stageH < r.trackH - 40);
+    const stickyOk = r.stickyPos === 'sticky'
+      && r.stickyTop >= 12 && r.stickyTop <= 64
+      && startAligned
+      && !/hidden|scroll|auto/.test(r.trackOv);
+
+    const dur = Math.round(r.sheetInfo.beatDur || 0);
+    const tDur = Math.round(r.sheetInfo.transformDur || 0);
+    const revealCssOk = r.sheetInfo.hasOpacityTrans
+      && r.sheetInfo.hasTransformTrans
+      && !r.sheetInfo.hasLayoutTrans
+      && dur >= 200 && dur <= 600
+      && tDur >= 200 && tDur <= 600;
+
+    const ioOk = r.hasIO && r.beatVisible && r.beatOp >= 0.95;
+
+    const scrollDriveOk = r.hasRaf && (r.p1 - r.p0) >= 0.2 && r.orbMoved;
+
+    const noHijackOk = !r.wheelBlocked && !r.touchBlocked;
+
+    const guardOk = r.sheetInfo.hasReduced && r.hasVis && r.hasClean;
+
+    const polishOk = r.beatContrast >= 4.5 && r.beatPad >= 16 && r.btnHeight >= 44;
+
+    return [
+      {
+        ok: stickyOk,
+        en: ['1. Sticky stage with unclipped track', `Measured: position=${r.stickyPos}, top=${isNaN(r.stickyTop)?'auto':r.stickyTop+'px'}, align-self=${r.stickySelf}, track align-items=${r.trackAlign}, track overflow=${r.trackOv}. Need: sticky, top 12–64 px, start alignment (or natural stage height), overflow: visible or clip on .story-track.`],
+        vi: ['1. Ghim khung hình và không cắt tràn phần tử cha', `Đo được: position=${r.stickyPos}, top=${isNaN(r.stickyTop)?'auto':r.stickyTop+' px'}, align-self=${r.stickySelf}, align-items của rãnh=${r.trackAlign}, overflow của .story-track=${r.trackOv}. Cần: sticky, top 12–64 px, neo đầu (hoặc giữ chiều cao thật) và overflow: visible hoặc clip.`]
+      },
+      {
+        ok: revealCssOk,
+        en: ['2. Reveal uses cheap opacity/transform at a brisk pace', `Measured: opacity=${dur} ms, transform=${tDur} ms, layout transition=${r.sheetInfo.hasLayoutTrans}. Need: 200–600 ms on opacity and transform only (.beat).`],
+        vi: ['2. Hiện dần bằng opacity/transform với nhịp gọn', `Đo được: opacity=${dur} ms, transform=${tDur} ms, chuyển thuộc tính bố cục=${r.sheetInfo.hasLayoutTrans}. Cần: 200–600 ms chỉ trên opacity và transform của .beat.`]
+      },
+      {
+        ok: ioOk,
+        en: ['3. IntersectionObserver reveals visible beats', `Measured: uses IntersectionObserver=${r.hasIO}, beat .is-visible=${r.beatVisible}, settled opacity=${fmt(r.beatOp, 2)}. Need: IntersectionObserver adding .is-visible so opacity reaches 1.`],
+        vi: ['3. Hiện dần khi tới gần bằng IntersectionObserver', `Đo được: dùng IntersectionObserver=${r.hasIO}, thẻ có .is-visible=${r.beatVisible}, opacity sau hiện=${fmt(r.beatOp, 2)}. Cần: dùng IntersectionObserver gắn lớp .is-visible để opacity đạt 1.`]
+      },
+      {
+        ok: scrollDriveOk,
+        en: ['4. Scroll progress (--p) drives the stage via rAF', `Measured: --p moved from ${fmt(r.p0, 2)} to ${fmt(r.p1, 2)}, sun moved=${r.orbMoved}, requestAnimationFrame=${r.hasRaf}. Need: --p change at least 0.20 when scrolled and sun position updated inside rAF.`],
+        vi: ['4. Tiến độ cuộn (--p) điều khiển hình qua rAF', `Đo được: --p đi từ ${fmt(r.p0, 2)} tới ${fmt(r.p1, 2)}, mặt trời dịch chuyển=${r.orbMoved}, dùng requestAnimationFrame=${r.hasRaf}. Cần: --p tăng ít nhất 0,20 khi cuộn và cập nhật vị trí mặt trời trong rAF.`]
+      },
+      {
+        ok: noHijackOk,
+        en: ['5. Native scroll never hijacked', `Measured: wheel prevented=${r.wheelBlocked}, touchmove prevented=${r.touchBlocked}. Need: never call preventDefault() on wheel or touchmove.`],
+        vi: ['5. Không cướp quyền cuộn của người đọc', `Đo được: chặn wheel=${r.wheelBlocked}, chặn touchmove=${r.touchBlocked}. Cần: không gọi preventDefault() trên wheel hay touchmove.`]
+      },
+      {
+        ok: guardOk,
+        en: ['6. Reduced-motion, hidden-tab pause, and pagehide cleanup', `Measured: reduced-motion rule=${r.sheetInfo.hasReduced}, visibilitychange=${r.hasVis}, pagehide+cleanup+disconnect=${r.hasClean}. Need: @media (prefers-reduced-motion: reduce), visibilitychange pause, and registered pagehide cleanup.`],
+        vi: ['6. Giảm chuyển động, dừng khi ẩn tab và dọn dẹp ở pagehide', `Đo được: luật prefers-reduced-motion=${r.sheetInfo.hasReduced}, visibilitychange=${r.hasVis}, đăng ký pagehide cùng dọn dẹp và disconnect=${r.hasClean}. Cần: @media (prefers-reduced-motion: reduce), dừng ở visibilitychange và đăng ký dọn ở pagehide.`]
+      },
+      {
+        ok: polishOk,
+        en: ['7. Readable contrast, spacing, and tap-target size', `Measured: body contrast=${fmt(r.beatContrast, 2)}:1, beat padding=${fmt(r.beatPad)} px, button height=${fmt(r.btnHeight)} px. Need: contrast at least 4.5:1, padding at least 16 px, and button height at least 44 px.`],
+        vi: ['7. Tương phản dễ đọc, đệm thoáng và vùng bấm đủ lớn', `Đo được: tương phản chữ phụ ${fmt(r.beatContrast, 2)} lần, đệm thẻ ${fmt(r.beatPad)} px, chiều cao nút ${fmt(r.btnHeight)} px. Cần: tương phản từ 4,5 lần, đệm từ 16 px và nút bấm cao từ 44 px.`]
+      }
+    ];
+  }
+
+  function veKetQuaCham() {
+    const tom = $('#tom-cham');
+    const ds = $('#cham-ds');
+    if (!lastReport) return;
+    if (lastReport.timeout) {
+      tom.innerHTML = `<div class="ket hong">${t('Timed out after 4.5 seconds — check for an infinite loop or syntax error in your script.', 'Hết giờ sau 4,5 giây — kiểm tra xem mã của bạn có vòng lặp treo hoặc lỗi cú pháp không.')}</div>`;
+      ds.innerHTML = '';
+      return;
+    }
+    const items = buildChecks(lastReport);
+    const pass = items.filter((x) => x.ok).length;
+    tom.innerHTML = `<div class="ket ${pass === items.length ? '' : 'hong'}">${t(`Passed ${pass}/${items.length} checks`, `Đạt ${pass}/${items.length} tiêu chí`)}</div>`;
+    ds.innerHTML = items.map((x) => {
+      const [title, detail] = x[window.UX.lang];
+      const tag = x.ok ? t('Pass', 'Đạt') : t('Fix', 'Cần sửa');
+      return `<div class="cham-dong ${x.ok ? '' : 'truot'}"><strong>${tag} · ${title}</strong><small>${detail}</small></div>`;
+    }).join('');
+  }
+
+  window.addEventListener('message', (event) => {
+    if (event.source !== gradeFrame.contentWindow) return;
+    const d = event.data;
+    if (!d || d.type !== 'ttg46-grade' || d.id !== activeRun) return;
+    clearTimeout(timer);
+    lastReport = d;
+    veKetQuaCham();
+  });
+
+  function chamMa() {
+    const code = $('#o-ma').value.trim();
+    if (!code) {
+      $('#tom-cham').innerHTML = `<div class="ket luu-y">${t('Paste your HTML file first, or click "Paste model solution" to test the grader.', 'Hãy dán tệp HTML của bạn trước, hoặc bấm "Dán lời giải mẫu" để thử máy chấm.')}</div>`;
+      $('#cham-ds').innerHTML = '';
+      return;
+    }
+    clearTimeout(timer);
+    activeRun = ++runSeq;
+    lastReport = null;
+    $('#tom-cham').innerHTML = `<div class="ket luu-y">${t('Running in sandboxed frame…', 'Đang chạy kiểm tra trong khung cô lập…')}</div>`;
+    $('#cham-ds').innerHTML = '';
+
+    const inject = harnessScript(activeRun, code);
+    const wrapped = /<\/body>/i.test(code) ? code.replace(/<\/body>/i, inject + '</body>') : code + inject;
+    gradeFrame.srcdoc = wrapped;
+    $('#chong-ban').srcdoc = code;
+
+    timer = setTimeout(() => {
+      gradeFrame.srcdoc = '';
+      lastReport = { timeout: true };
+      veKetQuaCham();
+    }, 4500);
+  }
+
+  async function napTep(duongDan) {
+    try {
+      const res = await fetch(duongDan);
+      if (!res.ok) throw new Error(res.status);
+      $('#o-ma').value = await res.text();
+      chamMa();
+    } catch {
+      $('#tom-cham').innerHTML = `<div class="ket luu-y">${t('Could not fetch local file directly. Open the link and paste its source here.', 'Không tự nạp được tệp cục bộ khi mở trực tiếp. Hãy mở tệp rồi dán mã vào ô trên.')}</div>`;
+    }
+  }
+
+  $('#b-cham').addEventListener('click', chamMa);
+  $('#b-dan-mau').addEventListener('click', () => napTep('ttg-4-6-cuon-ke-chuyen/loi-giai.html'));
+  $('#b-dan-xau').addEventListener('click', () => napTep('ttg-4-6-cuon-ke-chuyen/xau.html'));
+  $('#b-xoa').addEventListener('click', () => {
+    clearTimeout(timer);
+    $('#o-ma').value = '';
+    $('#tom-cham').innerHTML = '';
+    $('#cham-ds').innerHTML = '';
+    $('#chong-ban').srcdoc = '';
+    gradeFrame.srcdoc = '';
+    lastReport = null;
+  });
+
+  $('#r-chong').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    $('#v-chong').textContent = `${v}%`;
+    $('#chong-ban').style.opacity = (v / 100).toFixed(2);
+  });
+
+  khiDoiTieng(() => {
+    capNhatKeo();
+    veLoi();
+    veKetQuaCham();
+  });
+
+  datObserver();
+  capNhatKeo();
+  veLoi();
+})();
+</script>
+</body>
+</html>

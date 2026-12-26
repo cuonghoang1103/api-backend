@@ -1,0 +1,396 @@
+<span class="eyebrow">Chương 3 · Bài 3.1</span>
+<h2>Bóng đổ nhiều lớp, trông như ánh sáng thật</h2>
+<p class="lead">Cuối bài này, bạn tự tay gõ xong một bàn đọc bằng HTML và CSS thuần với bóng đổ nhiều lớp như ánh sáng thật ở cả hai nền, có dự phòng <code>@supports</code> và nâng thẻ mượt.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop/mau.html" target="_blank" rel="noopener">tệp mẫu bàn đọc</a>, bật Nền tối và rê chuột qua thẻ. Chỉ nhìn bằng mắt, bạn đoán ba điều sau:</p>
+<ol>
+  <li>Bóng dưới khay đáy vươn quá mép chừng 20, 40 hay gần 70 điểm ảnh?</li>
+  <li>Ở nền tối, độ tương phản từ mặt bàn lên thẻ nghỉ rồi thẻ giữa giữ nguyên, nhích khoảng 1,1 tới 1,2 lần, hay vượt 2 lần?</li>
+  <li>Ở nền tối, bóng đen tăng đậm gấp khoảng hai, năm hay mười lần nền sáng?</li>
+</ol>
+<p>Ghi lại ba câu đoán để cuối bài so với số đo.</p>
+
+<h3>Mổ mẫu thành các lớp ánh sáng</h3>
+<p>Chiều sâu trên mẫu gồm ba lớp việc:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Mặt bàn và các mặt thẻ</span><span class="lz-d">Mặt bàn làm nền phía sau, còn các thẻ và khay xếp thành từng tầng phía trước.</span></div>
+  <div class="lz-layer"><span class="lz-k">Bóng gần và bóng xa</span><span class="lz-d">Nếp tối hẹp gắn đáy thẻ xuống bàn, lớp rộng hơn gợi khoảng cách tới bàn.</span></div>
+  <div class="lz-layer"><span class="lz-k">Mép sáng và lớp nâng</span><span class="lz-d">Cạnh trên bắt sợi sáng mảnh, bóng khi chạm vẽ sẵn để khỏi vẽ lại mỗi khung hình.</span></div>
+</div>
+<p>Tải <a href="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> (có sẵn HTML, SVG, bảng màu hai nền và nút đổi nền), mở bằng trình duyệt và gõ mã dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: Ghép bóng gần sắc với bóng xa mờ</h3>
+<p>Đặt cuốn sách bìa cứng lên bàn dưới đèn trần: sát đáy có nếp tối sắc, ra xa vài mi-li-mét vùng tối tan mềm. Một lớp <code>box-shadow</code> không làm nổi cả hai. Xong bước này, ba thẻ sách sẽ ngồi gọn xuống bàn thay vì dính bệt.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop/buoc-1.webp" width="1120" height="640" loading="lazy" alt="Ba thẻ sách nằm trên nền sáng đã có viền mảnh và bóng hai lớp nhẹ nhàng, khay phía dưới vẫn phẳng"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Mỗi lớp <code>box-shadow</code> ghi theo thứ tự ngang, dọc, mờ, loang và màu, nên số <code>0</code> đầu giữ bóng thẳng dưới thẻ. Bạn điền lệch dọc và độ mờ nhỏ cho nếp gần, rồi điền lệch dọc sâu, độ mờ rộng và độ loang (<code>spread</code>) gọn hai bên cho lớp xa.</p>
+<pre><code>:root {
+  --shadow-near: rgba(43, 38, 29, 0.08);
+  --shadow-far: rgba(43, 38, 29, 0.09);
+}
+
+.book-card {
+  border: 1px solid var(--line);
+  box-shadow:
+    0 ___ ___ var(--shadow-near),
+    0 ___ ___ ___ var(--shadow-far);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> ba thẻ tách khỏi mặt bàn, dưới cạnh đáy có nếp tối mảnh và hai cạnh bên vẫn sạch.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Thẻ nằm sát bàn thì lớp bóng đáy nên lệch ít hay nhiều, và lớp xa cần nở ra hay co lại hai bên?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Lớp tiếp xúc đầu cần độ lệch dọc và độ mờ rất nhỏ. Lớp sau nằm sâu hơn, mờ rộng hơn nhiều và dùng độ loang âm nhẹ để thu gọn mép bên.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Lớp gần là <code>0 1px 2px var(--shadow-near)</code>, lớp xa là <code>0 6px 16px -4px var(--shadow-far)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>:root {
+  --shadow-near: rgba(43, 38, 29, 0.08);
+  --shadow-far: rgba(43, 38, 29, 0.09);
+}
+
+.book-card {
+  border: 1px solid var(--line);
+  box-shadow:
+    0 1px 2px var(--shadow-near),
+    0 6px 16px -4px var(--shadow-far);
+}</code></pre><p>Lớp gần giữ thẻ bám bàn còn độ loang âm cắt gọn vệt xám tràn hai cạnh.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> thay hai lớp bóng bằng một lớp <code>0 14px 28px rgba(0, 0, 0, 0.3)</code>. Nếp tiếp xúc biến mất và quanh thẻ nổi quầng xám bẩn. Xem xong thì trả lại hai lớp cũ.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: độ loang dương biến bóng thành viền xám.</strong> Số thứ tư dương đẩy bóng ra cả cạnh trên đón đèn, nên hãy giữ 0 ở bóng gần và số âm ở bóng xa.</p></div>
+
+<h3>Bước 2: Một nguồn sáng và ba bậc độ cao</h3>
+<p>Tưởng tượng tấm bưu thiếp sát bàn, cuốn sổ trên hộp thấp và bàn tay giơ cao dưới một đèn trần: vật càng cao bóng rơi càng xa và mềm, nhưng cùng một phía. Xong bước này, thẻ giữa nhấc lên một bậc còn khay đáy nổi cao nhất.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop/buoc-2.webp" width="1120" height="640" loading="lazy" alt="Thẻ ở giữa nổi cao hơn hai thẻ hai bên, khay phiên đọc phía dưới nổi cao nhất với vùng bóng rộng và mềm"></p>
+<p><strong>Bạn thử trước</strong> khoảng 8 phút. Mọi lớp giữ lệch ngang bằng 0 theo đèn trần. Bạn đặt lại lớp bóng gần của Bước 1 làm lớp đầu tiên trong <code>.book-card.is-reading</code>, rồi điền lệch dọc và độ mờ cho lớp ba. Ở <code>.quick-note</code>, bạn điền hai cặp đó cho lớp giữa và lớp xa.</p>
+<pre><code>.book-card.is-reading {
+  background: var(--surface-high);
+  border-color: var(--line-strong);
+  box-shadow:
+    /* Step 1 contact shadow, */
+    0 6px 12px -2px var(--shadow-near),
+    0 ___ ___ -6px var(--shadow-far);
+}
+
+.quick-note {
+  background: var(--surface-high);
+  border: 1px solid var(--line-strong);
+  box-shadow:
+    0 2px 4px var(--shadow-near),
+    0 ___ ___ -4px var(--shadow-near),
+    0 ___ ___ -10px var(--shadow-far);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> nheo mắt đọc ra ngay ba bậc cao khác nhau từ hai thẻ bên lên thẻ giữa rồi lên khay đáy.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vật càng cách xa bàn thì bóng rơi gần hay xa mép đáy hơn, và rìa bóng sắc lại hay mở rộng ra?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Lớp cuối của thẻ đang mở phải sâu và mờ hơn hẳn lớp giữa ngay trên nó. Ở khay đáy, cả hai lớp sau đều bước rộng hơn thẻ đang mở.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Thẻ đang mở dùng <code>0 18px 32px -6px var(--shadow-far)</code>; khay đáy dùng <code>0 12px 20px -4px var(--shadow-near)</code> và <code>0 28px 48px -10px var(--shadow-far)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>.book-card.is-reading {
+  background: var(--surface-high);
+  border-color: var(--line-strong);
+  box-shadow:
+    0 1px 2px var(--shadow-near),
+    0 6px 12px -2px var(--shadow-near),
+    0 18px 32px -6px var(--shadow-far);
+}
+
+.quick-note {
+  background: var(--surface-high);
+  border: 1px solid var(--line-strong);
+  box-shadow:
+    0 2px 4px var(--shadow-near),
+    0 12px 20px -4px var(--shadow-near),
+    0 28px 48px -10px var(--shadow-far);
+}</code></pre><p>Cả ba tầng giữ lệch ngang bằng 0 và tăng đều độ sâu lẫn độ mờ theo chiều cao.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi lệch ngang ba lớp của <code>.quick-note</code> từ <code>0</code> sang <code>-14px</code>. Khay hắt bóng sang trái trong khi ba thẻ đổ thẳng xuống, trông như cắt ghép. Xem xong thì trả về <code>0</code>.</p>
+
+<h3>Bước 3: Bóng pha màu theo nền và dự phòng <code>@supports</code></h3>
+<p>Khối <code>@supports</code> giống như hỏi bếp nhà bạn có bếp từ không trước khi mang nồi từ sang: có thì dùng hàm pha màu mới (hỗ trợ từ 2023), không thì giữ bóng <code>rgba()</code> Bước 1. Xong bước này, nút Lưu ghi chú nổi khối khỏi khay với mép trên sáng mảnh và bóng xanh rêu dịu.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop/buoc-3.webp" width="1120" height="640" loading="lazy" alt="Nút Lưu ghi chú màu xanh rêu đã có mép trên sáng mảnh và bóng đổ xanh dịu tách khỏi khay, các thẻ giữ ba bậc độ cao sạch sẽ"></p>
+<p><strong>Bạn thử trước</strong> 8 phút. Thêm <code>var(--rim-edge),</code> làm lớp đầu tiên trong ba khai báo <code>box-shadow</code> bạn đã viết, rồi dán thêm các khối dưới đây. Bạn điền lệch dọc và độ mờ cho bóng xa của <code>.btn-note</code>, quy tắc kiểm tra trước <code>color-mix()</code> và phần trăm cho <code>--shadow-far</code>.</p>
+<pre><code>:root {
+  --rim-top: rgba(255, 255, 255, 0.8);
+  --rim-edge: inset 0 1px 0 var(--rim-top);
+}
+
+.btn-note {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 1px 2px rgba(15, 48, 39, 0.22),
+    0 ___ ___ -2px rgba(15, 48, 39, 0.28);
+}
+
+___ (color: color-mix(in oklch, black, transparent)) {
+  :root {
+    --shadow-color: oklch(24% 0.02 80);
+    --shadow-near: color-mix(in oklch, var(--shadow-color) 8%, transparent);
+    --shadow-far: color-mix(in oklch, var(--shadow-color) ___, transparent);
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 3.3:</strong> Từ khoá <code>inset</code> đổ bóng vào trong hộp để vẽ sợi sáng cạnh trên. Hàm <code>color-mix()</code> pha màu theo phần trăm trong hệ <code>oklch()</code> (Bài 1.4).</p></div>
+<p><strong>Đúng rồi khi:</strong> nút Lưu ghi chú có mép trên sáng mảnh và bóng xanh rêu dịu thay vì phẳng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Bóng xa của nút nhỏ nên nông hay sâu hơn bóng thẻ nghỉ, và quy tắc CSS nào hỏi trình duyệt có hiểu tính năng mới trước khi chạy?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hai chỗ trống trên nút tạo bóng xa nhỏ gọn cho phần tử thấp. Chỗ trước dấu ngoặc kiểm tra hỗ trợ tính năng CSS, còn phần trăm cuối đậm hơn lớp bóng gần một chút.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Dùng <code>0 4px 10px -2px rgba(15, 48, 39, 0.28)</code> cho nút, <code>@supports</code> cho khối kiểm tra và <code>11%</code> cho <code>--shadow-far</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>:root {
+  --rim-top: rgba(255, 255, 255, 0.8);
+  --rim-edge: inset 0 1px 0 var(--rim-top);
+}
+
+.book-card {
+  box-shadow:
+    var(--rim-edge),
+    0 1px 2px var(--shadow-near),
+    0 6px 16px -4px var(--shadow-far);
+}
+
+.book-card.is-reading {
+  box-shadow:
+    var(--rim-edge),
+    0 1px 2px var(--shadow-near),
+    0 6px 12px -2px var(--shadow-near),
+    0 18px 32px -6px var(--shadow-far);
+}
+
+.quick-note {
+  box-shadow:
+    var(--rim-edge),
+    0 2px 4px var(--shadow-near),
+    0 12px 20px -4px var(--shadow-near),
+    0 28px 48px -10px var(--shadow-far);
+}
+
+.btn-note {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 1px 2px rgba(15, 48, 39, 0.22),
+    0 4px 10px -2px rgba(15, 48, 39, 0.28);
+}
+
+@supports (color: color-mix(in oklch, black, transparent)) {
+  :root {
+    --shadow-color: oklch(24% 0.02 80);
+    --shadow-near: color-mix(in oklch, var(--shadow-color) 8%, transparent);
+    --shadow-far: color-mix(in oklch, var(--shadow-color) 11%, transparent);
+  }
+}</code></pre><p>Trình duyệt cũ bỏ qua <code>@supports</code> vẫn giữ nguyên bóng <code>rgba()</code> ấm từ Bước 1.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi bóng xa của <code>.btn-note</code> từ <code>rgba(15, 48, 39, 0.28)</code> sang đen thuần <code>rgba(0, 0, 0, 0.42)</code>. Đáy nút lập tức xỉn xám và nặng nề. Xem xong thì trả lại màu cũ.</p>
+
+<h3>Bước 4: Giữ độ nổi ở nền tối</h3>
+<p>Đặt hộp màu than lên bàn màu than trong phòng tối: bóng dưới gần như chìm mất. Mắt đọc độ cao nhờ bề mặt tách nhẹ trong bộ token có sẵn (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">bài Token thiết kế</a>), cộng sợi sáng cạnh trên và bóng đen đậm hơn hẳn. Xong bước này, bấm Nền tối sẽ thấy ba tầng nổi rõ.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop/buoc-4.webp" width="1120" height="640" loading="lazy" alt="Bàn đọc ở chế độ nền tối có cạnh trên từng thẻ bắt sáng mảnh, thẻ giữa và khay dưới nổi rõ nhờ bóng đen sâu"></p>
+<p><strong>Bạn thử trước</strong> 6 phút rồi bấm Nền tối kiểm tra. Bạn điền độ đậm mảnh cho <code>--rim-top</code> và độ đậm lớn cho <code>--shadow-near</code>, <code>--shadow-far</code> ở cả hai khối tối.</p>
+<pre><code>:root[data-theme="dark"] {
+  --rim-top: rgba(255, 255, 255, ___);
+  --shadow-near: rgba(0, 0, 0, ___);
+  --shadow-far: rgba(0, 0, 0, ___);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --rim-top: rgba(255, 255, 255, ___);
+    --shadow-near: rgba(0, 0, 0, ___);
+    --shadow-far: rgba(0, 0, 0, ___);
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> bật Nền tối thấy sợi sáng mảnh dịu dọc cạnh trên từng thẻ và bóng đen sâu tách hẳn khay đáy khỏi bàn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trên nền than, sợi sáng trắng ở mép trên nên nhẹ hay gắt, còn bóng đen có cần đậm hơn nhiều so với nền sáng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ <code>--rim-top</code> ở mức trong suốt mảnh để không thành viền trắng thô, còn hai biến bóng đen đẩy đậm hơn nhiều so với nền sáng với bóng xa đậm hơn bóng gần một chút.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Cả hai khối dùng <code>--rim-top: rgba(255, 255, 255, 0.12)</code>, <code>--shadow-near: rgba(0, 0, 0, 0.48)</code> và <code>--shadow-far: rgba(0, 0, 0, 0.54)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>:root[data-theme="dark"] {
+  --rim-top: rgba(255, 255, 255, 0.12);
+  --shadow-near: rgba(0, 0, 0, 0.48);
+  --shadow-far: rgba(0, 0, 0, 0.54);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --rim-top: rgba(255, 255, 255, 0.12);
+    --shadow-near: rgba(0, 0, 0, 0.48);
+    --shadow-far: rgba(0, 0, 0, 0.54);
+  }
+}</code></pre><p>Hai bộ chọn này thắng <code>:root</code> ở Bước 3 nên tự động đổi bóng cho cả trang khi sang nền tối.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> bật Nền tối rồi đổi <code>--rim-top</code> thành <code>transparent</code>, <code>--shadow-near</code> thành <code>rgba(0, 0, 0, 0.08)</code> và <code>--shadow-far</code> thành <code>rgba(0, 0, 0, 0.11)</code> ở cả hai khối tối. Sợi sáng cạnh trên biến mất và bóng gần như chìm vào nền. Xem xong thì trả lại ba số cũ.</p>
+
+<h3>Bước 5: Nâng thẻ khi chạm mà không vẽ lại bóng</h3>
+<p>Động thẳng <code>box-shadow</code> giống như mỗi lần nhấc giấy phải tô chì lại cả vùng bóng, khiến trình duyệt vẽ lại nặng nề (xem <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">bài Chuyển cảnh</a>). Thay vào đó, ta vẽ sẵn bóng nâng trên lớp giả <code>::after</code> (hộp ảo CSS nằm trong thẻ) rồi chỉ đổi <code>opacity</code> và <code>transform</code>. Xong bước này, rê chuột hay nhấn Tab vào thẻ sẽ thấy thẻ nhấc nhẹ cùng bóng sâu mượt mà.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop/buoc-5.webp" width="1120" height="640" loading="lazy" alt="Bàn đọc ở nền sáng khi rê chuột vào thẻ đầu tiên bên trái: thẻ nhấc nhẹ lên trên với vùng bóng sâu và mềm hơn hẳn hai thẻ còn lại"></p>
+<p><strong>Bạn thử trước</strong> 8 phút. Bộ chọn <code>:focus-within</code> bật hiệu ứng khi nhấn Tab vào liên kết trong thẻ. Bạn điền cặp <code>position</code> neo lớp giả vào thẻ, giá trị để <code>border-radius</code> chép góc bo của thẻ và phép dịch lên trong <code>transform</code>.</p>
+<pre><code>.book-card {
+  position: ___;
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.book-card::after {
+  content: "";
+  position: ___;
+  inset: 0;
+  border-radius: ___;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    0 2px 4px var(--shadow-near),
+    0 10px 20px -4px var(--shadow-near),
+    0 24px 40px -8px var(--shadow-far);
+  transition: opacity 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.book-card:hover,
+.book-card:focus-within {
+  transform: ___;
+}
+
+.book-card:hover::after,
+.book-card:focus-within::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-card,
+  .book-card::after {
+    transition: none;
+  }
+
+  .book-card:hover,
+  .book-card:focus-within {
+    transform: none;
+    border-color: var(--accent);
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 4.2, 4.7 và 5.2:</strong> Paint là bước trình duyệt tô lại điểm ảnh lên màn hình (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a>). <code>inset: 0</code> đặt bốn cạnh bằng 0, còn <code>pointer-events: none</code> cho cú bấm xuyên qua lớp giả. <code>cubic-bezier(...)</code> chỉnh nhịp tốc độ (Bài 4.2), và <code>prefers-reduced-motion</code> tắt hiệu ứng chuyển động (Bài 4.7).</p></div>
+<p><strong>Đúng rồi khi:</strong> rê chuột hay nhấn Tab thì thẻ nhấc êm với bóng sâu, còn khi bật giảm chuyển động thì thẻ chỉ đổi màu viền.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Cặp <code>position</code> nào neo lớp giả gọn trong từng thẻ, và từ khoá nào giúp lớp giả tự lấy góc bo của cha?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Thẻ làm khung neo, lớp giả định vị theo thẻ và thừa hưởng góc bo của thẻ. Khi rê hoặc nhấn Tab vào thẻ, thẻ chỉ cần dịch ngắn lên trên theo trục dọc.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>relative</code>, <code>absolute</code>, <code>inherit</code> và <code>translateY(-3px)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>.book-card {
+  position: relative;
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.book-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    0 2px 4px var(--shadow-near),
+    0 10px 20px -4px var(--shadow-near),
+    0 24px 40px -8px var(--shadow-far);
+  transition: opacity 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.book-card:hover,
+.book-card:focus-within {
+  transform: translateY(-3px);
+}
+
+.book-card:hover::after,
+.book-card:focus-within::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-card,
+  .book-card::after {
+    transition: none;
+  }
+
+  .book-card:hover,
+  .book-card:focus-within {
+    transform: none;
+    border-color: var(--accent);
+  }
+}</code></pre><p>Bóng nâng chỉ vẽ một lần lúc tải, khi rê chuột chỉ đổi <code>opacity</code> và <code>transform</code>. Bản nhẹ cho lưới dài là viền mảnh cộng một bóng tiếp xúc nhỏ.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá <code>border-radius: inherit;</code> trên <code>.book-card::after</code>, bật Nền tối rồi rê qua thẻ. Nhìn kỹ hai góc dưới, bạn thấy vệt bóng vuông rất mờ thò sau góc bo. Xem xong thì thêm lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: động thẳng <code>box-shadow</code> trên lưới dài.</strong> Tính lại độ mờ mỗi khung dễ vượt 16,7 ms (Bài 5.1), nên trên lưới dài hãy dùng viền mảnh cộng một bóng gần.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Mở trang mô phỏng bóng đổ nhiều lớp</span><span class="lc-sub">Kéo thử nguồn sáng, tìm bảy lỗi và tự chấm mã</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop.html?lang=vi">Mở mô phỏng</a>
+</div>
+<p>So ba câu đoán đầu bài với số đo mẫu:</p>
+<ul>
+  <li><strong>Câu đoán 1:</strong> bóng khay đáy vươn khoảng 42 px (28 trừ 10 cộng 48 chia 2), sát mức 40 px vì bán kính mờ chỉ lan ra ngoài một nửa.</li>
+  <li><strong>Câu đoán 2:</strong> tỉ số tương phản bề mặt nền tối tăng nhẹ 1,12 lần từ bàn lên thẻ nghỉ rồi 1,15 lần lên thẻ nổi.</li>
+  <li><strong>Câu đoán 3:</strong> bóng tối đậm gấp năm tới sáu lần nền sáng (8 % và 11 % lên 48 % và 54 %).</li>
+</ul>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo mẫu</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Thẻ nghỉ</td><td>2 lớp ngoài, tầm vươn 10 px</td><td>Giữ nếp tiếp xúc sắc và cắt lem bằng độ loang âm.</td></tr>
+    <tr><td>Thẻ đang mở</td><td>3 lớp ngoài, tầm vươn 28 px</td><td>Nổi hơn thẻ nghỉ một bậc cho cuốn đang đọc.</td></tr>
+    <tr><td>Khay nổi</td><td>3 lớp ngoài, tầm vươn 42 px</td><td>Cao nhất trang dưới cùng đèn trần.</td></tr>
+    <tr><td>Nền tối</td><td>Viền 12 %, bóng 48 % và 54 %</td><td>Giữ chiều sâu trên nền than mà cạnh trên êm mắt.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Nền sáng, chữ chính trên mặt thẻ: 15,71 lần, chữ phụ: 6,75 lần, nút xanh: 8,19 lần.
+Nền tối, chữ chính trên thẻ nổi: 12,25 lần, chữ phụ: 6,51 lần, nút xanh: 8,52 lần.
+Tỉ số tương phản bề mặt nền tối: mặt bàn lên thẻ nghỉ 1,12 lần, thẻ nghỉ lên thẻ nổi 1,15 lần.
+Độ vươn dọc của bóng ngoài (y + loang + mờ/2): thẻ nghỉ 10 px (2 lớp), thẻ đang mở 28 px (3 lớp), khay nổi 42 px (3 lớp).</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop/xau.html" target="_blank" rel="noopener">phiên bản xấu</a>, tự tìm bảy lỗi bóng đổ trong 5 phút rồi mới mở đáp án.</p>
+<details><summary>Đáp án 7 lỗi trong phiên bản xấu</summary>
+<ol>
+  <li><strong>Thẻ đầu:</strong> một lớp bóng đen đậm 0,3 tạo quầng khói và mất nếp tiếp xúc.</li>
+  <li><strong>Thẻ giữa:</strong> đổ bóng ngược lên trên và sang trái, phá nguồn sáng chung.</li>
+  <li><strong>Thẻ ba:</strong> độ loang dương 6 px làm bóng phình thành vòng xám bốn cạnh.</li>
+  <li><strong>Khay đáy:</strong> bóng nông 1 px nhỏ hơn thẻ nghỉ, đảo ngược thứ bậc độ cao.</li>
+  <li><strong>Nút xanh:</strong> bóng đen đặc 0,42 và thiếu mép sáng làm đáy nút bị bẩn.</li>
+  <li><strong>Nút Nền tối:</strong> nút công cụ phụ mang bóng dày, tranh mắt với nội dung chính.</li>
+  <li><strong>Tiêu đề chính:</strong> bóng chữ mờ trên nền sáng làm nét chữ bị nhòe.</li>
+</ol>
+</details>
+
+<h3>Tự chấm bài và so với lời giải</h3>
+<p>Mở mục 3 <a href="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop.html?lang=vi">trang mô phỏng</a>, dán HTML và CSS để đo bóng hai nền và chồng lên mẫu. Đạt hết thì mở <a href="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop/loi-giai.html" target="_blank" rel="noopener">tệp lời giải</a> để so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành chính (30–45 phút, không dùng AI)</strong></p>
+  <p>Đổi bàn đọc theo gu riêng với ít nhất ba quyết định mới mà vẫn đạt 7 tiêu chí:</p>
+  <ul>
+    <li><strong>Lớp phải giữ:</strong> <code>.book-card</code>, <code>.book-card.is-reading</code>, <code>.quick-note</code> và <code>.btn-note</code>.</li>
+    <li><strong>Số lớp và khoảng đo:</strong> thẻ nghỉ cần ít nhất hai lớp bóng ngoài, trong đó lớp gần mờ tối đa 4 px, còn lớp xa mờ từ 10 px và loang không quá 1 px. Thẻ đang mở cùng khay đáy cần từ ba lớp ngoài với tầm vươn (<code>y + loang + mờ/2</code>) tăng dần. Nút <code>.btn-note</code> phải cao tối thiểu 40 px và có ít nhất hai lớp bóng ngoài.</li>
+    <li><strong>Hướng đèn, nền tối và nâng thẻ:</strong> lớp bóng ngoài nào cũng phải đổ xuống dưới, tức <code>y</code> là số dương. Độ lệch ngang <code>x</code> nằm trong khoảng <code>-4px</code> đến <code>4px</code>, và các lớp không lệch nhau quá 4 px. Ở nền sáng, bạn giữ độ đậm bóng tối đa 0,22, thêm sợi sáng <code>inset</code> cho thẻ cùng khay và giữ khối <code>@supports</code>. Ở nền tối, cả hai khối tối đều cần viền sáng từ 0,05 đến 0,30 cùng bóng đen từ 0,30 trở lên. Khi nâng thẻ, bạn neo <code>.book-card</code> bằng <code>position</code>, cho <code>::after</code> khớp góc bo, chỉ động <code>transform</code> với <code>opacity</code> lúc rê hoặc Tab và giữ khối <code>prefers-reduced-motion</code>.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> có màu riêng, không tràn ngang ở 390 px, đạt 7/7 và ghi <strong>nhật ký thiết kế</strong> ba dòng:</p>
+  <ol>
+    <li><strong>Chọn gì:</strong> ba thay đổi bạn chọn.</li>
+    <li><strong>Vì sao:</strong> lý do bằng mắt và trải nghiệm.</li>
+    <li><strong>Bỏ gì:</strong> một phương án thử rồi bỏ.</li>
+  </ol>
+  <p><em>Ví dụ:</em> 1. Mình đổi sang nền đá lạnh, cho bóng lệch phải 2 px và hạ độ nâng xuống -2 px. 2. Bóng xanh lạnh sạch hơn trên đá, nâng nhẹ đỡ rối mắt. 3. Mình bỏ bóng ở thanh tiêu đề vì hai khối nổi tranh nhau.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi thật:</strong> Bạn làm bóng đổ CSS thế nào để tự nhiên ở hai nền mà không giật khi rê chuột?</p>
+<p><strong>Câu trả lời mẫu (30 giây):</strong> Mình tránh một lớp bóng đen đậm vì mất nếp tiếp xúc. Mình ghép hai đến ba lớp cùng hướng với bóng gần sắc, bóng xa loang âm và pha màu trong <code>@supports</code> kèm dự phòng <code>rgba()</code>. Sang nền tối, mình nâng nhẹ tương phản bề mặt, thêm viền <code>inset</code> và tăng bóng đen khoảng năm lần. Khi rê chuột, mình vẽ sẵn bóng trên <code>::after</code> rồi chỉ động <code>opacity</code> và <code>transform</code>. Đổi lại mỗi thẻ thêm một lớp giả nên lưới dài mình chuyển sang viền mảnh, còn ở đây mình kiểm bằng Paint flashing trong DevTools thấy bóng không vẽ lại.</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> I stack contact and negative-spread layers under one light, adding an <code>inset</code> rim and deeper shadows in dark mode. On hover, I pre-paint <code>::after</code> to animate only <code>opacity</code> and <code>transform</code>, trading one pseudo-element per card for zero shadow repaints.</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">contact shadow</span><span class="v">bóng tiếp xúc sắc sát đáy vật.</span></div>
+  <div class="kv"><span class="k">ambient shadow</span><span class="v">bóng toả rộng gợi độ cao tới mặt bàn.</span></div>
+  <div class="kv"><span class="k">spread radius</span><span class="v">độ loang bóng, số âm giúp gọn hai cạnh.</span></div>
+  <div class="kv"><span class="k">inset shadow</span><span class="v">bóng mặt trong hộp để vẽ sợi sáng cạnh trên.</span></div>
+  <div class="kv"><span class="k">@supports</span><span class="v">quy tắc kiểm tra hỗ trợ tính năng CSS.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Ghép bóng tiếp xúc sắc với bóng toả loang âm dưới một nguồn sáng chung.</li>
+  <li>Nền tối cần bậc tương phản bề mặt, sợi sáng <code>inset</code> và bóng đen đậm hơn hẳn.</li>
+  <li>Gói <code>color-mix()</code> trong <code>@supports</code>, vẽ sẵn bóng rê lên <code>::after</code> để chỉ động <code>transform</code> và <code>opacity</code>.</li>
+</ul>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — box-shadow (developer.mozilla.org)</span><span class="lc-sub">Nhiều lớp bóng, độ loang âm và từ khoá inset</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@supports" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — @supports (developer.mozilla.org)</span><span class="lc-sub">Kiểm tra hỗ trợ trình duyệt và viết bản dự phòng</span></span>
+</a>

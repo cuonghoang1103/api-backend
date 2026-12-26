@@ -1,0 +1,318 @@
+<span class="eyebrow">Section 0 · Lesson 0.2</span>
+<h2>Learning to look: dissecting five websites</h2>
+<p class="lead">By the end of this lesson, you will have a dissection notebook measured from the five sample websites, uncover their spacing scale, and explain why a page feels calm.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-0-2-tap-nhin/mau.html" target="_blank" rel="noopener">five sample websites</a> and look with your bare eyes for two minutes without DevTools. Write three guesses on paper and wait until the end to check them.</p>
+<ol>
+<li>On Song Hong Daily (the newspaper), how many pixels tall are the main headline and the body copy?</li>
+<li>What are the newspaper's outer padding and column gap in pixels, and what step do both divide by?</li>
+<li>On Doi Che Roastery (the cafe), what corner radius do the cards use and what spacing step does the page follow?</li>
+</ol>
+
+<h3>Breaking the five pages into layers</h3>
+<p>The five sample sites have distinct voices, yet you can read every one through three layers:</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Type size and weight</span><span class="lz-d">Size and weight show your eye which line to read first.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Space and rhythm</span><span class="lz-d">Inner padding and gaps between blocks follow one shared step.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Surface and accent</span><span class="lz-d">Background, corners, shadow, and one accent shape the mood.</span></div>
+</div>
+<p>Save the <a href="/tai-lieu/ttg/ttg-0-2-tap-nhin/bat-dau.html" target="_blank" rel="noopener">starter notebook file</a> to your machine; all notebook CSS is already written so you can focus on measuring. Need a box-model refresher? See <a href="/courses/web-foundations/learn?lessonSlug=wf-3-2-box-model">The box model</a>.</p>
+
+<h3>Step 1: Dissect the newspaper across six metrics</h3>
+<p>Guessing before measuring is like hefting a parcel before putting it on a scale: noticing a miss of a few pixels is what trains your eye. After this step, you will fill out the complete six-metric table for Song Hong Daily.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-2-tap-nhin/buoc-1.webp" width="1040" height="830" loading="lazy" alt="Dissection notebook after step 1 with the six-row newspaper table in place, measurements masked with question marks, and the lower two sections empty"></p>
+<p><strong>Try it first</strong> for about 8 minutes. First, paste the six rows below to replace the <code>class="trong"</code> row inside <code>&lt;tbody id="bang-bao"&gt;</code>. Next, look at the <a href="/tai-lieu/ttg/ttg-0-2-tap-nhin/mau.html" target="_blank" rel="noopener">sample gallery</a> with your bare eyes and type your six guesses into the empty <code>&lt;td data-doan&gt;&lt;/td&gt;</code> cells. Only then open DevTools by right-clicking the headline, choosing Inspect, and opening the Computed tab to read the exact numbers the browser is painting.</p>
+<p>Read <code>font-size</code> on the headline and body copy, then write both numbers into blank one. The jump between them tells your eye which line to read first. Read <code>font-weight</code> to check stroke thickness for blank two, and read <code>color</code> on the section label to grab the accent color for blank three. Check <code>padding</code> on the frame together with <code>gap</code> between the two columns to record outer breathing room and story separation in blank four. Finally, read <code>border-radius</code> on the illustration to see whether corners stay crisp or soft for blank five, and check <code>box-shadow</code> to see whether the page uses any drop shadow for blank six.</p>
+<pre><code>            &lt;tr&gt;
+              &lt;td&gt;Cỡ chữ (tiêu đề / thân)&lt;/td&gt;
+              &lt;td data-doan&gt;&lt;/td&gt;
+              &lt;td class="do" data-o="bao-co-chu"&gt;___&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Độ đậm (tiêu đề / thân)&lt;/td&gt;
+              &lt;td data-doan&gt;&lt;/td&gt;
+              &lt;td class="do"&gt;___&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Màu nhấn chính&lt;/td&gt;
+              &lt;td data-doan&gt;&lt;/td&gt;
+              &lt;td class="do"&gt;___&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Khoảng cách (đệm / khe)&lt;/td&gt;
+              &lt;td data-doan&gt;&lt;/td&gt;
+              &lt;td class="do" data-o="bao-khoang-cach"&gt;___&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Bo góc ảnh&lt;/td&gt;
+              &lt;td data-doan&gt;&lt;/td&gt;
+              &lt;td class="do" data-o="bao-bo-goc"&gt;___&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Bóng đổ&lt;/td&gt;
+              &lt;td data-doan&gt;&lt;/td&gt;
+              &lt;td class="do"&gt;___&lt;/td&gt;
+            &lt;/tr&gt;</code></pre>
+<p><strong>You got it when:</strong> no <code>___</code> blanks or empty guess cells remain, and both Step 1 checks in the auto-grader report Pass (only grade after you finish measuring, because failing messages show the model numbers).</p>
+<details><summary>Hint 1: a question back</summary><p>On Song Hong Daily, how much larger and heavier is the headline than the body copy? Where does the accent color appear, is the column gap narrower or wider than the outer padding, are the photo corners sharp or rounded, and do the blocks cast a shadow?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Inspect <code>.news-h</code> and <code>.news-p</code> for font sizes and weights. Inspect <code>.news-kicker</code> or <code>.news-link</code> for the accent color. Inspect <code>.news-site</code> and <code>.news-grid</code> for padding and gap, then check corner radius and drop shadow on <code>.news-img</code> and <code>.news-site</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The six blanks are <code>28px / 16px</code>, <code>700 / 400</code>, <code>#8c2f1b</code>, <code>24px và 16px</code>, <code>2px</code>, and <code>none (dùng đường kẻ)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>            &lt;tr&gt;
+              &lt;td&gt;Cỡ chữ (tiêu đề / thân)&lt;/td&gt;
+              &lt;td data-doan&gt;32px / 16px&lt;/td&gt;
+              &lt;td class="do" data-o="bao-co-chu"&gt;28px / 16px&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Độ đậm (tiêu đề / thân)&lt;/td&gt;
+              &lt;td data-doan&gt;700 / 400&lt;/td&gt;
+              &lt;td class="do"&gt;700 / 400&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Màu nhấn chính&lt;/td&gt;
+              &lt;td data-doan&gt;Đỏ gạch sẫm&lt;/td&gt;
+              &lt;td class="do"&gt;#8c2f1b&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Khoảng cách (đệm / khe)&lt;/td&gt;
+              &lt;td data-doan&gt;20px và 12px&lt;/td&gt;
+              &lt;td class="do" data-o="bao-khoang-cach"&gt;24px và 16px&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Bo góc ảnh&lt;/td&gt;
+              &lt;td data-doan&gt;6px&lt;/td&gt;
+              &lt;td class="do" data-o="bao-bo-goc"&gt;2px&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Bóng đổ&lt;/td&gt;
+              &lt;td data-doan&gt;Không bóng&lt;/td&gt;
+              &lt;td class="do"&gt;none (dùng đường kẻ)&lt;/td&gt;
+            &lt;/tr&gt;</code></pre><p>The guess column above is only an example; keep your own paper guesses so you see where your eye aims high or low.</p></details>
+<p><strong>Now break it on purpose:</strong> on the sample gallery, drop <code>font-size</code> on <code>.news-h</code> to <code>18px</code> and <code>font-weight</code> to <code>400</code>. The headline turns nearly as small and light as the body copy, so your eye can no longer tell which line to read first. Reload when done.</p>
+
+<h3>Step 2: Find the repeating scale and catch two off-scale slips</h3>
+<p>Consistent spacing works like even stair steps: you climb without looking down, while two uneven steps trip your foot right away. That repeating ladder is a spacing scale. After this step, you will name the newspaper's base step and catch two off-scale slips on the pottery shop.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-2-tap-nhin/buoc-2.webp" width="1040" height="980" loading="lazy" alt="Dissection notebook after step 2 adding the green spacing bar and brick-red off-scale table for the pottery shop, with values masked by question marks"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Paste the block below to replace the <code>class="trong"</code> paragraph inside <code>&lt;div id="khoi-thang"&gt;</code>. On the newspaper, read <code>margin-top</code> on the byline and footer to see vertical separation between reading groups, then sort all four spacings with their shared step in blank one. On the pottery shop, inspect <code>padding</code> on the delivery banner and <code>margin-top</code> on the buy button to catch both off-scale values for the middle column. Finally, check <code>padding</code> on the shop frame and <code>gap</code> on the product grid to find the page's shared spacing step for the two right-hand cells.</p>
+<pre><code>        &lt;div class="hang-thang"&gt;
+          &lt;span class="nhan-thang"&gt;Nhật báo Sông Hồng:&lt;/span&gt;
+          &lt;span class="day-so" data-o="bao-day"&gt;___&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="khung-bang"&gt;
+          &lt;table class="bang bang-lech"&gt;
+            &lt;thead&gt;
+              &lt;tr&gt;
+                &lt;th&gt;Vị trí trên Tiệm gốm Sông Cầu&lt;/th&gt;
+                &lt;th&gt;Số đo lệch thang&lt;/th&gt;
+                &lt;th&gt;Thang chung của trang&lt;/th&gt;
+              &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Đệm dải ghi chú giao hàng (.shop-promo)&lt;/td&gt;
+                &lt;td class="lech" data-o="gom-lech-1"&gt;___&lt;/td&gt;
+                &lt;td data-o="gom-thang"&gt;___&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Khoảng trên nút đặt mua (.shop-btn)&lt;/td&gt;
+                &lt;td class="lech" data-o="gom-lech-2"&gt;___&lt;/td&gt;
+                &lt;td data-o="gom-thang"&gt;___&lt;/td&gt;
+              &lt;/tr&gt;
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+        &lt;/div&gt;</code></pre>
+<p><strong>You got it when:</strong> no <code>___</code> blanks remain in the green spacing bar or the pottery shop table, and both Step 2 checks in the auto-grader report Pass (measure first before grading).</p>
+<details><summary>Hint 1: a question back</summary><p>When all four newspaper spacings stand in order, what largest step divides every one of them? On the pottery shop, what shared step do most spacings follow, and which two odd values stick out?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Read <code>margin-top</code> on <code>.news-meta</code> and <code>.news-foot</code> alongside your padding and gap to spot the newspaper's step. On the pottery shop, inspect <code>.shop-promo</code> and <code>.shop-btn</code> for the slips, and check <code>.shop-site</code> and <code>.shop-grid</code> for the shared step.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The five blanks in order are <code>8px · 16px · 24px · 32px (bước lặp 8px)</code>, <code>11px</code>, <code>Thang 4px</code>, <code>19px</code>, and <code>Thang 4px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>        &lt;div class="hang-thang"&gt;
+          &lt;span class="nhan-thang"&gt;Nhật báo Sông Hồng:&lt;/span&gt;
+          &lt;span class="day-so" data-o="bao-day"&gt;8px · 16px · 24px · 32px (bước lặp 8px)&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="khung-bang"&gt;
+          &lt;table class="bang bang-lech"&gt;
+            &lt;thead&gt;
+              &lt;tr&gt;
+                &lt;th&gt;Vị trí trên Tiệm gốm Sông Cầu&lt;/th&gt;
+                &lt;th&gt;Số đo lệch thang&lt;/th&gt;
+                &lt;th&gt;Thang chung của trang&lt;/th&gt;
+              &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Đệm dải ghi chú giao hàng (.shop-promo)&lt;/td&gt;
+                &lt;td class="lech" data-o="gom-lech-1"&gt;11px&lt;/td&gt;
+                &lt;td data-o="gom-thang"&gt;Thang 4px&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Khoảng trên nút đặt mua (.shop-btn)&lt;/td&gt;
+                &lt;td class="lech" data-o="gom-lech-2"&gt;19px&lt;/td&gt;
+                &lt;td data-o="gom-thang"&gt;Thang 4px&lt;/td&gt;
+              &lt;/tr&gt;
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+        &lt;/div&gt;</code></pre><p>Putting spacing numbers in one sorted row exposes the repeating ladder right away (you will build scales from scratch in Lesson 1.2).</p></details>
+<p><strong>Now break it on purpose:</strong> on the newspaper in DevTools, change <code>padding</code> on <code>.news-site</code> to <code>13px</code> and <code>gap</code> on <code>.news-grid</code> to <code>7px</code>. The right column shifts closer to the vertical rule so the two sides of the divider turn lopsided, while the outer frame pinches in. Reload when done.</p>
+
+<h3>Step 3: Dissect the cafe and write one verdict sentence</h3>
+<p>A verdict sentence is like praising a bowl of pho: saying "it is delicious" teaches no one how to cook it, while naming clear broth and toasted ginger preserves the recipe. After this step, you will dissect the coffee roaster and write one verdict with three beats: what you see, which numbers prove it, and how it feels.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-2-tap-nhin/buoc-3.webp" width="1040" height="1230" loading="lazy" alt="Completed dissection notebook after step 3 adding the four-row coffee roaster table and verdict box below, with measurements masked by question marks"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Paste the block below to replace the <code>class="trong"</code> paragraph inside <code>&lt;div id="khoi-cafe"&gt;</code>, then look at Doi Che Roastery and type your guesses into the four <code>&lt;td data-doan&gt;&lt;/td&gt;</code> cells. Next, read <code>font-size</code> and <code>font-weight</code> on the heading and body copy for blank one. Read <code>background-color</code> on the order button for the accent color and <code>box-shadow</code> on a menu card for shadow blur in blank two. Read <code>padding</code> on the outer frame and menu card together with <code>gap</code> on the card grid to find the repeating step for blank three. Finally, read <code>border-radius</code> on a menu card for blank four, and write your measured verdict in blank five.</p>
+<pre><code>        &lt;div class="khung-bang"&gt;
+          &lt;table class="bang"&gt;
+            &lt;thead&gt;
+              &lt;tr&gt;
+                &lt;th&gt;Chỉ số của Tiệm rang Đồi Chè&lt;/th&gt;
+                &lt;th&gt;Đoán bằng mắt&lt;/th&gt;
+                &lt;th&gt;Đo bằng DevTools&lt;/th&gt;
+              &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Cỡ chữ và độ đậm&lt;/td&gt;
+                &lt;td data-doan&gt;&lt;/td&gt;
+                &lt;td class="do"&gt;___&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Màu nhấn và bóng đổ&lt;/td&gt;
+                &lt;td data-doan&gt;&lt;/td&gt;
+                &lt;td class="do"&gt;___&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Khoảng cách (đệm / khe) và bước lặp&lt;/td&gt;
+                &lt;td data-doan&gt;&lt;/td&gt;
+                &lt;td class="do" data-o="cafe-khoang-cach"&gt;___&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Bo góc thẻ món&lt;/td&gt;
+                &lt;td data-doan&gt;&lt;/td&gt;
+                &lt;td class="do" data-o="cafe-bo-goc"&gt;___&lt;/td&gt;
+              &lt;/tr&gt;
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+        &lt;/div&gt;
+        &lt;p class="cau-chot" data-o="cafe-ket-luan"&gt;___&lt;/p&gt;</code></pre>
+<p><strong>You got it when:</strong> no <code>___</code> blanks or empty guess cells remain in the cafe table and verdict box, and both Step 3 checks in the auto-grader report Pass (grade only after measuring and writing your verdict).</p>
+<details><summary>Hint 1: a question back</summary><p>Compared with the newspaper, how did the coffee roaster shift its heading weight, accent color, card shadow, spacing step, and corner curve to feel warmer and softer?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Inspect <code>.cafe-h</code> and <code>.cafe-p</code> for font sizes and weights in blank one. Check <code>.cafe-btn</code> for the accent color and <code>.cafe-card</code> for its shadow in blank two. Read <code>padding</code> on <code>.cafe-site</code> and <code>.cafe-card</code> plus <code>gap</code> on <code>.cafe-grid</code> for blank three, read <code>border-radius</code> on <code>.cafe-card</code> for blank four, and combine all three beats for blank five.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The five blanks are <code>26px / 16px · 600 / 400</code>, <code>#6f4222 · bóng mờ 14px</code>, <code>24px, 18px và 12px · bước 6px</code>, <code>12px</code>, and a model verdict like <code>Trang cà phê dễ chịu vì bo góc thẻ 12px và các khoảng 24px, 18px, 12px đều chia hết cho 6px, tạo cảm giác ấm gọn.</code></p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>        &lt;div class="khung-bang"&gt;
+          &lt;table class="bang"&gt;
+            &lt;thead&gt;
+              &lt;tr&gt;
+                &lt;th&gt;Chỉ số của Tiệm rang Đồi Chè&lt;/th&gt;
+                &lt;th&gt;Đoán bằng mắt&lt;/th&gt;
+                &lt;th&gt;Đo bằng DevTools&lt;/th&gt;
+              &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Cỡ chữ và độ đậm&lt;/td&gt;
+                &lt;td data-doan&gt;28px / 16px · 700 / 400&lt;/td&gt;
+                &lt;td class="do"&gt;26px / 16px · 600 / 400&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Màu nhấn và bóng đổ&lt;/td&gt;
+                &lt;td data-doan&gt;Nâu đậm · bóng nhẹ&lt;/td&gt;
+                &lt;td class="do"&gt;#6f4222 · bóng mờ 14px&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Khoảng cách (đệm / khe) và bước lặp&lt;/td&gt;
+                &lt;td data-doan&gt;20px và 10px · bước 5px&lt;/td&gt;
+                &lt;td class="do" data-o="cafe-khoang-cach"&gt;24px, 18px và 12px · bước 6px&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Bo góc thẻ món&lt;/td&gt;
+                &lt;td data-doan&gt;8px&lt;/td&gt;
+                &lt;td class="do" data-o="cafe-bo-goc"&gt;12px&lt;/td&gt;
+              &lt;/tr&gt;
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+        &lt;/div&gt;
+        &lt;p class="cau-chot" data-o="cafe-ket-luan"&gt;Trang quán cà phê dễ chịu vì giữ nền kem ngà, bo góc thẻ 12px và mọi khoảng đệm 24px, 18px cùng khe 12px đều chia hết cho 6px, tạo cảm giác ấm và gọn như tờ thực đơn in.&lt;/p&gt;</code></pre><p>Tying your takeaway sentence to real numbers turns vague praise into a repeatable CSS habit.</p></details>
+<p><strong>Now break it on purpose:</strong> rewrite your verdict as "This cafe page looks nice," close <code>mau.html</code>, and try to rebuild the CSS from that line alone. You have no idea what card radius or padding to type. Restore your measured verdict when done.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Lesson 0.2 simulator</span><span class="lc-sub">Pull six visual levers, hunt seven mistakes, and grade your notebook</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-0-2-tap-nhin.html?lang=en" target="_blank" rel="noopener">Open simulator</a>
+</div>
+<p>Check your guesses now: the newspaper headline is 28 px over 16 px body copy; outer padding is 24 px and column gap 16 px on an 8 px step; cafe cards use a 12 px radius on a 6 px step.</p>
+<table>
+<thead><tr><th>Sample site</th><th>Key measurements</th><th>Why it feels calm</th></tr></thead>
+<tbody>
+<tr><td>Song Hong Daily</td><td>8 px scale · 28 / 16 px · 2 px radius</td><td>Warm paper tone and crisp rules steady long reading</td></tr>
+<tr><td>Doi Che Roastery</td><td>6 px scale · 26 / 16 px · 12 px radius</td><td>Soft corners and faint shadow feel like a printed menu</td></tr>
+<tr><td>Nhip Status Tool</td><td>4 px scale · 20 / 14 px · 6 px radius</td><td>Tight rhythm and tabular digits make scanning quick</td></tr>
+<tr><td>Minh Khoi</td><td>8 px scale · 32 / 16 px · 8 px radius</td><td>Generous padding and flat dividers keep the column quiet</td></tr>
+<tr><td>Song Cau Pottery</td><td>4 px scale · slips at 11 px and 19 px</td><td>Terracotta guides the button, though two odd gaps break rhythm</td></tr>
+</tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Site 1 (Song Hong Daily): spacing 8, 16, 24, 32 px, all 4 of 4 values divide by 8 px; accent contrast 7.74:1
+Site 2 (Doi Che Roastery): spacing 6, 12, 18, 24 px, all 4 of 4 values divide by 6 px; accent contrast 8.34:1
+Site 3 (Nhip Status Tool): spacing 4, 8, 12, 16, 20 px, all 5 of 5 values divide by 4 px; accent contrast 7.60:1
+Site 4 (Minh Khoi Personal): spacing 8, 16, 24, 32 px, all 4 of 4 values divide by 8 px; accent contrast 7.24:1
+Site 5 (Song Cau Pottery): spacing 4, 8, 11, 12, 16, 19, 24 px, 2 values break the 4 px scale (11 px and 19 px); accent contrast 6.42:1</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Pitfall: measuring before guessing.</strong> Without a surprise miss, your eye forgets fast. Always write a guess on paper before clicking Inspect.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Pitfall: stopping at vague words like "clean" or "modern".</strong> Those never map to CSS; tie every verdict to a measured number.</p></div>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-0-2-tap-nhin/xau.html" target="_blank" rel="noopener">ugly version</a> or click in the simulator to hunt all seven mistakes in five minutes.</p>
+<details><summary>Answers: the 7 mistakes in the ugly version</summary>
+<ol>
+<li>Outer padding uses four odd values, breaking the 4 px scale.</li>
+<li>The shop heading sits at 17 px weight 400 and sinks into the body copy.</li>
+<li>The product grid gap drops to 5 px, tighter than card padding so items fuse.</li>
+<li>The inner image uses a 17 px radius inside an 8 px card, so the image's two top corners bulge away from the card's corners.</li>
+<li>The price uses an off-scale 13 px top margin and faint grey ink that fails AA contrast (normal text needs at least 4.5:1).</li>
+<li>A heavy dark drop shadow (29 px blur) makes light pottery cards look muddy.</li>
+<li>The buy button mixes 19 px margin, 15 px radius, and cyan failing AA contrast.</li>
+</ol>
+</details>
+
+<h3>Grade your work and check the solution</h3>
+<p>Paste your notebook into the auto-grader in the <a href="/tai-lieu/ttg/ttg-0-2-tap-nhin.html?lang=en#phan-cham" target="_blank" rel="noopener">simulator</a> to check all seven criteria and overlay it on the model, then open the <a href="/tai-lieu/ttg/ttg-0-2-tap-nhin/loi-giai.html" target="_blank" rel="noopener">model solution</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Practice (35 minutes, no AI): dissect three real websites you like</strong></p>
+<p>Keep the three guided sections along with <code>data-o</code>, <code>data-doan</code>, <code>.phieu</code>, and <code>#bang-bao</code> so all seven checks pass. The grader allows 2 px around the newspaper and cafe numbers, requires exact steps plus 11 px and 19 px on the pottery shop, and checks a 40-character verdict citing a real cafe measurement (6, 12, 18, or 24 px). Change <strong>at least three decisions</strong> in your notebook while still passing: swap the <code>:root</code> palette keeping AA contrast, set <code>.phieu</code> padding to 14 px or more, and adjust body size or line-height however you like, as long as text stays at least 14 px and line-height stays at least 1.4.</p>
+<p>Next, pick <strong>three real websites</strong> you like and append three <code>&lt;section class="phieu"&gt;</code> blocks to dissect all six metrics and write one verdict sentence.</p>
+<p><strong>Done when:</strong> the guided sections score 7 out of 7 after changing at least three decisions, three real sites are added with measured verdicts, and the page stays crisp at 390 px and 1280 px in light and dark mode.</p>
+<p>Close with a three-line <strong>design journal</strong>:</p>
+<ol>
+<li>Which three real sites did you dissect, and which three notebook decisions did you change?</li>
+<li>Why did you choose those three changes?</li>
+<li>Which option did you try and drop, and why?</li>
+</ol>
+<p>Example: (1) I dissected MDN, an indie bookstore, and a weather site; in my notebook I switched the accent to deep blue, raised card padding to 24 px, and bumped body text to 16 px. (2) I picked deep blue for AA contrast on light paper, moved padding to 24 px on an 8 px step for breathing room, and raised body text to 16 px for easier reading. (3) I tried a darker cream background and dropped it because the grey guess column fell below AA contrast.</p>
+</div>
+<p>You will carry this notebook straight into Lesson 0.3 (Building your own pattern book).</p>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "Without a designer, how do you learn from good websites?"</p>
+<p><strong>Sample answer (30 seconds):</strong> "I used to save screenshots and freeze in my editor. Now I dissect six metrics and guess before opening DevTools. It adds ten minutes per site, yet it helps me spot their spacing scale fast; on the newspaper I dissected, missing the headline by a few pixels showed me I tend to guess high."</p>
+
+<h3>🗂 Terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">dissection table</span><span class="v">A six-metric sheet pairing your visual guess beside the DevTools reading.</span></div>
+  <div class="kv"><span class="k">spacing scale</span><span class="v">A repeating ladder of spacing multiples that acts like even stair steps.</span></div>
+  <div class="kv"><span class="k">Computed panel</span><span class="v">The DevTools tab showing the final resolved values the browser painted.</span></div>
+  <div class="kv"><span class="k">off-scale value</span><span class="v">An eyeballed spacing number that breaks a page's repeating step.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Write six visual guesses on paper before opening DevTools.</li>
+  <li>Line up measured spacings in order to spot the repeating scale and odd slips.</li>
+  <li>Close every site with one sentence linking what you see, the numbers, and how it feels.</li>
+</ul>
+
+<a class="link-card" href="https://developer.chrome.com/docs/devtools/css" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Chrome DevTools: View and change CSS</span><span class="lc-sub">developer.chrome.com · Reading final values in Computed and the box model</span></span>
+</a>

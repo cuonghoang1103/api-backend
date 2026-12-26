@@ -1,0 +1,262 @@
+<span class="eyebrow">Chapter 9 · Lesson 9.3</span>
+<h2>Form design: labels, validation, input types</h2>
+<p class="lead">After this lesson, you can build WCAG-ready inputs with visible labels, validate on blur and clear errors on fix, open the right mobile keyboard and autofill, and split long forms into steps. Small HTML and CSS bugs turn a thirty-second task into a closed tab.</p>
+
+<h3>A checkout screen that makes people quit</h3>
+<p>Imagine buying a bus ticket on your phone across twelve thin boxes with pale placeholders and no labels. You type three digits into "Phone", glance up, and look back to find the placeholder gone, forcing you to delete them to check what the box asked for. In Email, typing <code>l</code> flashes "Invalid email". The six-digit OTP box uses <code>type="number"</code>: it holds <code>"048291"</code>, yet code reading <code>valueAsNumber</code> or <code>Number()</code> returns <code>48291</code> and drops the leading zero. Every bug here is an HTML, CSS, or timing choice you control.</p>
+
+<h3>Step 1: Keep labels visible above every field</h3>
+<p>A persistent label is like a sticker outside a spice jar so you always know if it holds salt or sugar. A <code>placeholder</code> is like a note at the jar's bottom that vanishes once you pour anything in. Default light-gray placeholders also usually fail contrast and are not reliable accessible names (the name a screen reader announces). Put a real <code>&lt;label for="..."&gt;</code> above each box so clicking focuses it, saving placeholders for brief examples like <code>0912 345 678</code>.</p>
+<ul>
+  <li><strong>Single column and grouping spacing:</strong> Stack fields in one column, pairing two short boxes (expiry + CVC) only from 480 px up. Like a post-office paper form where labels hug their lines and questions stay apart, keep 6–8 px from label to input and 20–24 px between fields (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">Lesson 5.3</a>).</li>
+  <li><strong>Mobile-ready sizing:</strong> Make inputs 44–48 px tall (Apple HIG 44 pt, Material 48 dp), above the 24×24 px WCAG 2.2 (2.5.8) minimum. Cap standard boxes at 360–440 px, short codes at 140 px, and use 16 px+ text so iOS Safari never auto-zooms.</li>
+  <li><strong>Reliable contrast:</strong> Labels and error text need 4.5:1+ contrast (WCAG 1.4.3), and borders need 3:1+ (1.4.11). Pair error color with a thicker border and inline text under WCAG 1.4.1 (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Lesson 7.2</a>).</li>
+  <li><strong>Optional tags:</strong> When most fields are required, mark only the optional ones with "(optional)".</li>
+</ul>
+<pre><code class="language-css">/* BEFORE */
+.bad input { height: 34px; font-size: 13px; border: 1px solid #d1d5db; margin-bottom: 10px; }
+.bad input::placeholder { color: #9ca3af; }
+/* AFTER */
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; max-width: 420px; }
+.field label { font-size: 14px; font-weight: 600; color: #1d2320; }
+.field input { min-height: 44px; padding: 10px 12px; font-size: 16px; border: 1px solid #767676; border-radius: 8px; }
+.field input[aria-invalid="true"] { border: 2px solid #a33b1f; }
+.field .err { margin: 0; font-size: 14px; color: #a33b1f; }</code></pre>
+<p>Measured with WCAG, pale placeholders, faint borders, and bright red <code>#ef4444</code> fail on white: 2.54:1, 1.47:1, 3.76:1. Darkening error text to <code>#a33b1f</code> hits 6.56:1, while border <code>#767676</code> hits 4.54:1. Full light and dark numbers sit in the drawer below.</p>
+<p><strong>Now break it on purpose:</strong> in the CSS above (each <code>.field</code> holds <code>label</code>, <code>input</code>, and <code>.err</code>), change <code>.err</code> color to <code>#ef4444</code> and <code>.field</code> <code>margin-bottom</code> to <code>0</code>. Any visible error turns fainter on white and fails contrast. On untouched fields (empty <code>.err</code> at <code>0px</code>), the box-to-next-label gap shrinks to <code>6px</code> (flex <code>gap</code> before <code>.err</code>), matching the label gap so labels detach from their boxes. Restore when done.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: placeholder-only boxes or tiny floating labels.</strong> Placeholders vanish on typing and default light gray usually fails contrast. Floating labels shrink text too small and can collide with autofill if built carelessly, so a plain <code>&lt;label&gt;</code> above each box stays safer.</p></div>
+
+<h3>Step 2: Validate on blur, clear errors while fixing</h3>
+<p>Follow <strong>reward early, punish late</strong>. Think of a friend beside you while you fill out a form: they wait until you finish a line before pointing out a mistake, and the instant you fix it they nod right away.</p>
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">First entry</span><span class="lz-d">Stay quiet before the first blur.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Blur</span><span class="lz-d">Validate on exit. If invalid, show error and set <code>aria-invalid="true"</code>.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Fix (input)</span><span class="lz-d">Re-check per keystroke while invalid to clear live.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Submit</span><span class="lz-d">Check untouched boxes and <code>.focus()</code> the first error.</span></div>
+</div>
+<p>Link inputs to errors via <code>aria-describedby</code>, with <code>aria-live="polite"</code> on errors for screen readers. For wording see <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi">Lesson 9.2</a>, and in React Hook Form use <code>mode: "onTouched"</code> (<a href="/courses/react/learn?lessonSlug=rx-3-2-react-hook-form">React 3.2</a>). In plain JS:</p>
+<pre><code class="language-js">function wireField(input, errEl, validate) {
+  const check = () =&gt; {
+    const msg = validate(input.value.trim());
+    errEl.textContent = msg;
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    return !msg;
+  };
+  input.addEventListener('blur', check);
+  input.addEventListener('input', () =&gt; {
+    if (input.getAttribute('aria-invalid') === 'true') check();
+  });
+  return check;
+}</code></pre>
+<p>Simulating a clean entry of <code>linh@gmail.com</code> shows checking every keystroke flashes twelve false errors. Submit-only checks delay catching typos until the end, while blur plus clear-on-fix avoids false alarms and clears mistakes live.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: disabling Submit silently (<code>disabled={!isValid}</code>).</strong> A disabled button feels like a shop door locked inside with no sign, leaving users unsure what failed. Add <code>&lt;form novalidate&gt;</code> so browser error bubbles do not block <code>submit</code>, keep Submit clickable to show errors and focus the first bad box, and disable only during an active request.</p></div>
+
+<h3>Step 3: Match the mobile keyboard with type, inputmode, and autocomplete</h3>
+<p>Four attributes open the right phone keyboard and autofill with zero JS: <code>type</code>, <code>inputmode</code>, <code>autocomplete</code> (WCAG 1.3.5), and <code>enterkeyhint</code> (Enter key label). Review forms in <a href="/courses/web-foundations/learn?lessonSlug=wf-2-4-forms">Web Foundations 2.4</a> and Vietnamese IME in <a href="/courses/react/learn?lessonSlug=rx-3-4-tieng-viet">React 3.4</a>.</p>
+<table>
+  <thead>
+    <tr><th>Field</th><th>Recommended attributes</th><th>Keyboard</th><th>Why</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Email</td><td><code>type="email" inputmode="email" autocomplete="email" autocapitalize="off"</code></td><td>Email (<code>@</code>, <code>.</code>)</td><td>Direct <code>@</code> key, no auto-caps.</td></tr>
+    <tr><td>Phone</td><td><code>type="tel" inputmode="tel" autocomplete="tel"</code></td><td>Phone keypad</td><td>Keeps leading <code>0</code> and <code>+84</code>.</td></tr>
+    <tr><td>OTP / PIN</td><td><code>type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code"</code></td><td>0-9 keypad</td><td>Keeps leading zeros, SMS code autofill.</td></tr>
+    <tr><td>Password</td><td><code>type="password" autocomplete="current-password"</code></td><td>QWERTY</td><td>Works with password managers; add Show/Hide.</td></tr>
+  </tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Trap: using <code>type="number"</code> for phones, OTPs, cards, or IDs.</strong> Those strings behave like license plates, not counts you add or step with a spinner. <code>type="number"</code> risks losing leading zeros when parsed or stepped, allows <code>e</code>/<code>+</code>, ignores <code>maxlength</code>, and shifts on scroll. Use <code>type="tel"</code> for phones and <code>type="text" inputmode="numeric"</code> for codes.</p></div>
+<pre><code class="language-html">&lt;!-- BEFORE --&gt;
+&lt;form&gt;
+  &lt;input type="text" placeholder="Email"&gt;
+  &lt;input type="text" placeholder="Phone"&gt;
+  &lt;input type="number" placeholder="6-digit code"&gt;
+&lt;/form&gt;
+&lt;!-- AFTER --&gt;
+&lt;form novalidate&gt;
+  &lt;label for="f-email"&gt;Email&lt;/label&gt;
+  &lt;input id="f-email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-email"&gt;
+  &lt;p id="e-email" class="err" aria-live="polite"&gt;&lt;/p&gt;
+  &lt;label for="f-phone"&gt;Phone&lt;/label&gt;
+  &lt;input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-phone"&gt;
+  &lt;p id="e-phone" class="err" aria-live="polite"&gt;&lt;/p&gt;
+  &lt;label for="f-otp"&gt;6-digit code&lt;/label&gt;
+  &lt;input id="f-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="e-otp"&gt;
+  &lt;p id="e-otp" class="err" aria-live="polite"&gt;&lt;/p&gt;
+&lt;/form&gt;</code></pre>
+<p>A static HTML audit flags fifteen issues on the broken three-field snippet across labels, placeholders, keyboards, autofill, and error links, while the fixed version passes with zero issues.</p>
+
+<h3>Step 4: Know when to split a long form into steps</h3>
+<p>Delete unneeded fields before layout. Dumping twelve boxes onto one screen feels like sliding a thick stack of paperwork across a counter, while splitting by topic hands over one light sheet at a time.</p>
+<table>
+  <thead>
+    <tr><th>Size</th><th>Layout</th><th>Why</th><th>Examples</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1 to 5 fields</td><td>Single column, one page</td><td>Fits one screen, zero extra clicks.</td><td>Login, newsletter</td></tr>
+    <tr><td>6 to 8 fields (1 topic)</td><td>One page + <code>&lt;fieldset&gt;</code></td><td>32 px group gaps and headings aid scanning.</td><td>Profile, shipping</td></tr>
+    <tr><td>9+ fields or 2+ topics</td><td>2 to 4 steps (3 to 5 each)</td><td>Cuts mobile scroll, validates early, allows review.</td><td>Checkout, booking</td></tr>
+  </tbody>
+</table>
+<p>Multi-step flows need clear progress like "Step 2 of 3: Shipping". The Back button must keep entered values (<a href="/courses/react/learn?lessonSlug=rx-5-2-reducer">React 5.2</a>), each step validates before advancing, and the new step heading receives focus (using <code>tabindex="-1"</code>).</p>
+
+<h3>Try it yourself: interactive form workbench</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <a href="/tai-lieu/uxui/uxui-9-3-form.html?lang=en" target="_blank" rel="noopener"><span class="lc-title">Open Form Design Workbench (EN)</span></a>
+    <span class="lc-sub">Compare broken and fixed forms with WCAG contrast math, false-error counts, virtual keyboards, and a graded challenge.</span>
+    <ul>
+      <li>Pick <strong>Broken form</strong> and type into Phone to see the placeholder vanish and contrast fail.</li>
+      <li>Switch to <strong>Every keystroke</strong>, type <code>linh@gmail.com</code> to count false errors, then retry with <strong>On blur</strong>.</li>
+      <li>Focus Email, Phone, and 6-digit code in both modes to see the keyboard and autofill bar switch.</li>
+      <li>Toggle between eight fields and two steps to compare mobile height, then get all five challenge questions right.</li>
+    </ul>
+  </span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice lab (30 min): rebuild a nine-field registration form</strong></p>
+<p>When done, your <code>lab-form.html</code> fits a phone with no sideways scroll, stays quiet on valid email entry, and keeps answers across steps. Include Full name, Email, Phone, 6-digit verification code, University, Major, Laptop OS, Dietary note, and GitHub URL (last two optional).</p>
+<ol>
+  <li><strong>Labels, sizing, and contrast:</strong> Place a real <code>label</code> above each box, mark only the two optional fields, and pick sizing and spacing that prevent mobile zoom and cramped taps. Use a clear border, dark error color, and a non-color cue when invalid.</li>
+  <li><strong>Mobile keyboards and autofill:</strong> Set <code>type</code>, <code>inputmode</code>, <code>autocomplete</code>, and <code>enterkeyhint</code> for each field, avoiding the input type that drops leading zeros.</li>
+  <li><strong>Blur validation and two steps:</strong> Turn off browser error bubbles on <code>form</code>, wire <code>blur</code>, <code>input</code>, <code>aria-describedby</code>, and <code>aria-invalid</code> to validate on exit and clear live. Keep Submit clickable to focus the first error, and split four contact and five workshop fields into two steps with "Step 1 of 2" and Back keeping data.</li>
+</ol>
+<pre><code class="language-html">&lt;!-- Fill-in-the-blanks skeleton for core CSS and the OTP input --&gt;
+&lt;style&gt;
+  .field { display: flex; flex-direction: column; gap: ___; margin-bottom: ___; }
+  .field input { min-height: ___; font-size: ___; border: 1px solid ___; }
+  .field .err { color: ___; }
+&lt;/style&gt;
+&lt;form ___&gt;
+  &lt;div class="field"&gt;
+    &lt;label for="f-otp"&gt;6-digit code&lt;/label&gt;
+    &lt;input id="f-otp" type="___" inputmode="___" autocomplete="___" maxlength="6" aria-describedby="e-otp"&gt;
+    &lt;p id="e-otp" class="err" aria-live="polite"&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+<p>Open DevTools at 390 px width and paste this self-check snippet into the Console:</p>
+<pre><code class="language-js">const ins = [...document.querySelectorAll('input')];
+console.table({
+  noLabel: ins.filter(i =&gt; !i.id || !document.querySelector(`label[for="${i.id}"]`)).length,
+  smallFont: ins.filter(i =&gt; parseFloat(getComputedStyle(i).fontSize) &lt; 16).length,
+  shortBox: ins.filter(i =&gt; i.offsetHeight &gt; 0 &amp;&amp; i.offsetHeight &lt; 44).length,
+  badNumber: ins.filter(i =&gt; i.type === 'number').length,
+  overflowX: document.documentElement.scrollWidth &gt; innerWidth,
+});</code></pre>
+<p><strong>Done when:</strong> Console prints <code>0</code> for all four counts and <code>false</code> for <code>overflowX</code>. Typing a valid email flashes zero errors, fixing an invalid box clears its error live, and clicking Back from Step 2 keeps your Step 1 data.</p>
+</div>
+
+<details><summary>Hint 1: a question back</summary><p>For a code like <code>048291</code>, which two attributes keep the digit string intact while opening a numeric keypad? Which event waits until exit before validating, and which attribute is missing on <code>form</code> if browser tooltips block submit?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep label gaps tighter than field gaps, use mobile-friendly sizing, and pick darker border and error colors. Keep both steps in one <code>form</code> and toggle visibility instead of removing DOM nodes so Step 1 values survive Back.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set CSS <code>gap: 6px</code>, <code>margin-bottom: 20px</code>, <code>min-height: 44px</code>, <code>font-size: 16px</code>, border <code>#767676</code>, error <code>#a33b1f</code>, plus <code>border: 2px solid #a33b1f</code> on <code>[aria-invalid="true"]</code>. Add <code>novalidate</code> to <code>form</code> and give OTP <code>type="text" inputmode="numeric" autocomplete="one-time-code"</code>. Wire <code>i.onblur = run</code>, re-run in <code>i.oninput</code> only if <code>aria-invalid === 'true'</code>, and call <code>firstBad.focus()</code>. Put <code>tabindex="-1"</code> on <code>h1, h2</code>. Continue sets <code>s1.hidden = true; s2.hidden = false; h2.focus()</code>, Back reverses to <code>h1.focus()</code>.</p></details>
+<details><summary>Open after you have tried: a worked example</summary>
+<pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="en"&gt;&lt;head&gt;
+&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;Workshop registration&lt;/title&gt;&lt;style&gt;
+  *{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:20px;color:#1d2320}
+  form{max-width:420px;margin:0 auto}h1{font-size:20px;margin:0 0 16px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+  .field label{font-size:14px;font-weight:600}
+  .field input{min-height:44px;padding:10px 12px;font-size:16px;border:1px solid #767676;border-radius:8px;width:100%}
+  .field input[aria-invalid="true"]{border:2px solid #a33b1f}
+  .field .err{margin:0;font-size:14px;color:#a33b1f;min-height:1.2em}
+  .act{display:flex;gap:12px}button{min-height:44px;padding:0 16px;font-size:16px;border-radius:8px}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;form id="reg" novalidate&gt;
+  &lt;section id="s1"&gt;&lt;h1 id="h1" tabindex="-1"&gt;Step 1 of 2: Contact&lt;/h1&gt;&lt;div id="b1"&gt;&lt;/div&gt;&lt;button id="nx" type="button"&gt;Continue&lt;/button&gt;&lt;/section&gt;
+  &lt;section id="s2" hidden&gt;&lt;h1 id="h2" tabindex="-1"&gt;Step 2 of 2: Workshop&lt;/h1&gt;&lt;div id="b2"&gt;&lt;/div&gt;&lt;div class="act"&gt;&lt;button id="bk" type="button"&gt;Back&lt;/button&gt;&lt;button type="submit"&gt;Finish&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;/form&gt;&lt;script&gt;
+  const defs=[
+    [1,'name','Full name',{autocomplete:'name'},v=&gt;v?'':'Enter your name.'],
+    [1,'email','Email',{type:'email',inputmode:'email',autocomplete:'email',autocapitalize:'off'},v=&gt;/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'Use name@domain.com.'],
+    [1,'phone','Phone',{type:'tel',inputmode:'tel',autocomplete:'tel'},v=&gt;/^\+?\d[\d\s]{8,14}$/.test(v)?'':'Enter a valid phone.'],
+    [1,'otp','6-digit code',{inputmode:'numeric',pattern:'[0-9]*',autocomplete:'one-time-code',maxlength:6},v=&gt;/^\d{6}$/.test(v)?'':'Enter all 6 digits.'],
+    [2,'uni','University',{autocomplete:'organization'},v=&gt;v?'':'Enter your university.'],
+    [2,'major','Major',{},v=&gt;v?'':'Enter your major.'],
+    [2,'os','Laptop OS',{},v=&gt;v?'':'Enter your OS.'],
+    [2,'diet','Dietary note (optional)',{},()=&gt;''],
+    [2,'gh','GitHub URL (optional)',{type:'url',inputmode:'url',autocomplete:'url',enterkeyhint:'done'},v=&gt;!v||/^https?:\/\//.test(v)?'':'Start with https://.'],
+  ],ck={1:[],2:[]};
+  for(const[st,k,lb,at,fn]of defs){
+    const d=document.createElement('div');d.className='field';
+    const l=document.createElement('label');l.htmlFor='f-'+k;l.textContent=lb;
+    const i=document.createElement('input');i.id='f-'+k;i.type=at.type||'text';i.enterKeyHint=at.enterkeyhint||'next';i.setAttribute('aria-describedby','e-'+k);
+    for(const[a,v]of Object.entries(at))if(a!=='type'&amp;&amp;a!=='enterkeyhint')i.setAttribute(a,v);
+    const p=document.createElement('p');p.id='e-'+k;p.className='err';p.setAttribute('aria-live','polite');
+    const run=()=&gt;{const m=fn(i.value.trim());p.textContent=m;i.setAttribute('aria-invalid',m?'true':'false');return!m};
+    i.onblur=run;i.oninput=()=&gt;{if(i.getAttribute('aria-invalid')==='true')run()};
+    d.append(l,i,p);document.getElementById('b'+st).append(d);ck[st].push({i,run});
+  }
+  const ok=st=&gt;{let f=null;for(const x of ck[st])if(!x.run()&amp;&amp;!f)f=x.i;if(f)f.focus();return!f};
+  nx.onclick=()=&gt;{if(ok(1)){s1.hidden=true;s2.hidden=false;h2.focus()}};
+  bk.onclick=()=&gt;{s2.hidden=true;s1.hidden=false;h1.focus()};
+  reg.onsubmit=e=&gt;{e.preventDefault();if(s2.hidden){nx.click();return}if(ok(2))alert('Done!')};
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre>
+<p>Save as <code>lab-form.html</code> and open at 390 px to verify both steps pass every Console check and Back keeps Step 1 data.</p>
+</details>
+
+<details><summary>Numbers for the curious</summary>
+<p>WCAG 2.1 contrast ratios for the common form colors in this lesson:</p>
+<div class="out">Placeholder #9ca3af on #fff      2.54:1  below 4.5 (SC 1.4.3)
+Weak border #d1d5db on #fff      1.47:1  below 3.0 (SC 1.4.11)
+Fixed border #767676 on #fff     4.54:1  meets 3.0 (SC 1.4.11)
+Label #1d2320 on #fff           15.99:1  meets 4.5 (SC 1.4.3)
+Bright red #ef4444 on #fff       3.76:1  below 4.5 (SC 1.4.3)
+Fixed error #a33b1f on #fff      6.56:1  meets 4.5 (SC 1.4.3)
+Dark error #f2a08a on #1c2225    7.79:1  meets 4.5 (SC 1.4.3)</div>
+<p>Simulated validation timing across two email typing scenarios:</p>
+<div class="out">Case 1: typing "linh@gmail.com" cleanly (14 keystrokes, then blur)
+  Every keystroke          premature errors: 12
+  On blur + clear on fix   premature errors:  0
+  On submit only           premature errors:  0
+Case 2: typing "linh@gmail", blurring, then adding ".com"
+  Every keystroke          premature: 10 | caught on blur: yes | clears on fix: yes
+  On blur + clear on fix   premature:  0 | caught on blur: yes | clears on fix: yes
+  On submit only           premature:  0 | caught on blur: no  | clears on fix: no</div>
+<p>Static HTML audit comparing the broken and fixed three-field snippets:</p>
+<div class="out">Before | labels: 0/3 | placeholder-only: 3 | keyboard: 0/3 | autocomplete: 0/3 | linked errors: 0/3 | total issues: 15
+After  | labels: 3/3 | placeholder-only: 0 | keyboard: 3/3 | autocomplete: 3/3 | linked errors: 3/3 | total issues: 0</div>
+</details>
+
+<h3>Questions you will hear at work and in interviews</h3>
+<ul>
+  <li><strong>Designer: "Can we drop labels and use placeholders?"</strong> Placeholders vanish on typing and default light gray usually fails WCAG 1.4.3. In review, say: <em>"Keeping persistent labels above inputs avoids memory load and WCAG contrast issues, and we can keep the form clean with tighter spacing."</em></li>
+  <li><strong>PM: "Why not disable Submit until valid?"</strong> A gray button hides which box failed. Keeping Submit clickable shows errors inline and focuses the first bad box.</li>
+  <li><strong>Interviewer: "Why avoid <code>type="number"</code> for phone or OTP?"</strong> Those are identifier strings, not counts. <code>type="number"</code> risks losing leading zeros when parsed or stepped, allows <code>e</code>/<code>+</code>, ignores <code>maxlength</code>, and shifts on scroll. Use <code>type="tel"</code> or <code>type="text" inputmode="numeric"</code>.</li>
+</ul>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">persistent label</span><span class="v">Always-visible <code>&lt;label&gt;</code> bound via <code>for</code> and <code>id</code>.</span></div>
+  <div class="kv"><span class="k">reward early, punish late</span><span class="v">Validate on blur, clear live once valid.</span></div>
+  <div class="kv"><span class="k">inputmode</span><span class="v">Picks the mobile keyboard without <code>type="number"</code> bugs.</span></div>
+  <div class="kv"><span class="k">autocomplete</span><span class="v">Enables autofill under WCAG 1.3.5.</span></div>
+  <div class="kv"><span class="k">aria-describedby</span><span class="v">Links an input to its hint or error for screen readers.</span></div>
+  <div class="kv"><span class="k">progressive disclosure</span><span class="v">Showing fields when needed, while sequential steps are <em>staged disclosure</em>.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Place a visible <code>&lt;label for="..."&gt;</code> above each box, never replacing labels with <code>placeholder</code>.</li>
+  <li>Keep 6–8 px label gaps, 20–24 px field gaps, 44 px+ height, 16 px+ text, 4.5:1+ text and 3:1+ border contrast.</li>
+  <li>Validate on <code>blur</code>, clear on <code>input</code>, keep Submit clickable with <code>novalidate</code>, and focus the first error.</li>
+  <li>Set the right <code>type</code>, <code>inputmode</code>, <code>autocomplete</code>, and <code>enterkeyhint</code>, and avoid <code>type="number"</code> for phones or OTPs.</li>
+  <li>Cut extra fields first. With over eight fields or 2+ topics, split into 2–4 steps with Back keeping state.</li>
+</ul>
+
+<h3>Sources</h3>
+<ul>
+  <li>W3C WCAG 2.2 (w3.org) SC 1.3.5, 1.4.1, 1.4.3, 1.4.11, 2.5.8, 3.3.1–3.3.3, and MDN (developer.mozilla.org) <code>&lt;input&gt;</code>, <code>inputmode</code>, <code>autocomplete</code>.</li>
+  <li>web.dev Learn Forms, NN/g (nngroup.com: Placeholders in Form Fields Are Harmful), GOV.UK (design-system.service.gov.uk: Asking users for numbers), Apple HIG (developer.apple.com), Material (m3.material.io).</li>
+</ul>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">UX/UI 9.2: Error messages and empty states</span><span class="lc-sub">Writing clear, blame-free error text</span></span>
+  <span class="lc-cta">Open</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/react/learn?lessonSlug=rx-3-2-react-hook-form" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">React 3.2: React Hook Form + Zod</span><span class="lc-sub">onTouched validation and typed schemas</span></span>
+  <span class="lc-cta">Open</span>
+</a>

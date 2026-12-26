@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gác Hai — Phiên bản xấu (7 lỗi để tìm)</title>
+<link rel="stylesheet" href="../phong/phong.css">
+<style>
+:root {
+  --bg: #f6f3ec;
+  --surface: #fffdf9;
+  --surface-alt: #ede8dc;
+  --ink: #1d1b18;
+  --muted: #575249;
+  --line: #dcd5c7;
+  --accent: #9c3d1e;
+  --accent-ink: #fffdf9;
+  --art-wall: #ebe5d8;
+  --art-window: #fbf7ee;
+  --art-sun: #f3e4ca;
+  --art-wood: #b88b5a;
+  --art-book-a: #9c3d1e;
+  --art-book-b: #3e5c4c;
+  --art-book-c: #c99b49;
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-body: 'Be Vietnam Pro', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.6 var(--font-body);
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Error 1: no max-width and almost no side padding */
+.page {
+  width: 100%;
+  padding-inline: 6px;
+}
+
+/* Error 2: forces all nav items on one row, overflows 390px, tiny tap height */
+.site-header {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 10px;
+  white-space: nowrap;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.site-nav .nav-cta {
+  padding: 2px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.hero,
+.picks,
+.session {
+  padding-block: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.hero {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 840px) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 28px;
+  }
+}
+
+/* Error 3: raw vw without clamp, shrinks too small on phone and explodes on desktop, loose leading */
+.hero-title {
+  font-size: 5vw;
+  line-height: 1.45;
+}
+
+/* Error 4: no max-width in ch and low-contrast pale gray text */
+.hero-lead {
+  margin-top: 14px;
+  max-width: none;
+  font-size: 1rem;
+  color: #a39d92;
+}
+
+/* Error 5: buttons stay stretched full-width stacked even on desktop */
+.hero-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-ghost {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.hero-art {
+  margin: 0;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.more-link {
+  color: var(--accent);
+  font-size: 0.9375rem;
+}
+
+/* Error 6: fixed 3-column pixel grid overflows 390px and cards do not align footers */
+.picks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 290px);
+  gap: 16px;
+}
+
+.book {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.book-meta {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.book-title {
+  margin-top: 6px;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.book-desc {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.book-foot {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+.book-price {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Error 7: stays single column on desktop, heavy muddy shadow, equal inner/outer radius */
+.session-inner {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
+}
+
+.session-inner .btn {
+  border-radius: 24px;
+}
+
+.session-desc {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding-block: 20px 32px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+</style>
+</head>
+<body>
+<div class="page" data-loi="1">
+  <header class="site-header" data-loi="2">
+    <a class="brand" href="#dau">Gác Hai</a>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <a href="#sach-chon">Sách mới</a>
+      <a href="#buoi-doc">Buổi đọc</a>
+      <a href="#lien-he">Về tiệm</a>
+      <a class="nav-cta" href="#buoi-doc">Giữ chỗ</a>
+    </nav>
+  </header>
+
+  <main id="dau">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1 class="hero-title" data-loi="3">Những cuốn sách in nhỏ, đọc chậm giữa chiều cuối tuần.</h1>
+        <p class="hero-lead" data-loi="4">Gác Hai chọn mỗi tháng ba tựa sách nổi bật từ tủ mười hai cuốn in độc lập về kiến trúc, thủ công và đời sống phố thị. Bạn ghé đọc tại bàn gỗ tầng hai hoặc đặt gửi tận nhà.</p>
+        <div class="hero-actions" data-loi="5">
+          <a class="btn btn-primary" href="#sach-chon">Xem sách tháng này</a>
+          <a class="btn btn-ghost" href="#buoi-doc">Lịch buổi đọc thứ Bảy</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh hoạ góc đọc sách tầng hai với cửa sổ vòm và chồng sách">
+          <rect width="480" height="360" fill="var(--art-wall)"/>
+          <path d="M96 258V130C96 80 136 42 186 42C236 42 276 80 276 130V258Z" fill="var(--art-window)" stroke="var(--line)" stroke-width="2"/>
+          <path d="M186 42V258M96 154H276" stroke="var(--line)" stroke-width="2"/>
+          <polygon points="154,258 276,258 370,360 200,360" fill="var(--art-sun)" opacity="0.72"/>
+          <rect x="44" y="256" width="392" height="14" rx="4" fill="var(--art-wood)"/>
+          <rect x="74" y="270" width="14" height="90" fill="var(--art-wood)" opacity="0.7"/>
+          <rect x="392" y="270" width="14" height="90" fill="var(--art-wood)" opacity="0.7"/>
+          <rect x="108" y="232" width="128" height="24" rx="3" fill="var(--art-book-b)"/>
+          <rect x="118" y="210" width="106" height="22" rx="3" fill="var(--art-book-c)"/>
+          <rect x="128" y="190" width="88" height="20" rx="3" fill="var(--art-book-a)"/>
+          <path d="M266 256C284 244 304 244 322 254C340 244 360 244 378 256H266Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="322" y1="254" x2="322" y2="236" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M358 256V138C358 120 344 108 326 108H312" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M292 126C292 110 304 98 320 98C336 98 348 110 348 126Z" fill="var(--art-book-a)"/>
+          <rect x="336" y="250" width="44" height="6" rx="3" fill="var(--ink)"/>
+        </svg>
+      </figure>
+    </section>
+
+    <section class="picks" id="sach-chon">
+      <div class="section-head">
+        <h2 class="section-title">Sách chọn tháng này</h2>
+        <a class="more-link" href="#buoi-doc">Xem cả 12 tựa</a>
+      </div>
+      <div class="picks-grid" data-loi="6">
+        <article class="book">
+          <p class="book-meta">Kiến trúc · 2025</p>
+          <h3 class="book-title">Ánh sáng trong nhà ống</h3>
+          <p class="book-desc">Tám ngôi nhà hẹp mặt tiền giữ được gió trời và khoảng sân nhỏ giữa phố đông.</p>
+          <div class="book-foot">
+            <span>Minh Khôi</span>
+            <span class="book-price">185.000 đ</span>
+          </div>
+        </article>
+        <article class="book">
+          <p class="book-meta">Thủ công · 2026</p>
+          <h3 class="book-title">Người làm giấy dó bên bờ sông Đuống và những tờ giấy trăm năm</h3>
+          <p class="book-desc">Ghi chép suốt hai mùa mưa nắng về vỏ cây dó, khuôn seo tre và những xưởng thủ công vẫn giữ nhịp làm chậm giữa vùng ven Hà Nội.</p>
+          <div class="book-foot">
+            <span>Thuỳ Linh</span>
+            <span class="book-price">220.000 đ</span>
+          </div>
+        </article>
+        <article class="book">
+          <p class="book-meta">Đời sống · 2025</p>
+          <h3 class="book-title">Sổ tay vẽ ký hoạ quán cà phê cũ</h3>
+          <p class="book-desc">Bốn mươi bức ký hoạ bằng bút sắt và màu nước về những góc bàn quen, kèm ghi chú nhỏ về ánh sáng buổi sáng.</p>
+          <div class="book-foot">
+            <span>Quốc Bảo</span>
+            <span class="book-price">160.000 đ</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="session" id="buoi-doc">
+      <div class="session-inner" data-loi="7">
+        <div class="session-copy">
+          <h2 class="section-title">Buổi đọc chậm sáng thứ Bảy</h2>
+          <p class="session-desc">9:00 đến 11:30 tại gác hai, số 14 ngõ Tràng Tiền. Mười hai ghế quanh bàn gỗ dài, trà sen ấm và một giờ đọc im lặng trước khi trò chuyện.</p>
+        </div>
+        <a class="btn btn-primary" href="#lien-he">Giữ một chỗ ngồi</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="lien-he">
+    <p>Gác Hai · 14 ngõ Tràng Tiền, Hoàn Kiếm, Hà Nội</p>
+    <p>Mở cửa thứ Tư đến Chủ nhật, 9:00 – 20:00</p>
+  </footer>
+</div>
+</body>
+</html>

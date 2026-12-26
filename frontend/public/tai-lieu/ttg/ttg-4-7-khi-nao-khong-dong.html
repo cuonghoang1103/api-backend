@@ -1,0 +1,1517 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.7 — Khi nào không cho động · Mô phỏng</title>
+<meta name="tieu-de-en" content="4.7 — When not to animate · Interactive lab">
+<meta name="tieu-de-vi" content="4.7 — Khi nào không cho động · Mô phỏng">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+.lab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: 0 0 var(--s4);
+}
+.lab-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  background: var(--mat);
+  color: var(--chu);
+  text-decoration: none;
+  font-size: var(--c1);
+  font-weight: 500;
+}
+.lab-nav a:hover { border-color: var(--nhan); color: var(--nhan); }
+
+.ctrl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: var(--s3) var(--s4);
+  margin-bottom: var(--s4);
+}
+.ctrl-grid label {
+  display: grid;
+  gap: 4px;
+  font-size: var(--c1);
+  color: var(--phu);
+}
+.ctrl-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s2);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-bottom: var(--s4);
+}
+
+.stage-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--s4);
+  align-items: start;
+}
+.mini-desk {
+  border: 1px solid var(--ke);
+  border-radius: var(--bo);
+  background: var(--nen);
+  padding: var(--s4);
+  overflow: hidden;
+}
+.mini-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s3);
+}
+.mini-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--c1);
+  font-weight: 600;
+}
+.m-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--nhan);
+  display: inline-block;
+}
+.m-tag {
+  display: inline-flex;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--nhan-nen);
+  color: var(--nhan);
+  font-size: 13px;
+  font-weight: 600;
+}
+@keyframes m-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.65); opacity: 0.35; }
+}
+@keyframes m-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.mini-desk.has-loops .m-dot { animation: m-pulse 1.6s ease-in-out infinite; }
+.mini-desk.has-loops .m-tag { animation: m-bob 2s ease-in-out infinite; }
+
+.mini-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+}
+.m-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s2) var(--s3) var(--s2) var(--s2);
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  background: var(--mat);
+}
+.m-check {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.m-check:hover {
+  border-color: transparent;
+  background: transparent;
+}
+.m-check-box {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1.5px solid var(--phu);
+  background: var(--mat);
+  color: transparent;
+  display: grid;
+  place-items: center;
+}
+.m-check:hover .m-check-box {
+  border-color: var(--nhan);
+}
+.m-check[aria-checked="true"] .m-check-box {
+  background: var(--nhan);
+  border-color: var(--nhan);
+  color: var(--mat);
+}
+.m-panel {
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  background: var(--mat);
+  padding: var(--s3);
+  font-size: var(--c1);
+}
+.m-panel-title { font-weight: 620; margin: 0 0 4px; }
+.m-panel-note { color: var(--phu); margin: 0; }
+
+.film-box {
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--ke);
+}
+.film-box svg {
+  width: 100%;
+  height: 54px;
+  display: block;
+}
+
+.metrics-line {
+  font-size: var(--c1);
+  color: var(--phu);
+  margin: var(--s3) 0 0;
+}
+.diff-list {
+  margin: 0 0 var(--s3);
+  padding-left: 18px;
+  font-size: var(--c1);
+}
+.diff-list li { margin-bottom: 4px; }
+.code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s2);
+}
+
+/* Section 2: Ugly version wrapped in [data-xau] */
+[data-xau] {
+  border: 1px solid var(--ke);
+  border-radius: var(--bo);
+  background: var(--nen);
+  padding: var(--s4);
+  margin-bottom: var(--s4);
+}
+[data-xau] .x-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s3);
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--ke);
+  margin-bottom: var(--s3);
+}
+[data-xau] .x-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: 8px;
+}
+[data-xau] .x-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+[data-xau] .x-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--nhan);
+  display: inline-block;
+  animation: m-pulse 1.4s ease-in-out infinite;
+}
+[data-xau] .x-tag {
+  display: inline-flex;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--nhan-nen);
+  color: var(--nhan);
+  font-size: 13px;
+  font-weight: 600;
+  animation: m-bob 1.5s ease-in-out infinite;
+}
+[data-xau] .x-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-bottom: var(--s3);
+  padding: 6px;
+  border-radius: 8px;
+}
+[data-xau] .x-tab {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--ke);
+  background: var(--mat);
+  transition: all 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[data-xau] .x-tab.on {
+  background: var(--nhan);
+  color: var(--mat);
+  border-color: var(--nhan);
+  transform: translateY(-4px);
+}
+[data-xau] .x-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--s3);
+}
+[data-xau] .x-list { display: grid; gap: var(--s2); }
+[data-xau] .x-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: 8px 12px;
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  background: var(--mat);
+  transition: all 420ms ease;
+}
+[data-xau] .x-row:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.22);
+}
+[data-xau] .x-cb {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+[data-xau] .x-cb:hover {
+  border-color: transparent;
+  background: transparent;
+}
+[data-xau] .x-cb-box {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1.5px solid var(--phu);
+  background: var(--mat);
+  color: transparent;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  transition: all 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[data-xau] .x-cb[aria-checked="true"] .x-cb-box {
+  background: var(--nhan);
+  border-color: var(--nhan);
+  color: var(--mat);
+  transform: rotate(180deg) scale(1.14);
+}
+[data-xau] .x-panel {
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  background: var(--mat);
+  padding: var(--s3);
+  opacity: 0;
+  transform: translateX(120px) scale(0.82);
+  transition: transform 680ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 680ms ease;
+}
+[data-xau] .x-panel.is-open {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+[data-xau] .x-panel-note {
+  margin: 6px 0 8px;
+}
+[data-xau] #x-reduce[aria-pressed="true"] {
+  background: var(--nhan);
+  border-color: var(--nhan);
+  color: var(--mat);
+}
+@keyframes x-cta-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+[data-xau] .x-cta {
+  width: 100%;
+  margin-top: var(--s2);
+  background: #22c55e;
+  color: #ffffff;
+  border: 0;
+  font-weight: 600;
+  animation: x-cta-pulse 1.5s ease-in-out infinite;
+}
+[data-xau] [data-loi] { cursor: pointer; position: relative; }
+[data-xau] [data-loi].da-tim { outline: 2px solid var(--nhan); outline-offset: 2px; }
+[data-xau] [data-loi].goi-y { outline: 3px dashed var(--vang); outline-offset: 3px; }
+
+.found-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--s3) 0 0;
+  display: grid;
+  gap: var(--s2);
+}
+.found-item {
+  padding: var(--s3);
+  border-radius: 8px;
+  background: var(--nhan-nen);
+  font-size: var(--c1);
+}
+
+/* Section 3: Grader & Overlay */
+textarea.ma-dan {
+  width: 100%;
+  min-height: 200px;
+  padding: var(--s3);
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  background: var(--nen);
+  color: var(--chu);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: var(--s3);
+  resize: vertical;
+}
+.grade-list {
+  list-style: none;
+  margin: var(--s3) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s2);
+}
+.grade-item {
+  padding: var(--s3);
+  border-radius: 8px;
+  background: var(--nhan-nen);
+  font-size: var(--c1);
+}
+.grade-item.fail { background: var(--canh-nen); }
+.grade-item strong { display: block; margin-bottom: 2px; }
+
+.overlay-box {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--nen);
+}
+.overlay-box iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.tool-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  color: var(--nhan);
+  text-decoration: none;
+  font-size: var(--c1);
+}
+.tool-link:hover { border-color: var(--nhan); }
+.count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+}
+.field-label {
+  display: block;
+  font-size: var(--c1);
+  margin-bottom: 6px;
+}
+#overlay-user { pointer-events: none; opacity: 0.5; }
+#grade-frame {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 1120px;
+  height: 800px;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-4-7-khi-nao-khong-dong">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>4.7 — When not to animate</span>
+    <span data-vi>4.7 — Khi nào không cho động</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Tune each motion decision, spot seven flaws in an over-animated desk, and auto-grade your own HTML, CSS, and JavaScript.</span>
+    <span data-vi>Kéo thử từng thông số chuyển động, tìm bảy lỗi trong bản động quá đà, rồi tự chấm mã HTML, CSS và JavaScript bạn vừa gõ.</span>
+  </p>
+
+  <nav class="lab-nav" aria-label="Jump to section">
+    <a href="#keo-thu"><span data-en>1. Tune parameters</span><span data-vi>1. Kéo thử</span></a>
+    <a href="#tim-loi"><span data-en>2. Spot 7 flaws</span><span data-vi>2. Tìm 7 lỗi</span></a>
+    <a href="#tu-cham"><span data-en>3. Auto-grade & overlay</span><span data-vi>3. Tự chấm & chồng hình</span></a>
+  </nav>
+
+  <!-- SECTION 1: TUNE -->
+  <section class="san" id="keo-thu">
+    <h2>
+      <span data-en>1. Tune motion decisions</span>
+      <span data-vi>1. Kéo thử thông số chuyển động</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Drag the sliders and press Play to feel the difference between a noisy 100-clicks-a-day tool and a calm one.</span>
+      <span data-vi>Kéo các thanh trượt rồi bấm Chạy thử để cảm nhận sự khác nhau giữa công cụ ồn ào và công cụ êm mắt khi bấm trăm lần mỗi ngày.</span>
+    </p>
+
+    <div class="ctrl-grid">
+      <label>
+        <span class="ctrl-row">
+          <span><span data-en>Checkbox duration</span><span data-vi>Thời lượng ô đánh dấu</span></span>
+          <span class="so" id="val-check">90 ms</span>
+        </span>
+        <input type="range" id="in-check" min="0" max="500" step="10" value="90">
+      </label>
+
+      <label>
+        <span class="ctrl-row">
+          <span><span data-en>Detail panel travel</span><span data-vi>Quãng trượt khung chi tiết</span></span>
+          <span class="so" id="val-dist">12 px</span>
+        </span>
+        <input type="range" id="in-dist" min="0" max="120" step="2" value="12">
+      </label>
+
+      <label>
+        <span class="ctrl-row">
+          <span><span data-en>Detail panel duration</span><span data-vi>Thời lượng khung chi tiết</span></span>
+          <span class="so" id="val-dur">200 ms</span>
+        </span>
+        <input type="range" id="in-dur" min="0" max="700" step="10" value="200">
+      </label>
+
+      <label>
+        <span class="ctrl-row">
+          <span><span data-en>Start scale of panel</span><span data-vi>Độ thu nhỏ lúc mở khung</span></span>
+          <span class="so" id="val-scale">100%</span>
+        </span>
+        <input type="range" id="in-scale" min="80" max="100" step="1" value="100">
+      </label>
+
+      <label>
+        <span class="ctrl-row">
+          <span><span data-en>Reduced-motion fade</span><span data-vi>Mờ dần khi giảm động</span></span>
+          <span class="so" id="val-red">120 ms</span>
+        </span>
+        <input type="range" id="in-red" min="0" max="400" step="10" value="120">
+      </label>
+
+      <label>
+        <span><span data-en>Panel easing curve</span><span data-vi>Đường cong khung chi tiết</span></span>
+        <select id="in-curve">
+          <option value="cubic-bezier(0.22, 1, 0.36, 1)" selected>Smooth ease-out (0.22, 1, 0.36, 1)</option>
+          <option value="cubic-bezier(0.34, 1.56, 0.64, 1)">Overshoot bounce (0.34, 1.56, 0.64, 1)</option>
+          <option value="linear">Linear</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="chinh" id="btn-play">
+        <span data-en>Play motion</span>
+        <span data-vi>Chạy thử</span>
+      </button>
+      <button type="button" id="btn-loops" aria-pressed="false">
+        <span data-en>Decorative loops: Off</span>
+        <span data-vi>Vòng lặp trang trí: Tắt</span>
+      </button>
+      <button type="button" id="btn-sim-reduce" aria-pressed="false">
+        <span data-en>Simulate reduced motion: Off</span>
+        <span data-vi>Giả lập giảm động: Tắt</span>
+      </button>
+      <button type="button" id="btn-reset">
+        <span data-en>Reset to model</span>
+        <span data-vi>Về mẫu</span>
+      </button>
+    </div>
+
+    <div class="stage-wrap">
+      <div>
+        <div class="mini-desk" id="mini-desk">
+          <div class="mini-top">
+            <span class="mini-status"><span class="m-dot" aria-hidden="true"></span><span data-en>Accepting orders</span><span data-vi>Đang nhận đơn</span></span>
+            <span class="m-tag"><span data-en>3 pending</span><span data-vi>3 việc chờ</span></span>
+          </div>
+          <div class="mini-body">
+            <div class="m-row">
+              <button type="button" class="m-check" id="m-check" role="checkbox" aria-checked="false" aria-label="Toggle check">
+                <span class="m-check-box" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg>
+                </span>
+              </button>
+              <div>
+                <strong><span data-en>Confirm pre-order #418</span><span data-vi>Xác nhận đơn đặt trước #418</span></strong>
+              </div>
+            </div>
+            <div class="m-panel" id="m-panel">
+              <p class="m-panel-title"><span data-en>Order details</span><span data-vi>Chi tiết đơn #418</span></p>
+              <p class="m-panel-note"><span data-en>Wrap in brown kraft paper and include a short birthday card.</span><span data-vi>Gói bằng giấy nâu và kẹp thêm thiệp ngắn chúc sinh nhật.</span></p>
+            </div>
+          </div>
+          <div class="film-box">
+            <svg id="live-film" viewBox="0 0 360 54" aria-hidden="true"></svg>
+          </div>
+        </div>
+        <p class="metrics-line" id="metrics-line"></p>
+      </div>
+
+      <div>
+        <div id="diff-box" class="ket"></div>
+        <div class="code-head">
+          <strong><span data-en>Live CSS</span><span data-vi>Mã CSS đang áp dụng</span></strong>
+          <button type="button" id="btn-copy">
+            <span data-en>Copy CSS</span>
+            <span data-vi>Chép mã</span>
+          </button>
+        </div>
+        <pre><code id="live-css"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SPOT 7 FLAWS -->
+  <section class="san" id="tim-loi">
+    <h2>
+      <span data-en>2. Spot the 7 flaws in the ugly version</span>
+      <span data-vi>2. Tìm 7 lỗi ở phiên bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click directly on each element below that hurts comfort or wastes time. You can also open the full page separately.</span>
+      <span data-vi>Bấm trực tiếp vào từng chỗ gây mỏi mắt hoặc làm chậm tay ở bản dưới đây. Bạn cũng có thể mở riêng cả trang xấu.</span>
+    </p>
+    <div class="btn-row">
+      <button type="button" id="btn-hint">
+        <span data-en>Hint (highlight one)</span>
+        <span data-vi>Gợi ý (khoanh một chỗ)</span>
+      </button>
+      <a class="tool-link" href="ttg-4-7-khi-nao-khong-dong/xau.html" target="_blank" rel="noopener">
+        <span data-en>Open full ugly page</span>
+        <span data-vi>Mở trọn trang bản xấu</span>
+      </a>
+      <span class="so count-pill" id="flaw-count">0 / 7</span>
+    </div>
+
+    <div data-xau id="xau-stage">
+      <div class="x-head">
+        <div>
+          <strong><span data-en>Daily Task Desk · Co May Bookshop</span><span data-vi>Hộp việc hôm nay · Tiệm Sách Cỏ Mây</span></strong>
+          <span class="x-badges" data-loi="1" tabindex="0">
+            <span class="x-status"><span class="x-dot" aria-hidden="true"></span><span data-en>Accepting orders</span><span data-vi>Đang nhận đơn</span></span>
+            <span class="x-tag"><span data-en>3 pending</span><span data-vi>3 việc chờ</span></span>
+          </span>
+        </div>
+        <div>
+          <button type="button" id="x-reduce" aria-pressed="false" data-loi="6"><span data-en>Reduce motion</span><span data-vi>Giảm động</span></button>
+        </div>
+      </div>
+
+      <div class="x-tabs" data-loi="2" tabindex="0">
+        <button type="button" class="x-tab on"><span data-en>All (5)</span><span data-vi>Tất cả (5)</span></button>
+        <button type="button" class="x-tab"><span data-en>Pending (3)</span><span data-vi>Chờ xử lý (3)</span></button>
+        <button type="button" class="x-tab"><span data-en>Done (2)</span><span data-vi>Đã xong (2)</span></button>
+      </div>
+
+      <div class="x-board">
+        <div class="x-list">
+          <div class="x-row" data-order="0">
+            <button type="button" class="x-cb" data-loi="3" role="checkbox" aria-checked="true" aria-label="Checkbox"><span class="x-cb-box" aria-hidden="true">✓</span></button>
+            <span><span data-en>Confirm pre-order #418 ("Monsoon Over Old Street")</span><span data-vi>Xác nhận đơn đặt trước cuốn "Gió mùa qua phố cũ"</span></span>
+          </div>
+          <div class="x-row" data-order="1" data-loi="4" tabindex="0">
+            <span><span data-en>Send receipt to Minh Khue (3 books) · Order #415</span><span data-vi>Gửi biên nhận cho chị Minh Khuê (3 cuốn) · Đơn #415</span></span>
+          </div>
+        </div>
+        <div class="x-panel is-open" id="x-panel" data-loi="5" tabindex="0">
+          <strong id="x-panel-title"><span data-en>Order #418 · Detail panel</span><span data-vi>Đơn #418 · Chi tiết đơn</span></strong>
+          <p class="phu x-panel-note" id="x-panel-note"><span data-en>Wrap in brown kraft paper and include a short birthday card for Tran Gia Huy.</span><span data-vi>Khách nhờ gói bằng giấy nâu, kẹp thêm tấm thiệp ngắn chúc sinh nhật cho Trần Gia Huy.</span></p>
+          <button type="button" class="x-cta" data-loi="7"><span data-en>Mark done</span><span data-vi>Đánh dấu xong</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="flaw-feedback" class="ket" hidden></div>
+    <ul class="found-list" id="found-list"></ul>
+  </section>
+
+  <!-- SECTION 3: AUTO-GRADER & OVERLAY -->
+  <section class="san" id="tu-cham">
+    <h2>
+      <span data-en>3. Auto-grade your file and compare overlay</span>
+      <span data-vi>3. Tự chấm mã của bạn và chồng hình so mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file (with CSS and JavaScript). The grader runs inside an isolated sandbox and measures real transitions, animations, prefers-reduced-motion rules, and JS guards.</span>
+      <span data-vi>Dán toàn bộ tệp HTML của bạn (gồm cả CSS và JavaScript). Máy chấm chạy trong khung cách ly, đo thật các luật transition, animation, prefers-reduced-motion và lớp chặn JavaScript.</span>
+    </p>
+
+    <div class="btn-row">
+      <button type="button" class="chinh" id="btn-grade">
+        <span data-en>Grade my code</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button type="button" id="btn-paste-sol">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button type="button" id="btn-paste-ugly">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+    </div>
+
+    <label for="code-in" class="phu field-label">
+      <span data-en>Your HTML + CSS + JS code</span>
+      <span data-vi>Mã HTML + CSS + JS của bạn</span>
+    </label>
+    <textarea id="code-in" class="ma-dan" spellcheck="false" placeholder="<!doctype html>..."></textarea>
+
+    <div id="grade-summary" class="ket" hidden></div>
+    <ul id="grade-list" class="grade-list"></ul>
+
+    <iframe id="grade-frame" sandbox="allow-scripts" aria-hidden="true" tabindex="-1" title="Grading sandbox"></iframe>
+
+    <h3>
+      <span data-en>Visual overlay: your page over the model</span>
+      <span data-vi>Chồng hình: bản của bạn trên mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label>
+        <span>
+          <span data-en>Your page opacity</span>
+          <span data-vi>Độ trong suốt bản của bạn</span>
+          <span class="so" id="val-opacity">50%</span>
+        </span>
+        <input type="range" id="in-opacity" min="0" max="100" value="50">
+      </label>
+    </div>
+    <div class="overlay-box">
+      <iframe id="overlay-model" src="ttg-4-7-khi-nao-khong-dong/mau.html" title="Model reference"></iframe>
+      <iframe id="overlay-user" sandbox="allow-scripts" title="Your submission overlay"></iframe>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const MODEL = {
+    check: 90,
+    dist: 12,
+    dur: 200,
+    scale: 100,
+    red: 120,
+    curve: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    loops: false,
+    simReduce: false
+  };
+
+  const state = { ...MODEL };
+  let playTimer = null;
+
+  const fmt = (n, d = 1) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+  const fmtInt = (n) => new Intl.NumberFormat(UX.lang === 'vi' ? 'vi-VN' : 'en-US').format(n);
+
+  const elCheck = UX.$('#in-check');
+  const elDist = UX.$('#in-dist');
+  const elDur = UX.$('#in-dur');
+  const elScale = UX.$('#in-scale');
+  const elRed = UX.$('#in-red');
+  const elCurve = UX.$('#in-curve');
+  const btnLoops = UX.$('#btn-loops');
+  const btnSimRed = UX.$('#btn-sim-reduce');
+  const miniDesk = UX.$('#mini-desk');
+  const mCheck = UX.$('#m-check');
+  const mCheckBox = UX.$('#m-check .m-check-box');
+  const mPanel = UX.$('#m-panel');
+
+  function buildCss() {
+    const scaleVal = (state.scale / 100).toFixed(2);
+    const loopRule = state.loops
+      ? '.live-dot { animation: pulse-ring 1.6s ease-in-out infinite; }\n.new-tag { animation: bob-tag 2.2s ease-in-out infinite; }'
+      : '.live-dot,\n.new-tag {\n  animation: none;\n}';
+    const panelTf = state.scale < 100
+      ? `translateX(${state.dist}px) scale(${scaleVal})`
+      : `translateX(${state.dist}px)`;
+    return `${loopRule}
+
+.check-btn,
+.tab-btn {
+  transition-property: background-color, border-color, color;
+  transition-duration: ${state.check}ms;
+  transition-timing-function: ease-out;
+}
+
+.detail-panel {
+  transform: ${panelTf};
+  transition-property: transform, opacity;
+  transition-duration: ${state.dur}ms;
+  transition-timing-function: ${state.curve};
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-panel {
+    transform: none;
+    transition-property: opacity;
+    transition-duration: ${state.red}ms;
+  }
+  .check-btn,
+  .tab-btn,
+  .task-row {
+    transition-duration: 0.01ms;
+  }
+}`;
+  }
+
+  function drawLiveFilm() {
+    const svg = UX.$('#live-film');
+    const reduced = state.simReduce;
+    const dist = reduced ? 0 : state.dist;
+    const scale = reduced ? 1 : state.scale / 100;
+    const overshoot = !reduced && state.curve.includes('1.56');
+    const warn = (!reduced && (dist > 24 || scale < 0.99 || overshoot || state.dur > 280)) || state.loops;
+    const col = warn ? 'var(--canh)' : 'var(--nhan)';
+    const stopX = 278;
+
+    let out = `<line x1="${stopX + 26}" y1="6" x2="${stopX + 26}" y2="48" stroke="var(--ke)" stroke-width="1.5"/>`;
+    if (reduced || dist === 0) {
+      out += `<rect x="166" y="12" width="28" height="28" rx="6" fill="${col}" opacity="0.22"/>`;
+      out += `<rect x="166" y="12" width="28" height="28" rx="6" fill="${col}" opacity="0.55"/>`;
+      out += `<rect x="166" y="12" width="28" height="28" rx="6" fill="${col}"/>`;
+      out += `<line x1="60" y1="26" x2="146" y2="26" stroke="var(--ke)" stroke-dasharray="4 4"/>`;
+      out += `<line x1="214" y1="26" x2="300" y2="26" stroke="var(--ke)" stroke-dasharray="4 4"/>`;
+    } else {
+      const span = Math.min(220, dist * 1.85);
+      const steps = [0, 0.36, 0.65, 0.86, 1];
+      steps.forEach((p, idx) => {
+        const extra = overshoot && idx === 3 ? 16 : 0;
+        const x = stopX - span * (1 - p) + extra;
+        const s = scale + (1 - scale) * p;
+        const w = 26 * s;
+        const y = 26 - w / 2;
+        const op = [0.15, 0.30, 0.50, 0.74, 1][idx];
+        out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${w.toFixed(1)}" rx="5" fill="${col}" opacity="${op}"/>`;
+      });
+      const arrowStart = Math.max(12, stopX - span - 24);
+      const arrowEnd = Math.max(arrowStart + 24, stopX - 6);
+      out += `<path d="M${arrowStart.toFixed(1)} 47 H${arrowEnd.toFixed(1)} M${(arrowEnd - 6).toFixed(1)} 43 L${arrowEnd.toFixed(1)} 47 L${(arrowEnd - 6).toFixed(1)} 51" fill="none" stroke="${col}" stroke-width="1.6"/>`;
+    }
+    svg.innerHTML = out;
+  }
+
+  function renderTune() {
+    UX.$('#val-check').textContent = `${fmtInt(state.check)} ms`;
+    UX.$('#val-dist').textContent = `${fmtInt(state.dist)} px`;
+    UX.$('#val-dur').textContent = `${fmtInt(state.dur)} ms`;
+    UX.$('#val-scale').textContent = `${fmtInt(state.scale)}%`;
+    UX.$('#val-red').textContent = `${fmtInt(state.red)} ms`;
+
+    btnLoops.setAttribute('aria-pressed', String(state.loops));
+    btnLoops.textContent = UX.t(
+      `Decorative loops: ${state.loops ? 'On' : 'Off'}`,
+      `Vòng lặp trang trí: ${state.loops ? 'Bật' : 'Tắt'}`
+    );
+    btnSimRed.setAttribute('aria-pressed', String(state.simReduce));
+    btnSimRed.textContent = UX.t(
+      `Simulate reduced motion: ${state.simReduce ? 'On' : 'Off'}`,
+      `Giả lập giảm động: ${state.simReduce ? 'Bật' : 'Tắt'}`
+    );
+
+    const sysReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    miniDesk.classList.toggle('has-loops', state.loops && !state.simReduce && !sysReduce);
+
+    const checkDur = state.simReduce ? '0.01ms' : `${state.check}ms`;
+    mCheckBox.style.transition = `background-color ${checkDur} ease-out, border-color ${checkDur} ease-out, color ${checkDur} ease-out`;
+
+    if (state.simReduce) {
+      mPanel.style.transition = `opacity ${state.red}ms ease-out`;
+    } else {
+      mPanel.style.transition = `transform ${state.dur}ms ${state.curve}, opacity ${state.dur}ms ease-out`;
+    }
+
+    UX.$('#live-css').textContent = buildCss();
+    drawLiveFilm();
+
+    const wait100 = (state.check * 100) / 1000;
+    const waitModel = (MODEL.check * 100) / 1000;
+    UX.$('#metrics-line').textContent = UX.t(
+      `Cumulative in-flight animation across 100 clicks: ${fmt(wait100, 1)} s (model: ${fmt(waitModel, 1)} s).`,
+      `Cộng dồn thời gian hiệu ứng còn chạy qua 100 lần tích: ${fmt(wait100, 1)} giây (mẫu: ${fmt(waitModel, 1)} giây).`
+    );
+
+    const diffs = [];
+    if (state.check !== MODEL.check) {
+      const d = state.check - MODEL.check;
+      diffs.push(UX.t(
+        `Checkbox duration: ${d > 0 ? '+' : ''}${d} ms from model (${MODEL.check} ms).`,
+        `Thời lượng ô đánh dấu: lệch ${d > 0 ? '+' : ''}${d} ms so với mẫu (${MODEL.check} ms).`
+      ));
+    }
+    if (state.dist !== MODEL.dist) {
+      const d = state.dist - MODEL.dist;
+      diffs.push(UX.t(
+        `Panel travel: ${d > 0 ? '+' : ''}${d} px from model (${MODEL.dist} px).`,
+        `Quãng trượt khung chi tiết: lệch ${d > 0 ? '+' : ''}${d} px so với mẫu (${MODEL.dist} px).`
+      ));
+    }
+    if (state.dur !== MODEL.dur) {
+      const d = state.dur - MODEL.dur;
+      diffs.push(UX.t(
+        `Panel duration: ${d > 0 ? '+' : ''}${d} ms from model (${MODEL.dur} ms).`,
+        `Thời lượng khung chi tiết: lệch ${d > 0 ? '+' : ''}${d} ms so với mẫu (${MODEL.dur} ms).`
+      ));
+    }
+    if (state.scale !== MODEL.scale) {
+      const d = state.scale - MODEL.scale;
+      diffs.push(UX.t(
+        `Panel start scale: ${d}% from model (100%, no zoom).`,
+        `Độ thu nhỏ lúc mở: lệch ${d}% so với mẫu (100%, không thu phóng).`
+      ));
+    }
+    if (state.red !== MODEL.red) {
+      const d = state.red - MODEL.red;
+      diffs.push(UX.t(
+        `Reduced-motion fade: ${d > 0 ? '+' : ''}${d} ms from model (${MODEL.red} ms).`,
+        `Mờ dần khi giảm động: lệch ${d > 0 ? '+' : ''}${d} ms so với mẫu (${MODEL.red} ms).`
+      ));
+    }
+    if (state.curve !== MODEL.curve) {
+      diffs.push(UX.t('Easing curve differs from the model smooth ease-out.', 'Đường cong khác đường cong ease-out mượt của mẫu.'));
+    }
+    if (state.loops) {
+      diffs.push(UX.t('Decorative loops are turned on (model turns them off).', 'Vòng lặp trang trí đang bật (mẫu tắt hẳn).'));
+    }
+
+    const diffBox = UX.$('#diff-box');
+    if (!diffs.length) {
+      diffBox.className = 'ket';
+      diffBox.textContent = UX.t('All parameters match the model.', 'Mọi thông số đang khớp đúng với mẫu.');
+    } else {
+      diffBox.className = 'ket luu-y';
+      diffBox.innerHTML = `<strong>${UX.t('Differs from model:', 'Đang lệch mẫu:')}</strong><ul class="diff-list">${diffs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    }
+  }
+
+  function playPreview() {
+    clearTimeout(playTimer);
+    const nextChecked = mCheck.getAttribute('aria-checked') !== 'true';
+    mCheck.setAttribute('aria-checked', String(nextChecked));
+
+    const sysReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = state.simReduce || sysReduce;
+
+    mPanel.style.transition = 'none';
+    mPanel.style.opacity = '0';
+    mPanel.style.transform = reduced
+      ? 'none'
+      : `translateX(${state.dist}px) scale(${(state.scale / 100).toFixed(2)})`;
+    void mPanel.offsetWidth;
+
+    mPanel.style.transition = reduced
+      ? `opacity ${state.red}ms ease-out`
+      : `transform ${state.dur}ms ${state.curve}, opacity ${state.dur}ms ease-out`;
+
+    playTimer = setTimeout(() => {
+      mPanel.style.opacity = '1';
+      mPanel.style.transform = 'translateX(0) scale(1)';
+    }, 30);
+  }
+
+  elCheck.addEventListener('input', () => { state.check = Number(elCheck.value); renderTune(); });
+  elDist.addEventListener('input', () => { state.dist = Number(elDist.value); renderTune(); });
+  elDur.addEventListener('input', () => { state.dur = Number(elDur.value); renderTune(); });
+  elScale.addEventListener('input', () => { state.scale = Number(elScale.value); renderTune(); });
+  elRed.addEventListener('input', () => { state.red = Number(elRed.value); renderTune(); });
+  elCurve.addEventListener('change', () => { state.curve = elCurve.value; renderTune(); });
+  btnLoops.addEventListener('click', () => { state.loops = !state.loops; renderTune(); });
+  btnSimRed.addEventListener('click', () => { state.simReduce = !state.simReduce; renderTune(); });
+  UX.$('#btn-play').addEventListener('click', playPreview);
+  mCheck.addEventListener('click', () => {
+    const next = mCheck.getAttribute('aria-checked') !== 'true';
+    mCheck.setAttribute('aria-checked', String(next));
+  });
+  UX.$('#btn-reset').addEventListener('click', () => {
+    Object.assign(state, MODEL);
+    elCheck.value = MODEL.check;
+    elDist.value = MODEL.dist;
+    elDur.value = MODEL.dur;
+    elScale.value = MODEL.scale;
+    elRed.value = MODEL.red;
+    elCurve.value = MODEL.curve;
+    renderTune();
+  });
+  UX.$('#btn-copy').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    try { await navigator.clipboard.writeText(buildCss()); } catch {}
+    btn.textContent = UX.t('Copied', 'Đã chép');
+    setTimeout(() => { btn.textContent = UX.t('Copy CSS', 'Chép mã'); }, 1200);
+  });
+
+  // SECTION 2: SPOT 7 FLAWS
+  const FLAWS = {
+    1: {
+      en: ['Pulsing dot and bobbing badge', 'A pulsing status dot and bobbing counter pull your eyes away while reading.', 'Turn off both infinite animations with animation: none.'],
+      vi: ['Chấm trạng thái phập phồng và nhãn nhấp nhô', 'Chấm tròn và nhãn cứ cử động vô hạn kéo mắt bạn ra khỏi danh sách việc.', 'Tắt cả hai vòng lặp bằng animation: none.']
+    },
+    2: {
+      en: ['Slow bouncing filter tabs', 'A 480 ms overshoot lift slows down a filter you switch dozens of times a day.', 'Keep color-only transition under 100 ms and set transform: none.'] ,
+      vi: ['Thẻ lọc nảy chậm gần nửa giây', 'Đợi 480 ms cho thẻ lọc bật lên khiến thao tác lặp lại trong ngày thấy ì ạch.', 'Chỉ đổi màu dưới 100 ms và bỏ transform bằng transform: none.']
+    },
+    3: {
+      en: ['Spinning 100x-a-day checkbox', 'Rotating 180 deg and scaling on every check turns routine work into visual fatigue.', 'Switch to a crisp 90 ms color fill with transform: none.'] ,
+      vi: ['Ô đánh dấu xoay 180 độ mỗi lần tích', 'Xoay và phình to ở nút bấm trăm lần mỗi ngày làm mỏi mắt và chậm tay.', 'Rút về đổi màu gọn 90 ms và bỏ phép xoay bằng transform: none.']
+    },
+    4: {
+      en: ['Jumping rows with heavy hover shadow', 'Lifting every row 5 px with a dark shadow makes scanning the list feel shaky.', 'Use a quiet background tint and remove transform and box-shadow on hover.'] ,
+      vi: ['Hàng việc nhảy lên kèm bóng dày khi rê chuột', 'Cả danh sách cứ nhấp nhô khi bạn lướt chuột qua làm mắt khó dò hàng.', 'Chỉ đổi nền nhẹ, đặt transform: none và box-shadow: none khi hover.']
+    },
+    5: {
+      en: ['Long zooming detail panel (vestibular trigger)', 'Flying 120 px with scale(0.82) and overshoot can trigger dizziness for motion-sensitive users.', 'Trim travel to 12 px, remove scale, and use a 200 ms ease-out curve.'] ,
+      vi: ['Khung chi tiết bay xa kèm thu phóng', 'Trượt 120 px kết hợp scale(0.82) và giật lùi rất dễ làm người nhạy chuyển động chóng mặt.', 'Thu ngắn còn 12 px, bỏ thu phóng và dùng ease-out 200 ms.']
+    },
+    6: {
+      en: ['Missing prefers-reduced-motion rule', 'The button toggles visually, yet the page ignores the operating system reduced-motion setting.', 'Add @media (prefers-reduced-motion: reduce) to replace travel with a gentle fade.'] ,
+      vi: ['Bỏ quên luật prefers-reduced-motion', 'Nút giảm động có mặt nhưng trang không hề có luật CSS tôn trọng cài đặt của hệ điều hành.', 'Thêm @media (prefers-reduced-motion: reduce) để đổi trượt thành mờ dần tại chỗ.']
+    },
+    7: {
+      en: ['Pulsing low-contrast primary button', 'A nonstop pulsing CTA begs for attention like an ad and fails AA contrast (2.28:1).', 'Stop the pulse loop and use a calm high-contrast accent color.'] ,
+      vi: ['Nút chính nhấp nháy liên tục và kém tương phản', 'Nút phập phồng mãi như quảng cáo, lại dùng nền xanh chói chữ trắng chỉ đạt 2,28 lần (trượt AA).', 'Tắt vòng lặp nhấp nháy và dùng màu nhấn đủ tương phản AA.']
+    }
+  };
+
+  const found = new Set();
+  const xauStage = UX.$('#xau-stage');
+  const flawCount = UX.$('#flaw-count');
+  const flawFeedback = UX.$('#flaw-feedback');
+  const foundList = UX.$('#found-list');
+
+  function renderFoundList() {
+    flawCount.textContent = `${found.size} / 7`;
+    foundList.innerHTML = [...found].sort((a, b) => a - b).map((id) => {
+      const [name, why, fix] = FLAWS[id][UX.lang];
+      return `<li class="found-item"><strong>#${id} · ${name}</strong>${why} ${fix}</li>`;
+    }).join('');
+  }
+
+  function pickFlaw(target) {
+    const el = target.closest('[data-loi]');
+    if (!el || !xauStage.contains(el)) return;
+    const id = Number(el.dataset.loi);
+    el.classList.remove('goi-y');
+    el.classList.add('da-tim');
+    found.add(id);
+    const [name, why, fix] = FLAWS[id][UX.lang];
+    flawFeedback.hidden = false;
+    flawFeedback.className = 'ket';
+    flawFeedback.innerHTML = `<strong>#${id} · ${name}</strong> ${why} ${fix}`;
+    renderFoundList();
+  }
+
+  const xPanel = UX.$('#x-panel');
+  const xOrders = [
+    {
+      enTitle: 'Order #418 · Detail panel',
+      viTitle: 'Đơn #418 · Chi tiết đơn',
+      enNote: 'Wrap in brown kraft paper and include a short birthday card for Tran Gia Huy.',
+      viNote: 'Khách nhờ gói bằng giấy nâu, kẹp thêm tấm thiệp ngắn chúc sinh nhật cho Trần Gia Huy.'
+    },
+    {
+      enTitle: 'Order #415 · Detail panel',
+      viTitle: 'Đơn #415 · Chi tiết đơn',
+      enNote: 'Email the PDF receipt to Le Minh Khue and write the order number on the envelope.',
+      viNote: 'Gửi bản PDF biên nhận cho Lê Minh Khuê và ghi rõ mã đơn trên phong bì.'
+    }
+  ];
+  let xOrderIdx = 0;
+  let xPanelTimer = null;
+
+  function replayUglyPanel(orderIdx) {
+    if (typeof orderIdx === 'number') xOrderIdx = orderIdx;
+    const item = xOrders[xOrderIdx];
+    const tEl = UX.$('#x-panel-title');
+    const nEl = UX.$('#x-panel-note');
+    if (tEl) tEl.innerHTML = `<span data-en>${item.enTitle}</span><span data-vi>${item.viTitle}</span>`;
+    if (nEl) nEl.innerHTML = `<span data-en>${item.enNote}</span><span data-vi>${item.viNote}</span>`;
+    clearTimeout(xPanelTimer);
+    xPanel.style.transition = 'none';
+    xPanel.classList.remove('is-open');
+    void xPanel.offsetWidth;
+    xPanel.style.transition = '';
+    void xPanel.offsetWidth;
+    xPanelTimer = setTimeout(() => xPanel.classList.add('is-open'), 20);
+  }
+
+  xauStage.addEventListener('click', (e) => {
+    const tab = e.target.closest('.x-tab');
+    if (tab) {
+      UX.$$('.x-tab', xauStage).forEach((b) => b.classList.toggle('on', b === tab));
+    }
+    const cb = e.target.closest('.x-cb');
+    if (cb) {
+      const next = cb.getAttribute('aria-checked') !== 'true';
+      cb.setAttribute('aria-checked', String(next));
+    }
+    const redBtn = e.target.closest('#x-reduce');
+    if (redBtn) {
+      const next = redBtn.getAttribute('aria-pressed') !== 'true';
+      redBtn.setAttribute('aria-pressed', String(next));
+    }
+    const row = e.target.closest('.x-row');
+    if (row && !cb) {
+      replayUglyPanel(Number(row.dataset.order || 0));
+    } else if (e.target.closest('#x-panel') && !e.target.closest('.x-cta')) {
+      replayUglyPanel((xOrderIdx + 1) % xOrders.length);
+    }
+    pickFlaw(e.target);
+  });
+  xauStage.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const el = e.target.closest('[data-loi]');
+      if (el) {
+        e.preventDefault();
+        if (el.id === 'x-panel') replayUglyPanel((xOrderIdx + 1) % xOrders.length);
+        pickFlaw(el);
+      }
+    }
+  });
+
+  UX.$('#btn-hint').addEventListener('click', () => {
+    UX.$$('[data-loi]', xauStage).forEach((el) => el.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) {
+        const el = xauStage.querySelector(`[data-loi="${i}"]`);
+        if (el) {
+          el.classList.add('goi-y');
+          el.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+        }
+        break;
+      }
+    }
+  });
+
+  // SECTION 3: AUTO-GRADER WITH SANDBOX ALLOW-SCRIPTS + POSTMESSAGE + TIMEOUT
+  const codeIn = UX.$('#code-in');
+  const gradeFrame = UX.$('#grade-frame');
+  const gradeSummary = UX.$('#grade-summary');
+  const gradeList = UX.$('#grade-list');
+  const overlayUser = UX.$('#overlay-user');
+  const inOpacity = UX.$('#in-opacity');
+  let activeToken = null;
+  let gradeTimeout = null;
+  let lastResults = null;
+
+  const FALLBACK_SOLUTION = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+.live-dot,.new-tag{animation:none;}
+.task-row{transition-property:background-color,border-color;transition-duration:100ms;}
+.task-row:hover{transform:none;box-shadow:none;}
+.check-btn,.tab-btn{min-height:44px;transition-property:background-color,border-color,color;transition-duration:90ms;transition-timing-function:ease-out;}
+.check-btn[aria-checked="true"],.tab-btn[aria-selected="true"]{transform:none;}
+.detail-panel{opacity:0;transform:translateX(12px);transition-property:transform,opacity;transition-duration:200ms;transition-timing-function:cubic-bezier(0.22,1,0.36,1);}
+.detail-panel.is-open{opacity:1;transform:translateX(0);}
+@media (prefers-reduced-motion: reduce){.detail-panel{transform:none;transition-property:opacity;transition-duration:120ms;}.check-btn,.tab-btn,.task-row{transition-duration:0.01ms;}}
+</style></head><body><main class="desk"><span class="live-dot"></span><span class="new-tag">3</span><button class="tab-btn" aria-selected="true">All</button><ul class="task-list"><li class="task-row"><button class="check-btn" aria-checked="true"></button></li></ul><aside class="detail-panel is-open"></aside></main><script id="bai-lam">
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+function canRunMotion(){ return !reducedMotionQuery.matches && !document.hidden; }
+window.canRunMotion = canRunMotion;
+document.addEventListener('visibilitychange', () => { if (!canRunMotion() && window.stopDemo) window.stopDemo(); });
+window.addEventListener('pagehide', () => { if (window.stopDemo) window.stopDemo(); });
+<\/script></body></html>`;
+
+  const FALLBACK_UGLY = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.live-dot,.new-tag{animation:bob 1.5s infinite;}
+.task-row{transition:all 420ms ease;}
+.task-row:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(0,0,0,0.2);}
+.check-btn,.tab-btn{min-height:44px;transition:all 460ms cubic-bezier(0.34,1.56,0.64,1);}
+.check-btn[aria-checked="true"]{transform:rotate(180deg) scale(1.18);}
+.tab-btn[aria-selected="true"]{transform:translateY(-5px);}
+.detail-panel{opacity:0;transform:translateX(120px) scale(0.82);transition:transform 680ms cubic-bezier(0.34,1.56,0.64,1),opacity 680ms ease;}
+.detail-panel.is-open{opacity:1;transform:translateX(0) scale(1);}
+</style></head><body><main class="desk"><span class="live-dot"></span><span class="new-tag">3</span><button class="tab-btn" aria-selected="true">All</button><ul class="task-list"><li class="task-row"><button class="check-btn" aria-checked="true"></button></li></ul><aside class="detail-panel is-open"></aside></main></body></html>`;
+
+  function buildProbeScript(token) {
+    return `<script data-probe="1">
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    function parseMs(val) {
+      var parts = String(val || '0s').split(',');
+      var max = 0;
+      for (var i = 0; i < parts.length; i++) {
+        var s = parts[i].trim();
+        var v = s.endsWith('ms') ? parseFloat(s) : (s.endsWith('s') ? parseFloat(s) * 1000 : 0);
+        if (v > max) max = v;
+      }
+      return Math.round(max * 100) / 100;
+    }
+    var userEl = document.getElementById('bai-lam');
+    var userJs = userEl ? userEl.textContent : Array.prototype.filter.call(document.scripts, function(s){ return !s.dataset.probe; }).map(function(s){ return s.textContent; }).join('\\n');
+    var dot = document.querySelector('.live-dot');
+    var tag = document.querySelector('.new-tag');
+    var cb = document.querySelector('.check-btn[aria-checked="true"]') || document.querySelector('.check-btn');
+    var tab = document.querySelector('.tab-btn[aria-selected="true"]') || document.querySelector('.tab-btn');
+    var row = document.querySelector('.task-row');
+    var panel = document.querySelector('.detail-panel');
+
+    // 1. Decorative loops
+    var dotAnim = dot ? getComputedStyle(dot).animationName : 'missing';
+    var tagAnim = tag ? getComputedStyle(tag).animationName : 'missing';
+    var c1 = dot && tag && dotAnim === 'none' && tagAnim === 'none';
+
+    // 2. Hover jump removed on .task-row:hover (overrides or absent hover lift both pass)
+    var hoverTransform = 'none', hoverTranslate = 'none', hoverShadow = 'none';
+    for (var si = 0; si < document.styleSheets.length; si++) {
+      var rules; try { rules = document.styleSheets[si].cssRules; } catch (e) { continue; }
+      for (var ri = 0; ri < rules.length; ri++) {
+        var r = rules[ri];
+        if (r.type === 1 && r.selectorText && /\\.task-row:hover\\b/.test(r.selectorText) && !/\\.is-before/.test(r.selectorText)) {
+          if (r.style.transform) hoverTransform = r.style.transform;
+          if (r.style.translate) hoverTranslate = r.style.translate;
+          if (r.style.boxShadow) hoverShadow = r.style.boxShadow;
+        }
+      }
+    }
+    var c2 = !!row && hoverTransform === 'none' && hoverTranslate === 'none' && hoverShadow === 'none';
+
+    // 3. 100x/day controls fast & color-only
+    var cbStyle = cb ? getComputedStyle(cb) : null;
+    var tabStyle = tab ? getComputedStyle(tab) : null;
+    var rowStyle = row ? getComputedStyle(row) : null;
+    var cbDur = cbStyle ? parseMs(cbStyle.transitionDuration) : 999;
+    var tabDur = tabStyle ? parseMs(tabStyle.transitionDuration) : 999;
+    var rowDur = rowStyle ? parseMs(rowStyle.transitionDuration) : 999;
+    var cbProp = cbStyle ? cbStyle.transitionProperty : '';
+    var tabProp = tabStyle ? tabStyle.transitionProperty : '';
+    var rowProp = rowStyle ? rowStyle.transitionProperty : '';
+    var badProp = /\\b(all|transform|translate|scale|rotate)\\b/.test(cbProp + ' ' + tabProp + ' ' + rowProp);
+    var c3 = cb && tab && row && cbDur <= 120 && tabDur <= 120 && rowDur <= 140 && !badProp;
+
+    // 4. Active checkbox & tab do not spin/jump
+    function isStill(st) {
+      if (!st) return false;
+      var tfOk = st.transform === 'none';
+      var trOk = !st.translate || st.translate === 'none';
+      var scOk = !st.scale || st.scale === 'none';
+      var roOk = !st.rotate || st.rotate === 'none';
+      return tfOk && trOk && scOk && roOk;
+    }
+    var cbTf = cbStyle ? cbStyle.transform : 'missing';
+    var tabTf = tabStyle ? tabStyle.transform : 'missing';
+    var c4 = cb && tab && isStill(cbStyle) && isStill(tabStyle);
+
+    // 5. Detail panel short glide, no zoom, smooth ease-out
+    var pDist = 999, pScale = 0, pDur = 999, pCurve = '', pOvershoot = false, pLinear = false;
+    var osReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (panel) {
+      if (osReduce) {
+        var rTx = 0, rTy = 0, rSx = 1, rSy = 1, sawMove = false;
+        for (var si5 = 0; si5 < document.styleSheets.length; si5++) {
+          var r5; try { r5 = document.styleSheets[si5].cssRules; } catch (e) { continue; }
+          for (var ri5 = 0; ri5 < r5.length; ri5++) {
+            var rr = r5[ri5];
+            if (rr.type === 1 && rr.selectorText && /^\\.detail-panel$/.test(rr.selectorText.trim())) {
+              if (rr.style.transform) {
+                sawMove = true;
+                var txm = rr.style.transform.match(/translateX\\((-?[\\d.]+)px\\)/);
+                var tym = rr.style.transform.match(/translateY\\((-?[\\d.]+)px\\)/);
+                rTx = txm ? parseFloat(txm[1]) : 0;
+                rTy = tym ? parseFloat(tym[1]) : 0;
+                var scm = rr.style.transform.match(/scale\\(([\\d.]+)\\)/);
+                rSx = scm ? parseFloat(scm[1]) : 1;
+                rSy = rSx;
+              }
+              if (rr.style.translate && rr.style.translate !== 'none') {
+                sawMove = true;
+                var trp = rr.style.translate.split(/\\s+/);
+                rTx += parseFloat(trp[0]) || 0;
+                rTy += parseFloat(trp[1]) || 0;
+              }
+              if (rr.style.scale && rr.style.scale !== 'none') {
+                var scp = rr.style.scale.split(/\\s+/);
+                var sv1 = parseFloat(scp[0]) || 1;
+                var sv2 = scp[1] !== undefined ? (parseFloat(scp[1]) || 1) : sv1;
+                rSx *= sv1;
+                rSy *= sv2;
+              }
+              if (rr.style.transitionDuration) pDur = parseMs(rr.style.transitionDuration);
+              if (rr.style.transitionTimingFunction) pCurve = rr.style.transitionTimingFunction;
+            }
+          }
+        }
+        if (sawMove) {
+          pDist = Math.round(Math.hypot(rTx, rTy) * 10) / 10;
+          pScale = Math.round((Math.abs(rSx - 1) >= Math.abs(rSy - 1) ? rSx : rSy) * 100) / 100;
+        }
+      } else {
+        var wasOpen = panel.classList.contains('is-open');
+        var prevTrans = panel.style.transition;
+        panel.style.transition = 'none';
+        panel.classList.remove('is-open');
+        void panel.offsetWidth;
+        var ps = getComputedStyle(panel);
+        var mat = new DOMMatrixReadOnly(ps.transform === 'none' ? undefined : ps.transform);
+        var tx = mat.m41, ty = mat.m42;
+        if (ps.translate && ps.translate !== 'none') {
+          var tp = ps.translate.split(/\\s+/);
+          tx += parseFloat(tp[0]) || 0;
+          ty += parseFloat(tp[1]) || 0;
+        }
+        var sx = Math.hypot(mat.a, mat.b);
+        var sy = Math.hypot(mat.c, mat.d);
+        if (ps.scale && ps.scale !== 'none') {
+          var sp = ps.scale.split(/\\s+/);
+          var s1 = parseFloat(sp[0]) || 1;
+          var s2 = sp[1] !== undefined ? (parseFloat(sp[1]) || 1) : s1;
+          sx *= s1;
+          sy *= s2;
+        }
+        pDist = Math.round(Math.hypot(tx, ty) * 10) / 10;
+        pScale = (Math.abs(sx - 1) > 0.01 || Math.abs(sy - 1) > 0.01)
+          ? Math.round((Math.abs(sx - 1) >= Math.abs(sy - 1) ? sx : sy) * 100) / 100
+          : 1;
+        if (wasOpen) panel.classList.add('is-open');
+        void panel.offsetWidth;
+        panel.style.transition = prevTrans;
+        var psTr = getComputedStyle(panel);
+        pDur = parseMs(psTr.transitionDuration);
+        pCurve = psTr.transitionTimingFunction || '';
+      }
+      var cm = pCurve.match(/cubic-bezier\\(([^)]+)\\)/);
+      if (cm) {
+        var nums = cm[1].split(',').map(Number);
+        if (nums[1] > 1 || nums[3] > 1 || nums[1] < 0 || nums[3] < 0) pOvershoot = true;
+      }
+      if (/^linear\\b/.test(pCurve.trim())) pLinear = true;
+    }
+    var c5 = panel && pDist >= 4 && pDist <= 24 && Math.abs(pScale - 1) <= 0.01 && pDur >= 140 && pDur <= 280 && !pOvershoot && !pLinear;
+
+    // 6. @media (prefers-reduced-motion: reduce)
+    var redPanelNoTf = false, redPanelFade = false, redPanelDur = 999, redCtrlDur = 999;
+    for (var si2 = 0; si2 < document.styleSheets.length; si2++) {
+      var rules2; try { rules2 = document.styleSheets[si2].cssRules; } catch (e) { continue; }
+      for (var ri2 = 0; ri2 < rules2.length; ri2++) {
+        var mr = rules2[ri2];
+        if (mr.type === 4 && /prefers-reduced-motion\\s*:\\s*reduce/i.test(mr.conditionText || '')) {
+          for (var j = 0; j < mr.cssRules.length; j++) {
+            var ir = mr.cssRules[j];
+            var sel = ir.selectorText || '';
+            if (/\\.detail-panel/.test(sel)) {
+              if (ir.style.transform === 'none' || ir.style.translate === 'none') redPanelNoTf = true;
+              if (/opacity/.test(ir.style.transitionProperty || ir.style.transition || '')) redPanelFade = true;
+              if (ir.style.transitionDuration) {
+                var d = parseMs(ir.style.transitionDuration);
+                if (d <= 200) redPanelDur = d;
+              }
+            }
+            if (/check-btn|tab-btn|task-row|\\*/.test(sel) && ir.style.transitionDuration) {
+              var cd = parseMs(ir.style.transitionDuration);
+              if (cd < redCtrlDur) redCtrlDur = cd;
+            }
+          }
+        }
+      }
+    }
+    var c6 = redPanelNoTf && redPanelFade && redPanelDur <= 200 && redCtrlDur <= 10;
+
+    // 7. JS guard & cleanup
+    var hasFn = typeof window.canRunMotion === 'function';
+    var hasMatchMedia = /matchMedia\\s*\\([^)]*prefers-reduced-motion/.test(userJs);
+    var hasHidden = /document\\.hidden/.test(userJs);
+    var hasVis = /visibilitychange/.test(userJs);
+    var hasCleanup = /pagehide|beforeunload/.test(userJs);
+    var c7 = hasFn && hasMatchMedia && hasHidden && hasVis && hasCleanup;
+
+    // 8. Layout & tap targets
+    var overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
+    var tabH = tab ? Math.round(tab.getBoundingClientRect().height) : 0;
+    var c8 = !overflow && tabH >= 40;
+
+    window.parent.postMessage({
+      type: 'ttg47-grade',
+      token: ${JSON.stringify(token)},
+      checks: [
+        { id: 1, pass: !!c1, measured: dotAnim + ' / ' + tagAnim },
+        { id: 2, pass: !!c2, measured: (hoverTransform || 'unset') + ' / ' + (hoverShadow || 'unset') },
+        { id: 3, pass: !!c3, measured: cbDur + 'ms, ' + tabDur + 'ms, ' + rowDur + 'ms (' + cbProp + ')' },
+        { id: 4, pass: !!c4, measured: cbTf + ' / ' + tabTf },
+        { id: 5, pass: !!c5, measured: pDist + 'px, scale ' + pScale + ', ' + pDur + 'ms, ' + pCurve },
+        { id: 6, pass: !!c6, measured: (redPanelNoTf ? 'transform: none' : 'no transform: none') + ', fade ' + (redPanelDur < 999 ? redPanelDur + 'ms' : 'missing') + ', ctrl ' + (redCtrlDur < 999 ? redCtrlDur + 'ms' : 'missing') },
+        { id: 7, pass: !!c7, measured: [hasFn ? 'canRunMotion' : 'no fn', hasMatchMedia ? 'matchMedia' : 'no matchMedia', hasHidden ? 'document.hidden' : 'no hidden', hasVis ? 'visibilitychange' : 'no visibilitychange', hasCleanup ? 'pagehide' : 'no cleanup'].join(', ') },
+        { id: 8, pass: !!c8, measured: 'overflow=' + overflow + ', tabH=' + tabH + 'px' }
+      ]
+    }, '*');
+  }, 60);
+});
+<\/script>`;
+  }
+
+  const CHECK_META = {
+    1: {
+      en: ['Step 1: Decorative loops removed', 'Needs animation: none on .live-dot and .new-tag.'],
+      vi: ['Bước 1: Đã gỡ vòng lặp trang trí', 'Cần animation: none trên .live-dot và .new-tag.']
+    },
+    2: {
+      en: ['Step 1: No hover jump on task rows', 'Needs transform: none and box-shadow: none on .task-row:hover.'],
+      vi: ['Bước 1: Hàng việc không nhảy khi rê chuột', 'Cần transform: none và box-shadow: none trên .task-row:hover.']
+    },
+    3: {
+      en: ['Step 2: 100x-a-day controls fast and color-only', 'Needs .check-btn & .tab-btn <= 120 ms, .task-row <= 140 ms, no transform or all.'],
+      vi: ['Bước 2: Nút lặp trăm lần mỗi ngày nhanh và chỉ đổi màu', 'Cần .check-btn và .tab-btn <= 120 ms, .task-row <= 140 ms, không chuyển động transform hay all.']
+    },
+    4: {
+      en: ['Step 2: No spin or lift on active controls', 'Needs transform: none on checked .check-btn and selected .tab-btn.'],
+      vi: ['Bước 2: Không xoay hay bật nút khi đang chọn', 'Cần transform: none trên .check-btn[aria-checked="true"] và .tab-btn[aria-selected="true"].']
+    },
+    5: {
+      en: ['Step 3: Detail panel short glide without zoom', 'Needs 4–24 px travel, scale 1, 140–280 ms, smooth non-overshooting ease-out.'],
+      vi: ['Bước 3: Khung chi tiết trượt ngắn, không thu phóng', 'Cần quãng trượt 4–24 px, tỉ lệ 1, thời lượng 140–280 ms, đường cong ease-out không bật quá đà.']
+    },
+    6: {
+      en: ['Step 4: prefers-reduced-motion CSS guard', 'Needs @media (prefers-reduced-motion: reduce) with transform: none + opacity fade <= 200 ms on .detail-panel, and <= 10 ms on repeated controls.'],
+      vi: ['Bước 4: Luật CSS prefers-reduced-motion đầy đủ', 'Cần @media (prefers-reduced-motion: reduce) đặt transform: none + mờ dần opacity <= 200 ms cho .detail-panel, và <= 10 ms cho nút lặp lại.']
+    },
+    7: {
+      en: ['Step 5: JavaScript motion guard and cleanup', 'Needs window.canRunMotion checking matchMedia(prefers-reduced-motion) and document.hidden, plus visibilitychange and pagehide cleanup.'],
+      vi: ['Bước 5: Lớp chặn JavaScript và dọn hẹn giờ', 'Cần window.canRunMotion kiểm matchMedia(prefers-reduced-motion) và document.hidden, kèm sự kiện visibilitychange và pagehide.']
+    },
+    8: {
+      en: ['Layout & tap target baseline', 'Needs zero horizontal overflow and tab button height >= 40 px.'],
+      vi: ['Bố cục gọn và vùng bấm thoải mái', 'Cần không tràn ngang và chiều cao nút lọc từ 40 px trở lên.']
+    }
+  };
+
+  function renderGradeResults(checks) {
+    lastResults = checks;
+    const passed = checks.filter((c) => c.pass).length;
+    gradeSummary.hidden = false;
+    gradeSummary.className = passed === checks.length ? 'ket' : 'ket hong';
+    gradeSummary.textContent = UX.t(
+      `Passed ${passed} of ${checks.length} checks.`,
+      `Đạt ${passed} trên ${checks.length} tiêu chí.`
+    );
+    gradeList.innerHTML = checks.map((c) => {
+      const [title, need] = CHECK_META[c.id][UX.lang];
+      const badge = c.pass ? UX.t('Pass', 'Đạt') : UX.t('Fix', 'Cần sửa');
+      const mLabel = UX.t('Measured:', 'Đo được:');
+      return `<li class="grade-item ${c.pass ? '' : 'fail'}"><strong>[${badge}] ${title}</strong>${mLabel} <code>${c.measured}</code>. ${need}</li>`;
+    }).join('');
+  }
+
+  function runGrade() {
+    const src = codeIn.value.trim();
+    if (!src) return;
+    clearTimeout(gradeTimeout);
+    activeToken = String(Date.now()) + '-' + Math.random().toString(36).slice(2);
+    const probe = buildProbeScript(activeToken);
+    const wrapped = /<\/body>/i.test(src)
+      ? src.replace(/<\/body>/i, probe + '</body>')
+      : src + probe;
+
+    gradeSummary.hidden = false;
+    gradeSummary.className = 'ket luu-y';
+    gradeSummary.textContent = UX.t('Measuring inside sandbox...', 'Đang đo trong khung cách ly...');
+    gradeList.innerHTML = '';
+
+    gradeFrame.srcdoc = wrapped;
+    overlayUser.srcdoc = src;
+
+    gradeTimeout = setTimeout(() => {
+      activeToken = null;
+      gradeFrame.srcdoc = '';
+      gradeSummary.className = 'ket hong';
+      gradeSummary.textContent = UX.t(
+        'Timed out after 3.5 s. Check your JavaScript for an infinite loop.',
+        'Hết giờ sau 3,5 giây. Hãy kiểm tra xem JavaScript của bạn có vòng lặp vô hạn không.'
+      );
+    }, 3500);
+  }
+
+  window.addEventListener('message', (event) => {
+    if (event.source !== gradeFrame.contentWindow) return;
+    const data = event.data;
+    if (!data || data.type !== 'ttg47-grade' || data.token !== activeToken) return;
+    clearTimeout(gradeTimeout);
+    activeToken = null;
+    renderGradeResults(data.checks);
+  });
+
+  async function loadSample(path, fallback) {
+    try {
+      const res = await fetch(path);
+      if (res.ok) {
+        const text = await res.text();
+        if (text.includes('detail-panel')) return text;
+      }
+    } catch {}
+    return fallback;
+  }
+
+  UX.$('#btn-grade').addEventListener('click', runGrade);
+  UX.$('#btn-paste-sol').addEventListener('click', async () => {
+    codeIn.value = await loadSample('ttg-4-7-khi-nao-khong-dong/loi-giai.html', FALLBACK_SOLUTION);
+    runGrade();
+  });
+  UX.$('#btn-paste-ugly').addEventListener('click', async () => {
+    codeIn.value = await loadSample('ttg-4-7-khi-nao-khong-dong/xau.html', FALLBACK_UGLY);
+    runGrade();
+  });
+
+  inOpacity.addEventListener('input', () => {
+    const v = Number(inOpacity.value);
+    UX.$('#val-opacity').textContent = `${v}%`;
+    overlayUser.style.opacity = String(v / 100);
+  });
+
+  UX.khiDoiTieng(() => {
+    renderTune();
+    renderFoundList();
+    if (lastResults) renderGradeResults(lastResults);
+  });
+
+  renderTune();
+  renderFoundList();
+})();
+</script>
+</body>
+</html>

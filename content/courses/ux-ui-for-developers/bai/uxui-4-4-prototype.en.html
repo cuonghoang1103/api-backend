@@ -1,0 +1,251 @@
+<span class="eyebrow">Chapter 4 · Lesson 4.4</span>
+<h2>Interactive prototypes and sharing for feedback</h2>
+<p class="lead">After this lesson, you can wire Figma frames into flows with zero dead ends, make Smart Animate morph smoothly, map transitions to CSS, and share links that get focused feedback. Fixing four frames takes ten minutes, while rewriting React routes after a demo takes days.</p>
+
+<h3>1. The three-day rewrite a thirty-minute prototype prevents</h3>
+<p>You plan a study room booking flow, code routes, modals, and state in React for three days, and demo on Friday. Two minutes in, a teammate asks: "Why pick a date before seeing open rooms? Where is Cancel?" Zero compile errors, yet the flow is backwards.</p>
+<p>Static wireframes (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-1-phac-thao">4.1</a>) look fine side by side. Missing back buttons, dead ends, and trapped dialogs only show up when clicking screen by screen. An <strong>interactive prototype</strong> catches those flaws before coding, like walking through a cardboard mock-up of a house before pouring concrete.</p>
+
+<h3>2. Connecting screens: a prototype is a state graph</h3>
+<p>If you know <a href="/courses/react/learn?lessonSlug=rx-7-1-router">React Router</a>, you know Figma Prototype mode. Picture the flow as a subway map: each Frame (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-2-figma-co-ban">4.2</a>) is a station, and each wire is a one-way track with four parts:</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Trigger</span><span class="lz-t">input</span><span class="lz-d"><code>On click</code>, <code>While hovering</code>, <code>On drag</code>, or <code>After delay</code> (e.g. a toast closing after 2,000 ms).</span></div>
+<div class="lz-layer"><span class="lz-k">Action</span><span class="lz-t">effect</span><span class="lz-d"><code>Navigate to</code>, <code>Open overlay</code>, <code>Back</code>, <code>Close overlay</code>, or <code>Change to</code> (variants from <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-3-component">4.3</a>).</span></div>
+<div class="lz-layer"><span class="lz-k">Destination</span><span class="lz-t">target</span><span class="lz-d">Another top-level Frame, an overlay Frame, or a variant in the same component set.</span></div>
+<div class="lz-layer"><span class="lz-k">Animation</span><span class="lz-t">motion</span><span class="lz-d"><code>Instant</code>, <code>Dissolve</code>, <code>Move in</code>, <code>Slide in</code>, or <code>Smart Animate</code>, plus easing and duration.</span></div>
+</div>
+<p>In Figma, open the <strong>Prototype</strong> tab and drag a button edge handle to the destination Frame, then set those four parts. Add a <strong>Flow starting point</strong> on the entry Frame, then open <strong>Present</strong> or Preview to click through.</p>
+
+<p>Four graph rules keep testers moving:</p>
+<ul>
+<li><strong>Name each Flow starting point:</strong> label it <code>Book a room</code> instead of <code>Flow 1</code> and keep flows to 4 to 6 screens.</li>
+<li><strong>Zero dead ends and return exits:</strong> a station with only incoming tracks traps every rider. Every reachable screen needs an outgoing link, and screens after the start need Back, Close, or a return link.</li>
+<li><strong>Use Open overlay for dialogs instead of duplicating screens:</strong> an overlay works like a sticky note placed over a book page. Turning on "Close when clicking outside" lets testers peel it off on backdrop click.</li>
+<li><strong>Wire at least one error or empty state</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong">3.2</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">3.3</a>). Keep tap targets at least 44 by 44 px, while WCAG 2.2 2.5.8 AA sets a minimum floor of 24 by 24 CSS px.</li>
+</ul>
+
+<p>You can audit the flow graph in Node before sharing:</p>
+<pre><code class="language-javascript">function auditFlow(name, start, goal, screens) {
+  const dist = new Map([[start, 0]]), q = [start];
+  while (q.length) {
+    const cur = q.shift();
+    for (const e of screens[cur] ?? [])
+      if (!dist.has(e.to)) { dist.set(e.to, dist.get(cur) + 1); q.push(e.to); }
+  }
+  const all = Object.keys(screens);
+  const unreachable = all.filter((s) =&gt; !dist.has(s));
+  const deadEnds = all.filter((s) =&gt; dist.has(s) &amp;&amp; !(screens[s] ?? []).length);
+  const noReturn = all.filter((s) =&gt; s !== start &amp;&amp; dist.has(s) &amp;&amp; (screens[s] ?? []).length &amp;&amp;
+    !(screens[s] ?? []).some((e) =&gt; dist.get(e.to) &lt; dist.get(s)));
+  console.log(`${name}\n  screens: ${all.length} | reachable: ${dist.size}/${all.length} | min clicks to ${goal}: ${dist.get(goal) ?? 'unreachable'}`
+    + `\n  unreachable: ${unreachable.join(', ') || 'none'}`
+    + `\n  dead ends: ${deadEnds.join(', ') || 'none'}`
+    + `\n  no return: ${noReturn.join(', ') || 'none'}`);
+}
+const broken = {
+  Rooms: [{ to: 'Detail' }], Detail: [{ to: 'ConfirmOverlay' }],
+  ConfirmOverlay: [{ to: 'Done' }], Done: [], ErrorSlotTaken: [{ to: 'Detail' }],
+};
+const fixed = {
+  Rooms: [{ to: 'Detail' }],
+  Detail: [{ to: 'Rooms' }, { to: 'ConfirmOverlay' }, { to: 'ErrorSlotTaken' }],
+  ConfirmOverlay: [{ to: 'Detail' }, { to: 'Done' }],
+  Done: [{ to: 'Rooms' }], ErrorSlotTaken: [{ to: 'Detail' }],
+};
+auditFlow('Broken prototype (happy path only)', 'Rooms', 'Done', broken);
+auditFlow('Fixed prototype (back, dismiss, error recovery)', 'Rooms', 'Done', fixed);</code></pre>
+<p>Both versions reach <code>Done</code> in 3 clicks, yet the broken graph leaves <code>ErrorSlotTaken</code> unreachable, hits a dead end on <code>Done</code>, and misses return links on <code>Detail</code> and <code>ConfirmOverlay</code>. The fixed graph clears every warning, though you still test backdrop clicks in Present mode.</p>
+<p><strong>Now break it on purpose:</strong> delete <code>{ to: 'Rooms' }</code> from <code>Detail</code> in <code>fixed</code> and run <code>auditFlow</code> again. All five screens stay reachable, yet the no-return line flags <code>Detail</code> right away. Restore that edge once you see it.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: wiring only the happy path.</strong> One-way links without Back or Cancel trap reviewers on their first wrong click. Click backwards through the flow and check backdrop dismiss on every overlay.</p></div>
+
+<h3>3. Smart Animate: exact layer names replace guesswork</h3>
+<p><strong>Smart Animate</strong> scans both frames for layers with the <strong>exact same name and parent hierarchy</strong>. Treat it like a theater cast list between scenes: keep the character name in the same group and that actor walks across the stage, whereas renaming makes them a stranger who fades in with dissolve. Matched layers interpolate position, size, opacity, rotation, radius, and fill, like a React <code>key</code>:</p>
+<pre><code class="language-javascript">const rooms  = [{ path: 'RoomCard/Cover', w: 328, h: 120, radius: 12 }, { path: 'RoomCard/Badge' }];
+const detail = [{ path: 'RoomCard_copy/Cover', w: 360, h: 210, radius: 0 }, { path: 'Badge' }];</code></pre>
+<p>With mismatched names like the two layers above, both the cover and badge drop to dissolve, while in the full output below only <code>Header/Title</code> stays matched. Matching both frames to <code>RoomCard/Cover</code> and <code>RoomCard/Badge</code> expands the cover smoothly, reduces its corner radius to 0, and glides the badge into place.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: generic auto-names like Frame 47 or renamed copies like Card_copy.</strong> Auto-names (<code>Frame 47</code>) collide across unrelated shapes, while copies renamed manually or by another tool (<code>Card_copy</code>) disable morphing. Name layers semantically like <code>RoomCard/Cover</code> and duplicate the start frame without renaming them.</p></div>
+
+<h3>4. Timing, easing, and translating motion to real CSS</h3>
+<p>Keep UI transitions at 150 to 300 ms. Toggles need 150 ms. Drawers fit 200 to 250 ms. Modals and overlays work best at 200 to 300 ms. Going past 400 ms feels laggy. On a standard 60 Hz screen, 220 ms takes just over 13 frames, while 650 ms stretches to 39 frames.</p>
+<p>An easing curve works like a bus arriving at and leaving a stop. Use <strong>ease-out</strong> on entry to brake gently, <strong>ease-in</strong> on exit to accelerate out, and skip <code>linear</code> for panels because constant speed ends abruptly. For the syntax, see <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations 12.2</a>. The Handmade Interfaces course, still being written, goes deeper into motion.</p>
+
+<p>In CSS, animate <code>transform</code> and <code>opacity</code> instead of layout, and honor reduced motion (<a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">Tailwind 9.5</a>):</p>
+<pre><code class="language-css">/* Before: slow 650 ms linear, animates layout */
+.sheet-bad { position: fixed; top: 100%; height: 0; transition: top 650ms linear, height 650ms linear; }
+.sheet-bad.is-open { top: 40%; height: 60%; }
+
+/* After: crisp 220 ms ease-out, compositor-only */
+.sheet-good {
+  position: fixed; inset: auto 0 0 0; opacity: 0; visibility: hidden; transform: translateY(24px);
+  transition: transform 220ms cubic-bezier(0, 0, 0.2, 1), opacity 220ms cubic-bezier(0, 0, 0.2, 1), visibility 220ms;
+}
+.sheet-good.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .sheet-good { transition-duration: 1ms; } }</code></pre>
+
+<table>
+<thead><tr><th>Transition</th><th>Duration</th><th>Best for</th><th>Avoid for</th></tr></thead>
+<tbody>
+<tr><td><code>Instant</code></td><td>0 ms</td><td>Web links, tabs, fast flow tests</td><td>Sheets where origin matters</td></tr>
+<tr><td><code>Dissolve</code></td><td>150 to 200 ms</td><td>Toasts, hover states, swaps</td><td>Drilling into nested screens</td></tr>
+<tr><td><code>Move / Slide in</code></td><td>200 to 260 ms</td><td>Mobile sub-screens, drawers</td><td>Full desktop page links</td></tr>
+<tr><td><code>Open overlay</code></td><td>200 to 300 ms</td><td>Confirm dialogs, sheets, menus, pickers</td><td>Multi-step flows needing a URL</td></tr>
+<tr><td><code>Smart Animate</code></td><td>180 to 300 ms</td><td>Shared elements, toggles, cards</td><td>Unrelated layouts</td></tr>
+</tbody>
+</table>
+
+<h3>5. Interactive lab: break and fix a clickable prototype</h3>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title"><a href="/tai-lieu/uxui/uxui-4-4-prototype.html?lang=en">Open the Interactive Prototype &amp; Smart Animate Lab</a></span><span class="lc-sub">Test a 5-screen booking prototype, toggle broken vs fixed wiring, debug Smart Animate names, pin comments, and run the grader.</span></span></div>
+<ol>
+<li>Click <strong>Broken prototype</strong>, open a room, tap <strong>Book 14:00 slot</strong>, then click outside or tap <strong>Cancel</strong> to hit the overlay trap before confirming to see the <code>Done</code> dead end.</li>
+<li>Switch the Detail layer between <code>RoomCard_copy/Cover</code> and <code>RoomCard/Cover</code> to watch the match jump from 0% to 100%.</li>
+<li>Compare 650 ms <code>linear</code> against 220 ms <code>ease-out</code>. Check the 60 Hz frame count.</li>
+<li>Toggle <strong>Comment mode</strong>, pin a note, finish the challenge, and click <strong>Check my prototype</strong>.</li>
+</ol>
+
+<h3>6. Sharing links and collecting actionable comments</h3>
+<p>Dropping an editor URL pulls feedback off track. Do four things before sharing:</p>
+<ol>
+<li><strong>Share from Present or Preview mode</strong> anchored to a named Flow starting point.</li>
+<li><strong>Set view permission:</strong> choose "Anyone with the link can view prototypes" or team view. Viewing may not require signing in, yet commenting still requires a Figma account.</li>
+<li><strong>Turn off hotspot hints:</strong> they act like a flashlight on the door handle whenever a guest misses. Disable them in Prototype options when testing whether users spot buttons unaided.</li>
+<li><strong>Send context, one task, and two to three specific questions</strong>, noting what is draft.</li>
+</ol>
+<p>Reply on pinned comments with decisions and click <strong>Resolve</strong> only after updating the frame.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: asking "What do you think?".</strong> Open prompts invite color and taste debates. Give one task and two specific questions, e.g. the task "Try booking Room B for tomorrow" and a question like "Did you see how to cancel from the confirm sheet?"</p></div>
+
+<h3>7. Prototyping to test before you code</h3>
+<p>Figma prototypes fake reality fast, yet they cannot test Tab order, Vietnamese IME, slow APIs, or reflow. Stop wiring in Figma once the flow settles.</p>
+
+<table>
+<thead><tr><th>Artifact</th><th>Time</th><th>Validates well</th><th>Not suited for</th></tr></thead>
+<tbody>
+<tr><td>Low-fi wireframe</td><td>15 to 30 min</td><td>Page structure and priority</td><td>Navigation or motion feel</td></tr>
+<tr><td>Clickable Figma prototype</td><td>30 to 90 min</td><td>Step order, labels, overlays, states</td><td>Form validation, typing, Tab focus</td></tr>
+<tr><td>Coded prototype</td><td>0.5 to 2 days</td><td>Breakpoints, a11y, API latency</td><td>Early throwaway flow ideas</td></tr>
+</tbody>
+</table>
+
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Wireframe</span><span class="lz-d">Lock structure (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-1-phac-thao">4.1</a>).</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Link flow</span><span class="lz-d">Wire 4 to 6 screens plus an error path.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Test with users</span><span class="lz-d">Test with 3 to 5 people (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">10.1</a>).</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Code</span><span class="lz-d">Use <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-1-dev-mode">Dev Mode</a> in React.</span></div>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (30 minutes): build, audit, and share a booking prototype</strong></p>
+<p>Finish this exercise and you will have a clickable 5-screen prototype in Figma with zero dead ends, a cover that morphs smoothly into detail, and a view-only link with pinned comments.</p>
+<ol>
+<li>Create four phone-sized full-screen frames plus a shorter bottom-sheet frame matching the five names in the graph below, then place a named <strong>Flow starting point</strong> on the entry screen.</li>
+<li>Wire the flow so the room card morphs via <strong>Smart Animate</strong>, the confirm sheet uses <strong>Open overlay</strong> and closes on Cancel or outside click, a slot-taken branch lets users retry, and no screen is a dead end.</li>
+<li>Open <strong>Present</strong> with hotspot hints off to check tap sizes, then fill the missing edges below and run it with <code>auditFlow</code> from Section 2 in Node.</li>
+<li>Share the viewer-only link with a classmate along with two focused questions, gather 2 comments, fix one issue on the frame, and click <strong>Resolve</strong>.</li>
+</ol>
+<pre><code class="language-javascript">const myFlow = {
+  Rooms: [{ to: 'Detail' }],
+  Detail: [___],
+  ConfirmOverlay: [___],
+  Done: [___],
+  ErrorSlotTaken: [___],
+};
+auditFlow('My prototype', 'Rooms', 'Done', myFlow);</code></pre>
+<p><strong>Done when:</strong> Node prints <code>unreachable: none</code>, <code>dead ends: none</code>, and <code>no return: none</code>, Smart Animate morphs the cover smoothly, clicking outside closes the sheet, targets are at least 44 by 44 px, and one comment is resolved.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>If a tester opens <code>Detail</code> or <code>ConfirmOverlay</code> and changes their mind, can they step back without restarting? Do the cover and badge keep identical parent-child paths on both frames?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Give all four main screens the same mobile size and make the overlay shorter at the bottom. Name the cover and badge inside a parent group on the first frame, then duplicate without renaming. Check every screen after the start for a backward exit, an error recovery loop, and backdrop dismiss, then mirror those edges in <code>myFlow</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><ul>
+<li><strong>Frames and start:</strong> four main screens at 390 by 844 px. Frame <code>ConfirmOverlay</code> at 390 by 300 px, Flow starting point <code>Book a room</code> on <code>Rooms</code>.</li>
+<li><strong>Smart Animate:</strong> match <code>RoomCard/Cover</code> and <code>RoomCard/Badge</code>, wiring the room card to <code>Detail</code> via <code>Smart Animate</code> 220 ms <code>ease-out</code>.</li>
+<li><strong>Wires:</strong> on <code>Detail</code>, "Back" goes to <code>Rooms</code>; "Book" uses <code>Open overlay</code> to open <code>ConfirmOverlay</code> at the bottom, with outside-click dismiss on; and "Slot taken" goes to <code>ErrorSlotTaken</code>. <code>ConfirmOverlay</code> has "Cancel" via <code>Close overlay</code> and "Confirm booking" to <code>Done</code>. Retry on <code>ErrorSlotTaken</code> goes to <code>Detail</code>, "Back to rooms" on <code>Done</code> goes to <code>Rooms</code>.</li>
+<li><strong>Blanks, targets, and sharing:</strong> <code>Detail</code> links to <code>Rooms</code>, <code>ConfirmOverlay</code>, <code>ErrorSlotTaken</code>. <code>ConfirmOverlay</code> links to <code>Detail</code>, <code>Done</code>. <code>Done</code> returns to <code>Rooms</code>, <code>ErrorSlotTaken</code> returns to <code>Detail</code>. Buttons at least 44 by 44 px, turn off hotspot hints, share a view-only link, and click <strong>Resolve</strong> after fixing.</li>
+</ul></details>
+<details><summary>Open after you have tried: a worked example</summary><p><strong>Complete 5-frame wiring:</strong> main screens are 390 by 844 px, and every button is at least 44 by 44 px. On <code>Rooms</code> (start point <code>Book a room</code>), the card keeps matching <code>RoomCard/Cover</code> and <code>RoomCard/Badge</code> names on both screens and runs <code>Smart Animate</code> 220 ms <code>ease-out</code> to <code>Detail</code>. On <code>Detail</code>, "Back" goes to <code>Rooms</code>, "Book" opens <code>ConfirmOverlay</code> (390 by 300 px) at the bottom with outside-click dismiss on, and "Slot taken" goes to <code>ErrorSlotTaken</code>. On <code>ConfirmOverlay</code>, "Cancel" runs <code>Close overlay</code> to <code>Detail</code>, and "Confirm booking" goes to <code>Done</code>. "Pick another slot" on <code>ErrorSlotTaken</code> returns to <code>Detail</code>, and "Back to rooms" on <code>Done</code> returns to <code>Rooms</code>.</p><pre><code class="language-javascript">function auditFlow(name, start, goal, screens) {
+  const dist = new Map([[start, 0]]), q = [start];
+  while (q.length) {
+    const cur = q.shift();
+    for (const e of screens[cur] ?? [])
+      if (!dist.has(e.to)) { dist.set(e.to, dist.get(cur) + 1); q.push(e.to); }
+  }
+  const all = Object.keys(screens);
+  const unreachable = all.filter((s) =&gt; !dist.has(s));
+  const deadEnds = all.filter((s) =&gt; dist.has(s) &amp;&amp; !(screens[s] ?? []).length);
+  const noReturn = all.filter((s) =&gt; s !== start &amp;&amp; dist.has(s) &amp;&amp; (screens[s] ?? []).length &amp;&amp;
+    !(screens[s] ?? []).some((e) =&gt; dist.get(e.to) &lt; dist.get(s)));
+  console.log(`${name}\n  screens: ${all.length} | reachable: ${dist.size}/${all.length} | min clicks to ${goal}: ${dist.get(goal) ?? 'unreachable'}`
+    + `\n  unreachable: ${unreachable.join(', ') || 'none'}`
+    + `\n  dead ends: ${deadEnds.join(', ') || 'none'}`
+    + `\n  no return: ${noReturn.join(', ') || 'none'}`);
+}
+const myFlow = {
+  Rooms: [{ to: 'Detail' }],
+  Detail: [{ to: 'Rooms' }, { to: 'ConfirmOverlay' }, { to: 'ErrorSlotTaken' }],
+  ConfirmOverlay: [{ to: 'Detail' }, { to: 'Done' }],
+  Done: [{ to: 'Rooms' }],
+  ErrorSlotTaken: [{ to: 'Detail' }],
+};
+auditFlow('My prototype', 'Rooms', 'Done', myFlow);</code></pre><p><strong>Share and resolve:</strong> send the view-only Present link (hotspot hints off) asking about Cancel visibility and slot-taken recovery, collect 2 comments, update the retry label on <code>ErrorSlotTaken</code>, reply, and click <strong>Resolve</strong>.</p></details>
+
+<details><summary>Numbers for the curious</summary>
+<p>Flow-graph audit in Node:</p>
+<div class="out">Broken prototype (happy path only)
+  screens: 5 | reachable: 4/5 | min clicks to Done: 3
+  unreachable: ErrorSlotTaken
+  dead ends: Done
+  no return: Detail, ConfirmOverlay
+Fixed prototype (back, dismiss, error recovery)
+  screens: 5 | reachable: 5/5 | min clicks to Done: 3
+  unreachable: none
+  dead ends: none
+  no return: none</div>
+<p>Smart Animate layer-path simulation:</p>
+<div class="out">Rooms to Detail (mismatched layer names):
+  Header/Title: smart-animate (unchanged)
+  RoomCard_copy/Cover: dissolve (no exact path match)
+  Badge: dissolve (no exact path match)
+Rooms to Detail (matching layer names):
+  Header/Title: smart-animate (unchanged)
+  RoomCard/Cover: smart-animate (pos (16, 72) to (0, 0), size 328x120 to 360x210, radius 12 to 0)
+  RoomCard/Badge: smart-animate (pos (28, 84) to (16, 170))</div>
+<p>Frame counts at 60 Hz and 120 Hz:</p>
+<div class="out">Micro state (toggle)     150 ms | 60 Hz:  9.0 frames | 120 Hz: 18.0 frames
+Screen / drawer          220 ms | 60 Hz: 13.2 frames | 120 Hz: 26.4 frames
+Modal / sheet            280 ms | 60 Hz: 16.8 frames | 120 Hz: 33.6 frames
+Too slow (feels laggy)   650 ms | 60 Hz: 39.0 frames | 120 Hz: 78.0 frames</div>
+</details>
+
+<h3>8. Questions at work and in interviews</h3>
+<ul>
+<li><strong>"Why prototype in Figma instead of coding in React right away?"</strong><br>
+Linking five frames takes 30 minutes with almost no sunk cost, so teams can reorder steps before locking in routes and state. Once the flow settles, move to code.</li>
+<li><strong>"Smart Animate is dissolving instead of morphing. How do you fix it?"</strong><br>
+Check both layer panels for renamed copies (<code>Card_copy</code>) or changed nesting, align them, and set 200 to 250 ms with <code>ease-out</code>.</li>
+<li><strong>"How do you ask for prototype feedback without color debates?"</strong><br>
+Share a Present link on a named flow, state what is draft, and ask task questions. Message for work: <em>"Here is the clickable prototype for room booking (checking step order and error recovery, colors are still draft). Could you try booking Room B and pin comments anywhere the next step is unclear?"</em></li>
+</ul>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Interactive prototype</span><span class="v">Clickable frames wired with triggers and actions to test a flow.</span></div>
+  <div class="kv"><span class="k">Flow starting point</span><span class="v">Named entry frame where Present mode begins.</span></div>
+  <div class="kv"><span class="k">Overlay</span><span class="v">Frame opened above the current screen (modal, menu, sheet).</span></div>
+  <div class="kv"><span class="k">Smart Animate</span><span class="v">Interpolates matching layers with identical names and hierarchy.</span></div>
+  <div class="kv"><span class="k">Easing curve</span><span class="v">Transition speed profile, e.g. ease-out on entry.</span></div>
+  <div class="kv"><span class="k">Dead end</span><span class="v">Reachable screen with no outgoing link, Back, or Close button.</span></div>
+  <div class="kv"><span class="k">Hotspot hint</span><span class="v">Blue flash Figma shows on clickable areas when clicking outside.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+<li>Model prototypes as a directed graph with named start points, 0 dead ends, and at least 1 error path.</li>
+<li>Use <code>Open overlay</code> with backdrop dismiss for dialogs instead of duplicating screens.</li>
+<li>Smart Animate needs identical layer names and hierarchy, or mismatches fall back to dissolve.</li>
+<li>Keep UI transitions at 150 to 300 ms with <code>ease-out</code>, mapped to CSS <code>transform</code> and <code>opacity</code> plus <code>prefers-reduced-motion</code>.</li>
+<li>Share Present-mode links with view access, hide hotspot hints for tests, and ask 2 to 3 focused questions.</li>
+</ul>
+<p><strong>Sources:</strong> Figma Help Center (<code>help.figma.com</code>, prototyping and Smart Animate), Nielsen Norman Group (<code>nngroup.com</code>, prototypes and critiques), Material Design 3 (<code>m3.material.io</code>, motion), and W3C WAI (<code>w3.org</code>, WCAG 2.2 2.5.8 AA).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Lesson 10.1: Usability testing with five users</span><span class="lc-sub">Test your prototype with real participants</span></span><span class="lc-cta">Open lesson</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Web Foundations 12.2: Transitions and animations</span><span class="lc-sub">Translate prototype motion into smooth CSS</span></span><span class="lc-cta">Open lesson</span></a>

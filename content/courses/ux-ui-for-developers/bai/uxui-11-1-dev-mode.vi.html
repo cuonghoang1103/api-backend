@@ -1,0 +1,200 @@
+<span class="eyebrow">Chương 11 · Bài 11.1</span>
+<h2>Figma Dev Mode, thông số và đặc tả</h2>
+<p class="lead">Học xong bài này, bạn đọc được khoảng cách, ý đồ bố cục và token trong Figma Dev Mode mà không chép CSS cứng, soát đủ trạng thái tương tác và lỗi trước khi code, rồi viết ghi chú bàn giao gọn rõ để tránh sửa qua lại.</p>
+
+<h3>Một buổi bàn giao chiều thứ Sáu biến thành ba ngày nhắn tin</h3>
+<p>Designer gửi link Figma thẻ nhập mã giảm giá ở màn hình thanh toán. Bạn mở Inspect, chép thẳng CSS dán vào dự án rồi đẩy code chiều thứ Sáu. Sáng thứ Hai, bốn lỗi chờ sẵn.</p>
+<p>Trên điện thoại rộng 360px, nút chính tràn khỏi màn hình vì đoạn copy dính <code>position: absolute</code> với <code>width: 342px; left: 32px</code>. Rê chuột hay bấm Tab đều không phản hồi vì bản vẽ chỉ dựng trạng thái mặc định. Khi nhập mã hết hạn, dòng lỗi không có chỗ chừa sẵn nên đè lên nút đặt <code>absolute</code>, còn chữ đỏ nhạt trượt tương phản. Icon đóng 20×20px quá bé để chạm.</p>
+<p>Một bản vẽ Figma tĩnh chỉ như ảnh chụp một khung hình trong phim, không cho thấy điều gì xảy ra khi bấm nút hay thu nhỏ màn hình. Cả bốn lỗi đến từ việc chép lại một tấm ảnh thay vì soát đặc tả. Bàn giao tốt là vòng soát nhanh để đọc ý đồ, dịch số đo thô sang quy tắc hệ thống và hỏi phần thiếu trước khi code.</p>
+
+<h3>Chuỗi bàn giao: từ khung Figma tới đặc tả dựng được code</h3>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Chốt phạm vi</span><span class="lz-d">Xem vùng gắn nhãn Ready for dev và mở Compare changes khi sửa màn hình cũ. Bỏ qua khung nháp bên ngoài.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Đọc redline và token</span><span class="lz-d">Soi padding, gap của Auto Layout và Variable. Dịch số đo tĩnh sang CSS co giãn theo thang 4px/8px.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Soát trạng thái và số đo</span><span class="lz-d">Kiểm 7 trạng thái, tương phản WCAG 1.4.3/1.4.11, vùng bấm (24×24px AA, 44×44px chạm tay).</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Đọc hoặc viết ghi chú</span><span class="lz-d">Xem Annotations về tràn chữ, bàn phím, lỗi và điểm ngắt. Gom câu hỏi vào một bình luận.</span></div>
+</div>
+
+<h3>Đọc thông số khoảng cách, token mà không vướng bẫy copy thẳng</h3>
+<p><strong>Dev Mode</strong> (chế độ lập trình viên) là không gian đọc thiết kế của Figma để xem thông số mà không xô lớp vẽ, vẫn thêm được ghi chú và phép đo. Như tấm kính đặt lên bản vẽ, bạn đo đạc và dán giấy nhớ mà không làm lệch nét dưới. Bạn rê chuột xem <strong>redline</strong> (đường đo), đọc padding, gap, <strong>Variable</strong>, <strong>Annotations</strong>, đổi <code>px</code>/<code>rem</code> và xem gợi ý <strong>Code Connect</strong>. Dev Mode cần gói trả phí (seat Dev/Full) hoặc Education. Trên gói Starter miễn phí, bạn nhân bản tệp Community về bản nháp để đọc Auto Layout và màu ở bảng thuộc tính (giữ Alt/Option xem đường đo).</p>
+<p>CSS ở bảng Inspect mô tả khung vẽ cố định, không phải bố cục trình duyệt co giãn (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-2-box-model">bài 3.2 khoá Nền tảng web</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-2-figma-co-ban">Bài 4.2</a>). Giữ bốn nguyên tắc sau:</p>
+<ul>
+<li><strong>Đưa về thang 4px hoặc 8px.</strong> Số lẻ như <code>11px, 17px, 7px</code> thường do lệch chuột (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">Bài 5.3</a>); làm tròn về <code>12px, 16px, 8px</code>.</li>
+<li><strong>Dùng <code>rem</code> cho chữ.</strong> Chia pixel cho 16 để tôn trọng cỡ chữ trình duyệt của người dùng, ví dụ <code>14px = 0.875rem</code> và <code>16px = 1rem</code>.</li>
+<li><strong>Ánh xạ Variable sang token.</strong> Biến như nhãn trên hộp sơn: khi bật chế độ tối, bạn chỉ cần đổi sơn trong hộp. Đổi <code>color/action/bg</code> thành <code>var(--color-action-bg)</code> thay cho <code>#0F6E56</code> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">Bài 6.2</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code">6.3</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">bài 12.4 khoá Nền tảng web</a>).</li>
+<li><strong>Dùng ràng buộc co giãn.</strong> Thay <code>width: 342px; height: 36px</code> bằng <code>width: 100%; min-height: 44px</code>, trừ icon khung vuông cố định.</li>
+</ul>
+<pre><code class="language-css">/* TRƯỚC: chép từ Dev Mode */
+.pay-btn-raw{position:absolute;left:32px;top:124px;width:342px;height:36px;padding:11px 17px;border-radius:7px;font-size:13px;background:#0F6E56;color:#FFFFFF}
+/* SAU: token, co giãn, thang 4px, rem */
+:root{--space-2:8px;--space-3:12px;--space-4:16px;--radius-md:8px;--color-action-bg:#0f6e56;--color-action-fg:#fff;--color-border-strong:#727b75;--color-focus-ring:#0f6e56;--color-error-text:#b42318}
+.pay-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:var(--space-3) var(--space-4);border:0;border-radius:var(--radius-md);font:inherit;font-size:.875rem;background:var(--color-action-bg);color:var(--color-action-fg)}</code></pre>
+<p>Chạy script kiểm redline riêng (không kèm trong bài), bản chép thô dính 3 số lệch thang 4px, 2 mã hex thô, 5 dòng bố cục cứng và cỡ chữ 13px đổi sang 0,8125rem. Sau khi viết theo token, cả ba nhóm lỗi về 0 (xem "Số đo cho người tò mò").</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: dán nguyên CSS của Dev Mode.</strong> Nhận ra qua <code>position: absolute</code>, <code>left/top</code>, chiều rộng cứng <code>342px</code>, mã hex thô và <code>height</code> cứng cắt chữ khi xuống dòng. Cách sửa: đọc hướng Auto Layout, gap, padding rồi viết CSS co giãn dùng token.</p></div>
+
+<h3>Soát trạng thái tương tác, độ tương phản và đặc tả lỗi</h3>
+<p>Khoảng cách tĩnh mới là nửa việc vì thành phần thật chuyển qua nhiều trạng thái (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">Bài 3.3</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-3-component">4.3</a>). Trước khi code, kiểm năm ngưỡng sau:</p>
+<ul>
+<li><strong>Bảy trạng thái:</strong> cần đủ <code>default</code>, <code>hover</code>, <code>focus-visible</code>, <code>active</code>, <code>disabled</code>, <code>loading</code> (khóa bấm đúp) và <code>error</code> (dòng báo lỗi qua <code>aria-describedby</code>, không chỉ viền đỏ; <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi">Bài 9.2</a>).</li>
+<li><strong>Tương phản chữ (WCAG 1.4.3 AA):</strong> chữ thường tối thiểu <code>4,5:1</code> so với nền; chữ lớn (từ <code>24px</code> thường hoặc <code>18,66px</code> đậm) tối thiểu <code>3:1</code>.</li>
+<li><strong>Tương phản ngoài chữ (WCAG 1.4.11 AA):</strong> viền và icon cần để nhận diện ô nhập hay trạng thái, cùng vòng focus, tối thiểu <code>3:1</code> so với nền kề (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Bài 7.2</a>).</li>
+<li><strong>Vùng bấm (target size):</strong> WCAG 2.5.8 AA yêu cầu tối thiểu <code>24×24px</code> CSS pixel (có ngoại lệ khoảng cách). Nhắm <code>44×44px</code> cho vùng chạm tay, tham khảo Apple HIG (<code>44×44pt</code>) và Material (<code>48×48dp</code>). Như công tắc đèn có bản nhấn rộng hơn chấm đèn giữa, hãy bọc icon <code>20×20px</code> trong nút <code>44×44px</code>.</li>
+<li><strong>Trường hợp biên:</strong> chữ dài xuống dòng, API chậm và phục hồi sau lỗi HTTP 422 hoặc 500.</li>
+</ul>
+<pre><code class="language-css">.promo-input{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:var(--space-2) var(--space-3);border:1px solid var(--color-border-strong);border-radius:var(--radius-md)}
+.promo-input:focus-visible,.pay-btn:focus-visible{outline:3px solid var(--color-focus-ring);outline-offset:2px}
+.promo-input[aria-invalid="true"]{border-color:var(--color-error-text)}
+.pay-btn:disabled{opacity:.65;cursor:not-allowed}
+.pay-btn[aria-busy="true"]{cursor:progress}
+.icon-close{min-width:44px;min-height:44px;display:inline-grid;place-items:center}</code></pre>
+<p>Chạy script kiểm trạng thái riêng (không kèm trong bài), bản vẽ tĩnh bị chặn với 14 chỗ hở (2/7 trạng thái, 0 ghi chú). Chữ lỗi <code>#e57373</code> trên nền trắng chỉ đạt 2,99:1, chữ gợi ý và vòng focus cũng trượt, còn nút đóng 20×20px dưới 24px. Bổ sung 7 trạng thái, 4 ghi chú, màu đạt chuẩn (<code>#b42318</code> đạt 6,57:1) và vùng bấm 44px sẽ hết lỗi. Bắt sớm 14 lỗi trong mười phút đỡ trọn một vòng sửa sau QA.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: nghĩ "Figma không vẽ thì bỏ qua".</strong> Nhận ra khi form chỉ vẽ trạng thái rỗng ban đầu. Cách sửa: gom mọi trạng thái thiếu vào một bình luận và đề xuất dùng variant chuẩn của hệ thống để designer duyệt nhanh.</p></div>
+
+<h3>Viết ghi chú cho lập trình viên và bảng quyết định khi nào hỏi</h3>
+<p>Dev Mode ghim <strong>Annotations</strong> lên từng lớp như chỉ dẫn hướng mở cửa trên bản vẽ để người làm khỏi đoán. Kể cả khi làm một mình, bốn dòng sau giúp chốt hành vi trước khi dựng React ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-2-dung-lai">Bài 11.2</a>:</p>
+<pre><code class="language-text">[PromoCheckoutCard | Ready for dev]
+1. Bố cục: Thẻ co giãn (tối đa 420px, padding --space-4, gap --space-3); ô mã và nút chính rộng 100%, không dùng position: absolute.
+2. Token: Tái dùng &lt;Button variant="primary"&gt; và &lt;TextField&gt; (--color-action-bg, --color-error-text).
+3. Bàn phím &amp; API: Enter gửi mã; khi đang gửi chặn gửi lại trong JS (if (isSubmitting) return) hoặc đặt disabled, gắn aria-busy="true" báo công nghệ hỗ trợ; Escape đóng và trả focus.
+4. Tràn chữ &amp; lỗi: Tiêu đề tự xuống dòng (không cắt chữ hay giá); giữ sẵn 40px (2 dòng) cho dòng lỗi với aria-describedby.</code></pre>
+<table>
+<thead><tr><th>Điều thấy trong Dev Mode</th><th>Hỏi hay tự chốt?</th><th>Cách xử lý cụ thể</th></tr></thead>
+<tbody>
+<tr><td>Padding <code>11px 17px</code> lệch thang 4px</td><td>Tự chốt, ghi PR</td><td>Đưa về <code>12px 16px</code> (<code>--space-3, --space-4</code>) rồi nhắn trong PR.</td></tr>
+<tr><td>Mã hex thô khớp token sẵn</td><td>Tự chốt</td><td>Dùng <code>var(--color-action-bg)</code> để chế độ tối chạy đúng.</td></tr>
+<tr><td>Thiếu <code>hover</code> / <code>focus-visible</code></td><td>Chuẩn hệ thống</td><td>Áp dụng hover chuẩn cùng vòng focus 3:1, chỉ hỏi khi là mẫu mới.</td></tr>
+<tr><td>Tương phản trượt AA</td><td>Hỏi kèm cách sửa</td><td>Gửi tỉ lệ đo (vd. 2,99:1) và đề xuất bậc màu gần nhất đạt chuẩn (6,57:1).</td></tr>
+<tr><td>Thiếu lời báo lỗi hay cách xếp mobile</td><td>Hỏi designer / PM</td><td>Đề xuất hai phương án hoặc xin câu chữ chuẩn trước khi nối thanh toán.</td></tr>
+</tbody>
+</table>
+
+<h3>Mô phỏng trực tiếp: soi redline, token và trạng thái</h3>
+<div class="link-card codelab">
+<span class="lc-ico">🛠️</span>
+<span class="lc-body">
+<span class="lc-title"><a href="/tai-lieu/uxui/uxui-11-1-dev-mode.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng Figma Dev Mode &amp; Bàn giao</a></span>
+<span class="lc-sub">So trực tiếp CSS copy thô với bản đặc tả dùng token, kèm tương phản, vùng bấm và tràn khung tính thật.</span>
+<ul>
+<li>Chuyển <strong>Hỏng</strong> và <strong>Đã sửa</strong> ở <code>360px</code> để thấy tràn ngang về <code>0 px</code>.</li>
+<li>Bật <strong>Đường đo</strong> và <strong>Ghi chú dev</strong>, bấm Nút thanh toán, Ô nhập mã, Icon đóng để soi vùng bấm và số lệch 4px.</li>
+<li>Thử <strong>Focus</strong>, <strong>Đang tải</strong>, <strong>Lỗi</strong>, <strong>Chữ dài</strong> rồi làm thử thách soát 5 tình huống.</li>
+</ul>
+</span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): soát một thành phần trước khi code</strong></p>
+<p>Xong bài này, bạn có <code>spec-after.css</code> sạch bẫy copy thô, <code>card.html</code> co giãn trên màn hình hẹp với phản hồi thật và <code>handoff-note.md</code> bốn dòng.</p>
+<ol>
+<li>Mở màn hình bạn thiết kế (hoặc nhân bản thẻ Figma Community) gồm tiêu đề, ô nhập hoặc nhãn, nút chính, nút icon. Đọc thông số qua Dev Mode hay bảng thuộc tính gói Starter (giữ Alt/Option xem đường đo) rồi lưu vào <code>spec-before.css</code>.</li>
+<li>Điền khung <code>spec-after.css</code> dưới bằng biến khoảng cách, bo góc, màu đạt chuẩn trong <code>:root</code>; đổi kích thước cứng sang co giãn và chữ theo cỡ trình duyệt.</li>
+<li>Tạo <code>card.html</code> có <code>meta viewport</code>, gắn <code>spec-after.css</code>, bọc thẻ bằng <code>class="card"</code>, dùng <code>&lt;p id="promo-msg" class="promo-msg"&gt;</code> (thêm <code>err</code> khi lỗi) nối <code>aria-describedby</code>, xử lý nút đóng, Escape và khóa bấm lặp. Viết <code>handoff-note.md</code> bốn dòng.</li>
+<li>Mở <code>card.html</code> ở hai khổ di động hẹp trong DevTools, thử chuột cùng Tab, Enter, Escape rồi dán đoạn đo dưới vào Console.</li>
+</ol>
+<pre><code class="language-css">/* spec-after.css — điền ___ */
+:root{--space-2:___;--space-3:___;--space-4:___;--radius-md:___;--bg:#fff;--color-action-bg:#0f6e56;--color-action-fg:#fff;--color-border:#727b75;--color-focus-ring:___;--color-error-text:___}
+[hidden]{display:none!important}
+.card{box-sizing:border-box;width:100%;max-width:___;padding:var(--space-4);background:var(--bg);display:grid;gap:var(--space-3)}
+.promo-input{box-sizing:border-box;width:___;min-width:0;min-height:___;padding:var(--space-2) var(--space-3);border:1px solid var(--color-border);border-radius:var(--radius-md)}
+.pay-btn{width:___;min-height:___;padding:var(--space-3) var(--space-4);border:0;border-radius:var(--radius-md);font-size:___;background:var(--color-action-bg);color:var(--color-action-fg)}
+.icon-close{min-width:___;min-height:___;display:inline-grid;place-items:center}</code></pre>
+<pre><code class="language-js">// Dán vào Console ở 360px và 320px (gửi ô trống trước)
+{const L=s=&gt;s.match(/\d+/g).slice(0,3).reduce((a,v,i)=&gt;a+((v/=255)&lt;=.04045?v/12.92:((v+.055)/1.055)**2.4)*[.2126,.7152,.0722][i],0),cr=(a,b)=&gt;+((Math.max(L(a),L(b))+.05)/(Math.min(L(a),L(b))+.05)).toFixed(2),cs=getComputedStyle,q=s=&gt;document.querySelector(s),d=document.documentElement,b=q('.pay-btn');
+console.log({noOverflow:d.scrollWidth&lt;=d.clientWidth,btnCR:cr(cs(b).color,cs(b).backgroundColor),errCR:cr(cs(q('.promo-msg')).color,cs(q('.card')).backgroundColor),describedBy:!!q('.promo-input')?.getAttribute('aria-describedby'),targets:[...document.querySelectorAll('button,input')].filter(e=&gt;!e.hidden&amp;&amp;!e.closest('[hidden]')).map(e=&gt;{const r=e.getBoundingClientRect();return[e.className,Math.round(r.width),Math.round(r.height),r.width&gt;=44&amp;&amp;r.height&gt;=44]})});}</code></pre>
+<p><strong>Đạt khi:</strong> <code>spec-after.css</code> không còn số lệch thang 4px, mã hex thô ngoài <code>:root</code> hay bố cục cứng. Ở <code>360px</code> và <code>320px</code>, <code>noOverflow</code> là <code>true</code>. Tương phản nút chính và chữ lỗi từ <code>4,5:1</code>, vòng focus từ <code>3:1</code>. Mọi nút hiển thị cao từ <code>44px</code>, nút đóng từ <code>44×44px</code>, mọi nút phản hồi thật và <code>handoff-note.md</code> đủ bốn dòng.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu nút giữ chiều rộng cố định thì điều gì xảy ra trên màn hình hẹp hơn? Khi người dùng tăng cỡ chữ trình duyệt, đơn vị nào tự giãn theo? Nếu nút đóng chỉ to bằng dấu X, ngón tay có chạm trúng dễ không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Làm tròn khoảng đệm và bo góc lẻ về lưới chuẩn trong <code>:root</code>. Vỏ thẻ dùng chiều rộng tối đa; ô nhập và nút chính giãn hết ngang với chiều cao đủ chạm tay. Chọn màu đậm hơn trên nền trắng cho chữ lỗi và vòng focus, dùng cờ chặn gửi trùng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trong <code>:root</code> điền <code>--space-2:8px;--space-3:12px;--space-4:16px;--radius-md:8px;--color-focus-ring:#0f6e56;--color-error-text:#b42318</code>. Đặt <code>.card{max-width:420px}</code>, <code>.promo-input,.pay-btn{width:100%;min-height:44px}</code>, <code>.pay-btn{font-size:.875rem}</code>, <code>.icon-close{min-width:44px;min-height:44px}</code>, <code>:focus-visible{outline:3px solid var(--color-focus-ring)}</code> và <code>.err{color:var(--color-error-text)}</code>. Ở <code>card.html</code>, bọc thẻ bằng <code>class="card"</code>, dùng <code>&lt;p id="promo-msg" class="promo-msg"&gt;</code> nối <code>aria-describedby="promo-msg"</code>, thêm <code>err</code> cùng <code>aria-invalid="true"</code> khi lỗi, chặn gửi lặp bằng <code>if (busy) return</code> kèm <code>aria-busy="true"</code> và bắt <code>Escape</code> ẩn thẻ rồi focus nút mở lại.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-css">/* spec-after.css */
+:root{--space-2:8px;--space-3:12px;--space-4:16px;--radius-md:8px;--bg:#fff;--ink:#1d2320;--mut:#525866;--color-action-bg:#0f6e56;--color-action-fg:#fff;--color-border:#727b75;--color-focus-ring:#0f6e56;--color-error-text:#b42318}
+[hidden]{display:none!important}
+body{margin:0;padding:var(--space-4);font:1rem/1.4 system-ui}
+.card,.f{display:grid;gap:var(--space-3)}
+.card,input,button{box-sizing:border-box;border-radius:var(--radius-md);font:inherit;font-size:.875rem}
+.card,input,.icon-close{border:1px solid var(--color-border);background:var(--bg);color:var(--ink)}
+.card{width:100%;max-width:420px;padding:var(--space-4)}
+.hd{display:flex;justify-content:space-between;gap:var(--space-3)} h1{margin:0;font-size:1.125rem}
+input,button{min-height:44px} input,.pay-btn,.reopen{width:100%}
+input{min-width:0;padding:var(--space-2) var(--space-3)} [aria-invalid="true"]{border-color:var(--color-error-text)}
+.promo-msg{margin:0;min-height:40px;color:var(--mut)} .err{color:var(--color-error-text)}
+.pay-btn,.reopen{padding:var(--space-3) var(--space-4);border:0;background:var(--color-action-bg);color:var(--color-action-fg)}
+button{cursor:pointer} .pay-btn:hover,.reopen:hover,.pay-btn:active{filter:brightness(.88)} [disabled]{opacity:.65;cursor:not-allowed} [aria-busy="true"]{cursor:progress}
+.icon-close{min-width:44px} :is(input,button):focus-visible{outline:3px solid var(--color-focus-ring);outline-offset:2px}</code></pre><pre><code class="language-html">&lt;!-- card.html --&gt;
+&lt;!doctype html&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;link rel="stylesheet" href="spec-after.css"&gt;
+&lt;button class="reopen" type="button" hidden&gt;Mở lại thẻ&lt;/button&gt;
+&lt;section class="card"&gt;
+&lt;div class="hd"&gt;&lt;h1&gt;Mã giảm giá&lt;/h1&gt;&lt;button class="icon-close" type="button" aria-label="Đóng"&gt;×&lt;/button&gt;&lt;/div&gt;
+&lt;form class="f" novalidate&gt;
+&lt;label&gt;Mã (SAVE10)&lt;input class="promo-input" aria-describedby="promo-msg"&gt;&lt;/label&gt;
+&lt;p id="promo-msg" class="promo-msg" aria-live="polite"&gt;Nhập mã rồi gửi.&lt;/p&gt;
+&lt;button class="pay-btn" type="submit"&gt;Áp dụng&lt;/button&gt;
+&lt;/form&gt;
+&lt;/section&gt;&lt;script&gt;
+const q=s=&gt;document.querySelector(s),a=(e,k,v)=&gt;v?e.setAttribute(k,v):e.removeAttribute(k),c=q('.card'),r=q('.reopen'),i=q('.promo-input'),m=q('#promo-msg'),b=q('.pay-btn');let busy=false;
+const off=()=&gt;{c.hidden=true;r.hidden=false;r.focus()};
+q('.icon-close').onclick=off;r.onclick=()=&gt;{c.hidden=false;r.hidden=true;i.focus()};c.onkeydown=e=&gt;e.key==='Escape'&amp;&amp;off();
+q('.f').onsubmit=e=&gt;{e.preventDefault();if(busy)return;const v=i.value.trim().toUpperCase();
+if(v!=='SAVE10'){a(i,'aria-invalid','true');m.className='promo-msg err';m.textContent=v?'Mã sai hoặc hết hạn.':'Hãy nhập mã.';i.focus();return}
+busy=true;b.disabled=true;a(b,'aria-busy','true');b.textContent='Đang kiểm…';a(i,'aria-invalid');m.className='promo-msg';
+setTimeout(()=&gt;{busy=false;b.disabled=false;a(b,'aria-busy');b.textContent='Áp dụng';m.textContent='Đã giảm 10%.'},600)};
+&lt;/script&gt;</code></pre><p>Lưu hai tệp cùng thư mục rồi mở <code>card.html</code> thử các nút. Dùng mẫu bốn dòng trên cho <code>handoff-note.md</code>.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>.pay-btn</code> thành <code>width: 342px</code> ở <code>320px</code>: cạnh phải nút chòi khỏi thẻ, thanh cuộn ngang hiện lên và Console báo <code>noOverflow: false</code>. Tiếp theo đổi <code>--color-error-text</code> sang <code>#e57373</code> rồi gửi ô trống: dòng lỗi mờ hẳn vì tương phản tụt từ <code>6,57:1</code> xuống <code>2,99:1</code>. Xem xong trả lại như cũ.</p>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Kết quả từ script kiểm redline riêng (không kèm trong bài):</p>
+<div class="out">Bản trước (CSS copy thẳng từ Figma): 3 số lệch thang 4px, 2 mã màu hex thô, 5 thuộc tính bố cục cứng
+  Chi tiết: position: absolute | left: 32px | top: 124px | chiều rộng cứng 342px | chiều cao cứng 36px | padding 11px đổi thành 12px | padding 17px đổi thành 16px | border-radius 7px đổi thành 8px | font-size 13px đổi thành 0,8125rem | background: #0F6E56 | color: #FFFFFF
+Bản sau (CSS dùng token): 0 số lệch thang 4px, 0 mã màu hex thô, 0 thuộc tính bố cục cứng</div>
+<p>Kết quả từ script kiểm trạng thái, tương phản và vùng bấm:</p>
+<div class="out">Bản trước (bản vẽ tĩnh): bị chặn với 14 chỗ hở
+  Trạng thái 2/7, ghi chú 0/4
+  Tương phản: Nút chính 6,20:1 (đạt), Chữ lỗi 2,99:1 (trượt), Chữ gợi ý 2,54:1 (trượt), Vòng focus 1,48:1 (trượt)
+  Vùng bấm: Nút chính 342×36px (chưa đạt 44px chạm tay), Nút đóng 20×20px (trượt mức tối thiểu 24px)
+Bản sau (sẵn sàng dựng code): sẵn sàng dựng code (0 chỗ hở)
+  Trạng thái 7/7, ghi chú 4/4
+  Tương phản: Nút chính 6,20:1 (đạt), Chữ lỗi 6,57:1 (đạt), Chữ gợi ý 7,13:1 (đạt), Vòng focus 6,20:1 (đạt)
+  Vùng bấm: Nút chính 342×44px (đạt), Nút đóng 44×44px (đạt)</div>
+</details>
+
+<h3>Hỏi đáp đi làm và phỏng vấn</h3>
+<ul>
+<li><strong>Designer: "Sao trang chạy thật hơi khác Figma?"</strong><br>Mở DevTools để so bằng con số, như đưa <code>11px</code> về <code>12px</code> hay chữ thật dài hơn nên xuống dòng, thay vì tranh luận bằng mắt.</li>
+<li><strong>Tech lead review PR: "Sao lại bình luận trên Figma thay vì code luôn?"</strong><br>Mười phút soát đầu việc giúp bắt gọn trạng thái thiếu, tương phản trượt AA và lỗi tràn màn hình di động trước khi nối API, đỡ sửa sau QA.</li>
+<li><strong>Phỏng vấn: "Quy trình bạn chuyển tệp Figma thành code production?"</strong><br>Chốt vùng Ready for dev, dịch Auto Layout và Variable sang token, soát 7 trạng thái, tương phản, vùng bấm rồi gom chỗ thiếu để hỏi một lần.</li>
+<li><strong>Câu tiếng Anh dùng ở chỗ làm (Figma / Slack):</strong><br><code>"Hi [Name], I reviewed the Checkout card in Dev Mode before branching. Two quick checks: (1) Error text #e57373 measures 2.99:1 on white, okay to use --color-error-text (#b42318, 6.57:1)? (2) For the 20px close icon and missing loading/error states, can I use a 44x44px hit box and our standard Button loading variant?"</code></li>
+</ul>
+
+<h3>🗂 Thuật ngữ (EN / VI)</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">Dev Mode</span><span class="v">chế độ lập trình viên trong Figma để đọc thông số, token, ghi chú và so sánh thay đổi.</span></div>
+<div class="kv"><span class="k">redline</span><span class="v">đường đo ghi rõ padding, gap, khoảng cách giữa các lớp và kích thước lớp.</span></div>
+<div class="kv"><span class="k">Ready for dev</span><span class="v">nhãn báo khung thiết kế đã chốt xong để dựng code.</span></div>
+<div class="kv"><span class="k">Variable / token</span><span class="v">biến ngữ nghĩa như --color-action-bg dùng chung giữa Figma và CSS.</span></div>
+<div class="kv"><span class="k">dev annotation</span><span class="v">ghi chú trên lớp mô tả tương tác, bàn phím, tràn chữ và xử lý lỗi.</span></div>
+<div class="kv"><span class="k">target size</span><span class="v">vùng bấm thật của nút hoặc icon: tối thiểu 24×24px (WCAG 2.5.8 AA), nên đạt 44×44px khi chạm tay.</span></div>
+<div class="kv"><span class="k">handoff spec</span><span class="v">đặc tả gồm bố cục, token, trạng thái, lỗi và responsive trước khi code.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Coi Dev Mode là thước đo và bảng đọc token, không chép CSS thô.</li>
+<li>Bỏ <code>position: absolute</code> và chiều rộng cứng, đưa khoảng cách về thang 4px/8px, dùng <code>rem</code> và ánh xạ Variable sang token.</li>
+<li>Soát 7 trạng thái (<code>default, hover, focus-visible, active, disabled, loading, error</code>) và tràn chữ trước khi code.</li>
+<li>Kiểm tương phản WCAG 1.4.3 AA (<code>4,5:1</code> chữ thường, <code>3:1</code> chữ lớn), WCAG 1.4.11 (<code>3:1</code> ngoài chữ), cùng vùng bấm <code>24×24px</code> AA và <code>44×44px</code> chạm tay.</li>
+<li>Viết ghi chú bốn dòng và gom câu hỏi gửi designer kèm cách sửa.</li>
+</ul>
+<p><strong>Nguồn tài liệu chính thức:</strong> Figma Help Center (Guide to Dev Mode, Annotations, Variables, Code Connect tại <code>help.figma.com</code>). W3C WCAG 2.2 (1.4.3, 1.4.11, 2.5.8 tại <code>w3.org</code>). MDN Web Docs (Box Model, Custom Properties, ARIA tại <code>developer.mozilla.org</code>). Material Design 3 (<code>m3.material.io</code>), Apple HIG (<code>developer.apple.com</code>) và Nielsen Norman Group (<code>nngroup.com</code>).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Bài 6.3: Đồng bộ token từ Figma sang biến CSS và Tailwind</span><span class="lc-sub">Nguồn gốc các tên Variable bạn đọc trong Dev Mode</span></span>
+<span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-2-dung-lai" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Bài 11.2: Dựng thiết kế bằng React + Tailwind</span><span class="lc-sub">Tiếp theo: biến bản đặc tả đã soát này thành component React dùng lại được</span></span>
+<span class="lc-cta">Mở bài</span>
+</a>

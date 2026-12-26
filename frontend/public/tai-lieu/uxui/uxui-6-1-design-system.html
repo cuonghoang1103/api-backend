@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design System Drift &amp; Pillar Inspector</title>
+<meta name="tieu-de-en" content="6.1 Simulation: Design System Drift &amp; Pillar Inspector">
+<meta name="tieu-de-vi" content="6.1 Mô phỏng: Kiểm tra lệch giao diện &amp; 4 lớp design system">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  .dau { margin-bottom: var(--s4); }
+  .mo-dau { margin-bottom: var(--s4); max-width: 72ch; }
+  .thanh-che-do {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3) var(--s5);
+    justify-content: space-between;
+    align-items: start;
+    padding-bottom: var(--s4);
+    border-bottom: 1px solid var(--ke);
+  }
+  .nhom-nut {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+    min-width: 0;
+  }
+  .nhan-nhom {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--phu);
+    letter-spacing: .01em;
+  }
+  .hang-nut {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+  }
+  .hang-nut button {
+    padding: 0 var(--s3);
+    font-size: var(--c1);
+    white-space: nowrap;
+  }
+
+  /* Ba màn hình minh hoạ: không lồng khung trong khung, tách bằng đường kẻ mảnh và khoảng trắng */
+  .ba-man {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: var(--s5);
+    padding: var(--s5) 0;
+    border-bottom: 1px solid var(--ke);
+  }
+  .man {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+    min-width: 0;
+  }
+  .man-dau {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s2);
+    padding-bottom: var(--s2);
+    border-bottom: 1px solid var(--ke);
+  }
+  .man-ten {
+    font-size: var(--c1);
+    font-weight: 650;
+    margin: 0;
+  }
+  .man-tep {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--phu);
+  }
+  .man-than {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+    flex: 1;
+  }
+  .man-tieu-de {
+    font-size: var(--c3);
+    font-weight: 650;
+    line-height: 1.3;
+    margin: 0;
+  }
+  .man-mo-ta {
+    font-size: var(--c1);
+    color: var(--phu);
+    margin: 0;
+  }
+  .gia-tien {
+    font-size: var(--c4);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+  }
+  .thanh-nav-demo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2);
+    padding: var(--s2) 0;
+  }
+  .nav-link-demo {
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+  .hang-hanh-dong {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin-top: auto;
+    padding-top: var(--s2);
+  }
+  /* Nút bên trong màn hình mẫu do JS điều khiển token để mô phỏng lệch/đồng bộ */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .o-mau {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+  .luoi-tru {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s2);
+  }
+  .luoi-tru button {
+    padding: 0 var(--s3);
+    font-size: var(--c1);
+    width: 100%;
+  }
+  .luoi-mau {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s2);
+  }
+  @media (max-width: 440px) {
+    .luoi-mau { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .luoi-tru { grid-template-columns: 1fr; }
+  }
+  .nut-demo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    font-family: var(--font);
+    font-size: var(--c1);
+    font-weight: 600;
+    padding: 0 var(--s4);
+    user-select: none;
+  }
+  .man-thong-so {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--phu);
+  }
+
+  /* Dải số đo thật */
+  .so-do-luoi {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: var(--s4);
+    padding: var(--s4) 0;
+    border-bottom: 1px solid var(--ke);
+  }
+  .chi-so {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .chi-so-nhan {
+    font-size: 13px;
+    color: var(--phu);
+  }
+  .chi-so-gia {
+    font-size: var(--c3);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .chi-so-phu {
+    font-size: 13px;
+    color: var(--phu);
+  }
+  .dat { color: var(--nhan); }
+  .hong-chu { color: var(--canh); }
+  .luu-y-chu { color: var(--vang); }
+
+  /* Khu điều khiển token & 4 lớp thẳng hàng mép trên */
+  .khu-dieu-khien {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: var(--s5);
+    padding-top: var(--s4);
+    align-items: start;
+  }
+  .cot-dk {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+    min-width: 0;
+  }
+  .dong-mau {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s2);
+  }
+  .mau-nhanh {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 var(--s3);
+    font-size: 13px;
+    font-family: var(--mono);
+  }
+  .truong-keo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s1);
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+  .truong-keo-dau {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s2);
+  }
+  .truong-keo-dau strong {
+    color: var(--chu);
+    font-variant-numeric: tabular-nums;
+  }
+  .ket { margin-top: var(--s4); margin-bottom: 0; }
+
+  /* Thử thách tự chấm */
+  .cau-hoi {
+    padding: var(--s4) 0;
+    border-top: 1px solid var(--ke);
+  }
+  .cau-hoi:first-of-type {
+    border-top: 0;
+    padding-top: var(--s2);
+  }
+  .cau-hoi fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+  }
+  .cau-hoi legend {
+    font-weight: 600;
+    margin-bottom: var(--s2);
+    padding: 0;
+  }
+  .lua-chon {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    min-height: 44px;
+    padding: var(--s2) var(--s3);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: var(--c1);
+  }
+  .lua-chon:hover {
+    background: var(--ma);
+  }
+  .lua-chon input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--nhan);
+    flex: 0 0 auto;
+  }
+  .ds-kiem {
+    list-style: none;
+    padding: 0;
+    margin: var(--s3) 0 0;
+    display: grid;
+    gap: var(--s2);
+    font-size: var(--c1);
+  }
+  .ds-kiem li {
+    display: flex;
+    gap: var(--s2);
+    align-items: baseline;
+  }
+  .nhan-kq {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 44px;
+  }
+  .hanh-dong-cham {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s3);
+    padding-top: var(--s3);
+    border-top: 1px solid var(--ke);
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-1-design-system">
+      <span data-en>Back to lesson 6.1</span>
+      <span data-vi>Về bài học 6.1</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>Design System Drift &amp; Pillar Inspector</span>
+    <span data-vi>Kiểm tra lệch giao diện &amp; 4 lớp design system</span>
+  </h1>
+  <p class="phu mo-dau">
+    <span data-en>Compare a drifted three-screen app against a Figma-only UI kit and a full four-layer design system, then break one pillar at a time and measure contrast, touch targets, and rebrand cost live.</span>
+    <span data-vi>So trực tiếp một app ba màn hình bị lệch với kiểu chỉ có UI kit và hệ thống đủ bốn lớp, rồi thử tắt từng lớp để đo tương phản, cỡ vùng bấm và chi phí sửa màu theo thời gian thực.</span>
+  </p>
+
+  <section class="san" aria-labelledby="td-mo-phong">
+    <h2 id="td-mo-phong" class="sr-only">
+      <span data-en>Live three-screen inspector</span>
+      <span data-vi>Trình kiểm tra trực tiếp ba màn hình</span>
+    </h2>
+
+    <div class="thanh-che-do">
+      <div class="nhom-nut">
+        <span class="nhan-nhom">
+          <span data-en>System state</span>
+          <span data-vi>Trạng thái hệ thống</span>
+        </span>
+        <div class="hang-nut" role="group" aria-label="System state">
+          <button type="button" data-mode="broken" aria-pressed="true">
+            <span data-en>Broken (No system)</span>
+            <span data-vi>Hỏng (Chưa có hệ thống)</span>
+          </button>
+          <button type="button" data-mode="uikit" aria-pressed="false">
+            <span data-en>UI kit only</span>
+            <span data-vi>Chỉ có UI kit</span>
+          </button>
+          <button type="button" data-mode="system" aria-pressed="false">
+            <span data-en>Full 4-layer system</span>
+            <span data-vi>Đủ 4 lớp hệ thống</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="nhom-nut">
+        <span class="nhan-nhom">
+          <span data-en>Reference presets (illustrative values)</span>
+          <span data-vi>Mẫu hệ thống (giá trị minh hoạ)</span>
+        </span>
+        <div class="hang-nut" role="group" aria-label="Reference system presets">
+          <button type="button" data-preset="material">
+            <span data-en>Material 3 (40/48 px)</span>
+            <span data-vi>Material 3 (40/48 px)</span>
+          </button>
+          <button type="button" data-preset="hig">
+            <span data-en>Apple HIG (44 px)</span>
+            <span data-vi>Apple HIG (44 px)</span>
+          </button>
+          <button type="button" data-preset="ant">
+            <span data-en>Ant Design (32 px)</span>
+            <span data-vi>Ant Design (32 px)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ba-man" aria-label="Three application screens preview">
+      <!-- Screen 1: Navbar / Course CTA -->
+      <article class="man">
+        <div class="man-dau">
+          <h3 class="man-ten">
+            <span data-en>1. Course Header</span>
+            <span data-vi>1. Thanh đầu trang</span>
+          </h3>
+          <span class="man-tep">navbar.css</span>
+        </div>
+        <div class="man-than">
+          <div class="thanh-nav-demo">
+            <strong>DevStudy</strong>
+            <span class="nav-link-demo">
+              <span data-en>Courses · Pricing</span>
+              <span data-vi>Khoá học · Bảng giá</span>
+            </span>
+          </div>
+          <p class="man-mo-ta">
+            <span data-en>Built by Dev A in week 1. Primary sign-up button in the top bar.</span>
+            <span data-vi>Bạn A làm ở tuần 1. Nút đăng ký chính nằm trên thanh điều hướng.</span>
+          </p>
+          <div class="hang-hanh-dong">
+            <span id="btn-nav-primary" class="nut-demo">
+              <span data-en>Start free</span>
+              <span data-vi>Học thử</span>
+            </span>
+          </div>
+          <div class="man-thong-so" id="spec-nav"></div>
+        </div>
+      </article>
+
+      <!-- Screen 2: Pricing / Pro Plan -->
+      <article class="man">
+        <div class="man-dau">
+          <h3 class="man-ten">
+            <span data-en>2. Pro Plan Card</span>
+            <span data-vi>2. Thẻ nâng cấp Pro</span>
+          </h3>
+          <span class="man-tep">pricing.css</span>
+        </div>
+        <div class="man-than">
+          <p class="man-tieu-de">
+            <span data-en>Pro Annual</span>
+            <span data-vi>Gói Pro theo năm</span>
+          </p>
+          <p class="gia-tien" id="gia-pro"></p>
+          <p class="man-mo-ta">
+            <span data-en>Built by Dev B in week 3. One primary action should stand out clearly.</span>
+            <span data-vi>Bạn B làm ở tuần 3. Một hành động chính cần nổi bật rõ ràng.</span>
+          </p>
+          <div class="hang-hanh-dong">
+            <span id="btn-plan-primary" class="nut-demo">
+              <span data-en>Upgrade now</span>
+              <span data-vi>Nâng cấp ngay</span>
+            </span>
+            <span id="btn-plan-secondary" class="nut-demo">
+              <span data-en>Compare plans</span>
+              <span data-vi>So sánh gói</span>
+            </span>
+          </div>
+          <div class="man-thong-so" id="spec-plan"></div>
+        </div>
+      </article>
+
+      <!-- Screen 3: Delete Confirmation Dialog -->
+      <article class="man">
+        <div class="man-dau">
+          <h3 class="man-ten">
+            <span data-en>3. Delete Dialog</span>
+            <span data-vi>3. Hộp thoại xoá</span>
+          </h3>
+          <span class="man-tep">settings.css</span>
+        </div>
+        <div class="man-than">
+          <p class="man-tieu-de">
+            <span data-en>Delete workspace?</span>
+            <span data-vi>Xoá không gian làm việc?</span>
+          </p>
+          <p class="man-mo-ta">
+            <span data-en>Built by Dev C in week 6. Destructive action should never look identical to Cancel.</span>
+            <span data-vi>Bạn C làm ở tuần 6. Thao tác xoá không được lẫn với nút Huỷ.</span>
+          </p>
+          <div class="hang-hanh-dong" id="dialog-actions">
+            <span id="btn-del-cancel" class="nut-demo">
+              <span data-en>Keep workspace</span>
+              <span data-vi>Giữ lại</span>
+            </span>
+            <span id="btn-del-confirm" class="nut-demo">
+              <span data-en>Delete workspace</span>
+              <span data-vi>Xoá hẳn</span>
+            </span>
+          </div>
+          <div class="man-thong-so" id="spec-del"></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="so-do-luoi" aria-live="polite">
+      <div class="chi-so">
+        <span class="chi-so-nhan">
+          <span data-en>Drift (colors / heights / radii)</span>
+          <span data-vi>Độ lệch (màu / cao / bo góc)</span>
+        </span>
+        <span class="chi-so-gia" id="m-drift"></span>
+        <span class="chi-so-phu" id="m-drift-note"></span>
+      </div>
+      <div class="chi-so">
+        <span class="chi-so-nhan">
+          <span data-en>Rebrand edit cost</span>
+          <span data-vi>Chi phí đổi màu thương hiệu</span>
+        </span>
+        <span class="chi-so-gia" id="m-rebrand"></span>
+        <span class="chi-so-phu" id="m-rebrand-note"></span>
+      </div>
+      <div class="chi-so">
+        <span class="chi-so-nhan">
+          <span data-en>Worst primary contrast (WCAG AA)</span>
+          <span data-vi>Tương phản nút chính thấp nhất</span>
+        </span>
+        <span class="chi-so-gia" id="m-contrast"></span>
+        <span class="chi-so-phu" id="m-contrast-note"></span>
+      </div>
+      <div class="chi-so">
+        <span class="chi-so-nhan">
+          <span data-en>Min button / touch target</span>
+          <span data-vi>Chiều cao nút / vùng chạm</span>
+        </span>
+        <span class="chi-so-gia" id="m-height"></span>
+        <span class="chi-so-phu" id="m-height-note"></span>
+      </div>
+    </div>
+
+    <div class="khu-dieu-khien">
+      <div class="cot-dk">
+        <span class="nhan-nhom">
+          <span data-en>Shared token controls (edit once)</span>
+          <span data-vi>Chỉnh token dùng chung (sửa một chỗ)</span>
+        </span>
+        <div class="dong-mau">
+          <label for="token-accent" class="o-mau">
+            <input type="color" id="token-accent" value="#0f6e56" aria-label="Brand accent color">
+            <span id="hex-label" class="so">#0f6e56</span>
+          </label>
+        </div>
+        <div class="luoi-mau">
+          <button type="button" class="mau-nhanh" data-hex="#0f6e56">#0f6e56</button>
+          <button type="button" class="mau-nhanh" data-hex="#1d4ed8">#1d4ed8</button>
+          <button type="button" class="mau-nhanh" data-hex="#3b82f6">#3b82f6</button>
+          <button type="button" class="mau-nhanh" data-hex="#a33b1f">#a33b1f</button>
+        </div>
+
+        <label class="truong-keo" for="token-radius">
+          <span class="truong-keo-dau">
+            <span>
+              <span data-en>Corner radius token</span>
+              <span data-vi>Token độ bo góc</span>
+            </span>
+            <strong id="val-radius">8 px</strong>
+          </span>
+          <input type="range" id="token-radius" min="0" max="20" step="2" value="8">
+        </label>
+
+        <label class="truong-keo" for="token-height">
+          <span class="truong-keo-dau">
+            <span>
+              <span data-en>Control height token</span>
+              <span data-vi>Token chiều cao nút</span>
+            </span>
+            <strong id="val-height">44 px</strong>
+          </span>
+          <input type="range" id="token-height" min="32" max="52" step="2" value="44">
+        </label>
+      </div>
+
+      <div class="cot-dk">
+        <span class="nhan-nhom">
+          <span data-en>Toggle the 4 pillars (drop one to see what breaks)</span>
+          <span data-vi>Bật hoặc tắt 4 lớp (tắt một lớp để xem lỗi gì xảy ra)</span>
+        </span>
+        <div class="luoi-tru" role="group" aria-label="Four design system pillars">
+          <button type="button" data-pillar="principles" aria-pressed="false">
+            <span data-en>1. Principles</span>
+            <span data-vi>1. Nguyên tắc</span>
+          </button>
+          <button type="button" data-pillar="tokens" aria-pressed="false">
+            <span data-en>2. Tokens</span>
+            <span data-vi>2. Token</span>
+          </button>
+          <button type="button" data-pillar="components" aria-pressed="false">
+            <span data-en>3. Components</span>
+            <span data-vi>3. Component</span>
+          </button>
+          <button type="button" data-pillar="docs" aria-pressed="false">
+            <span data-en>4. Documentation</span>
+            <span data-vi>4. Tài liệu</span>
+          </button>
+        </div>
+        <div class="ket" id="chan-doan" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="san" aria-labelledby="td-thu-thach">
+    <h2 id="td-thu-thach">
+      <span data-en>Challenge: ship a passing Minimum Viable Design System</span>
+      <span data-vi>Thử thách: chốt một design system tối giản đạt chuẩn</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Use the controls above so all three screens share one accessible system (4 pillars on, contrast at least 4.5:1, touch target at least 44 px), then answer both team decisions below and click Grade.</span>
+      <span data-vi>Chỉnh các nút phía trên để cả ba màn hình dùng chung một hệ thống đạt chuẩn (bật đủ 4 lớp, tương phản từ 4,5:1 trở lên, vùng chạm từ 44 px), rồi trả lời hai tình huống bên dưới và bấm Chấm điểm.</span>
+    </p>
+
+    <div class="cau-hoi">
+      <fieldset>
+        <legend>
+          <span data-en>Decision 1: A solo developer building a 4-page hackathon prototype asks whether to spend two days setting up Storybook and 100 tokens.</span>
+          <span data-vi>Tình huống 1: Một bạn làm một mình bản thử nghiệm hackathon 4 trang hỏi có nên dành hai ngày dựng Storybook và 100 token không.</span>
+        </legend>
+        <label class="lua-chon">
+          <input type="radio" name="q1" value="a">
+          <span>
+            <span data-en>Yes, every project needs a full Storybook library before writing pages.</span>
+            <span data-vi>Nên, dự án nào cũng cần bộ Storybook đầy đủ trước khi code trang.</span>
+          </span>
+        </label>
+        <label class="lua-chon">
+          <input type="radio" name="q1" value="b">
+          <span>
+            <span data-en>No, start with a small tokens.css file and extract components on the third repeat (Rule of Three).</span>
+            <span data-vi>Chưa cần, chỉ cần một tệp tokens.css nhỏ và tách component khi lặp lần thứ ba (Quy tắc số 3).</span>
+          </span>
+        </label>
+        <label class="lua-chon">
+          <input type="radio" name="q1" value="c">
+          <span>
+            <span data-en>Skip CSS variables completely and hardcode hex values per button.</span>
+            <span data-vi>Bỏ luôn biến CSS và gõ cứng mã màu hex ở từng nút.</span>
+          </span>
+        </label>
+      </fieldset>
+    </div>
+
+    <div class="cau-hoi">
+      <fieldset>
+        <legend>
+          <span data-en>Decision 2: A designer shares a tidy Figma file with 40 frames and button variants. Is that already a design system?</span>
+          <span data-vi>Tình huống 2: Designer gửi một file Figma gọn đẹp gồm 40 màn hình và biến thể nút. Như vậy đã là một design system chưa?</span>
+        </legend>
+        <label class="lua-chon">
+          <input type="radio" name="q2" value="a">
+          <span>
+            <span data-en>Yes, a well-organized Figma library is a complete design system.</span>
+            <span data-vi>Rồi, một thư viện Figma sắp xếp gọn là đủ thành design system.</span>
+          </span>
+        </label>
+        <label class="lua-chon">
+          <input type="radio" name="q2" value="b">
+          <span>
+            <span data-en>No, it is a UI kit until paired with shared code tokens, accessible components, and usage rules.</span>
+            <span data-vi>Chưa, đó mới là UI kit cho tới khi có thêm token dùng chung trong code, component tiếp cận và quy tắc sử dụng.</span>
+          </span>
+        </label>
+        <label class="lua-chon">
+          <input type="radio" name="q2" value="c">
+          <span>
+            <span data-en>Yes, as soon as the team exports all frames to PDF.</span>
+            <span data-vi>Rồi, miễn là cả nhóm xuất toàn bộ khung hình đó ra tệp PDF.</span>
+          </span>
+        </label>
+      </fieldset>
+    </div>
+
+    <div class="hanh-dong-cham">
+      <button type="button" id="btn-grade" class="chinh">
+        <span data-en>Grade my system</span>
+        <span data-vi>Chấm hệ thống của mình</span>
+      </button>
+      <button type="button" id="btn-reset">
+        <span data-en>Reset to broken app</span>
+        <span data-vi>Đưa về app bị lệch</span>
+      </button>
+      <span id="diem-tong" class="so" aria-live="polite"></span>
+    </div>
+
+    <div id="bang-cham" hidden>
+      <ul class="ds-kiem" id="ds-tieu-chi"></ul>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const $$ = UX.$$;
+
+  const state = {
+    mode: 'broken',
+    accent: '#0f6e56',
+    radius: 8,
+    height: 44,
+    touchTarget: null,
+    pillars: {
+      principles: false,
+      tokens: false,
+      components: false,
+      docs: false,
+    },
+    graded: false,
+  };
+
+  function loc() {
+    return UX.lang === 'vi' ? 'vi-VN' : 'en-US';
+  }
+
+  function fmtInt(n) {
+    return Number(n).toLocaleString(loc());
+  }
+
+  function fmtDec(n, digits = 2) {
+    return Number(n).toLocaleString(loc(), {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    });
+  }
+
+  function relLum(hex) {
+    const clean = hex.replace('#', '');
+    const n = parseInt(clean, 16);
+    const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+  }
+
+  function contrastRatio(hexA, hexB) {
+    const a = relLum(hexA);
+    const b = relLum(hexB);
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  }
+
+  function isDark() {
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  function syncModeFromPillars() {
+    const p = state.pillars;
+    if (p.principles && p.tokens && p.components && p.docs) {
+      state.mode = 'system';
+    } else if (!p.principles && !p.tokens && !p.components && !p.docs) {
+      state.mode = 'broken';
+    } else {
+      state.mode = 'custom';
+    }
+  }
+
+  function applyMode(mode) {
+    state.mode = mode;
+    state.touchTarget = null;
+    if (mode === 'broken') {
+      state.pillars = { principles: false, tokens: false, components: false, docs: false };
+    } else if (mode === 'uikit') {
+      // Figma UI kit alone has no code tokens, no shared code components, and no usage docs
+      state.pillars = { principles: false, tokens: false, components: false, docs: false };
+    } else if (mode === 'system') {
+      state.pillars = { principles: true, tokens: true, components: true, docs: true };
+    }
+    render();
+  }
+
+  function computeButtonConfigs() {
+    const dark = isDark();
+    const secBg = dark ? '#262e31' : '#e2e8f0';
+    const secFg = dark ? '#e9ecea' : '#1d2320';
+    const dangerBg = dark ? '#f2a08a' : '#a33b1f';
+    const dangerFg = dark ? '#14181a' : '#ffffff';
+
+    const p = state.pillars;
+    const isUiKitOnly = state.mode === 'uikit';
+
+    // Screen 1 (navbar): only reads code token when Tokens pillar is ON.
+    // In UI kit mode, devs eyeballed Figma's 44px/8px spec initially, but color stays hardcoded in CSS.
+    const navBg = p.tokens ? state.accent : '#1d63dc';
+    const navH = p.components ? state.height : (isUiKitOnly ? 44 : 36);
+    const navR = p.tokens ? state.radius : (isUiKitOnly ? 8 : 4);
+
+    // Screen 2 (pricing): drifts when tokens or components are OFF
+    const planBg = p.tokens ? state.accent : '#3b82f6';
+    const planH = p.components ? state.height : 42;
+    const planR = p.tokens ? state.radius : 10;
+
+    // Secondary button on pricing: if principles OFF, competes as a second bright primary button!
+    const planSecBg = p.principles ? secBg : (p.tokens ? state.accent : '#2563eb');
+    const planSecFg = p.principles ? secFg : '#ffffff';
+
+    // Screen 3 (delete dialog):
+    // If docs OFF -> Cancel mistakenly styled as red danger!
+    // If principles OFF -> Confirm/Cancel order flips and destructive button uses blue primary color!
+    const delH = p.components ? state.height : 48;
+    const delR = p.tokens ? state.radius : 24;
+
+    let cancelBg = secBg;
+    let cancelFg = secFg;
+    let confirmBg = dangerBg;
+    let confirmFg = dangerFg;
+
+    if (!p.docs) {
+      cancelBg = dangerBg;
+      cancelFg = dangerFg;
+    }
+    if (!p.principles) {
+      confirmBg = p.tokens ? state.accent : '#4f86f7';
+      confirmFg = '#ffffff';
+    }
+
+    return {
+      nav: { bg: navBg, fg: '#ffffff', h: navH, r: navR },
+      planPrimary: { bg: planBg, fg: '#ffffff', h: planH, r: planR },
+      planSecondary: { bg: planSecBg, fg: planSecFg, h: planH, r: planR },
+      delCancel: { bg: cancelBg, fg: cancelFg, h: delH, r: delR },
+      delConfirm: { bg: confirmBg, fg: confirmFg, h: delH, r: delR },
+      swapDialogOrder: !p.principles,
+    };
+  }
+
+  function styleBtn(el, cfg) {
+    el.style.backgroundColor = cfg.bg;
+    el.style.color = cfg.fg;
+    el.style.height = cfg.h + 'px';
+    el.style.borderRadius = cfg.r + 'px';
+  }
+
+  function getMetrics(cfg) {
+    const accentColors = new Set([cfg.nav.bg.toLowerCase(), cfg.planPrimary.bg.toLowerCase()]);
+    if (!state.pillars.principles) {
+      accentColors.add(cfg.planSecondary.bg.toLowerCase());
+      accentColors.add(cfg.delConfirm.bg.toLowerCase());
+    }
+    const heights = new Set([cfg.nav.h, cfg.planPrimary.h, cfg.delConfirm.h]);
+    const radii = new Set([cfg.nav.r, cfg.planPrimary.r, cfg.delConfirm.r]);
+
+    const primaryList = [cfg.nav, cfg.planPrimary];
+    if (!state.pillars.principles) {
+      primaryList.push(cfg.planSecondary, cfg.delConfirm);
+    }
+    const worstContrast = Math.min(...primaryList.map((b) => contrastRatio(b.bg, b.fg)));
+    const minHeight = Math.min(cfg.nav.h, cfg.planPrimary.h, cfg.delConfirm.h);
+    const effectiveTarget = state.pillars.components && state.touchTarget
+      ? Math.max(minHeight, state.touchTarget)
+      : minHeight;
+
+    const filesToEdit = state.pillars.tokens ? 1 : 3;
+    const rulesToEdit = state.pillars.tokens ? 1 : 5;
+
+    return {
+      uniqueColors: accentColors.size,
+      uniqueHeights: heights.size,
+      uniqueRadii: radii.size,
+      worstContrast,
+      minHeight,
+      effectiveTarget,
+      filesToEdit,
+      rulesToEdit,
+    };
+  }
+
+  function renderDiagnosis() {
+    const p = state.pillars;
+    const box = $('#chan-doan');
+    const missing = [];
+    if (!p.principles) missing.push('principles');
+    if (!p.tokens) missing.push('tokens');
+    if (!p.components) missing.push('components');
+    if (!p.docs) missing.push('docs');
+
+    box.className = 'ket';
+    if (state.mode === 'uikit') {
+      box.classList.add('hong');
+      box.textContent = UX.t(
+        'UI kit only (Figma frames without code): Tokens, Components, Principles, and Documentation are all OFF in code. Screen 1 copied Figma height/radius once, while later screens drifted; changing the accent color above updates 0 files and rebranding still costs 3 files (5 rules).',
+        'Chỉ có UI kit (khung vẽ Figma, chưa có hệ thống trong code): cả Token, Component, Nguyên tắc và Tài liệu trong code đều đang tắt. Màn 1 chỉ chép tay cỡ/bo từ Figma lúc đầu, còn các màn sau trôi dần; đổi màu nhấn ở trên không cập nhật tệp nào và đổi màu thương hiệu vẫn tốn 3 tệp (5 khai báo).'
+      );
+      return;
+    }
+
+    if (missing.length === 0) {
+      box.textContent = UX.t(
+        'All 4 layers active: 1 color edit updates all three screens, hierarchy is clear (1 primary button per view), and Delete stays visually distinct from Cancel.',
+        'Đủ cả 4 lớp: sửa màu một lần đổi đều cả ba màn hình, phân cấp rõ (mỗi màn 1 nút chính) và nút Xoá tách biệt hoàn toàn khỏi nút Huỷ.'
+      );
+      return;
+    }
+
+    if (missing.length >= 2) box.classList.add('hong');
+    else box.classList.add('luu-y');
+
+    const lines = [];
+    if (!p.tokens) {
+      lines.push(UX.t(
+        'Missing Tokens: screens hardcode different hex colors and radii, so changing the accent color leaves other files behind.',
+        'Thiếu Token: từng màn hình gõ cứng mã màu và bo góc riêng, nên đổi màu nhấn không cập nhật đều các tệp còn lại.'
+      ));
+    }
+    if (!p.components) {
+      lines.push(UX.t(
+        'Missing Components: button heights drift across navbar (36 px), pricing (42 px), and settings (48 px).',
+        'Thiếu Component: chiều cao nút trôi khác nhau giữa đầu trang (36 px), bảng giá (42 px) và cài đặt (48 px).'
+      ));
+    }
+    if (!p.principles) {
+      lines.push(UX.t(
+        'Missing Principles: Pro Card shows two competing primary buttons, and the Delete dialog flips button order and loses its danger role.',
+        'Thiếu Nguyên tắc: thẻ Pro có hai nút chính tranh nhau, còn hộp thoại Xoá bị đảo thứ tự nút và mất vai trò cảnh báo nguy hiểm.'
+      ));
+    }
+    if (!p.docs) {
+      lines.push(UX.t(
+        'Missing Documentation: without usage rules, the harmless "Keep workspace" button was mistakenly given the red danger style.',
+        'Thiếu Tài liệu: không có hướng dẫn dùng biến thể nên nút "Giữ lại" vô hại bị gắn nhầm kiểu màu đỏ nguy hiểm.'
+      ));
+    }
+    box.textContent = lines.join(' ');
+  }
+
+  function render() {
+    // Update mode buttons
+    $$('[data-mode]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode));
+    });
+    // Update pillar buttons
+    $$('[data-pillar]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(Boolean(state.pillars[b.dataset.pillar])));
+    });
+
+    // Update price with locale formatting
+    $('#gia-pro').textContent = UX.t(
+      fmtInt(1190000) + ' VND / yr',
+      fmtInt(1190000) + ' đ / năm'
+    );
+
+    // Sync controls
+    $('#token-accent').value = state.accent;
+    $('#hex-label').textContent = state.accent;
+    $('#token-radius').value = String(state.radius);
+    $('#val-radius').textContent = fmtInt(state.radius) + ' px';
+    $('#token-height').value = String(state.height);
+    $('#val-height').textContent = fmtInt(state.height) + ' px';
+
+    // Apply styles to preview buttons
+    const cfg = computeButtonConfigs();
+    styleBtn($('#btn-nav-primary'), cfg.nav);
+    styleBtn($('#btn-plan-primary'), cfg.planPrimary);
+    styleBtn($('#btn-plan-secondary'), cfg.planSecondary);
+    styleBtn($('#btn-del-cancel'), cfg.delCancel);
+    styleBtn($('#btn-del-confirm'), cfg.delConfirm);
+
+    // Reorder dialog buttons cleanly in DOM when principles are toggled
+    const actions = $('#dialog-actions');
+    const cancelBtn = $('#btn-del-cancel');
+    const confirmBtn = $('#btn-del-confirm');
+    if (cfg.swapDialogOrder) {
+      actions.append(confirmBtn, cancelBtn);
+    } else {
+      actions.append(cancelBtn, confirmBtn);
+    }
+
+    // Per-screen readouts
+    const targetTag = state.pillars.components && state.touchTarget
+      ? UX.t(` (${state.touchTarget}px target)`, ` (vùng chạm ${state.touchTarget}px)`)
+      : '';
+    $('#spec-nav').textContent = `${cfg.nav.bg} · ${cfg.nav.h}px${targetTag} · r=${cfg.nav.r}px`;
+    $('#spec-plan').textContent = `${cfg.planPrimary.bg} · ${cfg.planPrimary.h}px${targetTag} · r=${cfg.planPrimary.r}px`;
+    $('#spec-del').textContent = `${cfg.delConfirm.bg} · ${cfg.delConfirm.h}px${targetTag} · r=${cfg.delConfirm.r}px`;
+
+    // Metrics
+    const m = getMetrics(cfg);
+    const driftEl = $('#m-drift');
+    driftEl.textContent = `${fmtInt(m.uniqueColors)} / ${fmtInt(m.uniqueHeights)} / ${fmtInt(m.uniqueRadii)}`;
+    const noDrift = m.uniqueColors === 1 && m.uniqueHeights === 1 && m.uniqueRadii === 1;
+    driftEl.className = 'chi-so-gia ' + (noDrift ? 'dat' : 'hong-chu');
+    $('#m-drift-note').textContent = noDrift
+      ? UX.t('Zero drift across screens', 'Không còn lệch giữa các màn')
+      : UX.t('Target: 1 / 1 / 1', 'Mục tiêu: 1 / 1 / 1');
+
+    const rebEl = $('#m-rebrand');
+    rebEl.textContent = UX.t(
+      `${fmtInt(m.filesToEdit)} ${m.filesToEdit === 1 ? 'file' : 'files'} · ${fmtInt(m.rulesToEdit)} ${m.rulesToEdit === 1 ? 'token' : 'rules'}`,
+      `${fmtInt(m.filesToEdit)} tệp · ${fmtInt(m.rulesToEdit)} ${m.rulesToEdit === 1 ? 'token' : 'khai báo'}`
+    );
+    rebEl.className = 'chi-so-gia ' + (m.filesToEdit === 1 ? 'dat' : 'hong-chu');
+    $('#m-rebrand-note').textContent = m.filesToEdit === 1
+      ? UX.t('Single source of truth', 'Một nguồn sự thật duy nhất')
+      : UX.t('Manual edits required', 'Phải đi sửa tay từng tệp');
+
+    const cEl = $('#m-contrast');
+    const passAA = m.worstContrast >= 4.5;
+    cEl.textContent = `${fmtDec(m.worstContrast, 2)}:1 · ${passAA ? UX.t('PASS', 'ĐẠT') : UX.t('FAIL', 'RỚT')}`;
+    cEl.className = 'chi-so-gia ' + (passAA ? 'dat' : 'hong-chu');
+    $('#m-contrast-note').textContent = UX.t(
+      'WCAG 1.4.3 AA requires 4.50:1',
+      'WCAG 1.4.3 AA cần tối thiểu 4,50:1'
+    );
+
+    const hEl = $('#m-height');
+    const passH = m.effectiveTarget >= 44;
+    const passWcag24 = m.effectiveTarget >= 24;
+    hEl.textContent = m.effectiveTarget > m.minHeight
+      ? UX.t(`${fmtInt(m.minHeight)} px (${fmtInt(m.effectiveTarget)} px target)`, `${fmtInt(m.minHeight)} px (vùng chạm ${fmtInt(m.effectiveTarget)} px)`)
+      : `${fmtInt(m.minHeight)} px`;
+    hEl.className = 'chi-so-gia ' + (passH ? 'dat' : (passWcag24 ? 'luu-y-chu' : 'hong-chu'));
+    $('#m-height-note').textContent = passH
+      ? (m.effectiveTarget > m.minHeight
+        ? UX.t('40 px button inside 48 px touch target (meets 44 px)', 'Nút cao 40 px trong vùng chạm 48 px (đạt mức 44 px)')
+        : UX.t('Meets 44 px touch target', 'Đạt vùng bấm thoải mái 44 px'))
+      : UX.t('Below 44 px touch guidance (above 24 px AA min)', 'Dưới mức chạm 44 px (vẫn trên mức tối thiểu 24 px AA)');
+
+    renderDiagnosis();
+    if (state.graded) renderGrade();
+  }
+
+  function renderGrade() {
+    const cfg = computeButtonConfigs();
+    const m = getMetrics(cfg);
+    const p = state.pillars;
+    const q1 = document.querySelector('input[name="q1"]:checked')?.value || '';
+    const q2 = document.querySelector('input[name="q2"]:checked')?.value || '';
+
+    const checks = [
+      {
+        ok: p.principles && p.tokens && p.components && p.docs,
+        en: 'All 4 pillars enabled (Principles, Tokens, Components, Documentation)',
+        vi: 'Bật đủ cả 4 lớp (Nguyên tắc, Token, Component, Tài liệu)',
+      },
+      {
+        ok: m.worstContrast >= 4.5,
+        en: `Primary button contrast >= 4.50:1 (measured ${fmtDec(m.worstContrast, 2)}:1)`,
+        vi: `Tương phản nút chính >= 4,50:1 (đang đo ${fmtDec(m.worstContrast, 2)}:1)`,
+      },
+      {
+        ok: m.effectiveTarget >= 44,
+        en: `Minimum touch target >= 44 px (measured ${fmtInt(m.effectiveTarget)} px)`,
+        vi: `Vùng chạm tối thiểu >= 44 px (đang đo ${fmtInt(m.effectiveTarget)} px)`,
+      },
+      {
+        ok: q1 === 'b',
+        en: 'Decision 1 answered correctly (Rule of Three for a 1-dev prototype)',
+        vi: 'Tình huống 1 đúng (Quy tắc số 3 cho bản thử nghiệm 1 dev)',
+      },
+      {
+        ok: q2 === 'b',
+        en: 'Decision 2 answered correctly (Figma UI kit is not yet a design system)',
+        vi: 'Tình huống 2 đúng (UI kit Figma chưa phải design system)',
+      },
+    ];
+
+    const passed = checks.filter((c) => c.ok).length;
+    const total = checks.length;
+    $('#diem-tong').textContent = UX.t(
+      `Score: ${fmtInt(passed)}/${fmtInt(total)} ${passed === total ? 'PASS' : ''}`.trim(),
+      `Kết quả: ${fmtInt(passed)}/${fmtInt(total)} ${passed === total ? 'ĐẠT' : ''}`.trim()
+    );
+    $('#diem-tong').className = 'so ' + (passed === total ? 'dat' : 'hong-chu');
+
+    const ul = $('#ds-tieu-chi');
+    ul.innerHTML = '';
+    for (const c of checks) {
+      const li = document.createElement('li');
+      const tag = document.createElement('span');
+      tag.className = 'nhan-kq ' + (c.ok ? 'dat' : 'hong-chu');
+      tag.textContent = c.ok ? UX.t('PASS', 'ĐẠT') : UX.t('FIX', 'SỬA');
+      const txt = document.createElement('span');
+      txt.textContent = UX.t(c.en, c.vi);
+      li.append(tag, txt);
+      ul.append(li);
+    }
+    $('#bang-cham').hidden = false;
+  }
+
+  // Event wiring
+  $$('[data-mode]').forEach((b) => {
+    b.addEventListener('click', () => applyMode(b.dataset.mode));
+  });
+
+  $$('[data-preset]').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.pillars = { principles: true, tokens: true, components: true, docs: true };
+      state.mode = 'system';
+      if (b.dataset.preset === 'material') {
+        state.accent = '#0f6e56';
+        state.height = 40;
+        state.touchTarget = 48;
+        state.radius = 20;
+      } else if (b.dataset.preset === 'hig') {
+        state.accent = '#0040dd';
+        state.height = 44;
+        state.touchTarget = null;
+        state.radius = 10;
+      } else if (b.dataset.preset === 'ant') {
+        state.accent = '#1677ff';
+        state.height = 32;
+        state.touchTarget = null;
+        state.radius = 6;
+      }
+      render();
+    });
+  });
+
+  $$('[data-pillar]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const key = b.dataset.pillar;
+      state.pillars[key] = !state.pillars[key];
+      syncModeFromPillars();
+      render();
+    });
+  });
+
+  $('#token-accent').addEventListener('input', (e) => {
+    state.accent = e.target.value;
+    render();
+  });
+
+  $$('.mau-nhanh').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.accent = b.dataset.hex;
+      render();
+    });
+  });
+
+  $('#token-radius').addEventListener('input', (e) => {
+    state.radius = Number(e.target.value);
+    render();
+  });
+
+  $('#token-height').addEventListener('input', (e) => {
+    state.height = Number(e.target.value);
+    state.touchTarget = null;
+    render();
+  });
+
+  $$('input[name="q1"], input[name="q2"]').forEach((r) => {
+    r.addEventListener('change', () => {
+      if (state.graded) renderGrade();
+    });
+  });
+
+  $('#btn-grade').addEventListener('click', () => {
+    state.graded = true;
+    renderGrade();
+  });
+
+  $('#btn-reset').addEventListener('click', () => {
+    state.accent = '#0f6e56';
+    state.radius = 8;
+    state.height = 44;
+    state.touchTarget = null;
+    state.graded = false;
+    $('#bang-cham').hidden = true;
+    $('#diem-tong').textContent = '';
+    $$('input[name="q1"], input[name="q2"]').forEach((r) => { r.checked = false; });
+    applyMode('broken');
+  });
+
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+  }
+
+  UX.khiDoiTieng(render);
+  render();
+})();
+</script>
+</body>
+</html>

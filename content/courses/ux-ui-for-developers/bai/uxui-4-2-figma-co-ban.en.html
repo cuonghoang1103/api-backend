@@ -1,0 +1,238 @@
+<span class="eyebrow">Chapter 4 · Lesson 4.2</span>
+<h2>Figma essentials: frames, Auto Layout, and constraints</h2>
+<p class="lead">Turn a grey wireframe into a Figma layout that resizes from 1280 px down to 320 px without nudging layers by hand. You will map Figma controls straight into CSS Flexbox and positioning, and work faster with core shortcuts. Loose rectangles break as soon as real copy or a narrow screen arrives.</p>
+
+<h3>Why loose rectangles break on the first edit</h3>
+<p>Suppose you rebuilt your sketch from <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-1-phac-thao">Lesson 4.1</a> into a 640 px card with loose rectangles, a 44 × 44 px circle avatar, and a Group. Someone changes "Join" to "Enroll now", or asks for a 390 px phone view.</p>
+<p>Text immediately spills past the button. Widening the button hits the title, and narrowing the title wraps it onto the subtitle. One short label change forced a chain of manual fixes because you used Figma like Paint instead of HTML and CSS.</p>
+
+<h3>Frames vs. Groups: the real <code>&lt;div&gt;</code></h3>
+<p>A <strong>Frame</strong> is the real <code>&lt;div&gt;</code>, like a sturdy shipping box with real walls. It has explicit size, fill, radius, padding (with Auto Layout), and <strong>Clip content</strong> (<code>overflow: hidden</code>) to hide anything poking past its edges.</p>
+<p>A <strong>Group</strong> is only a rubber band holding loose items so you can slide them together. It has no fill or padding, and resizing it distorts icons. Use Frames for every screen (<code>390 × 844</code> phone, <code>1440 × 900</code> desktop) and every UI block.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Outer Frame</span><span class="lz-t">Page or section (<code>&lt;section&gt;</code>)</span><span class="lz-d">Sets bounds (1280 or 390 px), Clip content, and Constraints edges.</span></div>
+  <div class="lz-layer"><span class="lz-k">Auto Layout</span><span class="lz-t">Flex container (<code>display: flex</code>)</span><span class="lz-d">Sets direction, wrap, <code>padding</code>, <code>gap</code>, and alignment.</span></div>
+  <div class="lz-layer"><span class="lz-k">Child layer</span><span class="lz-t">Flex item or pinned box</span><span class="lz-d">Sets <code>Fixed</code>, <code>Hug</code>, or <code>Fill</code> per axis, or Constraints outside Auto Layout.</span></div>
+</div>
+<div class="pitfall co-tieu-de"><p><strong>Trap: reaching for Group instead of Frame.</strong> <code>Cmd/Ctrl + G</code> creates a Group (dashed square) with no padding, fill, or Auto Layout. Fix it by switching to Frame in the Design panel, or pressing <code>Shift + A</code>.</p></div>
+
+<h3>Auto Layout is CSS Flexbox with shorter names</h3>
+<p>You already know flex axes, <code>gap</code>, and wrap from <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations 3.3</a> and the box model from <a href="/courses/web-foundations/learn?lessonSlug=wf-3-2-box-model">Lesson 3.2</a>. Picture Auto Layout as an adjustable bookshelf with even dividers (<code>gap</code>) and padded walls (<code>padding</code>), where a thicker book nudges its neighbors instead of colliding. On that shelf, <code>Fixed</code> is a rigid wooden block, <code>Hug contents</code> is a knit pouch fitting tightly around its contents, and <code>Fill container</code> is a spring cushion claiming leftover space and compressing down to its minimum width.</p>
+<p>Stick to a <code>4</code> and <code>8 px</code> spacing rhythm that connects directly to <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">Lesson 5.3</a>. Use <code>8 px</code> for tight gaps and <code>12 px</code> inside cards. Give buttons <code>12 px</code> vertical and <code>16 px</code> horizontal padding, and keep them at least <code>44 px</code> tall for comfortable taps. Card shells usually take <code>16</code> to <code>24 px</code> of padding.</p>
+<table>
+  <thead><tr><th>Auto Layout</th><th>CSS equivalent</th><th>Starting value</th></tr></thead>
+  <tbody>
+    <tr><td>Row / Column / Wrap</td><td><code>display: flex; flex-direction; flex-wrap</code></td><td>Row bars, column lists, wrap on for cards</td></tr>
+    <tr><td>Gap / Padding</td><td><code>gap</code> / <code>padding</code></td><td>Gap <code>8</code> to <code>12 px</code>, padding <code>12px 16px</code> or <code>16 px</code></td></tr>
+    <tr><td>Alignment / Auto</td><td><code>justify-content</code> + <code>align-items</code></td><td>Center-left rows, <code>space-between</code> navigation bars</td></tr>
+    <tr><td>Fixed</td><td><code>width: 44px; flex: 0 0 44px</code></td><td>Icons, <code>44 × 44 px</code> avatars, and sidebars</td></tr>
+    <tr><td>Hug contents</td><td><code>width: fit-content; flex: 0 0 auto</code></td><td>Buttons and badges that grow with text</td></tr>
+    <tr><td>Fill container</td><td><code>flex: 1 1 0; min-width: 0</code></td><td>Text blocks, inputs, and responsive cards</td></tr>
+  </tbody>
+</table>
+<p>Compare a broken card (all three children <code>Fixed</code>, nowrap) with a fixed Auto Layout card at <code>640 px</code> desktop, <code>358 px</code> phone (a <code>390 px</code> screen minus two <code>16 px</code> outer margins), and a narrow <code>320 px</code> pane:</p>
+<pre><code class="language-css">/* Broken: all Fixed, nowrap */
+.card-bad { display: flex; flex-wrap: nowrap; gap: 12px; padding: 16px; }
+.card-bad .avatar { flex: 0 0 44px; } .card-bad .text { flex: 0 0 320px; } .card-bad .cta { flex: 0 0 120px; }
+
+/* Fixed: Fixed 44 + Fill text (min 140px) + Hug button + Wrap */
+.card-ok { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px; }
+.card-ok .avatar { flex: 0 0 44px; } .card-ok .text { flex: 1 1 140px; min-width: 140px; }
+.card-ok .cta { flex: 0 0 auto; padding: 12px 16px; min-height: 44px; }</code></pre>
+<p>On the broken card, <code>640 px</code> avoids overflow, <code>358 px</code> spills by <code>182 px</code>, and <code>320 px</code> overflows by <code>220 px</code>. The fixed card stays at <code>0 px</code> throughout: text spans <code>428 px</code> at <code>640 px</code> and narrows to <code>146 px</code> at <code>358 px</code>. At <code>320 px</code>, inner width drops to <code>288 px</code> (below the <code>320 px</code> one-line minimum with a <code>112 px</code> button), so Wrap moves the button to row two (<code>0 px</code> overflow) and restores <code>232 px</code> for text.</p>
+<p><strong>Now break it on purpose:</strong> open the workbench below on <strong>Auto Layout</strong>, click <strong>Load Fixed</strong>, switch <strong>Wrap (flex-wrap)</strong> to <code>Off (nowrap)</code>, and click <code>320</code>. A red strip appears on the right edge, the button pokes out, and overflow jumps to <code>+32 px</code>. Turn Wrap back to <code>On (wrap)</code> afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: Fixed text, or a Fill button in a row.</strong> Fixed text wastes desktop space and clips or overflows on mobile, while a Fill button stretches into a banner. Keep icons <code>Fixed</code>, text and inputs <code>Fill</code>, and buttons <code>Hug</code> (<code>Fill</code> only in vertical mobile stacks).</p></div>
+
+<h3>Constraints: responsive pinning outside Auto Layout</h3>
+<p>Edge-pinned layers like close buttons, dividers, and avatar badges use <strong>Constraints</strong>, matching CSS <code>position: absolute</code> (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Web Foundations 12.1</a>). This pairs with breakpoints in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive">Web Foundations 3.5</a> and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-2-mobile-first">Lesson 8.2</a>.</p>
+<p>Picture Constraints like pinning notes to room walls: <code>Right</code> keeps a button glued to the moving right wall, while <code>Left &amp; Right</code> stretches a search box like an elastic banner between both walls. Constraints only control how layers react when the parent Frame resizes, not sticking during scroll (scroll-pinned bars need a separate scroll position setting, like CSS <code>sticky</code> or <code>fixed</code>). Constraints apply to direct children of regular Frames, or child layers with <strong>Ignore Auto Layout</strong> enabled in the Design panel to step out of Auto Layout flow like <code>position: absolute</code>.</p>
+<pre><code class="language-css">.topbar { position: relative; height: 64px; }
+.topbar .logo  { position: absolute; left: 16px; width: 36px; }  /* Left */
+.topbar .input { position: absolute; left: 68px; right: 76px; }  /* Left &amp; Right */
+.topbar .close { position: absolute; right: 16px; width: 44px; } /* Right */</code></pre>
+<p>Resize a <code>390 px</code> top bar to <code>768 px</code>. At base width, the <code>36 px</code> logo sits <code>16 px</code> from the left, the <code>246 px</code> input sits in the middle, and the <code>44 px</code> close button sits <code>16 px</code> from the right. Because new layers default to <code>Top + Left</code>, the close button lands <code>394 px</code> from the right at <code>768 px</code>. Pinning <code>Left</code>, <code>Left &amp; Right</code>, and <code>Right</code> holds both <code>16 px</code> margins and the <code>44 px</code> button while stretching the input to <code>624 px</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: Scale on icons or buttons.</strong> <code>Scale</code> works like printing a graphic on a rubber sheet and stretching it sideways: position and width both scale by the resize ratio (<code>768 / 390</code>, nearly <code>1.97×</code>), distorting every layer set to <code>Scale</code>. The <code>44 px</code> button bloats to <code>87 px</code> and the <code>16 px</code> margin stretches to <code>31 px</code>. Save <code>Scale</code> for illustrations, and pin UI controls with <code>Left</code>, <code>Right</code>, <code>Center</code>, or <code>Left &amp; Right</code>.</p></div>
+
+<table>
+  <thead><tr><th>What you are building</th><th>Use in Figma</th><th>CSS mental model</th></tr></thead>
+  <tbody>
+    <tr><td>Screen, modal, card shell</td><td>Frame</td><td><code>&lt;div&gt;</code> with size and Clip content</td></tr>
+    <tr><td>Button, navbar, card row, form</td><td>Auto Layout</td><td><code>display: flex</code> with gap, padding, and wrap</td></tr>
+    <tr><td>Corner close button, badge, divider</td><td>Constraints / Ignore Auto Layout</td><td><code>position: absolute</code> pinned to edges</td></tr>
+    <tr><td>Decorative shapes moved briefly</td><td>Group</td><td>Temporary bundle, never for UI layout</td></tr>
+    <tr><td>Element reused across screens</td><td>Component</td><td>Shared master with variants (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-3-component">Lesson 4.3</a>)</td></tr>
+  </tbody>
+</table>
+
+<h3>Shortcuts worth memorizing</h3>
+<p>Figma moves toolbar icons across updates, so learn each action by function name and shortcut:</p>
+<table>
+  <thead><tr><th>Action</th><th>macOS / Windows</th><th>Use</th></tr></thead>
+  <tbody>
+    <tr><td>Frame / Text</td><td><code>F</code> / <code>T</code></td><td>Create a frame or text layer</td></tr>
+    <tr><td>Add Auto Layout</td><td><code>Shift + A</code></td><td>Wrap selection into a flex container</td></tr>
+    <tr><td>Frame selection</td><td><code>Cmd+Opt+G</code> / <code>Ctrl+Alt+G</code></td><td>Wrap in a Frame instead of a Group</td></tr>
+    <tr><td>Measure gaps</td><td>Select layer + hold <code>Option</code> / <code>Alt</code></td><td>Hover another layer or parent Frame for exact px gaps</td></tr>
+    <tr><td>Duplicate / Rename</td><td><code>Cmd+D</code>, <code>Cmd+R</code> / <code>Ctrl+D</code>, <code>Ctrl+R</code></td><td>Clone in Auto Layout and rename layers</td></tr>
+    <tr><td>Deep-select child</td><td><code>Cmd+Click</code> / <code>Ctrl+Click</code></td><td>Grab nested text or icons directly</td></tr>
+    <tr><td>Zoom / Pan</td><td><code>Shift+1</code>, <code>Shift+2</code>, <code>Space+Drag</code></td><td>Fit canvas, focus frame, pan safely</td></tr>
+  </tbody>
+</table>
+<p>Next you will build components (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-3-component">Lesson 4.3</a>), prototypes (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-4-prototype">Lesson 4.4</a>), and Dev Mode specs (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-1-dev-mode">Lesson 11.1</a>).</p>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-4-2-figma-co-ban.html?lang=en">Interactive Workbench: Auto Layout and Constraints</a></span>
+    <span class="lc-sub">Resize frames live, inspect pixel math and CSS, and pass the setup grader.</span>
+    <ol>
+      <li>In <strong>Auto Layout</strong>, click <strong>Load Broken</strong> at <code>358 px</code> to see <code>+182 px</code> overflow.</li>
+      <li>Set text <strong>Fill</strong>, button <strong>Hug</strong>, turn <strong>Wrap</strong> on, and drag to <code>320 px</code> for <code>0 px</code> overflow.</li>
+      <li>In <strong>Constraints</strong>, compare <strong>Load Broken</strong> vs. <strong>Load Scale Trap</strong> at <code>768 px</code>.</li>
+      <li>Click <strong>Check my setup</strong> until all eight checks pass across every width.</li>
+    </ol>
+  </span>
+</div>
+
+<div class="callout ok">
+  <p><strong>🧪 Hands-on lab (30 minutes): responsive card in Figma and Chrome</strong></p>
+  <p>After this lab, you have two Figma screens and a working <code>card.html</code> in Chrome where the top bar holds both margins and the card wraps without clipping.</p>
+  <ol>
+    <li>Open Figma (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-0-1-cai-dat">Lesson 0.1</a>) and press <code>F</code> to build two screen Frames: desktop <code>1280 × 720</code> and phone <code>390 × 844</code>.</li>
+    <li>Build a <code>64 px</code> tall top bar on phone with a square logo, search box, and close button, then pick matching Constraints. Duplicate it to desktop and widen it to <code>1280 px</code>, then select one layer first, hold <code>Option/Alt</code>, and hover another layer or parent Frame to check both outer margins.</li>
+    <li>Build a horizontal <strong>Auto Layout</strong> card (<code>Shift + A</code>) with an avatar, vertical title/subtitle stack, and button. Open the menu next to <code>W</code>/<code>H</code> in the Design panel to pick resizing modes, plus <strong>Add min width</strong> for text and <strong>Add min height</strong> for the button.</li>
+    <li>Rename the button to "Enroll in course" and drag the card from <code>640 px</code> down to <code>320 px</code> to confirm zero clipping.</li>
+    <li>Mirror both pieces in <code>card.html</code> with <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> in <code>&lt;head&gt;</code> using the CSS starter below. Open DevTools first (<code>Cmd+Option+I</code> / <code>Ctrl+Shift+I</code>), press <code>Cmd/Ctrl + Shift + M</code>, and test <code>1280</code>, <code>768</code>, <code>390</code>, and <code>320 px</code> with the Console check.</li>
+  </ol>
+  <pre><code class="language-css">.card {
+  display: flex;
+  flex-wrap: ___;
+  align-items: center;
+  gap: ___;
+  padding: ___;
+}
+.card .avatar { flex: 0 0 ___; }
+.card .text   { flex: ___; min-width: ___; }
+.card .cta    { flex: ___; padding: ___; min-height: ___; }</code></pre>
+  <p>Console self-check: <code>document.documentElement.scrollWidth &lt;= window.innerWidth &amp;&amp; document.querySelector('.cta').getBoundingClientRect().height &gt;= 44</code></p>
+  <p><strong>Done when:</strong> the Figma card shows zero clipping from <code>640 px</code> down to <code>320 px</code>, both top-bar margins stay at <code>16 px</code> on <code>390 px</code> and <code>1280 px</code>, and Console returns <code>true</code> at all four widths.</p>
+</div>
+<details>
+  <summary>Hint 1: a question back</summary>
+  <p>When the top bar widens, which item should cling to the left edge, which one should follow the right edge, and how should the middle box behave? Inside the card, when one row runs out of room, should text get crushed or should the button step onto row two?</p>
+</details>
+<details>
+  <summary>Hint 2: a direction</summary>
+  <p>For each top-bar layer, check which edge distance must stay fixed and which width may change as the frame widens. On the card, decide which layer keeps its size, which one absorbs leftover space, and how the row adapts when too narrow.</p>
+</details>
+<details>
+  <summary>Hint 3: the exact line</summary>
+  <p>In Figma, build a <code>390 × 64</code> top bar: pin the <code>36 × 36</code> logo <code>Left</code> (<code>x = 16</code>), the search box <code>Left &amp; Right</code> (<code>68 px</code> from left, <code>76 px</code> from right), and the <code>44 × 44</code> close button <code>Right</code> (<code>16 px</code> margin). Turn <strong>Wrap</strong> on in the Auto Layout card with <code>padding: 16</code> and <code>gap: 12</code>: avatar <code>44 × 44</code> <code>Fixed</code>, text <code>Fill</code> with <strong>Add min width</strong> <code>140</code>, button <code>Hug</code> with <code>12 16 px</code> padding and <strong>Add min height</strong> <code>44</code>.</p>
+  <p>In <code>card.html</code>, add <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> in <code>&lt;head&gt;</code> and reuse the four CSS rules above for <code>.topbar</code> (one <code>relative</code>, three <code>absolute</code>; use <code>width: calc(100% - 144px)</code> on <code>&lt;input&gt;</code> so it stretches). Fill <code>.card</code> with <code>flex-wrap: wrap</code>, <code>gap: 12px</code>, and <code>padding: 16px</code>; <code>.avatar</code> with <code>flex: 0 0 44px</code>; <code>.text</code> with <code>flex: 1 1 140px</code> and <code>min-width: 140px</code>; <code>.cta</code> with <code>flex: 0 0 auto</code>, <code>padding: 12px 16px</code>, and <code>min-height: 44px</code>.</p>
+</details>
+<details>
+  <summary>Open after you have tried: a worked example</summary>
+  <p>This complete <code>card.html</code> returns <code>true</code> at all four widths and wires both buttons to real actions:</p>
+  <pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Lesson 4.2&lt;/title&gt;
+  &lt;style&gt;
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    .topbar { position: relative; height: 64px; border-bottom: 1px solid #ddd; }
+    .logo { position: absolute; left: 16px; top: 14px; width: 36px; height: 36px; display: grid; place-items: center; background: #e0f2fe; }
+    .input { position: absolute; left: 68px; width: calc(100% - 144px); top: 14px; height: 36px; padding: 0 12px; }
+    .close { position: absolute; right: 16px; top: 10px; width: 44px; height: 44px; cursor: pointer; }
+    .card { max-width: 640px; margin: 24px auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px; border: 1px solid #ddd; }
+    .avatar { flex: 0 0 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #e0f2fe; }
+    .text { flex: 1 1 140px; min-width: 140px; }
+    .text h1, .text p { margin: 0; }
+    .cta { flex: 0 0 auto; padding: 12px 16px; min-height: 44px; background: #0f766e; color: #fff; border: 0; cursor: pointer; }
+    .cta.done { background: #1c1917; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="topbar"&gt;
+    &lt;div class="logo"&gt;UX&lt;/div&gt;
+    &lt;input class="input" type="search" placeholder="Search lessons..." aria-label="Search lessons"&gt;
+    &lt;button class="close" type="button" aria-label="Clear search"&gt;×&lt;/button&gt;
+  &lt;/header&gt;
+  &lt;main class="card"&gt;
+    &lt;div class="avatar"&gt;UX&lt;/div&gt;
+    &lt;div class="text"&gt;&lt;h1&gt;Figma Auto Layout&lt;/h1&gt;&lt;p&gt;Frames, padding, gap, Fill, and Hug.&lt;/p&gt;&lt;/div&gt;
+    &lt;button class="cta" type="button" aria-pressed="false"&gt;Enroll in course&lt;/button&gt;
+  &lt;/main&gt;
+  &lt;script&gt;
+    const input = document.querySelector('.input');
+    document.querySelector('.close').addEventListener('click', () =&gt; { input.value = ''; input.focus(); });
+    const cta = document.querySelector('.cta');
+    cta.addEventListener('click', () =&gt; {
+      const ok = cta.classList.toggle('done');
+      cta.setAttribute('aria-pressed', String(ok));
+      cta.textContent = ok ? 'Enrolled' : 'Enroll in course';
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</details>
+
+<details>
+  <summary>Numbers for the curious</summary>
+  <p>At <code>320 px</code>, one row needs at least <code>44 + 12 + 140 + 12 + 112 = 320 px</code>. That exceeds the <code>288 px</code> inner width so Wrap moves the button onto row two.</p>
+  <div class="out">Broken card (all Fixed, nowrap, padding 16 px, gap 12 px):
+  Frame 640 px (inner 608 px): 44 + 320 + 120 | 1 line  | overflow 0 px
+  Frame 358 px (inner 326 px): 44 + 320 + 120 | 1 line  | overflow 182 px
+  Frame 320 px (inner 288 px): 44 + 320 + 120 | 1 line  | overflow 220 px
+Fixed card (Fixed 44 px, Fill min 140 px, Hug 112 px, wrap on):
+  Frame 640 px (inner 608 px): 44 + 428 + 112 | 1 line  | overflow 0 px
+  Frame 358 px (inner 326 px): 44 + 146 + 112 | 1 line  | overflow 0 px
+  Frame 320 px (inner 288 px): 44 + 232 + 112 | 2 lines | overflow 0 px</div>
+  <div class="out">Resize top bar from 390 px to 768 px (1.97x, base: logo 36 px, input 246 px, close 44 px):
+Default (all Left)    : logo x=16 w=36 px | input x=68 w=246 px | close x=330 w=44 px, right gap 394 px
+Scale trap (all Scale): logo x=32 w=71 px | input x=134 w=484 px | close x=650 w=87 px, right gap 31 px
+Proper (L / L+R / R)  : logo x=16 w=36 px | input x=68 w=624 px | close x=708 w=44 px, right gap 16 px</div>
+</details>
+
+<h3>Questions you will hear at work</h3>
+<ul>
+  <li><strong>Designer: "Why use Auto Layout on a quick mockup?"</strong><br>Answer: "Dragging feels faster only until copy changes or a 390 px screen arrives. One <code>Shift + A</code> keeps padding, gap, and wrap synced with Flexbox."</li>
+  <li><strong>Reviewer: "When do Constraints still matter?"</strong><br>Answer: "For edge-pinned layers outside flow like close buttons, dividers, or badges with Ignore Auto Layout. Never put <code>Scale</code> on UI controls."</li>
+  <li><strong>Teammate: "Figma says Fill, why does Flex still overflow?"</strong><br>Answer: "CSS flex items default to <code>min-width: auto</code>. Add <code>min-width: 0</code> (or <code>min-width: 140px</code> with <code>flex-wrap: wrap</code>) so they shrink like Fill."</li>
+</ul>
+<p><strong>Handoff / PR phrase:</strong> <em>"I set the text frame to Fill with a 140 px minimum width and kept the CTA button on Hug with Wrap enabled, so the card resizes cleanly from 640 px down to 320 px without clipping."</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Frame</span><span class="v">Layout container (<code>&lt;div&gt;</code>) with bounds, fill, Clip content, Auto Layout, and Constraints.</span></div>
+  <div class="kv"><span class="k">Group</span><span class="v">Temporary bundle; resizing it scales children and can distort them.</span></div>
+  <div class="kv"><span class="k">Auto Layout</span><span class="v">Flexbox engine for direction, wrap, padding, gap, and alignment.</span></div>
+  <div class="kv"><span class="k">Hug / Fill / Fixed</span><span class="v">Matches <code>fit-content</code>, <code>flex: 1 1 0; min-width: 0</code>, or locked px.</span></div>
+  <div class="kv"><span class="k">Constraints</span><span class="v">Edge pins (<code>Left</code>, <code>Right</code>, <code>Left &amp; Right</code>, <code>Center</code>, <code>Scale</code>) in regular Frames or with Ignore Auto Layout.</span></div>
+  <div class="kv"><span class="k">Clip content</span><span class="v">Hides pixels outside frame bounds (<code>overflow: hidden</code>).</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Use <strong>Frames</strong> (<code>F</code>) for all screens and UI containers, never Groups.</li>
+  <li><strong>Auto Layout</strong> (<code>Shift + A</code>) mirrors Flexbox with direction, <code>wrap</code>, <code>12</code> to <code>24 px</code> padding, and <code>8</code> to <code>16 px</code> gaps.</li>
+  <li>Pair resizing: <code>Fixed</code> icons (<code>44 × 44 px</code>), <code>Fill</code> text with <code>min-width</code>, and <code>Hug</code> buttons.</li>
+  <li>Use <strong>Constraints</strong> for pinned layers and avoid <code>Scale</code> on UI controls.</li>
+  <li>Drag-test every component from <code>640</code> to <code>320 px</code> with longer copy before coding.</li>
+</ul>
+
+<a class="link-card" href="https://help.figma.com/" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">Figma Help Center (help.figma.com)</span><span class="lc-sub">Frames vs. Groups, Auto Layout, Constraints, shortcuts</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">CSS Flexible Box Layout and CSS positioning</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-3-component" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 4.3: Components, variants and properties</span><span class="lc-sub">Turn Auto Layout frames into reusable components</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

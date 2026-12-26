@@ -1,0 +1,363 @@
+<span class="eyebrow">Chapter 4 · Lesson 4.5</span>
+<h2>Choreography: several things moving together</h2>
+<p class="lead">By the end of this lesson, you will have a six-piece ceramic gallery on your machine that expands smoothly into a detail view: capped staggered entrance, fast sibling exit, hand-written FLIP for the artwork, and reduced-motion safeguards.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong/mau.html" target="_blank" rel="noopener">the model page for this lesson</a>. Click replay, then open and close a few pieces from both rows.</p>
+<p>Estimate these three details by eye and write them down; we will compare against real measurements at the end:</p>
+<ol>
+  <li>When you click replay, roughly how many pixels upward does each card move, and how many milliseconds does the whole six-card entrance take?</li>
+  <li>When you open a ceramic piece, how long does it take from your click until the final detail button settles?</li>
+  <li>When you click back, does the artwork return faster or slower than when it opened?</li>
+</ol>
+
+<h3>Breaking the model into motion layers</h3>
+<p>Coordinating several moving parts without visual clutter comes down to four clear layers:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Paced grid entrance</span><span class="lz-d">Cards follow closely behind one another with a ceiling so the bottom row never lags.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Clear the stage first</span><span class="lz-d">Unselected cards fade out quickly to make room before the detail panel lands.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Shared visual anchor</span><span class="lz-d">The artwork glides directly from its card slot into the hero frame so your eye never loses track.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Detail copy and safety net</span><span class="lz-d">Four text blocks arrive top to bottom behind the hero, while motion collapses when stillness is requested.</span></div>
+</div>
+<p>Download <a href="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong/bat-dau.html" target="_blank" rel="noopener">the starter file bat-dau.html</a> and open it in your browser. It already provides the six ceramic cards with inline SVGs, light and dark colors, detail markup, click handlers, and a bottom filmstrip that visualizes your motion. If you need a refresher on CSS <code>transition</code> syntax, see <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation" target="_blank" rel="noopener">Lesson 12.2 in Web Foundations</a>.</p>
+
+<h3>Step 1: give the six cards a staggered entrance</h3>
+<p>Six cards flashing onto the screen together feel abrupt and stiff. After this step, clicking replay brings them up one right behind another, like six friends stepping through a doorway half a stride apart. Offsetting start times by a short beat like this is called a stagger.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong/buoc-1.webp" width="1120" height="880" loading="lazy" alt="Six ceramic cards with a filmstrip below showing five fading ghost frames per card rising in a wave with upward arrows"></p>
+<p><strong>Try it first</strong> for about 7 minutes below the starter comment in your <code>style</code> block. Keeping the deceleration curve from Lesson 4.2, pick <code>transition-duration</code> for each card. Multiply the starter <code>--i</code> variable for <code>transition-delay</code>, and set <code>transform</code> slightly below resting position.</p>
+<pre><code>.card {
+  transition-property: transform, opacity;
+  transition-duration: ___;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: ___;
+}
+
+.grid.is-entering .card {
+  opacity: 0;
+  transform: ___;
+  transition: none;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 5.2:</strong> restricting <code>transition-property</code> to <code>transform, opacity</code> keeps animation cheap without triggering layout recalculation, explored in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat" target="_blank" rel="noopener">Lesson 5.2</a>.</p></div>
+<p><strong>You got it when:</strong> save and reload the page, then click replay: the six cards rise smoothly from left to right instead of staying static, and the filmstrip shows five fading ghost frames with upward arrows.</p>
+<details><summary>Hint 1: a question back</summary><p>If each card waited for the previous one to finish before starting, would six cards feel brisk or sluggish? Should the upward travel be roughly one line of text or a whole card tall?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Choose a <code>transition-duration</code> under a third of a second. Multiply <code>var(--i)</code> inside <code>calc()</code> for <code>transition-delay</code>, and shift gently along the vertical axis in <code>transform</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>280ms</code>, <code>calc(var(--i) * 50ms)</code>, and <code>translateY(16px)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>  /* Step 1: staggered card entrance */
+  .card {
+    transition-property: transform, opacity; /* compositor-only properties */
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); /* brisk start, soft landing */
+    transition-delay: calc(var(--i) * 50ms);
+  }
+
+  .grid.is-entering .card {
+    opacity: 0;
+    transform: translateY(16px); /* short rise keeps the motion calm */
+    transition: none;
+  }</code></pre><p>Short travel with soft braking keeps the six-card wave crisp rather than noisy.</p></details>
+<p><strong>Now break it on purpose:</strong> raise the stagger step to <code>250ms</code> and the offset to <code>96px</code>, save, reload, and click replay. The last card waits over a full second to start and feels stalled. Put your working values back afterward.</p>
+
+<h3>Step 2: cap the stagger delay so total time stays short</h3>
+<p>Linear stagger works for a few items, but long lists drag noticeably at the tail. After this step, a hard ceiling keeps total time brisk, like theater applause where front rows lead and back rows join by a shared cutoff so the wave ends cleanly.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong/buoc-2.webp" width="1120" height="880" loading="lazy" alt="Filmstrip of six cards with a dashed ceiling line on the right showing the final cards finishing together"></p>
+<p><strong>Try it first</strong> for about 5 minutes with a new rule below Step 1. Separate <code>--stagger</code> and <code>--delay-cap</code> into two custom properties, then use CSS <code>min(a, b)</code> (which returns the smaller of two values) in <code>transition-delay</code> to cap the delay.</p>
+<pre><code>.grid .card {
+  --stagger: ___;
+  --delay-cap: ___;
+  transition-delay: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> save, reload, and click replay: the bottom-row cards finish nearly together instead of straggling, and the filmstrip shows a dashed finish line on the right.</p>
+<details><summary>Hint 1: a question back</summary><p>If you want the first four cards to keep their distinct wave while later cards stop waiting longer, how many stagger steps tall should the ceiling be?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Reuse Step 1's gap for <code>--stagger</code>, pick a <code>--delay-cap</code> that keeps the whole grid under half a second, and wrap the multiplication inside CSS's smaller-value function for <code>transition-delay</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>50ms</code>, <code>150ms</code>, and <code>min(calc(var(--i) * var(--stagger)), var(--delay-cap))</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>  /* Step 2: cap stagger delay so long lists stay brisk */
+  .grid .card {
+    --stagger: 50ms;
+    --delay-cap: 150ms; /* total entrance stays at 430ms even if more cards are added */
+    transition-delay: min(calc(var(--i) * var(--stagger)), var(--delay-cap));
+  }</code></pre><p>The selector <code>.grid .card</code> overrides only the delay, keeping total time at 430 ms whenever extra cards carry their <code>--i</code> index.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>--delay-cap</code> to <code>0ms</code>, save, reload, and click replay. All six cards flash up at once, erasing Step 1's wave. Restore your cap afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: multiplying stagger without a ceiling.</strong> In a twenty-card list with an uncapped 50 ms stagger, the last card settles more than a second late. Always clamp delays with <code>min()</code> so the whole entrance finishes inside half a second.</p></div>
+
+<h3>Step 3: clear unselected cards first, then cascade the detail copy</h3>
+<p>Right now clicking a card leaves siblings behind the detail panel while all copy flashes in at once. After this step, unselected cards exit quickly first and the four detail blocks enter sequentially top to bottom, just like clearing old dishes from a table before setting down the next course.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong/buoc-3.webp" width="1120" height="880" loading="lazy" alt="Two-part filmstrip: sibling card shrinking and fading out on the left, four detail text rows stepping upward sequentially on the right"></p>
+<p><strong>Try it first</strong> for about 8 minutes below Step 2. On <code>.card.is-other</code>, hide unselected cards with <code>opacity</code> and set a brisk <code>transition-duration</code>. On <code>.detail-step</code> (where <code>--step</code> runs zero through three), set <code>transition-duration</code> and <code>transition-delay</code> so copy waits a short beat and enters in order.</p>
+<pre><code>.card.is-other {
+  opacity: ___;
+  transform: scale(0.96);
+  transition-property: opacity, transform;
+  transition-duration: ___;
+  transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
+  transition-delay: 0ms;
+}
+
+.detail-step {
+  transition-property: transform, opacity;
+  transition-duration: ___;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: ___;
+}
+
+.detail.is-preparing .detail-step {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: none;
+}</code></pre>
+<p><strong>You got it when:</strong> save, reload, and click a piece: the five siblings clear quickly, then title, specs, description, and back button arrive top to bottom in reading order.</p>
+<details><summary>Hint 1: a question back</summary><p>Should leaving elements move faster or slower than arriving elements? Should the first detail line wait a brief beat before fading in?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Fade <code>.card.is-other</code> all the way out with a brisk exit duration, noticeably faster than grid entrance. Give <code>.detail-step</code> a slightly shorter duration than grid cards, plus a short starting wait before multiplying <code>var(--step)</code> in <code>transition-delay</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>0</code>, <code>150ms</code>, <code>240ms</code>, and <code>calc(90ms + var(--step) * 50ms)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>  /* Step 3: clear siblings fast, then cascade detail copy */
+  .card.is-other {
+    opacity: 0;
+    transform: scale(0.96);
+    transition-property: opacity, transform;
+    transition-duration: 150ms; /* exits leave fast before detail lands */
+    transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
+    transition-delay: 0ms;
+  }
+
+  .detail-step {
+    transition-property: transform, opacity;
+    transition-duration: 240ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(90ms + var(--step) * 50ms); /* follows the hero, finishes at 480ms */
+  }
+
+  .detail.is-preparing .detail-step {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: none;
+  }</code></pre><p>Fast exits clear the stage immediately, while sequenced copy guides your eye cleanly down the panel.</p></details>
+<p><strong>Now break it on purpose:</strong> raise the exit duration on <code>.card.is-other</code> to <code>600ms</code> and open a card. Old cards linger behind the finished detail copy, clashing visibly. Set it back afterward.</p>
+
+<h3>Step 4: bridge the card to the detail hero with hand-written FLIP</h3>
+<p>The ceramic artwork still teleports to the large frame, breaking spatial continuity. After this step, it glides smoothly from its card slot into the hero using FLIP (First, Last, Invert, Play). Picture a cup trick on a table: memorize the old spot, place the cup straight in its new seat, pull it visually back before anyone can see, then let go so it glides home.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong/buoc-4.webp" width="1120" height="880" loading="lazy" alt="Filmstrip showing five scaling ghost frames gliding diagonally from a small card slot into a large hero frame along a curved arrow"></p>
+<p><strong>Try it first</strong> for about 10 minutes inside your <code>script</code> block. The starter passes <code>direction</code> as <code>'open'</code> or <code>'close'</code> into <code>window.runFlip</code>; pick the close and open durations and pin <code>transformOrigin</code> to the corner used for <code>dx</code> and <code>dy</code>. Finally, clear <code>transform</code> to start the glide.</p>
+<pre><code>window.runFlip = function runFlip(firstRect, el, direction) {
+  if (window.shouldSkipMotion && window.shouldSkipMotion()) return;
+  const duration = direction === 'close' ? ___ : ___;
+  const lastRect = el.getBoundingClientRect();
+  const dx = firstRect.left - lastRect.left;
+  const dy = firstRect.top - lastRect.top;
+  const sx = firstRect.width / lastRect.width;
+  const sy = firstRect.height / lastRect.height;
+
+  el.style.transformOrigin = '___';
+  el.style.transition = 'none';
+  el.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+
+  void el.offsetWidth;
+
+  el.style.transition = `transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+  el.style.transform = '___';
+
+  el.addEventListener('transitionend', () => {
+    el.style.transition = '';
+    el.style.transform = '';
+    el.style.transformOrigin = '';
+  }, { once: true });
+};</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 5.1 and Web Foundations:</strong> because browsers normally batch two <code>transform</code> writes into one frame, <code>void el.offsetWidth;</code> forces a layout calculation right then (called a forced reflow; <code>void</code> discards the returned number), covered in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh" target="_blank" rel="noopener">Lesson 5.1</a>. Meanwhile, <code>getBoundingClientRect()</code> and <code>transitionend</code> belong to <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events" target="_blank" rel="noopener">Lesson 4.5 of Web Foundations</a>.</p></div>
+<p><strong>You got it when:</strong> save, reload, and click the bottom-right bowl: its artwork glides diagonally up into the detail hero, and clicking back glides it right into that corner slot.</p>
+<details><summary>Hint 1: a question back</summary><p>Should closing feel slightly quicker or slower than opening? Since <code>dx</code> and <code>dy</code> subtract left and top edges, which corner must <code>transformOrigin</code> anchor so scaling does not shift that corner?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Make closing a few dozen milliseconds brisker than opening, with both near a third of a second. Anchor <code>transformOrigin</code> to the exact corner matching the two subtracted edges, and reset <code>transform</code> to its identity keyword.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The four blanks in order are <code>300</code>, <code>340</code>, <code>top left</code>, and <code>none</code> (no extra quotes since the template already wraps strings).</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>  /* Step 4: hand-written FLIP animation */
+  window.runFlip = function runFlip(firstRect, el, direction) {
+    if (window.shouldSkipMotion && window.shouldSkipMotion()) return;
+    const duration = direction === 'close' ? 300 : 340;
+    const lastRect = el.getBoundingClientRect();
+    const dx = firstRect.left - lastRect.left;
+    const dy = firstRect.top - lastRect.top;
+    const sx = firstRect.width / lastRect.width;
+    const sy = firstRect.height / lastRect.height;
+
+    el.style.transformOrigin = 'top left'; /* matches top-left delta coordinates */
+    el.style.transition = 'none';
+    el.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+
+    void el.offsetWidth; /* force reflow before starting the play transition */
+
+    el.style.transition = `transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+    el.style.transform = 'none';
+
+    el.addEventListener('transitionend', () => {
+      el.style.transition = '';
+      el.style.transform = '';
+      el.style.transformOrigin = '';
+    }, { once: true });
+  };</code></pre><p>It looks like the box morphs across layouts, yet the browser only animates one cheap <code>transform</code>.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>transformOrigin</code> to <code>'center center'</code> and click a bottom-row card. At a 1120 px window, the artwork jumps off its card cell by about 87 px horizontally and 54 px vertically before curving in because center scaling offsets the top-left corner. Change it back to <code>'top left'</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: skipping the forced reflow between Invert and Play.</strong> Your math is right yet the hero still teleports because the browser batches both <code>transform</code> writes. Adding <code>void el.offsetWidth;</code> commits the inverted frame first.</p></div>
+
+<h3>Step 5: respect reduced motion</h3>
+<p>Some people feel motion sickness when elements sweep across the screen, so choreography is complete only when it switches to a calm mode whenever their device asks for reduced motion, like a flat ramp beside a staircase that leads to the exact same door without the climb.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong/buoc-5.webp" width="1120" height="880" loading="lazy" alt="Split filmstrip: five scaling ghost frames with a curved arrow on the left, four stationary fading frames on the right"></p>
+<p><strong>Try it first</strong> for about 6 minutes at the bottom of CSS and JavaScript. In CSS, collapse <code>transition-duration</code> to near zero and cancel <code>transform</code> offsets (include <code>.grid .card</code> so it beats Step 2's selector specificity). In JavaScript, read the boolean result on <code>motionQuery</code>.</p>
+<pre><code>@media (prefers-reduced-motion: reduce) {
+  .grid .card,
+  .card,
+  .card.is-other,
+  .detail-step {
+    transition-duration: ___;
+    transition-delay: 0ms;
+  }
+  .grid.is-entering .card,
+  .card.is-other,
+  .detail.is-preparing .detail-step {
+    transform: ___;
+  }
+}</code></pre>
+<pre><code>const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+window.shouldSkipMotion = function shouldSkipMotion() {
+  return motionQuery.___ || document.hidden;
+};
+function resetMotionStyles() {
+  document.querySelectorAll('.card-art, .detail-art').forEach((node) => {
+    node.style.transition = '';
+    node.style.transform = '';
+    node.style.transformOrigin = '';
+  });
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) resetMotionStyles();
+});
+window.addEventListener('pagehide', resetMotionStyles);</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lessons 4.7, 5.6, and 7.7:</strong> <code>@media (prefers-reduced-motion: reduce)</code> and <code>window.matchMedia()</code> read the device's reduced-motion setting in CSS and JavaScript (Lesson 4.7 and <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet" target="_blank" rel="noopener">Lesson 5.6</a>). Meanwhile, <code>visibilitychange</code>, <code>pagehide</code>, and <code>document.hidden</code> clear mid-flight inline styles when you leave a tab (Lesson 7.7).</p></div>
+<p><strong>You got it when:</strong> save, reload, open the Rendering panel in DevTools, turn on Emulate CSS media feature <code>prefers-reduced-motion</code>, and click a card: the view switches immediately with zero travel, and turning it off brings back the full glide.</p>
+<details><summary>Hint 1: a question back</summary><p>Why shrink <code>transition-duration</code> to a tiny positive value instead of zero, and what happens to <code>transitionend</code> hooks at zero duration?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Shrink duration to a tiny positive number near zero, and remove positional offsets in <code>transform</code>. In JavaScript, read the boolean flag on <code>motionQuery</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The three blanks in order are <code>0.01ms</code>, <code>none</code>, and <code>matches</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>  /* Step 5: respect prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    .grid .card,
+    .card,
+    .card.is-other,
+    .detail-step {
+      transition-duration: 0.01ms;
+      transition-delay: 0ms;
+    }
+    .grid.is-entering .card,
+    .card.is-other,
+    .detail.is-preparing .detail-step {
+      transform: none;
+    }
+  }</code></pre><pre><code>  /* Step 5: skip FLIP under reduced motion and clean up on hide */
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  window.shouldSkipMotion = function shouldSkipMotion() {
+    return motionQuery.matches || document.hidden;
+  };
+  function resetMotionStyles() {
+    document.querySelectorAll('.card-art, .detail-art').forEach((node) => {
+      node.style.transition = '';
+      node.style.transform = '';
+      node.style.transformOrigin = '';
+    });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) resetMotionStyles();
+  });
+  window.addEventListener('pagehide', resetMotionStyles);</code></pre><p>Keeping <code>0.01ms</code> preserves <code>transitionend</code>, while <code>.grid .card</code> ensures every card's delay collapses to 0 ms.</p></details>
+<p><strong>Now break it on purpose:</strong> temporarily remove <code>transition-duration: 0.01ms;</code> inside <code>@media</code>, turn on reduced-motion emulation, and click replay. The cards still take 280 ms to fade in instead of switching immediately. Put that line back afterward.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Open the Choreography interactive lab</span>
+    <span class="lc-sub">Tune stagger, delay cap, FLIP duration, and sibling exit with a live timeline</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong.html?lang=en" target="_blank" rel="noopener">Open lab</a>
+</div>
+<p>Check the guesses you wrote down at the start. Each card moves only <code>16 px</code> upward and all six finish entering in <code>430 ms</code> thanks to the <code>150 ms</code> cap. Opening a piece settles the final button at <code>480 ms</code>. Closing glides home in <code>300 ms</code>, which is <code>40 ms</code> faster than opening (<code>340 ms</code>), matching the practical rule of thumb that exits should feel brisker than entrances.</p>
+<table>
+  <thead>
+    <tr><th>Choreography part</th><th>Model number</th><th>Why this number</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Card entrance</td><td><code>16 px</code>, <code>280 ms</code></td><td>Short travel keeps motion calm while still showing soft braking.</td></tr>
+    <tr><td>Stagger and cap</td><td><code>50 ms</code>, cap <code>150 ms</code></td><td>Smooth wave that locks total entrance at <code>430 ms</code>.</td></tr>
+    <tr><td>Sibling exit</td><td><code>150 ms</code> (ease-in)</td><td>Clears the stage before detail content lands so layers never collide.</td></tr>
+    <tr><td>Hero FLIP</td><td>open <code>340 ms</code>, close <code>300 ms</code></td><td>Comfortable diagonal tracking on open, <code>40 ms</code> quicker on close.</td></tr>
+    <tr><td>Four detail blocks</td><td><code>90 ms</code> + <code>50 ms</code>, <code>240 ms</code></td><td>Follows the hero glide and finishes cleanly at <code>480 ms</code>.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Numbers for the curious</summary>
+  <div class="out">Six-card grid entrance with a 150 ms cap: settles at 430 ms (uncapped is 530 ms, ugly version drags to 1,800 ms).
+Scaled up to twelve cards: capped entrance still settles at 430 ms, while uncapped stretches to 830 ms.
+List to detail: siblings clear in 150 ms, hero FLIP lands in 340 ms, and the final copy block settles at 480 ms.
+Detail back to list: hero FLIP returns in 300 ms, 40 ms faster than opening.
+Light card contrast: main ink reaches 16.99:1 and terracotta accent reaches 6.72:1 (both meet WCAG AA).</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong/xau.html" target="_blank" rel="noopener">the ugly version</a> and spend five minutes spotting seven choreography mistakes by eye (or click them in the lab's flaw finder) before checking the key.</p>
+<details>
+  <summary>Open after hunting: seven flaws in the ugly version</summary>
+  <ol>
+    <li><strong>Flaw 1:</strong> uncapped <code>220 ms</code> stagger stretches six cards to nearly two seconds.</li>
+    <li><strong>Flaw 2:</strong> sliding <code>72 px</code> linearly for <code>700 ms</code> feels heavy and robotic.</li>
+    <li><strong>Flaw 3:</strong> siblings wait <code>200 ms</code> and fade for <code>700 ms</code>, clashing behind detail.</li>
+    <li><strong>Flaw 4:</strong> no FLIP bridge while animating expensive <code>width</code> and <code>height</code>.</li>
+    <li><strong>Flaw 5:</strong> all four detail blocks flash in at <code>0 ms</code>, competing with the hero.</li>
+    <li><strong>Flaw 6:</strong> closing takes <code>900 ms</code> linearly, slower than opening.</li>
+    <li><strong>Flaw 7:</strong> the header button bobs infinitely and ignores <code>prefers-reduced-motion</code>.</li>
+  </ol>
+</details>
+
+<h3>Self-check and overlay comparison</h3>
+<p>Return to <a href="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong.html?lang=en" target="_blank" rel="noopener">the interactive lab</a>, paste your full HTML file into the grader to test all seven criteria, then slide the overlay opacity over the model. Once you hit seven of seven, compare with <a href="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong/loi-giai.html" target="_blank" rel="noopener">the model solution</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (35 minutes, no AI)</strong></p>
+  <p>Turn the gallery into a collection you care about (six books, roasts, or projects) and change at least three choreography decisions while still passing all seven grader checks:</p>
+  <ol>
+    <li>Keep what the grader reads: <code>.stage</code>, six <code>.card</code> buttons, <code>.detail</code>, <code>.detail-art</code>, four <code>.detail-step</code> blocks, <code>#btn-back</code>, <code>window.runFlip</code>, and <code>window.shouldSkipMotion</code>.</li>
+    <li>For the grid, pick a card entrance between <code>180–420 ms</code> and a stagger step between <code>25–90 ms</code>. Keep the delay cap within <code>60–220 ms</code> (at most four times your step so cards five and six share one delay) so the grid finishes within <code>500 ms</code>.</li>
+    <li>For the detail view, let unselected cards leave in <code>80–220 ms</code> and glide the hero artwork in <code>180–450 ms</code>. Start the first copy block at <code>50–160 ms</code>, space each following block by <code>25–90 ms</code>, and finish everything within <code>560 ms</code>. Each copy block runs for <code>150–360 ms</code>, and unselected cards leave right away (delay at most <code>40 ms</code>).</li>
+  </ol>
+  <p><strong>Done when:</strong> your page looks sharp at 390 px and 1280 px in light and dark modes, passes seven of seven checks, and includes a three-line <strong>design journal</strong>:</p>
+  <ol>
+    <li><strong>What I chose:</strong> three decisions you customized.</li>
+    <li><strong>Why:</strong> what your eye saw plus measured timings.</li>
+    <li><strong>What I cut:</strong> one extra effect you dropped to stay brisk.</li>
+  </ol>
+  <p><em>Example:</em> 1) I chose a 240 ms card entrance, 40 ms stagger, and 120 ms cap for my six-book shelf. 2) To my eye, 360 ms total fits brisk page-flipping better than the calmer ceramic pace. 3) I cut a slight cover tilt mid-flight because it made titles harder to read.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Real question:</strong> "When expanding a card into a detail screen, how do you coordinate multiple moving elements so it feels smooth without slowing people down?"</p>
+<p><strong>30-second model answer:</strong> "The usual mistake is everything colliding at once or dragging past a second. I split it into three clear beats: unselected cards clear out in 150 ms, the clicked thumbnail bridges into the detail hero with a transform-only FLIP glide in 340 ms, and detail copy cascades behind it so the whole transition settles under 500 ms. The trade-off is capping list stagger at 150 ms so late cards arrive together, and collapsing travel under prefers-reduced-motion. On my six-card demo, the cap brings grid entrance from 530 ms down to 430 ms and holds 430 ms even at twelve cards."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">choreography</span><span class="v">Coordinating order, timing, and direction so multiple moving elements feel like one clear gesture.</span></div>
+  <div class="kv"><span class="k">stagger</span><span class="v">Offsetting the start time of sibling elements by a short beat instead of moving them all at once.</span></div>
+  <div class="kv"><span class="k">delay cap</span><span class="v">An upper limit on stagger delay so longer lists never stretch the tail past a brisk budget.</span></div>
+  <div class="kv"><span class="k">FLIP</span><span class="v">First, Last, Invert, Play: turning expensive layout jumps into cheap transform transitions.</span></div>
+  <div class="kv"><span class="k">forced reflow</span><span class="v">Reading a layout metric like offsetWidth so the browser commits an inverted frame first.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Short staggers around 40 to 60 ms give a list life, yet always clamp them with <code>min()</code> to stay under half a second.</li>
+  <li>From list to detail: clear old items fast first, bridge the artwork with a <code>top left</code> FLIP glide, then cascade detail copy.</li>
+  <li>Honor <code>prefers-reduced-motion</code> in both CSS and JS and reset inline styles when a tab hides.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: Element.getBoundingClientRect()</span><span class="lc-sub">developer.mozilla.org · Official reference for viewport rectangle measurements</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 5.7: Meaningful motion (duration, curves, order)</span><span class="lc-sub">cuongthai.com · Choosing pacing and choreography order with performance in mind</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

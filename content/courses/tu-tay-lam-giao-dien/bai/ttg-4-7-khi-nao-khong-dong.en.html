@@ -1,0 +1,320 @@
+<span class="eyebrow">Chapter 4 · Lesson 4.7</span>
+<h2>When not to animate</h2>
+<p class="lead">By the end of this lesson, you will have a daily task desk where you stripped out noisy motion, made hundred-times-a-day actions feel immediate, and guarded both CSS and JavaScript with <code>prefers-reduced-motion</code>.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the model <a href="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong/mau.html" target="_blank" rel="noopener">Co May Bookshop Daily Task Desk</a>. Click a few checkboxes, toggle <strong>Compare before</strong>, select another task, and toggle <strong>Reduce motion</strong>, then write down three guesses by eye:</p>
+<ol>
+  <li>When you switch to another order, how far does the detail panel slide in pixels: just over a dozen, around fifty, or close to a hundred?</li>
+  <li>Click a checkbox in the model, then toggle <strong>Compare before</strong> and click again. How many times faster is the model checkbox: about twice, nearly five times, or over ten times?</li>
+  <li>Turn on <strong>Reduce motion</strong> and select another row. How long does the panel fade take: just over a hundred milliseconds, half a second, or close to a full second?</li>
+</ol>
+<p>Keep your notes to compare at the end.</p>
+
+<h3>Breaking the model into layers</h3>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1 · Quiet cues</span><span class="lz-t">Header badges and hovered rows</span><span class="lz-d">Persistent marks stay still so they never pull your eyes off the list.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2 · Repeated actions</span><span class="lz-t">Checkboxes and filter tabs</span><span class="lz-d">Frequent controls change color in place with no spinning or jumping.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3 · One spatial cue</span><span class="lz-t">The right-hand detail panel</span><span class="lz-d">The page keeps one short glide to show fresh order details opened.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4 · Safety rails</span><span class="lz-t">CSS and JavaScript guards</span><span class="lz-d">When reduced motion is on or the tab hides, panels fade in place and timers stop.</span></div>
+</div>
+<p>Download <a href="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong/bat-dau.html" target="_blank" rel="noopener">bat-dau.html</a> now. It already has the HTML, sample tasks, light and dark colors, and noisy CSS above <code>/* Your code starts here */</code>. For a refresher on <code>transition</code>, see <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations Lesson 12.2</a>.</p>
+
+<h3>Step 1: cut decorative motion with four questions</h3>
+<p>Before adding motion anywhere, ask four questions: does it explain a change, guide attention, confirm a click, and stay pleasant when repeated? A pulsing dot, a bobbing tag, and rows that hop on hover fail all four, like a coworker tapping your shoulder every two seconds just to remind you they are still there. After this step, the dot and tag sit still, and task rows stay grounded when you hover.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong/buoc-1.webp" width="1120" height="790" loading="lazy" alt="Task desk after step 1 with the first filmstrip lane showing one steady green dot"></p>
+<p><strong>Try it first</strong> for about 5 minutes below <code>/* Your code starts here */</code>. Use <code>animation</code> to stop the loops on the dot and tag. On hovered rows, use <code>transform</code> and <code>box-shadow</code> to keep them grounded.</p>
+<pre><code>/* Step 1: Stop decorative loops and hover jumps */
+.live-dot,
+.new-tag {
+  animation: ___;
+}
+
+.task-row:hover {
+  transform: ___;
+  box-shadow: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> the dot and tag sit still, hovering down the rows only tints the background, and the first filmstrip lane shows one steady green dot.</p>
+<details><summary>Hint 1: a question back</summary><p>Does a dot pulsing after the third second give you any new information, and does a row need to jump upward just because your pointer passes over it?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Each of the three properties has a keyword meaning nothing at all; check their default off keyword to disable each effect completely.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>animation: none</code> on <code>.live-dot, .new-tag</code>, then <code>transform: none</code> and <code>box-shadow: none</code> on <code>.task-row:hover</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>/* Step 1: Stop decorative loops and hover jumps */
+.live-dot,
+.new-tag {
+  animation: none; /* ambient badges should never compete with reading */
+}
+
+.task-row:hover {
+  transform: none; /* keep the list steady while scanning */
+  box-shadow: none;
+}</code></pre><p>Infinite loops carrying zero new data are always the first thing to cut. Each row keeps its gentle hover tint from the starter file without shaking the text.</p></details>
+<p><strong>Now break it on purpose:</strong> temporarily remove <code>transform: none</code> and sweep your cursor across all five rows. Every row lifts 4 pixels in a wave, making titles harder to scan; put it back once you see it.</p>
+
+<h3>Step 2: make 100-times-a-day controls near-instant</h3>
+<p>Checkboxes and filter tabs get clicked a hundred times a shift, yet the starter box spins halfway around before settling. High-frequency controls should behave like a wall light switch: flipping it turns the light on right away instead of warming up over half a second. After this step, clicking a checkbox flips its color right in place.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong/buoc-2.webp" width="1120" height="790" loading="lazy" alt="Task desk after step 2 with the checkbox filmstrip lane showing two tight overlapping green squares"></p>
+<p><strong>Try it first</strong> for about 7 minutes. On <code>.check-btn</code> and <code>.tab-btn</code>, set <code>transition-property</code> to the changing colors and pick a brief <code>transition-duration</code>. On active states, use <code>transform</code> to cancel the spin and lift. Set <code>transition-property</code> and <code>transition-duration</code> on <code>.task-row</code> the same way.</p>
+<pre><code>/* Step 2: Make 100x-a-day controls crisp and color-only */
+.check-btn,
+.tab-btn {
+  transition-property: ___;
+  transition-duration: ___;
+  transition-timing-function: ease-out;
+}
+
+.check-btn[aria-checked="true"],
+.tab-btn[aria-selected="true"] {
+  transform: ___;
+}
+
+.task-row {
+  transition-property: ___;
+  transition-duration: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> clicking three checkboxes flips color in place without spinning, and the second filmstrip lane shows two tight green squares.</p>
+<details><summary>Hint 1: a question back</summary><p>When you check off a hundred items a day, do you want color right under your finger or do you want to watch the box flip over?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Think about what should change color when you check a box or hover a row, and what should stay still. Keep the two busiest controls snappy with rows a tiny notch slower, and disable transforms on active states.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>transition-property: background-color, border-color, color</code> and <code>transition-duration: 90ms</code> on <code>.check-btn, .tab-btn</code>; <code>transform: none</code> on active states; <code>transition-property: background-color, border-color</code> and <code>transition-duration: 100ms</code> on <code>.task-row</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>/* Step 2: Make 100x-a-day controls crisp and color-only */
+.check-btn,
+.tab-btn {
+  transition-property: background-color, border-color, color;
+  transition-duration: 90ms; /* under 100ms feels immediate on repeated clicks */
+  transition-timing-function: ease-out;
+}
+
+.check-btn[aria-checked="true"],
+.tab-btn[aria-selected="true"] {
+  transform: none; /* remove the 180deg spin and tab lift */
+}
+
+.task-row {
+  transition-property: background-color, border-color;
+  transition-duration: 100ms;
+}</code></pre><p>Staying under 100 ms makes frequent actions feel direct rather than sticky.</p></details>
+<p><strong>Now break it on purpose:</strong> raise <code>transition-duration</code> on <code>.check-btn</code> to <code>500ms</code> and click three tasks rapidly. Your hand reaches row three while row one is still filling in; restore the short duration after.</p>
+
+<div class="pitfall co-tieu-de">
+  <p><strong>Trap: writing <code>transition: all</code> on daily buttons.</strong> It sweeps in transforms and keyboard focus outlines, making Tab navigation feel sluggish. Always name only the color properties you want to soften.</p>
+</div>
+
+<h3>Step 3: keep one spatial cue and trim its travel</h3>
+<p>Switching rows replaces the detail panel, so a tiny glide helps your eye follow the new notes. The starter panel travels far while shrinking and bouncing, which can trigger vestibular discomfort (dizziness from big moving blocks). Think of sliding a notebook half an inch across the desk instead of tossing it.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong/buoc-3.webp" width="1120" height="790" loading="lazy" alt="Task desk after step 3 with the detail panel filmstrip lane showing five close green frames gliding to rest"></p>
+<p><strong>Try it first</strong> for about 7 minutes. On the closed <code>.detail-panel</code>, use <code>transform</code> for a tiny horizontal shift with no scale. Set <code>transition-duration</code> long enough to read direction and a smooth <code>transition-timing-function</code> without overshoot. On <code>.detail-panel.is-open</code>, use <code>transform</code> to return to zero.</p>
+<pre><code>/* Step 3: Restrain the detail panel to a short glide without zoom */
+.detail-panel {
+  transform: ___;
+  transition-property: transform, opacity;
+  transition-duration: ___;
+  transition-timing-function: ___;
+}
+
+.detail-panel.is-open {
+  transform: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> switching two rows nudges the detail card cleanly with zero zoom, and the third filmstrip lane shows five close green frames.</p>
+<details><summary>Hint 1: a question back</summary><p>If the detail panel only needs to signal that fresh text opened on the right, does it need a long flight with zoom and bounce?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep only a small horizontal offset on the closed state and drop scaling completely. Choose a duration slower than the checkboxes yet still brief, pair it with a smooth non-overshooting curve as in Lesson 4.2, and reset the horizontal offset to zero when open.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>transform: translateX(12px)</code>, <code>transition-duration: 200ms</code>, and <code>transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1)</code> on <code>.detail-panel</code>, then <code>transform: translateX(0)</code> on <code>.detail-panel.is-open</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>/* Step 3: Restrain the detail panel to a short glide without zoom */
+.detail-panel {
+  transform: translateX(12px); /* short spatial cue avoids vestibular discomfort */
+  transition-property: transform, opacity;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); /* smooth deceleration, no overshoot */
+}
+
+.detail-panel.is-open {
+  transform: translateX(0);
+}</code></pre><p>A short glide registers the update cleanly without sweeping across the screen. The smooth ease-out curve lands directly on its mark.</p></details>
+<p><strong>Now break it on purpose:</strong> replace the horizontal offset you just wrote with <code>translateX(120px) scale(0.85)</code> and click three tasks in a row. The right column keeps surging inward and tiring your eyes; switch it back after.</p>
+
+<h3>Step 4: respect motion-sensitive users with prefers-reduced-motion</h3>
+<p>People prone to dizziness enable reduced motion in their OS settings, exposed to CSS through <code>prefers-reduced-motion</code> (covered further in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>). Think of a quiet train car: you keep the lights on and silence the rattling carts. After this step, turning on reduced motion makes the detail panel fade in place without sliding.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong/buoc-4.webp" width="1120" height="790" loading="lazy" alt="Task desk after step 4 with the reduced-motion lane showing stacked green fading frames in place"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Open an <code>@media</code> block checking reduced motion. On <code>.detail-panel</code>, use <code>transform</code> to cancel movement and set <code>transition-property</code> to opacity only. Pick a gentle <code>transition-duration</code> for the panel, then cut <code>transition-duration</code> on the three repeated controls near zero.</p>
+<pre><code>/* Step 4: Respect prefers-reduced-motion with cross-fade instead of travel */
+@media (___) {
+  .detail-panel {
+    transform: ___;
+    transition-property: ___;
+    transition-duration: ___;
+  }
+
+  .check-btn,
+  .tab-btn,
+  .task-row {
+    transition-duration: ___;
+  }
+}</code></pre>
+<p><strong>You got it when:</strong> turning on <strong>Reduce motion</strong> and picking another row fades the panel in place, and the fourth filmstrip lane loses its amber arrow.</p>
+<details><summary>Hint 1: a question back</summary><p>For someone who gets dizzy watching cards slide sideways, is an abrupt flash or a soft fade in place kinder to read?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Query whether the OS asks for reduced motion. Inside, turn off spatial transforms on the detail panel while keeping an opacity transition over a gentle beat, and bring repeated controls down to a tiny positive fraction so transition end events still fire.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>prefers-reduced-motion: reduce</code>; on <code>.detail-panel</code> set <code>transform: none</code>, <code>transition-property: opacity</code>, and <code>transition-duration: 120ms</code>; on the repeated controls set <code>transition-duration: 0.01ms</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>/* Step 4: Respect prefers-reduced-motion with cross-fade instead of travel */
+@media (prefers-reduced-motion: reduce) {
+  .detail-panel {
+    transform: none; /* remove spatial travel, keep gentle opacity feedback */
+    transition-property: opacity;
+    transition-duration: 120ms;
+  }
+
+  .check-btn,
+  .tab-btn,
+  .task-row {
+    transition-duration: 0.01ms; /* effectively instant while still firing transitionend */
+  }
+}</code></pre><p>Trading travel for an in-place fade preserves continuity without motion sickness. Using <code>0.01ms</code> instead of <code>0s</code> keeps <code>transitionend</code> listeners working reliably.</p></details>
+<p><strong>Now break it on purpose:</strong> delete <code>transform: none</code> and <code>transition-property: opacity</code> inside the <code>@media</code> block, enable <strong>Reduce motion</strong>, and pick another row. The panel slides sideways again; restore both lines after.</p>
+
+<div class="pitfall co-tieu-de">
+  <p><strong>Trap: reading "reduced motion" as "zero feedback everywhere."</strong> Setting <code>transition: none !important</code> globally makes updates blink harshly and can stall scripts waiting for a transition to finish. Dizziness comes from travel and zoom, not from a soft in-place fade.</p>
+</div>
+
+<h3>Step 5: guard JavaScript motion when reduced or hidden</h3>
+<p>The <strong>Replay</strong> button uses JavaScript timers, so if reduced motion is on or you switch tabs, your script should stop right away instead of draining battery. Picture an electric kettle with an auto-shutoff switch: lift it off the base and power cuts immediately. After this step, the final filmstrip lane settles into its green paused mark.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong/buoc-5.webp" width="1120" height="790" loading="lazy" alt="Completed task desk after step 5 with all five filmstrip lanes showing calm green states"></p>
+<p><strong>Try it first</strong> for about 6 minutes inside <code>&lt;script id="bai-lam"&gt;</code> below <code>/* Your JS starts here */</code>. Inside <code>canRunMotion</code>, the <code>matches</code> flag on <code>reducedMotionQuery</code> tells you if reduced motion is on. The <code>hidden</code> flag on <code>document</code> tells you if the tab is hidden. Fill in the logic so the function returns true only when both flags are off. When <code>visibilitychange</code> fires, check the guard condition so <code>window.stopDemo</code> (from the starter file) clears pending timers.</p>
+<pre><code>/* Step 5: Guard scripted motion for reduced motion, hidden tabs, and page exit */
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function canRunMotion() {
+  return ___reducedMotionQuery.matches ___ ___document.hidden;
+}
+
+window.canRunMotion = canRunMotion;
+
+document.addEventListener('visibilitychange', () =&gt; {
+  if (___ &amp;&amp; window.stopDemo) {
+    window.stopDemo();
+  }
+});
+
+window.addEventListener('pagehide', () =&gt; {
+  if (window.stopDemo) {
+    window.stopDemo();
+  }
+});</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lessons 5.6 and 7.7:</strong> <code>window.matchMedia</code> reads the same <code>prefers-reduced-motion</code> query as CSS (Lesson 5.6). The <code>pagehide</code> event fires when the user leaves or closes the page so you can clear pending timers (Lesson 7.7).</p></div>
+<p><strong>You got it when:</strong> reloading switches the fifth filmstrip lane to a green pause symbol, and emulating <code>prefers-reduced-motion: reduce</code> in DevTools Rendering makes <strong>Replay</strong> jump straight to the next task.</p>
+<details><summary>Hint 1: a question back</summary><p>If a user enabled reduced motion or switched to another tab, should a timed JavaScript demo keep running in the background?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Allow motion only when reduced motion is off and the tab is visible, so negate both flags and combine them with logical AND. Inside the listener, stop the demo whenever the guard function returns false.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Write <code>return !reducedMotionQuery.matches &amp;&amp; !document.hidden;</code>, and check <code>!canRunMotion()</code> inside the <code>visibilitychange</code> listener.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>/* Step 5: Guard scripted motion for reduced motion, hidden tabs, and page exit */
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function canRunMotion() {
+  return !reducedMotionQuery.matches &amp;&amp; !document.hidden;
+}
+
+window.canRunMotion = canRunMotion;
+
+document.addEventListener('visibilitychange', () =&gt; {
+  if (!canRunMotion() &amp;&amp; window.stopDemo) {
+    window.stopDemo();
+  }
+});
+
+window.addEventListener('pagehide', () =&gt; {
+  if (window.stopDemo) {
+    window.stopDemo();
+  }
+});</code></pre><p>Using <code>matchMedia</code> aligns JavaScript with the same OS preference as CSS, while both listeners clear pending timers as soon as the tab hides or closes.</p></details>
+<p><strong>Now break it on purpose:</strong> return <code>true</code> unconditionally from <code>canRunMotion</code>, emulate reduced motion in DevTools, and click <strong>Replay</strong>. Even with CSS calm, the timers still toggle the checkbox on a delay; restore the guard and click <strong>Compare before</strong> on your page to feel the before-and-after difference.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body"><span class="lc-title">Lesson 4.7 interactive lab: tune motion, spot 7 flaws, and auto-grade</span><span class="lc-sub">Drag duration and distance sliders or toggle reduced motion</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong.html?lang=en" target="_blank" rel="noopener">Open lab</a>
+</div>
+<p>Answers to your three guesses:</p>
+<ol>
+  <li><strong>Detail panel travel:</strong> exactly <strong>12 px</strong>, 87.5% shorter than the starter's 96 px.</li>
+  <li><strong>Model checkbox:</strong> <strong>90 ms</strong> instead of <strong>420 ms</strong>, which is <strong>4.7 times faster</strong>.</li>
+  <li><strong>With Reduce motion on:</strong> the panel fades in place over <strong>120 ms</strong>, and repeated controls drop to <strong>0.01 ms</strong>.</li>
+</ol>
+<p>Every model decision at a glance (see <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">Lesson 5.7</a> for duration budgets):</p>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Model value</th><th>Why this number</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Status dot and pending tag</td><td><code>animation: none</code></td><td>Fails all four pre-motion questions; staying still keeps focus on tasks.</td></tr>
+    <tr><td>Checkboxes and filter tabs</td><td>90 ms, <code>ease-out</code>, color only</td><td>Under 100 ms feels immediate even a hundred times a day.</td></tr>
+    <tr><td>Task rows</td><td>100 ms, no hover jump</td><td>Shows pointer position calmly without shaking the list.</td></tr>
+    <tr><td>Detail panel</td><td>12 px glide, 200 ms, no zoom</td><td>Guides the eye cleanly while staying comfortable for sensitive users.</td></tr>
+    <tr><td>CSS &amp; JS reduced-motion guard</td><td>120 ms fade, 0.01 ms controls, <code>matchMedia</code></td><td>Removes spatial travel, pauses on hidden tabs, and cleans up timers.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary><div class="out">Infinite decorative loops: 2 in the starter, 3 in the ugly version, and 0 in the finished model.
+Checkbox transition duration: cut from 420 ms to 90 ms, 78.6% shorter and 4.7 times faster than before.
+Cumulative in-flight animation across 100 clicks: 42.0 s before versus 9.0 s after, cutting 33.0 s of lingering motion per hundred clicks.
+Detail panel travel: trimmed from 96 px to 12 px (87.5% shorter), duration cut from 640 ms to 200 ms, with zero scaling.
+Under prefers-reduced-motion: the detail panel fades in place in 120 ms and repeated controls drop to 0.01 ms.
+Light theme contrast: main text 16.21:1, muted text 6.85:1, accent button 7.18:1 (all meet WCAG AA).
+Dark theme contrast: main text 14.35:1, muted text 6.99:1, accent button 8.99:1 (all meet WCAG AA).
+Primary button in the ugly version (white text on bright green): only 2.28:1, failing WCAG AA.</div></details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong/xau.html" target="_blank" rel="noopener">the ugly version</a> (or click inside Section 2 of the lab) and try to spot all <strong>7 flaws in 5 minutes</strong> before opening the answers.</p>
+<details><summary>Answers: 7 flaws in the ugly version</summary><ol>
+  <li><strong>Status dot and pending tag (flaw 1):</strong> pulse and bob endlessly, pulling peripheral attention away from the list.</li>
+  <li><strong>Filter tabs (flaw 2):</strong> lift over 480 ms with overshoot bounce, dragging down frequent switching.</li>
+  <li><strong>Checkbox (flaw 3):</strong> spins 180 degrees and swells over 460 ms on every click.</li>
+  <li><strong>Task rows (flaw 4):</strong> jump 5 px with a heavy dark shadow on every hover.</li>
+  <li><strong>Detail panel (flaw 5):</strong> flies 120 px with 0.82 scaling over 680 ms, triggering dizziness.</li>
+  <li><strong>Reduce motion button (flaw 6):</strong> toggles visually, yet no <code>@media (prefers-reduced-motion: reduce)</code> rule exists.</li>
+  <li><strong>Primary action button (flaw 7):</strong> pulses nonstop and uses white on bright green at 2.28:1 contrast, failing AA.</li>
+</ol></details>
+
+<h3>Self-grade and overlay</h3>
+<p>Open Section 3 of the <a href="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong.html?lang=en#tu-cham" target="_blank" rel="noopener">interactive lab</a>, paste your full file, and run the sandboxed grader across all eight criteria while overlaying your page over the model. Once all 8 of 8 checks pass, compare line by line with the <a href="/tai-lieu/ttg/ttg-4-7-khi-nao-khong-dong/loi-giai.html" target="_blank" rel="noopener">model solution</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (30 to 45 minutes, by hand without AI):</strong> adapt this desk to a workflow of your own and customize at least <strong>three decisions</strong> while still passing all 8 grader checks.</p>
+  <p>Keep the classes <code>.live-dot</code>, <code>.new-tag</code>, <code>.task-row</code>, <code>.check-btn</code>, <code>.tab-btn</code>, <code>.detail-panel</code>, <code>.is-open</code>, and the hook <code>window.canRunMotion</code>. The grader leaves plenty of room to tune. Checkboxes and filter tabs can take up to 120 ms for color changes, and task rows can take up to 140 ms. None of the three may transition <code>transform</code> or <code>all</code>. The detail panel can slide horizontally or vertically by 4 to 24 px while keeping its full size. Its duration runs from 140 to 280 ms on a smooth curve that neither overshoots nor uses <code>linear</code>. Under reduced motion, the panel can fade in up to 200 ms, and repeated controls stay at 10 ms or less. Colors, border radii, typography, and copy are all yours to choose.</p>
+  <p><strong>Done when:</strong> you pass 8 of 8 checks, have zero horizontal overflow at 390 px and 1280 px, meet WCAG AA in light and dark modes, and write a three-line <strong>design journal</strong>:</p>
+  <ol>
+    <li>Which values did you keep and which did you change?</li>
+    <li>Why did those choices fit your workflow?</li>
+    <li>Which animation did you cut that you first wanted to keep?</li>
+  </ol>
+  <p><em>Example design journal:</em></p>
+  <ol>
+    <li>I switched the detail panel to a vertical <code>translateY(8px)</code> nudge in 170 ms and trimmed checkboxes to 60 ms for a study-room approval desk.</li>
+    <li>To my eye, an 8 px vertical lift fits top-down scanning better, and 60 ms lets volunteers approve dozens of requests without drag.</li>
+    <li>I cut a pulsing dot on "Starting soon" rooms because it felt distracting after one minute.</li>
+  </ol>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "In a daily productivity tool, how do you decide what should animate and what should stay still?"</p>
+<p><strong>30-second spoken answer:</strong> "In my own projects, I run every animation past four questions: does it explain a change, guide attention, confirm a click, and stay comfortable a hundred times a day? On my daily task desk, I removed looping status badges and cut checkboxes from a 420 ms spin to a 90 ms color fill, cutting 33 seconds of lingering motion per hundred clicks. I kept one 12 px, 200 ms glide on the detail panel for context, trading flash for calm over a long workday, and wrapped both CSS and JS in <code>prefers-reduced-motion</code> for a 120 ms in-place fade."</p>
+
+<h3>🗂 Key terms (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">an OS-level media query telling browsers the user wants minimal motion.</span></div>
+  <div class="kv"><span class="k">vestibular discomfort</span><span class="v">dizziness or eye strain triggered by large sliding or zooming surfaces.</span></div>
+  <div class="kv"><span class="k">cross-fade</span><span class="v">replacing spatial travel with an in-place opacity transition.</span></div>
+  <div class="kv"><span class="k">window.matchMedia</span><span class="v">a JavaScript API that reads the same media query conditions as CSS.</span></div>
+  <div class="kv"><span class="k">visibilitychange</span><span class="v">a document event fired when a tab hides or returns so scripts can pause motion.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Keep motion only when it explains a change, guides attention, or confirms a click without wearing out on repetition.</li>
+  <li>Keep hundred-times-a-day controls under 100 ms with color-only feedback in place.</li>
+  <li>Trim travel distance, drop scaling, and guard both CSS and JavaScript with <code>prefers-reduced-motion</code>.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: prefers-reduced-motion</span><span class="lc-sub">CSS syntax and fallback patterns at developer.mozilla.org</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WAI: WCAG 2.1 Animation from Interactions (2.3.3)</span><span class="lc-sub">Accessibility guidance for interactive motion at w3.org</span></span>
+</a>

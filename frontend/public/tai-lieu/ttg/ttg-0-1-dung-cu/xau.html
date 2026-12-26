@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phiếu xưởng đầu tiên — Bản có lỗi</title>
+  <!-- Missing style.css link and app.js script -->
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-soft: #f2f1eb;
+      --ink: #1c211f;
+      --muted: #525d58;
+      --line: #dcdbd1;
+      --accent: #0f6852;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color-scheme: light;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    /* Flaw 1: no max-width and zero horizontal padding, text hits the viewport edges */
+    .desk {
+      max-width: none;
+      margin: 0;
+      padding: 12px 0;
+    }
+
+    .desk-head {
+      margin-bottom: 14px;
+    }
+
+    .desk-head h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 650;
+    }
+
+    .desk-sub {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* Flaw 2: cramped 8px padding and heavy dark drop shadow */
+    .sheet {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+    }
+
+    .sketch-panel {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sketch-panel svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .sheet-title {
+      font-size: 20px;
+      line-height: 1.25;
+      font-weight: 650;
+      margin: 0 0 4px;
+    }
+
+    /* Flaw 3: cramped 1.15 line-height and unbounded line width crowd Vietnamese accents */
+    .sheet-lead {
+      font-size: 16px;
+      line-height: 1.15;
+      color: var(--muted);
+      max-width: none;
+      margin: 0 0 12px;
+    }
+
+    /* Flaw 4: squeezed 2px gap, tight item padding, and off-axis second row */
+    .file-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 2px;
+    }
+
+    .file-item {
+      padding: 6px 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .file-item:nth-child(2) {
+      margin-left: 16px;
+    }
+
+    .file-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px 12px;
+      margin-bottom: 2px;
+    }
+
+    .file-name {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .file-role {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .file-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .panel {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .panel-title {
+      margin: 0 0 6px;
+      font-size: 15px;
+      line-height: 1.3;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    /* Flaw 5: guessed notes instead of real Box Model / Rendered Fonts readings */
+    .measure-list {
+      margin: 0;
+      display: grid;
+      gap: 3px;
+    }
+
+    .measure-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px 12px;
+      padding: 5px 8px;
+      background: var(--surface-soft);
+      border-radius: 4px;
+    }
+
+    .measure-row dt {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .measure-val {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Flaw 6: vague screenshot names without date/width and faint low-contrast status text */
+    .shot-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 3px;
+    }
+
+    .shot-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px 12px;
+      padding: 5px 8px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+
+    .shot-label {
+      font-size: 14px;
+      color: #b4bab6;
+    }
+
+    .shot-file {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: #9ba39e;
+    }
+
+    .shot-note {
+      font-size: 13px;
+      color: #b4bab6;
+    }
+
+    .sheet-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .status-text {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.4;
+      color: #b4bab6;
+    }
+
+    /* Flaw 7: undersized 28px button, low-contrast mint fill (2.04:1), and removed focus outline */
+    .btn-check {
+      min-height: 28px;
+      padding: 4px 10px;
+      border: 0;
+      border-radius: 4px;
+      background: #4cc9b0;
+      color: #ffffff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-check:focus {
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="desk" data-loi="1">
+    <header class="desk-head">
+      <h1>Phiếu xưởng đầu tiên</h1>
+      <p class="desk-sub">Một thư mục gọn trên máy, mở thẳng bằng trình duyệt mà không cần cài thêm khung nào.</p>
+    </header>
+
+    <article class="sheet" data-loi="2">
+      <div class="sketch-panel">
+        <svg viewBox="0 0 640 116" role="img" aria-label="Phác thảo ba khung trên giấy nối sang thư mục gồm ba tệp HTML, CSS và JS">
+          <rect x="2" y="10" width="256" height="96" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <rect x="18" y="22" width="116" height="10" rx="3" fill="var(--ink)" opacity="0.22"/>
+          <rect x="18" y="38" width="182" height="6" rx="2" fill="var(--muted)" opacity="0.28"/>
+          <rect x="18" y="54" width="224" height="14" rx="4" fill="var(--surface-soft)" stroke="var(--line)" stroke-width="1"/>
+          <rect x="18" y="74" width="140" height="10" rx="3" fill="var(--surface-soft)" stroke="var(--line)" stroke-width="1"/>
+          <rect x="180" y="72" width="62" height="18" rx="5" fill="var(--accent)"/>
+
+          <line x1="282" y1="58" x2="342" y2="58" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/>
+          <polyline points="334,51 343,58 334,65" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <path d="M374 22 h64 l10 10 h182 a8 8 0 0 1 8 8 v58 a8 8 0 0 1 -8 8 h-256 a8 8 0 0 1 -8 -8 v-68 a8 8 0 0 1 8 -8 z" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+          <rect x="384" y="42" width="74" height="48" rx="6" fill="#e2f1eb" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="421" y="70" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="var(--accent)">HTML</text>
+          <rect x="468" y="42" width="74" height="48" rx="6" fill="var(--surface-soft)" stroke="var(--line)" stroke-width="1.2"/>
+          <text x="505" y="70" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="var(--ink)">CSS</text>
+          <rect x="552" y="42" width="74" height="48" rx="6" fill="var(--surface-soft)" stroke="var(--line)" stroke-width="1.2"/>
+          <text x="589" y="70" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="var(--ink)">JS</text>
+        </svg>
+      </div>
+
+      <h2 class="sheet-title">Bộ ba tệp trong thư mục học</h2>
+      <p class="sheet-lead" data-loi="3">Trước khi gõ dòng đầu tiên, bạn phác nhanh ba khung lớn ra giấy để biết mắt sẽ dừng ở đâu. Khi mọi thứ nằm gọn trong một thư mục, mở trình duyệt lên là thấy kết quả ngay.</p>
+
+      <ul class="file-list" data-loi="4">
+        <li class="file-item">
+          <div class="file-head">
+            <span class="file-name">index.html</span>
+            <span class="file-role">Khung chữ</span>
+          </div>
+          <p class="file-desc">Giữ cấu trúc tiêu đề, đoạn văn, danh sách và nút bấm theo đúng thứ tự người đọc đi qua.</p>
+        </li>
+        <li class="file-item">
+          <div class="file-head">
+            <span class="file-name">style.css</span>
+            <span class="file-role">Diện mạo</span>
+          </div>
+          <p class="file-desc">Lo phần màu nền sáng tối, khoảng đệm, khoảng hở và cỡ chữ rõ ràng trên cả điện thoại lẫn máy tính.</p>
+        </li>
+        <li class="file-item">
+          <div class="file-head">
+            <span class="file-name">app.js</span>
+            <span class="file-role">Phản hồi nhỏ</span>
+          </div>
+          <p class="file-desc">Bật tắt trạng thái khi người dùng bấm chọn.</p>
+        </li>
+      </ul>
+
+      <section class="panel" id="measure-panel" data-loi="5">
+        <h3 class="panel-title">Phiếu ghi số đo của xưởng</h3>
+        <dl class="measure-list">
+          <div class="measure-row">
+            <dt>Đệm trong của tờ phiếu</dt>
+            <dd class="measure-val" data-do="sheet-pad">vừa mắt</dd>
+          </div>
+          <div class="measure-row">
+            <dt>Khoảng hở giữa ba tệp</dt>
+            <dd class="measure-val" data-do="list-gap">không nhớ</dd>
+          </div>
+          <div class="measure-row">
+            <dt>Phông chữ máy đang vẽ</dt>
+            <dd class="measure-val" data-do="font">chưa xem</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="panel" id="shot-panel" data-loi="6">
+        <h3 class="panel-title">Ảnh chụp hai cỡ màn hình</h3>
+        <ul class="shot-list">
+          <li class="shot-item">
+            <span class="shot-label">Cỡ điện thoại</span>
+            <code class="shot-file" data-do="shot-390">anh1.png</code>
+          </li>
+          <li class="shot-item">
+            <span class="shot-label">Cỡ máy tính</span>
+            <code class="shot-file" data-do="shot-1280">anh-moi.png</code>
+          </li>
+          <li class="shot-item">
+            <span class="shot-label">Phác giấy trước khi gõ</span>
+            <span class="shot-note" data-do="sketch-note">bỏ qua</span>
+          </li>
+        </ul>
+      </section>
+
+      <footer class="sheet-foot">
+        <p class="status-text" id="status-text">Thư mục sẵn sàng: 3 trên 3 tệp đã tạo (100%)</p>
+        <button class="btn-check" id="btn-check" type="button" aria-pressed="false" data-loi="7">Đánh dấu đã kiểm xong</button>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

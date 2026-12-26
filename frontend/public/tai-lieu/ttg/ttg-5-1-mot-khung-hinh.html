@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.1: Mô phỏng ngân sách khung hình và khung rớt</title>
+<meta name="tieu-de-en" content="5.1: Frame budget and dropped frames simulator">
+<meta name="tieu-de-vi" content="5.1: Mô phỏng ngân sách khung hình và khung rớt">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  .hang-nut { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+  .nhom { display: grid; gap: var(--s2); }
+  .nhan-nho { font-size: var(--c1); color: var(--phu); font-weight: 500; }
+  .luoi-dk { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin-bottom: var(--s4); }
+  .luoi-so { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); margin-bottom: var(--s4); }
+  .o-so { border: 1px solid var(--ke); border-radius: 8px; padding: var(--s3); background: var(--nen); min-width: 0; }
+  .o-so .nhan { font-size: 13px; color: var(--phu); margin-bottom: var(--s1); }
+  .o-so .gia-tri { font-size: var(--c3); line-height: 1.25; }
+  .o-so .phu-chu { font-size: 13px; color: var(--phu); margin-top: var(--s1); }
+  .o-so.canh { border-color: var(--canh); background: var(--canh-nen); }
+  .o-so.canh .gia-tri { color: var(--canh); }
+  .o-so.dat { border-color: var(--nhan); background: var(--nhan-nen); }
+  .o-so.dat .gia-tri { color: var(--nhan); }
+
+  .chuoi { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr)); margin-bottom: var(--s3); }
+  .buoc { border: 1px solid var(--ke); border-radius: 8px; padding: var(--s2) var(--s3); background: var(--mat); }
+  .buoc.bo-qua { opacity: 0.45; border-style: dashed; }
+  .buoc.chay { border-color: var(--nhan); }
+  .buoc .ten { font-size: 13px; font-weight: 600; }
+  .buoc .ms { font-size: var(--c2); }
+
+  .thanh-khung { position: relative; height: 28px; border-radius: 8px; background: var(--ma); border: 1px solid var(--ke); overflow: hidden; margin-bottom: var(--s2); }
+  .thanh-lap { height: 100%; background: var(--nhan); width: 0%; transition: width 120ms ease-out; }
+  .thanh-lap.vuot { background: var(--canh); }
+  .vach-moc { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--chu); }
+
+  .duong-ray { display: grid; gap: var(--s3); margin-bottom: var(--s4); }
+  .lan { border: 1px solid var(--ke); border-radius: 8px; padding: var(--s3); background: var(--nen); }
+  .lan-dau { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); font-size: var(--c1); margin-bottom: var(--s2); }
+  .ray { position: relative; height: 48px; border-radius: 8px; background: var(--mat); border: 1px solid var(--ke); overflow: hidden; }
+  .the-chay { position: absolute; top: 8px; left: 8px; width: 56px; height: 30px; border-radius: 6px; background: var(--nhan); color: var(--mat); display: grid; place-items: center; font-size: 13px; font-weight: 650; will-change: transform; }
+  .the-chay.dung { background: var(--canh); }
+
+  .bieu-do-khung { position: relative; height: 120px; border: 1px solid var(--ke); border-radius: 8px; background: var(--nen); padding: var(--s2); display: flex; align-items: flex-end; gap: 3px; overflow: hidden; }
+  .cot-khung { flex: 1 1 0; min-width: 3px; background: var(--nhan); border-radius: 2px 2px 0 0; }
+  .cot-khung.rot { background: var(--canh); }
+  .vach-ngan { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--chu); pointer-events: none; }
+  .chu-vach { position: absolute; right: 8px; font-size: 12px; color: var(--chu); background: var(--nen); padding: 0 4px; border-radius: 4px; }
+
+  .ds-thu-thach { display: grid; gap: var(--s3); margin: var(--s3) 0; }
+  .muc-tt { border: 1px solid var(--ke); border-radius: 8px; padding: var(--s3); background: var(--nen); display: grid; gap: var(--s1); }
+  .muc-tt.xong { border-color: var(--nhan); background: var(--nhan-nen); }
+  .tt-dau { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); align-items: center; }
+  .nhan-tt { font-size: 13px; font-weight: 650; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--ke); background: var(--mat); }
+  .muc-tt.xong .nhan-tt { border-color: var(--nhan); color: var(--nhan); }
+  .ghi-chu-slider { display: flex; justify-content: space-between; font-size: var(--c1); }
+  .td-muc { margin-top: 0; }
+  .mb-4 { margin-bottom: var(--s4); }
+  .mb-2 { margin-bottom: var(--s2); }
+  .mb-0 { margin-bottom: 0; }
+  .co-nho { font-size: var(--c1); }
+  button.nguy-hiem { border-color: var(--canh); color: var(--canh); }
+  button.nguy-hiem:hover { background: var(--canh-nen); }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>Frame budget and dropped frames simulator</span>
+    <span data-vi>Mô phỏng ngân sách khung hình và khung rớt</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Adjust refresh rate, CSS property cost, and JavaScript work per frame to push a frame past its VSync deadline and watch dropped frames happen live. Motion stays paused until you press Start or Step.</span>
+    <span data-vi>Chỉnh tần số màn hình, chi phí thuộc tính CSS và thời gian JavaScript mỗi khung để tự tay làm tràn mốc VSync và nhìn khung rớt trực tiếp. Chuyển động đứng yên cho tới khi bạn bấm Chạy hoặc Bước.</span>
+  </p>
+
+  <section class="san" aria-labelledby="td-mau">
+    <h2 id="td-mau" class="td-muc">
+      <span data-en>1. Compare presets</span>
+      <span data-vi>1. So nhanh các trạng thái</span>
+    </h2>
+    <div class="hang-nut" role="group" aria-label="Presets">
+      <button type="button" id="mau-hong">
+        <span data-en>Broken: 60 Hz janky (left + 10 ms JS)</span>
+        <span data-vi>Hỏng: 60 Hz giật (left + 10 ms JS)</span>
+      </button>
+      <button type="button" id="mau-sua" aria-pressed="true">
+        <span data-en>Fixed: 60 Hz smooth (transform + 4 ms JS)</span>
+        <span data-vi>Đã sửa: 60 Hz mượt (transform + 4 ms JS)</span>
+      </button>
+      <button type="button" id="mau-30">
+        <span data-en>Steady 30 Hz (power saver, not janky)</span>
+        <span data-vi>30 Hz đều (tiết kiệm pin, không giật)</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="san" aria-labelledby="td-dk">
+    <h2 id="td-dk" class="td-muc">
+      <span data-en>2. Configure one frame</span>
+      <span data-vi>2. Cấu hình một khung hình</span>
+    </h2>
+
+    <div class="luoi-dk">
+      <div class="nhom">
+        <span class="nhan-nho">
+          <span data-en>Display refresh rate (VSync)</span>
+          <span data-vi>Tần số quét màn hình (VSync)</span>
+        </span>
+        <div class="hang-nut" role="group" aria-label="Refresh rate">
+          <button type="button" class="btn-hz" data-hz="30" aria-pressed="false">30 Hz</button>
+          <button type="button" class="btn-hz" data-hz="60" aria-pressed="true">60 Hz</button>
+          <button type="button" class="btn-hz" data-hz="120" aria-pressed="false">120 Hz</button>
+        </div>
+      </div>
+
+      <div class="nhom">
+        <span class="nhan-nho">
+          <span data-en>Animated CSS property</span>
+          <span data-vi>Thuộc tính CSS đang động</span>
+        </span>
+        <div class="hang-nut" role="group" aria-label="CSS property">
+          <button type="button" class="btn-prop" data-prop="transform" aria-pressed="true">transform</button>
+          <button type="button" class="btn-prop" data-prop="paint" aria-pressed="false">background</button>
+          <button type="button" class="btn-prop" data-prop="layout" aria-pressed="false">left / width</button>
+        </div>
+      </div>
+
+      <div class="nhom">
+        <label for="js-ms">
+          <span class="ghi-chu-slider">
+            <span class="nhan-nho">
+              <span data-en>JavaScript work per frame</span>
+              <span data-vi>Thời gian JavaScript mỗi khung</span>
+            </span>
+            <span class="so" id="hien-js">4.0 ms</span>
+          </span>
+        </label>
+        <input id="js-ms" type="range" min="0" max="30" step="0.5" value="4">
+      </div>
+
+      <div class="nhom">
+        <span class="nhan-nho">
+          <span data-en>Scroll listener on Lane 2</span>
+          <span data-vi>Listener cuộn trên làn 2</span>
+        </span>
+        <div class="hang-nut" role="group" aria-label="Scroll listener mode">
+          <button type="button" class="btn-scroll" data-passive="1" aria-pressed="true">
+            <span data-en>Passive (compositor)</span>
+            <span data-vi>Passive (luồng hợp thành)</span>
+          </button>
+          <button type="button" class="btn-scroll" data-passive="0" aria-pressed="false">
+            <span data-en>Blocking (waits for JS)</span>
+            <span data-vi>Chặn cuộn (chờ JS)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hang-nut mb-4">
+      <button type="button" id="nut-chay" class="chinh">
+        <span data-en>Start</span>
+        <span data-vi>Chạy</span>
+      </button>
+      <button type="button" id="nut-buoc">
+        <span data-en>Step 1 VSync</span>
+        <span data-vi>Bước 1 VSync</span>
+      </button>
+      <button type="button" id="nut-khung" class="nguy-hiem">
+        <span data-en>Trigger 45 ms JS spike</span>
+        <span data-vi>Tạo cú khựng JS 45 ms</span>
+      </button>
+      <button type="button" id="nut-dat-lai">
+        <span data-en>Reset stats</span>
+        <span data-vi>Đặt lại số đo</span>
+      </button>
+    </div>
+
+    <p class="phu co-nho mb-2">
+      <span data-en>Stage timings below are illustrative simulated values to show relative cost, not live device measurements.</span>
+      <span data-vi>Thời gian từng bước dưới đây là số giả lập để minh hoạ tương quan chi phí, không phải số đo thật từ máy bạn.</span>
+    </p>
+    <div class="chuoi" id="chuoi-buoc" aria-label="Rendering pipeline stages">
+      <div class="buoc chay" data-stage="js"><div class="ten">1. JS</div><div class="ms so" id="st-js">4.0 ms</div></div>
+      <div class="buoc chay" data-stage="style"><div class="ten">2. Style</div><div class="ms so" id="st-style">0.6 ms</div></div>
+      <div class="buoc bo-qua" data-stage="layout"><div class="ten">3. Layout</div><div class="ms so" id="st-layout">0.0 ms</div></div>
+      <div class="buoc bo-qua" data-stage="paint"><div class="ten">4. Paint</div><div class="ms so" id="st-paint">0.0 ms</div></div>
+      <div class="buoc chay" data-stage="composite"><div class="ten">5. Composite</div><div class="ms so" id="st-comp">1.4 ms</div></div>
+    </div>
+
+    <div class="thanh-khung" aria-hidden="true">
+      <div class="thanh-lap" id="thanh-lap"></div>
+      <div class="vach-moc" id="vach-moc"></div>
+    </div>
+    <p class="phu co-nho mb-0" id="tom-tat-thanh"></p>
+  </section>
+
+  <section class="san" aria-labelledby="td-san">
+    <h2 id="td-san" class="td-muc">
+      <span data-en>3. Watch frames and threads live</span>
+      <span data-vi>3. Quan sát khung hình và hai luồng trực tiếp</span>
+    </h2>
+
+    <div class="luoi-so">
+      <div class="o-so" id="o-ngan-sach">
+        <div class="nhan"><span data-en>Frame budget</span><span data-vi>Ngân sách khung</span></div>
+        <div class="gia-tri so" id="so-ngan-sach">16.7 ms</div>
+        <div class="phu-chu" id="so-hz-phu">60 Hz</div>
+      </div>
+      <div class="o-so" id="o-tong-ms">
+        <div class="nhan"><span data-en>Work per frame</span><span data-vi>Thời gian xử lý</span></div>
+        <div class="gia-tri so" id="so-tong-ms">6.0 ms</div>
+        <div class="phu-chu" id="so-chenh">+10.7 ms</div>
+      </div>
+      <div class="o-so" id="o-fps">
+        <div class="nhan"><span data-en>Effective FPS</span><span data-vi>FPS thực tế</span></div>
+        <div class="gia-tri so" id="so-fps">60 fps</div>
+        <div class="phu-chu" id="so-rot">0 / 0 (0.0%)</div>
+      </div>
+      <div class="o-so" id="o-nhay">
+        <div class="nhan"><span data-en>Max hold &amp; jump</span><span data-vi>Khựng dài nhất &amp; nhảy</span></div>
+        <div class="gia-tri so" id="so-nhay">16.7 ms</div>
+        <div class="phu-chu" id="so-buoc-px">4.0 px (1.0x)</div>
+      </div>
+      <div class="o-so" id="o-nhip">
+        <div class="nhan"><span data-en>Cadence (p90/p10)</span><span data-vi>Độ đều nhịp (p90/p10)</span></div>
+        <div class="gia-tri so" id="so-nhip">1.00x</div>
+        <div class="phu-chu" id="so-nhip-phu">steady</div>
+      </div>
+    </div>
+
+    <div class="duong-ray">
+      <div class="lan">
+        <div class="lan-dau">
+          <strong>
+            <span data-en>Lane 1: JS-driven card (updated each frame via JS + selected property)</span>
+            <span data-vi>Làn 1: Thẻ do JS điều khiển mỗi khung (chạy JS + thuộc tính đã chọn)</span>
+          </strong>
+          <span class="so phu" id="tt-lan-1"></span>
+        </div>
+        <div class="ray" id="ray-1">
+          <div class="the-chay" id="the-1">UI</div>
+        </div>
+      </div>
+
+      <div class="lan">
+        <div class="lan-dau">
+          <strong>
+            <span data-en>Lane 2: Native scrolling / CSS transform layer (compositor thread)</span>
+            <span data-vi>Làn 2: Lớp cuộn tự nhiên / hoạt ảnh CSS transform (luồng hợp thành)</span>
+          </strong>
+          <span class="so phu" id="tt-lan-2"></span>
+        </div>
+        <div class="ray" id="ray-2">
+          <div class="the-chay" id="the-2">SCR</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nhan-nho mb-2">
+      <span data-en>Last 36 VSync intervals (green = VSync presents a new frame, red = missed VSync repeating old frame; height = work time)</span>
+      <span data-vi>36 nhịp VSync gần nhất (xanh = nhịp có khung mới, đỏ = nhịp lặp khung cũ; chiều cao = thời gian xử lý)</span>
+    </div>
+    <div class="bieu-do-khung" id="bieu-do" aria-live="off">
+      <div class="vach-ngan" id="vach-ngan"></div>
+      <span class="chu-vach so" id="chu-vach">16.7 ms</span>
+    </div>
+  </section>
+
+  <section class="san" aria-labelledby="td-tt">
+    <h2 id="td-tt" class="td-muc">
+      <span data-en>4. Mini challenge</span>
+      <span data-vi>4. Thử thách nhỏ</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Complete all three experiments using the controls above. The page grades each task automatically as you run or step frames.</span>
+      <span data-vi>Hoàn thành cả ba thí nghiệm bằng các nút điều khiển ở trên. Trang tự chấm từng mục ngay khi bạn chạy hoặc bấm Bước.</span>
+    </p>
+    <div class="ket" id="hop-diem" role="status" aria-live="polite"></div>
+    <div class="ds-thu-thach">
+      <div class="muc-tt" id="tt-1">
+        <div class="tt-dau">
+          <strong>
+            <span data-en>Task 1: Overflow a 60 Hz frame budget on purpose</span>
+            <span data-vi>Mục 1: Cố tình làm tràn ngân sách 60 Hz</span>
+          </strong>
+          <span class="nhan-tt" id="tt-1-nhan"></span>
+        </div>
+        <div class="phu co-nho">
+          <span data-en>Set 60 Hz, raise JS work or choose left / width so total work exceeds 16.7 ms, and run at least 12 VSyncs with dropped frames above 0%.</span>
+          <span data-vi>Chọn 60 Hz, tăng JS hoặc chọn left / width để tổng thời gian vượt 16,7 ms, rồi chạy ít nhất 12 nhịp VSync với tỉ lệ khung rớt trên 0%.</span>
+        </div>
+      </div>
+
+      <div class="muc-tt" id="tt-2">
+        <div class="tt-dau">
+          <strong>
+            <span data-en>Task 2: Keep a 120 Hz screen at 0% drops with 4 ms JS</span>
+            <span data-vi>Mục 2: Giữ màn 120 Hz đạt 0% khung rớt khi JS tốn 4 ms</span>
+          </strong>
+          <span class="nhan-tt" id="tt-2-nhan"></span>
+        </div>
+        <div class="phu co-nho">
+          <span data-en>Switch to 120 Hz (8.3 ms budget), keep JS work at 4.0 ms or higher, pick the CSS property that stays under 8.3 ms, and log at least 12 clean frames (0 drops).</span>
+          <span data-vi>Đổi sang 120 Hz (ngân sách 8,3 ms), giữ JS từ 4,0 ms trở lên, chọn thuộc tính CSS sao cho tổng dưới 8,3 ms, và chạy ít nhất 12 khung sạch (0 khung rớt).</span>
+        </div>
+      </div>
+
+      <div class="muc-tt" id="tt-3">
+        <div class="tt-dau">
+          <strong>
+            <span data-en>Task 3: Prove compositor scrolling survives a 45 ms JS spike</span>
+            <span data-vi>Mục 3: Chứng minh luồng hợp thành vẫn cuộn êm khi JS khựng 45 ms</span>
+          </strong>
+          <span class="nhan-tt" id="tt-3-nhan"></span>
+        </div>
+        <div class="phu co-nho">
+          <span data-en>Keep Lane 2 on Passive (compositor), then click Trigger 45 ms JS spike while running or stepping so Lane 1 freezes while Lane 2 stays smooth.</span>
+          <span data-vi>Giữ Làn 2 ở chế độ Passive (luồng hợp thành), rồi bấm Tạo cú khựng JS 45 ms khi đang chạy hoặc bấm Bước để Làn 1 khựng còn Làn 2 vẫn êm.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const PROPS = {
+    transform: { style: 0.6, layout: 0, paint: 0, comp: 1.4, labelEn: 'JS + Style + Composite', labelVi: 'JS + Style + Composite' },
+    paint:     { style: 1.2, layout: 0, paint: 4.2, comp: 1.4, labelEn: 'JS + Style + Paint + Composite', labelVi: 'JS + Style + Paint + Composite' },
+    layout:    { style: 1.8, layout: 5.4, paint: 3.6, comp: 1.4, labelEn: 'JS + Style + Layout + Paint + Composite', labelVi: 'JS + Style + Layout + Paint + Composite' }
+  };
+
+  const state = {
+    hz: 60,
+    prop: 'transform',
+    jsMs: 4.0,
+    passiveScroll: true,
+    running: false,
+    pendingSpikeMs: 0,
+    // Simulation clock in ms
+    simTime: 0,
+    vsyncCount: 0,
+    // Lane 1 (main-thread animated UI)
+    uiInFlight: null,
+    uiInFlightWorkMs: 0,
+    uiLastDrawTime: 0,
+    uiLastStepPx: 4.0,
+    uiPosPx: 0,
+    uiDir: 1,
+    uiDropped: 0,
+    uiHolds: [],
+    // Lane 2 (compositor scrolling layer)
+    scrInFlight: null,
+    scrLastDrawTime: 0,
+    scrPosPx: 0,
+    scrDir: 1,
+    scrDropped: 0,
+    // History of last 36 VSync ticks: { ms, dropped }
+    bars: [],
+    // Challenge completion flags
+    done1: false,
+    done2: false,
+    done3: false,
+    clean120Streak: 0
+  };
+
+  const SPEED = 240; // px per second
+  let timerId = null;
+  let lastRaf = 0;
+  let accum = 0;
+
+  const el = (id) => document.getElementById(id);
+
+  function budgetMs() {
+    return 1000 / state.hz;
+  }
+
+  function frameBreakdown(extraJs = 0) {
+    const p = PROPS[state.prop];
+    const js = state.jsMs + extraJs;
+    const total = js + p.style + p.layout + p.paint + p.comp;
+    return { js, style: p.style, layout: p.layout, paint: p.paint, comp: p.comp, total };
+  }
+
+  function resetStats() {
+    state.simTime = 0;
+    state.vsyncCount = 0;
+    state.uiInFlight = null;
+    state.uiInFlightWorkMs = 0;
+    state.uiLastDrawTime = 0;
+    state.uiLastStepPx = (SPEED * budgetMs()) / 1000;
+    state.uiPosPx = 0;
+    state.uiDir = 1;
+    state.uiDropped = 0;
+    state.uiHolds = [];
+    state.scrInFlight = null;
+    state.scrLastDrawTime = 0;
+    state.scrPosPx = 0;
+    state.scrDir = 1;
+    state.scrDropped = 0;
+    state.bars = [];
+    state.clean120Streak = 0;
+    state.pendingSpikeMs = 0;
+    renderAll();
+  }
+
+  function trackWidth(rayId) {
+    const r = el(rayId);
+    if (!r) return 260;
+    return Math.max(120, r.clientWidth - 72);
+  }
+
+  function advancePosition(pos, dir, dtMs, maxW) {
+    let next = pos + dir * (SPEED * dtMs) / 1000;
+    let nextDir = dir;
+    if (next >= maxW) {
+      next = maxW - (next - maxW);
+      nextDir = -1;
+    } else if (next <= 0) {
+      next = -next;
+      nextDir = 1;
+    }
+    return [Math.max(0, Math.min(maxW, next)), nextDir];
+  }
+
+  function stepOneVsync() {
+    const bud = budgetMs();
+    const tickStart = state.simTime;
+    state.simTime += bud;
+    state.vsyncCount += 1;
+
+    const spike = state.pendingSpikeMs;
+    state.pendingSpikeMs = 0;
+
+    // Lane 1: real VSync in-flight state machine
+    let uiMissed = false;
+    let uiBarMs = frameBreakdown(spike).total;
+    if (state.uiInFlight === null) {
+      const finish = tickStart + uiBarMs;
+      if (finish <= state.simTime + 0.01) {
+        const dt = state.simTime - state.uiLastDrawTime;
+        state.uiLastDrawTime = state.simTime;
+        state.uiLastStepPx = (SPEED * dt) / 1000;
+        state.uiHolds.push(dt);
+        if (state.uiHolds.length > 60) state.uiHolds.shift();
+        const [np, nd] = advancePosition(state.uiPosPx, state.uiDir, dt, trackWidth('ray-1'));
+        state.uiPosPx = np;
+        state.uiDir = nd;
+      } else {
+        state.uiInFlight = finish;
+        state.uiInFlightWorkMs = uiBarMs;
+        uiMissed = true;
+        state.uiDropped += 1;
+      }
+    } else {
+      if (spike > 0) {
+        state.uiInFlight += spike;
+        state.uiInFlightWorkMs += spike;
+      }
+      uiBarMs = state.uiInFlightWorkMs;
+      if (state.uiInFlight <= state.simTime + 0.01) {
+        const dt = state.simTime - state.uiLastDrawTime;
+        state.uiLastDrawTime = state.simTime;
+        state.uiLastStepPx = (SPEED * dt) / 1000;
+        state.uiHolds.push(dt);
+        if (state.uiHolds.length > 60) state.uiHolds.shift();
+        const [np, nd] = advancePosition(state.uiPosPx, state.uiDir, dt, trackWidth('ray-1'));
+        state.uiPosPx = np;
+        state.uiDir = nd;
+        state.uiInFlight = null;
+        state.uiInFlightWorkMs = 0;
+      } else {
+        uiMissed = true;
+        state.uiDropped += 1;
+      }
+    }
+
+    // Lane 2: compositor scrolling layer
+    // Passive scroll runs on compositor (1.4 ms), independent of main-thread JS/spikes.
+    // Blocking scroll must wait on main-thread JS + spike.
+    let scrMissed = false;
+    const scrWork = state.passiveScroll ? 1.4 : (state.jsMs + spike + 1.4);
+    if (state.scrInFlight === null) {
+      const finish = tickStart + scrWork;
+      if (finish <= state.simTime + 0.01) {
+        const dt = state.simTime - state.scrLastDrawTime;
+        state.scrLastDrawTime = state.simTime;
+        const [np, nd] = advancePosition(state.scrPosPx, state.scrDir, dt, trackWidth('ray-2'));
+        state.scrPosPx = np;
+        state.scrDir = nd;
+      } else {
+        state.scrInFlight = finish;
+        scrMissed = true;
+        state.scrDropped += 1;
+      }
+    } else {
+      if (!state.passiveScroll && spike > 0) state.scrInFlight += spike;
+      if (state.scrInFlight <= state.simTime + 0.01) {
+        const dt = state.simTime - state.scrLastDrawTime;
+        state.scrLastDrawTime = state.simTime;
+        const [np, nd] = advancePosition(state.scrPosPx, state.scrDir, dt, trackWidth('ray-2'));
+        state.scrPosPx = np;
+        state.scrDir = nd;
+        state.scrInFlight = null;
+      } else {
+        scrMissed = true;
+        state.scrDropped += 1;
+      }
+    }
+
+    state.bars.push({ ms: uiBarMs, dropped: uiMissed });
+    if (state.bars.length > 36) state.bars.shift();
+
+    // Update challenge progress
+    if (state.hz === 60 && frameBreakdown(0).total > bud && state.vsyncCount >= 12 && state.uiDropped > 0) {
+      state.done1 = true;
+    }
+    if (state.hz === 120 && state.jsMs >= 4.0 && frameBreakdown(0).total <= bud && !uiMissed) {
+      state.clean120Streak += 1;
+      if (state.clean120Streak >= 12) state.done2 = true;
+    } else if (state.hz !== 120 || uiMissed) {
+      state.clean120Streak = 0;
+    }
+    if (spike >= 40 && state.passiveScroll && uiMissed && !scrMissed) {
+      state.done3 = true;
+    }
+
+    renderDynamic(uiMissed, scrMissed);
+  }
+
+  function loop(now) {
+    if (!state.running) return;
+    if (!lastRaf) lastRaf = now;
+    const dt = Math.min(100, now - lastRaf);
+    lastRaf = now;
+    accum += dt;
+    const bud = budgetMs();
+    let guard = 0;
+    while (accum >= bud && guard < 4) {
+      accum -= bud;
+      stepOneVsync();
+      guard += 1;
+    }
+    timerId = requestAnimationFrame(loop);
+  }
+
+  function setRunning(flag) {
+    state.running = flag;
+    if (flag) {
+      lastRaf = 0;
+      accum = 0;
+      timerId = requestAnimationFrame(loop);
+    } else if (timerId) {
+      cancelAnimationFrame(timerId);
+      timerId = null;
+    }
+    renderPlayButton();
+  }
+
+  function renderPlayButton() {
+    const b = el('nut-chay');
+    b.textContent = state.running ? UX.t('Pause', 'Tạm dừng') : UX.t('Start', 'Chạy');
+    b.setAttribute('aria-pressed', String(state.running));
+  }
+
+  function renderPipeline() {
+    const bud = budgetMs();
+    const br = frameBreakdown(0);
+    el('hien-js').textContent = state.jsMs.toFixed(1) + ' ms';
+    el('st-js').textContent = br.js.toFixed(1) + ' ms';
+    el('st-style').textContent = br.style.toFixed(1) + ' ms';
+    el('st-layout').textContent = br.layout.toFixed(1) + ' ms';
+    el('st-paint').textContent = br.paint.toFixed(1) + ' ms';
+    el('st-comp').textContent = br.comp.toFixed(1) + ' ms';
+
+    const stages = { js: br.js > 0, style: br.style > 0, layout: br.layout > 0, paint: br.paint > 0, composite: true };
+    UX.$$('#chuoi-buoc .buoc').forEach((node) => {
+      const active = stages[node.dataset.stage];
+      node.classList.toggle('chay', active);
+      node.classList.toggle('bo-qua', !active);
+    });
+
+    const maxScale = Math.max(bud * 1.8, 36);
+    const fillPct = Math.min(100, (br.total / maxScale) * 100);
+    const budPct = Math.min(98, (bud / maxScale) * 100);
+    const fill = el('thanh-lap');
+    fill.style.width = fillPct.toFixed(1) + '%';
+    fill.classList.toggle('vuot', br.total > bud);
+    el('vach-moc').style.left = budPct.toFixed(1) + '%';
+
+    const pInfo = PROPS[state.prop];
+    const diff = bud - br.total;
+    const statusText = diff >= 0
+      ? UX.t(
+          `${pInfo.labelEn}: ${br.total.toFixed(1)} ms of ${bud.toFixed(1)} ms budget (${diff.toFixed(1)} ms spare).`,
+          `${pInfo.labelVi}: ${br.total.toFixed(1)} ms trên ngân sách ${bud.toFixed(1)} ms (dư ${diff.toFixed(1)} ms).`
+        )
+      : UX.t(
+          `${pInfo.labelEn}: ${br.total.toFixed(1)} ms exceeds the ${bud.toFixed(1)} ms budget by ${Math.abs(diff).toFixed(1)} ms (frames will drop).`,
+          `${pInfo.labelVi}: ${br.total.toFixed(1)} ms vượt ngân sách ${bud.toFixed(1)} ms thêm ${Math.abs(diff).toFixed(1)} ms (sẽ rớt khung).`
+        );
+    el('tom-tat-thanh').textContent = statusText;
+  }
+
+  function renderDynamic(uiMissed = false, scrMissed = false) {
+    const bud = budgetMs();
+    const br = frameBreakdown(0);
+    const diff = bud - br.total;
+
+    el('so-ngan-sach').textContent = bud.toFixed(1) + ' ms';
+    el('so-hz-phu').textContent = state.hz + ' Hz';
+
+    el('so-tong-ms').textContent = br.total.toFixed(1) + ' ms';
+    el('so-chenh').textContent = diff >= 0
+      ? UX.t(`+${diff.toFixed(1)} ms spare`, `dư +${diff.toFixed(1)} ms`)
+      : UX.t(`${diff.toFixed(1)} ms over`, `tràn ${Math.abs(diff).toFixed(1)} ms`);
+    el('o-tong-ms').classList.toggle('canh', diff < 0);
+    el('o-tong-ms').classList.toggle('dat', diff >= 0);
+
+    const dropPct = state.vsyncCount ? (state.uiDropped / state.vsyncCount) * 100 : 0;
+    const effFps = state.vsyncCount
+      ? Math.round(((state.vsyncCount - state.uiDropped) / state.vsyncCount) * state.hz)
+      : state.hz;
+    el('so-fps').textContent = effFps + ' fps';
+    el('so-rot').textContent = UX.t(
+      `${state.uiDropped} / ${state.vsyncCount} dropped (${dropPct.toFixed(1)}%)`,
+      `rớt ${state.uiDropped} / ${state.vsyncCount} (${dropPct.toFixed(1)}%)`
+    );
+    el('o-fps').classList.toggle('canh', state.uiDropped > 0);
+    el('o-fps').classList.toggle('dat', state.vsyncCount >= 10 && state.uiDropped === 0);
+
+    const holds = state.uiHolds.length ? state.uiHolds : [bud];
+    const sorted = [...holds].sort((a, b) => a - b);
+    const pct = (q) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
+    const p10 = pct(0.1);
+    const p50 = pct(0.5);
+    const p90 = pct(0.9);
+    const maxHold = sorted[sorted.length - 1];
+    const ratio = p90 / Math.max(0.1, p10);
+    const maxStep = (SPEED * maxHold) / 1000;
+    const mult = maxHold / bud;
+
+    el('so-nhay').textContent = maxHold.toFixed(1) + ' ms';
+    el('so-buoc-px').textContent = `${maxStep.toFixed(1)} px (${mult.toFixed(1)}x)`;
+    el('o-nhay').classList.toggle('canh', mult > 1.4);
+
+    el('so-nhip').textContent = ratio.toFixed(2) + 'x';
+    const irregular = ratio >= 1.3 || maxHold > p50 * 1.35;
+    const steadyReduced = !irregular && mult >= 1.4;
+    const steadyNative = !irregular && !steadyReduced;
+    el('so-nhip-phu').textContent = steadyNative
+      ? UX.t('steady cadence', 'nhịp đều')
+      : steadyReduced
+        ? UX.t('steady, reduced rate (missed VSync)', 'đều nhưng giảm tần số (lỡ VSync)')
+        : UX.t('irregular jank', 'nhịp bị gãy');
+    el('o-nhip').classList.toggle('canh', !steadyNative);
+
+    const c1 = el('the-1');
+    c1.style.transform = `translateX(${state.uiPosPx.toFixed(1)}px)`;
+    c1.classList.toggle('dung', uiMissed);
+    el('tt-lan-1').textContent = uiMissed
+      ? UX.t('Missed VSync (holding old frame)', 'Lỡ VSync (giữ khung cũ)')
+      : UX.t(`last step ${state.uiLastStepPx.toFixed(1)} px`, `bước vừa vẽ ${state.uiLastStepPx.toFixed(1)} px`);
+
+    const c2 = el('the-2');
+    c2.style.transform = `translateX(${state.scrPosPx.toFixed(1)}px)`;
+    c2.classList.toggle('dung', scrMissed);
+    el('tt-lan-2').textContent = scrMissed
+      ? UX.t('Blocked waiting for main thread', 'Bị chặn chờ luồng chính')
+      : !state.passiveScroll
+        ? UX.t(`waiting on JS (${state.scrDropped} drops)`, `cuộn chờ JS, đã rớt ${state.scrDropped}`)
+        : UX.t(`compositor smooth (${state.scrDropped} drops)`, `luồng hợp thành êm (rớt ${state.scrDropped})`);
+
+    // Draw 36 VSync bars
+    const chart = el('bieu-do');
+    const maxBarMs = Math.max(bud * 2.2, 42);
+    const lineBottom = Math.min(92, (bud / maxBarMs) * 100);
+    el('vach-ngan').style.bottom = lineBottom.toFixed(1) + '%';
+    const lbl = el('chu-vach');
+    lbl.style.bottom = Math.min(84, lineBottom + 2).toFixed(1) + '%';
+    lbl.textContent = bud.toFixed(1) + ' ms';
+
+    UX.$$('.cot-khung', chart).forEach((n) => n.remove());
+    for (let i = 0; i < 36; i++) {
+      const b = document.createElement('div');
+      b.className = 'cot-khung';
+      const item = state.bars[i - (36 - state.bars.length)];
+      if (item) {
+        const h = Math.max(6, Math.min(100, (item.ms / maxBarMs) * 100));
+        b.style.height = h.toFixed(1) + '%';
+        if (item.dropped) b.classList.add('rot');
+      } else {
+        b.style.height = '4%';
+        b.style.opacity = '0.2';
+      }
+      chart.appendChild(b);
+    }
+
+    renderChallenges();
+  }
+
+  function renderChallenges() {
+    const list = [
+      ['tt-1', 'tt-1-nhan', state.done1],
+      ['tt-2', 'tt-2-nhan', state.done2],
+      ['tt-3', 'tt-3-nhan', state.done3]
+    ];
+    let score = 0;
+    for (const [boxId, badgeId, ok] of list) {
+      if (ok) score += 1;
+      el(boxId).classList.toggle('xong', ok);
+      el(badgeId).textContent = ok ? UX.t('Passed', 'Đạt') : UX.t('Pending', 'Chưa đạt');
+    }
+    const hop = el('hop-diem');
+    hop.className = score === 3 ? 'ket' : 'ket luu-y';
+    hop.textContent = score === 3
+      ? UX.t('Score: 3 / 3. You proved frame budgets, 120 Hz headroom, and compositor thread isolation.', 'Điểm: 3 / 3. Bạn đã tự chứng minh ngân sách khung hình, khoảng trống ở 120 Hz và sự tách biệt của luồng hợp thành.')
+      : UX.t(`Score: ${score} / 3 completed. Press Start or Step 1 VSync after changing controls to verify each task.`, `Điểm: ${score} / 3 hoàn thành. Bấm Chạy hoặc Bước 1 VSync sau khi chỉnh thông số để trang tự chấm từng mục.`);
+  }
+
+  function syncButtons() {
+    UX.$$('.btn-hz').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.hz) === state.hz)));
+    UX.$$('.btn-prop').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.prop === state.prop)));
+    UX.$$('.btn-scroll').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.passive === '1') === state.passiveScroll)));
+    el('js-ms').value = String(state.jsMs);
+  }
+
+  function setPreset(kind) {
+    el('mau-hong').setAttribute('aria-pressed', String(kind === 'hong'));
+    el('mau-sua').setAttribute('aria-pressed', String(kind === 'sua'));
+    el('mau-30').setAttribute('aria-pressed', String(kind === '30'));
+    if (kind === 'hong') {
+      state.hz = 60;
+      state.prop = 'layout';
+      state.jsMs = 10.0;
+      state.passiveScroll = false;
+    } else if (kind === 'sua') {
+      state.hz = 60;
+      state.prop = 'transform';
+      state.jsMs = 4.0;
+      state.passiveScroll = true;
+    } else {
+      state.hz = 30;
+      state.prop = 'paint';
+      state.jsMs = 6.0;
+      state.passiveScroll = true;
+    }
+    syncButtons();
+    resetStats();
+  }
+
+  function renderAll() {
+    renderPlayButton();
+    renderPipeline();
+    renderDynamic(false, false);
+  }
+
+  addEventListener('DOMContentLoaded', () => {
+    el('mau-hong').addEventListener('click', () => setPreset('hong'));
+    el('mau-sua').addEventListener('click', () => setPreset('sua'));
+    el('mau-30').addEventListener('click', () => setPreset('30'));
+
+    UX.$$('.btn-hz').forEach((b) => b.addEventListener('click', () => {
+      state.hz = Number(b.dataset.hz);
+      syncButtons();
+      resetStats();
+    }));
+    UX.$$('.btn-prop').forEach((b) => b.addEventListener('click', () => {
+      state.prop = b.dataset.prop;
+      syncButtons();
+      resetStats();
+    }));
+    UX.$$('.btn-scroll').forEach((b) => b.addEventListener('click', () => {
+      state.passiveScroll = b.dataset.passive === '1';
+      syncButtons();
+      renderAll();
+    }));
+    el('js-ms').addEventListener('input', (e) => {
+      state.jsMs = Number(e.target.value);
+      state.clean120Streak = 0;
+      renderPipeline();
+      renderDynamic(false, false);
+    });
+    el('nut-chay').addEventListener('click', () => setRunning(!state.running));
+    el('nut-buoc').addEventListener('click', () => {
+      setRunning(false);
+      stepOneVsync();
+    });
+    el('nut-khung').addEventListener('click', () => {
+      state.pendingSpikeMs = 45;
+      if (!state.running) stepOneVsync();
+    });
+    el('nut-dat-lai').addEventListener('click', () => resetStats());
+
+    UX.khiDoiTieng(() => renderAll());
+    syncButtons();
+    renderAll();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<span class="eyebrow">Chapter 12 · Lesson 12.1</span>
+<h2>Research before redesign: five interviews, the funnel and a ranked problem list</h2>
+<p class="lead">After this lesson, you can pick a broken flow, spot its biggest funnel leak, run five short interviews to learn why users drop, audit it with heuristics and CSS checks, and rank the fixes.</p>
+
+<h3>Zero console errors, yet only 16% finish</h3>
+<p>Imagine shipping a four-step React course enrollment flow. Every API returns 200, and you finish in twenty seconds yourself. Two weeks later, out of 1,240 starters at Step 1, only 198 finish.</p>
+<p>The reflex is to open Figma or Tailwind and brighten the button, yet that skips diagnosis. You still do not know whether users left over a hidden rule, a surprise fee, or a cramped mobile input. Lesson 12.1 builds the research brief for <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-2-thiet-ke">Lesson 12.2</a>.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Funnel baseline</span><span class="lz-d">Read 14 days of counts and median time per step to locate <em>where</em> users drop.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Five interviews</span><span class="lz-d">Talk to five users on that step to learn <em>why</em> they drop.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Heuristic + CSS</span><span class="lz-d">Audit the leaky screen with heuristics and DevTools to log <em>what</em> broke.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Ranked backlog</span><span class="lz-d">Score findings with evidence so top blockers come first.</span></div>
+</div>
+
+<h3>Step 1: read the current funnel to find the leak</h3>
+<p>Pick <strong>one three-to-five-step flow</strong> and grab at least <strong>14 days of logs</strong>, or <strong>100+ sessions</strong> at Step 1, so one odd day does not skew results. Analytics setup was covered in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-2-quan-sat">Lesson 2.2</a> and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong">Lesson 10.3</a>.</p>
+<p>Picture a <strong>conversion funnel</strong> as a four-room hallway with a counter at each doorway and a stopwatch in each room. The share lost between rooms is the <strong>drop-off rate</strong>, while the stopwatch tracks <strong>median time on step</strong>. Treat two rough benchmarks as clues to verify later: a median under 10 seconds hints at a wrong link, while over 90 seconds signals people may be stuck.</p>
+<pre><code class="language-js">const steps = [
+  { id: 'S1', name: 'Plan &amp; seat', sessions: 1240, sec: 38 },
+  { id: 'S2', name: 'Account &amp; details', sessions: 868, sec: 142 },
+  { id: 'S3', name: 'Payment &amp; total', sessions: 312, sec: 54 },
+  { id: 'S4', name: 'Confirmed', sessions: 198, sec: 19 },
+];
+const start = steps[0].sessions;
+let worst = { from: '', to: '', drop: 0, lost: 0 };
+steps.forEach((s, i) =&gt; {
+  const pct = ((s.sessions / start) * 100).toFixed(1).padStart(5);
+  const head = `${s.id} ${s.name.padEnd(18)} ${String(s.sessions).padStart(4)} (${pct}%)`;
+  if (!i) return console.log(`${head}  median ${s.sec}s`);
+  const prev = steps[i - 1], lost = prev.sessions - s.sessions, drop = (lost / prev.sessions) * 100;
+  if (drop &gt; worst.drop) worst = { from: prev.id, to: s.id, drop, lost };
+  console.log(`${head}  drop -${drop.toFixed(1)}% (-${lost})  median ${s.sec}s`);
+});
+const end = steps.at(-1).sessions;
+console.log(`Completion: ${((end / start) * 100).toFixed(1)}% (${end}/${start}) | Biggest leak: ${worst.from} to ${worst.to} (-${worst.drop.toFixed(1)}%, -${worst.lost})`);</code></pre>
+<p>Step 1 to 2 drops 30.0% at a 38-second Step 1 median, which is normal browsing. Step 2 to 3 loses <strong>556 users</strong> (<strong>64.1%</strong>), while median time on Step 2 jumps to <strong>142 seconds</strong>. Step 3 to 4 drops 36.5%, so diagnose Step 2 first and then Step 3.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: redesigning from analytics alone.</strong> Funnel numbers tell you <em>where</em> people leave, never <em>why</em>. Changing UI before talking to users is still guessing.</p></div>
+
+<h3>Step 2: run five short interviews on the leaky step</h3>
+<p>Use <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-1-phong-van">Lesson 2.1</a>'s questions and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop">Lesson 2.3</a>'s tagging. Budget <strong>five target users</strong> for <strong>15–20 minutes each</strong>: four past-behavior questions, a 5-minute Step 2 walkthrough, then <strong>30 minutes</strong> tagging themes:</p>
+<ol>
+<li>"Last time you enrolled or paid for a course online, what triggered you to start?"</li>
+<li>"Where did you pause, go back, or open another tab during that signup?"</li>
+<li>"Did any field, rule, or cost surprise you before you paid?"</li>
+<li>"What helped you finish that time, or what made you close the tab?"</li>
+</ol>
+<p>Picture a dark path with several loose stones, each tripping roughly one in three walkers: the first five friends are very likely (about 85%) to hit most of them, while seven more mostly re-hit known ones and reveal few new stones. Nielsen and Landauer (1993) modelled discovery for <strong>usability tests or heuristic reviews</strong> as <code>1 - (1 - p)^n</code>, where <code>p</code> is one tester's discovery rate (<code>0.31</code> average) and <code>n</code> is testers. Here it applies only to the <strong>5-minute Step 2 walkthrough</strong>, not past-behavior questions.</p>
+<pre><code class="language-js">const found = (p, n) =&gt; (1 - Math.pow(1 - p, n)) * 100;
+console.log('Users  Average (p=0.31)  Gain vs prev  Rarer (p=0.15)');
+let prev = 0;
+for (const n of [1, 3, 5, 8, 12]) {
+  const c = found(0.31, n), r = found(0.15, n);
+  const g = `+${(n === 1 ? c : c - prev).toFixed(1)} pp`.padStart(12);
+  prev = c;
+  console.log(`${String(n).padStart(5)}  ${`${c.toFixed(1)}%`.padStart(16)}  ${g}  ${`${r.toFixed(1)}%`.padStart(14)}`);
+}</code></pre>
+<p>At average frequency (<code>p = 0.31</code>), five testers reach <strong>84.4%</strong>. Seven more testers add only 14.4 percentage points. Rarer issues (<code>p = 0.15</code>) reach 55.6% at five testers. Five calls are not statistical proof, just the fastest way to expose recurring blockers:</p>
+<table>
+<thead><tr><th>Theme</th><th>Count</th><th>Observed / reported</th><th>Step</th></tr></thead>
+<tbody>
+<tr><td>Disabled button gives no reason</td><td>4 / 5</td><td>Clicked grey Continue three times, missed phone rule</td><td>S2 to S3</td></tr>
+<tr><td>Promo box looks required</td><td>4 / 5</td><td>Opened a tab to hunt for a code, two recalled abandoning a past checkout that way</td><td>S2 to S3</td></tr>
+<tr><td>Back button clears form</td><td>3 / 5</td><td>Checked Step 1 price, returned to empty fields</td><td>S2 to S3</td></tr>
+<tr><td>Surprise VAT and fee</td><td>3 / 5</td><td>Stopped at Step 3 when total jumped 15%</td><td>S3 to S4</td></tr>
+</tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Trap: leading or hypothetical questions.</strong> Asking "Would you finish if we hid the promo box?" invites a polite yes. Ask about concrete past actions and watch where they hesitate.</p></div>
+
+<h3>Step 3: heuristic review and real CSS measurements</h3>
+<p>Users rarely name contrast or target-size defects. Auditing a screen is like pairing a safety checklist with a tape measure: visitors only say the stairs feel hard to walk, while the checklist flags which rule broke and the tape measure shows how far off each step is.</p>
+<p>Run a <strong>heuristic evaluation</strong> with Nielsen's 10 heuristics (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-2-heuristics">1.2</a>), forms (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form">9.3</a>), and accessibility (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">7.2</a>). Spend <strong>10–15 minutes per screen</strong> logging IDs and <strong>Nielsen severity</strong> from 0 (none) to 4 (catastrophe).</p>
+<p>Measure against WCAG 2.2 AA. <strong>WCAG 1.4.3</strong> requires <strong>4.5:1</strong> contrast for normal text and <strong>3:1</strong> for large text (<strong>24px</strong> regular or <strong>18.66px</strong> bold). <strong>WCAG 2.5.8</strong> sets a <strong>24px</strong> target floor, with <strong>44px</strong> recommended for touch.</p>
+<pre><code class="language-css">/* Before: fails WCAG 1.4.3, 30px inputs (below 44px rec.), silent disabled button */
+.step2-before .field-input { height: 30px; padding: 4px 8px; font-size: 13px; }
+.step2-before .field-hint  { color: #9aa0a6; font-size: 11px; }
+.step2-before .field-err   { color: #e06c75; font-size: 12px; }
+.step2-before .submit-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* After: passes WCAG AA, 44px touch targets, clear error state */
+.step2-after .field-input  { min-height: 44px; padding: 10px 12px; font-size: 16px; }
+.step2-after .field-hint   { color: #525a62; font-size: 14px; line-height: 1.5; }
+.step2-after .field-err    { color: #b42318; font-size: 14px; font-weight: 600; }
+.step2-after .submit-btn   { min-height: 44px; padding: 10px 20px; }</code></pre>
+<p>This Node script checks text contrast against white and input height separately:</p>
+<pre><code class="language-js">const lum = (hex) =&gt; {
+  const n = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [n &gt;&gt; 16, (n &gt;&gt; 8) &amp; 255, n &amp; 255].map((v) =&gt; {
+    const s = v / 255;
+    return s &lt;= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const cr = (a, b) =&gt; (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+for (const [label, fg, bg] of [
+  ['Before helper', '#9aa0a6', '#ffffff'], ['After helper', '#525a62', '#ffffff'],
+  ['Before error', '#e06c75', '#ffffff'], ['After error', '#b42318', '#ffffff'],
+]) {
+  const r = cr(fg, bg);
+  const status = r &gt;= 4.5 ? 'meets AA 4.5:1' : 'below AA 4.5:1';
+  console.log(`${label.padEnd(14)} ${fg} on ${bg}  ${r.toFixed(2)}:1 (${status})`);
+}
+for (const [label, px] of [['Before .field-input', 30], ['After .field-input', 44]]) {
+  const status = px &gt;= 44 ? 'meets 44px touch rec.' : 'meets 2.5.8 24px floor, below 44px rec.';
+  console.log(`${label.padEnd(20)} ${px}px (${status})`);
+}</code></pre>
+<p>Vague feedback ("hard to read") becomes an exact ticket: the old helper sits at <strong>2.64:1</strong> and the old error sits at <strong>3.20:1</strong>, so both fail AA. Updated colors reach <strong>7.01:1</strong> and <strong>6.57:1</strong>. The <strong>30px</strong> input clears 2.5.8's 24px floor, yet falls short of 44px. Lesson 12.1 logs this baseline, and Lesson 12.2 builds the redesign.</p>
+
+<h3>Step 4: triangulate evidence and rank the backlog</h3>
+<p>Combine all three inputs through <strong>triangulation</strong>, like a doctor combining bloodwork, symptoms, and a physical exam before prescribing. Use this table to pick the right method at each stage:</p>
+<table>
+<thead><tr><th>Method</th><th>Answers</th><th>Effort</th><th>Blind spot</th><th>When</th></tr></thead>
+<tbody>
+<tr><td>Funnel analytics</td><td>Where drop-off happens</td><td>1 to 2 h (14+ days)</td><td>Never explains why</td><td>First</td></tr>
+<tr><td>5 interviews + walkthrough</td><td>Why users stall or quit</td><td>5 x 20 min + 30 min</td><td>Misses rare bugs</td><td>After funnel</td></tr>
+<tr><td>Heuristic + CSS</td><td>UI rule, contrast, target</td><td>15 min per screen</td><td>Expert rules only</td><td>With interviews</td></tr>
+<tr><td>Usability test (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">10.1</a>)</td><td>Whether prototype works</td><td>5 x 20 min</td><td>Needs prototype</td><td>Lesson 12.3</td></tr>
+</tbody>
+</table>
+<p>Rank items using <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-2-phan-tich">Lesson 10.2</a>'s score divided by effort: <code>(severity * frequency) / effort</code>, like spending ten minutes sealing a leak over your bed before repainting a faded wall. Severity runs 1 to 4, and effort runs 1 to 3 (1 under 2h, 2 one to two days, 3 multi-day). Frequency runs 1 to 4: 1 is opinion or 0–1/5 users, and 2 is 2/5 users. Level 3 is 3/5 users, a screen-wide defect, or a secondary leak; level 4 is 4–5/5 users or the biggest leak.</p>
+<p>Scores of <strong>10+</strong> enter P0, <strong>6 to under 10</strong> enter P1, <strong>3 to under 6</strong> enter P2, and lower scores go to Defer. Cap <strong>P0 at two to three items</strong>, each backed by at least two evidence sources.</p>
+<pre><code class="language-js">const issues = [
+  { id: 'F1', sev: 4, freq: 4, eff: 1, src: 'S2+Int(4/5)+H9', title: 'Continue button disabled, no reason' },
+  { id: 'F2', sev: 4, freq: 3, eff: 1, src: 'S3+Int(3/5)+H1', title: 'Hidden VAT/fee appears at Step 3' },
+  { id: 'F3', sev: 2, freq: 4, eff: 1, src: 'S2+Int(4/5)+H8', title: 'Promo box looks required on Step 2' },
+  { id: 'F4', sev: 2, freq: 3, eff: 1, src: 'Heuristic+1.4.3', title: 'Low-contrast helper and 30px inputs' },
+  { id: 'F5', sev: 3, freq: 3, eff: 2, src: 'Int(3/5)+H3', title: 'Back button wipes Step 2 fields' },
+  { id: 'F6', sev: 1, freq: 1, eff: 2, src: 'Opinion only', title: 'Swap hero font to rounded sans' },
+];
+const tier = (s) =&gt; (s &gt;= 10 ? 'P0   ' : s &gt;= 6 ? 'P1   ' : s &gt;= 3 ? 'P2   ' : 'Defer');
+const ranked = issues
+  .map((x) =&gt; ({ ...x, score: (x.sev * x.freq) / x.eff }))
+  .sort((a, b) =&gt; b.score - a.score || b.sev - a.sev);
+console.log('Rank Tier  Score ID S*F/E Sources         Issue');
+ranked.forEach((x, i) =&gt; {
+  const f = `${x.sev}*${x.freq}/${x.eff}`;
+  console.log(`${String(i + 1).padStart(4)} ${tier(x.score)} ${x.score.toFixed(1).padStart(5)} ${x.id} ${f} ${x.src.padEnd(15)} ${x.title}`);
+});</code></pre>
+<p>F1 scores 16.0 and F2 scores 12.0, backed by all three sources and low effort, so they lead P0. F3 and F4 land in P1, F5 sits in P2, and F6 scores 0.5 and heads to Defer.</p>
+<p><strong>Now break it on purpose:</strong> Remove <code>/ x.eff</code> above so the score is <code>x.sev * x.freq</code> and rerun with Node. F5 jumps from rank 5 to 3, passing quick wins F3 and F4; skipping effort traps the team on big work. Restore <code>/ x.eff</code> afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: fixing cosmetic items first.</strong> Polishing a banner font looks fresh while 64.1% still stall on Step 2. Require at least two evidence sources before marking any issue P0.</p></div>
+
+<div class="link-card codelab">
+<div class="lc-body">
+<p><a href="/tai-lieu/uxui/uxui-12-1-nghien-cuu.html?lang=en"><strong>Interactive workbench: Capstone research simulator</strong></a></p>
+<ul>
+<li>Toggle <strong>Current (broken)</strong> vs <strong>After 4 fixes (F1–F4)</strong> to inspect illustrative funnel projections, contrast and input height.</li>
+<li>Drag participants from 1 to 15 and change <code>p</code> to compare common vs rare discovery curves.</li>
+<li>Edit severity, frequency and effort to watch the backlog re-rank live.</li>
+<li>Pass the sprint triage grader within a 4-point effort budget.</li>
+</ul>
+</div>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (~2.5 hours, excluding recruiting): one-page research brief</strong></p>
+<p>When finished, you will have a <code>capstone-research/</code> folder and a one-page <code>research-brief.md</code> naming your biggest bottleneck for Lesson 12.2.</p>
+<ol>
+<li>Pick a 3–5 step flow, create <code>capstone-research/</code>, save 14 days of counts (or labelled staging logs) in <code>funnel.json</code>, and run Step 1's script on your data for the leakiest step.</li>
+<li>Audit that screen 15 minutes in Chrome DevTools with Nielsen's heuristics: log IDs and 0–4 severity, contrast (≥ 4.5:1), input and button heights (≥ 44px), then Tab through the whole form.</li>
+<li>Run five 15-minute calls (four past-behavior questions plus a 5-minute walkthrough), then tag themes in 30 minutes. With only 40 minutes, run one pilot call first.</li>
+<li>Replace <code>list</code> in <code>rank.mjs</code> with your own findings (<code>sev</code>, <code>freq</code>, <code>eff</code>, <code>sources</code>), fill the three <code>___</code> blanks to score, tier, and filter blockers, then fit your brief on one page in <code>research-brief.md</code>.</li>
+</ol>
+<p>Read live <code>px</code> heights in DevTools Console:</p>
+<pre><code class="language-js">[...document.querySelectorAll('input, button')].map((el) =&gt; ({
+  el: el.tagName.toLowerCase(), heightPx: Math.round(el.getBoundingClientRect().height),
+}));</code></pre>
+<p>Skeleton for <code>capstone-research/rank.mjs</code>:</p>
+<pre><code class="language-js">const list = [
+  { id: 'F1', sev: 4, freq: 4, eff: 1, sources: 3 },
+  { id: 'F2', sev: 4, freq: 3, eff: 1, sources: 3 },
+  { id: 'F6', sev: 1, freq: 1, eff: 2, sources: 1 },
+];
+const tier = (s) =&gt; (___);
+const ranked = list.map((x) =&gt; ({ ...x, score: ___ })).sort((a, b) =&gt; b.score - a.score);
+console.log(ranked.filter((x) =&gt; tier(x.score) === 'P0' &amp;&amp; x.sources &gt;= ___).map((x) =&gt; x.id));</code></pre>
+<p><strong>Done when:</strong> Step 1's script flags your leakiest step with drop-off %, DevTools logs contrast and input <code>px</code>, and <code>research-brief.md</code> fits one page with 2–3 P0 items (≥ 2 sources) plus at least one Defer item.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>For a severe, frequent, quick fix, what goes in the numerator versus denominator? Which cutoffs separate urgent items from deferred ones? Should a hunch enter P0, and how many sources keep it honest?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Reuse Step 4's formula and three cutoffs (10, 6, 3) for four tiers (highest down), then filter P0 with triangulation. Put funnel and DevTools on top, interviews and the backlog with a Defer item below.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Blank 1: <code>s &gt;= 10 ? 'P0' : s &gt;= 6 ? 'P1' : s &gt;= 3 ? 'P2' : 'Defer'</code>. Blank 2: <code>(x.sev * x.freq) / x.eff</code>. Blank 3: <code>2</code>. Put each P0 on one line with drop-off %, interview count, and heuristic ID, plus one line for a Defer item.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><p>Run Step 1's script on your <code>funnel.json</code> for the leakiest step, then run <code>rank.mjs</code>:</p><pre><code class="language-js">const list = [
+  { id: 'F1', sev: 4, freq: 4, eff: 1, sources: 3 },
+  { id: 'F2', sev: 4, freq: 3, eff: 1, sources: 3 },
+  { id: 'F6', sev: 1, freq: 1, eff: 2, sources: 1 },
+];
+const tier = (s) =&gt; (s &gt;= 10 ? 'P0' : s &gt;= 6 ? 'P1' : s &gt;= 3 ? 'P2' : 'Defer');
+const ranked = list.map((x) =&gt; ({ ...x, score: (x.sev * x.freq) / x.eff })).sort((a, b) =&gt; b.score - a.score);
+console.log(ranked.filter((x) =&gt; tier(x.score) === 'P0' &amp;&amp; x.sources &gt;= 2).map((x) =&gt; x.id));</code></pre><pre><code class="language-md"># research-brief.md (4 steps, 14 days, 1,240 sessions)
+- Funnel: biggest leak S2 to S3 (-64.1%, -556 users, median 142s), completion 16.0%.
+- DevTools (S2): helper 2.64:1, error 3.20:1, inputs 30px, silent disabled button.
+- 5 interviews: 4/5 hit disabled button, 4/5 hunted promo code, 3/5 lost fields on Back, 3/5 stalled on VAT.
+- P0 (3 sources): F1 (16.0, S2+Int4/5+H9) explain submit rule. F2 (12.0, S3+Int3/5+H1) show VAT upfront.
+- P1: F3 (8.0), F4 (6.0). P2: F5 (4.5). Defer: F6 (0.5, opinion) swap hero font.</code></pre></details>
+
+<details><summary>Numbers for the curious</summary>
+<p><strong>Step 1:</strong> baseline funnel.</p>
+<div class="out">S1 Plan &amp; seat        1240 (100.0%)  median 38s
+S2 Account &amp; details   868 ( 70.0%)  drop -30.0% (-372)  median 142s
+S3 Payment &amp; total     312 ( 25.2%)  drop -64.1% (-556)  median 54s
+S4 Confirmed           198 ( 16.0%)  drop -36.5% (-114)  median 19s
+Completion: 16.0% (198/1240) | Biggest leak: S2 to S3 (-64.1%, -556)</div>
+<p><strong>Step 2:</strong> discovery curve.</p>
+<div class="out">Users  Average (p=0.31)  Gain vs prev  Rarer (p=0.15)
+    1             31.0%      +31.0 pp           15.0%
+    3             67.1%      +36.1 pp           38.6%
+    5             84.4%      +17.2 pp           55.6%
+    8             94.9%      +10.5 pp           72.8%
+   12             98.8%       +4.0 pp           85.8%</div>
+<p><strong>Step 3:</strong> contrast and input height checks.</p>
+<div class="out">Before helper  #9aa0a6 on #ffffff  2.64:1 (below AA 4.5:1)
+After helper   #525a62 on #ffffff  7.01:1 (meets AA 4.5:1)
+Before error   #e06c75 on #ffffff  3.20:1 (below AA 4.5:1)
+After error    #b42318 on #ffffff  6.57:1 (meets AA 4.5:1)
+Before .field-input  30px (meets 2.5.8 24px floor, below 44px rec.)
+After .field-input   44px (meets 44px touch rec.)</div>
+<p><strong>Step 4:</strong> ranked backlog.</p>
+<div class="out">Rank Tier  Score ID S*F/E Sources         Issue
+   1 P0     16.0 F1 4*4/1 S2+Int(4/5)+H9  Continue button disabled, no reason
+   2 P0     12.0 F2 4*3/1 S3+Int(3/5)+H1  Hidden VAT/fee appears at Step 3
+   3 P1      8.0 F3 2*4/1 S2+Int(4/5)+H8  Promo box looks required on Step 2
+   4 P1      6.0 F4 2*3/1 Heuristic+1.4.3 Low-contrast helper and 30px inputs
+   5 P2      4.5 F5 3*3/2 Int(3/5)+H3     Back button wipes Step 2 fields
+   6 Defer   0.5 F6 1*1/2 Opinion only    Swap hero font to rounded sans</div>
+</details>
+
+<h3>At work and in interviews</h3>
+<p><strong>1. PM: "We already know it looks rough, why spend two days researching?"</strong><br>
+Show the funnel first. Two days of diagnosis costs far less than a two-week redesign on the wrong screen.</p>
+<p><strong>2. Teammate: "Are five interviews statistically significant?"</strong><br>
+Agree they are not. Analytics gives the larger-sample baseline for where users drop, while five qualitative sessions catch recurring blockers for why. Measuring one to two percentage-point lifts requires around 5,000+ sessions per arm. On 1,240 sessions in 14 days, Lesson 12.4 compares before and after cautiously.</p>
+<p><strong>Workplace phrase:</strong> "Before we open Figma, let's check the 14-day funnel and run five 15-minute calls on the leakiest step so we rank our P0 blockers with evidence."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">Conversion funnel</span><span class="v">Ordered flow steps measured by sessions reaching each stage.</span></div>
+<div class="kv"><span class="k">Drop-off rate</span><span class="v">Share of sessions entering a step that exit before the next.</span></div>
+<div class="kv"><span class="k">Triangulation</span><span class="v">Cross-checking analytics, interviews and heuristic review together.</span></div>
+<div class="kv"><span class="k">Heuristic evaluation</span><span class="v">Inspecting UI against principles like Nielsen's 10 heuristics.</span></div>
+<div class="kv"><span class="k">Nielsen severity</span><span class="v">0 to 4 scale from not a problem (0) to catastrophe (4).</span></div>
+<div class="kv"><span class="k">Research brief</span><span class="v">One-page summary of funnel, interview themes and ranked backlog.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+<li>Scope to a three-to-five-step flow with 14+ days of funnel data or 100+ Step 1 sessions.</li>
+<li>Read drop-off % with median time on step to spot quick-bounce vs. friction clues, then verify them.</li>
+<li>Run five 15 to 20 minute sessions on the leaky step to catch recurring blockers.</li>
+<li>Add a 15-minute heuristic and DevTools audit for 0–4 severity, AA 4.5:1 contrast, and 44px targets.</li>
+<li>Rank by <code>(severity * frequency) / effort</code> (P0 10+, P1 6+, P2 3+), capping P0 at two to three multi-source blockers.</li>
+</ul>
+
+<a class="link-card" href="https://www.nngroup.com/" target="_blank" rel="noopener">
+<span class="lc-ico">📗</span>
+<span class="lc-body"><span class="lc-title">Nielsen Norman Group (nngroup.com)</span><span class="lc-sub">10 heuristics, severity ratings and 5-user model</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener">
+<span class="lc-ico">📘</span>
+<span class="lc-body"><span class="lc-title">W3C WAI: WCAG 2.2 Quick Reference (w3.org)</span><span class="lc-sub">1.4.3 Contrast and 2.5.8 Target Size</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-2-heuristics" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Lesson 1.2: Nielsen's 10 usability heuristics</span><span class="lc-sub">Review H1 to H10 before auditing screens</span></span>
+<span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-1-phong-van" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Lesson 2.1: User interviews that do not lie</span><span class="lc-sub">Non-leading questions and note-taking</span></span>
+<span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-2-thiet-ke" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Next: Lesson 12.2: Design, flows and tokens</span><span class="lc-sub">Turn your P0 list into a redesigned flow</span></span>
+<span class="lc-cta">Open lesson</span>
+</a>

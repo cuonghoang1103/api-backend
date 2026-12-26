@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.1 — Mô phỏng về chữ</title>
+<meta name="tieu-de-en" content="5.1 — Typography Lab">
+<meta name="tieu-de-vi" content="5.1 — Mô phỏng về chữ">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.nut-hang{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4)}
+.luoi-dk{display:grid;gap:var(--s3) var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:0 0 var(--s4)}
+.luoi-dk label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+.dk-dau{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2)}
+.dk-dau .so{color:var(--chu)}
+.chi-so{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:0 0 var(--s4)}
+.the-so{background:var(--nen);border:1px solid var(--ke);border-radius:8px;padding:var(--s3)}
+.the-so .nhan{font-size:13px;color:var(--phu);display:block;margin-bottom:var(--s1)}
+.the-so .gia-tri{font-size:20px;line-height:1.25;display:block;margin-bottom:var(--s1)}
+.the-so .trang-thai{display:inline-block;font-size:13px;padding:2px 8px;border-radius:6px;font-weight:600}
+.st-ok{background:var(--nhan-nen);color:var(--nhan)}
+.st-luu{background:var(--vang-nen);color:var(--vang)}
+.st-hong{background:var(--canh-nen);color:var(--canh)}
+.khung-xem{background:var(--nen);border:1px solid var(--ke);border-radius:var(--bo);padding:var(--s5) var(--s4);overflow-x:auto}
+.bai-mau{margin:0;width:100%;overflow-wrap:break-word}
+.bai-mau .eyebrow-mau{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--phu);margin:0 0 var(--s2);display:block;font-weight:600}
+.bai-mau h2.mau-h1{margin:0 0 var(--s3);font-weight:700;text-wrap:balance;max-width:none}
+.bai-mau h3.mau-h2{margin:var(--s4) 0 var(--s2);font-weight:650;max-width:none}
+.bai-mau p.mau-p{margin:0 0 1.15em;max-width:100%}
+.bai-mau .mau-vn{padding:var(--s3);background:var(--mat);border:1px solid var(--ke);border-radius:8px;margin-top:var(--s3);max-width:100%}
+.xau-fallback{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1.06em;letter-spacing:.02em}
+.xau-tofu{font-family:var(--mono);background:var(--canh-nen);color:var(--canh);padding:0 2px;border-radius:3px}
+.xau-lech{display:inline-block;transform:translateY(-2px) scaleX(.9);font-family:Georgia,serif}
+.so-bang td:nth-child(2),.so-bang th:nth-child(2),.so-bang td:last-child,.so-bang th:last-child{text-align:right}
+.tab-on{font-variant-numeric:tabular-nums}
+.tab-off{font-variant-numeric:proportional-nums}
+.muc-kiem{list-style:none;padding:0;margin:0 0 var(--s4);display:grid;gap:var(--s2)}
+.muc-kiem li{display:flex;gap:var(--s3);align-items:baseline;padding:var(--s2) var(--s3);border:1px solid var(--ke);border-radius:8px;background:var(--nen);font-size:var(--c1)}
+.muc-kiem .dau-kiem{font-weight:700;min-width:44px;text-align:center;border-radius:6px;padding:2px 6px;font-size:13px}
+.muc-kiem li.dat .dau-kiem{background:var(--nhan-nen);color:var(--nhan)}
+.muc-kiem li.chua .dau-kiem{background:var(--canh-nen);color:var(--canh)}
+.ma-nho{font-size:13px;line-height:1.5;max-height:260px}
+@media (max-width:480px){.khung-xem{padding:var(--s4) var(--s3)}}
+</style>
+</head>
+<body>
+<main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1><span data-en>Typography lab: scale, rhythm and Vietnamese diacritics</span><span data-vi>Mô phỏng về chữ: thang cỡ, nhịp dòng và dấu tiếng Việt</span></h1>
+<p class="phu"><span data-en>Compare broken defaults with readable typography. Characters per line are measured live from the browser DOM; the other metrics are computed from your settings.</span><span data-vi>So sánh giao diện hỏng với bản đọc chuẩn. Số ký tự/dòng được đo từ DOM; các số khác tính từ thiết lập của bạn.</span></p>
+
+<section class="san" aria-label="Typography workbench">
+  <div class="nut-hang" role="group" aria-label="Presets">
+    <button type="button" id="p-hong" aria-pressed="false"><span data-en>Broken (Common defaults)</span><span data-vi>Hỏng (Mặc định hay gặp)</span></button>
+    <button type="button" id="p-sua" aria-pressed="true"><span data-en>Fixed (Readable article)</span><span data-vi>Đã sửa (Bài đọc chuẩn)</span></button>
+    <button type="button" id="p-app" aria-pressed="false"><span data-en>App UI (Compact)</span><span data-vi>App UI (Gọn)</span></button>
+  </div>
+
+  <div class="luoi-dk">
+    <label for="dk-base">
+      <span class="dk-dau"><span><span data-en>Base size</span><span data-vi>Cỡ chữ gốc</span></span><span class="so" id="v-base">16px</span></span>
+      <input id="dk-base" type="range" min="12" max="22" step="1" value="16">
+    </label>
+    <label for="dk-ratio">
+      <span class="dk-dau"><span><span data-en>Scale ratio</span><span data-vi>Tỉ lệ thang</span></span><span class="so" id="v-ratio">1.250</span></span>
+      <select id="dk-ratio">
+        <option value="1.067">1.067 (Minor Second)</option>
+        <option value="1.125">1.125 (Major Second)</option>
+        <option value="1.200">1.200 (Minor Third)</option>
+        <option value="1.250" selected>1.250 (Major Third)</option>
+        <option value="1.333">1.333 (Perfect Fourth)</option>
+        <option value="1.414">1.414 (Augmented Fourth)</option>
+      </select>
+    </label>
+    <label for="dk-lh">
+      <span class="dk-dau"><span><span data-en>Body line-height</span><span data-vi>Line-height thân bài</span></span><span class="so" id="v-lh">1.65</span></span>
+      <input id="dk-lh" type="range" min="1.05" max="2.05" step="0.05" value="1.65">
+    </label>
+    <label for="dk-hlh">
+      <span class="dk-dau"><span><span data-en>Heading line-height</span><span data-vi>Line-height tiêu đề</span></span><span class="so" id="v-hlh">1.18</span></span>
+      <input id="dk-hlh" type="range" min="0.95" max="1.65" step="0.01" value="1.18">
+    </label>
+    <label for="dk-ch">
+      <span class="dk-dau"><span><span data-en>Max line width</span><span data-vi>Bề rộng tối đa</span></span><span class="so" id="v-ch">50ch</span></span>
+      <input id="dk-ch" type="range" min="32" max="100" step="1" value="50">
+    </label>
+    <label for="dk-pair">
+      <span class="dk-dau"><span><span data-en>Font pairing</span><span data-vi>Phối font</span></span></span>
+      <select id="dk-pair">
+        <option value="sans" selected>1 font (Sans-serif)</option>
+        <option value="serif-sans">Serif heading + Sans body</option>
+        <option value="mono-sans">Mono heading + Sans body</option>
+      </select>
+    </label>
+    <label for="dk-vn">
+      <span class="dk-dau"><span><span data-en>Vietnamese glyphs</span><span data-vi>Dấu tiếng Việt</span></span></span>
+      <select id="dk-vn">
+        <option value="ok" selected>Full Vietnamese (simulated)</option>
+        <option value="missing">Missing 'vietnamese' subset (self-hosted)</option>
+        <option value="broken">Broken diacritics (tofu / shifted)</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="chi-so" aria-live="polite">
+    <div class="the-so">
+      <span class="nhan"><span data-en>Measured chars / line</span><span data-vi>Số ký tự / dòng (đo thật)</span></span>
+      <span class="gia-tri so" id="m-cpl">--</span>
+      <span class="trang-thai" id="s-cpl">--</span>
+    </div>
+    <div class="the-so">
+      <span class="nhan"><span data-en>Body line-height</span><span data-vi>Chiều cao dòng thân bài</span></span>
+      <span class="gia-tri so" id="m-lh">--</span>
+      <span class="trang-thai" id="s-lh">--</span>
+    </div>
+    <div class="the-so">
+      <span class="nhan"><span data-en>Hierarchy (H1 / Body)</span><span data-vi>Phân cấp (H1 / Thân)</span></span>
+      <span class="gia-tri so" id="m-hier">--</span>
+      <span class="trang-thai" id="s-hier">--</span>
+    </div>
+    <div class="the-so">
+      <span class="nhan"><span data-en>Vietnamese diacritics (simulated)</span><span data-vi>Dấu tiếng Việt (giả lập)</span></span>
+      <span class="gia-tri so" id="m-vn">--</span>
+      <span class="trang-thai" id="s-vn">--</span>
+    </div>
+  </div>
+
+  <div class="khung-xem">
+    <article class="bai-mau" id="bai-mau">
+      <span class="eyebrow-mau" id="mau-eyebrow"></span>
+      <h2 class="mau-h1" id="mau-h1"></h2>
+      <p class="mau-p" id="mau-p1"></p>
+      <h3 class="mau-h2" id="mau-h2"></h3>
+      <p class="mau-p" id="mau-p2"></p>
+      <div class="mau-vn" id="mau-vn"></div>
+    </article>
+  </div>
+</section>
+
+<section class="san">
+  <div class="hai">
+    <div>
+      <h3><span data-en>Computed type scale</span><span data-vi>Bảng thang cỡ chữ tính trực tiếp</span></h3>
+      <div class="cuon">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-en>Step</span><span data-vi>Bậc</span></th>
+              <th>px</th>
+              <th>rem</th>
+              <th><span data-en>Line-height</span><span data-vi>Chiều cao dòng</span></th>
+            </tr>
+          </thead>
+          <tbody id="bang-thang"></tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h3><span data-en>Generated CSS tokens</span><span data-vi>Mã CSS tạo tự động</span></h3>
+      <pre class="ma-nho"><code id="ma-css"></code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="san">
+  <h3><span data-en>Numeric alignment: tabular-nums vs proportional</span><span data-vi>Căn thẳng cột số: tabular-nums và số thường</span></h3>
+  <p class="phu"><span data-en>Toggle tabular-nums and click Step numbers to compare how the digits, commas and left edge line up across rows.</span><span data-vi>Bật tắt tabular-nums rồi bấm Tăng số để so vị trí từng chữ số, dấu phẩy và mép trái giữa các hàng có thẳng cột hay xô lệch.</span></p>
+  <div class="nut-hang">
+    <button type="button" id="b-tab" aria-pressed="true"><span data-en>tabular-nums: ON</span><span data-vi>tabular-nums: BẬT</span></button>
+    <button type="button" id="b-step"><span data-en>Step numbers (+111)</span><span data-vi>Tăng số (+111)</span></button>
+  </div>
+  <div class="cuon">
+    <table class="so-bang tab-on" id="bang-so">
+      <thead>
+        <tr>
+          <th><span data-en>Plan / metric</span><span data-vi>Gói / chỉ số</span></th>
+          <th><span data-en>Active users</span><span data-vi>Người dùng</span></th>
+          <th><span data-en>Monthly total (VND)</span><span data-vi>Tổng tháng (VND)</span></th>
+        </tr>
+      </thead>
+      <tbody id="than-so"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="san">
+  <h2><span data-en>Challenge: rescue a broken article page</span><span data-vi>Thử thách: cứu một trang bài viết bị hỏng chữ</span></h2>
+  <p class="phu"><span data-en>Load the broken preset, then tune the sliders above until all five readability checks pass.</span><span data-vi>Bấm nạp đề bài hỏng, sau đó chỉnh các thanh trượt ở trên tới khi đạt cả năm tiêu chí dễ đọc.</span></p>
+  <div class="nut-hang">
+    <button type="button" id="c-nap"><span data-en>Load broken challenge</span><span data-vi>Nạp đề bài hỏng</span></button>
+    <button type="button" id="c-cham" class="chinh"><span data-en>Grade my settings</span><span data-vi>Chấm điểm ngay</span></button>
+  </div>
+  <div class="ket luu-y" id="c-ket" aria-live="polite"></div>
+  <ul class="muc-kiem" id="c-ds"></ul>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const st = {
+    base: 16,
+    ratio: 1.25,
+    lh: 1.65,
+    hlh: 1.18,
+    ch: 50,
+    pair: 'sans',
+    vn: 'ok',
+    tabOn: true,
+    stepN: 0,
+    graded: false,
+  };
+
+  const els = {
+    base: $('#dk-base'), ratio: $('#dk-ratio'), lh: $('#dk-lh'), hlh: $('#dk-hlh'),
+    ch: $('#dk-ch'), pair: $('#dk-pair'), vn: $('#dk-vn'),
+    vBase: $('#v-base'), vRatio: $('#v-ratio'), vLh: $('#v-lh'), vHlh: $('#v-hlh'), vCh: $('#v-ch'),
+    mCpl: $('#m-cpl'), sCpl: $('#s-cpl'), mLh: $('#m-lh'), sLh: $('#s-lh'),
+    mHier: $('#m-hier'), sHier: $('#s-hier'), mVn: $('#m-vn'), sVn: $('#s-vn'),
+    mau: $('#bai-mau'), eyebrow: $('#mau-eyebrow'), h1: $('#mau-h1'), p1: $('#mau-p1'),
+    h2: $('#mau-h2'), p2: $('#mau-p2'), vnBox: $('#mau-vn'),
+    bangThang: $('#bang-thang'), maCss: $('#ma-css'),
+    bTab: $('#b-tab'), bStep: $('#b-step'), bangSo: $('#bang-so'), thanSo: $('#than-so'),
+    pHong: $('#p-hong'), pSua: $('#p-sua'), pApp: $('#p-app'),
+    cNap: $('#c-nap'), cCham: $('#c-cham'), cKet: $('#c-ket'), cDs: $('#c-ds'),
+  };
+
+  const STACKED_VI = /[\u1E00-\u1EFF]/;
+  const OUTSIDE_LATIN_VI = /[ăđĩũơư\u1E00-\u1EFF]/i;
+  const NON_ASCII_VI = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
+
+  function renderTextWithVnMode(target, text, mode) {
+    target.textContent = '';
+    if (mode === 'ok') {
+      target.textContent = text;
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    let buf = '';
+    const flush = () => {
+      if (buf) { frag.appendChild(document.createTextNode(buf)); buf = ''; }
+    };
+    for (const ch of text) {
+      if (mode === 'missing' && OUTSIDE_LATIN_VI.test(ch)) {
+        flush();
+        const s = document.createElement('span');
+        s.className = 'xau-fallback';
+        s.textContent = ch;
+        frag.appendChild(s);
+      } else if (mode === 'broken' && STACKED_VI.test(ch)) {
+        flush();
+        const s = document.createElement('span');
+        s.className = 'xau-tofu';
+        s.textContent = '\u25A1';
+        s.title = ch;
+        frag.appendChild(s);
+      } else if (mode === 'broken' && NON_ASCII_VI.test(ch)) {
+        flush();
+        const s = document.createElement('span');
+        s.className = 'xau-lech';
+        s.textContent = ch;
+        frag.appendChild(s);
+      } else {
+        buf += ch;
+      }
+    }
+    flush();
+    target.appendChild(frag);
+  }
+
+  function measureCharsPerLine(el) {
+    const cs = getComputedStyle(el);
+    const fs = parseFloat(cs.fontSize) || 16;
+    const lhPx = parseFloat(cs.lineHeight) || fs * 1.5;
+    const band = Math.max(6, lhPx * 0.45);
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    const lines = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      const str = node.nodeValue || '';
+      for (let i = 0; i < str.length; i++) {
+        if (str[i] === '\n' || str[i] === '\r') continue;
+        range.setStart(node, i);
+        range.setEnd(node, i + 1);
+        const r = range.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) continue;
+        const midY = r.top + r.height / 2;
+        const cur = lines[lines.length - 1];
+        if (!cur || Math.abs(midY - cur.midY) > band) {
+          lines.push({ midY, text: str[i] });
+        } else {
+          cur.text += str[i];
+        }
+      }
+    }
+    if (!lines.length) return { avg: 0, lines: 0 };
+    const counts = lines.map((l) => l.text.trim().length).filter((n) => n > 0);
+    if (!counts.length) return { avg: 0, lines: 0 };
+    const full = counts.length > 1 ? counts.slice(0, -1) : counts;
+    const avg = Math.round(full.reduce((a, b) => a + b, 0) / full.length);
+    return { avg, lines: counts.length };
+  }
+
+  function setBadge(el, text, cls) {
+    el.textContent = text;
+    el.className = 'trang-thai ' + cls;
+  }
+
+  function fontFamilies(pair) {
+    const sans = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+    const serif = 'Georgia, "Times New Roman", "Noto Serif", serif';
+    const mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    if (pair === 'serif-sans') return { head: serif, body: sans, headLabel: 'Georgia, serif', bodyLabel: 'system-ui, sans-serif' };
+    if (pair === 'mono-sans') return { head: mono, body: sans, headLabel: 'ui-monospace, monospace', bodyLabel: 'system-ui, sans-serif' };
+    return { head: sans, body: sans, headLabel: 'system-ui, sans-serif', bodyLabel: 'system-ui, sans-serif' };
+  }
+
+  function syncPresetButtons(active) {
+    els.pHong.setAttribute('aria-pressed', String(active === 'hong'));
+    els.pSua.setAttribute('aria-pressed', String(active === 'sua'));
+    els.pApp.setAttribute('aria-pressed', String(active === 'app'));
+  }
+
+  function applyPreset(kind) {
+    if (kind === 'hong') {
+      Object.assign(st, { base: 13, ratio: 1.125, lh: 1.15, hlh: 1.55, ch: 96, pair: 'sans', vn: 'missing' });
+    } else if (kind === 'sua') {
+      Object.assign(st, { base: 16, ratio: 1.25, lh: 1.65, hlh: 1.18, ch: 50, pair: 'sans', vn: 'ok' });
+    } else if (kind === 'app') {
+      Object.assign(st, { base: 16, ratio: 1.2, lh: 1.6, hlh: 1.2, ch: 46, pair: 'sans', vn: 'ok' });
+    }
+    els.base.value = st.base;
+    els.ratio.value = st.ratio.toFixed(3);
+    els.lh.value = st.lh;
+    els.hlh.value = st.hlh;
+    els.ch.value = st.ch;
+    els.pair.value = st.pair;
+    els.vn.value = st.vn;
+    syncPresetButtons(kind);
+    ve();
+  }
+
+  function computeScale() {
+    const defs = [
+      { key: 'small', n: -1, lh: Math.max(1.4, +(st.lh - 0.1).toFixed(2)) },
+      { key: 'body',  n: 0,  lh: st.lh },
+      { key: 'h4',    n: 1,  lh: +(st.hlh + 0.15).toFixed(2) },
+      { key: 'h3',    n: 2,  lh: +(st.hlh + 0.1).toFixed(2) },
+      { key: 'h2',    n: 3,  lh: +(st.hlh + 0.05).toFixed(2) },
+      { key: 'h1',    n: 4,  lh: st.hlh },
+    ];
+    return defs.map((d) => {
+      const px = Math.round(st.base * Math.pow(st.ratio, d.n));
+      const rem = +(px / 16).toFixed(3);
+      return { ...d, px, rem, lhPx: Math.round(px * d.lh) };
+    });
+  }
+
+  function renderNumbers() {
+    const baseRows = [
+      { en: 'Starter cohort', vi: 'Lớp cơ bản', u: 1118 + st.stepN, vnd: 1190000 + st.stepN * 1000 },
+      { en: 'Pro studio', vi: 'Gói Pro', u: 8842 + st.stepN * 3, vnd: 8890000 + st.stepN * 3000 },
+      { en: 'Team licence', vi: 'Bản nhóm', u: 1905 + st.stepN * 2, vnd: 14500000 + st.stepN * 5000 },
+      { en: 'Annual total', vi: 'Tổng năm', u: 11865 + st.stepN * 6, vnd: 24580000 + st.stepN * 9000 },
+    ];
+    els.bangSo.className = 'so-bang ' + (st.tabOn ? 'tab-on' : 'tab-off');
+    els.bTab.setAttribute('aria-pressed', String(st.tabOn));
+    els.bTab.textContent = UX.t(
+      'tabular-nums: ' + (st.tabOn ? 'ON' : 'OFF'),
+      'tabular-nums: ' + (st.tabOn ? 'BẬT' : 'TẮT')
+    );
+    els.thanSo.innerHTML = baseRows.map((r) =>
+      `<tr><td>${UX.t(r.en, r.vi)}</td><td>${r.u.toLocaleString('en-US')}</td><td>${r.vnd.toLocaleString('en-US')}</td></tr>`
+    ).join('');
+  }
+
+  function evaluateChallenge(measuredCpl) {
+    const scale = computeScale();
+    const h1Px = scale.find((s) => s.key === 'h1').px;
+    const hRatio = h1Px / st.base;
+    const checks = [
+      {
+        ok: st.base >= 16 && st.base <= 20,
+        en: 'Body size is 16px to 20px (now ' + st.base + 'px)',
+        vi: 'Cỡ thân bài từ 16px tới 20px (hiện ' + st.base + 'px)',
+      },
+      {
+        ok: st.ratio >= 1.2 && hRatio >= 1.75,
+        en: 'Clear heading separation: ratio >= 1.20 and H1/Body >= 1.75x (now ' + hRatio.toFixed(2) + 'x)',
+        vi: 'Phân cấp rõ: tỉ lệ >= 1.20 và H1/Thân >= 1.75x (hiện ' + hRatio.toFixed(2) + 'x)',
+      },
+      {
+        ok: st.lh >= 1.55 && st.lh <= 1.75 && st.hlh >= 1.1 && st.hlh <= 1.3,
+        en: 'Body line-height 1.55 to 1.75 and heading 1.10 to 1.30 (now ' + st.lh.toFixed(2) + ' / ' + st.hlh.toFixed(2) + ')',
+        vi: 'Line-height thân 1.55 tới 1.75 và tiêu đề 1.10 tới 1.30 (hiện ' + st.lh.toFixed(2) + ' / ' + st.hlh.toFixed(2) + ')',
+      },
+      {
+        ok: st.ch >= 38 && st.ch <= 58 && measuredCpl <= 75 && (els.p1.parentElement.clientWidth < 460 || measuredCpl >= 45),
+        en: 'Line width capped at 38ch to 58ch and full lines measure 45 to 75 chars/line (now ' + st.ch + 'ch, measured ' + measuredCpl + ')',
+        vi: 'Khoá bề rộng 38ch tới 58ch và dòng đầy đo 45 tới 75 ký tự/dòng (hiện ' + st.ch + 'ch, đo ' + measuredCpl + ')',
+      },
+      {
+        ok: st.vn === 'ok',
+        en: 'Full Vietnamese diacritic support active (no fallback or tofu)',
+        vi: 'Bật đủ bộ dấu tiếng Việt (không fallback lệch hay ô vuông)',
+      },
+    ];
+    const score = checks.filter((c) => c.ok).length;
+    els.cDs.innerHTML = checks.map((c) =>
+      `<li class="${c.ok ? 'dat' : 'chua'}"><span class="dau-kiem">${c.ok ? UX.t('PASS', 'ĐẠT') : UX.t('FIX', 'SỬA')}</span><span>${UX.t(c.en, c.vi)}</span></li>`
+    ).join('');
+    if (score === checks.length) {
+      els.cKet.className = 'ket';
+      els.cKet.textContent = UX.t(
+        '5 / 5 passed. Your typography settings are balanced, readable, and safe for Vietnamese diacritics.',
+        'Đạt 5 / 5. Bộ thông số chữ của bạn cân đối, dễ đọc và an toàn cho dấu tiếng Việt.'
+      );
+    } else {
+      els.cKet.className = score >= 3 ? 'ket luu-y' : 'ket hong';
+      els.cKet.textContent = UX.t(
+        score + ' / 5 passed. Adjust the items marked FIX below, then check again.',
+        'Đạt ' + score + ' / 5. Hãy chỉnh các mục đang báo SỬA ở dưới rồi kiểm tra lại.'
+      );
+    }
+  }
+
+  function ve() {
+    els.vn.options[0].textContent = UX.t('Full Vietnamese (simulated)', 'Đủ dấu tiếng Việt (giả lập)');
+    els.vn.options[1].textContent = UX.t("Missing 'vietnamese' subset (self-hosted)", "Thiếu subset 'vietnamese' (tự host)");
+    els.vn.options[2].textContent = UX.t('Broken diacritics (tofu / shifted)', 'Lỗi dấu (ô vuông / dấu lệch)');
+
+    els.vBase.textContent = st.base + 'px';
+    els.vRatio.textContent = st.ratio.toFixed(3);
+    els.vLh.textContent = st.lh.toFixed(2);
+    els.vHlh.textContent = st.hlh.toFixed(2);
+    els.vCh.textContent = st.ch + 'ch';
+
+    const scale = computeScale();
+    const byKey = Object.fromEntries(scale.map((s) => [s.key, s]));
+    const ff = fontFamilies(st.pair);
+
+    els.mau.style.fontFamily = ff.body;
+    els.mau.style.fontSize = st.base + 'px';
+    els.mau.style.lineHeight = String(st.lh);
+
+    els.h1.style.fontFamily = ff.head;
+    els.h1.style.fontSize = byKey.h1.px + 'px';
+    els.h1.style.lineHeight = String(st.hlh);
+    els.h1.style.letterSpacing = byKey.h1.px >= 30 ? '-0.02em' : '0';
+
+    els.h2.style.fontFamily = ff.head;
+    els.h2.style.fontSize = byKey.h2.px + 'px';
+    els.h2.style.lineHeight = String(byKey.h2.lh);
+
+    els.p1.style.maxWidth = st.ch + 'ch';
+    els.p2.style.maxWidth = st.ch + 'ch';
+    els.vnBox.style.maxWidth = st.ch + 'ch';
+
+    const copy = {
+      eyebrow: UX.t('Chapter 5 · Visual Design', 'Chương 5 · Thiết kế thị giác'),
+      h1: UX.t(
+        'Good typography makes Tiếng Việt diacritics effortless to read',
+        'Thiết kế chữ tốt giúp người đọc hiểu nhanh hơn ngay từ dòng đầu tiên'
+      ),
+      p1: UX.t(
+        'Most developers debug layouts for hours while leaving body text at 13px across a wide monitor. Keep paragraphs between 45 and 75 characters per line, give Vietnamese stacked accents enough breathing room (line-height 1.6 to 1.7), and every screen immediately feels calmer.',
+        'Nhiều lập trình viên dành hàng giờ sửa bố cục nhưng lại để chữ thân bài 13px trải dài hết màn hình rộng. Chỉ cần giữ mỗi dòng trong khoảng 45 đến 75 ký tự, cho dấu tiếng Việt đủ khoảng thở dọc (line-height 1.6 đến 1.7), cả trang lập tức sáng sủa và dễ đọc hơn hẳn.'
+      ),
+      h2: UX.t('Checking stacked Vietnamese marks across weights', 'Kiểm tra tổ hợp dấu tiếng Việt ở mọi độ đậm'),
+      p2: UX.t(
+        'When a self-hosted web font omits the vietnamese subset file (or lacks U+1E00–1EFF), glyphs outside Latin like ă, đ, ơ, ư, ế, ộ and ử silently fall back to a system typeface while Latin-1 letters like à, á, â, ê, ô stay intact. Switch the Vietnamese glyphs selector above to spot this mismatch.',
+        'Khi font tự host thiếu tệp subset vietnamese (hoặc bản thân font thiếu khối U+1E00–1EFF), các chữ ngoài dải latin như ă, đ, ơ, ư, ế, ộ và ử sẽ âm thầm nhảy sang font hệ thống khác, còn chữ thuộc Latin-1 như à, á, â, ê, ô vẫn giữ nguyên. Hãy đổi mục Dấu tiếng Việt ở trên để nhìn rõ lỗi lệch font này.'
+      ),
+      vn: 'Tiếng Việt: ă â đ ê ô ơ ư · Ắ Ầ Ẩ Ẫ Ặ · Ế Ể Ễ Ệ · Ố Ổ Ỗ Ộ · Ớ Ở Ỡ Ợ · Ứ Ử Ữ Ự · Người dùng ngưỡng cửa phở cuốn đậm đà.',
+    };
+
+    els.eyebrow.textContent = copy.eyebrow;
+    renderTextWithVnMode(els.h1, copy.h1, st.vn);
+    renderTextWithVnMode(els.p1, copy.p1, st.vn);
+    renderTextWithVnMode(els.h2, copy.h2, st.vn);
+    renderTextWithVnMode(els.p2, copy.p2, st.vn);
+    renderTextWithVnMode(els.vnBox, copy.vn, st.vn);
+
+    // Measure actual rendered chars/line on p1
+    const m = measureCharsPerLine(els.p1);
+    els.mCpl.textContent = m.avg + UX.t(' ch/line', ' ký tự/dòng');
+    if (m.avg >= 45 && m.avg <= 75) {
+      setBadge(els.sCpl, UX.t('Ideal (45-75)', 'Lý tưởng (45-75)'), 'st-ok');
+    } else if (m.avg < 45) {
+      setBadge(els.sCpl, UX.t('Narrow (<45)', 'Hẹp (<45)'), 'st-luu');
+    } else {
+      setBadge(els.sCpl, UX.t('Too wide (>75)', 'Quá dài (>75)'), 'st-hong');
+    }
+
+    els.mLh.textContent = st.lh.toFixed(2) + ' (' + Math.round(st.base * st.lh) + 'px)';
+    if (st.lh >= 1.55 && st.lh <= 1.75) {
+      setBadge(els.sLh, UX.t('Comfortable for VI', 'Thoáng cho tiếng Việt'), 'st-ok');
+    } else if (st.lh < 1.45) {
+      setBadge(els.sLh, UX.t('Cramped accents', 'Dính dấu dòng trên'), 'st-hong');
+    } else {
+      setBadge(els.sLh, UX.t('Slightly tight/loose', 'Hơi chặt hoặc thưa'), 'st-luu');
+    }
+
+    const hRatio = byKey.h1.px / st.base;
+    els.mHier.textContent = hRatio.toFixed(2) + 'x (' + byKey.h1.px + '/' + st.base + ')';
+    if (hRatio >= 1.75) {
+      setBadge(els.sHier, UX.t('Clear separation', 'Tách cấp rõ'), 'st-ok');
+    } else {
+      setBadge(els.sHier, UX.t('Flat hierarchy', 'Cỡ chữ bị phẳng'), 'st-hong');
+    }
+
+    const baseFonts = st.pair === 'sans' ? 1 : 2;
+    const fontUnit = baseFonts === 1 ? 'font' : 'fonts';
+    if (st.vn === 'ok') {
+      els.mVn.textContent = UX.t(baseFonts + ' ' + fontUnit, baseFonts + ' font');
+      setBadge(els.sVn, UX.t('All 134 glyphs match (sim)', 'Đủ 134 chữ có dấu (giả lập)'), 'st-ok');
+    } else if (st.vn === 'missing') {
+      els.mVn.textContent = UX.t(baseFonts + ' + 1 fallback', baseFonts + ' + 1 dự phòng');
+      setBadge(els.sVn, UX.t('102 glyphs fall back (sim)', 'Lệch 102 chữ dự phòng (giả lập)'), 'st-hong');
+    } else {
+      els.mVn.textContent = UX.t('90 missing', 'Thiếu 90 chữ');
+      setBadge(els.sVn, UX.t('Tofu / shifted marks (sim)', 'Ô vuông / dấu lệch (giả lập)'), 'st-hong');
+    }
+
+    // Scale table
+    els.bangThang.innerHTML = scale.map((s) =>
+      `<tr><td><code>${s.key}</code></td><td class="so">${s.px}px</td><td class="so">${s.rem}rem</td><td class="so">${s.lh.toFixed(2)} (${s.lhPx}px)</td></tr>`
+    ).join('');
+
+    // Generated CSS snippet
+    els.maCss.textContent =
+`:root {
+  --font-head: ${ff.headLabel};
+  --font-body: ${ff.bodyLabel};
+  --text-sm: ${byKey.small.rem}rem;   /* ${byKey.small.px}px */
+  --text-base: ${byKey.body.rem}rem;  /* ${byKey.body.px}px */
+  --text-h3: ${byKey.h3.rem}rem;   /* ${byKey.h3.px}px */
+  --text-h2: ${byKey.h2.rem}rem;   /* ${byKey.h2.px}px */
+  --text-h1: ${byKey.h1.rem}rem;   /* ${byKey.h1.px}px */
+}
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: ${st.lh.toFixed(2)};
+}
+h1 {
+  font-family: var(--font-head);
+  font-size: var(--text-h1);
+  line-height: ${st.hlh.toFixed(2)};
+}
+p { max-width: ${st.ch}ch; }`;
+
+    renderNumbers();
+    evaluateChallenge(m.avg);
+  }
+
+  function onInput() {
+    st.base = Number(els.base.value);
+    st.ratio = Number(els.ratio.value);
+    st.lh = Number(els.lh.value);
+    st.hlh = Number(els.hlh.value);
+    st.ch = Number(els.ch.value);
+    st.pair = els.pair.value;
+    st.vn = els.vn.value;
+    syncPresetButtons('');
+    ve();
+  }
+
+  [els.base, els.ratio, els.lh, els.hlh, els.ch, els.pair, els.vn].forEach((el) => {
+    el.addEventListener('input', onInput);
+    el.addEventListener('change', onInput);
+  });
+
+  els.pHong.addEventListener('click', () => applyPreset('hong'));
+  els.pSua.addEventListener('click', () => applyPreset('sua'));
+  els.pApp.addEventListener('click', () => applyPreset('app'));
+
+  els.bTab.addEventListener('click', () => {
+    st.tabOn = !st.tabOn;
+    renderNumbers();
+  });
+  els.bStep.addEventListener('click', () => {
+    st.stepN += 111;
+    renderNumbers();
+  });
+
+  els.cNap.addEventListener('click', () => {
+    applyPreset('hong');
+    els.cKet.scrollIntoView({ block: 'nearest' });
+  });
+  els.cCham.addEventListener('click', () => {
+    ve();
+    els.cKet.scrollIntoView({ block: 'nearest' });
+  });
+
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(ve, 120);
+  });
+
+  UX.khiDoiTieng(ve);
+  document.addEventListener('DOMContentLoaded', () => applyPreset('sua'));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<span class="eyebrow">Chương 1 · Bài 1.3</span>
+<h2>Chọn và phối hai phông chữ, có dấu tiếng Việt</h2>
+<p class="lead">Học xong bài này, bạn sẽ có trên máy một trang bài viết kèm hộp lịch đi bộ tự tay bạn chỉnh chữ, đọc êm ở cả nền sáng lẫn nền tối. Bạn cũng sẽ biết đọc tính cách phông, phối hai phông tương phản, thử dấu tiếng Việt và nhận ra khi nào một phông là đủ.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Trước khi gõ mã, bạn hãy mở <a href="/tai-lieu/ttg/ttg-1-3-hai-phong/mau.html" target="_blank" rel="noopener">trang mẫu</a>, nhìn chừng hai phút chưa bật DevTools rồi ghi câu trả lời cho ba câu hỏi sau:</p>
+<ol>
+<li>Cả trang dùng mấy họ phông, và bạn dựa vào nét nào trên mặt chữ để nhận ra?</li>
+<li>Hộp lịch bên phải dùng phông nào, mà mắt bạn vẫn phân biệt rõ tiêu đề hộp với các hàng bên dưới?</li>
+<li>Nhìn các từ hai tầng dấu như <em>Ở phố cũ</em>, <em>bền vững</em> và <em>độ ẩm</em>: dấu có đụng dòng trên không, và vì sao cột chữ dừng trước mép hộp?</li>
+</ol>
+<p>Cứ ghi lại dự đoán của bạn, cuối bài mình sẽ so lại từng câu.</p>
+
+<h3>Chia trang mẫu thành bốn lớp chữ</h3>
+<p>Cảm giác gọn gàng của trang mẫu đến từ bốn lớp việc rõ ràng:</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Lớp 1 · Nền đọc</span><span class="lz-t">giọng đọc chính</span><span class="lz-d">Chọn phông nền đọc êm, đủ dấu tiếng Việt và thoáng giữa các dòng.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 2 · Điểm neo</span><span class="lz-t">giọng cho tiêu đề</span><span class="lz-d">Tạo giọng nổi bật cho tiêu đề chính và tiêu đề mục.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 3 · Nhịp đọc</span><span class="lz-t">dẫn nhập, độ rộng và trích dẫn</span><span class="lz-d">Chặn bề rộng dòng đọc, hạ giọng đoạn dẫn và chọn dáng chữ cho trích dẫn.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 4 · Hộp phụ</span><span class="lz-t">thông tin quét nhanh</span><span class="lz-d">Sắp xếp dòng tác giả và hộp lịch bên phải cho dễ quét.</span></div>
+</div>
+<p>Giờ bạn mở <a href="/tai-lieu/ttg/ttg-1-3-hai-phong/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy. Tệp đã có sẵn khung HTML, hình SVG, màu sáng tối và lưới hai cột (ôn lại ở bài <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">CSS Grid</a>). Phần chọn chữ để trống sau ghi chú trong thẻ <code>style</code>. Trang này dùng phông riêng, nên bạn <a href="/tai-lieu/ttg/phong.zip" download>tải gói phông</a>, giải nén rồi đặt thư mục <code>phong</code> nằm cạnh thư mục chứa bài. Thiếu nó thì chữ hiện bằng phông hệ thống.</p>
+
+<h3>Bước 1: Chọn phông nền đủ dấu tiếng Việt và mở khoảng dòng</h3>
+<p>Một phông nền dễ đọc cho bài dài cần nét đều, lòng chữ mở (aperture), chiều cao chữ thường (x-height) lớn và đủ bộ dấu tiếng Việt. Chữ tiếng Việt hai tầng dấu giống như người đội chiếc nón cao đi qua cửa: nếu trần nhà (khoảng dòng) thấp, chóp nón sẽ quẹt vào sàn tầng trên. Xong bước này, trang chuyển sang một phông không chân đủ dấu tiếng Việt với khoảng dòng thoáng.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-3-hai-phong/buoc-1.webp" width="1120" height="980" loading="lazy" alt="Trang bài viết sau bước 1 với phông nền không chân rõ dấu tiếng Việt và khoảng dòng thoáng"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trên <code>body</code>, bạn điền <code>font-family</code> kèm phông hệ thống dự phòng, <code>font-size</code> cho bài đọc dài, và <code>line-height</code> chừa chỗ cho dấu xếp tầng.</p>
+<pre><code>body {
+  font-family: ___;
+  font-size: ___;
+  line-height: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> văn bản đổi sang nét không chân sáng sủa, dấu trên các từ như <em>ắng lặng</em> và <em>bền vững</em> khớp đều với thân chữ, và khoảng hở giữa hai dòng thoáng hẳn ra.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao văn bản tiếng Việt thường cần chiều cao dòng rộng hơn văn bản tiếng Anh cùng cỡ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt tên phông không chân vẽ riêng cho tiếng Việt ở đầu <code>font-family</code> rồi nối phông hệ thống. Chọn cỡ nhỉnh hơn mặc định và mở chiều cao dòng thoáng để dấu không chạm dòng trên.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trên <code>body</code>, đặt họ phông <code>font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif</code>, cỡ chữ <code>font-size: 17px</code> và cao dòng <code>line-height: 1.7</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>body {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+}</code></pre><p>Ở cỡ 17 px với hệ số 1,7, dấu tiếng Việt hai tầng vẫn còn khe mực thoáng chừng 4,6 px so với dòng trên.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>'Be Vietnam Pro'</code> sang <code>'Poppins'</code> rồi tải lại. Vì <code>Poppins</code> bản này thiếu bộ chữ Việt, các chữ như <em>ắ, ế, ổ, ự</em> nhảy sang phông dự phòng khác nét. Tiếp theo, bạn hạ <code>font-size</code> xuống <code>13px</code> rồi đổi thân bài sang <code>'Newsreader'</code>. Ở cỡ nhỏ, chữ <em>c</em> và <em>e</em> thấp và khép hơn hẳn <code>Be Vietnam Pro</code> vì độ mở và x-height nhỏ hơn. Xem xong thì trả lại.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chọn phông qua ảnh tiếng Anh mà quên thử dấu Việt.</strong> Hãy dán chuỗi chữ như <em>Ắc quy, Ếch, Ổi, bền vững, độ ẩm</em> để soi trước khi chốt.</p></div>
+
+<h3>Bước 2: Phối phông thứ hai bằng tương phản cho tiêu đề</h3>
+<p>Phối hai phông giống như khoác sơ mi vải thô ngoài áo thun trơn: khác chất liệu thì có chủ ý, còn hai áo gần giống nhau lại như mặc nhầm. Xong bước này, tiêu đề chính và tiêu đề mục đổi sang phông có chân đậm mảnh rõ nét.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-3-hai-phong/buoc-2.webp" width="1120" height="960" loading="lazy" alt="Trang bài viết sau bước 2 với tiêu đề chính và tiêu đề mục dùng phông có chân tạo tương phản rõ"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Trên <code>.article-title</code> và <code>.section-heading</code>, bạn điền <code>font-family</code> họ có chân để tương phản với thân bài, chọn <code>font-weight</code> vừa tay và <code>line-height</code> gọn hơn thân bài. Riêng <code>.section-heading</code>, bạn điền thêm <code>font-size</code> cố định nhỏ hơn tiêu đề chính một bậc.</p>
+<pre><code>.article-title {
+  font-family: ___;
+  font-size: clamp(30px, 4.5vw, 44px);
+  font-weight: ___;
+  line-height: ___;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.section-heading {
+  font-family: ___;
+  font-size: ___;
+  font-weight: ___;
+  line-height: ___;
+  letter-spacing: -0.01em;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 2.5:</strong> <code>clamp(30px, 4.5vw, 44px)</code> giúp cỡ tiêu đề tự co giãn theo bề rộng màn hình (<code>vw</code>) nhưng luôn nằm trong hai đầu chặn. <code>text-wrap: balance</code> chia hai dòng tiêu đề đều nhau thay vì dồn hết lên dòng đầu. <code>letter-spacing</code> âm dùng đơn vị <code>em</code> kéo chữ cỡ lớn gọn vào khối hơn (xem thêm ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">Bài 5.1 khoá UX/UI cho lập trình viên</a>).</p></div>
+<p><strong>Đúng rồi khi:</strong> tiêu đề chính đổi sang nét có chân thanh thoát, hai dòng kéo gọn cân đối thay vì rời như Bước 1, còn tiêu đề mục cùng giọng ở cỡ nhỏ hơn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi phóng tiêu đề lên cỡ lớn, vì sao giữ nguyên độ đậm mặc định của thẻ <code>h1</code> và khoảng dòng rộng của thân bài thường làm tiêu đề trông nặng và rời?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ghép phông có chân báo chí sẵn có với phông có chân hệ thống. Chọn độ đậm trung bình thay vì đậm hẳn, rồi kéo cao dòng gọn lại trên một để dấu không chạm nhau. Tiêu đề mục dùng cùng họ và cùng độ đậm ở cỡ vừa, với cao dòng thoáng hơn tiêu đề chính một chút.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trên <code>.article-title</code>, đặt họ phông <code>'Newsreader', Georgia, serif</code>, độ đậm <code>500</code> và cao dòng <code>1.2</code>. Trên <code>.section-heading</code>, đặt họ phông <code>'Newsreader', Georgia, serif</code>, cỡ chữ <code>24px</code>, độ đậm <code>500</code> và cao dòng <code>1.3</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>.article-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(30px, 4.5vw, 44px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.section-heading {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}</code></pre><p>Độ đậm 500 giữ <code>Newsreader</code> gọn ở cỡ 44 px, còn khoảng chữ âm giúp chữ lớn gắn khối.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> trên <code>.article-title</code>, bạn đổi phông sang <code>'Nunito'</code> với <code>line-height: 1.0</code>. Nét không chân tròn của <code>Nunito</code> na ná thân bài nên lệch giọng, còn dòng bị ép khiến dấu tiếng Việt chạm lên dòng trên. Xem xong thì trả lại.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: phối hai phông cùng nhóm hoặc thêm phông thứ ba.</strong> Ghép hai phông không chân chỉ gây rối, còn thêm <code>Fraunces</code> cho tiêu đề phụ sẽ làm trang bị chia giọng.</p></div>
+
+<h3>Bước 3: Dùng nét nghiêng thật cho trích dẫn và hạ giọng đoạn dẫn</h3>
+<p>Bản nghiêng thật giống như người thợ vẽ hẳn một bộ chữ nghiêng mềm tay, khác với chữ đứng bị xô nghiêng sang một bên. Xong bước này, trích dẫn dùng bản nghiêng thật của phông tiêu đề, đoạn dẫn dịu xuống và cột bài thu gọn lại vừa tầm mắt.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-3-hai-phong/buoc-3.webp" width="1120" height="1080" loading="lazy" alt="Trang bài viết sau bước 3 với bề rộng dòng đọc gọn, đoạn dẫn nhập dịu và câu trích dẫn nghiêng"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Cột thân bài và đoạn dẫn đã được chặn sẵn bề rộng. Trên <code>.pull-quote</code>, bạn mượn lại <code>font-family</code> tiêu đề, bật <code>font-style</code> nghiêng, chỉnh <code>font-size</code> và <code>line-height</code>. Trên <code>.article-lead</code>, bạn đặt <code>font-size</code>, <code>line-height</code> và <code>color</code> màu phụ để hạ giọng làm cầu nối xuống thân bài.</p>
+<pre><code>.article-lead {
+  font-size: ___;
+  line-height: ___;
+  color: ___;
+  max-width: 42ch;
+}
+
+.article-body {
+  max-width: 48ch;
+}
+
+.pull-quote {
+  font-family: ___;
+  font-style: ___;
+  font-size: ___;
+  line-height: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">Bài 5.1 khoá UX/UI cho lập trình viên</a>:</strong> đơn vị <code>ch</code> đo theo bề rộng chữ số <code>0</code> của phông hiện tại, giúp <code>max-width: 48ch</code> giữ cột thân bài vừa tầm mắt và <code>42ch</code> giữ đoạn dẫn hẹp hơn thân bài đôi chút.</p></div>
+<p><strong>Đúng rồi khi:</strong> trích dẫn hiện bằng chữ có chân nghiêng mềm tay cùng họ với tiêu đề, đoạn dẫn dịu xuống và hẹp hơn thân bài đôi chút, còn đoạn văn thu gọn trước hộp bên phải.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao trích dẫn nên mượn lại bản nghiêng thật của phông tiêu đề thay vì kéo thêm phông thứ ba hoặc ép nghiêng một phông chỉ có nét đứng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt cỡ đoạn dẫn giữa thân bài và tiêu đề mục, cao dòng hơi gọn hơn thân bài và dùng biến màu phụ. Với trích dẫn, mượn họ có chân ở Bước 2 với dáng nghiêng, cỡ nhỉnh hơn đoạn dẫn và cao dòng vừa phải.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trên <code>.article-lead</code>, đặt cỡ chữ <code>19px</code>, cao dòng <code>1.6</code> và màu chữ <code>var(--muted)</code>. Trên <code>.pull-quote</code>, đặt họ phông <code>'Newsreader', Georgia, serif</code>, kiểu chữ <code>italic</code>, cỡ chữ <code>21px</code> và cao dòng <code>1.55</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>.article-lead {
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 42ch;
+}
+
+.article-body {
+  max-width: 48ch;
+}
+
+.pull-quote {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.55;
+}</code></pre><p>Ở cỡ 17 px, 48 ch rộng chừng 552 px cho quanh 58 tới 67 ký tự mỗi dòng, còn đoạn dẫn 42 ch rộng khoảng 539 px để hẹp hơn thân bài đôi chút.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>.pull-quote</code> sang <code>'Fraunces'</code> mà vẫn giữ <code>font-style: italic</code>. Vì bản <code>Fraunces</code> trong tệp chỉ có nét đứng, trình duyệt đành xô nghiêng chữ đứng sang một bên, vừa gượng vừa kéo thêm phông thứ ba. Xem xong thì trả lại.</p>
+
+<h3>Bước 4: Khi một phông là đủ cho dòng phụ và hộp lịch</h3>
+<p>Một hộp lịch nhỏ giống như bảng giờ tàu ở nhà ga: người xem cần quét nhanh trong hai giây, không cần nét chữ bay bổng. Xong bước này, dòng tác giả và hộp lịch giữ nguyên phông không chân từ <code>body</code>, phân tầng bằng cỡ, độ đậm và màu phụ (xem thêm Bài 1.1 và Bài 1.2).</p>
+<p><img src="/tai-lieu/ttg/ttg-1-3-hai-phong/buoc-4.webp" width="1120" height="1080" loading="lazy" alt="Trang bài viết hoàn chỉnh sau bước 4 với dòng tác giả gọn và hộp lịch một phông duy nhất"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Không thêm <code>font-family</code> mới. Bạn chỉnh <code>font-size</code>, <code>line-height</code> và <code>color</code> cho <code>.byline</code> và <code>.utility-footnote</code>, chỉnh <code>font-size</code>, <code>font-weight</code>, <code>line-height</code> cho <code>.utility-title</code>. Đặt cỡ và cao dòng gọn cho <code>.utility-note, .utility-row</code> kèm màu phụ trên <code>.utility-note</code>, rồi tăng nhẹ <code>font-weight</code> trên <code>.utility-row dd</code>.</p>
+<pre><code>.byline {
+  font-size: ___;
+  line-height: ___;
+  color: ___;
+}
+
+.utility-title {
+  font-size: ___;
+  font-weight: ___;
+  line-height: ___;
+}
+
+.utility-note,
+.utility-row {
+  font-size: ___;
+  line-height: ___;
+}
+
+.utility-note {
+  color: ___;
+}
+
+.utility-row dd {
+  font-weight: ___;
+}
+
+.utility-footnote {
+  font-size: ___;
+  line-height: ___;
+  color: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> dòng tác giả nhỏ và nhạt đi hẳn, tiêu đề hộp lịch còn một dòng đậm rõ, còn các hàng còn lại thu gọn dễ quét.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi cả hộp dùng chung một họ phông, bạn còn những đòn bẩy nào để phân rõ tiêu đề, giá trị chính và ghi chú?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hạ dòng tác giả, lời giới thiệu và hàng lịch nhỏ hơn thân bài vài điểm ảnh với cao dòng gọn hơn, còn chân hộp nhỏ thêm một nấc nữa. Cho tiêu đề hộp nhỉnh hơn thân bài, đậm rõ và cao dòng chặt. Gán biến màu phụ cho các dòng hỗ trợ và tăng nhẹ độ đậm ở cột giá trị <code>dd</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trên <code>.byline</code>, đặt cỡ chữ <code>14px</code>, cao dòng <code>1.5</code> và màu <code>var(--muted)</code>. Trên <code>.utility-title</code>, đặt cỡ chữ <code>18px</code>, độ đậm <code>600</code> và cao dòng <code>1.35</code>. Trên <code>.utility-note, .utility-row</code>, đặt cỡ chữ <code>14px</code> và cao dòng <code>1.55</code>, riêng <code>.utility-note</code> thêm màu <code>var(--muted)</code> và <code>.utility-row dd</code> đặt độ đậm <code>500</code>. Trên <code>.utility-footnote</code>, đặt cỡ chữ <code>13px</code>, cao dòng <code>1.55</code> và màu <code>var(--muted)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>.byline {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.utility-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.utility-note,
+.utility-row {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.utility-note {
+  color: var(--muted);
+}
+
+.utility-row dd {
+  font-weight: 500;
+}
+
+.utility-footnote {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}</code></pre><p>Với hộp thông tin ngắn hay giao diện công cụ, giữ đúng một phông sạch sẽ gọn và dễ đọc hơn.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> thêm <code>font-family: 'Newsreader', Georgia, serif</code>, <code>font-style: italic</code> và <code>font-size: 26px</code> vào <code>.utility-title</code>. Trong hộp hẹp, tiêu đề phụ lập tức tranh chú ý với bài chính. Xem xong thì gỡ đi.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <a href="/tai-lieu/ttg/ttg-1-3-hai-phong.html?lang=vi" target="_blank" rel="noopener">
+    <span class="lc-ico">🎛</span>
+    <span class="lc-body"><span class="lc-title">Mở phòng thử tương tác của bài 1.3</span><span class="lc-sub">Kéo thử cặp phông, chiều cao dòng, độ rộng cột và chuỗi dấu tiếng Việt</span></span>
+  </a>
+</div>
+<p>Giờ mình so lại ba câu đoán đầu bài. Trang dùng đúng hai họ là <code>Newsreader</code> có chân và <code>Be Vietnam Pro</code> không chân. Hộp lịch chỉ giữ <code>Be Vietnam Pro</code> nhưng vẫn rõ thứ bậc nhờ cỡ, độ đậm và màu. Dấu Việt không chạm nhau nhờ phông đủ ký tự và khoảng dòng thoáng, còn cột chữ dừng ở 48 ch.</p>
+<table>
+<thead><tr><th>Phần</th><th>Số đo trong mẫu</th><th>Vì sao chọn số đó</th></tr></thead>
+<tbody>
+<tr><td>Thân bài</td><td>Be Vietnam Pro, 17 px, cao dòng 1,7</td><td>Lòng chữ mở và khe mực thoáng cho dấu hai tầng</td></tr>
+<tr><td>Tiêu đề chính</td><td>Newsreader, 30–44 px, đậm 500, cao dòng 1,2, giãn -0,02 em</td><td>Tương phản rõ với thân bài mà dấu vẫn không chạm</td></tr>
+<tr><td>Tiêu đề mục</td><td>Newsreader, 24 px, đậm 500, cao dòng 1,3</td><td>Cùng giọng tiêu đề chính, nhỏ hơn một bậc</td></tr>
+<tr><td>Dẫn nhập &amp; thân bài</td><td>Dẫn nhập 19 px (42 ch), thân bài tối đa 48 ch</td><td>Dẫn nhập hẹp hơn thân bài, mỗi dòng quanh 58–67 ký tự</td></tr>
+<tr><td>Trích dẫn</td><td>Newsreader nghiêng, 21 px, cao dòng 1,55</td><td>Dùng bản nghiêng thật, không thêm phông thứ ba</td></tr>
+<tr><td>Hộp lịch</td><td>Chỉ Be Vietnam Pro (18 / 14 / 13 px)</td><td>Thông tin ngắn dễ quét hơn khi giữ một phông</td></tr>
+</tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Số ký tự mang hai tầng dấu trong văn bản mẫu: 169 chữ cái (như Ở, ữ, ấ, ể, ộ, ẩ, ắ, ề, ừ).
+Tỉ lệ cỡ chữ ở màn hình rộng: tiêu đề chính trên thân bài đạt 2,59 lần (44 px trên 17 px), tiêu đề mục đạt 1,41 lần, trích dẫn đạt 1,24 lần, tiêu đề hộp phụ đạt 1,06 lần.
+Chiều cao dòng thân bài: 28,9 px (hệ số 1,7), khoảng dòng dư 11,9 px so với cỡ chữ; vì dấu nhô cao hơn thân chữ nên khe mực hẹp nhất giữa Ẳ và dấu nặng dòng trên còn chừng 4,6 px.
+Chiều cao dòng tiêu đề chính ở cỡ tối đa: 52,8 px (hệ số 1,2), khoảng dòng dư 8,8 px so với cỡ chữ; với chữ Ở dưới chân chữ g chỉ còn chừng 1,4 px, còn với Ẳ thì có thể chạm.
+Tương phản bản mẫu ở nền sáng: chữ chính trên nền trang đạt 15,58 lần, chữ phụ trên nền hộp đạt 6,05 lần (đều đạt chuẩn AA).
+Tương phản bản mẫu ở nền tối: chữ chính trên nền trang đạt 15,00 lần, chữ phụ trên nền hộp đạt 6,90 lần (đều đạt chuẩn AA).
+Tương phản dòng lịch trong bản xấu: chỉ đạt 2,48 lần (dưới ngưỡng 4,5 lần của chuẩn AA).</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-1-3-hai-phong/xau.html" target="_blank" rel="noopener">phiên bản nhiều lỗi</a> (hoặc bấm trực tiếp ở mục 2 trang mô phỏng) và tìm đủ 7 lỗi trong 5 phút trước khi mở đáp án.</p>
+<details><summary>Đáp án 7 lỗi trong bản xấu</summary>
+<ol>
+<li>Đoạn dẫn dùng <code>Poppins</code> thiếu bộ chữ Việt nên <em>ắ, ế, ổ, ự</em> nhảy sang phông dự phòng khác nét.</li>
+<li>Tiêu đề chính dùng <code>Nunito</code> na ná không chân, ép cao dòng 1,02 và giãn chữ dương.</li>
+<li>Đoạn thân đầu ép cao dòng 1,22 và bỏ giới hạn bề rộng làm dấu sát nhau, dòng quá dài.</li>
+<li>Tiêu đề mục kéo thêm phông thứ ba <code>Fraunces</code> đậm 800 nên ba giọng tranh nhau.</li>
+<li>Trích dẫn in hoa kéo giãn và nhỏ hơn thân bài nên rất chậm đọc.</li>
+<li>Tiêu đề hộp lịch dùng <code>Newsreader</code> nghiêng 27 px, chật chội và lấn bài chính.</li>
+<li>Danh sách lịch nhỏ 11 px và tương phản kém 2,48 lần (xem thêm Bài 1.5).</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Vào mục 3 của trang mô phỏng, dán mã HTML của bạn rồi bấm <strong>Chấm bài</strong> để máy đo 8 tiêu chí. Kéo thanh độ rõ ở khung chồng hình để so với mẫu, rồi mở <a href="/tai-lieu/ttg/ttg-1-3-hai-phong/loi-giai.html" target="_blank" rel="noopener">tệp lời giải mẫu</a> đối chiếu chú thích.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành chính (30–45 phút, tự gõ không dùng AI)</strong></p>
+<p>Giữ các lớp <code>.article-title</code>, <code>.section-heading</code>, <code>.article-lead</code>, <code>.article-body</code>, <code>.pull-quote</code>, <code>.byline</code>, <code>.utility-title</code> và <code>.utility-row</code>, rồi đổi theo gu riêng ít nhất ba quyết định mà vẫn đạt 8/8:</p>
+<ul>
+<li>Đổi sang chủ đề bạn thích có nhiều từ hai tầng dấu và giữ bảng màu sáng tối đủ tương phản.</li>
+<li>Giữ thân bài 17–19 px, cao dòng 1,55–1,85 và rộng 420–650 px, còn đoạn dẫn không rộng hơn thân bài.</li>
+<li>Thử đổi thân bài sang <code>Nunito</code> hoặc tiêu đề và trích dẫn sang <code>Fraunces</code>, giữ tỉ lệ 1,8–3,0 lần, cao dòng 1,12–1,35 và giãn chữ âm.</li>
+</ul>
+<p><strong>Đạt khi:</strong> trang đẹp ở 390 px và 1280 px trên hai nền sáng tối, đạt 8/8 và có nhật ký ba dòng.</p>
+</div>
+<p>Viết <strong>nhật ký thiết kế</strong> đúng ba dòng:</p>
+<ol>
+<li>Mình đã đổi gì so với mẫu?</li>
+<li>Vì sao lựa chọn đó hợp nội dung mới hơn?</li>
+<li>Mình đã bỏ phương án nào sau khi thử?</li>
+</ol>
+<p>Ví dụ: <em>1. Mình chỉnh Be Vietnam Pro lên 18 px, cao dòng 1,65 và đổi tiêu đề cùng trích dẫn sang Fraunces 40 px cho bài cà phê Đà Lạt. 2. Nét mềm của Fraunces hợp buổi sớm lạnh hơn. 3. Mình thử Nunito cho tiêu đề mục nhưng lệch giọng nên bỏ.</em></p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> “Bạn chọn và phối phông chữ cho trang tiếng Việt thế nào?”</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> “Đầu tiên mình thử chuỗi chữ Việt hai tầng dấu như <em>bền vững</em> để tránh nhảy phông, rồi mở cao dòng thân bài quanh 1,6 tới 1,7. Theo kinh nghiệm của mình, hộp phụ chỉ cần một phông không chân mở nét như Be Vietnam Pro. Trang bài viết thì mình mới thêm phông thứ hai, khác nhóm, cho tiêu đề. Đổi lại phải tải thêm vài tệp phông, nhưng người đọc thấy thứ bậc rõ hơn.”</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> “I test stacked Vietnamese marks first and set body line-height near 1.7. Utility cards need one open sans-serif. For articles, I add a contrasting serif for headings: a few extra font files, but much clearer hierarchy.”</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Độ tương phản nét (stroke contrast)</span><span class="v">Mức chênh giữa nét sổ đậm và nét ngang mảnh trên chữ cái.</span></div>
+  <div class="kv"><span class="k">Độ mở (aperture)</span><span class="v">Khoảng hở của chữ c, e giúp phân biệt nhanh ở cỡ nhỏ.</span></div>
+  <div class="kv"><span class="k">Chiều cao chữ thường (x-height)</span><span class="v">Tỉ lệ chữ thường so với chữ hoa, tạo cảm giác to rõ.</span></div>
+  <div class="kv"><span class="k">Độ dài dòng (measure)</span><span class="v">Số ký tự mỗi dòng, thường giữ quanh 55 tới 68 ký tự.</span></div>
+  <div class="kv"><span class="k">Nghiêng thật (true italic)</span><span class="v">Bản nghiêng vẽ riêng thay vì bị trình duyệt xô xiên chữ đứng.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Đọc tính cách phông qua độ đậm mảnh nét, độ mở và chiều cao chữ thường.</li>
+  <li>Phối hai phông khác nhóm để tạo tương phản, tránh hai phông na ná hay phông thứ ba.</li>
+  <li>Thử chuỗi chữ Việt hai tầng dấu, mở cao dòng thoáng và giữ một phông cho hộp phụ.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/font-family" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về font-family và phông dự phòng</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/line-height" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Tài liệu về line-height không đơn vị</span></span>
+</a>

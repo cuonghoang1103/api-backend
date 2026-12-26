@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="chup" content="920x720">
+<title>Phản hồi nhỏ khi chạm — Bước 5</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-soft: #f0ede6;
+    --ink: #1c211e;
+    --muted: #555e58;
+    --line: #dddad0;
+    --accent: #145c47;
+    --accent-ink: #ffffff;
+    --accent-hover: #0f4b39;
+    --accent-press: #0a3a2c;
+    --accent-tint: #e6f2ed;
+    --like: #b93832;
+    --like-tint: #fceceb;
+    --track-off: #c8c5ba;
+    --shadow: 0 1px 2px rgba(20, 28, 24, 0.04), 0 8px 24px rgba(20, 28, 24, 0.05);
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121514;
+      --surface: #1b201e;
+      --surface-soft: #242b28;
+      --ink: #eef1ee;
+      --muted: #a1aca6;
+      --line: #313a36;
+      --accent: #52bd97;
+      --accent-ink: #0d1d17;
+      --accent-hover: #64cba6;
+      --accent-press: #3fa984;
+      --accent-tint: #17332a;
+      --like: #ef746d;
+      --like-tint: #3a201f;
+      --track-off: #3f4a45;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 10px 28px rgba(0, 0, 0, 0.24);
+      color-scheme: dark;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.6 var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .stage {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 24px 20px 32px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .badge-issue {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .card-title {
+    margin: 0 0 8px;
+    font-size: 22px;
+    line-height: 1.3;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+
+  .card-excerpt {
+    margin: 0 0 18px;
+    color: var(--muted);
+    max-width: 58ch;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--line);
+    margin: 16px 0;
+  }
+
+  .checklist {
+    display: grid;
+    gap: 4px;
+  }
+
+  .ck-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 6px;
+    margin: 0 -6px;
+    border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .ck-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+  }
+
+  .ck-box {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    border: 1.5px solid var(--track-off);
+    background: var(--surface);
+    display: grid;
+    place-items: center;
+  }
+
+  .ck-svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+
+  .ck-tick {
+    fill: none;
+    stroke: var(--accent-ink);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ck-input:focus-visible + .ck-box {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .sw-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 8px;
+    padding: 4px 6px;
+    margin-left: -6px;
+    margin-right: -6px;
+    border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .sw-text {
+    display: grid;
+    gap: 1px;
+  }
+
+  .sw-title {
+    font-weight: 500;
+  }
+
+  .sw-sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .sw-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+  }
+
+  .sw-track {
+    position: relative;
+    width: 48px;
+    height: 28px;
+    flex-shrink: 0;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background-color: var(--track-off);
+    display: flex;
+    align-items: center;
+  }
+
+  .sw-knob {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  }
+
+  .sw-input:focus-visible + .sw-track {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-like,
+  .btn-ghost,
+  .btn-save {
+    font: 500 14px/1 var(--font);
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-like:focus-visible,
+  .btn-ghost:focus-visible,
+  .btn-save:focus-visible,
+  .strip-btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .btn-like {
+    position: relative;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .like-wrap {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+  }
+
+  .heart-ico {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .like-ring {
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 2px solid var(--like);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .like-count {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn-ghost {
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+  }
+
+  .btn-save {
+    position: relative;
+    overflow: hidden;
+    margin-left: auto;
+    padding: 8px 18px;
+    border: 1px solid transparent;
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  /* Motion filmstrip panel for visualising movement in still captures */
+  .strip {
+    margin-top: 18px;
+    padding: 14px 18px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+
+  .strip-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .strip-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .strip-btn {
+    font: 500 13px/1 var(--font);
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .strip-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .strip-cell {
+    background: var(--surface-soft);
+    border-radius: 10px;
+    padding: 8px 6px 6px;
+    text-align: center;
+  }
+
+  .strip-cell svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .strip-cap {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 560px) {
+    .stage {
+      padding: 16px 14px 24px;
+    }
+
+    .card {
+      padding: 18px;
+    }
+
+    .btn-save {
+      margin-left: 0;
+      width: 100%;
+    }
+
+    .strip-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Step 1: Under 100 ms press-in response on primary button */
+  .btn-save {
+    transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 140ms ease;
+  }
+
+  .btn-save:active {
+    transform: translateY(1px) scale(0.97); /* subtle physical press without shifting layout */
+    background-color: var(--accent-press);
+    transition-duration: 80ms; /* stays under 100 ms so the press feels instant */
+  }
+
+
+  /* Step 2: Sliding switch with colour shift and tactile thumb stretch */
+  .sw-track {
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .sw-knob {
+    transition: transform 220ms cubic-bezier(0.34, 1.35, 0.64, 1), width 120ms ease;
+  }
+
+  .sw-input:checked + .sw-track {
+    background-color: var(--accent);
+  }
+
+  .sw-input:checked + .sw-track .sw-knob {
+    transform: translateX(18px); /* 48px track - 2px border - 6px padding - 22px knob */
+  }
+
+  .sw-wrap:active .sw-knob {
+    width: 26px; /* expands 4px under finger pressure */
+  }
+
+  .sw-wrap:active .sw-input:checked + .sw-track .sw-knob {
+    transform: translateX(14px); /* keeps right edge pinned inside the 3px padding */
+  }
+
+
+  /* Step 3: Self-drawing SVG checkmark and subtle box pop */
+  @keyframes box-pop {
+    0% {
+      transform: scale(1);
+    }
+    45% {
+      transform: scale(0.9);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .ck-box {
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .ck-tick {
+    stroke-dasharray: 18; /* slightly longer than exact path length 16.29 */
+    stroke-dashoffset: 18;
+    transition: stroke-dashoffset 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .ck-input:checked + .ck-box {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    animation: box-pop 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .ck-input:checked + .ck-box .ck-tick {
+    stroke-dashoffset: 0;
+  }
+
+
+  /* Step 4: Heart overshoot pop, expanding ring, and tap-point ripple */
+  @keyframes heart-pop {
+    0% {
+      transform: scale(1);
+    }
+    35% {
+      transform: scale(1.28);
+    }
+    65% {
+      transform: scale(0.92);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes ring-burst {
+    0% {
+      transform: scale(0.4);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(1.9);
+      opacity: 0;
+    }
+  }
+
+  @keyframes ripple-out {
+    0% {
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0.32;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0;
+    }
+  }
+
+  .btn-like {
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, transform 140ms ease;
+  }
+
+  .btn-like:active {
+    transform: scale(0.96);
+    transition-duration: 80ms;
+  }
+
+  .btn-like.is-liked {
+    border-color: var(--like);
+    background-color: var(--like-tint);
+    color: var(--like);
+  }
+
+  .btn-like.is-liked .heart-ico {
+    fill: var(--like);
+    stroke: var(--like);
+    animation: heart-pop 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .btn-like.is-liked .like-ring {
+    animation: ring-burst 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: currentColor;
+    pointer-events: none;
+    animation: ripple-out 420ms ease-out forwards;
+  }
+
+
+  /* Step 5: Touch ergonomics, hover guard, and reduced motion */
+  .btn-save,
+  .btn-like,
+  .btn-ghost,
+  .sw-wrap,
+  .ck-item {
+    min-height: 44px;
+    touch-action: manipulation; /* removes double-tap zoom delay */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-save:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-like:hover {
+      border-color: var(--like);
+      color: var(--like);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    .sw-wrap:hover .sw-track {
+      border-color: var(--accent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-save,
+    .btn-like,
+    .sw-track,
+    .sw-knob,
+    .ck-box,
+    .ck-tick {
+      transition-duration: 0.01ms;
+    }
+
+    .btn-like.is-liked .heart-ico,
+    .btn-like.is-liked .like-ring,
+    .ck-input:checked + .ck-box {
+      animation: none;
+    }
+
+    .ripple {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <article class="card">
+    <div class="card-meta">
+      <span>Sổ tay Chậm · Minh Khuê</span>
+      <span class="badge-issue">Số 14 · Mùa thu</span>
+    </div>
+    <h1 class="card-title">Ghi chép về ánh sáng ban mai</h1>
+    <p class="card-excerpt">Ba điều nhỏ làm một buổi sáng ở ban công bớt vội hơn, từ cách pha ấm trà đầu tiên tới việc tắt thông báo trên điện thoại.</p>
+
+    <div class="divider"></div>
+
+    <div class="checklist">
+      <label class="ck-item">
+        <input class="ck-input" id="ck-1" type="checkbox" checked>
+        <span class="ck-box" aria-hidden="true">
+          <svg class="ck-svg" viewBox="0 0 20 20">
+            <path class="ck-tick" d="M 4.5 10.5 L 8.5 14.5 L 15.5 6.5"></path>
+          </svg>
+        </span>
+        <span>Đọc hết phần mở đầu</span>
+      </label>
+      <label class="ck-item">
+        <input class="ck-input" id="ck-2" type="checkbox">
+        <span class="ck-box" aria-hidden="true">
+          <svg class="ck-svg" viewBox="0 0 20 20">
+            <path class="ck-tick" d="M 4.5 10.5 L 8.5 14.5 L 15.5 6.5"></path>
+          </svg>
+        </span>
+        <span>Lưu lại hai câu thích nhất</span>
+      </label>
+    </div>
+
+    <label class="sw-wrap">
+      <span class="sw-text">
+        <span class="sw-title">Nhắc đọc lại lúc 21:00</span>
+        <span class="sw-sub">Một thông báo nhỏ, không kèm âm thanh</span>
+      </span>
+      <input class="sw-input" id="remind-toggle" type="checkbox" role="switch" checked>
+      <span class="sw-track" aria-hidden="true">
+        <span class="sw-knob"></span>
+      </span>
+    </label>
+
+    <div class="divider"></div>
+
+    <div class="actions">
+      <button class="btn-like" id="like-btn" type="button" aria-pressed="false">
+        <span class="like-wrap" aria-hidden="true">
+          <span class="like-ring"></span>
+          <svg class="heart-ico" viewBox="0 0 24 24">
+            <path d="M12 20.4l-1.2-1.1C6.2 15.2 3.2 12.4 3.2 8.9 3.2 6.1 5.4 4 8.1 4c1.6 0 3.1.8 3.9 2 .8-1.2 2.3-2 3.9-2 2.7 0 4.9 2.1 4.9 4.9 0 3.5-3 6.3-7.6 10.4L12 20.4z"></path>
+          </svg>
+        </span>
+        <span class="like-count" id="like-count">128</span>
+      </button>
+
+      <button class="btn-ghost" id="copy-btn" type="button">Chép liên kết</button>
+
+      <button class="btn-save" id="save-btn" type="button" aria-pressed="false"><span class="save-label">Lưu vào kệ đọc</span></button>
+    </div>
+  </article>
+
+  <section class="strip" aria-label="Dải khung hình minh hoạ chuyển động">
+    <div class="strip-head">
+      <span class="strip-title">Dải chuyển động</span>
+      <button class="strip-btn" id="replay-btn" type="button">Chạy lại</button>
+    </div>
+    <div class="strip-grid" id="strip-grid"></div>
+  </section>
+</main>
+
+<script>
+  /* Step 4: Toggle like state and spawn clean tap-point ripples */
+  const likeBtn = document.getElementById('like-btn');
+  const likeCount = document.getElementById('like-count');
+  const saveBtn = document.getElementById('save-btn');
+  const saveLabel = saveBtn ? saveBtn.querySelector('.save-label') : null;
+  const rippleTimers = new Set();
+
+  const clearRipples = () => {
+    rippleTimers.forEach((id) => clearTimeout(id));
+    rippleTimers.clear();
+    document.querySelectorAll('.ripple').forEach((el) => el.remove());
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearRipples();
+  });
+  window.addEventListener('pagehide', clearRipples);
+
+  if (likeBtn && likeCount) {
+    likeBtn.addEventListener('click', () => {
+      const next = likeBtn.getAttribute('aria-pressed') !== 'true';
+      likeBtn.setAttribute('aria-pressed', String(next));
+      likeBtn.classList.toggle('is-liked', next);
+      likeCount.textContent = String(next ? 129 : 128);
+    });
+  }
+
+  if (saveBtn) {
+    saveBtn.addEventListener('pointerdown', (e) => {
+      const rect = saveBtn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 1.4;
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const dot = document.createElement('span');
+      dot.className = 'ripple';
+      dot.style.width = size + 'px';
+      dot.style.height = size + 'px';
+      dot.style.left = x + 'px';
+      dot.style.top = y + 'px';
+      saveBtn.appendChild(dot);
+      const tid = setTimeout(() => { dot.remove(); rippleTimers.delete(tid); }, 500);
+      rippleTimers.add(tid);
+      dot.addEventListener('animationend', () => { clearTimeout(tid); rippleTimers.delete(tid); dot.remove(); }, { once: true });
+    });
+
+    saveBtn.addEventListener('click', () => {
+      const saved = saveBtn.getAttribute('aria-pressed') !== 'true';
+      saveBtn.setAttribute('aria-pressed', String(saved));
+      if (saveLabel) saveLabel.textContent = saved ? 'Đã lưu vào kệ' : 'Lưu vào kệ đọc';
+    });
+  }
+</script>
+
+<script>
+  /* Built-in filmstrip helper — reads your CSS to draw 5-frame motion trails */
+  (() => {
+    const grid = document.getElementById('strip-grid');
+    if (!grid) return;
+    const css = [...document.querySelectorAll('style')].map((s) => s.textContent).join('\n');
+    const hasPress = /\.btn-save:active[\s\S]*?transform\s*:/.test(css) && /\.btn-save\s*\{[\s\S]*?transition/.test(css);
+    const hasSwitch = /\.sw-input:checked[\s\S]*?translateX/.test(css) && /\.sw-knob[\s\S]*?transition/.test(css);
+    const hasCheck = /\.ck-tick[\s\S]*?stroke-dasharray/.test(css) && /\.ck-input:checked[\s\S]*?stroke-dashoffset\s*:\s*0/.test(css);
+    const hasHeart = /@keyframes\s+heart-pop/.test(css) && /\.btn-like\.is-liked[\s\S]*?heart-pop/.test(css);
+
+    const arrow = (d) => `<path d="${d}" fill="none" stroke="var(--muted)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const pressSvg = () => {
+      if (!hasPress) {
+        return `<svg viewBox="0 0 144 64" aria-hidden="true"><rect x="34" y="21" width="76" height="22" rx="7" fill="var(--accent)" opacity="0.28"/></svg>`;
+      }
+      const frames = [
+        { y: 14, s: 1, o: 0.14 },
+        { y: 18, s: 0.985, o: 0.28 },
+        { y: 23, s: 0.96, o: 0.46 },
+        { y: 27, s: 0.94, o: 0.72 },
+        { y: 30, s: 0.93, o: 1 }
+      ];
+      return `<svg viewBox="0 0 144 64" aria-hidden="true">
+        ${frames.map((f) => {
+          const w = 74 * f.s, h = 20 * f.s, x = 72 - w / 2;
+          return `<rect x="${x.toFixed(1)}" y="${f.y}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="6" fill="var(--accent)" opacity="${f.o}"/>`;
+        }).join('')}
+        ${arrow('M 122 14 L 122 39 M 118 35 L 122 39 L 126 35')}
+      </svg>`;
+    };
+
+    const switchSvg = () => {
+      if (!hasSwitch) {
+        return `<svg viewBox="0 0 144 64" aria-hidden="true"><rect x="38" y="20" width="68" height="26" rx="13" fill="var(--track-off)" opacity="0.55"/><circle cx="51" cy="33" r="10" fill="var(--surface)"/></svg>`;
+      }
+      const steps = [
+        { x: 46, rx: 9.5, o: 0.15 },
+        { x: 56, rx: 10.5, o: 0.28 },
+        { x: 68, rx: 11.5, o: 0.46 },
+        { x: 81, rx: 10.5, o: 0.72 },
+        { x: 93, rx: 9.5, o: 1 }
+      ];
+      return `<svg viewBox="0 0 144 64" aria-hidden="true">
+        <rect x="33" y="23" width="76" height="26" rx="13" fill="var(--accent)" opacity="0.26"/>
+        ${steps.map((s) => `<ellipse cx="${s.x}" cy="36" rx="${s.rx}" ry="9.5" fill="var(--accent)" opacity="${s.o}"/>`).join('')}
+        ${arrow('M 42 13 L 98 13 M 93 9 L 98 13 L 93 17')}
+      </svg>`;
+    };
+
+    const checkSvg = () => {
+      if (!hasCheck) {
+        return `<svg viewBox="0 0 144 64" aria-hidden="true"><rect x="59" y="19" width="26" height="26" rx="6" fill="none" stroke="var(--track-off)" stroke-width="2"/></svg>`;
+      }
+      const prog = [0.15, 0.35, 0.58, 0.82, 1];
+      return `<svg viewBox="0 0 144 64" aria-hidden="true">
+        ${prog.map((p, i) => {
+          const x = 10 + i * 26;
+          const off = (18 * (1 - p)).toFixed(1);
+          const op = (0.22 + i * 0.195).toFixed(2);
+          return `<g transform="translate(${x},23)" opacity="${op}">
+            <rect width="20" height="20" rx="5" fill="var(--accent)"/>
+            <path d="M 4.5 10.5 L 8.5 14.5 L 15.5 6.5" fill="none" stroke="var(--accent-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="18" stroke-dashoffset="${off}"/>
+          </g>`;
+        }).join('')}
+        ${arrow('M 20 13 L 124 13 M 119 9 L 124 13 L 119 17')}
+      </svg>`;
+    };
+
+    const heartSvg = () => {
+      const hp = 'M0 7.4l-1-0.9C-5 2.8-7.4 0.6-7.4-2.1c0-2.2 1.7-3.9 3.9-3.9 1.3 0 2.5 0.6 3.5 1.7 1-1.1 2.2-1.7 3.5-1.7 2.2 0 3.9 1.7 3.9 3.9 0 2.7-2.4 4.9-6.4 8.6L0 7.4z';
+      if (!hasHeart) {
+        return `<svg viewBox="0 0 144 64" aria-hidden="true"><g transform="translate(72,33)"><path d="${hp}" fill="none" stroke="var(--muted)" stroke-width="1.6"/></g></svg>`;
+      }
+      const frames = [
+        { x: 26, s: 0.78, o: 0.2, r: 0 },
+        { x: 49, s: 1.0, o: 0.38, r: 10 },
+        { x: 73, s: 1.26, o: 0.65, r: 15 },
+        { x: 98, s: 0.94, o: 0.84, r: 19 },
+        { x: 120, s: 1.0, o: 1, r: 0 }
+      ];
+      return `<svg viewBox="0 0 144 64" aria-hidden="true">
+        ${frames.map((f) => {
+          const ring = f.r ? `<circle cx="${f.x}" cy="34" r="${f.r}" fill="none" stroke="var(--like)" stroke-width="1.3" opacity="${(0.55 - f.r * 0.022).toFixed(2)}"/>` : '';
+          return `${ring}<g transform="translate(${f.x},34) scale(${f.s})" opacity="${f.o}"><path d="${hp}" fill="var(--like)"/></g>`;
+        }).join('')}
+        ${arrow('M 24 11 L 120 11 M 115 7 L 120 11 L 115 15')}
+      </svg>`;
+    };
+
+    const items = [
+      ['Nút lưu', pressSvg()],
+      ['Công tắc', switchSvg()],
+      ['Dấu tích', checkSvg()],
+      ['Nút thích', heartSvg()]
+    ];
+    grid.innerHTML = items.map(([cap, svg]) => `<div class="strip-cell">${svg}<div class="strip-cap">${cap}</div></div>`).join('');
+
+    const replayBtn = document.getElementById('replay-btn');
+    const timers = new Set();
+    const stopAll = () => {
+      timers.forEach((id) => clearTimeout(id));
+      timers.clear();
+    };
+    const later = (fn, ms) => {
+      const id = setTimeout(() => { timers.delete(id); fn(); }, ms);
+      timers.add(id);
+    };
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAll();
+    });
+    window.addEventListener('pagehide', stopAll);
+
+    if (replayBtn) {
+      replayBtn.addEventListener('click', () => {
+        stopAll();
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const save = document.getElementById('save-btn');
+        const sw = document.getElementById('remind-toggle');
+        const ck2 = document.getElementById('ck-2');
+        const like = document.getElementById('like-btn');
+        if (reduced) {
+          if (sw) sw.checked = !sw.checked;
+          if (ck2) ck2.checked = !ck2.checked;
+          if (like) like.click();
+          return;
+        }
+        if (save) {
+          const r = save.getBoundingClientRect();
+          save.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: r.left + r.width * 0.5, clientY: r.top + r.height * 0.5 }));
+          save.click();
+        }
+        later(() => { if (sw) sw.checked = !sw.checked; }, 320);
+        later(() => { if (ck2) ck2.checked = !ck2.checked; }, 680);
+        later(() => { if (like) like.click(); }, 1040);
+      });
+    }
+
+    const copyBtn = document.getElementById('copy-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        copyBtn.textContent = 'Đã chép';
+        later(() => { copyBtn.textContent = 'Chép liên kết'; }, 1400);
+      });
+    }
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.3 — Viền, kính mờ và giá phải trả</title>
+<meta name="tieu-de-en" content="3.3 — Borders, frosted glass, and what they cost">
+<meta name="tieu-de-vi" content="3.3 — Viền, kính mờ và giá phải trả">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+.bo-cuc-keo {
+  display: grid;
+  gap: var(--s5);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+}
+
+.bo-cuc-keo > * {
+  min-width: 0;
+}
+
+.bo-cuc-keo pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.san-kinh {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--ke);
+  min-height: 310px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: var(--s5) var(--s4);
+  background: #e9d2b5;
+}
+
+@media (prefers-color-scheme: dark) {
+  .san-kinh { background: #1a2d35; }
+}
+
+.nen-svg {
+  position: absolute;
+  inset: -40px 0;
+  width: 100%;
+  height: calc(100% + 80px);
+  pointer-events: none;
+  transition: transform 0.6s ease;
+}
+
+.san-kinh.dang-cuon .nen-svg {
+  animation: troi-nen 4.8s ease-in-out infinite alternate;
+}
+
+@keyframes troi-nen {
+  from { transform: translateY(-28px); }
+  to { transform: translateY(28px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .san-kinh.dang-cuon .nen-svg { animation: none; }
+}
+
+.the-thu {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 380px);
+  padding: 24px;
+  border-radius: 20px;
+  color: #17241e;
+}
+
+@media (prefers-color-scheme: dark) {
+  .the-thu { color: #edf3f0; }
+}
+
+.the-thu h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.the-thu p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: #2d4037;
+}
+
+@media (prefers-color-scheme: dark) {
+  .the-thu p { color: #bdd0c8; }
+}
+
+.the-thu .dong-nho {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  padding-top: 10px;
+  border-top: 1px solid rgb(29 49 41 / 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  .the-thu .dong-nho { border-top-color: rgb(190 215 206 / 0.18); }
+}
+
+.hang-nut {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: 0 0 var(--s4);
+}
+
+.luoi-keo {
+  display: grid;
+  gap: var(--s3);
+  margin-bottom: var(--s4);
+}
+
+.o-keo {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-size: var(--c1);
+}
+
+.o-keo-dau {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  color: var(--phu);
+}
+
+.khung-ma-dau {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s2);
+}
+
+.thong-so-song {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+.xau-khung {
+  border: 1px solid var(--ke);
+  border-radius: var(--bo);
+  overflow: hidden;
+  background: var(--mat);
+}
+
+.xau-khung iframe,
+.khung-chong-boc iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+.xau-khung iframe {
+  height: 540px;
+}
+
+.ds-loi {
+  list-style: none;
+  margin: var(--s3) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s2);
+}
+
+.ds-loi li {
+  padding: var(--s3);
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  font-size: var(--c1);
+}
+
+.o-dan {
+  width: 100%;
+  min-height: 170px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+  padding: var(--s3);
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  background: var(--ma);
+  color: var(--chu);
+  resize: vertical;
+}
+
+.ds-cham {
+  list-style: none;
+  margin: var(--s3) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s2);
+}
+
+.ds-cham li {
+  padding: var(--s3) var(--s4);
+  border-radius: 8px;
+  font-size: var(--c1);
+  background: var(--nhan-nen);
+}
+
+.ds-cham li.truot {
+  background: var(--canh-nen);
+}
+
+.khung-chong-boc {
+  position: relative;
+  border: 1px solid var(--ke);
+  border-radius: var(--bo);
+  overflow: hidden;
+  height: 540px;
+  background: var(--mat);
+}
+
+.khung-chong-boc iframe {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.khung-an {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 1040px;
+  height: 640px;
+  border: 0;
+}
+
+@media (max-width: 820px) {
+  .bo-cuc-keo { grid-template-columns: minmax(0, 1fr); }
+  .xau-khung iframe, .khung-chong-boc { height: 640px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-3-3-vien-kinh-mo"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1><span data-en>3.3 — Borders, frosted glass, and what they cost</span><span data-vi>3.3 — Viền, kính mờ và giá phải trả</span></h1>
+  <p class="phu"><span data-en>Drag the layers of frosted glass, spot seven real flaws in the ugly build, and grade your own HTML and CSS against live browser measurements.</span><span data-vi>Kéo thử từng lớp của chất liệu kính mờ, tìm bảy lỗi thật trên bản xấu, rồi tự chấm mã HTML và CSS của bạn bằng số đo thật trong trình duyệt.</span></p>
+
+  <section class="san" aria-labelledby="muc-keo">
+    <h2 id="muc-keo"><span data-en>1. Try the material layers</span><span data-vi>1. Kéo thử từng lớp chất liệu</span></h2>
+
+    <div class="hang-nut" role="group" aria-label="Chế độ chất liệu">
+      <button type="button" id="che-do-kinh" aria-pressed="true"><span data-en>Real frosted glass</span><span data-vi>Kính mờ thật</span></button>
+      <button type="button" id="che-do-nhe" aria-pressed="false"><span data-en>Cheap look-alike (no blur)</span><span data-vi>Bản nhẹ không làm nhòe</span></button>
+      <button type="button" id="che-do-du-phong" aria-pressed="false"><span data-en>@supports fallback</span><span data-vi>Dự phòng @supports</span></button>
+      <button type="button" id="ve-mau"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+      <button type="button" id="cuon-thu" aria-pressed="false"><span data-en>Scroll backdrop</span><span data-vi>Cuộn thử nền</span></button>
+    </div>
+
+    <div class="bo-cuc-keo">
+      <div>
+        <div class="san-kinh" id="san-kinh">
+          <svg class="nen-svg" viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="800" height="460" fill="#efe2cc"/>
+            <circle cx="310" cy="140" r="96" fill="#df8455"/>
+            <circle cx="310" cy="140" r="138" fill="#df8455" opacity="0.22"/>
+            <path d="M0 210 Q170 150 340 195 T800 185 L800 460 L0 460 Z" fill="#96ae9f"/>
+            <path d="M0 275 Q210 215 430 265 T800 245 L800 460 L0 460 Z" fill="#628673"/>
+            <path d="M0 345 Q240 300 480 340 T800 320 L800 460 L0 460 Z" fill="#3b5e4d"/>
+          </svg>
+          <div class="the-thu" id="the-thu">
+            <h3><span data-en>Rain on the wooden porch</span><span data-vi>Mưa hiên nhà gỗ</span></h3>
+            <p><span data-en>Steady rain over an old tin roof and pine breeze moving across the slope behind the glass.</span><span data-vi>Tiếng mưa đều trên mái tôn cũ, gió lùa qua tán thông và rặng đồi chuyển màu phía sau mặt kính.</span></p>
+            <div class="dong-nho">
+              <span>27:18</span>
+              <span>42:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="thong-so-song">
+          <div class="ket" id="bao-tuong-phan"></div>
+          <div class="ket" id="bao-lech"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="luoi-keo">
+          <label class="o-keo">
+            <span class="o-keo-dau"><span><span data-en>Backdrop blur</span><span data-vi>Bán kính làm nhòe (blur)</span></span><span class="so" id="gt-blur">16 px</span></span>
+            <input type="range" id="keo-blur" min="0" max="36" step="1" value="16">
+          </label>
+          <label class="o-keo">
+            <span class="o-keo-dau"><span><span data-en>Surface opacity</span><span data-vi>Độ đục lớp nền (alpha)</span></span><span class="so" id="gt-alpha">0,58</span></span>
+            <input type="range" id="keo-alpha" min="0.15" max="0.98" step="0.01" value="0.58">
+          </label>
+          <label class="o-keo">
+            <span class="o-keo-dau"><span><span data-en>Backdrop saturation</span><span data-vi>Độ bão hoà màu (saturate)</span></span><span class="so" id="gt-sat">1,40</span></span>
+            <input type="range" id="keo-sat" min="0.8" max="2.2" step="0.05" value="1.4">
+          </label>
+          <label class="o-keo">
+            <span class="o-keo-dau"><span><span data-en>Top rim highlight</span><span data-vi>Viền sáng cạnh trên</span></span><span class="so" id="gt-top">0,72</span></span>
+            <input type="range" id="keo-top" min="0" max="1" step="0.02" value="0.72">
+          </label>
+          <label class="o-keo">
+            <span class="o-keo-dau"><span><span data-en>Base border opacity</span><span data-vi>Viền tối quanh hộp</span></span><span class="so" id="gt-edge">0,14</span></span>
+            <input type="range" id="keo-edge" min="0" max="0.4" step="0.02" value="0.14">
+          </label>
+        </div>
+
+        <div class="khung-ma-dau">
+          <strong><span data-en>Live CSS</span><span data-vi>Dòng CSS đang áp dụng</span></strong>
+          <button type="button" id="chep-css"><span data-en>Copy CSS</span><span data-vi>Chép CSS</span></button>
+        </div>
+        <pre><code id="ma-song"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="san" aria-labelledby="muc-loi">
+    <h2 id="muc-loi"><span data-en>2. Spot the 7 flaws in the ugly version</span><span data-vi>2. Tìm 7 lỗi trên phiên bản xấu</span></h2>
+    <p class="phu"><span data-en>Click directly on any part of the interface below that feels broken or expensive. Use Hint if you get stuck.</span><span data-vi>Bấm thẳng vào chỗ bạn thấy sai hoặc tốn công vẽ trong giao diện bên dưới. Dùng nút Gợi ý để khoanh vùng khi bí.</span></p>
+
+    <div class="hang-nut">
+      <span class="ket" id="dem-loi" style="margin:0">0 / 7</span>
+      <button type="button" id="goi-y-loi"><span data-en>Hint</span><span data-vi>Gợi ý</span></button>
+      <button type="button" id="lam-lai-loi"><span data-en>Reset</span><span data-vi>Làm lại</span></button>
+    </div>
+
+    <div class="ket luu-y" id="thong-bao-loi" hidden></div>
+
+    <div class="xau-khung" data-xau>
+      <iframe id="khung-xau" src="ttg-3-3-vien-kinh-mo/xau.html" title="Phiên bản xấu để tìm 7 lỗi"></iframe>
+    </div>
+
+    <ul class="ds-loi" id="ds-loi"></ul>
+  </section>
+
+  <section class="san" aria-labelledby="muc-cham">
+    <h2 id="muc-cham"><span data-en>3. Grade your own code and compare overlay</span><span data-vi>3. Tự chấm mã của bạn và chồng hình so với mẫu</span></h2>
+    <p class="phu"><span data-en>Paste your HTML and CSS below (or paste the entire HTML file into the HTML box). Your code runs inside a script-free sandboxed iframe and is measured directly with getComputedStyle and getBoundingClientRect.</span><span data-vi>Dán phần HTML và CSS của bạn vào hai ô dưới (hoặc dán trọn tệp HTML vào ô HTML). Mã chạy trong khung cách ly không chạy script và được đo thật bằng getComputedStyle và getBoundingClientRect.</span></p>
+
+    <div class="hang-nut">
+      <button type="button" class="chinh" id="nut-cham"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+      <button type="button" id="dan-loi-giai"><span data-en>Load model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+      <button type="button" id="dan-ban-xau"><span data-en>Load ugly version</span><span data-vi>Dán bản xấu</span></button>
+    </div>
+
+    <div class="hai">
+      <label class="o-keo">
+        <span><span data-en>HTML (body or full file)</span><span data-vi>HTML (phần body hoặc trọn tệp)</span></span>
+        <textarea class="o-dan" id="ma-html" spellcheck="false" placeholder="&lt;div class=&quot;stage&quot;&gt;...&lt;/div&gt;"></textarea>
+      </label>
+      <label class="o-keo">
+        <span><span data-en>CSS</span><span data-vi>CSS</span></span>
+        <textarea class="o-dan" id="ma-css" spellcheck="false" placeholder=".glass-card { ... }"></textarea>
+      </label>
+    </div>
+
+    <div class="ket" id="tong-diem" hidden></div>
+    <ul class="ds-cham" id="ds-cham"></ul>
+
+    <h3><span data-en>Overlay against the model</span><span data-vi>Chồng hình bản của bạn lên mẫu</span></h3>
+    <div class="hang-nut">
+      <label class="o-keo" style="min-width:220px;flex:1">
+        <span class="o-keo-dau"><span><span data-en>Your build opacity</span><span data-vi>Độ rõ bản của bạn</span></span><span class="so" id="gt-chong">50 %</span></span>
+        <input type="range" id="keo-chong" min="0" max="100" step="5" value="50">
+      </label>
+      <button type="button" id="chong-0">0 %</button>
+      <button type="button" id="chong-50">50 %</button>
+      <button type="button" id="chong-100">100 %</button>
+    </div>
+
+    <div class="khung-chong-boc">
+      <iframe id="khung-mau" src="ttg-3-3-vien-kinh-mo/mau.html" title="Mẫu chuẩn"></iframe>
+      <iframe id="khung-chong" sandbox="allow-same-origin" title="Bản của bạn chồng lên mẫu" style="opacity:0.5"></iframe>
+    </div>
+  </section>
+
+  <iframe id="khung-cham" class="khung-an" sandbox="allow-same-origin" title="Khung đo ẩn"></iframe>
+</main>
+
+<script>
+(() => {
+  const SLUG = 'ttg-3-3-vien-kinh-mo';
+  const MAU = { blur: 16, alpha: 0.58, sat: 1.4, top: 0.72, edge: 0.14 };
+  let cheDo = 'kinh';
+
+  const fmt = (n, d = 2) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+  const fmtInt = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, UX.lang === 'vi' ? '.' : ',');
+
+  const kBlur = UX.$('#keo-blur');
+  const kAlpha = UX.$('#keo-alpha');
+  const kSat = UX.$('#keo-sat');
+  const kTop = UX.$('#keo-top');
+  const kEdge = UX.$('#keo-edge');
+  const theThu = UX.$('#the-thu');
+  const maSong = UX.$('#ma-song');
+
+  const isDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
+  const lum = ([r, g, b]) => {
+    const f = (v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const contrast = (c1, c2) => {
+    const l1 = lum(c1), l2 = lum(c2);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  };
+  const blend = (fg, bg, a) => fg.map((v, i) => v * a + bg[i] * (1 - a));
+
+  const capNhatKeo = () => {
+    const b = Number(kBlur.value);
+    const a = Number(kAlpha.value);
+    const s = Number(kSat.value);
+    const t = Number(kTop.value);
+    const e = Number(kEdge.value);
+
+    UX.$('#gt-blur').textContent = `${fmtInt(b)} px`;
+    UX.$('#gt-alpha').textContent = fmt(a, 2);
+    UX.$('#gt-sat').textContent = fmt(s, 2);
+    UX.$('#gt-top').textContent = fmt(t, 2);
+    UX.$('#gt-edge').textContent = fmt(e, 2);
+
+    const dark = isDark();
+    const surf = dark ? [20, 30, 34] : [252, 249, 243];
+    const edgeRgb = dark ? [190, 215, 206] : [29, 49, 41];
+    const hiRgb = dark ? [145, 174, 166] : [255, 255, 255];
+    const shRgb = dark ? [4, 9, 11] : [24, 41, 34];
+
+    theThu.style.background = `rgb(${surf.join(' ')} / ${a.toFixed(2)})`;
+    theThu.style.border = `1px solid rgb(${edgeRgb.join(' ')} / ${e.toFixed(2)})`;
+    theThu.style.borderTopColor = `rgb(${hiRgb.join(' ')} / ${t.toFixed(2)})`;
+    theThu.style.borderLeftColor = `rgb(${hiRgb.join(' ')} / ${(t * 0.5).toFixed(2)})`;
+
+    const insetAlpha = (t * 0.76).toFixed(2);
+    if (b > 0) {
+      const bf = `blur(${b}px) saturate(${s.toFixed(2)})`;
+      theThu.style.webkitBackdropFilter = bf;
+      theThu.style.backdropFilter = bf;
+      theThu.style.boxShadow = `inset 0 1px 0 rgb(${hiRgb.join(' ')} / ${insetAlpha}), 0 14px 32px rgb(${shRgb.join(' ')} / 0.14)`;
+    } else {
+      theThu.style.webkitBackdropFilter = 'none';
+      theThu.style.backdropFilter = 'none';
+      const sheen = cheDo === 'nhe' ? `, inset 0 18px 24px -18px rgb(${hiRgb.join(' ')} / 0.40)` : '';
+      theThu.style.boxShadow = `inset 0 1px 0 rgb(${hiRgb.join(' ')} / ${insetAlpha})${sheen}, 0 10px 26px rgb(${shRgb.join(' ')} / 0.10)`;
+    }
+
+    const shadowLines = b > 0
+      ? [
+          `  box-shadow:`,
+          `    inset 0 1px 0 rgb(var(--highlight-rgb) / ${insetAlpha}),`,
+          `    0 14px 32px rgb(var(--shadow-rgb) / 0.14);`
+        ]
+      : [
+          `  box-shadow:`,
+          `    inset 0 1px 0 rgb(var(--highlight-rgb) / ${insetAlpha}),`,
+          cheDo === 'nhe' ? `    inset 0 18px 24px -18px rgb(var(--highlight-rgb) / 0.40),` : null,
+          `    0 10px 26px rgb(var(--shadow-rgb) / 0.10);`
+        ].filter(Boolean);
+
+    const lines = [
+      `.glass-card {`,
+      `  background: rgb(var(--surface-rgb) / ${a.toFixed(2)});`,
+      b > 0 ? `  -webkit-backdrop-filter: blur(${b}px) saturate(${s.toFixed(2)});` : `  backdrop-filter: none;`,
+      b > 0 ? `  backdrop-filter: blur(${b}px) saturate(${s.toFixed(2)});` : null,
+      `  border: 1px solid rgb(var(--edge-rgb) / ${e.toFixed(2)});`,
+      `  border-top-color: rgb(var(--highlight-rgb) / ${t.toFixed(2)});`,
+      `  border-left-color: rgb(var(--highlight-rgb) / ${(t * 0.5).toFixed(2)});`,
+      ...shadowLines,
+      `}`
+    ].filter(Boolean);
+    maSong.textContent = lines.join('\n');
+
+    const worstBg = dark ? [198, 139, 70] : [59, 94, 77];
+    const mutedInk = dark ? [189, 208, 200] : [45, 64, 55];
+    const blended = blend(surf, worstBg, a);
+    const cr = contrast(mutedInk, blended);
+
+    const baoTP = UX.$('#bao-tuong-phan');
+    baoTP.className = cr >= 4.5 ? 'ket' : 'ket hong';
+    baoTP.textContent = UX.t(
+      `Worst-case body text contrast: ${fmt(cr, 2)}:1 (${cr >= 4.5 ? 'passes AA' : 'fails AA below 4.5:1'}). ${b === 0 ? 'Backdrop blur: off (zero backdrop reads).' : `Backdrop blur: ${fmtInt(b)} px (larger radius costs more when scrolling; measure in DevTools Performance).`}`,
+      `Tương phản chữ mô tả ở vùng nền gắt nhất: ${fmt(cr, 2)} lần (${cr >= 4.5 ? 'đạt chuẩn AA' : 'dưới chuẩn AA 4,5 lần'}). ${b === 0 ? 'Làm nhòe nền: tắt (không đọc lại nền).' : `Bán kính nhòe: ${fmtInt(b)} px (bán kính lớn hơn tốn công hơn khi cuộn; kiểm chứng bằng tab Performance).`}`
+    );
+
+    const lech = [];
+    if (b !== MAU.blur) lech.push(UX.t(`blur ${b > MAU.blur ? '+' : ''}${b - MAU.blur} px`, `blur ${b > MAU.blur ? '+' : ''}${b - MAU.blur} px`));
+    if (Math.abs(a - MAU.alpha) > 0.005) lech.push(UX.t(`opacity ${a > MAU.alpha ? '+' : ''}${fmt(a - MAU.alpha, 2)}`, `độ đục ${a > MAU.alpha ? '+' : ''}${fmt(a - MAU.alpha, 2)}`));
+    if (Math.abs(s - MAU.sat) > 0.01) lech.push(UX.t(`saturate ${s > MAU.sat ? '+' : ''}${fmt(s - MAU.sat, 2)}`, `bão hoà ${s > MAU.sat ? '+' : ''}${fmt(s - MAU.sat, 2)}`));
+    if (Math.abs(t - MAU.top) > 0.005) lech.push(UX.t(`top rim ${t > MAU.top ? '+' : ''}${fmt(t - MAU.top, 2)}`, `viền trên ${t > MAU.top ? '+' : ''}${fmt(t - MAU.top, 2)}`));
+    if (Math.abs(e - MAU.edge) > 0.005) lech.push(UX.t(`base border ${e > MAU.edge ? '+' : ''}${fmt(e - MAU.edge, 2)}`, `viền chung ${e > MAU.edge ? '+' : ''}${fmt(e - MAU.edge, 2)}`));
+
+    const baoLech = UX.$('#bao-lech');
+    baoLech.className = lech.length ? 'ket luu-y' : 'ket';
+    baoLech.textContent = lech.length
+      ? UX.t(`Diff from model: ${lech.join(', ')}.`, `Đang lệch so với mẫu: ${lech.join(', ')}.`)
+      : UX.t('Matches the model values exactly.', 'Đang khớp hoàn toàn với thông số của mẫu.');
+  };
+
+  const datCheDo = (m) => {
+    cheDo = m;
+    UX.$('#che-do-kinh').setAttribute('aria-pressed', String(m === 'kinh'));
+    UX.$('#che-do-nhe').setAttribute('aria-pressed', String(m === 'nhe'));
+    UX.$('#che-do-du-phong').setAttribute('aria-pressed', String(m === 'du-phong'));
+    if (m === 'kinh') {
+      kBlur.value = MAU.blur; kAlpha.value = MAU.alpha; kSat.value = MAU.sat; kTop.value = MAU.top; kEdge.value = MAU.edge;
+    } else if (m === 'nhe') {
+      kBlur.value = 0; kAlpha.value = 0.92; kSat.value = 1; kTop.value = 0.72; kEdge.value = 0.14;
+    } else {
+      kBlur.value = 0; kAlpha.value = 0.90; kSat.value = 1; kTop.value = 0.72; kEdge.value = 0.14;
+    }
+    capNhatKeo();
+  };
+
+  [kBlur, kAlpha, kSat, kTop, kEdge].forEach((el) => el.addEventListener('input', capNhatKeo));
+  UX.$('#che-do-kinh').addEventListener('click', () => datCheDo('kinh'));
+  UX.$('#che-do-nhe').addEventListener('click', () => datCheDo('nhe'));
+  UX.$('#che-do-du-phong').addEventListener('click', () => datCheDo('du-phong'));
+  UX.$('#ve-mau').addEventListener('click', () => datCheDo('kinh'));
+
+  UX.$('#cuon-thu').addEventListener('click', (ev) => {
+    const b = ev.currentTarget;
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(on));
+    UX.$('#san-kinh').classList.toggle('dang-cuon', on);
+  });
+
+  UX.$('#chep-css').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(maSong.textContent);
+      const b = UX.$('#chep-css');
+      const old = b.innerHTML;
+      b.textContent = UX.t('Copied', 'Đã chép');
+      setTimeout(() => { b.innerHTML = old; }, 1200);
+    } catch {}
+  });
+
+  /* Section 2: Spot the 7 flaws */
+  const LOI = {
+    1: {
+      ten: ['Bloated sticky bar with heavy 34 px blur', 'Thanh dính quá dày và làm nhòe tới 34 px'],
+      viSao: ['Covers 92 px of height and forces the browser to recompute a heavy 34 px blur on every scroll frame.', 'Cao tới 92 px, chiếm nhiều diện tích màn hình và bắt trình duyệt tính lại lớp nhòe nặng 34 px ở mỗi khung hình khi cuộn.'],
+      sua: ['Shrink padding so the bar stays compact (58 px on desktop, 54 px on phone), raise opacity to 0.72, and lower blur to 10 px.', 'Thu gọn đệm để thanh cao gọn (58 px ở máy tính, 54 px ở điện thoại), tăng độ đục lên 0,72 và hạ bán kính nhòe xuống 10 px.'],
+      vung: ['Look at the sticky top navigation bar.', 'Hãy nhìn thanh điều hướng dính ở trên cùng.']
+    },
+    2: {
+      ten: ['Over-transparent glass and flat uniform border', 'Nền kính quá trong và viền phẳng đều bốn cạnh'],
+      viSao: ['At 0.16 opacity with 3 px blur, the dark hills cut right through the text, and a 2 px uniform border flattens the glass.', 'Độ đục 0,16 kèm làm nhòe 3 px khiến rặng đồi tối cắt thẳng qua chữ, còn viền 2 px đều bốn cạnh làm tấm kính mất độ dày.'],
+      sua: ['Raise glass fill to 0.58 with blur(16px) saturate(1.4), use a 1 px quiet border, and brighten the top and left edges.', 'Nâng độ đục lên 0,58 cùng blur(16px) saturate(1.4), đổi viền chung về 1 px dịu và làm sáng cạnh trên cùng cạnh trái.'],
+      vung: ['Look at the main player card surface and its outer border.', 'Hãy nhìn bề mặt và đường viền ngoài của thẻ chính "Mưa hiên nhà gỗ".']
+    },
+    3: {
+      ten: ['Low-contrast description text over translucent glass', 'Chữ mô tả quá nhạt trên nền kính mờ'],
+      viSao: ['Muted grey #7d8983 drops to 1.36:1 over the dark hill, failing WCAG AA readability.', 'Màu xám nhạt #7d8983 trên nền đồi tối chỉ còn tương phản 1,36 lần, không đạt chuẩn đọc AA.'],
+      sua: ['Use the dark theme ink token (--ink-muted) and keep glass opacity at 0.58 or higher.', 'Dùng màu chữ phụ đủ đậm (--ink-muted) và giữ độ đục lớp kính từ 0,58 trở lên.'],
+      vung: ['Read the short paragraph right beneath the main song title.', 'Hãy đọc đoạn mô tả ngắn ngay dưới tiêu đề "Mưa hiên nhà gỗ".']
+    },
+    4: {
+      ten: ['Nested backdrop-filter inside a glass card', 'Lồng thêm một lớp backdrop-filter bên trong thẻ kính'],
+      viSao: ['Stacking a second blur(18px) and border on the inner progress box forces extra backdrop reads and clutters the card.', 'Đặt thêm blur(18px) và viền lên khung tiến độ bên trong khiến máy phải làm nhòe chồng lớp mà thẻ trông rối hộp.'],
+      sua: ['Remove the inner backdrop-filter and border, and use a quiet recessed tint (--recess-bg).', 'Gỡ backdrop-filter và viền ở khung tiến độ, đổi sang nền chìm nhẹ (--recess-bg).'],
+      vung: ['Look at the progress bar container inside the main player card.', 'Hãy nhìn khung thanh tiến độ nằm bên trong thẻ chính.']
+    },
+    5: {
+      ten: ['Undersized play button with muddy black shadow and no focus ring', 'Nút phát quá nhỏ, bóng đen đặc và mất vòng chọn bàn phím'],
+      viSao: ['At 34 px it misses the 44 px tap target, the heavy black shadow looks dirty on glass, and outline: none breaks keyboard access.', 'Cỡ 34 px hụt chuẩn vùng bấm 44 px, bóng đen đặc trông bẩn trên mặt kính và outline: none làm mất dấu khi bấm phím Tab.'],
+      sua: ['Size the button to 48 px, drop the dark shadow, and keep a clear :focus-visible outline.', 'Đặt nút cỡ 48 px, bỏ bóng đen nặng và giữ vòng :focus-visible rõ ràng.'],
+      vung: ['Look closely at the round pause button below the progress bar.', 'Hãy nhìn kỹ nút tạm dừng hình tròn ngay dưới thanh tiến độ.']
+    },
+    6: {
+      ten: ['Expensive 26 px blur wasted on the secondary list card', 'Gắn lớp làm nhòe 26 px tốn kém cho cả thẻ danh sách phụ'],
+      viSao: ['Blurring a second large panel adds GPU work for little visual gain and makes the whole screen muddy.', 'Làm nhòe thêm một mảng lớn thứ hai khiến máy phải đọc lại nền nhiều hơn trong khi chữ danh sách cần rõ và tĩnh.'],
+      sua: ['Remove backdrop-filter on .lite-card and use a 0.92 surface fill with a directional top rim (plus a soft inner top sheen in dark mode).', 'Bỏ backdrop-filter trên .lite-card, thay bằng nền đục 0,92 kèm viền sáng cạnh trên (và vệt sáng dịu mép trên ở nền tối).'],
+      vung: ['Look at the "Phát tiếp theo" playlist card on the right.', 'Hãy nhìn thẻ danh sách "Phát tiếp theo" ở bên phải.']
+    },
+    7: {
+      ten: ['Cramped row padding and thick harsh divider border', 'Hàng danh sách sát mép và viền dày thô'],
+      viSao: ['3 px padding leaves the long Vietnamese title touching a harsh 2 px border.', 'Khoảng đệm 3 px khiến dòng tiêu đề tiếng Việt dính sát vào đường viền dày 2 px trông như bảng tính thô.'],
+      sua: ['Give every row 10 px by 12 px padding, soft 11 px corners, and a quiet recessed background with no heavy border.', 'Cho mỗi hàng đệm 10 px và 12 px, bo góc 11 px và nền chìm nhẹ thay vì đóng khung viền đậm.'],
+      vung: ['Look closely at the middle item inside the "Phát tiếp theo" list.', 'Hãy nhìn kỹ mục ở giữa trong danh sách "Phát tiếp theo".']
+    }
+  };
+
+  const timThay = new Set();
+  const khungXau = UX.$('#khung-xau');
+
+  const veDsLoi = () => {
+    const n = timThay.size;
+    UX.$('#dem-loi').textContent = `${n} / 7`;
+    const ul = UX.$('#ds-loi');
+    ul.innerHTML = '';
+    [...timThay].sort((a, b) => a - b).forEach((id) => {
+      const d = LOI[id];
+      const li = document.createElement('li');
+      const idx = UX.lang === 'vi' ? 1 : 0;
+      li.innerHTML = `<strong>#${id} — ${d.ten[idx]}</strong><br>${d.viSao[idx]}<br><em>${UX.t('Fix:', 'Cách sửa:')}</em> ${d.sua[idx]}`;
+      ul.appendChild(li);
+    });
+  };
+
+  const ganSuKienXau = () => {
+    let doc;
+    try { doc = khungXau.contentDocument; } catch { return; }
+    if (!doc || !doc.head) return;
+    if (!doc.getElementById('style-tim-loi')) {
+      const st = doc.createElement('style');
+      st.id = 'style-tim-loi';
+      st.textContent = `[data-loi]{cursor:pointer!important}[data-loi]:hover{outline:2px dashed #0f6e56;outline-offset:2px}[data-loi].da-tim{outline:3px solid #0f6e56!important;outline-offset:2px}[data-loi].goi-y{outline:3px dashed #a33b1f!important;outline-offset:3px}`;
+      doc.head.appendChild(st);
+    }
+    doc.body.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      const el = ev.target.closest('[data-loi]');
+      if (!el) return;
+      const id = Number(el.getAttribute('data-loi'));
+      timThay.add(id);
+      el.classList.remove('goi-y');
+      el.classList.add('da-tim');
+      const d = LOI[id];
+      const idx = UX.lang === 'vi' ? 1 : 0;
+      const tb = UX.$('#thong-bao-loi');
+      tb.hidden = false;
+      tb.className = 'ket';
+      tb.textContent = `#${id}: ${d.ten[idx]} — ${d.sua[idx]}`;
+      veDsLoi();
+    });
+  };
+
+  khungXau.addEventListener('load', ganSuKienXau);
+
+  UX.$('#goi-y-loi').addEventListener('click', () => {
+    const chua = [1, 2, 3, 4, 5, 6, 7].find((i) => !timThay.has(i));
+    const tb = UX.$('#thong-bao-loi');
+    tb.hidden = false;
+    if (!chua) {
+      tb.className = 'ket';
+      tb.textContent = UX.t('You found all 7 flaws.', 'Bạn đã tìm đủ cả 7 lỗi.');
+      return;
+    }
+    tb.className = 'ket luu-y';
+    tb.textContent = LOI[chua].vung[UX.lang === 'vi' ? 1 : 0];
+    try {
+      const doc = khungXau.contentDocument;
+      doc.querySelectorAll('.goi-y').forEach((n) => n.classList.remove('goi-y'));
+      const el = doc.querySelector(`[data-loi="${chua}"]`);
+      if (el) { el.classList.add('goi-y'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    } catch {}
+  });
+
+  UX.$('#lam-lai-loi').addEventListener('click', () => {
+    timThay.clear();
+    UX.$('#thong-bao-loi').hidden = true;
+    try {
+      const doc = khungXau.contentDocument;
+      doc.querySelectorAll('.da-tim,.goi-y').forEach((n) => n.classList.remove('da-tim', 'goi-y'));
+    } catch {}
+    veDsLoi();
+  });
+
+  /* Section 3: Self-grader and visual overlay */
+  const oHtml = UX.$('#ma-html');
+  const oCss = UX.$('#ma-css');
+  const khungCham = UX.$('#khung-cham');
+  const khungChong = UX.$('#khung-chong');
+  let ketQuaCuoi = null;
+
+  const tachTep = (src) => {
+    const st = [...src.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n').trim();
+    const bd = (src.match(/<body[^>]*>([\s\S]*?)<\/body>/i) ?? [])[1]?.trim() ?? src.trim();
+    return { html: bd, css: st };
+  };
+
+  const ghepSrcdoc = (html, css) => `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body>${html}</body></html>`;
+
+  const parseRgba = (str) => {
+    if (!str || str === 'transparent' || str === 'none') return { r: 0, g: 0, b: 0, a: 0 };
+    const m = str.match(/rgba?\(\s*([\d.]+)(%?)[,\s]+([\d.]+)(%?)[,\s]+([\d.]+)(%?)(?:[,/\s]+([\d.]+)(%?))?\s*\)/i);
+    if (m) {
+      const r = m[2] ? Number(m[1]) * 2.55 : Number(m[1]);
+      const g = m[4] ? Number(m[3]) * 2.55 : Number(m[3]);
+      const b = m[6] ? Number(m[5]) * 2.55 : Number(m[5]);
+      const a = m[7] === undefined ? 1 : (m[8] ? Number(m[7]) / 100 : Number(m[7]));
+      return { r, g, b, a };
+    }
+    try {
+      const cv = document.createElement('canvas');
+      cv.width = 1;
+      cv.height = 1;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = str;
+      ctx.fillRect(0, 0, 1, 1);
+      const p = ctx.getImageData(0, 0, 1, 1).data;
+      return { r: p[0], g: p[1], b: p[2], a: p[3] / 255 };
+    } catch {
+      return { r: 0, g: 0, b: 0, a: 0 };
+    }
+  };
+
+  const resolveBgColor = (d, w, rawVal) => {
+    if (!rawVal) return { r: 0, g: 0, b: 0, a: 0 };
+    const probe = d.createElement('div');
+    probe.style.display = 'none';
+    probe.style.background = rawVal;
+    d.body.appendChild(probe);
+    const comp = w.getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return parseRgba(comp);
+  };
+
+  const inspectCssom = (d, w, card, bar) => {
+    const out = {
+      cardFbRaw: '',
+      barFbRaw: '',
+      cardSupBlur: false,
+      barSupBlur: false,
+      rtCardNoBlur: false,
+      rtBarNoBlur: false,
+      rtCardBgRaw: '',
+      rtBarBgRaw: ''
+    };
+    const matchEl = (el, sel) => {
+      try { return el.matches(sel); } catch { return false; }
+    };
+    const walk = (rules, ctx) => {
+      for (const rule of [...rules]) {
+        if (w.CSSSupportsRule && rule instanceof w.CSSSupportsRule) {
+          const isBfSup = /backdrop-filter/i.test(rule.conditionText || '');
+          walk(rule.cssRules, { ...ctx, inSupports: ctx.inSupports || isBfSup });
+        } else if (w.CSSMediaRule && rule instanceof w.CSSMediaRule) {
+          const isRt = /prefers-reduced-transparency\s*:\s*reduce/i.test(rule.conditionText || '');
+          walk(rule.cssRules, { ...ctx, inMedia: true, inRt: ctx.inRt || isRt });
+        } else if (w.CSSStyleRule && rule instanceof w.CSSStyleRule) {
+          const sel = rule.selectorText || '';
+          const isCard = matchEl(card, sel);
+          const isBar = matchEl(bar, sel);
+          if (!isCard && !isBar) continue;
+          const bgRaw = (rule.style.getPropertyValue('background-color') || rule.style.getPropertyValue('background') || '').trim();
+          const bfRaw = (rule.style.getPropertyValue('backdrop-filter') || rule.style.getPropertyValue('-webkit-backdrop-filter') || rule.style.webkitBackdropFilter || '').trim();
+
+          if (!ctx.inSupports && !ctx.inMedia) {
+            if (isCard && bgRaw) out.cardFbRaw = bgRaw;
+            if (isBar && bgRaw) out.barFbRaw = bgRaw;
+          }
+          if (ctx.inSupports && !ctx.inRt) {
+            if (isCard && bfRaw && bfRaw !== 'none') out.cardSupBlur = true;
+            if (isBar && bfRaw && bfRaw !== 'none') out.barSupBlur = true;
+          }
+          if (ctx.inRt) {
+            if (isCard) {
+              if (/\bnone\b/i.test(bfRaw)) out.rtCardNoBlur = true;
+              if (bgRaw) out.rtCardBgRaw = bgRaw;
+            }
+            if (isBar) {
+              if (/\bnone\b/i.test(bfRaw)) out.rtBarNoBlur = true;
+              if (bgRaw) out.rtBarBgRaw = bgRaw;
+            }
+          }
+        }
+      }
+    };
+    for (const sheet of [...d.styleSheets]) {
+      try { walk(sheet.cssRules, { inSupports: false, inMedia: false, inRt: false }); } catch {}
+    }
+    return out;
+  };
+
+  const collectBackdropColors = (d, w) => {
+    const colors = [];
+    const addCol = (str) => {
+      if (!str || str === 'none' || str === 'transparent') return;
+      const c = parseRgba(str);
+      if (c.a >= 0.5) colors.push([c.r, c.g, c.b]);
+    };
+    const svg = d.querySelector('.backdrop-art') || d.querySelector('svg');
+    if (svg) {
+      svg.querySelectorAll('rect, circle, ellipse, path, polygon').forEach((el) => {
+        const cs = w.getComputedStyle(el);
+        const op = parseFloat(cs.opacity);
+        if (!Number.isNaN(op) && op < 0.5) return;
+        const fill = cs.fill || el.getAttribute('fill') || '';
+        const u = fill.match(/url\(["']?#([^"')]+)["']?\)/i);
+        if (u) {
+          const grad = svg.querySelector(`#${w.CSS ? w.CSS.escape(u[1]) : u[1]}`);
+          if (grad) {
+            grad.querySelectorAll('stop').forEach((st) => addCol(w.getComputedStyle(st).stopColor));
+          }
+        } else {
+          addCol(fill);
+        }
+      });
+    }
+    addCol(w.getComputedStyle(d.body).backgroundColor);
+    if (!colors.length) colors.push(isDark() ? [198, 139, 70] : [59, 94, 77]);
+    return colors;
+  };
+
+  const parseBlur = (bf) => {
+    if (!bf || bf === 'none') return 0;
+    const m = bf.match(/blur\(([\d.]+)px\)/i);
+    return m ? Number(m[1]) : 0;
+  };
+
+  const parseSat = (bf) => {
+    if (!bf || bf === 'none') return 1;
+    const m = bf.match(/saturate\(([\d.]+)(%?)\)/i);
+    if (!m) return 1;
+    return m[2] === '%' ? Number(m[1]) / 100 : Number(m[1]);
+  };
+
+  const veKetQuaCham = () => {
+    if (!ketQuaCuoi) return;
+    const td = UX.$('#tong-diem');
+    const ul = UX.$('#ds-cham');
+    const dat = ketQuaCuoi.filter((x) => x.ok).length;
+    td.hidden = false;
+    td.className = dat === ketQuaCuoi.length ? 'ket' : 'ket luu-y';
+    td.textContent = UX.t(
+      `Passed ${dat} of ${ketQuaCuoi.length} measured checks.`,
+      `Đạt ${dat} trên ${ketQuaCuoi.length} tiêu chí đo thật.`
+    );
+    ul.innerHTML = '';
+    ketQuaCuoi.forEach((item) => {
+      const li = document.createElement('li');
+      li.className = item.ok ? '' : 'truot';
+      const idx = UX.lang === 'vi' ? 1 : 0;
+      li.innerHTML = `<strong>${item.ok ? (UX.lang === 'vi' ? 'Đạt' : 'Pass') : (UX.lang === 'vi' ? 'Chưa đạt' : 'Needs fix')} — ${item.ten[idx]}</strong><br>${item.chiTiet[idx]}`;
+      ul.appendChild(li);
+    });
+  };
+
+  const cham = () => {
+    let html = oHtml.value.trim();
+    let css = oCss.value.trim();
+    if (!css && /<style/i.test(html)) {
+      const t = tachTep(html);
+      html = t.html;
+      css = t.css;
+      oHtml.value = html;
+      oCss.value = css;
+    }
+    const docSrc = ghepSrcdoc(html, css);
+    khungChong.srcdoc = docSrc;
+    khungCham.onload = () => {
+      const d = khungCham.contentDocument;
+      const w = khungCham.contentWindow;
+      const card = d.querySelector('.glass-card');
+      const bar = d.querySelector('.glass-bar');
+      const lite = d.querySelector('.lite-card');
+      const desc = d.querySelector('.track-desc');
+      const play = d.querySelector('.btn-play');
+      const items = [];
+
+      if (!card || !bar || !lite) {
+        ketQuaCuoi = [{
+          ok: false,
+          ten: ['Required structure classes', 'Thiếu các lớp khung cần thiết'],
+          chiTiet: [
+            'Expected .glass-bar, .glass-card, and .lite-card in your HTML.',
+            'Cần giữ đủ ba lớp .glass-bar, .glass-card và .lite-card trong HTML để máy đo.'
+          ]
+        }];
+        veKetQuaCham();
+        return;
+      }
+
+      const csCard = w.getComputedStyle(card);
+      const csBar = w.getComputedStyle(bar);
+      const csLite = w.getComputedStyle(lite);
+      const om = inspectCssom(d, w, card, bar);
+
+      /* 1. Step 1: shape, shadow & opaque fallback outside @supports */
+      const rad = parseFloat(csCard.borderTopLeftRadius) || 0;
+      const hasSh = csCard.boxShadow && csCard.boxShadow !== 'none';
+      const fbAlpha = resolveBgColor(d, w, om.cardFbRaw).a;
+      const ok1 = rad >= 12 && rad <= 28 && hasSh && fbAlpha >= 0.85;
+      items.push({
+        ok: ok1,
+        ten: ['Step 1: Card radius, lift shadow, and opaque fallback fill', 'Bước 1: Bo góc thẻ, bóng nâng và nền dự phòng kín'],
+        chiTiet: [
+          `Measured radius ${fmt(rad, 0)} px (need 12–28 px), shadow ${hasSh ? 'present' : 'missing'}, fallback opacity outside @supports ${fmt(fbAlpha, 2)} (need >= 0.85). Fix in .glass-card outside @supports.`,
+          `Đo được bo góc ${fmt(rad, 0)} px (cần 12–28 px), bóng đổ ${hasSh ? 'có' : 'thiếu'}, độ đục nền dự phòng ngoài @supports ${fmt(fbAlpha, 2)} (cần từ 0,85). Sửa ở .glass-card ngoài khối @supports.`
+        ]
+      });
+
+      /* 2. Steps 2 & 3: Frosted glass layers on .glass-card gated inside @supports */
+      const bfCard = csCard.backdropFilter && csCard.backdropFilter !== 'none' ? csCard.backdropFilter : csCard.webkitBackdropFilter;
+      const blurCard = parseBlur(bfCard);
+      const satCard = parseSat(bfCard);
+      const bgCard = parseRgba(csCard.backgroundColor);
+      const ok2 = om.cardSupBlur && blurCard >= 8 && blurCard <= 24 && satCard >= 1.1 && satCard <= 1.8 && bgCard.a >= 0.52 && bgCard.a <= 0.75;
+      items.push({
+        ok: ok2,
+        ten: ['Steps 2 & 3: Frosted glass inside @supports on .glass-card', 'Bước 2 và 3: Lớp kính mờ đặt trong @supports trên .glass-card'],
+        chiTiet: [
+          `Measured @supports rule for .glass-card: ${om.cardSupBlur ? 'found' : 'missing'}, blur ${fmt(blurCard, 0)} px (need 8–24 px), saturate ${fmt(satCard, 2)} (need 1.10–1.80), opacity ${fmt(bgCard.a, 2)} (need 0.52–0.75). Fix inside @supports for .glass-card.`,
+          `Đo được khối @supports cho .glass-card: ${om.cardSupBlur ? 'có' : 'thiếu'}, làm nhòe ${fmt(blurCard, 0)} px (cần 8–24 px), bão hoà ${fmt(satCard, 2)} (cần 1,10–1,80), độ đục ${fmt(bgCard.a, 2)} (cần 0,52–0,75). Sửa trong khối @supports của .glass-card.`
+        ]
+      });
+
+      /* 3. Step 4: Directional lit border (top, left, bottom) and inner top highlight */
+      const btW = parseFloat(csCard.borderTopWidth) || 0;
+      const btCol = parseRgba(csCard.borderTopColor);
+      const blCol = parseRgba(csCard.borderLeftColor);
+      const bbCol = parseRgba(csCard.borderBottomColor);
+      const topScore = lum([btCol.r, btCol.g, btCol.b]) * btCol.a;
+      const leftScore = lum([blCol.r, blCol.g, blCol.b]) * blCol.a;
+      const botScore = lum([bbCol.r, bbCol.g, bbCol.b]) * bbCol.a;
+      const topBright = topScore > botScore + 0.08;
+      const leftBright = leftScore > botScore + 0.02 && topScore > leftScore + 0.02;
+      const hasInset = /\binset\b/i.test(csCard.boxShadow);
+      const ok3 = btW >= 1 && btW <= 2 && topBright && leftBright && hasInset;
+      items.push({
+        ok: ok3,
+        ten: ['Step 4: One-sided lit border (top and left) and inner highlight', 'Bước 4: Viền sáng một phía (cạnh trên, cạnh trái) và vệt inset'],
+        chiTiet: [
+          `Measured top border ${fmt(btW, 1)} px (need 1–2 px), top brighter than bottom: ${topBright ? 'yes' : 'no'}, left between top and bottom: ${leftBright ? 'yes' : 'no'}, inset highlight: ${hasInset ? 'present' : 'missing'}. Fix border-top-color, border-left-color, and inset box-shadow on .glass-card.`,
+          `Đo được viền trên ${fmt(btW, 1)} px (cần 1–2 px), cạnh trên sáng hơn cạnh đáy: ${topBright ? 'đúng' : 'chưa'}, cạnh trái sáng hơn đáy và dịu hơn trên: ${leftBright ? 'đúng' : 'chưa'}, vệt inset: ${hasInset ? 'có' : 'thiếu'}. Sửa border-top-color, border-left-color và inset box-shadow trên .glass-card.`
+        ]
+      });
+
+      /* 4. Step 5: Compact sticky bar, fallback, tighter blur, and prefers-reduced-transparency */
+      const barH = bar.getBoundingClientRect().height;
+      const bfBar = csBar.backdropFilter && csBar.backdropFilter !== 'none' ? csBar.backdropFilter : csBar.webkitBackdropFilter;
+      const blurBar = parseBlur(bfBar);
+      const bgBar = parseRgba(csBar.backgroundColor);
+      const barFbAlpha = resolveBgColor(d, w, om.barFbRaw).a;
+      const rtCardAlpha = resolveBgColor(d, w, om.rtCardBgRaw).a;
+      const rtBarAlpha = resolveBgColor(d, w, om.rtBarBgRaw).a;
+      const hasReducedTrans = om.rtCardNoBlur && om.rtBarNoBlur && rtCardAlpha >= 0.85 && rtBarAlpha >= 0.85;
+      const ok4 = barH <= 76 && barFbAlpha >= 0.85 && om.barSupBlur && blurBar >= 4 && blurBar <= 16 && (blurCard === 0 || blurBar <= blurCard) && bgBar.a >= 0.60 && bgBar.a <= 0.85 && hasReducedTrans;
+      items.push({
+        ok: ok4,
+        ten: ['Step 5: Compact sticky bar, fallback, tighter blur, and reduced-transparency', 'Bước 5: Thanh dính gọn, nền dự phòng, nhòe tiết kiệm và reduced-transparency'],
+        chiTiet: [
+          `Measured bar height ${fmt(barH, 0)} px (need <= 76 px), fallback ${fmt(barFbAlpha, 2)} (need >= 0.85), @supports blur ${om.barSupBlur ? fmt(blurBar, 0) + ' px' : 'missing'} (need 4–16 px and <= card blur), opacity ${fmt(bgBar.a, 2)} (need 0.60–0.85), prefers-reduced-transparency: ${hasReducedTrans ? 'found' : 'missing'}. Fix .glass-bar and the @media reduced-transparency rule.`,
+          `Đo được chiều cao thanh ${fmt(barH, 0)} px (cần <= 76 px), dự phòng ${fmt(barFbAlpha, 2)} (cần từ 0,85), nhòe trong @supports ${om.barSupBlur ? fmt(blurBar, 0) + ' px' : 'thiếu'} (cần 4–16 px và <= thẻ chính), độ đục ${fmt(bgBar.a, 2)} (cần 0,60–0,85), khối prefers-reduced-transparency: ${hasReducedTrans ? 'có' : 'thiếu'}. Sửa .glass-bar và khối @media giảm trong suốt.`
+        ]
+      });
+
+      /* 5. Step 6: Lightweight look-alike card without backdrop-filter */
+      const bfLite = csLite.backdropFilter && csLite.backdropFilter !== 'none' ? csLite.backdropFilter : (csLite.webkitBackdropFilter || 'none');
+      const blurLite = parseBlur(bfLite);
+      const bgLite = parseRgba(csLite.backgroundColor);
+      const radLite = parseFloat(csLite.borderTopLeftRadius) || 0;
+      const liteTop = csLite.borderTopColor !== csLite.borderBottomColor || /\binset\b/i.test(csLite.boxShadow);
+      const ok5 = blurLite === 0 && bgLite.a >= 0.85 && radLite >= 12 && radLite <= 28 && liteTop;
+      items.push({
+        ok: ok5,
+        ten: ['Step 6: Cheap look-alike card with zero backdrop-filter', 'Bước 6: Thẻ nhẹ thay thế không dùng backdrop-filter'],
+        chiTiet: [
+          `Measured blur ${fmt(blurLite, 0)} px (must be 0 px), opacity ${fmt(bgLite.a, 2)} (need >= 0.85), radius ${fmt(radLite, 0)} px (need 12–28 px), directional highlight ${liteTop ? 'present' : 'missing'}. Fix .lite-card.`,
+          `Đo được làm nhòe ${fmt(blurLite, 0)} px (phải là 0 px), độ đục ${fmt(bgLite.a, 2)} (cần từ 0,85), bo góc ${fmt(radLite, 0)} px (cần 12–28 px), viền sáng cạnh trên ${liteTop ? 'có' : 'thiếu'}. Sửa ở .lite-card.`
+        ]
+      });
+
+      /* 6. Readable AA text contrast measured against actual SVG backdrop colours */
+      const descCol = desc ? parseRgba(w.getComputedStyle(desc).color) : { r: 45, g: 64, b: 55, a: 1 };
+      const bgColors = collectBackdropColors(d, w);
+      let crDesc = Infinity;
+      for (const bgc of bgColors) {
+        const blendedCard = blend([bgCard.r, bgCard.g, bgCard.b], bgc, bgCard.a);
+        const c = contrast([descCol.r, descCol.g, descCol.b], blendedCard);
+        if (c < crDesc) crDesc = c;
+      }
+      const ok6 = crDesc >= 4.5;
+      items.push({
+        ok: ok6,
+        ten: ['Body text contrast on frosted glass (WCAG AA)', 'Tương phản chữ mô tả trên kính mờ đạt chuẩn AA'],
+        chiTiet: [
+          `Measured worst-case contrast against your SVG backdrop: ${fmt(crDesc, 2)}:1 (need >= 4.50:1). Raise .glass-card opacity, lighten harsh backdrop colours, or darken .track-desc text.`,
+          `Đo được tương phản thấp nhất trên cảnh SVG thật của bạn: ${fmt(crDesc, 2)} lần (cần từ 4,50 lần). Tăng độ đục .glass-card, dịu bớt màu cảnh nền hoặc chỉnh màu chữ .track-desc đậm hơn.`
+        ]
+      });
+
+      /* 7. Touch target >= 44px & no nested backdrop-filter */
+      const playRect = play ? play.getBoundingClientRect() : { width: 0, height: 0 };
+      const nestedBlur = [...card.querySelectorAll('*'), ...lite.querySelectorAll('*')].some((el) => {
+        const s = w.getComputedStyle(el);
+        return parseBlur(s.backdropFilter) > 0 || parseBlur(s.webkitBackdropFilter) > 0;
+      });
+      const ok7 = playRect.width >= 44 && playRect.height >= 44 && !nestedBlur;
+      items.push({
+        ok: ok7,
+        ten: ['44 px tap target and zero nested backdrop-filter', 'Nút bấm tối thiểu 44 px và không lồng thêm backdrop-filter bên trong'],
+        chiTiet: [
+          `Measured .btn-play ${fmt(playRect.width, 0)} x ${fmt(playRect.height, 0)} px (need >= 44 x 44 px); nested blur inside cards: ${nestedBlur ? 'found (remove it)' : 'none'}.`,
+          `Đo được nút .btn-play cỡ ${fmt(playRect.width, 0)} × ${fmt(playRect.height, 0)} px (cần tối thiểu 44 × 44 px); lớp làm nhòe lồng bên trong thẻ: ${nestedBlur ? 'có (cần gỡ bỏ)' : 'không có'}.`
+        ]
+      });
+
+      ketQuaCuoi = items;
+      veKetQuaCham();
+    };
+    khungCham.srcdoc = docSrc;
+  };
+
+  const napTep = async (ten) => {
+    try {
+      const r = await fetch(`${SLUG}/${ten}`);
+      if (!r.ok) throw new Error('fetch');
+      const txt = await r.text();
+      const t = tachTep(txt);
+      oHtml.value = t.html;
+      oCss.value = t.css;
+      cham();
+    } catch {
+      const td = UX.$('#tong-diem');
+      td.hidden = false;
+      td.className = 'ket luu-y';
+      td.textContent = UX.t(
+        `Could not fetch ${SLUG}/${ten} from this context. Open the file directly and paste its code here.`,
+        `Không đọc được tệp ${SLUG}/${ten} trong ngữ cảnh hiện tại. Hãy mở trực tiếp tệp đó rồi dán mã vào ô trên.`
+      );
+    }
+  };
+
+  UX.$('#nut-cham').addEventListener('click', cham);
+  UX.$('#dan-loi-giai').addEventListener('click', () => napTep('loi-giai.html'));
+  UX.$('#dan-ban-xau').addEventListener('click', () => napTep('xau.html'));
+
+  const kChong = UX.$('#keo-chong');
+  const datChong = (v) => {
+    kChong.value = v;
+    khungChong.style.opacity = String(v / 100);
+    UX.$('#gt-chong').textContent = `${v} %`;
+  };
+  kChong.addEventListener('input', () => datChong(Number(kChong.value)));
+  UX.$('#chong-0').addEventListener('click', () => datChong(0));
+  UX.$('#chong-50').addEventListener('click', () => datChong(50));
+  UX.$('#chong-100').addEventListener('click', () => datChong(100));
+
+  UX.khiDoiTieng(() => {
+    capNhatKeo();
+    veDsLoi();
+    veKetQuaCham();
+  });
+
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', capNhatKeo);
+  datCheDo('kinh');
+})();
+</script>
+</body>
+</html>

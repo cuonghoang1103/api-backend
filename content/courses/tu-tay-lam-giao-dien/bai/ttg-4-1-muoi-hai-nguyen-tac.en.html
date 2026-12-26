@@ -1,0 +1,548 @@
+<span class="eyebrow">Chapter 4 · Lesson 4.1</span>
+<h2>Twelve animation principles on one button</h2>
+<p class="lead">By the end of this lesson, you will build a button workbench by hand: one button expressing three distinct personalities, a quiet utility button, and a reduced-motion fallback. You will know which animation principles fit a real interface and where to stop.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before writing CSS, open the <a href="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac/mau.html" target="_blank" rel="noopener">lesson model</a> in a new tab and leave DevTools closed. Click each button on the left, press replay-all, and study the filmstrips on the right.</p>
+<p>Jot down three quick guesses on paper so we can compare them with real measurements at the end:</p>
+<ol>
+  <li>When you click replay-all, roughly how many times slower does the playful music-app button finish than the crisp warehouse button: 1.5x, a bit over 2x, or 5x?</li>
+  <li>In the playful filmstrip, about how many pixels does the button travel from its lowest dip in frame two to its highest lift in frame three: under 5 px, around 9 px, or over 20 px?</li>
+  <li>Compare the bottom-left Save Draft button with the crisp warehouse button: which one finishes faster, and by roughly how many milliseconds?</li>
+</ol>
+
+<h3>Breaking the model into layers</h3>
+<p>Two Disney animators compiled twelve principles that gave flat drawings physical weight. People click a button to finish a task rather than watch a show, so we skip theatrical tilts and heavy exaggeration. Instead, we borrow anticipation (a quick dip before the move), overshoot (rebounding slightly past rest), squash and stretch, follow-through, and timing.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Springy button body</span><span class="lz-d">Pressing dips down, widens slightly, rebounds upward, then settles into place.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Trailing arrow and echo ring</span><span class="lz-d">The arrow lags a beat behind the body while a faint ring expands and fades.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Three personalities on one shape</span><span class="lz-d">Tuning duration and travel alone adapts the same button to three brands.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Restraint and reduced motion</span><span class="lz-d">Frequent actions drop all bounce, focus rings stay sharp, and reduced motion shifts color instead.</span></div>
+</div>
+<p>Now save the <a href="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac/bat-dau.html" target="_blank" rel="noopener">starter file</a> and open it in your browser. It already includes the layout, light and dark tokens, the base button styling from Lesson 2.1, the paused filmstrips, and a short script that toggles <code>is-playing</code> on click (pausing when the tab hides and cleaning up on unload). For a quick refresher on <code>transition</code> and <code>@keyframes</code> syntax, check <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation" target="_blank" rel="noopener">Web Foundations Lesson 12.2</a>, then start typing under <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: Squash and stretch on the button body</h3>
+<p>A rigid button feels like dead plastic. After this step, hovering lifts the button slightly, and clicking dips it down, flattens it wider, and springs it up before settling. Picture a rubber ball tapping a wooden desk: it widens as it compresses to preserve its visual volume (area on screen), then stretches taller as it lifts off, called squash and stretch.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac/buoc-1.webp" width="1120" height="730" loading="lazy" alt="All five filmstrips show the button squashing low in frame two and stretching above the dashed line in frame three, while the arrow stays still"></p>
+<p><strong>Try it first</strong> for about 10 minutes. On <code>.btn</code>, set <code>--dur</code> for the playful beat and anchor <code>transform-origin</code> to the bottom edge. In <code>@keyframes btn-press</code>, use <code>scale</code> to widen and flatten on press. At the rebound mark, enter a negative <code>translateY</code> because CSS vertical coordinates point downward, so negative values lift upward.</p>
+<pre><code>.btn {
+  --dur: ___;
+  transform-origin: ___;
+  transition: transform 160ms ease-out, box-shadow 160ms ease-out, background-color 160ms ease-out;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px var(--shadow);
+}
+
+.btn.is-playing,
+.strip .btn {
+  animation: btn-press var(--dur) ease-out both;
+}
+
+@keyframes btn-press {
+  0% { transform: translateY(0) scale(1, 1); }
+  24% { transform: translateY(4px) scale(___); }
+  52% { transform: translateY(___) scale(0.95, 1.07); }
+  78% { transform: translateY(1px) scale(1.01, 0.99); }
+  100% { transform: translateY(0) scale(1, 1); }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lessons 4.2 and 5.2:</strong> <code>@keyframes</code> lists poses at percentage stops while <code>both</code> holds the start and end poses (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation" target="_blank" rel="noopener">Web Foundations 12.2</a>). <code>ease-out</code> starts quick and slows smoothly into rest (Lesson 4.2), and animating <code>transform</code> keeps rendering fast (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat" target="_blank" rel="noopener">Lesson 5.2</a>).</p></div>
+<p><strong>You got it when:</strong> frame two in every strip dips slightly wider near the dashed line, and frame three lifts clearly above the line.</p>
+<details><summary>Hint 1: a question back</summary><p>When you press a rubber eraser onto a desk, which edge stays planted on the table, and does its width shrink or widen as it gets shorter?</p></details>
+<details><summary>Hint 2: a direction</summary><p>A playful beat finishes just under half a second. Anchor the transform on the edge resting against the surface rather than the center. At squash, pair a horizontal scale above 1 with a vertical scale below 1 whose product stays near 1; at rebound, lift upward with a small negative offset.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>--dur: 440ms</code>, <code>transform-origin: center bottom</code>, <code>scale(1.08, 0.88)</code>, and <code>translateY(-5px)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>  .btn {
+    --dur: 440ms;
+    transform-origin: center bottom; /* plant feet on the surface before squashing */
+    transition: transform 160ms ease-out, box-shadow 160ms ease-out, background-color 160ms ease-out;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px var(--shadow);
+  }
+
+  .btn.is-playing,
+  .strip .btn {
+    animation: btn-press var(--dur) ease-out both;
+  }
+
+  @keyframes btn-press {
+    0% { transform: translateY(0) scale(1, 1); }
+    24% { transform: translateY(4px) scale(1.08, 0.88); } /* squash wider and flatter, ~0.95 area */
+    52% { transform: translateY(-5px) scale(0.95, 1.07); } /* stretch and overshoot past rest */
+    78% { transform: translateY(1px) scale(1.01, 0.99); } /* gentle settle */
+    100% { transform: translateY(0) scale(1, 1); }
+  }</code></pre><p>Anchoring at the bottom edge compresses the button into the surface, and 1.08 times 0.88 keeps 0.95 of the resting area so it feels solid.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>scale(1.08, 0.88)</code> to <code>scale(0.88, 0.88)</code> and click. Area drops by nearly a quarter so the button looks like it shrinks away from your cursor. Put the original values back afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: shifting a button with <code>margin-top</code> instead of <code>transform</code>.</strong> Animating <code>margin-top</code> pushes text underneath up and down on every press and forces layout recalculation. Always move with <code>transform: translateY(...)</code> so neighbors stay still.</p></div>
+
+<h3>Step 2: Follow-through on the arrow and a secondary echo ring</h3>
+<p>In real life, lighter parts keep moving briefly after the heavier body slows down. After this step, the arrow pulls back during press then glides ahead slightly behind the button, while a thin ring expands and fades. Think of a bus braking to a halt: the bus stops first while hanging hand straps swing forward a beat longer. Animators call that follow-through.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac/buoc-2.webp" width="1120" height="730" loading="lazy" alt="Filmstrips show the arrow nudging right and a translucent ring expanding around the button in frame three"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Set <code>--lag</code> on <code>.btn-icon</code> so the arrow starts slightly late. In <code>icon-follow</code>, use negative <code>translateX</code> to pull back and positive to glide forward. At the end of <code>ring-echo</code>, expand the ring with <code>scale</code> and fade it out with <code>opacity</code>.</p>
+<pre><code>.btn-icon {
+  --lag: ___;
+}
+
+.btn.is-playing .btn-icon,
+.strip .btn-icon {
+  animation: icon-follow var(--dur) ease-out var(--lag) both;
+}
+
+.btn.is-playing .btn-ring,
+.strip .btn-ring {
+  animation: ring-echo var(--dur) ease-out both;
+}
+
+@keyframes icon-follow {
+  0% { transform: translateX(0); }
+  24% { transform: translateX(___); }
+  58% { transform: translateX(___); }
+  82% { transform: translateX(-1px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes ring-echo {
+  0% { transform: scale(1); opacity: 0; }
+  24% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(___); opacity: ___; }
+}</code></pre>
+<p><strong>You got it when:</strong> frame three shows a faint outline expanding past the button border while the arrow nudges about 2 px right compared to frame one.</p>
+<details><summary>Hint 1: a question back</summary><p>If the button has already stopped before the arrow starts moving, does that read as inertia or as UI lag?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Choose a short delay so the arrow overlaps the body while it settles. Pull back slightly, then push farther forward. Scale the ring more vertically than horizontally around the rectangular button so the top and bottom edges clear the button clearly too, not just the two ends, fading into the background at the end.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>--lag: 45ms</code>, <code>translateX(-3px)</code>, <code>translateX(5px)</code>, <code>scale(1.16, 1.42)</code>, and <code>opacity: 0</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>  .btn-icon {
+    --lag: 45ms; /* ~10% behind the main button body */
+  }
+
+  .btn.is-playing .btn-icon,
+  .strip .btn-icon {
+    animation: icon-follow var(--dur) ease-out var(--lag) both;
+  }
+
+  .btn.is-playing .btn-ring,
+  .strip .btn-ring {
+    animation: ring-echo var(--dur) ease-out both;
+  }
+
+  @keyframes icon-follow {
+    0% { transform: translateX(0); }
+    24% { transform: translateX(-3px); } /* brief pullback during wind-up */
+    58% { transform: translateX(5px); } /* peaks slightly after the body */
+    82% { transform: translateX(-1px); }
+    100% { transform: translateX(0); }
+  }
+
+  @keyframes ring-echo {
+    0% { transform: scale(1); opacity: 0; }
+    24% { transform: scale(1); opacity: 0.55; }
+    100% { transform: scale(1.16, 1.42); opacity: 0; }
+  }</code></pre><p>Peaking at 58% plus a 45 ms delay keeps the arrow gliding forward right as the button settles, creating smooth inertia.</p></details>
+<p><strong>Now break it on purpose:</strong> raise <code>--lag</code> to <code>280ms</code> and click. The arrow only starts while the body is already settling back, peaks after the body has stopped, and then snaps back to rest. Return it to <code>45ms</code>.</p>
+
+<h3>Step 3: One button, three motion personalities</h3>
+<p>Right now the top three rows all bounce identically. After this step, without changing a single color or font, tuning duration and travel turns the tea shop calm and the warehouse tool crisp. It is like three people saying "Hello": a close friend waves warmly, a tea shop owner nods slowly, and a warehouse clerk gives one brisk nod and moves on.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac/buoc-3.webp" width="1120" height="730" loading="lazy" alt="The top three filmstrips now look distinct: gentle in row one, bouncy in row two, and fast with no ring in row three"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Leave the playful row untouched. On <code>.mood-calm</code>, tune <code>--dur</code> and give <code>translateY</code> a gentle lift. On <code>.mood-crisp</code>, shorten <code>--dur</code>, disable the ring <code>animation</code>, and return the middle <code>translateY</code> straight to zero.</p>
+<pre><code>.mood-calm .btn {
+  --dur: ___;
+}
+
+.mood-calm .btn.is-playing,
+.mood-calm .strip .btn {
+  animation-name: btn-calm;
+}
+
+.mood-calm .btn.is-playing .btn-icon,
+.mood-calm .strip .btn-icon {
+  --lag: 30ms;
+  animation-name: icon-calm;
+}
+
+.mood-crisp .btn {
+  --dur: ___;
+}
+
+.mood-crisp .btn.is-playing,
+.mood-crisp .strip .btn {
+  animation-name: btn-crisp;
+}
+
+.mood-crisp .btn.is-playing .btn-icon,
+.mood-crisp .strip .btn-icon {
+  --lag: 20ms;
+  animation-name: icon-crisp;
+}
+
+.mood-crisp .btn.is-playing .btn-ring,
+.mood-crisp .strip .btn-ring {
+  opacity: 0;
+  animation: ___;
+}
+
+@keyframes btn-calm {
+  0% { transform: translateY(0) scale(1); }
+  28% { transform: translateY(2px) scale(0.985); }
+  62% { transform: translateY(___) scale(1.015); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes icon-calm {
+  0% { transform: translateX(0); }
+  55% { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes btn-crisp {
+  0% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(2px) scale(0.97); }
+  55% { transform: translateY(___) scale(1); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes icon-crisp {
+  0% { transform: translateX(0); }
+  30% { transform: translateX(2px); }
+  60% { transform: translateX(0); }
+  100% { transform: translateX(0); }
+}</code></pre>
+<p><strong>You got it when:</strong> row one drifts gently around the dashed line, row two bounces highest, and row three drops the ring and sits flat by frame three.</p>
+<details><summary>Hint 1: a question back</summary><p>If a warehouse clerk clicks Confirm two hundred times a shift, should the button bounce past rest or snap back right away?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Make the calm beat gentler than playful and keep its lift subtle. Shorten the crisp beat noticeably, drop the echo ring, and avoid overshoot.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>--dur: 360ms</code>, <code>--dur: 180ms</code>, <code>animation: none</code>, <code>translateY(-2px)</code>, and <code>translateY(0)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>  .mood-calm .btn {
+    --dur: 360ms; /* calm rhythm, no rubbery squash */
+  }
+
+  .mood-calm .btn.is-playing,
+  .mood-calm .strip .btn {
+    animation-name: btn-calm;
+  }
+
+  .mood-calm .btn.is-playing .btn-icon,
+  .mood-calm .strip .btn-icon {
+    --lag: 30ms;
+    animation-name: icon-calm;
+  }
+
+  .mood-crisp .btn {
+    --dur: 180ms; /* fast utilitarian feedback, zero overshoot */
+  }
+
+  .mood-crisp .btn.is-playing,
+  .mood-crisp .strip .btn {
+    animation-name: btn-crisp;
+  }
+
+  .mood-crisp .btn.is-playing .btn-icon,
+  .mood-crisp .strip .btn-icon {
+    --lag: 20ms;
+    animation-name: icon-crisp;
+  }
+
+  .mood-crisp .btn.is-playing .btn-ring,
+  .mood-crisp .strip .btn-ring {
+    opacity: 0;
+    animation: none;
+  }
+
+  @keyframes btn-calm {
+    0% { transform: translateY(0) scale(1); }
+    28% { transform: translateY(2px) scale(0.985); }
+    62% { transform: translateY(-2px) scale(1.015); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  @keyframes icon-calm {
+    0% { transform: translateX(0); }
+    55% { transform: translateX(3px); }
+    100% { transform: translateX(0); }
+  }
+
+  @keyframes btn-crisp {
+    0% { transform: translateY(0) scale(1); }
+    25% { transform: translateY(2px) scale(0.97); }
+    55% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  @keyframes icon-crisp {
+    0% { transform: translateX(0); }
+    30% { transform: translateX(2px); }
+    60% { transform: translateX(0); }
+    100% { transform: translateX(0); }
+  }</code></pre><p>Changing timing and travel distance alone gives one identical button three completely separate personalities.</p></details>
+<p><strong>Now break it on purpose:</strong> raise <code>--dur</code> on <code>.mood-crisp .btn</code> to <code>900ms</code> and click Confirm several times. The slow drag makes the tool feel frozen. Put it back to <code>180ms</code>.</p>
+
+<h3>Step 4: Stopping before going too far on everyday buttons</h3>
+<p>The Save Draft button in the bottom-left corner still bounces and flashes a ring like a primary action. Spice lifts a main dish, but sprinkling spice into a glass of water ruins the meal. After this step, Save Draft drops its bounce and ring, keeping only a crisp hairline press.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac/buoc-4.webp" width="1120" height="730" loading="lazy" alt="The bottom-left Save Draft strip has no bounce or ring, keeping only a tiny press in frame two"></p>
+<p><strong>Try it first</strong> for about 7 minutes. On <code>.btn-quiet</code>, give <code>--dur</code> a rapid beat and cancel <code>animation</code>. Hide the ring with <code>display</code> and use <code>transform</code> for a tiny press.</p>
+<pre><code>.btn-quiet {
+  --dur: ___;
+  transition: transform var(--dur) ease-out, background-color var(--dur) ease-out;
+}
+
+.btn-quiet:hover {
+  transform: none;
+  background-color: var(--quiet-hover);
+  box-shadow: none;
+}
+
+.btn-quiet.is-playing,
+.strip .btn-quiet,
+.btn-quiet.is-playing .btn-icon,
+.strip .btn-quiet .btn-icon {
+  animation: ___;
+}
+
+.btn-quiet .btn-ring {
+  display: ___;
+}
+
+.btn-quiet:active,
+.btn-quiet.is-playing,
+.strip .f2 .btn-quiet {
+  transform: ___;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 10.3:</strong> <code>:focus-visible</code> shows the focus outline only during keyboard Tab navigation rather than mouse clicks.</p></div>
+<p><strong>You got it when:</strong> the Save Draft strip loses its ring completely, frame two dips by a single hairline, frame three rests flat on the dashed line, and pressing Tab shows a clear outline around every button.</p>
+<details><summary>Hint 1: a question back</summary><p>When someone clicks Save Draft fifty times an hour, do they want a celebration or instant quiet confirmation?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a brief transition so repeated clicks register instantly without getting in the way. Disable animations, hide the ring, and limit the press to a tiny nudge with slight scaling.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>--dur: 110ms</code>, <code>animation: none</code>, <code>display: none</code>, and <code>transform: translateY(1px) scale(0.985)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>  .btn-quiet {
+    --dur: 110ms; /* fast micro-press for frequent utility actions */
+    transition: transform var(--dur) ease-out, background-color var(--dur) ease-out;
+  }
+
+  .btn-quiet:hover {
+    transform: none;
+    background-color: var(--quiet-hover);
+    box-shadow: none;
+  }
+
+  .btn-quiet.is-playing,
+  .strip .btn-quiet,
+  .btn-quiet.is-playing .btn-icon,
+  .strip .btn-quiet .btn-icon {
+    animation: none;
+  }
+
+  .btn-quiet .btn-ring {
+    display: none;
+  }
+
+  .btn-quiet:active,
+  .btn-quiet.is-playing,
+  .strip .f2 .btn-quiet {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  .btn:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }</code></pre><p>Keeping secondary buttons quiet lets the main action stand out, while <code>:focus-visible</code> keeps keyboard focus unmistakable.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>outline</code> on <code>.btn:focus-visible</code> to <code>none</code>, take your hand off the mouse, and press Tab. You lose track of which button Enter will trigger. Restore 3 px afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: making every button on the screen bounce.</strong> When utility controls bounce and flash rings, visual hierarchy collapses and frequent clicks grow tiring. Reserve expressive motion for one primary action; Lesson 4.7 covers the full four-question check for when not to animate.</p></div>
+
+<h3>Step 5: Respecting people who prefer reduced motion</h3>
+<p>The reduced-motion box in the bottom-right corner still bounces loudly. People who get dizzy from screen movement enable Reduce Motion in their OS settings. After this step, both the preview card and the whole page under reduced motion stay level and switch to a calm color shift. Just as a crosswalk signal still switches cleanly from red to green when muted, turning off motion means switching to color feedback rather than going silent.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac/buoc-5.webp" width="1120" height="730" loading="lazy" alt="The top three rows keep their personalities while the bottom-right reduced-motion strip sits flat on the dashed line and darkens in frames two and three"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Inside <code>.is-reduced</code>, turn off <code>animation</code>, cancel hover <code>transform</code>, and shift <code>background-color</code> while active. Then fill in the <code>prefers-reduced-motion</code> condition on <code>@media</code> and repeat those three rules for the whole page (keeping <code>.btn-quiet</code> on <code>var(--quiet-hover)</code> so its dark text stays legible).</p>
+<pre><code>.is-reduced .btn.is-playing,
+.is-reduced .strip .btn,
+.is-reduced .btn.is-playing .btn-icon,
+.is-reduced .strip .btn-icon,
+.is-reduced .btn.is-playing .btn-ring,
+.is-reduced .strip .btn-ring {
+  animation: ___;
+}
+
+.is-reduced .btn:hover {
+  transform: ___;
+  box-shadow: none;
+}
+
+.is-reduced .btn.is-playing,
+.is-reduced .strip .f2 .btn,
+.is-reduced .strip .f3 .btn {
+  background-color: ___;
+}
+
+@media (prefers-reduced-motion: ___) {
+  /* Repeat the three rules above for .row and .btn, keeping .btn-quiet on var(--quiet-hover) */
+  ___
+
+  .btn {
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+}</code></pre>
+<p><strong>You got it when:</strong> all four buttons in the bottom-right strip sit level on the dashed line and frames two and three darken cleanly. Then open DevTools, open the Rendering drawer, and enable "Emulate CSS media feature prefers-reduced-motion: reduce": the top three rows sit flat too, and clicking Save Draft keeps its text crisp.</p>
+<details><summary>Hint 1: a question back</summary><p>If you remove both motion and color change when reduced motion is on, how will a user know their click worked?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Disable animations and hover movement on the preview card, and use a darker accent fill while active. Put the reduced-motion keyword in the media query, repeat those three rules for <code>.row</code> and <code>.btn</code>, and keep the utility button on its light hover background.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>animation: none</code>, <code>transform: none</code>, <code>background-color: var(--accent-active)</code>, <code>prefers-reduced-motion: reduce</code>, and inside <code>@media</code> repeat those rules plus <code>.btn-quiet:active, .btn-quiet.is-playing, .strip .f2 .btn-quiet { transform: none; background-color: var(--quiet-hover); }</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>  .is-reduced .btn.is-playing,
+  .is-reduced .strip .btn,
+  .is-reduced .btn.is-playing .btn-icon,
+  .is-reduced .strip .btn-icon,
+  .is-reduced .btn.is-playing .btn-ring,
+  .is-reduced .strip .btn-ring {
+    animation: none;
+  }
+
+  .is-reduced .btn:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .is-reduced .btn.is-playing,
+  .is-reduced .strip .f2 .btn,
+  .is-reduced .strip .f3 .btn {
+    background-color: var(--accent-active);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row .btn.is-playing,
+    .row .strip .btn,
+    .row .btn.is-playing .btn-icon,
+    .row .strip .btn-icon,
+    .row .btn.is-playing .btn-ring,
+    .row .strip .btn-ring {
+      animation: none;
+    }
+
+    .btn:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn {
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+
+    .btn.is-playing {
+      background-color: var(--accent-active);
+    }
+
+    .btn-quiet:active,
+    .btn-quiet.is-playing,
+    .strip .f2 .btn-quiet {
+      transform: none;
+      background-color: var(--quiet-hover);
+    }
+  }</code></pre><p>A 120 ms color shift keeps clicks responsive without moving a single pixel, while keeping the quiet button on a soft neutral tint preserves contrast; see <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet" target="_blank" rel="noopener">Lesson 5.6</a> for scaling effects to weaker hardware.</p></details>
+<p><strong>Now break it on purpose:</strong> remove <code>background-color: var(--accent-active)</code> from <code>.is-reduced</code> and click the button. It feels completely frozen, proving reduced motion still needs clear feedback. Put the line back afterward.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <a href="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac.html?lang=en" target="_blank" rel="noopener">
+    <span class="lc-ico">🎛</span>
+    <span class="lc-body"><span class="lc-title">Open Lab 4.1</span><span class="lc-sub">Drag parameters, hunt seven bugs, and grade your code</span></span>
+    <span class="lc-cta">Open lab</span>
+  </a>
+</div>
+<p>Now check the three guesses you wrote down at the beginning:</p>
+<ol>
+  <li>The playful button takes 440 ms versus 180 ms for the crisp warehouse button, about 2.4x slower.</li>
+  <li>The playful button dips 4 px down and lifts to minus 5 px, totaling 9 px of vertical travel.</li>
+  <li>Save Draft (110 ms) finishes 70 ms faster than the crisp warehouse button (180 ms).</li>
+</ol>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Model value</th><th>Why that number</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Anchor &amp; squash</td><td><code>center bottom</code>, <code>(1.08, 0.88)</code></td><td>Grounds the bottom edge and keeps 0.95x resting area for realistic compression.</td></tr>
+    <tr><td>Playful beat &amp; arrow</td><td><code>440ms</code>, <code>+4px</code> to <code>-5px</code>, lag <code>45ms</code></td><td>Lively under half a second, with the arrow overlapping 10% behind the body.</td></tr>
+    <tr><td>Calm personality</td><td><code>360ms</code>, <code>+2px</code> to <code>-2px</code></td><td>Drops rubbery squash and halves travel for a calm craft store.</td></tr>
+    <tr><td>Crisp personality</td><td><code>180ms</code>, <code>+2px</code> to <code>0</code>, no ring</td><td>Snaps back cleanly with zero overshoot for high-frequency order work.</td></tr>
+    <tr><td>Utility &amp; reduced mode</td><td><code>110ms</code> <code>1px</code> press; <code>120ms</code> tint</td><td>Stays out of the way on repeated clicks and preserves feedback without motion.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary><div class="out">Button area at peak squash in the model: 0.95x original area (5.0% smaller), nearly preserving visual volume.
+Button area at peak press in the ugly version: 0.71x original area (29.4% smaller), making the button look like it shrinks away.
+Icon follow-through delay: 45 ms, or 10.2% of the 440 ms playful beat; the ugly version waits 280 ms (63.6%).
+Duration across the four button roles: utility 110 ms, crisp 180 ms, calm 360 ms, playful 440 ms.
+The warehouse confirm button in the ugly version drags for 900 ms, 5x slower than the crisp version.</div></details>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac/xau.html" target="_blank" rel="noopener">ugly version</a> and give yourself five minutes to spot all seven motion bugs by clicking, hovering, and pressing Tab before opening the answers.</p>
+<details><summary>Answers: the seven mistakes in the ugly version</summary><ol>
+  <li>The playful button shrinks uniformly to 0.84 around its center, losing 29% area and retreating from the cursor.</li>
+  <li>The playful arrow lags 280 ms behind, starting only while the body is already settling back and peaking after the body has stopped.</li>
+  <li>The calm tea shop button tilts 6 degrees and leaps 13 px, clashing with its quiet brand.</li>
+  <li>The warehouse confirm button drags for 900 ms, making a work tool feel sluggish.</li>
+  <li>The tea shop button animates <code>margin-top</code>, pushing the shipping caption underneath up and down.</li>
+  <li>The Save Draft utility button still bounces and flashes a ring, competing with primary buttons.</li>
+  <li>Focus outlines are hidden with <code>outline: none</code> and <code>prefers-reduced-motion</code> is missing, so the reduced card still bounces.</li>
+</ol></details>
+
+<h3>Self-grade and overlay</h3>
+<p>Head to section 3 in <a href="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac.html?lang=en" target="_blank" rel="noopener">Lab 4.1</a>, paste your full HTML file to grade all seven criteria inside the sandbox, and drag the overlay slider against the model. Only after fixing every criterion yourself should you open the <a href="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac/loi-giai.html" target="_blank" rel="noopener">model solution</a> to compare.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (30 to 45 minutes, no AI)</strong></p>
+  <p>Turn your passing file into three fictional brands of your own and change at least three decisions to match your taste. Keep the classes <code>.btn</code>, <code>.btn-icon</code>, <code>.btn-ring</code>, <code>.mood-calm</code>, <code>.mood-playful</code>, <code>.mood-crisp</code>, and <code>.btn-quiet</code> so the grader can measure your file.</p>
+  <ul>
+    <li>Freely change the light and dark palette (keeping readable contrast), brand names, and labels.</li>
+    <li>Tune durations inside the passing ranges: crisp 120 to 220 ms (with the ring off), calm 280 to 420 ms, playful 360 to 540 ms.</li>
+    <li>Adjust playful squash (<code>scaleX</code> above 1.01, <code>scaleY</code> below 0.98), overshoot past minus 1 px, arrow delay 20 to 90 ms, and utility transition 60 to 150 ms with a 0.5 to 3 px press.</li>
+  </ul>
+  <p><strong>Done when:</strong> your custom file passes all 7 criteria, never overflows horizontally at 390 px, reads clearly in both themes, and has the three-line journal below.</p>
+</div>
+<p>Write a three-line <strong>design journal</strong>:</p>
+<ol>
+  <li>What did you choose to change?</li>
+  <li>Why did those choices fit your three new contexts?</li>
+  <li>What did you try and drop because it felt like too much?</li>
+</ol>
+<p>A realistic three-line example:</p>
+<ol>
+  <li>I switched to deep indigo, tightened playful to 390 ms with a 1.05 by 0.92 squash, and cut the crisp tool button to 140 ms.</li>
+  <li>To my eye, 390 ms feels snappier for a study notes app while keeping a friendly rebound.</li>
+  <li>I tried a 3-degree tilt on the playful button and cut it because the strip looked juvenile next to the headings.</li>
+</ol>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "How do you give buttons lively motion without making an interface feel noisy?"</p>
+<p><strong>Sample answer (30 seconds):</strong> "Flat buttons leave users unsure their click landed, while bouncy buttons everywhere grow exhausting. I borrow only principles that clarify clicks, like a bottom-anchored squash that preserves area and a 45 ms arrow follow-through, then tune timing to the product: under 200 ms with zero overshoot for daily tools and a 1 px press for repeated actions. The trade-off is maintaining a few presets, so my keyframes animate only transform and opacity while color and shadow use short transitions, plus a prefers-reduced-motion color fallback."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">anticipation</span><span class="v">A brief dip before springing up that signals the direction of the next move.</span></div>
+  <div class="kv"><span class="k">squash and stretch</span><span class="v">Opposite width and height scaling that preserves visual volume (area on screen).</span></div>
+  <div class="kv"><span class="k">overshoot</span><span class="v">Passing slightly beyond the resting target before settling smoothly into place.</span></div>
+  <div class="kv"><span class="k">follow-through</span><span class="v">A lighter part like an icon lagging slightly behind the main body for natural inertia.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">An OS preference asking interfaces to swap movement for calmer static feedback.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Anticipation, volume-preserving squash, overshoot, and arrow follow-through give a button natural weight.</li>
+  <li>Changing duration and displacement alone creates three distinct brand personalities on the same button.</li>
+  <li>Hold back on frequent utility actions and always keep color feedback inside <code>prefers-reduced-motion</code>.</li>
+</ul>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_animations/Using_CSS_animations" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: Using CSS animations</span><span class="lc-sub">Official guide to @keyframes and animation on developer.mozilla.org</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: prefers-reduced-motion</span><span class="lc-sub">Official reference for respecting reduced motion on developer.mozilla.org</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 5.7: Meaningful motion</span><span class="lc-sub">Go deeper on duration, curves, and motion order</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

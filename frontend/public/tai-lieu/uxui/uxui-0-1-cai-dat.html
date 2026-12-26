@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bàn kiểm tra bộ công cụ UI</title>
+<meta name="tieu-de-en" content="0.1 — Developer UI Toolkit Workbench">
+<meta name="tieu-de-vi" content="0.1 — Bàn kiểm tra bộ công cụ UI">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.dau{margin-bottom:var(--s4)}
+.mo-dau{margin-bottom:var(--s4);max-width:72ch}
+.che-do{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4);align-items:center}
+.che-do button{white-space:nowrap}
+.ban-lam-viec{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+@media (max-width:860px){.ban-lam-viec{grid-template-columns:1fr}}
+.khung-xem{display:grid;gap:var(--s4);align-content:start}
+.nen-thu{padding:var(--s5) var(--s4);border-radius:var(--bo);background:var(--nen);display:flex;justify-content:center;align-items:flex-start;overflow-x:auto}
+.the-demo{width:100%;border-style:solid;border-width:1px;border-radius:10px;display:flex;flex-direction:column;font-family:var(--font)}
+.the-dau{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);flex-wrap:wrap}
+.the-nhan{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.the-tieu-de{margin:0;font-size:20px;line-height:1.3;font-weight:650}
+.the-mo-ta{margin:0;font-size:15px;line-height:1.55}
+.the-chi-so{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:14px;align-items:center}
+.muc-icon{display:inline-flex;align-items:center;gap:6px}
+.o-nhap-demo{width:100%;min-height:44px;border-style:solid;border-width:1px;border-radius:8px;padding:0 12px;font:400 14px/1.2 var(--font)}
+.o-nhap-demo::placeholder{color:var(--demo-muted);opacity:1}
+.the-chan{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;padding-top:var(--s2)}
+.gia{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.nut-demo{border:0;border-radius:8px;padding:0 18px;font:600 15px/1.2 var(--font);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.bang-so{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:var(--s3);padding-top:var(--s3);border-top:1px solid var(--ke)}
+.o-so{display:grid;gap:2px;align-content:start}
+.o-so .ten{font-size:13px;color:var(--phu)}
+.o-so .tri{font-size:18px;font-variant-numeric:tabular-nums;font-weight:650}
+.nhan-kq{display:inline-block;width:fit-content;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:650}
+.nhan-kq.dat{background:var(--nhan-nen);color:var(--nhan)}
+.nhan-kq.truot{background:var(--canh-nen);color:var(--canh)}
+.nhan-kq.chu-y{background:var(--vang-nen);color:var(--vang)}
+.ma-sinh{padding-top:var(--s3);border-top:1px solid var(--ke)}
+.ma-sinh pre{margin:var(--s2) 0 0;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.cot-dieu-khien{display:grid;gap:var(--s4);align-content:start}
+.nhom-dk{display:grid;gap:var(--s3);padding-top:var(--s3);border-top:1px solid var(--ke)}
+.nhom-dk:first-child{padding-top:0;border-top:0}
+.nhom-dk h3{margin:0;font-size:15px;font-weight:650;color:var(--chu)}
+.hang-mau{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:var(--s3);align-items:start}
+.nhap-mau{display:grid;gap:var(--s1);font-size:13px;color:var(--phu)}
+.o-chon-mau{display:flex;align-items:center;gap:var(--s2)}
+.o-chon-mau code{font-size:13px;color:var(--chu)}
+.hang-nut-nho{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.hang-truot{display:grid;gap:var(--s2)}
+.nhan-truot{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);font-size:14px;color:var(--phu)}
+.nhan-truot strong{color:var(--chu);font-variant-numeric:tabular-nums}
+.ds-tieu-chi{list-style:none;margin:0 0 var(--s4);padding:0;display:grid;gap:var(--s2)}
+.ds-tieu-chi li{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--ke);font-size:14px}
+.ds-tieu-chi li:last-child{border-bottom:0}
+.hang-cham{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-bottom:var(--s3)}
+.diem-so{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-0-1-cai-dat"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1 id="tieu-de-ban">
+  <span data-en>Developer UI Toolkit Workbench</span>
+  <span data-vi>Bàn kiểm tra bộ công cụ UI cho lập trình viên</span>
+</h1>
+<p class="phu mo-dau">
+  <span data-en>Compare a hurried dev draft against a card checked with Figma contrast plugins, Iconify, and Tailwind's 4px scale. Drag any control to see live WCAG ratios, measured line length on the rendered card, and generated Tailwind classes.</span>
+  <span data-vi>So trực tiếp một thẻ làm vội với bản đã kiểm bằng plugin tương phản Figma, Iconify và thang 4px của Tailwind. Kéo từng thanh trượt để xem tỉ lệ WCAG thật, ước lượng độ dài dòng đo trên bề rộng thẻ đang hiển thị và lớp Tailwind sinh ra ngay lập tức.</span>
+</p>
+
+<section class="san" aria-labelledby="tieu-de-ban">
+  <div class="che-do" role="group" aria-label="Preset states">
+    <button id="btn-hong" type="button" aria-pressed="true">
+      <span data-en>Broken dev draft</span>
+      <span data-vi>Bản làm vội (lỗi)</span>
+    </button>
+    <button id="btn-sua" type="button" aria-pressed="false">
+      <span data-en>Fixed with toolkit</span>
+      <span data-vi>Bản đã sửa chuẩn</span>
+    </button>
+    <button id="btn-thu-thach" type="button" aria-pressed="false">
+      <span data-en>Challenge: fix it yourself</span>
+      <span data-vi>Thử thách: tự sửa</span>
+    </button>
+  </div>
+
+  <div class="ban-lam-viec">
+    <div class="khung-xem">
+      <div class="nen-thu">
+        <article id="the-demo" class="the-demo" aria-label="Live component preview">
+          <div class="the-dau">
+            <span id="demo-nhan" class="the-nhan">
+              <span id="ico-1" aria-hidden="true"></span>
+              <span data-en>Section 0 · Practical setup</span>
+              <span data-vi>Mục 0 · Cài đặt thực chiến</span>
+            </span>
+            <span id="demo-cap" class="the-nhan">
+              <span id="ico-2" aria-hidden="true"></span>
+              <span data-en>30 min lab</span>
+              <span data-vi>Thực hành 30 phút</span>
+            </span>
+          </div>
+          <h2 id="demo-td" class="the-tieu-de">
+            <span data-en>Figma, plugins, and a React + Tailwind playground</span>
+            <span data-vi>Figma, plugin và sân chơi React + Tailwind</span>
+          </h2>
+          <p id="demo-mo-ta" class="the-mo-ta">
+            <span data-en>Sketch flows in Excalidraw first, audit contrast and icons inside Figma, then verify spacing, fonts, and keyboard focus in a local Vite app.</span>
+            <span data-vi>Vẽ luồng trên Excalidraw trước, soát tương phản và icon trong Figma, rồi kiểm lại khoảng cách, dấu tiếng Việt và phím Tab trên dự án Vite thật.</span>
+          </p>
+          <div id="demo-meta" class="the-chi-so">
+            <span class="muc-icon"><span id="ico-3" aria-hidden="true"></span><span id="meta-bai"></span></span>
+            <span id="meta-ngon-ngu"></span>
+          </div>
+          <input id="demo-input" class="o-nhap-demo" type="text" autocomplete="off">
+          <div class="the-chan">
+            <span id="demo-gia" class="gia"></span>
+            <button id="demo-nut" class="nut-demo" type="button">
+              <span data-en>Start setup lab</span>
+              <span data-vi>Mở bài thực hành</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="bang-so" aria-live="polite">
+        <div class="o-so">
+          <span class="ten"><span data-en>Muted text contrast</span><span data-vi>Tương phản chữ phụ</span></span>
+          <span id="so-chu" class="tri">-</span>
+          <span id="kq-chu" class="nhan-kq">-</span>
+        </div>
+        <div class="o-so">
+          <span class="ten"><span data-en>Button contrast</span><span data-vi>Tương phản nút</span></span>
+          <span id="so-nut" class="tri">-</span>
+          <span id="kq-nut" class="nhan-kq">-</span>
+        </div>
+        <div class="o-so">
+          <span class="ten"><span data-en>Input border contrast</span><span data-vi>Tương phản viền ô nhập</span></span>
+          <span id="so-vien" class="tri">-</span>
+          <span id="kq-vien" class="nhan-kq">-</span>
+        </div>
+        <div class="o-so">
+          <span class="ten"><span data-en>Icon size spread</span><span data-vi>Độ lệch cỡ icon</span></span>
+          <span id="so-icon" class="tri">-</span>
+          <span id="kq-icon" class="nhan-kq">-</span>
+        </div>
+        <div class="o-so">
+          <span class="ten"><span data-en>Target height</span><span data-vi>Chiều cao nút</span></span>
+          <span id="so-cao" class="tri">-</span>
+          <span id="kq-cao" class="nhan-kq">-</span>
+        </div>
+        <div class="o-so">
+          <span class="ten"><span data-en>Est. line length</span><span data-vi>Ước lượng độ dài dòng</span></span>
+          <span id="so-dong" class="tri">-</span>
+          <span id="kq-dong" class="nhan-kq">-</span>
+        </div>
+      </div>
+
+      <div class="ma-sinh">
+        <span class="phu">
+          <span data-en>Live Tailwind classes mapped from your settings</span>
+          <span data-vi>Lớp Tailwind tương ứng với thông số bạn đang chỉnh</span>
+        </span>
+        <pre><code id="lop-tw"></code></pre>
+      </div>
+    </div>
+
+    <div class="cot-dieu-khien">
+      <div class="nhom-dk">
+        <h3>
+          <span data-en>1. Contrast plugin (WCAG 2.2 AA)</span>
+          <span data-vi>1. Plugin tương phản (WCAG 2.2 AA)</span>
+        </h3>
+        <div class="hang-nut-nho" role="group" aria-label="Preview surface">
+          <button id="nen-sang" type="button" aria-pressed="true">
+            <span data-en>Light (#ffffff)</span>
+            <span data-vi>Nền sáng (#ffffff)</span>
+          </button>
+          <button id="nen-toi" type="button" aria-pressed="false">
+            <span data-en>Dark (#0f172a)</span>
+            <span data-vi>Nền tối (#0f172a)</span>
+          </button>
+        </div>
+        <div class="hang-mau">
+          <label class="nhap-mau" for="in-chu">
+            <span><span data-en>Muted text</span><span data-vi>Chữ phụ</span></span>
+            <span class="o-chon-mau"><input id="in-chu" type="color" value="#94a3b8"><code id="hex-chu">#94a3b8</code></span>
+          </label>
+          <label class="nhap-mau" for="in-nut">
+            <span><span data-en>Button fill</span><span data-vi>Nền nút</span></span>
+            <span class="o-chon-mau"><input id="in-nut" type="color" value="#60a5fa"><code id="hex-nut">#60a5fa</code></span>
+          </label>
+          <label class="nhap-mau" for="in-vien">
+            <span><span data-en>Input border</span><span data-vi>Viền ô nhập</span></span>
+            <span class="o-chon-mau"><input id="in-vien" type="color" value="#cbd5e1"><code id="hex-vien">#cbd5e1</code></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="nhom-dk">
+        <h3>
+          <span data-en>2. Iconify plugin (1 family, 1 stroke)</span>
+          <span data-vi>2. Plugin Iconify (1 bộ, 1 độ dày nét)</span>
+        </h3>
+        <div class="hang-nut-nho" role="group" aria-label="Icon consistency">
+          <button id="ico-tron" type="button" aria-pressed="true">
+            <span data-en>Mixed (15/22/19px)</span>
+            <span data-vi>Trộn cỡ (15/22/19px)</span>
+          </button>
+          <button id="ico-dong-bo" type="button" aria-pressed="false">
+            <span data-en>Iconify (20px)</span>
+            <span data-vi>Iconify (20px)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="nhom-dk">
+        <h3>
+          <span data-en>3. React + Tailwind playground rules</span>
+          <span data-vi>3. Quy tắc sân chơi React + Tailwind</span>
+        </h3>
+        <div class="hang-truot">
+          <label for="sl-pad">
+            <span class="nhan-truot">
+              <span><span data-en>Card padding (4px scale)</span><span data-vi>Khoảng đệm thẻ (thang 4px)</span></span>
+              <strong id="val-pad">13px</strong>
+            </span>
+            <input id="sl-pad" type="range" min="8" max="32" step="1" value="13">
+          </label>
+          <label for="sl-gap">
+            <span class="nhan-truot">
+              <span><span data-en>Vertical gap (4px scale)</span><span data-vi>Khoảng cách dọc (thang 4px)</span></span>
+              <strong id="val-gap">7px</strong>
+            </span>
+            <input id="sl-gap" type="range" min="4" max="24" step="1" value="7">
+          </label>
+          <label for="sl-cao">
+            <span class="nhan-truot">
+              <span><span data-en>Button height (min 44px)</span><span data-vi>Chiều cao nút (tối thiểu 44px)</span></span>
+              <strong id="val-cao">30px</strong>
+            </span>
+            <input id="sl-cao" type="range" min="28" max="56" step="2" value="30">
+          </label>
+          <label for="sl-rong">
+            <span class="nhan-truot">
+              <span><span data-en>Card max-width</span><span data-vi>Bề rộng tối đa thẻ</span></span>
+              <strong id="val-rong">640px</strong>
+            </span>
+            <input id="sl-rong" type="range" min="280" max="640" step="8" value="640">
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-cham">
+  <h2 id="tieu-de-cham">
+    <span data-en>Mini-challenge: ship an audited card (5 checks)</span>
+    <span data-vi>Thử thách nhỏ: sửa thẻ đạt cả 5 tiêu chí trước khi code</span>
+  </h2>
+  <p class="phu">
+    <span data-en>Switch to "Challenge: fix it yourself" above or tweak the controls until every rule below turns green, then click Grade my card.</span>
+    <span data-vi>Bấm "Thử thách: tự sửa" ở trên hoặc tự kéo các điều khiển cho tới khi cả 5 dòng dưới đây đều đạt, rồi bấm Chấm bài.</span>
+  </p>
+
+  <ul id="ds-tieu-chi" class="ds-tieu-chi"></ul>
+
+  <div class="hang-cham">
+    <button id="btn-cham" class="chinh" type="button">
+      <span data-en>Grade my card</span>
+      <span data-vi>Chấm bài</span>
+    </button>
+    <span id="diem-tong" class="diem-so" aria-live="polite"></span>
+  </div>
+  <div id="hop-ket-qua" class="ket luu-y" aria-live="polite"></div>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const state = {
+    surface: 'light',
+    muted: '#94a3b8',
+    btnBg: '#60a5fa',
+    border: '#cbd5e1',
+    iconsUnified: false,
+    pad: 13,
+    gap: 7,
+    btnH: 30,
+    width: 640,
+    mode: 'broken',
+    graded: false,
+  };
+
+  const PRESETS = {
+    broken: {
+      surface: 'light',
+      muted: '#94a3b8',
+      btnBg: '#60a5fa',
+      border: '#cbd5e1',
+      iconsUnified: false,
+      pad: 13,
+      gap: 7,
+      btnH: 30,
+      width: 640,
+    },
+    fixed: {
+      surface: 'light',
+      muted: '#475569',
+      btnBg: '#1d4ed8',
+      border: '#64748b',
+      iconsUnified: true,
+      pad: 24,
+      gap: 12,
+      btnH: 44,
+      width: 448,
+    },
+    challenge: {
+      surface: 'light',
+      muted: '#a1a1aa',
+      btnBg: '#38bdf8',
+      border: '#e2e8f0',
+      iconsUnified: false,
+      pad: 11,
+      gap: 5,
+      btnH: 32,
+      width: 304,
+    },
+  };
+
+  function loc() { return UX.lang === 'vi' ? 'vi-VN' : 'en-US'; }
+  function fmtNum(n, digits = 0) {
+    return n.toLocaleString(loc(), { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  }
+
+  function srgbChannel(hexByte) {
+    const c = parseInt(hexByte, 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  }
+  function luminance(hex) {
+    const h = hex.replace('#', '');
+    if (h.length !== 6) return 0;
+    return 0.2126 * srgbChannel(h.slice(0, 2)) +
+      0.7152 * srgbChannel(h.slice(2, 4)) +
+      0.0722 * srgbChannel(h.slice(4, 6));
+  }
+  function contrast(fg, bg) {
+    const l1 = luminance(fg);
+    const l2 = luminance(bg);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function makeSvg(kind, size, stroke, color) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('width', String(size));
+    svg.setAttribute('height', String(size));
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', color);
+    svg.setAttribute('stroke-width', String(stroke));
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+
+    const paths = {
+      layers: ['M12 2L2 7l10 5 10-5-10-5z', 'M2 17l10 5 10-5', 'M2 12l10 5 10-5'],
+      clock: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M12 6v6l4 2'],
+      check: ['M20 6L9 17l-5-5'],
+    }[kind];
+
+    for (const d of paths) {
+      const p = document.createElementNS(ns, 'path');
+      p.setAttribute('d', d);
+      svg.appendChild(p);
+    }
+    return svg;
+  }
+
+  const TW_COLORS = {
+    '#ffffff': 'white',
+    '#0f172a': 'slate-900',
+    '#1e293b': 'slate-800',
+    '#334155': 'slate-700',
+    '#475569': 'slate-600',
+    '#64748b': 'slate-500',
+    '#94a3b8': 'slate-400',
+    '#cbd5e1': 'slate-300',
+    '#e2e8f0': 'slate-200',
+    '#f1f5f9': 'slate-100',
+    '#111827': 'gray-900',
+    '#a1a1aa': 'zinc-400',
+    '#60a5fa': 'blue-400',
+    '#3b82f6': 'blue-500',
+    '#2563eb': 'blue-600',
+    '#1d4ed8': 'blue-700',
+    '#1e40af': 'blue-800',
+    '#38bdf8': 'sky-400',
+    '#0284c7': 'sky-600',
+    '#0369a1': 'sky-700',
+  };
+  const TW_MAX_W = {
+    320: 'max-w-xs',
+    384: 'max-w-sm',
+    448: 'max-w-md',
+    512: 'max-w-lg',
+    576: 'max-w-xl',
+    672: 'max-w-2xl',
+  };
+
+  function twSpacing(prefix, px) {
+    if (px % 4 === 0) return `${prefix}-${px / 4}`;
+    return `${prefix}-[${px}px]`;
+  }
+  function twHeight(px) {
+    if (px % 4 === 0) return `min-h-${px / 4}`;
+    return `min-h-[${px}px]`;
+  }
+  function twColor(prefix, hex) {
+    const key = hex.toLowerCase();
+    return TW_COLORS[key] ? `${prefix}-${TW_COLORS[key]}` : `${prefix}-[${key}]`;
+  }
+  function twMaxWidth(px) {
+    if (TW_MAX_W[px]) return TW_MAX_W[px];
+    if (px % 4 === 0) return `max-w-${px / 4}`;
+    return `max-w-[${px}px]`;
+  }
+
+  function computeMetrics(measuredDescWidth, measuredCardWidth) {
+    const bgHex = state.surface === 'light' ? '#ffffff' : '#0f172a';
+    const titleHex = state.surface === 'light' ? '#0f172a' : '#f1f5f9';
+    const bodyHex = state.surface === 'light' ? '#334155' : '#cbd5e1';
+    const cardBorderHex = state.surface === 'light' ? '#e2e8f0' : '#334155';
+
+    const mutedRatio = contrast(state.muted, bgHex);
+    const btnTextHex = '#ffffff';
+    const btnRatio = contrast(btnTextHex, state.btnBg);
+    const borderRatio = contrast(state.border, bgHex);
+
+    const iconSizes = state.iconsUnified ? [20, 20, 20] : [15, 22, 19];
+    const iconStrokes = state.iconsUnified ? [1.75, 1.75, 1.75] : [1.2, 2.0, 2.5];
+    const iconSpread = Math.max(...iconSizes) - Math.min(...iconSizes);
+
+    const on4pxScale = state.pad % 4 === 0 && state.gap % 4 === 0;
+    const meetsMinSpacing = state.pad >= 16 && state.gap >= 8;
+    const spacingOk = on4pxScale && meetsMinSpacing;
+
+    const targetOk = state.btnH >= 44;
+
+    const fallbackInner = Math.max(180, state.width - state.pad * 2 - 2);
+    const innerWidth = measuredDescWidth > 0 ? measuredDescWidth : fallbackInner;
+    const avgCharPx = 7.4;
+    const estCh = Math.round(innerWidth / avgCharPx);
+    const renderedCardWidth = measuredCardWidth > 0 ? measuredCardWidth : state.width;
+
+    const checks = [
+      {
+        ok: mutedRatio >= 4.5 && borderRatio >= 3.0,
+        en: `Muted text >= 4.5:1 and input border >= 3.0:1 (now ${fmtNum(mutedRatio, 2)}:1 / ${fmtNum(borderRatio, 2)}:1)`,
+        vi: `Chữ phụ >= 4,5:1 và viền ô nhập >= 3,0:1 (hiện ${fmtNum(mutedRatio, 2)}:1 / ${fmtNum(borderRatio, 2)}:1)`,
+      },
+      {
+        ok: btnRatio >= 4.5,
+        en: `White button label >= 4.5:1 on fill (now ${fmtNum(btnRatio, 2)}:1)`,
+        vi: `Chữ trắng trên nút >= 4,5:1 (hiện ${fmtNum(btnRatio, 2)}:1)`,
+      },
+      {
+        ok: state.iconsUnified,
+        en: `Icons unified from one Iconify pack (size spread ${fmtNum(iconSpread)}px)`,
+        vi: `Icon đồng bộ từ một bộ Iconify (độ lệch cỡ ${fmtNum(iconSpread)}px)`,
+      },
+      {
+        ok: spacingOk,
+        en: `Padding (>= 16px) and gap (>= 8px) both on 4px Tailwind scale (${fmtNum(state.pad)}px / ${fmtNum(state.gap)}px)`,
+        vi: `Padding (>= 16px) và gap (>= 8px) đều nằm trên thang 4px (${fmtNum(state.pad)}px / ${fmtNum(state.gap)}px)`,
+      },
+      {
+        ok: targetOk,
+        en: `Button height >= 44px for touch targets (now ${fmtNum(state.btnH)}px)`,
+        vi: `Chiều cao nút >= 44px cho vùng bấm (hiện ${fmtNum(state.btnH)}px)`,
+      },
+    ];
+
+    return {
+      bgHex, titleHex, bodyHex, cardBorderHex, btnTextHex,
+      mutedRatio, btnRatio, borderRatio,
+      iconSizes, iconStrokes, iconSpread,
+      on4pxScale, meetsMinSpacing, spacingOk,
+      targetOk, estCh, renderedCardWidth, checks,
+    };
+  }
+
+  function setBadge(el, ok, enPass, viPass, enFail, viFail, warnOnly = false) {
+    el.className = 'nhan-kq ' + (ok ? 'dat' : warnOnly ? 'chu-y' : 'truot');
+    el.textContent = ok ? UX.t(enPass, viPass) : UX.t(enFail, viFail);
+  }
+
+  function syncInputs() {
+    $('#in-chu').value = state.muted;
+    $('#in-nut').value = state.btnBg;
+    $('#in-vien').value = state.border;
+    $('#hex-chu').textContent = state.muted;
+    $('#hex-nut').textContent = state.btnBg;
+    $('#hex-vien').textContent = state.border;
+
+    $('#sl-pad').value = String(state.pad);
+    $('#sl-gap').value = String(state.gap);
+    $('#sl-cao').value = String(state.btnH);
+    $('#sl-rong').value = String(state.width);
+
+    $('#nen-sang').setAttribute('aria-pressed', String(state.surface === 'light'));
+    $('#nen-toi').setAttribute('aria-pressed', String(state.surface === 'dark'));
+    $('#ico-tron').setAttribute('aria-pressed', String(!state.iconsUnified));
+    $('#ico-dong-bo').setAttribute('aria-pressed', String(state.iconsUnified));
+
+    $('#btn-hong').setAttribute('aria-pressed', String(state.mode === 'broken'));
+    $('#btn-sua').setAttribute('aria-pressed', String(state.mode === 'fixed'));
+    $('#btn-thu-thach').setAttribute('aria-pressed', String(state.mode === 'challenge'));
+  }
+
+  function render() {
+    syncInputs();
+
+    const card = $('#the-demo');
+    card.style.maxWidth = `${state.width}px`;
+    card.style.padding = `${state.pad}px`;
+    card.style.gap = `${state.gap}px`;
+    card.style.setProperty('--demo-muted', state.muted);
+
+    const measuredDescWidth = Math.round($('#demo-mo-ta').getBoundingClientRect().width);
+    const measuredCardWidth = Math.round(card.getBoundingClientRect().width);
+    const m = computeMetrics(measuredDescWidth, measuredCardWidth);
+
+    card.style.background = m.bgHex;
+    card.style.borderColor = m.cardBorderHex;
+
+    $('#demo-td').style.color = m.titleHex;
+    $('#demo-mo-ta').style.color = m.bodyHex;
+    $('#demo-nhan').style.color = state.muted;
+    $('#demo-cap').style.color = state.muted;
+    $('#demo-meta').style.color = state.muted;
+    $('#demo-gia').style.color = m.titleHex;
+
+    const inp = $('#demo-input');
+    inp.style.background = m.bgHex;
+    inp.style.color = m.titleHex;
+    inp.style.borderColor = state.border;
+    inp.setAttribute('aria-label', UX.t('Student email', 'Email sinh viên'));
+    inp.placeholder = UX.t('student@school.edu', 'sinhvien@truong.edu.vn');
+
+    const btn = $('#demo-nut');
+    btn.style.background = state.btnBg;
+    btn.style.color = m.btnTextHex;
+    btn.style.minHeight = `${state.btnH}px`;
+
+    $('#ico-1').replaceChildren(makeSvg('layers', m.iconSizes[0], m.iconStrokes[0], state.muted));
+    $('#ico-2').replaceChildren(makeSvg('clock', m.iconSizes[1], m.iconStrokes[1], state.muted));
+    $('#ico-3').replaceChildren(makeSvg('check', m.iconSizes[2], m.iconStrokes[2], state.muted));
+
+    const contrastAllOk = m.mutedRatio >= 4.5 && m.btnRatio >= 4.5 && m.borderRatio >= 3.0;
+    $('#meta-bai').textContent = UX.t('4 tools · 2 plugins', '4 công cụ · 2 plugin');
+    $('#meta-ngon-ngu').textContent = contrastAllOk
+      ? UX.t('WCAG 2.2 AA contrast: pass', 'Tương phản WCAG 2.2 AA: đạt')
+      : UX.t('WCAG 2.2 AA contrast: failing', 'Tương phản WCAG 2.2 AA: chưa đạt');
+    $('#demo-gia').textContent = UX.lang === 'vi'
+      ? `${fmtNum(1190000)} đ`
+      : `$${fmtNum(49, 2)} (${fmtNum(1190000)} VND)`;
+
+    $('#val-pad').textContent = `${fmtNum(state.pad)}px`;
+    $('#val-gap').textContent = `${fmtNum(state.gap)}px`;
+    $('#val-cao').textContent = `${fmtNum(state.btnH)}px`;
+    $('#val-rong').textContent = m.renderedCardWidth < state.width - 2
+      ? UX.t(`${fmtNum(state.width)}px (actual ${fmtNum(m.renderedCardWidth)}px)`, `${fmtNum(state.width)}px (thực tế ${fmtNum(m.renderedCardWidth)}px)`)
+      : `${fmtNum(state.width)}px`;
+
+    $('#so-chu').textContent = `${fmtNum(m.mutedRatio, 2)}:1`;
+    setBadge($('#kq-chu'), m.mutedRatio >= 4.5, 'Pass AA (>= 4.5:1)', 'Đạt AA (>= 4,5:1)', 'Fail (< 4.5:1)', 'Trượt (< 4,5:1)');
+
+    $('#so-nut').textContent = `${fmtNum(m.btnRatio, 2)}:1`;
+    setBadge($('#kq-nut'), m.btnRatio >= 4.5, 'Pass AA (>= 4.5:1)', 'Đạt AA (>= 4,5:1)', 'Fail (< 4.5:1)', 'Trượt (< 4,5:1)');
+
+    $('#so-vien').textContent = `${fmtNum(m.borderRatio, 2)}:1`;
+    setBadge($('#kq-vien'), m.borderRatio >= 3.0, 'Pass UI (>= 3.0:1)', 'Đạt ô nhập (>= 3,0:1)', 'Fail (< 3.0:1)', 'Trượt (< 3,0:1)');
+
+    $('#so-icon').textContent = `${fmtNum(m.iconSpread)}px`;
+    setBadge($('#kq-icon'), m.iconSpread === 0, 'Unified 20px', 'Đồng bộ 20px', 'Mixed sizes', 'Lệch cỡ icon');
+
+    $('#so-cao').textContent = `${fmtNum(state.btnH)}px`;
+    setBadge($('#kq-cao'), m.targetOk, 'Meets 44px', 'Đạt 44px', 'Too short (< 44px)', 'Quá thấp (< 44px)');
+
+    $('#so-dong').textContent = UX.t(`~${fmtNum(m.estCh)} chars/line`, `~${fmtNum(m.estCh)} ký tự/dòng`);
+    setBadge(
+      $('#kq-dong'),
+      m.estCh <= 75,
+      m.estCh >= 45 ? '45-75 prose range' : 'Compact card (< 45)',
+      m.estCh >= 45 ? 'Đẹp cho đoạn dài (45-75)' : 'Thẻ gọn (< 45)',
+      'Wide prose (> 75)',
+      'Quá rộng (> 75)',
+      true
+    );
+
+    const padCls = twSpacing('p', state.pad);
+    const gapCls = twSpacing('gap', state.gap);
+    const hCls = twHeight(state.btnH);
+    const maxWCls = twMaxWidth(state.width);
+    const bgCls = twColor('bg', m.bgHex);
+    const titleCls = twColor('text', m.titleHex);
+    const cardBorderCls = twColor('border', m.cardBorderHex);
+    const mutedCls = twColor('text', state.muted);
+    const inputBorderCls = twColor('border', state.border);
+    const btnBgCls = twColor('bg', state.btnBg);
+
+    let scaleNote;
+    if (m.spacingOk) {
+      scaleNote = UX.t(
+        '/* clean 4px Tailwind scale (pad >= 16px, gap >= 8px) */',
+        '/* chuẩn thang 4px Tailwind (padding >= 16px, gap >= 8px) */'
+      );
+    } else if (!m.on4pxScale && !m.meetsMinSpacing) {
+      scaleNote = UX.t(
+        '/* warning: off 4px scale and below minimum (pad >= 16px, gap >= 8px) */',
+        '/* cảnh báo: lẻ thang 4px và nhỏ hơn mức tối thiểu (padding >= 16px, gap >= 8px) */'
+      );
+    } else if (!m.on4pxScale) {
+      scaleNote = UX.t(
+        '/* warning: arbitrary value off 4px scale */',
+        '/* cảnh báo: giá trị lẻ ngoài thang 4px */'
+      );
+    } else {
+      scaleNote = UX.t(
+        '/* on 4px scale, but below card minimum (pad >= 16px, gap >= 8px) */',
+        '/* đúng thang 4px, nhưng nhỏ hơn mức tối thiểu (padding >= 16px, gap >= 8px) */'
+      );
+    }
+
+    $('#lop-tw').textContent =
+      `${scaleNote}\n` +
+      `<article class="flex flex-col ${padCls} ${gapCls} ${maxWCls} ${bgCls} ${titleCls} border ${cardBorderCls}">\n` +
+      `  <span class="${mutedCls}">...</span>\n` +
+      `  <input class="min-h-11 px-3 border ${inputBorderCls} ${bgCls} ${titleCls}" />\n` +
+      `  <button class="${hCls} px-4 ${btnBgCls} text-white">...</button>\n` +
+      `</article>`;
+
+    const list = $('#ds-tieu-chi');
+    list.replaceChildren();
+    let passed = 0;
+    for (const c of m.checks) {
+      if (c.ok) passed++;
+      const li = document.createElement('li');
+      const txt = document.createElement('span');
+      txt.textContent = UX.t(c.en, c.vi);
+      const badge = document.createElement('span');
+      badge.className = 'nhan-kq ' + (c.ok ? 'dat' : 'truot');
+      badge.textContent = c.ok ? UX.t('PASS', 'ĐẠT') : UX.t('FIX', 'CẦN SỬA');
+      li.append(txt, badge);
+      list.appendChild(li);
+    }
+
+    $('#diem-tong').textContent = UX.t(`Score: ${fmtNum(passed)} / 5`, `Điểm: ${fmtNum(passed)} / 5`);
+
+    const box = $('#hop-ket-qua');
+    if (passed === 5) {
+      box.className = 'ket';
+      box.textContent = state.graded
+        ? UX.t(
+            '5 / 5 passed. This card clears WCAG 2.2 AA text and input contrast, uses one consistent Iconify set, stays on the 4px Tailwind scale, and has a 44px+ button target. Use these classes as a starting point in Vite.',
+            'Đạt 5 / 5. Thẻ này vượt qua tương phản WCAG 2.2 AA cho chữ và ô nhập, đồng bộ một bộ Iconify, giữ đúng thang 4px của Tailwind và nút cao từ 44px. Dùng các lớp này làm điểm khởi đầu trong sân chơi Vite.'
+          )
+        : UX.t(
+            'All 5 checks are green. Click "Grade my card" to lock in your result.',
+            'Cả 5 tiêu chí đều đang xanh. Bấm "Chấm bài" để xác nhận kết quả.'
+          );
+    } else if (state.graded) {
+      box.className = 'ket hong';
+      const missing = m.checks.filter((c) => !c.ok).map((c) => UX.t(c.en, c.vi));
+      box.textContent = UX.t(
+        `Scored ${fmtNum(passed)} / 5. Still need to fix: ${missing.join(' | ')}`,
+        `Đạt ${fmtNum(passed)} / 5. Còn cần sửa: ${missing.join(' | ')}`
+      );
+    } else {
+      box.className = 'ket luu-y';
+      box.textContent = UX.t(
+        `${fmtNum(5 - passed)} check(s) still failing. Adjust the colors, icon pack, and spacing sliders above, then click "Grade my card".`,
+        `Còn ${fmtNum(5 - passed)} tiêu chí chưa đạt. Chỉnh màu, bộ icon và các thanh trượt ở trên rồi bấm "Chấm bài".`
+      );
+    }
+  }
+
+  function applyPreset(name) {
+    Object.assign(state, PRESETS[name]);
+    state.mode = name;
+    state.graded = false;
+    render();
+  }
+
+  $('#btn-hong').addEventListener('click', () => applyPreset('broken'));
+  $('#btn-sua').addEventListener('click', () => applyPreset('fixed'));
+  $('#btn-thu-thach').addEventListener('click', () => applyPreset('challenge'));
+
+  $('#nen-sang').addEventListener('click', () => {
+    state.surface = 'light';
+    state.mode = 'custom';
+    render();
+  });
+  $('#nen-toi').addEventListener('click', () => {
+    state.surface = 'dark';
+    state.mode = 'custom';
+    render();
+  });
+
+  $('#in-chu').addEventListener('input', (e) => { state.muted = e.target.value; state.mode = 'custom'; render(); });
+  $('#in-nut').addEventListener('input', (e) => { state.btnBg = e.target.value; state.mode = 'custom'; render(); });
+  $('#in-vien').addEventListener('input', (e) => { state.border = e.target.value; state.mode = 'custom'; render(); });
+
+  $('#ico-tron').addEventListener('click', () => { state.iconsUnified = false; state.mode = 'custom'; render(); });
+  $('#ico-dong-bo').addEventListener('click', () => { state.iconsUnified = true; state.mode = 'custom'; render(); });
+
+  $('#sl-pad').addEventListener('input', (e) => { state.pad = Number(e.target.value); state.mode = 'custom'; render(); });
+  $('#sl-gap').addEventListener('input', (e) => { state.gap = Number(e.target.value); state.mode = 'custom'; render(); });
+  $('#sl-cao').addEventListener('input', (e) => { state.btnH = Number(e.target.value); state.mode = 'custom'; render(); });
+  $('#sl-rong').addEventListener('input', (e) => { state.width = Number(e.target.value); state.mode = 'custom'; render(); });
+
+  $('#btn-cham').addEventListener('click', () => {
+    state.graded = true;
+    render();
+  });
+
+  let lastWrapWidth = 0;
+  const wrap = $('.nen-thu');
+  if (typeof ResizeObserver !== 'undefined' && wrap) {
+    new ResizeObserver((entries) => {
+      const w = Math.round(entries[0].contentRect.width);
+      if (w !== lastWrapWidth) {
+        lastWrapWidth = w;
+        render();
+      }
+    }).observe(wrap);
+  }
+  addEventListener('resize', render);
+
+  UX.khiDoiTieng(render);
+  render();
+})();
+</script>
+</body></html>

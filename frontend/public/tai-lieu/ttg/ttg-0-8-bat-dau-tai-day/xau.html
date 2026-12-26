@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Góc đọc cuối tuần · Bản xấu có 7 lỗi</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --ink: #1a201d;
+    --muted: #525c56;
+    --line: #d4d4d0;
+    --accent: #2563eb;
+    --art-bg: #e8e6dc;
+    color-scheme: light;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.35 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+
+  /* Mistake 1: no max-width and barely any outer padding */
+  .sheet {
+    max-width: none;
+    margin: 0;
+    padding: 8px 6px 24px;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 14px;
+    align-items: start;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .note-date {
+    margin: 0 0 4px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  /* Mistake 2: weak title hierarchy (too small and light) */
+  .title {
+    margin: 4px 0 8px;
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  /* Mistake 3: cramped line-height and full-dark secondary text */
+  .summary {
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  /* Mistake 4: outer and inner border-radius both 16px with 8px padding */
+  .hero-art {
+    margin: 0;
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+
+  .hero-art-inner {
+    padding: 12px;
+    background: var(--art-bg);
+    border-radius: 16px;
+  }
+
+  .hero-art svg {
+    display: block;
+    width: 100%;
+    max-width: 196px;
+    height: auto;
+  }
+
+  /* Mistake 6: two loud competing accent buttons, tiny 30px height, no focus ring */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn-primary,
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #ffffff;
+    outline: none;
+  }
+
+  .btn-primary {
+    background: #2563eb;
+  }
+
+  .btn-ghost {
+    background: #ea580c;
+  }
+
+  .notes {
+    padding: 12px 0;
+  }
+
+  .section-heading {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  /* Mistake 5: tight card padding and heavy muddy drop shadow */
+  .note-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .note-item {
+    padding: 8px 10px;
+    background: var(--surface);
+    border: 1px solid #c9c9c3;
+    border-radius: 6px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+  }
+
+  .note-title {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .note-body {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  /* Mistake 7: washed-out footer text (1.95:1 contrast on white) */
+  .sheet-footer {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: #b5bbb7;
+    background: #ffffff;
+  }
+</style>
+</head>
+<body>
+  <div class="edge-zone" data-loi="1">
+  <main class="sheet">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="note-date">Tháng 10, 2026 · Bản thử nghiệm vòng ba</p>
+        <h1 class="title" data-loi="2">Góc đọc cuối tuần cho người hay quên sách đã mượn</h1>
+        <p class="summary" data-loi="3">Một trang ghi chép nhỏ để lưu tên sách đang đọc, ngày hẹn trả thư viện và vài dòng tóm tắt sau mỗi tối. Mọi thứ nằm gọn trong một tệp HTML duy nhất, mở thẳng trên máy mà không cần cài thêm thư viện nào.</p>
+        <div class="actions" data-loi="6">
+          <a class="btn-primary" href="#notes">Mở danh sách đọc</a>
+          <a class="btn-ghost" href="#log">Xem nhật ký sửa</a>
+        </div>
+      </div>
+
+      <figure class="hero-art" data-loi="4">
+        <div class="hero-art-inner">
+          <svg viewBox="0 0 200 156" role="img" aria-label="Hình phác cánh tay robot đang vẽ một đường cong mượt trên tờ giấy">
+            <rect x="28" y="24" width="144" height="108" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+            <line x1="48" y1="52" x2="152" y2="52" stroke="var(--line)" stroke-width="1"/>
+            <line x1="48" y1="78" x2="152" y2="78" stroke="var(--line)" stroke-width="1"/>
+            <line x1="48" y1="104" x2="152" y2="104" stroke="var(--line)" stroke-width="1"/>
+            <path d="M 52 110 C 78 110, 88 64, 134 62" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="52" y1="110" x2="82" y2="110" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="134" y1="62" x2="104" y2="62" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+            <circle cx="82" cy="110" r="3" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+            <circle cx="104" cy="62" r="3" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+            <rect x="10" y="14" width="24" height="18" rx="5" fill="var(--ink)"/>
+            <path d="M 28 24 C 54 24, 68 32, 86 44" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+            <path d="M 86 44 C 102 54, 114 58, 128 61" fill="none" stroke="var(--ink)" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="86" cy="44" r="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/>
+            <circle cx="86" cy="44" r="2.2" fill="var(--accent)"/>
+            <circle cx="134" cy="62" r="3.5" fill="var(--accent)"/>
+          </svg>
+        </div>
+      </figure>
+    </header>
+
+    <section class="notes" id="notes">
+      <h2 class="section-heading">Ba ghi chú giữ lại sau ba vòng chỉnh</h2>
+      <div class="note-list" data-loi="5">
+        <article class="note-item">
+          <h3 class="note-title">1. Giữ mỗi trang cho một việc chính</h3>
+          <p class="note-body">Bản đầu nhồi thêm ô tìm kiếm, thanh lọc thể loại và bảng thống kê giờ đọc nên mở lên thấy ngợp. Bỏ bớt hai khối phụ giúp người đọc thấy ngay việc cần làm.</p>
+        </article>
+        <article class="note-item">
+          <h3 class="note-title">2. Thử trên màn hình nhỏ trước khi khen đẹp</h3>
+          <p class="note-body">Trên máy tính bảng chữ trông gọn gàng, nhưng mở bằng điện thoại thì tên sách dài bị vỡ hàng và chạm mép kính.</p>
+        </article>
+        <article class="note-item">
+          <h3 class="note-title">3. Sửa từng chi tiết nhỏ rồi để qua đêm nhìn lại</h3>
+          <p class="note-body">Cánh tay robot minh hoạ ở góc trên phải vẽ lại tới lần thứ tư mới bớt cứng, vì khuỷu tay cũ bị gập ngược chiều và đầu bút hơi lệch khỏi đường cong trên giấy.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="sheet-footer" id="log" data-loi="7">
+      Đã hoàn thành 4 trên 6 mục của tuần này (67 %) · Viết tay bằng HTML và CSS thuần.
+    </footer>
+  </main>
+  </div>
+</body>
+</html>

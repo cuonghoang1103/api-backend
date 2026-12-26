@@ -1,0 +1,227 @@
+<span class="eyebrow">Chapter 10 · Lesson 10.1</span>
+<h2>Running a usability test with five users</h2>
+<p class="lead">By the end of this lesson, you can run a 30-minute usability test with five users, explain with math why five catch most common issues (and when five is not enough), write zero-hint tasks, run think-aloud without helping, and turn logs into CSS fixes. Automated tests check your spec, while usability tests check humans.</p>
+
+<h3>A familiar scene: every test is green, yet the user gets stuck</h3>
+<p>You just finished a React billing card. TypeScript compiles cleanly, <a href="/courses/web-foundations/learn?lessonSlug=wf-13-3-testing-library">Testing Library</a> passes, and you clicked through it twenty times. You ask a classmate to stop Pro auto-renewal before Friday.</p>
+<p>They scan for 35 seconds, open Settings, come back, stare at "Upgrade to Team", and ask whether they should email support. Cancel sits in the corner as faint <code>12px</code> gray text labeled "Manage". You spotted it because you wrote it, while they missed it because of your <strong>curse of knowledge</strong>: knowing the screen so well that you fail to see what trips newcomers. It is like living in a house for years: you walk through it in the dark without stumbling, while a first-time guest trips over the step you forgot to light. A <strong>usability test</strong> breaks that blind spot in one afternoon.</p>
+
+<h3>Step 1: why five users find most usability problems</h3>
+<p>In 1993, Jakob Nielsen and Thomas Landauer modeled how fast issues surface. If one user has probability <code>L</code> of hitting a problem, then <code>n</code> users catch it with probability <code>P(n) = 1 - (1 - L)^n</code>. Their study benchmark average was <code>L = 0.31</code>:</p>
+<pre><code class="language-js">// chay/1-nielsen-curve-en.mjs
+const found = (n, L) =&gt; 1 - Math.pow(1 - L, n);
+const pct = (x) =&gt; (x * 100).toFixed(1).padStart(5) + '%';
+
+console.log('L = 0.31 (Nielsen 1993 benchmark average):');
+for (const n of [1, 2, 3, 4, 5, 8, 10, 15]) {
+  const cur = found(n, 0.31), gain = cur - found(n - 1, 0.31);
+  console.log(`n = ${String(n).padStart(2)}  found: ${pct(cur)}  marginal (+1 user): +${(gain * 100).toFixed(1).padStart(4)}%`);
+}
+console.log('\nSubtle issue (L = 0.10):');
+for (const n of [5, 10, 15]) {
+  console.log(`n = ${String(n).padStart(2)}  found: ${pct(found(n, 0.10))}`);
+}</code></pre>
+<p>Think of testing like asking people one by one to spot pebbles in a small yard: the first person finds many, while later people mostly run into ones already seen, so fewer new pebbles turn up. At <code>L = 0.31</code>, the first user catches 31.0% of issues; by user five, the group finds 84.4% (with the fifth person adding 7.0%), and by user ten, the tenth tester adds only 1.1%. With a budget of 15 users, split them into <strong>three rounds of five</strong> instead of one giant round. Fix what you find after each round, then test five fresh users.</p>
+<ul>
+  <li><strong>Rare bugs have lower L:</strong> at <code>L = 0.10</code>, five users catch only 41.0% of issues. Five users catch most common problems, while severe but rare issues can still slip through.</li>
+  <li><strong>Separate roles need separate groups:</strong> test 3 to 5 users per role (such as students and instructors). For quantitative metrics, see <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong">Lesson 10.3</a>.</li>
+</ul>
+
+<h3>Step 2: the anatomy of a 30-minute test session</h3>
+<p>A laptop, a quiet room (or screen share), a working build or <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-4-prototype">prototype</a>, and 30 minutes per person are enough. Always run a <strong>pilot test (P0)</strong> first, just like a dress rehearsal that checks the mics and lights before opening night.</p>
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">0 · Pilot</span><span class="lz-t">Day before (~30 min)</span><span class="lz-d">Dry-run with a teammate (P0) to fix broken flows and UI leaks, then exclude P0 from results.</span></div>
+  <div class="lz-step"><span class="lz-k">1 · Welcome</span><span class="lz-t">3 min</span><span class="lz-d">Say "We test the UI, not you" and ask to record screen and audio.</span></div>
+  <div class="lz-step"><span class="lz-k">2 · Warm-up</span><span class="lz-t">2 min</span><span class="lz-d">Ask 1–2 context questions. Deep interviews live in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-1-phong-van">Lesson 2.1</a>.</span></div>
+  <div class="lz-step"><span class="lz-k">3 · Tasks</span><span class="lz-t">20 min</span><span class="lz-d">Run 3–5 tasks (~4–6 min each). Users think aloud while you observe (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-2-quan-sat">Lesson 2.2</a>).</span></div>
+  <div class="lz-step"><span class="lz-k">4 · Debrief</span><span class="lz-t">5 min</span><span class="lz-d">Ask what felt hardest and clarify notes, and never defend your UI.</span></div>
+</div>
+<p>Recruit five target users rather than repo teammates. Five 30-minute sessions with 15-minute breaks between them take about 3.5 hours (one afternoon).</p>
+
+<h3>Step 3: writing task scenarios without leaking the UI</h3>
+<p>Write <strong>3 to 5 scenarios</strong> per session, each <strong>15 to 35 words</strong> long. Describe a real goal with <strong>0 UI labels leaked</strong>. This is like testing airport signs by asking travelers to find their gate instead of reading every sign name aloud. Copying button or menu labels turns testing into word matching.</p>
+<table>
+  <thead>
+    <tr><th>Broken prompt (leaks UI)</th><th>Fixed scenario (0 UI hints)</th><th>Why it works</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Open Settings, Billing, click "Manage" to cancel Pro.</td><td>You will not need Pro next month. Make sure you are not charged automatically on Friday.</td><td>Drops labels to test real navigation.</td></tr>
+    <tr><td>Try the doctor filter and say if you like it.</td><td>You need a dermatologist near District 1 this Saturday morning. Pick one with an open slot.</td><td>Turns opinion into a testable goal.</td></tr>
+    <tr><td>Click "Export CSV" on the toolbar to download.</td><td>Your manager needs last month's expenses in a file for Excel. Get it onto your laptop.</td><td>Tests if icon and label explain export.</td></tr>
+  </tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Trap: writing QA steps instead of goals.</strong> Prompts like "1. Click Settings. 2. Select Billing" let all five users finish in 10 seconds while hiding navigation bugs. You can spot it by scanning for "click" or button, menu, and component names copied from code. Fix it by stating the goal and deleting UI labels.</p></div>
+
+<h3>Step 4: think-aloud protocol and resisting the urge to help</h3>
+<p>A silent cursor is like watching a movie on mute: you see users pause, but you never know why. With <strong>think-aloud</strong>, ask them to narrate expectations and surprises while working after you model it for 10 seconds. Wait <strong>10 to 15 seconds</strong> on silence before giving a neutral nudge ("What are you thinking?"). Talking slows people down, so treat timing as context rather than a speed benchmark (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong">Lesson 10.3</a>). The hardest rule is <strong>do not help</strong>: pointing to the corner is like a referee kicking the ball for a player, erasing the bug you came to find.</p>
+<table>
+  <thead>
+    <tr><th>Moment</th><th>Neutral response</th><th>What breaks the test</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Silent 5–10s</td><td>Stay quiet, count to 10, hands off mouse.</td><td>Dropping hints to fill silence.</td></tr>
+    <tr><td>Silent &gt;15s</td><td>"What are you looking for right now?"</td><td>"See the link at the bottom?"</td></tr>
+    <tr><td>"Click Manage?"</td><td>"What would you expect if you clicked it?"</td><td>Saying "Yes" or explaining it.</td></tr>
+    <tr><td>Stuck 2–3 min</td><td>Give one rescue hint or skip, log <code>assisted</code> or <code>fail</code>.</td><td>Helping early and logging <code>pass</code>.</td></tr>
+  </tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Trap: rescuing early and logging pass.</strong> Early nudges like a hint at 35 seconds can make a screen with only 20% unassisted success get reported as 60%, when one unassisted pass gets lumped with two assisted runs out of five. You can spot it whenever your voice comes before the right click. Wait 2 to 3 minutes before rescuing, and keep <code>pass</code>, <code>assisted</code>, and <code>fail</code> separate.</p></div>
+
+<h3>Step 5: logging five sessions and turning findings into a CSS fix</h3>
+<p>Log <code>status</code> (<code>pass</code>, <code>assisted</code>, <code>fail</code>), <code>sec</code>, <code>hintAtSec</code>, and <code>issue</code> in <code>test-log.json</code>. Separating statuses works like a driving exam: if the examiner has to hit the brake for you, you cannot pass on equal footing with someone who drove solo.</p>
+<pre><code class="language-json">[{"user":"P2","tasks":[{"id":"T1","status":"pass","sec":31,"hintAtSec":null,"issue":null},
+  {"id":"T2","status":"assisted","sec":95,"hintAtSec":38,"issue":"cancel-action-hidden"}]}]</code></pre>
+<p>Run <code>node chay/2-session-log-en.mjs chay/test-log.json</code> to summarize sessions and catch early hints under 60 seconds:</p>
+<pre><code class="language-js">// chay/2-session-log-en.mjs
+import fs from 'node:fs';
+
+const sessions = JSON.parse(fs.readFileSync(process.argv[2] ?? new URL('./test-log.json', import.meta.url), 'utf8'));
+const med = (a) =&gt; {
+  const s = [...a].sort((x, y) =&gt; x - y), m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+
+for (const id of new Set(sessions.flatMap((s) =&gt; s.tasks.map((t) =&gt; t.id)))) {
+  const rows = sessions.flatMap((s) =&gt; s.tasks.filter((t) =&gt; t.id === id));
+  const c = (st) =&gt; rows.filter((r) =&gt; r.status === st).length, p = c('pass');
+  console.log(`${id}: unassisted ${p}/${rows.length} (${(p / rows.length * 100).toFixed(0).padStart(3)}%) | assisted ${c('assisted')} | fail ${c('fail')} | median ${med(rows.map((r) =&gt; r.sec))}s`);
+}
+
+const issues = new Map(), early = [];
+for (const s of sessions) for (const t of s.tasks) {
+  if (t.issue) (issues.get(t.issue) ?? issues.set(t.issue, new Set()).get(t.issue)).add(s.user);
+  if (t.hintAtSec != null &amp;&amp; t.hintAtSec &lt; 60) early.push(`${s.user} ${t.id} (hint at ${t.hintAtSec}s)`);
+}
+console.log('\nIssues by user count:');
+for (const [k, u] of [...issues].sort((a, b) =&gt; b[1].size - a[1].size)) {
+  console.log(`  ${u.size}/${sessions.length} users  ${k}`);
+}
+console.log(`Early hints (&lt;60s): ${early.length ? early.join(', ') : 'none'}`);</code></pre>
+<p>On <code>T2</code>, unassisted success is only 20% (1/5, not 60%), and the script flags <code>P2</code>'s hint at 38 seconds. The top issue is <code>cancel-action-hidden</code> (4/5 users), followed by <code>date-format-unclear</code> (3/5 users). <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-2-phan-tich">Lesson 10.2</a> covers severity ranking and reports.</p>
+<p><strong>Now break it on purpose:</strong> open <code>chay/test-log.json</code>, change <code>"status": "assisted"</code> on <code>T2</code> for <code>P2</code> and <code>P5</code> to <code>"pass"</code>, and run the script again. Unassisted success on <code>T2</code> jumps from 20% to 60%, making a broken screen look mostly fine. Look at the bottom line, though, and the 38-second hint still shows up because <code>hintAtSec</code> stayed put. Switch both rows back to <code>"assisted"</code> once you see it.</p>
+<p>Now turn <code>cancel-action-hidden</code> into a Round 2 CSS fix. Round 1 used <code>12px</code> text in <code>#9aa39e</code> on <code>#fff</code>, a <code>20px</code> target, and the label "Manage". Its contrast ratio is only <code>2.59:1</code>, failing WCAG 1.4.3 AA (W3C's accessibility standard requires at least <code>4.5:1</code> for normal text against its background). Round 2 switches to <code>#a33b1f</code> on white for <code>6.56:1</code>. It sets <code>min-height: 44px</code> above WCAG 2.2 SC 2.5.8's <code>24px</code> minimum and changes the label to "Turn off auto-renewal":</p>
+<pre><code class="language-css">/* BEFORE (Round 1: 4/5 missed "Manage") */
+.plan-cancel-old {
+  font-size: 12px; line-height: 16px; height: 20px; color: #9aa39e; /* 2.59:1 */
+  background: transparent; border: 0; padding: 2px 4px;
+}
+/* AFTER (Round 2: "Turn off auto-renewal") */
+.plan-cancel-fixed {
+  font-size: 15px; font-weight: 600; color: #a33b1f; /* 6.56:1 */
+  background: #fff; border: 1px solid #a33b1f; border-radius: 8px;
+  min-height: 44px; padding: 10px 16px;
+}</code></pre>
+<p>Ship the fix, then retest with five fresh users in Round 2 (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-3-kiem-thu">Lesson 12.3</a>).</p>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <a class="lc-title" href="/tai-lieu/uxui/uxui-10-1-usability-test.html?lang=en">Interactive lab: 5-user curve &amp; moderation simulator</a>
+    <span class="lc-sub">Test sample size, detection rate, label leaks, and 12-second silence.</span>
+    <ul>
+      <li>Toggle <strong>Broken</strong> vs. <strong>Fixed</strong> setup to compare found issues, masked bugs, and rate.</li>
+      <li>Slide <code>L</code> from <code>31%</code> to <code>10%</code> for common (84.4%) vs. rare bugs (41.0%).</li>
+      <li>Run the 12-second silence test and finish the 4-question quiz.</li>
+    </ul>
+  </span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (35 min today): mini usability test and log audit</strong></p>
+<p>When you finish this exercise, you will have a leak-free <code>tasks.txt</code>, a <code>test-log.json</code> separating unassisted success from rescues, and a DevTools-verified CSS fix.</p>
+<ol>
+  <li>Pick one screen (or <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-4-prototype">Lesson 4.4</a> prototype) and write three goal scenarios in <code>tasks.txt</code>, keeping within the target length with zero UI labels.</li>
+  <li>Run a 10-minute pilot with <code>P0</code> and exclude it from results, then run <code>P1</code> today and schedule <code>P2</code>–<code>P5</code> this week for five real sessions.</li>
+  <li>Use think-aloud, wait through silence while they scan, and log <code>status</code>, <code>sec</code>, <code>hintAtSec</code>, and <code>issue</code> in <code>test-log.json</code> using the rescue skeleton below.</li>
+  <li>Run <code>node chay/2-session-log-en.mjs test-log.json</code>, fill in the CSS fix for the top issue, and check contrast and target height in DevTools.</li>
+</ol>
+<pre><code class="language-json">{ "id": "T2", "status": "___", "sec": 145, "hintAtSec": ___, "issue": "___" }</code></pre>
+<pre><code class="language-css">.action-fix {
+  font-size: ___; font-weight: 600; color: ___; background: #fff;
+  border: 1px solid ___; border-radius: 8px; min-height: ___; padding: 10px 16px;
+}</code></pre>
+<p><strong>Done when:</strong> <code>tasks.txt</code> has three scenarios (15–35 words) and 0 UI labels. The script separates <code>pass</code> from <code>assisted</code> and <code>fail</code>, reports no early hints under 60 seconds, and lists a user count per issue. DevTools confirms at least 4.5:1 contrast on white and a 44px minimum height.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>When you step in with a rescue nudge, does that run still count as unassisted, and how long should you wait so the script does not flag an early hint? In the CSS fix, what text size, foreground color on white, and minimum height make the control easy to spot and hit?</p></details>
+<details><summary>Hint 2: a direction</summary><p>In <code>test-log.json</code>, pick the status that reflects whether the participant received a rescue hint, place the hint timestamp after the full waiting window, and use a lowercase hyphenated issue slug. In <code>.action-fix</code>, pick a font size larger than caption text, a high-contrast color on white for both text and border, and a comfortable touch-target height.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>For the JSON row, fill <code>"status": "assisted"</code>, <code>"hintAtSec": 120</code>, and <code>"issue": "cancel-action-hidden"</code>. For CSS, fill <code>font-size: 15px</code>, <code>color: #a33b1f</code>, <code>border: 1px solid #a33b1f</code>, and <code>min-height: 44px</code>. The hardest part is keeping each scenario in <code>tasks.txt</code> to 15–35 words with zero button names and counting 10–15 quiet seconds during silence.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><p>These three files meet every Done when check; save the JSON below as <code>test-log.json</code> and run <code>node chay/2-session-log-en.mjs test-log.json</code> to see it report no early hints.</p>
+<pre><code class="language-text">1. You will not need your paid plan next month. Make sure the service does not charge your card automatically this Friday.
+2. You need a dermatologist near District 1 for this Saturday morning. Find one doctor who still has an open appointment slot.
+3. Your manager needs last month's team expenses in a file that opens in Excel. Save a copy of that file onto your laptop.</code></pre>
+<pre><code class="language-json">[
+  {"user":"P1","tasks":[{"id":"T1","status":"pass","sec":28,"hintAtSec":null,"issue":null},{"id":"T2","status":"fail","sec":150,"hintAtSec":null,"issue":"cancel-action-hidden"},{"id":"T3","status":"pass","sec":42,"hintAtSec":null,"issue":null}]},
+  {"user":"P2","tasks":[{"id":"T1","status":"pass","sec":31,"hintAtSec":null,"issue":null},{"id":"T2","status":"assisted","sec":145,"hintAtSec":120,"issue":"cancel-action-hidden"},{"id":"T3","status":"pass","sec":55,"hintAtSec":null,"issue":"date-format-unclear"}]},
+  {"user":"P3","tasks":[{"id":"T1","status":"pass","sec":24,"hintAtSec":null,"issue":null},{"id":"T2","status":"fail","sec":140,"hintAtSec":null,"issue":"cancel-action-hidden"},{"id":"T3","status":"pass","sec":49,"hintAtSec":null,"issue":"date-format-unclear"}]},
+  {"user":"P4","tasks":[{"id":"T1","status":"pass","sec":35,"hintAtSec":null,"issue":null},{"id":"T2","status":"pass","sec":74,"hintAtSec":null,"issue":null},{"id":"T3","status":"fail","sec":128,"hintAtSec":null,"issue":"date-format-unclear"}]},
+  {"user":"P5","tasks":[{"id":"T1","status":"pass","sec":26,"hintAtSec":null,"issue":null},{"id":"T2","status":"assisted","sec":165,"hintAtSec":130,"issue":"cancel-action-hidden"},{"id":"T3","status":"pass","sec":39,"hintAtSec":null,"issue":null}]}
+]</code></pre>
+<pre><code class="language-css">.action-fix {
+  font-size: 15px; font-weight: 600; color: #a33b1f; background: #fff;
+  border: 1px solid #a33b1f; border-radius: 8px; min-height: 44px; padding: 10px 16px;
+}</code></pre></details>
+
+<details><summary>Numbers for the curious</summary>
+<p>Output from <code>node chay/1-nielsen-curve-en.mjs</code>:</p>
+<div class="out">L = 0.31 (Nielsen 1993 benchmark average):
+n =  1  found:  31.0%  marginal (+1 user): +31.0%
+n =  2  found:  52.4%  marginal (+1 user): +21.4%
+n =  3  found:  67.1%  marginal (+1 user): +14.8%
+n =  4  found:  77.3%  marginal (+1 user): +10.2%
+n =  5  found:  84.4%  marginal (+1 user): + 7.0%
+n =  8  found:  94.9%  marginal (+1 user): + 2.3%
+n = 10  found:  97.6%  marginal (+1 user): + 1.1%
+n = 15  found:  99.6%  marginal (+1 user): + 0.2%
+
+Subtle issue (L = 0.10):
+n =  5  found:  41.0%
+n = 10  found:  65.1%
+n = 15  found:  79.4%</div>
+<p>Output from <code>node chay/2-session-log-en.mjs chay/test-log.json</code>:</p>
+<div class="out">T1: unassisted 5/5 (100%) | assisted 0 | fail 0 | median 28s
+T2: unassisted 1/5 ( 20%) | assisted 2 | fail 2 | median 110s
+T3: unassisted 4/5 ( 80%) | assisted 0 | fail 1 | median 49s
+
+Issues by user count:
+  4/5 users  cancel-action-hidden
+  3/5 users  date-format-unclear
+Early hints (&lt;60s): P2 T2 (hint at 38s)</div>
+</details>
+
+<h3>At work: questions from reviewers, designers, and interviewers</h3>
+<p><strong>"Five users is not statistically significant. Why not survey 100 people?"</strong><br>Surveys measure what people <em>say</em>, while usability tests show what they actually <em>do</em>. Five users per group catch common issues fast, and three rounds of five beat one round of 15.</p>
+<p><strong>"A user got stuck, so I pointed to the button. Fine?"</strong><br>Early hints hide bugs and inflate success. Wait 10–15 seconds, deflect neutrally ("What would you expect?"), rescue only after 2–3 minutes, and log <code>assisted</code>.</p>
+<p><strong>"A teammate says users just did not read. How do you respond?"</strong><br>Show recurring patterns and a 20-second clip instead of arguing opinions. Four of five users missing a link proves the UI failed.</p>
+<p><strong>Workplace phrase:</strong> "In our five-user test, four of five participants missed the control to turn off auto-renewal unassisted. Let us improve its contrast and label, then run a follow-up round before release."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">usability testing</span><span class="v">Watching target users do real tasks to spot UI breakdowns.</span></div>
+  <div class="kv"><span class="k">think-aloud protocol</span><span class="v">Users narrate expectations and surprises while working.</span></div>
+  <div class="kv"><span class="k">task scenario</span><span class="v">Realistic goal (15–35 words) with zero UI labels.</span></div>
+  <div class="kv"><span class="k">pilot test (P0)</span><span class="v">Day-before dry run to fix links and wording first.</span></div>
+  <div class="kv"><span class="k">facilitator / moderator</span><span class="v">Host who stays neutral and resists helping.</span></div>
+  <div class="kv"><span class="k">unassisted completion</span><span class="v">Finishing with zero hints, logged apart from assisted.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>At <code>L = 0.31</code>, five users catch 84.4% of common issues (severe but rare bugs can still slip through), and gains drop fast after user five.</li>
+  <li>Prefer three rounds of five over one round of 15, and test 3–5 users per separate role.</li>
+  <li>Run one pilot <code>P0</code> a day ahead. Keep each session to 30 minutes with 3–5 tasks in 20 minutes (15–35 words, 0 UI labels).</li>
+  <li>Use think-aloud, wait 10–15 seconds on silence, deflect neutrally, and log rescues as <code>assisted</code> or <code>fail</code>.</li>
+  <li>Turn recurring issues into measured CSS fixes and retest in Round 2.</li>
+</ul>
+
+<p><strong>Sources:</strong> Nielsen Norman Group (<code>nngroup.com</code>: <em>Why You Only Need to Test with 5 Users</em>, <em>Thinking Aloud</em>, <em>Task Scenarios</em>). Digital.gov (<code>digital.gov</code>). W3C WAI (<code>w3.org</code>: <em>WCAG 2.2</em>, 1.4.3 &amp; 2.5.8).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-2-phan-tich">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 10.2 · Analysing findings and prioritising fixes</span><span class="lc-sub">Severity ratings, clips, and a one-page report</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 10.3 · Measuring UX: task success, time, SUS, analytics</span><span class="lc-sub">Quantitative UX metrics beyond five qualitative sessions</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

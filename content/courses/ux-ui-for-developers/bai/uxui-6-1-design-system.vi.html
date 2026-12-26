@@ -1,0 +1,228 @@
+<span class="eyebrow">Chương 6 · Bài 6.1</span>
+<h2>Design system là gì (và không là gì)</h2>
+<p class="lead">Học xong bài này, bạn phân biệt rõ design system với UI kit Figma hay gói npm, đo độ lệch giao diện bằng Node, so sánh Material Design, Apple HIG cùng Ant Design, và chọn cỡ hệ thống vừa sức đội nhỏ. Chỉ cần hai người cùng sửa app, quy tắc Chương 5 sẽ lệch dần qua từng PR.</p>
+
+<h3>Bốn trang web, năm sắc xanh dương</h3>
+<p>Ba sinh viên làm web học trực tuyến trong sáu tuần. Bạn A đặt nút xanh đậm ở đầu trang. Bạn B lấy <code>blue-500</code> của Tailwind cho bảng giá. Bạn C dùng nút viên thuốc ở thanh toán và xanh Bootstrap ở cài đặt. Sự lệch nhau đó là <strong>độ lệch giao diện</strong>, giống ba người sơn ba phòng một nhà bằng ba lon sơn xanh khác nhau. Xem riêng từng trang thì ổn, nhưng chuyển từ Bảng giá sang Thanh toán lại như sang web khác hẳn.</p>
+<p>Chạy script Node <code>audit-css.mjs</code> (ở phần thực hành) biến cảm giác đó thành số đo. Bốn tệp CSS có 12 mã hex gõ cứng và 5 sắc xanh nhấn. Các nút chia thành 4 chiều cao và 4 độ bo góc (kết quả đầy đủ ở cuối phần thực hành).</p>
+<p>Hai cái giá lộ ra ngay. Đổi màu thương hiệu tốn 4 tệp với 5 dòng khai báo. Một nửa số nút (3 trong 6) rớt chuẩn tương phản <strong>WCAG 1.4.3 AA</strong>. Chuẩn này đòi ít nhất 4,5:1 cho chữ thường, còn nền <code>#3b82f6</code> với chữ trắng chỉ đạt 3,68:1.</p>
+<p>Chương 5 dạy <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">chọn màu đạt tương phản</a> và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">thang khoảng cách 4/8</a> cho một màn hình. <strong>Design system</strong> (hệ thống thiết kế) giữ các lựa chọn đó nhất quán qua mọi màn.</p>
+
+<h3>Bốn lớp của một design system thật</h3>
+<p><strong>Design system</strong> nối quyết định thiết kế với mã chạy thật qua bốn lớp. Thiếu lớp nào, kiểu lỗi quen thuộc sẽ hiện ra. Hãy hình dung bếp bánh chuẩn hoá: nguyên tắc là quy ước chung, token là hũ nguyên liệu dán nhãn, component là khuôn đều cỡ, còn tài liệu chỉ rõ món nào dùng khuôn nào.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">1. Nguyên tắc</span><span class="lz-t">Cách đội chốt khi đánh đổi</span><span class="lz-d">Gồm 3–5 luật rõ, như "mỗi màn một nút chính". Thiếu lớp này, hai màn dùng cùng nút nhưng hành xử ngược nhau.</span></div>
+<div class="lz-layer"><span class="lz-k">2. Token</span><span class="lz-t">Quyết định thiết kế thành dữ liệu</span><span class="lz-d">Giá trị chung cho màu, khoảng cách, bo góc, cỡ chữ và chiều cao (<code>--color-accent</code>, <code>--space-4</code>). Sửa một chỗ là đổi cả app.</span></div>
+<div class="lz-layer"><span class="lz-k">3. Component</span><span class="lz-t">Mảnh UI dùng lại ở Figma và code</span><span class="lz-d">Nút, ô nhập, thẻ, hộp thoại đọc từ token, kèm vòng focus bàn phím, trạng thái vô hiệu và vùng chạm 44px.</span></div>
+<div class="lz-layer"><span class="lz-k">4. Tài liệu</span><span class="lz-t">Khi nào dùng, khi nào không</span><span class="lz-d">Quy tắc nên và tránh kèm ghi chú prop để không ai gắn kiểu đỏ nguy hiểm cho nút "Huỷ" vô hại.</span></div>
+</div>
+<p>Bạn đã gặp biến CSS ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a> và cách đặt tên theo vai trò ở <a href="/courses/tailwind-css/learn?lessonSlug=tw-5-3-dat-ten">Tailwind CSS 5.3</a>. Design system gom các mảnh đó thành quy ước chung của đội.</p>
+
+<h3>Design system không phải là gì</h3>
+<p>Nhiều đội tưởng đã có design system khi mới có một mảnh rời dưới đây.</p>
+<table>
+<thead><tr><th>Thứ đang có</th><th>Gồm gì</th><th>Thiếu gì</th><th>Lỗi khi dùng đơn lẻ</th></tr></thead>
+<tbody>
+<tr><td><strong>Style guide</strong></td><td>Logo, bảng màu, font, giọng văn</td><td>Trạng thái, token, widget code</td><td>Dev tự đoán padding, focus và trạng thái lỗi</td></tr>
+<tr><td><strong>UI kit (Figma)</strong></td><td>Khung màn hình và variant Figma</td><td>Code thật, token đồng bộ, hành vi bàn phím</td><td>Code dần lệch khỏi Figma</td></tr>
+<tr><td><strong>Component library</strong></td><td>Gói npm chứa widget React hay CSS</td><td>Nguyên tắc sản phẩm, quy tắc dùng</td><td>Widget giống dáng nhưng phân cấp loạn</td></tr>
+<tr><td><strong>Design system</strong></td><td>Nguyên tắc, token, component, tài liệu</td><td>Không thiếu lớp nào, cỡ tuỳ đội</td><td>Chỉ hỏng khi ôm đồm sớm hoặc bỏ không bảo trì</td></tr>
+</tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: gọi tệp Figma hay gói npm là design system.</strong> Cả hai đều không cho biết nút Lưu đặt bên trái hay bên phải. Hãy ghép component code với tệp token và trang hướng dẫn dùng.</p></div>
+
+<h3>So trước và sau bằng CSS thật</h3>
+<p>Trước khi có hệ thống, bốn tệp CSS đều tự gõ cứng màu, chiều cao và bo góc.</p>
+<pre><code class="language-css">/* Trước: 4 tệp tự gõ cứng */
+/* navbar.css */ .nav-cta{background:#1d63dc;color:#ffffff;height:36px;border-radius:4px;padding:0 14px;}
+/* pricing.css */ .plan-btn{background:#3b82f6;color:#ffffff;height:42px;border-radius:8px;padding:0 18px;}
+.plan-alt{background:#2563eb;color:#ffffff;height:42px;border-radius:8px;padding:0 18px;}
+/* checkout.css */ .pay-btn{background:#4f86f7;color:#ffffff;height:48px;border-radius:24px;padding:0 22px;}
+/* settings.css */ .save-btn{background:#0d6efd;color:#ffffff;height:38px;border-radius:5px;padding:0 12px;}
+.cancel-btn{background:#e2e8f0;color:#64748b;height:38px;border-radius:5px;padding:0 12px;}</code></pre>
+<p>Ta gom giá trị lặp về <strong>token ngữ nghĩa</strong> (đặt tên theo vai trò như <code>--color-danger</code>, không theo tên màu). Như dán nhãn công tắc là "đèn hành lang" thay vì "bóng trắng 9W": đổi sang bóng vàng thì nhãn vẫn đúng. Mọi nút đọc từ tệp token nên CSS component không còn mã hex gõ cứng.</p>
+<pre><code class="language-css">/* Sau: tokens.css (một nguồn sự thật duy nhất, sáng + tối) */
+:root{--color-accent:#0f6e56;--color-on-accent:#ffffff;--color-surface-muted:#e2e8f0;--color-text:#1d2320;--color-danger:#a33b1f;--color-on-danger:#ffffff;--control-h:44px;--radius-md:8px;--space-4:16px;}
+@media (prefers-color-scheme:dark){:root{--color-accent:#6fd0ae;--color-on-accent:#14181a;--color-surface-muted:#262e31;--color-text:#e9ecea;--color-danger:#f2a08a;--color-on-danger:#14181a;}}
+/* button.css (dùng chung cho mọi trang) */
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;height:var(--control-h);border-radius:var(--radius-md);padding:0 var(--space-4);font-weight:600;}
+.btn-primary{background:var(--color-accent);color:var(--color-on-accent);}
+.btn-secondary{background:var(--color-surface-muted);color:var(--color-text);}
+.btn-danger{background:var(--color-danger);color:var(--color-on-danger);}</code></pre>
+<p>Chạy lại script trên <code>tokens.css</code> và <code>button.css</code>, mã hex trong CSS component về 0. Màu nhấn, chiều cao 44px và bo góc 8px mỗi thứ còn một giá trị. Cả sáu cặp màu sáng và tối đều đạt WCAG 1.4.3 AA (4,5:1). Mức tương phản nằm trong khoảng 6,20:1 đến 12,97:1. Đổi màu thương hiệu giờ chỉ cần sửa 1 token trong 1 tệp.</p>
+<p>Các bài sau đi sâu vào <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">ba tầng token (6.2)</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code">đồng bộ Figma sang code (6.3)</a> và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-4-thu-vien">thư viện có tài liệu (6.4)</a>.</p>
+
+<h3>So sánh ba hệ thống nổi tiếng: Material, Apple HIG, Ant Design</h3>
+<p>Ba hệ thống công khai lớn thể hiện mục tiêu sản phẩm ngay trong các con số mặc định.</p>
+<table>
+<thead><tr><th>Tiêu chí</th><th>Material Design 3</th><th>Apple HIG</th><th>Ant Design</th></tr></thead>
+<tbody>
+<tr><td><strong>Trọng tâm</strong></td><td>App Android và web cần đổi theme linh hoạt</td><td>Cảm giác tự nhiên trên iOS, iPadOS, macOS, watchOS</td><td>Web doanh nghiệp và trang quản trị B2B dày dữ liệu</td></tr>
+<tr><td><strong>Cỡ mặc định</strong></td><td>Vùng chạm 48×48 dp, nút thường 40 dp, hay bo viên thuốc</td><td>Vùng chạm 44×44 pt trên iOS/iPadOS, macOS mặc định 28×28 pt</td><td>Nút và ô nhập desktop 32px, lớn 40px, nhỏ 24px</td></tr>
+<tr><td><strong>Token</strong></td><td>Vai trò màu theo tông sinh từ một màu gốc</td><td>Màu ngữ nghĩa của hệ điều hành tự đổi sáng tối</td><td>Seed token kèm thang màu chính và trạng thái</td></tr>
+<tr><td><strong>Hợp với</strong></td><td>App cho người dùng cuối, cần đổi theme và cần tài liệu về khả năng tiếp cận (accessibility)</td><td>App Apple dùng control gốc của hệ điều hành</td><td>Dashboard nội bộ và bảng nhiều dữ liệu</td></tr>
+<tr><td><strong>Lưu ý</strong></td><td>Dễ giống nhau nếu giữ font và bo góc mặc định</td><td>Hướng dẫn kèm SDK gốc, không phải gói CSS web</td><td>Cỡ 32px hơi chật khi dùng trực tiếp trên di động</td></tr>
+</tbody>
+</table>
+<p>Material và Apple ưu tiên vùng chạm cho ngón tay, còn Ant Design mặc định control 32px cho màn desktop dày dữ liệu. Bạn sẽ học sâu hơn về quy ước nền tảng ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-3-nen-tang">Bài 8.3</a>.</p>
+
+<h3>Khi nào đội nhỏ cần (và khi nào chưa cần)</h3>
+<p>Áp dụng <strong>Quy tắc số 3 (Rule of Three)</strong>, như mượn tua vít hai lần rồi lần ba mới mua treo lên bảng dụng cụ chung. Gặp lần đầu thì viết thẳng, lần hai ghi chú lại, tới lần ba lặp qua màn khác mới tách vào hệ thống. Các số sau chỉ là mốc tham khảo, không phải chuẩn cứng.</p>
+<table>
+<thead><tr><th>Đội và giai đoạn</th><th>Nên dựng gì</th><th>Cỡ mục tiêu</th><th>Bỏ qua lúc này</th></tr></thead>
+<tbody>
+<tr><td><strong>1 dev, dưới 8 màn</strong></td><td>Một tệp <code>tokens.css</code> và style cơ bản gọn</td><td>10–15 biến CSS, 3–4 kiểu cơ bản</td><td>Storybook (công cụ xem và ghi tài liệu component), pipeline Figma, gói npm riêng</td></tr>
+<tr><td><strong>2–5 dev, 8–25 màn</strong></td><td>Design system tối giản (MVDS)</td><td>15–25 token, 5–8 component, 1 trang doc</td><td>Đội hệ thống riêng, hệ thống đa thương hiệu</td></tr>
+<tr><td><strong>6+ dev hoặc 2+ app</strong></td><td>Hệ thống có phiên bản và quản trị</td><td>Token 3 tầng, trang tài liệu, checklist review</td><td>Mỗi nhóm tự nhân bản component không qua duyệt</td></tr>
+</tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: dựng hệ thống đồ sộ quá sớm.</strong> Làm 40 biến thể cho app 5 trang vừa chậm ra tính năng vừa khoá cứng giả định sớm. Nếu thư mục UI nhiều tệp hơn số trang thật, rút về 5 component lặp từ 3 màn trở lên.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: ghi đè style tuỳ tiện phá hệ thống.</strong> Dòng như <code>className="bg-[#4f86f7] h-[37px]"</code> kéo lỗi tương phản quay lại. Chỉ cho chỉnh khoảng cách bố cục bên ngoài, còn biến thể truyền qua prop đã quy định.</p></div>
+
+<div class="link-card codelab">
+<span class="lc-ico">🎛️</span>
+<span class="lc-body">
+<span class="lc-title"><a href="/tai-lieu/uxui/uxui-6-1-design-system.html?lang=vi" target="_blank" rel="noopener">Mô phỏng: Kiểm tra lệch giao diện &amp; 4 lớp design system</a></span>
+<span class="lc-sub">So app 3 màn bị lệch, kiểu UI kit và hệ thống 4 lớp kèm số đo tương phản trực tiếp.</span>
+</span>
+<ul>
+<li>Chuyển từ <strong>Hỏng</strong> sang <strong>Chỉ có UI kit</strong> và <strong>Đủ 4 lớp</strong> để thấy chi phí đổi màu giảm từ 3 tệp xuống 1 token, rồi đổi màu nhấn để xem ba màn cập nhật cùng lúc.</li>
+<li>Thử <strong>Material 3</strong>, <strong>Apple HIG</strong> và <strong>Ant Design</strong> để so cỡ nút và tương phản WCAG AA.</li>
+<li>Tắt từng lớp để thấy lỗi tương ứng, rồi làm thử thách 5 tiêu chí.</li>
+</ul>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): đo độ lệch và dựng bộ token cùng nút khởi đầu</strong></p>
+<p>Xong bài này, bạn có báo cáo độ lệch trước và sau, bộ token sáng tối gắn vào tệp nút đạt tương phản, và một trang quy tắc cho đội.</p>
+<ol>
+<li>Chọn một dự án có từ ba màn hình trở lên (hoặc chép bốn tệp CSS lỗi ở trên vào <code>broken/</code>), lưu <code>audit-css.mjs</code> rồi chạy <code>node audit-css.mjs ./broken</code> (hoặc thư mục CSS của dự án) để ghi độ lệch ban đầu.</li>
+<li>Trong <code>system/</code>, điền <code>tokens.css</code> gồm 10–15 biến ngữ nghĩa cho sáng và tối qua <code>@media</code>: màu, lưới 4/8, bo góc và chiều cao vùng chạm.</li>
+<li>Điền <code>button.css</code> với <code>.btn</code> và <code>.btn-primary, .btn-secondary, .btn-danger</code> không mã hex (khi mẫu lặp lại, mở rộng thành MVDS gồm 5–8 component).</li>
+<li>Tạo <code>system/index.html</code> nạp <code>tokens.css</code>, <code>button.css</code> và ba nút <code>.btn</code>, rồi mở tệp đó trong trình duyệt để kiểm chiều cao nút ở DevTools (Elements, Computed).</li>
+<li>Viết <code>DESIGN-RULES.md</code> ngắn, gọn trong một màn gồm ba nguyên tắc và cách dùng biến thể, rồi chạy <code>node audit-css.mjs ./system</code>.</li>
+</ol>
+<pre><code class="language-css">/* Khung system/tokens.css và system/button.css — điền ___ */
+:root{--color-accent:___;--color-on-accent:___;--color-danger:___;--color-on-danger:___;--control-h:___;--radius-md:___;--space-4:___;/* thêm màu nền phụ, màu chữ, màu nền trang, màu viền cho đủ 10–15 biến */}
+@media (___){:root{--color-accent:___;--color-on-accent:___;--color-danger:___;--color-on-danger:___;}}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;height:___;border-radius:___;padding:0 ___;font-weight:600;}
+.btn-primary{background:___;color:___;}
+.btn-secondary{background:___;color:___;}
+.btn-danger{background:___;color:___;}</code></pre>
+<pre><code class="language-html">&lt;!-- Khung system/index.html — điền ___ --&gt;
+&lt;!doctype html&gt;&lt;meta charset="utf-8"&gt;
+&lt;link rel="stylesheet" href="___"&gt;&lt;link rel="stylesheet" href="___"&gt;
+&lt;button class="btn ___"&gt;Lưu&lt;/button&gt; &lt;button class="btn ___"&gt;Huỷ&lt;/button&gt; &lt;button class="btn ___"&gt;Xoá&lt;/button&gt;</code></pre>
+<pre><code class="language-js">// audit-css.mjs — chạy: node audit-css.mjs ./thu-muc-css
+import{readdirSync as D,readFileSync as F}from'node:fs';
+const d=process.argv[2]||'.',T='tokens.css',R=f=&gt;F(d+'/'+f,'utf8'),H=/#[\da-f]{3,6}\b/gi,A=s=&gt;[...s].join(', '),N=s=&gt;s.size+' ('+A(s)+')';
+const L=h=&gt;[1,3,5].reduce((a,i,k)=&gt;{const s=parseInt((h.length&lt;5?h.replace(/./g,'$&amp;$&amp;').slice(1):h).slice(i,i+2),16)/255;return a+[.2126,.7152,.0722][k]*(s&lt;=.03928?s/12.92:((s+.055)/1.055)**2.4)},0);
+const V=s=&gt;Object.fromEntries([...s.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map(m=&gt;[m[1],m[2].trim()])),E=(v,t)=&gt;v?.trim().replace(/^var\((--[\w-]+)\)$/,(_,k)=&gt;t[k]??'');
+const q=D(d).filter(f=&gt;f.endsWith('.css')).sort(),k=q.includes(T)?R(T):'',dk=k.match(/dark\)\s*\{([\s\S]*?\})\s*\}/)?.[1]??'',lt=V(k.replace(dk,'')),dr=dk?{...lt,...V(dk)}:null;
+const S=()=&gt;new Set,ac=S(),hs=S(),rs=S(),bf=S(),bs=[],o=[];let x=0,z=0,w=0,n=0;
+if(lt['--color-accent'])bf.add(T);
+for(const f of q)if(f!=T){const c=R(f);x+=(c.match(H)??[]).length;for(const[,s,b]of c.matchAll(/(\.[\w-]+)\s*\{([^}]+)\}/g)){if(!/(btn|cta|alt)/i.test(s))continue;const g=p=&gt;b.match(new RegExp('(?:^|;)\\s*'+p+':([^;]+)'))?.[1]?.trim(),h=E(g('height'),lt),r=E(g('border-radius'),lt),B=g('background'),G=g('color');if(h)hs.add(h);if(r)rs.add(r);if(!B||!G)continue;const u=E(B,lt);if(u)if(!/cancel|secondary|danger/i.test(s))ac.add(u.toLowerCase());if(B.match(H))if(!/cancel/i.test(s)){bf.add(f);z++}bs.push([f,s,B,G])}}
+for(const[m,t]of[['nền sáng',lt],...(k?[['nền tối',dr]]:[])]){if(!t){w++;n++;o.push(`  ${m.padEnd(8)}  chưa đạt  thiếu khối @media cho nền tối`);continue}for(const[f,s,B,G]of bs){const bg=E(B,t),fg=E(G,t),l1=bg?L(bg):0,l2=fg?L(fg):0,c=bg?fg?(Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05):0:0,ok=c&gt;=4.5;n++;if(!ok)w++;if(k||!ok)o.push(`  ${m.padEnd(8)}  ${(ok?'đạt':'chưa đạt').padEnd(8)}  ${f} ${s} (${fg||'?'} trên ${bg||'?'}): ${c.toFixed(2).replace('.',',')}:1`)}}
+console.log(`Số tệp: ${q.length} | Mã màu gõ cứng: ${x} | Màu nhấn: ${N(ac)}\nChiều cao: ${N(hs)} | Bo góc: ${N(rs)}\nRớt chuẩn AA 4,5:1: ${w} trong ${n} nút | Đổi màu thương hiệu: ${bf.size} tệp (${z?z+' dòng khai báo':A(bf)})\n${o.join('\n')}`.trim());</code></pre>
+<p><strong>Đạt khi:</strong> script báo <code>0</code> mã hex trong CSS component, mọi biến thể đạt WCAG 1.4.3 AA (4,5:1) ở cả sáng lẫn tối. Chiều cao và bo góc mỗi thứ còn <code>1</code> giá trị, chiều cao nút ở DevTools khớp token, và <code>DESIGN-RULES.md</code> gọn một màn.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trình duyệt dùng truy vấn media nào để biết người dùng bật chế độ tối? Ở chế độ tối, khi nền nút sáng lên thì chữ nên sáng hay tối? Trong <code>button.css</code>, cú pháp nào đọc biến từ <code>tokens.css</code>?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt truy vấn media chế độ tối trong <code>tokens.css</code>, chỉ ghi đè các biến màu trong <code>:root</code>. Ghép nền đậm với chữ sáng ở chế độ sáng, đảo chiều ở chế độ tối. Chiều cao bám vùng chạm cảm ứng, còn <code>button.css</code> gọi biến CSS.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trong <code>tokens.css</code>, khai báo 11 biến ở <code>:root</code> (6 màu từ phần trên, thêm <code>--color-bg:#ffffff; --color-border:#cbd5e1; --control-h:44px; --radius-md:8px; --space-4:16px</code>) và ghi đè 6 màu trong <code>@media (prefers-color-scheme: dark)</code>. Trong <code>button.css</code>, gọi <code>var(--control-h), var(--radius-md), var(--space-4)</code> cùng 3 cặp màu. Trong <code>index.html</code>, nạp hai tệp CSS bằng <code>&lt;link rel="stylesheet"&gt;</code> và gắn <code>btn-primary, btn-secondary, btn-danger</code>.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-css">/* system/tokens.css (11 biến, sáng + tối) */
+:root{--color-accent:#0f6e56;--color-on-accent:#ffffff;--color-surface-muted:#e2e8f0;--color-text:#1d2320;--color-danger:#a33b1f;--color-on-danger:#ffffff;--color-bg:#ffffff;--color-border:#cbd5e1;--control-h:44px;--radius-md:8px;--space-4:16px;}
+@media (prefers-color-scheme:dark){:root{--color-accent:#6fd0ae;--color-on-accent:#14181a;--color-surface-muted:#262e31;--color-text:#e9ecea;--color-danger:#f2a08a;--color-on-danger:#14181a;}}
+/* system/button.css */
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;height:var(--control-h);border-radius:var(--radius-md);padding:0 var(--space-4);font-weight:600;}
+.btn-primary{background:var(--color-accent);color:var(--color-on-accent);}
+.btn-secondary{background:var(--color-surface-muted);color:var(--color-text);}
+.btn-danger{background:var(--color-danger);color:var(--color-on-danger);}</code></pre><pre><code class="language-html">&lt;!-- system/index.html --&gt;
+&lt;!doctype html&gt;&lt;meta charset="utf-8"&gt;
+&lt;link rel="stylesheet" href="tokens.css"&gt;&lt;link rel="stylesheet" href="button.css"&gt;
+&lt;button class="btn btn-primary"&gt;Lưu&lt;/button&gt; &lt;button class="btn btn-secondary"&gt;Huỷ&lt;/button&gt; &lt;button class="btn btn-danger"&gt;Xoá&lt;/button&gt;</code></pre><pre><code class="language-markdown"># DESIGN-RULES.md
+
+## Nguyên tắc
+1. Mỗi màn một nút chính (`.btn-primary`).
+2. Không gõ cứng màu hay chiều cao ngoài `tokens.css`.
+3. Mọi cặp chữ và nền đạt từ 4,5:1 ở sáng và tối.
+
+## Biến thể nút
+- `primary`: hành động chính.
+- `secondary`: hành động phụ hoặc Huỷ.
+- `danger`: xoá không hoàn tác.</code></pre><p>Mở <code>system/index.html</code> trong trình duyệt để xem nút cao 44px ở DevTools, rồi chạy <code>node audit-css.mjs ./system</code> ra 0 mã hex và 6 cặp màu đạt AA.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> mở <code>system/tokens.css</code>, đổi <code>--color-accent</code> nền sáng từ <code>#0f6e56</code> sang <code>#3b82f6</code> rồi lưu. Chạy <code>node audit-css.mjs ./system</code> và xem <code>.btn-primary</code> nền sáng: tương phản tụt từ 6,20:1 xuống 3,68:1 và rớt chuẩn AA, dù mã hex gõ cứng vẫn bằng 0. Xong hãy trả lại <code>#0f6e56</code>.</p>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Kết quả trên bốn tệp CSS bị lệch (<code>broken/</code>):</p>
+<div class="out">Số tệp: 4 | Mã màu gõ cứng: 12 | Màu nhấn: 5 (#4f86f7, #1d63dc, #3b82f6, #2563eb, #0d6efd)
+Chiều cao: 4 (48px, 36px, 42px, 38px) | Bo góc: 4 (24px, 4px, 8px, 5px)
+Rớt chuẩn AA 4,5:1: 3 trong 6 nút | Đổi màu thương hiệu: 4 tệp (5 dòng khai báo)
+  nền sáng  chưa đạt  checkout.css .pay-btn (#ffffff trên #4f86f7): 3,45:1
+  nền sáng  chưa đạt  pricing.css .plan-btn (#ffffff trên #3b82f6): 3,68:1
+  nền sáng  chưa đạt  settings.css .cancel-btn (#64748b trên #e2e8f0): 3,86:1</div>
+<p>Kết quả trên bộ token và nút dùng chung (<code>system/</code>):</p>
+<div class="out">Số tệp: 2 | Mã màu gõ cứng: 0 | Màu nhấn: 1 (#0f6e56)
+Chiều cao: 1 (44px) | Bo góc: 1 (8px)
+Rớt chuẩn AA 4,5:1: 0 trong 6 nút | Đổi màu thương hiệu: 1 tệp (tokens.css)
+  nền sáng  đạt       button.css .btn-primary (#ffffff trên #0f6e56): 6,20:1
+  nền sáng  đạt       button.css .btn-secondary (#1d2320 trên #e2e8f0): 12,97:1
+  nền sáng  đạt       button.css .btn-danger (#ffffff trên #a33b1f): 6,56:1
+  nền tối   đạt       button.css .btn-primary (#14181a trên #6fd0ae): 9,62:1
+  nền tối   đạt       button.css .btn-secondary (#e9ecea trên #262e31): 11,63:1
+  nền tối   đạt       button.css .btn-danger (#14181a trên #f2a08a): 8,65:1</div>
+</details>
+
+<h3>Hỏi đáp khi đi làm và phỏng vấn</h3>
+<ul>
+<li><strong>"Đội dùng Tailwind và Figma rồi, thế chưa phải design system sao?"</strong><br>
+Tailwind chỉ sinh lớp tiện ích còn Figma chỉ vẽ khung. Cần thêm token ngữ nghĩa, component code hỗ trợ tiếp cận và quy tắc dùng chung mới thành hệ thống.<br>
+<em>Câu tiếng Anh ở chỗ làm:</em> "Tailwind gives us fast utilities, but without semantic tokens and a one-page guide, pages still drift."</li>
+<li><strong>"Nhóm chỉ có 3 dev, bỏ qua design system được không?"</strong><br>
+Bỏ bộ 50 component cồng kềnh chứ đừng bỏ sự nhất quán. Dành nửa ngày cho tệp token, 5 component lõi và 3 nguyên tắc sẽ đỡ nhiều công dọn lỗi về sau.<br>
+<em>Câu tiếng Anh ở chỗ làm:</em> "Let's not over-engineer a library yet. Let's lock down a small token file and five repeated components using the Rule of Three."</li>
+<li><strong>"Dùng Ant Design hay Material UI, hay tự viết?"</strong><br>
+Trang quản trị nội bộ nhiều bảng nên dùng hệ thống có sẵn mạnh về bảng. App người dùng cuối cần bản sắc riêng nên dựng từ <strong>headless primitives</strong> (component có sẵn hành vi, hỗ trợ bàn phím nhưng chưa có kiểu dáng, như khung xe đạp đủ phanh để bạn tự sơn) cộng token riêng (Bài 6.4).<br>
+<em>Câu tiếng Anh ở chỗ làm:</em> "Since this is an internal data-heavy tool, adopting an existing component system with our semantic tokens gives us accessible tables right away."</li>
+</ul>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">design system</span><span class="v">hệ thống thiết kế: nguyên tắc, token, component và tài liệu dùng chung.</span></div>
+<div class="kv"><span class="k">design token</span><span class="v">token thiết kế: giá trị thị giác được đặt tên thành dữ liệu ở một nguồn chung.</span></div>
+<div class="kv"><span class="k">UI kit</span><span class="v">bộ mẫu giao diện: khung vẽ sẵn trong Figma, chưa có mã chạy thật.</span></div>
+<div class="kv"><span class="k">component library</span><span class="v">thư viện component: gói widget code dùng lại (React…), mới là một phần hệ thống.</span></div>
+<div class="kv"><span class="k">design principles</span><span class="v">nguyên tắc thiết kế: luật ngắn giúp đội chốt khi đánh đổi và giữ hành vi đồng nhất.</span></div>
+<div class="kv"><span class="k">style drift</span><span class="v">độ lệch giao diện: màu, cỡ và mẫu UI lệch dần khi từng trang tự gõ cứng.</span></div>
+<div class="kv"><span class="k">governance</span><span class="v">quản trị: quy trình gọn để đề xuất, duyệt, cập nhật và bỏ component cũ.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Design system gồm bốn lớp là nguyên tắc, token, component và tài liệu.</li>
+<li>UI kit Figma, PDF thương hiệu hay gói npm chỉ là một lát cắt.</li>
+<li>Đo độ lệch màu, cỡ nút, bo góc và tương phản WCAG 1.4.3 AA (4,5:1) biến cảm giác lộn xộn thành số đo.</li>
+<li>Material 3 chọn vùng chạm 48 dp và nút 40 dp. Apple HIG dùng vùng chạm 44 pt trên iOS, control 28 pt trên macOS. Ant Design mặc định control 32px.</li>
+<li>Đội 2–5 dev áp dụng Quy tắc số 3 để dựng MVDS gồm 15–25 token, 5–8 component và một trang tài liệu.</li>
+</ul>
+
+<a class="link-card" href="https://m3.material.io/" target="_blank" rel="noopener">
+<span class="lc-ico">📘</span>
+<span class="lc-body"><span class="lc-title">Material Design 3 (m3.material.io)</span><span class="lc-sub">Nguyên tắc, vai trò màu theo tông, component và vùng chạm 48 dp</span></span>
+</a>
+<a class="link-card" href="https://developer.apple.com/design/human-interface-guidelines" target="_blank" rel="noopener">
+<span class="lc-ico">🍏</span>
+<span class="lc-body"><span class="lc-title">Apple HIG (developer.apple.com)</span><span class="lc-sub">Quy ước nền tảng, vùng chạm 44 pt và thành phần gốc</span></span>
+</a>
+<a class="link-card" href="https://ant.design/" target="_blank" rel="noopener">
+<span class="lc-ico">🐜</span>
+<span class="lc-body"><span class="lc-title">Ant Design (ant.design)</span><span class="lc-sub">Giá trị thiết kế web doanh nghiệp, token và component B2B</span></span>
+</a>
+<a class="link-card" href="https://www.nngroup.com/" target="_blank" rel="noopener">
+<span class="lc-ico">📗</span>
+<span class="lc-body"><span class="lc-title">Nielsen Norman Group (nngroup.com)</span><span class="lc-sub">Tìm "Design Systems 101" về cấu trúc và quản trị</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Bài 6.2: Design token</span><span class="lc-sub">Tiếp theo: ba tầng nguyên thuỷ, ngữ nghĩa và component</span></span>
+<span class="lc-cta">Mở</span>
+</a>

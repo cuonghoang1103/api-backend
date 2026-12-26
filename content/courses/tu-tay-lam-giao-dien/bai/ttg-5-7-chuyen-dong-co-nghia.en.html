@@ -1,0 +1,506 @@
+<span class="eyebrow">Chapter 5 · Lesson 5.7</span>
+<h2>Motion with a purpose: duration, easing, choreography</h2>
+<p class="lead">After this lesson, you can choose durations in milliseconds, match easing curves to direction, cap list stagger, time sub-100 ms feedback with skeletons, and drop a CSS motion token table into your project. Running at 60 fps is only half the job, because bad timing still feels slow.</p>
+
+<h3>A checkout modal that feels slow at 60 fps</h3>
+<p>Before demo day, a student puts <code>transition: all 0.6s linear</code> on a checkout modal for both opening and closing, while staggering 18 cart cards by 60 ms each. DevTools shows zero dropped frames, yet testers still call it sluggish. Lessons <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">5.1</a> to <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">5.6</a> kept the <em>browser</em> smooth, while this lesson designs for the <em>human</em>.</p>
+
+<h3>Step 1: three questions good motion answers</h3>
+<p>Every UI animation must answer at least one of these questions. If it answers none, remove it.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">1. Where from?</span><span class="lz-t">spatial continuity</span><span class="lz-d">A dropdown opens from its button and a drawer slides from its edge so the eye keeps its map of the screen.</span></div>
+<div class="lz-layer"><span class="lz-k">2. Doing what?</span><span class="lz-t">state and progress</span><span class="lz-d">A button compresses on click, a progress bar advances on upload, or a skeleton placeholder holds layout while data loads.</span></div>
+<div class="lz-layer"><span class="lz-k">3. Is it done?</span><span class="lz-t">confirmation</span><span class="lz-d">A saved badge settles, a deleted row closes its gap, or a toast appears and clears cleanly.</span></div>
+</div>
+
+<h3>Step 2: duration by distance and size (100 to 300 ms)</h3>
+<p>Most UI transitions live in <strong>100 to 300 ms</strong> and scale slightly with element size and travel distance. Make <strong>exits 70% to 80% of enter duration</strong>. For example, a modal opening in 220 ms should close in 160 ms.</p>
+<p>Like pulling a desk drawer, your eyes follow it open to find what you need, but when pushing it shut you have already moved on and want it closed quickly.</p>
+<table>
+<thead><tr><th>UI pattern</th><th>Enter</th><th>Exit</th><th>Typical motion</th></tr></thead>
+<tbody>
+<tr><td>Micro feedback (press, switch, checkbox)</td><td>80–120 ms</td><td>80–100 ms</td><td>Subtle scale or color shift</td></tr>
+<tr><td>Small floating UI (tooltip, dropdown)</td><td>140–180 ms</td><td>100–130 ms</td><td>Opacity and 4–8 px slide</td></tr>
+<tr><td>Medium overlay (modal, toast, popover)</td><td>180–240 ms</td><td>140–170 ms</td><td>Opacity and scale 0.96 to 1</td></tr>
+<tr><td>Large panel (side drawer, bottom sheet)</td><td>240–300 ms</td><td>180–220 ms</td><td>Translate from screen edge</td></tr>
+<tr><td>High-frequency control (typing, table select)</td><td>0 ms</td><td>0 ms</td><td>Instant change, no travel</td></tr>
+</tbody>
+</table>
+
+<h3>Step 3: easing curves and when to use springs</h3>
+<p>Real objects speed up and brake instead of snapping to constant speed (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations 12.2</a> for syntax, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Lesson 5.2</a> for animating only <code>transform</code> and <code>opacity</code>).</p>
+<ul>
+<li><strong>Enter uses <code>--ease-out</code></strong> (<code>cubic-bezier(0, 0, 0.2, 1)</code>). Like a car pulling into a parking spot, it starts fast and brakes gently.</li>
+<li><strong>Exit uses <code>--ease-in</code></strong> (<code>cubic-bezier(0.4, 0, 1, 1)</code>). Like a car leaving the curb, it accelerates away cleanly.</li>
+<li><strong>Move on screen uses <code>--ease-in-out</code></strong> (<code>cubic-bezier(0.4, 0, 0.2, 1)</code>). Like an elevator between two visible floors, it starts and stops smoothly for a tab underline.</li>
+<li><strong>Avoid <code>linear</code> for movement.</strong> Constant speed looks like a conveyor belt and feels robotic, so keep it for spinners or steady progress bars.</li>
+</ul>
+<p>These are <strong>Material-style curves</strong>, crisper than CSS keywords: CSS <code>ease-out</code> is <code>cubic-bezier(0, 0, 0.58, 1)</code>, <code>ease-in</code> is <code>(0.42, 0, 1, 1)</code>, and <code>ease-in-out</code> is <code>(0.42, 0, 0.58, 1)</code>.</p>
+<pre><code class="language-css">/* Before: slow, robotic, animates everything */
+.modal-bad {
+  opacity: 1;
+  transform: scale(1);
+  transition: all 600ms linear;
+}
+.modal-bad[data-state="closing"] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+/* After: fast enter, quicker exit, composite-only */
+.modal {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 220ms cubic-bezier(0, 0, 0.2, 1), opacity 220ms cubic-bezier(0, 0, 0.2, 1);
+}
+.modal[data-state="closing"] {
+  opacity: 0;
+  transform: scale(0.96);
+  transition: transform 160ms cubic-bezier(0.4, 0, 1, 1), opacity 160ms cubic-bezier(0.4, 0, 1, 1);
+}</code></pre>
+<p>Take a 240 ms transition at its first-quarter mark of 60 ms. By then, Material <code>--ease-out</code> has covered 57.8% of the distance, while CSS keyword <code>ease-out</code> reaches 37.8%. Meanwhile <code>--ease-in</code> moves just 9.9%, feeling like lag. A <strong>spring</strong> follows real elasticity like a spring-hinged screen door, carrying hand speed and letting you catch it mid-flight. Use springs only for interruptible <strong>direct gestures</strong> (dragging a sheet, swiping a card), and keep cubic-bezier for routine clicks.</p>
+<p><strong>Now break it on purpose:</strong> in the <code>.modal</code> CSS above, swap the opening curve to <code>cubic-bezier(0.4, 0, 1, 1)</code> and open the dialog. During the first quarter (55 ms of the 220 ms transition), the dialog barely budges because it travels under 10% of the distance, making the click feel laggy. Switch back once you see the stall.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: using <code>ease-in</code> or bouncy springs on routine entrances.</strong> An <code>ease-in</code> dropdown stalls for the first 100 ms, and overshoot bounce makes work tools look toy-like. Inspect at 25% speed in DevTools <em>Animations</em> and default entrances to <code>--ease-out</code>.</p></div>
+
+<h3>Step 4: choreography: one main moment, capped stagger</h3>
+<p>In motion <strong>choreography</strong>, pick <strong>one focal moment</strong> instead of flying header, sidebar, and cards from four edges. For lists, stagger items by <strong>20 to 40 ms</strong> like dealing cards in reading order. Cap total delay at <strong>120 to 150 ms</strong>. That cap guides roughly 5 opening items while the rest land together.</p>
+<p>Pass each card's 0-based index into <code>--i</code> (JS: <code>card.style.setProperty('--i', index)</code>, React: <code>style&#61;{{ '--i': index }}</code>), then toggle <code>.is-in</code>.</p>
+<pre><code class="language-css">/* Before: built-in CSS ease-out + uncapped 60 ms step -> card 24 starts at 1,380 ms */
+.card-bad {
+  transition: transform 220ms ease-out;
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* After: 30 ms step capped at 150 ms, with start/end states */
+.card {
+  opacity: 0;
+  transform: translateY(var(--move-y, 12px));
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out);
+  transition-delay: calc(min(var(--i, 0), 5) * var(--stagger-step));
+}
+.card.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}</code></pre>
+<p>Capping delay at 150 ms settles a list of 220 ms cards in 370 ms instead of 1,600 ms and avoids piling overlapping animations onto the main thread (see <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Lesson 5.3</a>). Whether you render 6, 12, or 24 cards, total settle time stays the same.</p>
+<p><strong>Now break it on purpose:</strong> remove <code>min(var(--i, 0), 5)</code>, change the delay line to <code>calc(var(--i, 0) * 60ms)</code>, and reveal 24 cards. Cards trickle in for over a second and a half, with the last card settling at 1,600 ms. Restore the 5-card cap once you feel the drag.</p>
+
+<h3>Step 5: sub-100 ms feedback and skeleton timing</h3>
+<p>Jakob Nielsen (building on Miller and Card et al.) defined three perceptual limits. Under <strong>0.1 s</strong> feels instant, and under <strong>1 s</strong> keeps mental flow intact. Past <strong>10 s</strong> attention breaks.</p>
+<p>Modern UI adds a practical <strong>150 to 200 ms skeleton gate</strong> to stop brief flashes (not from Nielsen). Like a shop clerk turning around for a split second (the real-world equivalent of a 70 ms cache hit), hanging a "Be right back" sign only to pull it down right away just distracts the customer.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">0–100 ms</span><span class="lz-t">Feels instant (Nielsen 0.1 s)</span><span class="lz-d">Press feedback uses <code>scale(0.98)</code> in 80–90 ms, toggles flip before the server replies (optimistic UI), and focus rings appear instantly.</span></div>
+<div class="lz-step"><span class="lz-k">150–200 ms</span><span class="lz-t">Skeleton gate (UX practice)</span><span class="lz-d">Wait briefly before showing a skeleton so 70 ms cache hits render directly without a gray flash.</span></div>
+<div class="lz-step"><span class="lz-k">Up to 1 s</span><span class="lz-t">Keep flow (Nielsen 1 s)</span><span class="lz-d">Show a layout-matched skeleton so the page does not jump when data arrives.</span></div>
+<div class="lz-step"><span class="lz-k">Over 1 s / 10 s+</span><span class="lz-t">Show progress (Nielsen 10 s)</span><span class="lz-d">Show a status or spinner past 1 s. Above 10 s, add a percent progress bar and a cancel button.</span></div>
+</div>
+<p>Delay alone still flashes on a 160 to 260 ms fetch. Pair a 150 ms delay timer with a 300 ms minimum hold and clear the timer in React's effect cleanup.</p>
+<pre><code class="language-js">let shownAt = 0;
+const t = setTimeout(() =&gt; {
+  shownAt = Date.now();
+  showSkeleton();
+}, 150);
+const data = await fetchData(); // clearTimeout(t) in React useEffect cleanup
+clearTimeout(t);
+const hold = shownAt ? Math.max(0, 300 - (Date.now() - shownAt)) : 0;
+setTimeout(() =&gt; renderData(data), hold);</code></pre>
+<p>Full empty, loading, error, and success UI patterns live in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">UX/UI 3.3</a>.</p>
+
+<h3>Step 6: when not to animate</h3>
+<ul>
+<li><strong>High-frequency tasks:</strong> keep 0 ms for typing, arrow-key menus, bulk table checkboxes, and rapid tab switching.</li>
+<li><strong>Idle loops near reading or forms:</strong> bouncing badges and pulsing buttons steal attention.</li>
+<li><strong>Reduced motion:</strong> slides and zooms can cause vestibular discomfort (WCAG 2.1/2.2 2.3.3). Under <code>prefers-reduced-motion: reduce</code>, set travel distance to 0 px. Keep state clarity with a 100 to 120 ms opacity fade (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">Tailwind 9.5</a>).</li>
+</ul>
+<div class="pitfall co-tieu-de"><p><strong>Trap: animating power-user flows or deleting all feedback under reduced motion.</strong> Sliding rows slow keyboard navigation, and hiding loaders leaves users guessing. Keep repetitive controls at 0 ms and swap travel for opacity fades.</p></div>
+
+<h3>Step 7: motion token table for your project</h3>
+<p>Like keeping brand colors in one palette, define durations and three curves once as CSS variables (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">UX/UI 6.2</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>). The table includes dedicated exit tokens at 70% to 80% of enter speed.</p>
+<table>
+<thead><tr><th>Token</th><th>Default</th><th>Reduced motion</th><th>Use for</th></tr></thead>
+<tbody>
+<tr><td><code>--dur-instant</code></td><td><code>90ms</code></td><td><code>0ms</code></td><td>Button press, checkbox, switch</td></tr>
+<tr><td><code>--dur-fast</code></td><td><code>150ms</code></td><td><code>100ms</code></td><td>Tooltip, dropdown enter (exit ~110 ms)</td></tr>
+<tr><td><code>--dur-exit-base</code></td><td><code>160ms</code></td><td><code>100ms</code></td><td>Modal, toast, popover exit (73% of base)</td></tr>
+<tr><td><code>--dur-base</code></td><td><code>220ms</code></td><td><code>120ms</code></td><td>Modal, toast, popover enter, tabs</td></tr>
+<tr><td><code>--dur-exit-slow</code></td><td><code>200ms</code></td><td><code>100ms</code></td><td>Side drawer, bottom sheet exit (71% of slow)</td></tr>
+<tr><td><code>--dur-slow</code></td><td><code>280ms</code></td><td><code>120ms</code></td><td>Side drawer, bottom sheet enter</td></tr>
+<tr><td><code>--ease-out</code></td><td><code>cubic-bezier(0, 0, 0.2, 1)</code></td><td><code>ease</code></td><td>Entering the screen</td></tr>
+<tr><td><code>--ease-in</code></td><td><code>cubic-bezier(0.4, 0, 1, 1)</code></td><td><code>ease</code></td><td>Leaving the screen</td></tr>
+<tr><td><code>--ease-in-out</code></td><td><code>cubic-bezier(0.4, 0, 0.2, 1)</code></td><td><code>ease</code></td><td>Moving while on screen</td></tr>
+</tbody>
+</table>
+<pre><code class="language-css">:root {
+  --dur-instant: 90ms;
+  --dur-fast: 150ms;
+  --dur-exit-base: 160ms;
+  --dur-base: 220ms;
+  --dur-exit-slow: 200ms;
+  --dur-slow: 280ms;
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --stagger-step: 30ms;
+  --move-y: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 0ms;
+    --dur-fast: 100ms;
+    --dur-exit-base: 100ms;
+    --dur-base: 120ms;
+    --dur-exit-slow: 100ms;
+    --dur-slow: 120ms;
+    --ease-out: ease;
+    --ease-in: ease;
+    --ease-in-out: ease;
+    --stagger-step: 0ms;
+    --move-y: 0px;
+  }
+}
+.dialog {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(var(--move-y));
+  transition: transform var(--dur-exit-base) var(--ease-in), opacity var(--dur-exit-base) var(--ease-in), visibility 0s linear var(--dur-exit-base);
+}
+.dialog[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out), visibility 0s;
+}</code></pre>
+
+<h3>Try it yourself: motion lab</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-7-chuyen-dong-co-nghia.html?lang=en">Open the Purposeful Motion Lab</a></span>
+    <span class="lc-sub">Compare broken vs fixed presets, watch live easing curves, test skeleton delay, and pass three challenges.</span>
+  </span>
+</div>
+<ol>
+<li>Run the <strong>Broken preset</strong> to see the 600 ms linear slide and list past 1,600 ms.</li>
+<li>Switch to <strong>Fixed preset</strong> to watch <code>--ease-out</code> (<code>0, 0, 0.2, 1</code>) cover 57.8% in the first quarter.</li>
+<li>Test a <code>70 ms</code> API call with <code>0 ms</code> versus <code>150 ms</code> skeleton delay so the flash vanishes.</li>
+<li>Complete all three auto-graded challenges at the bottom of the page.</li>
+</ol>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (30 minutes): tokenize motion on your own screen</strong></p>
+<p>When you finish, you have a screen driven by CSS tokens with a dialog that enters smoothly and leaves briskly, a responsive press button, 12 cards settling cleanly, and a fast fetch that never flashes a skeleton.</p>
+<ol>
+<li>Pick a screen you built or make a small page with a modal, 12 cards, a press button, and two mock fetch buttons.</li>
+<li>Move all durations, curves, stagger steps, and slide distances into <code>:root</code> plus <code>prefers-reduced-motion: reduce</code>, removing hard-coded values.</li>
+<li>Fill the <code>___</code> blanks in both snippets below for the dialog, active button, capped card stagger via <code>--i</code>, and skeleton timers.</li>
+</ol>
+<pre><code class="language-css">:root {
+  --dur-instant: ___;
+  --dur-exit-base: ___;
+  --dur-base: ___;
+  --ease-out: ___;
+  --ease-in: ___;
+  --stagger-step: ___;
+  --move-y: ___;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: ___;
+    --dur-exit-base: ___;
+    --dur-base: ___;
+    --stagger-step: ___;
+    --move-y: ___;
+  }
+}
+.btn {
+  transition: transform var(--dur-instant) var(--ease-out);
+}
+.btn:active {
+  transform: ___;
+}
+.dialog {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(var(--move-y));
+  transition: transform var(___) var(___), opacity var(___) var(___), visibility 0s linear var(___);
+}
+.dialog[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition: transform var(___) var(___), opacity var(___) var(___), visibility 0s;
+}
+.card {
+  opacity: 0;
+  transform: translateY(var(--move-y));
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out);
+  transition-delay: calc(min(var(--i, 0), ___) * var(--stagger-step));
+}
+.card.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}</code></pre>
+<pre><code class="language-js">let shownAt = 0;
+const timer = setTimeout(() =&gt; {
+  shownAt = Date.now();
+  showSkeleton();
+}, ___);
+const data = await mockFetch(delayMs);
+clearTimeout(timer);
+const hold = shownAt ? Math.max(0, ___ - (Date.now() - shownAt)) : 0;
+setTimeout(() =&gt; renderData(data), hold);</code></pre>
+<ol start="4">
+<li><strong>Self-check:</strong> inspect curves at 25% speed in DevTools <em>Animations</em>, enable <code>prefers-reduced-motion: reduce</code> in <em>Rendering</em>, and run this snippet in Console.</li>
+</ol>
+<pre><code class="language-js">const s = getComputedStyle($0);
+[s.transitionDuration, s.transitionTimingFunction];</code></pre>
+<p><strong>Done when:</strong> every transition uses CSS tokens. Enter transitions stay in 100 to 300 ms, and exits finish faster than enters. Press feedback stays in 80 to 120 ms. Card 12 settles under 400 ms. An 80 ms fetch never flashes a skeleton, and reduced motion drops travel while keeping fades.</p>
+</div>
+
+<details><summary>Hint 1: a question back</summary><p>When closing a dialog, do users want to watch it linger or get back to work right away? If a list doubles in size, should readers wait for every card or let the first few set the rhythm? On a fast cache hit, does flashing a skeleton and hiding it help?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Match dialog open and close rules to the token table in Step 7, pairing a fast-start enter curve with an accelerating exit curve. Compress the button subtly on <code>:active</code>. In <code>.card</code>, pick the cap value inside <code>min()</code> so later cards land together. Under reduced motion, remove slide distance and stagger while keeping short fade durations. Pair a short gate before showing the skeleton with a minimum visible hold.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>In <code>:root</code>, set <code>--dur-instant: 90ms</code>, <code>--dur-exit-base: 160ms</code>, <code>--dur-base: 220ms</code>, <code>--ease-out: cubic-bezier(0, 0, 0.2, 1)</code>, <code>--ease-in: cubic-bezier(0.4, 0, 1, 1)</code>, <code>--stagger-step: 30ms</code>, and <code>--move-y: 12px</code>. Under reduced motion, set <code>0ms</code>, <code>100ms</code>, <code>120ms</code>, <code>0ms</code>, and <code>0px</code> in order. Use <code>scale(0.98)</code> on <code>.btn:active</code>. Give closing <code>.dialog</code> <code>--dur-exit-base</code> and <code>--ease-in</code> (including the <code>visibility</code> delay), and open <code>.dialog</code> <code>--dur-base</code> and <code>--ease-out</code>. Put <code>5</code> in <code>min()</code>. In JS, fill <code>150</code> and <code>300</code>.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><p>Save this code as an <code>.html</code> file and open it in a browser to test every button.</p><pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Motion Token Practice&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --dur-instant: 90ms;
+      --dur-exit-base: 160ms;
+      --dur-base: 220ms;
+      --ease-out: cubic-bezier(0, 0, 0.2, 1);
+      --ease-in: cubic-bezier(0.4, 0, 1, 1);
+      --stagger-step: 30ms;
+      --move-y: 12px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root {
+        --dur-instant: 0ms;
+        --dur-exit-base: 100ms;
+        --dur-base: 120ms;
+        --ease-out: ease;
+        --ease-in: ease;
+        --stagger-step: 0ms;
+        --move-y: 0px;
+      }
+    }
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .btn {
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      transition: transform var(--dur-instant) var(--ease-out);
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .dialog {
+      position: fixed;
+      inset: 20% auto auto 50%;
+      width: min(360px, 90vw);
+      padding: 20px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+      visibility: hidden;
+      opacity: 0;
+      transform: translate(-50%, var(--move-y));
+      transition: transform var(--dur-exit-base) var(--ease-in), opacity var(--dur-exit-base) var(--ease-in), visibility 0s linear var(--dur-exit-base);
+    }
+    .dialog[data-open="true"] {
+      visibility: visible;
+      opacity: 1;
+      transform: translate(-50%, 0);
+      transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out), visibility 0s;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+    .card {
+      padding: 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+      opacity: 0;
+      transform: translateY(var(--move-y));
+      transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out);
+      transition-delay: calc(min(var(--i, 0), 5) * var(--stagger-step));
+    }
+    .card.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .panel {
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      min-height: 44px;
+    }
+    .skeleton {
+      height: 18px;
+      width: 60%;
+      border-radius: 4px;
+      background: #e2e8f0;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="bar"&gt;
+    &lt;button class="btn" id="open-dialog" type="button"&gt;Open dialog&lt;/button&gt;
+    &lt;button class="btn" id="press-btn" type="button"&gt;Press me (0)&lt;/button&gt;
+    &lt;button class="btn" id="replay-cards" type="button"&gt;Replay 12 cards&lt;/button&gt;
+    &lt;button class="btn" id="fetch-fast" type="button"&gt;Fetch 80 ms&lt;/button&gt;
+    &lt;button class="btn" id="fetch-medium" type="button"&gt;Fetch 220 ms&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="panel" id="fetch-box"&gt;Click a fetch button to inspect skeleton timing.&lt;/div&gt;
+  &lt;div class="grid" id="card-grid"&gt;&lt;/div&gt;
+  &lt;div class="dialog" id="demo-dialog" data-open="false" role="dialog" aria-label="Sample dialog"&gt;
+    &lt;p&gt;This dialog enters with --dur-base (220 ms) and exits with --dur-exit-base (160 ms).&lt;/p&gt;
+    &lt;button class="btn" id="close-dialog" type="button"&gt;Close dialog&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;script&gt;
+    const dialog = document.getElementById('demo-dialog');
+    const grid = document.getElementById('card-grid');
+    const box = document.getElementById('fetch-box');
+    const pressBtn = document.getElementById('press-btn');
+    let clicks = 0;
+    let activeTimers = [];
+
+    document.getElementById('open-dialog').addEventListener('click', () =&gt; {
+      dialog.dataset.open = 'true';
+    });
+    document.getElementById('close-dialog').addEventListener('click', () =&gt; {
+      dialog.dataset.open = 'false';
+    });
+    pressBtn.addEventListener('click', () =&gt; {
+      clicks += 1;
+      pressBtn.textContent = `Press me (${clicks})`;
+    });
+
+    function renderCards() {
+      grid.innerHTML = '';
+      const cards = [];
+      for (let i = 0; i &lt; 12; i += 1) {
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.textContent = `Card ${i + 1}`;
+        el.style.setProperty('--i', String(i));
+        grid.appendChild(el);
+        cards.push(el);
+      }
+      requestAnimationFrame(() =&gt; {
+        requestAnimationFrame(() =&gt; {
+          cards.forEach((el) =&gt; el.classList.add('is-in'));
+        });
+      });
+    }
+    document.getElementById('replay-cards').addEventListener('click', renderCards);
+    renderCards();
+
+    function mockFetch(ms) {
+      return new Promise((resolve) =&gt; {
+        const id = setTimeout(() =&gt; resolve(`Data arrived after ${ms} ms.`), ms);
+        activeTimers.push(id);
+      });
+    }
+
+    async function loadData(delayMs) {
+      activeTimers.forEach(clearTimeout);
+      activeTimers = [];
+      let shownAt = 0;
+      const gate = setTimeout(() =&gt; {
+        shownAt = Date.now();
+        box.innerHTML = '&lt;div class="skeleton" aria-label="Loading"&gt;&lt;/div&gt;';
+      }, 150);
+      activeTimers.push(gate);
+      const text = await mockFetch(delayMs);
+      clearTimeout(gate);
+      const hold = shownAt ? Math.max(0, 300 - (Date.now() - shownAt)) : 0;
+      const finish = setTimeout(() =&gt; {
+        box.textContent = shownAt ? `${text} Skeleton held for 300 ms.` : `${text} Skipped skeleton so nothing flashed.`;
+      }, hold);
+      activeTimers.push(finish);
+    }
+
+    document.getElementById('fetch-fast').addEventListener('click', () =&gt; loadData(80));
+    document.getElementById('fetch-medium').addEventListener('click', () =&gt; loadData(220));
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+
+<details><summary>Numbers for the curious</summary>
+<p>Exact cubic-bezier progress for a 240 ms transition:</p>
+<div class="out">Distance covered during a 240 ms transition (cubic-bezier):
+curve          at 60ms (25%)  at 120ms (50%)  at 180ms (75%)  role
+linear                 25.0%           50.0%           75.0%  constant speed
+css ease-out           37.8%           68.5%           90.7%  CSS keyword (0,0,0.58,1)
+--ease-out             57.8%           83.9%           96.4%  Material enter (0,0,0.2,1)
+--ease-in               9.9%           32.5%           63.0%  Material exit (0.4,0,1,1)
+--ease-in-out          23.7%           77.6%           95.9%  Material move (0.4,0,0.2,1)</div>
+<p>Frame budgets and list settle times:</p>
+<div class="out">Duration in frames (60 Hz = 16.67 ms, 120 Hz = 8.33 ms):
+micro (toggle, press)   100 ms:  6 frames at 60 Hz, 12 frames at 120 Hz
+medium (modal, menu)    200 ms: 12 frames at 60 Hz, 24 frames at 120 Hz
+large (drawer, sheet)   280 ms: 17 frames at 60 Hz, 34 frames at 120 Hz
+
+Total time until the last card settles (item duration = 220 ms):
+strategy               6 cards   12 cards   24 cards
+uncapped 60ms step       520 ms     880 ms    1600 ms
+uncapped 30ms step       370 ms     550 ms     910 ms
+30ms step, cap 150ms     370 ms     370 ms     370 ms</div>
+</details>
+
+<h3>At work: questions you will get</h3>
+<ul>
+<li><strong>Designer or PM:</strong> "Can every section fly in from the sides?"<br><strong>Answer:</strong> Keep one focal moment and cap stagger near 150 ms so reading order stays clear and clicks are not delayed.</li>
+<li><strong>Reviewer:</strong> "Why use two durations for opening and closing one modal?"<br><strong>Answer:</strong> Opening takes about 220 ms with <code>--ease-out</code> to show origin. Closing uses 160 ms with <code>--dur-exit-base</code> and <code>--ease-in</code> so UI exits fast.</li>
+<li><strong>Interviewer:</strong> "Spring or cubic-bezier?"<br><strong>Answer:</strong> Springs fit interruptible direct gestures carrying pointer velocity, while tokenized CSS cubic-bezier handles routine clicks.</li>
+</ul>
+<p><strong>Workplace phrase:</strong> "Let us set modal enter to 220 ms with our --ease-out token (0, 0, 0.2, 1), exit to 160 ms --ease-in, cap list stagger at 150 ms, and fall back to a 120 ms opacity fade under reduced motion."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">duration</span><span class="v">Transition length in ms, 100 to 300 ms for UI.</span></div>
+  <div class="kv"><span class="k">easing</span><span class="v">Speed curve over time, written with cubic-bezier.</span></div>
+  <div class="kv"><span class="k">ease-out</span><span class="v">Fast start and gentle stop, default for enters.</span></div>
+  <div class="kv"><span class="k">ease-in</span><span class="v">Accelerating exit, default for leaves.</span></div>
+  <div class="kv"><span class="k">spring</span><span class="v">Physics motion preserving velocity for gestures.</span></div>
+  <div class="kv"><span class="k">choreography</span><span class="v">Order and direction around one focal moment.</span></div>
+  <div class="kv"><span class="k">stagger</span><span class="v">A 20–40 ms sibling offset, capped near 150 ms.</span></div>
+  <div class="kv"><span class="k">skeleton delay</span><span class="v">A 150–200 ms gate before showing loading boxes.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+<li>Animate only to show origin, progress, or completion. Keep UI durations in 100 to 300 ms. Exits run faster at 70% to 80% of enter duration.</li>
+<li>Use <code>ease-out</code> in, <code>ease-in</code> out, and <code>ease-in-out</code> on screen. Avoid <code>linear</code> travel, and reserve springs for gestures.</li>
+<li>Pick one focal moment and cap stagger near 150 ms. Keep press feedback under 100 ms. Delay skeletons 150 to 200 ms.</li>
+<li>Keep high-frequency tasks at 0 ms, and centralize tokens plus <code>prefers-reduced-motion</code> overrides in CSS.</li>
+</ul>
+<p><strong>References:</strong> Material Design 3, Motion (<code>m3.material.io</code>), Apple HIG, Motion (<code>developer.apple.com</code>), Nielsen Norman Group, Response Time Limits (<code>nngroup.com</code>), MDN, easing-function and prefers-reduced-motion (<code>developer.mozilla.org</code>), W3C WCAG 2.2, 2.3.3 (<code>w3.org</code>), web.dev, Animations (<code>web.dev</code>).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-8-lab-giat-thanh-muot" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 5.8: Lab, janky to smooth</span><span class="lc-sub">Fix five real motion and performance bugs on one page</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

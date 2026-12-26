@@ -1,0 +1,337 @@
+<span class="eyebrow">Chương 1 · Bài 1.5</span>
+<h2>Tương phản ở nền sáng và nền tối</h2>
+<p class="lead">Học xong bài này, bạn sẽ có một trang giới thiệu góc đọc sách gồm hai thẻ sáng tối do chính tay bạn chỉnh màu, tự viết hàm đo tương phản bằng JavaScript và giữ chữ rõ ở cả nền tối lẫn trên ảnh sáng.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-1-5-tuong-phan/mau.html" target="_blank" rel="noopener">bản mẫu của bài</a> và nhìn kỹ hai thẻ trong hai phút, chưa mở DevTools vội. Ghi ba dự đoán vào sổ để cuối bài mình so:</p>
+<ol>
+  <li>Ở thẻ tối bên phải, nền thẻ có phải đen tuyệt đối và hộp giờ tiếp khách nổi lên nhờ gì?</li>
+  <li>Nếu đem nguyên màu chữ phụ thẻ sáng đặt sang thẻ tối, mắt bạn đoán nó sẽ ra sao?</li>
+  <li>Vì sao tiêu đề trắng ở đáy ảnh vẫn rõ trên tường sáng mà bầu trời phía trên không tối đi?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp tương phản</h3>
+<p>Trang mẫu chia thành bốn lớp việc riêng cho đôi mắt:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Thước đo và thẻ sáng</span><span class="lz-d">Hàm JavaScript đo từng cặp màu, còn thẻ sáng lo nền, chữ chính và nút ban ngày.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Bề mặt và nút thẻ tối</span><span class="lz-d">Lớp này lo nền thẻ, hộp lịch tiếp khách, chữ chính và nút cho bản ban đêm.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Chữ phụ ở hai nền</span><span class="lz-d">Ngày cập nhật và nhãn nhỏ giữ vai trò phụ mà vẫn đọc rõ trên cả hai thẻ.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Chữ đặt trên ảnh bìa</span><span class="lz-d">Lớp này tách tiêu đề trắng khỏi hình vẽ nhiều nắng phía sau.</span></div>
+</div>
+<p>Giờ bạn mở <a href="/tai-lieu/ttg/ttg-1-5-tuong-phan/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy. Tệp đã có sẵn khung HTML, chữ mẫu, ảnh SVG và bố cục; phần màu đang cố tình hỏng ngay dưới <code>/* Your code starts here */</code>. Cần ôn biến CSS, bạn xem bài <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Token thiết kế và chế độ sáng/tối</a>; đổi sáng tối toàn trang học ở Bài 10.4.</p>
+
+<h3>Bước 1: tự viết thước đo tương phản và chỉnh thẻ sáng</h3>
+<p>Vẽ phấn trắng lên bảng đen khác hẳn vẽ lên tường vôi: bề mặt này sáng hơn bề mặt kia bao nhiêu lần thì nét chữ bật rõ bấy nhiêu, còn sáng ngang nhau ở mức 1 lần thì chữ lẫn vào nền. Độ chênh đó gọi là tỉ lệ tương phản (tiếng Anh là contrast ratio), tính bằng cách chia độ sáng màu sáng hơn cho màu tối hơn kèm một số bù nhỏ để không chia cho 0. Xong bước này, hàm <code>contrastRatio</code> chạy được trong Console và thẻ sáng hết vẻ xám đục.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-5-tuong-phan/buoc-1.webp" width="1040" height="800" loading="lazy" alt="Thẻ nền sáng đã sạch và rõ nét với chữ đậm và nút xanh đậm, trong khi thẻ tối bên phải vẫn đen gắt"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Dưới dòng đánh dấu, bạn đặt <code>background</code> giấy ấm, <code>color</code> chữ đậm và <code>border-color</code> viền mảnh cho <code>.card-light</code>. Bạn đặt tiếp <code>background</code> hơi trầm cho <code>.note-box</code>, cùng <code>background</code> và <code>color</code> cho <code>.card-light .btn</code>. Trước <code>&lt;/body&gt;</code>, bạn mở <code>&lt;script&gt;</code>, chép sẵn hàm <code>luminance</code> ở ô Mượn trước rồi điền số bù nhỏ vào <code>contrastRatio</code>.</p>
+<pre><code>.card-light {
+  background: ___;
+  color: ___;
+  border-color: ___;
+}
+
+.card-light .note-box {
+  background: ___;
+}
+
+.card-light .btn {
+  background: ___;
+  color: ___;
+}
+
+.card-light .btn:hover {
+  background: #0b5642;
+}
+
+.card-light .btn:focus-visible {
+  outline: 3px solid #0f6b52;
+  outline-offset: 2px;
+}</code></pre>
+<pre><code>function contrastRatio(hexA, hexB) {
+  const l1 = luminance(hexA);
+  const l2 = luminance(hexB);
+  const hi = Math.max(l1, l2);
+  const lo = Math.min(l1, l2);
+  return +((hi + ___) / (lo + ___)).toFixed(2);
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước (chép nguyên, học sau):</strong> <code>:hover</code> đổi màu nút khi rê chuột, còn <code>:focus-visible</code> kèm <code>outline</code> và <code>outline-offset</code> vẽ vòng chọn bàn phím (học kỹ ở Bài 2.1). Các phép <code>parseInt</code>, <code>.map</code>, <code>** 2.4</code> trong hàm <code>luminance</code> dưới đây cùng <code>toFixed</code> ở trên đổi mã màu sang độ sáng và làm tròn số, bạn chép nguyên vào <code>&lt;script&gt;</code> và học sau.</p><pre class="cho-san"><code>function luminance(hex) {
+  const rgb = [1, 3, 5].map((i) =&gt; parseInt(hex.slice(i, i + 2), 16) / 255);
+  const lin = rgb.map((c) =&gt; (c &lt;= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+}</code></pre></div>
+<p><strong>Đúng rồi khi:</strong> đoạn văn trên thẻ sáng sắc nét, nút Đọc bài chuyển sang xanh đậm chữ sáng rõ, và hàm <code>contrastRatio</code> đo cặp chữ nền ở Console đạt từ 7 lần trở lên.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu nền đen tuyệt đối có độ sáng bằng không, phép chia <code>hi / lo</code> sẽ ra sao khi bạn không cộng thêm một số bù nhỏ vào cả tử và mẫu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn nền giấy trắng ngà, chữ than đậm, viền mảnh, hộp trầm hơn thẻ một nấc, và nút xanh đậm chữ trắng. Ở <code>contrastRatio</code>, bạn cộng cùng một hằng số nhỏ vào cả <code>hi</code> và <code>lo</code> để tránh chia cho không.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ở <code>.card-light</code>, đặt <code>background</code> là <code>#fdfcf9</code>, <code>color</code> là <code>#1b211e</code>, còn <code>border-color</code> là <code>#d6d4ca</code>. Đặt <code>background</code> của <code>.note-box</code> là <code>#f2f0e8</code>, đặt <code>background</code> nút là <code>#0f6b52</code> với <code>color</code> là <code>#ffffff</code>, và điền <code>0.05</code> vào hai chỗ trống trong <code>contrastRatio</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>.card-light {
+  background: #fdfcf9;
+  color: #1b211e;
+  border-color: #d6d4ca;
+}
+
+.card-light .note-box {
+  background: #f2f0e8;
+}
+
+.card-light .btn {
+  background: #0f6b52;
+  color: #ffffff;
+}
+
+.card-light .btn:hover {
+  background: #0b5642;
+}
+
+.card-light .btn:focus-visible {
+  outline: 3px solid #0f6b52;
+  outline-offset: 2px;
+}</code></pre><pre><code>function luminance(hex) {
+  const rgb = [1, 3, 5].map((i) =&gt; parseInt(hex.slice(i, i + 2), 16) / 255);
+  const lin = rgb.map((c) =&gt; (c &lt;= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+}
+
+function contrastRatio(hexA, hexB) {
+  const l1 = luminance(hexA);
+  const l2 = luminance(hexB);
+  const hi = Math.max(l1, l2);
+  const lo = Math.min(l1, l2);
+  return +((hi + 0.05) / (lo + 0.05)).toFixed(2);
+}</code></pre><p>Chữ than trên giấy ấm đạt 15,96 lần và nút xanh đạt 6,47 lần, vừa sắc nét vừa dịu hơn đen trắng gắt.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi tạm <code>color</code> của <code>.card-light</code> thành <code>#7a827e</code> rồi đo ở Console. Tỉ lệ tụt từ 15,96 lần xuống 3,85 lần nên đoạn văn mờ xám hẳn đi. Xem xong trả lại <code>#1b211e</code>.</p>
+
+<h3>Bước 2: dựng nền tối theo tầng, không đảo màu thô</h3>
+<p>Nền tối theo tầng giống chồng sách dưới đèn bàn: cuốn nằm càng cao càng gần đèn nên càng sáng. Trên giao diện tối, bóng đổ đen chìm nghỉm vào nền, nên bạn dùng các lớp than sáng dần để tách thẻ và hộp nổi lên thay vì đảo sang đen tuyệt đối. Xong bước này, thẻ tối tách rõ khỏi khung và hộp lịch nổi nhẹ trên mặt thẻ.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-5-tuong-phan/buoc-2.webp" width="1040" height="800" loading="lazy" alt="Thẻ tối bên phải đã dùng nền than phân tầng, chữ trắng ngà dịu mắt và nút xanh sáng chữ đậm"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Ở <code>.card-dark</code>, bạn đặt <code>background</code> than sáng hơn khung ngoài, <code>color</code> trắng ngà và <code>border-color</code> mảnh. Ở <code>.note-box</code>, bạn nâng <code>background</code> sáng hơn mặt thẻ một nấc và chỉnh <code>box-shadow</code> bỏ bóng đen cũ. Màu nút tối bạn chép sẵn từ ô Mượn trước.</p>
+<pre><code>.card-dark {
+  background: ___;
+  color: ___;
+  border-color: ___;
+}
+
+.card-dark .note-box {
+  background: ___;
+  box-shadow: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước (chép nguyên, học sau):</strong> màu nút nền tối cùng hai trạng thái <code>:hover</code> và <code>:focus-visible</code> dưới đây (học kỹ ở Bài 2.1) được cho sẵn để bạn tập trung vào các tầng nền tối.</p><pre class="cho-san"><code>.card-dark .btn {
+  background: #68cfa9;
+  color: #0d1f18;
+}
+
+.card-dark .btn:hover {
+  background: #7fdab8;
+}
+
+.card-dark .btn:focus-visible {
+  outline: 3px solid #68cfa9;
+  outline-offset: 2px;
+}</code></pre></div>
+<p><strong>Đúng rồi khi:</strong> thẻ tối tách khỏi khung đen nhờ nền than sáng hơn và viền mảnh, hộp lịch nổi lên vì sáng hơn mặt thẻ, còn đoạn văn trắng ngà dịu mắt hơn hẳn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trên nền đã tối sẵn, bóng đổ đen có giúp tách nổi hộp lịch không, và bạn nên chỉnh độ sáng của <code>.note-box</code> theo chiều nào để nó trông nằm trên mặt thẻ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nâng <code>background</code> của <code>.card-dark</code> sáng hơn khung ngoài một nấc, rồi nâng <code>background</code> của <code>.note-box</code> sáng hơn mặt thẻ thêm một nấc nữa. Đặt <code>color</code> trắng ngà, viền <code>border-color</code> lục trầm và tắt bóng ở <code>box-shadow</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ở <code>.card-dark</code>, đặt <code>background</code> là <code>#1b211f</code>, <code>color</code> là <code>#e6ece8</code>, còn <code>border-color</code> là <code>#323c38</code>. Với <code>.card-dark .note-box</code>, đặt <code>background</code> là <code>#252d2a</code> và <code>box-shadow</code> là <code>none</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>.card-dark {
+  background: #1b211f;
+  color: #e6ece8;
+  border-color: #323c38;
+}
+
+.card-dark .note-box {
+  background: #252d2a;
+  box-shadow: none;
+}
+
+.card-dark .btn {
+  background: #68cfa9;
+  color: #0d1f18;
+}
+
+.card-dark .btn:hover {
+  background: #7fdab8;
+}
+
+.card-dark .btn:focus-visible {
+  outline: 3px solid #68cfa9;
+  outline-offset: 2px;
+}</code></pre><p>Chữ trắng ngà trên nền than đạt 13,65 lần còn nút nền tối đạt 9,04 lần. Muốn xem thêm kinh nghiệm làm chế độ tối, bạn đọc bài <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">Dark mode làm cho đúng</a>.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi tạm <code>background</code> của <code>.card-dark .note-box</code> thành <code>#1b211f</code> cho trùng mặt thẻ. Vì hộp không có viền lẫn bóng đổ, khung hộp lịch biến mất hẳn, chỉ còn hai dòng chữ nằm trơ trên thẻ. Xem xong trả lại <code>#252d2a</code>.</p>
+
+<h3>Bước 3: tìm giới hạn đọc được của chữ phụ</h3>
+<p>Chữ phụ giống giọng nói nhỏ của người dẫn chuyện: đủ êm để nhường thứ bậc cho đoạn văn chính, nhưng nhỏ quá thì người nghe phải rướn cổ. Mốc AA là 4,5 lần, còn theo kinh nghiệm của mình, nhắm khoảng 5,5 đến 7 lần sẽ dễ đọc khi màn hình giảm sáng. Xong bước này, ngày cập nhật và nhãn giờ mở cửa ở hai thẻ đều rõ mà nhẹ mắt.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-5-tuong-phan/buoc-3.webp" width="1040" height="800" loading="lazy" alt="Chữ phụ và nhãn giờ mở cửa ở hai thẻ sáng tối đã đủ rõ để đọc thoải mái"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Đặt <code>color</code> cho chữ phụ và nhãn của thẻ sáng đậm vượt AA, rồi đặt màu <code>color</code> sáng hẳn lên cho thẻ tối. Dùng <code>contrastRatio</code> đo trên cả mặt thẻ lẫn hộp ghi chú.</p>
+<pre><code>.card-light .meta,
+.card-light .note-label {
+  color: ___;
+}
+
+.card-dark .meta,
+.card-dark .note-label {
+  color: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> bạn đọc trọn ngày cập nhật và nhãn giờ ở hai thẻ thoải mái mà chúng vẫn nhẹ hơn đoạn văn chính.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao một màu xám giữa không thể vừa đậm trên giấy sáng vừa sáng trên nền than tối?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Thẻ sáng dùng xám lục trung đậm để vượt AA cả trong hộp ghi chú; thẻ tối đổi sang xám lục sáng hẳn lên.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>color: #565f5a</code> cho thẻ sáng và <code>color: #9ca8a2</code> cho thẻ tối.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>.card-light .meta,
+.card-light .note-label {
+  color: #565f5a;
+}
+
+.card-dark .meta,
+.card-dark .note-label {
+  color: #9ca8a2;
+}</code></pre><p>Bản sáng đạt 6,44 lần trên thẻ và 5,79 lần trong hộp; bản tối đạt 6,65 lần trên thẻ và 5,74 lần trong hộp.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> chép <code>#565f5a</code> sang <code>.card-dark .meta, .card-dark .note-label</code>. Tỉ lệ tụt xuống 2,48 lần, chữ chìm gần như mất hút. Xem xong trả lại <code>#9ca8a2</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: dùng chung một màu xám giữa cho hai nền.</strong> Nhiều bạn chọn <code>#888888</code> cho tiện, nhưng trên nền trắng nó chỉ đạt 3,54 lần nên trượt AA. Hãy giữ hai mã riêng và đo cả trên nền hộp con.</p></div>
+
+<h3>Bước 4: giữ chữ rõ trên ảnh bằng lớp màn tối chuyển dần</h3>
+<p>Lớp màn tối chuyển dần (tiếng Anh là scrim) hoạt động như dải phim sẫm dán ở mép kính lái ô tô: chỉ che tối ngay vùng chắn chói còn phần kính nhìn lên trời vẫn trong suốt. Xong bước này, hai tiêu đề ảnh đọc gọn trong khi mặt trời và bầu trời phía trên vẫn sáng nguyên.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-5-tuong-phan/buoc-4.webp" width="1040" height="800" loading="lazy" alt="Hoàn thiện cả hai thẻ với lớp màn tối mờ dần ở chân ảnh bìa làm tiêu đề trắng hiện rõ"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Khung lớp phủ và dải chuyển màu đã có sẵn; bạn chỉ điền ba độ mờ trong <code>background</code> của <code>.cover::after</code> để đáy đậm, mốc giữa đủ dày và mốc trên tan hết trước trời.</p>
+<pre><code>.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(18, 23, 21, ___) 0%,
+    rgba(18, 23, 21, ___) 45%,
+    rgba(18, 23, 21, ___) 68%
+  );
+  pointer-events: none;
+}
+
+.cover-text {
+  z-index: 1;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước (chép nguyên, học sau):</strong> <code>linear-gradient</code> hướng <code>to top</code> trải màu chuyển dần từ đáy lên theo các mốc phần trăm, còn <code>rgba</code> đặt màu than kèm độ mờ từ 0 (trong suốt) tới 1 (đặc hẳn). Các dòng <code>::after</code>, <code>content: ""</code>, <code>position: absolute</code>, <code>inset: 0</code>, <code>pointer-events: none</code> và <code>z-index: 1</code> đặt lớp phủ nằm dưới chữ (học kỹ ở bài <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Position và ngữ cảnh xếp chồng</a>).</p></div>
+<p><strong>Đúng rồi khi:</strong> hai tiêu đề trắng đọc sắc gọn ở chân ảnh, còn ông mặt trời và bầu trời phía trên vẫn sáng nguyên.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu giữ độ mờ cao lên tận đỉnh ảnh thì bầu trời sẽ ra sao, và ở mốc cao nhất độ mờ phải bằng mấy để màn tan hết?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt độ mờ lớn ở đáy để đỡ dòng tiêu đề trắng, hạ nhẹ ở mốc giữa nhưng vẫn đủ dày sau dòng tên phố, và đưa mốc cao nhất về trong suốt hoàn toàn để phần trời giữ nguyên màu sáng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trong <code>background</code> của <code>.cover::after</code>, điền lần lượt ba độ mờ là <code>0.84</code> ở đáy, <code>0.66</code> ở mốc giữa và <code>0</code> ở mốc trên cùng.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(18, 23, 21, 0.84) 0%,
+    rgba(18, 23, 21, 0.66) 45%,
+    rgba(18, 23, 21, 0) 68%
+  );
+  pointer-events: none;
+}
+
+.cover-text {
+  z-index: 1;
+}</code></pre><p>Màn tối 84 phần trăm nâng mép đáy ảnh từ 1,25 lần lên 11,90 lần; tại mốc 45 phần trăm, dòng tên phố đạt 5,47 lần ngay cả ở 390px, còn từ 68 phần trăm trở lên màn tan hết nên mặt trời sáng nguyên.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> hạ hai điểm tối từ <code>0.84</code> và <code>0.66</code> xuống <code>0.35</code> và <code>0.28</code>. Mảng tường sáng phía sau chữ hiện rõ lại và tỉ lệ mép đáy rớt còn 2,71 lần, trượt AA. Xem xong trả lại <code>0.84</code> và <code>0.66</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên <code>z-index: 1</code> khiến màn tối đè lên chính tiêu đề.</strong> Chữ trắng lập tức xám đục dù màn rất đậm. Luôn đặt chữ nằm trên <code>::after</code> trước khi chỉnh độ mờ.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <a href="/tai-lieu/ttg/ttg-1-5-tuong-phan.html?lang=vi" target="_blank" rel="noopener">
+    <span class="lc-body">
+      <span class="lc-title">Mở trang mô phỏng bài 1.5: kéo thử, tìm lỗi và tự chấm</span>
+      <span class="lc-sub">Kéo các thanh tương phản và xem tỉ lệ đổi ngay</span>
+    </span>
+    <span class="lc-cta">Mở mô phỏng</span>
+  </a>
+</div>
+<p>So lại ba câu đoán đầu bài: thẻ tối dùng nền than <code>#1b211f</code> và nâng hộp lịch lên <code>#252d2a</code> thay vì đổ bóng; mang <code>#565f5a</code> sang nền tối tụt còn 2,48 lần; còn chữ trắng trên ảnh rõ nhờ màn tối chỉ phủ từ đáy lên rồi tan hết trước bầu trời.</p>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Thẻ sáng</td><td><code>#1b211e</code> trên <code>#fdfcf9</code> (15,96:1)</td><td>Sắc nét khi đọc dài mà ấm hơn đen trắng gắt.</td></tr>
+    <tr><td>Thẻ tối</td><td><code>#e6ece8</code> trên <code>#1b211f</code> (13,65:1)</td><td>Tránh loé 21:1 và nâng hộp <code>#252d2a</code> bằng độ sáng.</td></tr>
+    <tr><td>Chữ phụ</td><td>Sáng <code>#565f5a</code> (6,44:1), tối <code>#9ca8a2</code> (6,65:1)</td><td>Dịu hơn chữ chính, vượt 4,5:1 cả ở hộp con.</td></tr>
+    <tr><td>Màn ảnh bìa</td><td>Đáy <code>0.84</code> (0%), giữa <code>0.66</code> (45%), hết <code>0</code> (68%)</td><td>Mép đáy lên 11,90:1, tên phố đạt 5,47:1, giữ trời sáng.</td></tr>
+    <tr><td>Nút hai nền</td><td>Sáng <code>#0f6b52</code> (6,47:1), tối <code>#68cfa9</code> (9,04:1)</td><td>Đổi sáng tối và đảo cực chữ để nút nổi trên thẻ.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Chữ chính trên thẻ sáng (#1b211e trên #fdfcf9): 15,96 lần, đạt AAA
+Chữ phụ trên thẻ sáng (#565f5a trên #fdfcf9): 6,44 lần, đạt AA
+Chữ phụ trong hộp ghi chú sáng (#565f5a trên #f2f0e8): 5,79 lần, đạt AA
+Chữ chính trên thẻ tối (#e6ece8 trên #1b211f): 13,65 lần, đạt AAA
+Chữ phụ trên thẻ tối (#9ca8a2 trên #1b211f): 6,65 lần, đạt AA
+Chữ phụ trong hộp ghi chú tối (#9ca8a2 trên #252d2a): 5,74 lần, đạt AA
+Tiêu đề trắng trên ảnh sáng chưa có màn tối (#ffffff trên #efe5cf): 1,25 lần, chưa đạt AA
+Tiêu đề trắng tại mép đáy ảnh có màn tối 84% (#ffffff trên lớp phủ): 11,90 lần, đạt AAA
+Dòng tên phố tại mốc 45% với màn tối 66% (#e3ebe6 trên lớp phủ): 5,47 lần, đạt AA
+Tiêu đề trắng tại mép đáy khi hạ màn tối xuống 35% (#ffffff trên lớp phủ): 2,71 lần, chưa đạt AA
+Nút nền sáng (#ffffff trên #0f6b52): 6,47 lần, đạt AA
+Nút nền tối (#0d1f18 trên #68cfa9): 9,04 lần, đạt AAA
+Nút nền tối nếu quên đổi chữ trắng (#ffffff trên #68cfa9): 1,89 lần, chưa đạt AA</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-1-5-tuong-phan/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> (hoặc mục Tìm lỗi trên trang mô phỏng) và tìm đủ bảy lỗi tương phản trong năm phút.</p>
+<details><summary>Mở sau 5 phút: đáp án 7 lỗi tương phản</summary>
+<ol>
+  <li>Lỗi 1: chữ chính thẻ sáng <code>#7c8480</code> chỉ đạt 3,74 lần, trượt AA.</li>
+  <li>Lỗi 2: chữ phụ thẻ sáng <code>#adb4b0</code> tụt còn 2,06 lần.</li>
+  <li>Lỗi 3: ảnh bìa thẻ sáng mất màn tối nên tiêu đề còn 1,25 lần.</li>
+  <li>Lỗi 4: thẻ tối đảo thô <code>#000000</code> và <code>#ffffff</code>, chói 21 lần và mất viền.</li>
+  <li>Lỗi 5: hộp ghi chú tối <code>#0c0c0c</code> kèm bóng đen nên chìm nghỉm.</li>
+  <li>Lỗi 6: chữ phụ thẻ tối giữ nguyên <code>#565f5a</code> nên còn 3,18 lần.</li>
+  <li>Lỗi 7: nút tối <code>#68cfa9</code> quên đổi chữ trắng nên tụt còn 1,89 lần.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Mở mục <strong>3. Tự chấm &amp; chồng hình</strong>, dán mã HTML vừa làm và bấm Chấm bài. Kéo thanh chồng hình, sửa mục báo đỏ rồi mới mở <a href="/tai-lieu/ttg/ttg-1-5-tuong-phan/loi-giai.html" target="_blank" rel="noopener">tệp lời giải</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành chính (30–45 phút, tự làm không dùng AI)</strong></p>
+<p>Giữ nguyên các lớp <code>.card-light</code>, <code>.card-dark</code>, <code>.cover</code>, <code>.cover-text</code>, <code>.excerpt</code>, <code>.note-box</code>, <code>.note-label</code>, <code>.meta</code>, <code>.btn</code> cùng <code>&lt;script&gt;</code> hàm đo, rồi đổi ít nhất ba quyết định màu theo gu riêng. Ở các ngưỡng dưới đây, L là độ sáng tương đối, từ 0 là đen đến 1 là trắng:</p>
+<ul>
+  <li><strong>Thẻ sáng:</strong> nền có L từ 0,80, hộp có L từ 0,78 và trầm hơn nền từ 0,02, còn viền có L trong khoảng 0,55 đến 0,90.</li>
+  <li><strong>Thẻ tối:</strong> nền có L trong khoảng 0,006 đến 0,08, chữ có L tối đa 0,92, viền sáng hơn nền từ 0,01, còn hộp sáng hơn nền từ 0,004 và không dùng bóng.</li>
+  <li><strong>Chữ:</strong> chữ chính đạt từ 7 lần, còn chữ phụ đạt từ 4,5 lần ở cả thẻ lẫn hộp và thấp hơn chữ chính ít nhất 1,5.</li>
+  <li><strong>Ảnh bìa:</strong> màn tối hai ảnh đi từ đáy lên với đáy từ 65%, giữ hai dòng chữ đạt từ 4,5 lần và có <code>z-index</code> dương.</li>
+  <li><strong>Nút:</strong> hai nút cao từ 40px, chữ đạt từ 4,5 lần, tách khỏi thẻ từ 3 lần, có vòng <code>:focus-visible</code> và nút tối sáng hơn nút sáng.</li>
+</ul>
+<p><strong>Đạt khi:</strong> qua 8/8 tiêu chí, không tràn ngang ở 390px và 1280px, kèm <strong>nhật ký thiết kế</strong> ba dòng:</p>
+<ol>
+  <li>Bạn đã đổi quyết định nào.</li>
+  <li>Vì sao bạn chọn con số đó, kèm số đo tự tính.</li>
+  <li>Bạn đã bỏ phương án nào sau khi nhìn thử.</li>
+</ol>
+<p>Ví dụ: (1) Mình đổi thẻ sáng sang giấy <code>#fcfaf5</code> nút đất nung <code>#9e3a1e</code>, thẻ tối dùng <code>#1e1a1b</code>, hộp <code>#2a2426</code> và nút cam <code>#eaa082</code> chữ <code>#211410</code>. (2) Theo mắt mình tông đất hợp tiệm sách cũ, hàm đo nút sáng 6,82 lần và nút tối 8,40 lần. (3) Mình bỏ chữ trắng trên nút cam vì chỉ đạt 2,13 lần.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Bạn xử lý tương phản ở nền tối thế nào?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Đảo đen trắng dễ loé chữ và làm mất bóng đổ. Mình dựng nền than sáng dần theo tầng, hạ chữ sang trắng ngà và đổi nút tối sang nền sáng chữ đậm. Đánh đổi là phải giữ hai bộ màu, nhưng mình đo bằng mã WCAG nên mọi cặp chữ đều đạt AA."</p>
+<p><strong>Tiếng Anh ngắn:</strong> "Pure black and white glare and flatten shadows. I lift dark charcoal layers, use off-white text, and verify contrast with a WCAG script."</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Relative luminance</span><span class="v">Độ sáng cảm nhận của màu, chạy từ 0 (đen) đến 1 (trắng).</span></div>
+  <div class="kv"><span class="k">Contrast ratio</span><span class="v">Tỉ lệ sáng giữa hai màu, chạy từ 1 đến 21 lần.</span></div>
+  <div class="kv"><span class="k">WCAG AA / AAA</span><span class="v">Ngưỡng đọc cho chữ thường: ít nhất 4,5 lần ở AA và 7 lần ở AAA.</span></div>
+  <div class="kv"><span class="k">Halation</span><span class="v">Hiện tượng chữ trắng tinh loé viền trên nền đen tuyệt đối.</span></div>
+  <div class="kv"><span class="k">Scrim</span><span class="v">Màn tối chuyển dần giữa ảnh và chữ để chữ rõ mà không tối cả ảnh.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Hàm đo tương phản giúp bạn kiểm từng cặp màu bằng số thật thay vì đoán.</li>
+  <li>Nền tối tách tầng bằng lớp than sáng dần và chữ trắng ngà.</li>
+  <li>Chữ phụ cần hai mã riêng vượt 4,5 lần, còn chữ trên ảnh cần màn tối từ đáy lên.</li>
+</ul>
+
+<a class="link-card" href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.1: Contrast (Minimum)</span><span class="lc-sub">w3.org · Công thức độ sáng và ngưỡng 4,5:1</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast" target="_blank" rel="noopener">
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: Color contrast</span><span class="lc-sub">developer.mozilla.org · Hướng dẫn tương phản chữ</span></span>
+</a>

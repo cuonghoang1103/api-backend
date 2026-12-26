@@ -1,0 +1,601 @@
+<span class="eyebrow">Chương 5 · Bài 5.6</span>
+<h2>Điều tiết theo máy: chia nấc hiệu ứng và tôn trọng người không muốn chuyển động</h2>
+<p class="lead">Xong bài này, bạn viết được bộ điều tiết bốn nấc. Nó mặc định giữ đủ hiệu ứng, chỉ hạ khi đo thấy giật, tránh nhấp nháy, nhận ra máy vẽ phần mềm, đổi trượt sang mờ dần khi bật <code>prefers-reduced-motion</code> và để lựa chọn người dùng thắng.</p>
+
+<h3>Hai người dùng, một trang web, hai trải nghiệm hỏng</h3>
+<p>Trên laptop bạn, trang cuộn êm ở 60&nbsp;fps. Trên máy văn phòng không GPU, mỗi khung cuộn vượt 30&nbsp;ms vì thanh mờ kính tính lại nền từng khung. Đồng nghiệp bật "Giảm chuyển động" lại gặp ngăn kéo trượt 40&nbsp;px, hoặc gặp luật <code>animation: none</code> toàn trang làm đứng im vòng xoay tải. Hãy điều tiết theo tín hiệu thật thay vì cắt sạch hiệu ứng cho mọi người.</p>
+
+<h3>Mặc định đủ cho mọi người, chỉ hạ khi đo thấy giật</h3>
+<p>Đừng đoán sức máy qua <code>navigator.hardwareConcurrency &lt;= 4</code> hay <code>navigator.deviceMemory</code>. Điện thoại 4 nhân có GPU vẫn mượt, còn máy ảo 8 nhân không GPU vẫn giật. Giống trình phát video đo tốc độ tải thật rồi mới hạ độ phân giải thay vì nhìn tên máy, <strong>bộ điều tiết chất lượng</strong> (quality governor) chỉ hạ hiệu ứng khi đo thấy chậm.</p>
+<p>Khi đo cuộn trên <code>cuongthai.com</code> (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">5.5</a>), mọi máy có GPU giữ gần 0% khung chậm (&gt; 25&nbsp;ms) dù hãm CPU 4 lần. Chỉ máy vẽ phần mềm (SwiftShader) vọt 12–35%. Vì vậy, <strong>mặc định giữ đủ hiệu ứng và chỉ hạ khi đo khung thật thấy giật</strong> hoặc WebGL báo vẽ phần mềm. Xem <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">5.1</a>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">5.4</a> và <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">đường hiển thị</a>.</p>
+
+<h3>Bốn nấc hiệu ứng: bớt thứ tốn nhất mà ít ai thấy nhất</h3>
+<p>Trang ví dụ (<code>cuongthai.com</code>) có thanh dính mờ kính, tuyết rơi (gồm <strong>hạt</strong> rơi và <strong>phần đọng</strong>) cùng nhân vật động. Ở đây, <strong>nhịp</strong> là khoảng cách giữa hai khung vẽ nhân vật, nên <code>1,35x</code> nghĩa là vẽ thưa hơn. Bỏ lớp mờ thanh dính <code>backdrop-filter: blur(16px)</code> giảm khung chậm từ 26–32% xuống 0–0,3% mà mắt hầu như không thấy khác:</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Nấc 0</span><span class="lz-t">Mặc định đủ</span><span class="lz-d">Thanh dính giữ <code>backdrop-filter: blur(16px)</code>. Nhân vật giữ nhịp 1x, còn tuyết giữ 100% mật độ (24 hạt khi cuộn).</span></div>
+<div class="lz-layer"><span class="lz-k">Nấc 1</span><span class="lz-t">Nền đặc</span><span class="lz-d">Token nền đặc thay lớp mờ. Nhân vật giãn nhịp 1,35x, tuyết còn 14 hạt khi cuộn.</span></div>
+<div class="lz-layer"><span class="lz-k">Nấc 2</span><span class="lz-t">Nhẹ mật độ</span><span class="lz-d">Giữ nền đặc và giãn nhịp 1,8x. Mật độ hạt trang trí còn 60% (8 hạt khi cuộn).</span></div>
+<div class="lz-layer"><span class="lz-k">Nấc 3</span><span class="lz-t">Êm nhất</span><span class="lz-d">Nhân vật giãn nhịp 2,4x và phần đọng đứng yên. Mật độ hạt còn 30% (5 hạt khi cuộn).</span></div>
+</div>
+<p>Bạn gắn <code>data-quality="0"</code> đến <code>"3"</code> lên <code>&lt;html&gt;</code> để CSS đổi token gọn (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">5.2</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">token</a>):</p>
+<pre><code class="language-css">:root {
+  --surface-nav-solid: #fff;
+}
+/* Trước */
+.top-nav {
+  position: sticky;
+  top: 0;
+  background: rgb(255 255 255 / 0.78);
+  backdrop-filter: blur(16px);
+}
+/* Sau: từ nấc 1 */
+html[data-quality="1"] .top-nav,
+html[data-quality="2"] .top-nav,
+html[data-quality="3"] .top-nav {
+  background: var(--surface-nav-solid);
+  backdrop-filter: none;
+}</code></pre>
+
+<h3>Hạ nhanh, nâng chậm, và không nhấp nháy giữa hai nấc</h3>
+<p>Khi cuộn, <code>requestAnimationFrame</code> gom khoảng thời gian giữa hai khung (<code>t - prev</code>, ms) thành một <strong>đoạn cuộn</strong> (~700&nbsp;ms, dừng nếu ngừng cuộn &gt; 220&nbsp;ms). Xếp các khung từ ngắn tới dài: mốc 10% là <code>p10</code> (nhanh), khung giữa là <strong>trung vị</strong> và mốc 90% là <code>p90</code> (chậm). Khi <code>p90 / p10 &lt; 1,3</code>, các khung rất đều.</p>
+<p>Giống điều hoà đợi phòng ấm hẳn mới chạy lại, <strong>độ trễ chống dao động</strong> (hysteresis) tách ngưỡng hạ và nâng để tránh nhấp nháy. <strong>Sàn nấc</strong> (tier floor) giống xe leo dốc: lên số cao mà hụt hơi ngay thì giữ số thấp thay vì sang số mỗi phút. Bốn quy tắc từ <code>luatMuot.ts</code>:</p>
+<ol>
+<li><strong>Màn 30&nbsp;Hz:</strong> cần ít nhất 12 khung mỗi đoạn. Nếu <code>p90 / p10 &lt; 1,3</code> và trung vị 25–36&nbsp;ms, có thể là nhịp 30&nbsp;Hz nên nâng ngưỡng từ 25&nbsp;ms lên <code>trung vị * 1,5</code> (~50&nbsp;ms), dù chỉ nhìn thời gian khung không tách được nó với màn 60&nbsp;Hz rớt đều nửa số khung.</li>
+<li><strong>Hạ nhanh:</strong> tính theo khung chậm: dưới <code>3%</code> là <code>smooth</code>, <code>3%</code> đến dưới <code>10%</code> là <code>mild</code> (giữ), <code>10%</code> đến dưới <code>34%</code> là <code>janky</code> (hạ sau 2 đoạn liền), từ <code>34%</code> trở lên là <code>severe</code> (hạ sau 1 đoạn).</li>
+<li><strong>Nâng chậm và khoá sàn:</strong> nâng sau <code>60.000 ms</code> cuộn êm. Giật lại trong <code>90.000 ms</code> sau khi nâng thì hạ lại, khoá <code>floor</code> và nhớ qua các lần mở tối đa 7 ngày.</li>
+<li><strong>Dừng nếu lỗi ngoài hiệu ứng:</strong> ở nấc 2 trở lên, hạ hai lần mà tỉ lệ giật không dưới <code>75%</code> mức cũ thì dừng cắt, vì máy đang bận hoặc chính trang nặng.</li>
+</ol>
+<pre><code class="language-js">const MAX_TIER = 3, CALM_MS = 60_000, PROBE_MS = 90_000;
+const init = (tier = 0, floor = 0) =&gt; ({
+  tier, floor, streak: 0, calmSince: null, upgradedAt: null, prevRatio: null, noRelief: 0
+});
+function measureBurst(frames) {
+  if (frames.length &lt; 12) return null;
+  const s = [...frames].sort((a, b) =&gt; a - b);
+  const at = (q) =&gt; s[Math.min(s.length - 1, Math.floor(q * s.length))];
+  const med = at(0.5);
+  const steady = at(0.9) / Math.max(1, at(0.1)) &lt; 1.3;
+  const threshold = steady &amp;&amp; med &gt; 25 &amp;&amp; med &lt; 36 ? med * 1.5 : 25;
+  return { ratio: frames.filter((ms) =&gt; ms &gt; threshold).length / frames.length, max: s[s.length - 1], threshold };
+}
+const classify = (b) =&gt; (b.ratio &gt;= 0.34 ? 'severe' : b.ratio &gt;= 0.10 ? 'janky' : b.ratio &gt;= 0.03 ? 'mild' : 'smooth');
+function downgrade(st, ratio, now) {
+  if (st.tier &gt;= MAX_TIER) return { ...st, streak: 0, calmSince: null };
+  const tier = st.tier + 1;
+  const bounced = st.upgradedAt !== null &amp;&amp; now - st.upgradedAt &lt; PROBE_MS;
+  return { ...st, tier, floor: bounced ? tier : st.floor, streak: 0, calmSince: null, upgradedAt: null, prevRatio: ratio };
+}
+function step(st, burst, now) {
+  const g = classify(burst);
+  if (g === 'smooth' || g === 'mild') {
+    const calmSince = g === 'smooth' ? (st.calmSince ?? now) : st.calmSince;
+    const n = { ...st, streak: 0, calmSince, ...(g === 'smooth' ? { prevRatio: null, noRelief: 0 } : {}) };
+    return g === 'smooth' &amp;&amp; n.tier &gt; n.floor &amp;&amp; calmSince !== null &amp;&amp; now - calmSince &gt;= CALM_MS
+      ? { ...n, tier: n.tier - 1, calmSince: now, upgradedAt: now }
+      : n;
+  }
+  const c = st.prevRatio !== null
+    ? { ...st, prevRatio: null, noRelief: burst.ratio &lt; st.prevRatio * 0.75 ? 0 : st.noRelief + 1 }
+    : st;
+  if (c.noRelief &gt;= 2 &amp;&amp; c.tier &gt;= 2) return { ...c, streak: 0, calmSince: null };
+  if (g === 'severe' || c.streak + 1 &gt;= 2) return downgrade(c, burst.ratio, now);
+  return { ...c, streak: c.streak + 1, calmSince: null };
+}
+function watchScroll(onBurst, isLocked) {
+  let last = 0, on = false;
+  addEventListener('scroll', () =&gt; {
+    last = performance.now();
+    if (on || isLocked()) return;
+    on = true;
+    const f = [], t0 = last;
+    let p = 0;
+    const tick = (t) =&gt; {
+      if (p) f.push(t - p);
+      p = t;
+      if (!document.hidden &amp;&amp; t - t0 &lt; 700 &amp;&amp; performance.now() - last &lt; 220) requestAnimationFrame(tick);
+      else {
+        on = false;
+        const b = document.hidden ? null : measureBurst(f);
+        if (b) onBurst(b, performance.now());
+      }
+    };
+    requestAnimationFrame(tick);
+  }, { passive: true, capture: true });
+}</code></pre>
+<p>Phép chạy thử (xem mục số đo cuối bài) cho thấy màn 30&nbsp;Hz có khung đều được nâng ngưỡng lên 50,3&nbsp;ms nên giữ nấc 0. Máy giật lại trong 90 giây sau khi nâng sẽ khoá <code>floor</code> ở nấc 2 để hết nhấp nháy.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đặt cứng mốc 20&nbsp;ms và quên khoá sàn.</strong> Khung 33,3&nbsp;ms đều trên máy 30&nbsp;Hz bị gán oan 100% giật (đổi lại, chỉ nhìn thời gian khung không tách được màn 30&nbsp;Hz với màn 60&nbsp;Hz rớt đều nửa số khung). Thiếu khoá sàn còn làm thanh đầu trang nhấp nháy mỗi phút. Luôn kiểm tra <code>p90 / p10</code> và khoá <code>floor</code> khi giật lại.</p></div>
+
+<h3>Nhận ra máy vẽ phần mềm và nhớ cho lần mở sau</h3>
+<p><strong>Bộ vẽ phần mềm</strong> (software renderer) vẽ bằng CPU, giống dùng cọ nhỏ sơn tường thay vì con lăn rộng như GPU, nên CPU nhiều nhân vẫn chậm khi tính mờ kính. Hỏi WebGL một lần lúc rảnh qua <code>requestIdleCallback</code> (dự phòng <code>setTimeout</code> cho Safari). Có <code>WEBGL_debug_renderer_info</code> thì đọc <code>UNMASKED_RENDERER_WEBGL</code>, bị chặn thì đọc <code>gl.getParameter(gl.RENDERER)</code>, xong giải phóng context bằng <code>WEBGL_lose_context</code>, chỉ trả <code>null</code> khi không tạo được context. Thiếu WebGL hoặc tên bộ vẽ khớp <code>swiftshader|llvmpipe|softpipe|software|basic render</code> thì vào <code>tier = 1</code>, <code>floor = 1</code>.</p>
+<p>Lưu <code>"tier,floor,timestamp"</code> và lựa chọn người dùng vào <code>localStorage</code> (<code>try/catch</code> + <code>Map</code> RAM), gắn <code>data-quality</code> lên <code>&lt;html&gt;</code> và xả sàn về 0 sau <strong>7 ngày</strong>:</p>
+<pre><code class="language-js">const MEMORY_TTL_MS = 7 * 86_400_000, ram = new Map();
+const readK = (k) =&gt; { try { return localStorage.getItem(k); } catch { return ram.get(k) ?? null; } };
+const writeK = (k, v) =&gt; { ram.set(k, v); try { localStorage.setItem(k, v); } catch {} };
+const isSoftwareRenderer = (n) =&gt; n === null || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(n);
+function startFromStorage(raw, isSw, now) {
+  const base = isSw ? 1 : 0;
+  const m = /^([0-3]),([0-3]),(\d{1,15})$/.exec(raw ?? '');
+  if (!m) return { tier: base, floor: base };
+  const floor = now - Number(m[3]) &gt;= 0 &amp;&amp; now - Number(m[3]) &lt; MEMORY_TTL_MS ? Number(m[2]) : 0;
+  return { tier: Math.max(Number(m[1]), base), floor: Math.max(floor, base) };
+}
+const saveState = (st, now = Date.now()) =&gt; writeK('q.state', `${st.tier},${st.floor},${Math.round(now)}`);
+const getChoice = () =&gt; { const c = readK('q.choice'); return c === 'full' || c === 'light' ? c : null; };
+const resolveTier = (choice, measured) =&gt; (choice === 'light' ? 3 : choice === 'full' ? 0 : measured);
+const applyTier = (st) =&gt; { document.documentElement.dataset.quality = String(resolveTier(getChoice(), st.tier)); };
+const setChoice = (c, st) =&gt; { writeK('q.choice', c ?? 'auto'); applyTier(st); };
+function detectRenderer(onDone) {
+  const run = () =&gt; {
+    let n = null;
+    try {
+      const gl = document.createElement('canvas').getContext('webgl', { powerPreference: 'low-power' });
+      if (gl) {
+        const e = gl.getExtension('WEBGL_debug_renderer_info');
+        n = String(gl.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? '');
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+      }
+    } catch { n = null; }
+    onDone(isSoftwareRenderer(n));
+  };
+  'requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 6000 }) : setTimeout(run, 2500);
+}</code></pre>
+<p>Phép kiểm ở mục số đo xác nhận SwiftShader vào thẳng nấc 1, sàn lưu quá 7 ngày tự xả về 0, còn lựa chọn Đầy đủ hay Nhẹ luôn thắng bộ đo.</p>
+
+<h3>prefers-reduced-motion: thay bằng mờ dần, không xoá hết</h3>
+<p>Nấc hiệu ứng bảo vệ khung hình, còn <code>prefers-reduced-motion: reduce</code> bảo vệ sức khoẻ để tránh chóng mặt tiền đình và mất tập trung (WCAG 2.2 2.3.3 AAA). Đây là <strong>giảm</strong> chuyển động chứ không xoá sạch phản hồi, giống vặn đèn nhấp nháy thành đèn dịu thay vì sập cầu dao. Bạn đổi trượt sang <strong>mờ dần chuyển tiếp</strong> (cross-fade) bằng <code>opacity</code> trong <code>150–200 ms</code> và tắt vòng lặp trang trí. Xem <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">CSS transition</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-5-icon-anh">UX/UI 5.5</a> và <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">Tailwind 9.5</a>.</p>
+<pre><code class="language-css">.drawer {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: transform 220ms ease-out, opacity 220ms ease-out, visibility 220ms;
+}
+.drawer[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer {
+    transform: none;
+    transition: opacity 180ms ease-out, visibility 180ms;
+  }
+  .ambient-snow,
+  .parallax-layer {
+    animation: none;
+  }
+}</code></pre>
+<p>Phía JS, bạn nghe sự kiện <code>change</code> của <code>window.matchMedia('(prefers-reduced-motion: reduce)')</code> để cập nhật ngay khi người dùng gạt công tắc hệ điều hành.</p>
+<p><strong>Thử làm sai xem sao:</strong> đổi dòng <code>transition</code> trong <code>@media (prefers-reduced-motion: reduce)</code> thành <code>transition: none</code>, bật giảm chuyển động ở DevTools rồi bấm mở, đóng ngăn kéo. Ngăn kéo sẽ bật tắt đột ngột trong một khung và không phát ra <code>transitionend</code>. Xem xong thì trả lại <code>opacity 180ms ease-out, visibility 180ms</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: luật càn quét <code>* { animation: none !important; transition: none !important; }</code>.</strong> Vòng xoay tải đứng im, còn hộp thoại chờ <code>transitionend</code> hay <code>animationend</code> bị kẹt mãi. Hãy chỉ tắt dịch chuyển và vòng lặp trang trí, giữ mờ dần ngắn cho ngăn kéo, và đổi vòng xoay tải sang nhịp mờ nhẹ (<code>opacity</code>) kèm chữ trạng thái rõ.</p></div>
+
+<h3>Cho người dùng tự chọn, và lựa chọn của họ thắng</h3>
+<p>Bạn đặt mục <strong>Tự động</strong> (mặc định), <strong>Đầy đủ</strong> và <strong>Nhẹ</strong> trong Cài đặt, đồng thời chặn ngay đầu listener cuộn bằng <code>if (getChoice() !== null) return;</code> để bộ đo không ghi đè lựa chọn thủ công. Thứ tự ưu tiên cho <strong>nấc chất lượng</strong>:</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Người dùng chọn</span><span class="lz-d">Đầy đủ (0) hoặc Nhẹ (3) áp dụng ngay và dừng tự đo.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Vẽ phần mềm</span><span class="lz-d">SwiftShader, llvmpipe hoặc thiếu WebGL vào nấc 1, sàn 1.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Bộ đo cuộn</span><span class="lz-d">Hạ nhanh, nâng sau 60 giây êm và khoá sàn tối đa 7 ngày.</span></div>
+</div>
+<p><strong>Trục riêng: Giảm chuyển động (<code>prefers-reduced-motion: reduce</code>)</strong> luôn áp dụng kể cả khi chọn <strong>Đầy đủ</strong>. Trang giữ nấc 0, nhưng đổi trượt sang mờ dần 150–200&nbsp;ms và dừng vòng lặp trang trí.</p>
+<table>
+<thead><tr><th>Tình huống</th><th>Cách xử lý</th><th>Lý do</th></tr></thead>
+<tbody>
+<tr><td>Máy có GPU, Tự động</td><td>Nấc 0 (đủ)</td><td>Không cắt hiệu ứng máy khoẻ theo phỏng đoán.</td></tr>
+<tr><td>Vẽ phần mềm / không WebGL</td><td>Nấc 1, sàn 1</td><td>Bỏ ngay 12–35% khung chậm từ lớp mờ.</td></tr>
+<tr><td>Tiết kiệm pin 30&nbsp;Hz (33,3&nbsp;ms)</td><td>Ngưỡng = <code>trung vị * 1,5</code></td><td>Có thể là nhịp 30&nbsp;Hz (không phân biệt được với 60&nbsp;Hz rớt nửa khung).</td></tr>
+<tr><td>Giật trong 90 giây sau khi nâng</td><td>Hạ &amp; khoá <code>floor</code></td><td>Dừng nhấp nháy, nhớ sàn tối đa 7 ngày.</td></tr>
+<tr><td><code>prefers-reduced-motion: reduce</code></td><td>Bỏ trượt, mờ dần 180&nbsp;ms</td><td>Tránh chóng mặt, vẫn thấy rõ đổi trạng thái.</td></tr>
+<tr><td>Chọn Đầy đủ / Nhẹ</td><td>Khoá nấc 0 hoặc 3</td><td>Lựa chọn người dùng luôn thắng bộ đo.</td></tr>
+</tbody>
+</table>
+
+<h3>Trang mô phỏng tương tác</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-6-dieu-tiet.html?lang=vi">Mở phòng thử: Bộ điều tiết nấc &amp; giảm chuyển động</a></span>
+    <span class="lc-sub">So bản hỏng đoán cấu hình với bộ điều tiết 4 nấc, thử 30&nbsp;Hz, SwiftShader, giảm chuyển động và chấm 4 quy tắc.</span>
+  </span>
+</div>
+<ol>
+<li>Chạy cuộn ở <strong>Hỏng</strong> với <strong>30&nbsp;Hz</strong> để xem báo động giả ở 33,3&nbsp;ms, rồi chuyển sang <strong>Đã sửa</strong> để giữ nấc 0.</li>
+<li>Ở <strong>Máy lưng chừng</strong>, hạ tới nấc 2, bấm <strong>Giả lập 60 giây êm</strong> (lên 1), rồi chạy thêm một đoạn xem <code>floor</code> khoá ở 2.</li>
+<li>Chọn <strong>Đầy đủ</strong> trên SwiftShader để thấy lựa chọn này thắng, rồi bật <code>prefers-reduced-motion: reduce</code> ở dưới.</li>
+</ol>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành tại máy (30 phút): bộ điều tiết nấc và giảm chuyển động</strong></p>
+<p>Xong bài này, bạn sẽ có trang thử 80 thẻ tự bỏ mờ kính trên máy vẽ phần mềm, đổi trượt sang mờ dần khi giảm chuyển động và giữ lựa chọn qua F5.</p>
+<ol>
+<li>Dựng trang 80 thẻ với thanh dính mờ kính, ngăn kéo kèm dòng báo tải và ba nút <code>Tự động</code>, <code>Đầy đủ</code>, <code>Nhẹ</code>.</li>
+<li>Điền khung CSS để khi hạ nấc, thanh dính dùng nền đặc. Khi giảm chuyển động, ngăn kéo mờ dần tại chỗ và vòng xoay đổi sang nhịp mờ kèm "Đang tải...".</li>
+<li>Nối <code>watchScroll</code>, <code>step</code>, <code>saveState</code>, <code>setChoice</code>, <code>applyTier</code>, <code>detectRenderer</code> với <code>localStorage</code> bọc <code>try/catch</code>, rồi điền khung JS cho thứ tự ưu tiên và hàm khoá bộ đo.</li>
+<li>Kiểm tra ở DevTools <strong>Rendering</strong> (giảm chuyển động), dán đoạn kiểm Console bên dưới và mở Chrome với cờ ép vẽ phần mềm.</li>
+</ol>
+<pre><code class="language-css">html[data-quality="1"] .top-nav,
+html[data-quality="2"] .top-nav,
+html[data-quality="3"] .top-nav {
+  background: ___;
+  backdrop-filter: ___;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer {
+    transform: ___;
+    transition: ___;
+  }
+}</code></pre>
+<pre><code class="language-js">function resolveTier(choice, measured) {
+  if (choice === 'light') return ___;
+  if (choice === 'full') return ___;
+  return measured;
+}
+
+watchScroll(
+  (burst, now) =&gt; {
+    state = step(state, burst, now);
+    saveState(state);
+    applyTier(state);
+  },
+  () =&gt; ___
+);</code></pre>
+<p>Dán vào Console để tự kiểm:</p>
+<pre><code class="language-js">console.log({
+  quality: document.documentElement.dataset.quality,
+  backdrop: getComputedStyle(document.querySelector('.top-nav')).backdropFilter,
+  fullWins: window.resolveTier('full', 2) === 0,
+  lightWins: window.resolveTier('light', 0) === 3,
+  savedChoice: localStorage.getItem('q.choice')
+});</code></pre>
+<p><strong>Đạt khi:</strong> bấm <code>Tự động</code>, <code>Đầy đủ</code>, <code>Nhẹ</code> đổi <code>html[data-quality]</code> và giữ qua F5. Console báo <code>fullWins: true</code> (<code>resolveTier('full', 2) === 0</code>) và <code>lightWins: true</code>. Giảm chuyển động đổi trượt thành mờ dần kèm "Đang tải...", còn Chrome chạy <code>--use-angle=swiftshader</code> vào <code>data-quality="1"</code>.</p>
+</div>
+
+<details><summary>Nấc 1: hỏi ngược</summary>
+<p>Khi hạ nấc, thanh dính dùng biến nền nào và giá trị nào để tắt mờ? Khi giảm chuyển động, giá trị nào bỏ dịch chuyển và thuộc tính nào giữ chuyển tiếp? Khi chọn thủ công, Nhẹ và Đầy đủ ứng nấc nào, hàm khoá trả <code>true</code> hay <code>false</code>?</p>
+</details>
+
+<details><summary>Nấc 2: chỉ hướng</summary>
+<p>Ở CSS hạ nấc, gán nền thanh dính bằng token nền đặc và tắt lớp mờ nền. Ở truy vấn giảm chuyển động, bỏ dịch chuyển ngăn kéo và giữ chuyển tiếp độ mờ cùng hiển thị. Ở JS, <code>resolveTier</code> trả về nấc êm nhất cho Nhẹ, nấc đủ cho Đầy đủ, còn hàm khoá kiểm tra xem đã chọn thủ công chưa.</p>
+</details>
+
+<details><summary>Nấc 3: chỉ dòng</summary>
+<p>Bảy chỗ trống là <code>background: var(--surface-nav-solid);</code>, <code>backdrop-filter: none;</code>, <code>transform: none;</code>, <code>transition: opacity 180ms ease-out, visibility 180ms;</code>, <code>return 3;</code>, <code>return 0;</code> và <code>() =&gt; getChoice() !== null</code>. Phần còn lại: nạp từ <code>startFromStorage(readK('q.state'), false, Date.now())</code>, gộp <code>isSw</code> trong <code>detectRenderer</code>, đổi vòng xoay sang nhịp mờ <code>opacity</code> kèm "Đang tải..." trong <code>@media (prefers-reduced-motion: reduce)</code>, nghe <code>change</code> của <code>matchMedia</code>, gán <code>window.resolveTier = resolveTier</code> và mở Chrome với <code>--use-angle=swiftshader</code>.</p>
+</details>
+
+<details><summary>Mở khi đã thử: bài làm mẫu</summary>
+<p>Lưu thành <code>index.html</code> rồi mở trực tiếp để thử mọi nút và chạy phép kiểm Console.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="vi" data-quality="0"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Thực hành 5.6: Bộ điều tiết nấc và giảm chuyển động&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --surface-nav-solid: #ffffff;
+      --border: #d8dde6;
+      --ink: #18202c;
+      --accent: #0f62fe;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      color: var(--ink);
+      background: #f5f7fb;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgb(255 255 255 / 0.78);
+      backdrop-filter: blur(16px);
+    }
+    html[data-quality="1"] .top-nav,
+    html[data-quality="2"] .top-nav,
+    html[data-quality="3"] .top-nav {
+      background: var(--surface-nav-solid);
+      backdrop-filter: none;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .drawer {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: 280px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      transition: transform 220ms ease-out, opacity 220ms ease-out, visibility 220ms;
+    }
+    .drawer[data-open="true"] {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .loader {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin-right: 6px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 750ms linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .drawer {
+        transform: none;
+        transition: opacity 180ms ease-out, visibility 180ms;
+      }
+      .loader {
+        border: 0;
+        background: var(--accent);
+        animation: pulse 1400ms ease-in-out infinite;
+      }
+      .ambient-snow,
+      .parallax-layer {
+        animation: none;
+      }
+    }
+    .cards {
+      display: grid;
+      gap: 12px;
+      max-width: 720px;
+      margin: 16px auto;
+      padding: 0 16px 80px;
+    }
+    .card {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="top-nav"&gt;
+    &lt;strong id="status"&gt;Nấc 0 · Chế độ Tự động&lt;/strong&gt;
+    &lt;div class="controls"&gt;
+      &lt;button type="button" data-choice="auto" aria-pressed="true"&gt;Tự động&lt;/button&gt;
+      &lt;button type="button" data-choice="full" aria-pressed="false"&gt;Đầy đủ&lt;/button&gt;
+      &lt;button type="button" data-choice="light" aria-pressed="false"&gt;Nhẹ&lt;/button&gt;
+      &lt;button type="button" id="toggle-drawer" aria-expanded="false"&gt;Mở ngăn kéo&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+  &lt;main class="cards" id="cards"&gt;&lt;/main&gt;
+  &lt;aside class="drawer" id="drawer" data-open="false"&gt;
+    &lt;p&gt;&lt;span class="loader" aria-hidden="true"&gt;&lt;/span&gt;&lt;span id="load-text"&gt;Đang tải...&lt;/span&gt;&lt;/p&gt;
+    &lt;p id="motion-note"&gt;Chuyển động bình thường&lt;/p&gt;
+  &lt;/aside&gt;
+  &lt;script&gt;
+    const MAX_TIER = 3, CALM_MS = 60_000, PROBE_MS = 90_000;
+    const MEMORY_TTL_MS = 7 * 86_400_000, ram = new Map();
+    const readK = (k) =&gt; { try { return localStorage.getItem(k); } catch { return ram.get(k) ?? null; } };
+    const writeK = (k, v) =&gt; { ram.set(k, v); try { localStorage.setItem(k, v); } catch {} };
+    const isSoftwareRenderer = (n) =&gt; n === null || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(n);
+    const init = (tier = 0, floor = 0) =&gt; ({
+      tier, floor, streak: 0, calmSince: null, upgradedAt: null, prevRatio: null, noRelief: 0
+    });
+    function measureBurst(frames) {
+      if (frames.length &lt; 12) return null;
+      const s = [...frames].sort((a, b) =&gt; a - b);
+      const at = (q) =&gt; s[Math.min(s.length - 1, Math.floor(q * s.length))];
+      const med = at(0.5);
+      const steady = at(0.9) / Math.max(1, at(0.1)) &lt; 1.3;
+      const threshold = steady &amp;&amp; med &gt; 25 &amp;&amp; med &lt; 36 ? med * 1.5 : 25;
+      return { ratio: frames.filter((ms) =&gt; ms &gt; threshold).length / frames.length, max: s[s.length - 1], threshold };
+    }
+    const classify = (b) =&gt; (b.ratio &gt;= 0.34 ? 'severe' : b.ratio &gt;= 0.10 ? 'janky' : b.ratio &gt;= 0.03 ? 'mild' : 'smooth');
+    function downgrade(st, ratio, now) {
+      if (st.tier &gt;= MAX_TIER) return { ...st, streak: 0, calmSince: null };
+      const tier = st.tier + 1;
+      const bounced = st.upgradedAt !== null &amp;&amp; now - st.upgradedAt &lt; PROBE_MS;
+      return { ...st, tier, floor: bounced ? tier : st.floor, streak: 0, calmSince: null, upgradedAt: null, prevRatio: ratio };
+    }
+    function step(st, burst, now) {
+      const g = classify(burst);
+      if (g === 'smooth' || g === 'mild') {
+        const calmSince = g === 'smooth' ? (st.calmSince ?? now) : st.calmSince;
+        const n = { ...st, streak: 0, calmSince, ...(g === 'smooth' ? { prevRatio: null, noRelief: 0 } : {}) };
+        return g === 'smooth' &amp;&amp; n.tier &gt; n.floor &amp;&amp; calmSince !== null &amp;&amp; now - calmSince &gt;= CALM_MS
+          ? { ...n, tier: n.tier - 1, calmSince: now, upgradedAt: now }
+          : n;
+      }
+      const c = st.prevRatio !== null
+        ? { ...st, prevRatio: null, noRelief: burst.ratio &lt; st.prevRatio * 0.75 ? 0 : st.noRelief + 1 }
+        : st;
+      if (c.noRelief &gt;= 2 &amp;&amp; c.tier &gt;= 2) return { ...c, streak: 0, calmSince: null };
+      if (g === 'severe' || c.streak + 1 &gt;= 2) return downgrade(c, burst.ratio, now);
+      return { ...c, streak: c.streak + 1, calmSince: null };
+    }
+    function startFromStorage(raw, isSw, now) {
+      const base = isSw ? 1 : 0;
+      const m = /^([0-3]),([0-3]),(\d{1,15})$/.exec(raw ?? '');
+      if (!m) return { tier: base, floor: base };
+      const floor = now - Number(m[3]) &gt;= 0 &amp;&amp; now - Number(m[3]) &lt; MEMORY_TTL_MS ? Number(m[2]) : 0;
+      return { tier: Math.max(Number(m[1]), base), floor: Math.max(floor, base) };
+    }
+    const saveState = (st, now = Date.now()) =&gt; writeK('q.state', `${st.tier},${st.floor},${Math.round(now)}`);
+    const getChoice = () =&gt; { const c = readK('q.choice'); return c === 'full' || c === 'light' ? c : null; };
+    const resolveTier = (choice, measured) =&gt; (choice === 'light' ? 3 : choice === 'full' ? 0 : measured);
+    window.resolveTier = resolveTier;
+    function applyTier(st) {
+      const choice = getChoice();
+      const active = resolveTier(choice, st.tier);
+      document.documentElement.dataset.quality = String(active);
+      const label = choice === 'full' ? 'Đầy đủ' : choice === 'light' ? 'Nhẹ' : 'Tự động';
+      document.getElementById('status').textContent = `Nấc ${active} · Chế độ ${label}`;
+      document.querySelectorAll('[data-choice]').forEach((btn) =&gt; {
+        const key = choice ?? 'auto';
+        btn.setAttribute('aria-pressed', String(btn.dataset.choice === key));
+      });
+    }
+    const setChoice = (c, st) =&gt; { writeK('q.choice', c ?? 'auto'); applyTier(st); };
+    function detectRenderer(onDone) {
+      const run = () =&gt; {
+        let n = null;
+        try {
+          const gl = document.createElement('canvas').getContext('webgl', { powerPreference: 'low-power' });
+          if (gl) {
+            const e = gl.getExtension('WEBGL_debug_renderer_info');
+            n = String(gl.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? '');
+            gl.getExtension('WEBGL_lose_context')?.loseContext();
+          }
+        } catch { n = null; }
+        onDone(isSoftwareRenderer(n));
+      };
+      'requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 6000 }) : setTimeout(run, 2500);
+    }
+    function watchScroll(onBurst, isLocked) {
+      let last = 0, on = false;
+      addEventListener('scroll', () =&gt; {
+        last = performance.now();
+        if (on || isLocked()) return;
+        on = true;
+        const f = [], t0 = last;
+        let p = 0;
+        const tick = (t) =&gt; {
+          if (p) f.push(t - p);
+          p = t;
+          if (!document.hidden &amp;&amp; t - t0 &lt; 700 &amp;&amp; performance.now() - last &lt; 220) requestAnimationFrame(tick);
+          else {
+            on = false;
+            const b = document.hidden ? null : measureBurst(f);
+            if (b) onBurst(b, performance.now());
+          }
+        };
+        requestAnimationFrame(tick);
+      }, { passive: true, capture: true });
+    }
+    const cardsEl = document.getElementById('cards');
+    for (let i = 1; i &lt;= 80; i++) {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.textContent = `Thẻ nội dung số ${i}`;
+      cardsEl.appendChild(card);
+    }
+    const saved = startFromStorage(readK('q.state'), false, Date.now());
+    let state = init(saved.tier, saved.floor);
+    applyTier(state);
+    detectRenderer((isSw) =&gt; {
+      if (!isSw) return;
+      const merged = startFromStorage(readK('q.state'), true, Date.now());
+      state = init(Math.max(state.tier, merged.tier), Math.max(state.floor, merged.floor));
+      saveState(state);
+      applyTier(state);
+    });
+    watchScroll((burst, now) =&gt; {
+      state = step(state, burst, now);
+      saveState(state);
+      applyTier(state);
+    }, () =&gt; getChoice() !== null);
+    document.querySelectorAll('[data-choice]').forEach((btn) =&gt; {
+      btn.addEventListener('click', () =&gt; {
+        const val = btn.dataset.choice === 'auto' ? null : btn.dataset.choice;
+        setChoice(val, state);
+      });
+    });
+    const drawer = document.getElementById('drawer');
+    const toggleBtn = document.getElementById('toggle-drawer');
+    toggleBtn.addEventListener('click', () =&gt; {
+      const next = drawer.dataset.open !== 'true';
+      drawer.dataset.open = String(next);
+      toggleBtn.setAttribute('aria-expanded', String(next));
+      toggleBtn.textContent = next ? 'Đóng ngăn kéo' : 'Mở ngăn kéo';
+    });
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncMotion = () =&gt; {
+      document.getElementById('motion-note').textContent = mq.matches
+        ? 'Đang bật giảm chuyển động: chỉ mờ dần tại chỗ'
+        : 'Chuyển động bình thường';
+    };
+    syncMotion();
+    mq.addEventListener('change', syncMotion);
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Bộ đo cuộn (màn 30&nbsp;Hz, hạ nhanh, nâng chậm, khoá sàn):</p>
+<div class="out">Màn 30 Hz đều: ngưỡng 50,3 ms, khung chậm 0%, mức mượt, giữ nấc 0
+Giây 1 (giật 16%): nấc 0, sàn 0, chuỗi giật 1
+Giây 2 (giật 18%): nấc 1, sàn 0, chuỗi giật 0
+Giây 4 (giật 40%): nấc 2, sàn 0 (giật nặng, hạ sau 1 đoạn)
+Giây 70 (êm 60 giây): nấc 1, sàn 0 (nâng chậm)
+Giây 90 (giật 36%): nấc 2, sàn 2 (khoá sàn, hết nhấp nháy)
+Giây 170 (êm 70 giây): nấc 2, sàn 2 (giữ đúng sàn)</div>
+<p>Nhận diện bộ vẽ, hạn nhớ 7 ngày và ưu tiên lựa chọn thủ công:</p>
+<div class="out">GPU Apple M2, mở lần đầu: vẽ phần mềm không, khởi đầu (0, 0), chọn Tự động, ra nấc 0
+SwiftShader, mở lần đầu: vẽ phần mềm có, khởi đầu (1, 1), chọn Tự động, ra nấc 1
+GPU, lưu nấc 2 cách đây 2 ngày: vẽ phần mềm không, khởi đầu (2, 2), chọn Tự động, ra nấc 2
+GPU, lưu nấc 2 cách đây 9 ngày: vẽ phần mềm không, khởi đầu (2, 0), chọn Tự động, ra nấc 2
+SwiftShader, người dùng chọn Đầy đủ: vẽ phần mềm có, khởi đầu (1, 1), chọn Đầy đủ, ra nấc 0
+GPU mạnh, người dùng chọn Nhẹ: vẽ phần mềm không, khởi đầu (0, 0), chọn Nhẹ, ra nấc 3</div>
+</details>
+
+<h3>Đi làm: câu hỏi reviewer, designer và phỏng vấn hay hỏi</h3>
+<ul>
+<li><strong>Designer: "Chia nấc có phá thiết kế không?"</strong> Nấc 0 giữ trọn thiết kế trên máy khoẻ. Nấc 1 đổi lớp mờ thanh dính sang token nền đặc, giãn nhịp 1,35x và giảm hạt khi cuộn còn 14 (máy vẽ phần mềm vào nấc này ngay).</li>
+<li><strong>Reviewer: "Sao không kiểm tra <code>navigator.hardwareConcurrency</code>?"</strong> Số nhân CPU không cho biết máy có GPU hay không. Máy vẽ phần mềm có tới 35% khung chậm (&gt; 25&nbsp;ms), còn máy có GPU dù hãm CPU vẫn gần 0%.</li>
+<li><strong>Phỏng vấn: "Bạn làm <code>prefers-reduced-motion</code> thế nào?"</strong> Tránh <code>animation: none</code> toàn trang vì làm treo loader và hỏng <code>transitionend</code>. Mình bỏ trượt, giữ mờ dần 150–200&nbsp;ms và tôn trọng lựa chọn người dùng.</li>
+</ul>
+<p>Câu dùng trong PR: <em>"We default to full visual fidelity and step down when more than 10% of scroll frames are slow in two consecutive bursts, or 34%+ in one; software renderers start at Tier 1, a bounce within 90 s locks a floor, and Settings provides an explicit user override."</em></p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">quality governor</span><span class="v">Bộ điều tiết chất lượng, chỉnh nấc theo số đo khung hình.</span></div>
+  <div class="kv"><span class="k">hysteresis</span><span class="v">Độ trễ chống dao động, tách luật hạ và nâng để tránh nhấp nháy.</span></div>
+  <div class="kv"><span class="k">tier floor</span><span class="v">Sàn nấc, giới hạn khoá khi nâng thử bị giật lại, nhớ qua các lần mở tối đa 7 ngày.</span></div>
+  <div class="kv"><span class="k">software renderer</span><span class="v">Bộ vẽ phần mềm, vẽ bằng CPU thay vì GPU (SwiftShader, llvmpipe).</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">Tuỳ chọn HĐH yêu cầu giảm chuyển động không thiết yếu.</span></div>
+  <div class="kv"><span class="k">cross-fade</span><span class="v">Mờ dần chuyển tiếp, đổi <code>opacity</code> để báo trạng thái mà không trượt.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Mặc định giữ đủ hiệu ứng và đo khung cuộn thật thay vì đoán theo số nhân CPU.</li>
+<li>Bớt thứ tốn nhiều mà ít thấy: nấc 1 đổi <code>backdrop-filter</code> thanh dính sang nền đặc.</li>
+<li>Hạ nhanh, nâng sau 60 giây êm, khoá sàn khi giật lại trong 90 giây sau khi nâng và nhận biết màn 30&nbsp;Hz.</li>
+<li>Kiểm tra WebGL một lần lúc rảnh để máy vẽ phần mềm vào nấc 1 và xả sàn sau 7 ngày.</li>
+<li>Với <code>prefers-reduced-motion: reduce</code>, dùng mờ dần êm và luôn để lựa chọn người dùng thắng.</li>
+</ul>
+<p><strong>Nguồn:</strong> MDN (<code>prefers-reduced-motion</code>, <code>WEBGL_debug_renderer_info</code>) tại <code>developer.mozilla.org</code>, W3C WCAG 2.2 (2.3.3) tại <code>w3.org</code>, <code>web.dev</code>, Apple HIG (Motion) tại <code>developer.apple.com</code>. Xem thêm <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>.</p>
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 5.7: Chuyển động có nghĩa, thời lượng, đường cong, thứ tự</span><span class="lc-sub">Chọn thời lượng và đường cong sau khi khung hình đã an toàn</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

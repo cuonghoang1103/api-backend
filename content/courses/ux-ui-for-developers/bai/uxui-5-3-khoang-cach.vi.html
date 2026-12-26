@@ -1,0 +1,236 @@
+<span class="eyebrow">Chương 5 · Bài 5.3</span>
+<h2>Khoảng cách, lưới và bố cục</h2>
+<p class="lead">Học xong bài này, bạn chọn mọi margin, padding và gap từ thang 4/8 gồm tám bậc thay vì đoán pixel, dùng khoảng trắng gom nhóm thay vì thêm viền, dựng bố cục trên lưới 12 cột, và tự kiểm khoảng cách trong DevTools. Giao diện do lập trình viên làm thường trông rối vì khoảng cách lộn xộn khiến mắt phải đoán thứ nào đi với thứ nào.</p>
+
+<h3>Vì sao màn hình chạy đúng vẫn trông rối</h3>
+<p>Nghĩ tới trang cài đặt đồ án của bạn. Ô nhập nào cũng lưu được và chữ không đè nhau, vậy mà nhìn vẫn bí. Mở CSS ra, khoảng từ nhãn tới ô và khe giữa hai trường đều <code>12px</code>. Padding thẻ <code>10px</code>, khe thẻ <code>19px</code>, còn khe giữa hai mục lớn chỉ <code>16px</code>. Vì khoảng trên nhãn "Email" bằng đúng khoảng dưới nó, nên nhãn trôi giữa hai ô nhập.</p>
+<p>Bố cục sạch dựa trên vài quy tắc không gian. Bạn đã biết cú pháp mô hình hộp, Flexbox và Grid ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-2-box-model">Web Foundations Ch. 3</a>. Bài này dạy cách chọn số đo bằng <strong>thang 4/8</strong>, <strong>quy luật gần nhau Gestalt</strong> và <strong>lưới 12 cột</strong>.</p>
+
+<h3>Bước 1: Thang khoảng cách 4/8, và vì sao chọn những số này</h3>
+<p>Chọn khe theo cảm giác như <code>10px</code> hay <code>19px</code> làm CSS đầy hai chục số gần giống nhau. Chọn trong tám cỡ chuẩn giúp cả nhóm dùng cùng một số để giao diện đồng đều. Nếu đã học <a href="/courses/tailwind-css/learn?lessonSlug=tw-1-1-nhan-bon">Tailwind CSS 1.1</a> và <a href="/courses/tailwind-css/learn?lessonSlug=tw-1-2-thang-het">1.2</a>, bạn biết mọi bậc mặc định đều nhân với <code>4px</code>. Các nhóm thiết kế chọn thang 4/8 vì ba lý do:</p>
+<ul>
+  <li><strong>Nét ở độ phóng lẻ:</strong> Độ phóng màn hình (DPR) là số điểm ảnh vật lý trên một CSS px. Bội số của <code>4px</code> luôn ra số nguyên điểm ảnh vật lý ở <code>1,25x</code>, <code>1,5x</code>, <code>2x</code> và <code>3x</code>. Còn <code>10px</code> lẻ ở <code>1,25x</code>, và <code>13px</code> lẻ ở cả <code>1,25x</code> lẫn <code>1,5x</code>.</li>
+  <li><strong>Bước nhảy đủ rõ:</strong> Đổi <code>13px</code> sang <code>15px</code> (+15%) nhìn như căn lệch. Thang tám bậc dưới đây nhảy từ 33% tới 100% mỗi nấc nên mắt phân biệt ngay.</li>
+  <li><strong>Tám biến (token) dùng chung:</strong> Token là biến đặt tên cho một giá trị thiết kế, như <code>--space-4</code>. Thang dùng bước <code>4px</code> cho vùng hẹp (<code>4–16px</code>) và bước <code>8px</code> hoặc <code>16px</code> cho khối lớn (<code>24–64px</code>).</li>
+</ul>
+<pre><code class="language-css">:root {
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+}</code></pre>
+<p>Khi đối chiếu với Tailwind, nhớ bậc <code>-6</code> của Tailwind là <code>24px</code>, khác <code>--space-6</code> là <code>32px</code> ở trên. Cách tổ chức token nằm ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a> và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">Bài 6.2</a>. Ngoài bốn tầng ở sơ đồ Bước 2, hai mốc hay dùng là <code>12px</code> padding ô nhập và <code>16px</code> lề trang điện thoại.</p>
+
+<h3>Bước 2: Khoảng trắng nhóm nội dung (quy luật gần nhau Gestalt)</h3>
+<p>Dùng số 4/8 vẫn chưa đủ nếu rải cùng một khe khắp nơi. <strong>Law of Proximity (quy luật gần nhau)</strong> nói mắt tự gom vật ở gần và tách vật ở xa trước khi đọc chữ. Quy luật này giống khách quán cà phê: bạn biết ai cùng bàn nhờ họ ngồi sát nhau, chẳng cần vẽ vòng phấn quanh từng nhóm.</p>
+<p>Trong CSS chỉ có một luật: <strong>khoảng trong phải nhỏ hơn khoảng ngoài</strong>. Khe trường cần gấp ít nhất <code>2</code> lần khe nhãn, khe mục lớn gấp ít nhất <code>1,5–2</code> lần khe trường, và padding thẻ lớn hơn hoặc bằng khe trong.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">4–8px</span><span class="lz-t">Cặp khít</span><span class="lz-d">Một đơn vị: nhãn + ô nhập, icon + chữ, tiêu đề + ngày.</span></div>
+<div class="lz-layer"><span class="lz-k">16px</span><span class="lz-t">Cùng nhóm</span><span class="lz-d">Anh em cùng cụm: trường form, dòng danh sách, thẻ trên điện thoại.</span></div>
+<div class="lz-layer"><span class="lz-k">24–32px</span><span class="lz-t">Khung và nhóm con</span><span class="lz-d">Padding thẻ, rãnh lưới, khoảng tách giữa hai cụm form.</span></div>
+<div class="lz-layer"><span class="lz-k">48–64px</span><span class="lz-t">Mục lớn</span><span class="lz-d">Tách hẳn hai chủ đề, thay cho đường kẻ ngang nặng nề.</span></div>
+</div>
+<pre><code class="language-css">/* BEFORE: flat gaps, off-scale values, nested border */
+.form-bad { display: flex; flex-direction: column; gap: 12px; }
+.field-bad { display: flex; flex-direction: column; gap: 12px; }
+.section-bad { margin-top: 16px; border: 1px solid #d0d5dd; padding: 10px; }
+.cards-bad { display: grid; gap: 19px; }
+/* AFTER: 4/8 scale + inner &lt; outer, border removed */
+.form-good { display: flex; flex-direction: column; gap: var(--space-4); }
+.field-good { display: flex; flex-direction: column; gap: var(--space-1); }
+.section-good { margin-top: var(--space-7); border: 0; padding: 0; }
+.card-good { padding: var(--space-5); }
+.cards-good { display: grid; gap: var(--space-5); }</code></pre>
+<p>Đo lại hai bản trên, bản cũ lệch bậc <code>4px</code> ở padding <code>10px</code> và khe thẻ <code>19px</code>, tỉ lệ trường/nhãn là <code>1,0x</code> và mục/trường là <code>1,3x</code>. Bản mới hết số lệch, nâng tỉ lệ trường/nhãn lên <code>4,0x</code>, mục/trường lên <code>3,0x</code>, và giữ padding thẻ rộng hơn khe trong.</p>
+<p><strong>Thử làm sai xem sao:</strong> Mở bài làm mẫu bên dưới, đổi <code>gap</code> của <code>.field</code> thành <code>var(--space-4)</code> cho bằng <code>.form</code>. Khoảng trên và dưới mỗi nhãn đều là <code>16px</code> (<code>1,0x</code>), khiến nhãn cách đều hai ô nhập. Xem xong trả lại <code>var(--space-1)</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỗ nào cũng đặt cùng khoảng cách.</strong> Đặt <code>gap: 12px</code> cho mọi khối xếp dọc (flex column) làm nhãn, trường và mục cách đều nhau. Nheo mắt nhìn lướt: nếu trang thành mảng phẳng, hãy thu khe cặp trong xuống <code>4–8px</code> và đẩy khe mục lên <code>48–64px</code>.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: lồng khung trong khung.</strong> Bọc mỗi nhóm bằng viền trong thẻ lớn gây nhiễu mắt và ăn bề ngang màn hình <code>390px</code>. Xoá viền trong trước, nới khoảng trắng lên <code>24–48px</code>, chỉ thêm đường kẻ <code>1px</code> nếu các nhóm vẫn lẫn nhau.</p></div>
+
+<h3>Bước 3: Lưới 12 cột và cách thu gọn theo màn hình</h3>
+<p><strong>Column grid (lưới cột)</strong> căn tiêu đề, thẻ và thanh bên bằng <strong>cột</strong> co giãn (<code>1fr</code>), <strong>gutter (rãnh cột)</strong> cố định và <strong>lề ngoài</strong> trong khung <code>max-width</code> cỡ <code>1120–1280px</code>. Trên điện thoại, rãnh cột và lề ngoài đều là <code>16px</code>. Trên máy tính, rãnh cột là <code>24px</code> và lề ngoài là <code>24–32px</code>.</p>
+<p>Vì sao <strong>12 cột</strong> thay vì 10? Nghĩ tới vỉ trứng 12 quả: một tá chia đều thành một, hai, ba, bốn hoặc sáu phần mà không thừa quả lẻ, lại chia lệch thành <code>8 + 4</code> hay <code>7 + 5</code> rất gọn. Lưới 10 cột lập tức dư cột khi xếp ba, bốn hay sáu thẻ. Khi màn hình hẹp, lưới thu theo mốc <strong>12 cột</strong> máy tính, <strong>8 cột</strong> máy tính bảng và <strong>4 cột</strong> điện thoại (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Web Foundations 3.4</a> và <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive">3.5</a>). Trong Figma, bật <strong>Layout guide</strong> (trước đây là Layout grid) kiểu Columns.</p>
+<pre><code class="language-css">.page-grid {
+  box-sizing: border-box; max-width: 1248px; margin-inline: auto; padding-inline: var(--space-4);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4);
+}
+.card-col, .main-col, .side-col { grid-column: 1 / -1; }
+@media (min-width: 768px) {
+  .page-grid { padding-inline: var(--space-5); grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .card-col { grid-column: span 4; }
+}
+@media (min-width: 1024px) {
+  .page-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-5); }
+  .card-col { grid-column: span 4; } .main-col { grid-column: span 8; } .side-col { grid-column: span 4; }
+}</code></pre>
+<p>Với lòng lưới máy tính <code>1200px</code>, mỗi cột rộng <code>78px</code> và mỗi thẻ 4 cột rộng <code>384px</code>. Lòng lưới máy tính bảng <code>720px</code> có cột rộng <code>76px</code>. Điện thoại <code>390px</code> (lòng lưới <code>358px</code>) có cột rộng <code>77,5px</code>, và <code>minmax(0, 1fr)</code> giữ cột co giãn gọn để nội dung dài không đẩy vỡ cột (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations 3.3</a>).</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: kéo đoạn văn hết cả 12 cột.</strong> Chữ trải hết lưới <code>1200px</code> vượt 140 ký tự mỗi dòng nên mắt dễ lạc dòng. Giống cột hẹp trên báo giấy, hãy giữ dòng đọc trong <code>45–75</code> ký tự (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">Bài 5.1</a>) bằng <code>max-width: 65ch</code> hoặc 6 cột (<code>588px</code>).</p></div>
+
+<h3>Bước 4: Chọn đúng kiểu bố cục cho từng nội dung</h3>
+<p>Dùng lưới 12 cột cho vùng lớn của trang, không ép lên hàng co giãn theo độ dài chữ như navbar (<a href="/courses/tailwind-css/learn?lessonSlug=tw-1-4-bo-cuc">Tailwind CSS 1.4</a> đo thấy Flex áp đảo Grid trong component):</p>
+<table>
+<thead><tr><th>Nội dung</th><th>Kiểu bố cục</th><th>Con số khởi đầu</th></tr></thead>
+<tbody>
+<tr><td>Tài liệu, bài viết, cài đặt</td><td>Cột căn giữa</td><td><code>max-width: 65ch</code> (bề rộng px tuỳ font và cỡ chữ), lề <code>16–24px</code></td></tr>
+<tr><td>Landing, dashboard hỗn hợp</td><td>Lưới 12 cột</td><td><code>max-width: 1200–1280px</code>, 12/8/4 cột, rãnh <code>16–24px</code></td></tr>
+<tr><td>Danh sách thẻ đều nhau</td><td>Grid <code>auto-fit</code></td><td><code>minmax(min(100%, 280px), 1fr)</code>, gap <code>16–24px</code></td></tr>
+<tr><td>Ứng dụng có menu cố định</td><td>Sidebar + vùng chính</td><td>Sidebar <code>220–260px</code>, vùng chính <code>minmax(0, 1fr)</code>, gap <code>24px</code></td></tr>
+<tr><td>Navbar, thanh công cụ, nút</td><td>Flexbox xuống dòng</td><td><code>gap: 8–16px</code>, chiều cao nút tối thiểu <code>44px</code></td></tr>
+</tbody>
+</table>
+<p>Để tránh bấm nhầm, <strong>WCAG 2.2 mục 2.5.8 (Target Size Minimum, AA)</strong> yêu cầu vùng bấm tối thiểu <code>24×24</code> CSS px. Nếu vùng bấm nhỏ hơn, nó phải đặt đủ thưa để vòng tròn đường kính <code>24px</code> ở tâm mỗi vùng không chạm vùng bấm khác hay vòng tròn của vùng nhỏ khác, trừ ngoại lệ như liên kết trong câu hay control mặc định của trình duyệt. Apple HIG khuyến nghị <code>44×44pt</code>; Material khuyến nghị <code>48×48dp</code> và cách nhau tối thiểu <code>8dp</code> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Bài 7.2</a>). Tiếp theo: <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-4-phan-cap">Bài 5.4</a> (phân cấp) và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-2-mobile-first">Bài 8.2</a> (điện thoại).</p>
+
+<h3>Thử trực tiếp: khoảng cách, nhóm nội dung và lưới 12 cột</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-5-3-khoang-cach.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng: Khoảng cách, lưới và bố cục</a></span>
+    <span class="lc-sub">Chỉnh khe hở, xem tỉ lệ gần nhau và điểm ảnh DPR, so lưới 10 với 12 cột, và giải thử thách.</span>
+    <ul>
+      <li>Đổi từ <strong>Hỏng (khe phẳng)</strong> sang <strong>Đã sửa (thang 4/8)</strong>: xem tỉ lệ trường / nhãn nhảy từ <code>1,0x</code> lên <code>4,0x</code>.</li>
+      <li>Kéo <strong>Padding thẻ</strong> về <code>13px</code>: xem chỉ báo 4/8 báo đỏ và điểm ảnh lẻ ở <code>1,25x</code> và <code>1,5x</code>.</li>
+      <li>Ở <strong>2. Lưới 12 cột</strong>, so <code>10 cột</code> với <code>12 cột</code> cho 3 thẻ để thấy cột dư biến mất.</li>
+      <li>Giải <strong>Thử thách: sửa màn hình cài đặt hỏng</strong> cuối trang đạt <code>5 / 5</code> mà không mở gợi ý.</li>
+    </ul>
+  </span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): soát và sửa một màn hình bị bí</strong></p>
+<p>Xong bài này, trang cài đặt sẽ thoáng mắt với nhãn dính ô nhập, ba thẻ chia đều hàng trên máy tính rồi xếp dọc trên điện thoại, và DevTools báo hết khe lệch thang.</p>
+<ol>
+  <li>Mở màn hình dự án hoặc tạo <code>settings.html</code> gồm đầu trang, hai mục form (bốn trường và nút lưu) và ba thẻ.</li>
+  <li>Khai báo tám biến <code>--space-1</code> tới <code>--space-8</code> trong <code>:root</code>, reset margin và padding mặc định trên <code>body</code>, <code>h1–h3</code>, <code>p</code>, <code>ul</code>, <code>button</code>, <code>input</code>, rồi thay mọi khe bằng biến.</li>
+  <li>Điền khe nhãn, khe trường, padding thẻ và khe mục sao cho khoảng trong nhỏ hơn khoảng ngoài, gỡ viền lồng mục, và giữ ô nhập cùng nút đủ cao để bấm.</li>
+  <li>Xếp ba thẻ bằng CSS Grid với <code>minmax(0, 1fr)</code>. Dùng media query để trên máy tính ba thẻ chia đều lưới 12 cột, còn trên điện thoại xếp một cột.</li>
+</ol>
+<p>Điền vào khung CSS này:</p>
+<pre><code class="language-css">:root { --space-1: ___; --space-2: ___; --space-3: ___; --space-4: ___;
+  --space-5: ___; --space-6: ___; --space-7: ___; --space-8: ___; }
+body, h1, h2, h3, p, ul, label, input, button { margin: ___; padding: ___; }
+.field, .form { display: flex; flex-direction: column; }
+.field { gap: ___; } .form { gap: ___; }
+.sec + .sec { margin-top: ___; border: ___; } .card { padding: ___; }
+.grid { display: grid; grid-template-columns: ___; gap: ___; }
+input, button { min-height: ___; padding: ___ ___; }
+@media (min-width: ___) {
+  .grid { grid-template-columns: ___; gap: ___; } .card { grid-column: ___; }
+}</code></pre>
+<p>Sau đó bật lớp phủ Grid ở ngăn <strong>Layout</strong> trong DevTools tại <code>390px</code> và <code>1280px</code>, rồi chạy đoạn sau trong Console:</p>
+<pre><code class="language-js">(() =&gt; {
+  const ps = ['paddingTop','paddingRight','paddingBottom','paddingLeft','marginTop','marginRight','marginBottom','marginLeft','rowGap','columnGap'];
+  const bad = [...document.querySelectorAll('body *')].flatMap((el) =&gt;
+    ps.map((p) =&gt; Math.round(parseFloat(getComputedStyle(el)[p]) || 0)).filter((v) =&gt; v &gt; 0 &amp;&amp; v % 4 !== 0));
+  console.log('off-scale:', bad.length, 'no-overflow:', document.documentElement.scrollWidth &lt;= innerWidth);
+})();</code></pre>
+<p><strong>Đạt khi:</strong> Console in <code>off-scale: 0</code> và <code>no-overflow: true</code> ở <code>390px</code> và <code>1280px</code>, khe trường gấp ít nhất <code>2</code> lần khe nhãn, mọi nút và ô nhập cao tối thiểu <code>44px</code>, ba thẻ chia đều hàng trên máy tính và không còn viền lồng mục.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Bạn đã thay mọi khe mình viết bằng biến mà Console vẫn đếm ra lỗi lệch thang. Những giá trị lẻ đó có thể từ đâu ra? Giữa khe nhãn, khe trường và khe mục, khoảng nào chật nhất, khoảng nào rộng nhất? Để ba thẻ chia đều lưới máy tính, mỗi thẻ chiếm mấy phần hàng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Xoá margin và padding mặc định của thẻ chữ, danh sách, ô nhập và nút trước khi gán biến. Chọn bậc nhỏ nhất cho cặp nhãn và ô, bậc lớn hơn cho khe trường, rộng hơn nữa cho padding thẻ và khe mục, rồi bỏ viền bao mục. Bắt đầu bằng một cột co giãn trên điện thoại, sang màn hình rộng mới chia đều ba thẻ, và đặt chiều cao tối thiểu cho nút và ô nhập.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Tám biến <code>:root</code> là <code>4px</code>, <code>8px</code>, <code>12px</code>, <code>16px</code>, <code>24px</code>, <code>32px</code>, <code>48px</code> và <code>64px</code>. Lỗi <code>off-scale</code> hay gặp do mặc định trình duyệt như <code>padding: 1px 6px</code> trên nút, nên reset <code>margin: 0; padding: 0;</code>. Đặt <code>.field { gap: var(--space-1); }</code>, <code>.form { gap: var(--space-4); }</code>, <code>.sec + .sec { margin-top: var(--space-7); border: 0; }</code>, <code>.card { padding: var(--space-5); }</code>, và <code>input, button { min-height: 44px; padding: var(--space-2) var(--space-3); }</code>. Điện thoại dùng <code>minmax(0, 1fr)</code>, <code>gap: var(--space-4)</code> và <code>padding-inline: var(--space-4)</code>. Trong <code>@media (min-width: 1024px)</code>, đổi thành <code>repeat(12, minmax(0, 1fr))</code>, <code>gap: var(--space-5)</code> và <code>.card { grid-column: span 4; }</code>.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="vi"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;title&gt;Cài đặt&lt;/title&gt;
+&lt;style&gt;
+:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px}
+*{box-sizing:border-box}body,h1,h2,h3,p,ul,form,label,input,button{margin:0;padding:0}
+body{font:16px/1.5 system-ui,sans-serif}.page{max-width:1248px;margin-inline:auto;padding:var(--space-5) var(--space-4)}
+header{margin-bottom:var(--space-6)}h1,h3{margin-bottom:var(--space-2)}h2{margin-bottom:var(--space-4)}
+.sec+.sec,form+.sec{margin-top:var(--space-7);border:0}.form,.field{display:flex;flex-direction:column}
+.form{gap:var(--space-4);max-width:65ch}.field{gap:var(--space-1)}
+input,button{min-height:44px;padding:var(--space-2) var(--space-3);font:inherit;border-radius:8px}
+input{width:100%;border:1px solid #cbd5e1}button{align-self:flex-start;padding-inline:var(--space-5);border:0;background:#1d4ed8;color:#fff}
+.status{margin-top:var(--space-3)}.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+.card{padding:var(--space-5);border:1px solid #cbd5e1;border-radius:8px}
+@media(min-width:1024px){.page{padding-inline:var(--space-5)}.grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--space-5)}.card{grid-column:span 4}}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class="page"&gt;
+&lt;header&gt;&lt;h1&gt;Cài đặt&lt;/h1&gt;&lt;p&gt;Quản lý hồ sơ.&lt;/p&gt;&lt;/header&gt;
+&lt;form id="f"&gt;
+&lt;section class="sec"&gt;&lt;h2&gt;Hồ sơ&lt;/h2&gt;&lt;div class="form"&gt;
+&lt;label class="field"&gt;Tên&lt;input value="Minh"&gt;&lt;/label&gt;
+&lt;label class="field"&gt;Email&lt;input value="a@edu.vn"&gt;&lt;/label&gt;
+&lt;/div&gt;&lt;/section&gt;
+&lt;section class="sec"&gt;&lt;h2&gt;Liên hệ&lt;/h2&gt;&lt;div class="form"&gt;
+&lt;label class="field"&gt;Điện thoại&lt;input value="0901234567"&gt;&lt;/label&gt;
+&lt;label class="field"&gt;Múi giờ&lt;input value="UTC+7"&gt;&lt;/label&gt;
+&lt;button type="submit"&gt;Lưu&lt;/button&gt;&lt;/div&gt;&lt;p id="m" class="status" role="status"&gt;&lt;/p&gt;&lt;/section&gt;
+&lt;/form&gt;
+&lt;section class="sec"&gt;&lt;h2&gt;Gói học&lt;/h2&gt;&lt;div class="grid"&gt;
+&lt;article class="card"&gt;&lt;h3&gt;Cơ bản&lt;/h3&gt;&lt;p&gt;Bài đọc và mô phỏng.&lt;/p&gt;&lt;/article&gt;
+&lt;article class="card"&gt;&lt;h3&gt;Lớp Pro&lt;/h3&gt;&lt;p&gt;Chữa bài hằng tuần.&lt;/p&gt;&lt;/article&gt;
+&lt;article class="card"&gt;&lt;h3&gt;Nhóm&lt;/h3&gt;&lt;p&gt;Tiến độ nhóm.&lt;/p&gt;&lt;/article&gt;
+&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;
+&lt;script&gt;document.getElementById('f').onsubmit=(e)=&gt;{e.preventDefault();document.getElementById('m').textContent='Đã lưu cài đặt.'}&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre><p>Mọi khe chia hết cho 4 và mặc định về 0 nên khi đo trong chế độ thiết bị của DevTools (thanh cuộn nổi), Console trả <code>off-scale: 0</code>, khe trường gấp <code>4</code> lần khe nhãn, nút và ô cao tối thiểu <code>44px</code>, bấm Lưu thì hiện thông báo.</p></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Thang 4/8 (kèm bậc Tailwind) so với số chọn bừa ở độ phóng <code>1,25x</code> và <code>1,5x</code>:</p>
+<div class="out">Thang 4/8   Bậc TW   Bước nhảy   Ở 1,25x   Ở 1,5x   Nguyên px
+      4px   -1       gốc             5px      6px   có
+      8px   -2       +100%          10px     12px   có
+     12px   -3       +50%           15px     18px   có
+     16px   -4       +33%           20px     24px   có
+     24px   -6       +50%           30px     36px   có
+     32px   -8       +33%           40px     48px   có
+     48px   -12      +50%           60px     72px   có
+     64px   -16      +33%           80px     96px   có
+Chọn bừa    Bước nhảy   Ở 1,25x    Ở 1,5x   Nguyên px
+     5px    -             6,25px     7,5px   không
+    10px    +100%         12,5px      15px   không
+    13px    +30%         16,25px    19,5px   không
+    15px    +15%         18,75px    22,5px   không</div>
+<p>Kiểm tra màn hình cài đặt trước và sau khi sửa theo thang 4/8:</p>
+<div class="out">Trước sửa | lệch 4px: đệm=10px, khe thẻ=19px | trường/nhãn 1,0x (chưa đạt) | mục/trường 1,3x (chưa đạt) | đệm &gt;= trường (chưa đạt)
+Sau sửa   | lệch 4px: không | trường/nhãn 4,0x (đạt) | mục/trường 3,0x (đạt) | đệm &gt;= trường (đạt)</div>
+<p>Bề rộng cột theo màn hình và phép chia thẻ giữa lưới 12 cột với lưới 10 cột:</p>
+<div class="out">Màn hình         Trong    Cột   Rãnh    1 cột   Nửa lưới
+Máy tính        1200px    12    24px     78px      588px
+Máy tính bảng    720px     8    16px     76px      352px
+Điện thoại       358px     4    16px   77,5px      171px
+Mốc máy tính: 4 thẻ (3 cột) = 282px | 3 thẻ (4 cột) = 384px | 8 + 4 cột = 792px + 384px
+2 thẻ: lưới 12 cột = 6 cột/thẻ  | lưới 10 cột = 5 cột/thẻ
+3 thẻ: lưới 12 cột = 4 cột/thẻ  | lưới 10 cột = lẻ (dư 1 cột)
+4 thẻ: lưới 12 cột = 3 cột/thẻ  | lưới 10 cột = lẻ (dư 2 cột)
+6 thẻ: lưới 12 cột = 2 cột/thẻ  | lưới 10 cột = lẻ (dư 4 cột)</div>
+</details>
+
+<h3>Hỏi đáp khi đi làm</h3>
+<ul>
+  <li><strong>Designer hỏi: "Figma để padding 14px, sao code 16px?"</strong> Bạn giải thích <code>16px</code> khớp biến <code>--space-4</code> trong thang 4/8 và nét ở độ phóng <code>1,25x</code>, rồi xác nhận xem <code>14px</code> có phải chỉnh quang học có chủ ý không.</li>
+  <li><strong>Phỏng vấn: "Mọi phần tử đều nằm trên lưới 12 cột chứ?"</strong> Không. Lưới căn vùng lớn của trang, còn Flexbox với khe 4/8 hợp cho navbar và hàng nút co giãn theo độ dài chữ.</li>
+  <li><strong>Senior: "Dashboard này ngột ngạt quá, bỏ bớt gì?"</strong> Bạn gỡ viền lồng, nới khe mục lớn hơn khe trong và giới hạn độ rộng dòng chữ trước khi cắt dữ liệu.</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng trong PR:</strong> <em>"I aligned the spacing to our 4/8 scale (4px label-to-input, 16px between fields, 48px between sections) and removed the nested card border so grouping reads cleanly from whitespace."</em></p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">4/8 spacing scale</span><span class="v">Thang khoảng cách 4/8: hệ biến bước 4px cho khe nhỏ, 8px cho khối lớn.</span></div>
+  <div class="kv"><span class="k">Gestalt proximity</span><span class="v">Quy luật gần nhau: mắt tự gom vật ở gần và tách vật ở xa.</span></div>
+  <div class="kv"><span class="k">whitespace</span><span class="v">Khoảng trắng: khoảng trống có chủ ý tạo cấu trúc và giúp dễ đọc.</span></div>
+  <div class="kv"><span class="k">column grid</span><span class="v">Lưới cột: hệ dải dọc (12, 8 hoặc 4 cột) căn vùng trang theo màn hình.</span></div>
+  <div class="kv"><span class="k">gutter</span><span class="v">Rãnh cột: khe hở cố định giữa hai cột liền nhau, thường 16–24px.</span></div>
+  <div class="kv"><span class="k">page margin</span><span class="v">Lề ngoài: khoảng đệm giữa mép màn hình và khung lưới.</span></div>
+  <div class="kv"><span class="k">touch target</span><span class="v">Vùng bấm: diện tích chạm đủ lớn và đủ thưa để tránh bấm nhầm.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Dùng thang 4/8 tám bậc từ <code>4px</code> tới <code>64px</code> để bước nhảy rõ và nét ở độ phóng <code>1,25x</code> lẫn <code>1,5x</code>.</li>
+  <li>Giữ khoảng trong nhỏ hơn khoảng ngoài (khe trường &ge; <code>2</code> lần khe nhãn, khe mục &ge; <code>1,5</code> lần khe trường) và gỡ viền lồng trước.</li>
+  <li>Dùng lưới 12/8/4 cột với rãnh cố định <code>16–24px</code> vì 12 chia hết cho 2, 3, 4 và 6; giữ độ rộng văn bản quanh <code>65ch</code>.</li>
+  <li>Chọn Flexbox cho thanh ngang, Grid cho bố cục trang, và kiểm khoảng cách trong DevTools.</li>
+</ul>
+
+<h3>Nguồn tài liệu và bài liên quan</h3>
+<ul>
+  <li><strong>Material Design 3</strong> (m3.material.io): Understanding layout và spacing.</li>
+  <li><strong>Nielsen Norman Group</strong> (nngroup.com): Proximity Principle in Visual Design.</li>
+  <li><strong>MDN Web Docs</strong> (developer.mozilla.org): CSS Grid Layout và Box Alignment.</li>
+  <li><strong>Figma Help</strong> (help.figma.com): Layout guides (trước đây là Layout grids).</li>
+  <li><strong>W3C</strong> (w3.org): WCAG 2.2 mục 2.5.8 Target Size.</li>
+</ul>
+<a class="link-card lien-ket-cheo" href="/courses/tailwind-css/learn?lessonSlug=tw-1-1-nhan-bon" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Tailwind CSS 1.1: Mọi khoảng cách là con số nhân 4px</span><span class="lc-sub">Cách Tailwind mã hoá đơn vị 4px</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-4-phan-cap" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 5.4: Phân cấp thị giác và bố cục</span><span class="lc-sub">Ghép khoảng cách với cỡ chữ, độ đậm và màu sắc</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

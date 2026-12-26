@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô phỏng năm trạng thái giao diện</title>
+<meta name="tieu-de-en" content="Five UI States Simulator — UX/UI 3.3">
+<meta name="tieu-de-vi" content="Mô phỏng năm trạng thái giao diện — UX/UI 3.3">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .intro { margin-bottom: var(--s4); }
+  .bar-group { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); align-items: start; margin-bottom: var(--s4); padding-bottom: var(--s4); border-bottom: 1px solid var(--ke); }
+  .ctrl-block { display: grid; gap: var(--s2); align-content: start; min-width: 0; }
+  .ctrl-label { font-size: var(--c1); color: var(--phu); font-weight: 600; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .btn-row button { padding: 0 var(--s3); font-size: var(--c1); }
+  .sub-controls { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); align-items: end; margin-bottom: var(--s4); }
+  .sub-controls[hidden] { display: none; }
+  .slider-wrap { display: grid; gap: var(--s1); min-width: min(100%, 240px); flex: 1 1 240px; max-width: 340px; }
+  .slider-head { display: flex; justify-content: space-between; gap: var(--s2); font-size: var(--c1); color: var(--phu); }
+
+  .stage { display: grid; gap: var(--s6); grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; }
+  /* Preview column separated by thin hairline divider — zero nested boxes inside .san */
+  .preview-shell { padding-right: var(--s5); border-right: 1px solid var(--ke); min-width: 0; }
+  @media (max-width: 820px) {
+    .stage { grid-template-columns: 1fr; }
+    .preview-shell { padding-right: 0; border-right: 0; padding-bottom: var(--s4); border-bottom: 1px solid var(--ke); }
+  }
+  .app-bar { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); padding-bottom: var(--s3); border-bottom: 1px solid var(--ke); margin-bottom: var(--s3); }
+  .app-title { font-weight: 650; font-size: var(--c2); margin: 0; }
+  .app-meta { font-size: var(--c1); color: var(--phu); }
+
+  .course-list { display: grid; gap: 12px; }
+  .course-row { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); height: 112px; padding: var(--s3) 0; border-bottom: 1px solid var(--ke); }
+  .course-row:last-child { border-bottom: 0; }
+  .course-name { font-weight: 600; font-size: var(--c2); margin: 0 0 2px; }
+  .course-sub { font-size: var(--c1); color: var(--phu); margin: 0; }
+  .course-tag { font-size: 13px; color: var(--nhan); font-weight: 600; white-space: nowrap; }
+
+  /* Skeleton matches exact 3-row height (3 * 112px + 2 * 12px = 360px) */
+  .skel-row { display: grid; gap: 8px; align-content: center; height: 112px; padding: var(--s3) 0; border-bottom: 1px solid var(--ke); }
+  .skel-row:last-child { border-bottom: 0; }
+  .skel-bar { height: 14px; border-radius: 4px; background: var(--ke); }
+  .skel-bar.w65 { width: 65%; }
+  .skel-bar.w40 { width: 40%; height: 11px; }
+  .is-fetching .skel-bar { animation: skel-fade 1.2s ease-in-out infinite; }
+  @keyframes skel-fade { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+  /* Broken small spinner box (64px high -> causes 296px jump) */
+  .spin-box-xau { height: 64px; display: flex; align-items: center; justify-content: center; gap: var(--s2); color: var(--phu); font-size: var(--c1); }
+  .spinner-ring { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ke); border-top-color: var(--nhan); display: inline-block; }
+  .is-fetching .spinner-ring { animation: spin-rot 0.8s linear infinite; }
+  @keyframes spin-rot { to { transform: rotate(360deg); } }
+
+  /* Determinate progress (> 10 s) */
+  .prog-area { min-height: 360px; display: grid; align-content: center; gap: var(--s3); }
+  .prog-track { height: 10px; border-radius: 999px; background: var(--ke); overflow: hidden; }
+  .prog-fill { height: 100%; background: var(--nhan); width: 0%; transition: width 120ms linear; }
+  .prog-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap; font-size: var(--c1); }
+
+  /* Empty states */
+  .empty-xau { padding: var(--s3) 0; font-size: 13px; color: #9aa0a6; }
+  @media (prefers-color-scheme: dark) { .empty-xau { color: #545d61; } }
+  .empty-good { display: grid; justify-items: start; gap: var(--s3); padding: var(--s4) 0; }
+  .empty-good h3 { margin: 0; font-size: var(--c3); }
+  .empty-good p { margin: 0; color: var(--phu); max-width: 44ch; font-size: var(--c1); }
+
+  /* Partial recommendations strip */
+  .rec-strip { margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--ke); }
+  .rec-head { font-size: var(--c1); font-weight: 650; margin: 0 0 var(--s2); color: var(--phu); }
+  .rec-error { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap; padding: var(--s3); border-radius: 8px; background: var(--canh-nen); color: var(--chu); font-size: var(--c1); }
+  .full-wipe-xau { padding: var(--s5) var(--s3); text-align: center; background: var(--canh-nen); border-radius: 8px; color: var(--canh); font-size: var(--c1); }
+
+  /* Note form inside Error state */
+  .note-form { display: grid; gap: var(--s2); margin-bottom: var(--s3); }
+  .note-row { display: flex; gap: var(--s2); flex-wrap: wrap; }
+  .note-row input[type=text] { flex: 1 1 180px; min-width: 0; }
+  .inline-alert { padding: var(--s3); border-radius: 8px; background: var(--canh-nen); display: grid; gap: var(--s2); font-size: var(--c1); }
+  .inline-alert strong { color: var(--canh); }
+  .inline-status { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap; padding: var(--s2) var(--s3); border-radius: 8px; background: var(--nhan-nen); margin-bottom: var(--s3); font-size: var(--c1); }
+  .blocking-xau { padding: var(--s5) var(--s4); text-align: center; display: grid; justify-items: center; gap: var(--s3); min-height: 228px; align-content: center; }
+
+  /* Footer below list (to observe layout shift!) */
+  .app-footer { margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--ke); display: flex; justify-content: space-between; align-items: center; gap: var(--s2); font-size: 13px; color: var(--phu); }
+
+  /* Right column: Metrics (no nested boxes, hairline separators) */
+  .metrics { display: grid; gap: var(--s4); align-content: start; min-width: 0; }
+  .metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--s4); padding-bottom: var(--s4); border-bottom: 1px solid var(--ke); }
+  @media (max-width: 480px) { .metric-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .is-fetching .skel-bar, .is-fetching .spinner-ring { animation: none; } }
+  .m-item { display: grid; gap: 2px; min-width: 0; }
+  .m-label { font-size: 13px; color: var(--phu); }
+  .m-val { font-size: var(--c3); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .m-sub { font-size: 13px; color: var(--phu); }
+  .pass { color: var(--nhan); }
+  .fail { color: var(--canh); }
+  .warn { color: var(--vang); }
+
+  .audit-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s2); font-size: var(--c1); }
+  .audit-list li { display: flex; justify-content: space-between; gap: var(--s3); padding-bottom: var(--s2); border-bottom: 1px solid var(--ke); }
+  .audit-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .badge-text { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  /* Challenge section */
+  .quiz-list { display: grid; gap: var(--s5); }
+  .q-block { border: 0; margin: 0; padding: 0 0 var(--s4); border-bottom: 1px solid var(--ke); }
+  .q-block:last-of-type { border-bottom: 0; padding-bottom: 0; }
+  .q-block legend { font-weight: 650; font-size: var(--c2); margin-bottom: var(--s3); padding: 0; }
+  .q-opts { display: grid; gap: var(--s2); }
+  .q-opt { display: flex; align-items: center; gap: var(--s3); min-height: 44px; padding: var(--s2) var(--s3); border-radius: 8px; cursor: pointer; font-size: var(--c1); }
+  .q-opt:hover { background: var(--ma); }
+  .q-opt input { width: 18px; height: 18px; accent-color: var(--nhan); flex: 0 0 auto; }
+  .q-fb { margin-top: var(--s2); padding: var(--s2) var(--s3); border-radius: 8px; font-size: var(--c1); }
+  .quiz-actions { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; margin-top: var(--s4); }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>Five UI States Workbench</span>
+    <span data-vi>Bàn thử nghiệm năm trạng thái giao diện</span>
+  </h1>
+  <p class="phu intro">
+    <span data-en>Switch between Broken and Fixed modes across all five states and inspect real DOM layout shift, W3C CLS, response-time limits, and WCAG contrast.</span>
+    <span data-vi>Đổi giữa Bản hỏng và Bản đã sửa trên cả năm trạng thái, xem số đo nhảy bố cục thật từ DOM, điểm CLS theo W3C, mốc thời gian và tương phản WCAG.</span>
+  </p>
+
+  <section class="san" aria-labelledby="wb-heading">
+    <h2 id="wb-heading" class="sr-only">
+      <span data-en>Interactive state simulator</span>
+      <span data-vi>Trình mô phỏng trạng thái tương tác</span>
+    </h2>
+
+    <div class="bar-group">
+      <div class="ctrl-block">
+        <span class="ctrl-label">
+          <span data-en>1. Screen state</span>
+          <span data-vi>1. Trạng thái màn hình</span>
+        </span>
+        <div class="btn-row" role="group" aria-label="Screen state">
+          <button type="button" data-state="loading" aria-pressed="true"><span data-en>Loading</span><span data-vi>Đang tải</span></button>
+          <button type="button" data-state="empty" aria-pressed="false"><span data-en>Empty</span><span data-vi>Rỗng</span></button>
+          <button type="button" data-state="partial" aria-pressed="false"><span data-en>Partial</span><span data-vi>Một phần</span></button>
+          <button type="button" data-state="error" aria-pressed="false"><span data-en>Error</span><span data-vi>Lỗi</span></button>
+          <button type="button" data-state="success" aria-pressed="false"><span data-en>Success</span><span data-vi>Thành công</span></button>
+        </div>
+      </div>
+
+      <div class="ctrl-block">
+        <span class="ctrl-label">
+          <span data-en>2. Implementation</span>
+          <span data-vi>2. Cách dựng</span>
+        </span>
+        <div class="btn-row" role="group" aria-label="Implementation mode">
+          <button type="button" data-mode="broken" aria-pressed="true"><span data-en>Broken</span><span data-vi>Bản hỏng</span></button>
+          <button type="button" data-mode="fixed" aria-pressed="false"><span data-en>Fixed</span><span data-vi>Bản đã sửa</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-controls" id="sub-loading">
+      <div class="slider-wrap">
+        <div class="slider-head">
+          <label for="latency-range"><span data-en>Simulated API latency</span><span data-vi>Độ trễ API giả lập</span></label>
+          <span class="so" id="latency-readout">1,200 ms</span>
+        </div>
+        <input id="latency-range" type="range" min="40" max="12000" step="10" value="1200">
+      </div>
+      <button type="button" class="chinh" id="btn-run-fetch">
+        <span data-en>Run fetch</span>
+        <span data-vi>Chạy tải thử</span>
+      </button>
+      <button type="button" id="btn-skip-fetch" hidden>
+        <span data-en>Finish now</span>
+        <span data-vi>Xong ngay</span>
+      </button>
+      <span class="phu" id="fetch-timer" aria-live="polite"></span>
+    </div>
+
+    <div class="sub-controls" id="sub-empty" hidden>
+      <div class="ctrl-block">
+        <span class="ctrl-label">
+          <span data-en>Empty reason</span>
+          <span data-vi>Lý do rỗng</span>
+        </span>
+        <div class="btn-row">
+          <button type="button" data-empty="first" aria-pressed="true"><span data-en>First use (0 saved)</span><span data-vi>Lần đầu (0 mục)</span></button>
+          <button type="button" data-empty="search" aria-pressed="false"><span data-en>Zero search results</span><span data-vi>Tìm 0 kết quả</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="preview-shell" id="preview-shell">
+        <div class="app-bar">
+          <p class="app-title" id="app-title"></p>
+          <span class="app-meta" id="app-meta"></span>
+        </div>
+        <div id="preview-body"></div>
+        <div class="app-footer" id="preview-footer">
+          <span data-en>Page footer (watch if this jumps)</span>
+          <span data-vi>Chân trang (nhìn xem dòng này có nhảy không)</span>
+          <span class="so" id="footer-shift-tag"></span>
+        </div>
+      </div>
+
+      <div class="metrics" aria-live="polite">
+        <div class="metric-grid">
+          <div class="m-item">
+            <span class="m-label"><span data-en>Measured footer shift</span><span data-vi>Độ nhảy chân trang đo thật</span></span>
+            <span class="m-val" id="m-shift">0 px</span>
+            <span class="m-sub" id="m-shift-note"></span>
+          </div>
+          <div class="m-item">
+            <span class="m-label"><span data-en>W3C CLS (390x844 ref)</span><span data-vi>CLS theo W3C (màn 390x844)</span></span>
+            <span class="m-val" id="m-cls">0.000</span>
+            <span class="m-sub" id="m-cls-note"></span>
+          </div>
+          <div class="m-item">
+            <span class="m-label"><span data-en>Nielsen time band</span><span data-vi>Mốc thời gian Nielsen</span></span>
+            <span class="m-val" id="m-band"></span>
+            <span class="m-sub" id="m-band-note"></span>
+          </div>
+          <div class="m-item">
+            <span class="m-label"><span data-en>Primary text contrast</span><span data-vi>Tương phản chữ chính</span></span>
+            <span class="m-val" id="m-contrast"></span>
+            <span class="m-sub" id="m-contrast-note"></span>
+          </div>
+        </div>
+
+        <ul class="audit-list" id="audit-list"></ul>
+        <div class="ket" id="diag-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="san" aria-labelledby="quiz-heading">
+    <h2 id="quiz-heading">
+      <span data-en>Quick challenge: pick the right state design</span>
+      <span data-vi>Thử thách nhanh: chọn cách thiết kế trạng thái đúng</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Answer four real product scenarios and grade your choices immediately.</span>
+      <span data-vi>Chọn phương án cho bốn tình huống sản phẩm thật rồi bấm chấm điểm ngay.</span>
+    </p>
+    <form id="quiz-form" class="quiz-list"></form>
+    <div class="quiz-actions">
+      <button type="button" class="chinh" id="btn-grade">
+        <span data-en>Grade my answers</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button type="button" id="btn-reset-quiz">
+        <span data-en>Reset</span>
+        <span data-vi>Làm lại</span>
+      </button>
+      <span class="so" id="quiz-score" aria-live="polite"></span>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const S = {
+    state: 'loading',
+    mode: 'broken',
+    latency: 1200,
+    emptyKind: 'first',
+    fetching: false,
+    loadedOnce: false,
+    past200: false,
+    fetchStart: 0,
+    fetchElapsed: 0,
+    rafId: 0,
+    lastShiftPx: 0,
+    beforeFooterTop: null,
+    recRetried: false,
+    recLoading: false,
+    noteText: null,
+    noteWiped: false,
+    errorSubmitted: false,
+    errorDismissed: false,
+    errorRetriedOk: false,
+    errorTimer: 0,
+    successUndone: false,
+    successDismissed: false,
+    successTimer: 0,
+    emptyActionDone: false,
+    answers: {}
+  };
+
+  const COURSES = [
+    { en: '3.1 Information architecture', vi: '3.1 Kiến trúc thông tin', metaEn: '18 min · Completed', metaVi: '18 phút · Đã xong', tagEn: 'Saved', tagVi: 'Đã lưu' },
+    { en: '3.2 User flows and task flows', vi: '3.2 Luồng người dùng và tác vụ', metaEn: '22 min · In progress', metaVi: '22 phút · Đang học', tagEn: 'Saved', tagVi: 'Đã lưu' },
+    { en: '3.3 Designing every UI state', vi: '3.3 Thiết kế mọi trạng thái', metaEn: '25 min · Up next', metaVi: '25 phút · Tiếp theo', tagEn: 'Saved', tagVi: 'Đã lưu' }
+  ];
+
+  const QUIZ = [
+    {
+      id: 'q1',
+      en: '1. A cached search endpoint responds in 75 ms. What loading indicator should appear?',
+      vi: '1. Một API tìm kiếm có cache trả kết quả sau 75 ms. Nên hiện chỉ báo tải nào?',
+      correct: 1,
+      opts: [
+        { en: 'Show a centered spinner immediately at 0 ms', vi: 'Hiện ngay vòng xoay giữa màn hình ở 0 ms' },
+        { en: 'Show nothing (under the 100 ms instant limit and 200 ms delay guard)', vi: 'Không hiện gì (dưới mốc tức thì 100 ms và ngưỡng chờ 200 ms)' },
+        { en: 'Show a full-page progress bar with percentage', vi: 'Hiện thanh tiến trình toàn màn hình có phần trăm' }
+      ],
+      expEn: 'Under 100 ms feels instant; a 200 ms delay guard prevents distracting loader flicker.',
+      expVi: 'Dưới 100 ms tạo cảm giác tức thì; chờ đủ 200 ms giúp tránh nháy chỉ báo tải vô ích.'
+    },
+    {
+      id: 'q2',
+      en: '2. A 3-card course list takes 1,600 ms to load above a footer. How do you keep CLS near 0.00?',
+      vi: '2. Danh sách 3 thẻ khoá học mất 1.600 ms để tải phía trên chân trang. Làm sao giữ CLS gần 0,00?',
+      correct: 2,
+      opts: [
+        { en: 'Render an empty 0 px container until data arrives', vi: 'Để khối chứa cao 0 px tới khi dữ liệu về' },
+        { en: 'Render a small 64 px spinner above the footer', vi: 'Đặt một vòng xoay nhỏ cao 64 px phía trên chân trang' },
+        { en: 'Render a 3-row skeleton matching the final card heights', vi: 'Dựng skeleton 3 hàng khớp đúng chiều cao thẻ thật' }
+      ],
+      expEn: 'Reserving the exact final height eliminates footer jump and keeps CLS at 0.000.',
+      expVi: 'Giữ đúng chiều cao cuối cùng giúp chân trang đứng yên và giữ CLS ở mức 0,000.'
+    },
+    {
+      id: 'q3',
+      en: '3. On a dashboard, enrolled courses loaded fine, but the Recommendations widget returned HTTP 503. What should users see?',
+      vi: '3. Trên trang tổng quan, danh sách khoá đang học đã tải xong nhưng khung Gợi ý trả lỗi HTTP 503. Người dùng nên thấy gì?',
+      correct: 0,
+      opts: [
+        { en: 'Keep enrolled courses usable and show an inline Retry card only in Recommendations', vi: 'Giữ danh sách khoá đang học dùng bình thường và chỉ hiện thẻ Thử lại trong khung Gợi ý' },
+        { en: 'Replace the entire screen with a full-page 503 error', vi: 'Thay toàn bộ màn hình bằng trang lỗi 503' },
+        { en: 'Keep spinning inside Recommendations forever', vi: 'Để khung Gợi ý xoay mãi không dừng' }
+      ],
+      expEn: 'Isolating partial failures protects the working 90% of the page and gives a targeted retry.',
+      expVi: 'Cô lập lỗi cục bộ giúp giữ nguyên phần trang đang chạy tốt và cho phép thử lại đúng chỗ hỏng.'
+    },
+    {
+      id: 'q4',
+      en: '4. Wi-Fi drops right after a user clicks Save on a draft note. Which error behavior is correct?',
+      vi: '4. Mạng rớt ngay lúc người dùng bấm Lưu một ghi chú nháp. Hành vi lỗi nào đúng?',
+      correct: 1,
+      opts: [
+        { en: 'Clear the input box and show "Error 500" for 2 seconds', vi: 'Xoá trắng ô nhập và hiện "Error 500" trong 2 giây' },
+        { en: 'Keep the draft text intact, explain plainly with role="alert", and offer Retry + Copy draft', vi: 'Giữ nguyên chữ đã gõ, giải thích dễ hiểu với role="alert", kèm nút Thử lại và Sao chép bản nháp' },
+        { en: 'Redirect immediately to the home page', vi: 'Chuyển hướng ngay về trang chủ' }
+      ],
+      expEn: 'Never erase user work or auto-hide errors; always provide a clear recovery path.',
+      expVi: 'Không bao giờ xoá công sức người dùng hay tự ẩn lỗi; luôn đưa lối thoát rõ ràng.'
+    }
+  ];
+
+  const loc = () => (UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+  const fmtInt = (n) => Math.round(n).toLocaleString(loc());
+  const fmtDec = (n, d = 3) => n.toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  function clearTimers() {
+    if (S.rafId) { cancelAnimationFrame(S.rafId); S.rafId = 0; }
+    if (S.errorTimer) { clearTimeout(S.errorTimer); S.errorTimer = 0; }
+    if (S.successTimer) { clearTimeout(S.successTimer); S.successTimer = 0; }
+  }
+
+  function parseRgb(str) {
+    const m = str.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    return m ? [+m[1], +m[2], +m[3]] : [29, 35, 32];
+  }
+  function relLum([r, g, b]) {
+    const f = (c) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function contrastRatio(fgStr, bgStr) {
+    const l1 = relLum(parseRgb(fgStr));
+    const l2 = relLum(parseRgb(bgStr));
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function calcW3cCls(placeholderH, loadedH) {
+    const vh = 844, listTop = 140, belowH = 260;
+    const bStart = listTop + placeholderH;
+    const bEnd = Math.min(vh, bStart + belowH);
+    const aStart = listTop + loadedH;
+    const aEnd = Math.min(vh, aStart + belowH);
+    const shift = Math.abs(aStart - bStart);
+    if (shift === 0) return 0;
+    const bVis = Math.max(0, bEnd - bStart);
+    const aVis = Math.max(0, aEnd - aStart);
+    const ov = Math.max(0, Math.min(bEnd, aEnd) - Math.max(bStart, aStart));
+    const unionH = bVis + aVis - ov;
+    return (unionH / vh) * (shift / vh);
+  }
+
+  function renderCoursesHtml(list = COURSES) {
+    return '<div class="course-list">' + list.map((c) => `
+      <div class="course-row">
+        <div>
+          <p class="course-name">${UX.t(c.en, c.vi)}</p>
+          <p class="course-sub">${UX.t(c.metaEn, c.metaVi)}</p>
+        </div>
+        <span class="course-tag">${UX.t(c.tagEn, c.tagVi)}</span>
+      </div>`).join('') + '</div>';
+  }
+
+  function renderSkeletonHtml() {
+    return '<div class="course-list" aria-busy="true" role="status" aria-label="' + UX.t('Loading courses', 'Đang tải danh sách khoá học') + '">' +
+      [0, 1, 2].map(() => '<div class="skel-row"><div class="skel-bar w65"></div><div class="skel-bar w40"></div></div>').join('') +
+      '</div>';
+  }
+
+  function renderPreview() {
+    const shell = UX.$('#preview-shell');
+    const body = UX.$('#preview-body');
+    const title = UX.$('#app-title');
+    const meta = UX.$('#app-meta');
+    const footerTag = UX.$('#footer-shift-tag');
+    const skipBtn = UX.$('#btn-skip-fetch');
+
+    shell.classList.toggle('is-fetching', S.fetching || S.recLoading);
+    title.textContent = UX.t('Saved courses', 'Khoá học đã lưu');
+    meta.textContent = S.mode === 'broken' ? UX.t('Broken UI', 'Bản hỏng') : UX.t('Fixed UI', 'Bản đã sửa');
+    skipBtn.hidden = !(S.state === 'loading' && S.fetching && S.latency > 2500);
+
+    if (S.state === 'loading') {
+      if (!S.fetching && S.loadedOnce) {
+        body.innerHTML = renderCoursesHtml();
+      } else if (S.mode === 'broken') {
+        body.innerHTML = `<div class="spin-box-xau"><span class="spinner-ring" aria-hidden="true"></span><span>${UX.t('Loading...', 'Đang tải...')}</span></div>`;
+      } else {
+        // Fixed mode: reserve final 360px height during 200ms guard even on fast calls
+        if ((S.fetching && S.fetchElapsed < 200) || (!S.fetching && S.latency < 200)) {
+          body.innerHTML = '<div style="height:360px" aria-busy="true"></div>';
+        } else if (S.latency > 10000) {
+          const pct = S.fetching ? Math.min(99, Math.round((S.fetchElapsed / S.latency) * 100)) : 35;
+          body.innerHTML = `
+            <div class="prog-area" role="status" aria-busy="true">
+              <div>
+                <p class="course-name">${UX.t('Exporting course archive...', 'Đang xuất gói khoá học...')}</p>
+                <p class="course-sub">${UX.t('Long task over 10 s: show determinate progress and Cancel.', 'Tác vụ lâu trên 10 giây: hiện tiến độ rõ ràng kèm nút Huỷ.')}</p>
+              </div>
+              <div class="prog-track" id="prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}">
+                <div class="prog-fill" id="prog-fill" style="width:${pct}%"></div>
+              </div>
+              <div class="prog-foot">
+                <span class="so" id="prog-pct-label">${fmtInt(pct)}% (${fmtInt(S.fetching ? S.fetchElapsed : Math.round(S.latency * 0.35))} / ${fmtInt(S.latency)} ms)</span>
+                <button type="button" id="btn-cancel-long">${UX.t('Cancel export', 'Huỷ xuất tệp')}</button>
+              </div>
+            </div>`;
+        } else {
+          body.innerHTML = renderSkeletonHtml();
+        }
+      }
+    } else if (S.state === 'empty') {
+      if (S.emptyActionDone) {
+        body.innerHTML = renderCoursesHtml();
+      } else if (S.mode === 'broken') {
+        body.innerHTML = `<div class="empty-xau" id="primary-check-el">${UX.t('No data', 'Không có dữ liệu')}</div>`;
+      } else if (S.emptyKind === 'first') {
+        body.innerHTML = `
+          <div class="empty-good">
+            <h3 id="primary-check-el">${UX.t('No saved courses yet', 'Chưa có khoá học nào được lưu')}</h3>
+            <p>${UX.t('Bookmark lessons you want to revisit. They stay synced across devices.', 'Lưu lại những bài bạn muốn xem lại sau. Danh sách tự đồng bộ trên mọi máy.')}</p>
+            <button type="button" class="chinh" id="btn-empty-cta">${UX.t('Browse starter courses', 'Xem khoá học gợi ý')}</button>
+          </div>`;
+      } else {
+        body.innerHTML = `
+          <div class="empty-good">
+            <h3 id="primary-check-el">${UX.t('No courses match "graphqll"', 'Không tìm thấy khoá nào khớp "graphqll"')}</h3>
+            <p>${UX.t('Check the spelling or clear the active search filter to view all 3 courses.', 'Kiểm tra lại chính tả hoặc xoá từ khoá lọc để xem lại đủ 3 khoá học.')}</p>
+            <button type="button" class="chinh" id="btn-empty-cta">${UX.t('Clear search', 'Xoá tìm kiếm')}</button>
+          </div>`;
+      }
+    } else if (S.state === 'partial') {
+      if (S.mode === 'broken') {
+        body.innerHTML = `<div class="full-wipe-xau" id="primary-check-el"><strong>HTTP 503 Service Unavailable</strong><br>${UX.t('Failed to load /api/recommendations. Page cannot render.', 'Không tải được /api/recommendations. Không thể hiển thị trang.')}</div>`;
+      } else {
+        const recContent = S.recRetried
+          ? `<p class="course-sub" id="primary-check-el">${UX.t('Suggested next: 4.1 Sketching and wireframes', 'Gợi ý tiếp theo: 4.1 Phác thảo và wireframe')}</p>`
+          : S.recLoading
+            ? `<p class="course-sub" role="status">${UX.t('Retrying recommendations...', 'Đang tải lại gợi ý...')}</p>`
+            : `<div class="rec-error" role="alert" id="primary-check-el"><span>${UX.t('Could not load recommendations. Your saved courses above still work.', 'Chưa tải được mục gợi ý. Danh sách khoá học ở trên vẫn dùng bình thường.')}</span><button type="button" id="btn-retry-rec">${UX.t('Retry', 'Thử lại')}</button></div>`;
+        body.innerHTML = renderCoursesHtml() + `<div class="rec-strip"><p class="rec-head">${UX.t('Recommended for you', 'Gợi ý cho bạn')}</p>${recContent}</div>`;
+      }
+    } else if (S.state === 'error') {
+      const defNote = UX.t('Remember to check CLS on mobile 390px', 'Nhớ kiểm tra CLS ở màn hình 390px');
+      const val = (S.mode === 'broken' && S.noteWiped) ? '' : (S.noteText !== null ? S.noteText : defNote);
+      let feedback = '';
+      if (S.errorRetriedOk) {
+        feedback = `<div class="inline-status" role="status"><span>${UX.t('Saved after retry. Your note is synced.', 'Đã lưu sau khi thử lại. Ghi chú đã đồng bộ.')}</span></div>`;
+      } else if (S.errorSubmitted) {
+        if (S.mode === 'broken') {
+          if (!S.errorDismissed) {
+            feedback = `<div class="inline-alert" id="primary-check-el"><strong>Error: Request failed with status code 500</strong></div>`;
+          }
+        } else {
+          feedback = `
+            <div class="inline-alert" role="alert" id="primary-check-el">
+              <strong>${UX.t('Could not save your note', 'Chưa lưu được ghi chú')}</strong>
+              <span>${UX.t('The server did not respond. Your text is still safe in the box above.', 'Máy chủ chưa phản hồi. Chữ bạn vừa gõ vẫn còn nguyên ở ô trên.')}</span>
+              <div class="btn-row">
+                <button type="button" class="chinh" id="btn-retry-note">${UX.t('Retry save', 'Thử lưu lại')}</button>
+                <button type="button" id="btn-copy-note">${UX.t('Copy draft', 'Sao chép nháp')}</button>
+              </div>
+            </div>`;
+        }
+      }
+      body.innerHTML = `
+        <div class="note-form">
+          <label for="draft-note" class="ctrl-label">${UX.t('Lesson note (edit and click Save)', 'Ghi chú bài học (sửa thử rồi bấm Lưu)')}</label>
+          <div class="note-row">
+            <input id="draft-note" type="text" value="${val.replace(/"/g, '&quot;')}">
+            <button type="button" id="btn-save-note">${UX.t('Save note', 'Lưu ghi chú')}</button>
+          </div>
+        </div>
+        ${feedback}`;
+    } else if (S.state === 'success') {
+      if (S.mode === 'broken' && !S.successDismissed) {
+        body.innerHTML = `
+          <div class="blocking-xau">
+            <h3 id="primary-check-el">${UX.t('Success!', 'Thành công!')}</h3>
+            <p class="course-sub">${UX.t('Blocking modal hides your list and forces an extra click.', 'Hộp thoại chặn ngang che mất danh sách và bắt bấm thêm một lần.')}</p>
+            <button type="button" class="chinh" id="btn-ok-modal">OK</button>
+          </div>`;
+      } else {
+        const banner = !S.successDismissed
+          ? `<div class="inline-status" role="status" id="primary-check-el">
+              <span>${S.successUndone ? UX.t('Removed from saved courses.', 'Đã hoàn tác, gỡ khỏi danh sách lưu.') : UX.t('Saved "3.3 Designing every UI state".', 'Đã lưu bài "3.3 Thiết kế mọi trạng thái".')}</span>
+              ${S.successUndone ? '' : `<button type="button" id="btn-undo-ok">${UX.t('Undo', 'Hoàn tác')}</button>`}
+            </div>`
+          : '';
+        const visibleCourses = S.successUndone ? COURSES.slice(0, 2) : COURSES;
+        body.innerHTML = banner + renderCoursesHtml(visibleCourses);
+      }
+    }
+
+    footerTag.textContent = (S.state === 'loading' && !S.loadedOnce)
+      ? UX.t('Not measured yet', 'Chưa đo')
+      : S.lastShiftPx > 0
+        ? UX.t(`Jumped ${fmtInt(S.lastShiftPx)} px`, `Nhảy ${fmtInt(S.lastShiftPx)} px`)
+        : UX.t('0 px shift', 'Nhảy 0 px');
+
+    wirePreviewEvents();
+    updateMetrics();
+  }
+
+  function wirePreviewEvents() {
+    const cancelLong = UX.$('#btn-cancel-long');
+    if (cancelLong) cancelLong.addEventListener('click', () => {
+      clearTimers(); S.fetching = false; S.loadedOnce = true; S.lastShiftPx = 0;
+      UX.$('#fetch-timer').textContent = UX.t('Cancelled safely.', 'Đã huỷ an toàn.');
+      renderPreview();
+    });
+
+    const emptyCta = UX.$('#btn-empty-cta');
+    if (emptyCta) emptyCta.addEventListener('click', () => {
+      S.emptyActionDone = true;
+      renderPreview();
+    });
+
+    const retryRec = UX.$('#btn-retry-rec');
+    if (retryRec) retryRec.addEventListener('click', () => {
+      S.recLoading = true; renderPreview();
+      setTimeout(() => { S.recLoading = false; S.recRetried = true; renderPreview(); }, 400);
+    });
+
+    const noteInput = UX.$('#draft-note');
+    if (noteInput) noteInput.addEventListener('input', (e) => { S.noteText = e.target.value; S.noteWiped = false; });
+
+    const saveNote = UX.$('#btn-save-note');
+    if (saveNote) saveNote.addEventListener('click', () => {
+      clearTimers();
+      S.errorSubmitted = true;
+      S.errorRetriedOk = false;
+      if (S.mode === 'broken') {
+        S.noteWiped = true;
+        S.errorDismissed = false;
+        renderPreview();
+        S.errorTimer = setTimeout(() => { S.errorDismissed = true; renderPreview(); }, 2200);
+      } else {
+        S.noteWiped = false;
+        S.errorDismissed = false;
+        renderPreview();
+      }
+    });
+
+    const retryNote = UX.$('#btn-retry-note');
+    if (retryNote) retryNote.addEventListener('click', () => { S.errorRetriedOk = true; renderPreview(); });
+
+    const copyNote = UX.$('#btn-copy-note');
+    if (copyNote) copyNote.addEventListener('click', () => {
+      const inp = UX.$('#draft-note');
+      if (!inp || !navigator.clipboard || !navigator.clipboard.writeText) {
+        copyNote.textContent = UX.t('Could not copy', 'Chưa chép được');
+        return;
+      }
+      navigator.clipboard.writeText(inp.value).then(
+        () => { copyNote.textContent = UX.t('Copied', 'Đã chép'); },
+        () => { copyNote.textContent = UX.t('Could not copy', 'Chưa chép được'); }
+      );
+    });
+
+    const okModal = UX.$('#btn-ok-modal');
+    if (okModal) okModal.addEventListener('click', () => { S.successDismissed = true; renderPreview(); });
+
+    const undoOk = UX.$('#btn-undo-ok');
+    if (undoOk) undoOk.addEventListener('click', () => { clearTimers(); S.successUndone = true; renderPreview(); });
+  }
+
+  function updateProgressDom() {
+    const pct = Math.min(99, Math.round((S.fetchElapsed / S.latency) * 100));
+    const fill = UX.$('#prog-fill');
+    const track = UX.$('#prog-track');
+    const label = UX.$('#prog-pct-label');
+    if (fill) fill.style.width = `${pct}%`;
+    if (track) track.setAttribute('aria-valuenow', String(pct));
+    if (label) label.textContent = `${fmtInt(pct)}% (${fmtInt(S.fetchElapsed)} / ${fmtInt(S.latency)} ms)`;
+  }
+
+  function runFetch() {
+    clearTimers();
+    S.fetching = true;
+    S.loadedOnce = false;
+    S.past200 = false;
+    S.fetchElapsed = 0;
+    S.lastShiftPx = 0;
+    renderPreview();
+
+    const footer = UX.$('#preview-footer');
+    S.beforeFooterTop = footer.getBoundingClientRect().top;
+    S.fetchStart = performance.now();
+
+    const finishFetch = () => {
+      clearTimers();
+      const beforeTop = UX.$('#preview-footer').getBoundingClientRect().top;
+      S.fetching = false;
+      S.loadedOnce = true;
+      renderPreview();
+      const afterTop = UX.$('#preview-footer').getBoundingClientRect().top;
+      S.lastShiftPx = Math.round(Math.abs(afterTop - beforeTop));
+      UX.$('#fetch-timer').textContent = UX.t(`Loaded in ${fmtInt(S.latency)} ms`, `Tải xong sau ${fmtInt(S.latency)} ms`);
+      renderPreview();
+    };
+
+    UX.$('#btn-skip-fetch').onclick = finishFetch;
+
+    const tick = (now) => {
+      S.fetchElapsed = now - S.fetchStart;
+      UX.$('#fetch-timer').textContent = UX.t(`Elapsed: ${fmtInt(S.fetchElapsed)} ms`, `Đã chờ: ${fmtInt(S.fetchElapsed)} ms`);
+      if (S.fetchElapsed >= S.latency) {
+        finishFetch();
+        return;
+      }
+      if (S.mode === 'fixed' && S.fetchElapsed >= 200) {
+        if (!S.past200) {
+          S.past200 = true;
+          renderPreview();
+        } else if (S.latency > 10000) {
+          updateProgressDom();
+        }
+      }
+      S.rafId = requestAnimationFrame(tick);
+    };
+    S.rafId = requestAnimationFrame(tick);
+  }
+
+  function updateMetrics() {
+    const mShift = UX.$('#m-shift');
+    const mShiftNote = UX.$('#m-shift-note');
+    const mCls = UX.$('#m-cls');
+    const mClsNote = UX.$('#m-cls-note');
+    const mBand = UX.$('#m-band');
+    const mBandNote = UX.$('#m-band-note');
+    const mCon = UX.$('#m-contrast');
+    const mConNote = UX.$('#m-contrast-note');
+    const auditUl = UX.$('#audit-list');
+    const diag = UX.$('#diag-box');
+
+    // Unified 64px / 360px geometry for W3C CLS and live DOM footer shift measurement
+    const refCls = S.state === 'loading' ? calcW3cCls(S.mode === 'broken' ? 64 : 360, 360) : 0;
+
+    if (S.state === 'loading' && !S.loadedOnce) {
+      mShift.textContent = '—';
+      mShift.className = 'm-val';
+      mShiftNote.textContent = UX.t('Click Run fetch to measure', 'Bấm Chạy tải thử để đo');
+    } else {
+      const displayShift = S.state === 'loading' ? S.lastShiftPx : 0;
+      mShift.textContent = `${fmtInt(displayShift)} px`;
+      mShift.className = 'm-val ' + (displayShift === 0 ? 'pass' : 'fail');
+      mShiftNote.textContent = displayShift === 0
+        ? UX.t('Layout stays calm', 'Bố cục đứng yên')
+        : UX.t('Footer jumps on load', 'Chân trang bị giật khi tải xong');
+    }
+
+    mCls.textContent = fmtDec(refCls, 3);
+    mCls.className = 'm-val ' + (refCls <= 0.1 ? 'pass' : refCls <= 0.25 ? 'warn' : 'fail');
+    mClsNote.textContent = refCls <= 0.1
+      ? UX.t('Good (<= 0.10)', 'Đạt tốt (<= 0,10)')
+      : refCls <= 0.25 ? UX.t('Needs work (0.10-0.25)', 'Cần cải thiện (0,10-0,25)') : UX.t('Poor (> 0.25)', 'Kém (> 0,25)');
+
+    // Nielsen band
+    const ms = S.latency;
+    if (ms < 100) {
+      mBand.textContent = UX.t('< 100 ms', '< 100 ms');
+      mBandNote.textContent = S.mode === 'broken'
+        ? UX.t('Flicker risk: 0 ms spinner', 'Bị nháy: spinner hiện ở 0 ms')
+        : UX.t('Instant: no loader needed', 'Tức thì: không hiện loader');
+      mBand.className = 'm-val ' + (S.mode === 'broken' && S.state === 'loading' ? 'fail' : 'pass');
+    } else if (ms <= 1000) {
+      mBand.textContent = UX.t('0.1-1 s', '0,1-1 giây');
+      mBandNote.textContent = UX.t('Keep flow steady', 'Giữ liền mạch suy nghĩ');
+      mBand.className = 'm-val pass';
+    } else if (ms <= 10000) {
+      mBand.textContent = UX.t('1-10 s', '1-10 giây');
+      mBandNote.textContent = UX.t('Matched skeleton needed', 'Cần skeleton khớp chiều cao');
+      mBand.className = 'm-val ' + (S.mode === 'broken' && S.state === 'loading' ? 'warn' : 'pass');
+    } else {
+      mBand.textContent = UX.t('> 10 s', '> 10 giây');
+      mBandNote.textContent = S.mode === 'broken'
+        ? UX.t('Missing progress + Cancel', 'Thiếu tiến trình và nút Huỷ')
+        : UX.t('Progress bar + Cancel', 'Có thanh % và nút Huỷ');
+      mBand.className = 'm-val ' + (S.mode === 'broken' && S.state === 'loading' ? 'fail' : 'pass');
+    }
+
+    // Live contrast check from actual DOM computed style
+    const checkEl = UX.$('#primary-check-el') || UX.$('#preview-body');
+    const cs = getComputedStyle(checkEl);
+    const shellBg = getComputedStyle(UX.$('.san')).backgroundColor;
+    const bgToUse = (cs.backgroundColor && !cs.backgroundColor.includes('0, 0, 0, 0')) ? cs.backgroundColor : shellBg;
+    const ratio = contrastRatio(cs.color, bgToUse);
+    mCon.textContent = `${fmtDec(ratio, 1)}:1`;
+    mCon.className = 'm-val ' + (ratio >= 4.5 ? 'pass' : 'fail');
+    mConNote.textContent = ratio >= 4.5 ? UX.t('WCAG AA Pass (>= 4.5:1)', 'Đạt WCAG AA (>= 4,5:1)') : UX.t('Fails WCAG AA (< 4.5:1)', 'Rớt WCAG AA (< 4,5:1)');
+
+    // Measure real DOM signals inside preview
+    const btns = UX.$$('#preview-body button');
+    const minBtnH = btns.length ? Math.round(Math.min(...btns.map((b) => b.getBoundingClientRect().height))) : 0;
+    const hasAria = !!UX.$('#preview-body [role="status"], #preview-body [role="alert"], #preview-body [aria-busy="true"]');
+    const hasCourseList = UX.$$('#preview-body .course-row').length > 0;
+
+    let recoveryStatus = 'na';
+    if (S.state === 'loading') {
+      if (!S.loadedOnce && S.latency > 10000 && !(S.fetching && S.fetchElapsed < 200)) {
+        recoveryStatus = UX.$('#btn-cancel-long') ? 'pass' : 'fail';
+      }
+    } else if (S.state === 'empty') {
+      recoveryStatus = S.emptyActionDone ? 'na' : (btns.length > 0 ? 'pass' : 'fail');
+    } else if (S.state === 'partial') {
+      recoveryStatus = (S.recRetried || S.recLoading) ? 'na' : (UX.$('#btn-retry-rec') ? 'pass' : 'fail');
+    } else if (S.state === 'error') {
+      recoveryStatus = !S.errorSubmitted ? 'na' : (S.errorRetriedOk || UX.$('#btn-retry-note') ? 'pass' : 'fail');
+    } else if (S.state === 'success') {
+      recoveryStatus = (S.successDismissed || S.successUndone) ? 'na' : (btns.length > 0 ? 'pass' : 'fail');
+    }
+
+    let preserveStatus = 'na';
+    if (S.state === 'partial') {
+      preserveStatus = hasCourseList ? 'pass' : 'fail';
+    } else if (S.state === 'error') {
+      preserveStatus = !S.errorSubmitted ? 'na' : (!S.noteWiped ? 'pass' : 'fail');
+    } else if (S.state === 'success') {
+      preserveStatus = hasCourseList ? 'pass' : 'fail';
+    }
+
+    const ariaNeeded =
+      (S.state === 'loading' && !S.loadedOnce) ||
+      (S.state === 'partial' && !S.recRetried) ||
+      (S.state === 'error' && S.errorSubmitted) ||
+      (S.state === 'success' && !S.successDismissed);
+
+    const checks = [
+      {
+        en: 'Clear next step or recovery path',
+        vi: 'Có bước tiếp theo hoặc lối thoát',
+        status: recoveryStatus
+      },
+      {
+        en: 'Preserves user work & working sections',
+        vi: 'Giữ nguyên dữ liệu và phần trang đang chạy',
+        status: preserveStatus
+      },
+      {
+        en: 'Action button target >= 44 px (measured)',
+        vi: 'Nút hành động >= 44 px (đo từ DOM)',
+        status: btns.length ? (minBtnH >= 44 ? 'pass' : 'fail') : 'na',
+        val: btns.length ? `${fmtInt(minBtnH)} px` : ''
+      },
+      {
+        en: 'ARIA live status / alert present',
+        vi: 'Có báo trạng thái ARIA (status / alert)',
+        status: ariaNeeded ? (hasAria ? 'pass' : 'fail') : 'na'
+      }
+    ];
+
+    auditUl.innerHTML = checks.map((c) => {
+      const cls = c.status === 'pass' ? 'pass' : c.status === 'fail' ? 'fail' : 'phu';
+      const label = c.status === 'na'
+        ? UX.t('N/A', 'Không áp dụng')
+        : (c.val ? c.val + ' · ' : '') + (c.status === 'pass' ? UX.t('Pass', 'Đạt') : UX.t('Fail', 'Chưa đạt'));
+      return `
+      <li>
+        <span>${UX.t(c.en, c.vi)}</span>
+        <span class="badge-text ${cls}">${label}</span>
+      </li>`;
+    }).join('');
+
+    const diagMap = {
+      loading: {
+        broken: [
+          'Broken: a 64 px spinner appears at 0 ms (flickers under 200 ms), shifts the footer 296 px when cards load, and offers no progress or Cancel past 10 s.',
+          'Bản hỏng: vòng xoay 64 px bật ngay ở 0 ms (bị nháy khi mạng nhanh), đẩy chân trang nhảy 296 px khi thẻ về và không có thanh tiến trình hay nút Huỷ khi quá 10 giây.'
+        ],
+        fixed: [
+          'Fixed: reserves 360 px during the 200 ms guard to prevent flicker, matches the 3-card skeleton height for 0 px shift, and switches to determinate progress + Cancel over 10 s.',
+          'Bản đã sửa: giữ sẵn 360 px trong 200 ms chờ để tránh nháy, dùng skeleton khớp đúng chiều cao 3 thẻ nên độ nhảy là 0 px, và đổi sang thanh tiến trình kèm nút Huỷ khi vượt 10 giây.'
+        ]
+      },
+      empty: {
+        broken: [
+          'Broken: tiny low-contrast "No data" fails WCAG AA contrast and leaves the user wondering whether the page broke or what to do next.',
+          'Bản hỏng: chữ "Không có dữ liệu" nhỏ và tương phản rớt WCAG AA, không giải thích lý do và không có nút chỉ bước tiếp theo.'
+        ],
+        fixed: [
+          'Fixed: names the reason (first use vs zero search), passes AA contrast, and provides one clear >= 44 px button that moves the user forward.',
+          'Bản đã sửa: phân biệt rõ lý do rỗng (lần đầu hay tìm 0 kết quả), đạt tương phản AA và có một nút chính >= 44 px đưa người dùng đi tiếp.'
+        ]
+      },
+      partial: {
+        broken: [
+          'Broken: one failing widget (/api/recommendations) wiped out all three courses that had already loaded successfully.',
+          'Bản hỏng: một khối phụ (/api/recommendations) gặp lỗi 503 đã xoá trắng cả ba khoá học đã tải thành công trước đó.'
+        ],
+        fixed: [
+          'Fixed: the 3 saved courses stay usable while the failed Recommendations strip is isolated with its own Retry button.',
+          'Bản đã sửa: ba khoá học đã lưu vẫn dùng bình thường, chỉ riêng khung Gợi ý báo lỗi cục bộ kèm nút Thử lại.'
+        ]
+      },
+      error: {
+        broken: [
+          'Broken: clicking Save prints raw HTTP 500 jargon, wipes the typed draft, auto-hides the alert, and gives no Retry button.',
+          'Bản hỏng: bấm Lưu in nguyên mã HTTP 500 khó hiểu, xoá mất chữ vừa gõ, tự tắt thông báo và không có nút Thử lại.'
+        ],
+        fixed: [
+          'Fixed: clicking Save keeps the draft safe, explains the problem in plain words via role="alert", and offers Retry save + Copy draft.',
+          'Bản đã sửa: bấm Lưu giữ nguyên bản nháp, giải thích dễ hiểu bằng role="alert" và có hai lối thoát: Thử lưu lại hoặc Sao chép nháp.'
+        ]
+      },
+      success: {
+        broken: [
+          'Broken: a blocking modal interrupts reading and forces an extra click just to confirm a routine bookmark.',
+          'Bản hỏng: hộp thoại chặn ngang làm gián đoạn việc xem danh sách và bắt bấm thêm một lần chỉ để xác nhận thao tác nhỏ.'
+        ],
+        fixed: [
+          'Fixed: non-blocking inline status (role="status") confirms the save calmly and includes a working Undo button.',
+          'Bản đã sửa: thanh trạng thái không chặn màn hình (role="status") xác nhận nhẹ nhàng và có sẵn nút Hoàn tác.'
+        ]
+      }
+    };
+
+    const [dEn, dVi] = diagMap[S.state][S.mode];
+    diag.className = 'ket' + (S.mode === 'broken' ? ' hong' : '');
+    diag.textContent = UX.t(dEn, dVi);
+  }
+
+  function renderQuiz() {
+    const form = UX.$('#quiz-form');
+    form.innerHTML = QUIZ.map((q) => {
+      const picked = S.answers[q.id];
+      return `
+        <fieldset class="q-block" data-qid="${q.id}">
+          <legend>${UX.t(q.en, q.vi)}</legend>
+          <div class="q-opts">
+            ${q.opts.map((o, idx) => `
+              <label class="q-opt">
+                <input type="radio" name="${q.id}" value="${idx}" ${picked === idx ? 'checked' : ''}>
+                <span>${UX.t(o.en, o.vi)}</span>
+              </label>`).join('')}
+          </div>
+          <div class="q-fb" id="fb-${q.id}" hidden></div>
+        </fieldset>`;
+    }).join('');
+
+    UX.$$('#quiz-form input[type="radio"]').forEach((inp) => {
+      inp.addEventListener('change', () => { S.answers[inp.name] = Number(inp.value); });
+    });
+  }
+
+  function gradeQuiz() {
+    let score = 0;
+    QUIZ.forEach((q) => {
+      const fb = UX.$(`#fb-${q.id}`);
+      const picked = S.answers[q.id];
+      const ok = picked === q.correct;
+      if (ok) score++;
+      fb.hidden = false;
+      fb.className = 'q-fb ket' + (ok ? '' : ' hong');
+      const prefix = ok ? UX.t('Correct: ', 'Đúng: ') : UX.t('Not quite: ', 'Chưa đúng: ');
+      fb.textContent = prefix + UX.t(q.expEn, q.expVi);
+    });
+    UX.$('#quiz-score').textContent = UX.t(`Score: ${fmtInt(score)} / ${fmtInt(QUIZ.length)}`, `Điểm: ${fmtInt(score)} / ${fmtInt(QUIZ.length)}`);
+  }
+
+  function syncControls() {
+    UX.$$('[data-state]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.state === S.state)));
+    UX.$$('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === S.mode)));
+    UX.$$('[data-empty]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.empty === S.emptyKind)));
+    UX.$('#sub-loading').hidden = S.state !== 'loading';
+    UX.$('#sub-empty').hidden = S.state !== 'empty';
+    UX.$('#latency-readout').textContent = `${fmtInt(S.latency)} ms`;
+  }
+
+  function refreshAll() {
+    syncControls();
+    renderPreview();
+    renderQuiz();
+    if (UX.$('#quiz-score').textContent) gradeQuiz();
+  }
+
+  addEventListener('DOMContentLoaded', () => {
+    UX.$$('[data-state]').forEach((b) => b.addEventListener('click', () => {
+      clearTimers();
+      S.state = b.dataset.state;
+      S.fetching = false; S.loadedOnce = false; S.past200 = false; S.lastShiftPx = 0;
+      S.emptyActionDone = false; S.recRetried = false; S.recLoading = false;
+      S.errorSubmitted = false; S.errorDismissed = false; S.errorRetriedOk = false; S.noteWiped = false;
+      S.successUndone = false; S.successDismissed = false;
+      UX.$('#fetch-timer').textContent = '';
+      syncControls();
+      renderPreview();
+    }));
+
+    UX.$$('[data-mode]').forEach((b) => b.addEventListener('click', () => {
+      clearTimers();
+      S.mode = b.dataset.mode;
+      S.fetching = false; S.loadedOnce = false; S.past200 = false; S.lastShiftPx = 0;
+      S.emptyActionDone = false; S.recRetried = false; S.recLoading = false;
+      S.errorSubmitted = false; S.errorDismissed = false; S.errorRetriedOk = false; S.noteWiped = false;
+      S.successUndone = false; S.successDismissed = false;
+      UX.$('#fetch-timer').textContent = '';
+      syncControls();
+      renderPreview();
+    }));
+
+    UX.$$('[data-empty]').forEach((b) => b.addEventListener('click', () => {
+      S.emptyKind = b.dataset.empty;
+      S.emptyActionDone = false;
+      syncControls();
+      renderPreview();
+    }));
+
+    UX.$('#latency-range').addEventListener('input', (e) => {
+      clearTimers();
+      S.latency = Number(e.target.value);
+      S.fetching = false; S.loadedOnce = false; S.past200 = false; S.lastShiftPx = 0;
+      UX.$('#fetch-timer').textContent = '';
+      UX.$('#latency-readout').textContent = `${fmtInt(S.latency)} ms`;
+      renderPreview();
+    });
+
+    UX.$('#btn-run-fetch').addEventListener('click', runFetch);
+    UX.$('#btn-grade').addEventListener('click', gradeQuiz);
+    UX.$('#btn-reset-quiz').addEventListener('click', () => {
+      S.answers = {};
+      UX.$('#quiz-score').textContent = '';
+      renderQuiz();
+    });
+
+    UX.khiDoiTieng(refreshAll);
+    refreshAll();
+  });
+})();
+</script>
+</body>
+</html>

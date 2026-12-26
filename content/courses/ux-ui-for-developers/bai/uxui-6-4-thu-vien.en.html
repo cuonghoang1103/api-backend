@@ -1,0 +1,214 @@
+<span class="eyebrow">Chapter 6 · Lesson 6.4</span>
+<h2>Building a small component library with docs</h2>
+<p class="lead">Turn tokens into a 5 to 8 component library on shadcn/ui, name props by role to block invalid states, and keep living docs in Storybook. Without shared primitives and docs, teams paste mismatched buttons everywhere.</p>
+
+<h3>A familiar mess: six buttons on four screens</h3>
+<p>By week six of a React app, buttons drift. Login uses <code>BlueBtn</code> (white on <code>#60a5fa</code>, 2.54:1 contrast, failing AA) at ~23.6px tall. Settings uses <code>DeleteActionBtn</code> (<code>isRed, isSmall</code>), while Checkout writes inline styles.</p>
+<p>Unify them in one primitive backed by <strong>semantic tokens</strong> (CSS variables like <code>--btn-primary-bg</code> instead of hex, from <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code">Lesson 6.3</a>). Like a workshop sharing cutting jigs instead of each maker judging lengths by eye, buttons stay uniform while rebrands or dark mode only swap tokens. Lock heights at 32px (<code>sm</code>), 40px (<code>md</code>), and 44px (<code>lg</code>).</p>
+<pre><code class="language-css">/* BEFORE: hardcoded hex (2.54:1, fails AA), .small ~23.6px (&lt; 24px AA) */
+.blue-btn{background:#60a5fa;color:#fff;padding:7px 13px;border:1px solid transparent;border-radius:5px;line-height:1.3}
+.blue-btn.small{padding:3px 8px;font-size:12px}
+
+/* src/styles/tokens.css (outside src/components/ui/) */
+:root{--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--radius-md:8px;
+  --btn-primary-bg:#0f6e56;--btn-primary-fg:#fff;--btn-danger-bg:#a33b1f;--btn-danger-fg:#fff;
+  --surface-subtle:#f0efe8;--text-main:#1d2320;--border-default:#c9c9be;--focus-ring:#0f6e56}
+[data-theme="dark"]{--btn-primary-bg:#6fd0ae;--btn-primary-fg:#1c2225;--btn-danger-bg:#f2a08a;--btn-danger-fg:#1c2225;
+  --surface-subtle:#262e31;--text-main:#e9ecea;--border-default:#465256;--focus-ring:#6fd0ae}
+
+/* AFTER: semantic tokens, clear heights, visible focus */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);border:1px solid transparent;border-radius:var(--radius-md);font-weight:600;cursor:pointer}
+.btn[data-size="sm"]{min-height:32px;padding:0 var(--space-3);font-size:14px}
+.btn[data-size="md"]{min-height:40px;padding:0 var(--space-4);font-size:15px}
+.btn[data-size="lg"]{min-height:44px;padding:0 var(--space-5);font-size:16px}
+.btn[data-variant="primary"]{background:var(--btn-primary-bg);color:var(--btn-primary-fg)}
+.btn[data-variant="secondary"]{background:var(--surface-subtle);color:var(--text-main);border-color:var(--border-default)}
+.btn[data-variant="destructive"]{background:var(--btn-danger-bg);color:var(--btn-danger-fg)}
+.btn[data-variant="ghost"]{background:transparent;color:var(--text-main)}
+.btn:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}</code></pre>
+<p>Dark mode swaps via tokens. All three clear WCAG 2.2 SC 2.5.8 (24x24 px AA), only <code>lg</code> hits SC 2.5.5 (44x44 px AAA) and Apple HIG (44 pt), and none reaches Material 3 (48 dp), so use <code>lg</code> or pad hit areas.</p>
+
+<h3>Three layers (and why shadcn/ui starts fast)</h3>
+<p>Starter libraries split into three layers. The headless layer acts like framing and wiring: it handles keyboard navigation and a11y while you paint with CSS tokens.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Layer 1 · Behaviour</span><span class="lz-t">Headless primitives</span><span class="lz-d">Radix or Base UI handle <strong>focus traps</strong> (keeping Tab in an open modal), Escape, arrows, and <strong>ARIA</strong> (roles/states for screen readers) with no CSS (<a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>, <a href="/courses/react/learn?lessonSlug=rx-13-1-compound-headless">13.1</a>).</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 2 · Owned UI</span><span class="lz-t"><code>components/ui/</code></span><span class="lz-d">Thin React wrappers in your repo binding tokens, sizes, and props.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 3 · Docs</span><span class="lz-t">Storybook catalog</span><span class="lz-d">Renders real components across variants, states, widths, and themes.</span></div>
+</div>
+<p><strong>shadcn/ui</strong> copies source into <code>src/components/ui/</code> instead of <code>node_modules</code>, like cooking from a recipe so you keep a tested base and edit directly. In Vite React-TS + Tailwind, run <code>npx shadcn@latest init</code> and <code>npx shadcn@latest add button badge input</code>. Start with 5 to 8 primitives (<code>Button, Input, Label, Badge, Card, Alert, Dialog, Select</code>), adding more after 3+ screens reuse them.</p>
+<p>Align copied files: shadcn's <code>Button</code> uses <code>default, outline, secondary, destructive, ghost, link</code>, size <code>default</code> (not 32/40/44px), and <code>--primary, --destructive, --ring</code>. Rename to Figma (<code>primary, md</code>, 32/40/44px) or adopt shadcn names everywhere.</p>
+<table>
+<thead><tr><th>Approach</th><th>Best when</th><th>Main trade-off</th><th>Starter scope</th></tr></thead>
+<tbody>
+<tr><td>From scratch</td><td>Simple static blocks or a11y study</td><td>Bug risk on modals, selects, focus</td><td>3–5 blocks</td></tr>
+<tr><td>Copy-and-own (shadcn/ui)</td><td>React + Tailwind needing custom look</td><td>You maintain copied files in repo</td><td>5–8 primitives</td></tr>
+<tr><td>Full npm kit (MUI, Ant)</td><td>Admin tools where speed beats brand</td><td>Hard theme overrides, heavier JS</td><td>20+ widgets</td></tr>
+</tbody>
+</table>
+
+<h3>Naming rules and variants: kill boolean explosion</h3>
+<p><strong>1. Name by role, not appearance.</strong> <code>isBlue</code> breaks on rebrands, and <code>isBig</code> turns ambiguous once another size arrives. Use roles (<code>variant="primary" | "secondary" | "destructive" | "ghost"</code>) and shared sizes (<code>size="sm" | "md" | "lg"</code>) matching Figma (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-3-component">Lesson 4.3</a>) and Tailwind naming (<a href="/courses/tailwind-css/learn?lessonSlug=tw-5-3-dat-ten">Tailwind Lesson 5.3</a>) 1-to-1.</p>
+<p><strong>2. Replace stacked booleans with finite union types</strong> (TypeScript types locking a prop to strings like <code>'sm' | 'md' | 'lg'</code>, called string enums). Booleans act like switches flipping "red" and "green" together; a union acts like a dial clicking one mode. Each boolean doubles states (<code>2^n</code>), so cap primitives at 2 to 3 axes: 3 to 5 variants, 3 sizes, plus <code>disabled</code> or <code>loading</code> (<a href="/courses/tailwind-css/learn?lessonSlug=tw-4-3-hop-dong">Tailwind 4.3</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-4-4-bien-the-cva">4.4</a> for <code>cva</code>).</p>
+<pre><code class="language-tsx">// BEFORE: 5 booleans allow &lt;Button isPrimary isDanger isOutline /&gt;
+type BadButtonProps = { isPrimary?: boolean; isSecondary?: boolean; isDanger?: boolean; isOutline?: boolean; isSmall?: boolean; };
+
+// AFTER: finite semantic axes make conflicts a TypeScript error
+type ButtonProps = React.ButtonHTMLAttributes&lt;HTMLButtonElement&gt; &amp; { variant?: 'primary' | 'secondary' | 'destructive' | 'ghost'; size?: 'sm' | 'md' | 'lg'; loading?: boolean; };
+export function Button({ variant = 'primary', size = 'md', loading = false, disabled, className = '', children, ...rest }: ButtonProps) {
+  return &lt;button type={rest.type ?? 'button'} data-variant={variant} data-size={size} aria-busy={loading || undefined} disabled={disabled || loading} className={`btn ${className}`.trim()} {...rest}&gt;{loading ? 'Working...' : children}&lt;/button&gt;;
+}</code></pre>
+<p>Node counts show five booleans yield 32 states with 20 invalid or ambiguous (62.5% broken), while the 4x3 enum matrix yields 12 valid states and 0% errors (see "Numbers for the curious").</p>
+<p><strong>Now break it on purpose:</strong> drop <code>|| loading</code> to leave <code>disabled={disabled}</code>, pass <code>loading</code> with an <code>onClick</code> logger, and click twice. The button shows "Working...", yet both clicks fire because <code>aria-busy</code> only notifies assistive tech without blocking clicks; restore <code>disabled={disabled || loading}</code> after.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: adding "just one more boolean".</strong> Spot it when a component has over two visual flags (<code>isCompact, isOutline, isRed</code>). Collapse exclusive flags into one union prop (<code>variant</code> or <code>tone</code>) so TypeScript catches clashes.</p></div>
+
+<h3>Storybook: docs that are harder to go stale</h3>
+<p>A wiki table is like last year's menu photo: the dish changes while the photo freezes. <strong>Storybook</strong> acts like a display case, mounting real React components so previews and prop tables stay synced (handwritten stories like <code>AllVariants</code> still need updates for new variants). A <strong>story</strong> is one exported state in <code>*.stories.tsx</code>. Install in Vite via <code>npm create storybook@latest</code> and <code>npx storybook add @storybook/addon-a11y</code>.</p>
+<p>With <strong>CSF3</strong> (Component Story Format 3) and <code>tags: ['autodocs']</code>, Storybook generates prop tables. PR floor: static blocks like <code>Badge</code> need 3 stories (<code>Default</code>, <code>AllVariants</code>, <code>LongLabel</code> at 240px); interactive controls need 4+ (add <code>Disabled</code>, plus <code>Loading</code> on <code>Button</code> or <code>Invalid</code> on <code>Input</code>). Press <code>Tab</code> for focus checks; <code>@storybook/addon-a11y</code> (axe-core) checks contrast, labels, and ARIA.</p>
+<pre><code class="language-tsx">// Button.stories.tsx (CSF3)
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Button } from './Button';
+export default { title: 'UI/Button', component: Button, tags: ['autodocs'], args: { children: 'Save changes', variant: 'primary', size: 'md' } } satisfies Meta&lt;typeof Button&gt;;
+type Story = StoryObj&lt;typeof Button&gt;;
+export const Default: Story = {};
+export const AllVariants: Story = { render: () =&gt; (&lt;div className="space-y-2"&gt;
+&lt;div className="story-row"&gt;&lt;Button variant="primary"&gt;Save&lt;/Button&gt;&lt;Button variant="secondary"&gt;Cancel&lt;/Button&gt;&lt;Button variant="destructive"&gt;Delete&lt;/Button&gt;&lt;Button variant="ghost"&gt;More&lt;/Button&gt;&lt;/div&gt;
+&lt;div className="story-row"&gt;&lt;Button size="sm"&gt;Small 32&lt;/Button&gt;&lt;Button size="md"&gt;Medium 40&lt;/Button&gt;&lt;Button size="lg"&gt;Large 44&lt;/Button&gt;&lt;/div&gt;
+&lt;/div&gt;) };
+export const Disabled: Story = { args: { disabled: true } };
+export const Loading: Story = { args: { loading: true } };
+export const LongLabel: Story = { args: { children: 'Xác nhận cập nhật hồ sơ người dùng ngay' }, decorators: [(S) =&gt; &lt;div className="w-[240px]"&gt;&lt;S /&gt;&lt;/div&gt;] };</code></pre>
+<p>Separate pure primitives from business features:</p>
+<table>
+<thead><tr><th>Component</th><th>Home folder</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><code>Button, Input, Badge, Dialog</code></td><td><code>src/components/ui/</code></td><td>Domain-free, token-styled, 3+ screens</td></tr>
+<tr><td><code>FormField</code> (Label + Input + Error)</td><td><code>src/components/ui/</code></td><td>Pure UI pattern repeated across forms</td></tr>
+<tr><td><code>DeleteAccountModal</code> (Dialog + API)</td><td><code>src/features/account/</code></td><td>Domain logic composing <code>ui/</code> primitives</td></tr>
+</tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Trap: "god components" and happy-path stories.</strong> Calling APIs in <code>ui/Button</code> ties the library to one feature, while writing only <code>Default</code> ("OK") hides overflow and dark-mode bugs. Keep <code>ui/</code> pure and enforce the floor.</p></div>
+
+<h3>Try it live: API workbench and audit</h3>
+<div class="link-card codelab">
+<span class="lc-ico">🧪</span>
+<span class="lc-body">
+<span class="lc-title"><a href="/tai-lieu/uxui/uxui-6-4-thu-vien.html?lang=en">Open simulation: Component Library Workbench</a></span>
+<span class="lc-sub">Compare broken booleans against a token matrix with live contrast, height, and a quiz.</span>
+<ul>
+<li>In <strong>Broken API</strong>, toggle <code>isRed</code> (with <code>isBlue</code> and <code>isSmall</code> on) to see conflicts rise and contrast drop below 2.54:1; toggling <code>isBig</code> adds a size conflict while contrast stays the same.</li>
+<li>Pick the long Vietnamese label at 240px to compare clipping versus wrapping.</li>
+<li>Switch to <strong>Fixed API</strong> and check all 4 variants on both surfaces: AA contrast and 44px on <code>lg</code>.</li>
+<li>Pass the PR audit challenge with 4/4.</li>
+</ul>
+</span>
+</div>
+<p>A Node script in <strong>CI</strong> (per PR) scans <code>src/components/ui/</code>:</p>
+<pre><code class="language-js">// scripts/audit-ui.mjs (node scripts/audit-ui.mjs src/components/ui)
+import fs from 'node:fs'; import path from 'node:path';
+const dir = process.argv[2] ?? 'src/components/ui';
+const bad = /^(is)?(blue|red|green|gray|grey|white|black|big|small|large|bold|compact)$/i;
+for (const f of fs.readdirSync(dir).filter((x) =&gt; x.endsWith('.tsx') &amp;&amp; !x.endsWith('.stories.tsx'))) {
+  const s = fs.readFileSync(path.join(dir, f), 'utf8');
+  const hex = (s.match(/#[0-9a-f]{3,8}\b/gi) ?? []).length;
+  const props = [...s.matchAll(/(?:type|interface)\s+\w*Props[^{;]*\{([^}]+)\}/g)].flatMap((b) =&gt; [...b[1].matchAll(/(\w+)\??\s*:/g)].map((m) =&gt; m[1])).filter((p) =&gt; bad.test(p));
+  const req = /&lt;(button|input|select|textarea)\b/.test(s) ? ['Default', 'AllVariants', 'Disabled', 'LongLabel'] : ['Default', 'AllVariants', 'LongLabel'];
+  const sf = path.join(dir, f.replace(/\.tsx$/, '.stories.tsx'));
+  const st = fs.existsSync(sf) ? fs.readFileSync(sf, 'utf8') : '';
+  const miss = req.filter((n) =&gt; !new RegExp(`export\\s+const\\s+${n}\\b`).test(st));
+  if (hex || props.length || miss.length) console.log(f, { props, hex, miss });
+}</code></pre>
+<p>A WCAG 1.4.3 scan on a hurried folder (<code>BlueBtn, StatusTag, TextBox</code>) finds 7 visual props, 8 hex codes, 2 AA fails (min 1.59:1), and 2/11 stories (18%). Moving to <code>Button, Badge, Input</code> with <code>tokens.css</code> outside <code>ui/</code> cuts errors to 0, lifts contrast to 6.20:1, and hits 11/11 stories (100%).</p>
+
+<div class="callout ok">
+<p><strong>🧪 Practice lab (30 minutes): 3-component mini library</strong></p>
+<p>Build a token-backed <code>Button, Badge, Input</code> library with a two-theme catalog.</p>
+<ol>
+<li>In Vite React-TS + Tailwind, copy <code>Button, Badge, Input</code> via shadcn/ui into <code>src/components/ui/</code> (or write them), keeping <code>tokens.css</code> outside <code>ui/</code>.</li>
+<li>Use semantic roles and shared sizes. Fill the blanks for <code>Badge, Input</code>, then update <code>Button</code> to 4 variants (<code>primary, secondary, destructive, ghost</code>), 32/40/44px sizes, and <code>loading</code>.</li>
+<li>Install Storybook with <code>@storybook/addon-a11y</code> (or <code>Catalog.tsx</code>) and add baseline stories, including disabled states and a long label in a narrow box.</li>
+<li>Measure <code>lg</code> in DevTools, press <code>Tab</code> for <code>:focus-visible</code>, check both themes, and run <code>grep -rnE '#[0-9a-fA-F]{3,8}\b' src/components/ui/</code>.</li>
+</ol>
+<pre><code class="language-tsx">type BadgeProps = { tone?: ___; size?: ___; children: React.ReactNode };
+export const Badge = ({ tone = 'neutral', size = 'sm', children }: BadgeProps) =&gt; &lt;span className="badge" data-tone={___} data-size={___}&gt;{children}&lt;/span&gt;;
+type InputProps = Omit&lt;React.InputHTMLAttributes&lt;HTMLInputElement&gt;, 'size'&gt; &amp; { size?: ___; invalid?: ___ };
+export const Input = ({ size = 'md', invalid = false, ...r }: InputProps) =&gt; &lt;input className="input" data-size={size} aria-invalid={___} {...r} /&gt;;
+// Stories: Badge (___, ___, ___), Input (___, ___, ___, ___)</code></pre>
+<p>Open <code>Button</code>'s <code>AllVariants</code> story at mobile width, pick <code>storybook-preview-iframe</code> in Console (or open <code>iframe.html</code>), then paste to measure height and overflow:</p>
+<pre><code class="language-js">console.log({ lg: document.querySelector('button[data-size="lg"]')?.getBoundingClientRect().height, overflow: document.documentElement.scrollWidth &gt; innerWidth });</code></pre>
+<p><strong>Done when:</strong> zero visual props remain, <code>grep</code> finds 0 hex codes in <code>ui/</code>, and <code>lg</code> is 44px+ tall. Stories fit 390px without scroll, <code>Tab</code> shows a focus ring, and active pairs pass WCAG AA (4.5:1+) in both themes.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>If design rebrands tomorrow and adds a size, which prop names stay clear? Between a read-only badge and an interactive field, which needs disabled? Why keep colour variables outside <code>ui/</code>?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Group <code>Badge</code> statuses into one union by purpose instead of colour, plus a size axis. Share button sizes on <code>Input</code> and set ARIA invalid only on error. Follow the Storybook floor and wrap long labels in a narrow box.</p></details>
+<details><summary>Hint 3: the exact line</summary><p><code>Badge.tsx</code>: <code>tone?: 'neutral' | 'success' | 'warning' | 'danger'; size?: 'sm' | 'md'</code>, <code>data-tone={tone} data-size={size}</code>. <code>Input.tsx</code>: <code>size?: 'sm' | 'md' | 'lg'; invalid?: boolean</code>, <code>aria-invalid={invalid || undefined}</code> (<code>Omit&lt;..., 'size'&gt;</code> avoids numeric <code>size</code>). <code>Button</code>: 4 variants above, 32/40/44px, <code>disabled={disabled || loading}</code>. Add light/dark tokens (<code>--surface-base, --ok-bg/fg, --warn-bg/fg, --err-bg/fg</code>) to <code>tokens.css</code> outside <code>ui/</code>, plus CSS for <code>.badge</code> (4 tones, 2 sizes) and <code>.input</code> (3 sizes, <code>[aria-invalid="true"]</code>, <code>:focus-visible</code>). Stories: <code>Default, AllVariants, LongLabel</code> (240px) on <code>Badge</code>, plus <code>Disabled</code> on <code>Input, Button</code> (and <code>Loading</code>).</p></details>
+<details><summary>Open after you have tried: a worked example</summary><pre><code class="language-tsx">type BadgeProps = { tone?: 'neutral' | 'success' | 'warning' | 'danger'; size?: 'sm' | 'md'; children: React.ReactNode };
+export const Badge = ({ tone = 'neutral', size = 'sm', children }: BadgeProps) =&gt; &lt;span className="badge" data-tone={tone} data-size={size}&gt;{children}&lt;/span&gt;;
+type InputProps = Omit&lt;React.InputHTMLAttributes&lt;HTMLInputElement&gt;, 'size'&gt; &amp; { size?: 'sm' | 'md' | 'lg'; invalid?: boolean };
+export const Input = ({ size = 'md', invalid = false, ...r }: InputProps) =&gt; &lt;input className="input" data-size={size} aria-invalid={invalid || undefined} {...r} /&gt;;
+// Input.stories.tsx (Badge: Default, AllVariants 4 tones x 2 sizes, LongLabel 240px)
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Input } from './Input';
+export default { title: 'UI/Input', component: Input, tags: ['autodocs'], args: { 'aria-label': 'Email', placeholder: 'Email' } } satisfies Meta&lt;typeof Input&gt;;
+type S = StoryObj&lt;typeof Input&gt;;
+export const Default: S = {};
+export const AllVariants: S = { render: () =&gt; &lt;div className="grid gap-2"&gt;&lt;Input aria-label="sm" size="sm" /&gt;&lt;Input aria-label="md" size="md" /&gt;&lt;Input aria-label="lg" size="lg" invalid /&gt;&lt;/div&gt; };
+export const Disabled: S = { args: { disabled: true, defaultValue: 'Locked' } };
+export const LongLabel: S = { args: { defaultValue: 'long-email@example-corp.com' }, decorators: [(C) =&gt; &lt;div className="w-[240px]"&gt;&lt;C /&gt;&lt;/div&gt;] };</code></pre><pre><code class="language-css">/* tokens.css (+Badge &amp; Input) */
+:root{--surface-base:#fff;--ok-bg:#e2f1ea;--ok-fg:#0f5132;--warn-bg:#fef3c7;--warn-fg:#78350f;--err-bg:#fde8e4;--err-fg:#991b1b}
+[data-theme="dark"]{--surface-base:#181e21;--ok-bg:#17382f;--ok-fg:#6fd0ae;--warn-bg:#3b2c12;--warn-fg:#fbbf24;--err-bg:#3f1d1b;--err-fg:#fca5a5}
+.badge{display:inline-flex;align-items:center;max-width:100%;border-radius:999px;font-weight:600}
+.badge[data-size="sm"]{padding:2px 8px;font-size:12px} .badge[data-size="md"]{padding:4px 12px;font-size:14px}
+.badge[data-tone="neutral"]{background:var(--surface-subtle);color:var(--text-main)}
+.badge[data-tone="success"]{background:var(--ok-bg);color:var(--ok-fg)}
+.badge[data-tone="warning"]{background:var(--warn-bg);color:var(--warn-fg)}
+.badge[data-tone="danger"]{background:var(--err-bg);color:var(--err-fg)}
+.input{width:100%;max-width:100%;box-sizing:border-box;background:var(--surface-base);color:var(--text-main);border:1px solid var(--border-default);border-radius:var(--radius-md)}
+.input[data-size="sm"]{min-height:32px;padding:0 var(--space-3);font-size:14px}
+.input[data-size="md"]{min-height:40px;padding:0 var(--space-4);font-size:15px}
+.input[data-size="lg"]{min-height:44px;padding:0 var(--space-5);font-size:16px}
+.input[aria-invalid="true"]{border-color:var(--btn-danger-bg)} .input:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}</code></pre><p>With <code>Button</code> and <code>tokens.css</code>, <code>ui/</code> has 0 visual props, 0 hex codes, 11/11 stories fit 390px, and both themes pass AA.</p></details>
+
+<details><summary>Numbers for the curious</summary>
+<p>Output from the two Node scripts:</p>
+<div class="out">Boolean props (5 flags: isPrimary, isSecondary, isDanger, isOutline, isSmall)
+  total combinations:   32
+  conflicting tones:    16  (e.g. isPrimary + isDanger)
+  missing tone:         2   (none selected)
+  ambiguous outline:    2   (isPrimary + isOutline)
+  sensible states:      12  (62.5% of combinations are invalid or ambiguous)
+
+Enum matrix (variant: 4 roles x size: 3 steps)
+  total combinations:   12  (primary, secondary, destructive, ghost x sm, md, lg)
+  invalid combinations: 0   (0.0% broken by type design)</div>
+<div class="out">Before cleanup | visual props:  7 | hardcoded hex:  8 | AA fails: 2 (min 1.59:1) | stories: 2/11 (18%)
+After cleanup  | visual props:  0 | hardcoded hex:  0 | AA fails: 0 (min 6.20:1) | stories: 11/11 (100%)</div>
+</details>
+
+<h3>Workplace Q&amp;A</h3>
+<ul>
+<li><strong>Tech lead: "Why shadcn/ui over MUI or from scratch?"</strong><br>Answer: "Headless primitives handle focus traps and ARIA, while owning files lets us bind tokens without overrides."</li>
+<li><strong>Reviewer: "Can I add <code>isGreen</code> and <code>isCompact</code>?"</strong><br>Answer: "Visual booleans clash and break on rebrands or new sizes. Ask design for a <code>success</code> role or use <code>secondary</code> + <code>sm</code>."</li>
+<li><strong>Interviewer: "How do you keep a library synced with Figma?"</strong><br>Answer: "Mirror Figma names 1-to-1 in React unions, build CSS tokens from one source, and update Storybook in the same PR."</li>
+</ul>
+<p><strong>PR review phrase:</strong> <em>"Before adding another boolean prop, can we map this to a semantic variant and add a Storybook story for long labels so design and QA can verify it?"</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">component primitive</span><span class="v">Domain-free UI block (Button, Input, Dialog).</span></div>
+<div class="kv"><span class="k">headless UI</span><span class="v">Accessible behaviour primitives, no CSS.</span></div>
+<div class="kv"><span class="k">copy-and-own</span><span class="v">shadcn/ui model copying source into repo.</span></div>
+<div class="kv"><span class="k">boolean explosion</span><span class="v">2^n states with invalid boolean combos.</span></div>
+<div class="kv"><span class="k">variant matrix</span><span class="v">Finite states from union axes (variant, size).</span></div>
+<div class="kv"><span class="k">story (CSF3)</span><span class="v">Named export for one Storybook state.</span></div>
+<div class="kv"><span class="k">rule of three</span><span class="v">Move to <code>ui/</code> after 3 screen uses.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+<li>Start with 5 to 8 token-backed primitives, waiting for 3 screen uses before adding more.</li>
+<li>Use shadcn/ui for headless primitives and owned wrappers, then align variants, sizes, and tokens.</li>
+<li>Name props by role (<code>variant, size</code>), mirror Figma 1-to-1, and use unions to cut broken combos from 62.5% to 0%.</li>
+<li>Enforce baseline stories (3 static like <code>Badge</code>, 4+ with <code>Disabled</code> for interactive) and keep logic out of <code>ui/</code>.</li>
+</ul>
+<p><strong>Sources:</strong> shadcn/ui (<code>ui.shadcn.com</code>) · Storybook (<code>storybook.js.org</code>) · Radix (<code>radix-ui.com</code>) · WCAG 2.2 (<code>w3.org</code>) · Apple HIG (<code>developer.apple.com</code>) · Material 3 (<code>m3.material.io</code>).</p>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">UX/UI 6.3 · Syncing tokens from Figma to CSS variables</span><span class="lc-sub">Source of the semantic tokens in your library</span></span><span class="lc-cta">Open</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/tailwind-css/learn?lessonSlug=tw-4-4-bien-the-cva"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Tailwind CSS 4.4 · Variants: from if-chains to a declarative matrix</span><span class="lc-sub">Variant matrices with cva and tailwind-merge</span></span><span class="lc-cta">Open</span></a>

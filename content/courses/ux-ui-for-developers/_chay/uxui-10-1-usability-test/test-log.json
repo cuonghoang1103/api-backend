@@ -1,0 +1,42 @@
+[
+  {
+    "user": "P1",
+    "tasks": [
+      { "id": "T1", "status": "pass", "sec": 28, "hintAtSec": null, "issue": null },
+      { "id": "T2", "status": "fail", "sec": 135, "hintAtSec": null, "issue": "cancel-action-hidden" },
+      { "id": "T3", "status": "pass", "sec": 42, "hintAtSec": null, "issue": null }
+    ]
+  },
+  {
+    "user": "P2",
+    "tasks": [
+      { "id": "T1", "status": "pass", "sec": 31, "hintAtSec": null, "issue": null },
+      { "id": "T2", "status": "assisted", "sec": 95, "hintAtSec": 38, "issue": "cancel-action-hidden" },
+      { "id": "T3", "status": "pass", "sec": 55, "hintAtSec": null, "issue": "date-format-unclear" }
+    ]
+  },
+  {
+    "user": "P3",
+    "tasks": [
+      { "id": "T1", "status": "pass", "sec": 24, "hintAtSec": null, "issue": null },
+      { "id": "T2", "status": "fail", "sec": 140, "hintAtSec": null, "issue": "cancel-action-hidden" },
+      { "id": "T3", "status": "pass", "sec": 49, "hintAtSec": null, "issue": "date-format-unclear" }
+    ]
+  },
+  {
+    "user": "P4",
+    "tasks": [
+      { "id": "T1", "status": "pass", "sec": 35, "hintAtSec": null, "issue": null },
+      { "id": "T2", "status": "pass", "sec": 74, "hintAtSec": null, "issue": null },
+      { "id": "T3", "status": "fail", "sec": 128, "hintAtSec": null, "issue": "date-format-unclear" }
+    ]
+  },
+  {
+    "user": "P5",
+    "tasks": [
+      { "id": "T1", "status": "pass", "sec": 26, "hintAtSec": null, "issue": null },
+      { "id": "T2", "status": "assisted", "sec": 110, "hintAtSec": 90, "issue": "cancel-action-hidden" },
+      { "id": "T3", "status": "pass", "sec": 39, "hintAtSec": null, "issue": null }
+    ]
+  }
+]

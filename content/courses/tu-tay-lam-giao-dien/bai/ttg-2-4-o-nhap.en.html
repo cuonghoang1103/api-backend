@@ -1,0 +1,547 @@
+<span class="eyebrow">Chapter 2 · Lesson 2.4</span>
+<h2>Input fields and every state they need</h2>
+<p class="lead">By the end of this lesson, you will have a five-field form coded by hand on your machine, covering every state in both light and dark themes. You will also be ready to explain every decision in an interview.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before reading on, open <a href="/tai-lieu/ttg/ttg-2-4-o-nhap/mau.html" target="_blank" rel="noopener">the model page for this lesson</a>, click into each field, and look closely to guess three things:</p>
+<ol>
+  <li>How tall is each input box in pixels, and how rounded are the four corners?</li>
+  <li>How thick is the resting border, and how many pixels outward does the focus ring spread?</li>
+  <li>In dark mode, is the inside of each input lighter or darker than the card holding it?</li>
+</ol>
+<p>Skip DevTools for now. Write those three guesses on scrap paper to check at the end.</p>
+
+<h3>Taking the model apart into layers</h3>
+<p>Peeling the model apart by job gives four clean layers working together:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Label and helper text</span><span class="lz-d">The label stays above the box, while the short line below explains input rules.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Base input box</span><span class="lz-d">The frame keeps tap height comfortable, accented text clear, and borders visible.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Feedback and states</span><span class="lz-d">Hover, focus, autofill, error, and success respond clearly without color alone.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Embedded controls</span><span class="lz-d">The password toggle, search lens, and clear button fit inside with full tap targets.</span></div>
+</div>
+<p>Open <a href="/tai-lieu/ttg/ttg-2-4-o-nhap/bat-dau.html" target="_blank" rel="noopener">the starter file</a> and save it as <code>inputs.html</code>. It already includes the five fields, SVG icons, light and dark tokens, the submit button (Lesson 2.1), and the script; type new CSS below <code>/* Your code starts here */</code>. Need a refresher? See <a href="/courses/web-foundations/learn?lessonSlug=wf-2-4-forms">HTML Forms</a> and <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a>.</p>
+
+<h3>Step 1: label, input box, and helper text</h3>
+<p>In the starter file, each label hugs a tiny input that stops short of the column, and helper copy floats away because of default margins. A field should work like a labeled drawer in a workshop: the nameplate sits above the handle, the opening fits a hand, and the note sits underneath. The border also needs to be dark enough to mark the edge of each box right away.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-4-o-nhap/buoc-1.webp" width="920" height="700" loading="lazy" alt="Five inputs now have tall rounded boxes; the search bar sits on top, four inputs sit in two columns, and the icons and buttons still fall outside their boxes"></p>
+<p><strong>Try it first</strong> for about 7 minutes. On <code>.field</code>, fill in <code>gap</code> so the label and helper stay tight to their box. On <code>.input</code>, <code>min-height</code> sets the tap height, <code>font-size</code> stops mobile auto-zoom, <code>border</code> draws a clear frame against the page, and <code>border-radius</code> softens the four corners.</p>
+<pre><code>  .field {
+    display: flex;
+    flex-direction: column;
+    gap: ___;
+  }
+
+  .field-label {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .input {
+    width: 100%;
+    min-height: ___;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: ___;
+    line-height: 1.4;
+    color: var(--ink);
+    background: var(--field-bg);
+    border: ___;
+    border-radius: ___;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .input::placeholder {
+    color: var(--placeholder);
+  }
+
+  .hint,
+  .msg {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }</code></pre>
+<p><strong>You got it when:</strong> every input stretches across its column at the same height with rounded corners, and the full-name helper hugs its box.</p>
+<details><summary>Hint 1: a question back</summary><p>What minimum height lets a thumb tap comfortably on a phone, and below what font size does iOS Safari zoom the page when you tap an input?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep inner field spacing much tighter than the gap between rows. Match the box height to the standard mobile tap target, keep input copy at standard web body size, soften the corners a step past sharp squares, and use the border variable at the top of the starter file slightly bolder than a single pixel.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>gap: 6px</code>; on <code>.input</code> set <code>min-height: 44px</code>, <code>font-size: 16px</code>, <code>border: 1.5px solid var(--border)</code>, and <code>border-radius: 10px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>  /* Step 1: Field anatomy — label, input box, and helper text */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* keeps label and helper tied tighter to this field than to neighbors */
+  }
+
+  .field-label {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .input {
+    width: 100%;
+    min-height: 44px; /* meets touch-target height and leaves room for Vietnamese accents */
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 16px; /* prevents iOS Safari auto-zoom on focus */
+    line-height: 1.4;
+    color: var(--ink);
+    background: var(--field-bg);
+    border: 1.5px solid var(--border); /* exceeds 3:1 non-text contrast in both themes */
+    border-radius: 10px;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .input::placeholder {
+    color: var(--placeholder);
+  }
+
+  .hint,
+  .msg {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }</code></pre><p>A 44px minimum height clears touch guidelines, and 16px text prevents mobile Safari from zooming in on focus.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>min-height</code> to <code>30px</code> and <code>padding</code> to <code>2px 14px</code>: each input shrinks to 30px, well below a phone tap target. In light mode, change <code>--border</code> to <code>#e2e1d8</code>: contrast drops to 1.3:1 and the border nearly fades into the white card. Restore both afterward.</p>
+
+<h3>Step 2: hover and the focus ring</h3>
+<p>Clicking an input shows a harsh default outline, hovering does nothing, and when the browser autofills a field, it paints an odd fill over the box. A focus ring should work like a desk lamp over the sheet you are writing on: it spotlights the field without sliding the paper around.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-4-o-nhap/buoc-2.webp" width="920" height="700" loading="lazy" alt="The full-name input lights up with an accent border and soft outer halo while text stays completely still"></p>
+<p><strong>Try it first</strong> for about 6 minutes. On <code>.input:hover</code>, darken <code>border-color</code> slightly. The <code>.is-focused</code> class previews focus until you click an input. On <code>.input:focus, .input.is-focused</code>, keep an invisible <code>outline</code> for High Contrast mode, switch <code>border-color</code> to the accent token, and draw the outer halo with <code>box-shadow</code>.</p>
+<pre><code>  .input:hover {
+    border-color: ___;
+  }
+
+  .input:focus,
+  .input.is-focused {
+    outline: ___;
+    border-color: ___;
+    box-shadow: ___;
+  }</code></pre>
+<p><strong>You got it when:</strong> the full-name box gains an accent border and outer halo while its text stays still, and hovering other inputs darkens their borders slightly.</p>
+<details><summary>Hint 1: a question back</summary><p>If you thicken the border on focus, what happens to the text inside, and which property paints outside the box without shifting layout?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Tokens for the hover border, accent color, and focus ring are already declared at the top of the starter file. Keep an invisible native outline instead of removing it so High Contrast themes still draw a ring.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>On <code>.input:hover</code> set <code>border-color: var(--border-hover)</code>. On <code>.input:focus, .input.is-focused</code> set <code>outline: 2px solid transparent</code>, <code>border-color: var(--accent)</code>, and <code>box-shadow: 0 0 0 3.5px var(--accent-ring)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>  /* Step 2: Hover, focus ring, and browser autofill */
+  .input:hover {
+    border-color: var(--border-hover);
+  }
+
+  .input:focus,
+  .input.is-focused {
+    outline: 2px solid transparent; /* stays visible in Windows High Contrast mode */
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3.5px var(--accent-ring); /* outer ring avoids 1.5px border-width jitter */
+  }
+
+  .input:-webkit-autofill,
+  .input:-webkit-autofill:hover,
+  .input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--ink);
+    box-shadow: 0 0 0 1000px var(--autofill-bg) inset; /* covers native yellow/blue fill */
+    transition: background-color 9999s ease-out 0s;
+  }
+
+  .input:-webkit-autofill:focus {
+    box-shadow: 0 0 0 1000px var(--autofill-bg) inset, 0 0 0 3.5px var(--accent-ring);
+  }</code></pre><p>On text inputs both <code>:focus</code> and <code>:focus-visible</code> match after a click or Tab press, so plain <code>:focus</code> is enough here.</p></details>
+<div class="callout">
+  <p><strong>Borrow for now (covered in Lesson 3.1 and <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations 12.2</a>):</strong> Paste these two rules after your focus rule to tame autofill. The <code>inset</code> shadow paints a calm fill, <code>-webkit-text-fill-color</code> keeps your text color, and <code>transition: background-color 9999s ease-out 0s</code> delays the native tint; drop your focus ring after the comma.</p>
+  <pre class="cho-san"><code>  .input:-webkit-autofill,
+  .input:-webkit-autofill:hover,
+  .input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--ink);
+    box-shadow: 0 0 0 1000px var(--autofill-bg) inset;
+    transition: background-color 9999s ease-out 0s;
+  }
+
+  .input:-webkit-autofill:focus {
+    box-shadow: 0 0 0 1000px var(--autofill-bg) inset, ___;
+  }</code></pre>
+</div>
+<p><strong>Now break it on purpose:</strong> swap <code>box-shadow</code> on <code>.input:focus</code> for <code>border-width: 3px</code> and click in and out of the full-name box: the thicker border nudges the text slightly to the right so the box visibly twitches. Restore it afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: writing <code>outline: none</code> with no replacement.</strong> Stripping the focus ring leaves keyboard users guessing where they are. Always pair an outer <code>box-shadow</code> with <code>outline: 2px solid transparent</code>.</p></div>
+
+<h3>Step 3: error and success states beyond color alone</h3>
+<p>The status icons for username and email currently hang outside their boxes while their messages look like plain hints. States should follow road signs: color always pairs with a distinct icon shape and a concrete fix sentence so color-blind users and sunlit screens read them right away.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-4-o-nhap/buoc-3.webp" width="920" height="600" loading="lazy" alt="Username shows a green border and checkmark inside on the right; email shows a red border, faint tint, warning icon, and fix sentence"></p>
+<p><strong>Try it first</strong> for about 9 minutes. On <code>.control</code>, <code>position</code> creates the anchor box for icons. On <code>.status-icon</code>, <code>position</code> and <code>right</code> pin the icon inside the right edge, while <code>pointer-events</code> lets clicks pass through. For <code>.is-error</code> and <code>.is-valid</code>, <code>border-color</code> frames the state, <code>background</code> tints the error box, <code>padding-right</code> keeps long text clear of the icon, <code>box-shadow</code> colors the focused ring, and <code>color</code> paints the icon and message.</p>
+<pre><code>  .control {
+    position: ___;
+    display: flex;
+    align-items: center;
+  }
+
+  .status-icon {
+    position: ___;
+    right: ___;
+    width: 18px;
+    height: 18px;
+    pointer-events: ___;
+    flex-shrink: 0;
+  }
+
+  .is-error .input {
+    border-color: ___;
+    background: ___;
+    padding-right: ___;
+  }
+
+  .is-error .input:focus {
+    border-color: ___;
+    box-shadow: ___;
+  }
+
+  .is-error .status-icon,
+  .is-error .msg {
+    color: ___;
+  }
+
+  .is-valid .input {
+    border-color: ___;
+    padding-right: ___;
+  }
+
+  .is-valid .input:focus {
+    border-color: ___;
+    box-shadow: ___;
+  }
+
+  .is-valid .status-icon,
+  .is-valid .msg {
+    color: ___;
+  }
+
+  .msg {
+    font-weight: 500;
+  }</code></pre>
+<p><strong>You got it when:</strong> the checkmark and warning circle sit cleanly inside the right edge, typing a long email stops before the icon, and the error box stands apart with its red border, light tint, and actionable message.</p>
+<details><summary>Hint 1: a question back</summary><p>What horizontal space does the icon claim from the right edge, and where must typed text stop so it never runs behind it?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Make <code>.control</code> the positioning frame, pull <code>.status-icon</code> out of flow against the right side, and let pointer clicks pass through it. Error, error tint, error ring, and success tokens live at the top of the starter file; right padding should equal the offset plus icon width plus a tidy gap.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>position: relative</code> on <code>.control</code>; set <code>position: absolute</code>, <code>right: 12px</code>, and <code>pointer-events: none</code> on <code>.status-icon</code>. Error rules use <code>var(--error)</code>, <code>var(--error-bg)</code>, <code>0 0 0 3.5px var(--error-ring)</code>, and <code>padding-right: 40px</code>; valid rules use <code>var(--success)</code>, <code>0 0 0 3.5px var(--success-ring)</code>, and <code>padding-right: 40px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>  /* Step 3: Error and success states beyond color alone */
+  .control {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .status-icon {
+    position: absolute;
+    right: 12px;
+    width: 18px;
+    height: 18px;
+    pointer-events: none; /* lets clicks pass straight through to the input */
+    flex-shrink: 0;
+  }
+
+  .is-error .input {
+    border-color: var(--error);
+    background: var(--error-bg);
+    padding-right: 40px; /* keeps long text from running under the status icon */
+  }
+
+  .is-error .input:focus {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3.5px var(--error-ring);
+  }
+
+  .is-error .status-icon,
+  .is-error .msg {
+    color: var(--error);
+  }
+
+  .is-valid .input {
+    border-color: var(--success);
+    padding-right: 40px;
+  }
+
+  .is-valid .input:focus {
+    border-color: var(--success);
+    box-shadow: 0 0 0 3.5px var(--success-ring);
+  }
+
+  .is-valid .status-icon,
+  .is-valid .msg {
+    color: var(--success);
+  }
+
+  .msg {
+    font-weight: 500;
+  }</code></pre><p>Combining color, distinct icon shapes, and clear fix copy (backed by <code>aria-invalid</code> and <code>aria-describedby</code> in HTML) works for both eyes and screen readers.</p></details>
+<p><strong>Now break it on purpose:</strong> delete <code>padding-right: 40px</code> from <code>.is-error .input</code> and type <code>nguyenminhkhoi.k65@student.university.edu.vn</code>. The end of the address runs straight behind the warning circle. Restore it once you see the collision.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: replacing labels with <code>placeholder</code> text.</strong> One typed character wipes the prompt away, so users forget what the field asked for (see <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form">Form design</a>).</p></div>
+
+<h3>Step 4: password field and show/hide toggle</h3>
+<p>The password toggle still sits outside as a raw gray button, making the password box narrower than the other fields. It should work like a peephole shutter built flush into a door: tucked inside the edge, large enough for a thumb, with dots stopping cleanly before it.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-4-o-nhap/buoc-4.webp" width="920" height="580" loading="lazy" alt="The password toggle sits flush inside the right edge of the password input, aligned with the column above"></p>
+<p><strong>Try it first</strong> for about 6 minutes. On <code>.field-password .input</code>, <code>padding-right</code> keeps password dots clear of the button. On <code>.toggle-btn</code>, <code>position</code> pins it inside the box, <code>height</code> fills the input height, and <code>min-width</code> keeps the tap area wide. On <code>.toggle-btn:focus-visible</code>, a negative <code>outline-offset</code> pulls the keyboard ring neatly inside the border.</p>
+<pre><code>  .field-password .input {
+    padding-right: ___;
+  }
+
+  .toggle-btn {
+    position: ___;
+    right: 0;
+    top: 0;
+    height: ___;
+    min-width: ___;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 0 9px 9px 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .toggle-btn:hover {
+    color: var(--ink);
+  }
+
+  .toggle-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: ___;
+  }</code></pre>
+<p><strong>You got it when:</strong> the toggle sits flush inside the right edge so the password box matches the width of the other fields, clicking reveals the password, and tabbing onto the button draws its ring inside the border.</p>
+<details><summary>Hint 1: a question back</summary><p>If the toggle is slightly wider than a square tap target to fit its label, how much extra breathing room should right padding add so a long password never crowds it?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pin the button inside <code>.control</code> just like the status icons in Step 3, stretch it across the full parent height, and give it a slightly wider minimum width for the word. Add a small gap on top of that width for right padding, and pull the keyboard outline inward by a few pixels with a negative offset.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>padding-right: 68px</code> on <code>.field-password .input</code>; set <code>position: absolute</code>, <code>height: 100%</code>, and <code>min-width: 56px</code> on <code>.toggle-btn</code>; set <code>outline-offset: -3px</code> on <code>.toggle-btn:focus-visible</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>  /* Step 4: Password field and show/hide toggle */
+  .field-password .input {
+    padding-right: 68px; /* 56px toggle width plus 12px breathing room */
+  }
+
+  .toggle-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    min-width: 56px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 0 9px 9px 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .toggle-btn:hover {
+    color: var(--ink);
+  }
+
+  .toggle-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px; /* keeps keyboard ring neatly inside the input edge */
+  }</code></pre><p>Full 44px height paired with a 56px minimum width gives mobile thumbs an easy target while staying quiet visually.</p></details>
+<p><strong>Now break it on purpose:</strong> delete <code>padding-right: 68px</code> on <code>.field-password .input</code> and type a long password. The row of dots runs straight underneath the toggle text. Restore <code>68px</code> afterward.</p>
+
+<h3>Step 5: search field, leading icon, and clear button</h3>
+<p>Only the search bar remains: its lens and clear button sit outside, and on Chrome or Safari a <code>type="search"</code> input injects a second blue clear icon. A search box works like a library catalog drawer: one lens stamped on the left, one reset lever on the right, and the extra factory sticker peeled off.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-4-o-nhap/buoc-5.webp" width="920" height="580" loading="lazy" alt="All five inputs complete, with the search lens neatly on the left and a single clear button on the right"></p>
+<p><strong>Try it first</strong> for about 7 minutes. On <code>.field-search .input</code>, <code>padding-left</code> clears the lens and <code>padding-right</code> clears the reset button. On <code>::-webkit-search-cancel-button</code>, <code>-webkit-appearance</code> and <code>appearance</code> hide the duplicate native icon. Next, <code>left</code> tucks <code>.icon-left</code> inside the edge, <code>width</code> gives <code>.clear-btn</code> a square tap target, and <code>display</code> on <code>.clear-btn[hidden]</code> hides the button when empty. On <code>.clear-btn:focus-visible</code>, add the same negative <code>outline-offset</code> line you wrote in Step 4.</p>
+<pre><code>  .field-search .input {
+    padding-left: ___;
+    padding-right: ___;
+  }
+
+  .field-search .input::-webkit-search-cancel-button {
+    -webkit-appearance: ___;
+    appearance: ___;
+  }
+
+  .icon-left {
+    position: absolute;
+    left: ___;
+    width: 18px;
+    height: 18px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .clear-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: ___;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 0 9px 9px 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .clear-btn:hover {
+    color: var(--ink);
+  }
+
+  .clear-btn:focus-visible {
+    outline: 2px solid var(--accent);
+  }
+
+  .clear-btn[hidden] {
+    display: ___;
+  }</code></pre>
+<p><strong>You got it when:</strong> the lens sits neatly inside the left edge, the search query starts cleanly to its right, only one clear button appears on the right, and clicking it empties the field and hides the button.</p>
+<details><summary>Hint 1: a question back</summary><p>Why does the HTML <code>hidden</code> attribute fail to hide a button once your stylesheet sets <code>display: grid</code> on it?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Match the lens left offset roughly to normal horizontal input padding, then set left padding to that offset plus icon width plus a tidy gap before the text. Make the clear button square at the input minimum height, reserve matching right padding, and use the standard CSS keyword that turns off native chrome and rendering.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>On <code>.field-search .input</code>, set <code>padding-left: 42px</code> and <code>padding-right: 44px</code>; on <code>.field-search .input::-webkit-search-cancel-button</code>, set <code>-webkit-appearance: none</code> and <code>appearance: none</code>. Set <code>left: 13px</code> on <code>.icon-left</code>, <code>width: 44px</code> on <code>.clear-btn</code>, and <code>display: none</code> on <code>.clear-btn[hidden]</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>  /* Step 5: Search field with leading icon and clear button */
+  .field-search .input {
+    padding-left: 42px; /* 1.5px border + 42px padding minus 13px offset and 18px icon leaves 12.5px gap */
+    padding-right: 44px; /* matches the 44px clear button width */
+  }
+
+  .field-search .input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none; /* hides duplicate browser clear icon */
+  }
+
+  .icon-left {
+    position: absolute;
+    left: 13px;
+    width: 18px;
+    height: 18px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .clear-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 44px; /* full 44x44 touch target */
+    height: 100%;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 0 9px 9px 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .clear-btn:hover {
+    color: var(--ink);
+  }
+
+  .clear-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+  }
+
+  .clear-btn[hidden] {
+    display: none; /* restores hidden attribute over display: grid */
+  }</code></pre><p>Author CSS beats the browser default rule for <code>[hidden]</code>, so omitting <code>.clear-btn[hidden]</code> leaves a stray clear button inside an empty box.</p></details>
+<p><strong>Now break it on purpose:</strong> remove <code>padding-left: 42px</code> from <code>.field-search .input</code>, and the first letters collide over the lens. Next, delete the <code>.clear-btn[hidden]</code> rule and click clear: the text disappears but the button stays put, because your <code>display: grid</code> beats the default <code>[hidden]</code> rule. Restore both afterward.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Lesson 2.4 playground</span>
+    <span class="lc-sub">Drag height, radius, focus spread, grayscale, and autofill live</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-2-4-o-nhap.html?lang=en" target="_blank" rel="noopener">Open playground</a>
+</div>
+<p>Now check your three guesses from the start: every input is 44px tall with a 10px radius; the default border is 1.5px thick and the focus ring spreads 3.5px outward; and in dark mode the input fill <code>#13181a</code> sits darker than the card <code>#191f21</code> (see the 3:1 contrast bar in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Designing for contrast and focus</a>).</p>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Measurement</th><th>Why that number</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Input height and font</td><td><code>44px</code> and <code>16px</code></td><td>Meets touch size, fits tall accents, and avoids iOS auto-zoom.</td></tr>
+    <tr><td>Default border</td><td><code>1.5px</code> (3.37:1)</td><td>Clears the 3:1 contrast bar so it stays visible on cheap monitors.</td></tr>
+    <tr><td>Focus ring</td><td><code>0 0 0 3.5px</code></td><td>Draws outside the box so typed text never shifts by 1.5px.</td></tr>
+    <tr><td>Error and password right padding</td><td><code>40px</code> and <code>68px</code></td><td>Covers each embedded control plus breathing room before long text.</td></tr>
+    <tr><td>Search padding</td><td>left <code>42px</code>, right <code>44px</code></td><td>Leaves a 12.5px gap after the lens and a 44px square clear target.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Light mode, primary text on field background: 17.22:1, meets AAA
+Light mode, placeholder text on field background: 4.91:1, meets AA
+Light mode, input border on field background: 3.37:1, clears the 3:1 bar
+Light mode, error text on card surface: 6.57:1, meets AA
+Light mode, success text on card surface: 6.45:1, meets AA
+Dark mode, input border on field background: 3.42:1, clears the 3:1 bar
+Dark mode, error text on card surface: 6.74:1, meets AA
+Gap from search icon to typed text: 12.5px (1.5px border + 42px left padding minus 13px offset and 18px icon)</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-2-4-o-nhap/xau.html" target="_blank" rel="noopener">the ugly version</a> and spend 5 minutes spotting all 7 beginner mistakes, or click them directly in Section 2 of the playground before checking the answers.</p>
+<details><summary>Answers for the 7 mistakes</summary>
+<ol>
+  <li>The search lens collides with typed text because left padding is only 10px.</li>
+  <li>The helper line sits 18px below the box, drifting closer to the next row in faint 11px gray.</li>
+  <li>The full-name field drops its label and uses a 1.94:1 placeholder that vanishes on typing.</li>
+  <li>The username box is only 29px tall with 12px text, a 1.27:1 border, and a muddy shadow.</li>
+  <li>The email input signals its error with a harsh red border alone and no icon.</li>
+  <li>The error message only snaps "format error" without explaining what is missing.</li>
+  <li>The password toggle is a tiny 20px button with no focus ring and no right padding on the input.</li>
+</ol>
+</details>
+
+<h3>Grade your work and overlay it</h3>
+<p>Open Section 3 of <a href="/tai-lieu/ttg/ttg-2-4-o-nhap.html?lang=en" target="_blank" rel="noopener">the playground</a>, paste your full <code>inputs.html</code> file, and click <strong>Grade my code</strong> to check all seven criteria and compare with the opacity overlay. Finally, open <a href="/tai-lieu/ttg/ttg-2-4-o-nhap/loi-giai.html" target="_blank" rel="noopener">the reference solution</a> to compare line by line.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (30 to 45 minutes, hand-coded without AI)</strong></p>
+  <p>From <code>inputs.html</code>, customize at least three visual choices to match your taste while still passing 7 out of 7 grader checks. Keep the starter IDs and classes from <code>bat-dau.html</code> so the grader can find your elements.</p>
+  <p>To pass the grader, keep inputs between 44px and 56px tall with 16px to 20px text. Keep horizontal padding between 12px and 20px, corner radius between 6px and 16px, and borders 1px to 2.5px thick at 3:1 contrast or higher. Label and helper gaps stay between 4px and 10px, with helper font no larger than 14px. Status icons sit 8px to 16px from the right edge, and embedded buttons stay at least 44px square. Reserve at least 36px right padding on error and valid inputs, 60px on the password input, and at least 36px left and 40px right on search. Keep your hover, focus-ring, autofill, negative <code>outline-offset</code> on <code>.toggle-btn:focus-visible</code>, cancel-button, and <code>[hidden]</code> rules; feel free to change colors, fonts, height (such as 48px), or radius (such as 6px or 14px).</p>
+  <p><strong>Done when:</strong> your custom file passes 7 out of 7 grader checks, stays balanced at 390px and 1280px, remains readable in dark mode, and keeps error and success distinct in grayscale.</p>
+</div>
+<p>When finished, write a three-line <strong>design journal</strong>:</p>
+<ol>
+  <li>What did you choose to change?</li>
+  <li>Why did you choose it?</li>
+  <li>What option did you drop?</li>
+</ol>
+<p>A realistic three-line example:</p>
+<ol>
+  <li>I changed the accent to deep indigo <code>#1d4ed8</code>, bumped height to <code>48px</code>, and tightened corner radius to <code>6px</code>.</li>
+  <li>I wanted a crisper ledger feel while giving mobile thumbs slightly more room.</li>
+  <li>I dropped a <code>16px</code> radius because it felt too soft beside the structured submit button.</li>
+</ol>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "When you style input fields and error states from scratch, what subtle mistakes do you guard against and how do you verify them?"</p>
+<p><strong>A 30-second spoken answer:</strong> "Many forms signal errors with color alone, use borders below 3:1 contrast, or thicken focus borders so text twitches. I keep inputs at least 44px tall with 16px text to stop mobile zoom, draw focus with an outer box-shadow so layout stays still, and pair error color with an icon and a concrete fix. The trade-off is reserving 40px to 68px of right padding so long text clears icons and the password toggle. I checked by eye and measured the colors: in both themes, borders clear 3.3:1 contrast and stay distinct in grayscale."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">focus ring</span><span class="v">The visible halo showing keyboard and mouse users which input currently accepts typing.</span></div>
+  <div class="kv"><span class="k">autofill</span><span class="v">Saved browser values filled into inputs that often paint over your custom background color.</span></div>
+  <div class="kv"><span class="k">non-text contrast</span><span class="v">The WCAG rule requiring borders and state cues that identify a control to reach at least 3:1.</span></div>
+  <div class="kv"><span class="k">touch target</span><span class="v">A minimum 44px clickable area so mobile thumbs hit inputs and embedded buttons reliably.</span></div>
+  <div class="kv"><span class="k">aria-describedby</span><span class="v">An HTML attribute linking an input to its helper or error message for screen readers.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Keep a visible label above each input, at least 44px height, 16px text, and borders clearing 3:1 contrast.</li>
+  <li>Draw focus rings outside the box with <code>box-shadow</code> and keep <code>outline: 2px solid transparent</code> so text never jumps.</li>
+  <li>Pair error colors with distinct icons and concrete fix wording, and reserve matching padding for every embedded control.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs — HTML input element</span><span class="lc-sub">developer.mozilla.org · Official reference for input types and attributes</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📐</span>
+  <span class="lc-body"><span class="lc-title">W3C WAI — Understanding Non-text Contrast</span><span class="lc-sub">w3.org · Explains the 3:1 contrast bar for visual boundaries and states of UI controls</span></span>
+</a>

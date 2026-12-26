@@ -1,0 +1,343 @@
+<span class="eyebrow">Chương 1 · Bài 1.2</span>
+<h2>Khoảng trắng và nhịp 4/8</h2>
+<p class="lead">Học xong bài này, bạn có một trang lịch sinh hoạt sáng sủa ở cả nền sáng lẫn tối, gọn từ điện thoại tới máy tính. Không đổi màu, cỡ chữ hay viền: độ thoáng đến từ khoảng trắng có nhịp.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-1-2-khoang-trang/mau.html" target="_blank" rel="noopener">trang mẫu Lịch sinh hoạt tháng 11</a> trong thẻ riêng ở cỡ máy tính và điện thoại. Khoan bật DevTools, hãy đoán bằng mắt ba câu sau rồi ghi lại để cuối bài so.</p>
+<ol>
+  <li>Khoảng trắng ngăn hai mục lớn rộng gấp mấy lần khoảng trắng ngay dưới tiêu đề mỗi mục?</li>
+  <li>Trong một thẻ buổi sinh hoạt, hai dòng chữ nào đứng sát nhau nhất?</li>
+  <li>Trên nút màu xanh có mũi tên, khoảng đệm bên trái chữ và bên phải mũi tên có bằng nhau không?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp khoảng trống</h3>
+<p>Trang này xếp khoảng trắng thành bốn tầng từ ngoài vào trong thay vì gõ số lẻ rời rạc.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Tầng 1</span><span class="lz-t">Khung thở của trang</span><span class="lz-d">Tách nội dung khỏi mép cửa sổ và chia rõ ba khối lớn.</span></div>
+  <div class="lz-layer"><span class="lz-k">Tầng 2</span><span class="lz-t">Gom nhóm đầu mục</span><span class="lz-d">Giữ tiêu đề bám dòng phụ và tách hàng nút khỏi đoạn giới thiệu.</span></div>
+  <div class="lz-layer"><span class="lz-k">Tầng 3</span><span class="lz-t">Thẻ và danh sách</span><span class="lz-d">Tách các thẻ khỏi nhau, đệm chữ khỏi viền và ghim thẳng ba chân thẻ.</span></div>
+  <div class="lz-layer"><span class="lz-k">Tầng 4</span><span class="lz-t">Chỉnh bằng mắt</span><span class="lz-d">Chỉnh lại những chỗ con số đã đúng nhưng mắt vẫn thấy lệch.</span></div>
+</div>
+<p>Tải <a href="/tai-lieu/ttg/ttg-1-2-khoang-trang/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về mở trên trình duyệt. Tệp đã có sẵn HTML, màu, chữ, viền và lưới ba cột (ôn bố cục ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">CSS Grid</a>; phông và màu học ở bài 1.3, 1.4). Bạn gõ từ dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: đặt thang 4/8 và mở khoảng thở cho cả trang</h3>
+<p>Chọn khoảng cách theo cảm hứng dễ sinh số lẻ. Hãy nghĩ tới phím đàn piano: bạn bấm đúng phím cố định thay vì trượt tay tuỳ ý, nên bản nhạc giữ chung nhịp. Trong giao diện, đó là thang khoảng cách (tiếng Anh gọi là spacing scale). Xong bước này, trang căn giữa và tách rõ ba khối lớn.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-2-khoang-trang/buoc-1.webp" width="1120" height="900" loading="lazy" alt="Trang lịch sinh hoạt đã căn giữa với lề thoáng và hai dải trắng rộng ngăn cách ba khối chính"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Đặt tám biến <code>--s1</code> tới <code>--s8</code> theo thang 4/8. Trên <code>.page</code>, đặt <code>padding</code> trên dưới rộng hơn hai bên và <code>gap</code> để tách ba khối lớn.</p>
+<pre><code>:root {
+  --s1: ___;
+  --s2: ___;
+  --s3: ___;
+  --s4: ___;
+  --s5: ___;
+  --s6: ___;
+  --s7: ___;
+  --s8: ___;
+}
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: ___ ___;
+  display: flex;
+  flex-direction: column;
+  gap: ___;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: var(--s6) var(--s4);
+    gap: var(--s6);
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 2.5 và 10.1:</strong> Biến trong <code>:root</code> và <code>var()</code> gom tám bậc thang vào một tên chung (Bài 10.1). Khối <code>@media (max-width: 640px)</code> cùng khung <code>max-width</code>, <code>margin: 0 auto</code> giữ trang gọn theo cỡ màn hình (Bài 2.5). Còn <code>display: flex</code> xếp cột theo <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a>.</p></div>
+<p><strong>Đúng rồi khi:</strong> nội dung rời mép màn hình, căn giữa và tách thành ba mảng riêng dù chữ bên trong còn dính.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Các bậc nhỏ và các bậc lớn nên cách nhau đều, hay càng lên cao càng cách xa?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn tám mức tăng dần với bước nhảy lớn dần. Trên <code>.page</code>, chọn hai bậc trên thang cho đệm trên dưới lớn hơn hai bên và một bậc rộng để ngăn ba mục lớn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Biến là <code>4px</code>, <code>8px</code>, <code>12px</code>, <code>16px</code>, <code>24px</code>, <code>32px</code>, <code>48px</code>, <code>64px</code>. Khối <code>.page</code> dùng <code>padding: var(--s8) var(--s6)</code> và <code>gap: var(--s7)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>/* Step 1: 4/8 spacing scale and outer page breathing room */
+:root {
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+}
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--s8) var(--s6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s7);
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: var(--s6) var(--s4);
+    gap: var(--s6);
+  }
+}</code></pre><p>Dùng biến cho cả tám bậc giúp mọi bước sau gọi đúng một nhịp chung.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>padding</code> của <code>.page</code> thành <code>12px</code> và <code>gap</code> thành <code>16px</code>, trang bám sát mép trên và ba khối dồn chặt. Rồi đặt <code>gap: 45px</code> ở <code>.page</code> và <code>gap: 51px</code> ở <code>.sessions</code> để so hai khe cạnh nhau: chúng gần bằng nhau nhưng lệch vài điểm ảnh nên trông như gõ nhầm. Xem xong trả lại.</p>
+
+<h3>Bước 2: gom nhóm bằng luật gần xa</h3>
+<p>Nhìn sân trường giờ ra chơi, bạn vẫn biết ai cùng nhóm vì họ đứng sát nhau hơn nhóm khác. Đó là luật gần xa (tiếng Anh gọi là law of proximity). Xong bước này, đầu trang tách lớp rõ và mỗi tiêu đề mục rời nội dung dưới một khoảng vừa mắt.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-2-khoang-trang/buoc-2.webp" width="1120" height="990" loading="lazy" alt="Phần đầu trang và tiêu đề hai mục lớn đã gom nhóm rõ ràng theo luật gần xa"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Đặt <code>margin-top</code> nhỏ trên <code>.hero-lead</code>, còn <code>.hero-actions</code> lấy <code>margin-top</code> lớn hơn kèm <code>gap</code> hai chiều. Trên <code>.block-head</code>, đặt <code>gap</code> nhỏ giữa tiêu đề với dòng phụ và <code>margin-bottom</code> nhỏ hơn khoảng ngăn mục.</p>
+<pre><code>.hero-lead {
+  margin-top: ___;
+}
+
+.hero-actions {
+  margin-top: ___;
+  gap: ___ ___;
+}
+
+.block-head {
+  display: flex;
+  flex-direction: column;
+  gap: ___;
+  margin-bottom: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> hàng nút tách khỏi đoạn dẫn, ghi chú rời mép nút, và mỗi tiêu đề cách nội dung dưới một khoảng hẹp hơn khoảng trên.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Để tiêu đề "Chuẩn bị trước khi tới" nối với danh sách dưới thay vì hàng thẻ trên, khoảng dưới tiêu đề phải rộng hay hẹp hơn khoảng trên?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Cặp dính nhau lấy bậc nhỏ, hàng nút tách xa hơn đoạn dẫn kèm khe với ghi chú. Trên <code>.block-head</code>, đặt khe trong nhỏ và lề dưới nhỏ hơn rõ khoảng ngăn mục ở Bước 1.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Dùng <code>.hero-lead { margin-top: var(--s3); }</code>, <code>.hero-actions { margin-top: var(--s5); gap: var(--s3) var(--s4); }</code> và <code>.block-head { gap: var(--s1); margin-bottom: var(--s5); }</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>/* Step 2: Proximity grouping in the header and section heads */
+.hero-lead {
+  margin-top: var(--s3);
+}
+
+.hero-actions {
+  margin-top: var(--s5);
+  gap: var(--s3) var(--s4);
+}
+
+.block-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  margin-bottom: var(--s5); /* half of the 48px section gap above */
+}</code></pre><p>Khoảng phía trên mỗi mục rộng gấp đôi khoảng dưới tiêu đề, nên mắt nối ngay tiêu đề với nội dung của nó.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>margin-bottom</code> của <code>.block-head</code> thành <code>var(--s7)</code>. Tiêu đề "Chuẩn bị trước khi tới" lập tức lơ lửng giữa hai khối. Xem xong trả lại <code>var(--s5)</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đặt khoảng trên và dưới tiêu đề bằng nhau.</strong> Đối xứng làm tiêu đề trôi giữa hai đoạn; hãy giữ khoảng trên rộng hơn khoảng dưới.</p></div>
+
+<h3>Bước 3: khoảng trong nhỏ hơn khoảng ngoài</h3>
+<p>Trên trang sách, khe chữ cái nhỏ hơn khe từ, nhỏ hơn khoảng dòng và lề giấy. Giao diện cũng vậy: khe trong thẻ nhỏ hơn đệm thẻ, và đệm thẻ không lớn hơn khoảng giữa hai thẻ. Xong bước này, ba thẻ thoáng rõ, ba chân thẻ thẳng đáy và mép chữ danh sách thẳng dọc với thẻ trên.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-2-khoang-trang/buoc-3.webp" width="1120" height="1200" loading="lazy" alt="Ba thẻ tách nhau rõ ràng với đệm thoáng, chân thẻ thẳng hàng và danh sách chuẩn bị thẳng mép dọc với thẻ phía trên"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Đặt <code>gap</code> ngoài trên <code>.sessions</code>, rồi <code>padding</code> và <code>gap</code> nhỏ hơn trên <code>.session</code>. Trong <code>.session-body</code> và <code>.session-head</code>, đặt <code>gap</code> giảm dần. Ở <code>.session-foot</code> đặt <code>padding-top</code> và <code>gap</code>. Trên <code>.prep-item</code> đặt <code>gap</code> nhỏ và <code>padding</code> bằng đệm thẻ.</p>
+<pre><code>.sessions {
+  gap: ___;
+}
+
+.session {
+  padding: ___;
+  gap: ___;
+}
+
+.session-body {
+  display: flex;
+  flex-direction: column;
+  gap: ___;
+}
+
+.session-head {
+  display: flex;
+  flex-direction: column;
+  gap: ___;
+}
+
+.session-foot {
+  margin-top: auto;
+  padding-top: ___;
+  gap: ___ ___;
+}
+
+.prep-item {
+  display: flex;
+  flex-direction: column;
+  gap: ___;
+  padding: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 2.2:</strong> Dòng <code>margin-top: auto</code> hút phần trống thừa trong cột <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a> để ghim ba chân thẻ thẳng đáy dù chữ dài ngắn khác nhau.</p></div>
+<p><strong>Đúng rồi khi:</strong> ba thẻ tách rõ khỏi nhau, ba chân thẻ thẳng đáy và mép chữ "Pin đầy" thẳng dọc xuống từ thẻ đầu.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Từ trong ra ngoài gồm ngày tới tiêu đề, tiêu đề tới mô tả, đệm thẻ và khoảng giữa hai thẻ, các bậc nên tăng dần hay giảm dần?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Xếp các cặp từ gần tới xa (ngày tới tiêu đề, đầu tới mô tả, thân tới chân, đệm thẻ rồi khe ngoài) và gán bậc tăng dần. Ở chân thẻ đặt đệm trên cùng khe nhỏ, còn <code>.prep-item</code> lấy đệm bằng đệm thẻ và khe trong nhỏ hơn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>.sessions { gap: var(--s6); }</code>, <code>.session { padding: var(--s5); gap: var(--s4); }</code>, <code>.session-body { gap: var(--s2); }</code>, <code>.session-head { gap: var(--s1); }</code>, <code>.session-foot { padding-top: var(--s4); gap: var(--s2) var(--s3); }</code> và <code>.prep-item { gap: var(--s2); padding: var(--s5); }</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>/* Step 3: Inner spacing smaller than outer spacing on cards and list */
+.sessions {
+  gap: var(--s6); /* outer gap between cards: 32px */
+}
+
+.session {
+  padding: var(--s5); /* card inner cushion: 24px */
+  gap: var(--s4); /* separation between body and footer: 16px */
+}
+
+.session-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2); /* title block to description: 8px */
+}
+
+.session-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1); /* date to title, tightest pair: 4px */
+}
+
+.session-foot {
+  margin-top: auto; /* pins every footer to the bottom edge */
+  padding-top: var(--s4);
+  gap: var(--s2) var(--s3);
+}
+
+.prep-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s5); /* matches card padding so left text edges line up */
+}</code></pre><p>Mọi tầng lồng nhau đều rộng hơn tầng bên trong, và mức đệm 24 điểm ảnh dùng chung giữ một trục gióng dọc xuyên suốt nửa dưới trang.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> hạ <code>gap</code> của <code>.sessions</code> xuống <code>var(--s2)</code> và nâng <code>gap</code> của <code>.session-body</code> lên <code>var(--s5)</code>. Ba thẻ dính thành một dải trong khi tiêu đề và mô tả từng thẻ bị xé rời. Xem xong trả lại.</p>
+
+<h3>Bước 4: chỉnh bằng mắt sau khi tính bằng số</h3>
+<p>Khi treo tranh, bạn đo thẳng bằng thước thuỷ rồi vẫn lùi ra nhích vài milimét nếu tranh lệch một bên. Trong giao diện, đó là chỉnh bằng mắt (tiếng Anh gọi là optical adjustment). Xong bước này, nút cân hai đầu và nét dọc chữ "L" thẳng khít lề đoạn dẫn.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-2-khoang-trang/buoc-4.webp" width="1120" height="1200" loading="lazy" alt="Trang hoàn chỉnh với nút bấm cân hai đầu, mũi tên thẳng tâm chữ và tiêu đề chính thẳng mép với đoạn dẫn"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trên <code>.btn</code>, đặt <code>gap</code> giữa chữ với mũi tên và <code>padding</code> bốn phía: ngang rộng hơn dọc, cạnh phải gọn hơn cạnh trái.</p>
+<pre><code>.btn {
+  gap: ___;
+  padding: ___ ___ ___ ___;
+}
+
+.btn-icon {
+  transform: translateY(1px);
+}
+
+.hero-title {
+  margin-left: -2px;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 1.3 và 5.2:</strong> Dòng <code>margin-left: -2px</code> bù khoảng trống sẵn bên trái chữ lớn để nét chữ thẳng mép đoạn dẫn (Bài 1.3). Dòng <code>transform: translateY(1px)</code> hạ nhẹ mũi tên về tâm chữ mà không xô bố cục (Bài 5.2).</p></div>
+<p><strong>Đúng rồi khi:</strong> hai đầu nút trông cân, mũi tên nằm giữa thân chữ, và nét dọc chữ "L" chạm khít mép trái đoạn dẫn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao phía có đầu mũi tên mảnh cần đệm nhỏ hơn phía đứng cạnh nét thẳng đặc của chữ cái đầu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Khe chữ và mũi tên lấy bậc nhỏ. Đệm dọc và đệm trái lấy theo thang, còn đệm phải bớt dần tới khi hai đầu cân.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>.btn { gap: var(--s2); padding: 12px 18px 12px 24px; }</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>/* Step 4: Optical adjustment after the 4/8 numbers */
+.btn {
+  gap: var(--s2);
+  padding: 12px 18px 12px 24px; /* 6px tighter on the arrow side than the letter side */
+}
+
+.btn-icon {
+  transform: translateY(1px); /* nudges the shaft onto the optical center of the capitals */
+}
+
+.hero-title {
+  margin-left: -2px; /* offsets large display sidebearing so ink aligns with body text */
+}</code></pre><p>Chỉ sau khi khung tổng thể đã chốt theo thang 4/8, ta mới lệch khỏi thang ở ba chi tiết: đệm phải nút, mũi tên và tiêu đề.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>padding</code> của <code>.btn</code> thành <code>12px</code> đều, rồi thử <code>12px 24px</code>: đệm đều bóp hẹp hai bên vì chiều cao dòng đã đệm trên dưới, còn đệm ngang bằng nhau làm phía mũi tên hơi thừa. Rồi xoá <code>margin-left: -2px</code> ở <code>.hero-title</code> và nhìn mép chữ "L": nét chữ thụt vào khoảng hai điểm ảnh so với đoạn dẫn dù hai hộp chung lề. Xem xong trả lại.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: phá thang quá sớm ở khắp nơi.</strong> Đặt số lẻ cho thẻ và cột từ đầu làm các khe lệch vài điểm ảnh và mép mất thẳng hàng; hãy chốt khung bằng thang 4/8 trước rồi mới chỉnh mắt ở bước cuối.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-1-2-khoang-trang.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng 1.2: Kéo thử sáu thông số khoảng cách</a></span>
+    <span class="lc-sub">Kéo trực tiếp để thấy nhịp giữ hay vỡ cùng mã CSS.</span>
+  </span>
+</div>
+<p>Mở lại ba câu đoán để so với mẫu. Ngăn mục 48 px gấp đôi khoảng 24 px dưới tiêu đề. Trong mỗi thẻ, dòng ngày và tiêu đề đứng sát nhất ở mức 4 px. Riêng nút chính đệm trái 24 px nhưng cạnh mũi tên rút còn 18 px để cân mắt.</p>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Khung <code>.page</code></td><td><code>64px 32px</code>, ngăn mục <code>48px</code></td><td>Khoảng thở ngoài cùng; màn nhỏ hạ về <code>32px</code> và <code>16px</code>.</td></tr>
+    <tr><td>Đầu mục <code>.block-head</code></td><td>Trong <code>4px</code>, dưới <code>24px</code></td><td>Bám dòng phụ và gần nội dung dưới bằng nửa khoảng trên.</td></tr>
+    <tr><td>Lưới <code>.sessions</code> và đệm hộp</td><td>Ngoài <code>32px</code>, đệm <code>24px</code></td><td>Tách rõ từng thẻ và giữ trục gióng dọc với danh sách dưới.</td></tr>
+    <tr><td>Trong thẻ</td><td><code>4px</code>, <code>8px</code>, <code>16px</code></td><td>Tăng dần từ ngày với tiêu đề tới mô tả và chân thẻ.</td></tr>
+    <tr><td>Chỉnh mắt</td><td>Nút <code>12px 18px 12px 24px</code>, tiêu đề <code>-2px</code></td><td>Bù chiều cao dòng, gọn cạnh mũi tên và kéo nét chữ thẳng lề.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Thang khoảng cách trong lời giải: 4, 8, 12, 16, 24, 32, 48, 64 điểm ảnh (8 trên 8 bậc đều chia hết cho 4).
+Bản xấu chỉ có 2 trên 26 giá trị khoảng cách chia hết cho 4 điểm ảnh.
+Tỉ lệ khoảng ngoài giữa các thẻ (32 px) trên khoảng trong nhóm chữ (8 px): 4,0 lần.
+Tỉ lệ đệm trong thẻ (24 px) trên khoảng trong nhóm chữ (8 px): 3,0 lần.
+Tỉ lệ khoảng ngăn mục lớn (48 px) trên khoảng dưới tiêu đề mục (24 px): 2,0 lần.
+Độ tương phản chữ chính trên nền thẻ sáng: 16,95 lần, đạt chuẩn AA.
+Độ tương phản chữ phụ trên nền thẻ sáng: 6,74 lần, đạt chuẩn AA.
+Độ tương phản chữ nút chính trên nền sáng và tối: 7,96 lần và 8,00 lần, đều đạt chuẩn AA.</div></details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-1-2-khoang-trang/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> hoặc mục 2 trên trang mô phỏng. Cùng màu và chữ nhưng mắc bảy lỗi khoảng cách thật; bạn tự soi năm phút rồi mới mở đáp án.</p>
+<details><summary>Mở sau khi tự soi: đáp án 7 lỗi</summary>
+<ol>
+  <li>Lỗi 1 (<code>.page</code>): đệm ngoài 14 và 11 điểm ảnh cùng ngăn mục chật làm trang ép mép.</li>
+  <li>Lỗi 2 (<code>.hero-actions</code>): hàng nút sát đoạn dẫn (7 điểm ảnh) và ghi chú dính nút (5 điểm ảnh).</li>
+  <li>Lỗi 3 (<code>.btn</code>): đệm đều 10 điểm ảnh bóp hẹp hai bên, khe 2 điểm ảnh đẩy mũi tên sát chữ.</li>
+  <li>Lỗi 4 (<code>#chuan-bi .block-head</code>): lề dưới 29 điểm ảnh rộng hơn khoảng 18 ở trên làm tiêu đề trôi lên.</li>
+  <li>Lỗi 5 (<code>.sessions</code>): khe thẻ chỉ 6 điểm ảnh nhưng khe trong thẻ tới 19, đảo ngược trong ngoài.</li>
+  <li>Lỗi 6 (<code>.session-foot</code>): đệm thẻ mỏng và thiếu <code>margin-top: auto</code> nên chân thẻ thò thụt.</li>
+  <li>Lỗi 7 (<code>.prep-list</code>): khe 15 điểm ảnh trong mục lớn hơn đệm 8 quanh viền.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và đối chiếu lời giải</h3>
+<p>Vào mục 3 <a href="/tai-lieu/ttg/ttg-1-2-khoang-trang.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng 1.2</a>, dán tệp để máy chấm 8 tiêu chí và chồng lên mẫu, rồi đối chiếu <a href="/tai-lieu/ttg/ttg-1-2-khoang-trang/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành chính (30 đến 45 phút, không dùng AI) · Đổi nhịp theo gu riêng</strong></p>
+<p>Bạn giữ nguyên các lớp cần đo (<code>.page</code>, <code>.hero-title</code>, <code>.hero-lead</code>, <code>.hero-actions</code>, <code>.btn</code>, <code>.btn-icon</code>, <code>.block-head</code>, <code>#chuan-bi</code>, <code>.sessions</code>, <code>.session</code>, <code>.session-body</code>, <code>.session-head</code>, <code>.session-foot</code>, <code>.prep-list</code>, <code>.prep-item</code>), thay sang lịch của mình và đổi ít nhất ba quyết định. Màu sắc và bo góc tự do, còn mọi số đo dưới đây tính bằng điểm ảnh:</p>
+<ul>
+  <li><strong>Nhịp chung:</strong> ít nhất 85% khoảng cách cấu trúc phải là bội của 4.</li>
+  <li><strong>Khung trang:</strong> khối <code>.page</code> căn giữa, rộng tối thiểu 680 nhưng hẹp hơn màn hình chấm, đệm trên từ 32, đệm ngang từ 16 và ngăn mục từ 32 đến 64.</li>
+  <li><strong>Phần đầu trang:</strong> tiêu đề cách đoạn dẫn 8 đến 20, hàng nút cách đoạn dẫn 16 đến 36 và rộng hơn khoảng trên, còn nút cách ghi chú 8 đến 32.</li>
+  <li><strong>Đầu mục:</strong> khe trong đầu mục từ 2 đến 8; khoảng dưới đầu mục từ 16 đến 32 và nhỏ hơn ngăn mục ở trên.</li>
+  <li><strong>Thẻ buổi học:</strong> ngày tới tiêu đề từ 2 đến 8; tiêu đề tới mô tả từ 4 trở lên, không nhỏ hơn khe ngày tới tiêu đề và nhỏ hơn đệm thẻ. Đệm thẻ từ 16 đến 32, khe ngoài tối thiểu bằng đệm.</li>
+  <li><strong>Chân thẻ:</strong> thân thẻ tới chân thẻ từ 12 đến 32, đệm trên chân thẻ từ 12 và ba chân thẻ thẳng đáy.</li>
+  <li><strong>Danh sách chuẩn bị:</strong> mỗi mục đệm từ 16 đến 32, còn khe trong mỗi mục từ 4 đến 12.</li>
+  <li><strong>Nút và tiêu đề:</strong> nút cao từ 44, khe chữ với mũi tên từ 6, đệm trái lớn hơn đệm trên và cạnh phải gọn hơn cạnh trái 2 đến 8. Mũi tên hạ 0,5 đến 3, còn tiêu đề kéo trái âm 1 đến âm 4.</li>
+</ul>
+<p>Chẳng hạn, đổi đệm thẻ xuống 16 với khe thẻ 24, hoặc thu ngăn mục còn 32 với khoảng dưới tiêu đề 16 vẫn qua trọn 8 tiêu chí.</p>
+<p><strong>Đạt khi:</strong> tệp đẹp ở điện thoại lẫn máy tính, rõ ở nền sáng tối, qua trọn 8 tiêu chí chấm và có nhật ký ba dòng.</p>
+</div>
+<p>Viết <strong>nhật ký thiết kế</strong> đúng ba dòng:</p>
+<ol>
+  <li>Bạn đã chọn đổi gì?</li>
+  <li>Vì sao hợp với nội dung và mắt bạn?</li>
+  <li>Bạn đã thử gì rồi bỏ?</li>
+</ol>
+<p>Ví dụ: 1. Mình đổi sang lịch nhóm học tiếng Anh với đệm thẻ 16, khe thẻ 24 và màu xanh chàm. 2. Mật độ gọn này giúp bốn buổi họp hiện trọn trên laptop. 3. Mình thử hạ khe thẻ xuống 16 nhưng viền hơi dính nên trả về 24.</p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><em>"Gặp màn hình rối mắt dù chữ và màu đã ổn, bạn chỉnh khoảng cách thế nào?"</em></p>
+<p>Trả lời mẫu trong 30 giây: <em>"Mình làm ba bước từ ngoài vào trong. Đầu tiên mình đưa khoảng cách về thang 4/8 để bỏ số lẻ. Tiếp theo mình giữ tiêu đề gần phần dưới hơn mục trên, và khe trong nhỏ hơn đệm cùng khe thẻ. Trên trang lịch tự làm, cách đó tách nhóm rõ mà không thêm viền, theo mắt mình. Cuối cùng mình rút đệm phải nút từ 24 xuống 18, chấp nhận lệch thang một chỗ để nút cân."</em></p>
+<p>Bản tiếng Anh ngắn: <em>"I work outside in: snap spacing to a 4/8 scale, keep headings closer to their content and inner gaps smaller than outer ones, then trim arrow-button right padding to 18 px so it looks balanced to my eye."</em></p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">white space</span><span class="v">khoảng trắng là vùng trống có chủ đích giúp tách nhóm và cho mắt nghỉ.</span></div>
+  <div class="kv"><span class="k">spacing scale</span><span class="v">thang khoảng cách gồm các mức cố định theo nhịp bốn và tám điểm ảnh.</span></div>
+  <div class="kv"><span class="k">law of proximity</span><span class="v">luật gần xa nói rằng những thứ đứng sát nhau được hiểu là cùng nhóm.</span></div>
+  <div class="kv"><span class="k">inner vs outer</span><span class="v">quy tắc giữ khe bên trong nhỏ hơn đệm và khe giữa các hộp.</span></div>
+  <div class="kv"><span class="k">optical adjustment</span><span class="v">chỉnh bằng mắt là nắn lại vài điểm ảnh sau khi chốt khung bằng số.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Chốt mọi khoảng cách cấu trúc theo thang 4/8 để cả trang chung nhịp.</li>
+  <li>Giữ tiêu đề gần phần dưới hơn mục trên, và khoảng trong nhỏ hơn khoảng ngoài.</li>
+  <li>Chỉ chỉnh bằng mắt ở bước cuối cho nút có mũi tên và tiêu đề lớn.</li>
+</ul>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN · The CSS box model (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về padding, border và margin</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📐</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2 · Target Size (www.w3.org)</span><span class="lc-sub">Chuẩn vùng chạm tối thiểu cho nút và liên kết</span></span>
+</a>

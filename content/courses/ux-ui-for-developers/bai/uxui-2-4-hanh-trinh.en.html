@@ -1,0 +1,231 @@
+<span class="eyebrow">Chapter 2 · Lesson 2.4</span>
+<h2>Journey maps, problem statements, and picking one thing to fix</h2>
+<p class="lead">After this lesson, you can turn five observations into a journey map with an emotion curve, lock an evidence-backed problem statement, write open How Might We prompts, and pick one thing to code first. We rarely fail from bad code; we mostly fail by polishing a screen nobody was stuck on.</p>
+
+<h3>An everyday failure: three days of code on the wrong screen</h3>
+<p>A third-year team builds a campus study-room booking app. Classmates call booking frustrating, so the team guesses the room cards look plain and spends three days on hover effects, icons, and dark mode. Complaints stay the same.</p>
+<p>When they watch five classmates book a room for a Friday demo (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-1-phong-van">2.1</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-2-quan-sat">2.2</a>), nobody minds the cards. All five get annoyed opening eight rooms to check free slots, and one quits right there. The other four hit a wall at the form for four teammate IDs: one trailing space clears every field, and two more quit. In total, 3 of 5 quit and book over chat.</p>
+<p><a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop">Lesson 2.3</a> gave you an affinity map, persona, and Jobs to be Done (JTBD) for <em>who</em> and <em>what</em>. A <strong>journey map</strong> adds <em>time</em> to show when confidence turns into frustration across steps, including off-screen moments. Reviewing one screen is like checking one photo of a flat stretch and missing the rest of the route, whereas a journey map is the trail elevation chart showing steep climbs and where people turn back.</p>
+
+<h3>Anatomy of a journey map: five stages, five lanes</h3>
+<p>Map <strong>one persona</strong> finishing <strong>one goal</strong> as a working guideline: keep <strong>4 to 7 stages</strong> across the top (fewer lumps bottlenecks together, too many gets noisy, and screen branches go in a user flow in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong">3.2</a>). Use <strong>5 lanes</strong> down the side and <strong>at least 1 real quote</strong> tagged with a participant ID (<code>P1</code> to <code>P5</code>) per stage.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lane 1</span><span class="lz-t">Actions (on and off screen)</span><span class="lz-d">Log every action across each touchpoint, including texting teammates for IDs, checking email spam, or walking to the desk.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lane 2</span><span class="lz-t">Emotion curve (-2 to +2)</span><span class="lz-d">The observer scores each person per stage from visible cues or a quick check: <code>-2</code> (blocked or ready to quit), <code>-1</code> (frustrated or hesitant), <code>0</code> (neutral), <code>+1</code> (smooth), <code>+2</code> (confident). Each stage plots the average across participants who reached it to reveal the trough.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lane 3</span><span class="lz-t">Measured friction</span><span class="lz-d">This lane logs median seconds spent, users stuck out of 5, and users who quit here.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lane 4</span><span class="lz-t">Pain point and evidence</span><span class="lz-d">Each stage names one barrier with a real quote: "P2: I typed four IDs twice and it wiped them".</span></div>
+  <div class="lz-layer"><span class="lz-k">Lane 5</span><span class="lz-t">Opportunity</span><span class="lz-d">A short open note on what could improve is saved for How Might We prompts.</span></div>
+</div>
+
+<h3>Measuring the curve: finding the real pain point</h3>
+<p>Aggregate five observed sessions in Node to compute average emotion, median seconds, and drop-offs per stage, counting only participants who reached each stage.</p>
+<pre><code class="language-javascript">const stages = [
+  { id: 1, name: 'Trigger', emotions: [1, 1, 1, 1, 1], timesSec: [15, 20, 20, 25, 20], stuck: 0, dropped: 0 },
+  { id: 2, name: 'Find slot', emotions: [-2, -1, 0, -1, 0], timesSec: [95, 115, 130, 110, 145], stuck: 5, dropped: 1 },
+  { id: 3, name: 'Enter 4 IDs', emotions: [-2, -2, -1, -1], timesSec: [80, 90, 100, 120], stuck: 4, dropped: 2 },
+  { id: 4, name: 'Confirm', emotions: [-1, 0], timesSec: [40, 50], stuck: 2, dropped: 0 },
+  { id: 5, name: 'Check-in', emotions: [1, 1], timesSec: [25, 35], stuck: 0, dropped: 0 },
+];
+const median = (a) =&gt; { const s = [...a].sort((x, y) =&gt; x - y); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+let totalMedianSec = 0, totalDropped = 0, trough = null;
+console.log('Stage              Reached  AvgEmotion   MedianTime   Stuck   Dropped');
+for (const st of stages) {
+  const reached = st.emotions.length;
+  const avg = st.emotions.reduce((a, b) =&gt; a + b, 0) / reached;
+  const med = median(st.timesSec);
+  totalMedianSec += med; totalDropped += st.dropped;
+  if (!trough || avg &lt; trough.avg) trough = { id: st.id, name: st.name, avg };
+  const sign = avg &gt; 0 ? '+' : '';
+  console.log(`${st.id}. ${st.name.padEnd(13)}  ${(reached + '/5').padStart(7)}  ${(sign + avg.toFixed(1)).padStart(10)}   ${(med + 's').padStart(10)}   ${(st.stuck + '/5').padStart(5)}   ${(st.dropped + '/5').padStart(7)}`);
+}
+const completed = 5 - totalDropped;
+console.log(`---\nEmotional trough : Stage ${trough.id} (${trough.name}) at ${trough.avg.toFixed(1)}`);
+console.log(`Total median time: ${totalMedianSec}s (${(totalMedianSec / 60).toFixed(1)} min)`);
+console.log(`Completion rate  : ${completed}/5 (${Math.round((completed / 5) * 100)}%)`);</code></pre>
+<p>Stage 2 is slowest at 115s median, annoying all five classmates and losing one. Four reach Stage 3 and pull average emotion to the <code>-1.5</code> trough. That step takes 95s median and loses two more, cutting completion to 40% (2/5). Only two reach Stages 4 and 5. Summing all five stage medians gives 305s (5.1 min). Stage 1 (opening the booking page) already scored <code>+1.0</code> with zero drop-offs.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: mapping the happy path from memory.</strong> Fictional maps give themselves away because every stage mirrors a React route, off-screen steps (email, chat, desk) vanish, and participant IDs or timings are missing. Tag every stage with a participant ID (<code>P1</code> to <code>P5</code>) and one measured number before discussing fixes.</p></div>
+
+<h3>Writing a sharp problem statement and How Might We</h3>
+<p>A sharp <strong>problem statement</strong> works like a doctor's diagnosis before a prescription: it names who hurts and where the blockage sits without naming a pill. Compress the pain into 1 to 2 sentences (25 to 45 words): <code>[User] needs a way to [goal], because [observed barrier and evidence], which causes [measurable harm].</code></p>
+<ul>
+  <li><strong>Weak:</strong> "Students need a better booking form with cleaner validation." This skips evidence, skips harm, and assumes the fix.</li>
+  <li><strong>Strong:</strong> "Group leaders booking a library room need to enter four teammate IDs reliably, because one formatting mistake clears every field (4 of 5 sessions), causing 2 of 5 students to quit."</li>
+</ul>
+<p>Next, write three to five <strong>How Might We (HMW)</strong> prompts like IDEO and Google Design Sprints before sketching (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-1-phac-thao">4.1</a>). Framing an HMW is like zooming a lens: too wide loses the subject, too tight on one brick misses the doorway beside it, and the right frame keeps the pain sharp while leaving room for multiple paths.</p>
+<ul>
+  <li><strong>Too broad:</strong> "How might we make room booking better?" This gives no direction because it names no pain.</li>
+  <li><strong>Too narrow:</strong> "How might we add an AI chatbot and regex tooltip for student IDs?" This locks in specific widgets before simpler ideas like an invite link.</li>
+  <li><strong>Just right:</strong> "How might we let a group confirm four members without losing work on one typo?" This names the barrier while staying open to many solutions.</li>
+</ul>
+<div class="pitfall co-tieu-de"><p><strong>Trap: smuggling a UI widget into your problem statement or HMW.</strong> Once words like <code>modal</code>, <code>dropdown</code>, <code>popup</code>, or <code>chatbot</code> sneak in, you stop asking whether that control should exist. Ask "why does the user need that?" twice until you hit the human goal.</p></div>
+
+<h3>Picking one problem to solve (and what changes in real CSS)</h3>
+<p>Picking what to code first is like patching a house before a storm: seal the roof hole flooding the living room (over a day's work) before repainting a porch scratch. Rank candidates with <code>Score = (Severity × Frequency) / Effort</code>. Severity has four levels: <strong>1</strong> is cosmetic, <strong>2</strong> is a minor slowdown. Level <strong>3</strong> is a major workaround with no drop-off, while <strong>4</strong> is a blocker or causes at least one quit. Frequency counts 0 to 5 users affected, and Effort estimates dev days.</p>
+<pre><code class="language-javascript">const ranked = candidates
+  .map((c) =&gt; ({ ...c, score: (c.severity * c.frequency) / c.effortDays }))
+  .sort((a, b) =&gt; b.score - a.score);</code></pre>
+<p>Across four candidates (full table below), <code>P1</code> (Stage 3 clearing IDs) wins at <code>10.67</code> versus <code>0.00</code> for <code>P4</code> (card polish), since nobody was stuck there. Lock <code>P1</code> for this sprint, and park <code>P2</code> (Stage 2 filter: <code>6.67</code>) and <code>P3</code> (Stage 4 receipt: <code>4.00</code>) for the next cycle. See how picking <code>P1</code> changes Stage 3 CSS, pairing with error states in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">3.3</a>:</p>
+<pre><code class="language-css">/* Before: cramped fields, washed-out error text, focus ring removed */
+.form-old { display: flex; gap: 4px; }
+.form-old input { height: 32px; border: 1px solid #ccc; outline: none; }
+.form-old .err { color: #d98282; background: #ffffff; font-size: 12px; }
+
+/* After: solving P1 with legible error recovery and 44px targets */
+.form-fix { display: grid; gap: 16px; max-width: 480px; color: #1d2320; background: #ffffff; }
+.form-fix input { min-height: 44px; padding: 0 12px; border: 1px solid #59625d; border-radius: 8px; }
+.form-fix input:focus-visible { outline: 3px solid #0f6e56; outline-offset: 2px; }
+.form-fix .err-box { color: #8c1d18; background: #fdf2f2; padding: 12px 16px; border-radius: 8px; }
+.form-fix .btn-submit { min-height: 44px; background: #0f6e56; color: #ffffff; border: 0; border-radius: 8px; }</code></pre>
+<p>Old error text on white hit only <code>2.81:1</code> contrast, failing WCAG 1.4.3 AA (minimum <code>4.5:1</code> for normal text). The fix lifts error text to <code>8.32:1</code>, body text to <code>15.99:1</code>, and the primary button to <code>6.20:1</code>. Input height grows from 32px to 44px+, and replacing <code>outline: none</code> restores Tab focus. CSS alone cannot stop fields from clearing, so pair it with preserving state and trimming spaces to address the <code>-1.5</code> trough, then re-test with users to verify completion rises.</p>
+
+<h3>When to use which research artifact</h3>
+<table>
+  <thead><tr><th>Artifact</th><th>Core question</th><th>When to use it</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Affinity map</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop">2.3</a>)</td><td>What themes repeat across notes?</td><td>Right after 4 to 8 interviews.</td></tr>
+    <tr><td><strong>Persona &amp; JTBD</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop">2.3</a>)</td><td>Who is acting and what outcome do they want?</td><td>When the team argues about users.</td></tr>
+    <tr><td><strong>Journey map</strong> (2.4)</td><td>Where over time does emotion drop and why?</td><td>Multi-step tasks or off-screen handoffs.</td></tr>
+    <tr><td><strong>Problem statement &amp; HMW</strong> (2.4)</td><td>Which exact barrier are we solving?</td><td>Right before wireframing (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-1-phac-thao">4.1</a>).</td></tr>
+    <tr><td><strong>User flow</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong">3.2</a>)</td><td>Which screens and error branches do we code?</td><td>After picking a direction, before coding.</td></tr>
+  </tbody>
+</table>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <div class="lc-body">
+    <a class="lc-title" href="/tai-lieu/uxui/uxui-2-4-hanh-trinh.html?lang=en" target="_blank" rel="noopener">Interactive workbench: Journey map, HMW linter, and priority scorer</a>
+    <p class="lc-sub">Try four things in the simulation:</p>
+    <ul>
+      <li>Toggle <strong>Broken map</strong> vs <strong>Fixed map</strong> to see guesses hide the <code>-1.5</code> trough.</li>
+      <li>Select Stage 3, drag stuck users to 1 and emotion to <code>+0.4</code>, and watch another stage take first.</li>
+      <li>Test the four HMW drafts and type your own to trigger the solution-leak warning.</li>
+      <li>Finish the three-question challenge at the bottom until you score 3/3.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (30 minutes): map a real flow and verify it with Node</strong></p>
+<p>When done, you will have a real <code>journey.json</code> from three observations, a top bottleneck ranked by Node from your scores, and a problem statement pointing a classmate straight to the failing stage.</p>
+<ol>
+  <li>Pick a multi-step task in your project or a campus site you use weekly, and watch three classmates do it for five minutes each to log timings, friction, and quotes.</li>
+  <li>Create <code>journey.json</code> from the skeleton below and put 4 to 7 observed stages in <code>stages</code> with friction numbers and priority inputs.</li>
+  <li>Write a 25-to-45-word evidence-backed problem statement in <code>problemStatement</code>, then add 3 to 5 HMWs free of widget names to <code>hmws</code>.</li>
+  <li>Save <code>check-journey.mjs</code> in the same folder and run <code>node check-journey.mjs</code>, then have a classmate read only <code>problemStatement</code> and point to the failing stage.</li>
+</ol>
+<pre><code class="language-json">{
+  "stages": [
+    { "name": "___", "avgEmotion": ___, "medianSec": ___, "stuck": ___, "quote": "___", "severity": ___, "frequency": ___, "effortDays": ___ }
+  ],
+  "problemStatement": "___",
+  "hmws": ["___"]
+}</code></pre>
+<p>Self-check tool <code>check-journey.mjs</code> (save in the same folder and run with Node):</p>
+<pre><code class="language-javascript">import fs from 'node:fs';
+const j = JSON.parse(fs.readFileSync('journey.json', 'utf8'));
+const e = [];
+const stages = Array.isArray(j.stages) ? j.stages : [];
+const hmws = Array.isArray(j.hmws) ? j.hmws : [];
+if (stages.length &lt; 4 || stages.length &gt; 7) e.push('4-7 stages');
+if (stages.some((s) =&gt; !s.quote || s.quote.trim().length &lt; 8)) e.push('quote per stage');
+const okNum = (s) =&gt; Number.isFinite(s.severity) &amp;&amp; s.severity &gt; 0 &amp;&amp; Number.isFinite(s.frequency) &amp;&amp; s.frequency &gt;= 0 &amp;&amp; Number.isFinite(s.effortDays) &amp;&amp; s.effortDays &gt; 0;
+if (stages.some((s) =&gt; !okNum(s))) e.push('severity/effortDays &gt; 0, frequency &gt;= 0');
+const w = typeof j.problemStatement === 'string' &amp;&amp; j.problemStatement.trim() ? j.problemStatement.trim().split(/\s+/).length : 0;
+if (w &lt; 25 || w &gt; 45) e.push(`statement ${w}w (need 25-45)`);
+const badHmw = (q) =&gt; /\b(dropdowns?|modals?|popups?|chatbots?)\b/i.test(q) || /\bAI\b/.test(q);
+if (hmws.length &lt; 3 || hmws.length &gt; 5 || hmws.some(badHmw)) e.push('fix HMWs');
+if (e.length) console.log('FAIL: ' + e.join(', '));
+else {
+  const score = (s) =&gt; (s.severity * s.frequency) / s.effortDays;
+  const top = [...stages].sort((a, b) =&gt; score(b) - score(a))[0];
+  const note = stages.some((s) =&gt; s.avgEmotion &lt;= -1) ? '' : ' (note: no stage &lt;= -1; double-check this is not a guessed happy path)';
+  console.log(`PASS · Top: ${top.name}${note}`);
+}</code></pre>
+<p><strong>Done when:</strong> <code>node check-journey.mjs</code> prints <code>PASS</code>, your picked stage matches the top bottleneck (or you wrote why you deferred it), and a classmate reads your problem statement and points to the failing stage.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>In your session notes, when did classmates pause longest or nearly quit? If you hid stage names, could a classmate read your problem statement and point straight there without seeing any widget name?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Split the task from trigger to finish, keeping off-screen steps like texting or email in the timeline. Turn notes per stage into a real quote and friction numbers. Whenever a UI widget enters a prompt, ask "why does the user need that?" and rewrite around their goal.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Put 4 to 7 stages in <code>stages</code>. Fill <code>name</code> and set <code>avgEmotion</code> from <code>-2</code> to <code>+2</code>. For a real bottleneck, at least one stage has <code>avgEmotion</code> at <code>-1</code> or lower. Put median seconds in <code>medianSec</code>, stuck count in <code>stuck</code>, and a real quote of at least 8 characters in <code>quote</code>. Set <code>severity</code> from 1 to 4. Set <code>frequency</code> to 0 or higher and <code>effortDays</code> above 0. Keep <code>problemStatement</code> at 25 to 45 words. For <code>hmws</code>: write 3 to 5 prompts starting with "How might we..." and avoid <code>dropdown</code>, <code>modal</code>, <code>popup</code>, <code>chatbot</code>, and <code>AI</code>.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><pre><code class="language-json">{
+  "stages": [
+    { "name": "1. Trigger", "avgEmotion": 1.0, "medianSec": 20, "stuck": 0, "quote": "P1: I opened the library link from chat before class.", "severity": 1, "frequency": 0, "effortDays": 2.0 },
+    { "name": "2. Find slot", "avgEmotion": -0.8, "medianSec": 115, "stuck": 5, "quote": "P3: I opened eight rooms just to find one free slot.", "severity": 4, "frequency": 5, "effortDays": 3.0 },
+    { "name": "3. Enter 4 IDs", "avgEmotion": -1.5, "medianSec": 95, "stuck": 4, "quote": "P2: I typed four IDs twice and it cleared every field.", "severity": 4, "frequency": 4, "effortDays": 1.5 },
+    { "name": "4. Confirm", "avgEmotion": -0.5, "medianSec": 45, "stuck": 2, "quote": "P4: The screen was vague so I checked spam twice.", "severity": 2, "frequency": 2, "effortDays": 1.0 },
+    { "name": "5. Check-in", "avgEmotion": 1.0, "medianSec": 30, "stuck": 0, "quote": "P5: Once I had the code, key pickup took 30 seconds.", "severity": 1, "frequency": 0, "effortDays": 2.0 }
+  ],
+  "problemStatement": "Group leaders booking a library room need to enter four teammate IDs reliably, because one formatting mistake clears every field (4 of 5 sessions), causing 2 of 5 students to quit.",
+  "hmws": [
+    "How might we let a group confirm four members without losing work on one typo?",
+    "How might we let teammates join a room booking themselves instead of typing four IDs by hand?",
+    "How might we preserve valid entries and highlight only the one ID that needs fixing?"
+  ]
+}</code></pre><p>This reuses the lesson's five sessions. Save as <code>journey.json</code> and run <code>node check-journey.mjs</code>; the terminal prints <code>PASS · Top: 3. Enter 4 IDs</code> with no warnings.</p></details>
+<p><strong>Now break it on purpose:</strong> open your passing <code>journey.json</code>, insert <code>modal</code> into one prompt inside <code>hmws</code>, save, and run <code>node check-journey.mjs</code>. Your terminal prints <code>FAIL: fix HMWs</code> because a widget sneaked in. Delete <code>modal</code> and re-run to bring <code>PASS</code> back.</p>
+
+<details><summary>Numbers for the curious</summary>
+<p><strong>Emotion curve across five stages:</strong></p>
+<div class="out">Stage              Reached  AvgEmotion   MedianTime   Stuck   Dropped
+1. Trigger            5/5        +1.0          20s     0/5       0/5
+2. Find slot          5/5        -0.8         115s     5/5       1/5
+3. Enter 4 IDs        4/5        -1.5          95s     4/5       2/5
+4. Confirm            2/5        -0.5          45s     2/5       0/5
+5. Check-in           2/5        +1.0          30s     0/5       0/5
+---
+Emotional trough : Stage 3 (Enter 4 IDs) at -1.5
+Total median time: 305s (5.1 min)
+Completion rate  : 2/5 (40%)</div>
+<p><strong>Priority ranking and HMW check:</strong></p>
+<div class="out">Rank  ID  Score  S x F / Days   Candidate
+#1    P1  10.67  4 x 4 / 1.5    Stage 3: form clears all 4 IDs on 1 error
+#2    P2   6.67  4 x 5 / 3.0    Stage 2: no time-slot filter across rooms
+#3    P3   4.00  2 x 2 / 1.0    Stage 4: vague receipt, no shareable code
+#4    P4   0.00  1 x 0 / 2.0    Cards: polish hover shadow &amp; dark theme
+---
+[Too broad: no specific pain] How might we make room booking better?
+[Too narrow: bakes in a solution] How might we add an AI chatbot and regex tooltip for student IDs?
+[Well-scoped: specific and open] How might we let a group confirm four members without losing work on one typo?</div>
+<p><strong>Stage 3 form contrast:</strong></p>
+<div class="out">Before error text  #d98282 on #ffffff   2.81:1  Below AA (&lt; 4.5:1)
+After error text   #8c1d18 on #fdf2f2   8.32:1  Meets AA
+After body text    #1d2320 on #ffffff  15.99:1  Meets AA
+After primary btn  #ffffff on #0f6e56   6.20:1  Meets AA</div>
+</details>
+
+<h3>Questions you will hear at work</h3>
+<ul>
+  <li><strong>"Why spend two hours mapping when we already know what to code?"</strong> Building the wrong feature can cost a week or more. Five short sessions expose off-screen friction before anyone writes CSS.</li>
+  <li><strong>"How is a journey map different from a user flow?"</strong> A journey map tracks user emotion across time and channels to choose <em>what problem to solve</em>. A user flow (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong">3.2</a>) maps screens and error branches once you know <em>what to build</em>.</li>
+  <li><strong>"We found six pain points. Why only fix one?"</strong> Fixing six at once splits capacity and hides which change raised completion when you re-test (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-2-phan-tich">10.2</a>).</li>
+</ul>
+<p><strong>English phrase for standup or review:</strong> <em>"Our journey map shows 4 of 5 users stuck at step three with the steepest drop-off. Can we lock that as our single problem statement for this sprint and park the card polish?"</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">journey map</span><span class="v">A journey map is a timeline of stages, actions, emotions, and pain points for one persona finishing one job.</span></div>
+  <div class="kv"><span class="k">touchpoint</span><span class="v">A touchpoint is any interaction with your product or process, including email, chat, or a front desk.</span></div>
+  <div class="kv"><span class="k">emotion curve</span><span class="v">An emotion curve tracks user confidence or frustration per stage, typically scored from -2 to +2.</span></div>
+  <div class="kv"><span class="k">emotional trough</span><span class="v">The emotional trough is the lowest point on the curve, where trust breaks or abandonment spikes.</span></div>
+  <div class="kv"><span class="k">problem statement</span><span class="v">A problem statement is 1 to 2 sentences naming user, goal, observed barrier, and measurable harm.</span></div>
+  <div class="kv"><span class="k">How Might We (HMW)</span><span class="v">An HMW prompt is an open question turning a problem into ideation without naming a UI widget.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>A journey map adds time and emotion to personas and JTBD, exposing bottlenecks single-screen reviews miss.</li>
+  <li>Keep it compact with 4 to 7 stages, 5 lanes, and at least 1 real quote per stage.</li>
+  <li>Lock one problem statement of 1 to 2 sentences (25 to 45 words). Then write 3 to 5 open HMWs without widget names and pick one problem with <code>(Severity × Frequency) / Effort</code> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-1-nghien-cuu">12.1</a>).</li>
+</ul>
+<a class="link-card" href="https://www.nngroup.com/" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Nielsen Norman Group (nngroup.com)</span><span class="lc-sub">Journey Mapping 101, problem statements, and HMW guides</span></span>
+</a>
+<a class="link-card" href="https://designsprintkit.withgoogle.com/" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">Google Design Sprint Kit (designsprintkit.withgoogle.com)</span><span class="lc-sub">Journey mapping, HMW framing (plus W3C WAI w3.org/WAI &amp; Figma Help help.figma.com)</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 3.2: User flows and task flows</span><span class="lc-sub">Turn your chosen problem into screens and error branches</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

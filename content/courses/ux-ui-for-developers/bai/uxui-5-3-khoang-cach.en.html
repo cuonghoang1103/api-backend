@@ -1,0 +1,236 @@
+<span class="eyebrow">Chapter 5 · Lesson 5.3</span>
+<h2>Spacing, grids and layout</h2>
+<p class="lead">After this lesson you pick margins, padding and gaps from an 8-step 4/8 scale instead of guessing pixels, group items with whitespace instead of borders, use a 12-column grid, and audit spacing in DevTools. Messy developer UIs usually come from uneven spacing that makes eyes guess what belongs together.</p>
+
+<h3>Why a working screen still looks messy</h3>
+<p>Picture a class-project settings screen. Every input saves and nothing overlaps, yet it still feels cramped. In the CSS, label-to-input and field-to-field gaps are both <code>12px</code>. Card padding is <code>10px</code>, card gap is <code>19px</code>, and the break between sections is only <code>16px</code>. Because space above "Email" equals space below it, the label floats between two inputs.</p>
+<p>Clean layout comes from a short set of spatial rules. You already know the box model, Flexbox and Grid syntax from <a href="/courses/web-foundations/learn?lessonSlug=wf-3-2-box-model">Web Foundations Ch. 3</a>. Here you learn to pick the numbers using the <strong>4/8 spacing scale</strong>, <strong>Gestalt proximity</strong> and the <strong>12-column grid</strong>.</p>
+
+<h3>Step 1: The 4/8 spacing scale, and why those numbers</h3>
+<p>Picking gaps by feel like <code>10px</code> or <code>19px</code> fills CSS with twenty near-identical values. Picking from eight standard sizes keeps the team using the same numbers across screens. From <a href="/courses/tailwind-css/learn?lessonSlug=tw-1-1-nhan-bon">Tailwind CSS 1.1</a> and <a href="/courses/tailwind-css/learn?lessonSlug=tw-1-2-thang-het">1.2</a>, you know default steps multiply by <code>4px</code>. Design teams pick 4/8 for three reasons:</p>
+<ul>
+  <li><strong>Sharp scaling:</strong> Display scaling (DPR) is physical pixels per CSS px. Multiples of <code>4px</code> land on whole physical pixels at <code>1.25x</code>, <code>1.5x</code>, <code>2x</code> and <code>3x</code>. Values like <code>10px</code> split at <code>1.25x</code>, and <code>13px</code> splits at both <code>1.25x</code> and <code>1.5x</code>.</li>
+  <li><strong>Visible steps:</strong> Moving <code>13px</code> to <code>15px</code> (+15%) looks like a misalignment. The eight steps below jump 33% to 100% each time, so every level reads clearly.</li>
+  <li><strong>Eight shared tokens:</strong> A token is a named variable for a design value, like <code>--space-4</code>. The scale uses <code>4px</code> steps for tight gaps (<code>4–16px</code>) and <code>8px</code> or <code>16px</code> steps for larger regions (<code>24–64px</code>).</li>
+</ul>
+<pre><code class="language-css">:root {
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+}</code></pre>
+<p>When comparing with Tailwind, note that Tailwind <code>-6</code> is <code>24px</code>, whereas our <code>--space-6</code> is <code>32px</code>. Full token architecture lives in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a> and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">Lesson 6.2</a>. Alongside the tiers in Step 2, two handy defaults are <code>12px</code> for input padding and <code>16px</code> for mobile page margins.</p>
+
+<h3>Step 2: Whitespace groups content (Gestalt proximity)</h3>
+<p>Even on a 4/8 scale, equal gaps ruin clarity. Gestalt's <strong>Law of Proximity</strong> says eyes group nearby items and separate distant ones before reading. Think of people chatting at a café: you tell who shares a table by who sits closest together, without anyone drawing chalk circles on the floor.</p>
+<p>In CSS, follow one rule: <strong>inner spacing must be smaller than outer spacing</strong>. Keep field gaps at least <code>2</code> times label gaps. Keep section gaps at least <code>1.5–2</code> times field gaps, and card padding greater than or equal to inner gaps.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">4–8px</span><span class="lz-t">Tight pair</span><span class="lz-d">One unit: label + input, icon + text, title + date.</span></div>
+<div class="lz-layer"><span class="lz-k">16px</span><span class="lz-t">Sibling items</span><span class="lz-d">Same group: form fields, list rows, mobile cards.</span></div>
+<div class="lz-layer"><span class="lz-k">24–32px</span><span class="lz-t">Container &amp; group</span><span class="lz-d">Card padding, grid gutters, gap between form groups.</span></div>
+<div class="lz-layer"><span class="lz-k">48–64px</span><span class="lz-t">Page section</span><span class="lz-d">Break between topics, replacing heavy dividers.</span></div>
+</div>
+<pre><code class="language-css">/* BEFORE: flat gaps, off-scale values, nested border */
+.form-bad { display: flex; flex-direction: column; gap: 12px; }
+.field-bad { display: flex; flex-direction: column; gap: 12px; }
+.section-bad { margin-top: 16px; border: 1px solid #d0d5dd; padding: 10px; }
+.cards-bad { display: grid; gap: 19px; }
+/* AFTER: 4/8 scale + inner &lt; outer, border removed */
+.form-good { display: flex; flex-direction: column; gap: var(--space-4); }
+.field-good { display: flex; flex-direction: column; gap: var(--space-1); }
+.section-good { margin-top: var(--space-7); border: 0; padding: 0; }
+.card-good { padding: var(--space-5); }
+.cards-good { display: grid; gap: var(--space-5); }</code></pre>
+<p>Comparing both versions shows the shift. The original breaks 4px with <code>10px</code> padding and <code>19px</code> card gaps, leaving <code>1.0x</code> field-to-label and <code>1.3x</code> section-to-field. The fixed CSS has zero off-scale numbers, lifts field-to-label to <code>4.0x</code> and section-to-field to <code>3.0x</code>, and keeps card padding wider than inner gaps.</p>
+<p><strong>Now break it on purpose:</strong> Open the worked example below and set the <code>gap</code> of <code>.field</code> to <code>var(--space-4)</code> like <code>.form</code>. Space above and below each label hits <code>16px</code> (<code>1.0x</code>), floating labels between inputs. Restore <code>var(--space-1)</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: equal spacing everywhere.</strong> Setting <code>gap: 12px</code> on every flex column spaces labels, fields and sections identically. Squint at the page: if everything blurs into a flat block, tighten inner pairs to <code>4–8px</code> and push section breaks to <code>48–64px</code>.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap: boxes inside boxes.</strong> Wrapping every group in a bordered box inside a card adds noise and steals width on a <code>390px</code> phone. Delete inner borders first, widen whitespace to <code>24–48px</code>, and add a <code>1px</code> divider only if groups still merge.</p></div>
+
+<h3>Step 3: The 12-column grid and how it collapses</h3>
+<p>A <strong>column grid</strong> aligns headings, cards and sidebars using fluid <strong>columns</strong> (<code>1fr</code>), fixed <strong>gutters</strong> and outer <strong>margins</strong> inside a <code>max-width</code> container of <code>1120–1280px</code>. On phones, gutters and margins are both <code>16px</code>. On desktop, gutters are <code>24px</code> and outer margins sit at <code>24–32px</code>.</p>
+<p>Why <strong>12 columns</strong> instead of 10? Like a dozen eggs, 12 splits evenly into one, two, three, four or six parts with none left over, plus splits like <code>8 + 4</code> or <code>7 + 5</code>. A 10-column grid leaves orphan columns for three, four or six cards. Collapse tracks as screens narrow to <strong>12</strong> desktop, <strong>8</strong> tablet and <strong>4</strong> mobile (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Web Foundations 3.4</a> and <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive">3.5</a>). In Figma, use <strong>Layout guide</strong> (formerly Layout grid) set to Columns.</p>
+<pre><code class="language-css">.page-grid {
+  box-sizing: border-box; max-width: 1248px; margin-inline: auto; padding-inline: var(--space-4);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4);
+}
+.card-col, .main-col, .side-col { grid-column: 1 / -1; }
+@media (min-width: 768px) {
+  .page-grid { padding-inline: var(--space-5); grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .card-col { grid-column: span 4; }
+}
+@media (min-width: 1024px) {
+  .page-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-5); }
+  .card-col { grid-column: span 4; } .main-col { grid-column: span 8; } .side-col { grid-column: span 4; }
+}</code></pre>
+<p>In a <code>1200px</code> desktop inner grid, each column is <code>78px</code> and each 4-column card is <code>384px</code>. On a <code>720px</code> tablet inner grid, each column is <code>76px</code>. On a <code>390px</code> phone (<code>358px</code> inner), each column is <code>77.5px</code>, and <code>minmax(0, 1fr)</code> keeps tracks fluid without wide children blowing out a column (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations 3.3</a>).</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: stretching prose across all 12 columns.</strong> Full-width text on a <code>1200px</code> grid exceeds 140 characters per line so eyes lose their place. Like narrow newspaper columns, keep lines within <code>45–75</code> characters (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">Lesson 5.1</a>) with <code>max-width: 65ch</code> or 6 columns (<code>588px</code>).</p></div>
+
+<h3>Step 4: Choosing the right layout pattern</h3>
+<p>Use the 12-column grid for page regions, not text-sized rows like navbars (<a href="/courses/tailwind-css/learn?lessonSlug=tw-1-4-bo-cuc">Tailwind CSS 1.4</a> measured Flex far outnumbering Grid inside components):</p>
+<table>
+<thead><tr><th>Content</th><th>Pattern</th><th>Starting numbers</th></tr></thead>
+<tbody>
+<tr><td>Docs, article, settings</td><td>Centered column</td><td><code>max-width: 65ch</code> (px width varies by font and size), margin <code>16–24px</code></td></tr>
+<tr><td>Landing, mixed dashboard</td><td>12-column grid</td><td><code>max-width: 1200–1280px</code>, 12/8/4 cols, gutter <code>16–24px</code></td></tr>
+<tr><td>Uniform card catalog</td><td>Grid <code>auto-fit</code></td><td><code>minmax(min(100%, 280px), 1fr)</code>, gap <code>16–24px</code></td></tr>
+<tr><td>App with persistent nav</td><td>Sidebar + main</td><td>Sidebar <code>220–260px</code>, main <code>minmax(0, 1fr)</code>, gap <code>24px</code></td></tr>
+<tr><td>Navbar, toolbar, buttons</td><td>Flexbox wrap</td><td><code>gap: 8–16px</code>, button height at least <code>44px</code></td></tr>
+</tbody>
+</table>
+<p>For touch accuracy, <strong>WCAG 2.2 SC 2.5.8 (Target Size Minimum, AA)</strong> requires targets of at least <code>24×24</code> CSS px. Smaller targets must be spaced so a <code>24px</code>-diameter circle centered on each does not intersect another target or another undersized target's circle, aside from exceptions like inline links and browser-default controls. Apple HIG advises <code>44×44pt</code>. Material advises <code>48×48dp</code> and &ge; <code>8dp</code> gaps (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Lesson 7.2</a>). Next: <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-4-phan-cap">5.4</a> (hierarchy) and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-2-mobile-first">8.2</a> (mobile).</p>
+
+<h3>Try it live: spacing, proximity and the 12-column grid</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-5-3-khoang-cach.html?lang=en" target="_blank" rel="noopener">Open interactive lab: Spacing, grids and layout</a></span>
+    <span class="lc-sub">Tune gaps, inspect live ratios and DPR pixels, compare 10 vs 12 columns, and solve the challenge.</span>
+    <ul>
+      <li>Toggle <strong>Broken (flat gaps)</strong> vs <strong>Fixed (4/8 scale)</strong>: watch field/label jump from <code>1.0x</code> to <code>4.0x</code>.</li>
+      <li>Drag <strong>Card padding</strong> to <code>13px</code>: see the 4/8 check fail and fractional pixels appear at <code>1.25x</code> and <code>1.5x</code>.</li>
+      <li>In <strong>2. 12-column grid</strong>, compare <code>10 cols</code> vs <code>12 cols</code> for 3 cards to see the orphan column vanish.</li>
+      <li>Beat <strong>Challenge: fix this broken settings screen</strong> at the bottom with <code>5 / 5</code> without opening the hint.</li>
+    </ul>
+  </span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (30 minutes): audit and fix a cramped screen</strong></p>
+<p>When done, your settings page will breathe cleanly with every label anchored to its input, three cards dividing desktop evenly before stacking on phones, and DevTools reporting zero off-scale gaps.</p>
+<ol>
+  <li>Open a project screen or build <code>settings.html</code> with a header, two form sections (four fields and a save button) and three cards.</li>
+  <li>Declare <code>--space-1</code> to <code>--space-8</code> in <code>:root</code>, reset browser defaults on <code>body</code>, <code>h1–h3</code>, <code>p</code>, <code>ul</code>, <code>button</code>, <code>input</code>, then replace every gap with tokens.</li>
+  <li>Fill label gap, field gap, card padding and section break so inner gaps stay smaller than outer gaps, remove nested section borders, and keep inputs and buttons tall enough to tap.</li>
+  <li>Place the three cards on a CSS Grid with <code>minmax(0, 1fr)</code>. Use a media query so they split 12 desktop columns evenly and stack on phones.</li>
+</ol>
+<p>Fill in this CSS template:</p>
+<pre><code class="language-css">:root { --space-1: ___; --space-2: ___; --space-3: ___; --space-4: ___;
+  --space-5: ___; --space-6: ___; --space-7: ___; --space-8: ___; }
+body, h1, h2, h3, p, ul, label, input, button { margin: ___; padding: ___; }
+.field, .form { display: flex; flex-direction: column; }
+.field { gap: ___; } .form { gap: ___; }
+.sec + .sec { margin-top: ___; border: ___; } .card { padding: ___; }
+.grid { display: grid; grid-template-columns: ___; gap: ___; }
+input, button { min-height: ___; padding: ___ ___; }
+@media (min-width: ___) {
+  .grid { grid-template-columns: ___; gap: ___; } .card { grid-column: ___; }
+}</code></pre>
+<p>Then check the Grid overlay in DevTools <strong>Layout</strong> at <code>390px</code> and <code>1280px</code>, and run this in Console:</p>
+<pre><code class="language-js">(() =&gt; {
+  const ps = ['paddingTop','paddingRight','paddingBottom','paddingLeft','marginTop','marginRight','marginBottom','marginLeft','rowGap','columnGap'];
+  const bad = [...document.querySelectorAll('body *')].flatMap((el) =&gt;
+    ps.map((p) =&gt; Math.round(parseFloat(getComputedStyle(el)[p]) || 0)).filter((v) =&gt; v &gt; 0 &amp;&amp; v % 4 !== 0));
+  console.log('off-scale:', bad.length, 'no-overflow:', document.documentElement.scrollWidth &lt;= innerWidth);
+})();</code></pre>
+<p><strong>Done when:</strong> Console logs <code>off-scale: 0</code> and <code>no-overflow: true</code> at <code>390px</code> and <code>1280px</code>, field gap is at least <code>2x</code> label gap, controls are at least <code>44px</code> tall, and the three cards divide desktop evenly with no nested section border.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>You replaced your gaps with tokens, yet Console still flags off-scale values. Where could those odd numbers come from? Between label gap, field gap and section break, which should be tightest and which widest? To make three cards split the desktop grid evenly, how much of the row should each span?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Clear browser default margins and padding on text tags, lists, inputs and buttons before applying scale tokens. Pick the smallest step for label-to-input, jump up for field gaps, and go wider again for card padding and section breaks, dropping the inner section border. Start mobile cards as one fluid column, switch to a multi-column grid on wide screens to split three cards evenly, and set a minimum height on inputs and buttons.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The eight <code>:root</code> tokens are <code>4px</code>, <code>8px</code>, <code>12px</code>, <code>16px</code>, <code>24px</code>, <code>32px</code>, <code>48px</code> and <code>64px</code>. Browser defaults like <code>padding: 1px 6px</code> on buttons are a common cause of <code>off-scale</code> errors, so reset <code>margin: 0; padding: 0;</code>. Set <code>.field { gap: var(--space-1); }</code>, <code>.form { gap: var(--space-4); }</code>, <code>.sec + .sec { margin-top: var(--space-7); border: 0; }</code>, <code>.card { padding: var(--space-5); }</code> and <code>input, button { min-height: 44px; padding: var(--space-2) var(--space-3); }</code>. On mobile use <code>minmax(0, 1fr)</code>, <code>gap: var(--space-4)</code> and page margin <code>padding-inline: var(--space-4)</code>. Inside <code>@media (min-width: 1024px)</code>, switch to <code>repeat(12, minmax(0, 1fr))</code>, <code>gap: var(--space-5)</code> and <code>.card { grid-column: span 4; }</code>.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="en"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;title&gt;Settings&lt;/title&gt;
+&lt;style&gt;
+:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px}
+*{box-sizing:border-box}body,h1,h2,h3,p,ul,form,label,input,button{margin:0;padding:0}
+body{font:16px/1.5 system-ui,sans-serif}.page{max-width:1248px;margin-inline:auto;padding:var(--space-5) var(--space-4)}
+header{margin-bottom:var(--space-6)}h1,h3{margin-bottom:var(--space-2)}h2{margin-bottom:var(--space-4)}
+.sec+.sec,form+.sec{margin-top:var(--space-7);border:0}.form,.field{display:flex;flex-direction:column}
+.form{gap:var(--space-4);max-width:65ch}.field{gap:var(--space-1)}
+input,button{min-height:44px;padding:var(--space-2) var(--space-3);font:inherit;border-radius:8px}
+input{width:100%;border:1px solid #cbd5e1}button{align-self:flex-start;padding-inline:var(--space-5);border:0;background:#1d4ed8;color:#fff}
+.status{margin-top:var(--space-3)}.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+.card{padding:var(--space-5);border:1px solid #cbd5e1;border-radius:8px}
+@media(min-width:1024px){.page{padding-inline:var(--space-5)}.grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--space-5)}.card{grid-column:span 4}}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class="page"&gt;
+&lt;header&gt;&lt;h1&gt;Settings&lt;/h1&gt;&lt;p&gt;Manage profile.&lt;/p&gt;&lt;/header&gt;
+&lt;form id="f"&gt;
+&lt;section class="sec"&gt;&lt;h2&gt;Profile&lt;/h2&gt;&lt;div class="form"&gt;
+&lt;label class="field"&gt;Name&lt;input value="Minh"&gt;&lt;/label&gt;
+&lt;label class="field"&gt;Email&lt;input value="a@edu.vn"&gt;&lt;/label&gt;
+&lt;/div&gt;&lt;/section&gt;
+&lt;section class="sec"&gt;&lt;h2&gt;Contact&lt;/h2&gt;&lt;div class="form"&gt;
+&lt;label class="field"&gt;Phone&lt;input value="0901234567"&gt;&lt;/label&gt;
+&lt;label class="field"&gt;Zone&lt;input value="UTC+7"&gt;&lt;/label&gt;
+&lt;button type="submit"&gt;Save&lt;/button&gt;&lt;/div&gt;&lt;p id="m" class="status" role="status"&gt;&lt;/p&gt;&lt;/section&gt;
+&lt;/form&gt;
+&lt;section class="sec"&gt;&lt;h2&gt;Plan&lt;/h2&gt;&lt;div class="grid"&gt;
+&lt;article class="card"&gt;&lt;h3&gt;Starter&lt;/h3&gt;&lt;p&gt;Lessons and labs.&lt;/p&gt;&lt;/article&gt;
+&lt;article class="card"&gt;&lt;h3&gt;Pro&lt;/h3&gt;&lt;p&gt;Weekly feedback.&lt;/p&gt;&lt;/article&gt;
+&lt;article class="card"&gt;&lt;h3&gt;Team&lt;/h3&gt;&lt;p&gt;Shared progress.&lt;/p&gt;&lt;/article&gt;
+&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;
+&lt;script&gt;document.getElementById('f').onsubmit=(e)=&gt;{e.preventDefault();document.getElementById('m').textContent='Settings saved.'}&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre><p>Every gap divides by 4 and defaults are 0, so in DevTools device mode (overlay scrollbars) Console logs <code>off-scale: 0</code>, field-to-label is <code>4x</code>, controls are <code>44px</code> tall, and Save shows a status message.</p></details>
+
+<details><summary>Numbers for the curious</summary>
+<p>4/8 scale steps (with Tailwind suffixes) versus ad-hoc values at <code>1.25x</code> and <code>1.5x</code> DPR:</p>
+<div class="out">4/8 px  TW   Jump   @1.25x  @1.5x  Whole px
+   4px  -1   base       5px     6px  yes
+   8px  -2   +100%     10px    12px  yes
+  12px  -3   +50%      15px    18px  yes
+  16px  -4   +33%      20px    24px  yes
+  24px  -6   +50%      30px    36px  yes
+  32px  -8   +33%      40px    48px  yes
+  48px  -12  +50%      60px    72px  yes
+  64px  -16  +33%      80px    96px  yes
+Ad-hoc  Jump   @1.25x   @1.5x  Whole px
+   5px  -        6.25px   7.5px  no
+  10px  +100%    12.5px    15px  no
+  13px  +30%    16.25px  19.5px  no
+  15px  +15%    18.75px  22.5px  no</div>
+<p>Before and after spacing audit on the settings screen:</p>
+<div class="out">Before | off-4px: pad=10px, card-gap=19px | field/label 1.0x (missed) | section/field 1.3x (missed) | pad &gt;= field (missed)
+After  | off-4px: none | field/label 4.0x (met) | section/field 3.0x (met) | pad &gt;= field (met)</div>
+<p>Responsive column widths across viewports and 12-column versus 10-column card splits:</p>
+<div class="out">Screen   Inner   Cols  Gutter  1-col   Half
+Desktop  1200px    12    24px    78px  588px
+Tablet    720px     8    16px    76px  352px
+Mobile    358px     4    16px  77.5px  171px
+Desktop spans: 4x3=282px | 3x4=384px | 8+4=792+384px
+2 cards: 12-col=6 cols  | 10-col=5 cols
+3 cards: 12-col=4 cols  | 10-col=uneven (+1)
+4 cards: 12-col=3 cols  | 10-col=uneven (+2)
+6 cards: 12-col=2 cols  | 10-col=uneven (+4)</div>
+</details>
+
+<h3>Questions you will hear at work</h3>
+<ul>
+  <li><strong>Designer: "Figma has 14px padding, why 16px?"</strong> Explain that <code>16px</code> matches the shared <code>--space-4</code> token on the 4/8 scale and renders cleanly at <code>1.25x</code>, then confirm whether <code>14px</code> was an intentional optical tweak.</li>
+  <li><strong>Interviewer: "Should every element sit on the 12-column grid?"</strong> No. The grid aligns page regions, while Flexbox with 4/8 gaps fits text-sized navbars and button rows.</li>
+  <li><strong>Senior dev: "This dashboard feels dense, what do we cut?"</strong> Drop nested borders, widen outer gaps relative to inner gaps, and cap wide text lines before cutting data.</li>
+</ul>
+<p><strong>Work phrase for PRs:</strong> <em>"I aligned the spacing to our 4/8 scale (4px label-to-input, 16px between fields, 48px between sections) and removed the nested card border so grouping reads cleanly from whitespace."</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">4/8 spacing scale</span><span class="v">Tokens using 4px micro and 8px macro steps.</span></div>
+  <div class="kv"><span class="k">Gestalt proximity</span><span class="v">Eyes group nearby items and separate distant ones.</span></div>
+  <div class="kv"><span class="k">whitespace</span><span class="v">Intentional empty space creating structure and clarity.</span></div>
+  <div class="kv"><span class="k">column grid</span><span class="v">Vertical tracks (12, 8 or 4) aligning page regions.</span></div>
+  <div class="kv"><span class="k">gutter</span><span class="v">Fixed gap between grid columns, usually 16–24px.</span></div>
+  <div class="kv"><span class="k">page margin</span><span class="v">Outer space between viewport edge and grid container.</span></div>
+  <div class="kv"><span class="k">touch target</span><span class="v">Clickable area sized and spaced to prevent mis-taps.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Use the eight-step 4/8 scale from <code>4px</code> to <code>64px</code> for visible jumps and exact <code>1.25x</code> and <code>1.5x</code> pixels.</li>
+  <li>Keep inner gaps smaller than outer gaps (field &ge; <code>2x</code> label, section &ge; <code>1.5x</code> field) and drop nested borders first.</li>
+  <li>Use a 12/8/4 grid with fixed <code>16–24px</code> gutters because 12 divides by 2, 3, 4 and 6. Cap prose near <code>65ch</code>.</li>
+  <li>Pick Flexbox for bars, Grid for pages, and verify spacing in DevTools.</li>
+</ul>
+
+<h3>Sources and related lessons</h3>
+<ul>
+  <li><strong>Material Design 3</strong> (m3.material.io): Understanding layout and spacing.</li>
+  <li><strong>Nielsen Norman Group</strong> (nngroup.com): Proximity Principle in Visual Design.</li>
+  <li><strong>MDN Web Docs</strong> (developer.mozilla.org): CSS Grid Layout and Box Alignment.</li>
+  <li><strong>Figma Help</strong> (help.figma.com): Layout guides (formerly Layout grids).</li>
+  <li><strong>W3C</strong> (w3.org): WCAG 2.2 SC 2.5.8 Target Size.</li>
+</ul>
+<a class="link-card lien-ket-cheo" href="/courses/tailwind-css/learn?lessonSlug=tw-1-1-nhan-bon" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Tailwind CSS 1.1: Every spacing value is times 4px</span><span class="lc-sub">How Tailwind encodes the 4px unit</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-4-phan-cap" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 5.4: Visual hierarchy and composition</span><span class="lc-sub">Pairing spacing with size, weight and colour</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

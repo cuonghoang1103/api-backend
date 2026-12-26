@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9.3 — Thiết kế form: nhãn, kiểm tra, kiểu ô nhập</title>
+<meta name="tieu-de-en" content="9.3 — Form design: labels, validation, input types">
+<meta name="tieu-de-vi" content="9.3 — Thiết kế form: nhãn, kiểm tra, kiểu ô nhập">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  :root{--vien-dat:#767676;--vien-yeu:#d1d5db;--ph-yeu:#9ca3af;--kb-nen:#eeede6;--kb-phim:#ffffff}
+  @media (prefers-color-scheme:dark){:root{--vien-dat:#9aa6a1;--vien-yeu:#333c3f;--ph-yeu:#5c666b;--kb-nen:#262e31;--kb-phim:#1c2225}}
+  .mo-dau{margin-bottom:var(--s4)}
+  .thanh-mau{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;padding-bottom:var(--s4);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+  .thanh-mau .nhom-nut{display:flex;flex-wrap:wrap;gap:var(--s2)}
+  .thanh-mau .diem-nhanh{margin-left:auto;font-size:var(--c1);color:var(--phu)}
+  .luoi-tuy-chon{display:grid;gap:var(--s3) var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));align-items:start;padding-bottom:var(--s4);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+  .nhom-chon{display:grid;gap:var(--s1);align-content:start}
+  .nhom-chon label{font-size:var(--c1);font-weight:600;color:var(--chu)}
+  .nhom-chon select{width:100%}
+  .ban-lam{display:grid;gap:var(--s6);grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:start}
+  @media (max-width:820px){.ban-lam{grid-template-columns:minmax(0,1fr);gap:var(--s5)}.cot-do{border-top:1px solid var(--ke);padding-top:var(--s5)}}
+  @media (min-width:821px){.cot-do{border-left:1px solid var(--ke);padding-left:var(--s5)}}
+  .khung-form-dt{width:100%;max-width:390px}
+  .buoc-dau{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);margin-bottom:var(--s4)}
+  .buoc-tieu{font-size:var(--c3);font-weight:620;margin:0}
+  .buoc-so{font-size:var(--c1);color:var(--phu)}
+  .tien-do{height:4px;background:var(--ke);border-radius:99px;overflow:hidden;margin-bottom:var(--s4)}
+  .tien-do i{display:block;height:100%;background:var(--nhan);width:50%;transition:width .2s ease}
+  .truong{display:flex;flex-direction:column;gap:6px;margin-bottom:20px;max-width:390px}
+  .truong label{font-size:var(--c1);font-weight:600;color:var(--chu)}
+  .truong input{width:100%;min-height:44px;padding:10px 12px;font-size:16px;border:1px solid var(--vien-dat);border-radius:8px;background:var(--mat);color:var(--chu)}
+  .truong input[aria-invalid="true"]{border:2px solid var(--canh)}
+  .truong .goi-y{font-size:13px;color:var(--phu);margin:0}
+  .truong .loi{font-size:var(--c1);color:var(--canh);margin:0;min-height:1.4em}
+  .xau-form .truong{gap:0;margin-bottom:10px}
+  .xau-form .truong label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .xau-form .truong input{min-height:34px;height:34px;padding:4px 10px;font-size:13px;border-color:var(--vien-yeu)}
+  .xau-form .truong input::placeholder{color:var(--ph-yeu);opacity:1}
+  .xau-form .truong .goi-y{display:none}
+  .hang-hanh-dong{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s3)}
+  .chi-so{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4);padding-bottom:var(--s4);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+  @media (max-width:460px){.chi-so{grid-template-columns:minmax(0,1fr)}}
+  .o-so{display:grid;gap:2px;align-content:start}
+  .o-so .nhan-so{font-size:13px;color:var(--phu)}
+  .o-so .gia-tri{font-size:var(--c3);font-variant-numeric:tabular-nums;font-weight:650}
+  .o-so .ghi-chu{font-size:13px;color:var(--phu)}
+  .dat{color:var(--nhan)}.truot{color:var(--canh)}
+  .kb-vung{padding-top:var(--s1)}
+  .kb-dau{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);margin-bottom:var(--s2)}
+  .kb-tieu{font-size:var(--c1);font-weight:600;margin:0}
+  .kb-chuyen{font-size:13px}
+  .kb-thuoc-tinh{font-family:var(--mono);font-size:12px;color:var(--phu);word-break:break-word;margin:0 0 var(--s2)}
+  .kb-canh-bao{font-size:13px;color:var(--canh);margin:0 0 var(--s2)}
+  .ket-cham{margin-top:var(--s4)}
+  .autofill-bar{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-bottom:var(--s2);min-height:44px}
+  .autofill-chip{min-height:44px;padding:0 var(--s3);font-size:var(--c1);border:1px solid var(--nhan);background:var(--nhan-nen);color:var(--chu);border-radius:8px;font-weight:500}
+  .kb-khung{background:var(--kb-nen);border-radius:8px;padding:var(--s3);display:grid;gap:6px}
+  .kb-hang{display:grid;gap:6px}
+  .kb-phim{min-height:36px;display:grid;place-items:center;border-radius:6px;background:var(--kb-phim);color:var(--chu);font-size:14px;font-weight:500;user-select:none}
+  .kb-phim.nhan{background:var(--nhan-nen);color:var(--chu);font-weight:650}
+  .kb-phim.enter{background:var(--nhan);color:var(--mat);font-weight:600}
+  .thu-thach-luoi{display:grid;gap:var(--s4);margin-bottom:var(--s4)}
+  .cau-hoi{display:grid;gap:var(--s2);padding-bottom:var(--s4);border-bottom:1px solid var(--ke)}
+  .cau-hoi:last-child{border-bottom:0;padding-bottom:0}
+  .cau-hoi label{font-weight:600;color:var(--chu)}
+  .cau-hoi select{max-width:560px;width:100%}
+  .cau-hoi .phan-hoi{font-size:var(--c1);margin:0}
+  .hien-an{display:none}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1>
+  <span data-en>Form design workbench: labels, validation, input types</span>
+  <span data-vi>Bàn thí nghiệm thiết kế form: nhãn, kiểm tra, kiểu ô nhập</span>
+</h1>
+<p class="phu mo-dau">
+  <span data-en>Flip between broken and fixed settings, type into the live form, and inspect real WCAG contrast ratios, premature error counts, mobile height, and virtual keyboards.</span>
+  <span data-vi>Đổi giữa chế độ hỏng và đã sửa, gõ trực tiếp vào form để xem tỉ lệ tương phản WCAG, số lần báo lỗi oan, chiều cao trên điện thoại và bàn phím ảo đổi ngay lập tức.</span>
+</p>
+
+<section class="san" aria-labelledby="tieu-san-1">
+  <h2 id="tieu-san-1" class="hien-an"><span data-en>Interactive form workbench</span><span data-vi>Khu mô phỏng form</span></h2>
+
+  <div class="thanh-mau">
+    <div class="nhom-nut" role="group" aria-label="Preset">
+      <button id="mau-hong" type="button" aria-pressed="true"><span data-en>Broken form</span><span data-vi>Form hỏng</span></button>
+      <button id="mau-sua" type="button" aria-pressed="false"><span data-en>Fixed form</span><span data-vi>Form đã sửa</span></button>
+      <button id="nut-go-thu" type="button"><span data-en>Auto-type email test</span><span data-vi>Gõ thử email tự động</span></button>
+      <button id="nut-dat-lai" type="button"><span data-en>Reset</span><span data-vi>Đặt lại</span></button>
+    </div>
+    <span class="diem-nhanh" id="tom-tat-diem"></span>
+  </div>
+
+  <div class="luoi-tuy-chon">
+    <div class="nhom-chon">
+      <label for="opt-nhan"><span data-en>1. Labels &amp; sizing</span><span data-vi>1. Nhãn &amp; kích thước</span></label>
+      <select id="opt-nhan">
+        <option value="placeholder"></option>
+        <option value="visible"></option>
+      </select>
+    </div>
+    <div class="nhom-chon">
+      <label for="opt-kiem"><span data-en>2. Validation timing</span><span data-vi>2. Thời điểm kiểm tra</span></label>
+      <select id="opt-kiem">
+        <option value="input"></option>
+        <option value="submit"></option>
+        <option value="blur"></option>
+      </select>
+    </div>
+    <div class="nhom-chon">
+      <label for="opt-phim"><span data-en>3. Input types &amp; autofill</span><span data-vi>3. Kiểu ô &amp; tự điền</span></label>
+      <select id="opt-phim">
+        <option value="generic"></option>
+        <option value="semantic"></option>
+      </select>
+    </div>
+    <div class="nhom-chon">
+      <label for="opt-buoc"><span data-en>4. Long form layout</span><span data-vi>4. Bố cục form dài</span></label>
+      <select id="opt-buoc">
+        <option value="all"></option>
+        <option value="steps"></option>
+      </select>
+    </div>
+  </div>
+
+  <div class="ban-lam">
+    <div class="cot-form">
+      <div class="khung-form-dt">
+        <div id="buoc-header" class="hien-an">
+          <div class="buoc-dau">
+            <h3 id="buoc-tieu" class="buoc-tieu" tabindex="-1"></h3>
+            <span id="buoc-so" class="buoc-so so"></span>
+          </div>
+          <div class="tien-do" aria-hidden="true"><i id="thanh-tien-do"></i></div>
+        </div>
+
+        <form id="demo-form" novalidate></form>
+
+        <div id="trang-thai-gui" class="ket hien-an" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="cot-do">
+      <div class="chi-so" id="bang-so-do"></div>
+
+      <div class="kb-vung">
+        <div class="kb-dau">
+          <p class="kb-tieu" id="kb-tieu"></p>
+          <span class="phu so kb-chuyen" id="kb-chuyen"></span>
+        </div>
+        <p class="kb-thuoc-tinh" id="kb-thuoc-tinh"></p>
+        <p class="kb-canh-bao hien-an" id="kb-canh-bao"></p>
+        <div class="autofill-bar" id="autofill-bar"></div>
+        <div class="kb-khung" id="kb-khung" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-thu-thach">
+  <h2 id="tieu-thu-thach">
+    <span data-en>Challenge: fix a 5-defect signup form</span>
+    <span data-vi>Thử thách: sửa 5 lỗi của một form đăng ký</span>
+  </h2>
+  <p class="phu">
+    <span data-en>A teammate opened a pull request for a 10-field event checkout form. Pick the right fix for each defect, then grade your choices.</span>
+    <span data-vi>Một đồng đội gửi pull request cho form thanh toán sự kiện gồm 10 trường. Chọn phương án sửa đúng cho từng lỗi rồi bấm Chấm bài.</span>
+  </p>
+
+  <div class="thu-thach-luoi" id="khung-thu-thach"></div>
+
+  <div class="hang-hanh-dong">
+    <button id="nut-cham" type="button" class="chinh"><span data-en>Check my fixes</span><span data-vi>Chấm bài</span></button>
+    <button id="nut-lam-lai" type="button"><span data-en>Reset challenge</span><span data-vi>Làm lại</span></button>
+  </div>
+  <div id="ket-qua-cham" class="ket ket-cham hien-an" role="status" aria-live="polite"></div>
+</section>
+</main>
+
+<script>
+(() => {
+  const { $, t, khiDoiTieng } = UX;
+
+  const state = {
+    labels: 'placeholder',
+    validation: 'input',
+    inputs: 'generic',
+    layout: 'all',
+    step: 1,
+    focusedId: 'email',
+    prematureErrors: 0,
+    values: { name: '', email: '', phone: '', otp: '', address: '', city: '', card: '', expiry: '' },
+    touched: {},
+    errors: {},
+    submitStatus: null,
+    autoTimer: null,
+  };
+
+  const FIELDS = [
+    {
+      id: 'name', step: 1,
+      en: 'Full name', vi: 'Họ và tên',
+      hintEn: 'As printed on your ticket', hintVi: 'Theo tên in trên vé',
+      phEn: 'Full name', phVi: 'Họ và tên',
+      sample: 'Nguyen Minh Linh',
+      sem: { type: 'text', inputmode: 'text', autocomplete: 'name', enterkeyhint: 'next', kb: 'qwerty' },
+      bad: { type: 'text', inputmode: '', autocomplete: '', enterkeyhint: '', kb: 'qwerty' },
+      validate: (v) => v.trim().length >= 2 ? '' : t('Enter your full name (at least 2 characters).', 'Nhập họ tên của bạn (ít nhất 2 ký tự).'),
+    },
+    {
+      id: 'email', step: 1,
+      en: 'Email', vi: 'Email',
+      hintEn: 'Receipt goes here', hintVi: 'Hoá đơn sẽ gửi tới đây',
+      phEn: 'Email address', phVi: 'Địa chỉ email',
+      sample: 'linh@gmail.com',
+      sem: { type: 'email', inputmode: 'email', autocomplete: 'email', enterkeyhint: 'next', kb: 'email' },
+      bad: { type: 'text', inputmode: '', autocomplete: '', enterkeyhint: '', kb: 'qwerty' },
+      validate: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : t('Enter a valid email like linh@gmail.com.', 'Nhập email hợp lệ, ví dụ linh@gmail.com.'),
+    },
+    {
+      id: 'phone', step: 1,
+      en: 'Phone number', vi: 'Số điện thoại',
+      hintEn: 'Keep leading 0, e.g. 0912 345 678', hintVi: 'Giữ số 0 đầu, ví dụ 0912 345 678',
+      phEn: 'Phone number', phVi: 'Số điện thoại',
+      sample: '0912345678',
+      sem: { type: 'tel', inputmode: 'tel', autocomplete: 'tel', enterkeyhint: 'next', kb: 'tel' },
+      bad: { type: 'text', inputmode: '', autocomplete: '', enterkeyhint: '', kb: 'qwerty' },
+      validate: (v) => /^(\+?\d[\d\s-]{8,13})$/.test(v.trim()) ? '' : t('Enter a valid phone number (9 to 12 digits).', 'Nhập số điện thoại hợp lệ (9 tới 12 chữ số).'),
+    },
+    {
+      id: 'otp', step: 1,
+      en: '6-digit code', vi: 'Mã xác thực 6 số',
+      hintEn: 'Example: 048291 (keeps leading zero)', hintVi: 'Ví dụ: 048291 (giữ nguyên số 0 đầu)',
+      phEn: '6-digit code', phVi: 'Mã 6 chữ số',
+      sample: '048291',
+      sem: { type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', enterkeyhint: 'next', maxlength: '6', kb: 'numeric' },
+      bad: { type: 'number', inputmode: '', autocomplete: '', enterkeyhint: '', kb: 'number' },
+      validate: (v) => /^\d{6}$/.test(v.trim()) ? '' : t('Enter all 6 digits (leading zeros count).', 'Nhập đủ 6 chữ số (tính cả số 0 ở đầu).'),
+    },
+    {
+      id: 'address', step: 2,
+      en: 'Street address', vi: 'Địa chỉ nhận hàng',
+      hintEn: 'House number and street', hintVi: 'Số nhà và tên đường',
+      phEn: 'Street address', phVi: 'Địa chỉ nhận hàng',
+      sample: '128 Nguyen Trai',
+      sem: { type: 'text', inputmode: 'text', autocomplete: 'street-address', enterkeyhint: 'next', kb: 'qwerty' },
+      bad: { type: 'text', inputmode: '', autocomplete: '', enterkeyhint: '', kb: 'qwerty' },
+      validate: (v) => v.trim().length >= 5 ? '' : t('Enter your street address.', 'Nhập địa chỉ nhận hàng của bạn.'),
+    },
+    {
+      id: 'city', step: 2,
+      en: 'City', vi: 'Thành phố',
+      hintEn: 'City or province', hintVi: 'Tỉnh hoặc thành phố',
+      phEn: 'City', phVi: 'Thành phố',
+      sample: 'Ho Chi Minh City',
+      sem: { type: 'text', inputmode: 'text', autocomplete: 'address-level2', enterkeyhint: 'next', kb: 'qwerty' },
+      bad: { type: 'text', inputmode: '', autocomplete: '', enterkeyhint: '', kb: 'qwerty' },
+      validate: (v) => v.trim().length >= 2 ? '' : t('Enter your city.', 'Nhập tên thành phố.'),
+    },
+    {
+      id: 'card', step: 2,
+      en: 'Card number', vi: 'Số thẻ thanh toán',
+      hintEn: '16 digits, spaces allowed', hintVi: '16 chữ số, có thể gõ dấu cách',
+      phEn: 'Card number', phVi: 'Số thẻ',
+      sample: '4242 4242 4242 4242',
+      typeSample: '4242424242424242',
+      sem: { type: 'text', inputmode: 'numeric', autocomplete: 'cc-number', enterkeyhint: 'next', kb: 'numeric' },
+      bad: { type: 'number', inputmode: '', autocomplete: '', enterkeyhint: '', kb: 'number' },
+      validate: (v) => /^\d{16}$/.test(v.replace(/\s+/g, '')) ? '' : t('Enter a 16-digit card number.', 'Nhập đủ 16 chữ số trên thẻ.'),
+    },
+    {
+      id: 'expiry', step: 2,
+      en: 'Expiry (MM/YY) (optional)', vi: 'Hết hạn (MM/YY) (không bắt buộc)',
+      hintEn: 'Optional, e.g. 08/29 or 0829', hintVi: 'Tuỳ chọn, ví dụ 08/29 hoặc 0829',
+      phEn: 'MM/YY', phVi: 'MM/YY',
+      sample: '08/29',
+      typeSample: '0829',
+      optional: true,
+      sem: { type: 'text', inputmode: 'numeric', autocomplete: 'cc-exp', enterkeyhint: 'done', kb: 'numeric' },
+      bad: { type: 'text', inputmode: '', autocomplete: '', enterkeyhint: '', kb: 'qwerty' },
+      validate: (v) => !v.trim() || /^(0[1-9]|1[0-2])\/?\d{2}$/.test(v.trim()) ? '' : t('Use MM/YY format, e.g. 08/29.', 'Dùng định dạng MM/YY, ví dụ 08/29.'),
+    },
+  ];
+
+  const fmt = (n, d = 0) => n.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  function linear(c) { const s = c / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; }
+  function luminance(hex) {
+    const h = hex.replace('#', '');
+    return 0.2126 * linear(parseInt(h.slice(0, 2), 16)) + 0.7152 * linear(parseInt(h.slice(2, 4), 16)) + 0.0722 * linear(parseInt(h.slice(4, 6), 16));
+  }
+  function contrastRatio(fg, bg) {
+    const l1 = luminance(fg), l2 = luminance(bg);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function isDark() { return matchMedia('(prefers-color-scheme: dark)').matches; }
+
+  function populateSelects() {
+    const setOpts = (sel, items) => {
+      const val = sel.value;
+      [...sel.options].forEach((o, i) => { o.textContent = items[i]; });
+      if (val) sel.value = val;
+    };
+    setOpts($('#opt-nhan'), [
+      t('Placeholder only (34px, 13px)', 'Chỉ placeholder (34px, 13px)'),
+      t('Visible labels (44px, 16px)', 'Nhãn luôn hiện (44px, 16px)'),
+    ]);
+    setOpts($('#opt-kiem'), [
+      t('Every keystroke (eager)', 'Mỗi phím gõ (báo sớm)'),
+      t('On submit only (late)', 'Chỉ khi bấm gửi (báo muộn)'),
+      t('On blur, clear on fix', 'Khi rời ô, xoá khi sửa đúng'),
+    ]);
+    setOpts($('#opt-phim'), [
+      t('Generic text / number', 'Toàn text / number'),
+      t('Semantic + inputmode + autofill', 'Đúng kiểu + inputmode + tự điền'),
+    ]);
+    setOpts($('#opt-buoc'), [
+      t('All 8 fields on one page', 'Hiện cả 8 ô trên một trang'),
+      t('2 steps (4 + 4 fields)', 'Chia 2 bước (4 + 4 ô)'),
+    ]);
+  }
+
+  function syncPresetButtons() {
+    const allBroken = state.labels === 'placeholder' && state.validation === 'input' && state.inputs === 'generic' && state.layout === 'all';
+    const allFixed = state.labels === 'visible' && state.validation === 'blur' && state.inputs === 'semantic' && state.layout === 'steps';
+    $('#mau-hong').setAttribute('aria-pressed', String(allBroken));
+    $('#mau-sua').setAttribute('aria-pressed', String(allFixed));
+    $('#opt-nhan').value = state.labels;
+    $('#opt-kiem').value = state.validation;
+    $('#opt-phim').value = state.inputs;
+    $('#opt-buoc').value = state.layout;
+
+    const score = (state.labels === 'visible' ? 1 : 0) + (state.validation === 'blur' ? 1 : 0) + (state.inputs === 'semantic' ? 1 : 0) + (state.layout === 'steps' ? 1 : 0);
+    $('#tom-tat-diem').textContent = t(`Rules passing: ${fmt(score)} / 4`, `Quy tắc đạt: ${fmt(score)} / 4`);
+  }
+
+  function visibleFields() {
+    if (state.layout === 'all') return FIELDS;
+    return FIELDS.filter((f) => f.step === state.step);
+  }
+
+  function validateField(f) {
+    const msg = f.validate(state.values[f.id] || '');
+    state.errors[f.id] = msg;
+    const input = $(`#in-${f.id}`);
+    const errEl = $(`#err-${f.id}`);
+    if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (errEl) errEl.textContent = msg;
+    return !msg;
+  }
+
+  function renderSubmitStatus() {
+    const box = $('#trang-thai-gui');
+    if (!state.submitStatus) {
+      box.className = 'ket hien-an';
+      box.textContent = '';
+      return;
+    }
+    if (state.submitStatus.type === 'error') {
+      const f = FIELDS.find((x) => x.id === state.submitStatus.fieldId);
+      box.className = 'ket hong';
+      box.textContent = f
+        ? t(`Fix the highlighted field first: ${f.en}.`, `Sửa trường bị báo lỗi trước: ${f.vi}.`)
+        : t('Fix the highlighted fields first.', 'Sửa các trường bị báo lỗi trước.');
+    } else {
+      box.className = 'ket';
+      box.textContent = t(
+        'Form submitted cleanly. Every entered field passed validation.',
+        'Gửi form thành công. Mọi trường đều đạt kiểm tra.'
+      );
+    }
+  }
+
+  function renderForm() {
+    const form = $('#demo-form');
+    form.className = state.labels === 'placeholder' ? 'xau-form' : '';
+    const hdr = $('#buoc-header');
+    if (state.layout === 'steps') {
+      hdr.classList.remove('hien-an');
+      $('#buoc-tieu').textContent = state.step === 1
+        ? t('Step 1: Contact & verification', 'Bước 1: Liên hệ & xác thực')
+        : t('Step 2: Delivery & payment', 'Bước 2: Giao hàng & thanh toán');
+      $('#buoc-so').textContent = t(`Step ${fmt(state.step)} of 2`, `Bước ${fmt(state.step)} / 2`);
+      $('#thanh-tien-do').style.width = state.step === 1 ? '50%' : '100%';
+    } else {
+      hdr.classList.add('hien-an');
+    }
+
+    const list = visibleFields();
+    if (!list.some((f) => f.id === state.focusedId)) state.focusedId = list[0].id;
+
+    form.innerHTML = '';
+    for (const f of list) {
+      const cfg = state.inputs === 'semantic' ? f.sem : f.bad;
+      const wrap = document.createElement('div');
+      wrap.className = 'truong';
+
+      const lab = document.createElement('label');
+      lab.htmlFor = `in-${f.id}`;
+      lab.textContent = t(f.en, f.vi);
+
+      const inp = document.createElement('input');
+      inp.id = `in-${f.id}`;
+      inp.name = f.id;
+      inp.type = cfg.type;
+      if (cfg.inputmode) inp.setAttribute('inputmode', cfg.inputmode);
+      if (cfg.autocomplete) inp.setAttribute('autocomplete', cfg.autocomplete);
+      if (cfg.enterkeyhint) inp.setAttribute('enterkeyhint', cfg.enterkeyhint);
+      if (cfg.maxlength) inp.maxLength = Number(cfg.maxlength);
+      inp.placeholder = state.labels === 'placeholder' ? t(f.phEn, f.phVi) : '';
+      inp.value = state.values[f.id] || '';
+      state.values[f.id] = inp.value;
+      inp.setAttribute('aria-describedby', `err-${f.id}`);
+      inp.setAttribute('aria-invalid', state.errors[f.id] ? 'true' : 'false');
+
+      const hint = document.createElement('p');
+      hint.className = 'goi-y';
+      hint.textContent = t(f.hintEn, f.hintVi);
+
+      const err = document.createElement('p');
+      err.id = `err-${f.id}`;
+      err.className = 'loi';
+      err.setAttribute('aria-live', 'polite');
+      err.textContent = state.errors[f.id] || '';
+
+      inp.addEventListener('focus', () => {
+        state.focusedId = f.id;
+        renderKeyboard();
+      });
+
+      inp.addEventListener('input', () => {
+        state.values[f.id] = inp.value;
+        if (state.validation === 'input') {
+          const ok = validateField(f);
+          if (!ok && !state.touched[f.id]) state.prematureErrors++;
+          renderMetrics();
+        } else if (state.validation === 'blur' && state.errors[f.id]) {
+          validateField(f);
+          renderMetrics();
+        }
+      });
+
+      inp.addEventListener('blur', () => {
+        state.touched[f.id] = true;
+        if (state.validation === 'blur' || state.validation === 'input') {
+          validateField(f);
+          renderMetrics();
+        }
+      });
+
+      wrap.append(lab, inp, hint, err);
+      form.append(wrap);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'hang-hanh-dong';
+
+    if (state.layout === 'steps' && state.step === 2) {
+      const back = document.createElement('button');
+      back.type = 'button';
+      back.textContent = t('Back to Step 1', 'Quay lại Bước 1');
+      back.addEventListener('click', () => {
+        state.step = 1;
+        state.submitStatus = null;
+        renderForm();
+        renderSubmitStatus();
+        $('#buoc-tieu').focus();
+        renderMetrics();
+        renderKeyboard();
+      });
+      actions.append(back);
+    }
+
+    const submit = document.createElement('button');
+    submit.type = 'submit';
+    submit.className = 'chinh';
+    submit.textContent = state.layout === 'steps' && state.step === 1
+      ? t('Continue to Step 2', 'Tiếp sang Bước 2')
+      : t('Complete order', 'Hoàn tất đơn');
+    actions.append(submit);
+    form.append(actions);
+
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      let firstBad = null;
+      for (const f of visibleFields()) {
+        state.touched[f.id] = true;
+        if (!validateField(f) && !firstBad) firstBad = f;
+      }
+      if (firstBad) {
+        state.submitStatus = { type: 'error', fieldId: firstBad.id };
+        renderSubmitStatus();
+        const el = $(`#in-${firstBad.id}`);
+        if (el) el.focus();
+      } else if (state.layout === 'steps' && state.step === 1) {
+        state.submitStatus = null;
+        renderSubmitStatus();
+        state.step = 2;
+        renderForm();
+        $('#buoc-tieu').focus();
+      } else {
+        state.submitStatus = { type: 'ok' };
+        renderSubmitStatus();
+      }
+      renderMetrics();
+      renderKeyboard();
+    };
+  }
+
+  function renderMetrics() {
+    const dark = isDark();
+    const bg = dark ? '#1c2225' : '#ffffff';
+    const textFg = state.labels === 'visible' ? (dark ? '#e9ecea' : '#1d2320') : (dark ? '#5c666b' : '#9ca3af');
+    const borderFg = state.labels === 'visible' ? (dark ? '#9aa6a1' : '#767676') : (dark ? '#333c3f' : '#d1d5db');
+
+    const textRatio = contrastRatio(textFg, bg);
+    const borderRatio = contrastRatio(borderFg, bg);
+    const textPass = textRatio >= 4.5;
+    const borderPass = borderRatio >= 3.0;
+
+    const formEl = $('#demo-form');
+    const hPx = formEl ? Math.round(formEl.offsetHeight) : 0;
+    const wPx = formEl ? Math.round(formEl.offsetWidth) : 390;
+    const shownCount = visibleFields().length;
+
+    const grid = $('#bang-so-do');
+    grid.innerHTML = '';
+
+    const cells = [
+      {
+        label: t('Label / placeholder contrast', 'Tương phản nhãn / placeholder'),
+        val: `${fmt(textRatio, 2)}:1`,
+        cls: textPass ? 'dat' : 'truot',
+        note: textPass ? t('Passes WCAG 1.4.3 (>= 4.5:1)', 'Đạt WCAG 1.4.3 (>= 4,5:1)') : t('Fails WCAG 1.4.3 (< 4.5:1)', 'Trượt WCAG 1.4.3 (< 4,5:1)'),
+      },
+      {
+        label: t('Input border contrast', 'Tương phản viền ô nhập'),
+        val: `${fmt(borderRatio, 2)}:1`,
+        cls: borderPass ? 'dat' : 'truot',
+        note: borderPass ? t('Passes WCAG 1.4.11 (>= 3.0:1)', 'Đạt WCAG 1.4.11 (>= 3,0:1)') : t('Fails WCAG 1.4.11 (< 3.0:1)', 'Trượt WCAG 1.4.11 (< 3,0:1)'),
+      },
+      {
+        label: t('Premature error flashes', 'Số lần báo lỗi oan khi gõ'),
+        val: fmt(state.prematureErrors),
+        cls: state.prematureErrors === 0 ? 'dat' : 'truot',
+        note: state.validation === 'input'
+          ? t('Fires on every keystroke', 'Báo ngay từng phím đang gõ')
+          : state.validation === 'blur'
+            ? t('Quiet until blur, clears live', 'Im tới khi rời ô, xoá tức thì')
+            : t('Silent until Submit click', 'Im lặng tới lúc bấm Gửi'),
+      },
+      {
+        label: t(`Measured form height (${fmt(wPx)} px)`, `Chiều cao form đo thật (${fmt(wPx)} px)`),
+        val: `${fmt(hPx)} px`,
+        cls: '',
+        note: state.layout === 'steps'
+          ? t(
+              `${fmt(shownCount)} fields in Step ${fmt(state.step)} of 2`,
+              `${fmt(shownCount)} ô ở Bước ${fmt(state.step)} / 2`
+            )
+          : t(
+              `${fmt(shownCount)} fields (2 topics) on one page`,
+              `${fmt(shownCount)} ô (2 chủ đề) trên một trang`
+            ),
+      },
+    ];
+
+    for (const c of cells) {
+      const box = document.createElement('div');
+      box.className = 'o-so';
+      box.innerHTML = `<span class="nhan-so"></span><span class="gia-tri${c.cls ? ' ' + c.cls : ''}"></span><span class="ghi-chu"></span>`;
+      box.children[0].textContent = c.label;
+      box.children[1].textContent = c.val;
+      box.children[2].textContent = c.note;
+      grid.append(box);
+    }
+  }
+
+  function countLayerSwitches(sample, layoutRows) {
+    const mainKeys = new Set();
+    for (const row of layoutRows) {
+      for (const key of row) {
+        if (key === 'space') mainKeys.add(' ');
+        else if (key === '+ * #') { mainKeys.add('+'); mainKeys.add('*'); mainKeys.add('#'); }
+        else if (key.length === 1) mainKeys.add(key.toLowerCase());
+      }
+    }
+    let layer = 'main';
+    let switches = 0;
+    for (const ch of sample.toLowerCase()) {
+      if (ch === ' ') continue;
+      const target = mainKeys.has(ch) ? 'main' : 'alt';
+      if (target !== layer) {
+        switches++;
+        layer = target;
+      }
+    }
+    return switches;
+  }
+
+  function renderKeyboard() {
+    const f = FIELDS.find((x) => x.id === state.focusedId) || FIELDS[0];
+    const cfg = state.inputs === 'semantic' ? f.sem : f.bad;
+    const kb = cfg.kb;
+
+    const enterLabel = cfg.enterkeyhint === 'done' ? t('Done', 'Xong') : cfg.enterkeyhint === 'next' ? t('Next', 'Tiếp') : t('Return', 'Xuống dòng');
+    const layouts = {
+      qwerty: [
+        ['q','w','e','r','t','y','u','i','o','p'],
+        ['a','s','d','f','g','h','j','k','l'],
+        ['123','z','x','c','v','b','n','m','⌫'],
+        ['space', enterLabel],
+      ],
+      email: [
+        ['q','w','e','r','t','y','u','i','o','p'],
+        ['a','s','d','f','g','h','j','k','l'],
+        ['z','x','c','v','b','n','m','⌫'],
+        ['123','@','.','space', enterLabel],
+      ],
+      tel: [
+        ['1','2','3'],
+        ['4','5','6'],
+        ['7','8','9'],
+        ['+ * #','0','⌫'],
+      ],
+      numeric: [
+        ['1','2','3'],
+        ['4','5','6'],
+        ['7','8','9'],
+        [enterLabel,'0','⌫'],
+      ],
+      number: [
+        ['1','2','3','-'],
+        ['4','5','6','+'],
+        ['7','8','9','.'],
+        [',','0','⌫', enterLabel],
+      ],
+    };
+
+    const kbNames = {
+      qwerty: t('Standard QWERTY keyboard', 'Bàn phím chữ QWERTY thường'),
+      email: t('Email keyboard (@ and . on the bottom row)', 'Bàn phím Email (sẵn phím @ và . ở hàng cuối)'),
+      tel: t('Phone dial keypad (0-9, +, *)', 'Bàn phím gọi điện (0-9, +, *)'),
+      numeric: t('Numeric 0-9 keypad', 'Bàn phím số 0-9'),
+      number: t('Numeric + symbols keyboard (type="number")', 'Bàn phím số kèm dấu (type="number")'),
+    };
+    $('#kb-tieu').textContent = `${t('Mobile keyboard:', 'Bàn phím di động:')} ${kbNames[kb]}`;
+
+    const switches = countLayerSwitches(f.typeSample || f.sample, layouts[kb]);
+    $('#kb-chuyen').textContent = t(`Layer switches (est.): ${fmt(switches)}`, `Đổi tầng phím (ước tính): ${fmt(switches)}`);
+
+    const attrs = [`type="${cfg.type}"`];
+    if (cfg.inputmode) attrs.push(`inputmode="${cfg.inputmode}"`);
+    if (cfg.autocomplete) attrs.push(`autocomplete="${cfg.autocomplete}"`);
+    if (cfg.enterkeyhint) attrs.push(`enterkeyhint="${cfg.enterkeyhint}"`);
+    $('#kb-thuoc-tinh').textContent = `<input ${attrs.join(' ')}>`;
+
+    const warn = $('#kb-canh-bao');
+    if (cfg.type === 'number') {
+      warn.classList.remove('hien-an');
+      warn.textContent = t(
+        'Bug: type="number" accepts e/+, ignores maxlength, rejects spaces, and loses leading zeros when parsed as a number or stepped.',
+        'Lỗi: type="number" cho gõ e/+, bỏ qua maxlength, không nhận dấu cách và mất số 0 đầu khi đọc thành số hoặc tăng giảm.'
+      );
+    } else {
+      warn.classList.add('hien-an');
+      warn.textContent = '';
+    }
+
+    const af = $('#autofill-bar');
+    af.innerHTML = '';
+    if (cfg.autocomplete) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'autofill-chip';
+      chip.textContent = `${t('Autofill:', 'Tự điền:')} ${f.sample}`;
+      chip.addEventListener('click', () => {
+        const inp = $(`#in-${f.id}`);
+        if (inp) {
+          inp.value = f.sample;
+          state.values[f.id] = inp.value;
+          inp.focus();
+          if (state.errors[f.id] || state.validation === 'input') validateField(f);
+        } else {
+          state.values[f.id] = f.sample;
+        }
+        renderMetrics();
+      });
+      af.append(chip);
+    } else {
+      const note = document.createElement('span');
+      note.className = 'phu';
+      note.style.fontSize = '13px';
+      note.textContent = t('No autocomplete attribute: browser autofill bar skipped.', 'Thiếu autocomplete: trình duyệt không gợi ý tự điền.');
+      af.append(note);
+    }
+
+    const khung = $('#kb-khung');
+    khung.innerHTML = '';
+    for (const row of layouts[kb]) {
+      const r = document.createElement('div');
+      r.className = 'kb-hang';
+      r.style.gridTemplateColumns = `repeat(${row.length}, minmax(0, 1fr))`;
+      for (const key of row) {
+        const k = document.createElement('span');
+        k.className = 'kb-phim';
+        if (key === '@' || key === '.' || (kb === 'numeric' && /^\d$/.test(key)) || (kb === 'tel' && /^\d$/.test(key)) || (kb === 'number' && /^\d$/.test(key))) k.classList.add('nhan');
+        if (key === enterLabel) k.classList.add('enter');
+        k.textContent = key === 'space' ? t('space', 'cách') : key;
+        r.append(k);
+      }
+      khung.append(r);
+    }
+  }
+
+  function runAutoTypeEmail() {
+    clearInterval(state.autoTimer);
+    if (state.layout === 'steps' && state.step !== 1) { state.step = 1; renderForm(); }
+    state.values.email = '';
+    state.touched.email = false;
+    state.errors.email = '';
+    state.prematureErrors = 0;
+    state.focusedId = 'email';
+    renderForm();
+    renderKeyboard();
+
+    const target = 'linh@gmail.com';
+    const inp = $('#in-email');
+    if (!inp) return;
+    inp.focus();
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      for (const ch of target) {
+        inp.value += ch;
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      inp.dispatchEvent(new Event('blur', { bubbles: true }));
+      return;
+    }
+
+    let idx = 0;
+    state.autoTimer = setInterval(() => {
+      if (idx < target.length) {
+        inp.value += target[idx++];
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+      } else {
+        clearInterval(state.autoTimer);
+        inp.dispatchEvent(new Event('blur', { bubbles: true }));
+      }
+    }, 65);
+  }
+
+  function applyPreset(kind) {
+    clearInterval(state.autoTimer);
+    if (kind === 'broken') {
+      state.labels = 'placeholder';
+      state.validation = 'input';
+      state.inputs = 'generic';
+      state.layout = 'all';
+    } else {
+      state.labels = 'visible';
+      state.validation = 'blur';
+      state.inputs = 'semantic';
+      state.layout = 'steps';
+    }
+    state.step = 1;
+    state.prematureErrors = 0;
+    state.touched = {};
+    state.errors = {};
+    state.submitStatus = null;
+    syncPresetButtons();
+    renderForm();
+    renderSubmitStatus();
+    renderMetrics();
+    renderKeyboard();
+  }
+
+  $('#mau-hong').addEventListener('click', () => applyPreset('broken'));
+  $('#mau-sua').addEventListener('click', () => applyPreset('fixed'));
+  $('#nut-go-thu').addEventListener('click', runAutoTypeEmail);
+  $('#nut-dat-lai').addEventListener('click', () => {
+    clearInterval(state.autoTimer);
+    Object.keys(state.values).forEach((k) => { state.values[k] = ''; });
+    state.touched = {};
+    state.errors = {};
+    state.submitStatus = null;
+    state.prematureErrors = 0;
+    state.step = 1;
+    renderForm();
+    renderSubmitStatus();
+    renderMetrics();
+    renderKeyboard();
+  });
+
+  $('#opt-nhan').addEventListener('change', (e) => { state.labels = e.target.value; syncPresetButtons(); renderForm(); renderMetrics(); });
+  $('#opt-kiem').addEventListener('change', (e) => { state.validation = e.target.value; state.prematureErrors = 0; state.errors = {}; state.touched = {}; state.submitStatus = null; syncPresetButtons(); renderForm(); renderSubmitStatus(); renderMetrics(); });
+  $('#opt-phim').addEventListener('change', (e) => { state.inputs = e.target.value; syncPresetButtons(); renderForm(); renderKeyboard(); renderMetrics(); });
+  $('#opt-buoc').addEventListener('change', (e) => { state.layout = e.target.value; state.step = 1; state.submitStatus = null; syncPresetButtons(); renderForm(); renderSubmitStatus(); renderMetrics(); renderKeyboard(); });
+
+  // Challenge section (5 auto-graded decisions)
+  const QUIZ = [
+    {
+      id: 'q1',
+      en: '1. The form has no labels, only #9ca3af placeholders inside 34px inputs. What is the right fix?',
+      vi: '1. Form không có nhãn, chỉ có placeholder màu #9ca3af trong ô cao 34px. Cách sửa đúng là gì?',
+      correct: 'b',
+      opts: [
+        { v: 'a', en: 'Darken the placeholder to #333 and keep no labels', vi: 'Tô đậm placeholder thành #333 và vẫn bỏ nhãn' },
+        { v: 'b', en: 'Add persistent <label for> above each 44px / 16px input', vi: 'Thêm <label for> luôn hiện trên mỗi ô cao 44px, chữ 16px' },
+        { v: 'c', en: 'Use 10px floating labels inside the input border', vi: 'Dùng nhãn nổi 10px thu nhỏ trên viền ô' },
+      ],
+      whyEn: 'Persistent labels stay visible while typing, pass WCAG 1.4.3 contrast, and enlarge the tap target.',
+      whyVi: 'Nhãn luôn hiện không biến mất khi gõ, đạt tương phản WCAG 1.4.3 và mở rộng vùng bấm.',
+    },
+    {
+      id: 'q2',
+      en: '2. Users complain the email field flashes red as soon as they type the first letter. Which validation timing fixes this?',
+      vi: '2. Người dùng phàn nàn ô email nháy đỏ ngay khi vừa gõ chữ đầu tiên. Chọn thời điểm kiểm tra nào?',
+      correct: 'c',
+      opts: [
+        { v: 'a', en: 'Validate on every keystroke from character 1', vi: 'Kiểm tra ngay mỗi phím từ ký tự đầu tiên' },
+        { v: 'b', en: 'Never show inline errors; alert only after server rejection', vi: 'Không hiện lỗi tại chỗ; chỉ hiện alert khi server trả lỗi' },
+        { v: 'c', en: 'Validate on blur first, then re-validate on input while invalid', vi: 'Kiểm tra khi rời ô (blur), rồi kiểm lại theo input khi ô đang lỗi' },
+      ],
+      whyEn: 'Reward early, punish late: zero false alarms mid-word, and errors disappear the instant the typo is fixed.',
+      whyVi: 'Khen sớm, nhắc muộn: không báo lỗi oan lúc đang gõ và xoá lỗi ngay khoảnh khắc sửa đúng.',
+    },
+    {
+      id: 'q3',
+      en: '3. The 6-digit OTP input uses type="number", which loses leading zeros like 048291 when parsed as a number or stepped (and ignores maxlength). How should you rewrite it?',
+      vi: '3. Ô mã OTP 6 số đang dùng type="number", khiến mã như 048291 mất số 0 đầu khi giá trị bị đọc thành số hoặc bị tăng giảm (và bỏ qua maxlength). Sửa thế nào?',
+      correct: 'a',
+      opts: [
+        { v: 'a', en: 'type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6"', vi: 'type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6"' },
+        { v: 'b', en: 'type="number" min="0" max="999999"', vi: 'type="number" min="0" max="999999"' },
+        { v: 'c', en: 'type="password" without inputmode', vi: 'type="password" và bỏ inputmode' },
+      ],
+      whyEn: 'type="text" + inputmode="numeric" preserves leading zeros, opens the 0-9 keypad, and enables SMS autofill.',
+      whyVi: 'type="text" + inputmode="numeric" giữ nguyên số 0 đầu, mở bàn phím số 0-9 và hỗ trợ tự dán mã SMS.',
+    },
+    {
+      id: 'q4',
+      en: '4. Submit is disabled={!isValid}, so users click a gray button wondering what they missed. What is better?',
+      vi: '4. Nút Gửi đang bị disabled={!isValid} nên người dùng bấm nút xám mà không biết thiếu gì. Cách nào tốt hơn?',
+      correct: 'b',
+      opts: [
+        { v: 'a', en: 'Keep it disabled and hide it until valid', vi: 'Giữ nút khoá và ẩn đi tới khi hợp lệ' },
+        { v: 'b', en: 'Keep Submit clickable, validate all fields, link errors via aria-describedby, focus first error', vi: 'Giữ nút bấm được, kiểm mọi ô, nối lỗi bằng aria-describedby và focus ô lỗi đầu tiên' },
+        { v: 'c', en: 'Show a single toast saying "Form invalid" at the top of the screen', vi: 'Chỉ hiện một thông báo nổi "Form không hợp lệ" trên đầu trang' },
+      ],
+      whyEn: 'A clickable Submit button surfaces every inline error clearly and moves focus right to the first field to fix.',
+      whyVi: 'Giữ nút bấm được giúp hiện rõ từng lỗi tại chỗ và đưa bàn phím nhảy thẳng tới ô cần sửa đầu tiên.',
+    },
+    {
+      id: 'q5',
+      en: '5. The checkout form has 10 fields across Account, Shipping, and Payment (2 fields are unnecessary). Best layout?',
+      vi: '5. Form thanh toán có 10 trường thuộc Tài khoản, Giao hàng và Thanh toán (trong đó 2 trường thừa). Bố cục tốt nhất?',
+      correct: 'c',
+      opts: [
+        { v: 'a', en: 'Put all 10 fields in a 3-column grid so it fits above the fold', vi: 'Xếp cả 10 ô thành lưới 3 cột cho vừa một màn hình' },
+        { v: 'b', en: 'Split into 10 separate screens (1 field per screen) with no Back button', vi: 'Tách thành 10 màn hình riêng và bỏ nút Quay lại' },
+        { v: 'c', en: 'Delete the 2 unneeded fields, then split into 2-3 clear steps with progress and Back keeping data', vi: 'Xoá 2 trường thừa trước, rồi chia 2-3 bước rõ tiến độ kèm nút Quay lại giữ dữ liệu' },
+      ],
+      whyEn: 'Cutting unneeded fields first, then grouping into 2-3 steps with preserved Back state keeps mobile height low and clarity high.',
+      whyVi: 'Cắt bớt trường thừa trước, rồi chia 2-3 bước có nút Quay lại giữ dữ liệu giúp màn hình gọn và dễ hoàn thành.',
+    },
+  ];
+
+  const answers = {};
+
+  function renderQuiz(showFeedback = false) {
+    const box = $('#khung-thu-thach');
+    box.innerHTML = '';
+    for (const q of QUIZ) {
+      const row = document.createElement('div');
+      row.className = 'cau-hoi';
+      const lab = document.createElement('label');
+      lab.htmlFor = `sel-${q.id}`;
+      lab.textContent = t(q.en, q.vi);
+
+      const sel = document.createElement('select');
+      sel.id = `sel-${q.id}`;
+      const blank = document.createElement('option');
+      blank.value = '';
+      blank.textContent = t('Choose an answer…', 'Chọn một phương án…');
+      sel.append(blank);
+
+      for (const o of q.opts) {
+        const opt = document.createElement('option');
+        opt.value = o.v;
+        opt.textContent = t(o.en, o.vi);
+        sel.append(opt);
+      }
+      sel.value = answers[q.id] || '';
+      sel.addEventListener('change', () => { answers[q.id] = sel.value; });
+
+      const fb = document.createElement('p');
+      fb.className = 'phan-hoi';
+      if (showFeedback) {
+        if (answers[q.id] === q.correct) {
+          fb.classList.add('dat');
+          fb.textContent = `${t('Correct:', 'Đúng:')} ${t(q.whyEn, q.whyVi)}`;
+        } else {
+          fb.classList.add('truot');
+          fb.textContent = `${t('Not quite:', 'Chưa đúng:')} ${t(q.whyEn, q.whyVi)}`;
+        }
+      }
+
+      row.append(lab, sel, fb);
+      box.append(row);
+    }
+  }
+
+  let quizGraded = false;
+  function gradeQuiz() {
+    quizGraded = true;
+    renderQuiz(true);
+    let score = 0;
+    for (const q of QUIZ) if (answers[q.id] === q.correct) score++;
+    const out = $('#ket-qua-cham');
+    out.className = score === QUIZ.length ? 'ket ket-cham' : score >= 3 ? 'ket ket-cham luu-y' : 'ket ket-cham hong';
+    out.textContent = score === QUIZ.length
+      ? t(`Score: ${fmt(score)} / ${fmt(QUIZ.length)}. Every form defect fixed cleanly.`, `Điểm: ${fmt(score)} / ${fmt(QUIZ.length)}. Bạn đã sửa đúng toàn bộ lỗi form.`)
+      : t(`Score: ${fmt(score)} / ${fmt(QUIZ.length)}. Review the notes under each question and try again.`, `Điểm: ${fmt(score)} / ${fmt(QUIZ.length)}. Xem giải thích dưới mỗi câu rồi thử lại nhé.`);
+  }
+
+  $('#nut-cham').addEventListener('click', gradeQuiz);
+  $('#nut-lam-lai').addEventListener('click', () => {
+    quizGraded = false;
+    Object.keys(answers).forEach((k) => delete answers[k]);
+    $('#ket-qua-cham').className = 'ket hien-an';
+    renderQuiz(false);
+  });
+
+  function renderAll() {
+    populateSelects();
+    syncPresetButtons();
+    for (const f of FIELDS) {
+      if (state.errors[f.id]) state.errors[f.id] = f.validate(state.values[f.id] || '');
+    }
+    renderForm();
+    renderSubmitStatus();
+    renderMetrics();
+    renderKeyboard();
+    renderQuiz(quizGraded);
+    if (quizGraded) gradeQuiz();
+  }
+
+  khiDoiTieng(renderAll);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderMetrics);
+  addEventListener('resize', renderMetrics);
+  if (document.readyState !== 'loading') renderAll();
+})();
+</script>
+</body></html>

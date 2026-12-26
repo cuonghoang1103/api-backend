@@ -1,0 +1,255 @@
+<span class="eyebrow">Section 0 · Start here (1/2)</span>
+<h2>Where a beautiful interface comes from</h2>
+<p class="lead">By the end of this lesson, you will transform a rough page by hand in about 15 minutes and explain the five small decisions behind it.</p>
+
+<p>You have probably built a project where every feature worked, yet the page still felt somehow off, making you think you lacked an eye for design.</p>
+
+<p>Beauty is not innate talent; it is many small decisions made right together. Even the robot arm on cuongthai.com started stiff as a stick with its elbow bent backward. It took several revisions to soften, and you will draw it in Lesson 6.6: Soft arm.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-0-8-bat-dau-tai-day/mau.html" target="_blank" rel="noopener">the model page</a> with DevTools closed. Jot down three guesses by eye to check at the end:</p>
+<ol>
+<li>Roughly how wide is the page content area (from the left edge to the right edge of a card) on desktop in pixels?</li>
+<li>Roughly how many times larger is the headline than the card body text?</li>
+<li>Roughly how many pixels tall are the two top buttons?</li>
+</ol>
+
+<h3>Breaking the model into five small decisions</h3>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">1. Reading frame</span><span class="lz-t">Step 1</span><span class="lz-d">The frame centers the page off the edges.</span></div>
+<div class="lz-layer"><span class="lz-k">2. Type hierarchy</span><span class="lz-t">Step 2</span><span class="lz-d">The headline leads, and paragraphs stay softer.</span></div>
+<div class="lz-layer"><span class="lz-k">3. Spacing rhythm</span><span class="lz-t">Step 3</span><span class="lz-d">Outer section space separates from card gaps.</span></div>
+<div class="lz-layer"><span class="lz-k">4. Sketch corners</span><span class="lz-t">Drag in the lab, taught in Lesson 2.2</span><span class="lz-d">The inner curve already matches the outer frame.</span></div>
+<div class="lz-layer"><span class="lz-k">5. Accent and buttons</span><span class="lz-t">Taught in Lesson 2.1</span><span class="lz-d">Both buttons already carry one accent and clean height.</span></div>
+</div>
+
+<p>Open <a href="/tai-lieu/ttg/ttg-0-8-bat-dau-tai-day/bat-dau.html" target="_blank" rel="noopener">the starter file</a>, save it as <code>index.html</code>, and type below <code>/* Your code starts here */</code>. HTML, robot SVG, sketch corners, and buttons are ready inside.</p>
+
+<h3>Step 1: narrow the reading frame and line width</h3>
+<p>Reading across a full monitor feels like sitting in the front row of a movie theater because your eyes have to sweep far from edge to edge. When you sit back in the middle row, the whole screen fits comfortably in view. The width of a text line is called measure. In the code block below, I left <code>max-width: 500px</code> filled in to keep each paragraph from running too long. After this step, <code>.sheet</code> pulls the whole page to the center and paragraphs wrap neatly inside the cards.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-8-bat-dau-tai-day/buoc-1.webp" width="960" height="880" loading="lazy" alt="Page after Step 1: the sheet sits centered with clear side margins and wrapped paragraphs, while the headline stays small"></p>
+<p><strong>Try it first</strong> for about 5 minutes. Set <code>max-width</code> on <code>.sheet</code> to pull the whole page to the center and leave side margins.</p>
+<pre><code class="language-css">.sheet {
+  max-width: ___;
+  padding: 40px 20px 48px;
+}
+
+.summary,
+.note-body {
+  max-width: 500px;
+}</code></pre>
+<p><strong>You got it when:</strong> the page sits centered on desktop with clear side margins, and paragraphs inside the cards wrap neatly instead of stretching across the whole card.</p>
+<details><summary>Hint 1: a question back</summary><p>Does a printed page on your desk fit comfortably in view, or stretch across the entire desk?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a width for <code>.sheet</code> that holds copy and the robot sketch side by side while leaving open margins on both sides.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>max-width: 760px</code> on <code>.sheet</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary>
+<pre><code class="language-css">/* Step 1: Center the reading frame and cap paragraph width */
+.sheet {
+  max-width: 760px; /* wide enough for hero + sketch, narrow enough to scan calmly */
+  padding: 40px 20px 48px;
+}
+
+.summary,
+.note-body {
+  max-width: 500px; /* caps .note-body near 70 chars/line; on desktop .summary sits in the 468px hero column (~55-65 chars) */
+}</code></pre>
+<p>A 760px frame anchors the eye in the center beside the sketch, while 500px keeps every paragraph comfortable to scan.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>.sheet</code> from <code>760px</code> to <code>none</code> on desktop. The sheet expands near the screen edges, the robot frame slides far right leaving a huge gap beside the text, and the right half of each card sits bare because paragraphs still stop at 500px. Change it back to <code>760px</code> afterward.</p>
+
+<h3>Step 2: separate text hierarchy and open line spacing</h3>
+<p>A newspaper front page differs from a grocery receipt because a large bold headline tells you what the story is about in one second, while smaller, softer text steps back for steady reading. On a receipt, every line shares almost the same size and darkness, so your eye has no clear place to start. That deliberate contrast is called visual hierarchy. After this step, the headline leads right away, secondary text softens, and lines breathe.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-8-bat-dau-tai-day/buoc-2.webp" width="960" height="1000" loading="lazy" alt="Page after Step 2: the large bold headline leads and muted paragraphs have airy line spacing, while cards remain far apart"></p>
+<p><strong>Try it first</strong> for about 5 minutes. Raise <code>font-size</code> on <code>.title</code> so the headline stands out clearly. Then open <code>line-height</code> on <code>.summary</code> and card body <code>.note-body</code> so accents on one line do not touch letters on the line above.</p>
+<pre><code class="language-css">.title {
+  font-size: ___;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.summary,
+.note-body {
+  line-height: ___;
+  color: var(--muted);
+}
+
+.note-date {
+  color: var(--muted);
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 10.1:</strong> <code>color: var(--muted)</code> pulls the muted text color defined at the top of the file so secondary text adapts between light and dark mode.</p></div>
+<p><strong>You got it when:</strong> squinting shows the headline first, secondary text steps back in a softer tone, and accented lines no longer crowd into each other.</p>
+<details><summary>Hint 1: a question back</summary><p>When you squint at the page, does your eye land straight on the headline without reading word by word?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Make <code>.title</code> clearly larger than body copy so it leads, and open <code>line-height</code> on <code>.summary</code> and <code>.note-body</code> so stacked accents stay clear.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>font-size: 36px</code> on <code>.title</code> and <code>line-height: 1.65</code> on <code>.summary</code> and <code>.note-body</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary>
+<pre><code class="language-css">/* Step 2: Separate headline hierarchy and open line spacing */
+.title {
+  font-size: 36px; /* 2.4x the 15px note body so the headline clearly leads */
+  font-weight: 700;
+  line-height: 1.15; /* large titles stay tighter than multi-line prose */
+}
+
+.summary,
+.note-body {
+  line-height: 1.65; /* extra room keeps stacked Vietnamese accents clear */
+  color: var(--muted);
+}
+
+.note-date {
+  color: var(--muted);
+}</code></pre>
+<p>A 36px headline clearly outranks body text, and 1.65 line-height keeps multi-accent lines clear.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>.title</code> from <code>36px</code> to <code>20px</code>. The headline shrinks close to the summary and the section heading below, relying only on bold weight to stand apart so the top loses its anchor. Change it back to <code>36px</code> afterward.</p>
+
+<p>Pause for a second and look at your browser: with just a few numbers, the page already feels completely different.</p>
+
+<h3>Step 3: set spacing rhythm for the section and cards</h3>
+<p>In a sentence, letters in the same word sit close together while spaces separate words, so your eye knows what belongs together. Interfaces work the same way: gaps inside a group stay smaller than the space around it, which is spacing rhythm. After this step, the three cards gather into one calm group and text steps away from borders.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-8-bat-dau-tai-day/buoc-3.webp" width="960" height="1060" loading="lazy" alt="Finished page after Step 3: the notes section clears both dividers, the three cards group neatly, and text steps back from borders"></p>
+<p><strong>Try it first</strong> for about 5 minutes. Increase vertical <code>padding</code> on <code>.notes</code> so the section clears the dividers. Shrink <code>gap</code> on <code>.note-list</code> so the cards group together. Then widen <code>padding</code> on <code>.note-item</code> so text steps back from borders.</p>
+<pre><code class="language-css">.notes {
+  padding: ___;
+}
+
+.note-list {
+  gap: ___;
+}
+
+.note-item {
+  padding: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> the notes section clears both dividers, the three cards form one group, and card text stops hugging borders.</p>
+<details><summary>Hint 1: a question back</summary><p>If gaps between cards are wider than padding around the section, do they read as one group or three stray boxes?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Only pad the top and bottom of <code>.notes</code>. Pick a <code>.note-list</code> gap smaller than that outer padding, and give <code>.note-item</code> slightly wider side padding than vertical padding.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>padding: 32px 0</code> on <code>.notes</code> and <code>gap: 16px</code> on <code>.note-list</code>. Give <code>.note-item</code> <code>padding: 20px 24px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary>
+<pre><code class="language-css">/* Step 3: Set outer-bigger-than-inner spacing and give cards room */
+.notes {
+  padding: 32px 0; /* outer section padding stays twice the inner card gap */
+}
+
+.note-list {
+  gap: 16px;
+}
+
+.note-item {
+  padding: 20px 24px;
+}</code></pre>
+<p>Keeping 32px section padding twice the 16px gap groups the cards cleanly. Giving cards 20px and 24px padding lets text breathe.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> raise <code>.note-list</code> <code>gap</code> to <code>40px</code> so the inner gap exceeds the section padding, and watch the three cards drift apart immediately. Restore it to <code>16px</code> afterward.</p>
+
+<p>You just transformed this page by hand, in about 15 minutes.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Common trap: inner gaps wider than outer padding, or heavy black shadows.</strong> Wide gaps split groups and thick shadows muddy cards. Start with a 1px border; layered shadows come in Lesson 3.1.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-0-8-bat-dau-tai-day.html?lang=en">Open the interactive lab: drag, hunt 7 mistakes, and self-grade</a></span>
+    <span class="lc-sub">Slide each control live and see all five decisions shift at once</span>
+  </span>
+</div>
+
+<p>The other two decisions came ready in your starter file so you did not have to type them today. Open Section 1 of the lab to drag the sketch corner and toggle the second button color, and watch how each small shift changes the feel of the page right away.</p>
+
+<div class="callout">
+<p><strong>Borrowed for now, taught in Lesson 2.2:</strong> a concentric border radius gives both curves one shared center by subtracting the border width and padding from the outer radius, keeping all four corner gaps even.</p>
+<p><strong>Borrowed for now, taught in Lesson 2.1 and Lesson 10.3:</strong> the <code>:focus-visible</code> selector keeps a visible ring when navigating by Tab, so do not remove it with <code>outline: none</code>.</p>
+</div>
+
+<div class="pitfall co-tieu-de"><p><strong>Common trap: equal inner and outer corner radii, or two loud buttons side by side.</strong> Equal radii make diagonal corners bulge outward, and two bright fills make the viewer guess which button comes first.</p></div>
+
+<p>Check your guesses: the page content area (from card edge to card edge) is 720px wide, and the headline is 2.4 times the card body text. Both buttons stand 47px tall, and every text pair passes AA (WCAG's minimum contrast standard, 4.5:1 for normal text).</p>
+
+<table>
+<thead><tr><th>Part</th><th>Model value</th><th>Why this number</th></tr></thead>
+<tbody>
+<tr><td>Reading frame</td><td>The frame is 760px wide, the inner content area is 720px, and each paragraph caps at 500px.</td><td>Eyes scan calmly without sweeping far.</td></tr>
+<tr><td>Type hierarchy</td><td>The headline is 36px with a 1.15 line-height, while body paragraphs use a 1.65 line-height.</td><td>The headline leads and accents stay clear.</td></tr>
+<tr><td>Spacing rhythm</td><td>Section padding is 32px, card gap is 16px, and card padding is 20px and 24px.</td><td>Outer space doubles inner gaps.</td></tr>
+<tr><td>Sketch frame (Lesson 2.2)</td><td>The outer frame uses a 16px radius with a 1px border and 8px padding, while the inner box uses 7px.</td><td>All four corner gaps stay an even 8px.</td></tr>
+<tr><td>Buttons (Lesson 2.1)</td><td>The two buttons sit 12px apart with 12px and 20px padding, using one accent fill.</td><td>Both buttons reach 47px and show one primary action.</td></tr>
+</tbody>
+</table>
+
+<details><summary>Numbers for the curious</summary>
+<div class="out">Light mode: body ink (#1a201d) on page background (#f6f5f0) has a contrast ratio of 15.17:1 (meets AA and AAA).
+Light mode: muted ink (#525c56) on white card (#ffffff) has a contrast ratio of 6.94:1 (meets AA).
+Light mode: white text (#ffffff) on accent button (#0f6b54) has a contrast ratio of 6.46:1 (meets AA).
+Dark mode: body ink (#e9edea) on page background (#131719) has a contrast ratio of 15.26:1 (meets AA and AAA).
+Dark mode: muted ink (#9faaa4) on card surface (#1b2124) has a contrast ratio of 6.79:1 (meets AA).
+Dark mode: dark ink (#0e1f19) on accent button (#5ec9a5) has a contrast ratio of 8.44:1 (meets AA and AAA).
+Ugly version: footer text (#b5bbb7) on white (#ffffff) drops to 1.95:1 (below the 4.5:1 AA minimum).
+Model sketch frame (16 px outer, 1 px border, 8 px padding, 7 px inner): diagonal corner gap is 8.0 px, matching the straight edges.
+Ugly sketch frame (16 px outer, 1 px border, 8 px padding, 16 px inner): diagonal corner gap widens to 11.7 px.</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-0-8-bat-dau-tai-day/xau.html" target="_blank" rel="noopener">the ugly version</a> or Section 2 of the lab and hunt for seven mistakes in five minutes.</p>
+<details><summary>The 7 mistakes (open after hunting)</summary>
+<ol>
+<li>The <code>.sheet</code> drops max-width so text touches the edges.</li>
+<li>The <code>.title</code> shrinks too small, blending into body copy.</li>
+<li>The <code>.summary</code> crowds lines tightly and matches title darkness.</li>
+<li>The <code>.hero-art</code> sets equal inner and outer radii so corners bulge.</li>
+<li>Each <code>.note-item</code> squeezes padding and adds a heavy black shadow.</li>
+<li>Both <code>.actions</code> buttons clash, sit too short, and strip focus.</li>
+<li>The <code>.sheet-footer</code> fades to 1.95:1 contrast, failing AA.</li>
+</ol>
+</details>
+
+<h3>Self-grade and overlay</h3>
+<p>Open Section 3 of <a href="/tai-lieu/ttg/ttg-0-8-bat-dau-tai-day.html?lang=en">the lab</a>, paste <code>index.html</code> to check 6 criteria and slide the overlay, then compare with <a href="/tai-lieu/ttg/ttg-0-8-bat-dau-tai-day/loi-giai.html" target="_blank" rel="noopener">the solution</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Main practice (30 to 45 minutes, without AI)</strong></p>
+<p>Swap the text for your own project and change at least three decisions while passing 6/6. Keep the classes from <code>.sheet</code> to <code>.sheet-footer</code> plus the starter buttons, corners, and mobile layout:</p>
+<ul>
+<li>Keep <code>.sheet</code> 640 to 860px wide with 16 to 30px side padding, and <code>.summary</code> and <code>.note-body</code> 320 to 560px wide with 1.5 to 1.9 line-height.</li>
+<li>Set <code>.title</code> 32 to 48px, at least 2 times <code>.note-body</code>, weight at least 600, and line-height at most 1.25; give <code>.summary</code>, <code>.note-body</code>, and <code>.note-date</code> a different color from the title, and keep all text at least 4.5:1 contrast.</li>
+<li>Keep <code>.notes</code> padding at least 24px, larger than the <code>.note-list</code> gap (at least 8px), and <code>.note-item</code> padding at least 14px vertical and 16px side with no heavy shadow.</li>
+</ul>
+<p>Write a three-line <strong>design journal</strong>:</p>
+<ol>
+<li><strong>What you chose:</strong> three decisions you changed.</li>
+<li><strong>Why:</strong> your reason by eye.</li>
+<li><strong>What you dropped:</strong> one thing you tried and removed.</li>
+</ol>
+<p><em>Sample passing 6/6:</em> "1. I narrowed <code>.sheet</code> to <code>700px</code>, raised <code>.title</code> to <code>40px</code>, and tightened card gap to <code>12px</code>. 2. A tighter column fits my study log better. 3. I tried 17px card copy, felt it looked heavy, and reverted it."</p>
+<p><strong>Done when:</strong> your page holds up cleanly at both 390px and 1280px, reads clearly in light and dark mode, scores 6/6 in the grader, and includes your three-line journal.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "You did not study design, so how do you keep interfaces you code yourself looking clean?"</p>
+<p><strong>30-second answer:</strong> "Rough pages usually look noisy because lines stretch too wide. I check five decisions: a 760px frame, clear title hierarchy, outer spacing wider than inner gaps, concentric corners, and one accent color. The trade-off is that a narrower frame fits less content per screen, yet to my eye it reads calmer and easier while passing AA contrast and 44px targets."</p>
+
+<h3>How this course differs from UX/UI, Tailwind, and graphic design</h3>
+<p>The <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-0-8-bat-dau-tai-day">UX/UI course</a> focuses on research and Figma, while this course trains your hands in HTML and CSS. The <a href="/courses/tailwind-css/learn?lessonSlug=tw-0-0-start-here-1">Tailwind CSS course</a> speeds up styling, whereas this course teaches why you pick each number. Web pages differ from print because they reflow and answer keyboards (review <a href="/courses/web-foundations/learn?lessonSlug=wf-3-2-box-model">The box model</a> and <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a>).</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">measure</span><span class="v">The width of a text line so your eyes do not sweep far.</span></div>
+  <div class="kv"><span class="k">visual hierarchy</span><span class="v">Contrast that shows your eye where to look first.</span></div>
+  <div class="kv"><span class="k">spacing rhythm</span><span class="v">Keeping inner gaps smaller than space around a group.</span></div>
+  <div class="kv"><span class="k">concentric border radius</span><span class="v">Inner radius equal to outer minus border and padding.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Beauty comes from small decisions made right together across revisions.</li>
+  <li>Fixing measure, hierarchy, and spacing rhythm in 15 minutes calms a rough page.</li>
+  <li>Typing by hand and keeping a journal let you defend choices in interviews.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">The CSS box model: padding and borders</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.1 Contrast Minimum (w3.org)</span><span class="lc-sub">The 4.5:1 minimum contrast standard</span></span>
+</a>

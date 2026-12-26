@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="chup" content="1040x980">
+<title>Sổ mổ năm trang web — Sau bước 2</title>
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --surface-soft: #f0ede6;
+    --ink: #1a211d;
+    --muted: #55605a;
+    --line: #dfdcd3;
+    --accent: #1b5e4b;
+    --accent-soft: #e2f0ea;
+    --warn: #9c381c;
+    --warn-soft: #faeae4;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131716;
+      --surface: #1b211f;
+      --surface-soft: #232b28;
+      --ink: #eaeeec;
+      --muted: #a3aea8;
+      --line: #2f3935;
+      --accent: #72cfa9;
+      --accent-soft: #18362b;
+      --warn: #f2a28b;
+      --warn-soft: #3d221a;
+      color-scheme: dark;
+    }
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 28px 20px 44px;
+  }
+  .page-head {
+    margin-bottom: 24px;
+  }
+  .page-head h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .page-sub {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .so-tay {
+    display: grid;
+    gap: 20px;
+  }
+  .phieu {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .phieu-dau {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 14px;
+  }
+  .phieu h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .phieu-phu {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .khung-bang {
+    overflow-x: auto;
+  }
+  .bang {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .bang th,
+  .bang td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .bang th {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--surface-soft);
+  }
+  .bang tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .bang td.do {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .bang td.lech {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--warn);
+  }
+  .bang td[data-doan] {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .hang-thang {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 14px;
+  }
+  .nhan-thang {
+    font-weight: 600;
+  }
+  .day-so {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .bang-lech {
+    margin-top: 4px;
+  }
+  .cau-chot {
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--surface-soft);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .trong {
+    margin: 0;
+    padding: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    background: var(--surface-soft);
+    border-radius: 8px;
+  }
+  @media (max-width: 600px) {
+    .wrap {
+      padding: 16px 14px 32px;
+    }
+    .phieu {
+      padding: 16px;
+    }
+    .bang th,
+    .bang td {
+      padding: 8px 10px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page-head">
+    <h1>Sổ tập nhìn: mổ năm trang web</h1>
+    <p class="page-sub">Đoán bằng mắt trước, đo bằng DevTools sau, tìm bước thang lặp và viết một câu vì sao dễ chịu.</p>
+  </header>
+
+  <main class="so-tay">
+    <section class="phieu" id="phieu-bao">
+      <div class="phieu-dau">
+        <h2>1. Mổ chung: Nhật báo Sông Hồng</h2>
+        <span class="phieu-phu">songhong.vn · Trang báo chí</span>
+      </div>
+      <div class="khung-bang">
+        <table class="bang">
+          <thead>
+            <tr>
+              <th>Chỉ số</th>
+              <th>Đoán bằng mắt</th>
+              <th>Đo bằng DevTools</th>
+            </tr>
+          </thead>
+          <tbody id="bang-bao">
+            <tr>
+              <td>Cỡ chữ (tiêu đề / thân)</td>
+              <td data-doan>?px / ?px</td>
+              <td class="do" data-o="bao-co-chu">?px / ?px</td>
+            </tr>
+            <tr>
+              <td>Độ đậm (tiêu đề / thân)</td>
+              <td data-doan>? / ?</td>
+              <td class="do">? / ?</td>
+            </tr>
+            <tr>
+              <td>Màu nhấn chính</td>
+              <td data-doan>?</td>
+              <td class="do">?</td>
+            </tr>
+            <tr>
+              <td>Khoảng cách (đệm / khe)</td>
+              <td data-doan>?px và ?px</td>
+              <td class="do" data-o="bao-khoang-cach">?px và ?px</td>
+            </tr>
+            <tr>
+              <td>Bo góc ảnh</td>
+              <td data-doan>?px</td>
+              <td class="do" data-o="bao-bo-goc">?px</td>
+            </tr>
+            <tr>
+              <td>Bóng đổ</td>
+              <td data-doan>?</td>
+              <td class="do">?</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="phieu" id="phieu-thang">
+      <div class="phieu-dau">
+        <h2>2. Tìm thang lặp và bắt hai chỗ lệch</h2>
+        <span class="phieu-phu">Nhật báo Sông Hồng · Tiệm gốm Sông Cầu</span>
+      </div>
+      <div id="khoi-thang">
+        <div class="hang-thang">
+          <span class="nhan-thang">Nhật báo Sông Hồng:</span>
+          <span class="day-so" data-o="bao-day">?px · ?px · ?px · ?px (bước lặp ?px)</span>
+        </div>
+        <div class="khung-bang">
+          <table class="bang bang-lech">
+            <thead>
+              <tr>
+                <th>Vị trí trên Tiệm gốm Sông Cầu</th>
+                <th>Số đo lệch thang</th>
+                <th>Thang chung của trang</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Đệm dải ghi chú giao hàng (.shop-promo)</td>
+                <td class="lech" data-o="gom-lech-1">?px</td>
+                <td data-o="gom-thang">Thang ?px</td>
+              </tr>
+              <tr>
+                <td>Khoảng trên nút đặt mua (.shop-btn)</td>
+                <td class="lech" data-o="gom-lech-2">?px</td>
+                <td data-o="gom-thang">Thang ?px</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="phieu" id="phieu-cafe">
+      <div class="phieu-dau">
+        <h2>3. Tự mổ: Tiệm rang Đồi Chè</h2>
+        <span class="phieu-phu">doiche.vn · Quán cà phê</span>
+      </div>
+      <div id="khoi-cafe">
+        <p class="trong">Chưa mổ trang thứ hai và chưa viết câu kết luận. Thay dòng này bằng phần của Bước 3.</p>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

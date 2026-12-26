@@ -1,0 +1,256 @@
+<span class="eyebrow">Mục 0 · Bắt đầu tại đây (1/2)</span>
+<h2>Giao diện đẹp do đâu mà có</h2>
+<p class="lead">Xong bài này, bạn sẽ tự tay sửa gọn một trang trong chừng 15 phút và giải thích được năm quyết định đằng sau nó.</p>
+
+<p>Chắc bạn từng làm đồ án chạy đủ tính năng nhưng nhìn vẫn thấy "sao sao", rồi tưởng mình không có khiếu.</p>
+
+<p>Đẹp không phải năng khiếu, mà là nhiều quyết định nhỏ đúng cùng lúc. Cánh tay robot trên cuongthai.com ban đầu cũng cứng như que gỗ và khuỷu gập ngược. Mình phải sửa nhiều vòng tay mới mềm, và bạn sẽ vẽ nó ở Bài 6.6: Tay mềm.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-0-8-bat-dau-tai-day/mau.html" target="_blank" rel="noopener">trang mẫu</a> và đóng DevTools. Bạn nhìn bằng mắt rồi ghi lại ba dự đoán để cuối bài so:</p>
+<ol>
+<li>Phần nội dung của trang (từ mép trái thẻ tới mép phải thẻ) trên máy tính rộng chừng bao nhiêu px?</li>
+<li>Tiêu đề chính lớn gấp mấy lần chữ nội dung trong thẻ?</li>
+<li>Hai nút ở đầu trang cao khoảng bao nhiêu px?</li>
+</ol>
+
+<h3>Mổ mẫu thành năm quyết định nhỏ</h3>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">1. Khung đọc</span><span class="lz-t">Bước 1</span><span class="lz-d">Trang ngồi giữa màn hình, không chạm mép.</span></div>
+<div class="lz-layer"><span class="lz-k">2. Thứ bậc chữ</span><span class="lz-t">Bước 2</span><span class="lz-d">Tiêu đề dẫn mắt, đoạn văn dịu và thoáng.</span></div>
+<div class="lz-layer"><span class="lz-k">3. Nhịp khoảng cách</span><span class="lz-t">Bước 3</span><span class="lz-d">Khoảng ngoài mục tách rõ khe giữa thẻ.</span></div>
+<div class="lz-layer"><span class="lz-k">4. Góc khung hình</span><span class="lz-t">Xem ở mô phỏng, học kỹ ở Bài 2.2</span><span class="lz-d">Góc trong đã khớp với vỏ ngoài.</span></div>
+<div class="lz-layer"><span class="lz-k">5. Màu nhấn và nút</span><span class="lz-t">Học kỹ ở Bài 2.1</span><span class="lz-d">Hai nút đã sẵn một màu nhấn, dễ bấm.</span></div>
+</div>
+
+<p>Mở <a href="/tai-lieu/ttg/ttg-0-8-bat-dau-tai-day/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a>, lưu thành <code>index.html</code> rồi gõ dưới <code>/* Your code starts here */</code>. HTML, hình robot, góc khung và hai nút đều đã sẵn.</p>
+
+<h3>Bước 1: thu gọn khung trang và dòng đọc</h3>
+<p>Đọc chữ trải hết màn hình giống ngồi hàng đầu rạp phim vì mắt phải quét rất xa. Bề rộng một dòng chữ gọi là bề rộng dòng đọc (tiếng Anh gọi là measure). Trong khung điền bên dưới, mình cho sẵn <code>max-width: 500px</code> để giữ đoạn văn không quá dài. Xong bước này, <code>.sheet</code> gom cả trang vào giữa màn hình và chữ trong thẻ tự xuống dòng gọn gàng.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-8-bat-dau-tai-day/buoc-1.webp" width="960" height="880" loading="lazy" alt="Trang sau Bước 1: khung trang ngồi giữa màn hình, đoạn văn tự xuống dòng nhưng tiêu đề còn nhỏ"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Bạn hãy đặt <code>max-width</code> cho <code>.sheet</code> để gom cả trang vào giữa màn hình và chừa khoảng lề hai bên.</p>
+<pre><code class="language-css">.sheet {
+  max-width: ___;
+  padding: 40px 20px 48px;
+}
+
+.summary,
+.note-body {
+  max-width: 500px;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> cả trang ngồi gọn vào giữa màn hình máy tính, hai bên có lề trống và đoạn chữ trong thẻ tự xuống dòng thay vì kéo dài hết thẻ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Một trang sách đặt trên bàn rộng vừa tầm mắt quét hay trải kín mặt bàn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Bạn đặt <code>.sheet</code> đủ rộng cho chữ đứng cạnh khung hình robot mà hai bên vẫn còn lề trống.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>max-width: 760px</code> cho <code>.sheet</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code class="language-css">/* Step 1: Center the reading frame and cap paragraph width */
+.sheet {
+  max-width: 760px; /* wide enough for hero + sketch, narrow enough to scan calmly */
+  padding: 40px 20px 48px;
+}
+
+.summary,
+.note-body {
+  max-width: 500px; /* caps .note-body near 70 chars/line; on desktop .summary sits in the 468px hero column (~55-65 chars) */
+}</code></pre>
+<p>Khung 760px gom mắt vào giữa trang mà vẫn đủ chỗ cho chữ đứng cạnh hình, còn giới hạn 500px giữ đoạn văn vừa mắt.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>760px</code> của <code>.sheet</code> thành <code>none</code> trên máy tính: khung trang giãn gần sát hai mép, khung robot bị đẩy dạt sang phải tạo khoảng trống lớn với chữ, còn nửa phải ba thẻ trống trơn vì đoạn văn vẫn dừng ở 500px. Xem xong bạn trả lại <code>760px</code>.</p>
+
+<h3>Bước 2: tách thứ bậc chữ và nới cao dòng</h3>
+<p>Một trang báo khác tờ biên lai siêu thị ở chỗ dòng tít lớn và đậm giúp bạn nắm ý chính ngay, còn chữ nhỏ và dịu màu đứng lùi lại để đọc chậm. Sự phân cấp đó gọi là thứ bậc thị giác (tiếng Anh gọi là visual hierarchy). Xong bước này, tiêu đề dẫn mắt ngay, chữ phụ dịu xuống và các dòng giãn thoáng ra.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-8-bat-dau-tai-day/buoc-2.webp" width="960" height="1000" loading="lazy" alt="Trang sau Bước 2: tiêu đề nổi bật ở đầu trang, đoạn văn dịu màu và thoáng dòng nhưng các thẻ còn xa nhau"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Bạn hãy nâng <code>font-size</code> của <code>.title</code> để tiêu đề nổi lên. Rồi bạn nới <code>line-height</code> cho đoạn mở đầu <code>.summary</code> và chữ trong thẻ <code>.note-body</code> để dấu của dòng dưới không chạm chữ dòng trên.</p>
+<pre><code class="language-css">.title {
+  font-size: ___;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.summary,
+.note-body {
+  line-height: ___;
+  color: var(--muted);
+}
+
+.note-date {
+  color: var(--muted);
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 10.1:</strong> <code>color: var(--muted)</code> gọi lại màu chữ phụ đặt sẵn ở đầu tệp để chữ tự đổi sắc giữa nền sáng và tối.</p></div>
+<p><strong>Đúng rồi khi:</strong> bạn nheo mắt lại vẫn thấy tiêu đề trước tiên, chữ phụ dịu màu hơn và các dòng chữ có dấu không còn dính vào nhau.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi bạn nheo mắt nhìn lướt cả trang, mắt có tìm ngay ra tiêu đề chính mà không cần đọc từng chữ không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Bạn cho <code>.title</code> lớn hơn hẳn thân chữ để dẫn mắt, và nới <code>line-height</code> của <code>.summary</code> cùng <code>.note-body</code> cho dấu thoáng nhau.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>font-size: 36px</code> cho <code>.title</code> và <code>line-height: 1.65</code> cho <code>.summary</code> cùng <code>.note-body</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code class="language-css">/* Step 2: Separate headline hierarchy and open line spacing */
+.title {
+  font-size: 36px; /* 2.4x the 15px note body so the headline clearly leads */
+  font-weight: 700;
+  line-height: 1.15; /* large titles stay tighter than multi-line prose */
+}
+
+.summary,
+.note-body {
+  line-height: 1.65; /* extra room keeps stacked Vietnamese accents clear */
+  color: var(--muted);
+}
+
+.note-date {
+  color: var(--muted);
+}</code></pre>
+<p>Tiêu đề 36px nổi hẳn so với thân chữ, còn cao dòng 1,65 giữ chữ tiếng Việt hai dấu tách rõ nhau.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>36px</code> của <code>.title</code> thành <code>20px</code>: tiêu đề co lại gần bằng cỡ đoạn mở đầu và tiêu đề mục bên dưới, chỉ còn nhờ độ đậm để phân biệt nên đầu trang mất điểm neo. Xem xong bạn trả lại <code>36px</code>.</p>
+
+<p>Dừng lại vài giây nhìn trình duyệt: mới vài con số mà trang đã khác hẳn lúc mới mở.</p>
+
+<h3>Bước 3: chỉnh nhịp khoảng cách cho mục và thẻ</h3>
+<p>Trong một câu, các chữ của cùng một từ đứng sát nhau, còn giữa hai từ có khoảng trắng, nên mắt biết cái gì đi với cái gì. Giao diện cũng vậy: khe trong nhóm nhỏ hơn khoảng quanh nhóm, gọi là nhịp khoảng cách (spacing rhythm). Xong bước này, ba thẻ gom thành cụm gọn và chữ hết dính viền.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-8-bat-dau-tai-day/buoc-3.webp" width="960" height="1060" loading="lazy" alt="Trang hoàn chỉnh sau Bước 3: mục ghi chú tách hai đường kẻ, ba thẻ gom thành cụm và chữ lùi khỏi viền"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Tăng <code>padding</code> trên dưới của <code>.notes</code> để mục tách khỏi đường kẻ. Thu <code>gap</code> của <code>.note-list</code> để ba thẻ xích lại. Rồi nới <code>padding</code> của <code>.note-item</code> để chữ lùi khỏi viền.</p>
+<pre><code class="language-css">.notes {
+  padding: ___;
+}
+
+.note-list {
+  gap: ___;
+}
+
+.note-item {
+  padding: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> mục ghi chú tách rõ hai đường kẻ, ba thẻ gom thành cụm và chữ trong thẻ hết dính viền.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu khe giữa các thẻ lớn hơn khoảng trống quanh cả mục, mắt bạn thấy một nhóm hay ba mảnh rời?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chỉ cần đệm trên dưới cho <code>.notes</code>. Chọn <code>gap</code> nhỏ hơn đệm ngoài, và đệm ngang thẻ nhỉnh hơn đệm dọc.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>padding: 32px 0</code> cho <code>.notes</code> và <code>gap: 16px</code> cho <code>.note-list</code>. Còn <code>.note-item</code> dùng <code>padding: 20px 24px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code class="language-css">/* Step 3: Set outer-bigger-than-inner spacing and give cards room */
+.notes {
+  padding: 32px 0; /* outer section padding stays twice the inner card gap */
+}
+
+.note-list {
+  gap: 16px;
+}
+
+.note-item {
+  padding: 20px 24px;
+}</code></pre>
+<p>Đệm mục 32px gấp đôi khe 16px giúp mắt gom ba thẻ thành nhóm. Đệm thẻ 20px và 24px cho chữ chỗ thở.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> nâng <code>gap</code> của <code>.note-list</code> lên <code>40px</code> để khe lớn hơn đệm mục, bạn sẽ thấy ba thẻ lập tức trôi rời khỏi nhau. Xem xong bạn trả lại <code>16px</code>.</p>
+
+<p>Bạn vừa tự tay sửa xong trang này, trong chừng 15 phút.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: khe trong lớn hơn khoảng ngoài, hoặc thêm bóng đen dày.</strong> Khe lớn làm thẻ rời rạc và bóng dày làm thẻ bẩn. Bạn dùng viền 1px trước, bóng nhiều lớp học ở Bài 3.1.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-0-8-bat-dau-tai-day.html?lang=vi">Mở trang mô phỏng: kéo thử, tìm 7 lỗi và tự chấm</a></span>
+    <span class="lc-sub">Kéo thanh trượt để thấy cả năm quyết định đổi ngay</span>
+  </span>
+</div>
+
+<p>Hai quyết định còn lại đã có sẵn nên bạn chưa phải gõ hôm nay. Vào mục 1 mô phỏng để kéo góc khung hình và đổi màu nút phụ, bạn sẽ thấy trang đổi ngay.</p>
+
+<div class="callout">
+<p><strong>Mượn trước, học kỹ ở Bài 2.2:</strong> bo góc đồng tâm đặt hai đường cong chung một tâm bằng cách lấy góc ngoài trừ viền và đệm, nhờ vậy khe bốn góc đều nhau.</p>
+<p><strong>Mượn trước, học kỹ ở Bài 2.1 và Bài 10.3:</strong> bộ chọn <code>:focus-visible</code> giữ vòng sáng khi bạn bấm phím Tab, nên đừng tắt bằng <code>outline: none</code>.</p>
+</div>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: góc trong bằng góc ngoài, hoặc hai nút cùng rực màu.</strong> Góc bằng nhau làm khe góc phình ra, còn hai màu nổi khiến người xem phân vân không biết bấm nút nào.</p></div>
+
+<p>So ba câu đoán: phần nội dung của trang (từ mép trái thẻ tới mép phải thẻ) rộng 720px, tiêu đề chính lớn gấp 2,4 lần chữ nội dung trong thẻ. Hai nút cao 47px và mọi cặp chữ đều đạt chuẩn AA (mức tương phản tối thiểu của WCAG, chữ thường cần 4,5 lần).</p>
+
+<table>
+<thead><tr><th>Phần</th><th>Số đo mẫu</th><th>Vì sao số đó</th></tr></thead>
+<tbody>
+<tr><td>Khung đọc</td><td>Khung rộng 760px, phần nội dung bên trong 720px và mỗi đoạn văn tối đa 500px.</td><td>Mắt quét vừa tầm.</td></tr>
+<tr><td>Thứ bậc chữ</td><td>Tiêu đề cỡ 36px với cao dòng 1,15, còn đoạn văn có cao dòng 1,65.</td><td>Tiêu đề dẫn mắt và dấu chữ rõ.</td></tr>
+<tr><td>Khoảng cách</td><td>Đệm quanh mục là 32px, khe giữa thẻ là 16px, đệm thẻ là 20px và 24px.</td><td>Khoảng ngoài gấp đôi khe trong.</td></tr>
+<tr><td>Khung hình (Bài 2.2)</td><td>Vỏ ngoài bo 16px với viền 1px và đệm 8px, còn khung trong bo 7px.</td><td>Khe bốn góc đều đúng 8px.</td></tr>
+<tr><td>Cặp nút (Bài 2.1)</td><td>Hai nút cách nhau 12px, đệm 12px và 20px, chỉ nút chính tô màu nhấn.</td><td>Nút cao 47px và rõ nút chính.</td></tr>
+</tbody>
+</table>
+
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Nền sáng: chữ chính (#1a201d) trên nền trang (#f6f5f0) đạt 15,17 lần, vượt chuẩn AA và AAA.
+Nền sáng: chữ phụ (#525c56) trên thẻ trắng (#ffffff) đạt 6,94 lần, đạt chuẩn AA.
+Nền sáng: chữ trắng (#ffffff) trên nút nhấn (#0f6b54) đạt 6,46 lần, đạt chuẩn AA.
+Nền tối: chữ chính (#e9edea) trên nền trang (#131719) đạt 15,26 lần, vượt chuẩn AA và AAA.
+Nền tối: chữ phụ (#9faaa4) trên mặt thẻ (#1b2124) đạt 6,79 lần, đạt chuẩn AA.
+Nền tối: chữ đậm (#0e1f19) trên nút nhấn (#5ec9a5) đạt 8,44 lần, vượt chuẩn AA và AAA.
+Bản xấu: chữ chân trang (#b5bbb7) trên nền trắng (#ffffff) chỉ còn 1,95 lần, không đạt chuẩn đọc.
+Góc khung hình mẫu (ngoài 16 px, viền 1 px, đệm 8 px, trong 7 px): khe ở góc chéo là 8,0 px, đều như cạnh thẳng.
+Góc khung bản xấu (ngoài 16 px, viền 1 px, đệm 8 px, trong 16 px): khe ở góc chéo phình thành 11,7 px.</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-0-8-bat-dau-tai-day/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> hoặc mục 2 mô phỏng để tìm bảy lỗi trong năm phút.</p>
+<details><summary>Đáp án 7 lỗi (mở sau khi tự tìm)</summary>
+<ol>
+<li>Khung <code>.sheet</code> bỏ giới hạn rộng nên chữ chạm mép.</li>
+<li>Tiêu đề <code>.title</code> quá nhỏ nên lẫn vào thân chữ.</li>
+<li>Đoạn <code>.summary</code> có dòng sít và đậm ngang tiêu đề.</li>
+<li>Khung <code>.hero-art</code> bo góc trong bằng ngoài nên góc phình.</li>
+<li>Thẻ <code>.note-item</code> đệm chật và gắn bóng đen dày.</li>
+<li>Hai nút <code>.actions</code> chọi màu, thấp và mất vòng focus.</li>
+<li>Chữ <code>.sheet-footer</code> quá nhạt, tương phản còn 1,95 lần.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Vào mục 3 <a href="/tai-lieu/ttg/ttg-0-8-bat-dau-tai-day.html?lang=vi">mô phỏng</a>, dán <code>index.html</code> để chấm 6 tiêu chí, chồng hình rồi so với <a href="/tai-lieu/ttg/ttg-0-8-bat-dau-tai-day/loi-giai.html" target="_blank" rel="noopener">tệp lời giải</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành chính (30–45 phút, không dùng AI)</strong></p>
+<p>Đổi chữ sang dự án của bạn và sửa ít nhất ba quyết định mà vẫn đạt 6/6. Giữ các lớp từ <code>.sheet</code> tới <code>.sheet-footer</code> cùng nút, góc khung và bố cục di động có sẵn:</p>
+<ul>
+<li>Khung <code>.sheet</code> rộng 640–860px, đệm ngang 16–30px; <code>.summary</code> và <code>.note-body</code> rộng 320–560px, dòng 1,5–1,9.</li>
+<li>Tiêu đề <code>.title</code> cỡ 32–48px, gấp ít nhất 2 lần chữ <code>.note-body</code>, đậm từ 600, dòng tối đa 1,25; <code>.summary</code>, <code>.note-body</code>, <code>.note-date</code> khác màu tiêu đề và mọi chữ đạt tương phản tối thiểu 4,5 lần.</li>
+<li>Đệm dọc <code>.notes</code> từ 24px, lớn hơn khe <code>.note-list</code> (từ 8px), đệm thẻ từ 14px dọc và 16px ngang, không bóng dày.</li>
+</ul>
+<p>Viết <strong>nhật ký thiết kế</strong> ba dòng:</p>
+<ol>
+<li><strong>Chọn gì:</strong> ba quyết định bạn đổi.</li>
+<li><strong>Vì sao:</strong> lý do theo mắt bạn.</li>
+<li><strong>Bỏ gì:</strong> một thứ thử rồi gỡ.</li>
+</ol>
+<p><em>Ví dụ (6/6):</em> "1. Mình thu <code>.sheet</code> về <code>700px</code>, nâng <code>.title</code> lên <code>40px</code>, giảm khe về <code>12px</code>. 2. Khung gọn hợp sổ ôn thi hơn. 3. Thử chữ thẻ 17px thấy nặng nên trả lại."</p>
+<p><strong>Đạt khi:</strong> trang của bạn gọn ở 390px và 1280px, đọc rõ trên nền sáng tối, đạt 6/6 và có đủ nhật ký.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Không học thiết kế, sao giao diện bạn tự code vẫn gọn?"</p>
+<p><strong>Trả lời 30 giây:</strong> "Trang ban đầu thường rối vì chữ dàn tràn. Mình kiểm năm quyết định: khung 760px, thứ bậc tiêu đề, khoảng ngoài rộng hơn trong, góc đồng tâm và một màu nhấn. Đổi lại, khung hẹp thì một màn hình chứa được ít nội dung hơn, nhưng theo mắt mình dễ đọc hẳn, đạt AA và nút trên 44px."</p>
+<p><strong>Tiếng Anh ngắn:</strong> "I check five decisions: measure, hierarchy, spacing rhythm, concentric corners, and one accent. A narrower frame fits less per screen, yet to my eye it reads calmer and easier, passing AA contrast and 44 px targets."</p>
+
+<h3>Khoá này khác UX/UI, Tailwind và đồ hoạ ở đâu</h3>
+<p>Khoá <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-0-8-bat-dau-tai-day">UX/UI</a> lo nghiên cứu và Figma, khoá <a href="/courses/tailwind-css/learn?lessonSlug=tw-0-0-start-here-1">Tailwind CSS</a> giúp gõ nhanh, còn khoá này dạy vì sao chọn từng con số bằng HTML và CSS. Web khác đồ hoạ giấy vì phải co giãn và nhận phím (ôn nền ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-2-box-model">Mô hình hộp</a> và <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a>).</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">measure</span><span class="v">Bề rộng dòng đọc để mắt quét không mỏi.</span></div>
+  <div class="kv"><span class="k">visual hierarchy</span><span class="v">Thứ bậc giúp mắt thấy tiêu đề trước.</span></div>
+  <div class="kv"><span class="k">spacing rhythm</span><span class="v">Nhịp giữ khe trong nhỏ hơn khoảng ngoài.</span></div>
+  <div class="kv"><span class="k">concentric border radius</span><span class="v">Góc trong bằng góc ngoài trừ viền và đệm.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Đẹp đến từ nhiều quyết định nhỏ đúng cùng lúc, sửa qua nhiều vòng.</li>
+  <li>Chỉnh dòng đọc, thứ bậc và khoảng cách trong 15 phút làm trang gọn hẳn.</li>
+  <li>Tự gõ và viết nhật ký giúp bạn giải thích rõ khi phỏng vấn.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Mô hình hộp CSS: padding và viền</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.1 Contrast Minimum (w3.org)</span><span class="lc-sub">Chuẩn tương phản 4,5 lần</span></span>
+</a>

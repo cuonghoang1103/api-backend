@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô phỏng — Nhịp học và trang kế hoạch tự học</title>
+<meta name="tieu-de-en" content="Interactive lab — Study rhythm and practice plan">
+<meta name="tieu-de-vi" content="Mô phỏng — Nhịp học và trang kế hoạch tự học">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  .tep-nhanh { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin: 0 0 var(--s4); font-size: var(--c1); }
+  .tep-nhanh a { color: var(--nhan); min-height: 44px; display: inline-flex; align-items: center; }
+
+  .khung-keo { display: grid; gap: var(--s4); grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; }
+  .khung-keo > * { min-width: 0; }
+  .khung-keo pre { overflow-x: auto; max-width: 100%; }
+  @media (max-width: 820px) { .khung-keo { grid-template-columns: minmax(0, 1fr); } }
+
+  .dieu-khien-cot { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin: 0 0 var(--s4); }
+  .dieu-khien-cot label { display: grid; gap: var(--s1); min-width: 0; font-size: var(--c1); color: var(--phu); }
+  .nhan-so { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); }
+  .hang-nut { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin: 0 0 var(--s3); }
+
+  /* Live miniature preview of the study plan */
+  .ban-xem {
+    --p-bg: #f6f4ee; --p-surface: #ffffff; --p-soft: #ebe7dd; --p-ink: #1b1f1d;
+    --p-muted: #525b56; --p-line: #dcd7cb; --p-accent: #175c47; --p-accent-soft: #e5f1ec; --p-on: #ffffff;
+    background: var(--p-bg); color: var(--p-ink); border: 1px solid var(--ke); border-radius: var(--bo);
+    padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0;
+  }
+  .ban-xem > * { min-width: 0; }
+  @media (prefers-color-scheme: dark) {
+    .ban-xem {
+      --p-bg: #131715; --p-surface: #1b211e; --p-soft: #28312d; --p-ink: #eef2ef;
+      --p-muted: #a3afa9; --p-line: #303a35; --p-accent: #68caa8; --p-accent-soft: #193229; --p-on: #10241d;
+    }
+  }
+  .ban-xem h3 { margin: 0 0 4px; font-size: 16px; line-height: 1.3; }
+  .ban-xem p { margin: 0; max-width: none; }
+  .pv-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: var(--pv-gap, 16px); }
+  .pv-card { background: var(--p-surface); border: 1px solid var(--p-line); border-radius: var(--pv-rad, 12px); padding: var(--pv-pad, 18px); display: flex; flex-direction: column; gap: 4px; }
+  .pv-num { font-size: 12px; font-weight: 650; color: var(--p-accent); font-variant-numeric: tabular-nums; }
+  .pv-title { font-size: 14px; font-weight: 650; line-height: 1.3; }
+  .pv-desc { font-size: 13px; line-height: 1.5; color: var(--p-muted); }
+  .pv-bar-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; font-size: 13px; }
+  .pv-bar-meta { color: var(--p-accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pv-track { height: var(--pv-track, 8px); background: var(--p-soft); border-radius: 999px; overflow: hidden; }
+  .pv-fill { width: var(--pv-fill, 25%); height: 100%; background: var(--p-accent); border-radius: 999px; }
+  .pv-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--p-surface); border: 1px solid var(--p-line); border-radius: 12px; padding: 14px 16px; }
+  .pv-note { font-size: 13px; color: var(--p-muted); }
+  .pv-btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--pv-btn, 44px); padding: 0 16px; border-radius: 8px; background: var(--p-accent); color: var(--p-on); font-size: 14px; font-weight: 600; border: 0; }
+
+  .lech-list { list-style: none; margin: 0 0 var(--s3); padding: 0; display: grid; gap: 6px; font-size: var(--c1); }
+  .lech-list li { padding: 6px 10px; border-radius: 6px; background: var(--vang-nen); color: var(--chu); }
+  .lech-list li.khop { background: var(--nhan-nen); }
+
+  /* Ugly version stage for Spot the 7 mistakes */
+  .xau-wrap { background: #f6f4ee; color: #1b1f1d; border: 1px solid var(--ke); border-radius: var(--bo); padding: 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
+  .xau-wrap > * { min-width: 0; }
+  .xau-wrap h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.25; color: #1b1f1d; }
+  .xau-wrap [data-loi] { cursor: pointer; position: relative; transition: outline-color 150ms ease; }
+  .xau-wrap [data-loi]:hover { outline: 2px dashed #0f6e56; outline-offset: 3px; }
+  .xau-wrap [data-loi].goi-y { outline: 3px dashed #a33b1f; outline-offset: 4px; }
+  .xau-wrap [data-loi].da-tim { outline: 3px solid #0f6e56; outline-offset: 3px; }
+  .x-intro { margin: 0; color: #b4bab6; font-size: 15px; max-width: 56ch; }
+  .x-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 4px; }
+  .x-card { background: #ffffff; border: 1px solid #dcd7cb; border-radius: 4px; padding: 6px 8px; }
+  .x-card strong { display: block; font-size: 14px; color: #1b1f1d; }
+  .x-card span { display: block; font-size: 15px; color: #9ba39e; line-height: 1.4; }
+  .x-track-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; color: #1b1f1d; }
+  .x-track { height: 24px; background: #ebe7dd; border-radius: 4px; overflow: hidden; }
+  .x-fill { width: 62%; height: 100%; background: #175c47; }
+  .x-stages { list-style: none; margin: 0; padding: 0; background: #ffffff; border: 1px solid #dcd7cb; border-radius: 12px; overflow: hidden; }
+  .x-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 14px; border-top: 1px solid #dcd7cb; }
+  .x-row > div { min-width: 0; }
+  .x-row:first-child { border-top: 0; }
+  .x-row.x-active { background: #1ec98c; color: #ffffff; }
+  .x-row p { margin: 2px 0 0; font-size: 13px; max-width: none; }
+  .x-row.x-active p { color: #f4fffa; }
+  .x-pill { width: 52px; text-align: center; font-size: 12px; font-weight: 600; padding: 4px 6px; border-radius: 999px; border: 1px solid #dcd7cb; background: #ffffff; color: #525b56; }
+  .x-row.x-active .x-pill { background: #15a370; border-color: #ffffff; color: #ffffff; }
+  .x-rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 10px; padding: 12px; background: #efeae0; border: 2px solid #c5bfb2; border-radius: 14px; }
+  .x-panel { background: #ffffff; border: 1px solid #dcd7cb; border-radius: 14px; padding: 12px; box-shadow: 0 14px 26px rgba(0, 0, 0, 0.24); font-size: 13px; color: #525b56; }
+  .x-panel strong { display: block; margin-bottom: 4px; color: #1b1f1d; font-size: 14px; }
+  .x-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: #ffffff; border: 1px solid #dcd7cb; border-radius: 12px; padding: 12px; }
+  .x-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 26px; padding: 2px 10px; border-radius: 2px; background: #1ec98c; color: #ffffff; font-size: 13px; font-weight: 600; border: 0; }
+
+  .ds-loi { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; gap: var(--s2); }
+  .ds-loi li { background: var(--nhan-nen); border-radius: 8px; padding: var(--s3); font-size: var(--c1); }
+
+  /* Self-grader and overlay */
+  textarea.o-ma {
+    width: 100%; min-height: 210px; font-family: var(--mono); font-size: 13px; line-height: 1.5;
+    padding: var(--s3); border: 1px solid var(--ke); border-radius: 8px; background: var(--mat); color: var(--chu);
+    resize: vertical; margin: 0 0 var(--s3);
+  }
+  .kq-cham { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; gap: var(--s2); }
+  .kq-cham li { padding: var(--s3); border-radius: 8px; font-size: var(--c1); background: var(--nhan-nen); }
+  .kq-cham li.truot { background: var(--canh-nen); }
+  .kq-cham .chi-tiet { display: block; margin-top: 4px; color: var(--phu); }
+
+  .chong-khung { position: relative; width: 100%; max-width: 860px; height: 540px; border: 1px solid var(--ke); border-radius: var(--bo); overflow: hidden; background: var(--mat); margin-top: var(--s3); }
+  .chong-khung.co-dt { max-width: 390px; }
+  .chong-khung iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .chong-tren { opacity: 0.5; }
+  .khung-an { position: absolute; left: -9999px; top: 0; width: 920px; height: 900px; border: 0; }
+  .khung-an-dt { width: 390px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-0-9-bat-dau-hoc-xong"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>Study rhythm and practice plan lab</span>
+    <span data-vi>Phòng tập nhịp học và trang kế hoạch tự học</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Test the real spacing and proportions from the model, hunt down all seven defects in the broken draft, then paste your own HTML to grade and overlay it against the model.</span>
+    <span data-vi>Kéo thử các thông số thật của trang mẫu, tự tay tìm bảy lỗi trong bản xấu, rồi dán mã HTML bạn đã gõ để đo thật và chồng lên bản mẫu.</span>
+  </p>
+
+  <nav class="tep-nhanh" aria-label="Lesson files">
+    <a href="ttg-0-9-bat-dau-hoc-xong/mau.html" target="_blank" rel="noopener"><span data-en>Open model page</span><span data-vi>Mở trang mẫu</span></a>
+    <a href="ttg-0-9-bat-dau-hoc-xong/bat-dau.html" target="_blank" rel="noopener"><span data-en>Open starter file</span><span data-vi>Mở tệp bắt đầu</span></a>
+    <a href="ttg-0-9-bat-dau-hoc-xong/xau.html" target="_blank" rel="noopener"><span data-en>Open ugly version</span><span data-vi>Mở bản xấu</span></a>
+    <a href="ttg-0-9-bat-dau-hoc-xong/loi-giai.html" target="_blank" rel="noopener"><span data-en>Open full solution</span><span data-vi>Mở lời giải mẫu</span></a>
+  </nav>
+
+  <!-- Section 1: Drag and explore -->
+  <section class="san" aria-labelledby="t-keo">
+    <h2 id="t-keo">
+      <span data-en>1. Drag the real numbers</span>
+      <span data-vi>1. Kéo thử các thông số thật</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Change one parameter at a time and watch how quickly the study sheet feels cramped, dishonest, or hard to tap.</span>
+      <span data-vi>Chỉnh từng thông số một để thấy trang kế hoạch trở nên chật chội, lệch sự thật hoặc khó bấm nhanh đến mức nào.</span>
+    </p>
+
+    <div class="dieu-khien-cot">
+      <label>
+        <span class="nhan-so"><span data-en>Step grid gap</span><span data-vi>Khoảng cách lưới bước</span><span class="so" id="v-gap">16 px</span></span>
+        <input id="r-gap" type="range" min="0" max="32" step="2" value="16">
+      </label>
+      <label>
+        <span class="nhan-so"><span data-en>Card inner padding</span><span data-vi>Đệm trong thẻ bước</span><span class="so" id="v-pad">18 px</span></span>
+        <input id="r-pad" type="range" min="4" max="32" step="2" value="18">
+      </label>
+      <label>
+        <span class="nhan-so"><span data-en>Card corner radius</span><span data-vi>Bo góc thẻ bước</span><span class="so" id="v-rad">12 px</span></span>
+        <input id="r-rad" type="range" min="0" max="24" step="2" value="12">
+      </label>
+      <label>
+        <span class="nhan-so"><span data-en>Progress bar height</span><span data-vi>Độ dày thanh tiến độ</span><span class="so" id="v-track">8 px</span></span>
+        <input id="r-track" type="range" min="4" max="28" step="2" value="8">
+      </label>
+      <label>
+        <span class="nhan-so"><span data-en>Progress fill width</span><span data-vi>Độ dài thanh tô</span><span class="so" id="v-fill">25 %</span></span>
+        <input id="r-fill" type="range" min="10" max="100" step="5" value="25">
+      </label>
+      <label>
+        <span class="nhan-so"><span data-en>Action button height</span><span data-vi>Chiều cao nút bấm</span><span class="so" id="v-btn">44 px</span></span>
+        <input id="r-btn" type="range" min="24" max="56" step="2" value="44">
+      </label>
+    </div>
+
+    <div class="hang-nut">
+      <button id="ve-mau" type="button"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+      <button id="chep-css" type="button"><span data-en>Copy CSS</span><span data-vi>Chép CSS</span></button>
+      <span id="trang-thai-chep" class="phu" role="status" aria-live="polite"></span>
+    </div>
+
+    <div class="khung-keo">
+      <div class="ban-xem" id="ban-xem">
+        <div>
+          <h3>Nhịp sáu bước cho mỗi bài</h3>
+          <ol class="pv-steps">
+            <li class="pv-card"><span class="pv-num">01</span><span class="pv-title">Nhìn mẫu</span><p class="pv-desc">Quan sát thứ bậc trước khi xem mã.</p></li>
+            <li class="pv-card"><span class="pv-num">02</span><span class="pv-title">Đoán bằng mắt</span><p class="pv-desc">Ghi lại vài con số bạn dự đoán.</p></li>
+            <li class="pv-card"><span class="pv-num">03</span><span class="pv-title">Tự gõ trước</span><p class="pv-desc">Điền từng bước, vướng mới mở gợi ý.</p></li>
+          </ol>
+        </div>
+        <div>
+          <div class="pv-bar-head">
+            <strong>Sản phẩm lớn dần qua bốn chặng</strong>
+            <span class="pv-bar-meta">1 trên 4 chặng</span>
+          </div>
+          <div class="pv-track"><div class="pv-fill"></div></div>
+        </div>
+        <div class="pv-foot">
+          <span class="pv-note">Ghi ngay ba dòng nhật ký cuối buổi.</span>
+          <span class="pv-btn">Bắt đầu vòng hôm nay</span>
+        </div>
+      </div>
+
+      <div>
+        <ul class="lech-list" id="lech-list"></ul>
+        <pre><code id="ma-css"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Spot the 7 mistakes -->
+  <section class="san" aria-labelledby="t-loi">
+    <h2 id="t-loi">
+      <span data-en>2. Spot the 7 mistakes</span>
+      <span data-vi>2. Tìm bảy lỗi trong bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click or press Enter on any part of the broken study sheet below that looks wrong. Found:</span>
+      <span data-vi>Bấm chuột hoặc nhấn Enter vào chỗ bạn thấy hỏng trên bản xấu bên dưới. Đã tìm được:</span>
+      <strong class="so" id="dem-loi">0 / 7</strong>
+    </p>
+    <div class="hang-nut">
+      <button id="goi-y-loi" type="button"><span data-en>Hint (highlight one area)</span><span data-vi>Gợi ý (khoanh một vùng)</span></button>
+      <button id="dat-lai-loi" type="button"><span data-en>Reset hunt</span><span data-vi>Tìm lại từ đầu</span></button>
+    </div>
+
+    <div class="xau-wrap" data-xau id="san-xau">
+      <div>
+        <h3>Kế hoạch tự học khoá giao diện</h3>
+        <p class="x-intro" data-loi="1" tabindex="0" role="button">Mỗi buổi tự tay gõ một mảnh nhỏ, giữ lại nhật ký quyết định để giải thích mạch lạc khi phỏng vấn.</p>
+      </div>
+
+      <ol class="x-grid" data-loi="2" tabindex="0" role="button">
+        <li class="x-card"><strong>01 · Nhìn mẫu</strong><span>Mở bản mẫu ở cỡ thật, quan sát thứ bậc trước khi chạm vào mã.</span></li>
+        <li class="x-card"><strong>02 · Đoán bằng mắt</strong><span>Ghi lại vài con số bạn nghĩ người làm đã chọn rồi để đó.</span></li>
+        <li class="x-card"><strong>03 · Tự gõ trước</strong><span>Chép tệp bắt đầu về máy và tự điền từng bước theo nấc.</span></li>
+      </ol>
+
+      <div>
+        <div class="x-track-head"><strong>Sản phẩm lớn dần qua bốn chặng</strong><span>1 trên 4 chặng</span></div>
+        <div class="x-track" data-loi="3" tabindex="0" role="button"><div class="x-fill"></div></div>
+      </div>
+
+      <ul class="x-stages">
+        <li class="x-row x-active" data-loi="4" tabindex="0" role="button">
+          <div><strong>Chương 0 đến 2 · Luyện mắt và dựng thành phần lẻ</strong><p>Lập sổ mẫu, dựng lại nút bấm, thẻ khoá học và ô nhập liệu đủ trạng thái.</p></div>
+          <span class="x-pill">Đang làm</span>
+        </li>
+        <li class="x-row">
+          <div><strong>Chương 3 đến 5 · Bề mặt, chuyển động và độ mượt</strong><p>Tinh chỉnh bóng nhiều lớp, đường cong thời gian và đo khung hình.</p></div>
+          <span class="x-pill" data-loi="5" tabindex="0" role="button">Sắp tới</span>
+        </li>
+      </ul>
+
+      <div class="x-rules" data-loi="6" tabindex="0" role="button">
+        <div class="x-panel"><strong>Ba nấc trước khi mở lời giải</strong>Nấc một hỏi ngược, nấc hai chỉ hướng, nấc ba mới hiện dòng quyết định.</div>
+        <div class="x-panel"><strong>Hỏi AI sau khi đã tự làm</strong>Dán bản tự dựng để nhờ soi chỗ tương phản yếu hoặc tràn màn nhỏ.</div>
+      </div>
+
+      <div class="x-foot">
+        <span>Ghi ngay cuối mỗi buổi tập gõ để khỏi quên lý do khi phỏng vấn.</span>
+        <span class="x-btn" data-loi="7" tabindex="0" role="button">Bắt đầu vòng hôm nay</span>
+      </div>
+    </div>
+
+    <ul class="ds-loi" id="ds-loi" aria-live="polite"></ul>
+  </section>
+
+  <!-- Section 3: Self-grader and overlay -->
+  <section class="san" aria-labelledby="t-cham">
+    <h2 id="t-cham">
+      <span data-en>3. Self-grade and overlay your page</span>
+      <span data-vi>3. Tự chấm và chồng hình lên bản mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file (or just your CSS rules). The page renders inside a script-free sandboxed iframe and checks seven real measurements.</span>
+      <span data-vi>Dán trọn tệp HTML bạn đã gõ (hoặc chỉ phần CSS của bạn). Trang sẽ dựng trong khung cách ly không chạy script và đo thật bảy tiêu chí.</span>
+    </p>
+
+    <textarea id="ma-nguoi-hoc" class="o-ma" aria-label="HTML and CSS input"></textarea>
+
+    <div class="hang-nut">
+      <button id="nut-cham" class="chinh" type="button"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+      <button id="dan-loi-giai" type="button"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+      <button id="dan-xau" type="button"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+    </div>
+
+    <div id="tong-diem" class="ket" role="status" aria-live="polite">
+      <span data-en>Paste your code above and select Grade my code to see real measurements.</span>
+      <span data-vi>Dán mã của bạn vào ô trên rồi bấm Chấm bài để xem kết quả đo thật.</span>
+    </div>
+    <ul class="kq-cham" id="kq-cham"></ul>
+
+    <h3>
+      <span data-en>Overlay against the model</span>
+      <span data-vi>Chồng bản của bạn lên bản mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label>
+        <span class="nhan-so"><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span><span class="so" id="v-mo">50 %</span></span>
+        <input id="do-mo" type="range" min="0" max="100" value="50">
+      </label>
+      <button id="co-man" type="button" aria-pressed="false"><span data-en>Switch to 390 px phone width</span><span data-vi>Đổi sang cỡ điện thoại 390 px</span></button>
+    </div>
+    <div class="chong-khung" id="chong-khung">
+      <iframe id="khung-mau" sandbox="allow-same-origin" title="Model page"></iframe>
+      <iframe id="khung-chong" class="chong-tren" sandbox="allow-same-origin" title="Your page overlay"></iframe>
+    </div>
+    <iframe id="khung-do" class="khung-an" sandbox="allow-same-origin" title="Measurement frame"></iframe>
+    <iframe id="khung-do-dt" class="khung-an khung-an-dt" sandbox="allow-same-origin" title="Mobile measurement frame"></iframe>
+  </section>
+</main>
+
+<script>
+(() => {
+  const { $, $$, t, khiDoiTieng } = window.UX;
+  const SLUG = 'ttg-0-9-bat-dau-hoc-xong';
+  const fmt = (n, d = 0) => {
+    const s = Number(n).toFixed(d);
+    return window.UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  /* ---- Fallback HTML templates (identical to tep/bat-dau.html, loi-giai.html, xau.html) ---- */
+  const BODY_HTML = `<main class="page">
+    <header class="head">
+      <div><h1>Kế hoạch tự học khoá giao diện</h1><p class="intro">Mỗi buổi tự tay gõ một mảnh nhỏ, giữ lại nhật ký quyết định để giải thích mạch lạc khi phỏng vấn.</p></div>
+      <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="6" stroke="currentColor" stroke-width="2"/><line x1="24" y1="8" x2="24" y2="40" stroke="currentColor" stroke-width="2"/><rect x="29" y="8" width="6" height="14" rx="1.5" fill="var(--accent)"/><line x1="11" y1="18" x2="19" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="11" y1="24" x2="19" y2="24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="11" y1="30" x2="17" y2="30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </header>
+    <section id="nhip"><h2 class="section-title">Nhịp sáu bước cho mỗi bài</h2>
+      <ol class="step-grid">
+        <li class="step-item"><span class="step-num">01</span><h3 class="step-name">Nhìn mẫu</h3><p class="step-desc">Mở bản mẫu ở cỡ thật, quan sát thứ bậc và khoảng thở trước khi chạm vào mã.</p></li>
+        <li class="step-item"><span class="step-num">02</span><h3 class="step-name">Đoán bằng mắt</h3><p class="step-desc">Ghi lại vài con số bạn nghĩ người làm đã chọn rồi để đó, cuối bài mới đối chiếu.</p></li>
+        <li class="step-item"><span class="step-num">03</span><h3 class="step-name">Tự gõ trước</h3><p class="step-desc">Chép tệp bắt đầu về máy và tự điền từng bước; vướng ở đâu mới mở gợi ý theo nấc.</p></li>
+        <li class="step-item"><span class="step-num">04</span><h3 class="step-name">So với mẫu</h3><p class="step-desc">Dùng trang mô phỏng để đo lại từng khoảng cách và đối chiếu với phần đã đoán.</p></li>
+        <li class="step-item"><span class="step-num">05</span><h3 class="step-name">Biến thành của mình</h3><p class="step-desc">Đổi màu, khoảng cách hoặc nhịp trình bày theo gu riêng mà vẫn giữ bố cục gọn gàng.</p></li>
+        <li class="step-item"><span class="step-num">06</span><h3 class="step-name">Nói lại bằng lời</h3><p class="step-desc">Viết ba dòng nhật ký thiết kế rồi tập giải thích thành tiếng trong nửa phút.</p></li>
+      </ol>
+    </section>
+    <section id="lo-trinh">
+      <div class="progress-head"><h2 class="section-title">Sản phẩm lớn dần qua bốn chặng</h2><span class="progress-meta">1 trên 4 chặng</span></div>
+      <div class="track"><div class="fill"></div></div>
+      <ul class="stage-list">
+        <li class="stage-row is-active"><div class="stage-info"><span class="stage-range">Chương 0 đến 2</span><h3 class="stage-name">Luyện mắt và dựng thành phần lẻ</h3><p class="stage-desc">Lập sổ mẫu, dựng lại nút bấm, thẻ khoá học, thanh điều hướng và ô nhập liệu đủ trạng thái.</p></div><span class="status-pill">Đang làm</span></li>
+        <li class="stage-row"><div class="stage-info"><span class="stage-range">Chương 3 đến 5</span><h3 class="stage-name">Bề mặt, chuyển động và độ mượt</h3><p class="stage-desc">Tinh chỉnh bóng nhiều lớp, đường cong thời gian và đo từng khung hình để cuộn êm tay.</p></div><span class="status-pill">Sắp tới</span></li>
+        <li class="stage-row"><div class="stage-info"><span class="stage-range">Chương 6 đến 9</span><h3 class="stage-name">Nhân vật riêng, hạt và chiều sâu</h3><p class="stage-desc">Vẽ nhân vật biểu cảm bằng hình học, tập hoạt cảnh hạt và dựng cảnh nhiều lớp có ánh sáng.</p></div><span class="status-pill">Sắp tới</span></li>
+        <li class="stage-row"><div class="stage-info"><span class="stage-range">Chương 10 đến 12</span><h3 class="stage-name">Hệ token và trang cá nhân tự bảo vệ</h3><p class="stage-desc">Gom bộ quy ước riêng, dựng trang cá nhân từ tệp trống và tập trả lời câu hỏi phỏng vấn.</p></div><span class="status-pill">Sắp tới</span></li>
+      </ul>
+    </section>
+    <section id="quy-tac"><h2 class="section-title">Nguyên tắc mở gợi ý và dùng AI</h2>
+      <div class="rule-grid">
+        <article class="panel"><h3>Ba nấc trước khi mở lời giải</h3><ul class="rule-list"><li>Nấc một chỉ đặt câu hỏi ngược để bạn tự kiểm tra giả định của mình.</li><li>Nấc hai chỉ hướng nhìn vào đúng nhóm thuộc tính mà chưa đưa đáp án.</li><li>Nấc ba chỉ mở khi đã tự thử trọn lượt; mã đầy đủ để so sau cùng.</li></ul></article>
+        <article class="panel"><h3>Hỏi AI sau khi đã tự làm</h3><ul class="rule-list"><li>Không giao bản nháp đầu cho AI khi bạn chưa tự viết một dòng nào.</li><li>Dán bản tự làm để nhờ AI soi chỗ tương phản yếu hoặc tràn màn hình nhỏ.</li><li>Giữ nhật ký ba dòng sau mỗi buổi để nhớ rõ lý do chọn từng con số.</li></ul></article>
+      </div>
+    </section>
+    <section id="nhat-ky"><div class="journal"><h2 class="journal-title">Nhật ký thiết kế buổi gần nhất</h2>
+      <ol class="journal-list"><li><strong>Chọn gì:</strong> gom sáu bước thành lưới thoáng và dùng một màu nhấn xanh đậm cho chặng đang học.</li><li><strong>Vì sao:</strong> mắt quét một lượt là tách được sáu bước và thấy ngay tiến độ hiện tại mà không rối.</li><li><strong>Bỏ gì:</strong> bỏ bóng đen đậm và khung bọc ngoài hai bảng nguyên tắc vì làm trang trông nặng nề.</li></ol>
+      <div class="journal-foot"><span class="journal-note">Ghi ngay cuối mỗi buổi tập gõ để khỏi quên lý do khi ôn phỏng vấn.</span><a class="action-btn" href="#nhip">Bắt đầu vòng hôm nay</a></div>
+    </div></section>
+  </main>`;
+
+  const BASE_CSS = `:root{--bg:#f6f4ee;--surface:#ffffff;--surface-soft:#ebe7dd;--ink:#1b1f1d;--muted:#525b56;--line:#dcd7cb;--accent:#175c47;--accent-soft:#e5f1ec;--on-accent:#ffffff}
+@media (prefers-color-scheme:dark){:root{--bg:#131715;--surface:#1b211e;--surface-soft:#28312d;--ink:#eef2ef;--muted:#a3afa9;--line:#303a35;--accent:#68caa8;--accent-soft:#193229;--on-accent:#10241d}}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.page{max-width:800px;margin:0 auto;padding:32px 20px 56px}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.head h1{margin:0 0 8px;font-size:clamp(24px,4vw,30px);font-weight:700;line-height:1.22;letter-spacing:-0.02em}.intro{margin:0;max-width:58ch;color:var(--muted)}.mark{width:48px;height:48px;flex-shrink:0;color:var(--ink)}.section-title{margin:36px 0 16px;font-size:20px;font-weight:650;line-height:1.3;letter-spacing:-0.01em}`;
+
+  const MODEL_CSS = `.step-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.step-num{font-size:13px;font-weight:650;color:var(--accent);font-variant-numeric:tabular-nums}.step-name{margin:0;font-size:16px;font-weight:650;line-height:1.35}.step-desc{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
+.progress-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 16px;margin:40px 0 12px}.progress-head .section-title{margin:0}.progress-meta{font-size:14px;font-weight:600;color:var(--accent)}
+.track{height:8px;background:var(--surface-soft);border-radius:999px;overflow:hidden;margin-bottom:20px}.fill{width:25%;height:100%;background:var(--accent);border-radius:999px}
+.stage-list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stage-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 20px;border-top:1px solid var(--line)}.stage-row:first-child{border-top:0}.stage-row.is-active{background:var(--accent-soft)}.stage-info{min-width:0}
+.stage-range{display:inline-block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}.stage-row.is-active .stage-range{color:var(--accent)}.stage-name{margin:0 0 4px;font-size:16px;font-weight:650;line-height:1.35}.stage-desc{margin:0;max-width:56ch;font-size:14px;line-height:1.55;color:var(--muted)}
+.status-pill{flex-shrink:0;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}.stage-row.is-active .status-pill{border-color:transparent;background:var(--accent);color:var(--on-accent)}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}.panel h3{margin:0 0 12px;font-size:16px;font-weight:650}.rule-list{margin:0;padding-left:18px;display:grid;gap:10px;font-size:14px;line-height:1.55;color:var(--muted)}
+.journal{margin-top:40px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}.journal-title{margin:0 0 14px;font-size:18px;font-weight:650}.journal-list{margin:0 0 20px;padding-left:20px;display:grid;gap:8px;font-size:15px;line-height:1.6}
+.journal-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 16px;padding-top:16px;border-top:1px solid var(--line)}.journal-note{font-size:14px;color:var(--muted)}
+.action-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-size:15px;font-weight:600;text-decoration:none}
+.action-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}`;
+
+  const UGLY_CSS = `.intro{color:#b4bab6}.step-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px}
+.step-item{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;display:flex;flex-direction:column;gap:2px}
+.step-name{margin:0;font-size:16px;font-weight:650}.step-desc{margin:0;font-size:16px;color:#9ba39e}
+.track{height:24px;background:var(--surface-soft);border-radius:4px;overflow:hidden;margin-bottom:20px}.fill{width:62%;height:100%;background:var(--accent)}
+.stage-list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stage-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 20px;border-top:1px solid var(--line)}.stage-row.is-active{background:#1ec98c;color:#ffffff}.stage-desc{margin:0;max-width:56ch;font-size:14px;line-height:1.55;color:var(--muted)}
+.status-pill{width:52px;text-align:center;font-size:13px;font-weight:600;padding:4px 6px;border-radius:999px;border:1px solid var(--line)}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;padding:12px;border:2px solid #c5bfb2;border-radius:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 14px 26px rgba(0,0,0,0.24)}
+.journal{margin-top:40px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.action-btn{display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:2px 10px;border-radius:2px;background:#1ec98c;color:#ffffff;font-size:13px;font-weight:600;text-decoration:none;outline:none}`;
+
+  const wrapDoc = (css) => `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${BASE_CSS}\n${css}</style></head><body>${BODY_HTML}</body></html>`;
+  const FALLBACK_MODEL = wrapDoc(MODEL_CSS);
+  const FALLBACK_UGLY = wrapDoc(UGLY_CSS);
+
+  /* ---- Section 1: Drag parameters ---- */
+  const DEF = { gap: 16, pad: 18, rad: 12, track: 8, fill: 25, btn: 44 };
+  const SPEC = [
+    { id: 'gap', unit: 'px', en: 'Step grid gap', vi: 'Khoảng cách lưới' },
+    { id: 'pad', unit: 'px', en: 'Card padding', vi: 'Đệm trong thẻ' },
+    { id: 'rad', unit: 'px', en: 'Card radius', vi: 'Bo góc thẻ' },
+    { id: 'track', unit: 'px', en: 'Progress height', vi: 'Độ dày thanh' },
+    { id: 'fill', unit: '%', en: 'Progress fill', vi: 'Độ dài thanh tô' },
+    { id: 'btn', unit: 'px', en: 'Button height', vi: 'Chiều cao nút' }
+  ];
+
+  const veKeo = () => {
+    const val = {};
+    SPEC.forEach((s) => { val[s.id] = Number($('#r-' + s.id).value); });
+    const box = $('#ban-xem');
+    box.style.setProperty('--pv-gap', val.gap + 'px');
+    box.style.setProperty('--pv-pad', val.pad + 'px');
+    box.style.setProperty('--pv-rad', val.rad + 'px');
+    box.style.setProperty('--pv-track', val.track + 'px');
+    box.style.setProperty('--pv-fill', val.fill + '%');
+    box.style.setProperty('--pv-btn', val.btn + 'px');
+
+    $('#v-gap').textContent = `${val.gap} px`;
+    $('#v-pad').textContent = `${val.pad} px`;
+    $('#v-rad').textContent = `${val.rad} px`;
+    $('#v-track').textContent = `${val.track} px`;
+    $('#v-fill').textContent = `${val.fill} %`;
+    $('#v-btn').textContent = `${val.btn} px`;
+
+    $('#ma-css').textContent = [
+      `.step-grid { gap: ${val.gap}px; }`,
+      `.step-item { padding: ${val.pad}px; border-radius: ${val.rad}px; }`,
+      `.track { height: ${val.track}px; }`,
+      `.fill { width: ${val.fill}%; }`,
+      `.action-btn { min-height: ${val.btn}px; }`
+    ].join('\n');
+
+    const lech = SPEC.filter((s) => val[s.id] !== DEF[s.id]);
+    const ul = $('#lech-list');
+    if (!lech.length) {
+      ul.innerHTML = `<li class="khop">${t('All six values match the model.', 'Cả sáu thông số đang khớp bản mẫu.')}</li>`;
+    } else {
+      ul.innerHTML = lech.map((s) => {
+        const d = val[s.id] - DEF[s.id];
+        const dau = d > 0 ? '+' : '';
+        return `<li><strong>${t(s.en, s.vi)}:</strong> ${t(
+          `off by ${dau}${d} ${s.unit} (model is ${DEF[s.id]} ${s.unit})`,
+          `lệch ${dau}${d} ${s.unit} so với mẫu ${DEF[s.id]} ${s.unit}`
+        )}</li>`;
+      }).join('');
+    }
+  };
+
+  SPEC.forEach((s) => $('#r-' + s.id).addEventListener('input', veKeo));
+  $('#ve-mau').addEventListener('click', () => {
+    SPEC.forEach((s) => { $('#r-' + s.id).value = DEF[s.id]; });
+    veKeo();
+  });
+  $('#chep-css').addEventListener('click', async () => {
+    const txt = $('#ma-css').textContent;
+    try { await navigator.clipboard.writeText(txt); } catch {}
+    $('#trang-thai-chep').textContent = t('Copied CSS.', 'Đã chép CSS.');
+    setTimeout(() => { $('#trang-thai-chep').textContent = ''; }, 2000);
+  });
+
+  /* ---- Section 2: Spot the 7 mistakes ---- */
+  const LOI = {
+    1: {
+      en: ['Washed-out subtitle', 'Contrast is 1.79:1 on warm paper, far below the 4.50:1 AA floor.', 'Use a darker muted ink such as #525b56 (7.02:1).'],
+      vi: ['Chữ mở đầu quá nhạt', 'Tương phản chỉ đạt 1,79 lần trên nền giấy sáng, thấp hơn nhiều so với chuẩn AA 4,50 lần.', 'Dùng màu chữ phụ đậm hơn như #525b56 để đạt trên 4,50 lần.']
+    },
+    2: {
+      en: ['Cramped cards and washed-out description', 'A 4 px gap and 6 px padding crowd the cards, while 16 px gray #9ba39e descriptions match the heading size and drop to 2.58:1.', 'Give the grid 16 px gap, each card 18 px padding, and set descriptions to 14 px with AA muted ink.'],
+      vi: ['Thẻ dính sát và chữ mô tả vừa to vừa nhạt', 'Khe 4 px, đệm 6 px làm thẻ dính nhau, còn chữ mô tả cỡ 16 px bằng tiêu đề và màu #9ba39e chỉ đạt 2,58 lần.', 'Tăng khe lưới lên 16 px, đệm thẻ lên 18 px, hạ chữ mô tả xuống 14 px và dùng màu phụ đạt chuẩn AA.']
+    },
+    3: {
+      en: ['Dishonest and bloated progress bar', 'The caption says 1 of 4 stages (25%) yet the bar fills 62% and is 24 px thick.', 'Keep the track slim at 8 px and set the fill width to 25% so the visual matches the data.'],
+      vi: ['Thanh tiến độ lệch sự thật và quá dày', 'Nhãn ghi 1 trên 4 chặng (tức 25 %) nhưng thanh tô tới 62 % và dày 24 px lấn át tiêu đề.', 'Giữ thanh mảnh 8 px và đặt độ rộng phần tô đúng 25 % để hình khớp với số.']
+    },
+    4: {
+      en: ['Glaring low-contrast active row', 'White text on bright #1ec98c hits only 2.15:1 and strains the eye.', 'Use a soft tint (#e5f1ec) with dark ink so the current stage stands out calmly.'] ,
+      vi: ['Màu nền chặng đang làm chói và khó đọc', 'Chữ trắng trên nền xanh tươi #1ec98c chỉ đạt 2,15 lần, gây chói mắt.', 'Dùng nền xanh nhạt (#e5f1ec) kết hợp chữ đậm để nổi bật mà vẫn êm mắt.']
+    },
+    5: {
+      en: ['Crushed status pill', 'Forcing the pill to 52 px wraps a short label onto two awkward lines.', 'Let the pill size to its text and set flex-shrink: 0 so it never gets squeezed.'] ,
+      vi: ['Nhãn trạng thái bị bóp gãy đôi', 'Ép bề rộng nhãn còn 52 px khiến hai chữ ngắn bị bẻ xuống hai dòng chật chội.', 'Bỏ bề rộng cố định và thêm flex-shrink: 0 để nhãn luôn đứng gọn trên một dòng.']
+    },
+    6: {
+      en: ['Nested frame with heavy dark shadows', 'Wrapping the two panels in a thick outer box and adding 26 px dark shadows makes the page look heavy.', 'Remove the outer box and drop shadows; a crisp 1 px hairline border separates both panels cleanly.'] ,
+      vi: ['Khung lồng khung và bóng đổ đen nặng', 'Bọc thêm viền ngoài dày rồi đổ bóng tối 26 px làm hai bảng nguyên tắc trông nặng nề.', 'Bỏ khung bọc ngoài và bỏ bóng đen dày; chỉ cần viền mảnh 1 px là đủ tách khối.']
+    },
+    7: {
+      en: ['Cramped button without focus state', 'A 26 px button barely clears the 24 px WCAG AA floor, feels tight for thumbs, and outline: none hides keyboard focus.', 'Set min-height: 44px (WCAG AAA recommendation), keep a visible focus-visible ring, and add hover/active feedback.'],
+      vi: ['Nút bấm quá mảnh và mất vòng focus', 'Nút cao 26 px chỉ nhỉnh hơn sàn tối thiểu 24 px (WCAG AA) nên khó chạm trên điện thoại, còn outline: none làm phím Tab mất dấu.', 'Đặt min-height: 44px theo khuyến nghị chạm thoải mái (WCAG AAA), giữ vòng focus-visible rõ và thêm phản hồi rê/nhấn.']
+    }
+  };
+
+  const daTim = new Set();
+  const veLoi = () => {
+    $('#dem-loi').textContent = `${daTim.size} / 7`;
+    const ul = $('#ds-loi');
+    ul.innerHTML = [...daTim].sort((a, b) => a - b).map((n) => {
+      const [ten, viSao, sua] = window.UX.lang === 'vi' ? LOI[n].vi : LOI[n].en;
+      return `<li><strong>#${n} · ${ten}:</strong> ${viSao} <em>${sua}</em></li>`;
+    }).join('');
+  };
+
+  const chonLoi = (el) => {
+    const n = Number(el.dataset.loi);
+    if (!n) return;
+    el.classList.remove('goi-y');
+    el.classList.add('da-tim');
+    daTim.add(n);
+    veLoi();
+  };
+
+  $$('#san-xau [data-loi]').forEach((el) => {
+    el.addEventListener('click', (e) => { e.stopPropagation(); chonLoi(el); });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); chonLoi(el); }
+    });
+  });
+
+  $('#goi-y-loi').addEventListener('click', () => {
+    $$('#san-xau .goi-y').forEach((x) => x.classList.remove('goi-y'));
+    const con = $$('#san-xau [data-loi]').find((x) => !daTim.has(Number(x.dataset.loi)));
+    if (con) { con.classList.add('goi-y'); con.focus(); }
+  });
+
+  $('#dat-lai-loi').addEventListener('click', () => {
+    daTim.clear();
+    $$('#san-xau [data-loi]').forEach((x) => x.classList.remove('da-tim', 'goi-y'));
+    veLoi();
+  });
+
+  /* ---- Section 3: Self-grader & overlay ---- */
+  const parseRgb = (s) => {
+    const m = (s || '').match(/rgba?\(\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\s*\)/);
+    if (!m) return null;
+    return [Number(m[1]), Number(m[2]), Number(m[3]), m[4] === undefined ? 1 : Number(m[4])];
+  };
+  const lumRgb = ([r, g, b]) => {
+    const lin = [r, g, b].map((v) => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+  };
+  const contrastRgb = (fg, bg) => {
+    if (!fg || !bg) return 0;
+    const l1 = Math.max(lumRgb(fg), lumRgb(bg));
+    const l2 = Math.min(lumRgb(fg), lumRgb(bg));
+    return (l1 + 0.05) / (l2 + 0.05);
+  };
+  const effectiveBg = (el, win) => {
+    let cur = el;
+    while (cur && cur.nodeType === 1) {
+      const c = parseRgb(win.getComputedStyle(cur).backgroundColor);
+      if (c && c[3] > 0.5) return c;
+      cur = cur.parentElement;
+    }
+    return [255, 255, 255, 1];
+  };
+
+  let lastResults = null;
+  const renderGrades = () => {
+    if (!lastResults) return;
+    const passed = lastResults.filter((r) => r.ok).length;
+    const box = $('#tong-diem');
+    box.className = passed === lastResults.length ? 'ket' : 'ket hong';
+    box.textContent = t(
+      `Passed ${passed} of ${lastResults.length} real checks.`,
+      `Đạt ${passed} trên ${lastResults.length} tiêu chí đo thật.`
+    );
+    $('#kq-cham').innerHTML = lastResults.map((r) => {
+      const title = window.UX.lang === 'vi' ? r.viName : r.enName;
+      const detail = window.UX.lang === 'vi' ? r.viDetail : r.enDetail;
+      const fix = window.UX.lang === 'vi' ? r.viFix : r.enFix;
+      const mark = r.ok ? t('Pass', 'Đạt') : t('Needs fix', 'Cần sửa');
+      return `<li class="${r.ok ? '' : 'truot'}"><strong>${mark} · ${title}</strong><span class="chi-tiet">${detail}${r.ok ? '' : ' ' + fix}</span></li>`;
+    }).join('');
+  };
+
+  const toHtmlDoc = (raw) => {
+    const s = raw.trim();
+    if (!s) return '';
+    if (/<html[\s>]|<body[\s>]|<!doctype/i.test(s)) return s;
+    return wrapDoc(s);
+  };
+
+  const countCols = (container, sel) => {
+    if (!container) return 0;
+    const items = [...container.querySelectorAll(sel)];
+    if (!items.length) return 0;
+    const top0 = items[0].getBoundingClientRect().top;
+    return items.filter((el) => Math.abs(el.getBoundingClientRect().top - top0) <= 6).length;
+  };
+
+  const hasVisibleFocusRing = (d, w, btn) => {
+    if (!btn) return false;
+    let baseHidden = false;
+    let focusRuleFound = false;
+    let focusRingOk = false;
+
+    const inspectRules = (rules) => {
+      for (const r of rules || []) {
+        if (r.type === 4 && r.media && w.matchMedia(r.media.mediaText).matches) {
+          inspectRules(r.cssRules);
+          continue;
+        }
+        if (r.type !== 1 || !r.selectorText) continue;
+        const selectors = r.selectorText.split(',').map((s) => s.trim());
+        for (const sel of selectors) {
+          if (!/\.action-btn\b/.test(sel)) continue;
+          const os = (r.style.outlineStyle || '').trim();
+          const ow = (r.style.outlineWidth || '').trim();
+          const o = (r.style.outline || '').trim();
+          const bs = (r.style.boxShadow || '').trim();
+          const zeroW = Boolean(ow && parseFloat(ow) === 0);
+          const hidesOutline = os === 'none' || zeroW || /\bnone\b/.test(o);
+          const showsOutline = (os && os !== 'none' && !zeroW) || (ow && parseFloat(ow) > 0) || (o && !/\bnone\b/.test(o) && o !== '0' && o !== '0px');
+          const showsShadow = Boolean(bs && bs !== 'none');
+
+          if (/:focus-visible\b|:focus\b/.test(sel)) {
+            focusRuleFound = true;
+            if (showsShadow) focusRingOk = true;
+            else if (hidesOutline) focusRingOk = false;
+            else if (showsOutline) focusRingOk = true;
+          } else if (!/:(hover|active|visited)\b/.test(sel)) {
+            if (hidesOutline) baseHidden = true;
+            else if (showsOutline) baseHidden = false;
+          }
+        }
+      }
+    };
+
+    for (const sheet of d.styleSheets || []) {
+      try { inspectRules(sheet.cssRules); } catch {}
+    }
+    const inlineOut = (btn.style.outlineStyle || btn.style.outline || '').trim();
+    if (!focusRuleFound && (/\bnone\b|^0(?:px)?$/.test(inlineOut))) baseHidden = true;
+    return focusRuleFound ? focusRingOk : !baseHidden;
+  };
+
+  let gradeRunId = 0;
+  const runGrader = () => {
+    const docHtml = toHtmlDoc($('#ma-nguoi-hoc').value);
+    if (!docHtml) {
+      $('#tong-diem').className = 'ket luu-y';
+      $('#tong-diem').textContent = t('Paste your HTML or CSS first.', 'Hãy dán mã HTML hoặc CSS của bạn trước.');
+      $('#kq-cham').innerHTML = '';
+      return;
+    }
+    $('#khung-chong').srcdoc = docHtml;
+    const runId = ++gradeRunId;
+    const frameD = $('#khung-do');
+    const frameM = $('#khung-do-dt');
+    let ready = 0;
+
+    const evaluate = () => {
+      if (runId !== gradeRunId) return;
+      const d = frameD.contentDocument;
+      const w = frameD.contentWindow;
+      const dm = frameM.contentDocument;
+      const wm = frameM.contentWindow;
+      if (!d || !w || !dm || !wm) return;
+      const cs = (el, win = w) => (el ? win.getComputedStyle(el) : null);
+
+      /* Check 1: Step 1 grid layout, responsive columns (920px -> 390px), and gap */
+      const grid = d.querySelector('.step-grid');
+      const gridM = dm.querySelector('.step-grid');
+      const gCs = cs(grid);
+      const gGap = gCs ? parseFloat(gCs.rowGap) || parseFloat(gCs.columnGap) || 0 : 0;
+      const stepCols920 = countCols(grid, '.step-item');
+      const stepCols390 = countCols(gridM, '.step-item');
+      const ok1 = Boolean(gCs && gCs.display === 'grid' && gGap >= 12 && gGap <= 24 && stepCols920 >= 2 && stepCols390 === 1);
+
+      /* Check 2: Step 1 card padding and corner radius */
+      const card = d.querySelector('.step-item');
+      const cCs = cs(card);
+      const cPad = cCs ? parseFloat(cCs.paddingTop) || 0 : 0;
+      const cRad = cCs ? parseFloat(cCs.borderTopLeftRadius) || 0 : 0;
+      const ok2 = Boolean(cCs && cPad >= 14 && cPad <= 28 && cRad >= 8 && cRad <= 20);
+
+      /* Check 3: Step 1 hierarchy and contrast on description */
+      const nameEl = d.querySelector('.step-name');
+      const descEl = d.querySelector('.step-desc');
+      const nSize = nameEl ? parseFloat(cs(nameEl).fontSize) || 0 : 0;
+      const dSize = descEl ? parseFloat(cs(descEl).fontSize) || 0 : 0;
+      const dRatio = descEl ? contrastRgb(parseRgb(cs(descEl).color), effectiveBg(descEl, w)) : 0;
+      const ok3 = Boolean(descEl && dSize >= 13 && dSize <= 15 && dSize < nSize && dRatio >= 4.5);
+
+      /* Check 4: Step 2 progress bar height and honest 25% fill */
+      const track = d.querySelector('.track');
+      const fill = d.querySelector('.fill');
+      const tRect = track ? track.getBoundingClientRect() : { width: 0, height: 0 };
+      const fRect = fill ? fill.getBoundingClientRect() : { width: 0, height: 0 };
+      const pct = tRect.width > 0 ? (fRect.width / tRect.width) * 100 : 0;
+      const ok4 = Boolean(track && fill && tRect.height >= 6 && tRect.height <= 12 && pct >= 23 && pct <= 27);
+
+      /* Check 5: Step 2 stage row padding, active contrast, readable measure, and single-line pill at 390px */
+      const activeRow = d.querySelector('.stage-row.is-active');
+      const stageDesc = d.querySelector('.stage-desc');
+      const pillsM = [...dm.querySelectorAll('.status-pill')];
+      const rPad = activeRow ? parseFloat(cs(activeRow).paddingTop) || 0 : 0;
+      const activeBg = activeRow ? effectiveBg(activeRow, w) : null;
+      const activeTargets = activeRow ? [activeRow, ...activeRow.querySelectorAll('.stage-range, .stage-name, .stage-desc')] : [];
+      const rContrast = activeTargets.length
+        ? Math.min(...activeTargets.map((el) => contrastRgb(parseRgb(cs(el).color), activeBg)))
+        : 0;
+      const maxW = stageDesc ? cs(stageDesc).maxWidth : 'none';
+      const maxPillH390 = pillsM.length ? Math.max(...pillsM.map((p) => p.getBoundingClientRect().height)) : 0;
+      const pillsOneLine390 = Boolean(
+        pillsM.length &&
+        pillsM.every((p) => {
+          const r = p.getBoundingClientRect();
+          return r.height > 0 && r.height <= 36 && p.scrollWidth <= p.clientWidth + 1;
+        })
+      );
+      const ok5 = Boolean(activeRow && rPad >= 14 && rContrast >= 4.5 && maxW !== 'none' && pillsOneLine390);
+
+      /* Check 6: Step 3 rule panels (2 cols at 920px, 1 col at 390px, no shadow) and journal breathing room */
+      const ruleGrid = d.querySelector('.rule-grid');
+      const ruleGridM = dm.querySelector('.rule-grid');
+      const panel = d.querySelector('.panel');
+      const journal = d.querySelector('.journal');
+      const rgCs = cs(ruleGrid);
+      const rgGap = rgCs ? parseFloat(rgCs.columnGap) || parseFloat(rgCs.rowGap) || 0 : 0;
+      const ruleCols920 = countCols(ruleGrid, '.panel');
+      const ruleCols390 = countCols(ruleGridM, '.panel');
+      const pShadow = panel ? cs(panel).boxShadow : '';
+      const jPad = journal ? parseFloat(cs(journal).paddingTop) || 0 : 0;
+      const ok6 = Boolean(
+        rgCs && rgCs.display === 'grid' && rgGap >= 12 &&
+        ruleCols920 === 2 && ruleCols390 === 1 &&
+        pShadow === 'none' && jPad >= 18 && jPad <= 36
+      );
+
+      /* Check 7: Step 3 action button >= 44px, radius, AA contrast, visible focus ring, and no overflow at 920px or 390px */
+      const btn = d.querySelector('.action-btn');
+      const bRect = btn ? btn.getBoundingClientRect() : { height: 0 };
+      const bRad = btn ? parseFloat(cs(btn).borderTopLeftRadius) || 0 : 0;
+      const bRatio = btn ? contrastRgb(parseRgb(cs(btn).color), effectiveBg(btn, w)) : 0;
+      const focusOk = hasVisibleFocusRing(d, w, btn);
+      const noOverflow920 = d.documentElement.scrollWidth <= w.innerWidth + 1;
+      const noOverflow390 = dm.documentElement.scrollWidth <= wm.innerWidth + 1;
+      const noOverflow = noOverflow920 && noOverflow390;
+      const ok7 = Boolean(btn && bRect.height >= 44 && bRad >= 6 && bRad <= 14 && bRatio >= 4.5 && focusOk && noOverflow);
+
+      lastResults = [
+        {
+          ok: ok1,
+          enName: 'Step 1 — Six-step responsive grid and spacing',
+          viName: 'Bước 1 — Lưới sáu bước thoáng mắt và co giãn đúng cỡ',
+          enDetail: `Measured display: ${gCs ? gCs.display : 'none'}, gap: ${fmt(gGap)} px, columns: ${stepCols920} at 920 px and ${stepCols390} at 390 px (target: grid, 12–24 px, 2–3 cols desktop, 1 col mobile).`,
+          viDetail: `Đo được display: ${gCs ? gCs.display : 'không có'}, gap: ${fmt(gGap)} px, số cột: ${stepCols920} ở 920 px và ${stepCols390} ở 390 px (cần: grid, 12 đến 24 px, 2–3 cột máy tính, 1 cột điện thoại).`,
+          enFix: 'Use display: grid, grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)), and gap: 16px on .step-grid.',
+          viFix: 'Đặt display: grid, grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) và gap: 16px trên .step-grid.'
+        },
+        {
+          ok: ok2,
+          enName: 'Step 1 — Card padding and corner radius',
+          viName: 'Bước 1 — Đệm trong và bo góc thẻ bước',
+          enDetail: `Measured padding: ${fmt(cPad)} px, radius: ${fmt(cRad)} px (target: 14–28 px and 8–20 px).`,
+          viDetail: `Đo được đệm trên: ${fmt(cPad)} px, bo góc: ${fmt(cRad)} px (cần: 14 đến 28 px và 8 đến 20 px).`,
+          enFix: 'Give .step-item padding around 18px and border-radius around 12px.',
+          viFix: 'Đặt padding khoảng 18px và border-radius khoảng 12px cho .step-item.'
+        },
+        {
+          ok: ok3,
+          enName: 'Step 1 — Secondary text size and contrast',
+          viName: 'Bước 1 — Cỡ chữ phụ và độ tương phản',
+          enDetail: `Measured size: ${fmt(dSize)} px vs title ${fmt(nSize)} px, contrast ${fmt(dRatio, 2)}:1 (target: 13–15 px, >= 4.50:1).`,
+          viDetail: `Đo được cỡ chữ: ${fmt(dSize)} px so với tiêu đề ${fmt(nSize)} px, tương phản ${fmt(dRatio, 2)} lần (cần: 13 đến 15 px và từ 4,50 lần).`,
+          enFix: 'Set .step-desc to 14px and use var(--muted) with AA contrast.',
+          viFix: 'Đặt .step-desc cỡ 14px và dùng màu var(--muted) đạt chuẩn AA.'
+        },
+        {
+          ok: ok4,
+          enName: 'Step 2 — Slim, honest progress bar',
+          viName: 'Bước 2 — Thanh tiến độ mảnh và đúng 25 %',
+          enDetail: `Measured height: ${fmt(tRect.height)} px, fill: ${fmt(pct, 1)}% (target: 6–12 px and 23%–27%).`,
+          viDetail: `Đo được độ dày: ${fmt(tRect.height)} px, phần tô: ${fmt(pct, 1)} % (cần: 6 đến 12 px và 23 đến 27 %).`,
+          enFix: 'Set .track height to 8px and .fill width to 25% to match 1 of 4 stages.',
+          viFix: 'Đặt .track cao 8px và .fill rộng 25% để khớp 1 trên 4 chặng.'
+        },
+        {
+          ok: ok5,
+          enName: 'Step 2 — Active stage contrast, line width, and single-line pill at 390 px',
+          viName: 'Bước 2 — Tương phản chặng đang làm, độ rộng dòng và nhãn một dòng ở 390 px',
+          enDetail: `Measured row padding: ${fmt(rPad)} px, min active contrast: ${fmt(rContrast, 2)}:1, max-width: ${maxW}, tallest pill at 390 px: ${fmt(maxPillH390)} px (target: <= 36 px on one line).`,
+          viDetail: `Đo được đệm hàng: ${fmt(rPad)} px, tương phản thấp nhất ở hàng đang làm: ${fmt(rContrast, 2)} lần, max-width: ${maxW}, nhãn cao nhất ở 390 px: ${fmt(maxPillH390)} px (cần tối đa 36 px trên một dòng).`,
+          enFix: 'Use a soft active background with AA contrast in both themes, set max-width on .stage-desc, and keep .status-pill on one line at 390 px (e.g. flex-shrink: 0).',
+          viFix: 'Dùng nền dịu đạt AA ở cả sáng tối cho .is-active, đặt max-width cho .stage-desc và giữ .status-pill một dòng ở 390 px (ví dụ flex-shrink: 0).'
+        },
+        {
+          ok: ok6,
+          enName: 'Step 3 — Clean responsive rule panels and journal padding',
+          viName: 'Bước 3 — Hai khung nguyên tắc gọn, co giãn đúng và đệm hộp nhật ký',
+          enDetail: `Measured rule gap: ${fmt(rgGap)} px, columns: ${ruleCols920} at 920 px and ${ruleCols390} at 390 px, shadow: ${pShadow === 'none' ? 'none' : 'present'}, journal padding: ${fmt(jPad)} px (target: 2 cols desktop, 1 col mobile, no shadow, 18–36 px).`,
+          viDetail: `Đo được khe hai khung: ${fmt(rgGap)} px, số cột: ${ruleCols920} ở 920 px và ${ruleCols390} ở 390 px, bóng đổ: ${pShadow === 'none' ? 'không có' : 'có bóng'}, đệm nhật ký: ${fmt(jPad)} px (cần: 2 cột máy tính, 1 cột điện thoại, không bóng, đệm 18 đến 36 px).`,
+          enFix: 'Use grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) and gap >= 12px on .rule-grid, remove box-shadow on .panel, and pad .journal to 24px.',
+          viFix: 'Đặt grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) và gap từ 12px trên .rule-grid, bỏ box-shadow trên .panel và đặt padding 24px cho .journal.'
+        },
+        {
+          ok: ok7,
+          enName: 'Step 3 — 44 px button, visible focus ring, and zero overflow at 920 px and 390 px',
+          viName: 'Bước 3 — Nút từ 44 px, có vòng focus và không tràn ngang ở 920 px lẫn 390 px',
+          enDetail: `Measured height: ${fmt(bRect.height)} px, radius: ${fmt(bRad)} px, contrast: ${fmt(bRatio, 2)}:1, focus ring: ${focusOk ? 'visible' : 'missing'}, overflow (920/390): ${noOverflow920 ? 'no' : 'yes'}/${noOverflow390 ? 'no' : 'yes'}.`,
+          viDetail: `Đo được nút cao: ${fmt(bRect.height)} px, bo góc: ${fmt(bRad)} px, tương phản: ${fmt(bRatio, 2)} lần, vòng focus: ${focusOk ? 'có' : 'thiếu'}, tràn ngang (920/390): ${noOverflow920 ? 'không' : 'có'}/${noOverflow390 ? 'không' : 'có'}.`,
+          enFix: 'Set min-height: 44px, border-radius 6–14px, AA contrast, a visible :focus-visible outline on .action-btn, and avoid fixed widths that overflow 390 px.',
+          viFix: 'Đặt min-height: 44px, bo góc 6–14px, màu đạt AA, giữ vòng :focus-visible trên .action-btn và tránh bề rộng cố định làm tràn 390 px.'
+        }
+      ];
+      renderGrades();
+    };
+
+    const onLoad = () => {
+      ready += 1;
+      if (ready === 2) evaluate();
+    };
+    frameD.onload = onLoad;
+    frameM.onload = onLoad;
+    frameD.srcdoc = docHtml;
+    frameM.srcdoc = docHtml;
+  };
+
+  const loadSample = async (file, fallback) => {
+    try {
+      const res = await fetch(`${SLUG}/${file}`);
+      if (res.ok) return await res.text();
+    } catch {}
+    return fallback;
+  };
+
+  $('#nut-cham').addEventListener('click', runGrader);
+  $('#dan-loi-giai').addEventListener('click', async () => {
+    $('#ma-nguoi-hoc').value = await loadSample('loi-giai.html', FALLBACK_MODEL);
+    runGrader();
+  });
+  $('#dan-xau').addEventListener('click', async () => {
+    $('#ma-nguoi-hoc').value = await loadSample('xau.html', FALLBACK_UGLY);
+    runGrader();
+  });
+
+  $('#do-mo').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    $('#v-mo').textContent = `${v} %`;
+    $('#khung-chong').style.opacity = String(v / 100);
+  });
+
+  $('#co-man').addEventListener('click', (e) => {
+    const btn = e.currentTarget;
+    const isPhone = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(isPhone));
+    $('#chong-khung').classList.toggle('co-dt', isPhone);
+  });
+
+  /* Load model into the bottom overlay frame */
+  loadSample('mau.html', FALLBACK_MODEL).then((html) => {
+    $('#khung-mau').srcdoc = html;
+    $('#khung-chong').srcdoc = html;
+  });
+
+  khiDoiTieng(() => {
+    veKeo();
+    veLoi();
+    renderGrades();
+  });
+
+  veKeo();
+  veLoi();
+})();
+</script>
+</body>
+</html>

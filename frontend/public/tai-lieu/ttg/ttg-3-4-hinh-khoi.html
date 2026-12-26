@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hình khối với clip-path và mask — Mô phỏng</title>
+<meta name="tieu-de-en" content="Shapes with clip-path and mask — Interactive Lab">
+<meta name="tieu-de-vi" content="Hình khối với clip-path và mask — Mô phỏng">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  .muc-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 var(--s4);
+  }
+  .muc-bar a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--s4);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--mat);
+    color: var(--chu);
+    text-decoration: none;
+    font-size: var(--c1);
+    font-weight: 550;
+  }
+  .muc-bar a:hover {
+    border-color: var(--nhan);
+    color: var(--nhan);
+  }
+  .lab-grid {
+    display: grid;
+    gap: var(--s4);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+    align-items: start;
+  }
+  .frame-wrap {
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: var(--nen);
+  }
+  .lab-frame {
+    display: block;
+    width: 100%;
+    height: 610px;
+    border: 0;
+    background: var(--nen);
+  }
+  .ctrl-grid {
+    display: grid;
+    gap: var(--s3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    margin: 0 0 var(--s4);
+  }
+  .ctrl-item {
+    display: grid;
+    gap: 2px;
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+  .ctrl-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s2);
+  }
+  .ctrl-top .so {
+    color: var(--chu);
+  }
+  .ctrl-diff {
+    font-size: 12px;
+    color: var(--nhan);
+    min-height: 18px;
+  }
+  .ctrl-diff.lech {
+    color: var(--canh);
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 var(--s3);
+  }
+  .code-panel pre {
+    max-height: 360px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .status-line {
+    font-size: var(--c1);
+    color: var(--phu);
+    margin: 0 0 var(--s3);
+  }
+  .xau-boc {
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    margin: 0 0 var(--s3);
+  }
+  .xau-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--s2);
+  }
+  .xau-list li {
+    padding: var(--s3) var(--s4);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+  }
+  .xau-list li strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+  .editor-grid {
+    display: grid;
+    gap: var(--s3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    margin: 0 0 var(--s3);
+  }
+  .editor-grid label {
+    display: grid;
+    gap: var(--s1);
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+  textarea {
+    width: 100%;
+    min-height: 190px;
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--nen);
+    color: var(--chu);
+    font: 400 13px/1.5 var(--mono);
+    resize: vertical;
+  }
+  .grade-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--s4);
+    display: grid;
+    gap: var(--s2);
+  }
+  .grade-list li {
+    padding: var(--s3) var(--s4);
+    border-radius: 8px;
+    font-size: var(--c1);
+  }
+  .grade-list li.ok {
+    background: var(--nhan-nen);
+  }
+  .grade-list li.no {
+    background: var(--canh-nen);
+  }
+  .grade-list li strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+  .ov-stage {
+    position: relative;
+    height: 610px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: var(--nen);
+  }
+  .ov-stage iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .ket-pill {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    min-height: 44px;
+  }
+  .ov-mine {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  .hidden-frame {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    width: 1020px;
+    height: 640px;
+    border: 0;
+    visibility: hidden;
+  }
+  @media (max-width: 900px) {
+    .lab-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lab-frame,
+    .ov-stage {
+      height: 760px;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-3-4-hinh-khoi">
+      <span data-en>Back to the lesson</span><span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>Shapes with clip-path and mask</span>
+    <span data-vi>Hình khối với clip-path và mask</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Adjust real shape parameters, hunt down 7 common clipping and masking mistakes, then paste your code to measure it against the model.</span>
+    <span data-vi>Kéo thử thông số cắt hình thật, tìm 7 lỗi hay gặp khi dùng clip-path và mask, rồi dán mã của bạn để máy đo và chồng hình với mẫu.</span>
+  </p>
+
+  <nav class="muc-bar" aria-label="Jump to section">
+    <a href="#keo-thu"><span data-en>1. Drag and test</span><span data-vi>1. Kéo thử</span></a>
+    <a href="#tim-loi"><span data-en>2. Spot 7 mistakes</span><span data-vi>2. Tìm 7 lỗi</span></a>
+    <a href="#tu-cham"><span data-en>3. Self-grade</span><span data-vi>3. Tự chấm</span></a>
+  </nav>
+
+  <!-- Section 1: Drag and test -->
+  <section class="san" id="keo-thu">
+    <h2>
+      <span data-en>1. Drag and test</span>
+      <span data-vi>1. Kéo thử</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Every slider updates the exhibition pass and print card immediately. Watch how the CSS rules change and how far each value sits from the model.</span>
+      <span data-vi>Mỗi thanh kéo đổi trực tiếp thẻ triển lãm và bản in giấy dó. Quan sát dòng CSS tương ứng và mức lệch so với bản mẫu.</span>
+    </p>
+
+    <div class="ctrl-grid">
+      <label class="ctrl-item">
+        <span class="ctrl-top">
+          <span><span data-en>Corner chamfer</span><span data-vi>Góc vát đa giác</span></span>
+          <span class="so" id="valCut">16 px</span>
+        </span>
+        <input id="slCut" type="range" min="0" max="36" step="2" value="16">
+        <span class="ctrl-diff" id="diffCut"></span>
+      </label>
+
+      <label class="ctrl-item">
+        <span class="ctrl-top">
+          <span><span data-en>Oval width radius</span><span data-vi>Bán kính ngang oval</span></span>
+          <span class="so" id="valOvalX">44 %</span>
+        </span>
+        <input id="slOvalX" type="range" min="26" max="75" step="1" value="44">
+        <span class="ctrl-diff" id="diffOvalX"></span>
+      </label>
+
+      <label class="ctrl-item">
+        <span class="ctrl-top">
+          <span><span data-en>Oval height radius</span><span data-vi>Bán kính dọc oval</span></span>
+          <span class="so" id="valOvalY">46 %</span>
+        </span>
+        <input id="slOvalY" type="range" min="26" max="75" step="1" value="46">
+        <span class="ctrl-diff" id="diffOvalY"></span>
+      </label>
+
+      <label class="ctrl-item">
+        <span class="ctrl-top">
+          <span><span data-en>Fade start</span><span data-vi>Điểm bắt đầu mờ</span></span>
+          <span class="so" id="valFade">78 %</span>
+        </span>
+        <input id="slFade" type="range" min="40" max="100" step="2" value="78">
+        <span class="ctrl-diff" id="diffFade"></span>
+      </label>
+
+      <label class="ctrl-item">
+        <span class="ctrl-top">
+          <span><span data-en>Tear tooth width</span><span data-vi>Bề rộng răng xé</span></span>
+          <span class="so" id="valTooth">16 px</span>
+        </span>
+        <input id="slTooth" type="range" min="8" max="32" step="2" value="16">
+        <span class="ctrl-diff" id="diffTooth"></span>
+      </label>
+
+      <label class="ctrl-item">
+        <span class="ctrl-top">
+          <span><span data-en>Drop-shadow blur</span><span data-vi>Độ nhòe bóng cắt</span></span>
+          <span class="so" id="valBlur">20 px</span>
+        </span>
+        <input id="slBlur" type="range" min="0" max="36" step="2" value="20">
+        <span class="ctrl-diff" id="diffBlur"></span>
+      </label>
+    </div>
+
+    <div class="btn-row">
+      <button id="btnMorph" type="button" aria-pressed="false">
+        <span data-en>Morph print frame</span><span data-vi>Đổi dạng khung tranh</span>
+      </button>
+      <button id="btnShadowMode" type="button" aria-pressed="false">
+        <span data-en>Compare: use box-shadow</span><span data-vi>Thử sai: dùng box-shadow</span>
+      </button>
+      <button id="btnReset" type="button">
+        <span data-en>Reset to model</span><span data-vi>Về mẫu</span>
+      </button>
+      <button id="btnCopyCss" type="button">
+        <span data-en>Copy CSS</span><span data-vi>Chép CSS</span>
+      </button>
+    </div>
+
+    <div class="lab-grid">
+      <div class="frame-wrap">
+        <iframe id="liveFrame" class="lab-frame" src="ttg-3-4-hinh-khoi/mau.html" title="Model preview"></iframe>
+      </div>
+      <div class="code-panel">
+        <p class="status-line" id="diffSummary"></p>
+        <pre><code id="liveCss"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Spot 7 mistakes -->
+  <section class="san" id="tim-loi">
+    <h2>
+      <span data-en>2. Spot 7 mistakes</span>
+      <span data-vi>2. Tìm 7 lỗi trong bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click directly on any flawed part in the ugly version below. Each catch explains why it breaks the material and how to fix it in one line.</span>
+      <span data-vi>Bấm thẳng vào chỗ bạn thấy sai trên bản xấu bên dưới. Tìm trúng mỗi lỗi sẽ hiện tên lỗi, lý do xấu và cách sửa trong một câu.</span>
+    </p>
+
+    <div class="btn-row">
+      <span class="ket ket-pill" id="badCount" aria-live="polite"></span>
+      <button id="btnHint" type="button">
+        <span data-en>Hint (highlight one area)</span><span data-vi>Gợi ý (khoanh một vùng)</span>
+      </button>
+      <button id="btnBadReset" type="button">
+        <span data-en>Start over</span><span data-vi>Tìm lại từ đầu</span>
+      </button>
+    </div>
+
+    <div class="xau-boc" data-xau>
+      <iframe id="badFrame" class="lab-frame" src="ttg-3-4-hinh-khoi/xau.html" title="Ugly version to inspect"></iframe>
+    </div>
+
+    <p class="status-line" id="badFeedback" aria-live="polite"></p>
+    <ul class="xau-list" id="badFoundList"></ul>
+  </section>
+
+  <!-- Section 3: Self-grade + Overlay -->
+  <section class="san" id="tu-cham">
+    <h2>
+      <span data-en>3. Self-grade and overlay</span>
+      <span data-vi>3. Tự chấm và chồng hình</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your HTML and CSS (or paste your whole HTML file into the HTML box). The grader renders your page inside a script-free sandbox iframe and measures real computed styles.</span>
+      <span data-vi>Dán mã HTML và CSS của bạn (hoặc dán nguyên tệp HTML vào ô HTML). Máy chấm dựng trang trong iframe chặn script rồi đo bằng giá trị trình duyệt tính thật.</span>
+    </p>
+
+    <div class="btn-row">
+      <button id="btnGrade" class="chinh" type="button">
+        <span data-en>Grade my code</span><span data-vi>Chấm bài</span>
+      </button>
+      <button id="btnLoadGood" type="button">
+        <span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button id="btnLoadBad" type="button">
+        <span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span>
+      </button>
+    </div>
+
+    <div class="editor-grid">
+      <label>
+        <span><span data-en>HTML (body or full document)</span><span data-vi>HTML (phần thân hoặc nguyên tệp)</span></span>
+        <textarea id="inHtml" spellcheck="false" placeholder="&lt;main class=&quot;desk&quot;&gt;...&lt;/main&gt;"></textarea>
+      </label>
+      <label>
+        <span><span data-en>CSS (optional if already inside &lt;style&gt;)</span><span data-vi>CSS (có thể để trống nếu đã nằm trong &lt;style&gt;)</span></span>
+        <textarea id="inCss" spellcheck="false" placeholder=".pass { clip-path: polygon(...); }"></textarea>
+      </label>
+    </div>
+
+    <div id="gradeSummary" class="ket" hidden aria-live="polite"></div>
+    <ul class="grade-list" id="gradeList"></ul>
+
+    <h3>
+      <span data-en>Overlay comparison</span>
+      <span data-vi>Chồng hình với mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label>
+        <span>
+          <span data-en>Your layer opacity:</span><span data-vi>Độ rõ lớp của bạn:</span>
+          <span class="so" id="valOpacity">50 %</span>
+        </span>
+        <input id="slOpacity" type="range" min="0" max="100" step="5" value="50">
+      </label>
+    </div>
+    <div class="ov-stage">
+      <iframe id="ovModel" src="ttg-3-4-hinh-khoi/mau.html" title="Model reference"></iframe>
+      <iframe id="ovMine" class="ov-mine" sandbox="allow-same-origin" title="Your submission overlay"></iframe>
+    </div>
+    <iframe id="gradeFrame" class="hidden-frame" sandbox="allow-same-origin" title="Grader sandbox"></iframe>
+  </section>
+</main>
+
+<script>
+(() => {
+  const MODEL = { cut: 16, ovalX: 44, ovalY: 46, fade: 78, tooth: 16, blur: 20 };
+  let state = { ...MODEL, open: false, boxShadowMode: false };
+  let mauCssText = '';
+  let cachedGood = '';
+  let cachedBad = '';
+
+  const fmt = (n, dec = 0) => {
+    const s = dec > 0 ? Number(n).toFixed(dec) : String(Math.round(n));
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  const slCut = UX.$('#slCut');
+  const slOvalX = UX.$('#slOvalX');
+  const slOvalY = UX.$('#slOvalY');
+  const slFade = UX.$('#slFade');
+  const slTooth = UX.$('#slTooth');
+  const slBlur = UX.$('#slBlur');
+  const liveFrame = UX.$('#liveFrame');
+  const btnMorph = UX.$('#btnMorph');
+  const btnShadowMode = UX.$('#btnShadowMode');
+
+  function formatDiff(curr, base, unit) {
+    const d = curr - base;
+    if (d === 0) return { text: UX.t('Matches model', 'Đúng mẫu'), lech: false };
+    const sign = d > 0 ? '+' : '';
+    return {
+      text: UX.t(`Model ${fmt(base)} ${unit} (${sign}${fmt(d)} ${unit})`, `Mẫu ${fmt(base)} ${unit} (lệch ${sign}${fmt(d)} ${unit})`),
+      lech: true
+    };
+  }
+
+  function extractSnippetFromMau() {
+    if (!mauCssText) {
+      return [
+        ':root {',
+        `  --cut: ${state.cut}px;`,
+        `  --oval-x: ${state.ovalX}%;`,
+        `  --oval-y: ${state.ovalY}%;`,
+        `  --fade-stop: ${state.fade}%;`,
+        `  --tooth-w: ${state.tooth}px;`,
+        `  --tooth-h: ${Math.round(state.tooth / 2)}px;`,
+        `  --shadow-blur: ${state.blur}px;`,
+        '}'
+      ].join('\n');
+    }
+    const toothH = Math.round(state.tooth / 2);
+    const overlap = Math.max(1, toothH - 1);
+    const fadeRule = (mauCssText.match(/\.program-fade\s*\{[\s\S]*?\}/) || [''])[0]
+      .replace(/var\(--fade-stop\)/g, `${state.fade}%`);
+    const tornRule = (mauCssText.match(/\.print-card\s*\{\s*padding-bottom:[\s\S]*?\}/) || [''])[0]
+      .replace(/var\(--tooth-overlap\)/g, `${overlap}px`)
+      .replace(/var\(--tooth-w\)/g, `${state.tooth}px`)
+      .replace(/var\(--tooth-h\)/g, `${toothH}px`);
+    const ovalNow = state.open
+      ? 'clip-path: ellipse(72% 72% at 50% 50%);'
+      : `clip-path: ellipse(${state.ovalX}% ${state.ovalY}% at 50% 50%);`;
+    const shadowBlock = state.boxShadowMode
+      ? `.pass, .print-card {\n  box-shadow: 0 12px 24px rgba(31, 28, 24, 0.25); /* clipped away */\n}`
+      : `.pass-wrap, .print-wrap {\n  filter:\n    drop-shadow(0 2px 3px var(--shadow-tight))\n    drop-shadow(0 12px ${state.blur}px var(--shadow-soft));\n}`;
+
+    return [
+      `.pass {`,
+      `  --cut: ${state.cut}px;`,
+      `  clip-path: polygon(`,
+      `    var(--cut) 0, calc(100% - var(--cut)) 0,`,
+      `    100% var(--cut), 100% calc(100% - var(--cut)),`,
+      `    calc(100% - var(--cut)) 100%, var(--cut) 100%,`,
+      `    0 calc(100% - var(--cut)), 0 var(--cut)`,
+      `  );`,
+      `}`,
+      ``,
+      `.print-frame {`,
+      `  ${ovalNow}`,
+      `}`,
+      ``,
+      fadeRule.trim(),
+      ``,
+      tornRule.trim(),
+      ``,
+      shadowBlock
+    ].join('\n');
+  }
+
+  function applyLive() {
+    const toothH = Math.round(state.tooth / 2);
+    const overlap = Math.max(1, toothH - 1);
+
+    UX.$('#valCut').textContent = `${fmt(state.cut)} px`;
+    UX.$('#valOvalX').textContent = `${fmt(state.ovalX)} %`;
+    UX.$('#valOvalY').textContent = `${fmt(state.ovalY)} %`;
+    UX.$('#valFade').textContent = `${fmt(state.fade)} %`;
+    UX.$('#valTooth').textContent = `${fmt(state.tooth)} px`;
+    UX.$('#valBlur').textContent = `${fmt(state.blur)} px`;
+
+    const pairs = [
+      ['#diffCut', state.cut, MODEL.cut, 'px'],
+      ['#diffOvalX', state.ovalX, MODEL.ovalX, '%'],
+      ['#diffOvalY', state.ovalY, MODEL.ovalY, '%'],
+      ['#diffFade', state.fade, MODEL.fade, '%'],
+      ['#diffTooth', state.tooth, MODEL.tooth, 'px'],
+      ['#diffBlur', state.blur, MODEL.blur, 'px']
+    ];
+    let changed = 0;
+    for (const [sel, cur, base, u] of pairs) {
+      const el = UX.$(sel);
+      const r = formatDiff(cur, base, u);
+      el.textContent = r.text;
+      el.classList.toggle('lech', r.lech);
+      if (r.lech) changed++;
+    }
+    if (state.boxShadowMode) changed++;
+
+    UX.$('#diffSummary').textContent = changed === 0
+      ? UX.t('All controls match the model.', 'Mọi thông số đang khớp bản mẫu.')
+      : UX.t(`${changed} parameter(s) differ from the model.`, `Đang có ${changed} thông số lệch khỏi bản mẫu.`);
+
+    try {
+      const doc = liveFrame.contentDocument;
+      if (doc && doc.documentElement) {
+        const rootStyle = doc.documentElement.style;
+        rootStyle.setProperty('--cut', `${state.cut}px`);
+        rootStyle.setProperty('--oval-x', `${state.ovalX}%`);
+        rootStyle.setProperty('--oval-y', `${state.ovalY}%`);
+        rootStyle.setProperty('--fade-stop', `${state.fade}%`);
+        rootStyle.setProperty('--tooth-w', `${state.tooth}px`);
+        rootStyle.setProperty('--tooth-h', `${toothH}px`);
+        rootStyle.setProperty('--tooth-overlap', `${overlap}px`);
+        rootStyle.setProperty('--shadow-blur', `${state.blur}px`);
+        const card = doc.getElementById('printCard');
+        const toggle = doc.getElementById('printToggle');
+        if (card) card.classList.toggle('is-open', state.open);
+        if (toggle) {
+          toggle.setAttribute('aria-pressed', String(state.open));
+          toggle.textContent = state.open ? 'Thu gọn khung ngắm' : 'Xem trọn bản in';
+        }
+        if (doc.body) doc.body.classList.toggle('mode-box-shadow', state.boxShadowMode);
+      }
+    } catch {}
+
+    btnMorph.setAttribute('aria-pressed', String(state.open));
+    btnShadowMode.setAttribute('aria-pressed', String(state.boxShadowMode));
+    UX.$('#liveCss').textContent = extractSnippetFromMau();
+  }
+
+  for (const [el, key] of [
+    [slCut, 'cut'],
+    [slOvalX, 'ovalX'],
+    [slOvalY, 'ovalY'],
+    [slFade, 'fade'],
+    [slTooth, 'tooth'],
+    [slBlur, 'blur']
+  ]) {
+    el.addEventListener('input', () => {
+      state[key] = Number(el.value);
+      applyLive();
+    });
+  }
+
+  btnMorph.addEventListener('click', () => {
+    state.open = !state.open;
+    applyLive();
+  });
+
+  btnShadowMode.addEventListener('click', () => {
+    state.boxShadowMode = !state.boxShadowMode;
+    applyLive();
+  });
+
+  UX.$('#btnReset').addEventListener('click', () => {
+    state = { ...MODEL, open: false, boxShadowMode: false };
+    slCut.value = MODEL.cut;
+    slOvalX.value = MODEL.ovalX;
+    slOvalY.value = MODEL.ovalY;
+    slFade.value = MODEL.fade;
+    slTooth.value = MODEL.tooth;
+    slBlur.value = MODEL.blur;
+    applyLive();
+  });
+
+  UX.$('#btnCopyCss').addEventListener('click', async () => {
+    const btn = UX.$('#btnCopyCss');
+    try {
+      await navigator.clipboard.writeText(UX.$('#liveCss').textContent);
+      btn.textContent = UX.t('Copied', 'Đã chép');
+      setTimeout(() => {
+        btn.innerHTML = '<span data-en>Copy CSS</span><span data-vi>Chép CSS</span>';
+      }, 1500);
+    } catch {}
+  });
+
+  liveFrame.addEventListener('load', () => {
+    try {
+      const styleEl = liveFrame.contentDocument.querySelector('style');
+      if (styleEl) mauCssText = styleEl.textContent;
+    } catch {}
+    applyLive();
+  });
+
+  /* Section 2: Spot 7 mistakes */
+  const FLAWS = {
+    1: {
+      en: ['Percentage polygon cut on artwork', 'Percent coordinates stretch the bevel on wide cards and chop the top two corners of the artwork into skewed diagonals.', 'Move the polygon cut to .pass and use fixed 16px offsets with calc(100% - 16px).'],
+      vi: ['Cắt đa giác bằng phần trăm lên ảnh', 'Toạ độ % bị kéo dẹt trên thẻ rộng và xén hai góc trên của tranh thành hai mảng chéo lệch.', 'Chuyển đa giác ra .pass và dùng góc cố định 16px với calc(100% - 16px).']
+    },
+    2: {
+      en: ['Low-contrast description and cramped padding', 'Description contrast drops to 2.20:1 on light paper and 10px padding pins text to the edge.', 'Darken --muted to pass 4.5:1 and give .pass-body 22px 24px breathing room.'] ,
+      vi: ['Chữ phụ quá nhạt và đệm quá sát mép', 'Đoạn mô tả chỉ đạt tương phản 2,20 lần và đệm 10px ép chữ sát biên.', 'Đổi màu --muted đậm hơn để vượt 4,5 lần và tăng padding lên 22px 24px.']
+    },
+    3: {
+      en: ['Hard-clipped schedule strip', 'Overflow is chopped mid-word with no fade mask, making the strip look broken.', 'Allow horizontal scroll and add a right-edge mask fade on .program-fade.'] ,
+      vi: ['Dải lịch trình bị cắt cụt ngang chữ', 'Chữ bị xén gãy ở mép phải mà không có mask mờ dần, trông như vỡ giao diện.', 'Cho cuộn ngang và thêm mask mờ dần ở mép phải trên .program-fade.']
+    },
+    4: {
+      en: ['box-shadow on a clipped shape', 'clip-path slices off box-shadow on the same element, so the ticket sits flat.', 'Remove box-shadow from .pass and apply filter: drop-shadow() on .pass-wrap.'] ,
+      vi: ['Đặt box-shadow lên phần tử đã cắt', 'clip-path cắt trụi cả box-shadow cùng phần tử nên thẻ nằm bệt xuống nền.', 'Gỡ box-shadow khỏi .pass và đặt filter: drop-shadow() trên lớp bọc .pass-wrap.']
+    },
+    5: {
+      en: ['Cramped oval and mismatched morph function', 'The 28% oval shrinks the artwork into a tiny peephole and clips the branch and leaves, and switching from ellipse to polygon makes it snap in one frame.', 'Open the oval to 44% 46% and morph to ellipse(72% 72% at 50% 50%) using the same function.'] ,
+      vi: ['Oval quá hẹp và đổi sai hàm hình học', 'Oval 28% thu tranh thành một lỗ nhỏ và xén mất cành lá, còn đổi từ ellipse sang polygon làm hình giật phắt một khung.', 'Mở oval lên 44% 46% và đổi sang ellipse(72% 72% at 50% 50%) cùng một hàm.']
+    },
+    6: {
+      en: ['Torn edge bites into the button', 'With 14px teeth and only 6px bottom padding, the mask carves chunks out of the button.', 'Use 8px teeth and set padding-bottom to 32px so the button stays 24px clear.'] ,
+      vi: ['Mép răng xé cắt lẹm vào nút bấm', 'Răng cao 14px nhưng padding đáy chỉ 6px khiến mặt nạ gặm mất đáy nút.', 'Thu răng về 8px và đặt padding-bottom: 32px để đáy nút cách rãnh 24px.']
+    },
+    7: {
+      en: ['Heavy muddy drop-shadow', 'A dark 0.58-alpha drop-shadow makes the cotton paper look like heavy floating plastic.', 'Split the shadow into a tight contact layer and a soft ambient layer with low opacity.'] ,
+      vi: ['Bóng drop-shadow quá dày và đục', 'Bóng đen đậm 0,58 khiến tờ giấy dó trông như tấm nhựa nổi nặng nề.', 'Tách thành bóng tiếp xúc sát mép và bóng tán nhẹ có độ mờ thấp.']
+    }
+  };
+
+  const found = new Set();
+  const badFrame = UX.$('#badFrame');
+
+  function renderFound() {
+    UX.$('#badCount').textContent = UX.t(`Found ${found.size} / 7 mistakes`, `Đã tìm ${found.size} / 7 lỗi`);
+    const ul = UX.$('#badFoundList');
+    ul.innerHTML = '';
+    for (const id of [...found].sort((a, b) => a - b)) {
+      const [title, why, fix] = UX.lang === 'vi' ? FLAWS[id].vi : FLAWS[id].en;
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>${id}. ${title}</strong><span>${why} ${fix}</span>`;
+      ul.appendChild(li);
+    }
+  }
+
+  function wireBadFrame() {
+    try {
+      const doc = badFrame.contentDocument;
+      if (!doc) return;
+      const st = doc.createElement('style');
+      st.textContent = `
+        [data-loi] { cursor: pointer; position: relative; }
+        [data-loi]:hover { outline: 2px dashed #0f6e56; outline-offset: 2px; }
+        [data-loi].da-tim { outline: 3px solid #0f6e56; outline-offset: 2px; }
+        [data-loi].goi-y { outline: 3px dashed #a33b1f; outline-offset: 3px; }
+      `;
+      doc.head.appendChild(st);
+      doc.querySelectorAll('[data-loi]').forEach((el) => {
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        const pick = (e) => {
+          e.stopPropagation();
+          const id = Number(el.getAttribute('data-loi'));
+          el.classList.remove('goi-y');
+          el.classList.add('da-tim');
+          found.add(id);
+          const [title] = UX.lang === 'vi' ? FLAWS[id].vi : FLAWS[id].en;
+          UX.$('#badFeedback').textContent = UX.t(`Caught mistake #${id}: ${title}.`, `Tìm trúng lỗi số ${id}: ${title}.`);
+          renderFound();
+        };
+        el.addEventListener('click', pick);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            pick(e);
+          }
+        });
+      });
+    } catch {}
+  }
+
+  badFrame.addEventListener('load', wireBadFrame);
+
+  UX.$('#btnHint').addEventListener('click', () => {
+    try {
+      const doc = badFrame.contentDocument;
+      const missing = [1, 2, 3, 4, 5, 6, 7].find((n) => !found.has(n));
+      if (!missing) {
+        UX.$('#badFeedback').textContent = UX.t('You already found all 7 mistakes.', 'Bạn đã tìm đủ cả 7 lỗi rồi.');
+        return;
+      }
+      doc.querySelectorAll('.goi-y').forEach((n) => n.classList.remove('goi-y'));
+      const target = doc.querySelector(`[data-loi="${missing}"]`);
+      if (target) {
+        target.classList.add('goi-y');
+        target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        UX.$('#badFeedback').textContent = UX.t('Look closely at the dashed red outline.', 'Hãy soi kỹ vùng đang có viền nét đứt màu đỏ.');
+      }
+    } catch {}
+  });
+
+  UX.$('#btnBadReset').addEventListener('click', () => {
+    found.clear();
+    UX.$('#badFeedback').textContent = '';
+    try {
+      const doc = badFrame.contentDocument;
+      doc.querySelectorAll('[data-loi]').forEach((n) => n.classList.remove('da-tim', 'goi-y'));
+    } catch {}
+    renderFound();
+  });
+
+  /* Section 3: Self-grade */
+  const inHtml = UX.$('#inHtml');
+  const inCss = UX.$('#inCss');
+  const gradeFrame = UX.$('#gradeFrame');
+  const ovMine = UX.$('#ovMine');
+  const slOpacity = UX.$('#slOpacity');
+
+  slOpacity.addEventListener('input', () => {
+    const v = Number(slOpacity.value);
+    UX.$('#valOpacity').textContent = `${fmt(v)} %`;
+    ovMine.style.opacity = String(v / 100);
+  });
+
+  function splitHtmlDoc(raw) {
+    const styles = [...raw.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1].trim()).join('\n\n');
+    const bodyMatch = raw.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+    const bodyClean = (bodyMatch ? bodyMatch[1] : raw).replace(/<script[\s\S]*?<\/script>/gi, '').trim();
+    return { html: bodyClean, css: styles };
+  }
+
+  function buildSrcdoc(htmlVal, cssVal) {
+    const cleanedHtml = htmlVal
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/<link\b[^>]*href=["'][^"']*phong\/phong\.css["'][^>]*>/gi, '');
+    const fontLink = '<link rel="stylesheet" href="phong/phong.css">';
+    if (/<html[\s>]/i.test(cleanedHtml)) {
+      const inject = `${fontLink}${cssVal.trim() ? `<style>${cssVal}</style>` : ''}`;
+      if (/<\/head>/i.test(cleanedHtml)) {
+        return cleanedHtml.replace(/<\/head>/i, `${inject}</head>`);
+      }
+      return cleanedHtml.replace(/<html[^>]*>/i, (m) => `${m}<head>${inject}</head>`);
+    }
+    return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${fontLink}<style>${cssVal}</style></head><body>${cleanedHtml}</body></html>`;
+  }
+
+  const colorCanvas = document.createElement('canvas');
+  colorCanvas.width = 1;
+  colorCanvas.height = 1;
+  const colorCtx = colorCanvas.getContext('2d', { willReadFrequently: true });
+
+  function parseAlphaToken(tok) {
+    const s = (tok || '').trim();
+    if (!s) return 1;
+    if (s.endsWith('%')) return parseFloat(s) / 100;
+    const n = Number(s);
+    return Number.isFinite(n) ? n : 1;
+  }
+
+  function parseRgb(str) {
+    if (!str || typeof str !== 'string') return null;
+    const s = str.trim();
+    if (!s || s === 'none') return null;
+    if (s === 'transparent') return [0, 0, 0, 0];
+    const mc = s.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+%?))?\s*\)$/i);
+    if (mc) {
+      return [Number(mc[1]), Number(mc[2]), Number(mc[3]), mc[4] === undefined ? 1 : parseAlphaToken(mc[4])];
+    }
+    let explicitAlpha = null;
+    const ms = s.match(/\/\s*([\d.]+%?)\s*\)$/);
+    if (ms) explicitAlpha = parseAlphaToken(ms[1]);
+    if (!colorCtx || (window.CSS && CSS.supports && !CSS.supports('color', s))) return null;
+    colorCtx.clearRect(0, 0, 1, 1);
+    colorCtx.fillStyle = s;
+    colorCtx.fillRect(0, 0, 1, 1);
+    const d = colorCtx.getImageData(0, 0, 1, 1).data;
+    const alpha = explicitAlpha !== null ? explicitAlpha : d[3] / 255;
+    return [d[0], d[1], d[2], alpha];
+  }
+
+  function extractDropShadowAlphas(filterStr, fallbackColor) {
+    const out = [];
+    const src = filterStr || '';
+    let i = 0;
+    while ((i = src.indexOf('drop-shadow(', i)) !== -1) {
+      const start = i + 'drop-shadow('.length;
+      let depth = 1;
+      let j = start;
+      while (j < src.length && depth > 0) {
+        if (src[j] === '(') depth++;
+        else if (src[j] === ')') depth--;
+        j++;
+      }
+      const inner = src.slice(start, j - 1).trim();
+      const tokens = [];
+      let p = 0;
+      let tok = '';
+      for (let k = 0; k < inner.length; k++) {
+        const ch = inner[k];
+        if (ch === '(') p++;
+        else if (ch === ')') p--;
+        if (/\s/.test(ch) && p === 0) {
+          if (tok) tokens.push(tok);
+          tok = '';
+        } else {
+          tok += ch;
+        }
+      }
+      if (tok) tokens.push(tok);
+      const nonLengths = tokens.filter((t) => !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:px|em|rem|%)?$/i.test(t));
+      const colorPart = nonLengths.join(' ').trim() || fallbackColor || 'rgb(0, 0, 0)';
+      const rgba = parseRgb(colorPart);
+      out.push(rgba ? rgba[3] : 1);
+      i = j;
+    }
+    return out;
+  }
+
+  function parseTimeMs(val) {
+    const s = (val || '').trim().toLowerCase();
+    if (!s) return 0;
+    if (s.endsWith('ms')) return parseFloat(s) || 0;
+    if (s.endsWith('s')) return (parseFloat(s) || 0) * 1000;
+    return parseFloat(s) || 0;
+  }
+
+  function findClipTransition(propStr, durStr) {
+    const props = (propStr || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+    const durs = (durStr || '').split(',').map((s) => s.trim()).filter(Boolean);
+    if (!props.length || !durs.length) return { matched: false, durMs: 0 };
+    let idx = props.indexOf('clip-path');
+    if (idx === -1) idx = props.indexOf('all');
+    if (idx === -1) return { matched: false, durMs: 0 };
+    return { matched: true, durMs: Math.round(parseTimeMs(durs[idx % durs.length])) };
+  }
+
+  function readNonReducedTransition(doc, win, el) {
+    if (!el) return null;
+    let found = null;
+    const walk = (rules) => {
+      for (const rule of rules || []) {
+        if (rule.type === CSSRule.MEDIA_RULE) {
+          const cond = (rule.conditionText || rule.media?.mediaText || '').toLowerCase();
+          if (cond.includes('prefers-reduced-motion') && cond.includes('reduce')) continue;
+          if (!win.matchMedia(cond).matches) continue;
+          walk(rule.cssRules);
+        } else if (rule.type === CSSRule.SUPPORTS_RULE) {
+          if (win.CSS && win.CSS.supports && !win.CSS.supports(rule.conditionText)) continue;
+          walk(rule.cssRules);
+        } else if (rule.type === CSSRule.STYLE_RULE) {
+          try {
+            if (!el.matches(rule.selectorText)) continue;
+          } catch { continue; }
+          const tp = rule.style.transitionProperty;
+          const td = rule.style.transitionDuration;
+          if (tp || td) {
+            found = { prop: tp || 'all', dur: td || '0s' };
+          }
+        }
+      }
+    };
+    for (const sheet of doc.styleSheets || []) {
+      try { walk(sheet.cssRules); } catch {}
+    }
+    return found;
+  }
+
+  function contrastRatio(fgStr, bgStr) {
+    const a = parseRgb(fgStr), b = parseRgb(bgStr);
+    if (!a || !b) return 0;
+    const lum = ([r, g, bl]) =>
+      [r, g, bl]
+        .map((v) => {
+          const s = v / 255;
+          return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+        })
+        .reduce((acc, v, i) => acc + v * [0.2126, 0.7152, 0.0722][i], 0);
+    const l1 = lum(a), l2 = lum(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function shapeFn(val) {
+    const m = (val || '').match(/^([a-z]+)\(/i);
+    return m ? m[1].toLowerCase() : '';
+  }
+
+  function runMeasurements() {
+    const win = gradeFrame.contentWindow;
+    const doc = gradeFrame.contentDocument;
+    if (!win || !doc) return;
+    const cs = (el) => (el ? win.getComputedStyle(el) : null);
+    const results = [];
+
+    // 1. Step 1: Polygon chamfer on .pass
+    const pass = doc.querySelector('.pass');
+    const passClip = cs(pass)?.clipPath || 'none';
+    const polyPts = passClip.startsWith('polygon(') ? passClip.split(',').length : 0;
+    const polyBody = passClip.startsWith('polygon(') ? passClip.slice(8, -1) : '';
+    const hasPxOrCalc = /calc\(|[1-9]\d*(?:\.\d+)?px|0\.\d+px/i.test(polyBody);
+    let bodyNoCalc = polyBody;
+    while (/calc\([^()]*\)/i.test(bodyNoCalc)) bodyNoCalc = bodyNoCalc.replace(/calc\([^()]*\)/gi, ' ');
+    const loosePcts = [...bodyNoCalc.matchAll(/\b(\d+(?:\.\d+)?)%/g)].map((m) => Number(m[1])).filter((v) => v !== 0 && v !== 100);
+    const polyCoordOk = hasPxOrCalc && loosePcts.length === 0;
+    results.push({
+      ok: passClip.startsWith('polygon(') && polyPts >= 6 && polyCoordOk,
+      title: UX.t('Step 1: Chamfered polygon on .pass', 'Bước 1: Cắt góc đa giác trên .pass'),
+      detail: UX.t(
+        `Measured ${polyPts} vertices (${passClip.slice(0, 48)})${loosePcts.length ? `, found loose % (${loosePcts[0]}%)` : ''}. Need polygon(...) with at least 6 points using px or calc() (no loose %) on .pass.`,
+        `Đo được ${polyPts} đỉnh (${passClip.slice(0, 48)})${loosePcts.length ? `, dính phần trăm lẻ (${fmt(loosePcts[0])}%)` : ''}. Cần polygon(...) từ 6 đỉnh dùng px hoặc calc() (không dùng phần trăm lẻ) trên .pass.`
+      )
+    });
+
+    // 2. Step 2a: Curved clip-path on .print-frame
+    const frame = doc.querySelector('.print-frame');
+    const frameCs = cs(frame);
+    const frameClip = frameCs?.clipPath || 'none';
+    const fnClosed = shapeFn(frameClip);
+    const curvedOk = (fnClosed === 'ellipse' || fnClosed === 'circle' || (fnClosed === 'inset' && frameClip.includes('round')));
+    const rect = frame ? frame.getBoundingClientRect() : { width: 0, height: 0 };
+    results.push({
+      ok: curvedOk && rect.width >= 120 && rect.height >= 90,
+      title: UX.t('Step 2: Curved window on .print-frame', 'Bước 2: Cắt cửa sổ đường cong trên .print-frame'),
+      detail: UX.t(
+        `Measured ${frameClip} (${fmt(rect.width)} x ${fmt(rect.height)} px). Need ellipse(), circle(), or inset(... round ...) on .print-frame.`,
+        `Đo được ${frameClip} (${fmt(rect.width)} x ${fmt(rect.height)} px). Cần ellipse(), circle() hoặc inset(... round ...) trên .print-frame.`
+      )
+    });
+
+    // 3. Step 2b: Smooth shape morph with matching shape function
+    const card = doc.querySelector('.print-card');
+    const reducedMotion = win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let tInfo = findClipTransition(frameCs?.transitionProperty, frameCs?.transitionDuration);
+    if (reducedMotion && (!tInfo.matched || tInfo.durMs === 0)) {
+      const fallbackT = readNonReducedTransition(doc, win, frame);
+      if (fallbackT) tInfo = findClipTransition(fallbackT.prop, fallbackT.dur);
+    }
+    const durMs = tInfo.durMs;
+    const hasClipTrans = tInfo.matched && durMs >= 120 && durMs <= 600;
+    let clipOpen = frameClip;
+    if (card && frame) {
+      const prevTrans = frame.style.transition;
+      frame.style.transition = 'none';
+      void frame.offsetWidth;
+      card.classList.add('is-open');
+      clipOpen = cs(frame)?.clipPath || 'none';
+      card.classList.remove('is-open');
+      frame.style.transition = prevTrans;
+    }
+    const fnOpen = shapeFn(clipOpen);
+    const morphOk = hasClipTrans && curvedOk && clipOpen !== frameClip && fnOpen === fnClosed;
+    results.push({
+      ok: morphOk,
+      title: UX.t('Step 2: Smooth morph on .print-card.is-open', 'Bước 2: Đổi dạng mượt khi có lớp .is-open'),
+      detail: UX.t(
+        `Measured transition ${fmt(durMs)} ms, closed ${fnClosed || 'none'} -> open ${fnOpen || 'none'}. Need 120-600 ms and matching shape function in both states.`,
+        `Đo được chuyển cảnh ${fmt(durMs)} ms, trạng thái đóng ${fnClosed || 'none'} sang mở ${fnOpen || 'none'}. Cần 120-600 ms và cùng một hàm hình học ở cả hai trạng thái.`
+      )
+    });
+
+    // 4. Step 3: Soft edge fade mask on .program-fade
+    const fadeEl = doc.querySelector('.program-fade');
+    const listEl = doc.querySelector('.program-list');
+    const fadeCs = cs(fadeEl);
+    const fadeMask = fadeCs?.maskImage && fadeCs.maskImage !== 'none' ? fadeCs.maskImage : (fadeCs?.webkitMaskImage || 'none');
+    const listOverflow = listEl ? (listEl.scrollWidth > listEl.clientWidth || /auto|scroll/.test(cs(listEl).overflowX)) : false;
+    results.push({
+      ok: fadeMask !== 'none' && listOverflow,
+      title: UX.t('Step 3: Soft fade mask on .program-fade', 'Bước 3: Mép mờ bằng mask trên .program-fade'),
+      detail: UX.t(
+        `Measured mask-image: ${fadeMask === 'none' ? 'none' : 'present'}, list scroll: ${listOverflow ? 'yes' : 'no'}. Add a fade mask on .program-fade and keep .program-list scrollable.`,
+        `Đo được mask-image: ${fadeMask === 'none' ? 'chưa có' : 'đã có'}, dải lịch cuộn được: ${listOverflow ? 'có' : 'không'}. Thêm mask mờ mép trên .program-fade và giữ cuộn ngang ở .program-list.`
+      )
+    });
+
+    // 5. Step 4: Serrated torn edge mask on .print-card with clearance
+    const cardCs = cs(card);
+    const cardMask = cardCs?.maskImage && cardCs.maskImage !== 'none' ? cardCs.maskImage : (cardCs?.webkitMaskImage || 'none');
+    const cardRepeat = cardCs?.maskRepeat || cardCs?.webkitMaskRepeat || '';
+    const hasRepeatX = cardRepeat.split(',').map((s) => s.trim()).includes('repeat-x');
+    const padBot = parseFloat(cardCs?.paddingBottom || '0');
+    results.push({
+      ok: cardMask !== 'none' && hasRepeatX && padBot >= 24,
+      title: UX.t('Step 4: Torn bottom edge mask on .print-card', 'Bước 4: Mép rách lặp ngang trên .print-card'),
+      detail: UX.t(
+        `Measured repeat "${cardRepeat || 'none'}", padding-bottom ${fmt(padBot)} px. Need mask-image with repeat-x and padding-bottom >= 24 px so the teeth stay clear of the button.`,
+        `Đo được lặp "${cardRepeat || 'chưa có'}", padding-bottom ${fmt(padBot)} px. Cần mask-image lặp ngang repeat-x và padding-bottom từ 24 px trở lên để răng không chạm nút.`
+      )
+    });
+
+    // 6. Step 5: Drop-shadow on outer wrappers, no clipped box-shadow on .pass
+    const passWrap = doc.querySelector('.pass-wrap');
+    const printWrap = doc.querySelector('.print-wrap');
+    const wrapFilter = cs(passWrap)?.filter || 'none';
+    const printFilter = cs(printWrap)?.filter || 'none';
+    const passBoxShadow = cs(pass)?.boxShadow || 'none';
+    const alphas = [
+      ...extractDropShadowAlphas(wrapFilter, cs(passWrap)?.color),
+      ...extractDropShadowAlphas(printFilter, cs(printWrap)?.color)
+    ];
+    const maxAlpha = alphas.length ? Math.max(...alphas) : 0;
+    results.push({
+      ok: wrapFilter.includes('drop-shadow(') && printFilter.includes('drop-shadow(') && passBoxShadow === 'none' && maxAlpha <= 0.5,
+      title: UX.t('Step 5: Drop-shadow on .pass-wrap and .print-wrap', 'Bước 5: Bóng drop-shadow trên lớp bọc ngoài'),
+      detail: UX.t(
+        `Measured wrapper filter: ${wrapFilter.includes('drop-shadow(') ? 'drop-shadow' : 'none'}, .pass box-shadow: ${passBoxShadow === 'none' ? 'none' : 'present'}, max alpha ${fmt(maxAlpha, 2)}. Put subtle drop-shadow (alpha <= 0.50) on wrappers and remove box-shadow from .pass.`,
+        `Đo được filter lớp bọc: ${wrapFilter.includes('drop-shadow(') ? 'có drop-shadow' : 'chưa có'}, box-shadow trên .pass: ${passBoxShadow === 'none' ? 'không' : 'có'}, độ đục tối đa ${fmt(maxAlpha, 2)}. Đặt drop-shadow dịu (độ đục tối đa 0,50) lên lớp bọc và bỏ box-shadow trên .pass.`
+      )
+    });
+
+    // 7. Readability & no horizontal overflow
+    const desc = doc.querySelector('.pass-desc');
+    const cr = desc && pass ? contrastRatio(cs(desc).color, cs(pass).backgroundColor) : 0;
+    const noOverflow = doc.documentElement.scrollWidth <= win.innerWidth + 1;
+    results.push({
+      ok: cr >= 4.5 && noOverflow,
+      title: UX.t('Contrast and layout safety', 'Độ tương phản chữ và không tràn ngang'),
+      detail: UX.t(
+        `Measured .pass-desc contrast ${fmt(cr, 2)}:1 (need >= 4.5:1), horizontal overflow: ${noOverflow ? 'none' : 'overflowing'}.`,
+        `Đo được tương phản .pass-desc là ${fmt(cr, 2)} lần (cần từ 4,5 lần), tràn ngang: ${noOverflow ? 'không' : 'có tràn'}.`
+      )
+    });
+
+    const passed = results.filter((r) => r.ok).length;
+    const sum = UX.$('#gradeSummary');
+    sum.hidden = false;
+    sum.className = passed === results.length ? 'ket' : 'ket hong';
+    sum.textContent = passed === results.length
+      ? UX.t(`Passed all ${passed} / ${results.length} checks.`, `Đạt trọn ${passed} / ${results.length} tiêu chí.`)
+      : UX.t(`Passed ${passed} / ${results.length} checks. Fix the red items below.`, `Đạt ${passed} / ${results.length} tiêu chí. Sửa các mục màu đỏ bên dưới.`);
+
+    const ul = UX.$('#gradeList');
+    ul.innerHTML = '';
+    for (const r of results) {
+      const li = document.createElement('li');
+      li.className = r.ok ? 'ok' : 'no';
+      li.innerHTML = `<strong>${r.ok ? '✓' : '✗'} ${r.title}</strong><span>${r.detail}</span>`;
+      ul.appendChild(li);
+    }
+  }
+
+  function gradeNow() {
+    const rawHtml = inHtml.value.trim();
+    const rawCss = inCss.value.trim();
+    if (!rawHtml) return;
+    const docHtml = buildSrcdoc(rawHtml, rawCss);
+    ovMine.srcdoc = docHtml;
+    gradeFrame.onload = () => setTimeout(runMeasurements, 40);
+    gradeFrame.srcdoc = docHtml;
+  }
+
+  UX.$('#btnGrade').addEventListener('click', gradeNow);
+
+  async function loadSample(url, cacheKey) {
+    let text = cacheKey === 'good' ? cachedGood : cachedBad;
+    if (!text) {
+      const res = await fetch(url);
+      text = await res.text();
+      if (cacheKey === 'good') cachedGood = text;
+      else cachedBad = text;
+    }
+    const parts = splitHtmlDoc(text);
+    inHtml.value = parts.html;
+    inCss.value = parts.css;
+    gradeNow();
+  }
+
+  UX.$('#btnLoadGood').addEventListener('click', () => loadSample('ttg-3-4-hinh-khoi/loi-giai.html', 'good'));
+  UX.$('#btnLoadBad').addEventListener('click', () => loadSample('ttg-3-4-hinh-khoi/xau.html', 'bad'));
+
+  UX.khiDoiTieng(() => {
+    applyLive();
+    renderFound();
+    if (!UX.$('#gradeSummary').hidden) runMeasurements();
+  });
+
+  renderFound();
+  applyLive();
+})();
+</script>
+</body>
+</html>

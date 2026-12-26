@@ -1,0 +1,228 @@
+<span class="eyebrow">Chapter 6 · Lesson 6.1</span>
+<h2>What a design system is (and is not)</h2>
+<p class="lead">After this lesson, you can tell a design system apart from a Figma UI kit or npm library, measure style drift with Node, compare Material Design, Apple HIG, and Ant Design, and right-size a system for a small team. Once two devs edit an app, Chapter 5 rules drift on every PR.</p>
+
+<h3>Four pages, five shades of blue</h3>
+<p>Three students build a course app in six weeks. Dev A puts a deep blue button in the navbar. Dev B uses Tailwind's <code>blue-500</code> on pricing. Dev C uses a pill button on checkout and Bootstrap blue on settings. That mismatch is <strong>style drift</strong>, like painting three rooms of one house with three different cans of blue paint. Each page looks fine alone, yet going from Pricing to Checkout feels like another site.</p>
+<p>Running the Node script <code>audit-css.mjs</code> (in the lab) turns that feeling into hard numbers. The four CSS files carry 12 raw hex values and 5 accent blues. Buttons split across 4 heights and 4 radii (full output below the lab).</p>
+<p>Two costs stand out. Changing the brand accent edits 4 files and 5 rules. Half the buttons (3 of 6) fail <strong>WCAG 1.4.3 AA</strong> contrast. It requires at least 4.5:1 for normal text, yet <code>#3b82f6</code> with white text hits 3.68:1.</p>
+<p>Chapter 5 covered <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">accessible colors</a> and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">4/8 spacing</a> for one screen. A <strong>design system</strong> keeps those choices consistent across every screen.</p>
+
+<h3>The four layers of a real design system</h3>
+<p>A <strong>design system</strong> links design decisions to production code across four layers. Remove any layer and a predictable failure appears. Picture a standardized bakery: principles are house rules, tokens are labeled ingredient jars, components are uniform pans, and docs state which recipe uses which pan.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">1. Principles</span><span class="lz-t">How the team makes trade-offs</span><span class="lz-d">Includes 3 to 5 clear rules, like one primary action per screen. Without them, pages use the same button in conflicting ways.</span></div>
+<div class="lz-layer"><span class="lz-k">2. Tokens</span><span class="lz-t">Named design decisions as data</span><span class="lz-d">Shared values for color, space, radius, type, and height (<code>--color-accent</code>, <code>--space-4</code>). One edit updates every screen.</span></div>
+<div class="lz-layer"><span class="lz-k">3. Components</span><span class="lz-t">Reusable UI in Figma and code</span><span class="lz-d">Buttons, inputs, cards, and dialogs wired to tokens with focus rings, disabled states, and 44px touch targets.</span></div>
+<div class="lz-layer"><span class="lz-k">4. Documentation</span><span class="lz-t">When to use what, and when not to</span><span class="lz-d">Short do/don't rules and prop notes so nobody puts red danger styling on a harmless Cancel button.</span></div>
+</div>
+<p>You already saw CSS variables in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a> and role naming in <a href="/courses/tailwind-css/learn?lessonSlug=tw-5-3-dat-ten">Tailwind CSS 5.3</a>. A design system puts those pieces into one team agreement.</p>
+
+<h3>What a design system is not</h3>
+<p>Teams often claim they have a design system when they only have one slice below.</p>
+<table>
+<thead><tr><th>Artifact</th><th>Contains</th><th>Missing</th><th>Failure mode alone</th></tr></thead>
+<tbody>
+<tr><td><strong>Style guide</strong></td><td>Logo, brand palette, fonts, tone</td><td>States, tokens, code widgets</td><td>Devs guess padding, focus, and error states</td></tr>
+<tr><td><strong>UI kit (Figma)</strong></td><td>Styled frames and Figma variants</td><td>Code, synced tokens, keyboard behavior</td><td>Code drifts from Figma over time</td></tr>
+<tr><td><strong>Component library</strong></td><td>npm package of React or CSS widgets</td><td>Product principles, usage rules</td><td>Widgets match in shape yet clash in hierarchy</td></tr>
+<tr><td><strong>Design system</strong></td><td>Principles, tokens, components, docs</td><td>Nothing missing, scales with team size</td><td>Fails only if over-built early or unmaintained</td></tr>
+</tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Trap: calling a Figma kit or npm package a design system.</strong> Neither says whether Save goes left or right. Pair shared components with one token file and a one-page guide.</p></div>
+
+<h3>Before and after in real CSS</h3>
+<p>Before a system, all four page stylesheets hardcode their own colors, heights, and radii.</p>
+<pre><code class="language-css">/* Before: 4 files, hardcoded styles */
+/* navbar.css */ .nav-cta{background:#1d63dc;color:#ffffff;height:36px;border-radius:4px;padding:0 14px;}
+/* pricing.css */ .plan-btn{background:#3b82f6;color:#ffffff;height:42px;border-radius:8px;padding:0 18px;}
+.plan-alt{background:#2563eb;color:#ffffff;height:42px;border-radius:8px;padding:0 18px;}
+/* checkout.css */ .pay-btn{background:#4f86f7;color:#ffffff;height:48px;border-radius:24px;padding:0 22px;}
+/* settings.css */ .save-btn{background:#0d6efd;color:#ffffff;height:38px;border-radius:5px;padding:0 12px;}
+.cancel-btn{background:#e2e8f0;color:#64748b;height:38px;border-radius:5px;padding:0 12px;}</code></pre>
+<p>We move repeated values into <strong>semantic tokens</strong> (named by role like <code>--color-danger</code>, not raw color names). Think of labeling a switch "hallway light" instead of "cool white bulb", so swapping bulbs never breaks the label. Once buttons read from one token file, zero raw hexes remain in component CSS.</p>
+<pre><code class="language-css">/* After: tokens.css (single source of truth, light + dark) */
+:root{--color-accent:#0f6e56;--color-on-accent:#ffffff;--color-surface-muted:#e2e8f0;--color-text:#1d2320;--color-danger:#a33b1f;--color-on-danger:#ffffff;--control-h:44px;--radius-md:8px;--space-4:16px;}
+@media (prefers-color-scheme:dark){:root{--color-accent:#6fd0ae;--color-on-accent:#14181a;--color-surface-muted:#262e31;--color-text:#e9ecea;--color-danger:#f2a08a;--color-on-danger:#14181a;}}
+/* button.css (shared across every page) */
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;height:var(--control-h);border-radius:var(--radius-md);padding:0 var(--space-4);font-weight:600;}
+.btn-primary{background:var(--color-accent);color:var(--color-on-accent);}
+.btn-secondary{background:var(--color-surface-muted);color:var(--color-text);}
+.btn-danger{background:var(--color-danger);color:var(--color-on-danger);}</code></pre>
+<p>Running the same audit on <code>tokens.css</code> and <code>button.css</code> drops raw hexes in component CSS to 0. Accents, 44px height, and 8px radius each shrink to one value. All six light and dark pairs pass WCAG 1.4.3 AA (4.5:1). Contrast spans 6.20:1 to 12.97:1. Rebranding now edits 1 token in 1 file.</p>
+<p>Next: <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">3-tier tokens (6.2)</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code">Figma-to-code sync (6.3)</a>, and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-4-thu-vien">documented libraries (6.4)</a>.</p>
+
+<h3>Three public design systems compared</h3>
+<p>Public systems encode very different product goals right into their default numbers.</p>
+<table>
+<thead><tr><th>Dimension</th><th>Material Design 3</th><th>Apple HIG</th><th>Ant Design</th></tr></thead>
+<tbody>
+<tr><td><strong>Focus</strong></td><td>Android and web apps with adaptive theming</td><td>Native feel across iOS, iPadOS, macOS, watchOS</td><td>Dense enterprise web apps and B2B admin tools</td></tr>
+<tr><td><strong>Control size</strong></td><td>48×48 dp touch target, 40 dp standard button, pill shapes</td><td>44×44 pt on iOS/iPadOS, macOS default 28×28 pt</td><td>32px desktop default, 40px large, 24px small</td></tr>
+<tr><td><strong>Tokens</strong></td><td>Tonal color roles generated from a seed color</td><td>Semantic OS colors tied to light and dark</td><td>Seed tokens with preset primary and status ramps</td></tr>
+<tr><td><strong>Best fit</strong></td><td>Consumer apps needing theming and accessibility docs</td><td>Apple apps using native OS controls</td><td>Internal dashboards and data-heavy tables</td></tr>
+<tr><td><strong>Watch out</strong></td><td>Looks generic if you keep default shapes and type</td><td>Guideline plus native SDKs, not a web CSS kit</td><td>32px controls feel tight on touchscreens</td></tr>
+</tbody>
+</table>
+<p>Material and Apple prioritize generous targets for fingers, while Ant Design defaults to 32px controls for dense desktop screens. Platform conventions continue in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-3-nen-tang">Lesson 8.3</a>.</p>
+
+<h3>When a small team needs one (and when it does not)</h3>
+<p>Follow the <strong>Rule of Three</strong>, like borrowing a screwdriver twice before buying one for the shared toolboard. Write a pattern inline once, note the second copy, and extract it on the third screen. Treat the team sizes below as practical rules of thumb, not rigid standards.</p>
+<table>
+<thead><tr><th>Team &amp; stage</th><th>What to build</th><th>Target size</th><th>Skip for now</th></tr></thead>
+<tbody>
+<tr><td><strong>1 dev, under 8 screens</strong></td><td>One <code>tokens.css</code> plus thin base styles</td><td>10 to 15 CSS vars, 3 to 4 base styles</td><td>Storybook (a tool for browsing and documenting components), Figma pipelines, custom packages</td></tr>
+<tr><td><strong>2 to 5 devs, 8 to 25 screens</strong></td><td>Minimum viable design system (MVDS)</td><td>15 to 25 tokens, 5 to 8 components, 1 doc page</td><td>Dedicated system team, multi-brand engine</td></tr>
+<tr><td><strong>6+ devs or 2+ apps</strong></td><td>Versioned system with governance</td><td>3-tier tokens, docs site, review checklist</td><td>Unreviewed per-squad component forks</td></tr>
+</tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Trap: over-building before product-market fit.</strong> Polishing 40 variants for a 5-screen app slows shipping and locks in early guesses. If shared UI has more files than screens, trim to the 5 components used on 3+ screens.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap: ad-hoc overrides defeating the system.</strong> Inline hacks like <code>className="bg-[#4f86f7] h-[37px]"</code> bring contrast bugs back. Allow outer layout spacing and pass visual variants through documented props.</p></div>
+
+<div class="link-card codelab">
+<span class="lc-ico">🎛️</span>
+<span class="lc-body">
+<span class="lc-title"><a href="/tai-lieu/uxui/uxui-6-1-design-system.html?lang=en" target="_blank" rel="noopener">Simulation: Design System Drift &amp; Pillar Inspector</a></span>
+<span class="lc-sub">Compare a drifted 3-screen app, a UI kit, and a 4-layer system with live contrast and drift numbers.</span>
+</span>
+<ul>
+<li>Switch from <strong>Broken</strong> to <strong>UI kit only</strong> and <strong>Full 4-layer system</strong> to see rebrand cost drop from 3 files to 1 token, then change the accent to update all three screens.</li>
+<li>Test <strong>Material 3</strong>, <strong>Apple HIG</strong>, and <strong>Ant Design</strong> presets to compare size and WCAG AA contrast.</li>
+<li>Toggle off each pillar to see its failure, then finish the 5-point challenge.</li>
+</ul>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Lab (30 minutes): audit drift and ship a starter token + button system</strong></p>
+<p>By the end, you have a drift report, a light/dark token file wired to a contrast-safe button sheet, and a one-page guide.</p>
+<ol>
+<li>Pick a project with 3+ screens (or put the four broken CSS files above in <code>broken/</code>), save <code>audit-css.mjs</code>, and run <code>node audit-css.mjs ./broken</code> (or your project's CSS folder) for baseline drift.</li>
+<li>In <code>system/</code>, fill <code>tokens.css</code> with 10–15 semantic vars for light and dark via <code>@media</code>: color, 4/8 spacing, radius, and touch height.</li>
+<li>Finish <code>button.css</code> with <code>.btn</code> and <code>.btn-primary, .btn-secondary, .btn-danger</code> using zero raw hexes (grow into an MVDS of 5–8 components as patterns repeat).</li>
+<li>Create <code>system/index.html</code> loading <code>tokens.css</code>, <code>button.css</code>, and three <code>.btn</code> buttons, then open it in your browser to verify button height in DevTools (Elements, Computed).</li>
+<li>Write a short <code>DESIGN-RULES.md</code> that fits one screen with three principles and variant rules, then run <code>node audit-css.mjs ./system</code>.</li>
+</ol>
+<pre><code class="language-css">/* Skeleton: system/tokens.css + button.css — fill ___ */
+:root{--color-accent:___;--color-on-accent:___;--color-danger:___;--color-on-danger:___;--control-h:___;--radius-md:___;--space-4:___;/* plus muted surface, text, page bg, border for 10–15 vars */}
+@media (___){:root{--color-accent:___;--color-on-accent:___;--color-danger:___;--color-on-danger:___;}}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;height:___;border-radius:___;padding:0 ___;font-weight:600;}
+.btn-primary{background:___;color:___;}
+.btn-secondary{background:___;color:___;}
+.btn-danger{background:___;color:___;}</code></pre>
+<pre><code class="language-html">&lt;!-- Skeleton: system/index.html — fill ___ --&gt;
+&lt;!doctype html&gt;&lt;meta charset="utf-8"&gt;
+&lt;link rel="stylesheet" href="___"&gt;&lt;link rel="stylesheet" href="___"&gt;
+&lt;button class="btn ___"&gt;Save&lt;/button&gt; &lt;button class="btn ___"&gt;Cancel&lt;/button&gt; &lt;button class="btn ___"&gt;Delete&lt;/button&gt;</code></pre>
+<pre><code class="language-js">// audit-css.mjs — run: node audit-css.mjs ./css-folder
+import{readdirSync as D,readFileSync as F}from'node:fs';
+const d=process.argv[2]||'.',T='tokens.css',R=f=&gt;F(d+'/'+f,'utf8'),H=/#[\da-f]{3,6}\b/gi,A=s=&gt;[...s].join(', '),N=s=&gt;s.size+' ('+A(s)+')';
+const L=h=&gt;[1,3,5].reduce((a,i,k)=&gt;{const s=parseInt((h.length&lt;5?h.replace(/./g,'$&amp;$&amp;').slice(1):h).slice(i,i+2),16)/255;return a+[.2126,.7152,.0722][k]*(s&lt;=.03928?s/12.92:((s+.055)/1.055)**2.4)},0);
+const V=s=&gt;Object.fromEntries([...s.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map(m=&gt;[m[1],m[2].trim()])),E=(v,t)=&gt;v?.trim().replace(/^var\((--[\w-]+)\)$/,(_,k)=&gt;t[k]??'');
+const q=D(d).filter(f=&gt;f.endsWith('.css')).sort(),k=q.includes(T)?R(T):'',dk=k.match(/dark\)\s*\{([\s\S]*?\})\s*\}/)?.[1]??'',lt=V(k.replace(dk,'')),dr=dk?{...lt,...V(dk)}:null;
+const S=()=&gt;new Set,ac=S(),hs=S(),rs=S(),bf=S(),bs=[],o=[];let x=0,z=0,w=0,n=0;
+if(lt['--color-accent'])bf.add(T);
+for(const f of q)if(f!=T){const c=R(f);x+=(c.match(H)??[]).length;for(const[,s,b]of c.matchAll(/(\.[\w-]+)\s*\{([^}]+)\}/g)){if(!/(btn|cta|alt)/i.test(s))continue;const g=p=&gt;b.match(new RegExp('(?:^|;)\\s*'+p+':([^;]+)'))?.[1]?.trim(),h=E(g('height'),lt),r=E(g('border-radius'),lt),B=g('background'),G=g('color');if(h)hs.add(h);if(r)rs.add(r);if(!B||!G)continue;const u=E(B,lt);if(u)if(!/cancel|secondary|danger/i.test(s))ac.add(u.toLowerCase());if(B.match(H))if(!/cancel/i.test(s)){bf.add(f);z++}bs.push([f,s,B,G])}}
+for(const[m,t]of[['light',lt],...(k?[['dark',dr]]:[])]){if(!t){w++;n++;o.push(`  ${m.padEnd(5)}  below AA  missing dark @media block`);continue}for(const[f,s,B,G]of bs){const bg=E(B,t),fg=E(G,t),l1=bg?L(bg):0,l2=fg?L(fg):0,c=bg?fg?(Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05):0:0,ok=c&gt;=4.5;n++;if(!ok)w++;if(k||!ok)o.push(`  ${m.padEnd(5)}  ${ok?'meets AA':'below AA'}  ${f} ${s} (${fg||'?'} on ${bg||'?'}): ${c.toFixed(2)}:1`)}}
+console.log(`Files: ${q.length} | Raw hex: ${x} | Accents: ${N(ac)}\nHeights: ${N(hs)} | Radii: ${N(rs)}\nBelow AA 4.5:1: ${w} of ${n} | Brand edit: ${bf.size} ${bf.size==1?'file':'files'} (${z?z+' rules':A(bf)})\n${o.join('\n')}`.trim());</code></pre>
+<p><strong>Done when:</strong> the audit prints <code>0</code> raw hexes in component CSS and every variant passes WCAG 1.4.3 AA (4.5:1) in light and dark modes. Heights and radii drop to <code>1</code> each, DevTools matches token height, and <code>DESIGN-RULES.md</code> fits one screen.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>Which media feature tells the browser a user prefers dark mode? When a button fill turns lighter in dark mode, should text stay light or turn dark? In <code>button.css</code>, which syntax reads a variable from <code>tokens.css</code>?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Add a dark-scheme media query in <code>tokens.css</code> and override only color vars in <code>:root</code>. Pair deep fills with light text in light mode, then flip in dark mode. Match height to the touch-target baseline, and look up CSS vars in <code>button.css</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>In <code>tokens.css</code>, declare 11 vars in <code>:root</code> (the 6 colors above, plus <code>--color-bg:#ffffff; --color-border:#cbd5e1; --control-h:44px; --radius-md:8px; --space-4:16px</code>) and override the 6 colors in <code>@media (prefers-color-scheme: dark)</code>. In <code>button.css</code>, call <code>var(--control-h), var(--radius-md), var(--space-4)</code> and the 3 color pairs. In <code>index.html</code>, load both stylesheets with <code>&lt;link rel="stylesheet"&gt;</code> and add <code>btn-primary, btn-secondary, btn-danger</code>.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><pre><code class="language-css">/* system/tokens.css (11 semantic tokens, light + dark) */
+:root{--color-accent:#0f6e56;--color-on-accent:#ffffff;--color-surface-muted:#e2e8f0;--color-text:#1d2320;--color-danger:#a33b1f;--color-on-danger:#ffffff;--color-bg:#ffffff;--color-border:#cbd5e1;--control-h:44px;--radius-md:8px;--space-4:16px;}
+@media (prefers-color-scheme:dark){:root{--color-accent:#6fd0ae;--color-on-accent:#14181a;--color-surface-muted:#262e31;--color-text:#e9ecea;--color-danger:#f2a08a;--color-on-danger:#14181a;}}
+/* system/button.css */
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;height:var(--control-h);border-radius:var(--radius-md);padding:0 var(--space-4);font-weight:600;}
+.btn-primary{background:var(--color-accent);color:var(--color-on-accent);}
+.btn-secondary{background:var(--color-surface-muted);color:var(--color-text);}
+.btn-danger{background:var(--color-danger);color:var(--color-on-danger);}</code></pre><pre><code class="language-html">&lt;!-- system/index.html --&gt;
+&lt;!doctype html&gt;&lt;meta charset="utf-8"&gt;
+&lt;link rel="stylesheet" href="tokens.css"&gt;&lt;link rel="stylesheet" href="button.css"&gt;
+&lt;button class="btn btn-primary"&gt;Save&lt;/button&gt; &lt;button class="btn btn-secondary"&gt;Cancel&lt;/button&gt; &lt;button class="btn btn-danger"&gt;Delete&lt;/button&gt;</code></pre><pre><code class="language-markdown"># DESIGN-RULES.md
+
+## Principles
+1. One primary action (`.btn-primary`) per screen.
+2. No hardcoded colors or heights outside `tokens.css`.
+3. Every text-background pair meets 4.5:1 in light and dark modes.
+
+## Button variants
+- `primary`: main action.
+- `secondary`: minor actions or Cancel.
+- `danger`: irreversible deletes.</code></pre><p>Open <code>system/index.html</code> in your browser to confirm 44px button height in DevTools, then run <code>node audit-css.mjs ./system</code> for 0 raw hexes and all 6 color pairs meeting AA.</p></details>
+<p><strong>Now break it on purpose:</strong> open <code>system/tokens.css</code>, change light <code>--color-accent</code> from <code>#0f6e56</code> to <code>#3b82f6</code>, and save. Run <code>node audit-css.mjs ./system</code> and check light <code>.btn-primary</code>: contrast drops from 6.20:1 to 3.68:1 and fails AA, while raw hexes stay 0. Restore <code>#0f6e56</code>.</p>
+
+<details><summary>Numbers for the curious</summary>
+<p>Output on the four drifted files (<code>broken/</code>):</p>
+<div class="out">Files: 4 | Raw hex: 12 | Accents: 5 (#4f86f7, #1d63dc, #3b82f6, #2563eb, #0d6efd)
+Heights: 4 (48px, 36px, 42px, 38px) | Radii: 4 (24px, 4px, 8px, 5px)
+Below AA 4.5:1: 3 of 6 | Brand edit: 4 files (5 rules)
+  light  below AA  checkout.css .pay-btn (#ffffff on #4f86f7): 3.45:1
+  light  below AA  pricing.css .plan-btn (#ffffff on #3b82f6): 3.68:1
+  light  below AA  settings.css .cancel-btn (#64748b on #e2e8f0): 3.86:1</div>
+<p>Output on the tokenized system (<code>system/</code>):</p>
+<div class="out">Files: 2 | Raw hex: 0 | Accents: 1 (#0f6e56)
+Heights: 1 (44px) | Radii: 1 (8px)
+Below AA 4.5:1: 0 of 6 | Brand edit: 1 file (tokens.css)
+  light  meets AA  button.css .btn-primary (#ffffff on #0f6e56): 6.20:1
+  light  meets AA  button.css .btn-secondary (#1d2320 on #e2e8f0): 12.97:1
+  light  meets AA  button.css .btn-danger (#ffffff on #a33b1f): 6.56:1
+  dark   meets AA  button.css .btn-primary (#14181a on #6fd0ae): 9.62:1
+  dark   meets AA  button.css .btn-secondary (#e9ecea on #262e31): 11.63:1
+  dark   meets AA  button.css .btn-danger (#14181a on #f2a08a): 8.65:1</div>
+</details>
+
+<h3>Questions you will hear at work and in interviews</h3>
+<ul>
+<li><strong>"We use Tailwind and Figma. Isn't that a design system?"</strong><br>
+Tailwind gives utility classes and Figma draws frames. It becomes a system once you add semantic tokens, accessible components, and shared usage rules.<br>
+<em>At work:</em> "Tailwind gives us fast utilities, but without semantic tokens and a one-page guide, pages still drift."</li>
+<li><strong>"We only have 3 devs. Should we skip a design system?"</strong><br>
+Skip a 50-component setup, not consistency. Half a day on one token file, 5 core components, and 3 rules saves much cleanup later.<br>
+<em>At work:</em> "Let's not over-engineer a library yet. Let's lock down a small token file and five repeated components using the Rule of Three."</li>
+<li><strong>"Adopt Ant Design or Material UI, or build our own?"</strong><br>
+Use an existing system for data-heavy internal tools. For branded consumer apps, build on <strong>headless primitives</strong> (unstyled components with built-in behavior and keyboard support, like a bare bike frame with brakes ready for your paint) plus your own tokens (Lesson 6.4).<br>
+<em>At work:</em> "Since this is an internal data-heavy tool, adopting an existing component system with our semantic tokens gives us accessible tables right away."</li>
+</ul>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">design system</span><span class="v">Shared principles, tokens, components, and docs across design and code.</span></div>
+<div class="kv"><span class="k">design token</span><span class="v">Named visual value stored as data (color, space, radius) in one place.</span></div>
+<div class="kv"><span class="k">UI kit</span><span class="v">Visual frames and components in a design tool like Figma, without code.</span></div>
+<div class="kv"><span class="k">component library</span><span class="v">Packaged reusable code widgets (e.g., React), one part of a system.</span></div>
+<div class="kv"><span class="k">design principles</span><span class="v">Short team rules that settle trade-offs and keep screens consistent.</span></div>
+<div class="kv"><span class="k">style drift</span><span class="v">Divergence of colors, sizes, and patterns when pages hardcode styles.</span></div>
+<div class="kv"><span class="k">governance</span><span class="v">Light workflow for proposing, reviewing, updating, and retiring components.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+<li>A design system has four layers: principles, tokens, components, and docs.</li>
+<li>A Figma UI kit, brand PDF, or npm package is only one slice.</li>
+<li>Auditing drift across colors, heights, radii, and WCAG 1.4.3 AA (4.5:1) turns mess into data.</li>
+<li>Material 3 sets 48 dp targets with 40 dp buttons. Apple HIG uses 44 pt targets on iOS and 28 pt controls on macOS. Ant Design defaults to 32px controls.</li>
+<li>Teams of 2–5 devs follow the Rule of Three for an MVDS of 15–25 tokens, 5–8 components, and one doc page.</li>
+</ul>
+
+<a class="link-card" href="https://m3.material.io/" target="_blank" rel="noopener">
+<span class="lc-ico">📘</span>
+<span class="lc-body"><span class="lc-title">Material Design 3 (m3.material.io)</span><span class="lc-sub">Principles, tonal roles, components, and 48 dp touch guidance</span></span>
+</a>
+<a class="link-card" href="https://developer.apple.com/design/human-interface-guidelines" target="_blank" rel="noopener">
+<span class="lc-ico">🍏</span>
+<span class="lc-body"><span class="lc-title">Apple HIG (developer.apple.com)</span><span class="lc-sub">Platform rules, 44 pt tap targets, and native components</span></span>
+</a>
+<a class="link-card" href="https://ant.design/" target="_blank" rel="noopener">
+<span class="lc-ico">🐜</span>
+<span class="lc-body"><span class="lc-title">Ant Design (ant.design)</span><span class="lc-sub">Enterprise web values, tokens, and B2B components</span></span>
+</a>
+<a class="link-card" href="https://www.nngroup.com/" target="_blank" rel="noopener">
+<span class="lc-ico">📗</span>
+<span class="lc-body"><span class="lc-title">Nielsen Norman Group (nngroup.com)</span><span class="lc-sub">Search "Design Systems 101" for governance basics</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Lesson 6.2: Design tokens</span><span class="lc-sub">Next: primitive, semantic, and component token tiers</span></span>
+<span class="lc-cta">Open</span>
+</a>

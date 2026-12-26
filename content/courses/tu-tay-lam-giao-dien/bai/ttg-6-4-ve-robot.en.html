@@ -1,0 +1,476 @@
+<span class="eyebrow">Chapter 6 · Lesson 6.4</span>
+<h2>Drawing a robot from circles and rectangles</h2>
+<p class="lead">By the end of this lesson, you will hand-code a single HTML file that draws Kibi from circles, rectangles, and two-tone shading, and explain every choice clearly in an interview.</p>
+
+<h3>Look first, then guess</h3>
+<p>Hold off on reading the code. Open the <a href="/tai-lieu/ttg/ttg-6-4-ve-robot/mau.html">full-size Kibi model (mau.html)</a>, study it for a minute, and jot down three guesses so we can compare them at the end. If you want a refresher on SVG coordinates, see Lesson 6.1, and Lesson 6.3 covers rotation pivots.</p>
+
+<ol>
+  <li>How many times wider is Kibi's head than its torso, and how does the mood change if you flip that?</li>
+  <li>The visor sits inset inside the head, so should its corner radius match the head's radius?</li>
+  <li>Which corner does the light come from, and does that thin smile need a <code>path</code>?</li>
+</ol>
+
+<h3>Breaking the robot into five layers</h3>
+<p>SVG has no <code>z-index</code> and works like layering cut paper: earlier pieces sit underneath, and later ones cover what sits below. Five back-to-front layers tuck every joint behind the larger shells. Grab the ready-made <a href="/tai-lieu/ttg/ttg-6-4-ve-robot/bat-dau.html">starter file (bat-dau.html)</a> with the HTML shell, card CSS, and color tokens, or copy the two starter blocks in Step 1.</p>
+
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1 · Floor</span><span class="lz-t">shadow and legs</span><span class="lz-d">Grounds Kibi firmly before the body sits on top.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2 · Arms</span><span class="lz-t">shoulders and arms</span><span class="lz-d">Sits behind the torso so both shoulder circles tuck in.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3 · Core</span><span class="lz-t">torso, chest, neck</span><span class="lz-d">Connects the head to the legs and holds the chest plate.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4 · Head</span><span class="lz-t">ears, antenna, shell</span><span class="lz-d">Paints the ears and antenna first, then layers the head shell on top to hide the seams.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 5 · Face</span><span class="lz-t">visor, smile, eyes</span><span class="lz-d">Paints last on top as the main visual anchor.</span></div>
+</div>
+
+<h3>Step 1: set up the graph paper and block out the silhouette</h3>
+<p>Picture a friend in a bright doorway: you recognize their outer outline, or silhouette, before seeing their face, so we lock that shape in first. Think of <code>viewBox</code> like graph paper whose numbers never change as you scale, <code>rx</code> like the edge of a bar of soap that rounds off more as you use it, and <code>&lt;g&gt;</code> like a paperclip bundling shapes into one group. After this step, you will see Kibi's flat silhouette balanced on the grid.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-4-ve-robot/buoc-1.webp" width="440" height="380" loading="lazy" alt="Flat silhouette of robot Kibi with a wider head, slim torso, ears, neck, legs, and floor shadow"></p>
+<p>Save the HTML shell below, then paste the light-and-dark color tokens from the next block inside <code>&lt;style&gt;</code> (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Design tokens and theming</a>).</p>
+<pre class="cho-san"><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="vi"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Kibi — SVG Robot&lt;/title&gt;
+  &lt;style&gt;
+    /* Paste the light and dark color tokens from the next block here */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100svh; display: grid; place-items: center;
+      padding: 24px 16px; background: var(--bg); color: var(--ink);
+      font: 400 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .card {
+      width: 100%; max-width: 760px; display: grid;
+      grid-template-columns: minmax(260px, 320px) 1fr; gap: 32px;
+      align-items: center; padding: 28px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 20px;
+    }
+    .stage { display: grid; place-items: center; padding: 16px; background: var(--stage); border-radius: 12px; }
+    .robot { display: block; width: 100%; max-width: 288px; height: auto; }
+    h1 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 32px); line-height: 1.2; font-weight: 680; letter-spacing: -0.02em; }
+    .desc { margin: 0 0 20px; color: var(--muted); max-width: 36ch; }
+    .trait { margin: 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink); font-size: 15px; max-width: 36ch; }
+    @media (max-width: 680px) {
+      .card { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
+      .robot { max-width: 248px; }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class="card"&gt;
+    &lt;div class="stage"&gt;
+      &lt;!-- Place the &lt;svg&gt; from Step 1 here --&gt;
+    &lt;/div&gt;
+    &lt;!-- Step 4 adds &lt;section class="info"&gt; right here --&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre class="cho-san"><code class="language-css">:root {
+  --bg: #f6f5f0; --surface: #ffffff; --stage: #efeee7; --line: #dfddd4;
+  --ink: #1b2420; --muted: #56615b;
+  --shell-lit: #3e7365; --shell-shade: #2a5247;
+  --metal-lit: #667872; --metal-shade: #485752;
+  --visor: #15201d; --visor-hi: #2b423c;
+  --eye: #7ef2cb; --mouth: #58d4ac; --catchlight: #ffffff;
+  --signal-lit: #eb9834; --signal-shade: #c27419;
+  --panel: #1f332e; --ground-shadow: rgba(21, 32, 29, 0.14);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121617; --surface: #192022; --stage: #13191b; --line: #2d383b;
+    --ink: #eaf0ed; --muted: #a1aea8;
+    --shell-lit: #529482; --shell-shade: #346457;
+    --metal-lit: #768a83; --metal-shade: #51625c;
+    --visor: #0e1614; --visor-hi: #233832;
+    --eye: #86f7d1; --mouth: #62dbb4; --catchlight: #ffffff;
+    --signal-lit: #f4ad52; --signal-shade: #c97f26;
+    --panel: #1a2c27; --ground-shadow: rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
+  }
+}
+.ground-shadow { fill: var(--ground-shadow); }
+.shell-lit { fill: var(--shell-lit); } .shell-shade { fill: var(--shell-shade); }
+.metal-lit { fill: var(--metal-lit); } .metal-shade { fill: var(--metal-shade); }
+.visor { fill: var(--visor); } .visor-hi { fill: var(--visor-hi); }
+.eye { fill: var(--eye); } .mouth { fill: var(--mouth); }
+.catchlight { fill: var(--catchlight); }
+.signal-lit { fill: var(--signal-lit); } .signal-shade { fill: var(--signal-shade); }
+.panel { fill: var(--panel); }</code></pre>
+<p><strong>Try it first</strong> for about 8 minutes. Place this <code>&lt;svg&gt;</code> inside <code>.stage</code>, fill in <code>viewBox</code> to match <code>width</code> and <code>height</code>, <code>cx</code> for the floor shadow, plus <code>x</code> and <code>width</code> for the torso and head. The legs, neck, and ears are ready so you can center the head and torso.</p>
+<pre><code class="language-html">&lt;svg class="robot" viewBox="___" width="320" height="320" role="img" aria-labelledby="robot-title robot-desc"&gt;
+  &lt;title id="robot-title"&gt;Kibi — robot đồng hành&lt;/title&gt;
+  &lt;desc id="robot-desc"&gt;Con robot màu xanh ngọc dựng từ hình chữ nhật bo góc và hình tròn, miệng hơi cười và tay phải đưa nhẹ ra như sắp vẫy chào.&lt;/desc&gt;
+  &lt;ellipse id="ground-shadow" cx="___" cy="292" rx="64" ry="8" class="ground-shadow"/&gt;
+  &lt;g id="legs"&gt;
+    &lt;rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/&gt;
+    &lt;rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/&gt;
+    &lt;rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/&gt;
+    &lt;rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/&gt;
+  &lt;/g&gt;
+  &lt;rect x="___" y="174" width="___" height="80" rx="24" class="shell-shade"/&gt;
+  &lt;rect id="neck" x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/&gt;
+  &lt;g id="ears"&gt;
+    &lt;rect x="76" y="96" width="14" height="32" rx="7" class="metal-lit"/&gt;
+    &lt;rect x="230" y="96" width="14" height="32" rx="7" class="metal-shade"/&gt;
+  &lt;/g&gt;
+  &lt;rect x="___" y="60" width="___" height="104" rx="30" class="shell-shade"/&gt;
+&lt;/svg&gt;</code></pre>
+<p><strong>You got it when:</strong> from across the room it reads as a friendly robot whose head outweighs the torso, with tight ears and feet resting on the floor ellipse.</p>
+<details><summary>Hint 1: a question back</summary><p>The grid starts at <code>(0, 0)</code> and matches the <code>&lt;svg&gt;</code> dimensions; where does the centerline sit, and how far left of it must a rectangle's <code>x</code> edge start relative to its width to stay centered?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Start <code>viewBox</code> at <code>0 0</code> and end at the SVG's width and height, then place the floor ellipse <code>cx</code> at half that width. Pick a head roughly a third wider than the torso so it meets both ears cleanly, and subtract half of each width from the centerline to get each <code>x</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>viewBox="0 0 320 320"</code> and <code>cx="160"</code> on the floor shadow; use <code>&lt;rect x="108" y="174" width="104" height="80" rx="24" class="shell-shade"/&gt;</code> for the torso and <code>&lt;rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/&gt;</code> for the head.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code class="language-html">&lt;svg class="robot" viewBox="0 0 320 320" width="320" height="320" role="img" aria-labelledby="robot-title robot-desc"&gt;
+  &lt;title id="robot-title"&gt;Kibi — robot đồng hành&lt;/title&gt;
+  &lt;desc id="robot-desc"&gt;Con robot màu xanh ngọc dựng từ hình chữ nhật bo góc và hình tròn, miệng hơi cười và tay phải đưa nhẹ ra như sắp vẫy chào.&lt;/desc&gt;
+
+  &lt;ellipse id="ground-shadow" cx="160" cy="292" rx="64" ry="8" class="ground-shadow"/&gt;
+
+  &lt;g id="legs"&gt;
+    &lt;rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/&gt;
+    &lt;rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/&gt;
+    &lt;rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/&gt;
+    &lt;rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/&gt;
+  &lt;/g&gt;
+
+  &lt;rect x="108" y="174" width="104" height="80" rx="24" class="shell-shade"/&gt;
+
+  &lt;rect id="neck" x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/&gt;
+
+  &lt;g id="ears"&gt;
+    &lt;rect x="76" y="96" width="14" height="32" rx="7" class="metal-lit"/&gt;
+    &lt;rect x="230" y="96" width="14" height="32" rx="7" class="metal-shade"/&gt;
+  &lt;/g&gt;
+
+  &lt;rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/&gt;
+
+&lt;/svg&gt;</code></pre><p>By experience, a head wider than the torso feels approachable before any face exists, and tucking the ears 2 units in seals the seam.</p></details>
+<p><strong>Now break it on purpose:</strong> swap the head to <code>x="108" width="104"</code> and the torso to <code>x="88" width="144"</code>: the narrower head makes Kibi feel heavy, and both ears float detached from the shell. Next, change <code>viewBox</code> to <code>0 0 640 640</code>: Kibi shrinks to half size and tucks into the top-left corner. Put both back afterward.</p>
+
+<div class="pitfall co-tieu-de">
+  <p><strong>Trap: detailing before the silhouette works.</strong> Drawing eyes before settling head and torso proportions forces dozens of coordinate fixes later. Shrink the preview to stamp size to check the outline first.</p>
+</div>
+
+<h3>Step 2: visor, eyes, and smile</h3>
+<p>The visor sits inset 16 units inside the head, so after this step the green rim stays even around all four bends like two parallel lanes on a curve (Lesson 2.2). By experience, large eyes placed near the middle of the visor feel warmer. Each eye gets a small white dot, called a catchlight, like a window reflected in a real eye. Below them sits a thin crescent smile, built by covering a bright circle with a visor-colored circle, like sliding one coin over most of another until only a crescent peeks out (Lesson 6.2).</p>
+<p><img src="/tai-lieu/ttg/ttg-6-4-ve-robot/buoc-2.webp" width="440" height="380" loading="lazy" alt="Robot Kibi with a concentric dark visor, bright mint eyes with catchlights, and a subtle crescent smile"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Place <code>#face</code> at the end of your <code>&lt;svg&gt;</code> so the face paints over the head. You need to fill in <code>rx</code> for the visor, <code>r</code> and <code>cy</code> for the mouth, and <code>cx</code> for both eyes and their catchlights (shifted up and left from each eye's center).</p>
+<pre><code class="language-html">&lt;g id="face"&gt;
+  &lt;rect id="visor" x="104" y="76" width="112" height="72" rx="___" class="visor"/&gt;
+  &lt;rect x="112" y="82" width="28" height="4" rx="2" class="visor-hi"/&gt;
+  &lt;g id="mouth"&gt;
+    &lt;circle cx="160" cy="127" r="___" class="mouth"/&gt;
+    &lt;circle cx="160" cy="___" r="13" class="visor"/&gt;
+  &lt;/g&gt;
+  &lt;g id="eyes"&gt;
+    &lt;circle cx="___" cy="110" r="12" class="eye"/&gt;
+    &lt;!-- Catchlights sit shifted up and left from each eye's center --&gt;
+    &lt;circle cx="___" cy="106" r="4" class="catchlight"/&gt;
+    &lt;circle cx="___" cy="110" r="12" class="eye"/&gt;
+    &lt;circle cx="___" cy="106" r="4" class="catchlight"/&gt;
+  &lt;/g&gt;
+&lt;/g&gt;</code></pre>
+<p><strong>You got it when:</strong> the green rim looks even around all four bends, eyes pop clearly, and the smile sits centered below them.</p>
+<details><summary>Hint 1: a question back</summary><p>With head radius 30 and inset 16, what inner radius keeps both curves parallel? Should the mouth mask sit higher or lower than 127?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Subtract the inset from the head radius for the visor. Pick a mouth circle radius smaller than the mask, then set the mask's <code>cy</code> higher than the mouth center so only a thin crescent peeks out. Mirror both eyes around the centerline with one eye diameter between them, and shift each catchlight's <code>cx</code> left by the same offset as its <code>cy</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>rx="14"</code> on the visor, use <code>cy="127" r="10"</code> masked at <code>cy="120"</code> for the mouth, place the eyes at <code>cx="136"</code> and <code>cx="184"</code>, and set the catchlights at <code>cx="132"</code> and <code>cx="180"</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code class="language-html">&lt;g id="face"&gt;
+  &lt;rect id="visor" x="104" y="76" width="112" height="72" rx="14" class="visor"/&gt;
+  &lt;rect x="112" y="82" width="28" height="4" rx="2" class="visor-hi"/&gt;
+  &lt;g id="mouth"&gt;
+    &lt;circle cx="160" cy="127" r="10" class="mouth"/&gt;
+    &lt;circle cx="160" cy="120" r="13" class="visor"/&gt;
+  &lt;/g&gt;
+  &lt;g id="eyes"&gt;
+    &lt;circle cx="136" cy="110" r="12" class="eye"/&gt;
+    &lt;circle cx="132" cy="106" r="4" class="catchlight"/&gt;
+    &lt;circle cx="184" cy="110" r="12" class="eye"/&gt;
+    &lt;circle cx="180" cy="106" r="4" class="catchlight"/&gt;
+  &lt;/g&gt;
+&lt;/g&gt;</code></pre><p>Setting the inner radius to outer radius minus inset keeps every corner gap even, and the mouth mask stays small enough to sit clear of both eyes.</p></details>
+<p><strong>Now break it on purpose:</strong> raise visor <code>rx</code> to 30 to match the head and the diagonal corner gap swells past 22. If you set it to 0 for square corners instead, the diagonal gap pinches narrow. Try changing the mouth mask circle's <code>cy</code> from 120 to 127: the smile disappears completely. Next, delete both white catchlights inside <code>#eyes</code> to see how lifeless the eyes turn. Put everything back afterward.</p>
+
+<h3>Step 3: two-tone light and the antenna</h3>
+<p>To add depth without gradients, we shade each block with two flat tones from one light source and <code>clip-path</code>. Picture <code>&lt;clipPath&gt;</code> like a paper stencil laid over the drawing: paint the shaded shape first to fill the cutout, then place a matching lit copy shifted toward the lamp so anything outside disappears cleanly. Let's also top Kibi with an amber antenna as our single accent (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">Colour and contrast</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-6-4-ve-robot/buoc-3.webp" width="440" height="380" loading="lazy" alt="Robot Kibi shaded with two flat tones from top-left light on head and torso, plus a warm amber antenna"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Think of <code>&lt;defs&gt;</code> as a stencil drawer: nothing inside renders until referenced. Add <code>&lt;defs&gt;</code> with three stencils after <code>&lt;desc&gt;</code>, wrap Step 1's shaded torso <code>&lt;rect&gt;</code> inside <code>&lt;g id="torso"&gt;</code> with its lit copy, replace the flat head with the clipped <code>#head</code> group, and insert <code>#antenna</code> before <code>#head</code> to hide its base. Fill in <code>clip-path</code>, <code>class</code>, <code>x</code>, <code>y</code>, <code>cx</code>, and <code>cy</code>.</p>
+<pre><code class="language-html">&lt;defs&gt;
+  &lt;clipPath id="clip-head"&gt;
+    &lt;rect x="88" y="60" width="144" height="104" rx="30"/&gt;
+  &lt;/clipPath&gt;
+  &lt;clipPath id="clip-torso"&gt;
+    &lt;rect x="108" y="174" width="104" height="80" rx="24"/&gt;
+  &lt;/clipPath&gt;
+  &lt;clipPath id="clip-bulb"&gt;
+    &lt;circle cx="160" cy="32" r="9"/&gt;
+  &lt;/clipPath&gt;
+&lt;/defs&gt;
+
+&lt;g id="torso" clip-path="___"&gt;
+  &lt;!-- Keep the shaded torso &lt;rect&gt; you wrote in Step 1 here --&gt;
+  &lt;rect x="___" y="___" width="104" height="80" rx="24" class="shell-lit"/&gt;
+&lt;/g&gt;
+
+&lt;g id="antenna"&gt;
+  &lt;rect x="148" y="54" width="24" height="8" rx="4" class="metal-lit"/&gt;
+  &lt;rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/&gt;
+  &lt;g clip-path="url(#clip-bulb)"&gt;
+    &lt;circle cx="160" cy="32" r="9" class="signal-shade"/&gt;
+    &lt;circle cx="___" cy="___" r="9" class="signal-lit"/&gt;
+  &lt;/g&gt;
+  &lt;circle cx="___" cy="___" r="2.5" class="catchlight"/&gt;
+&lt;/g&gt;
+
+&lt;g id="head" clip-path="___"&gt;
+  &lt;rect x="88" y="60" width="144" height="104" rx="30" class="___"/&gt;
+  &lt;rect x="___" y="___" width="144" height="104" rx="30" class="shell-lit"/&gt;
+&lt;/g&gt;</code></pre>
+<p><strong>You got it when:</strong> a smooth dark shadow band hugs the right and bottom edges of the head, torso, and antenna bulb, opposite the white highlight in each eye.</p>
+<details><summary>Hint 1: a question back</summary><p>Which corner did you place the white eye catchlights in during Step 2? To match that lamp, should the lit shape shift negative or positive along <code>x</code> and <code>y</code>?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Point each <code>clip-path</code> on the torso and head to its stencil in <code>&lt;defs&gt;</code> using <code>url(#stencil-id)</code>, and give the head base the same shaded class as the torso. Since the lamp sits top-left, lower <code>x</code> and <code>y</code> on the lit torso and head, and lower <code>cx</code> and <code>cy</code> on both the lit bulb and its catchlight to expose the shaded edge along the right and bottom.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Attach <code>clip-path="url(#clip-torso)"</code> with the lit torso at <code>x="96" y="166"</code>; put both the lit bulb and its catchlight at <code>cx="157" cy="29"</code>; attach <code>clip-path="url(#clip-head)"</code> with base <code>class="shell-shade"</code> and the lit head at <code>x="76" y="50"</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code class="language-html">&lt;defs&gt;
+  &lt;clipPath id="clip-head"&gt;
+    &lt;rect x="88" y="60" width="144" height="104" rx="30"/&gt;
+  &lt;/clipPath&gt;
+  &lt;clipPath id="clip-torso"&gt;
+    &lt;rect x="108" y="174" width="104" height="80" rx="24"/&gt;
+  &lt;/clipPath&gt;
+  &lt;clipPath id="clip-bulb"&gt;
+    &lt;circle cx="160" cy="32" r="9"/&gt;
+  &lt;/clipPath&gt;
+
+  &lt;!-- Step 4 adds the two arm clipPaths here --&gt;
+&lt;/defs&gt;
+
+&lt;g id="torso" clip-path="url(#clip-torso)"&gt;
+  &lt;rect x="108" y="174" width="104" height="80" rx="24" class="shell-shade"/&gt;
+  &lt;rect x="96" y="166" width="104" height="80" rx="24" class="shell-lit"/&gt;
+&lt;/g&gt;
+
+&lt;g id="antenna"&gt;
+  &lt;rect x="148" y="54" width="24" height="8" rx="4" class="metal-lit"/&gt;
+  &lt;rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/&gt;
+  &lt;g clip-path="url(#clip-bulb)"&gt;
+    &lt;circle cx="160" cy="32" r="9" class="signal-shade"/&gt;
+    &lt;circle cx="157" cy="29" r="9" class="signal-lit"/&gt;
+  &lt;/g&gt;
+  &lt;circle cx="157" cy="29" r="2.5" class="catchlight"/&gt;
+&lt;/g&gt;
+
+&lt;g id="head" clip-path="url(#clip-head)"&gt;
+  &lt;rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/&gt;
+  &lt;rect x="76" y="50" width="144" height="104" rx="30" class="shell-lit"/&gt;
+&lt;/g&gt;</code></pre><p>Sharing one corner radius between stencil and lit copy carves a smooth curved shadow with zero gradients under one lamp.</p></details>
+<p><strong>Now break it on purpose:</strong> remove <code>clip-path</code> from <code>#head</code> and the lit shape pokes outside the head on the top and left. Move the lit head to <code>x="100" y="70"</code> and head and torso clash under opposite lamps. Move <code>#antenna</code> inside <code>&lt;defs&gt;</code> and it vanishes; drag <code>#face</code> above <code>#head</code> and the whole face disappears behind the shell. Undo all four afterward.</p>
+
+<div class="pitfall co-tieu-de">
+  <p><strong>Trap: clashing light directions across shapes.</strong> Shifting lit copies in opposite directions makes the head and torso look lit by two rival lamps. Keep one lamp for the whole character.</p>
+</div>
+
+<h3>Step 4: shoulder-pivoted arms, chest panel, and finished card</h3>
+<p>Mirror-image hanging arms feel stiff, so we let the left arm rest gently and angle the right arm slightly outward as if about to wave. Think of <code>transform="rotate(angle cx cy)"</code> like pushing a thumbtack through a cardboard arm at the shoulder joint before turning it so it stays attached. You will learn how to draw soft curved arms in Lesson 6.6. Finally, add a calm chest plate reusing existing colors and the text column so the card works cleanly in dark mode (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">Dark mode done right</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-6-4-ve-robot/buoc-4.webp" width="840" height="440" loading="lazy" alt="Finished Kibi card with the right arm angled slightly outward as if about to wave and chest panel on the left, plus personality text on the right"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Add both arm clip paths inside <code>&lt;defs&gt;</code> and place <code>#arms</code> before <code>#torso</code> to tuck the shoulders behind the body. Use <code>#arm-left</code> as a model to pick its angle, then mirror <code>#arm-right</code> around the right shoulder pivot. Next, build <code>#chest-panel</code> after <code>#torso</code> using existing color classes, and place <code>&lt;section class="info"&gt;</code> outside <code>.stage</code> inside <code>&lt;main class="card"&gt;</code>. Both arms need <code>transform="rotate(angle cx cy)"</code>; the chest plate and bars need <code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>rx</code>; the lamp needs <code>cx</code>, <code>cy</code>, <code>r</code>.</p>
+<pre><code class="language-html">&lt;!-- 1. Add both clipPaths inside &lt;defs&gt; --&gt;
+&lt;clipPath id="clip-arm-left"&gt;
+  &lt;rect x="86" y="188" width="20" height="52" rx="10"/&gt;
+&lt;/clipPath&gt;
+&lt;clipPath id="clip-arm-right"&gt;
+  &lt;rect x="___" y="188" width="20" height="52" rx="10"/&gt;
+&lt;/clipPath&gt;
+
+&lt;!-- 2. Place #arms right before #torso --&gt;
+&lt;g id="arms"&gt;
+  &lt;g id="arm-left" transform="rotate(___ 108 198)"&gt;
+    &lt;circle cx="108" cy="198" r="9" class="metal-lit"/&gt;
+    &lt;g clip-path="url(#clip-arm-left)"&gt;
+      &lt;rect x="86" y="188" width="20" height="52" rx="10" class="shell-shade"/&gt;
+      &lt;rect x="82" y="184" width="20" height="52" rx="10" class="shell-lit"/&gt;
+    &lt;/g&gt;
+    &lt;circle cx="96" cy="242" r="8" class="metal-lit"/&gt;
+  &lt;/g&gt;
+  &lt;g id="arm-right" transform="rotate(___ ___ ___)"&gt;
+    &lt;!-- Mirror the left arm: shoulder circle (metal-shade), two-tone arm clipped by #clip-arm-right, and hand circle (metal-shade) --&gt;
+    ___
+  &lt;/g&gt;
+&lt;/g&gt;
+
+&lt;!-- 3. Place #chest-panel right after #torso --&gt;
+&lt;g id="chest-panel"&gt;
+  &lt;!-- Build the plate (panel), glowing lamp (eye + catchlight) on the left, and two bars (signal-lit, mouth) on the right --&gt;
+  ___
+&lt;/g&gt;
+
+&lt;!-- 4. Place outside &lt;div class="stage"&gt;, inside &lt;main class="card"&gt; --&gt;
+&lt;section class="info"&gt;
+  &lt;h1&gt;Kibi&lt;/h1&gt;
+  &lt;p class="desc"&gt;___&lt;/p&gt;
+  &lt;p class="trait"&gt;___&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+<p><strong>You got it when:</strong> shoulders sit level against the torso, the right arm angles gently outward as if about to wave, and the card holds up in dark mode and at phone width.</p>
+<details><summary>Hint 1: a question back</summary><p>If the right arm mirrors the left across the centerline, where do the right shoulder's <code>cx</code> and <code>cy</code> land? Which rotation direction swings the hand away from the torso, and which existing color classes belong on the chest plate?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Subtract the left arm's <code>x</code> and width from the frame width for the right clip and arm <code>x</code>, then mirror the left shoulder across the centerline for the right pivot; keep the lit copy shifted up-left. Give the left arm a small positive angle and the right arm a negative angle to reach gently outward. Inside <code>#chest-panel</code>, center a <code>panel</code> rect with an <code>eye</code> circle plus <code>catchlight</code> on the left and two bars (<code>signal-lit</code>, <code>mouth</code>) on the right. Add a bio in <code>.desc</code> and personality line in <code>.trait</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>x="214"</code> on <code>#clip-arm-right</code>. Use <code>rotate(10 108 198)</code> on the left arm. On the right arm, use <code>rotate(-38 212 198)</code> with shoulder <code>cx="212" cy="198" r="9"</code>, shaded arm <code>x="214" y="188"</code> and lit arm <code>x="213" y="182"</code> inside <code>url(#clip-arm-right)</code>, plus hand <code>cx="224" cy="242" r="8"</code>. For <code>#chest-panel</code>, draw plate <code>x="126" y="196" width="68" height="34" rx="10"</code> (<code>panel</code>), lamp <code>cx="144" cy="213" r="7"</code> with dot <code>cx="142" cy="211" r="2"</code>, top bar <code>x="160" y="206" width="22" height="5" rx="2.5"</code> (<code>signal-lit</code>), and bottom bar <code>x="160" y="215" width="14" height="5" rx="2.5"</code> (<code>mouth</code>). Fill <code>.desc</code> and <code>.trait</code> with Kibi's short bio and personality sentence.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code class="language-html">&lt;!-- Place inside &lt;defs&gt; --&gt;
+&lt;clipPath id="clip-arm-left"&gt;
+  &lt;rect x="86" y="188" width="20" height="52" rx="10"/&gt;
+&lt;/clipPath&gt;
+&lt;clipPath id="clip-arm-right"&gt;
+  &lt;rect x="214" y="188" width="20" height="52" rx="10"/&gt;
+&lt;/clipPath&gt;
+
+&lt;!-- Place before #torso --&gt;
+&lt;g id="arms"&gt;
+  &lt;g id="arm-left" transform="rotate(10 108 198)"&gt;
+    &lt;circle cx="108" cy="198" r="9" class="metal-lit"/&gt;
+    &lt;g clip-path="url(#clip-arm-left)"&gt;
+      &lt;rect x="86" y="188" width="20" height="52" rx="10" class="shell-shade"/&gt;
+      &lt;rect x="82" y="184" width="20" height="52" rx="10" class="shell-lit"/&gt;
+    &lt;/g&gt;
+    &lt;circle cx="96" cy="242" r="8" class="metal-lit"/&gt;
+  &lt;/g&gt;
+  &lt;g id="arm-right" transform="rotate(-38 212 198)"&gt;
+    &lt;circle cx="212" cy="198" r="9" class="metal-shade"/&gt;
+    &lt;g clip-path="url(#clip-arm-right)"&gt;
+      &lt;rect x="214" y="188" width="20" height="52" rx="10" class="shell-shade"/&gt;
+      &lt;rect x="213" y="182" width="20" height="52" rx="10" class="shell-lit"/&gt;
+    &lt;/g&gt;
+    &lt;circle cx="224" cy="242" r="8" class="metal-shade"/&gt;
+  &lt;/g&gt;
+&lt;/g&gt;
+
+&lt;!-- Place after #torso --&gt;
+&lt;g id="chest-panel"&gt;
+  &lt;rect x="126" y="196" width="68" height="34" rx="10" class="panel"/&gt;
+  &lt;circle cx="144" cy="213" r="7" class="eye"/&gt;
+  &lt;circle cx="142" cy="211" r="2" class="catchlight"/&gt;
+  &lt;rect x="160" y="206" width="22" height="5" rx="2.5" class="signal-lit"/&gt;
+  &lt;rect x="160" y="215" width="14" height="5" rx="2.5" class="mouth"/&gt;
+&lt;/g&gt;
+
+&lt;!-- Place outside .stage, inside &lt;main class="card"&gt; --&gt;
+&lt;section class="info"&gt;
+  &lt;h1&gt;Kibi&lt;/h1&gt;
+  &lt;p class="desc"&gt;Một con robot đồng hành dựng từ hình chữ nhật bo góc và hình tròn.&lt;/p&gt;
+  &lt;p class="trait"&gt;Tính cách: chậm mà chắc, hay gật đầu và đưa nhẹ tay phải ra như sắp vẫy chào mỗi khi bạn mở bài mới.&lt;/p&gt;
+&lt;/section&gt;</code></pre><p>Pinning both rotations at <code>y="198"</code> keeps the shoulders level while the right arm reaches gently outward, and reusing existing tokens keeps the chest quiet.</p></details>
+<p><strong>Now break it on purpose:</strong> delete the shoulder pivot numbers from the right arm's <code>rotate</code> and the arm orbits the top-left corner, flying off the shoulder. Next, move the hand circle outside <code>&lt;g id="arm-right"&gt;</code>: the arm swings out while the hand stays below, detached from the wrist. Put both back afterward.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Interactive Lab 6.4: sliders, seven flaws, and auto-grader</span>
+    <span class="lc-sub">Open the <a href="/tai-lieu/ttg/ttg-6-4-ve-robot.html?lang=en">interactive lab</a> to drag each parameter and watch the drawing update live.</span>
+  </span>
+</div>
+
+<p>Check the three guesses you wrote at the start against the real model:</p>
+<ul>
+  <li><strong>Head and body:</strong> the head is 1.38 times wider than the torso; flipping it makes the robot heavy.</li>
+  <li><strong>Visor corners:</strong> subtracting the inset from the head radius gives a visor radius of 14. Matching the head radius makes corners swell, while square corners pinch them.</li>
+  <li><strong>Light and smile:</strong> The light comes from the top-left corner and creates two flat tones. The smile needs no <code>path</code>, only two overlapping circles.</li>
+</ul>
+
+<table>
+  <thead>
+    <tr><th>Part</th><th>Size (320×320)</th><th>Why this number</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Head <code>#head</code></td><td><code>144×104</code>, <code>rx="30"</code></td><td>To my eye, a head 1.38 times wider than the torso feels friendlier.</td></tr>
+    <tr><td>Torso <code>#torso</code></td><td><code>104×80</code>, <code>rx="24"</code></td><td>Slimmer than the head so the face leads first.</td></tr>
+    <tr><td>Visor <code>#visor</code></td><td><code>112×72</code>, inset <code>16</code>, <code>rx="14"</code></td><td>Outer radius minus inset keeps corner gaps even.</td></tr>
+    <tr><td>Eyes <code>#eyes</code></td><td><code>r="12"</code>, centers at <code>x</code> = 136 and 184, <code>cy="110"</code></td><td>Inner gap equals one full eye diameter.</td></tr>
+    <tr><td>Arms <code>#arms</code></td><td><code>20×52</code>, rotated <code>10°</code> and <code>-38°</code></td><td>Pinned at both shoulders on <code>y="198"</code>.</td></tr>
+    <tr><td>Floor shadow</td><td><code>cx="160"</code>, <code>cy="292"</code>, <code>rx="64" ry="8"</code></td><td>Hugs the feet so Kibi stands firmly.</td></tr>
+  </tbody>
+</table>
+
+<details>
+  <summary>Numbers for the curious</summary>
+  <div class="out">Head-to-torso width ratio in the model: 144 / 104 = 1.38x (ugly draft flips it to 0.78x).
+Diagonal corner gap on the model (inset 16, head rx 30): visor rx 14 holds an even 16.00; matching head rx (30) swells the gap to 22.63; a square inner corner (0) pinches it to 10.20.
+Diagonal corner gap on the ugly draft (inset 12, both rx 28): gap swells from 12 to 16.97.
+Eyes in the model: radius 12, center-to-center 48, inner gap 24, vertical center 110.
+Arms and SVG size: left arm 10 deg, right arm -38 deg; inline SVG weighs 4,698 bytes.
+Light theme contrast: shell against frame background 4.70:1, eye on visor 12.30:1, lit vs shaded shell 1.60:1.
+Dark theme contrast: shell against frame background 5.00:1, eye on visor 14.20:1, lit vs shaded shell 1.90:1.</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-6-4-ve-robot/xau.html">ugly version (xau.html)</a> or Section 2 of the <a href="/tai-lieu/ttg/ttg-6-4-ve-robot.html?lang=en">interactive lab</a>, set a 5-minute timer, and spot seven flaws before opening the key.</p>
+
+<details>
+  <summary>Answer key for the seven flaws</summary>
+  <ol>
+    <li><strong>Flaw 1 (<code>data-loi="1"</code>):</strong> the oversized torso dwarfs the head, flipping the ratio and looking heavy.</li>
+    <li><strong>Flaw 2 (<code>data-loi="2"</code>):</strong> the visor reuses the head's corner radius despite being inset, swelling the diagonal gap to nearly 17.</li>
+    <li><strong>Flaw 3 (<code>data-loi="3"</code>):</strong> tiny eyes sit high and crowded with no catchlights.</li>
+    <li><strong>Flaw 4 (<code>data-loi="4"</code>):</strong> head shading sits top-left while torso shading sits bottom-right, clashing light directions.</li>
+    <li><strong>Flaw 5 (<code>data-loi="5"</code>):</strong> arms float detached from the torso with no shoulders and uneven heights.</li>
+    <li><strong>Flaw 6 (<code>data-loi="6"</code>):</strong> five clashing colors fight on pale grey where the yellow bar vanishes.</li>
+    <li><strong>Flaw 7 (<code>data-loi="7"</code>):</strong> a muddy <code>drop-shadow</code> plus a dark bar floating far under the feet.</li>
+  </ol>
+</details>
+
+<h3>Grade your work in the lab</h3>
+<p>Paste your code into the grading section of the <a href="/tai-lieu/ttg/ttg-6-4-ve-robot.html?lang=en">interactive lab</a> to run seven checks and overlay your drawing on the model (Lesson 2.6). Once everything passes, open the <a href="/tai-lieu/ttg/ttg-6-4-ve-robot/loi-giai.html">reference solution (loi-giai.html)</a> to compare.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Practice (30–45 minutes): turn Kibi into your own character</strong></p>
+  <p>Type everything yourself without AI. From your passing file, change at least three decisions to match your taste: the silhouette proportions, a fresh light-and-dark palette with clean contrast, and a one-sentence personality matching the eyes and arm pose. To test your new outline, fill every shape solid black and shrink it down; if a friend can still guess what character it is, the silhouette works.</p>
+  <p><strong>Must keep for the grader:</strong> keep <code>#head</code>, <code>#torso</code>, <code>#visor</code>, <code>#eyes</code>, <code>#arms</code>, <code>#arm-left</code>, and <code>#arm-right</code>. Keep the head, torso, and visor as <code>&lt;rect&gt;</code> elements with the head 1.15–1.65 times wider than the torso and visor <code>rx</code> within 4 units of concentric. Inside <code>#eyes</code>, keep two <code>&lt;circle&gt;</code> eyes of radius 8–15 inside the visor, spaced 36–64 units apart, each with a catchlight at most half its radius. Keep two-tone <code>clipPath</code> shading on head and torso under one light direction, and level shoulders attached to the torso. Keep the floor <code>&lt;ellipse&gt;</code>, <code>&lt;title&gt;</code>, and dark mode, without <code>filter</code>. Colors, ears, antenna, chest panel, and arm angles are yours.</p>
+  <p><strong>Done when:</strong> the grader passes all seven checks, the black silhouette test reads as distinct from Kibi, and phone width never scrolls sideways.</p>
+</div>
+
+<p>Write a three-line <strong>design journal</strong>:</p>
+<ol>
+  <li>What did you change in shape, palette, and personality?</li>
+  <li>Why did you choose that direction?</li>
+  <li>What did you cut, and why?</li>
+</ol>
+<p>Example three lines:</p>
+<ol>
+  <li>I switched the shell to warm terracotta, flattened the head with round ears, and lowered the left arm into a quiet listening pose.</li>
+  <li>This mascot sits in my reading-notes app, so it needed a calmer mood than bright teal.</li>
+  <li>I tried tiny wings behind the body, but they muddied the black silhouette test, so I cut them.</li>
+</ol>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Real question:</strong> "Why did you hand-code this character in SVG instead of exporting a PNG or generating an image with AI?"</p>
+<p>Answer in 30 seconds covering problem, decision, trade-off, and evidence; be honest if you used AI to check colors or math.</p>
+<p><strong>Sample spoken answer:</strong> "I hand-coded this mascot in SVG so it stays sharp at any size, follows dark mode via CSS tokens, and is grouped for motion. I made the head 1.38 times wider than the torso because to my eye that feels friendlier, subtracted the inset so corner gaps stay even instead of swelling, and used clipPath for two-tone shading. You trade away painterly texture, yet the SVG stays under five kilobytes with 4.70 to 1 light-mode contrast."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">silhouette</span><span class="v">The solid outer outline tested before adding details.</span></div>
+  <div class="kv"><span class="k">viewBox</span><span class="v">The SVG coordinate grid that scales without changing numbers.</span></div>
+  <div class="kv"><span class="k">concentric radius</span><span class="v">Inner radius equal to outer radius minus inset for even corners.</span></div>
+  <div class="kv"><span class="k">clipPath</span><span class="v">A stencil trimming extra shape to carve sharp shadows.</span></div>
+  <div class="kv"><span class="k">pivot point</span><span class="v">The joint coordinates around which a limb rotates cleanly.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Lock in the silhouette with simple blocks before adding eyes, mouth, or chest details.</li>
+  <li>Subtract the inset from the outer radius for even corners; matching radii makes corners swell.</li>
+  <li>Keep one lamp with two clipped tones wired to CSS tokens for both themes.</li>
+</ul>
+
+<h3>References</h3>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Basic_shapes" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org): SVG Basic Shapes</span><span class="lc-sub">Official reference for rectangles, circles, and ellipses</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Clipping_and_masking" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org): SVG Clipping and Masking</span><span class="lc-sub">Using clipPath stencils for two-tone shading</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Web Foundations 12.4: Design tokens and theming</span><span class="lc-sub">CSS variables for light and dark modes</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

@@ -1,0 +1,1543 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.5 — Chữ có hiệu ứng mà vẫn đọc được (Mô phỏng)</title>
+<meta name="tieu-de-en" content="3.5 — Text with effects that stay readable (Lab)">
+<meta name="tieu-de-vi" content="3.5 — Chữ có hiệu ứng mà vẫn đọc được (Mô phỏng)">
+<link rel="stylesheet" href="chung.css">
+<link rel="stylesheet" href="phong/phong.css">
+<script src="chung.js"></script>
+<style>
+  :root {
+    --paper: #f4efe6;
+    --stone: #e8e0d2;
+    --ink: #1e1b18;
+    --ink-muted: #595248;
+    --paper-line: #cec4b2;
+    --vermilion: #8b3620;
+    --engrave-ink: #574e42;
+    --engrave-dark: rgba(24, 18, 12, 0.36);
+    --engrave-light: rgba(255, 252, 245, 0.9);
+    --ink-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 160' preserveAspectRatio='none'%3E%3Crect width='360' height='160' fill='%231c3648'/%3E%3Cpath d='M-10 42 C 70 10, 145 78, 230 34 S 325 18, 370 52 L 370 160 L -10 160 Z' fill='%23562e1e'/%3E%3Cpath d='M-10 92 C 60 60, 130 124, 215 84 S 310 68, 370 102 L 370 160 L -10 160 Z' fill='%238b3620'/%3E%3Cpath d='M-10 126 C 85 104, 170 148, 260 116 S 330 112, 370 132 L 370 160 L -10 160 Z' fill='%2324453a'/%3E%3C/svg%3E");
+    --pale-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 160' preserveAspectRatio='none'%3E%3Crect width='360' height='160' fill='%23c8b498'/%3E%3Cpath d='M-10 50 C 90 15, 190 95, 370 40 L 370 160 L -10 160 Z' fill='%23d8c4aa'/%3E%3Cpath d='M-10 105 C 110 75, 220 140, 370 95 L 370 160 L -10 160 Z' fill='%23bfa88b'/%3E%3C/svg%3E");
+    --disp: 'Fraunces', Georgia, 'Times New Roman', serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #161513;
+      --stone: #22201c;
+      --ink: #efe9de;
+      --ink-muted: #aba194;
+      --paper-line: #3a352e;
+      --vermilion: #df886a;
+      --engrave-ink: #b8ae9f;
+      --engrave-dark: rgba(0, 0, 0, 0.8);
+      --engrave-light: rgba(255, 246, 232, 0.16);
+      --ink-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 160' preserveAspectRatio='none'%3E%3Crect width='360' height='160' fill='%23e6bc7c'/%3E%3Cpath d='M-10 42 C 70 10, 145 78, 230 34 S 325 18, 370 52 L 370 160 L -10 160 Z' fill='%23df886a'/%3E%3Cpath d='M-10 92 C 60 60, 130 124, 215 84 S 310 68, 370 102 L 370 160 L -10 160 Z' fill='%23b5cbbd'/%3E%3Cpath d='M-10 126 C 85 104, 170 148, 260 116 S 330 112, 370 132 L 370 160 L -10 160 Z' fill='%23e6bc7c'/%3E%3C/svg%3E");
+    }
+  }
+
+  .hang-nut {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    align-items: center;
+    margin: 0 0 var(--s4);
+  }
+
+  .bo-dieu-khien {
+    display: grid;
+    gap: var(--s3) var(--s4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    margin: 0 0 var(--s4);
+  }
+
+  .bo-dieu-khien label {
+    display: grid;
+    gap: var(--s1);
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+
+  .nhan-so {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s2);
+    color: var(--chu);
+  }
+
+  .khung-mau {
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--paper-line);
+    border-radius: var(--bo);
+    padding: var(--s5);
+    display: grid;
+    gap: var(--s4);
+  }
+
+  .demo-hero {
+    font-family: var(--disp);
+    font-weight: 900;
+    font-size: clamp(2.1rem, 5.2vw, 3.4rem);
+    line-height: 1.08;
+    margin: 0;
+    overflow: hidden;
+    background-image: var(--ink-tex);
+    background-size: cover;
+    background-position: center;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .demo-doi {
+    display: grid;
+    gap: var(--s3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  }
+
+  .demo-o {
+    background: var(--stone);
+    border: 1px solid var(--paper-line);
+    border-radius: 10px;
+    padding: var(--s4);
+  }
+
+  .demo-stroke,
+  .demo-engrave {
+    font-family: var(--disp);
+    font-weight: 800;
+    font-size: clamp(1.65rem, 3.6vw, 2.3rem);
+    line-height: 1.15;
+    margin: 0 0 var(--s1);
+  }
+
+  .demo-stroke {
+    color: var(--ink);
+  }
+
+  @supports (-webkit-text-stroke: 1px #000) {
+    .demo-stroke {
+      -webkit-text-fill-color: var(--stone);
+    }
+  }
+
+  .demo-engrave {
+    color: var(--engrave-ink);
+    letter-spacing: -0.01em;
+  }
+
+  .demo-note {
+    font-size: var(--c1);
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  .demo-reveal-wrap {
+    border-top: 1px solid var(--paper-line);
+    padding-top: var(--s4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+  }
+
+  .demo-reveal {
+    font-family: var(--disp);
+    font-weight: 700;
+    font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+    line-height: 1.25;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .demo-word {
+    display: inline-block;
+  }
+
+  @keyframes demo-rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .demo-reveal.is-playing .demo-word {
+    animation: demo-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo-reveal.is-playing .demo-word {
+      animation: none;
+    }
+  }
+
+  .lech-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--s3);
+    display: grid;
+    gap: var(--s1);
+    font-size: var(--c1);
+  }
+
+  .lech-list li {
+    background: var(--vang-nen);
+    color: var(--chu);
+    padding: var(--s2) var(--s3);
+    border-radius: 6px;
+  }
+
+  .lech-list li.khop {
+    background: var(--nhan-nen);
+  }
+
+  .css-hop pre {
+    margin-bottom: var(--s2);
+    font-size: 0.86rem;
+    max-height: 440px;
+  }
+
+  /* Ugly version stage for bug hunting */
+  [data-xau] {
+    background: #f4efe6;
+    color: #1e1b18;
+    border: 1px solid #cec4b2;
+    border-radius: var(--bo);
+    padding: var(--s5);
+    display: grid;
+    gap: var(--s4);
+  }
+
+  [data-xau] [data-loi] {
+    cursor: pointer;
+    border-radius: 6px;
+    transition: outline-color 140ms ease;
+    position: relative;
+  }
+
+  [data-xau] [data-loi]:focus-visible {
+    outline: 2px dashed var(--nhan);
+    outline-offset: 4px;
+  }
+
+  [data-xau] [data-loi].da-tim {
+    outline: 2px solid var(--nhan);
+    outline-offset: 4px;
+  }
+
+  [data-xau] [data-loi].goi-y {
+    outline: 3px solid var(--canh);
+    outline-offset: 4px;
+  }
+
+  .xau-hero-title {
+    font-family: var(--disp);
+    font-weight: 900;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 0.88;
+    margin: 0 0 10px;
+    overflow: hidden;
+    background-image: var(--pale-tex);
+    background-size: cover;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .xau-hero-lead {
+    font-size: 0.96rem;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 58ch;
+    background-image: var(--pale-tex);
+    background-size: cover;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .xau-grid {
+    display: grid;
+    gap: var(--s3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  }
+
+  .xau-panel {
+    background: #e8e0d2;
+    border: 1px solid #cec4b2;
+    border-radius: 10px;
+    padding: var(--s4);
+  }
+
+  .xau-stroke {
+    font-family: var(--disp);
+    font-weight: 800;
+    font-size: clamp(1.65rem, 3.6vw, 2.3rem);
+    line-height: 1.15;
+    margin: 0 0 10px;
+    color: #e8e0d2;
+    -webkit-text-stroke: 6px #1e1b18;
+  }
+
+  .xau-engrave {
+    font-family: var(--disp);
+    font-weight: 800;
+    font-size: clamp(1.65rem, 3.6vw, 2.3rem);
+    line-height: 1.15;
+    margin: 0 0 10px;
+    color: #7d7366;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+  }
+
+  .xau-note {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin: 0;
+    color: #595248;
+  }
+
+  .xau-note-nhat {
+    color: #b2a898;
+  }
+
+  .xau-motto {
+    border-top: 1px solid #cec4b2;
+    padding-top: var(--s3);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+  }
+
+  .xau-reveal {
+    font-family: var(--disp);
+    font-weight: 700;
+    font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+    margin: 0;
+    color: #1e1b18;
+  }
+
+  .xau-reveal .raw-piece {
+    display: inline-block;
+    letter-spacing: 0.08em;
+  }
+
+  .xau-reveal .raw-piece:nth-child(odd) {
+    transform: translateY(-4px);
+    opacity: 0.65;
+  }
+
+  [data-xau] .xau-btn-wrap,
+  [data-xau] .xau-btn-wrap:hover {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 2px;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    box-shadow: none;
+    color: #1e1b18;
+    cursor: pointer;
+  }
+
+  .xau-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font: 600 0.8rem/1 var(--font);
+    color: #1e1b18;
+    background: transparent;
+    border: 1px solid #cec4b2;
+    border-radius: 4px;
+    min-height: 26px;
+    padding: 4px 8px;
+    pointer-events: none;
+  }
+
+  .o-nhap-ma {
+    width: 100%;
+    min-height: 170px;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--ma);
+    color: var(--chu);
+    resize: vertical;
+  }
+
+  .ds-tieu-chi {
+    list-style: none;
+    padding: 0;
+    margin: var(--s3) 0;
+    display: grid;
+    gap: var(--s2);
+  }
+
+  .ds-tieu-chi li {
+    padding: var(--s3) var(--s4);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+  }
+
+  .ds-tieu-chi li.truot {
+    background: var(--canh-nen);
+  }
+
+  .khung-chong {
+    position: relative;
+    width: 100%;
+    height: 620px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  .khung-chong iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media (max-width: 600px) {
+    .khung-mau,
+    [data-xau] {
+      padding: var(--s4);
+    }
+
+    .khung-chong {
+      height: 520px;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-3-5-chu-hieu-ung">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>3.5 — Text with effects that stay readable</span>
+    <span data-vi>3.5 — Chữ có hiệu ứng mà vẫn đọc được</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Adjust real parameters on image-filled, stroked, engraved, and staggered-reveal headlines, spot seven common flaws, then paste your own file to measure and overlay against the model.</span>
+    <span data-vi>Kéo thử các thông số thật của chữ đổ ảnh, chữ viền, chữ khắc và chữ hiện từng từ, tìm bảy lỗi thường gặp, rồi dán mã của bạn để máy đo thật và chồng lên mẫu.</span>
+  </p>
+
+  <section class="san" aria-labelledby="td-keo">
+    <h2 id="td-keo">
+      <span data-en>1. Pull the knobs</span>
+      <span data-vi>1. Kéo thử</span>
+    </h2>
+
+    <div class="bo-dieu-khien">
+      <label>
+        <span class="nhan-so">
+          <span><span data-en>Image-fill vertical padding</span><span data-vi>Đệm dọc chữ đổ ảnh</span></span>
+          <span class="so" id="val-pad">0,10 em</span>
+        </span>
+        <input id="in-pad" type="range" min="0" max="0.24" step="0.02" value="0.1">
+      </label>
+
+      <label>
+        <span class="nhan-so">
+          <span><span data-en>Stroke width</span><span data-vi>Độ dày chữ viền</span></span>
+          <span class="so" id="val-stroke">3,0 px</span>
+        </span>
+        <input id="in-stroke" type="range" min="1" max="8" step="0.5" value="3">
+      </label>
+
+      <label>
+        <span class="nhan-so">
+          <span><span data-en>Stroke paint order</span><span data-vi>Thứ tự vẽ viền</span></span>
+          <span class="so" id="val-order">stroke fill</span>
+        </span>
+        <select id="in-order">
+          <option value="stroke fill" selected>stroke fill</option>
+          <option value="fill stroke">fill stroke</option>
+        </select>
+      </label>
+
+      <label>
+        <span class="nhan-so">
+          <span><span data-en>Engrave vertical offset</span><span data-vi>Độ lệch dọc chữ khắc</span></span>
+          <span class="so" id="val-off">-1 px / +1 px</span>
+        </span>
+        <input id="in-off" type="range" min="-2" max="2" step="1" value="-1">
+      </label>
+
+      <label>
+        <span class="nhan-so">
+          <span><span data-en>Engrave shadow blur</span><span data-vi>Độ mờ bóng chữ khắc</span></span>
+          <span class="so" id="val-blur">0 px</span>
+        </span>
+        <input id="in-blur" type="range" min="0" max="10" step="1" value="0">
+      </label>
+
+      <label>
+        <span class="nhan-so">
+          <span><span data-en>Word stagger delay</span><span data-vi>Độ trễ giữa từng từ</span></span>
+          <span class="so" id="val-delay">70 ms</span>
+        </span>
+        <input id="in-delay" type="range" min="0" max="180" step="10" value="70">
+      </label>
+    </div>
+
+    <div class="hang-nut">
+      <button type="button" id="btn-play" class="chinh">
+        <span data-en>Play word reveal</span>
+        <span data-vi>Chạy thử hiện chữ</span>
+      </button>
+      <button type="button" id="btn-reset">
+        <span data-en>Reset to model</span>
+        <span data-vi>Về mẫu</span>
+      </button>
+      <button type="button" id="btn-copy">
+        <span data-en>Copy CSS</span>
+        <span data-vi>Chép CSS</span>
+      </button>
+    </div>
+
+    <div class="hai">
+      <div class="khung-mau">
+        <p class="demo-hero" id="demo-hero">Mực trên giấy dó</p>
+        <div class="demo-doi">
+          <div class="demo-o">
+            <p class="demo-stroke" id="demo-stroke">Bản in 04</p>
+            <p class="demo-note">
+              <span data-en>Check the hook on "ả" as stroke grows.</span>
+              <span data-vi>Soi kỹ dấu hỏi trên chữ "ả" khi tăng độ dày viền.</span>
+            </p>
+          </div>
+          <div class="demo-o">
+            <p class="demo-engrave" id="demo-engrave">Chữ khắc đá</p>
+            <p class="demo-note">
+              <span data-en>Flip offset sign to turn carved into embossed.</span>
+              <span data-vi>Đổi dấu độ lệch để thấy chữ khắc chìm bật thành chữ nổi.</span>
+            </p>
+          </div>
+        </div>
+        <div class="demo-reveal-wrap">
+          <p class="demo-reveal" id="demo-reveal">
+            <span class="demo-word">Gìn</span>
+            <span class="demo-word">giữ</span>
+            <span class="demo-word">nghề</span>
+            <span class="demo-word">in</span>
+            <span class="demo-word">cũ</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="css-hop">
+        <pre><code id="css-out"></code></pre>
+        <ul class="lech-list" id="lech-list" aria-live="polite"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="san" aria-labelledby="td-loi">
+    <h2 id="td-loi">
+      <span data-en>2. Spot the 7 flaws</span>
+      <span data-vi>2. Tìm 7 lỗi</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click (or Tab and press Enter on) every part of this broken poster that hurts readability, material craft, or accessibility.</span>
+      <span data-vi>Bấm (hoặc dùng phím Tab rồi Enter) vào từng chỗ trên tấm áp phích hỏng này làm chữ khó đọc, mất chất liệu hoặc hỏng trợ năng.</span>
+    </p>
+
+    <div class="hang-nut">
+      <span class="so" id="dem-loi">0 / 7</span>
+      <button type="button" id="btn-goi-y">
+        <span data-en>Hint</span>
+        <span data-vi>Gợi ý</span>
+      </button>
+      <button type="button" id="btn-lam-lai-loi">
+        <span data-en>Reset hunt</span>
+        <span data-vi>Tìm lại từ đầu</span>
+      </button>
+    </div>
+
+    <div id="ket-loi" class="ket" aria-live="polite">
+      <span data-en>Select any flawed element below to inspect it.</span>
+      <span data-vi>Chọn một chỗ bạn thấy sai ở khung bên dưới để kiểm tra.</span>
+    </div>
+
+    <div data-xau id="san-xau">
+      <div>
+        <h3 class="xau-hero-title" data-loi="1" tabindex="0" role="button">Mực trên giấy dó</h3>
+        <p class="xau-hero-lead" data-loi="2" tabindex="0" role="button">Ba mươi hai bản khắc gỗ in tay bằng mực khoáng trên giấy dó Bắc Ninh, trưng bày suốt tháng mười tại phòng triển lãm phố Hàng Bạc do giám tuyển Trần Minh Khôi thực hiện.</p>
+      </div>
+      <div class="xau-grid">
+        <div class="xau-panel">
+          <h3 class="xau-stroke" data-loi="3" tabindex="0" role="button">Bản in 04</h3>
+          <p class="xau-note">Mỗi tấm ván gỗ thị được đục nổi bằng tay trong hai tuần trước khi lăn mực và ép xuống tờ giấy đầu tiên.</p>
+        </div>
+        <div class="xau-panel">
+          <h3 class="xau-engrave" data-loi="4" tabindex="0" role="button">Chữ khắc đá</h3>
+          <p class="xau-note xau-note-nhat" data-loi="5" tabindex="0" role="button">Áp lực từ bàn ép gỗ để lại dấu hằn nhẹ trên mặt giấy bông dày, nhìn nghiêng sẽ thấy ánh sáng bắt vào mép chữ.</p>
+        </div>
+      </div>
+      <div class="xau-motto">
+        <h3 class="xau-reveal" data-loi="6" tabindex="0" role="button">
+          <span class="raw-piece">G</span><span class="raw-piece">ì</span><span class="raw-piece">n</span>
+          <span class="raw-piece">g</span><span class="raw-piece">i</span><span class="raw-piece">ữ</span>
+          <span class="raw-piece">n</span><span class="raw-piece">g</span><span class="raw-piece">h</span><span class="raw-piece">ề</span>
+          <span class="raw-piece">i</span><span class="raw-piece">n</span>
+          <span class="raw-piece">c</span><span class="raw-piece">ũ</span>
+        </h3>
+        <button type="button" class="xau-btn-wrap" data-loi="7">
+          <span class="xau-btn">Xem chữ hiện lại</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="san" aria-labelledby="td-cham">
+    <h2 id="td-cham">
+      <span data-en>3. Self-check and overlay</span>
+      <span data-vi>3. Tự chấm và chồng hình</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your HTML and CSS below (or paste the full single-file HTML into the HTML box). The grader renders it inside a sandboxed iframe with scripts disabled and measures real computed styles and geometry.</span>
+      <span data-vi>Dán mã HTML và CSS của bạn vào hai ô dưới (hoặc dán nguyên tệp HTML một trang vào ô HTML). Máy chấm dựng trong khung cách ly không chạy script, rồi đo thật kiểu tính toán và kích thước.</span>
+    </p>
+
+    <div class="hang-nut">
+      <button type="button" id="btn-cham" class="chinh">
+        <span data-en>Run checks</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button type="button" id="btn-dan-mau">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button type="button" id="btn-dan-xau">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+    </div>
+
+    <div class="hai">
+      <label>
+        <span class="so">HTML</span>
+        <textarea id="in-html" class="o-nhap-ma" spellcheck="false"></textarea>
+      </label>
+      <label>
+        <span class="so">CSS</span>
+        <textarea id="in-css" class="o-nhap-ma" spellcheck="false"></textarea>
+      </label>
+    </div>
+
+    <div id="tom-tat-cham" class="ket" aria-live="polite">
+      <span data-en>Click "Run checks" or load the model solution to test the grader.</span>
+      <span data-vi>Bấm "Chấm bài" hoặc nạp lời giải mẫu để thử máy chấm.</span>
+    </div>
+    <ul id="ds-tieu-chi" class="ds-tieu-chi"></ul>
+
+    <h3>
+      <span data-en>Overlay your work on the model</span>
+      <span data-vi>Chồng bản của bạn lên mẫu</span>
+    </h3>
+    <div class="bo-dieu-khien">
+      <label>
+        <span class="nhan-so">
+          <span><span data-en>Your layer opacity</span><span data-vi>Độ rõ lớp của bạn</span></span>
+          <span class="so" id="val-op">50%</span>
+        </span>
+        <input id="in-op" type="range" min="0" max="100" step="5" value="50">
+      </label>
+    </div>
+
+    <div class="khung-chong">
+      <iframe id="khung-mau" src="ttg-3-5-chu-hieu-ung/mau.html" title="Model reference"></iframe>
+      <iframe id="cham-khung" sandbox="allow-same-origin" title="Your rendered submission"></iframe>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const SLUG = 'ttg-3-5-chu-hieu-ung';
+  const fmt = (n, d = 0) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  /* --- Section 1: Interactive Knobs --- */
+  const DEF = { pad: 0.1, stroke: 3, order: 'stroke fill', off: -1, blur: 0, delay: 70 };
+  const inPad = UX.$('#in-pad');
+  const inStroke = UX.$('#in-stroke');
+  const inOrder = UX.$('#in-order');
+  const inOff = UX.$('#in-off');
+  const inBlur = UX.$('#in-blur');
+  const inDelay = UX.$('#in-delay');
+
+  const demoHero = UX.$('#demo-hero');
+  const demoStroke = UX.$('#demo-stroke');
+  const demoEngrave = UX.$('#demo-engrave');
+  const demoReveal = UX.$('#demo-reveal');
+  const demoWords = UX.$$('.demo-word', demoReveal);
+  const cssOut = UX.$('#css-out');
+  const lechList = UX.$('#lech-list');
+
+  function veKeo() {
+    const pad = parseFloat(inPad.value);
+    const stroke = parseFloat(inStroke.value);
+    const order = inOrder.value;
+    const off = parseInt(inOff.value, 10);
+    const blur = parseInt(inBlur.value, 10);
+    const delay = parseInt(inDelay.value, 10);
+
+    UX.$('#val-pad').textContent = `${fmt(pad, 2)} em`;
+    UX.$('#val-stroke').textContent = `${fmt(stroke, 1)} px`;
+    UX.$('#val-order').textContent = order;
+    UX.$('#val-off').textContent = `${off > 0 ? '+' : ''}${off} px / ${-off > 0 ? '+' : ''}${-off} px`;
+    UX.$('#val-blur').textContent = `${blur} px`;
+    UX.$('#val-delay').textContent = `${delay} ms`;
+
+    demoHero.style.paddingBlock = `${pad}em`;
+
+    demoStroke.style.webkitTextStroke = `${stroke}px var(--ink)`;
+    demoStroke.style.paintOrder = order;
+
+    demoEngrave.style.textShadow = `0 ${off}px ${blur}px var(--engrave-dark), 0 ${-off}px ${blur}px var(--engrave-light)`;
+
+    demoWords.forEach((w, i) => {
+      w.style.animationDelay = `${i * delay}ms`;
+    });
+
+    const cssText = [
+      `.hero-title {`,
+      `  color: var(--accent);`,
+      `  padding-block: ${pad}em;`,
+      `}`,
+      `@supports (background-clip: text) or (-webkit-background-clip: text) {`,
+      `  .hero-title {`,
+      `    background-image: var(--ink-texture);`,
+      `    background-size: cover;`,
+      `    background-position: center;`,
+      `    -webkit-background-clip: text;`,
+      `    background-clip: text;`,
+      `    color: transparent;`,
+      `  }`,
+      `}`,
+      `.stroke-title {`,
+      `  color: var(--ink);`,
+      `}`,
+      `@supports (-webkit-text-stroke: 1px #000) {`,
+      `  .stroke-title {`,
+      `    color: var(--surface);`,
+      `    -webkit-text-stroke: ${stroke}px var(--ink);`,
+      `    paint-order: ${order};`,
+      `  }`,
+      `}`,
+      `.engrave-title {`,
+      `  text-shadow: 0 ${off}px ${blur}px var(--engrave-dark),`,
+      `               0 ${-off}px ${blur}px var(--engrave-light);`,
+      `}`,
+      `.reveal-title.is-playing .reveal-word:nth-child(2) { animation-delay: ${delay}ms; }`,
+      `.reveal-title.is-playing .reveal-word:nth-child(3) { animation-delay: ${delay * 2}ms; }`,
+      `.reveal-title.is-playing .reveal-word:nth-child(4) { animation-delay: ${delay * 3}ms; }`,
+      `.reveal-title.is-playing .reveal-word:nth-child(5) { animation-delay: ${delay * 4}ms; }`
+    ].join('\n');
+    cssOut.textContent = cssText;
+
+    const diffs = [];
+    if (Math.abs(pad - DEF.pad) > 0.001) {
+      const d = pad - DEF.pad;
+      diffs.push(UX.t(
+        `Vertical padding is ${fmt(pad, 2)} em (${d > 0 ? '+' : ''}${fmt(d, 2)} em from model ${fmt(DEF.pad, 2)} em).`,
+        `Đệm dọc đang là ${fmt(pad, 2)} em (lệch ${d > 0 ? '+' : ''}${fmt(d, 2)} em so với mẫu ${fmt(DEF.pad, 2)} em).`
+      ));
+    }
+    if (Math.abs(stroke - DEF.stroke) > 0.01) {
+      const d = stroke - DEF.stroke;
+      diffs.push(UX.t(
+        `Stroke width is ${fmt(stroke, 1)} px (${d > 0 ? '+' : ''}${fmt(d, 1)} px from model ${fmt(DEF.stroke, 1)} px).`,
+        `Độ dày viền đang là ${fmt(stroke, 1)} px (lệch ${d > 0 ? '+' : ''}${fmt(d, 1)} px so với mẫu ${fmt(DEF.stroke, 1)} px).`
+      ));
+    }
+    if (order !== DEF.order) {
+      diffs.push(UX.t(
+        `Paint order is "${order}" (model uses "${DEF.order}" so inner counters stay open).`,
+        `Thứ tự vẽ viền đang là "${order}" (mẫu dùng "${DEF.order}" để không bít lòng chữ).`
+      ));
+    }
+    if (off !== DEF.off) {
+      const d = off - DEF.off;
+      diffs.push(UX.t(
+        `Engrave offset is ${off} px (${d > 0 ? '+' : ''}${d} px from model ${DEF.off} px).`,
+        `Độ lệch chữ khắc đang là ${off} px (lệch ${d > 0 ? '+' : ''}${d} px so với mẫu ${DEF.off} px).`
+      ));
+    }
+    if (blur !== DEF.blur) {
+      diffs.push(UX.t(
+        `Engrave blur is ${blur} px (+${blur} px above model 0 px).`,
+        `Độ mờ chữ khắc đang là ${blur} px (cao hơn mẫu 0 px tới ${blur} px).`
+      ));
+    }
+    if (delay !== DEF.delay) {
+      const d = delay - DEF.delay;
+      diffs.push(UX.t(
+        `Stagger delay is ${delay} ms (${d > 0 ? '+' : ''}${d} ms from model ${DEF.delay} ms).`,
+        `Độ trễ từng từ đang là ${delay} ms (lệch ${d > 0 ? '+' : ''}${d} ms so với mẫu ${DEF.delay} ms).`
+      ));
+    }
+
+    lechList.innerHTML = '';
+    if (!diffs.length) {
+      const li = document.createElement('li');
+      li.className = 'khop';
+      li.textContent = UX.t('All six values match the model.', 'Cả sáu thông số đang khớp đúng với mẫu.');
+      lechList.appendChild(li);
+    } else {
+      diffs.forEach((msg) => {
+        const li = document.createElement('li');
+        li.textContent = msg;
+        lechList.appendChild(li);
+      });
+    }
+  }
+
+  [inPad, inStroke, inOrder, inOff, inBlur, inDelay].forEach((el) => el.addEventListener('input', veKeo));
+  UX.$('#btn-play').addEventListener('click', () => {
+    demoReveal.classList.remove('is-playing');
+    void demoReveal.offsetWidth;
+    demoReveal.classList.add('is-playing');
+  });
+  UX.$('#btn-reset').addEventListener('click', () => {
+    inPad.value = String(DEF.pad);
+    inStroke.value = String(DEF.stroke);
+    inOrder.value = DEF.order;
+    inOff.value = String(DEF.off);
+    inBlur.value = String(DEF.blur);
+    inDelay.value = String(DEF.delay);
+    veKeo();
+  });
+  UX.$('#btn-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(cssOut.textContent);
+      const btn = UX.$('#btn-copy');
+      const old = btn.innerHTML;
+      btn.textContent = UX.t('Copied', 'Đã chép');
+      setTimeout(() => { btn.innerHTML = old; }, 1200);
+    } catch {}
+  });
+
+  /* --- Section 2: Bug Hunt --- */
+  const BUGS = {
+    1: {
+      en: ['Clipped accents and pale image fill', 'Tight line-height (0.88) slices accents and descenders, the washed-out fill drops to 1.48:1 contrast, and transparent text sits outside @supports.', 'Give the heading padding-block: 0.1em, dark pigment stops above 4.5:1, and a solid color fallback outside @supports.'],
+      vi: ['Cắt mất dấu, đuôi chữ và ảnh đổ quá nhạt', 'Chiều cao dòng 0,88 cắt cụt dấu và đuôi chữ, sắc ảnh nhạt chỉ còn tương phản 1,48 lần, lại đặt màu trong suốt ngoài @supports.', 'Thêm padding-block: 0.1em, chọn ảnh mực đậm đạt trên 4,5 lần và đặt màu dự phòng trước khối @supports.']
+    },
+    2: {
+      en: ['Image-filled effect applied to a long paragraph', 'Texture clipping on a three-line body paragraph breaks reading flow and tires the eye.', 'Reserve background-clip: text strictly for short headings and keep body copy in a plain solid ink.'],
+      vi: ['Đổ ảnh lên cả đoạn thân chữ dài', 'Đem hiệu ứng chữ đổ ảnh áp lên đoạn văn ba dòng làm mắt mỏi và chữ khó quét nhanh.', 'Chỉ dùng background-clip: text cho tiêu đề ngắn, giữ đoạn văn bằng màu chữ phẳng dễ đọc.']
+    },
+    3: {
+      en: ['Thick stroke eating inward into Vietnamese accents', 'A 6 px stroke without paint-order: stroke fill paints on top of the letter interior and chokes the hook on "ả".', 'Reduce stroke to about 3 px and add paint-order: stroke fill so the fill hides the inner half of the stroke.'] ,
+      vi: ['Viền quá dày và ăn lẹm vào lòng chữ', 'Viền 6 px không có paint-order: stroke fill sẽ vẽ đè lên lõi chữ, làm bít dấu hỏi trên chữ "ả".', 'Giảm viền còn 3 px và thêm paint-order: stroke fill để lõi chữ che nửa viền phía trong.']
+    },
+    4: {
+      en: ['Heavy blurred shadow instead of crisp engraving', 'A 10 px downward blur makes the title look muddy and floating instead of pressed into the stone card.', 'Use two crisp 0 px-blur shadows: a dark shadow 1 px above and a bright catchlight 1 px below.'] ,
+      vi: ['Đổ bóng mờ dày thay vì hai vệt khắc sắc', 'Bóng mờ 10 px hướng xuống dưới khiến chữ đục và nổi lơ lửng thay vì chìm vào mặt giấy.', 'Dùng hai vệt bóng không nhòe: một vệt tối lệch lên 1 px và một vệt sáng lệch xuống 1 px.']
+    },
+    5: {
+      en: ['Caption contrast too low on the stone surface', 'Color #b2a898 on #e8e0d2 measures 1.79:1, failing AA so the note fades into the card.', 'Darken the note back to #595248 so contrast reaches 5.88:1 on the panel.'] ,
+      vi: ['Chú thích quá nhạt trên nền thẻ đá', 'Màu #b2a898 trên nền #e8e0d2 chỉ đạt 1,79 lần, trượt chuẩn AA khiến người đọc phải căng mắt.', 'Đưa màu chú thích về #595248 để đạt tương phản 5,88 lần trên nền thẻ.']
+    },
+    6: {
+      en: ['Split letter spans with no screen-reader copy', 'Chopping the heading into bare character spans causes screen readers to spell it out piece by piece and leaves a jagged baseline.', 'Keep the full sentence inside an .sr-only span, add aria-hidden="true" on the visual spans, and animate only opacity and transform.'] ,
+      vi: ['Tách từng chữ cái mà bỏ quên trình đọc màn hình', 'Cắt tiêu đề thành nhiều thẻ span trần khiến trình đọc màn hình đánh vần từng chữ cái và hàng chữ bị xô lệch.', 'Đặt trọn câu vào thẻ .sr-only, gắn aria-hidden="true" lên lớp chữ động và chỉ dịch chuyển bằng opacity cùng transform.']
+    },
+    7: {
+      en: ['Cramped button below 44 px with focus outline removed', 'A 26 px tall button is hard to tap on touch screens, and outline: none hides where keyboard focus sits.', 'Give the button min-height: 44px, comfortable padding, and a clear :focus-visible outline.'] ,
+      vi: ['Nút bấm nhỏ dưới 44 px và xoá mất vòng focus', 'Nút cao 26 px rất khó bấm trên màn hình cảm ứng, còn outline: none làm người dùng bàn phím mất dấu.', 'Đặt min-height: 44px, tăng đệm trong và giữ vòng :focus-visible rõ ràng.']
+    }
+  };
+
+  const found = new Set();
+  const demLoi = UX.$('#dem-loi');
+  const ketLoi = UX.$('#ket-loi');
+  const xauItems = UX.$$('#san-xau [data-loi]');
+
+  function capNhatDemLoi() {
+    demLoi.textContent = `${found.size} / 7`;
+  }
+
+  function hienLoi(id) {
+    const info = BUGS[id];
+    if (!info) return;
+    const [ten, viSao, sua] = UX.lang === 'vi' ? info.vi : info.en;
+    ketLoi.className = 'ket';
+    ketLoi.innerHTML = `<strong>${id}/7 — ${ten}.</strong> ${viSao} <em>${UX.t('Fix:', 'Cách sửa:')}</em> ${sua}`;
+  }
+
+  let lastBug = null;
+  xauItems.forEach((el) => {
+    const chon = (e) => {
+      e.stopPropagation();
+      const id = Number(el.dataset.loi);
+      found.add(id);
+      lastBug = id;
+      el.classList.remove('goi-y');
+      el.classList.add('da-tim');
+      capNhatDemLoi();
+      hienLoi(id);
+    };
+    el.addEventListener('click', chon);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        chon(e);
+      }
+    });
+  });
+
+  UX.$('#btn-goi-y').addEventListener('click', () => {
+    xauItems.forEach((el) => el.classList.remove('goi-y'));
+    const next = xauItems.find((el) => !found.has(Number(el.dataset.loi)));
+    if (!next) {
+      ketLoi.textContent = UX.t('You already found all 7 flaws.', 'Bạn đã tìm đủ cả 7 lỗi rồi.');
+      return;
+    }
+    next.classList.add('goi-y');
+    next.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    ketLoi.className = 'ket luu-y';
+    ketLoi.textContent = UX.t('Look closely at the highlighted area.', 'Hãy nhìn kỹ vào vùng vừa được khoanh đỏ.');
+  });
+
+  UX.$('#btn-lam-lai-loi').addEventListener('click', () => {
+    found.clear();
+    lastBug = null;
+    xauItems.forEach((el) => el.classList.remove('da-tim', 'goi-y'));
+    capNhatDemLoi();
+    ketLoi.className = 'ket';
+    ketLoi.textContent = UX.t('Select any flawed element below to inspect it.', 'Chọn một chỗ bạn thấy sai ở khung bên dưới để kiểm tra.');
+  });
+
+  /* --- Section 3: Sandboxed Grader & Overlay --- */
+  const inHtml = UX.$('#in-html');
+  const inCss = UX.$('#in-css');
+  const chamKhung = UX.$('#cham-khung');
+  const tomTatCham = UX.$('#tom-tat-cham');
+  const dsTieuChi = UX.$('#ds-tieu-chi');
+  const inOp = UX.$('#in-op');
+  const valOp = UX.$('#val-op');
+
+  function capNhatOp() {
+    valOp.textContent = `${inOp.value}%`;
+    chamKhung.style.opacity = String(Number(inOp.value) / 100);
+  }
+  inOp.addEventListener('input', capNhatOp);
+  capNhatOp();
+
+  const FALLBACK_GOOD = {
+    html: `<article class="poster">
+  <header class="topbar">
+    <span class="brand">Xưởng in Mộc Bản</span>
+    <span>Triển lãm số 04 · Thu 2026</span>
+  </header>
+  <section class="hero">
+    <h1 class="hero-title">Mực trên giấy dó</h1>
+    <p class="hero-lead">Ba mươi hai bản khắc gỗ in tay bằng mực khoáng trên giấy dó Bắc Ninh, trưng bày suốt tháng mười tại phòng triển lãm phố Hàng Bạc do giám tuyển Trần Minh Khôi thực hiện.</p>
+  </section>
+  <section class="specimens">
+    <div class="panel panel-stroke">
+      <h2 class="stroke-title">Bản in 04</h2>
+      <p class="panel-note">Mỗi tấm ván gỗ thị được đục nổi bằng tay trong hai tuần trước khi lăn mực và ép xuống tờ giấy đầu tiên.</p>
+    </div>
+    <div class="panel panel-engrave">
+      <h2 class="engrave-title">Chữ khắc đá</h2>
+      <p class="panel-note">Áp lực từ bàn ép gỗ để lại dấu hằn nhẹ trên mặt giấy bông dày, nhìn nghiêng sẽ thấy ánh sáng bắt vào mép chữ.</p>
+    </div>
+  </section>
+  <section class="motto-band">
+    <h2 class="reveal-title" id="reveal-title">
+      <span class="sr-only">Gìn giữ nghề in cũ</span>
+      <span class="reveal-visual" aria-hidden="true">
+        <span class="reveal-word">Gìn</span>
+        <span class="reveal-word">giữ</span>
+        <span class="reveal-word">nghề</span>
+        <span class="reveal-word">in</span>
+        <span class="reveal-word">cũ</span>
+      </span>
+    </h2>
+    <div class="motto-bar">
+      <p class="motto-meta">Vào cửa tự do từ 9 giờ tới 18 giờ, Thứ Ba đến Chủ Nhật hằng tuần.</p>
+      <button type="button" class="replay-btn" id="replay-btn">Xem chữ hiện lại</button>
+    </div>
+  </section>
+</article>`,
+    css: `:root{--bg:#f4efe6;--surface:#e8e0d2;--ink:#1e1b18;--muted:#595248;--line:#cec4b2;--accent:#8b3620;--engrave-ink:#574e42;--engrave-dark:rgba(24,18,12,0.36);--engrave-light:rgba(255,252,245,0.9);--ink-texture:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 160'%3E%3Crect width='360' height='160' fill='%231c3648'/%3E%3Cpath d='M0 70 Q180 20 360 70 L360 160 L0 160 Z' fill='%238b3620'/%3E%3C/svg%3E");--font-display:'Fraunces',Georgia,serif;--font-body:'Be Vietnam Pro',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;padding:32px 24px;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--font-body)}
+.poster{max-width:960px;margin:0 auto;padding:36px 40px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.topbar{display:flex;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line);color:var(--muted)}
+.hero{padding:32px 0 28px}
+.hero-title{font-family:var(--font-display);font-weight:900;font-size:clamp(2.85rem,7.6vw,5.15rem);line-height:1.08;margin:0 0 14px;color:var(--accent);padding-block:0.1em}
+@supports (background-clip: text) or (-webkit-background-clip: text){.hero-title{background-image:var(--ink-texture);background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text;color:transparent}}
+.hero-lead{color:var(--muted);max-width:60ch;margin:0}
+.specimens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin:0 0 28px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px}
+.stroke-title,.engrave-title{font-family:var(--font-display);font-weight:800;font-size:clamp(2.15rem,4.5vw,3.05rem);line-height:1.15;margin:0 0 12px}
+.stroke-title{color:var(--ink)}
+@supports (-webkit-text-stroke: 1px #000){.stroke-title{color:var(--surface);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}}
+.engrave-title{color:var(--engrave-ink);letter-spacing:-0.01em;text-shadow:0 -1px 0 var(--engrave-dark),0 1px 0 var(--engrave-light)}
+.panel-note{color:var(--muted);margin:0}
+.motto-band{border-top:1px solid var(--line);padding-top:24px}
+.reveal-title{font-family:var(--font-display);font-weight:700;font-size:clamp(1.65rem,3.3vw,2.3rem);margin:0 0 14px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.reveal-word{display:inline-block}
+@keyframes word-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.reveal-title.is-playing .reveal-word{animation:word-rise 420ms cubic-bezier(0.22,1,0.36,1) both}
+.reveal-title.is-playing .reveal-word:nth-child(2){animation-delay:70ms}
+.reveal-title.is-playing .reveal-word:nth-child(3){animation-delay:140ms}
+.reveal-title.is-playing .reveal-word:nth-child(4){animation-delay:210ms}
+.reveal-title.is-playing .reveal-word:nth-child(5){animation-delay:280ms}
+@media (prefers-reduced-motion:reduce){.reveal-title.is-playing .reveal-word{animation:none}}
+.motto-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.motto-meta{color:var(--muted);margin:0}
+.replay-btn{font:600 0.94rem/1 var(--font-body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 20px}`
+  };
+
+  const FALLBACK_BAD = {
+    html: `<article class="poster">
+  <section class="hero">
+    <h1 class="hero-title">Mực trên giấy dó</h1>
+    <p class="hero-lead">Ba mươi hai bản khắc gỗ in tay bằng mực khoáng trên giấy dó Bắc Ninh, trưng bày suốt tháng mười tại phòng triển lãm phố Hàng Bạc do giám tuyển Trần Minh Khôi thực hiện.</p>
+  </section>
+  <section class="specimens">
+    <div class="panel panel-stroke">
+      <h2 class="stroke-title">Bản in 04</h2>
+      <p class="panel-note">Mỗi tấm ván gỗ thị được đục nổi bằng tay trong hai tuần trước khi lăn mực và ép xuống tờ giấy đầu tiên.</p>
+    </div>
+    <div class="panel panel-engrave">
+      <h2 class="engrave-title">Chữ khắc đá</h2>
+      <p class="panel-note">Áp lực từ bàn ép gỗ để lại dấu hằn nhẹ trên mặt giấy bông dày, nhìn nghiêng sẽ thấy ánh sáng bắt vào mép chữ.</p>
+    </div>
+  </section>
+  <section class="motto-band">
+    <h2 class="reveal-title" id="reveal-title"><span>G</span><span>ì</span><span>n</span> <span>g</span><span>i</span><span>ữ</span></h2>
+    <button type="button" class="replay-btn" id="replay-btn">Xem chữ hiện lại</button>
+  </section>
+</article>`,
+    css: `:root{--bg:#f4efe6;--surface:#e8e0d2;--ink:#1e1b18;--pale:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 160'%3E%3Crect width='360' height='160' fill='%23c8b498'/%3E%3C/svg%3E")}
+body{margin:0;padding:24px;background:var(--bg);color:var(--ink);font:400 1rem/1.6 system-ui}
+.hero-title{font-size:4rem;line-height:0.88;padding-block:0;background-image:var(--pale);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-lead{background-image:var(--pale);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel{background:var(--surface);padding:24px;margin-bottom:16px}
+.stroke-title{font-size:2.5rem;color:var(--surface);-webkit-text-stroke:6px var(--ink)}
+.engrave-title{font-size:2.5rem;color:#7d7366;text-shadow:0 4px 10px rgba(0,0,0,0.45)}
+.panel-engrave .panel-note{color:#b2a898}
+.replay-btn{min-height:26px;padding:4px 8px;outline:none}`
+  };
+
+  function tachHtmlCss(docText) {
+    const cssParts = [...docText.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1].trim());
+    const bodyMatch = docText.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+    let body = bodyMatch ? bodyMatch[1] : docText;
+    body = body.replace(/<script[\s\S]*?<\/script>/gi, '').trim();
+    return { html: body, css: cssParts.join('\n\n') };
+  }
+
+  async function napTep(ten, fallback) {
+    try {
+      const r = await fetch(`${SLUG}/${ten}.html`);
+      if (!r.ok) throw new Error('status');
+      const txt = await r.text();
+      const t = tachHtmlCss(txt);
+      inHtml.value = t.html;
+      inCss.value = t.css;
+    } catch {
+      inHtml.value = fallback.html;
+      inCss.value = fallback.css;
+    }
+    chayCham();
+  }
+
+  const colorCanvas = document.createElement('canvas');
+  colorCanvas.width = 1;
+  colorCanvas.height = 1;
+  const colorCtx = colorCanvas.getContext('2d', { willReadFrequently: true });
+
+  function parseColor(str) {
+    if (!str || typeof str !== 'string') return null;
+    const s = str.trim();
+    if (!s) return null;
+    if (typeof CSS !== 'undefined' && CSS.supports && !CSS.supports('color', s)) return null;
+    colorCtx.clearRect(0, 0, 1, 1);
+    colorCtx.fillStyle = 'rgba(0, 0, 0, 0)';
+    colorCtx.fillStyle = s;
+    colorCtx.fillRect(0, 0, 1, 1);
+    const d = colorCtx.getImageData(0, 0, 1, 1).data;
+    return { r: d[0], g: d[1], b: d[2], a: d[3] / 255 };
+  }
+
+  function compositeColor(fgStr, bgStr) {
+    if (!fgStr || !bgStr) return null;
+    if (typeof CSS !== 'undefined' && CSS.supports && (!CSS.supports('color', fgStr) || !CSS.supports('color', bgStr))) return null;
+    colorCtx.clearRect(0, 0, 1, 1);
+    colorCtx.fillStyle = bgStr;
+    colorCtx.fillRect(0, 0, 1, 1);
+    colorCtx.fillStyle = fgStr;
+    colorCtx.fillRect(0, 0, 1, 1);
+    const d = colorCtx.getImageData(0, 0, 1, 1).data;
+    return { r: d[0], g: d[1], b: d[2], a: d[3] / 255 };
+  }
+
+  function lumRgb(c) {
+    const f = (v) => {
+      const x = v / 255;
+      return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+  }
+
+  function contrastRgb(fg, bg) {
+    if (!fg || !bg) return 0;
+    const l1 = lumRgb(fg);
+    const l2 = lumRgb(bg);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function stripSupports(css) {
+    let out = '';
+    let i = 0;
+    const n = css.length;
+    while (i < n) {
+      if (css[i] === '/' && css[i + 1] === '*') {
+        const end = css.indexOf('*/', i + 2);
+        const stop = end === -1 ? n : end + 2;
+        out += css.slice(i, stop);
+        i = stop;
+        continue;
+      }
+      if (css[i] === '"' || css[i] === "'") {
+        const q = css[i];
+        let j = i + 1;
+        while (j < n && css[j] !== q) {
+          if (css[j] === '\\') j++;
+          j++;
+        }
+        out += css.slice(i, Math.min(n, j + 1));
+        i = Math.min(n, j + 1);
+        continue;
+      }
+      if (css.slice(i, i + 9).toLowerCase() === '@supports' && (i === 0 || !/[\w-]/.test(css[i - 1])) && !/[\w-]/.test(css[i + 9] || '')) {
+        let j = i + 9;
+        while (j < n && css[j] !== '{' && css[j] !== ';') {
+          if (css[j] === '"' || css[j] === "'") {
+            const q = css[j++];
+            while (j < n && css[j] !== q) {
+              if (css[j] === '\\') j++;
+              j++;
+            }
+          }
+          j++;
+        }
+        if (j < n && css[j] === '{') {
+          let depth = 1;
+          j++;
+          while (j < n && depth > 0) {
+            if (css[j] === '/' && css[j + 1] === '*') {
+              const end = css.indexOf('*/', j + 2);
+              j = end === -1 ? n : end + 2;
+              continue;
+            }
+            if (css[j] === '"' || css[j] === "'") {
+              const q = css[j++];
+              while (j < n && css[j] !== q) {
+                if (css[j] === '\\') j++;
+                j++;
+              }
+            } else if (css[j] === '{') depth++;
+            else if (css[j] === '}') depth--;
+            j++;
+          }
+          i = j;
+          continue;
+        }
+      }
+      out += css[i++];
+    }
+    return out;
+  }
+
+  function parseShadows(ts, fallbackColor) {
+    if (!ts || ts === 'none') return [];
+    const parts = [];
+    let cur = '';
+    let depth = 0;
+    for (const ch of ts) {
+      if (ch === '(') depth++;
+      if (ch === ')') depth--;
+      if (ch === ',' && depth === 0) {
+        parts.push(cur.trim());
+        cur = '';
+      } else {
+        cur += ch;
+      }
+    }
+    if (cur.trim()) parts.push(cur.trim());
+    return parts.map((p) => {
+      const tokens = [];
+      let tok = '';
+      let d = 0;
+      for (const ch of p) {
+        if (ch === '(') d++;
+        if (ch === ')') d--;
+        if (/\s/.test(ch) && d === 0) {
+          if (tok) {
+            tokens.push(tok);
+            tok = '';
+          }
+        } else {
+          tok += ch;
+        }
+      }
+      if (tok) tokens.push(tok);
+      const lengths = [];
+      const colorParts = [];
+      for (const t of tokens) {
+        if (/^-?(?:\d+\.?\d*|\.\d+)(?:px)?$/i.test(t) && (t.endsWith('px') || t === '0')) {
+          lengths.push(parseFloat(t));
+        } else {
+          colorParts.push(t);
+        }
+      }
+      return {
+        x: lengths[0] ?? 0,
+        y: lengths[1] ?? 0,
+        blur: lengths[2] ?? 0,
+        color: colorParts.join(' ') || fallbackColor || ''
+      };
+    });
+  }
+
+  let lastResults = null;
+
+  function renderResults(items) {
+    lastResults = items;
+    const okCount = items.filter((x) => x.ok).length;
+    tomTatCham.className = okCount === items.length ? 'ket' : 'ket hong';
+    tomTatCham.textContent = UX.t(
+      `Passed ${okCount} of ${items.length} checks.`,
+      `Đạt ${okCount} trên ${items.length} tiêu chí.`
+    );
+    dsTieuChi.innerHTML = '';
+    items.forEach((it) => {
+      const li = document.createElement('li');
+      li.className = it.ok ? '' : 'truot';
+      const title = UX.lang === 'vi' ? it.viTitle : it.enTitle;
+      const detail = UX.lang === 'vi' ? it.viDetail : it.enDetail;
+      li.innerHTML = `<strong>${it.ok ? UX.t('Pass', 'Đạt') : UX.t('Fix', 'Chưa đạt')} — ${title}:</strong> ${detail}`;
+      dsTieuChi.appendChild(li);
+    });
+  }
+
+  function chayCham() {
+    let rawHtml = inHtml.value.trim();
+    let rawCss = inCss.value.trim();
+    if (/<html|<body|<style/i.test(rawHtml) && !rawCss) {
+      const t = tachHtmlCss(rawHtml);
+      rawHtml = t.html;
+      rawCss = t.css;
+    }
+    const cleanHtml = rawHtml.replace(/<script[\s\S]*?<\/script>/gi, '');
+    const srcdoc = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="phong/phong.css"><style id="user-css">${rawCss}</style></head><body>${cleanHtml}</body></html>`;
+
+    chamKhung.onload = () => {
+      const doc = chamKhung.contentDocument;
+      const win = chamKhung.contentWindow;
+      if (!doc || !win) return;
+      const cs = (el) => (el ? win.getComputedStyle(el) : null);
+
+      const hero = doc.querySelector('.hero-title');
+      const lead = doc.querySelector('.hero-lead');
+      const strokeEl = doc.querySelector('.stroke-title');
+      const strokePanel = doc.querySelector('.panel-stroke') || (strokeEl ? strokeEl.parentElement : null);
+      const engraveEl = doc.querySelector('.engrave-title');
+      const engravePanel = doc.querySelector('.panel-engrave') || (engraveEl ? engraveEl.parentElement : null);
+      const engraveNote = doc.querySelector('.panel-engrave .panel-note');
+      const revealEl = doc.querySelector('.reveal-title');
+      const srEl = revealEl ? revealEl.querySelector('.sr-only') : null;
+      const visEl = revealEl ? revealEl.querySelector('[aria-hidden="true"]') : null;
+      const wordEls = revealEl ? [...revealEl.querySelectorAll('.reveal-word')] : [];
+      const wordEl = wordEls[0] || null;
+      const btnEl = doc.querySelector('.replay-btn');
+      const styleEl = doc.getElementById('user-css');
+
+      const results = [];
+
+      /* Live measurements with full CSS */
+      const hCs = cs(hero);
+      const clipVal = hCs ? (hCs.backgroundClip || hCs.webkitBackgroundClip || '') : '';
+      const hBgImg = hCs ? hCs.backgroundImage : 'none';
+      const hColor = parseColor(hCs ? hCs.color : '');
+      const hFill = parseColor(hCs ? hCs.webkitTextFillColor : '');
+      const hTransparent = Boolean((hColor && hColor.a === 0) || (hFill && hFill.a === 0));
+      const hPadTop = hCs ? parseFloat(hCs.paddingTop) : 0;
+
+      const sCs = cs(strokeEl);
+      const spCs = cs(strokePanel);
+      const sw = sCs ? parseFloat(sCs.webkitTextStrokeWidth || '0') : 0;
+      const po = sCs ? (sCs.paintOrder || 'normal') : 'normal';
+      const sFill = parseColor(sCs ? (sCs.webkitTextFillColor || sCs.color) : '');
+      const spBg = parseColor(spCs ? spCs.backgroundColor : '');
+      const strokeInteriorMatches = Boolean(sFill && sFill.a >= 0.9 && spBg && contrastRgb(sFill, spBg) <= 1.25);
+
+      /* Measure fallback behavior with all @supports blocks stripped */
+      let fbHeroVisible = false;
+      let fbStrokeReadable = false;
+      let fbStrokeUnstroked = false;
+      if (styleEl) {
+        const strippedCss = stripSupports(rawCss);
+        styleEl.textContent = strippedCss;
+        const fbHCs = cs(hero);
+        const fbHC = parseColor(fbHCs ? fbHCs.color : '');
+        const fbHF = parseColor(fbHCs ? fbHCs.webkitTextFillColor : '');
+        fbHeroVisible = Boolean(fbHC && fbHC.a >= 0.9 && (!fbHF || fbHF.a >= 0.9));
+
+        const fbSCs = cs(strokeEl);
+        const fbSpCs = cs(strokePanel);
+        const fbSC = parseColor(fbSCs ? (fbSCs.webkitTextFillColor || fbSCs.color) : '');
+        const fbSpBg = parseColor(fbSpCs ? fbSpCs.backgroundColor : '');
+        fbStrokeReadable = Boolean(fbSC && fbSC.a >= 0.9 && fbSpBg && contrastRgb(fbSC, fbSpBg) >= 3.0);
+        fbStrokeUnstroked = Boolean(fbSCs && parseFloat(fbSCs.webkitTextStrokeWidth || '0') === 0);
+
+        styleEl.textContent = rawCss;
+      }
+
+      /* 1. Step 1: Image-filled heading + diacritic padding + real @supports fallback */
+      const ok1 = Boolean(
+        hero &&
+        clipVal.includes('text') &&
+        hBgImg && hBgImg !== 'none' &&
+        hTransparent &&
+        fbHeroVisible &&
+        hPadTop >= 4 && hPadTop <= 24
+      );
+      results.push({
+        ok: ok1,
+        enTitle: 'Step 1 — Image-filled title with fallback and descender room',
+        viTitle: 'Bước 1 — Chữ đổ ảnh kèm dự phòng @supports và đệm dọc',
+        enDetail: `Measured background-clip: ${clipVal || 'none'}, transparent fill: ${hTransparent ? 'yes' : 'no'}, solid fallback without @supports: ${fbHeroVisible ? 'yes' : 'no'}, padding-top: ${fmt(hPadTop, 1)} px. Need clip "text", transparent fill (color or -webkit-text-fill-color) inside @supports with a solid fallback outside, and padding-top between 4 px and 24 px on .hero-title.`,
+        viDetail: `Đo được background-clip: ${clipVal || 'không'}, chữ trong suốt: ${hTransparent ? 'có' : 'chưa'}, màu đặc dự phòng khi bỏ @supports: ${fbHeroVisible ? 'có' : 'không'}, padding-top: ${fmt(hPadTop, 1)} px. Cần clip "text", nền chữ trong suốt (color hoặc -webkit-text-fill-color) nằm trong @supports kèm màu đặc bên ngoài và padding-top từ 4 đến 24 px trên .hero-title.`
+      });
+
+      /* 2. Step 2: Stroked heading + hollow interior matching card + paint-order + @supports */
+      const ok2 = Boolean(
+        strokeEl &&
+        sw >= 1.5 && sw <= 4.5 &&
+        /^stroke/i.test(po.trim()) &&
+        strokeInteriorMatches &&
+        fbStrokeReadable &&
+        fbStrokeUnstroked
+      );
+      results.push({
+        ok: ok2,
+        enTitle: 'Step 2 — Outlined heading without clogged accents',
+        viTitle: 'Bước 2 — Chữ viền sắc nét không bít dấu',
+        enDetail: `Measured stroke width: ${fmt(sw, 1)} px, paint-order: "${po}", interior matches card: ${strokeInteriorMatches ? 'yes' : 'no'}, readable fallback without @supports: ${fbStrokeReadable && fbStrokeUnstroked ? 'yes' : 'no'}. Need stroke 1.5–4.5 px, interior color matching the card, paint-order: stroke fill inside @supports, and a solid fallback outside.`,
+        viDetail: `Đo được độ dày viền: ${fmt(sw, 1)} px, paint-order: "${po}", ruột chữ trùng màu thẻ: ${strokeInteriorMatches ? 'có' : 'không'}, dự phòng rõ khi bỏ @supports: ${fbStrokeReadable && fbStrokeUnstroked ? 'có' : 'không'}. Cần viền 1,5 đến 4,5 px, màu ruột trùng nền thẻ, paint-order: stroke fill trong @supports và màu đặc phía ngoài.`
+      });
+
+      /* 3. Step 3: Engraved heading with 2 crisp 0-blur shadows (top darker than bottom) + AA contrast */
+      const eCs = cs(engraveEl);
+      const pCs = cs(engravePanel);
+      const panelBgStr = pCs ? pCs.backgroundColor : '';
+      const sh = parseShadows(eCs ? eCs.textShadow : 'none', eCs ? eCs.color : '').map((s) => {
+        const comp = compositeColor(s.color, panelBgStr);
+        return { ...s, lum: comp ? lumRgb(comp) : null };
+      });
+      const topShadows = sh.filter((s) => s.y <= -0.5 && s.y >= -2 && s.blur === 0 && s.lum !== null);
+      const botShadows = sh.filter((s) => s.y >= 0.5 && s.y <= 2 && s.blur === 0 && s.lum !== null);
+      const hasTop = topShadows.length > 0;
+      const hasBot = botShadows.length > 0;
+      const topDarkerThanBot = topShadows.some((t) => botShadows.some((b) => t.lum + 0.005 < b.lum));
+      const eCr = contrastRgb(parseColor(eCs ? eCs.color : ''), parseColor(panelBgStr));
+      const ok3 = Boolean(engraveEl && sh.length >= 2 && hasTop && hasBot && topDarkerThanBot && eCr >= 4.5);
+      results.push({
+        ok: ok3,
+        enTitle: 'Step 3 — Engraved title with two crisp shadows and AA contrast',
+        viTitle: 'Bước 3 — Chữ khắc hai vệt sắc 0 px mờ và đủ tương phản AA',
+        enDetail: `Measured ${sh.length} shadow layer(s), crisp top/bottom pair: ${hasTop && hasBot ? 'yes' : 'no'}, top darker than bottom: ${topDarkerThanBot ? 'yes' : 'no'}, contrast: ${fmt(eCr, 2)}:1. Need two 0 px-blur shadows with the dark shadow on top, light highlight below, and contrast >= 4.50:1 on .engrave-title.`,
+        viDetail: `Đo được ${sh.length} lớp bóng, đủ cặp vệt trên dưới không mờ: ${hasTop && hasBot ? 'có' : 'không'}, vệt trên tối hơn vệt dưới: ${topDarkerThanBot ? 'có' : 'không'}, tương phản: ${fmt(eCr, 2)} lần. Cần hai vệt mờ 0 px với vệt tối phía trên, vệt sáng phía dưới và tương phản từ 4,50 lần trên .engrave-title.`
+      });
+
+      /* 4. Step 4a: Screen-reader safe reveal markup + .sr-only + inline-block */
+      const srRect = srEl ? srEl.getBoundingClientRect() : null;
+      const srWords = srEl ? srEl.textContent.trim().split(/\s+/).filter(Boolean).length : 0;
+      const srHiddenOk = Boolean(srRect && srRect.width <= 2 && srRect.height <= 2 && srWords >= 2);
+      const wCs = cs(wordEl);
+      const wDisp = wCs ? wCs.display : 'none';
+      const wordsMatch = srWords > 0 && wordEls.length === srWords;
+      const ok4 = Boolean(revealEl && srHiddenOk && visEl && wDisp === 'inline-block' && wordsMatch);
+      results.push({
+        ok: ok4,
+        enTitle: 'Step 4 — Screen-reader copy intact and inline-block words',
+        viTitle: 'Bước 4 — Bản đọc .sr-only trọn câu và từng từ là inline-block',
+        enDetail: `Measured .sr-only size: ${srRect ? `${fmt(srRect.width, 0)}×${fmt(srRect.height, 0)} px` : 'missing'}, aria-hidden wrapper: ${visEl ? 'yes' : 'no'}, .reveal-word display: ${wDisp}, word count match (.sr-only ${srWords} vs spans ${wordEls.length}): ${wordsMatch ? 'yes' : 'no'}. Keep .sr-only <= 2×2 px, matching words, and .reveal-word as inline-block.`,
+        viDetail: `Đo được kích thước .sr-only: ${srRect ? `${fmt(srRect.width, 0)}×${fmt(srRect.height, 0)} px` : 'thiếu'}, bọc aria-hidden: ${visEl ? 'có' : 'chưa'}, display của .reveal-word: ${wDisp}, khớp số từ (.sr-only ${srWords} với thẻ từ ${wordEls.length}): ${wordsMatch ? 'có' : 'không'}. Cần .sr-only <= 2×2 px, khớp số từ và .reveal-word là inline-block.`
+      });
+
+      /* 5. Step 4b: Live animation check + CSSOM keyframes (opacity & transform) + CSSOM reduced-motion */
+      let animName = 'none';
+      let hasFromTransformOpacity = false;
+      let hasReducedDisable = false;
+      if (revealEl && wordEl) {
+        const wasPlaying = revealEl.classList.contains('is-playing');
+        revealEl.classList.add('is-playing');
+        const hostReduced = win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const computedAnim = cs(wordEl).animationName || 'none';
+        const firstAnim = computedAnim.split(',')[0].trim();
+
+        const keyframesMap = new Map();
+        const walkRules = (ruleList, inReduced) => {
+          for (const rule of ruleList) {
+            if (rule.type === 7) {
+              keyframesMap.set(rule.name, rule);
+            } else if (rule.type === 4) {
+              const cond = (rule.conditionText || (rule.media && rule.media.mediaText) || '').toLowerCase();
+              const isRed = /prefers-reduced-motion\s*:\s*reduce/.test(cond);
+              walkRules(rule.cssRules || [], inReduced || isRed);
+            } else if (rule.type === 12) {
+              walkRules(rule.cssRules || [], inReduced);
+            } else if (rule.type === 1) {
+              let matches = false;
+              try { matches = wordEl.matches(rule.selectorText); } catch {}
+              if (!matches) continue;
+              const an = (rule.style.animationName || '').trim();
+              const ad = rule.style.animationDuration || '';
+              if (inReduced) {
+                if (an === 'none' || ad === '0s' || ad === '0ms') {
+                  hasReducedDisable = true;
+                }
+              } else if (an && an !== 'none') {
+                animName = an.split(',')[0].trim();
+              }
+            }
+          }
+        };
+
+        for (const sheet of doc.styleSheets) {
+          try {
+            walkRules(sheet.cssRules || [], false);
+          } catch {}
+        }
+
+        if (!hostReduced) {
+          animName = firstAnim && firstAnim !== 'none' ? firstAnim : 'none';
+        }
+
+        const kfRule = animName !== 'none' ? keyframesMap.get(animName) : null;
+        if (kfRule) {
+          for (const kf of kfRule.cssRules || []) {
+            const keys = (kf.keyText || '').split(',').map((k) => k.trim().toLowerCase());
+            if (keys.includes('from') || keys.includes('0%')) {
+              const hasOp = kf.style.getPropertyValue('opacity').trim() !== '';
+              const hasTr = kf.style.getPropertyValue('transform').trim() !== '';
+              if (hasOp && hasTr) hasFromTransformOpacity = true;
+            }
+          }
+        }
+
+        if (!wasPlaying) revealEl.classList.remove('is-playing');
+      }
+
+      const ok5 = Boolean(animName !== 'none' && hasFromTransformOpacity && hasReducedDisable);
+      results.push({
+        ok: ok5,
+        enTitle: 'Step 4 — Compositor-friendly motion and reduced-motion guard',
+        viTitle: 'Bước 4 — Chuyển động nhẹ và tôn trọng tắt chuyển động',
+        enDetail: `Active animation on .is-playing .reveal-word: ${animName}, starting keyframe sets opacity + transform: ${hasFromTransformOpacity ? 'yes' : 'no'}, prefers-reduced-motion sets animation: none: ${hasReducedDisable ? 'yes' : 'no'}.`,
+        viDetail: `Hoạt hình chạy trên .is-playing .reveal-word: ${animName === 'none' ? 'không có' : animName}, khung đầu đặt đủ opacity và transform: ${hasFromTransformOpacity ? 'có' : 'chưa'}, khối prefers-reduced-motion đặt animation: none: ${hasReducedDisable ? 'có' : 'chưa'}.`
+      });
+
+      /* 6. Short headings only (2 to 5 words) & clean body paragraphs */
+      const lCs = cs(lead);
+      const leadClean = Boolean(
+        lead &&
+        !(lCs.backgroundClip || '').includes('text') &&
+        !(lCs.webkitBackgroundClip || '').includes('text') &&
+        parseFloat(lCs.webkitTextStrokeWidth || '0') === 0 &&
+        lCs.textShadow === 'none'
+      );
+      const countWords = (el) => {
+        if (!el) return 0;
+        const sr = el.querySelector('.sr-only');
+        const txt = (sr ? sr.textContent : el.textContent).trim();
+        return txt.split(/\s+/).filter(Boolean).length;
+      };
+      const counts = [countWords(hero), countWords(strokeEl), countWords(engraveEl), countWords(revealEl)];
+      const minWords = Math.min(...counts);
+      const maxWords = Math.max(...counts);
+      const ok6 = leadClean && minWords >= 2 && maxWords <= 5;
+      results.push({
+        ok: ok6,
+        enTitle: 'Effects reserved for short headings only',
+        viTitle: 'Chỉ dùng hiệu ứng cho tiêu đề ngắn, giữ thân chữ phẳng',
+        enDetail: `Body paragraph .hero-lead clean: ${leadClean ? 'yes' : 'no'}, styled heading word counts: ${counts.join(', ')}. Keep effects off .hero-lead and keep every styled heading between 2 and 5 words.`,
+        viDetail: `Đoạn .hero-lead không dính hiệu ứng: ${leadClean ? 'đúng' : 'sai'}, số từ bốn tiêu đề: ${counts.join(', ')}. Hãy bỏ hiệu ứng khỏi đoạn thân chữ và giữ mỗi tiêu đề từ 2 đến 5 từ.`
+      });
+
+      /* 7. Caption AA contrast + 44px button hit target */
+      const nCs = cs(engraveNote);
+      const noteCr = contrastRgb(parseColor(nCs ? nCs.color : ''), parseColor(panelBgStr));
+      const btnH = btnEl ? btnEl.getBoundingClientRect().height : 0;
+      const ok7 = Boolean(engraveNote && noteCr >= 4.5 && btnEl && btnH >= 44);
+      results.push({
+        ok: ok7,
+        enTitle: 'Readable caption contrast and 44 px replay button',
+        viTitle: 'Chú thích đạt AA và nút chạy lại đủ 44 px',
+        enDetail: `Measured .panel-engrave .panel-note contrast: ${fmt(noteCr, 2)}:1 (need >= 4.50:1), .replay-btn height: ${fmt(btnH, 0)} px (need >= 44 px).`,
+        viDetail: `Đo được tương phản .panel-engrave .panel-note: ${fmt(noteCr, 2)} lần (cần từ 4,50 lần), chiều cao .replay-btn: ${fmt(btnH, 0)} px (cần từ 44 px).`
+      });
+
+      renderResults(results);
+    };
+
+    chamKhung.srcdoc = srcdoc;
+  }
+
+  UX.$('#btn-cham').addEventListener('click', chayCham);
+  UX.$('#btn-dan-mau').addEventListener('click', () => napTep('loi-giai', FALLBACK_GOOD));
+  UX.$('#btn-dan-xau').addEventListener('click', () => napTep('xau', FALLBACK_BAD));
+
+  UX.khiDoiTieng(() => {
+    veKeo();
+    if (lastBug) hienLoi(lastBug);
+    if (lastResults) chayCham();
+  });
+
+  veKeo();
+  napTep('loi-giai', FALLBACK_GOOD);
+})();
+</script>
+</body>
+</html>

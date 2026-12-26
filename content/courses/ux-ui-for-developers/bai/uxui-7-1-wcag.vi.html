@@ -1,0 +1,282 @@
+<span class="eyebrow">Chương 7 · Bài 7.1</span>
+<h2>WCAG: nguyên tắc POUR và các mức A/AA/AAA</h2>
+<p class="lead">Học xong bài này, bạn xếp được lỗi tiếp cận vào bốn nhóm POUR, đọc hiểu mã WCAG 2.2 như 1.4.3 (AA) hay 2.5.8 (AA), và giải thích vì sao AA là mục tiêu thực tế. Khả năng tiếp cận không phải lớp sơn phút chót. Nó quyết định người dùng đi hết luồng chính hay bị chặn giữa chừng.</p>
+<h3>Bắt đầu từ một thẻ giao diện hỏng</h3>
+<p>Hình dung thẻ đăng ký bản tin của đồ án. Dùng chuột trên laptop sáng thì thẻ trông gọn, nhưng cùng buổi chiều có bốn người mở lên:</p>
+<ul>
+<li>Một bạn trên xe buýt nắng gắt không đọc nổi chữ xám nhạt <code>#94a3b8</code> trên nền trắng vì tương phản chỉ 2,56:1.</li>
+<li>Một dev trật cổ tay bấm <code>Tab</code>, nhưng nút Tiếp tục là <code>&lt;div onclick&gt;</code> không nhận focus nên bàn phím bỏ qua, lại chỉ cao 20 px và đặt <code>outline: none</code>.</li>
+<li>Một khách bỏ trống email, chỉ thấy viền đỏ quanh ô không nhãn (chỉ có placeholder) nên phải tự đoán lỗi.</li>
+<li>Người dùng trình đọc màn hình (screen reader) gửi xong, thông báo "Đã lưu" tắt sau 3 giây mà không được đọc lên.</li>
+</ul>
+<p>Mỗi lỗi phá đúng một trụ cột của chuẩn <strong>WCAG (Web Content Accessibility Guidelines)</strong> do W3C ban hành.</p>
+<h3>Từ WCAG 1.0 (1999) tới 2.2 (2023)</h3>
+<p>WCAG chuyển từ danh sách HTML tĩnh sang tiêu chí theo kết quả người dùng, độc lập công nghệ nên áp dụng cho web JS, di động và PDF. Các bản 2.x tương thích ngược: đạt 2.2 AA tự động đạt 2.1 AA và 2.0 AA.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1.0 · 1999</span><span class="lz-t">Danh sách HTML</span><span class="lz-d">Bản đầu gồm 14 quy tắc HTML tĩnh, khó áp dụng cho app JS và di động.</span></div>
+<div class="lz-step"><span class="lz-k">2.0 · 2008</span><span class="lz-t">Nguyên tắc POUR</span><span class="lz-d">Bản 2.0 ra mắt POUR với 61 tiêu chí A, AA, AAA.</span></div>
+<div class="lz-step"><span class="lz-k">2.1 · 2018</span><span class="lz-t">Di động, thị lực kém</span><span class="lz-d">Bản 2.1 thêm 17 tiêu chí: cảm ứng, tương phản UI 3:1, trạng thái động, dàn một cột 320 px không cuộn ngang.</span></div>
+<div class="lz-step"><span class="lz-k">2.2 · 2023</span><span class="lz-t">Focus, nút, đăng nhập</span><span class="lz-d">Bản 2.2 thêm 9 tiêu chí (vùng bấm 24×24 px, focus không bị che, cho dán mật khẩu) và bỏ 4.1.1 Parsing.</span></div></div>
+<p>WCAG 2.2 có 86 tiêu chí hiệu lực. Mục tiêu AA gồm <strong>55 tiêu chí</strong> (31 A và 24 AA). Mã 4.1.1 Parsing bị gỡ vì công nghệ hỗ trợ đọc cây do trình duyệt dựng sẵn thay vì HTML thô; những lỗi cú pháp còn ảnh hưởng tới người dùng đã được các tiêu chí khác như 1.3.1, 4.1.2 bao phủ.</p>
+<h3>Bốn nguyên tắc POUR kèm con số</h3>
+<p>Hãy ví trang đạt POUR như nhà ga tốt: biển báo hay loa giúp cảm nhận (Perceivable), lối dốc và cửa dễ mở giúp thao tác (Operable), hướng dẫn nhất quán giúp hiểu lối đi (Understandable), còn hạ tầng đúng chuẩn khớp với xe lăn hay gậy dẫn đường (Robust). Chữ số đầu của mã WCAG đánh số bốn nhóm này từ 1 tới 4.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">1 · Perceivable (Cảm nhận)</span><span class="lz-t">Nhận ra nội dung</span><span class="lz-d">Ảnh cần <code>alt</code> (1.1.1 A). Chữ thường cần tương phản từ 4,5:1 so với nền, chữ lớn từ 3:1 (1.4.3 AA). Trang phóng chữ 200% (1.4.4 AA) và dàn lại ở 320 px không cuộn ngang (1.4.10 AA).</span></div>
+<div class="lz-layer"><span class="lz-k">2 · Operable (Thao tác)</span><span class="lz-t">Điều khiển giao diện</span><span class="lz-d">Mọi chức năng dùng được bằng bàn phím (2.1.1 A), không để focus bị kẹt trong một vùng mà bàn phím không thoát ra được (2.1.2 A). Vòng focus phải rõ (2.4.7 AA) và không bị thanh dính che (2.4.11 AA, 2.2). Vùng bấm từ 24×24 CSS px hoặc đủ khoảng cách (2.5.8 AA, 2.2).</span></div>
+<div class="lz-layer"><span class="lz-k">3 · Understandable (Hiểu)</span><span class="lz-t">Nội dung và hành vi rõ</span><span class="lz-d">Trang khai báo <code>lang</code> (3.1.1 A), không đổi ngữ cảnh khi nhận focus (3.2.1 A). Báo lỗi bằng chữ (3.3.1 A), gắn nhãn rõ cho ô nhập (3.3.2 A). Trang đăng nhập cho dán mật khẩu và không bắt người dùng phải vượt bài thử trí nhớ (3.3.8 AA, 2.2).</span></div>
+<div class="lz-layer"><span class="lz-k">4 · Robust (Vững chắc)</span><span class="lz-t">Công nghệ hỗ trợ đọc đúng</span><span class="lz-d">Phần tử điều khiển đủ tên, vai trò, trạng thái (4.1.2 A, sẵn ở HTML chuẩn). Thông báo động dùng <code>role="status"</code> để máy đọc mà không cướp focus (4.1.3 AA).</span></div></div>
+<p>Ở 1.4.3 (AA), chữ lớn từ 24 px thường hay 18,66 px đậm. Tỉ lệ tương phản (1:1 tới 21:1) giống bút chì nhạt so với mực đen trên giấy trắng ngoài nắng: chênh sáng càng rộng, mắt càng dễ đọc. Đổi <code>#94a3b8</code> sang <code>#64748b</code> trên nền trắng nâng tương phản từ 2,56:1 lên 4,76:1, vượt ngưỡng 4,5:1 AA. Xem thang màu ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">Bài 5.2</a> và <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-1-tuong-phan">Tailwind CSS 9.1</a>.</p>
+<h3>Trước và sau: HTML và CSS</h3>
+<p>So thẻ hỏng với bản sửa qua hai tệp chạy được ngay (<a href="/courses/web-foundations/learn?lessonSlug=wf-2-3-semantic-html">Web Foundations 2.3</a>, <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>). Trong bản sửa, <code>:focus-visible</code> như khung sáng màn hình TV báo nút đang chọn, còn <code>role="status"</code> như loa đọc một thông báo ngắn trong lúc bạn vẫn ngồi điền phiếu: bạn nghe được mà không phải dừng tay hay đổi chỗ.</p>
+<pre><code class="language-html">&lt;!-- Trước: lưu thành wcag-lab.html (rớt P, O, U và R) --&gt;
+&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+  &lt;style&gt;
+    .card { color: #94a3b8; background: #ffffff; max-width: 320px; }
+    .err  { border: 1px solid #dc2626; }
+    .btn  { height: 20px; width: 90px; outline: none; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="card"&gt;
+    &lt;img src="lock.png"&gt;
+    &lt;input type="email" placeholder="Email" class="err"&gt;
+    &lt;div class="btn" onclick="submitForm()"&gt;Continue&lt;/div&gt;
+    &lt;div class="toast" id="toast"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;script&gt;
+    function submitForm() {
+      document.getElementById('toast').textContent = 'Saved';
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre><code class="language-html">&lt;!-- Sau: bản đã sửa (đạt 9 phép kiểm POUR mẫu) --&gt;
+&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+  &lt;style&gt;
+    .card { color: #1e293b; background: #ffffff; max-width: 320px; }
+    .err  { border: 1px solid #b91c1c; }
+    .btn  { min-height: 44px; min-width: 90px; }
+    .btn:focus-visible { outline: 3px solid #0f6e56; outline-offset: 2px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;form class="card" id="signup" novalidate&gt;
+    &lt;img src="lock.png" alt=""&gt;
+    &lt;label for="email"&gt;Work email&lt;/label&gt;
+    &lt;input id="email" type="email" aria-describedby="email-err" aria-invalid="true" class="err"&gt;
+    &lt;p id="email-err"&gt;Error: enter a valid email address.&lt;/p&gt;
+    &lt;button type="submit" class="btn"&gt;Continue&lt;/button&gt;
+    &lt;p role="status" class="toast" id="toast"&gt;&lt;/p&gt;
+  &lt;/form&gt;
+  &lt;script&gt;
+    document.getElementById('signup').addEventListener('submit', (e) =&gt; {
+      e.preventDefault();
+      const input = document.getElementById('email');
+      const err = document.getElementById('email-err');
+      const toast = document.getElementById('toast');
+      const bad = !input.checkValidity() || !input.value.trim();
+      input.setAttribute('aria-invalid', String(bad));
+      input.classList.toggle('err', bad);
+      err.hidden = !bad;
+      toast.textContent = bad ? '' : 'Saved';
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Qua 9 phép kiểm POUR mẫu, bản Trước rớt cả 9 còn bản Sau đạt cả 9. Tương phản tăng từ 2,56:1 lên 14,63:1, chiều cao nút từ 20 px lên 44 px. Quy tắc thị giác ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Bài 7.2</a>, bàn phím và trình đọc màn hình ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-3-ban-phim-screen-reader">Bài 7.3</a>.</p>
+<h3>Các mức A, AA, AAA: vì sao AA thực tế nhất</h3>
+<p>Các mức WCAG <strong>cộng dồn</strong> như tầng nhà: đạt AA cần qua 100% A và 100% AA. Rớt một tiêu chí A kéo cả trang về Chưa đạt dù mọi mục AA đều đạt. Mức A vẫn lọt chữ mờ và mất vòng focus, còn W3C khuyên không ép AAA toàn trang vì nhiều nội dung khó thỏa hết. Hãy đạt <strong>WCAG 2.2 AA toàn sản phẩm</strong> rồi chọn lọc vài điểm AAA như nút 44×44 px.</p>
+<table>
+<thead>
+<tr><th>Mức</th><th>WCAG 2.2</th><th>Ví dụ chính</th><th>Khi nào dùng</th></tr></thead><tbody>
+<tr><td><strong>A</strong></td><td>31 tiêu chí</td><td>Alt ảnh (1.1.1), bàn phím (2.1.1), không bẫy (2.1.2), <code>lang</code> (3.1.1), vai trò/tên (4.1.2).</td><td>Chỉ nên coi đây là mức tối thiểu, dùng khi phải sửa gấp những lỗi chặn người dùng.</td></tr>
+<tr><td><strong>AA</strong></td><td>55 (A + AA)</td><td>Tương phản 4,5:1 hay 3:1 (1.4.3), phóng 200% (1.4.4), dàn lại 320 px (1.4.10), focus rõ, không bị che (2.4.7, 2.4.11), nút 24×24 px (2.5.8), trạng thái động (4.1.3).</td><td>Đây là <strong>mục tiêu mặc định</strong> cho web, SaaS, thương mại điện tử và dịch vụ công.</td></tr>
+<tr><td><strong>AAA</strong></td><td>86 (tất cả)</td><td>Tương phản 7:1 (1.4.6), vùng bấm 44×44 px (2.5.5), ngôn ngữ ký hiệu (1.2.6).</td><td>Dùng <strong>chọn lọc</strong> cho chữ dài, nút chính, sản phẩm y tế hay người cao tuổi.</td></tr></tbody></table>
+<h3>Luật tiếp cận ở các nước</h3>
+<p>Nghĩa vụ pháp lý khác nhau theo nước và thời điểm nên cần pháp chế xác nhận. Về kỹ thuật, hầu hết quy định quy chiếu WCAG 2.0, 2.1 hoặc 2.2 ở <strong>mức AA</strong>:</p>
+<table>
+<thead>
+<tr><th>Khu vực</th><th>Khung quy định</th><th>Chuẩn tham chiếu</th></tr></thead><tbody>
+<tr><td><strong>EU</strong></td><td>Đạo luật Tiếp cận châu Âu (EAA 2019/882, từ 6/2025 cho sản phẩm, dịch vụ thuộc phạm vi) và Chỉ thị Tiếp cận Web.</td><td>EN 301 549 (WCAG 2.1 AA, đang cập nhật theo 2.2).</td></tr>
+<tr><td><strong>Hoa Kỳ</strong></td><td>Mục 508 (liên bang) và ADA (Title II 2024 cho bang và địa phương, Title III trong tranh chấp thương mại).</td><td>WCAG 2.0 AA (508) và WCAG 2.1 AA (ADA Title II).</td></tr>
+<tr><td><strong>Anh</strong></td><td>Quy định Tiếp cận Cơ quan Công 2018 và Đạo luật Bình đẳng 2010.</td><td>WCAG 2.2 AA cho web và ứng dụng khối công.</td></tr>
+<tr><td><strong>Canada</strong></td><td>Accessible Canada Act (quy định sửa đổi cuối 2025, liên bang) và Ontario AODA.</td><td>CAN/ASC-EN 301 549 (2.1 AA) liên bang, Ontario AODA theo 2.0 AA.</td></tr>
+<tr><td><strong>Nhật Bản</strong></td><td>JIS X 8341-3:2016 và Luật Xoá bỏ Phân biệt đối xử với Người khuyết tật.</td><td>WCAG 2.0 AA, hướng dẫn khối công khuyến khích 2.1 và 2.2.</td></tr>
+<tr><td><strong>Việt Nam &amp; xuất khẩu</strong></td><td>Luật Người khuyết tật (2010), Thông tư 26/2020/TT-BTTTT, hợp đồng toàn cầu.</td><td>Cổng nhà nước bắt buộc WCAG 1.0, khuyến nghị 2.0 (ISO/IEC 40500) và 2.1. Hợp đồng EU, Mỹ, Anh thường ghi 2.1 hay 2.2 AA.</td></tr></tbody></table>
+<h3>Trang mô phỏng</h3>
+<div class="link-card codelab"><span class="lc-ico">🎛️</span>
+<span class="lc-body"><span class="lc-title"><a href="/tai-lieu/uxui/uxui-7-1-wcag.html?lang=vi">Mở bộ kiểm tra trực tiếp WCAG 2.2 POUR và mức A/AA/AAA</a></span>
+<span class="lc-sub">Chỉnh tương phản, cỡ chữ, chiều cao nút, ngữ nghĩa, focus và trạng thái để thấy mức WCAG 2.2 đổi ngay.</span></span></div>
+<ol>
+<li>Chọn <strong>Giao diện hỏng (Rớt A)</strong> rồi bấm <code>Tab</code> trên thẻ xem trước: nút <code>&lt;div&gt;</code> bị bỏ qua, còn tương phản chữ chỉ 2,56:1.</li>
+<li>Chuyển sang <strong>WCAG 2.2 AA (Mục tiêu)</strong> rồi kéo chiều cao nút dưới 24 px. Mã <code>2.5.8 (AA)</code> báo rớt vì nút Tiếp tục sát liên kết ngay dưới (dưới 24 px chỉ rớt khi vòng 24 px quanh nút chạm mục tiêu khác).</li>
+<li>Khi tương phản và chiều cao nút vẫn đạt AA, tắt <strong>Thẻ &lt;button&gt; chuẩn</strong> để thấy một lỗi A kéo huy hiệu từ AA về Chưa đạt.</li>
+<li>Mở <strong>Thử thách: sửa lên AA</strong> rồi vượt cả 7 tiêu chí tự động.</li>
+</ol>
+<h3>Những bẫy hay gặp</h3>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 1: "Lighthouse 100 là qua WCAG AA."</strong> Máy bắt tốt tương phản, thiếu <code>alt</code> và cú pháp ARIA (thuộc tính như <code>role</code>, <code>aria-label</code> báo vai trò và trạng thái cho công nghệ hỗ trợ), tức chỉ một phần WCAG. Máy sót <code>alt</code> vô nghĩa, thứ tự Tab sai và header dính che focus (2.4.11). Hãy luôn kết hợp kiểm bàn phím và phóng chữ 200% (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-4-kiem-a11y">Bài 7.4</a>).</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 2: Xoá vòng focus hoặc dùng div làm nút.</strong> Đặt <code>*:focus { outline: none; }</code> mà không có kiểu focus thay thế rõ ràng sẽ rớt <code>2.4.7 (AA)</code>. Thẻ <code>&lt;div onClick&gt;</code> rớt <code>2.1.1 (A)</code> và <code>4.1.2 (A)</code>. Hãy dùng <code>&lt;button&gt;</code> thật kèm <code>:focus-visible</code> (<a href="/courses/tailwind-css/learn?lessonSlug=tw-9-4-focus">Tailwind CSS 9.4</a>).</p></div>
+<div class="callout ok">
+<p><strong>🧪 Thực hành (25 phút): nâng cấp thẻ hỏng lên WCAG 2.2 AA</strong></p>
+<p>Xong bài này, bạn có <code>wcag-lab.html</code> gửi biểu mẫu bằng bàn phím mượt, qua kiểm tương phản và cây Accessibility.</p>
+<ol>
+<li>Lưu bản "Trước" thành <code>wcag-lab.html</code> rồi mở bằng Chrome hoặc Firefox.</li>
+<li>Soát 3 phút theo POUR: bấm <code>Tab</code> (O), kiểm lỗi báo bằng chữ thay vì chỉ màu (U), mở cây Accessibility (Chrome: Elements rồi ngăn Accessibility; Firefox: tab Accessibility) (R). Ở nhóm cảm nhận (P), kiểm riêng phóng chữ 200% (1.4.4) và dàn lại 320 CSS px, tức 1280 px phóng 400% (1.4.10).</li>
+<li>Không chép bản "Sau", cập nhật <code>&lt;html&gt;</code>, <code>&lt;style&gt;</code> và <code>&lt;body&gt;</code> của <code>wcag-lab.html</code> theo khung dưới đây rồi điền <code>___</code> để sửa hết các lỗi thuộc cả bốn nhóm POUR (ngôn ngữ, ảnh trang trí, tương phản, nhãn và lỗi nối ô nhập kèm <code>aria-invalid</code>, nút chuẩn có <code>:focus-visible</code>, trạng thái động khi email hợp lệ).</li>
+<li>Kiểm dấu tích AA trong bộ chọn màu DevTools rồi dán đoạn đo sau vào Console để kiểm ngôn ngữ, cỡ nút, nhãn và tràn ngang.</li>
+</ol>
+<pre><code class="language-html">&lt;!-- Điền các chỗ ___ trong wcag-lab.html --&gt;
+&lt;html lang="___"&gt;
+/* &lt;style&gt; */
+.card { color: ___; background: #ffffff; max-width: 320px; }
+.btn  { min-height: ___; min-width: 90px; }
+.btn:focus-visible { outline: ___; outline-offset: 2px; }
+&lt;!-- &lt;body&gt; --&gt;
+&lt;form class="card" id="reset-form" novalidate&gt;
+  &lt;img src="lock.png" alt="___"&gt;
+  &lt;label ___="recovery"&gt;Email khôi phục&lt;/label&gt;
+  &lt;input id="recovery" type="email" ___="recovery-err" aria-invalid="true" class="err"&gt;
+  &lt;p id="recovery-err"&gt;Lỗi: nhập đúng định dạng email.&lt;/p&gt;
+  &lt;___ type="submit" class="btn"&gt;Gửi liên kết&lt;/___&gt;
+  &lt;p role="___" class="toast" id="toast"&gt;&lt;/p&gt;
+&lt;/form&gt;
+&lt;script&gt;
+  document.getElementById('reset-form').addEventListener('submit', (e) =&gt; {
+    ___;
+    const i = document.getElementById('recovery'), err = document.getElementById('recovery-err');
+    const toast = document.getElementById('toast'), bad = !i.checkValidity() || !i.value.trim();
+    i.setAttribute('aria-invalid', String(bad)); i.classList.toggle('err', bad);
+    err.hidden = !bad; toast.textContent = ___;
+  });
+&lt;/script&gt;</code></pre>
+<pre><code class="language-js">// Dán vào Console để tự đo
+(() =&gt; {
+  const b = document.querySelector('.btn'), r = b?.getBoundingClientRect();
+  console.log({
+    lang: document.documentElement.lang || '(trống)',
+    imgAlt: document.querySelector('img')?.hasAttribute('alt'),
+    labels: document.querySelector('input[type="email"]')?.labels?.length ?? 0,
+    btn: b?.tagName, size: r ? `${Math.round(r.width)}x${Math.round(r.height)}px` : '0',
+    toastRole: document.getElementById('toast')?.getAttribute('role') || '(trống)',
+    overflowX: document.documentElement.scrollWidth &gt; window.innerWidth,
+  });
+})();</code></pre>
+<p><strong>Đạt khi:</strong> <code>Tab</code> và <code>Enter</code> gửi được biểu mẫu không tải lại trang kèm vòng focus rõ. DevTools báo tương phản từ 4,5:1, nút từ 24×24 px (tốt nhất 44×44 px). Trang không cuộn ngang ở 320 px, và ngăn Accessibility hiện nút có vai trò <code>button</code>, ô email có vai trò <code>textbox</code>, và cả hai đều có tên rõ.</p></div>
+<details><summary>Nấc 1: hỏi ngược</summary>
+<p>Ảnh ổ khóa chỉ trang trí thì máy đọc có cần đọc tên tệp không? Nếu quên chặn sự kiện gửi của <code>&lt;form&gt;</code>, trình duyệt làm gì khi nhấn <code>Enter</code>? Làm sao trình đọc màn hình biết dòng cuối vừa đổi chữ mà không cướp focus?</p>
+</details>
+<details><summary>Nấc 2: chỉ hướng</summary>
+<p>Đặt ngôn ngữ trang, để rỗng thuộc tính mô tả ảnh trang trí. Chọn chữ đậm trên nền trắng, nút đủ cao cho ngón tay và viền focus rõ. Nối nhãn với ô nhập, nối lỗi bằng mô tả ARIA, dùng nút chuẩn và gán vai trò trạng thái cho vùng thông báo. Trong JS, chặn tải lại trang và chỉ ghi tin khi email hợp lệ.</p>
+</details>
+<details><summary>Nấc 3: chỉ dòng</summary>
+<p>Điền lần lượt: <code>lang="vi"</code>, <code>color: #1e293b</code>, <code>min-height: 44px</code>, <code>outline: 3px solid #0f6e56</code>, <code>alt=""</code>, <code>for="recovery"</code>, <code>aria-describedby="recovery-err"</code>, <code>&lt;button type="submit" class="btn"&gt;Gửi liên kết&lt;/button&gt;</code>, <code>role="status"</code>. Trong hàm submit, đặt <code>e.preventDefault();</code> ở đầu và <code>toast.textContent = bad ? '' : 'Đã gửi liên kết.';</code> ở cuối.</p>
+</details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="vi"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+  &lt;style&gt;
+    .card { color: #1e293b; background: #ffffff; max-width: 320px; }
+    .err  { border: 1px solid #b91c1c; }
+    .btn  { min-height: 44px; min-width: 90px; }
+    .btn:focus-visible { outline: 3px solid #0f6e56; outline-offset: 2px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;form class="card" id="reset-form" novalidate&gt;
+    &lt;img src="lock.png" alt=""&gt;
+    &lt;label for="recovery"&gt;Email khôi phục&lt;/label&gt;
+    &lt;input id="recovery" type="email" aria-describedby="recovery-err" aria-invalid="true" class="err"&gt;
+    &lt;p id="recovery-err"&gt;Lỗi: nhập đúng định dạng email.&lt;/p&gt;
+    &lt;button type="submit" class="btn"&gt;Gửi liên kết&lt;/button&gt;
+    &lt;p role="status" class="toast" id="toast"&gt;&lt;/p&gt;
+  &lt;/form&gt;
+  &lt;script&gt;
+    document.getElementById('reset-form').addEventListener('submit', (e) =&gt; {
+      e.preventDefault();
+      const i = document.getElementById('recovery'), err = document.getElementById('recovery-err');
+      const toast = document.getElementById('toast'), bad = !i.checkValidity() || !i.value.trim();
+      i.setAttribute('aria-invalid', String(bad)); i.classList.toggle('err', bad);
+      err.hidden = !bad; toast.textContent = bad ? '' : 'Đã gửi liên kết.';
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Nhập email hợp lệ rồi bấm <strong>Gửi liên kết</strong> hoặc <code>Enter</code>: lỗi ẩn, <code>aria-invalid</code> thành <code>false</code>, và <code>role="status"</code> báo tin không tải lại trang.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> trong <code>wcag-lab.html</code>, bạn thay quy tắc <code>.btn:focus-visible</code> bằng <code>.btn:focus { outline: none; }</code> rồi tải lại trang. Gõ email hợp lệ rồi nhấn <code>Tab</code> một lần: con trỏ rời ô email nhưng nút Gửi liên kết không hiện khung sáng; nhấn <code>Enter</code> lúc này, dòng lỗi vẫn ẩn đi và "Đã gửi liên kết." vẫn hiện ra. Xem xong thì trả lại <code>:focus-visible</code>.</p>
+<details><summary>Số đo cho người tò mò</summary>
+<p>Tiêu chí hiệu lực WCAG 2.x:</p>
+<div class="out">Số tiêu chí hiệu lực của từng bản WCAG 2.x
+WCAG 2.0 (2008)  A: 25  AA: 13  AAA: 23  | Mục tiêu AA (A + AA): 38  Tổng: 61
+WCAG 2.1 (2018)  A: 30  AA: 20  AAA: 28  | Mục tiêu AA (A + AA): 50  Tổng: 78
+WCAG 2.2 (2023)  A: 31  AA: 24  AAA: 31  | Mục tiêu AA (A + AA): 55  Tổng: 86</div>
+<p>Tỉ lệ tương phản năm cặp màu thực tế:</p>
+<div class="out">Tỉ lệ tương phản theo WCAG 1.4.3 (AA) và 1.4.6 (AAA)
+Xám nhạt trên nền trắng   #94a3b8 / #ffffff   2,56:1  AA (4,5): Rớt  Chữ lớn (3,0): Rớt  AAA (7,0): Rớt
+Xám vừa trên nền trắng    #64748b / #ffffff   4,76:1  AA (4,5): Đạt  Chữ lớn (3,0): Đạt  AAA (7,0): Rớt
+Xám đậm trên nền trắng    #475569 / #ffffff   7,58:1  AA (4,5): Đạt  Chữ lớn (3,0): Đạt  AAA (7,0): Đạt
+Mực tối trên nền trắng    #1e293b / #ffffff  14,63:1  AA (4,5): Đạt  Chữ lớn (3,0): Đạt  AAA (7,0): Đạt
+Trắng trên nút xanh ngọc  #ffffff / #0f6e56   6,20:1  AA (4,5): Đạt  Chữ lớn (3,0): Đạt  AAA (7,0): Rớt</div>
+<p>Rà 9 phép kiểm POUR mẫu:</p>
+<div class="out">Trước (thẻ hỏng) | Đạt 0/9 phép kiểm mẫu
+[Rớt] P 1.1.1 (A)   ảnh có thuộc tính alt
+[Rớt] P 1.4.3 (AA)  tương phản 2,56:1 (cần từ 4,5:1)
+[Rớt] O 2.1.1 (A)   dùng nút chuẩn cho bàn phím
+[Rớt] O 2.4.7 (AA)  giữ vòng focus hiển thị
+[Rớt] O 2.5.8 (AA)  chiều cao nút 20 px (cần từ 24 px)
+[Rớt] U 3.1.1 (A)   khai báo ngôn ngữ trang
+[Rớt] U 3.3.2 (A)   có nhãn gắn rõ với ô nhập
+[Rớt] R 4.1.2 (A)   không dùng thẻ div làm nút bấm
+[Rớt] R 4.1.3 (AA)  có vùng báo trạng thái động
+
+Sau (thẻ đã sửa) | Đạt 9/9 phép kiểm mẫu
+[Đạt] P 1.1.1 (A)   ảnh có thuộc tính alt
+[Đạt] P 1.4.3 (AA)  tương phản 14,63:1 (cần từ 4,5:1)
+[Đạt] O 2.1.1 (A)   dùng nút chuẩn cho bàn phím
+[Đạt] O 2.4.7 (AA)  giữ vòng focus hiển thị
+[Đạt] O 2.5.8 (AA)  chiều cao nút 44 px (cần từ 24 px)
+[Đạt] U 3.1.1 (A)   khai báo ngôn ngữ trang
+[Đạt] U 3.3.2 (A)   có nhãn gắn rõ với ô nhập
+[Đạt] R 4.1.2 (A)   không dùng thẻ div làm nút bấm
+[Đạt] R 4.1.3 (AA)  có vùng báo trạng thái động</div>
+</details>
+<h3>Hỏi đáp khi đi làm</h3>
+<ul>
+<li><strong>"Tool nội bộ có cần WCAG?"</strong> "Nút chuẩn, nhãn rõ và tương phản từ 4,5:1 gần như không tốn thêm giờ từ đầu mà giúp nhân viên thao tác bàn phím nhanh hơn."</li>
+<li><strong>"Sao chọn AA thay vì AAA?"</strong> "WCAG 2.2 AA (55 tiêu chí) là chuẩn thực tế mà luật và design system hướng tới. Mình đạt AA toàn bộ rồi chọn lọc nút 44 px từ AAA."</li>
+<li><strong>"WCAG 2.2 có gì mới cho dev?"</strong> "Vùng bấm 24×24 CSS px (2.5.8), focus không bị che sau thanh dính (2.4.11) và cho dán mật khẩu (3.3.8)."</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng trong PR hoặc review thiết kế:</strong> <em>"We are targeting WCAG 2.2 AA here: this button needs at least a 24 by 24 pixel hit area and 4.5 to 1 contrast, and swapping the clickable div for a native button avoids a Level A keyboard failure."</em></p>
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">WCAG 2.2</span><span class="v">Chuẩn W3C (2023) gồm 86 tiêu chí hiệu lực ở ba mức A, AA, AAA.</span></div>
+<div class="kv"><span class="k">POUR</span><span class="v">Perceivable, Operable, Understandable và Robust.</span></div>
+<div class="kv"><span class="k">Success criterion</span><span class="v">Tiêu chí kiểm chứng (như 1.4.3) gắn mức A, AA hay AAA.</span></div>
+<div class="kv"><span class="k">Conformance level</span><span class="v">Mức cộng dồn: đạt AA cần qua mọi tiêu chí A và AA.</span></div>
+<div class="kv"><span class="k">Contrast ratio</span><span class="v">Tỉ lệ sáng 1:1 tới 21:1. Mức 1.4.3 AA cần 4,5:1 chữ thường, 3:1 chữ lớn.</span></div>
+<div class="kv"><span class="k">Large text</span><span class="v">Từ 24 px chữ thường hoặc 18,66 px chữ đậm theo WCAG.</span></div>
+<div class="kv"><span class="k">Target size (2.5.8)</span><span class="v">Cỡ vùng bấm tối thiểu mức AA của WCAG 2.2 là 24×24 CSS px.</span></div></div>
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>WCAG đi từ 1.0 (1999) qua 2.0 (2008), 2.1 (2018) tới 2.2 (2023) với 86 tiêu chí hiệu lực.</li>
+<li>Mọi tiêu chí thuộc POUR: Perceivable (1.x), Operable (2.x), Understandable (3.x), Robust (4.x).</li>
+<li>WCAG 2.2 AA cộng dồn 31 A và 24 AA thành 55 tiêu chí. Đạt AA toàn sản phẩm rồi chọn lọc vài điểm AAA như nút 44×44 px.</li>
+<li>Các khung luật chính (EU EAA/EN 301 549, Mỹ 508/ADA Title II, Anh, Canada ACA/AODA, Nhật JIS X 8341-3) đều quy chiếu mức AA.</li>
+</ul>
+<p><strong>Nguồn tài liệu chính thức:</strong> WCAG 2.2, WCAG 2 Overview, Web Accessibility Laws and Policies (<code>w3.org</code>), Accessibility trên MDN (<code>developer.mozilla.org</code>), Learn Accessibility (<code>web.dev</code>).</p>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y"><span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Bài 7.2: Tương phản, focus, cỡ vùng bấm và màu sắc</span><span class="lc-sub">Đi sâu vào quy tắc thị giác và vùng bấm</span></span>
+<span class="lc-cta">Bài tiếp theo</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-4-kiem-a11y"><span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Bài 7.4: Kiểm khả năng tiếp cận tự động và thủ công</span><span class="lc-sub">Kết hợp axe, Lighthouse và kiểm tay</span></span>
+<span class="lc-cta">Mở bài</span></a>

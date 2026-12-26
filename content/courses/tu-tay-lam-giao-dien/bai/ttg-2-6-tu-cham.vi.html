@@ -1,0 +1,637 @@
+<span class="eyebrow">Chương 2 · Bài 2.6</span>
+<h2>Tự chấm bằng cách chồng ảnh</h2>
+<p class="lead">Học xong bài này, bạn sẽ có một tệp HTML tự tay gõ để chồng ảnh bài làm lên mẫu, soi mép lệch, đo tỉ lệ khớp bằng Canvas và ghi điểm qua từng vòng.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-2-6-tu-cham/mau.html" target="_blank" rel="noopener">bản mẫu bàn tự chấm</a>, bấm qua các vòng rồi đoán ba câu sau và ghi lại để cuối bài so:</p>
+<ol>
+  <li>Hai khung ảnh giữ tỉ lệ ngang dọc nào, và bo góc khung ảnh nhỏ hơn ô trắng bao ngoài mấy điểm ảnh?</li>
+  <li>Mỗi nút điều khiển cao tối thiểu bao nhiêu điểm ảnh, và khi bật Soi hiệu số thì lớp ảnh trên giữ độ mờ mấy phần trăm?</li>
+  <li>Mỗi dòng phân loại bo góc mấy điểm ảnh, và thanh tiến độ ở sổ điểm dày mấy điểm ảnh?</li>
+</ol>
+
+<h3>Mổ bàn tự chấm thành bốn lớp</h3>
+<p>Cả trang gồm bốn lớp xếp nối tiếp, mỗi lớp lo một việc:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Khung chồng ảnh</span><span class="lz-d">Khoá hai ảnh vào một khung để thấy ngay phần xô lệch.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Thanh nút và hiệu số</span><span class="lz-d">Chuyển nhanh giữa chồng mờ và soi hiệu số bằng các nút dễ bấm.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Canvas và lọc nhiễu</span><span class="lz-d">So từng điểm ảnh để tô lỗi bố cục và gạt nhiễu màu nhẹ.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Phân loại và sổ điểm</span><span class="lz-d">Tách lỗi đáng sửa với lỗi bỏ qua rồi lưu điểm từng vòng.</span></div>
+</div>
+<p>Bạn tải <a href="/tai-lieu/ttg/ttg-2-6-tu-cham/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về máy, trong đó có sẵn khung HTML, biến màu sáng tối, ba ảnh mẫu và mã bắt sự kiện. Cần ôn sự kiện, bạn xem <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events" target="_blank" rel="noopener">bài DOM và sự kiện</a>.</p>
+
+<h3>Bước 1: khoá khung cùng cỡ và chồng hai ảnh</h3>
+<p>Ở tệp bắt đầu, hai ảnh xếp dọc rời nhau nên khó đo lệch. Xong bước này, hai ảnh chồng khít cùng gốc như đặt hai tờ giấy can lên bàn đèn rồi ghim bốn góc. Thuộc tính <code>inset</code> ghim gọn bốn cạnh cùng lúc.</p>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid" target="_blank" rel="noopener">Bài 3.4 (CSS Grid)</a>:</strong> dòng <code>grid-template-columns</code> ghép <code>minmax</code> với <code>min</code> để cột tự co trên điện thoại, và đã được điền sẵn bên dưới.</p></div>
+<p><img src="/tai-lieu/ttg/ttg-2-6-tu-cham/buoc-1.webp" width="1120" height="960" loading="lazy" alt="Khung bên trái đã chồng mờ hai ảnh chụp cùng tỉ lệ lên nhau, khung Canvas bên phải vẫn còn trống"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút dưới dòng chú thích trong thẻ <code>style</code>. Bạn khoá tỉ lệ và góc cong <code>.overlay-frame</code> bằng <code>aspect-ratio</code> và <code>border-radius</code>, chồng hai ảnh <code>.shot</code> bằng <code>position</code>, <code>inset</code> và <code>object-fit</code>, rồi hạ <code>opacity</code> của ảnh trên.</p>
+<pre><code>.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.overlay-frame {
+  position: relative;
+  aspect-ratio: ___;
+  overflow: hidden;
+  border-radius: ___;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.shot {
+  position: ___;
+  inset: ___;
+  width: 100%;
+  height: 100%;
+  object-fit: ___;
+  display: block;
+}
+
+.shot-mine {
+  opacity: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> hai ảnh chồng khít bên trái, lộ bóng kép ở đáy ảnh bìa và nút Học tiếp.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Muốn hai ảnh chồng cùng gốc mà không méo, ảnh cần định vị và vừa khung thế nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Xem cỡ gốc của ảnh chụp để chọn tỉ lệ khung, bo góc gọn hơn ô trắng ngoài, ghim ảnh sát bốn mép không cắt hình và hạ độ đục ảnh trên.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>16 / 9</code>, <code>10px</code>, <code>absolute</code>, <code>0</code>, <code>contain</code> và <code>0.5</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.overlay-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.shot-mine {
+  opacity: 0.5;
+}</code></pre><p>Khoá chung tỉ lệ với <code>object-fit: contain</code> để mọi vệt bóng kép đều là lỗi thật.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>aspect-ratio</code> sang <code>4 / 3</code>. Khung cao thêm một phần ba (từ khoảng 281 lên 374 px), lộ hai dải xám rất nhạt trên dưới. Xem xong bạn trả lại tỉ lệ cũ.</p>
+
+<h3>Bước 2: bật chế độ soi hiệu số và dựng thanh nút</h3>
+<p>Chồng mờ dễ che mất những cú trượt vài điểm ảnh. Xong bước này, chế độ hiệu số trừ màu hai ảnh: vùng khớp thành đen tuyền, chỉ mép lệch sáng lên như nét phấn trên bảng đen, còn thanh nút phía trên cao thoáng và rõ nút đang chọn.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-6-tu-cham/buoc-2.webp" width="1120" height="930" loading="lazy" alt="Thanh nút phía trên đã dàn hàng rõ với nút đang chọn màu xanh đậm, khung chồng bên trái chuyển sang nền đen làm sáng rõ các mép bị lệch"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Bạn đặt <code>opacity</code> và <code>mix-blend-mode</code> trên <code>.overlay-frame.is-diff .shot-mine</code>, chọn <code>min-height</code> cho <code>.btn</code>, rồi tô nút đang bật bằng <code>background</code>, <code>border-color</code> và <code>color</code>.</p>
+<pre><code>.overlay-frame.is-diff .shot-mine {
+  opacity: ___;
+  mix-blend-mode: ___;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.btn {
+  min-height: ___;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+}
+
+.btn[aria-pressed="true"] {
+  background: ___;
+  border-color: ___;
+  color: ___;
+  font-weight: 600;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> vùng khớp ở khung trái chuyển sang đen tuyền làm nổi đường lệch sáng, còn nút Vòng 1 và Soi hiệu số có nền xanh đậm.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Muốn hiệu hai màu giống nhau bằng 0 thì lớp trên phải góp bao nhiêu phần màu của nó?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nghĩ tới độ đậm lớp trên khi trừ màu, chọn chế độ trừ màu, đặt nút đủ cao cho ngón tay và tô nút đang bật bằng biến màu nhấn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>1</code>, <code>difference</code>, <code>44px</code>, <code>var(--accent)</code> và <code>var(--on-accent)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>.overlay-frame.is-diff .shot-mine {
+  opacity: 1;
+  mix-blend-mode: difference;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+}
+
+.btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}</code></pre><p>Chế độ hoà trộn hiệu số (tiếng Anh gọi là difference blend mode) ở độ mờ bằng 1 trừ hai điểm giống nhau đúng bằng 0 nên hoá đen sạch, còn nút cao 44 px dễ bấm trên mọi thiết bị.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> hạ <code>opacity</code> xuống <code>0.5</code>. Nền đen lập tức hoá xám đục, che mờ các vệt lệch mảnh. Xem xong bạn trả lại mức cũ.</p>
+
+<h3>Bước 3: viết công cụ so điểm ảnh bằng Canvas</h3>
+<p>Mắt thấy chỗ lệch nhưng bạn chưa có tỉ lệ khớp. Xong bước này, khung phải khớp cỡ khung trái, còn hàm Canvas vẽ hai ảnh lên hai bảng nháp rồi kiểm từng ô như soi trên giấy kẻ ô.</p>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 7.1:</strong> tuỳ chọn <code>willReadFrequently: true</code> gợi ý trình duyệt đọc điểm ảnh Canvas nhanh hơn, và dòng này đã điền sẵn bên dưới.</p></div>
+<p><img src="/tai-lieu/ttg/ttg-2-6-tu-cham/buoc-3.webp" width="1120" height="920" loading="lazy" alt="Khung Canvas bên phải đã khớp cỡ với khung trái và tô đỏ toàn bộ mặt thẻ kèm các vùng bị lệch do chưa lọc nhiễu"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Dán CSS của <code>.diff-frame</code> dưới Bước 2 trong <code>style</code> với <code>aspect-ratio</code> và <code>border-radius</code> khớp khung trái, rồi xuống cuối thẻ <code>script</code> hoàn thiện <code>compareToCanvas</code>: vẽ ảnh lên bảng nháp, đọc mảng điểm ảnh, nhảy theo số kênh mỗi điểm ảnh, lấy độ lớn hiệu từng kênh, so ngưỡng rồi ghi kết quả lên Canvas.</p>
+<pre><code>.diff-frame {
+  aspect-ratio: ___;
+  overflow: hidden;
+  border-radius: ___;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+#diffCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}</code></pre>
+<pre><code>function compareToCanvas(refImg, mineImg, tolerance) {
+  const w = diffCanvas.width;
+  const h = diffCanvas.height;
+  const bufA = document.createElement('canvas');
+  const bufB = document.createElement('canvas');
+  bufA.width = bufB.width = w;
+  bufA.height = bufB.height = h;
+
+  const ctxA = bufA.getContext('2d', { willReadFrequently: true });
+  const ctxB = bufB.getContext('2d', { willReadFrequently: true });
+  ctxA.___(refImg, 0, 0, w, h);
+  ctxB.___(mineImg, 0, 0, w, h);
+
+  const a = ctxA.___(0, 0, w, h).data;
+  const b = ctxB.___(0, 0, w, h).data;
+  const out = diffCtx.createImageData(w, h);
+  let changed = 0;
+
+  for (let i = 0; i &lt; a.length; i += ___) {
+    const delta = Math.max(
+      Math.___(a[i] - b[i]),
+      Math.___(a[i + 1] - b[i + 1]),
+      Math.___(a[i + 2] - b[i + 2])
+    );
+    if (delta &gt; ___) {
+      changed++;
+      out.data[i] = 217;
+      out.data[i + 1] = 72;
+      out.data[i + 2] = 38;
+      out.data[i + 3] = 255;
+    } else {
+      const gray = Math.round(a[i] * 0.299 + a[i + 1] * 0.587 + a[i + 2] * 0.114);
+      out.data[i] = gray;
+      out.data[i + 1] = gray;
+      out.data[i + 2] = gray;
+      out.data[i + 3] = 68;
+    }
+  }
+
+  diffCtx.___(out, 0, 0);
+  const total = w * h;
+  return { matchPct: ((total - changed) / total) * 100, changed, total };
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> khung phải vẽ bản đồ đỏ cam kèm tỉ lệ khớp bên dưới; cả mặt thẻ trắng cũng bị tô đỏ dù thẻ không dịch chuyển, dẫn sang Bước 4.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Một điểm ảnh Canvas gồm những kênh màu nào, và khi so hai kênh ta cần dấu âm dương hay chỉ cần độ lớn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Mượn tỉ lệ và góc khung chồng. Trong JS, dùng ba phương thức Canvas để vẽ ảnh, đọc mảng và ghi lại; mỗi điểm ảnh lưu đỏ, lục, lam cùng độ trong suốt, lấy trị tuyệt đối hiệu từng kênh rồi so với tham số ngưỡng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>16 / 9</code>, <code>10px</code>, <code>drawImage</code>, <code>getImageData</code>, <code>4</code>, <code>abs</code>, <code>tolerance</code> và <code>putImageData</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>.diff-frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+#diffCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}</code></pre><pre><code>function compareToCanvas(refImg, mineImg, tolerance) {
+  const w = diffCanvas.width;
+  const h = diffCanvas.height;
+  const bufA = document.createElement('canvas');
+  const bufB = document.createElement('canvas');
+  bufA.width = bufB.width = w;
+  bufA.height = bufB.height = h;
+
+  const ctxA = bufA.getContext('2d', { willReadFrequently: true });
+  const ctxB = bufB.getContext('2d', { willReadFrequently: true });
+  ctxA.drawImage(refImg, 0, 0, w, h);
+  ctxB.drawImage(mineImg, 0, 0, w, h);
+
+  const a = ctxA.getImageData(0, 0, w, h).data;
+  const b = ctxB.getImageData(0, 0, w, h).data;
+  const out = diffCtx.createImageData(w, h);
+  let changed = 0;
+
+  for (let i = 0; i &lt; a.length; i += 4) {
+    const delta = Math.max(
+      Math.abs(a[i] - b[i]),
+      Math.abs(a[i + 1] - b[i + 1]),
+      Math.abs(a[i + 2] - b[i + 2])
+    );
+    if (delta &gt; tolerance) {
+      changed++;
+      out.data[i] = 217;
+      out.data[i + 1] = 72;
+      out.data[i + 2] = 38;
+      out.data[i + 3] = 255;
+    } else {
+      const gray = Math.round(a[i] * 0.299 + a[i + 1] * 0.587 + a[i + 2] * 0.114);
+      out.data[i] = gray;
+      out.data[i + 1] = gray;
+      out.data[i + 2] = gray;
+      out.data[i + 3] = 68;
+    }
+  }
+
+  diffCtx.putImageData(out, 0, 0);
+  const total = w * h;
+  return { matchPct: ((total - changed) / total) * 100, changed, total };
+}</code></pre><p>Hàm <code>drawImage</code> vẽ ảnh lên bảng nháp, <code>getImageData</code> đọc mảng bốn kênh RGBA nên vòng lặp nhảy 4 bước mỗi lượt, còn <code>putImageData</code> ghi bản đồ kết quả lên khung phải.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>i += 4</code> thành <code>i += 1</code>. Mảng đỏ cam gần như mất, bản đồ chỉ còn xám trắng vì mọi kênh bị ghi đè cùng một số, còn tỉ lệ khớp Vòng 1 tụt xuống số âm. Xem xong bạn trả lại <code>i += 4</code>.</p>
+
+<h3>Bước 4: lọc nhiễu nhỏ và tách lỗi đáng sửa với lỗi bỏ qua</h3>
+<p>Ở Bước 3, chênh vài nấc màu nền cũng bị tô đỏ, giống trừ điểm bài viết chỉ vì giấy hơi ngả kem. Xong bước này, ngưỡng lọc gạt được sắc nền chênh nhẹ và một phần viền chữ rất nhạt (viền chữ lệch mạnh vẫn bị tô), còn bảng dưới tách rõ nhãn Đáng sửa với Bỏ qua.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-6-tu-cham/buoc-4.webp" width="1120" height="1000" loading="lazy" alt="Bản đồ Canvas đã sạch mảng đỏ trên nền thẻ, chỉ giữ đỏ cam ở chỗ ảnh bìa và nút bị lệch, bên dưới hiện rõ nhãn Đáng sửa và Bỏ qua"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Dán CSS dưới Bước 3 trong <code>style</code> để đặt <code>border-radius</code> cho <code>.triage-item</code> và chọn <code>background</code> và <code>color</code> cho hai nhãn. Sau đó dán JS dưới <code>compareToCanvas</code> trong <code>script</code>: đổi chuỗi thanh kéo sang số nguyên hệ mười, điền số dự phòng cạnh <code>Number.isNaN</code> (kiểm không phải số), rồi ở <code>formatSummary</code> đọc trường tỉ lệ khớp từ <code>res</code> và so <code>tol</code> với <code>0</code>.</p>
+<pre><code>.triage-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.triage-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: ___;
+  background: var(--surface-2);
+  font-size: 14px;
+}
+
+.badge {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  line-height: 1.5;
+}
+
+.badge-fix {
+  background: ___;
+  color: ___;
+}
+
+.badge-skip {
+  background: ___;
+  color: ___;
+}</code></pre>
+<pre><code>function getTolerance() {
+  const v = ___(tolInput.value, 10);
+  return Number.isNaN(v) ? ___ : v;
+}
+
+function formatSummary(res, tol) {
+  const pct = res.___.toFixed(1).replace('.', ',');
+  const px = res.changed.toLocaleString('vi-VN');
+  return tol ___ 0
+    ? `Khớp ${pct}% · ${px} điểm ảnh lệch (đã lọc nhiễu)`
+    : `Khớp ${pct}% · ${px} điểm ảnh lệch (chưa lọc nhiễu)`;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> mảng đỏ phủ mặt thẻ trắng biến mất khỏi Canvas, chỉ còn dải đỏ cam ở chỗ bìa và nút lệch, còn hai nhãn tách hẳn thành đỏ đất và xanh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao ta kiểm <code>Number.isNaN(v)</code> thay vì dùng toán tử hoặc khi kéo thanh trượt về đúng số không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Bo góc mục con nhỏ hơn ô trắng ngoài và tách màu hai nhãn. Trong JS, đổi chuỗi sang số nguyên hệ mười kèm số dự phòng làm lưới an toàn (mức đặt sẵn nằm ở thuộc tính <code>value</code> trong HTML); ở <code>formatSummary</code>, xem tên trường tỉ lệ khớp mà hàm Bước 3 trả về rồi kiểm xem <code>tol</code> có dương không.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>8px</code>, <code>var(--warn-bg)</code> với <code>var(--warn)</code>, <code>var(--ok-bg)</code> với <code>var(--accent)</code>, <code>parseInt</code>, <code>24</code>, <code>matchPct</code> và <code>&gt;</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>.triage-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.triage-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 14px;
+}
+
+.badge {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  line-height: 1.5;
+}
+
+.badge-fix {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.badge-skip {
+  background: var(--ok-bg);
+  color: var(--accent);
+}</code></pre><pre><code>function getTolerance() {
+  const v = parseInt(tolInput.value, 10);
+  return Number.isNaN(v) ? 24 : v;
+}
+
+function formatSummary(res, tol) {
+  const pct = res.matchPct.toFixed(1).replace('.', ',');
+  const px = res.changed.toLocaleString('vi-VN');
+  return tol &gt; 0
+    ? `Khớp ${pct}% · ${px} điểm ảnh lệch (đã lọc nhiễu)`
+    : `Khớp ${pct}% · ${px} điểm ảnh lệch (chưa lọc nhiễu)`;
+}</code></pre><p>Mức đặt sẵn đến từ thuộc tính <code>value="24"</code> trong HTML; nhánh <code>Number.isNaN</code> chỉ là lưới an toàn và cho phép kéo ngưỡng về 0 mà không nhảy ngược lại 24 như khi dùng toán tử <code>||</code>.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> kéo thanh Lọc nhiễu về <code>0</code> rồi chọn Vòng 3. Dù bố cục đã khớp, mặt thẻ vẫn rực đỏ vì chênh nhẹ vài nấc màu nền. Kéo lại về mức giữa là sạch ngay.</p>
+
+<h3>Bước 5: hoàn thiện sổ điểm qua từng vòng</h3>
+<p>Sửa xong mà không ghi điểm thì lần sau bạn dễ lặp lại lỗi cũ. Xong bước này, góc phải thành sổ điểm gọn như bảng thành tích chạy bộ với chữ số đều rộng (tiếng Anh gọi là tabular numerals) và nút lưu vòng mới.</p>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid" target="_blank" rel="noopener">Bài 3.4 (CSS Grid)</a>:</strong> <code>1fr auto</code> cho cột tên lấy phần còn lại, còn <code>1 / -1</code> trải rãnh từ đường lưới đầu tới cuối, cả hai đều đã điền sẵn.</p></div>
+<p><img src="/tai-lieu/ttg/ttg-2-6-tu-cham/buoc-5.webp" width="1120" height="1000" loading="lazy" alt="Sổ điểm qua từng vòng đã hoàn chỉnh với ba hàng thẳng tắp, cột phần trăm thẳng hàng và thanh tiến độ xanh tăng dần cùng nút lưu vòng mới"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Dán CSS dưới Bước 4 trong <code>style</code> để căn <code>.round-score</code> bằng <code>font-variant-numeric</code> và <code>text-align</code>, đặt <code>height</code> cho <code>.round-bar</code> và <code>display</code> cho <code>.round-fill</code>. Rồi dán <code>appendRoundRow</code> dưới <code>formatSummary</code> trong <code>script</code> để tạo thẻ mới, gán tên lớp, đặt bề rộng phần tô và nối phần tử con vào rãnh và danh sách.</p>
+<pre><code>.round-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.round-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 12px;
+  align-items: center;
+}
+
+.round-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.round-score {
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: ___;
+  text-align: ___;
+  color: var(--accent);
+}
+
+.round-bar {
+  grid-column: 1 / -1;
+  display: block;
+  height: ___;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.round-fill {
+  display: ___;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.save-btn {
+  width: 100%;
+}</code></pre>
+<pre><code>function appendRoundRow(matchPct) {
+  const n = roundList.children.length + 1;
+  const pct = Math.max(0, Math.min(100, matchPct));
+  const li = document.___('li');
+  li.___ = 'round-row';
+  const name = document.___('span');
+  name.___ = 'round-name';
+  name.textContent = `Vòng ${n} · Bản vừa chấm`;
+  const score = document.___('span');
+  score.___ = 'round-score';
+  score.textContent = `${pct.toFixed(1).replace('.', ',')}%`;
+  const bar = document.___('span');
+  bar.___ = 'round-bar';
+  const fill = document.___('span');
+  fill.___ = 'round-fill';
+  ___ = `${pct.toFixed(1)}%`;
+  bar.___(fill);
+  li.append(name, score, bar);
+  roundList.___(li);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> ba số phần trăm thẳng hàng mép phải, thanh xanh dài dần trên rãnh nền và bấm Lưu sẽ thêm Vòng 4.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao thẻ <code>span</code> tô xanh không nhận bề rộng nếu giữ kiểu hiển thị mặc định?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Căn chữ số đều rộng về một mép, đặt rãnh vừa đủ nhìn và đổi kiểu hiển thị của phần tô. Trong JS, gọi hàm tạo thẻ từ <code>document</code>, gán thuộc tính tên lớp, đặt bề rộng nội tuyến cho <code>fill</code> rồi nối nút con vào cuối rãnh và danh sách.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>tabular-nums</code>, <code>right</code>, <code>7px</code>, <code>block</code>, <code>createElement</code>, <code>className</code>, <code>fill.style.width</code> và <code>appendChild</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>.round-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.round-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 12px;
+  align-items: center;
+}
+
+.round-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.round-score {
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--accent);
+}
+
+.round-bar {
+  grid-column: 1 / -1;
+  display: block;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.round-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.save-btn {
+  width: 100%;
+}</code></pre><pre><code>function appendRoundRow(matchPct) {
+  const n = roundList.children.length + 1;
+  const pct = Math.max(0, Math.min(100, matchPct));
+  const li = document.createElement('li');
+  li.className = 'round-row';
+  const name = document.createElement('span');
+  name.className = 'round-name';
+  name.textContent = `Vòng ${n} · Bản vừa chấm`;
+  const score = document.createElement('span');
+  score.className = 'round-score';
+  score.textContent = `${pct.toFixed(1).replace('.', ',')}%`;
+  const bar = document.createElement('span');
+  bar.className = 'round-bar';
+  const fill = document.createElement('span');
+  fill.className = 'round-fill';
+  fill.style.width = `${pct.toFixed(1)}%`;
+  bar.appendChild(fill);
+  li.append(name, score, bar);
+  roundList.appendChild(li);
+}</code></pre><p>Dùng <code>createElement</code> và <code>textContent</code> giữ mã sạch và an toàn, còn sổ điểm cho thấy rõ tiến bộ qua từng lượt sửa.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>display</code> của <code>.round-fill</code> thành <code>inline</code>, phần tô xanh biến mất vì thẻ <code>span</code> bỏ qua bề rộng. Xem xong bạn trả lại <code>block</code>.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Trang mô phỏng: kéo thử, tìm lỗi và tự chấm</span><span class="lc-sub">Kéo ngưỡng lọc và đổi vòng để xem bản đồ lệch đổi, kèm thanh chỉnh độ mờ, bo góc và cỡ nút.</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-2-6-tu-cham.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Giờ bạn đối chiếu ba câu đoán đầu bài nhé. Câu 1: khung khoá tỉ lệ 16 / 9, bo góc 10 px nhỏ hơn ô trắng ngoài 14 px đúng 4 px. Câu 2: nút cao tối thiểu 44 px, và chế độ Soi hiệu số giữ độ mờ 100% (<code>opacity: 1</code>). Câu 3: mỗi dòng phân loại bo góc 8 px, còn thanh điểm dày 7 px.</p>
+<table>
+  <thead><tr><th>Phần</th><th>Số đo</th><th>Vì sao chọn số đó</th></tr></thead>
+  <tbody>
+    <tr><td>Khung ảnh và Canvas</td><td><code>16 / 9</code>, <code>640 × 360</code></td><td>Khớp ảnh chụp phổ biến và đủ nhẹ để so điểm ảnh tức thì.</td></tr>
+    <tr><td>Bo góc vỏ, khung, mục</td><td><code>14px</code>, <code>10px</code>, <code>8px</code></td><td>Khung cách mép vỏ 17 px, xa hơn bán kính 14 px nên không đồng tâm; hạ dần 10 và 8 px là lựa chọn theo mắt.</td></tr>
+    <tr><td>Soi hiệu số</td><td><code>opacity: 1</code>, <code>difference</code></td><td>Điểm khớp trừ nhau thành đen tuyền để lộ rõ mép lệch.</td></tr>
+    <tr><td>Ngưỡng lọc nhiễu</td><td><code>24 / 255</code></td><td>Gạt sắc nền chênh nhẹ và một phần viền chữ rất nhạt; viền chữ lệch mạnh vẫn bị tô.</td></tr>
+    <tr><td>Nút và thanh điểm</td><td><code>44px</code> nút, <code>7px</code> thanh</td><td>Nút dễ bấm trên điện thoại, thanh đủ dày để so các vòng.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Khung chụp 640 x 360 chứa 230 400 điểm ảnh, tức 921 600 byte trong mảng RGBA.
+Ảnh bìa rộng 404 px thấp đi 20 px làm lệch một dải 8 080 điểm ảnh, chiếm 3,51% khung.
+Một viền khử răng cưa dày 1 px quanh nút 132 x 36 px chỉ gồm 336 điểm ảnh, chiếm 0,15% khung.
+Nền thẻ #fafaf7 so với #ffffff chỉ lệch 8 trên 255 ở kênh xanh dương, nên bị lọc sạch ở ngưỡng 24.
+Chữ chính trên nền thẻ sáng (#1b211e trên #ffffff): 16,37 lần, đạt mức AA.
+Chữ phụ trên nền thẻ sáng (#525c56 trên #ffffff): 6,94 lần, đạt mức AA.
+Chữ nút đang chọn ở nền sáng (#ffffff trên #0f6e56): 6,20 lần, đạt mức AA.
+Nhãn Đáng sửa ở nền sáng (#a6371b trên #fbeae4): 5,65 lần, đạt mức AA.
+Chữ chính trên nền thẻ tối (#eaedea trên #1b2124): 13,80 lần, đạt mức AA.
+Chữ phụ trên nền thẻ tối (#a2aca6 trên #1b2124): 6,97 lần, đạt mức AA.
+Chữ nút đang chọn ở nền tối (#10241d trên #6fd0ae): 8,75 lần, đạt mức AA.
+Nhãn Đáng sửa ở nền tối (#f49981 trên #3f231b): 6,62 lần, đạt mức AA.</div></details>
+
+<p>Để chấm bài thật, bạn chụp mẫu và bài làm ở cùng độ rộng (như 1280 px) tại mức phóng 100% bằng DevTools, rồi nạp qua <strong>Chọn ảnh mẫu</strong> và <strong>Chọn ảnh bài làm</strong>. Canvas sẽ đưa cả hai về cỡ 640 × 360 để so.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chụp hai ảnh ở khác độ rộng hoặc mức phóng.</strong> Mọi khối sẽ lệch dần về mép phải và đáy. Bạn hãy khoá đúng một độ rộng ở 100% trước khi chụp như Bài 0.1.</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đuổi theo 100% điểm ảnh trùng khít.</strong> Khử răng cưa chữ luôn khác giữa hai máy, nên bạn giữ ngưỡng quanh 24, bỏ qua viền chữ còn sót và dừng khi bố cục đã khớp; kiểm ảnh tự động sẽ học ở Bài 10.5.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-2-6-tu-cham/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> (hoặc mục 2 trang mô phỏng) và tìm đủ 7 lỗi trong 5 phút trước khi xem đáp án.</p>
+<details><summary>Mở khi đã tự tìm: đáp án 7 lỗi</summary><ol>
+  <li>Khung chồng bỏ tỉ lệ, kéo méo bằng <code>object-fit: fill</code> và để <code>opacity</code> 0,45 làm nền khớp thành xám.</li>
+  <li>Nút cao 26 px, chật chội và nút đang chọn khó tách khỏi nút thường.</li>
+  <li>Canvas chạy ngưỡng 0 làm nhiễu phủ đỏ mặt thẻ, kèm bóng dày và góc lệch khung trái.</li>
+  <li>Dòng đọc điểm quá nhạt dưới chuẩn AA và sát mép khung.</li>
+  <li>Thẻ phân loại đổ bóng dày nặng nề và hai nhãn Đáng sửa, Bỏ qua trùng màu xám.</li>
+  <li>Số điểm nằm nối sau tên vòng dài ngắn khác nhau nên không thành cột, lại thiếu <code>tabular-nums</code>, còn thanh điểm quá mảnh không có rãnh.</li>
+  <li>Nút lưu vòng tắt vòng focus, màu đỏ viền xanh chọi bảng màu và sát danh sách trên.</li>
+</ol></details>
+
+<h3>Tự chấm bài của bạn</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-2-6-tu-cham.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a>, dán tệp HTML vào mục 3 để máy đo 8 tiêu chí và chồng lên mẫu. Đạt hết rồi bạn mới mở <a href="/tai-lieu/ttg/ttg-2-6-tu-cham/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a> để so chú thích.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành chính (35 phút, không dùng AI) — biến bàn tự chấm thành của bạn</strong></p>
+  <p>Giữ nguyên các tên máy chấm đọc (<code>.panel</code>, <code>.overlay-frame</code>, <code>.is-diff</code>, <code>#imgRef</code>, <code>#imgMine</code>, <code>.shot-mine</code>, <code>.controls .btn</code>, <code>aria-pressed</code>, <code>.diff-frame</code>, <code>#diffCanvas</code>, <code>.badge-fix</code>, <code>.badge-skip</code>, <code>.triage-item</code>, <code>.round-score</code>, <code>.round-bar</code>, <code>.round-fill</code>, <code>#diffSummary</code>, <code>compareToCanvas</code>, <code>getTolerance</code>, <code>formatSummary</code>, <code>appendRoundRow</code>), rồi đổi ít nhất ba quyết định mà vẫn đạt 8/8:</p>
+  <ul>
+    <li>Đổi <code>--accent</code> (như <code>#1d4ed8</code>) và màu tô lệch Canvas, giữ tương phản từ 4,5 lần trở lên.</li>
+    <li>Đổi bo góc: thử <code>.panel</code> <code>16px</code>, hai khung ảnh <code>12px</code>, <code>.triage-item</code> <code>10px</code>, hoặc số của riêng bạn trong giới hạn: hai khung lớn hơn <code>0px</code> và chênh tối đa <code>2px</code>, <code>.triage-item</code> lớn hơn <code>0px</code> và nhỏ hơn <code>.panel</code>.</li>
+    <li>Đổi nút từ <code>44px</code> trở lên (thử <code>48px</code>) và thanh điểm từ <code>5px</code> tới <code>14px</code> (thử <code>10px</code>).</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> tệp đạt 8/8 tiêu chí, không tràn ngang ở 390 px và có đủ ba dòng nhật ký bên dưới.</p>
+  <p>Viết <strong>nhật ký thiết kế</strong> gồm ba dòng:</p>
+  <ol>
+    <li>Bạn chọn đổi những gì?</li>
+    <li>Vì sao bạn chọn vậy?</li>
+    <li>Bạn đã thử và bỏ gì?</li>
+  </ol>
+  <p><em>Ví dụ:</em> (1) Mình đổi màu nhấn sang xanh lam đậm, nút 48 px và thanh điểm 10 px. (2) Theo mắt mình, xanh lam tách rõ màu lỗi đỏ cam, còn nút cao dễ bấm hơn. (3) Mình thử bo khung ảnh 16 px bằng ô trắng ngoài nhưng thấy tròn quá so với ảnh chụp nên hạ xuống 12 px.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi thật:</strong> "Làm sao bạn kiểm tra giao diện tự code đã khớp thiết kế chưa?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Trước đây mình đặt hai cửa sổ cạnh nhau nên hay sót lỗi lệch nhỏ. Giờ mình chụp cùng độ rộng ở mức phóng 100%, chồng bằng <code>mix-blend-mode: difference</code> rồi đo tỉ lệ khớp bằng Canvas. Mình đặt ngưỡng 24 trên 255 để gạt nhiễu màu nhẹ, bỏ qua viền chữ còn sót để sửa bố cục rồi ghi điểm từng vòng."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I capture both screens at the same width and 100 percent zoom, overlay them with CSS difference blending, and run a Canvas pixel-diff check with a tolerance around 24 out of 255 to focus on layout shifts."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">mix-blend-mode: difference</span><span class="v">trừ màu hai lớp, điểm giống nhau thành đen.</span></div>
+  <div class="kv"><span class="k">getImageData</span><span class="v">hàm Canvas trả về mảng phẳng bốn byte RGBA mỗi điểm ảnh.</span></div>
+  <div class="kv"><span class="k">tolerance threshold</span><span class="v">ngưỡng bỏ qua sai lệch màu nhỏ.</span></div>
+  <div class="kv"><span class="k">tabular-nums</span><span class="v">chữ số đều rộng giúp cột phần trăm thẳng hàng.</span></div>
+  <div class="kv"><span class="k">aspect-ratio</span><span class="v">thuộc tính CSS khoá tỉ lệ rộng trên cao của khung.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Chụp cùng độ rộng khung nhìn và khoá một tỉ lệ giúp chồng ảnh chính xác.</li>
+  <li><code>mix-blend-mode: difference</code> ở <code>opacity: 1</code> biến vùng khớp thành đen và làm lộ mép lệch.</li>
+  <li>Vòng lặp RGBA trên Canvas kèm ngưỡng 24 trên 255 giúp sửa đúng bố cục và ghi điểm qua từng vòng.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/getImageData" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: CanvasRenderingContext2D.getImageData()</span><span class="lc-sub">Tài liệu chính thức về đọc mảng RGBA trên developer.mozilla.org</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/mix-blend-mode" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: mix-blend-mode</span><span class="lc-sub">Tài liệu chính thức về chế độ hoà trộn lớp CSS trên developer.mozilla.org</span></span>
+</a>

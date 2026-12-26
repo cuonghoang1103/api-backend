@@ -1,0 +1,319 @@
+<span class="eyebrow">Mục 0 · Bài 0.2</span>
+<h2>Tập nhìn: mổ năm trang web</h2>
+<p class="lead">Học xong bài này, bạn có một cuốn sổ mổ giao diện tự đo từ năm trang web mẫu, đọc ra bước thang khoảng cách và giải thích vì sao trang dễ chịu.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-0-2-tap-nhin/mau.html" target="_blank" rel="noopener">năm trang web mẫu</a> và nhìn bằng mắt hai phút, khoan mở DevTools. Ghi ba câu đoán ra giấy, cuối bài mình mới so.</p>
+<ol>
+<li>Ở Nhật báo Sông Hồng, tiêu đề chính và chữ thân bài cỡ mấy pixel?</li>
+<li>Đệm quanh khung và khe hai cột của trang báo là mấy pixel, cùng chia hết cho bước mấy?</li>
+<li>Ở Tiệm rang Đồi Chè, thẻ món bo góc mấy pixel và quán chạy theo bước thang nào?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Bạn có thể đọc cả năm trang mẫu qua ba lớp:</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Chữ và độ đậm</span><span class="lz-d">Cỡ chữ và độ đậm báo cho mắt biết dòng nào cần đọc trước.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Khoảng trống và nhịp</span><span class="lz-d">Đệm trong và khe giữa các khối chạy theo một bước thang chung.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Bề mặt và màu nhấn</span><span class="lz-d">Nền, bo góc, bóng đổ và màu nhấn định hình tính cách trang.</span></div>
+</div>
+<p>Lưu <a href="/tai-lieu/ttg/ttg-0-2-tap-nhin/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về máy, phần CSS đã sẵn để bạn tập trung đo. Quên đệm và lề thì xem <a href="/courses/web-foundations/learn?lessonSlug=wf-3-2-box-model">Mô hình hộp</a>.</p>
+
+<h3>Bước 1: Mổ trang báo đầu tiên bằng sáu chỉ số</h3>
+<p>Đoán trước rồi đo giống như nhấc món đồ ước cân trước khi đặt lên cân: chính cú lệch vài pixel dạy mắt nhớ lâu. Xong bước này, bạn điền đủ bảng sáu chỉ số cho Nhật báo Sông Hồng.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-2-tap-nhin/buoc-1.webp" width="1040" height="830" loading="lazy" alt="Sổ mổ sau bước 1 với bảng sáu chỉ số của Nhật báo Sông Hồng đã dựng đủ sáu hàng, các số đo tạm che bằng dấu hỏi, hai mục dưới còn trống"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Dán sáu hàng bên dưới thay dòng <code>class="trong"</code> trong <code>&lt;tbody id="bang-bao"&gt;</code>, rồi nhìn <a href="/tai-lieu/ttg/ttg-0-2-tap-nhin/mau.html" target="_blank" rel="noopener">trang mẫu</a> điền sáu số đoán vào các ô <code>&lt;td data-doan&gt;&lt;/td&gt;</code>. Giờ mới bấm chuột phải vào tiêu đề, chọn Inspect rồi mở tab Computed để đọc đúng số cuối cùng trình duyệt đang vẽ.</p>
+<p>Đọc <code>font-size</code> của tiêu đề và chữ thân cho chỗ trống đầu để thấy dòng nào nổi hơn. Đọc <code>font-weight</code> để thấy độ dày nét chữ cho chỗ trống hai, và đọc <code>color</code> ở nhãn mục cho chỗ trống ba. Xem <code>padding</code> khung báo cùng <code>gap</code> hai cột để thấy khoảng thở cho chỗ trống bốn. Sau cùng, đọc <code>border-radius</code> trên ảnh cho chỗ trống năm và <code>box-shadow</code> cho chỗ trống sáu để xem góc sắc hay đổ bóng.</p>
+<pre><code>            &lt;tr&gt;
+              &lt;td&gt;Cỡ chữ (tiêu đề / thân)&lt;/td&gt;
+              &lt;td data-doan&gt;&lt;/td&gt;
+              &lt;td class="do" data-o="bao-co-chu"&gt;___&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Độ đậm (tiêu đề / thân)&lt;/td&gt;
+              &lt;td data-doan&gt;&lt;/td&gt;
+              &lt;td class="do"&gt;___&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Màu nhấn chính&lt;/td&gt;
+              &lt;td data-doan&gt;&lt;/td&gt;
+              &lt;td class="do"&gt;___&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Khoảng cách (đệm / khe)&lt;/td&gt;
+              &lt;td data-doan&gt;&lt;/td&gt;
+              &lt;td class="do" data-o="bao-khoang-cach"&gt;___&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Bo góc ảnh&lt;/td&gt;
+              &lt;td data-doan&gt;&lt;/td&gt;
+              &lt;td class="do" data-o="bao-bo-goc"&gt;___&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Bóng đổ&lt;/td&gt;
+              &lt;td data-doan&gt;&lt;/td&gt;
+              &lt;td class="do"&gt;___&lt;/td&gt;
+            &lt;/tr&gt;</code></pre>
+<p><strong>Đúng rồi khi:</strong> không còn <code>___</code> hay ô đoán trống, và hai tiêu chí mang tên Bước 1 ở mục Tự chấm báo Đạt (chỉ chấm sau khi đã đo xong, vì lúc chưa đạt máy có nêu số mẫu).</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trên Nhật báo Sông Hồng, tiêu đề to và đậm hơn chữ thân bao nhiêu? Khe cột hẹp hay rộng hơn đệm khung, góc ảnh sắc hay tròn, và trang có đổ bóng không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Soi <code>.news-h</code> và <code>.news-p</code> lấy cỡ chữ và độ đậm. Soi <code>.news-kicker</code> lấy màu nhấn. Soi <code>.news-site</code>, <code>.news-grid</code> và <code>.news-img</code> lấy đệm, khe, góc bo và bóng đổ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Sáu chỗ trống lần lượt là <code>28px / 16px</code>, <code>700 / 400</code>, <code>#8c2f1b</code>, <code>24px và 16px</code>, <code>2px</code> và <code>none (dùng đường kẻ)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>            &lt;tr&gt;
+              &lt;td&gt;Cỡ chữ (tiêu đề / thân)&lt;/td&gt;
+              &lt;td data-doan&gt;32px / 16px&lt;/td&gt;
+              &lt;td class="do" data-o="bao-co-chu"&gt;28px / 16px&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Độ đậm (tiêu đề / thân)&lt;/td&gt;
+              &lt;td data-doan&gt;700 / 400&lt;/td&gt;
+              &lt;td class="do"&gt;700 / 400&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Màu nhấn chính&lt;/td&gt;
+              &lt;td data-doan&gt;Đỏ gạch sẫm&lt;/td&gt;
+              &lt;td class="do"&gt;#8c2f1b&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Khoảng cách (đệm / khe)&lt;/td&gt;
+              &lt;td data-doan&gt;20px và 12px&lt;/td&gt;
+              &lt;td class="do" data-o="bao-khoang-cach"&gt;24px và 16px&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Bo góc ảnh&lt;/td&gt;
+              &lt;td data-doan&gt;6px&lt;/td&gt;
+              &lt;td class="do" data-o="bao-bo-goc"&gt;2px&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;Bóng đổ&lt;/td&gt;
+              &lt;td data-doan&gt;Không bóng&lt;/td&gt;
+              &lt;td class="do"&gt;none (dùng đường kẻ)&lt;/td&gt;
+            &lt;/tr&gt;</code></pre><p>Cột đoán trên là ví dụ; bạn cứ giữ số đoán thật của mình.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> trên trang mẫu, hạ <code>font-size</code> của <code>.news-h</code> xuống <code>18px</code> và <code>font-weight</code> xuống <code>400</code>. Tiêu đề nhỏ và mảnh gần bằng chữ thân, mắt không còn thấy dòng đọc trước. Xem xong tải lại trang.</p>
+
+<h3>Bước 2: Tìm thang lặp và bắt hai chỗ lệch</h3>
+<p>Khoảng cách đều giống như bậc cầu thang bằng nhau: bạn bước mà không cần nhìn chân, còn hai bậc lệch sẽ làm chân khựng ngay. Dãy lặp đó là thang khoảng cách (spacing scale). Xong bước này, bạn rút ra bước thang của trang báo và bắt hai chỗ lệch trên Tiệm gốm Sông Cầu.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-2-tap-nhin/buoc-2.webp" width="1040" height="980" loading="lazy" alt="Sổ mổ sau bước 2 có thêm dải xanh ghi dãy khoảng cách và bảng hai chỗ lệch thang màu đỏ gạch của tiệm gốm, các số đo tạm che bằng dấu hỏi"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Dán khối bên dưới thay dòng <code>class="trong"</code> trong <code>&lt;div id="khoi-thang"&gt;</code>. Trên trang báo, đọc <code>margin-top</code> của dòng tác giả và chân bài để thấy khoảng tách cụm, rồi xếp bốn khoảng cách kèm bước chung vào chỗ trống đầu. Sang Tiệm gốm Sông Cầu, soi <code>padding</code> dải giao hàng và <code>margin-top</code> nút đặt mua để bắt hai số lệch cho cột giữa. Sau cùng, xem <code>padding</code> khung cửa hàng cùng <code>gap</code> lưới sản phẩm để tìm bước thang chung cho hai ô cột phải.</p>
+<pre><code>        &lt;div class="hang-thang"&gt;
+          &lt;span class="nhan-thang"&gt;Nhật báo Sông Hồng:&lt;/span&gt;
+          &lt;span class="day-so" data-o="bao-day"&gt;___&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="khung-bang"&gt;
+          &lt;table class="bang bang-lech"&gt;
+            &lt;thead&gt;
+              &lt;tr&gt;
+                &lt;th&gt;Vị trí trên Tiệm gốm Sông Cầu&lt;/th&gt;
+                &lt;th&gt;Số đo lệch thang&lt;/th&gt;
+                &lt;th&gt;Thang chung của trang&lt;/th&gt;
+              &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Đệm dải ghi chú giao hàng (.shop-promo)&lt;/td&gt;
+                &lt;td class="lech" data-o="gom-lech-1"&gt;___&lt;/td&gt;
+                &lt;td data-o="gom-thang"&gt;___&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Khoảng trên nút đặt mua (.shop-btn)&lt;/td&gt;
+                &lt;td class="lech" data-o="gom-lech-2"&gt;___&lt;/td&gt;
+                &lt;td data-o="gom-thang"&gt;___&lt;/td&gt;
+              &lt;/tr&gt;
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+        &lt;/div&gt;</code></pre>
+<p><strong>Đúng rồi khi:</strong> không còn <code>___</code> ở dải xanh lẫn bảng tiệm gốm, và hai tiêu chí mang tên Bước 2 ở mục Tự chấm báo Đạt (hãy đo xong rồi mới chấm).</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Xếp bốn khoảng cách của trang báo thành hàng, số lớn nhất chia hết cả bốn là mấy? Trên tiệm gốm, đa số khoảng cách chia hết cho bước nào và hai chỗ nào mang số lẻ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Soi <code>margin-top</code> của <code>.news-meta</code> và <code>.news-foot</code> để ghép đủ dãy báo. Trên tiệm gốm, soi <code>.shop-promo</code>, <code>.shop-btn</code> lấy hai số lẻ, và xem <code>.shop-site</code>, <code>.shop-grid</code> lấy bước chung.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Năm chỗ trống lần lượt là <code>8px · 16px · 24px · 32px (bước lặp 8px)</code>, <code>11px</code>, <code>Thang 4px</code>, <code>19px</code> và <code>Thang 4px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>        &lt;div class="hang-thang"&gt;
+          &lt;span class="nhan-thang"&gt;Nhật báo Sông Hồng:&lt;/span&gt;
+          &lt;span class="day-so" data-o="bao-day"&gt;8px · 16px · 24px · 32px (bước lặp 8px)&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="khung-bang"&gt;
+          &lt;table class="bang bang-lech"&gt;
+            &lt;thead&gt;
+              &lt;tr&gt;
+                &lt;th&gt;Vị trí trên Tiệm gốm Sông Cầu&lt;/th&gt;
+                &lt;th&gt;Số đo lệch thang&lt;/th&gt;
+                &lt;th&gt;Thang chung của trang&lt;/th&gt;
+              &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Đệm dải ghi chú giao hàng (.shop-promo)&lt;/td&gt;
+                &lt;td class="lech" data-o="gom-lech-1"&gt;11px&lt;/td&gt;
+                &lt;td data-o="gom-thang"&gt;Thang 4px&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Khoảng trên nút đặt mua (.shop-btn)&lt;/td&gt;
+                &lt;td class="lech" data-o="gom-lech-2"&gt;19px&lt;/td&gt;
+                &lt;td data-o="gom-thang"&gt;Thang 4px&lt;/td&gt;
+              &lt;/tr&gt;
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+        &lt;/div&gt;</code></pre><p>Xếp khoảng cách thành một hàng giúp bước thang lộ ra ngay.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> trên Nhật báo Sông Hồng, đổi <code>padding</code> của <code>.news-site</code> thành <code>13px</code> và <code>gap</code> của <code>.news-grid</code> thành <code>7px</code>. Cột phải xích sát đường kẻ làm hai bên lệch nhau, còn mép ngoài co lại. Xem xong tải lại trang.</p>
+
+<h3>Bước 3: Tự mổ quán cà phê và viết câu vì sao dễ chịu</h3>
+<p>Câu chốt giống như khen tô phở: nói "ngon lắm" thì không ai nấu lại được, còn chỉ rõ nước dùng trong và mùi gừng nướng thì bạn giữ được công thức. Xong bước này, bạn mổ Tiệm rang Đồi Chè và viết câu chốt gồm ba ý: thấy gì, số nào chứng minh và cảm giác gì.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-2-tap-nhin/buoc-3.webp" width="1040" height="1230" loading="lazy" alt="Sổ mổ hoàn chỉnh sau bước 3 với bảng bốn hàng của Tiệm rang Đồi Chè và khung câu chốt bên dưới, các số đo tạm che bằng dấu hỏi"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Dán khối bên dưới thay dòng <code>class="trong"</code> trong <code>&lt;div id="khoi-cafe"&gt;</code>, rồi nhìn Tiệm rang Đồi Chè điền số đoán vào bốn ô <code>&lt;td data-doan&gt;&lt;/td&gt;</code>. Tiếp theo, đọc <code>font-size</code> và <code>font-weight</code> ở tiêu đề cùng chữ thân cho chỗ trống đầu. Đọc <code>background-color</code> trên nút và <code>box-shadow</code> trên thẻ cho chỗ trống hai. Đọc <code>padding</code> khung, đệm thẻ cùng <code>gap</code> lưới tìm bước lặp cho chỗ trống ba. Sau cùng, đọc <code>border-radius</code> trên thẻ cho chỗ trống bốn và viết câu chốt gắn số đo vào chỗ trống năm.</p>
+<pre><code>        &lt;div class="khung-bang"&gt;
+          &lt;table class="bang"&gt;
+            &lt;thead&gt;
+              &lt;tr&gt;
+                &lt;th&gt;Chỉ số của Tiệm rang Đồi Chè&lt;/th&gt;
+                &lt;th&gt;Đoán bằng mắt&lt;/th&gt;
+                &lt;th&gt;Đo bằng DevTools&lt;/th&gt;
+              &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Cỡ chữ và độ đậm&lt;/td&gt;
+                &lt;td data-doan&gt;&lt;/td&gt;
+                &lt;td class="do"&gt;___&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Màu nhấn và bóng đổ&lt;/td&gt;
+                &lt;td data-doan&gt;&lt;/td&gt;
+                &lt;td class="do"&gt;___&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Khoảng cách (đệm / khe) và bước lặp&lt;/td&gt;
+                &lt;td data-doan&gt;&lt;/td&gt;
+                &lt;td class="do" data-o="cafe-khoang-cach"&gt;___&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Bo góc thẻ món&lt;/td&gt;
+                &lt;td data-doan&gt;&lt;/td&gt;
+                &lt;td class="do" data-o="cafe-bo-goc"&gt;___&lt;/td&gt;
+              &lt;/tr&gt;
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+        &lt;/div&gt;
+        &lt;p class="cau-chot" data-o="cafe-ket-luan"&gt;___&lt;/p&gt;</code></pre>
+<p><strong>Đúng rồi khi:</strong> không còn <code>___</code> hay ô đoán trống ở bảng quán cà phê và hộp câu chốt, và hai tiêu chí mang tên Bước 3 ở mục Tự chấm báo Đạt (chỉ chấm sau khi đã đo và viết xong).</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>So với trang báo, quán cà phê đổi độ đậm, màu nhấn, bóng thẻ, bước thang và góc bo thế nào để trông ấm mềm hơn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Soi <code>.cafe-h</code> và <code>.cafe-p</code> cho ô đầu. Soi <code>.cafe-btn</code> và <code>.cafe-card</code> lấy màu nhấn, bóng đổ và góc bo. Ghép <code>padding</code> của <code>.cafe-site</code>, <code>.cafe-card</code> cùng <code>gap</code> của <code>.cafe-grid</code> lấy bước chung, rồi viết đủ ba vế cho ô cuối.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Năm chỗ trống là <code>26px / 16px · 600 / 400</code>, <code>#6f4222 · bóng mờ 14px</code>, <code>24px, 18px và 12px · bước 6px</code>, <code>12px</code> và câu mẫu <code>Trang cà phê dễ chịu vì bo góc thẻ 12px và các khoảng 24px, 18px, 12px đều chia hết cho 6px, tạo cảm giác ấm gọn.</code></p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>        &lt;div class="khung-bang"&gt;
+          &lt;table class="bang"&gt;
+            &lt;thead&gt;
+              &lt;tr&gt;
+                &lt;th&gt;Chỉ số của Tiệm rang Đồi Chè&lt;/th&gt;
+                &lt;th&gt;Đoán bằng mắt&lt;/th&gt;
+                &lt;th&gt;Đo bằng DevTools&lt;/th&gt;
+              &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Cỡ chữ và độ đậm&lt;/td&gt;
+                &lt;td data-doan&gt;28px / 16px · 700 / 400&lt;/td&gt;
+                &lt;td class="do"&gt;26px / 16px · 600 / 400&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Màu nhấn và bóng đổ&lt;/td&gt;
+                &lt;td data-doan&gt;Nâu đậm · bóng nhẹ&lt;/td&gt;
+                &lt;td class="do"&gt;#6f4222 · bóng mờ 14px&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Khoảng cách (đệm / khe) và bước lặp&lt;/td&gt;
+                &lt;td data-doan&gt;20px và 10px · bước 5px&lt;/td&gt;
+                &lt;td class="do" data-o="cafe-khoang-cach"&gt;24px, 18px và 12px · bước 6px&lt;/td&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td&gt;Bo góc thẻ món&lt;/td&gt;
+                &lt;td data-doan&gt;8px&lt;/td&gt;
+                &lt;td class="do" data-o="cafe-bo-goc"&gt;12px&lt;/td&gt;
+              &lt;/tr&gt;
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+        &lt;/div&gt;
+        &lt;p class="cau-chot" data-o="cafe-ket-luan"&gt;Trang quán cà phê dễ chịu vì giữ nền kem ngà, bo góc thẻ 12px và mọi khoảng đệm 24px, 18px cùng khe 12px đều chia hết cho 6px, tạo cảm giác ấm và gọn như tờ thực đơn in.&lt;/p&gt;</code></pre><p>Gắn số đo vào câu chốt biến cảm giác mơ hồ thành bài học dùng lại được.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi câu chốt thành "Trang quán cà phê này đẹp lắm", đóng <code>mau.html</code> rồi thử viết lại CSS từ câu đó. Bạn sẽ không biết bo thẻ hay đặt đệm bao nhiêu. Xem xong khôi phục lại.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Trang mô phỏng bài 0.2</span><span class="lc-sub">Kéo thử sáu chỉ số, săn bảy lỗi và tự chấm sổ</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-0-2-tap-nhin.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Mở giấy so ba câu đoán: báo dùng tiêu đề 28 px và thân 16 px; đệm khung 24 px và khe 16 px theo bước 8 px; thẻ cà phê bo 12 px theo bước 6 px.</p>
+<table>
+<thead><tr><th>Trang mẫu</th><th>Số đo chính</th><th>Vì sao dễ chịu</th></tr></thead>
+<tbody>
+<tr><td>Nhật báo Sông Hồng</td><td>Thang 8 px · chữ 28 / 16 · bo 2 px</td><td>Giấy ấm và đường kẻ mảnh giúp đọc dài yên mắt</td></tr>
+<tr><td>Tiệm rang Đồi Chè</td><td>Thang 6 px · chữ 26 / 16 · bo 12 px</td><td>Góc bo mềm và bóng nhẹ như tờ thực đơn in</td></tr>
+<tr><td>Trạm lệnh Nhịp</td><td>Thang 4 px · chữ 20 / 14 · bo 6 px</td><td>Nhịp chặt và số thẳng cột giúp quét nhanh</td></tr>
+<tr><td>Minh Khôi</td><td>Thang 8 px · chữ 32 / 16 · bo 8 px</td><td>Đệm rộng và mặt phẳng giữ cột chữ thoáng</td></tr>
+<tr><td>Tiệm gốm Sông Cầu</td><td>Thang 4 px · lệch 11 px và 19 px</td><td>Màu đất nung gọn nhưng hai số lẻ làm lệch nhịp</td></tr>
+</tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Trang 1 (Nhật báo Sông Hồng): khoảng cách 8, 16, 24, 32 px, đủ 4 trên 4 mức chia hết cho 8 px; tương phản màu nhấn 7,74 lần
+Trang 2 (Tiệm rang Đồi Chè): khoảng cách 6, 12, 18, 24 px, đủ 4 trên 4 mức chia hết cho 6 px; tương phản màu nhấn 8,34 lần
+Trang 3 (Trạm lệnh Nhịp): khoảng cách 4, 8, 12, 16, 20 px, đủ 5 trên 5 mức chia hết cho 4 px; tương phản màu nhấn 7,60 lần
+Trang 4 (Minh Khôi): khoảng cách 8, 16, 24, 32 px, đủ 4 trên 4 mức chia hết cho 8 px; tương phản màu nhấn 7,24 lần
+Trang 5 (Tiệm gốm Sông Cầu): khoảng cách 4, 8, 11, 12, 16, 19, 24 px, lệch thang 4 px ở 2 mức (11 px và 19 px); tương phản màu nhấn 6,42 lần</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đo trước khi đoán.</strong> Không có cú lệch thì mắt quên ngay. Hãy luôn ghi số đoán ra giấy trước khi bấm Inspect.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chốt bằng từ chung như "sạch" hay "hiện đại".</strong> Những từ đó không đổi thành CSS được; hãy gắn câu chốt với số đo thật.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-0-2-tap-nhin/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> hoặc bấm ở trang mô phỏng để săn bảy lỗi trong năm phút.</p>
+<details><summary>Đáp án 7 lỗi trong bản xấu</summary>
+<ol>
+<li>Đệm vỏ trang dùng bốn số lẻ khác nhau nên phá thang 4 px.</li>
+<li>Tiêu đề cửa hàng chỉ 17 px đậm 400 nên chìm vào chữ thân.</li>
+<li>Khe lưới sản phẩm tụt xuống 5 px, nhỏ hơn đệm thẻ làm hai món dính nhau.</li>
+<li>Ảnh bên trong bo 17 px lớn hơn vỏ thẻ 8 px nên hai góc trên phình lệch.</li>
+<li>Giá tiền cách trên 13 px lệch thang và chữ xám mờ dưới chuẩn AA (4,5 lần).</li>
+<li>Bóng đen mờ 29 px làm mặt thẻ gốm nặng và bẩn.</li>
+<li>Nút mua cách trên 19 px, bo 15 px lệch thang và nền xanh lơ trượt AA.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và so với lời giải</h3>
+<p>Dán sổ vào mục Tự chấm của <a href="/tai-lieu/ttg/ttg-0-2-tap-nhin.html?lang=vi#phan-cham" target="_blank" rel="noopener">trang mô phỏng</a> để đo bảy tiêu chí và chồng hình, rồi mở <a href="/tai-lieu/ttg/ttg-0-2-tap-nhin/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a> đối chiếu.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành (35 phút, không dùng AI): mổ ba trang web thật bạn thích</strong></p>
+<p>Giữ ba mục đầu cùng <code>data-o</code>, <code>data-doan</code>, <code>.phieu</code> và <code>#bang-bao</code> để qua bảy tiêu chí. Máy cho lệch 2 px ở báo và cà phê, đòi đúng bước thang, đúng 11 px và 19 px, cùng câu chốt từ 40 ký tự có số đo thật (6, 12, 18 hoặc 24 px). Hãy đổi theo gu riêng <strong>ít nhất ba quyết định</strong> của sổ: đổi màu <code>:root</code> đạt chuẩn AA, chỉnh đệm <code>.phieu</code> từ 14 px trở lên, và đổi cỡ chữ từ 14 px với cao dòng từ 1,4 trở lên.</p>
+<p>Sau đó, thêm ba khối <code>&lt;section class="phieu"&gt;</code> để mổ đủ sáu chỉ số và viết câu chốt cho <strong>ba trang web thật</strong> bạn chọn.</p>
+<p><strong>Đạt khi:</strong> phần mẫu qua 7 trên 7 sau khi đổi ít nhất ba quyết định, thêm đủ ba trang thật kèm câu chốt, gọn ở 390 px và 1280 px trên cả nền sáng tối.</p>
+<p>Kết bằng <strong>nhật ký thiết kế</strong> đúng ba dòng:</p>
+<ol>
+<li>Bạn mổ ba trang nào và đổi ba quyết định gì ở sổ?</li>
+<li>Vì sao bạn chọn ba thay đổi đó?</li>
+<li>Bạn đã thử rồi bỏ phương án nào, vì sao?</li>
+</ol>
+<p>Ví dụ: (1) Mình mổ MDN, một tiệm sách và trang thời tiết; đổi màu nhấn sang xanh sẫm, đệm phiếu 24 px và chữ 16 px. (2) Xanh sẫm đạt chuẩn AA, đệm 24 px giúp bảng thoáng, còn chữ 16 px dễ đọc hơn. (3) Mình thử nền kem đậm rồi bỏ vì cột đoán mờ dưới chuẩn AA.</p>
+</div>
+<p>Cuốn sổ này nối thẳng sang Bài 0.3 Lập sổ mẫu của mình.</p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Không có designer, bạn học giao diện từ trang web đẹp bằng cách nào?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Trước mình chỉ lưu ảnh rồi mở trình soạn mã vẫn bí. Giờ mình mổ sáu chỉ số và đoán trước khi mở DevTools. Mỗi trang mất thêm mười phút, nhưng nhờ vậy mình nhận ra bước thang rất nhanh; như ở trang báo vừa mổ, đoán lệch vài pixel cho thấy mình hay ước thừa tiêu đề."</p>
+<p><strong>Bản tiếng Anh:</strong> "I used to save screenshots and stall. Now I dissect six metrics and guess before DevTools. It adds ten minutes per site, yet I spot the scale fast."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">dissection table</span><span class="v">Bảng mổ giao diện đặt cột đoán cạnh cột đo thật.</span></div>
+  <div class="kv"><span class="k">spacing scale</span><span class="v">Thang khoảng cách gồm các bội số lặp đều như bậc cầu thang.</span></div>
+  <div class="kv"><span class="k">Computed panel</span><span class="v">Bảng trong DevTools hiện giá trị cuối cùng trình duyệt vẽ ra.</span></div>
+  <div class="kv"><span class="k">off-scale value</span><span class="v">Khoảng cách gõ lẻ, không chia hết cho bước thang chung.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Đoán sáu chỉ số ra giấy trước rồi mới bật DevTools đo.</li>
+  <li>Xếp khoảng cách tăng dần để lộ bước lặp và bắt số lẻ.</li>
+  <li>Chốt mỗi trang bằng một câu nối điều thấy, số đo và cảm giác.</li>
+</ul>
+
+<a class="link-card" href="https://developer.chrome.com/docs/devtools/css" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Chrome DevTools: View and change CSS</span><span class="lc-sub">developer.chrome.com · Đọc giá trị cuối ở tab Computed và mô hình hộp</span></span>
+</a>

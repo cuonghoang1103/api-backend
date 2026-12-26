@@ -1,0 +1,422 @@
+<span class="eyebrow">Chapter 1 · Lesson 1.4</span>
+<h2>A whole palette from one colour with OKLCH</h2>
+<p class="lead">By the end of this lesson, you will build a complete light and dark colour palette for a pottery workshop page using OKLCH. You will dial its three knobs, balance surfaces, text, and accents, and explain your choices clearly in an interview.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before reading further, open <a href="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc/mau.html" target="_blank" rel="noopener">the model page for this lesson</a> in your browser. Study the light view, click the three glaze buttons on the left card, and switch to dark mode if you can. Leave DevTools closed and jot down your guesses to these three questions so we can compare them later:</p>
+<ol>
+  <li>Are the page canvas and cards pure neutral white and gray, or do they share the same terracotta warmth as the button?</li>
+  <li>Across the whole screen, which parts carry a strong accent and which parts stay quiet?</li>
+  <li>When you switch from terracotta to celadon or cobalt, did the page swap dozens of hex codes or change just one number?</li>
+</ol>
+
+<h3>Breaking the model into four colour layers</h3>
+<p>To keep colour organized, split the screen into four layers with clear jobs:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Canvas and surfaces</span><span class="lz-d">Handles the page canvas, content cards, note box, and thin dividers.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Two text levels</span><span class="lz-d">Handles main reading copy and calmer secondary labels so the eye scans cleanly.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Primary emphasis</span><span class="lz-d">Handles the key spots that pull attention toward the main action and current state.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Selection states and dark mode</span><span class="lz-d">Handles selected controls, keyboard focus outlines, and the dark colour scheme.</span></div>
+</div>
+<p>Now open <a href="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc/bat-dau.html" target="_blank" rel="noopener">the starter file</a> and save a copy locally. It already contains the HTML, layout, inline SVG pottery mark, and the glaze switcher; your CSS goes right under <code>/* Your code starts here */</code>. If you want a refresher on CSS variables first, skim <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Design tokens and theming</a>.</p>
+
+<h3>Step 1: Set one base hue and build four tinted surfaces</h3>
+<p>We use the OKLCH colour model because it splits every colour into three separate values: lightness sets how bright or dark it looks, hue picks an angle around the 360-degree wheel, and chroma works like an eyedropper adding pigment to clear water. Here you pick a warm terracotta angle and add a tiny drop of pigment to four neutral surfaces so the page feels cohesive instead of stark white.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc/buoc-1.webp" width="1040" height="700" loading="lazy" alt="Workshop page after Step 1 showing warm tinted paper canvas, brighter cards, and soft clay borders"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Inside <code>oklch()</code>, the first blank is lightness as a percentage; the second is chroma, where 0 is gray and around 0.1 is already clear colour. Define <code>--h</code> for the base hue, <code>--bg</code> for the page canvas, a brighter <code>--surface</code> for cards, a deeper <code>--surface-subtle</code> for the recessed note, and <code>--border</code> for dividers, then wire them into <code>background</code> and <code>border-color</code> below.</p>
+<pre><code>:root {
+  --h: ___;
+  --bg: oklch(___ ___ var(--h));
+  --surface: oklch(___ ___ var(--h));
+  --surface-subtle: oklch(___ ___ var(--h));
+  --border: oklch(___ ___ var(--h));
+}
+
+body {
+  background: ___;
+}
+
+.sheet,
+.summary,
+.slot,
+.glaze,
+.btn-ghost {
+  background: ___;
+  border-color: ___;
+}
+
+.note,
+.progress-track,
+.btn-ghost:hover,
+.slot:hover,
+.glaze:hover {
+  background: ___;
+}
+
+.topbar,
+.note,
+.schedule-item,
+.fee-row {
+  border-color: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> the canvas carries a gentle warm tint, both cards lift softly above it, the note sits recessed inside the left card, and clicking the glaze buttons shifts all four layers together.</p>
+<details><summary>Hint 1: a question back</summary><p>How much lightness gap do you leave between the canvas and the card so the two layers stay distinct? And to keep the canvas subtle rather than painted orange, should the drop of chroma be tiny or vivid?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Warm terracotta sits in the orange-red zone near the start of the wheel. Step lightness down from almost-white cards to canvas, recessed note, and border; keep chroma barely above zero on all four, then plug the four variables below.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>--h: 38</code>, <code>--bg: oklch(96.5% 0.01 var(--h))</code>, <code>--surface: oklch(99% 0.003 var(--h))</code>, <code>--surface-subtle: oklch(93.5% 0.014 var(--h))</code>, and <code>--border: oklch(87% 0.016 var(--h))</code>. Fill the blanks below with <code>var(--bg)</code>, <code>var(--surface)</code>, <code>var(--border)</code>, <code>var(--surface-subtle)</code>, and <code>var(--border)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary>
+<pre><code>/* Step 1: base hue and tinted neutral surfaces */
+:root {
+  --h: 38;
+  --bg: oklch(96.5% 0.01 var(--h));
+  --surface: oklch(99% 0.003 var(--h));
+  --surface-subtle: oklch(93.5% 0.014 var(--h));
+  --border: oklch(87% 0.016 var(--h));
+}
+
+body {
+  background: var(--bg);
+}
+
+.sheet,
+.summary,
+.slot,
+.glaze,
+.btn-ghost {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.note,
+.progress-track,
+.btn-ghost:hover,
+.slot:hover,
+.glaze:hover {
+  background: var(--surface-subtle);
+}
+
+.topbar,
+.note,
+.schedule-item,
+.fee-row {
+  border-color: var(--border);
+}</code></pre>
+<p>Four stepped lightness levels separate the layers without shadows, while the tiny chroma pinch ties every surface to one base hue.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> raise <code>--bg</code> chroma from <code>0.01</code> to <code>0.08</code>. The page turns loud peach-orange and fights the cards for attention. Return it to <code>0.01</code> afterward.</p>
+
+<h3>Step 2: Tint your primary and muted inks from the same hue</h3>
+<p>Pure black text on tinted paper feels stuck on top like black electrical tape on kraft stationery. Adding a tiny drop of <code>--h</code> into both primary and muted ink lets the copy settle naturally into the card while staying sharp.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc/buoc-2.webp" width="1040" height="700" loading="lazy" alt="Workshop page after Step 2 with warm espresso primary text and readable stone-tinted secondary labels"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Define <code>--ink</code> for main text and a lighter <code>--ink-muted</code> for schedule times, intro copy, and fee labels, then connect both variables to <code>color</code> below.</p>
+<pre><code>:root {
+  --ink: oklch(___ ___ var(--h));
+  --ink-muted: oklch(___ ___ var(--h));
+}
+
+body,
+.slot,
+.glaze,
+.btn-ghost {
+  color: ___;
+}
+
+.lead,
+.glaze-label,
+.meta,
+.schedule-time,
+.fee-label,
+.fine-print,
+.nav-link {
+  color: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> headings, schedule times, and captions shift together from dead black and neutral gray to warm tinted brown on the paper, and clicking a glaze button shifts the ink hue too.</p>
+<details><summary>Hint 1: a question back</summary><p>If muted text needs to sit behind primary text yet remain readable on the recessed note, should its lightness stay near the middle or climb toward pale gray?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Match chroma to the border from Step 1 so the text reads as warm charcoal rather than brown paint. Put primary ink near the dark end, muted ink just below midpoint, and wire both variables into <code>color</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Write <code>--ink: oklch(22% 0.016 var(--h))</code> and <code>--ink-muted: oklch(47% 0.016 var(--h))</code>, then fill the two <code>color</code> blanks with <code>var(--ink)</code> and <code>var(--ink-muted)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary>
+<pre><code>/* Step 2: tinted primary and muted inks */
+:root {
+  --ink: oklch(22% 0.016 var(--h));
+  --ink-muted: oklch(47% 0.016 var(--h));
+}
+
+body,
+.slot,
+.glaze,
+.btn-ghost {
+  color: var(--ink);
+}
+
+.lead,
+.glaze-label,
+.meta,
+.schedule-time,
+.fee-label,
+.fine-print,
+.nav-link {
+  color: var(--ink-muted);
+}</code></pre>
+<p>Separating primary ink at 22% and muted ink at 47% creates clear hierarchy while clearing AA contrast on the note box.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> raise <code>--ink-muted</code> lightness from <code>47%</code> to <code>74%</code>. Schedule times and fee labels wash into the background and become hard to read on the note box (Lesson 1.5 measures contrast in detail). Set it back to <code>47%</code> afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: mixing dead grays onto tinted surfaces.</strong> Pairing a warm canvas with pure <code>#000000</code> text and a cool <code>#cbd5e1</code> border immediately feels pasted together. Feed every neutral token the same <code>--h</code> at low chroma instead.</p></div>
+
+<h3>Step 3: Build the strong accent for the main action</h3>
+<p>The primary booking button is still dull gray. Adding one strong accent works like a red wax seal on a cream envelope, pulling the eye straight to the main action. Because OKLCH holds perceived lightness steady across hues, one lightness setting keeps the button label legible whenever you switch to another glaze.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc/buoc-3.webp" width="1040" height="700" loading="lazy" alt="Workshop page after Step 3 with deep terracotta primary button, progress bar, and pottery mark"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Create <code>--accent</code> for the main accent, <code>--accent-hover</code> slightly darker on hover, and <code>--on-accent</code> near white for the button text. Below, use <code>background</code> to fill the primary button and progress bar, <code>border-color</code> to match the button border, <code>color</code> to tint the button label, cup mark, and active link, and <code>border-bottom-color</code> to draw the underline on the active link.</p>
+<pre><code>:root {
+  --accent: oklch(___ ___ var(--h));
+  --accent-hover: oklch(___ ___ var(--h));
+  --on-accent: oklch(___ ___ var(--h));
+}
+
+.btn-primary {
+  background: ___;
+  border-color: ___;
+  color: ___;
+}
+
+.btn-primary:hover {
+  background: ___;
+  border-color: ___;
+}
+
+.progress-fill {
+  background: ___;
+}
+
+.brand-mark,
+.nav-link.is-current {
+  color: ___;
+}
+
+.nav-link.is-current {
+  border-bottom-color: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> the booking button stands out in rich terracotta with crisp light text, darkens a notch on hover, and matches the progress bar and cup mark while the secondary button stays quiet.</p>
+<details><summary>Hint 1: a question back</summary><p>To keep white button text legible across every glaze hue, should accent lightness sit around the middle or up in pastel territory? And on hover, does lowering lightness or jumping hue feel steadier?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Put <code>--accent</code> at midpoint lightness with moderate chroma. For <code>--accent-hover</code>, keep chroma fixed and step lightness down slightly; match <code>--on-accent</code> to the bright card surface, then wire all three below.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Declare <code>--accent: oklch(50% 0.12 var(--h))</code>, <code>--accent-hover: oklch(43% 0.12 var(--h))</code>, and <code>--on-accent: oklch(99% 0.003 var(--h))</code>. On <code>.btn-primary</code>, set <code>background</code> and <code>border-color</code> to <code>var(--accent)</code> and <code>color</code> to <code>var(--on-accent)</code>; on hover, set both <code>background</code> and <code>border-color</code> to <code>var(--accent-hover)</code>; fill the remaining three blanks with <code>var(--accent)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary>
+<pre><code>/* Step 3: strong accent for primary action and key indicators */
+:root {
+  --accent: oklch(50% 0.12 var(--h));
+  --accent-hover: oklch(43% 0.12 var(--h));
+  --on-accent: oklch(99% 0.003 var(--h));
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.progress-fill {
+  background: var(--accent);
+}
+
+.brand-mark,
+.nav-link.is-current {
+  color: var(--accent);
+}
+
+.nav-link.is-current {
+  border-bottom-color: var(--accent);
+}</code></pre>
+<p>At 50% lightness and 0.12 chroma, the primary button clears AA contrast across all 360 hue angles.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> raise <code>--accent</code> lightness from <code>50%</code> to <code>74%</code>. The button fades to pale salmon and its white label nearly vanishes. Put it back to <code>50%</code> afterward.</p>
+
+<h3>Step 4: Add a soft accent for selected states</h3>
+<p>Using accent colour works like lime and chili in noodle soup: a restrained touch wakes everything up, while pouring half a bottle ruins the bowl. Painting the seat badge and active chips in full accent would create three loud blocks fighting on the right card, so here you add a gentle soft-accent pair that lets the primary button keep center stage.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc/buoc-4.webp" width="1040" height="700" loading="lazy" alt="Finished workshop page after Step 4 with soft terracotta badge, active chips, and full hue harmony"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Add <code>--accent-soft</code> for the pale accent fill and <code>--accent-ink</code> for its darker text, then wire them into <code>background</code> and <code>color</code> for the badge and active chips. The focus ring and dark-mode block below are already filled in so you can paste them along for the finished page.</p>
+<pre><code>:root {
+  --accent-soft: oklch(___ ___ var(--h));
+  --accent-ink: oklch(___ ___ var(--h));
+}
+
+.badge,
+.slot.is-active,
+.glaze.is-active {
+  background: ___;
+  color: ___;
+}
+
+.slot.is-active,
+.glaze.is-active {
+  border-color: var(--accent);
+}
+
+:is(a, button):focus-visible {
+  outline-color: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: oklch(18% 0.01 var(--h));
+    --surface: oklch(23% 0.012 var(--h));
+    --surface-subtle: oklch(28% 0.014 var(--h));
+    --border: oklch(35% 0.016 var(--h));
+    --ink: oklch(94% 0.008 var(--h));
+    --ink-muted: oklch(74% 0.014 var(--h));
+    --accent: oklch(74% 0.11 var(--h));
+    --accent-hover: oklch(80% 0.1 var(--h));
+    --on-accent: oklch(18% 0.018 var(--h));
+    --accent-soft: oklch(29% 0.038 var(--h));
+    --accent-ink: oklch(86% 0.075 var(--h));
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 1.5 and Lesson 10.3:</strong> The <code>@media (prefers-color-scheme: dark)</code> block (Lesson 1.5) switches automatically to the dark palette when the system uses dark mode while keeping the same <code>--h</code>. The <code>color-scheme: dark</code> line (Lesson 1.5) tells the browser to style scrollbars and native controls for a dark theme. The <code>:is(a, button):focus-visible</code> selector (Lesson 10.3) targets both links and buttons so keyboard Tab navigation shows a matching focus ring.</p></div>
+<p><strong>You got it when:</strong> the seat badge and active chips wear a soft terracotta wash with crisp dark text, Tab shows an accent focus ring, and dark mode switches into layered warm charcoal that updates whenever you click a glaze button.</p>
+<details><summary>Hint 1: a question back</summary><p>To give the badge and active chips a terracotta hint without fighting the primary button, should the soft fill sit near the light note box or near the bold button? And for crisp text on that pale fill, should its ink sit darker or lighter than the main accent?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Place <code>--accent-soft</code> near the recessed surface lightness with slightly higher chroma, and make <code>--accent-ink</code> darker than the main accent with moderate chroma, then wire both variables into <code>background</code> and <code>color</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>--accent-soft: oklch(93% 0.03 var(--h))</code> and <code>--accent-ink: oklch(38% 0.09 var(--h))</code>, then assign <code>var(--accent-soft)</code> to <code>background</code> and <code>var(--accent-ink)</code> to <code>color</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary>
+<pre><code>/* Step 4: soft accent for selected states, focus ring, and dark mode */
+:root {
+  --accent-soft: oklch(93% 0.03 var(--h));
+  --accent-ink: oklch(38% 0.09 var(--h));
+}
+
+.badge,
+.slot.is-active,
+.glaze.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.slot.is-active,
+.glaze.is-active {
+  border-color: var(--accent);
+}
+
+:is(a, button):focus-visible {
+  outline-color: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: oklch(18% 0.01 var(--h));
+    --surface: oklch(23% 0.012 var(--h));
+    --surface-subtle: oklch(28% 0.014 var(--h));
+    --border: oklch(35% 0.016 var(--h));
+    --ink: oklch(94% 0.008 var(--h));
+    --ink-muted: oklch(74% 0.014 var(--h));
+    --accent: oklch(74% 0.11 var(--h));
+    --accent-hover: oklch(80% 0.1 var(--h));
+    --on-accent: oklch(18% 0.018 var(--h));
+    --accent-soft: oklch(29% 0.038 var(--h));
+    --accent-ink: oklch(86% 0.075 var(--h));
+  }
+}</code></pre>
+<p>Pairing a 93% soft fill with 38% tinted ink keeps badges and active chips legible without competing with the primary button, and every light and dark token updates together from one <code>--h</code>.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> add <code>background: var(--accent-soft)</code> to <code>.sheet</code> and <code>.note</code>. The left card turns pale pink and the note box disappears into it because both share the same fill, making the whole left column compete with the primary button. Remove that test rule afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: painting accent colour onto every notable block.</strong> Filling the note box and secondary button with colour flattens priority. From practice, keeping roughly four-fifths of the screen in calm tinted neutrals lets the accent guide attention cleanly.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title"><a href="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc.html?lang=en">Open the Lesson 1.4 interactive lab</a></span><span class="lc-sub">Drag five OKLCH knobs, flip light and dark mode, watch live contrast, and copy CSS.</span></span>
+</div>
+<p>Check your three guesses from the start: first, the canvas and cards are not sterile gray, because every neutral carries a small tint at hue 38. Second, most of the viewport stays calm neutral while strong accent stays on the primary button, progress bar, cup mark, and active link. Third, switching glazes updates only one variable, <code>--h</code>.</p>
+<table>
+  <thead><tr><th>Colour role</th><th>Light</th><th>Dark</th><th>Why this value</th></tr></thead>
+  <tbody>
+    <tr><td>Page canvas (<code>--bg</code>)</td><td><code>96.5% 0.01</code></td><td><code>18% 0.01</code></td><td>Warms the page gently without turning into a loud background.</td></tr>
+    <tr><td>Card surface (<code>--surface</code>)</td><td><code>99% 0.003</code></td><td><code>23% 0.012</code></td><td>Sits brighter than the canvas in both themes for natural lift.</td></tr>
+    <tr><td>Primary / muted ink</td><td><code>22% / 47%</code></td><td><code>94% / 74%</code></td><td>Separates copy clearly while clearing AA on the recessed note.</td></tr>
+    <tr><td>Strong accent (<code>--accent</code>)</td><td><code>50% 0.12</code></td><td><code>74% 0.11</code></td><td>Holds steady perceived lightness and clears AA contrast at every hue.</td></tr>
+    <tr><td>Soft accent (<code>--accent-soft</code>)</td><td><code>93% 0.03</code></td><td><code>29% 0.038</code></td><td>Marks selected items without competing with the main CTA.</td></tr>
+  </tbody>
+</table>
+<p>One note on chroma: a standard screen works like a coloured-pencil box with a fixed set of pencils, called the sRGB gamut. Ask for a colour richer than anything in the box and the browser picks the closest pencil on the edge, called gamut clipping.</p>
+<p><strong>Now break it on purpose:</strong> in your CSS file, set <code>--h: 200</code> and raise <code>--accent</code> chroma from <code>0.2</code> to <code>0.3</code>. The button barely looks any richer because both values sit past the display edge. Change <code>--h</code> back to <code>38</code> and chroma back to <code>0.12</code> afterward.</p>
+<details><summary>Numbers for the curious</summary>
+<div class="out">At the same 48% lightness and 58% saturation in HSL, white text on yellow reaches only 1.91:1 (fails AA), while blue jumps to 8.76:1.
+At the same 50% lightness and 0.12 chroma in OKLCH, ochre holds 5.80:1 and cobalt holds 5.82:1.
+Across all 360 hue angles in OKLCH, the primary button stays between 5.22:1 and 6.23:1, clearing AA at every angle.
+Light mode (hue 38): primary ink on card reaches 16.87:1, and muted ink on the note box reaches 5.65:1.
+Light mode (hue 38): primary button text reaches 6.15:1, and the status pill reaches 8.40:1.
+Dark mode (hue 38): primary ink on card reaches 14.17:1, and muted ink on the note box reaches 6.32:1.
+Dark mode (hue 38): primary button text reaches 7.86:1, and the status pill reaches 9.12:1.</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc/xau.html" target="_blank" rel="noopener">the ugly version</a> and spot all seven colour mistakes within five minutes, or click each faulty region in section 2 of the interactive lab.</p>
+<details><summary>Answer key for the seven mistakes</summary>
+<ol>
+  <li>The page background uses 0.085 chroma, turning loud orange and fighting the cards.</li>
+  <li>The cards pair pure black text with a cool blue-gray border on a warm canvas.</li>
+  <li>Muted text sits at 75% lightness, dropping contrast to about 2.2:1.</li>
+  <li>The status badge, progress bar, and active chips jump to bright cyan-green, clashing with terracotta.</li>
+  <li>The plain note box is painted loud orange, stealing attention from the main button.</li>
+  <li>The primary button sits at 75% lightness with white text, failing AA contrast.</li>
+  <li>The secondary button wears saturated blue, competing with the primary CTA.</li>
+</ol>
+</details>
+
+<h3>Grade your work and overlay it</h3>
+<p>Paste your HTML and CSS into section 3 of <a href="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc.html?lang=en">the interactive lab</a>. The grader runs script-free, checks eight criteria using real <code>getComputedStyle</code> readings, and overlays your result on the model. Afterwards, compare line by line with <a href="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc/loi-giai.html" target="_blank" rel="noopener">the model solution</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Main practice (30–45 minutes, by hand without AI): re-theme it to your taste</strong></p>
+<p>Rewrite the page for a real event you enjoy, then make at least three colour choices of your own while still passing all eight grader checks. You can pick any base hue from 0 to 360 degrees and use any CSS variable names you like; just keep the graded classes <code>.sheet</code>, <code>.note</code>, <code>.schedule-time</code>, <code>.btn-primary</code>, <code>.badge</code>, <code>.progress-fill</code>, and <code>.btn-ghost</code> along with a dark-mode block on the same hue.</p>
+<details><summary>Grader thresholds</summary>
+<p>In the grader readout and lines below, L stands for lightness and C stands for chroma.</p>
+<ul>
+  <li>In light mode, the page canvas on <code>body</code> should sit between 93% and just under 98% lightness (L) with a gentle chroma (C) between 0.004 and 0.025. Cards on <code>.sheet</code> need at least 97% lightness, chroma at most 0.012, and more than 1 point of lift above the canvas. The card border needs chroma of at least 0.005, while the recessed <code>.note</code> box should stay between 88% and 96% lightness with chroma between 0.005 and 0.028.</li>
+  <li>Primary ink on the card should sit between 14% and 32% lightness with chroma between 0.004 and 0.035, reaching at least 10:1 contrast. Muted ink on <code>.schedule-time</code> should sit between 38% and 56% lightness with chroma between 0.004 and 0.035, reaching at least 4.5:1 contrast.</li>
+  <li>The primary button on <code>.btn-primary</code> needs chroma between 0.08 and 0.22 and at least 4.5:1 text contrast. The bar on <code>.progress-fill</code> needs chroma of at least 0.08 within 25 degrees of the button hue. The status pill on <code>.badge</code> should sit between 86% and 96% lightness with chroma between 0.015 and 0.06, stay within 25 degrees, and clear 4.5:1 contrast. Finally, <code>.btn-ghost</code> should keep a background of at least 90% lightness with chroma at most 0.025, paired with text at 35% lightness or darker.</li>
+</ul>
+</details>
+<p><strong>Done when:</strong> your version passes all eight grader checks, reads cleanly in light and dark modes at 390px and 1280px, and includes your three-line design journal below.</p>
+</div>
+<p>Write a three-line <strong>design journal</strong> in your notes:</p>
+<ol>
+  <li><strong>What you chose:</strong> your base hue and two adjustments you kept.</li>
+  <li><strong>Why:</strong> what your eye liked and what the contrast numbers confirmed.</li>
+  <li><strong>What you rejected:</strong> one colour idea you tried and dropped, and why.</li>
+</ol>
+<p>Sample three-line journal: First, I picked hue 250 for my book club page, lowered the canvas to 95.5% lightness, and nudged the button chroma to 0.14. Second, to my eye muted cobalt feels calm for reading schedules while keeping button contrast comfortably above AA. Third, I tried a bright yellow badge, then dropped it because it clashed with the cobalt neutrals.</p>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "Why did you build your palette in OKLCH from one hue variable instead of picking hex codes or using HSL?"</p>
+<p><strong>30-second spoken answer:</strong> "In this exercise I compared directly against HSL: at the same lightness, white text passed on blue but failed on yellow. Building the palette in OKLCH around one <code>--h</code> variable lets me tint every neutral together while holding a 50% primary button above AA contrast at every hue. The trade-off is that at some hue angles, 0.12 chroma already exceeds the sRGB gamut and the browser clamps it back, so I verify each hue I use in both light and dark modes."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">OKLCH</span><span class="v">A CSS colour space split into perceptual lightness, chroma, and hue angle.</span></div>
+  <div class="kv"><span class="k">Lightness (L)</span><span class="v">How bright a colour looks to the human eye, independent of hue.</span></div>
+  <div class="kv"><span class="k">Chroma (C)</span><span class="v">How vivid a colour is, where zero produces pure neutral gray.</span></div>
+  <div class="kv"><span class="k">Hue (H)</span><span class="v">The angle around a 360-degree wheel that selects red, yellow, green, or blue.</span></div>
+  <div class="kv"><span class="k">Tinted neutral</span><span class="v">A neutral surface or ink carrying a tiny pinch of the base hue for unity.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>OKLCH separates lightness, chroma, and hue so changing your base hue keeps perceived brightness steady.</li>
+  <li>Adding a tiny chroma pinch across canvas, cards, borders, and ink unifies the page naturally.</li>
+  <li>Keep most of the screen in tinted neutrals, saving strong accent for the primary CTA and soft accent for active states.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Official reference for the CSS oklch() colour function.</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/TR/css-color-4/#ok-lab" target="_blank" rel="noopener">
+  <span class="lc-ico">📐</span>
+  <span class="lc-body"><span class="lc-title">W3C CSS Color Module Level 4 (w3.org)</span><span class="lc-sub">Official web specification defining Oklab and OKLCH.</span></span>
+</a>

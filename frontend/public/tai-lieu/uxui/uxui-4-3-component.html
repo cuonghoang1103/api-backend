@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.3 — Component, Variant và Property</title>
+<meta name="tieu-de-en" content="4.3 — Component, Variant &amp; Property Studio">
+<meta name="tieu-de-vi" content="4.3 — Phòng dựng Component, Variant và Property">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.sub{color:var(--phu);margin:0 0 var(--s4);max-width:72ch}
+.top-bar{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:start;justify-content:space-between;padding-bottom:var(--s4);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+.bar-group{display:grid;gap:var(--s1)}
+.bar-label{font-size:var(--c1);color:var(--phu);font-weight:600}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--s2)}
+.seg button{padding:0 var(--s3);font-size:var(--c1);white-space:nowrap}
+.studio-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,0.88fr);gap:var(--s6);align-items:start}
+.stage-col{display:grid;gap:var(--s4);min-width:0}
+.inspector-col{display:grid;gap:var(--s4);padding-inline-start:var(--s5);border-inline-start:1px solid var(--ke);min-width:0}
+.stage-col>*,.inspector-col>*,.hai>*{min-width:0}
+.stage-box{min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3);padding:var(--s5) var(--s2);border-top:1px solid var(--ke);border-bottom:1px solid var(--ke)}
+.stage-caption{font-size:var(--c1);color:var(--phu);text-align:center}
+.group-sep{padding-top:var(--s4);border-top:1px solid var(--ke)}
+.prop-title{font-size:var(--c1);font-weight:650;margin:0 0 var(--s2);color:var(--chu)}
+.btn-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.btn-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.btn-grid-3 button,.btn-grid-2 button{padding:0 var(--s2);font-size:var(--c1)}
+.btn-grid-3 button:disabled,.btn-grid-2 button:disabled{opacity:.42;cursor:not-allowed}
+.field-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3);align-items:start;margin-bottom:var(--s3)}
+.field-row label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+.field-row input,.field-row select{width:100%}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);padding-top:var(--s4);border-top:1px solid var(--ke)}
+.metric{display:grid;gap:2px;align-content:start}
+.metric-k{font-size:13px;color:var(--phu)}
+.metric-v{font-size:var(--c3);line-height:1.25}
+.tag{display:inline-block;font-size:12px;font-weight:650;padding:2px 8px;border-radius:999px;width:fit-content}
+.tag.ok{background:var(--nhan-nen);color:var(--nhan)}
+.tag.bad{background:var(--canh-nen);color:var(--canh)}
+.tag.warn{background:var(--vang-nen);color:var(--vang)}
+.prop-actions{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;justify-content:space-between;margin-bottom:var(--s3)}
+.prop-actions-btns{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.instances-row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;padding:var(--s3) 0}
+.inst-item{display:grid;gap:var(--s1);justify-items:start}
+.inst-meta{font-size:12px;color:var(--phu)}
+/* Simulated Button Component */
+.sim-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px/1.2 var(--font);border:1px solid transparent;cursor:pointer;transition:background-color .12s ease,border-radius .15s ease,transform .08s ease}
+.sim-btn svg{width:18px;height:18px;flex:0 0 auto}
+.sim-content{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.sim-btn[data-full="true"]{width:100%}
+.sim-btn[data-state="active"]{transform:translateY(1px)}
+.sim-btn[data-state="disabled"]{cursor:not-allowed}
+.sim-btn[data-state="loading"]{cursor:progress}
+.sim-btn[data-state="loading"] .sim-content{opacity:0}
+.spin{position:absolute;display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;flex:0 0 auto}
+.sim-btn.anim-spin .spin{animation:spin .8s linear infinite}
+@media (prefers-reduced-motion:reduce){.sim-btn.anim-spin .spin{animation:none;border-top-color:currentColor;opacity:.7}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spec-list{display:grid;gap:var(--s2);margin:0;padding:0;list-style:none;font-size:var(--c1)}
+.spec-list li{display:flex;justify-content:space-between;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--ke)}
+.spec-list li:last-child{border-bottom:0}
+.spec-k{color:var(--phu)}
+.challenge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3) var(--s4);align-items:start;margin:var(--s3) 0 var(--s4)}
+.challenge-item{display:grid;gap:var(--s1)}
+.challenge-item label{font-size:var(--c1);font-weight:600;color:var(--chu)}
+.challenge-hint{font-size:13px;color:var(--phu)}
+.challenge-item select{width:100%}
+.challenge-foot{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:center;justify-content:space-between;padding-top:var(--s3);border-top:1px solid var(--ke)}
+.challenge-target{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center}
+.challenge-target label{font-size:var(--c1);color:var(--phu);font-weight:600}
+.check-list{margin:var(--s3) 0 0;padding-left:var(--s5);font-size:var(--c1)}
+.check-list li{margin-bottom:var(--s1)}
+@media (max-width:900px){
+  .studio-grid{grid-template-columns:1fr}
+  .inspector-col{padding-inline-start:0;border-inline-start:0;padding-top:var(--s4);border-top:1px solid var(--ke)}
+  .challenge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .field-row{grid-template-columns:1fr}
+  .challenge-grid{grid-template-columns:1fr}
+  .seg{grid-auto-flow:row}
+}
+@media (max-width:480px){
+  .btn-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .btn-grid-2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-3-component"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+<h1><span data-en>Component, Variant &amp; Property Studio</span><span data-vi>Phòng dựng Component, Variant và Property</span></h1>
+<p class="sub"><span data-en>Compare detached button copies against a single linked component, watch WCAG contrast and variant counts update live, and see how Figma properties map to React props.</span><span data-vi>So sánh các nút copy tách rời với một component liên kết, xem tương phản WCAG và số lượng variant thay đổi theo thời gian thực, rồi đối chiếu cách ánh xạ sang props của React.</span></p>
+
+<section class="san" aria-labelledby="h-studio">
+  <h2 id="h-studio" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)"><span data-en>Interactive Component Studio</span><span data-vi>Khu mô phỏng Component</span></h2>
+  <div class="top-bar">
+    <div class="bar-group">
+      <span class="bar-label"><span data-en>Design mode</span><span data-vi>Chế độ thiết kế</span></span>
+      <div class="seg" role="group" aria-label="Design mode">
+        <button id="mode-fixed" type="button" aria-pressed="true"><span data-en>Fixed: Component system</span><span data-vi>Đã sửa: Hệ component</span></button>
+        <button id="mode-broken" type="button" aria-pressed="false"><span data-en>Broken: Detached copies</span><span data-vi>Hỏng: Bản copy tách rời</span></button>
+      </div>
+    </div>
+    <div class="bar-group">
+      <span class="bar-label"><span data-en>Figma property strategy</span><span data-vi>Cách tổ chức trong Figma</span></span>
+      <div class="seg" role="group" aria-label="Property strategy">
+        <button id="arch-props" type="button" aria-pressed="true"><span data-en>Variants + Properties</span><span data-vi>Variant + Property</span></button>
+        <button id="arch-all" type="button" aria-pressed="false"><span data-en>All as Variants</span><span data-vi>Gom hết vào Variant</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="studio-grid">
+    <div class="stage-col">
+      <div>
+        <p class="prop-title"><span data-en>Live Main Component preview</span><span data-vi>Xem trước Main Component trực tiếp</span></p>
+        <div class="stage-box" id="stage-box">
+          <button id="preview-btn" class="sim-btn" type="button"></button>
+          <span class="stage-caption" id="stage-caption"></span>
+        </div>
+      </div>
+
+      <div class="metrics" aria-live="polite">
+        <div class="metric">
+          <span class="metric-k"><span data-en>Contrast (WCAG AA)</span><span data-vi>Tương phản (WCAG AA)</span></span>
+          <span class="metric-v so" id="m-contrast">-</span>
+          <span class="tag ok" id="m-contrast-tag">-</span>
+        </div>
+        <div class="metric">
+          <span class="metric-k"><span data-en>Target height</span><span data-vi>Chiều cao bấm</span></span>
+          <span class="metric-v so" id="m-height">-</span>
+          <span class="tag ok" id="m-height-tag">-</span>
+        </div>
+        <div class="metric">
+          <span class="metric-k"><span data-en>Figma variants</span><span data-vi>Số variant Figma</span></span>
+          <span class="metric-v so" id="m-variants">-</span>
+          <span class="tag ok" id="m-variants-tag">-</span>
+        </div>
+        <div class="metric">
+          <span class="metric-k"><span data-en>Instances synced</span><span data-vi>Instance đồng bộ</span></span>
+          <span class="metric-v so" id="m-sync">-</span>
+          <span class="tag ok" id="m-sync-tag">-</span>
+        </div>
+      </div>
+
+      <div class="group-sep">
+        <div class="prop-actions">
+          <p class="prop-title" style="margin:0"><span data-en>Propagation test: 3 screen instances</span><span data-vi>Thử lan truyền: 3 instance trên màn hình</span></p>
+          <div class="prop-actions-btns">
+            <button id="btn-radius" type="button"><span data-en>Edit set radius: 8px to 16px</span><span data-vi>Sửa bo góc cả bộ: 8px sang 16px</span></button>
+            <button id="btn-reset" type="button"><span data-en>Reset</span><span data-vi>Đặt lại</span></button>
+          </div>
+        </div>
+        <div class="instances-row" id="instances-row"></div>
+        <p class="phu" id="prop-note" style="font-size:14px;margin:0"></p>
+      </div>
+    </div>
+
+    <div class="inspector-col">
+      <div>
+        <p class="prop-title"><span data-en>1. Variant axes (visual structure)</span><span data-vi>1. Trục Variant (cấu trúc thị giác)</span></p>
+        <span class="bar-label" style="display:block;margin-bottom:6px">intent</span>
+        <div class="btn-grid-3" id="g-intent" style="margin-bottom:12px">
+          <button type="button" data-intent="primary" aria-pressed="true">primary</button>
+          <button type="button" data-intent="secondary" aria-pressed="false">secondary</button>
+          <button type="button" data-intent="danger" aria-pressed="false">danger</button>
+        </div>
+
+        <span class="bar-label" style="display:block;margin-bottom:6px">size</span>
+        <div class="btn-grid-3" id="g-size" style="margin-bottom:12px">
+          <button type="button" data-size="sm" aria-pressed="false">sm (36px)</button>
+          <button type="button" data-size="md" aria-pressed="true">md (44px)</button>
+          <button type="button" data-size="lg" aria-pressed="false">lg (52px)</button>
+        </div>
+
+        <span class="bar-label" style="display:block;margin-bottom:6px">state</span>
+        <div class="btn-grid-3" id="g-state">
+          <button type="button" data-state="default" aria-pressed="true">default</button>
+          <button type="button" data-state="hover" aria-pressed="false">hover</button>
+          <button type="button" data-state="active" aria-pressed="false">active</button>
+          <button type="button" data-state="focus" aria-pressed="false">focus</button>
+          <button type="button" data-state="disabled" aria-pressed="false">disabled</button>
+          <button type="button" data-state="loading" aria-pressed="false">loading</button>
+        </div>
+      </div>
+
+      <div class="group-sep">
+        <p class="prop-title" id="props-heading"><span data-en>2. Component properties (0 extra variants)</span><span data-vi>2. Component property (0 variant cộng thêm)</span></p>
+        <div class="field-row">
+          <label>
+            <span id="lbl-text"><span data-en>Text: label</span><span data-vi>Text: nhãn chữ</span></span>
+            <input id="inp-label" type="text" value="Save changes" maxlength="28">
+          </label>
+          <label>
+            <span id="lbl-icon"><span data-en>Instance swap: leadingIcon</span><span data-vi>Instance swap: icon trái</span></span>
+            <select id="sel-icon">
+              <option value="check">Icon/Check</option>
+              <option value="plus">Icon/Plus</option>
+              <option value="download">Icon/Download</option>
+              <option value="arrow">Icon/ArrowRight</option>
+              <option value="trash">Icon/Trash</option>
+              <option value="search">Icon/Search</option>
+            </select>
+          </label>
+        </div>
+        <span class="bar-label" id="bools-label" style="display:block;margin-bottom:6px"><span data-en>Boolean toggles (layer visibility)</span><span data-vi>Công tắc Boolean (ẩn/hiện lớp)</span></span>
+        <div class="btn-grid-2" id="g-bools" style="margin-bottom:12px">
+          <button id="t-lead" type="button" aria-pressed="true">showLeading</button>
+          <button id="t-trail" type="button" aria-pressed="false">showTrailing</button>
+        </div>
+        <span class="bar-label" id="layout-label" style="display:block;margin-bottom:6px"><span data-en>Instance layout (not a Boolean)</span><span data-vi>Bố cục instance (không phải Boolean)</span></span>
+        <div class="btn-grid-2" style="grid-template-columns:1fr">
+          <button id="t-full" type="button" aria-pressed="false"><span data-en>Fill container (code: fullWidth)</span><span data-vi>Fill container (code: fullWidth)</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san">
+  <h2><span data-en>Contract: Figma Inspector and React Code</span><span data-vi>Hợp đồng: Bảng Figma và mã React</span></h2>
+  <div class="hai">
+    <div>
+      <p class="prop-title"><span data-en>Figma Component Panel</span><span data-vi>Bảng thuộc tính trong Figma</span></p>
+      <ul class="spec-list" id="figma-spec"></ul>
+    </div>
+    <div>
+      <p class="prop-title" id="code-heading"><span data-en>Equivalent React JSX</span><span data-vi>Đoạn React JSX tương đương</span></p>
+      <pre><code id="react-code"></code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="san" id="sec-challenge">
+  <h2><span data-en>Challenge: Refactor a 4,320-variant Button</span><span data-vi>Thử thách: Gọn hoá bộ nút 4.320 variant</span></h2>
+  <p class="phu"><span data-en>A teammate put every attribute into Variants (3 intents x 6 states x 2 sizes x 2 icon toggles x 12 icons x 5 labels = 4,320 variants). Classify each attribute into the right Figma property type and pick a comfortable default touch target height.</span><span data-vi>Một bạn trong nhóm đưa mọi thuộc tính vào Variant (3 intent x 6 state x 2 size x 2 bật/tắt icon x 12 icon x 5 nhãn = 4.320 variant). Hãy phân loại từng thuộc tính vào đúng kiểu property của Figma và chọn chiều cao mặc định đạt chuẩn bấm thoải mái.</span></p>
+
+  <div class="challenge-grid" id="challenge-grid"></div>
+
+  <div class="challenge-foot">
+    <div class="challenge-target">
+      <label for="ch-height"><span data-en>Default md height:</span><span data-vi>Chiều cao md mặc định:</span></label>
+      <select id="ch-height">
+        <option value="28">28 px</option>
+        <option value="32" selected>32 px</option>
+        <option value="44">44 px</option>
+        <option value="52">52 px</option>
+      </select>
+      <span class="phu" id="ch-live-count" style="font-size:14px"></span>
+    </div>
+    <button id="ch-grade" class="chinh" type="button"><span data-en>Check my architecture</span><span data-vi>Chấm kiến trúc của tôi</span></button>
+  </div>
+
+  <div id="ch-result" style="margin-top:16px" aria-live="polite"></div>
+</section>
+</main>
+
+<script>
+(() => {
+  const ICONS = {
+    check: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>',
+    plus: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>',
+    download: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5v9M6.5 9.5L10 13l3.5-3.5M4 16h12"/></svg>',
+    arrow: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11.5 5.5L16 10l-4.5 4.5"/></svg>',
+    trash: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6h11M8 6V4.5h4V6M6.5 6l.7 9.5h5.6L13.5 6"/></svg>',
+    search: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5"/><path d="M13 13l3.5 3.5"/></svg>'
+  };
+
+  const ICON_NAMES = {
+    check: 'CheckIcon',
+    plus: 'PlusIcon',
+    download: 'DownloadIcon',
+    arrow: 'ArrowRightIcon',
+    trash: 'TrashIcon',
+    search: 'SearchIcon'
+  };
+
+  const state = {
+    mode: 'fixed',        // fixed | broken
+    arch: 'props',        // props | all
+    intent: 'primary',    // primary | secondary | danger
+    size: 'md',           // sm | md | lg
+    uiState: 'default',   // default | hover | active | focus | disabled | loading
+    label: 'Save changes',
+    labelEdited: false,
+    icon: 'check',
+    showLeading: true,
+    showTrailing: false,
+    fullWidth: false,
+    radiusEdited: false
+  };
+
+  const isDark = () => window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const fmtInt = (n) => n.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+  const fmtDec = (n, d = 2) => n.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  function toLin(c) { const s = c / 255; return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; }
+  function lum(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return 0.2126 * toLin((n >> 16) & 255) + 0.7152 * toLin((n >> 8) & 255) + 0.0722 * toLin(n & 255);
+  }
+  function contrast(a, b) {
+    const l1 = lum(a), l2 = lum(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function getPalette(intent, uiState, broken) {
+    const dark = isDark();
+    const pageBg = dark ? '#14181a' : '#f7f6f2';
+    const ring = dark ? '#6fd0ae' : '#0f6e56';
+
+    if (broken) {
+      if (intent === 'primary') return { bg: '#74b9a0', fg: '#ffffff', bd: 'transparent', h: 30, px: 10, rad: state.radiusEdited ? 16 : 4, ring: null, pageBg };
+      if (intent === 'danger') return { bg: '#ef6c57', fg: '#ffffff', bd: 'transparent', h: 32, px: 14, rad: 12, ring: null, pageBg };
+      return { bg: '#f7f6f2', fg: '#8a918d', bd: '#d5d8d5', h: 28, px: 8, rad: 0, ring: null, pageBg };
+    }
+
+    const sizes = { sm: { h: 36, px: 12, fs: 14 }, md: { h: 44, px: 16, fs: 16 }, lg: { h: 52, px: 20, fs: 16 } };
+    const sz = sizes[state.size];
+    const rad = state.radiusEdited ? 16 : 8;
+
+    if (uiState === 'disabled') {
+      return dark
+        ? { bg: '#262e31', fg: '#9aa49e', bd: '#3a4548', h: sz.h, px: sz.px, fs: sz.fs, rad, ring, pageBg }
+        : { bg: '#e6e8e5', fg: '#59625d', bd: 'transparent', h: sz.h, px: sz.px, fs: sz.fs, rad, ring, pageBg };
+    }
+
+    const map = {
+      primary: {
+        default: { bg: '#0f6e56', fg: '#ffffff', bd: 'transparent' },
+        hover:   { bg: '#0b5845', fg: '#ffffff', bd: 'transparent' },
+        active:  { bg: '#084234', fg: '#ffffff', bd: 'transparent' },
+        focus:   { bg: '#0f6e56', fg: '#ffffff', bd: 'transparent' },
+        loading: { bg: '#0b5845', fg: '#ffffff', bd: 'transparent' }
+      },
+      secondary: dark ? {
+        default: { bg: '#1c2225', fg: '#e9ecea', bd: '#89948f' },
+        hover:   { bg: '#262e31', fg: '#e9ecea', bd: '#a5afa9' },
+        active:  { bg: '#2f393d', fg: '#e9ecea', bd: '#b8c2bc' },
+        focus:   { bg: '#1c2225', fg: '#e9ecea', bd: '#89948f' },
+        loading: { bg: '#262e31', fg: '#e9ecea', bd: '#a5afa9' }
+      } : {
+        default: { bg: '#ffffff', fg: '#1d2320', bd: '#6d7570' },
+        hover:   { bg: '#eeede6', fg: '#1d2320', bd: '#59625d' },
+        active:  { bg: '#e2e1d8', fg: '#1d2320', bd: '#454d49' },
+        focus:   { bg: '#ffffff', fg: '#1d2320', bd: '#6d7570' },
+        loading: { bg: '#eeede6', fg: '#1d2320', bd: '#59625d' }
+      },
+      danger: {
+        default: { bg: '#a33b1f', fg: '#ffffff', bd: 'transparent' },
+        hover:   { bg: '#852f18', fg: '#ffffff', bd: 'transparent' },
+        active:  { bg: '#692412', fg: '#ffffff', bd: 'transparent' },
+        focus:   { bg: '#a33b1f', fg: '#ffffff', bd: 'transparent' },
+        loading: { bg: '#852f18', fg: '#ffffff', bd: 'transparent' }
+      }
+    };
+    const c = map[intent][uiState] || map[intent].default;
+    return { ...c, h: sz.h, px: sz.px, fs: sz.fs, rad, ring, pageBg };
+  }
+
+  function applyBtnStyle(el, p, opts) {
+    el.style.backgroundColor = p.bg;
+    el.style.color = p.fg;
+    el.style.borderColor = p.bd;
+    el.style.minHeight = p.h + 'px';
+    el.style.minWidth = (p.h >= 44 ? 44 : p.h) + 'px';
+    el.style.padding = '0 ' + p.px + 'px';
+    el.style.borderRadius = p.rad + 'px';
+    el.style.fontSize = (p.fs || 14) + 'px';
+    el.dataset.state = opts.uiState;
+    el.dataset.full = opts.fullWidth ? 'true' : 'false';
+    if (opts.uiState === 'focus' && p.ring) {
+      el.style.outline = '3px solid ' + p.ring;
+      el.style.outlineOffset = '2px';
+    } else {
+      el.style.outline = '';
+      el.style.outlineOffset = '';
+    }
+    const isLoading = opts.uiState === 'loading';
+    el.classList.toggle('anim-spin', isLoading);
+    if (isLoading) {
+      el.setAttribute('aria-busy', 'true');
+      el.setAttribute('aria-disabled', 'true');
+    } else {
+      el.removeAttribute('aria-busy');
+      el.removeAttribute('aria-disabled');
+    }
+    const leadHtml = opts.showLeading ? ICONS[opts.icon] : '';
+    const trailHtml = opts.showTrailing ? ICONS.arrow : '';
+    const spinHtml = isLoading ? '<span class="spin" aria-hidden="true"></span>' : '';
+    el.innerHTML = `<span class="sim-content">${leadHtml}<span>${escapeHtml(opts.label)}</span>${trailHtml}</span>${spinHtml}`;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function render() {
+    if (!state.labelEdited) {
+      state.label = UX.t('Save changes', 'Lưu thay đổi');
+      UX.$('#inp-label').value = state.label;
+    }
+
+    const broken = state.mode === 'broken';
+    const effectiveState = broken ? 'default' : state.uiState;
+    const pal = getPalette(state.intent, effectiveState, broken);
+    const btn = UX.$('#preview-btn');
+    applyBtnStyle(btn, pal, {
+      uiState: effectiveState,
+      fullWidth: state.fullWidth,
+      showLeading: state.showLeading,
+      showTrailing: state.showTrailing,
+      icon: state.icon,
+      label: state.label || UX.t('Button', 'Nút')
+    });
+
+    // Lock size and state controls when inspecting a detached frame
+    UX.$$('#g-size button, #g-state button').forEach((b) => { b.disabled = broken; });
+
+    // Update inspector headings based on architecture strategy
+    const allAsVar = state.arch === 'all';
+    UX.$('#props-heading').textContent = allAsVar
+      ? UX.t('2. Extra Variant axes (multiplies total to 3,456)', '2. Trục Variant thêm (nhân tổng lên 3.456)')
+      : UX.t('2. Component properties (0 extra variants)', '2. Component property (0 variant cộng thêm)');
+    UX.$('#lbl-text').textContent = allAsVar
+      ? UX.t('Text layer (manual override): label', 'Lớp chữ (sửa tay): label')
+      : UX.t('Text: label', 'Text: nhãn chữ');
+    UX.$('#lbl-icon').textContent = allAsVar
+      ? UX.t('Variant: leadingIcon (x8)', 'Variant: leadingIcon (x8)')
+      : UX.t('Instance swap: leadingIcon', 'Instance swap: icon trái');
+    UX.$('#bools-label').textContent = allAsVar
+      ? UX.t('Icon toggles (added as Variants)', 'Công tắc icon (gộp vào Variant)')
+      : UX.t('Boolean toggles (layer visibility)', 'Công tắc Boolean (ẩn/hiện lớp)');
+    UX.$('#layout-label').textContent = allAsVar
+      ? UX.t('Width (added as Variant: x2)', 'Chiều rộng (gộp vào Variant: x2)')
+      : UX.t('Instance layout (not a Boolean)', 'Bố cục instance (không phải Boolean)');
+
+    UX.$('#stage-caption').textContent = broken
+      ? UX.t(
+          'Broken mode: detached frame (#) with low contrast, small hit target, no states, and no focus ring.',
+          'Chế độ hỏng: khung tách rời (#) có tương phản thấp, vùng bấm nhỏ, không có state và không có vòng focus.'
+        )
+      : UX.t(
+          `Main component: Button / intent=${state.intent}, size=${state.size}, state=${state.uiState}, radius=${pal.rad}px`,
+          `Main component: Button / intent=${state.intent}, size=${state.size}, state=${state.uiState}, bo góc=${pal.rad}px`
+        );
+
+    // Metrics
+    const ratio = contrast(pal.fg, pal.bg);
+    UX.$('#m-contrast').textContent = `${fmtDec(ratio)}:1`;
+    const cTag = UX.$('#m-contrast-tag');
+    if (effectiveState === 'disabled' && !broken) {
+      cTag.className = 'tag warn';
+      cTag.textContent = UX.t('Exempt (inactive)', 'Miễn (vô hiệu)');
+    } else if (ratio >= 4.5) {
+      cTag.className = 'tag ok';
+      cTag.textContent = UX.t('Pass AA (>= 4.5)', 'Đạt AA (>= 4,5)');
+    } else {
+      cTag.className = 'tag bad';
+      cTag.textContent = UX.t('Fail AA (< 4.5)', 'Rớt AA (< 4,5)');
+    }
+
+    UX.$('#m-height').textContent = `${fmtInt(pal.h)} px`;
+    const hTag = UX.$('#m-height-tag');
+    if (pal.h >= 44) {
+      hTag.className = 'tag ok';
+      hTag.textContent = UX.t('Comfortable (>= 44)', 'Thoải mái (>= 44)');
+    } else if (pal.h >= 36) {
+      hTag.className = 'tag warn';
+      hTag.textContent = UX.t('Desktop dense', 'Toolbar desktop');
+    } else {
+      hTag.className = 'tag bad';
+      hTag.textContent = UX.t('Too small (< 36)', 'Quá nhỏ (< 36)');
+    }
+
+    const variants = state.arch === 'props' ? 54 : 3456;
+    UX.$('#m-variants').textContent = broken ? '0' : fmtInt(variants);
+    const vTag = UX.$('#m-variants-tag');
+    if (broken) {
+      vTag.className = 'tag bad';
+      vTag.textContent = UX.t('Detached frames', 'Khung tách rời');
+    } else if (state.arch === 'props') {
+      vTag.className = 'tag ok';
+      vTag.textContent = UX.t('64x leaner', 'Gọn hơn 64 lần');
+    } else {
+      vTag.className = 'tag bad';
+      vTag.textContent = UX.t('Variant explosion', 'Nổ số variant');
+    }
+
+    const synced = broken ? 0 : 3;
+    UX.$('#m-sync').textContent = `${synced} / 3`;
+    const sTag = UX.$('#m-sync-tag');
+    if (broken) {
+      sTag.className = 'tag bad';
+      sTag.textContent = UX.t('All detached', 'Đều tách rời');
+    } else {
+      sTag.className = 'tag ok';
+      sTag.textContent = UX.t('All linked', 'Đồng bộ cả 3');
+    }
+
+    // Propagation strip
+    const instances = [
+      { id: 'A', intent: 'primary', icon: 'check', label: UX.t('Save', 'Lưu'), noteFixed: UX.t('Linked · override text+icon', 'Liên kết · override chữ+icon'), noteBroken: UX.t('Detached · edited by hand (' + (state.radiusEdited ? 16 : 4) + 'px)', 'Tách rời · sửa tay (bo ' + (state.radiusEdited ? 16 : 4) + 'px)') },
+      { id: 'B', intent: 'secondary', icon: 'download', label: UX.t('Export', 'Xuất tệp'), noteFixed: UX.t('Linked · override text+icon', 'Liên kết · override chữ+icon'), noteBroken: UX.t('Detached · stuck at 28px / 0px', 'Tách rời · kẹt 28px / bo 0px') },
+      { id: 'C', intent: 'danger', icon: 'trash', label: UX.t('Delete', 'Xoá'), noteFixed: UX.t('Linked · override text+icon', 'Liên kết · override chữ+icon'), noteBroken: UX.t('Detached · stuck at 32px / 12px', 'Tách rời · kẹt 32px / bo 12px') }
+    ];
+    const row = UX.$('#instances-row');
+    row.innerHTML = '';
+    for (const item of instances) {
+      const wrap = document.createElement('div');
+      wrap.className = 'inst-item';
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sim-btn';
+      const ip = getPalette(item.intent, 'default', broken);
+      applyBtnStyle(b, ip, { uiState: 'default', fullWidth: false, showLeading: true, showTrailing: false, icon: item.icon, label: item.label });
+      const meta = document.createElement('span');
+      meta.className = 'inst-meta';
+      meta.textContent = broken ? item.noteBroken : item.noteFixed;
+      wrap.append(b, meta);
+      row.append(wrap);
+    }
+
+    if (broken) {
+      UX.$('#btn-radius').textContent = state.radiusEdited
+        ? UX.t('Revert button A: 16px to 4px', 'Trả nút A: 16px về 4px')
+        : UX.t('Edit button A manually: 4px to 16px', 'Sửa tay nút A: 4px sang 16px');
+    } else {
+      UX.$('#btn-radius').textContent = state.radiusEdited
+        ? UX.t('Revert set radius: 16px to 8px', 'Trả bo góc cả bộ: 16px về 8px')
+        : UX.t('Edit set radius: 8px to 16px', 'Sửa bo góc cả bộ: 8px sang 16px');
+    }
+
+    UX.$('#prop-note').textContent = broken
+      ? UX.t(
+          'In Broken mode, there is no Main Component: editing Button A manually (4px to 16px) only changes A. Buttons B and C remain detached frames with drifting height, contrast, and radius (0/3 synced).',
+          'Ở chế độ hỏng, không có Main Component: sửa tay nút A (4px sang 16px) chỉ đổi riêng A. Nút B và C là khung tách rời nên chiều cao, tương phản và bo góc vẫn lệch (0/3 đồng bộ).'
+        )
+      : UX.t(
+          'In Fixed mode, editing the shared radius across the Component Set (or a radius variable) updates all 3 instances together while preserving each instance text override and swapped icon.',
+          'Ở chế độ đã sửa, sửa bo góc chung trên cả Component Set (hoặc biến radius) cập nhật đồng loạt cả 3 instance mà vẫn giữ nguyên chữ và icon đã đổi riêng ở từng chỗ.'
+        );
+
+    // Contract section
+    const specEl = UX.$('#figma-spec');
+    const iconLabel = `Icon/${state.icon[0].toUpperCase() + state.icon.slice(1)}`;
+    let rows;
+    if (broken) {
+      rows = [
+        [UX.t('Layer', 'Lớp'), UX.t('Detached Frame (#)', 'Frame tách rời (#)')],
+        [UX.t('Variants / Properties', 'Variant / Property'), UX.t('None (detached)', 'Không có (đã tách rời)')],
+        [UX.t('Raw height / padding', 'Chiều cao / padding'), `${pal.h}px / 0 ${pal.px}px`],
+        [UX.t('Raw corner radius', 'Bo góc cứng'), `${pal.rad}px`],
+        [UX.t('Raw fill / text', 'Màu nền / chữ'), `${pal.bg} / ${pal.fg}`],
+        [UX.t('Focus ring', 'Vòng focus'), UX.t('None (outline: none)', 'Không có (outline: none)')]
+      ];
+    } else if (allAsVar) {
+      rows = [
+        [UX.t('Component', 'Component'), UX.t('Button (Component Set — 3,456 variants)', 'Button (Component Set — 3.456 variant)')],
+        ['Variant: intent', state.intent],
+        ['Variant: size', `${state.size} (${pal.h}px)`],
+        ['Variant: state', state.uiState],
+        ['Variant: showLeading', String(state.showLeading)],
+        ['Variant: leadingIcon', state.showLeading ? iconLabel : UX.t('(hidden)', '(đang ẩn)')],
+        ['Variant: showTrailing', String(state.showTrailing)],
+        ['Variant: trailingIcon', state.showTrailing ? 'Icon/ArrowRight' : UX.t('(hidden)', '(đang ẩn)')],
+        ['Variant: fullWidth', String(state.fullWidth)],
+        [UX.t('Text layer (manual override)', 'Lớp chữ (sửa tay)'), `"${state.label}"`]
+      ];
+    } else {
+      rows = [
+        [UX.t('Component', 'Component'), UX.t('Button (Component Set — 54 variants)', 'Button (Component Set — 54 variant)')],
+        ['Variant: intent', state.intent],
+        ['Variant: size', `${state.size} (${pal.h}px)`],
+        ['Variant: state', state.uiState],
+        ['Text: label', `"${state.label}"`],
+        ['Boolean: showLeading', String(state.showLeading)],
+        ['Instance swap: leadingIcon', state.showLeading ? iconLabel : UX.t('(hidden)', '(đang ẩn)')],
+        ['Boolean: showTrailing', String(state.showTrailing)],
+        ['Instance swap: trailingIcon', state.showTrailing ? 'Icon/ArrowRight' : UX.t('(hidden)', '(đang ẩn)')],
+        [UX.t('Auto Layout (instance): width', 'Auto Layout (instance): rộng'), state.fullWidth ? 'Fill container (code: fullWidth)' : 'Hug contents']
+      ];
+    }
+    specEl.innerHTML = rows.map(([k, v]) => `<li><span class="spec-k">${escapeHtml(k)}</span><code>${escapeHtml(v)}</code></li>`).join('');
+
+    UX.$('#code-heading').textContent = broken
+      ? UX.t('Ad-hoc HTML + CSS copy (no shared component)', 'Mã HTML + CSS copy rời (không có component chung)')
+      : UX.t('Equivalent React JSX', 'Đoạn React JSX tương đương');
+
+    if (broken) {
+      const cls = state.intent === 'primary' ? 'btn-save-v2' : state.intent === 'danger' ? 'btn-delete-v2' : 'btn-cancel-v2';
+      UX.$('#react-code').textContent =
+        `<!-- ${UX.t('Detached copy: raw markup, no <Button /> reuse', 'Bản tách rời: HTML viết tay, không dùng lại <Button />')} -->\n` +
+        `<button class="${cls}">${state.label}</button>\n\n` +
+        `/* ${UX.t('Duplicate ad-hoc CSS per screen', 'CSS lặp rời rạc theo từng màn')} */\n` +
+        `.${cls} {\n` +
+        `  height: ${pal.h}px;\n` +
+        `  padding: 0 ${pal.px}px;\n` +
+        `  border-radius: ${pal.rad}px;\n` +
+        `  background: ${pal.bg};\n` +
+        `  color: ${pal.fg};\n` +
+        `  outline: none;\n` +
+        `}`;
+    } else {
+      const propsLines = [];
+      if (state.intent !== 'primary') propsLines.push(`  intent="${state.intent}"`);
+      if (state.size !== 'md') propsLines.push(`  size="${state.size}"`);
+      if (state.showLeading) propsLines.push(`  leadingIcon={<${ICON_NAMES[state.icon]} />}`);
+      if (state.showTrailing) propsLines.push('  trailingIcon={<ArrowRightIcon />}');
+      if (state.fullWidth) propsLines.push('  fullWidth');
+      if (state.uiState === 'disabled') propsLines.push('  disabled');
+      if (state.uiState === 'loading') propsLines.push('  loading');
+
+      const jsx = propsLines.length
+        ? `<Button\n${propsLines.join('\n')}\n>\n  ${state.label}\n</Button>`
+        : `<Button>${state.label}</Button>`;
+
+      const cssNote = `/* CSS contract */\n.btn[data-intent="${state.intent}"][data-size="${state.size}"] {\n  min-height: ${pal.h}px;\n  border-radius: ${pal.rad}px;\n}`;
+      UX.$('#react-code').textContent = `${jsx}\n\n${cssNote}`;
+    }
+  }
+
+  // Event bindings
+  function bindToggle(btnId, onClick) {
+    UX.$(btnId).addEventListener('click', onClick);
+  }
+  bindToggle('#mode-fixed', () => {
+    state.mode = 'fixed';
+    UX.$('#mode-fixed').setAttribute('aria-pressed', 'true');
+    UX.$('#mode-broken').setAttribute('aria-pressed', 'false');
+    render();
+  });
+  bindToggle('#mode-broken', () => {
+    state.mode = 'broken';
+    UX.$('#mode-fixed').setAttribute('aria-pressed', 'false');
+    UX.$('#mode-broken').setAttribute('aria-pressed', 'true');
+    render();
+  });
+  bindToggle('#arch-props', () => {
+    state.arch = 'props';
+    UX.$('#arch-props').setAttribute('aria-pressed', 'true');
+    UX.$('#arch-all').setAttribute('aria-pressed', 'false');
+    render();
+  });
+  bindToggle('#arch-all', () => {
+    state.arch = 'all';
+    UX.$('#arch-props').setAttribute('aria-pressed', 'false');
+    UX.$('#arch-all').setAttribute('aria-pressed', 'true');
+    render();
+  });
+
+  UX.$$('#g-intent button').forEach((b) => b.addEventListener('click', () => {
+    state.intent = b.dataset.intent;
+    UX.$$('#g-intent button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+  UX.$$('#g-size button').forEach((b) => b.addEventListener('click', () => {
+    if (state.mode === 'broken') return;
+    state.size = b.dataset.size;
+    UX.$$('#g-size button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+  UX.$$('#g-state button').forEach((b) => b.addEventListener('click', () => {
+    if (state.mode === 'broken') return;
+    state.uiState = b.dataset.state;
+    UX.$$('#g-state button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+
+  UX.$('#inp-label').addEventListener('input', (e) => {
+    state.label = e.target.value;
+    state.labelEdited = true;
+    render();
+  });
+  UX.$('#sel-icon').addEventListener('change', (e) => {
+    state.icon = e.target.value;
+    render();
+  });
+  bindToggle('#t-lead', () => {
+    state.showLeading = !state.showLeading;
+    UX.$('#t-lead').setAttribute('aria-pressed', String(state.showLeading));
+    render();
+  });
+  bindToggle('#t-trail', () => {
+    state.showTrailing = !state.showTrailing;
+    UX.$('#t-trail').setAttribute('aria-pressed', String(state.showTrailing));
+    render();
+  });
+  bindToggle('#t-full', () => {
+    state.fullWidth = !state.fullWidth;
+    UX.$('#t-full').setAttribute('aria-pressed', String(state.fullWidth));
+    render();
+  });
+  bindToggle('#btn-radius', () => {
+    state.radiusEdited = !state.radiusEdited;
+    render();
+  });
+  bindToggle('#btn-reset', () => {
+    state.intent = 'primary';
+    state.size = 'md';
+    state.uiState = 'default';
+    state.labelEdited = false;
+    state.icon = 'check';
+    state.showLeading = true;
+    state.showTrailing = false;
+    state.fullWidth = false;
+    state.radiusEdited = false;
+    UX.$$('#g-intent button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.intent === 'primary')));
+    UX.$$('#g-size button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.size === 'md')));
+    UX.$$('#g-state button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.state === 'default')));
+    UX.$('#sel-icon').value = 'check';
+    UX.$('#t-lead').setAttribute('aria-pressed', 'true');
+    UX.$('#t-trail').setAttribute('aria-pressed', 'false');
+    UX.$('#t-full').setAttribute('aria-pressed', 'false');
+    render();
+  });
+
+  // Challenge section (3 intents x 6 states x 2 sizes x 2 icon toggles x 12 icons x 5 labels = 4,320)
+  const CH_ITEMS = [
+    { id: 'intent',   count: 3,  ans: 'variant', en: 'intent (primary, secondary, danger)', vi: 'intent (primary, secondary, danger)', hintEn: 'Changes colors & border together', hintVi: 'Đổi màu nền và viền cùng lúc' },
+    { id: 'state',    count: 6,  ans: 'variant', en: 'state (default, hover, active, focus, disabled, loading)', vi: 'state (default, hover, active, focus, disabled, loading)', hintEn: 'All 6 required interaction states', hintVi: 'Đủ 6 trạng thái tương tác bắt buộc' },
+    { id: 'size',     count: 2,  ans: 'variant', en: 'size (md 44px, lg 52px)', vi: 'size (md 44px, lg 52px)', hintEn: 'Changes height, padding, font size', hintVi: 'Đổi chiều cao, padding, cỡ chữ' },
+    { id: 'showIcon', count: 2,  ans: 'boolean', en: 'showIcon (hide / show icon)', vi: 'showIcon (ẩn / hiện icon)', hintEn: 'Toggles one inner layer on/off', hintVi: 'Bật hoặc tắt một lớp bên trong' },
+    { id: 'icon',     count: 12, ans: 'swap',    en: 'icon (choose 1 of 12 icons)', vi: 'icon (chọn 1 trong 12 icon)', hintEn: 'Replaces a nested icon component', hintVi: 'Hoán đổi một component icon con' },
+    { id: 'label',    count: 5,  ans: 'text',    en: 'label (button wording)', vi: 'label (nhãn chữ trên nút)', hintEn: 'Editable string per instance', hintVi: 'Chuỗi chữ sửa trực tiếp trên instance' }
+  ];
+
+  const chAnswers = { intent: 'variant', state: 'variant', size: 'variant', showIcon: 'variant', icon: 'variant', label: 'variant' };
+  let chGraded = false;
+
+  function renderChallenge() {
+    const grid = UX.$('#challenge-grid');
+    grid.innerHTML = '';
+    for (const item of CH_ITEMS) {
+      const box = document.createElement('div');
+      box.className = 'challenge-item';
+      const lbl = document.createElement('label');
+      lbl.htmlFor = 'ch-' + item.id;
+      lbl.textContent = UX.t(item.en, item.vi);
+      const hint = document.createElement('span');
+      hint.className = 'challenge-hint';
+      hint.textContent = UX.t(item.hintEn, item.hintVi);
+      const sel = document.createElement('select');
+      sel.id = 'ch-' + item.id;
+      const opts = [
+        ['variant', 'Variant'],
+        ['boolean', 'Boolean'],
+        ['text', 'Text'],
+        ['swap', 'Instance swap']
+      ];
+      for (const [val, txt] of opts) {
+        const o = document.createElement('option');
+        o.value = val;
+        o.textContent = txt;
+        if (chAnswers[item.id] === val) o.selected = true;
+        sel.append(o);
+      }
+      sel.addEventListener('change', () => {
+        chAnswers[item.id] = sel.value;
+        updateChallengeCount();
+        if (chGraded) gradeChallenge();
+      });
+      box.append(lbl, hint, sel);
+      grid.append(box);
+    }
+    updateChallengeCount();
+    if (chGraded) gradeChallenge();
+  }
+
+  function calcChallengeVariants() {
+    return CH_ITEMS.reduce((acc, item) => acc * (chAnswers[item.id] === 'variant' ? item.count : 1), 1);
+  }
+
+  function updateChallengeCount() {
+    const total = calcChallengeVariants();
+    UX.$('#ch-live-count').textContent = UX.t(
+      `Resulting variants: ${fmtInt(total)} (started at 4,320)`,
+      `Số variant tạo ra: ${fmtInt(total)} (ban đầu 4.320)`
+    );
+  }
+
+  function gradeChallenge() {
+    chGraded = true;
+    const hVal = Number(UX.$('#ch-height').value);
+    const issues = [];
+    let passed = 0;
+
+    const labelMap = { variant: 'Variant', boolean: 'Boolean', text: 'Text', swap: 'Instance swap' };
+    for (const item of CH_ITEMS) {
+      if (chAnswers[item.id] === item.ans) {
+        passed++;
+      } else {
+        issues.push(UX.t(
+          `${item.id}: chose ${labelMap[chAnswers[item.id]]}, should be ${labelMap[item.ans]} (${item.hintEn.toLowerCase()}).`,
+          `${item.id}: bạn chọn ${labelMap[chAnswers[item.id]]}, nên dùng ${labelMap[item.ans]} (${item.hintVi.toLowerCase()}).`
+        ));
+      }
+    }
+    if (hVal >= 44) {
+      passed++;
+    } else {
+      issues.push(UX.t(
+        `Default md height is ${hVal} px: choose at least 44 px for a comfortable touch and click target.`,
+        `Chiều cao md đang là ${hVal} px: hãy chọn từ 44 px trở lên để dễ bấm trên cả chuột lẫn cảm ứng.`
+      ));
+    }
+
+    const totalV = calcChallengeVariants();
+    const res = UX.$('#ch-result');
+    if (passed === 7) {
+      res.innerHTML = `<div class="ket"><p style="margin:0"><strong>${UX.t('Passed (7/7)!', 'Đạt (7/7)!')}</strong> ${UX.t(
+        `You cut the component set from 4,320 variants down to ${fmtInt(totalV)} (120x leaner) while keeping a ${hVal} px target height and clean React prop mapping.`,
+        `Bạn đã rút gọn bộ component từ 4.320 variant xuống còn ${fmtInt(totalV)} (gọn hơn 120 lần), đồng thời giữ chiều cao bấm ${hVal} px và ánh xạ rõ ràng sang props React.`
+      )}</p></div>`;
+    } else {
+      const list = issues.map((x) => `<li>${escapeHtml(x)}</li>`).join('');
+      res.innerHTML = `<div class="ket hong"><p style="margin:0"><strong>${UX.t(`Score: ${passed}/7`, `Kết quả: ${passed}/7`)}</strong> ${UX.t(
+        `Current count is ${fmtInt(totalV)} variants. Review the items below:`,
+        `Số variant hiện tại là ${fmtInt(totalV)}. Xem lại các mục sau:`
+      )}</p><ul class="check-list">${list}</ul></div>`;
+    }
+  }
+
+  UX.$('#ch-height').addEventListener('change', () => { if (chGraded) gradeChallenge(); });
+  UX.$('#ch-grade').addEventListener('click', gradeChallenge);
+
+  UX.khiDoiTieng(() => { render(); renderChallenge(); });
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', render);
+  }
+  render();
+  renderChallenge();
+})();
+</script>
+</body></html>

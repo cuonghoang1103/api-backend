@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.6 — Tự chấm bằng cách chồng ảnh</title>
+<meta name="tieu-de-en" content="2.6 — Grading yourself by overlaying screenshots">
+<meta name="tieu-de-vi" content="2.6 — Tự chấm bằng cách chồng ảnh">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+.muc-nav { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0 0 var(--s4); }
+.muc-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--ke); border-radius: 8px; background: var(--mat); color: var(--chu); text-decoration: none; font-size: var(--c1); font-weight: 500; }
+.muc-nav a:hover { border-color: var(--nhan); color: var(--nhan); }
+
+.keo-grid { display: grid; gap: var(--s4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 860px) { .keo-grid { grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); align-items: start; } }
+
+.stage-pair { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.frame-wrap { margin: 0; }
+.sim-overlay { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--ke); background: var(--ma); }
+.sim-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.sim-diff-box { aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--ke); background: var(--ma); }
+.sim-diff-box canvas { width: 100%; height: 100%; display: block; }
+.cap { margin: var(--s2) 0 0; font-size: var(--c1); color: var(--phu); }
+
+.mini-bar-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--ke); font-size: var(--c1); }
+.preview-btn { display: inline-flex; align-items: center; justify-content: center; font: inherit; color: inherit; min-height: 44px; border: 1px solid var(--ke); border-radius: 8px; background: var(--mat); padding: 0 var(--s4); }
+.mini-track { grid-column: 1 / -1; background: var(--ma); border-radius: 999px; overflow: hidden; }
+.mini-fill { display: block; height: 100%; background: var(--nhan); border-radius: 999px; }
+
+.ctrl-grid { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); margin-bottom: var(--s4); }
+.ctrl-grid label { display: grid; gap: var(--s1); font-size: var(--c1); color: var(--phu); }
+.ctrl-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); color: var(--chu); }
+.ctrl-actions { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin-bottom: var(--s3); }
+
+.lech-list { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0 0 var(--s3); padding: 0; list-style: none; }
+.lech-pill { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--vang-nen); color: var(--vang); font-variant-numeric: tabular-nums; }
+.lech-pill.khop { background: var(--nhan-nen); color: var(--nhan); }
+
+.xau-stage { position: relative; border: 1px solid var(--ke); border-radius: var(--bo); overflow: hidden; background: var(--mat); margin-bottom: var(--s3); }
+.xau-frame { width: 100%; height: 760px; border: 0; display: block; background: #f3f3ef; }
+.ket-inline { margin: 0; }
+.loi-grid { display: grid; gap: var(--s2); margin: var(--s3) 0 0; padding: 0; list-style: none; }
+.loi-card { padding: var(--s3) var(--s4); border-radius: 8px; background: var(--ma); font-size: var(--c1); }
+.loi-card.tim-thay { background: var(--nhan-nen); }
+.loi-card strong { display: block; margin-bottom: 2px; color: var(--chu); }
+
+.cham-input { width: 100%; min-height: 190px; padding: var(--s3); border: 1px solid var(--ke); border-radius: 8px; background: var(--mat); color: var(--chu); font: 400 13px/1.5 var(--mono); resize: vertical; margin-bottom: var(--s3); }
+.cham-list { display: grid; gap: var(--s2); list-style: none; padding: 0; margin: var(--s3) 0; }
+.cham-item { padding: var(--s3) var(--s4); border-radius: 8px; background: var(--nhan-nen); font-size: var(--c1); }
+.cham-item.truot { background: var(--canh-nen); }
+.cham-item strong { display: block; margin-bottom: 2px; }
+
+.chong-wrap { position: relative; width: 100%; height: 520px; border: 1px solid var(--ke); border-radius: var(--bo); overflow: hidden; background: var(--mat); }
+.chong-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
+.chong-wrap iframe.top-diff { mix-blend-mode: difference; opacity: 1 !important; }
+.offscreen-grade { position: absolute; left: -9999px; top: 0; width: 960px; height: 860px; border: 0; visibility: hidden; }
+.offscreen-mobile { position: absolute; left: -9999px; top: 0; width: 390px; height: 860px; border: 0; visibility: hidden; }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin-bottom: var(--s3); }
+</style>
+</head>
+<body>
+<main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-2-6-tu-cham">
+    <span data-en>Back to the lesson</span>
+    <span data-vi>Về bài học</span>
+  </a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1>
+  <span data-en>2.6 — Grading yourself by overlaying screenshots</span>
+  <span data-vi>2.6 — Tự chấm bằng cách chồng ảnh</span>
+</h1>
+<p class="phu">
+  <span data-en>Pull the real parameters, hunt all 7 bugs in the broken version, then paste your code to measure every criterion and overlay it on the model.</span>
+  <span data-vi>Kéo thử từng thông số thật, tìm đủ 7 lỗi ở bản xấu, rồi dán mã của bạn để máy đo từng tiêu chí và chồng thẳng lên bản mẫu.</span>
+</p>
+
+<nav class="muc-nav" aria-label="Sections">
+  <a href="#keo-thu"><span data-en>1. Pull and compare</span><span data-vi>1. Kéo thử</span></a>
+  <a href="#tim-loi"><span data-en>2. Spot 7 bugs</span><span data-vi>2. Tìm 7 lỗi</span></a>
+  <a href="#tu-cham"><span data-en>3. Grade your code</span><span data-vi>3. Tự chấm</span></a>
+</nav>
+
+<!-- SECTION 1: KEO THU -->
+<section class="san" id="keo-thu">
+  <h2>
+    <span data-en>1. Pull the real numbers and watch the diff react</span>
+    <span data-vi>1. Kéo thử các thông số thật của bài</span>
+  </h2>
+
+  <div class="ctrl-actions">
+    <button type="button" class="chinh" id="mRound0" aria-pressed="true"><span data-en>Round 1</span><span data-vi>Vòng 1</span></button>
+    <button type="button" id="mRound1" aria-pressed="false"><span data-en>Round 2</span><span data-vi>Vòng 2</span></button>
+    <button type="button" id="mRound2" aria-pressed="false"><span data-en>Round 3</span><span data-vi>Vòng 3</span></button>
+    <button type="button" id="mBlendBtn" aria-pressed="false"><span data-en>Fade overlay</span><span data-vi>Chồng mờ</span></button>
+    <button type="button" id="mDiffBtn" aria-pressed="true"><span data-en>Difference blend</span><span data-vi>Soi hiệu số</span></button>
+    <button type="button" id="resetModel"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+  </div>
+
+  <div class="ctrl-grid">
+    <label>
+      <span class="ctrl-head"><span data-en>Top-layer opacity</span><span data-vi>Độ mờ lớp trên</span><span class="so" id="valOpacity">100%</span></span>
+      <input id="slOpacity" type="range" min="0" max="100" value="100">
+    </label>
+    <label>
+      <span class="ctrl-head"><span data-en>Noise tolerance (0–60)</span><span data-vi>Ngưỡng lọc nhiễu (0–60)</span><span class="so" id="valTol">24</span></span>
+      <input id="slTol" type="range" min="0" max="60" value="24">
+    </label>
+    <label>
+      <span class="ctrl-head"><span data-en>Frame radius</span><span data-vi>Bo góc khung ảnh</span><span class="so" id="valRadius">10 px</span></span>
+      <input id="slRadius" type="range" min="0" max="24" value="10">
+    </label>
+    <label>
+      <span class="ctrl-head"><span data-en>Button min-height</span><span data-vi>Chiều cao nút bấm</span><span class="so" id="valBtnH">44 px</span></span>
+      <input id="slBtnH" type="range" min="24" max="56" value="44">
+    </label>
+    <label>
+      <span class="ctrl-head"><span data-en>Score bar height</span><span data-vi>Độ dày thanh điểm</span><span class="so" id="valBarH">7 px</span></span>
+      <input id="slBarH" type="range" min="2" max="16" value="7">
+    </label>
+  </div>
+
+  <ul class="lech-list" id="driftList" aria-live="polite"></ul>
+
+  <div class="keo-grid">
+    <div>
+      <div class="stage-pair">
+        <figure class="frame-wrap">
+          <div class="sim-overlay" id="simOverlay">
+            <img class="sim-shot" id="simRef" alt="Reference screenshot">
+            <img class="sim-shot" id="simMine" alt="Attempt screenshot">
+          </div>
+          <figcaption class="cap">
+            <span data-en>Overlay frame (16:9 locked)</span>
+            <span data-vi>Khung chồng ảnh (khoá tỉ lệ 16:9)</span>
+          </figcaption>
+        </figure>
+        <figure class="frame-wrap">
+          <div class="sim-diff-box" id="simDiffBox">
+            <canvas id="simCanvas" width="640" height="360"></canvas>
+          </div>
+          <figcaption class="cap so" id="simSummary">…</figcaption>
+        </figure>
+      </div>
+
+      <div class="mini-bar-row">
+        <span data-en>Live sample button &amp; round bar preview</span>
+        <span data-vi>Xem thử nút bấm và thanh điểm theo số đang kéo</span>
+        <span class="preview-btn" id="previewBtn"><span data-en>Save round</span><span data-vi>Lưu vòng mới</span></span>
+        <div class="mini-track" id="previewTrack"><span class="mini-fill" id="previewFill"></span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="btn-row">
+        <button type="button" id="copyCode"><span data-en>Copy live code</span><span data-vi>Chép đoạn mã này</span></button>
+        <span class="phu" id="copyStatus" aria-live="polite"></span>
+      </div>
+      <pre><code id="liveCode"></code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: TIM LOI -->
+<section class="san" id="tim-loi">
+  <h2>
+    <span data-en>2. Spot all 7 bugs in the ugly version</span>
+    <span data-vi>2. Tìm đủ 7 lỗi trên phiên bản xấu</span>
+  </h2>
+  <p class="phu">
+    <span data-en>Click directly on any broken part below. Use the hint button if you want one region outlined without spoiling the reason.</span>
+    <span data-vi>Bấm trực tiếp vào chỗ bạn thấy sai trên giao diện bên dưới. Nút Gợi ý chỉ khoanh vùng chỗ còn thiếu, không nói đáp án.</span>
+  </p>
+
+  <div class="btn-row">
+    <span class="ket ket-inline" id="bugScore">0 / 7</span>
+    <button type="button" id="hintBug"><span data-en>Hint: highlight one region</span><span data-vi>Gợi ý: khoanh một vùng</span></button>
+    <button type="button" id="resetBugs"><span data-en>Start over</span><span data-vi>Làm lại</span></button>
+    <a href="ttg-2-6-tu-cham/xau.html" target="_blank" rel="noopener"><span data-en>Open full ugly page</span><span data-vi>Mở riêng trang bản xấu</span></a>
+  </div>
+
+  <div class="xau-stage" data-xau>
+    <iframe class="xau-frame" id="xauFrame" src="ttg-2-6-tu-cham/xau.html" title="Ugly version for bug hunt"></iframe>
+  </div>
+
+  <div class="ket" id="bugFeedback" aria-live="polite">
+    <span data-en>Click any area of the broken workbench above to inspect it.</span>
+    <span data-vi>Hãy bấm vào một vùng trên bàn so ảnh xấu ở trên để kiểm tra.</span>
+  </div>
+  <ul class="loi-grid" id="foundList"></ul>
+</section>
+
+<!-- SECTION 3: TU CHAM -->
+<section class="san" id="tu-cham">
+  <h2>
+    <span data-en>3. Grade your own code and overlay it on the model</span>
+    <span data-vi>3. Tự chấm mã của bạn và chồng lên bản mẫu</span>
+  </h2>
+  <p class="phu">
+    <span data-en>Paste your complete HTML file (or CSS + HTML) below. Your code renders in a script-free sandboxed iframe and is measured directly with getComputedStyle and getBoundingClientRect.</span>
+    <span data-vi>Dán toàn bộ tệp HTML (gồm cả thẻ style và script nếu có) vào ô dưới. Mã được dựng trong iframe khoá script và đo thật bằng getComputedStyle cùng getBoundingClientRect.</span>
+  </p>
+
+  <div class="btn-row">
+    <button type="button" class="chinh" id="runGrade"><span data-en>Run grader</span><span data-vi>Chấm bài</span></button>
+    <button type="button" id="pasteSolution"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+    <button type="button" id="pasteUgly"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+    <a href="ttg-2-6-tu-cham/mau.html" target="_blank" rel="noopener"><span data-en>Open model</span><span data-vi>Mở mẫu</span></a>
+    <a href="ttg-2-6-tu-cham/loi-giai.html" target="_blank" rel="noopener"><span data-en>Open solution</span><span data-vi>Mở lời giải</span></a>
+  </div>
+
+  <textarea class="cham-input" id="codeInput" aria-label="HTML and CSS code to grade" placeholder="<!doctype html>..."></textarea>
+
+  <div class="ket" id="gradeSummary" aria-live="polite">
+    <span data-en>Paste your code or try the two preset buttons above, then click Run grader.</span>
+    <span data-vi>Dán mã của bạn hoặc bấm hai nút thử ở trên, rồi bấm Chấm bài.</span>
+  </div>
+  <ul class="cham-list" id="gradeList"></ul>
+
+  <h3>
+    <span data-en>Overlay your build on top of the model</span>
+    <span data-vi>Chồng bản của bạn lên trực tiếp bản mẫu</span>
+  </h3>
+  <div class="dieu-khien">
+    <label>
+      <span class="ctrl-head"><span data-en>Your layer opacity</span><span data-vi>Độ trong suốt bản của bạn</span><span class="so" id="ovVal">50%</span></span>
+      <input id="ovOpacity" type="range" min="0" max="100" value="50">
+    </label>
+    <button type="button" id="ovDiffBtn" aria-pressed="false"><span data-en>Difference mode</span><span data-vi>Bật soi hiệu số</span></button>
+  </div>
+
+  <div class="chong-wrap">
+    <iframe id="modelBaseFrame" src="ttg-2-6-tu-cham/mau.html" title="Model reference"></iframe>
+    <iframe id="userTopFrame" sandbox="allow-same-origin" srcdoc="" title="Your rendered page"></iframe>
+  </div>
+  <iframe class="offscreen-grade" id="measureFrame" sandbox="allow-same-origin" srcdoc="" title="Hidden measurement sandbox"></iframe>
+  <iframe class="offscreen-mobile" id="measureMobileFrame" sandbox="allow-same-origin" srcdoc="" title="Hidden 390px measurement sandbox"></iframe>
+</section>
+</main>
+
+<script>
+(() => {
+  const { $, $$, t, khiDoiTieng } = window.UX;
+
+  const fmtNum = (n, d = 1) => {
+    const s = n.toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+  const fmtInt = (n) => Math.round(n).toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+  const svgUri = (s) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+
+  const REF_URI = svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="640" height="360" fill="#f6f5f0"/><rect x="110" y="30" width="420" height="300" rx="16" fill="#ffffff" stroke="#dbd9d0"/><defs><clipPath id="c"><rect x="118" y="38" width="404" height="136" rx="8"/></clipPath></defs><g clip-path="url(#c)"><rect x="118" y="38" width="404" height="136" fill="#e4efe9"/><circle cx="468" cy="78" r="18" fill="#e6c88a"/><path d="M118 150 Q230 92 350 132 T522 118 L522 174 L118 174 Z" fill="#86b8a5"/><path d="M118 174 Q260 116 402 152 T522 142 L522 174 Z" fill="#1f6e57"/></g><text x="130" y="206" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#1b211e">Sổ tay bố cục web căn bản</text><text x="130" y="230" font-family="system-ui,sans-serif" font-size="14" fill="#525c56">Sáu bài thực hành tự gõ từ khung trắng.</text><rect x="130" y="248" width="220" height="6" rx="3" fill="#e6e4dc"/><rect x="130" y="248" width="147" height="6" rx="3" fill="#0f6e56"/><text x="364" y="255" font-family="system-ui,sans-serif" font-size="13" fill="#525c56">4 / 6 bài · 67%</text><rect x="130" y="274" width="132" height="36" rx="8" fill="#0f6e56"/><text x="196" y="297" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#ffffff">Học tiếp</text><text x="282" y="297" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#0f6e56">Xem mục lục</text></svg>`);
+
+  const ROUND_URIS = [
+    svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="640" height="360" fill="#f6f5f0"/><rect x="110" y="30" width="420" height="300" rx="4" fill="#fafaf7" stroke="#dbd9d0"/><defs><clipPath id="c1"><rect x="118" y="38" width="404" height="116" rx="16"/></clipPath></defs><g clip-path="url(#c1)"><rect x="118" y="38" width="404" height="116" fill="#e4efe9"/><circle cx="468" cy="72" r="18" fill="#e6c88a"/><path d="M118 132 Q230 76 350 114 T522 100 L522 154 L118 154 Z" fill="#86b8a5"/><path d="M118 154 Q260 98 402 134 T522 124 L522 154 Z" fill="#1f6e57"/></g><text x="144" y="188" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#1b211e">Sổ tay bố cục web căn bản</text><text x="144" y="212" font-family="system-ui,sans-serif" font-size="14" fill="#525c56">Sáu bài thực hành tự gõ từ khung trắng.</text><rect x="144" y="232" width="220" height="6" rx="3" fill="#e6e4dc"/><rect x="144" y="232" width="147" height="6" rx="3" fill="#0f6e56"/><text x="378" y="239" font-family="system-ui,sans-serif" font-size="13" fill="#525c56">4 / 6 bài · 67%</text><rect x="144" y="258" width="114" height="34" rx="4" fill="#0f6e56"/><text x="201" y="280" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#ffffff">Học tiếp</text><text x="276" y="280" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#0f6e56">Xem mục lục</text></svg>`),
+    svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="640" height="360" fill="#f6f5f0"/><rect x="110" y="30" width="420" height="300" rx="16" fill="#fafaf7" stroke="#dbd9d0"/><defs><clipPath id="c2"><rect x="118" y="38" width="404" height="136" rx="16"/></clipPath></defs><g clip-path="url(#c2)"><rect x="118" y="38" width="404" height="136" fill="#e4efe9"/><circle cx="468" cy="78" r="18" fill="#e6c88a"/><path d="M118 150 Q230 92 350 132 T522 118 L522 174 L118 174 Z" fill="#86b8a5"/><path d="M118 174 Q260 116 402 152 T522 142 L522 174 Z" fill="#1f6e57"/></g><text x="130" y="206" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#1b211e">Sổ tay bố cục web căn bản</text><text x="130" y="230" font-family="system-ui,sans-serif" font-size="14" fill="#525c56">Sáu bài thực hành tự gõ từ khung trắng.</text><rect x="130" y="248" width="220" height="6" rx="3" fill="#e6e4dc"/><rect x="130" y="248" width="147" height="6" rx="3" fill="#0f6e56"/><text x="364" y="255" font-family="system-ui,sans-serif" font-size="13" fill="#525c56">4 / 6 bài · 67%</text><rect x="130" y="264" width="116" height="36" rx="8" fill="#0f6e56"/><text x="188" y="287" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#ffffff">Học tiếp</text><text x="266" y="287" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#0f6e56">Xem mục lục</text></svg>`),
+    svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="640" height="360" fill="#f6f5f0"/><rect x="110" y="30" width="420" height="300" rx="16" fill="#fafaf7" stroke="#dbd9d0"/><defs><clipPath id="c3"><rect x="118" y="38" width="404" height="136" rx="8"/></clipPath></defs><g clip-path="url(#c3)"><rect x="118" y="38" width="404" height="136" fill="#e4efe9"/><circle cx="468" cy="78" r="18" fill="#e6c88a"/><path d="M118 150 Q230 92 350 132 T522 118 L522 174 L118 174 Z" fill="#86b8a5"/><path d="M118 174 Q260 116 402 152 T522 142 L522 174 Z" fill="#1f6e57"/></g><text x="130" y="206" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#1b211e">Sổ tay bố cục web căn bản</text><text x="130" y="230" font-family="system-ui,sans-serif" font-size="14" fill="#525c56">Sáu bài thực hành tự gõ từ khung trắng.</text><rect x="130" y="248" width="220" height="6" rx="3" fill="#e6e4dc"/><rect x="130" y="248" width="147" height="6" rx="3" fill="#0f6e56"/><text x="364" y="255" font-family="system-ui,sans-serif" font-size="13" fill="#525c56">4 / 6 bài · 67%</text><rect x="130" y="274" width="132" height="36" rx="8" fill="#0f6e56"/><text x="196" y="297" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#ffffff">Học tiếp</text><text x="283" y="297" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#0f6e56">Xem mục lục</text></svg>`)
+  ];
+
+  // --- SECTION 1: KEO THU ---
+  const MODEL = { mode: 'diff', opacity: 100, tol: 24, radius: 10, btnH: 44, barH: 7 };
+  const st = { round: 0, ...MODEL };
+
+  const simRef = $('#simRef'), simMine = $('#simMine'), simOverlay = $('#simOverlay'), simDiffBox = $('#simDiffBox');
+  const simCanvas = $('#simCanvas'), simCtx = simCanvas.getContext('2d');
+  const slOpacity = $('#slOpacity'), slTol = $('#slTol'), slRadius = $('#slRadius'), slBtnH = $('#slBtnH'), slBarH = $('#slBarH');
+  let lastSimPct = 88.5;
+
+  function drawSimDiff() {
+    if (!simRef.complete || !simMine.complete || !simRef.naturalWidth || !simMine.naturalWidth) return;
+    const w = simCanvas.width, h = simCanvas.height;
+    const aCan = document.createElement('canvas'), bCan = document.createElement('canvas');
+    aCan.width = bCan.width = w; aCan.height = bCan.height = h;
+    const cA = aCan.getContext('2d', { willReadFrequently: true });
+    const cB = bCan.getContext('2d', { willReadFrequently: true });
+    cA.drawImage(simRef, 0, 0, w, h);
+    cB.drawImage(simMine, 0, 0, w, h);
+    const a = cA.getImageData(0, 0, w, h).data, b = cB.getImageData(0, 0, w, h).data;
+    const out = simCtx.createImageData(w, h);
+    let changed = 0;
+    for (let i = 0; i < a.length; i += 4) {
+      const d = Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2]));
+      if (d > st.tol) {
+        changed++;
+        out.data[i] = 217; out.data[i + 1] = 72; out.data[i + 2] = 38; out.data[i + 3] = 255;
+      } else {
+        const g = Math.round(a[i] * 0.299 + a[i + 1] * 0.587 + a[i + 2] * 0.114);
+        out.data[i] = g; out.data[i + 1] = g; out.data[i + 2] = g; out.data[i + 3] = 68;
+      }
+    }
+    simCtx.putImageData(out, 0, 0);
+    const total = w * h;
+    lastSimPct = ((total - changed) / total) * 100;
+    $('#simSummary').textContent = t(
+      `Match ${fmtNum(lastSimPct)}% · ${fmtInt(changed)} / ${fmtInt(total)} pixels over tolerance ${st.tol}`,
+      `Khớp ${fmtNum(lastSimPct)}% · ${fmtInt(changed)} / ${fmtInt(total)} điểm ảnh vượt ngưỡng ${st.tol}`
+    );
+    $('#previewFill').style.width = `${lastSimPct.toFixed(1)}%`;
+  }
+
+  function renderSim() {
+    $('#valOpacity').textContent = `${st.opacity}%`;
+    $('#valTol').textContent = String(st.tol);
+    $('#valRadius').textContent = `${st.radius} px`;
+    $('#valBtnH').textContent = `${st.btnH} px`;
+    $('#valBarH').textContent = `${st.barH} px`;
+
+    simOverlay.style.borderRadius = `${st.radius}px`;
+    simDiffBox.style.borderRadius = `${st.radius}px`;
+    simMine.style.opacity = (st.opacity / 100).toFixed(2);
+    simMine.style.mixBlendMode = st.mode === 'diff' ? 'difference' : 'normal';
+    $('#previewBtn').style.minHeight = `${st.btnH}px`;
+    $('#previewTrack').style.height = `${st.barH}px`;
+
+    [0, 1, 2].forEach((i) => {
+      const b = $('#mRound' + i);
+      b.setAttribute('aria-pressed', String(st.round === i));
+      b.classList.toggle('chinh', st.round === i);
+    });
+    $('#mBlendBtn').setAttribute('aria-pressed', String(st.mode === 'blend'));
+    $('#mDiffBtn').setAttribute('aria-pressed', String(st.mode === 'diff'));
+
+    const targetOp = st.mode === 'diff' ? 100 : 50;
+    const diffs = [];
+    if (st.mode !== MODEL.mode) diffs.push(t('Blend mode: fade (model: difference)', 'Chế độ: chồng mờ (mẫu: soi hiệu số)'));
+    if (st.opacity !== targetOp) {
+      const d = st.opacity - targetOp;
+      diffs.push(t(`Opacity: ${st.opacity}% (${d > 0 ? '+' : ''}${d}% vs model)`, `Độ mờ: ${st.opacity}% (lệch mẫu ${d > 0 ? '+' : ''}${d}%)`));
+    }
+    if (st.tol !== MODEL.tol) {
+      const d = st.tol - MODEL.tol;
+      diffs.push(t(`Tolerance: ${st.tol} (${d > 0 ? '+' : ''}${d} vs model)`, `Ngưỡng lọc: ${st.tol} (lệch mẫu ${d > 0 ? '+' : ''}${d})`));
+    }
+    if (st.radius !== MODEL.radius) {
+      const d = st.radius - MODEL.radius;
+      diffs.push(t(`Frame radius: ${st.radius} px (${d > 0 ? '+' : ''}${d} px vs model)`, `Bo góc khung: ${st.radius} px (lệch mẫu ${d > 0 ? '+' : ''}${d} px)`));
+    }
+    if (st.btnH !== MODEL.btnH) {
+      const d = st.btnH - MODEL.btnH;
+      diffs.push(t(`Button height: ${st.btnH} px (${d > 0 ? '+' : ''}${d} px vs model)`, `Chiều cao nút: ${st.btnH} px (lệch mẫu ${d > 0 ? '+' : ''}${d} px)`));
+    }
+    if (st.barH !== MODEL.barH) {
+      const d = st.barH - MODEL.barH;
+      diffs.push(t(`Score bar: ${st.barH} px (${d > 0 ? '+' : ''}${d} px vs model)`, `Thanh điểm: ${st.barH} px (lệch mẫu ${d > 0 ? '+' : ''}${d} px)`));
+    }
+
+    const ul = $('#driftList');
+    ul.innerHTML = '';
+    if (!diffs.length) {
+      const li = document.createElement('li');
+      li.className = 'lech-pill khop';
+      li.textContent = t('All 6 parameters match the model.', 'Cả 6 thông số đều khớp bản mẫu.');
+      ul.appendChild(li);
+    } else {
+      diffs.forEach((msg) => {
+        const li = document.createElement('li');
+        li.className = 'lech-pill';
+        li.textContent = msg;
+        ul.appendChild(li);
+      });
+    }
+
+    $('#liveCode').textContent =
+`.overlay-frame, .diff-frame {
+  aspect-ratio: 16 / 9;
+  border-radius: ${st.radius}px;
+}
+.shot-mine {
+  opacity: ${(st.opacity / 100).toFixed(2)};
+  mix-blend-mode: ${st.mode === 'diff' ? 'difference' : 'normal'};
+}
+.btn { min-height: ${st.btnH}px; }
+.round-bar { height: ${st.barH}px; }
+/* Canvas diff threshold */
+if (delta > ${st.tol}) { changed++; }`;
+
+    drawSimDiff();
+  }
+
+  simRef.src = REF_URI;
+  simMine.src = ROUND_URIS[0];
+  simRef.addEventListener('load', drawSimDiff);
+  simMine.addEventListener('load', drawSimDiff);
+
+  [0, 1, 2].forEach((i) => {
+    $('#mRound' + i).addEventListener('click', () => {
+      st.round = i;
+      simMine.src = ROUND_URIS[i];
+      renderSim();
+    });
+  });
+  $('#mBlendBtn').addEventListener('click', () => { st.mode = 'blend'; st.opacity = 50; slOpacity.value = 50; renderSim(); });
+  $('#mDiffBtn').addEventListener('click', () => { st.mode = 'diff'; st.opacity = 100; slOpacity.value = 100; renderSim(); });
+  slOpacity.addEventListener('input', () => { st.opacity = Number(slOpacity.value); renderSim(); });
+  slTol.addEventListener('input', () => { st.tol = Number(slTol.value); renderSim(); });
+  slRadius.addEventListener('input', () => { st.radius = Number(slRadius.value); renderSim(); });
+  slBtnH.addEventListener('input', () => { st.btnH = Number(slBtnH.value); renderSim(); });
+  slBarH.addEventListener('input', () => { st.barH = Number(slBarH.value); renderSim(); });
+  $('#resetModel').addEventListener('click', () => {
+    Object.assign(st, MODEL);
+    slOpacity.value = MODEL.opacity; slTol.value = MODEL.tol; slRadius.value = MODEL.radius;
+    slBtnH.value = MODEL.btnH; slBarH.value = MODEL.barH;
+    renderSim();
+  });
+  $('#copyCode').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#liveCode').textContent);
+      $('#copyStatus').textContent = t('Copied.', 'Đã chép.');
+    } catch {
+      $('#copyStatus').textContent = t('Select and copy manually.', 'Hãy bôi đen để chép.');
+    }
+    setTimeout(() => { $('#copyStatus').textContent = ''; }, 1800);
+  });
+
+  // --- SECTION 2: TIM 7 LOI ---
+  const BUGS = [
+    {
+      id: 1,
+      ten: ['Unlocked frame ratio & washed-out blend', 'Khung chồng sai tỉ lệ và soi hiệu số bị đục'],
+      viSao: ['A fixed 320 px height with object-fit: fill stretches your screenshot vertically, and opacity 0.45 turns difference matches muddy gray instead of black.', 'Chiều cao cố định 320 px kèm object-fit: fill kéo méo ảnh bài làm, còn opacity 0,45 làm phần khớp biến thành xám đục thay vì đen.'],
+      sua: ['Lock aspect-ratio: 16 / 9, use object-fit: contain on both shots, and keep opacity: 1 in difference mode.', 'Khoá aspect-ratio: 16 / 9, đặt object-fit: contain cho cả hai ảnh và giữ opacity: 1 khi bật mix-blend-mode: difference.']
+    },
+    {
+      id: 2,
+      ten: ['Cramped 26 px toolbar buttons & weak active state', 'Nút điều khiển quá nhỏ (26 px) và trạng thái đang chọn mờ nhạt'],
+      viSao: ['Buttons only 26 px tall are hard to tap, text touches the edges, and the active button barely differs from inactive ones.', 'Nút cao chỉ 26 px rất khó bấm trúng, chữ sát mép và nút đang chọn gần như trùng màu với nút thường.'],
+      sua: ['Set min-height: 44px, horizontal padding 14px, gap 10px 14px, and fill [aria-pressed="true"] with the accent color.', 'Đặt min-height: 44px, padding ngang 14px, gap 10px 14px và tô nền nút đang chọn bằng màu nhấn --accent.']
+    },
+    {
+      id: 3,
+      ten: ['Zero-tolerance Canvas diff & heavy muddy shadow', 'Bản đồ lệch Canvas không lọc nhiễu (ngưỡng 0) và bóng đổ dày'],
+      viSao: ['Comparing with tolerance 0 flags tiny 8/255 tint differences across the whole card in red, hiding real layout shifts behind noise.', 'So điểm ảnh với ngưỡng 0 khiến chênh lệch sắc nhỏ 8/255 phủ đỏ khắp mặt thẻ, che mất lỗi bố cục thật.'],
+      sua: ['Filter channel deltas with a tolerance around 24/255, remove the heavy drop shadow, and match the overlay frame radius.', 'Lọc nhiễu bằng ngưỡng khoảng 24/255, bỏ bóng đổ dày và đặt bo góc bằng khung chồng ảnh bên cạnh.']
+    },
+    {
+      id: 4,
+      ten: ['Low-contrast diff caption jammed against the frame', 'Dòng đọc điểm lệch quá nhạt và dính sát mép khung'],
+      viSao: ['Light gray #a5aba7 on white is only about 2.3:1 contrast (well below WCAG AA 4.5:1) and margin-top: 2px leaves no breathing room.', 'Chữ xám nhạt #a5aba7 trên nền trắng chỉ đạt tương phản khoảng 2,3 lần (dưới chuẩn AA 4,5) và sát mép khung.'],
+      sua: ['Use --muted (#525c56, 6.94:1 on white) and give the caption margin-top: 8px.', 'Dùng màu --muted (#525c56, đạt 6,94 lần trên nền trắng) và thêm margin-top: 8px.']
+    },
+    {
+      id: 5,
+      ten: ['Heavy card shadow & identical gray badges', 'Thẻ phân loại đổ bóng nặng và hai nhãn trùng màu'],
+      viSao: ['A heavy drop shadow turns the triage panel muddy, and identical gray badges hide which items need fixing versus ignoring.', 'Bóng đổ dày làm thẻ nặng nề, còn hai nhãn cùng màu xám không tách được mục Đáng sửa với mục Bỏ qua.'],
+      sua: ['Remove the heavy shadow, give Fix and Ignore distinct high-contrast badge colors, and keep inner item corners softer at 8px.', 'Bỏ bóng đổ dày, tách rõ màu hai nhãn Đáng sửa với Bỏ qua và giữ bo góc mục con gọn ở 8px.']
+    },
+    {
+      id: 6,
+      ten: ['Jagged scorecard numbers & 3 px trackless bars', 'Số điểm không thành cột và thanh tiến độ quá mảnh'],
+      viSao: ['Because .round-row is display: block, scores sit inline right after round labels of different lengths instead of lining up in a column (and lack tabular-nums); a 3 px bar with no track makes rounds hard to compare.', 'Số điểm nằm nối sau tên vòng dài ngắn khác nhau nên không thành cột (lại thiếu tabular-nums); thanh cao 3 px không có rãnh nền nên khó so mức tiến bộ.'],
+      sua: ['Use a 1fr auto grid row, enable font-variant-numeric: tabular-nums on scores, and draw a 7 px bar inside a visible track.', 'Dùng lưới 1fr auto, bật font-variant-numeric: tabular-nums cho số điểm và tăng thanh lên 7 px có rãnh nền rõ.']
+    },
+    {
+      id: 7,
+      ten: ['Missing focus ring & clashing button colors', 'Nút lưu vòng mới tắt vòng focus và dùng màu chọi lòe loẹt'],
+      viSao: ['outline: none hides keyboard position, and red fill with a bright blue border breaks the page single-accent discipline.', 'Tắt outline làm mất dấu khi dùng bàn phím, còn nền đỏ viền xanh dương phá vỡ kỷ luật một màu nhấn của trang.'],
+      sua: ['Restore a 3 px :focus-visible outline, use the standard .btn surface style, and keep 14 px spacing below the list.', 'Giữ vòng :focus-visible dày 3 px, dùng đúng kiểu .btn của trang và chừa khoảng cách 14 px phía trên nút.']
+    }
+  ];
+
+  const found = new Set();
+  let hintedId = null;
+  const xauFrame = $('#xauFrame');
+
+  function updateBugUI(lastBug) {
+    $('#bugScore').textContent = `${found.size} / 7`;
+    if (lastBug) {
+      const i = UX.lang === 'vi' ? 1 : 0;
+      $('#bugFeedback').innerHTML = `<strong>${t('Found bug', 'Đã tìm thấy lỗi')} #${lastBug.id}: ${lastBug.ten[i]}</strong><br>${lastBug.viSao[i]} ${lastBug.sua[i]}`;
+    } else if (!found.size) {
+      $('#bugFeedback').textContent = t('Click any area of the broken workbench above to inspect it.', 'Hãy bấm vào một vùng trên bàn so ảnh xấu ở trên để kiểm tra.');
+    }
+    const ul = $('#foundList');
+    ul.innerHTML = '';
+    BUGS.filter((b) => found.has(b.id)).forEach((b) => {
+      const i = UX.lang === 'vi' ? 1 : 0;
+      const li = document.createElement('li');
+      li.className = 'loi-card tim-thay';
+      li.innerHTML = `<strong>#${b.id} — ${b.ten[i]}</strong>${b.viSao[i]} ${b.sua[i]}`;
+      ul.appendChild(li);
+    });
+  }
+
+  function wireUglyIframe() {
+    let doc;
+    try { doc = xauFrame.contentDocument; } catch { return; }
+    if (!doc || !doc.body) return;
+    const targets = [...doc.querySelectorAll('[data-loi]')];
+    targets.forEach((el) => {
+      el.style.cursor = 'pointer';
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+      const id = Number(el.getAttribute('data-loi'));
+      const pick = (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        found.add(id);
+        el.style.outline = '3px solid #0f6e56';
+        el.style.outlineOffset = '2px';
+        if (hintedId === id) hintedId = null;
+        updateBugUI(BUGS.find((b) => b.id === id));
+      };
+      el.addEventListener('click', pick);
+      el.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') pick(ev);
+      });
+    });
+  }
+
+  xauFrame.addEventListener('load', wireUglyIframe);
+
+  $('#hintBug').addEventListener('click', () => {
+    const next = BUGS.find((b) => !found.has(b.id));
+    if (!next) return;
+    hintedId = next.id;
+    try {
+      const doc = xauFrame.contentDocument;
+      doc.querySelectorAll('[data-loi]').forEach((el) => {
+        const id = Number(el.getAttribute('data-loi'));
+        if (!found.has(id)) el.style.outline = id === hintedId ? '3px dashed #a33b1f' : '';
+        if (id === hintedId) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    } catch {}
+    $('#bugFeedback').textContent = t(
+      'One unfound area is now outlined with a dashed border. Look closely and click it.',
+      'Một vùng còn lỗi vừa được khoanh bằng viền nét đứt. Bạn nhìn kỹ rồi bấm vào đó.'
+    );
+  });
+
+  $('#resetBugs').addEventListener('click', () => {
+    found.clear();
+    hintedId = null;
+    try {
+      xauFrame.contentDocument.querySelectorAll('[data-loi]').forEach((el) => { el.style.outline = ''; });
+    } catch {}
+    updateBugUI(null);
+  });
+
+  // --- SECTION 3: TU CHAM ---
+  const codeInput = $('#codeInput');
+  const measureFrame = $('#measureFrame');
+  const measureMobileFrame = $('#measureMobileFrame');
+  const userTopFrame = $('#userTopFrame');
+
+  function stripJsComments(code) {
+    return code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+  }
+  function hasValidJsSyntax(code) {
+    if (!code.trim()) return false;
+    try { new Function(code); return true; } catch { return false; }
+  }
+  function getFnBody(code, name) {
+    const re = new RegExp(`function\\s+${name}\\s*\\([^)]*\\)\\s*\\{`);
+    const m = re.exec(code);
+    if (!m) return '';
+    let i = m.index + m[0].length, depth = 1;
+    while (i < code.length && depth > 0) {
+      if (code[i] === '{') depth++;
+      else if (code[i] === '}') depth--;
+      i++;
+    }
+    return depth === 0 ? code.slice(m.index + m[0].length, i - 1) : '';
+  }
+
+  function parseRgb(str) {
+    const m = (str || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+  }
+  function lumRgb([r, g, b]) {
+    const f = (v) => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function contrastRgb(a, b) {
+    if (!a || !b) return 0;
+    const [l1, l2] = [lumRgb(a), lumRgb(b)].sort((x, y) => y - x);
+    return (l1 + 0.05) / (l2 + 0.05);
+  }
+
+  let lastResults = null;
+
+  function renderGradeResults() {
+    if (!lastResults) return;
+    const passed = lastResults.filter((r) => r.ok).length;
+    const total = lastResults.length;
+    const box = $('#gradeSummary');
+    box.className = 'ket' + (passed === total ? '' : passed >= 5 ? ' luu-y' : ' hong');
+    box.textContent = t(
+      `Passed ${passed} / ${total} checks.`,
+      `Đạt ${passed} / ${total} tiêu chí.`
+    );
+    const ul = $('#gradeList');
+    ul.innerHTML = '';
+    lastResults.forEach((r) => {
+      const li = document.createElement('li');
+      li.className = 'cham-item' + (r.ok ? '' : ' truot');
+      li.innerHTML = `<strong>${r.ok ? t('Pass', 'Đạt') : t('Needs fix', 'Chưa đạt')} — ${r.title()}</strong>${r.detail()}`;
+      ul.appendChild(li);
+    });
+  }
+
+  function evaluateDoc(doc, mobileDoc, rawHtml) {
+    const win = doc.defaultView;
+    const cs = (el) => (el ? win.getComputedStyle(el) : null);
+    const rect = (el) => (el ? el.getBoundingClientRect() : null);
+
+    const frame = doc.querySelector('.overlay-frame');
+    const imgR = doc.querySelector('#imgRef, .shot-ref');
+    const imgM = doc.querySelector('#imgMine, .shot-mine');
+    const diffFrame = doc.querySelector('.diff-frame');
+    const canvas = doc.querySelector('#diffCanvas, canvas');
+    const btns = [...doc.querySelectorAll('.controls .btn, .controls button')];
+    const activeBtn = doc.querySelector('.controls .btn[aria-pressed="true"]');
+    const inactiveBtn = doc.querySelector('.controls .btn[aria-pressed="false"]');
+    const badgeFix = doc.querySelector('.badge-fix');
+    const badgeSkip = doc.querySelector('.badge-skip');
+    const triageItem = doc.querySelector('.triage-item');
+    const panel = doc.querySelector('.panel');
+    const scoreEl = doc.querySelector('.round-score');
+    const barEl = doc.querySelector('.round-bar');
+    const fills = [...doc.querySelectorAll('.round-fill')];
+    const capEl = doc.querySelector('#diffSummary');
+
+    const parsedRaw = new DOMParser().parseFromString(rawHtml, 'text/html');
+    const scripts = [...parsedRaw.querySelectorAll('script')].map((s) => s.textContent).join('\n');
+    const cleanJs = stripJsComments(scripts);
+    const syntaxOk = hasValidJsSyntax(cleanJs) && !cleanJs.includes('___');
+    const cmpBody = getFnBody(cleanJs, 'compareToCanvas');
+    const tolBody = getFnBody(cleanJs, 'getTolerance');
+    const fmtBody = getFnBody(cleanJs, 'formatSummary');
+    const rowBody = getFnBody(cleanJs, 'appendRoundRow');
+
+    const res = [];
+
+    // 1. Step 1: overlay-frame locked 16:9 + relative + hidden
+    const fr = rect(frame), fcs = cs(frame);
+    const ratio = fr && fr.height > 0 ? fr.width / fr.height : 0;
+    const ok1 = Boolean(frame && fcs.position === 'relative' && fcs.overflow === 'hidden' && ratio >= 1.60 && ratio <= 1.95);
+    res.push({
+      ok: ok1,
+      title: () => t('Step 1: Overlay frame locks a 16:9 stage', 'Bước 1: Khung chồng khoá đúng tỉ lệ 16:9'),
+      detail: () => t(
+        `Measured ratio ${fmtNum(ratio, 2)}, position ${fcs ? fcs.position : 'missing'}, overflow ${fcs ? fcs.overflow : 'missing'}. Need ratio 1.60–1.95, position: relative, overflow: hidden on .overlay-frame.`,
+        `Đo được tỉ lệ ${fmtNum(ratio, 2)}, position ${fcs ? fcs.position : 'thiếu'}, overflow ${fcs ? fcs.overflow : 'thiếu'}. Cần tỉ lệ 1,60–1,95, position: relative và overflow: hidden trên .overlay-frame.`
+      )
+    });
+
+    // 2. Step 1: both shots stacked at exact same box & object-fit: contain
+    const rA = rect(imgR), rB = rect(imgM), mcs = cs(imgM);
+    const maxShift = rA && rB ? Math.max(Math.abs(rA.left - rB.left), Math.abs(rA.top - rB.top), Math.abs(rA.width - rB.width), Math.abs(rA.height - rB.height)) : 999;
+    const ok2 = Boolean(imgR && imgM && maxShift <= 1.5 && mcs.objectFit === 'contain');
+    res.push({
+      ok: ok2,
+      title: () => t('Step 1: Both screenshots share the exact same box', 'Bước 1: Hai ảnh chồng khít cùng toạ độ và giữ tỉ lệ'),
+      detail: () => t(
+        `Measured box offset ${fmtNum(maxShift, 1)} px, object-fit: ${mcs ? mcs.objectFit : 'missing'}. Need offset <= 1.5 px and object-fit: contain on .shot.`,
+        `Đo được độ lệch khung ${fmtNum(maxShift, 1)} px, object-fit: ${mcs ? mcs.objectFit : 'thiếu'}. Cần lệch tối đa 1,5 px và object-fit: contain trên .shot.`
+      )
+    });
+
+    // 3. Step 2: difference blend at full opacity
+    if (frame) frame.classList.add('is-diff');
+    const diffCs = cs(imgM);
+    const diffOp = diffCs ? parseFloat(diffCs.opacity) : 0;
+    const blend = diffCs ? diffCs.mixBlendMode : 'none';
+    const ok3 = blend === 'difference' && diffOp >= 0.95;
+    res.push({
+      ok: ok3,
+      title: () => t('Step 2: Difference blend runs at full opacity', 'Bước 2: Chế độ soi hiệu số bật đúng ở opacity 1'),
+      detail: () => t(
+        `Measured mix-blend-mode: ${blend}, opacity: ${fmtNum(diffOp, 2)}. Need mix-blend-mode: difference and opacity >= 0.95 on .overlay-frame.is-diff .shot-mine.`,
+        `Đo được mix-blend-mode: ${blend}, opacity: ${fmtNum(diffOp, 2)}. Cần mix-blend-mode: difference và opacity từ 0,95 trở lên trên .overlay-frame.is-diff .shot-mine.`
+      )
+    });
+
+    // 4. Step 2: 44px controls and clear active button contrast
+    const minBtnH = btns.length ? Math.min(...btns.map((b) => rect(b).height)) : 0;
+    const aCs = cs(activeBtn), iCs = cs(inactiveBtn);
+    const activeCr = aCs ? contrastRgb(parseRgb(aCs.color), parseRgb(aCs.backgroundColor)) : 0;
+    const bgDiff = aCs && iCs ? aCs.backgroundColor !== iCs.backgroundColor : false;
+    const ok4 = minBtnH >= 44 && bgDiff && activeCr >= 4.5;
+    res.push({
+      ok: ok4,
+      title: () => t('Step 2: Controls meet 44 px height and active contrast', 'Bước 2: Nút bấm đạt 44 px và trạng thái đang chọn rõ ràng'),
+      detail: () => t(
+        `Shortest control button is ${fmtNum(minBtnH, 0)} px, active text contrast ${fmtNum(activeCr, 2)}:1. Need >= 44 px, distinct active fill, and contrast >= 4.5:1 on .btn.`,
+        `Nút thấp nhất cao ${fmtNum(minBtnH, 0)} px, tương phản chữ nút đang chọn ${fmtNum(activeCr, 2)} lần. Cần cao từ 44 px trở lên, nền đang chọn khác nút thường và tương phản từ 4,5 lần.`
+      )
+    });
+
+    // 5. Step 3: Canvas frame matches overlay frame & RGBA diff logic present
+    const crRect = rect(diffFrame || canvas);
+    const dCs = cs(diffFrame);
+    const hDiff = fr && crRect ? Math.abs(fr.height - crRect.height) : 999;
+    const overlayR = fcs ? parseFloat(fcs.borderRadius) : 0;
+    const diffR = dCs ? parseFloat(dCs.borderRadius) : 0;
+    const rDiff = fcs && dCs ? Math.abs(overlayR - diffR) : 999;
+    const hasCanvasDiff = Boolean(
+      syntaxOk &&
+      cmpBody &&
+      /\.drawImage\s*\(/.test(cmpBody) &&
+      /\.getImageData\s*\(/.test(cmpBody) &&
+      /\.putImageData\s*\(/.test(cmpBody) &&
+      /Math\.abs\s*\(/.test(cmpBody) &&
+      /(?:\+=\s*4|\+\s*4)\b/.test(cmpBody) &&
+      />\s*(?:tolerance|tol)\b/.test(cmpBody)
+    );
+    const ok5 = hDiff <= 4 && overlayR > 0 && diffR > 0 && rDiff <= 2 && hasCanvasDiff;
+    res.push({
+      ok: ok5,
+      title: () => t('Step 3: Canvas frame matches overlay and computes RGBA diff', 'Bước 3: Khung Canvas khớp khung chồng và có mã so RGBA'),
+      detail: () => t(
+        `Height gap ${fmtNum(hDiff, 1)} px, frame radii ${fmtNum(overlayR, 0)} px / ${fmtNum(diffR, 0)} px (gap ${fmtNum(rDiff, 1)} px), valid compareToCanvas (i += 4, delta > tolerance): ${hasCanvasDiff ? 'yes' : 'no'}. Need height gap <= 4 px, both radii > 0 px within 2 px, and complete RGBA diff code.`,
+        `Chênh chiều cao ${fmtNum(hDiff, 1)} px, bo góc hai khung ${fmtNum(overlayR, 0)} px / ${fmtNum(diffR, 0)} px (chênh ${fmtNum(rDiff, 1)} px), hàm compareToCanvas hợp lệ (i += 4, delta > tolerance): ${hasCanvasDiff ? 'có' : 'chưa'}. Cần chênh cao tối đa 4 px, hai góc > 0 px và chênh tối đa 2 px, cùng đủ mã so RGBA không lỗi cú pháp.`
+      )
+    });
+
+    // 6. Step 4: tolerance filter + distinct Fix/Ignore badges + inner corner radius
+    const bfCs = cs(badgeFix), bsCs = cs(badgeSkip), tiCs = cs(triageItem), pCs = cs(panel);
+    const distinctBadges = bfCs && bsCs && bfCs.backgroundColor !== bsCs.backgroundColor;
+    const innerR = tiCs ? parseFloat(tiCs.borderRadius) : 0;
+    const outerR = pCs ? parseFloat(pCs.borderRadius) : 0;
+    const hasTolerance = Boolean(
+      syntaxOk &&
+      tolBody &&
+      /(?:parseInt|Number)\s*\(\s*tolInput\.value/.test(tolBody) &&
+      fmtBody &&
+      /matchPct/.test(fmtBody) &&
+      !/delta\s*>\s*0\b/.test(cmpBody || cleanJs)
+    );
+    const ok6 = Boolean(distinctBadges && innerR > 0 && innerR < outerR && hasTolerance);
+    res.push({
+      ok: ok6,
+      title: () => t('Step 4: Noise filter enabled and Fix/Ignore badges separated', 'Bước 4: Có lọc nhiễu theo ngưỡng và tách rõ nhãn Đáng sửa / Bỏ qua'),
+      detail: () => t(
+        `Distinct badge fills: ${distinctBadges ? 'yes' : 'no'}, inner radius ${fmtNum(innerR, 0)} px vs panel ${fmtNum(outerR, 0)} px, getTolerance & formatSummary: ${hasTolerance ? 'yes' : 'no'}. Need distinct badge colors, 0 < inner radius < panel radius, and working getTolerance/formatSummary.`,
+        `Hai nhãn khác nền: ${distinctBadges ? 'có' : 'không'}, bo góc mục con ${fmtNum(innerR, 0)} px so với vỏ ${fmtNum(outerR, 0)} px, có getTolerance và formatSummary: ${hasTolerance ? 'có' : 'chưa'}. Cần tách màu nhãn, góc mục con > 0 và nhỏ hơn góc vỏ, cùng hàm đọc ngưỡng lọc nhiễu.`
+      )
+    });
+
+    // 7. Step 5: tabular-nums + visible proportional bars + appendRoundRow
+    const scCs = cs(scoreEl), barCs = cs(barEl);
+    const hasTabular = scCs ? scCs.fontVariantNumeric.includes('tabular-nums') : false;
+    const barH = barEl ? rect(barEl).height : 0;
+    const trackBg = barCs ? barCs.backgroundColor : 'rgba(0, 0, 0, 0)';
+    const trackVisible = trackBg !== 'rgba(0, 0, 0, 0)' && trackBg !== 'transparent';
+    const ws = fills.slice(0, 3).map((el) => rect(el).width);
+    const barsOrdered = ws.length === 3 && ws[0] > 20 && ws[0] < ws[1] && ws[1] < ws[2];
+    const hasAppendRow = Boolean(
+      syntaxOk &&
+      rowBody &&
+      /createElement\s*\(/.test(rowBody) &&
+      /appendChild\s*\(/.test(rowBody)
+    );
+    const ok7 = hasTabular && barH >= 5 && barH <= 14 && trackVisible && barsOrdered && hasAppendRow;
+    res.push({
+      ok: ok7,
+      title: () => t('Step 5: Tabular scores, proportional bars, and round logging', 'Bước 5: Số điểm thẳng cột, thanh tiến độ đúng tỉ lệ và ghi vòng mới'),
+      detail: () => t(
+        `tabular-nums: ${hasTabular ? 'on' : 'off'}, bar height ${fmtNum(barH, 0)} px, visible track: ${trackVisible ? 'yes' : 'no'}, bars increase: ${barsOrdered ? 'yes' : 'no'}, appendRoundRow: ${hasAppendRow ? 'yes' : 'no'}. Need tabular-nums, 5–14 px track, increasing widths, and appendRoundRow.`,
+        `tabular-nums: ${hasTabular ? 'bật' : 'tắt'}, thanh cao ${fmtNum(barH, 0)} px, rãnh nền rõ: ${trackVisible ? 'có' : 'không'}, thanh tăng dần: ${barsOrdered ? 'có' : 'không'}, hàm appendRoundRow: ${hasAppendRow ? 'có' : 'chưa'}. Cần bật tabular-nums, thanh 5–14 px có rãnh nền, độ dài tăng dần và hàm appendRoundRow.`
+      )
+    });
+
+    // 8. General: zero horizontal overflow (including at 390px) + readable #diffSummary contrast
+    const overflowDesktop = doc.documentElement.scrollWidth - win.innerWidth;
+    const overflowMobile = mobileDoc ? mobileDoc.documentElement.scrollWidth - mobileDoc.defaultView.innerWidth : 0;
+    const overflowX = Math.max(overflowDesktop, overflowMobile);
+    const capCs = cs(capEl);
+    const capCr = capCs && pCs ? contrastRgb(parseRgb(capCs.color), parseRgb(pCs.backgroundColor)) : 0;
+    const ok8 = overflowX <= 1 && capCr >= 4.5;
+    res.push({
+      ok: ok8,
+      title: () => t('Polish: Zero horizontal overflow at 390 px and AA caption contrast', 'Hoàn thiện: Không tràn ngang ở 390 px và dòng đọc đạt chuẩn AA'),
+      detail: () => t(
+        `Horizontal overflow (390 px / 960 px): ${Math.max(0, Math.round(overflowX))} px, #diffSummary contrast: ${fmtNum(capCr, 2)}:1. Need 0 px overflow at 390 px and contrast >= 4.5:1 on #diffSummary.`,
+        `Tràn ngang (390 px / 960 px): ${Math.max(0, Math.round(overflowX))} px, tương phản #diffSummary: ${fmtNum(capCr, 2)} lần. Cần tràn ngang 0 px ở 390 px và tương phản từ 4,5 lần trên #diffSummary.`
+      )
+    });
+
+    lastResults = res;
+    renderGradeResults();
+  }
+
+  let gradeToken = 0;
+
+  function gradeCurrentCode() {
+    const raw = codeInput.value.trim();
+    if (!raw) {
+      $('#gradeSummary').textContent = t('Please paste your HTML/CSS first.', 'Hãy dán mã HTML/CSS của bạn trước.');
+      return;
+    }
+    const html = /<html|<body/i.test(raw) ? raw : `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>${raw}</style></head><body></body></html>`;
+    const safeHtml = html
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+      .replace(/\.\.\/phong\//g, 'phong/');
+    const token = ++gradeToken;
+    let readyDesktop = false, readyMobile = false;
+    const tryEvaluate = () => {
+      if (token !== gradeToken || !readyDesktop || !readyMobile) return;
+      try { evaluateDoc(measureFrame.contentDocument, measureMobileFrame.contentDocument, html); }
+      catch (e) { $('#gradeSummary').textContent = t('Could not inspect the iframe.', 'Không đọc được khung dựng mã.'); }
+    };
+    measureFrame.onload = () => { readyDesktop = true; tryEvaluate(); };
+    measureMobileFrame.onload = () => { readyMobile = true; tryEvaluate(); };
+    measureFrame.srcdoc = safeHtml;
+    measureMobileFrame.srcdoc = safeHtml;
+    userTopFrame.srcdoc = safeHtml;
+  }
+
+  $('#runGrade').addEventListener('click', gradeCurrentCode);
+
+  async function loadPreset(path) {
+    try {
+      const r = await fetch(path);
+      if (!r.ok) throw new Error('fetch');
+      codeInput.value = await r.text();
+      gradeCurrentCode();
+    } catch {
+      $('#gradeSummary').textContent = t(
+        `Open via a local server to load ${path} automatically, or copy-paste the file contents directly.`,
+        `Hãy mở qua máy chủ cục bộ để nạp tự động ${path}, hoặc chép tay nội dung tệp rồi dán vào ô trên.`
+      );
+    }
+  }
+
+  $('#pasteSolution').addEventListener('click', () => loadPreset('ttg-2-6-tu-cham/loi-giai.html'));
+  $('#pasteUgly').addEventListener('click', () => loadPreset('ttg-2-6-tu-cham/xau.html'));
+
+  const ovOpacity = $('#ovOpacity'), ovDiffBtn = $('#ovDiffBtn');
+  function updateOverlayControls() {
+    const v = Number(ovOpacity.value);
+    $('#ovVal').textContent = `${v}%`;
+    userTopFrame.style.opacity = (v / 100).toFixed(2);
+  }
+  ovOpacity.addEventListener('input', () => {
+    userTopFrame.classList.remove('top-diff');
+    ovDiffBtn.setAttribute('aria-pressed', 'false');
+    updateOverlayControls();
+  });
+  ovDiffBtn.addEventListener('click', () => {
+    const on = ovDiffBtn.getAttribute('aria-pressed') !== 'true';
+    ovDiffBtn.setAttribute('aria-pressed', String(on));
+    userTopFrame.classList.toggle('top-diff', on);
+  });
+  updateOverlayControls();
+
+  khiDoiTieng(() => {
+    renderSim();
+    updateBugUI(null);
+    renderGradeResults();
+  });
+
+  renderSim();
+})();
+</script>
+</body>
+</html>

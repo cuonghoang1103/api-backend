@@ -1,0 +1,394 @@
+<span class="eyebrow">Chapter 4 · Lesson 4.3</span>
+<h2>Springs from the formula up</h2>
+<p class="lead">By the end of this lesson, you will hand-code a twenty-line JavaScript spring engine for the Dai May sound switcher, see why mid-flight interruptions stay smooth, and explain every number in an interview.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before coding, open <a href="/tai-lieu/ttg/ttg-4-3-lo-xo/mau.html" target="_blank" rel="noopener">the Dai May model</a>, click across the four tabs, and press the redirect button. Write three guesses on paper; we will check them against real measurements at the end.</p>
+<ol>
+  <li>When clicking from the first tab to the last tab, roughly what percentage of the trip does the pill overshoot before settling (around 1%, around 4%, or around 15%)?</li>
+  <li>On a wide desktop window, how many milliseconds pass from clicking the last tab until the pill stops completely (around 250 ms, around 770 ms, or around 1,400 ms)?</li>
+  <li>When you click the mid-flight redirect button, roughly what percentage of the trip does the main pill keep drifting forward before curving back (around 2%, around 10%, or around 30%)?</li>
+</ol>
+
+<h3>Breaking the model into layers</h3>
+<p>Dai May splits cleanly into three clear layers.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1 · Formula and loop</span><span class="lz-t">compute forces and shut off</span><span class="lz-d">One function calculates the next nudge from position and velocity while the frame loop advances smoothly and stops at rest.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2 · Redirect and comparison</span><span class="lz-t">keep momentum and compare</span><span class="lz-d">The main bar updates only its target to preserve momentum, while a CSS curve rail underneath reveals the contrast.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3 · Safety and cleanup</span><span class="lz-t">reduce motion and save battery</span><span class="lz-d">The page honors reduced-motion settings, pauses hidden tabs, and cancels pending frames on exit.</span></div>
+</div>
+<p>Save <a href="/tai-lieu/ttg/ttg-4-3-lo-xo/bat-dau.html" target="_blank" rel="noopener">the starter file bat-dau.html</a> locally. It already includes the four tabs, inline SVG scenes, light and dark tokens, and the five-frame strip renderer; add your code at the bottom of <code>&lt;style&gt;</code> and <code>&lt;script&gt;</code>.</p>
+
+<h3>Step 1: write the pull and drag formula</h3>
+<p>Unlike curves in Lesson 4.2, a spring never locks duration up front because motion emerges from physics. Picture a library door with a hydraulic closer: how hard the spring pulls is stiffness (<code>stiffness</code>), how thick the braking oil feels is damping (<code>damping</code>), and how heavy the door feels is mass (<code>mass</code>). After this step, the five-frame filmstrip below comes alive.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-3-lo-xo/buoc-1.webp" width="860" height="660" loading="lazy" alt="Dai May interface after Step 1 with five fading pills and direction arrows gliding across the top strip"></p>
+<p><strong>Try it first</strong> for 8 minutes at the bottom of <code>&lt;script&gt;</code>. Set three numbers in <code>SPRING</code>: <code>stiffness</code> pulls toward target, <code>damping</code> brakes motion, and <code>mass</code> adds inertia. Inside <code>stepSpring</code>, <code>s</code> holds the pill state (<code>x</code> for position, <code>v</code> for velocity, <code>target</code> for destination), and <code>dt</code> is the elapsed time in seconds between two frames; the <code>drag</code> line computes braking force opposite travel, and the last line adds this frame's displacement to <code>s.x</code>.</p>
+<pre><code>/* Step 1 — Spring constants and one physics step */
+const SPRING = {
+  stiffness: ___,  /* pull strength toward the target */
+  damping: ___,    /* drag opposing current velocity */
+  mass: ___        /* inertia resisting sudden speed changes */
+};
+
+function stepSpring(s, dt) {
+  const pull = -SPRING.stiffness * (s.x - s.target);
+  const drag = -SPRING.damping * ___;
+  const accel = (pull + drag) / SPRING.mass;
+  s.v += accel * dt;
+  s.x += ___ * dt;
+}</code></pre>
+<p><strong>You got it when:</strong> the top strip turns from one frozen block into five fading pills with arrows traveling from the first tab to the third tab.</p>
+<details><summary>Hint 1: a question back</summary><p>Which property on state <code>s</code> must damping multiply so it always pushes opposite to current travel?</p></details>
+<details><summary>Hint 2: a direction</summary><p>UI stiffness sits in the low hundreds, mass stays at a light baseline, and damping stays moderate for a clean feel. Inside the function, think about what drag opposes and what moves position over each slice of time.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>stiffness: 240</code>, <code>damping: 20</code>, <code>mass: 1</code>, and <code>s.v</code> in both blanks inside <code>stepSpring</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary>
+<pre><code>/* Step 1 — Spring constants and one physics step */
+const SPRING = {
+  stiffness: 240,  /* pull strength toward the target */
+  damping: 20,     /* drag opposing current velocity */
+  mass: 1          /* inertia resisting sudden speed changes */
+};
+
+function stepSpring(s, dt) {
+  const pull = -SPRING.stiffness * (s.x - s.target);
+  const drag = -SPRING.damping * s.v;
+  const accel = (pull + drag) / SPRING.mass;
+  s.v += accel * dt;
+  s.x += s.v * dt;
+}</code></pre>
+<p>Updating <code>s.v</code> before adding it to <code>s.x</code> keeps the numerical step stable at 60 frames per second.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> lower <code>damping</code> from <code>20</code> to <code>4</code> and reload. The five-frame strip shoots past target and swings back like a broken closer. Restore <code>20</code> afterward.</p>
+
+<h3>Step 2: write the twenty-line loop and rest threshold</h3>
+<p>Step 1 computes a single instant, so the live pill on the tab bar still sits parked at the start. Picture a runner timing strides with a stopwatch: once right on the line with near-zero speed, they click the watch off to rest. After this step, the live pill slides smoothly to any tab you click.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-3-lo-xo/buoc-2.webp" width="860" height="660" loading="lazy" alt="Dai May interface after Step 2 with the live teal pill slid cleanly to the third tab"></p>
+<p><strong>Try it first</strong> for 8 minutes below Step 1. The first line of <code>tick</code> already caps <code>dt</code> at <code>0.05</code> seconds so a stall never flings the pill off-screen. Fill in both rest thresholds for distance and speed, clear <code>rafId</code> when settled, and schedule the next frame with the loop function name.</p>
+<pre><code>/* Step 2 — Twenty-line loop with dt clamp and rest threshold */
+function tick(now) {
+  const dt = Math.min((now - lastTime) / 1000, 0.05); /* cap dt to prevent jumps after a stall */
+  lastTime = now;
+  stepSpring(pill, dt);
+  applyPill();
+  if (Math.abs(pill.target - pill.x) &lt; ___ &amp;&amp; Math.abs(pill.v) &lt; ___) {
+    pill.x = pill.target;
+    pill.v = 0;
+    applyPill();
+    rafId = ___;
+    return;
+  }
+  rafId = requestAnimationFrame(___);
+}
+
+function startSpring() {
+  if (rafId) return;
+  lastTime = performance.now();
+  rafId = requestAnimationFrame(tick);
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 5.3:</strong> <code>requestAnimationFrame</code> runs before the next paint and <code>performance.now()</code> gives precise timestamps in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Lesson 5.3</a>.</p></div>
+<p><strong>You got it when:</strong> clicking any tab glides the teal pill over until it stops cleanly, and the replay button launches it from the first tab to the third tab.</p>
+<details><summary>Hint 1: a question back</summary><p>If you only check distance without checking speed, what happens when a fast pill crosses the finish line?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep both rest checks below one pixel. Clear <code>rafId</code> to its idle number when done, and pass the loop function itself into <code>requestAnimationFrame</code> to keep running.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill <code>0.5</code> for both rest checks, <code>0</code> for <code>rafId = 0</code>, and <code>tick</code> inside <code>requestAnimationFrame(tick)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary>
+<pre><code>/* Step 2 — Twenty-line loop with dt clamp and rest threshold */
+function tick(now) {
+  const dt = Math.min((now - lastTime) / 1000, 0.05); /* cap dt to prevent jumps after a stall */
+  lastTime = now;
+  stepSpring(pill, dt);
+  applyPill();
+  if (Math.abs(pill.target - pill.x) &lt; 0.5 &amp;&amp; Math.abs(pill.v) &lt; 0.5) {
+    pill.x = pill.target;
+    pill.v = 0;
+    applyPill();
+    rafId = 0;
+    return;
+  }
+  rafId = requestAnimationFrame(tick);
+}
+
+function startSpring() {
+  if (rafId) return;
+  lastTime = performance.now();
+  rafId = requestAnimationFrame(tick);
+}</code></pre>
+<p>Capping <code>dt</code> guards against lag spikes, and checking both position and speed guarantees the loop goes idle.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> raise both rest thresholds from <code>0.5</code> to <code>50</code> and click from the first tab to the last tab. Right as the pill overshoots by roughly 10 to 22 pixels depending on screen width, it snaps backward onto the tab in a single frame instead of gliding back. Restore <code>0.5</code> afterward.</p>
+
+<h3>Step 3: interrupt mid-flight without losing momentum</h3>
+<p>This is where springs pull far ahead of fixed curves. Imagine riding a bicycle briskly right when someone calls you left: you cannot erase forward speed in an instant, so you shed momentum and carve a smooth U-turn. After this step, the redirect button works and the top strip renders a smooth turnaround arc to the second tab.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-3-lo-xo/buoc-3.webp" width="860" height="660" loading="lazy" alt="Dai May interface after Step 3 with the top filmstrip showing a rounded U-turn back to the second tab"></p>
+<p><strong>Try it first</strong> for 6 minutes below Step 2. In <code>moveToTab</code>, set <code>pill.target</code> using the starter helper that turns a tab index into pixels and start the loop without touching <code>pill.v</code>. In <code>runInterruptDemo</code>, cancel any old <code>cutTimer</code> and supply the redirect delay in milliseconds.</p>
+<pre><code>/* Step 3 — Redirect mid-flight while keeping current velocity */
+let cutTimer = 0;
+
+function moveToTab(index) {
+  activeIndex = index;
+  showScene(index);
+  pill.target = ___; /* keep pill.v untouched so turns stay smooth */
+  ___();
+}
+
+function runInterruptDemo() {
+  ___(cutTimer);
+  pill.x = tabX(0);
+  pill.v = 0;
+  applyPill();
+  moveToTab(3);
+  cutTimer = setTimeout(() =&gt; {
+    moveToTab(1);
+  }, ___); /* redirect mid-flight while velocity is still high */
+}</code></pre>
+<p><strong>You got it when:</strong> clicking the redirect button launches the pill toward the last tab and curves smoothly back to the second tab without braking dead, and the top filmstrip draws a rounded U-turn.</p>
+<details><summary>Hint 1: a question back</summary><p>Why does <code>moveToTab</code> update only <code>pill.target</code> and carefully avoid resetting <code>pill.v</code>?</p></details>
+<details><summary>Hint 2: a direction</summary><p>The starter file already has a helper mapping tab index to x-pixels, and Step 2 defined the loop starter. Cancel old timeouts with JavaScript's built-in twin of <code>setTimeout</code>, and choose a cut delay under a tenth of a second.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The four blanks are <code>tabX(index)</code>, <code>startSpring</code>, <code>clearTimeout</code>, and <code>80</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary>
+<pre><code>/* Step 3 — Redirect mid-flight while keeping current velocity */
+let cutTimer = 0;
+
+function moveToTab(index) {
+  activeIndex = index;
+  showScene(index);
+  pill.target = tabX(index); /* keep pill.v untouched so turns stay smooth */
+  startSpring();
+}
+
+function runInterruptDemo() {
+  clearTimeout(cutTimer);
+  pill.x = tabX(0);
+  pill.v = 0;
+  applyPill();
+  moveToTab(3);
+  cutTimer = setTimeout(() =&gt; {
+    moveToTab(1);
+  }, 80); /* redirect mid-flight while velocity is still high */
+}</code></pre>
+<p>Because <code>startSpring</code> exits early while already running, rapid clicks rewrite only <code>pill.target</code> so momentum curves smoothly.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> add <code>pill.v = 0;</code> right above <code>startSpring();</code>, reload, and click the redirect button. The pill slams into an invisible wall mid-track before reversing, and the top strip turns into a sharp corner. Delete that line afterward.</p>
+
+<h3>Step 4: compare with a fixed curve and choose the right tool</h3>
+<p>Springs do not win every situation. A CSS curve is like a train timetable that excels on a clean one-way run, yet reversing mid-trip discards the old velocity so direction snaps abruptly. After this step, the comparison rail runs underneath on a fixed CSS curve and the description fades gently.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-3-lo-xo/buoc-4.webp" width="860" height="660" loading="lazy" alt="Dai May interface after Step 4 showing both filmstrips stacked with a rounded spring turn above a sharp curve turn"></p>
+<p><strong>Try it first</strong> for 6 minutes. At the bottom of <code>&lt;style&gt;</code>, add a duration and <code>cubic-bezier</code> curve to <code>.curve-pill</code>, and add a short <code>opacity</code> transition to <code>.scene-body</code>. At the bottom of <code>&lt;script&gt;</code>, pass the offset value into <code>translate3d</code> inside <code>moveCurveTo</code>.</p>
+<pre><code>/* Step 4 — Fixed CSS curve for comparison and quiet text fade */
+.curve-pill {
+  transition: transform ___ ___;
+}
+
+.scene-body {
+  transition: opacity ___ ___; /* non-spatial fade needs no bounce */
+}</code></pre>
+<pre><code>/* Step 4 — Drive the fixed-curve comparison rail alongside the spring */
+function moveCurveTo(index) {
+  const x = tabX(index);
+  curvePillEl.style.transform = `translate3d(${___}px, 0, 0)`;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 12.2 and Lesson 5.2:</strong> review <code>transition</code> syntax in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations Lesson 12.2</a> and <code>translate3d</code> in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Lesson 5.2</a>.</p></div>
+<p><strong>You got it when:</strong> clicking a tab glides the brown bar smoothly to a stop, the description fades gently, and the lower comparison strip displays five fading pills with a sharp reversal directly underneath the rounded spring turn.</p>
+<details><summary>Hint 1: a question back</summary><p>Why does a short CSS curve suit text <code>opacity</code> better than a bouncy spring?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Give the comparison pill a duration just under half a second with a brisk decelerating cubic-bezier from Lesson 4.2, and keep the opacity fade much shorter using CSS's basic decelerating keyword. In JS, the function just computed one value; think about which value <code>translate3d</code> needs.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>420ms cubic-bezier(0.22, 1, 0.36, 1)</code> on <code>.curve-pill</code>, <code>180ms ease-out</code> on <code>.scene-body</code>, and <code>x</code> inside <code>translate3d</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary>
+<pre><code>/* Step 4 — Fixed CSS curve for comparison and quiet text fade */
+.curve-pill {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene-body {
+  transition: opacity 180ms ease-out; /* non-spatial fade needs no bounce */
+}</code></pre>
+<pre><code>/* Step 4 — Drive the fixed-curve comparison rail alongside the spring */
+function moveCurveTo(index) {
+  const x = tabX(index);
+  curvePillEl.style.transform = `translate3d(${x}px, 0, 0)`;
+}</code></pre>
+<p>Stacking both rails makes the trade-off obvious: curves excel on straight runs, while springs win whenever users interrupt mid-flight.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>.curve-pill</code> to <code>transition: transform 1400ms linear</code>, reload, and click across tabs. The brown bar crawls at flat speed for over a second and halts abruptly long after the teal spring has settled. Restore the original curve afterward.</p>
+
+<h3>Step 5: honor reduced motion, pause when hidden, and clean up</h3>
+<p>Polite motion knows when to stay still. Think of a studio lighting attendant: sensitive guests get instant static cuts, empty rooms pause lights to save power, and closing time unplugs everything. After this step, the reduced-motion toggle lights up active and background tabs never waste battery.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-3-lo-xo/buoc-5.webp" width="860" height="660" loading="lazy" alt="Completed Dai May interface after Step 5 with the reduced-motion toggle active in the top right"></p>
+<p><strong>Try it first</strong> for 7 minutes at the bottom of <code>&lt;style&gt;</code> and <code>&lt;script&gt;</code>. In CSS, fill the <code>prefers-reduced-motion</code> keyword and a near-zero <code>transition-duration</code> so transitions cut cleanly. Then restore <code>opacity</code> and <code>pointer-events</code> on <code>.motion-guard</code> so the button turns crisp and clickable. In JS, complete the <code>matchMedia</code> query string and the boolean property inside <code>shouldReduceMotion</code>; the hidden-tab pause and exit cleanup are already written below.</p>
+<pre><code>/* Step 5 — Respect prefers-reduced-motion and activate the toggle */
+@media (prefers-reduced-motion: ___) {
+  .curve-pill,
+  .scene-body {
+    transition-duration: ___;
+  }
+}
+
+.motion-guard {
+  opacity: ___;
+  pointer-events: ___;
+}</code></pre>
+<pre><code>/* Step 5 — Check reduced motion, pause on hidden tab, clean up on exit */
+const reducedQuery = window.matchMedia('(prefers-reduced-motion: ___)');
+
+function shouldReduceMotion() {
+  return reducedQuery.___;
+}
+
+function stopSpring() {
+  if (!rafId) return;
+  cancelAnimationFrame(rafId);
+  rafId = 0;
+}
+
+document.addEventListener('visibilitychange', () =&gt; {
+  if (document.hidden) {
+    stopSpring();
+  } else if (pill.x !== pill.target) {
+    startSpring();
+  }
+});
+
+window.addEventListener('pagehide', () =&gt; {
+  clearTimeout(cutTimer);
+  stopSpring();
+});</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lessons 5.3, 5.6, and 7.7:</strong> <code>cancelAnimationFrame</code> cancels a scheduled frame in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Lesson 5.3</a>, and <code>window.matchMedia</code> reads OS preferences in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>. The <code>visibilitychange</code> event with <code>document.hidden</code> detects hidden tabs, while <code>pagehide</code> runs cleanup on exit in Lesson 7.7.</p></div>
+<p><strong>You got it when:</strong> the reduced-motion button turns crisp and clickable, and enabling reduced-motion emulation in DevTools makes both the teal pill and the brown bar jump straight to target. Click the redirect button and switch tabs right away, then return to confirm the Console shows no red errors.</p>
+<details><summary>Hint 1: a question back</summary><p>Why do we still check <code>matchMedia</code> in JavaScript after adding the CSS <code>@media</code> rule?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Both CSS and JS media queries use the same English keyword asking for reduced motion, with a sub-millisecond duration. On <code>.motion-guard</code>, restore full visibility and default pointer handling; inside <code>shouldReduceMotion</code>, read the boolean flag on <code>reducedQuery</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>In CSS fill <code>reduce</code>, <code>0.01ms</code>, <code>1</code>, and <code>auto</code>; in JS fill <code>reduce</code> and <code>matches</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary>
+<pre><code>/* Step 5 — Respect prefers-reduced-motion and activate the toggle */
+@media (prefers-reduced-motion: reduce) {
+  .curve-pill,
+  .scene-body {
+    transition-duration: 0.01ms;
+  }
+}
+
+.motion-guard {
+  opacity: 1;
+  pointer-events: auto;
+}</code></pre>
+<pre><code>/* Step 5 — Check reduced motion, pause on hidden tab, clean up on exit */
+const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function shouldReduceMotion() {
+  return reducedQuery.matches;
+}
+
+function stopSpring() {
+  if (!rafId) return;
+  cancelAnimationFrame(rafId);
+  rafId = 0;
+}
+
+document.addEventListener('visibilitychange', () =&gt; {
+  if (document.hidden) {
+    stopSpring();
+  } else if (pill.x !== pill.target) {
+    startSpring();
+  }
+});
+
+window.addEventListener('pagehide', () =&gt; {
+  clearTimeout(cutTimer);
+  stopSpring();
+});</code></pre>
+<p>CSS cannot halt a JavaScript loop, so both guards work together while keeping hidden tabs idle.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> temporarily replace <code>return reducedQuery.matches;</code> with <code>return false;</code>, turn on <code>prefers-reduced-motion: reduce</code> emulation in DevTools Rendering, and click tabs. The brown bar snaps instantly thanks to CSS, yet the teal spring pill keeps gliding because JavaScript ignored the system setting. Restore <code>reducedQuery.matches</code> afterward.</p>
+
+<h3>Compare with the model</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-4-3-lo-xo.html?lang=en" target="_blank" rel="noopener">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body"><span class="lc-title">Open the Lesson 4.3 interactive lab</span><span class="lc-sub">Tune spring parameters live and grade your code</span></span>
+</a>
+<p>Compare your three opening guesses with real measurements:</p>
+<ul>
+  <li><strong>Guess 1:</strong> the pill overshoots 4.3% of the trip at every screen width, lively without looking bouncy.</li>
+  <li><strong>Guess 2:</strong> on the 780 px desktop card, the pill settles after 767 ms.</li>
+  <li><strong>Guess 3:</strong> keeping velocity makes the pill drift 9.5% of the trip in 33 ms before curving back.</li>
+</ul>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Value</th><th>Why this value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Stiffness, damping, mass</td><td><code>240</code>, <code>20</code>, <code>1</code></td><td>Gives a 0.65 damping ratio (below 1 means it still bounces). The 4.3% overshoot feels crisp yet alive to my eye.</td></tr>
+    <tr><td><code>dt</code> cap and rest check</td><td><code>0.05</code> s, <code>0.5</code></td><td>Prevents wild leaps after a stall and shuts off the loop below half a pixel.</td></tr>
+    <tr><td>Comparison curve</td><td><code>420ms</code>, <code>cubic-bezier(0.22, 1, 0.36, 1)</code></td><td>Smooth on straight runs and highlights the sharp mid-flight corner.</td></tr>
+    <tr><td>Scene text fade</td><td><code>opacity 180ms ease-out</code></td><td>Opacity has no inertia, so a short curve stays calmer than a spring.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Model spring (stiffness 240, damping 20, mass 1): damping ratio 0.65, overshoot 4.3% at every screen width, peak at 250 ms; settles at 750 ms on the 360 px lab span, 767 ms on the 780 px model card (532.5 px trip), and 517 ms on a 390 px screen.
+Critical damping at stiffness 240 and mass 1 is 31.0 (55% above the model value); at damping 31 over 360 px, overshoot drops to 0.0 px and settles at 917 ms.
+Low damping of 4 (ugly version) over 360 px: overshoot spikes to 238.0 px (66.1%) and rings for 3.6 seconds before settling.
+Mid-flight redirect at 80 ms from the first tab toward the last tab and back to the second tab: keeping velocity drifts smoothly across 9.5% of the trip in 33 ms after the target change (50.6 px on the 780 px card, 22.4 px at 390 px, 34.2 px on the 360 px span) and settles at 650 ms; zeroing velocity drops drift to 0.0 px.
+Active pill label contrast: 6.20:1 in light mode and 9.00:1 in dark mode, both above AA.</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap 1: forgetting to clamp <code>dt</code>.</strong> Passing raw <code>(now - lastTime) / 1000</code> lets a single half-second stall fling the pill tens of thousands of pixels off-screen before it crawls back. Always cap <code>dt</code> at 0.05 seconds and pause hidden tabs.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap 2: springing text fades and hover colors.</strong> Opacity and color carry no physical momentum, so bouncing them only tires the eye. Reserve springs for interruptible spatial controls.</p></div>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-4-3-lo-xo/xau.html" target="_blank" rel="noopener">the ugly version</a> and spot 7 realistic mistakes in five minutes before checking the answers.</p>
+<details><summary>All 7 mistakes (open after hunting)</summary>
+<ol>
+  <li><strong>Mistake 1 (primary strip):</strong> damping of 4 overshoots past 66% and rings for 3.6 seconds.</li>
+  <li><strong>Mistake 2 (tab track):</strong> inner 16 px radius matches outer 16 px despite 6 px padding, bulging corners.</li>
+  <li><strong>Mistake 3 (redirect button):</strong> zeroing <code>pill.v = 0</code> makes the pill snap dead mid-air.</li>
+  <li><strong>Mistake 4 (text block):</strong> bouncing body text vertically hurts reading instead of fading calmly.</li>
+  <li><strong>Mistake 5 (comparison strip):</strong> a <code>1400ms linear</code> slide drags slowly at robotic speed.</li>
+  <li><strong>Mistake 6 (reduced-motion button):</strong> missing <code>prefers-reduced-motion</code> rules and an unwired button.</li>
+  <li><strong>Mistake 7 (metadata label):</strong> weak low-contrast gray text paired with a heavy black shadow.</li>
+</ol>
+</details>
+
+<h3>Self-grade and overlay</h3>
+<p>Paste your hand-typed file into Section 3 of <a href="/tai-lieu/ttg/ttg-4-3-lo-xo.html?lang=en" target="_blank" rel="noopener">the Lesson 4.3 interactive lab</a> for isolated grading and overlay comparison. Once you score 7 out of 7, open <a href="/tai-lieu/ttg/ttg-4-3-lo-xo/loi-giai.html" target="_blank" rel="noopener">the reference solution</a> to compare.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (30 to 45 minutes, by hand with no AI)</strong></p>
+  <p>Change at least three decisions to your own taste: retune the spring feel, swap the topic and four real tab labels, and pick new accent colors for both themes. Keep <code>.track</code>, <code>.pill</code>, <code>.curve-pill</code>, <code>.scene-body</code>, and functions <code>stepSpring</code>, <code>tick</code>, <code>startSpring</code>, <code>moveToTab</code>, <code>runInterruptDemo</code>, <code>moveCurveTo</code>, <code>shouldReduceMotion</code>, <code>stopSpring</code> so the grader can measure your file.</p>
+  <ul>
+    <li>Spring tuning: keep <code>stiffness</code> between 180 and 340, <code>damping</code> between 20 and 30, and <code>mass</code> between 0.8 and 1.2.</li>
+    <li>Curve and fade: keep <code>.curve-pill</code> in 180 to 700 ms non-linear and <code>.scene-body</code> <code>opacity</code> in 80 to 350 ms.</li>
+  </ul>
+  <p><strong>Done when:</strong> you changed at least three decisions, scored 7 out of 7 in the grader, verified 390 px and 1,280 px in both themes, and wrote your three-line design journal.</p>
+</div>
+<p>Write a three-line <strong>design journal</strong>:</p>
+<ol>
+  <li>What changes did you make to the spring, colors, and topic?</li>
+  <li>Why does this feel fit your topic better?</li>
+  <li>What alternative did you test and drop, and why?</li>
+</ol>
+<p>Real-world example: 1. I switched to four film-camera profiles with stiffness 320, damping 24, and an ink-blue accent. 2. To my eye, a brisk 2.7% overshoot settling in 650 ms fits a mechanical dial better than a soft player. 3. I tested mass 2.2 for extra weight, but rapid clicks felt sluggish so I returned mass to 1.</p>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "CSS already gives us <code>cubic-bezier</code>, so why write a spring in JavaScript?"</p>
+<p><strong>30-second spoken answer:</strong> "CSS curves suit one-way moves and fades, yet interrupting them mid-flight discards old velocity so direction snaps abruptly. A twenty-line spring updates only the target and preserves velocity, turning smoothly. The trade-off is managing the frame loop, clamping <code>dt</code>, honoring reduced motion, and pausing hidden tabs, so I reserve springs for interruptible controls and leave opacity and color to CSS."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">stiffness</span><span class="v">Controls how strongly the spring pulls an element toward its target.</span></div>
+  <div class="kv"><span class="k">damping</span><span class="v">Velocity-based friction that slows motion so the element settles cleanly.</span></div>
+  <div class="kv"><span class="k">mass</span><span class="v">Inertia that makes an element slower to speed up and slower to reverse.</span></div>
+  <div class="kv"><span class="k">overshoot</span><span class="v">The distance an element travels past its target before pulling back.</span></div>
+  <div class="kv"><span class="k">damping ratio</span><span class="v">Shows whether a spring overshoots below one or glides cleanly at one or above.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>A spring derives motion from stiffness, damping, and mass instead of locking a fixed duration.</li>
+  <li>Use springs for interruptible spatial controls, use short CSS curves for fades and color, and always honor <code>prefers-reduced-motion</code>.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — Window.requestAnimationFrame() (developer.mozilla.org)</span><span class="lc-sub">Official reference on the browser frame loop</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — prefers-reduced-motion (developer.mozilla.org)</span><span class="lc-sub">Guide to honoring reduced-motion preferences</span></span>
+</a>

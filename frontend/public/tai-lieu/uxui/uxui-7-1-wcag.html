@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WCAG 2.2 POUR &amp; Level Inspector</title>
+<meta name="tieu-de-en" content="7.1: WCAG 2.2 POUR & Level Inspector">
+<meta name="tieu-de-vi" content="7.1: Bộ kiểm tra WCAG 2.2 POUR và mức A/AA/AAA">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.presets{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4)}
+.stage{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:start}
+@media (max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.sim-wrap{min-width:0}
+.sim-card{border:1px solid var(--ke);border-radius:var(--bo);padding:var(--s5);background:#ffffff;color:#1e293b}
+.sim-head{display:flex;align-items:center;gap:var(--s2);margin:0 0 var(--s2)}
+.sim-icon{width:20px;height:20px;flex:none}
+.sim-title{margin:0;font-size:19px;line-height:1.3;font-weight:650}
+.sim-copy{margin:0 0 var(--s4);max-width:none;line-height:1.5}
+.sim-field{margin:0 0 var(--s3)}
+.sim-label{display:block;font-size:14px;font-weight:600;margin:0 0 var(--s1)}
+.sim-label[hidden],.sim-err[hidden]{display:none}
+.sim-input{width:100%;min-height:44px;padding:0 var(--s3);border-radius:8px;border:1px solid #94a3b8;background:#ffffff;color:#1e293b;font:inherit}
+.sim-input.has-err{border-color:#b91c1c}
+.sim-err{margin:var(--s1) 0 0;font-size:14px;color:#b91c1c;font-weight:500}
+.sim-actions{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-top:var(--s3)}
+.sim-cta{display:inline-flex;align-items:center;justify-content:center;padding:0 var(--s4);border-radius:8px;border:1px solid #0f6e56;background:#0f6e56;color:#ffffff;font:600 15px/1 var(--font);cursor:pointer;min-width:116px;min-height:auto}
+.sim-cta.xau-focus:focus,.sim-cta.xau-focus:focus-visible{outline:none}
+.sim-cta:not(.xau-focus):focus-visible{outline:3px solid #0f6e56;outline-offset:3px}
+.sim-sub-link{display:inline-flex;align-items:center;min-width:116px;min-height:44px;font-size:14px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.sim-toast{margin:var(--s2) 0 0;font-size:14px;font-weight:600;min-height:22px}
+.sr-strip{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--ke);font-size:var(--c1);color:var(--phu)}
+.sr-strip strong{color:var(--chu)}
+.score-col{min-width:0}
+.level-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s1)}
+.level-tag{font-size:var(--c3);font-weight:700;letter-spacing:.01em}
+.pour-list{margin:0;padding:0;list-style:none}
+.pour-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:start;padding:var(--s3) 0;border-top:1px solid var(--ke)}
+.pour-item:first-child{border-top:0;padding-top:0}
+.pour-name{font-weight:600;font-size:var(--c1)}
+.pour-meta{font-size:var(--c1);color:var(--phu);grid-column:1 / -1}
+.pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:13px;font-weight:650;white-space:nowrap}
+.pill.ok{background:var(--nhan-nen);color:var(--nhan)}
+.pill.bad{background:var(--canh-nen);color:var(--canh)}
+.pill.warn{background:var(--vang-nen);color:var(--vang)}
+.controls{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--ke);display:grid;gap:var(--s5);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media (max-width:860px){.controls{grid-template-columns:minmax(0,1fr)}}
+.sliders{display:grid;gap:var(--s3);align-items:start}
+.ctrl-row{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+.ctrl-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s2)}
+.swatches{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+.swatch{display:inline-flex;align-items:center;gap:6px;min-width:44px;min-height:44px;padding:0 var(--s3);font-size:13px}
+.dot{width:12px;height:12px;border-radius:3px;border:1px solid var(--ke);flex:none}
+.toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);align-items:start}
+@media (max-width:520px){.toggles{grid-template-columns:minmax(0,1fr)}}
+.toggles button{text-align:left;padding:var(--s2) var(--s3);line-height:1.3;font-size:var(--c1)}
+.divider{margin:var(--s5) 0 var(--s4);border:0;border-top:1px solid var(--ke)}
+.ver-tabs{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4)}
+.ver-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);margin:0 0 var(--s3)}
+@media (max-width:640px){.ver-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat-lbl{font-size:13px;color:var(--phu);display:block}
+.stat-val{font-size:var(--c4);line-height:1.2}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--ma);margin:0 0 var(--s3)}
+.bar-a{background:var(--nhan)}
+.bar-aa{background:var(--vang)}
+.bar-aaa{background:var(--phu)}
+.quiz-list{display:grid;gap:var(--s4);margin:var(--s3) 0 var(--s4)}
+.quiz-q{padding-top:var(--s3);border-top:1px solid var(--ke)}
+.quiz-q:first-child{border-top:0;padding-top:0}
+.quiz-opts{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s2)}
+.quiz-opts button{font-size:var(--c1)}
+.quiz-fb{font-size:var(--c1);margin:var(--s2) 0 0;color:var(--phu)}
+.grade-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-1-wcag"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1>
+  <span data-en>WCAG 2.2 POUR &amp; Level Inspector</span>
+  <span data-vi>Bộ kiểm tra WCAG 2.2 POUR và mức A/AA/AAA</span>
+</h1>
+<p class="phu">
+  <span data-en>Toggle broken and fixed UI choices to see real contrast math, target sizes, assistive-tech output, and cumulative A/AA/AAA conformance update live.</span>
+  <span data-vi>Thử bật tắt các lỗi giao diện để xem tỉ lệ tương phản thật, kích thước vùng bấm, đầu ra trình đọc màn hình và mức A/AA/AAA cộng dồn thay đổi ngay.</span>
+</p>
+
+<section class="san" aria-labelledby="h-sim">
+  <h2 id="h-sim" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">
+    <span data-en>Interactive POUR inspector</span>
+    <span data-vi>Bộ kiểm tra POUR tương tác</span>
+  </h2>
+
+  <div class="presets" id="grp-presets" role="group">
+    <button type="button" id="pre-broken"><span data-en>Broken UI (Fail)</span><span data-vi>Giao diện hỏng (Rớt A)</span></button>
+    <button type="button" id="pre-aa" aria-pressed="true"><span data-en>WCAG 2.2 AA (Target)</span><span data-vi>WCAG 2.2 AA (Mục tiêu)</span></button>
+    <button type="button" id="pre-aaa"><span data-en>Selective AAA</span><span data-vi>AAA chọn lọc</span></button>
+    <button type="button" id="pre-chal"><span data-en>Challenge: fix to AA</span><span data-vi>Thử thách: sửa lên AA</span></button>
+  </div>
+
+  <div class="stage">
+    <div class="sim-wrap">
+      <div class="sim-card" id="sim-card">
+        <div class="sim-head">
+          <svg class="sim-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          </svg>
+          <p class="sim-title" id="sim-title"><span data-en>Weekly release notes</span><span data-vi>Bản tin cập nhật tuần</span></p>
+        </div>
+        <p class="sim-copy" id="sim-copy">
+          <span data-en>One short digest every Friday. Unsubscribe with one click.</span>
+          <span data-vi>Một bản tóm tắt ngắn mỗi thứ Sáu. Huỷ nhận chỉ bằng một cú bấm.</span>
+        </p>
+        <div class="sim-field">
+          <label class="sim-label" id="sim-lbl" for="sim-email"><span data-en>Work email</span><span data-vi>Email công việc</span></label>
+          <input class="sim-input has-err" id="sim-email" type="email" value="ban@" aria-describedby="sim-err" aria-invalid="true">
+          <p class="sim-err" id="sim-err"><span data-en>Error: enter a full email address (example@domain.com).</span><span data-vi>Lỗi: nhập đầy đủ địa chỉ email (ten@mien.com).</span></p>
+        </div>
+        <div class="sim-actions" id="sim-actions"></div>
+        <p class="sim-toast" id="sim-toast"></p>
+      </div>
+      <div class="sr-strip" aria-live="polite" id="sr-log"></div>
+    </div>
+
+    <div class="score-col">
+      <div class="ket" id="level-box">
+        <div class="level-head">
+          <span class="level-tag" id="level-tag">WCAG 2.2 AA</span>
+          <span class="so" id="level-count">4/4</span>
+        </div>
+        <p id="level-note" style="margin:0;font-size:var(--c1)"></p>
+      </div>
+      <ul class="pour-list" id="pour-list"></ul>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="sliders">
+      <div class="ctrl-row">
+        <div class="ctrl-top">
+          <label for="fg-color"><span data-en>Text colour on #ffffff</span><span data-vi>Màu chữ trên nền #ffffff</span></label>
+          <span class="so" id="fg-read">#1e293b</span>
+        </div>
+        <div class="swatches">
+          <input type="color" id="fg-color" value="#64748b">
+          <button type="button" class="swatch" data-hex="#94a3b8"><span class="dot" style="background:#94a3b8" aria-hidden="true"></span>#94a3b8</button>
+          <button type="button" class="swatch" data-hex="#64748b"><span class="dot" style="background:#64748b" aria-hidden="true"></span>#64748b</button>
+          <button type="button" class="swatch" data-hex="#475569"><span class="dot" style="background:#475569" aria-hidden="true"></span>#475569</button>
+          <button type="button" class="swatch" data-hex="#1e293b"><span class="dot" style="background:#1e293b" aria-hidden="true"></span>#1e293b</button>
+        </div>
+      </div>
+
+      <div class="ctrl-row">
+        <div class="ctrl-top">
+          <label for="font-size"><span data-en>Body font size (large text ≥ 24 px)</span><span data-vi>Cỡ chữ thân bài (chữ lớn ≥ 24 px)</span></label>
+          <span class="so" id="font-read">16 px</span>
+        </div>
+        <input type="range" id="font-size" min="14" max="28" step="1" value="16">
+      </div>
+
+      <div class="ctrl-row">
+        <div class="ctrl-top">
+          <label for="btn-size"><span data-en>Button height (AA ≥ 24 px, AAA ≥ 44 px)</span><span data-vi>Chiều cao nút (AA ≥ 24 px, AAA ≥ 44 px)</span></label>
+          <span class="so" id="btn-read">44 px</span>
+        </div>
+        <input type="range" id="btn-size" min="18" max="48" step="1" value="44">
+      </div>
+    </div>
+
+    <div class="toggles" id="grp-toggles" role="group">
+      <button type="button" id="tog-semantic" aria-pressed="true">
+        <span data-en>Native &lt;button&gt; &amp; keyboard (2.1.1 / 4.1.2 A)</span>
+        <span data-vi>Thẻ &lt;button&gt; chuẩn và bàn phím (2.1.1 / 4.1.2 A)</span>
+      </button>
+      <button type="button" id="tog-focus" aria-pressed="true">
+        <span data-en>Visible focus ring (2.4.7 AA)</span>
+        <span data-vi>Vòng focus nhìn thấy được (2.4.7 AA)</span>
+      </button>
+      <button type="button" id="tog-label" aria-pressed="true">
+        <span data-en>Explicit label &amp; text error (3.3.1 / 3.3.2 A)</span>
+        <span data-vi>Nhãn rõ và lỗi bằng chữ (3.3.1 / 3.3.2 A)</span>
+      </button>
+      <button type="button" id="tog-status" aria-pressed="true">
+        <span data-en>Live status message (4.1.3 AA)</span>
+        <span data-vi>Thông báo trạng thái động (4.1.3 AA)</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="h-time">
+  <h2 id="h-time"><span data-en>WCAG 1.0 to 2.2 evolution</span><span data-vi>Lộ trình WCAG 1.0 tới 2.2</span></h2>
+  <div class="ver-tabs" id="grp-vers" role="group">
+    <button type="button" data-ver="1.0">WCAG 1.0 (1999)</button>
+    <button type="button" data-ver="2.0">WCAG 2.0 (2008)</button>
+    <button type="button" data-ver="2.1">WCAG 2.1 (2018)</button>
+    <button type="button" data-ver="2.2" aria-pressed="true">WCAG 2.2 (2023)</button>
+  </div>
+  <div class="ver-stats" id="ver-stats"></div>
+  <div class="bar" id="ver-bar" aria-hidden="true"></div>
+  <p class="phu" id="ver-desc"></p>
+
+  <hr class="divider">
+
+  <h2 id="h-chal"><span data-en>Auto-graded challenge</span><span data-vi>Thử thách tự chấm điểm</span></h2>
+  <p class="phu">
+    <span data-en>Fix the live card above to pass all 4 tested AA POUR checks, then answer the three triage scenarios below and grade your score.</span>
+    <span data-vi>Sửa thẻ mô phỏng phía trên đạt cả 4 nhóm kiểm mẫu POUR mức AA, rồi chọn đáp án cho ba tình huống bên dưới và bấm chấm điểm.</span>
+  </p>
+
+  <div class="quiz-list" id="quiz-list"></div>
+
+  <div class="grade-row">
+    <button type="button" class="chinh" id="btn-grade"><span data-en>Grade my work (7 checks)</span><span data-vi>Chấm bài (7 tiêu chí)</span></button>
+    <button type="button" id="btn-reset-chal"><span data-en>Reload broken challenge</span><span data-vi>Nạp lại đề hỏng</span></button>
+    <span class="so" id="grade-out" aria-live="polite"></span>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const fmt = (n, d = 0) => n.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  const hexToRgb = (hex) => {
+    const c = parseInt(hex.slice(1), 16);
+    return [(c >> 16) & 255, (c >> 8) & 255, c & 255];
+  };
+  const lin = (v) => { const s = v / 255; return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+  const lum = (hex) => { const [r, g, b] = hexToRgb(hex).map(lin); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+
+  const isValidEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+
+  const state = {
+    fg: '#1e293b',
+    bg: '#ffffff',
+    font: 16,
+    btnH: 44,
+    semantic: true,
+    focus: true,
+    label: true,
+    status: true,
+    ver: '2.2',
+    preset: 'aa',
+    email: 'ban@',
+    savedEmail: 'ban@',
+    submitState: null,
+    srMsg: null,
+    answers: [null, null, null],
+    quizGraded: [false, false, false],
+    graded: false
+  };
+
+  const VERSIONS = {
+    '1.0': {
+      a: 0, aa: 0, aaa: 0, legacy: 14,
+      en: '14 HTML-focused guidelines with Priority 1/2/3 checkpoints. Built before modern JS apps, ARIA, and mobile touchscreens.',
+      vi: '14 hướng dẫn gắn chặt với HTML tĩnh và mức ưu tiên 1/2/3. Ra đời trước app JavaScript, ARIA và màn hình cảm ứng.'
+    },
+    '2.0': {
+      a: 25, aa: 13, aaa: 23,
+      en: 'Introduced the 4 POUR principles and 61 technology-agnostic testable criteria (38 for Level AA).',
+      vi: 'Đưa ra 4 nguyên tắc POUR và 61 tiêu chí độc lập công nghệ (38 tiêu chí để đạt mức AA).'
+    },
+    '2.1': {
+      a: 30, aa: 20, aaa: 28,
+      en: 'Backwards compatible with 2.0; added 17 criteria for mobile touch, 320 px reflow, 3:1 UI contrast, and status messages (50 for AA).',
+      vi: 'Tương thích ngược với 2.0; thêm 17 tiêu chí cho cảm ứng, dàn lại 320 px, tương phản UI 3:1 và thông báo trạng thái (50 tiêu chí cho AA).'
+    },
+    '2.2': {
+      a: 31, aa: 24, aaa: 31,
+      en: 'Added 9 criteria (24×24 px targets, unobscured focus, paste-friendly login) and removed obsolete 4.1.1 Parsing (55 active criteria for AA).',
+      vi: 'Thêm 9 tiêu chí (vùng bấm 24×24 px, focus không bị che, cho dán mật khẩu) và bỏ 4.1.1 Parsing lỗi thời (55 tiêu chí hiệu lực cho AA).'
+    }
+  };
+
+  const QUIZ = [
+    {
+      en: '1. A brand button has 5.4:1 contrast and a 28×28 px target size. Which WCAG 2.2 level thresholds does it meet for contrast and target size?',
+      vi: '1. Một nút thương hiệu có tương phản 5,4:1 và vùng bấm 28×28 px. Nút này đạt ngưỡng mức nào của tiêu chí tương phản và cỡ vùng bấm trong WCAG 2.2?',
+      opts: [
+        { k: 'BELOW', en: 'Below AA thresholds', vi: 'Chưa tới ngưỡng AA' },
+        { k: 'AA', en: 'AA thresholds (passes 4.5:1 and 24×24 px)', vi: 'Ngưỡng AA (vượt 4,5:1 và 24×24 px)' },
+        { k: 'AAA', en: 'AAA thresholds (passes 7:1 and 44×44 px)', vi: 'Ngưỡng AAA (vượt 7:1 và 44×44 px)' }
+      ],
+      ans: 'AA',
+      fbEn: '5.4:1 meets 1.4.3 AA (4.5:1) and 28 px meets 2.5.8 AA (24 px), but misses 1.4.6 AAA (7:1) and 2.5.5 AAA (44 px). Full WCAG conformance still applies to an entire page, not one button.',
+      fbVi: '5,4:1 đạt ngưỡng 1.4.3 AA (4,5:1) và 28 px đạt 2.5.8 AA (24 px), nhưng chưa tới 1.4.6 AAA (7:1) và 2.5.5 AAA (44 px). Lưu ý mức tuân thủ WCAG luôn tính trên cả trang, không chỉ một nút.'
+    },
+    {
+      en: '2. A page passes all 24 Level AA checks, but one modal traps the Tab key (2.1.2 Level A). What is the conformance result?',
+      vi: '2. Một trang qua hết 24 tiêu chí mức AA, nhưng một hộp thoại làm kẹt phím Tab (2.1.2 mức A). Kết quả tuân thủ là gì?',
+      opts: [
+        { k: 'FAIL', en: 'Fail (AA requires 100% of A first)', vi: 'Chưa đạt (AA yêu cầu qua 100% mức A trước)' },
+        { k: 'AA', en: 'Partial AA', vi: 'Đạt AA một phần' },
+        { k: 'A', en: 'Level A', vi: 'Mức A' }
+      ],
+      ans: 'FAIL',
+      fbEn: 'WCAG levels are cumulative: failing a single Level A criterion blocks Level A and Level AA.',
+      fbVi: 'Các mức WCAG cộng dồn: rớt chỉ một tiêu chí mức A sẽ chặn cả mức A lẫn AA.'
+    },
+    {
+      en: '3. A sticky header completely covers a focused link when tabbing down the page. Which WCAG 2.2 AA criterion fails?',
+      vi: '3. Thanh header dính che kín liên kết đang focus khi người dùng bấm Tab. Tiêu chí WCAG 2.2 AA nào bị rớt?',
+      opts: [
+        { k: '1.4.3', en: '1.4.3 Contrast (Minimum)', vi: '1.4.3 Tương phản tối thiểu' },
+        { k: '2.4.11', en: '2.4.11 Focus Not Obscured (Minimum)', vi: '2.4.11 Focus không bị che khuất (tối thiểu)' },
+        { k: '4.1.3', en: '4.1.3 Status Messages', vi: '4.1.3 Thông báo trạng thái' }
+      ],
+      ans: '2.4.11',
+      fbEn: '2.4.11 (Operable, AA, new in WCAG 2.2) requires focused items not to be completely hidden by author-created sticky overlays.',
+      fbVi: '2.4.11 (Operable, AA, mới ở WCAG 2.2) yêu cầu phần tử đang focus không bị thanh dính che khuất hoàn toàn.'
+    }
+  ];
+
+  function evalMetrics() {
+    const cr = ratio(state.fg, state.bg);
+    const bodyIsLarge = state.font >= 24;
+    const bodyAaNeed = bodyIsLarge ? 3.0 : 4.5;
+    const bodyAaaNeed = bodyIsLarge ? 4.5 : 7.0;
+    const bodyAA = cr >= bodyAaNeed;
+    const bodyAAA = cr >= bodyAaaNeed;
+    // 14 px label/link and 19 px title (weight 650 < 700 bold) are normal text: always 4.5:1 AA / 7.0:1 AAA
+    const smallAA = cr >= 4.5;
+    const smallAAA = cr >= 7.0;
+
+    const pAA = bodyAA && smallAA;
+    const pAAA = bodyAAA && smallAAA;
+    const oA = state.semantic;
+    // Continue sits at 0 px gap above the adjacent link, so height < 24 px causes its 24 px spacing circle to intersect that link
+    const oAA = state.semantic && state.focus && state.btnH >= 24;
+    const oAAA = oAA && state.btnH >= 44;
+    const uA = state.label;
+    const rA = state.semantic;
+    const rAA = state.semantic && state.status;
+
+    const passA = oA && uA && rA;
+    const passAA = passA && pAA && oAA && rAA;
+    const passAAA = passAA && pAAA && oAAA;
+
+    const level = passAAA ? 'AAA' : passAA ? 'AA' : passA ? 'A' : 'FAIL';
+    const pourPassed = [pAA, oAA, uA, rAA].filter(Boolean).length;
+    return { cr, bodyIsLarge, bodyAaNeed, bodyAaaNeed, bodyAA, bodyAAA, smallAA, smallAAA, pAA, pAAA, oA, oAA, oAAA, uA, rA, rAA, passA, passAA, passAAA, level, pourPassed };
+  }
+
+  function renderPreview() {
+    const card = $('#sim-card');
+    card.style.color = state.fg;
+    card.style.background = state.bg;
+    $('#sim-copy').style.fontSize = state.font + 'px';
+
+    const lbl = $('#sim-lbl');
+    const input = $('#sim-email');
+    const err = $('#sim-err');
+
+    if (input.value !== state.email) input.value = state.email;
+    const badEmail = !isValidEmail(state.email);
+    input.classList.toggle('has-err', badEmail);
+    input.setAttribute('aria-invalid', String(badEmail));
+
+    if (state.label) {
+      lbl.hidden = false;
+      err.hidden = !badEmail;
+      input.removeAttribute('placeholder');
+      if (badEmail) input.setAttribute('aria-describedby', 'sim-err');
+      else input.removeAttribute('aria-describedby');
+    } else {
+      lbl.hidden = true;
+      err.hidden = true;
+      input.setAttribute('placeholder', UX.t('Email', 'Email'));
+      input.removeAttribute('aria-describedby');
+    }
+
+    const actions = $('#sim-actions');
+    const tag = state.semantic ? 'button' : 'div';
+    const existing = $('#sim-cta');
+    if (!existing || existing.tagName.toLowerCase() !== tag) {
+      const el = document.createElement(tag);
+      if (tag === 'button') el.type = 'button';
+      el.id = 'sim-cta';
+      el.className = 'sim-cta';
+      el.addEventListener('click', handleSubmit);
+      el.addEventListener('focus', () => {
+        state.srMsg = {
+          en: state.focus ? 'Focused: "Continue, button". Focus ring is visible.' : 'Focused: "Continue, button". Warning: focus ring hidden by CSS.',
+          vi: state.focus ? 'Đang focus: "Tiếp tục, nút bấm". Vòng focus hiển thị rõ.' : 'Đang focus: "Tiếp tục, nút bấm". Cảnh báo: vòng focus bị CSS ẩn mất.'
+        };
+        renderSrLog();
+      });
+      if (existing) existing.replaceWith(el);
+      else actions.prepend(el);
+    }
+    let sub = $('#sim-sub');
+    if (!sub) {
+      sub = document.createElement('a');
+      sub.id = 'sim-sub';
+      sub.className = 'sim-sub-link';
+      sub.href = '#sim-card';
+      sub.addEventListener('click', (e) => {
+        e.preventDefault();
+        state.srMsg = {
+          en: 'Activated adjacent link: "Skip for now". It sits flush below Continue (0 px gap).',
+          vi: 'Đã bấm liên kết liền kề: "Bỏ qua lúc này". Liên kết đặt sát ngay dưới nút Tiếp tục (khoảng hở 0 px).'
+        };
+        renderSrLog();
+      });
+      actions.append(sub);
+    }
+    const cta = $('#sim-cta');
+    cta.textContent = UX.t('Continue', 'Tiếp tục');
+    cta.style.height = state.btnH + 'px';
+    cta.classList.toggle('xau-focus', !state.focus);
+    sub.textContent = UX.t('Skip for now', 'Bỏ qua lúc này');
+
+    const toast = $('#sim-toast');
+    if (state.status) toast.setAttribute('role', 'status');
+    else toast.removeAttribute('role');
+    if (state.submitState === 'ok') {
+      toast.textContent = UX.t('Saved. Check your inbox.', 'Đã lưu. Hãy kiểm tra hộp thư.');
+    } else if (state.submitState === 'err') {
+      toast.textContent = state.label
+        ? UX.t('Not saved: enter a full email address first.', 'Chưa lưu: hãy nhập đầy đủ địa chỉ email trước.')
+        : UX.t('Not saved.', 'Chưa lưu.');
+    } else {
+      toast.textContent = '';
+    }
+  }
+
+  function handleSubmit() {
+    state.email = $('#sim-email').value;
+    if (isValidEmail(state.email)) {
+      state.submitState = 'ok';
+      state.srMsg = state.status
+        ? { en: 'Screen reader announced (role="status"): "Saved. Check your inbox."', vi: 'Trình đọc màn hình đã đọc (role="status"): "Đã lưu. Hãy kiểm tra hộp thư."' }
+        : { en: 'Toast appeared visually, but screen reader stayed silent (missing role="status", 4.1.3 AA).', vi: 'Thông báo hiện trên màn hình nhưng trình đọc màn hình im lặng (thiếu role="status", 4.1.3 AA).' };
+    } else {
+      state.submitState = 'err';
+      if (state.status) {
+        state.srMsg = state.label
+          ? { en: 'Screen reader announced (role="status"): "Not saved: enter a full email address first."', vi: 'Trình đọc màn hình đã đọc (role="status"): "Chưa lưu: hãy nhập đầy đủ địa chỉ email trước."' }
+          : { en: 'Screen reader announced (role="status"): "Not saved." (no field error explains why).', vi: 'Trình đọc màn hình chỉ đọc (role="status"): "Chưa lưu." (không có dòng lỗi giải thích nguyên nhân).' };
+      } else {
+        state.srMsg = {
+          en: 'Validation blocked saving, but screen reader received no status update (missing role="status", 4.1.3 AA).',
+          vi: 'Hệ thống chặn lưu vì email sai, nhưng trình đọc màn hình không nhận được thông báo (thiếu role="status", 4.1.3 AA).'
+        };
+      }
+    }
+    renderPreview();
+    renderSrLog();
+  }
+
+  function renderSrLog() {
+    const el = $('#sr-log');
+    const label = UX.t('Assistive tech readout:', 'Đầu ra công nghệ hỗ trợ:');
+    const msg = state.srMsg
+      ? UX.t(state.srMsg.en, state.srMsg.vi)
+      : (state.semantic
+          ? UX.t('Press Tab into the card, enter a valid email (e.g. an@cty.vn), or click Continue to inspect output.', 'Bấm Tab vào thẻ, thử nhập email hợp lệ (vd an@cty.vn) hoặc bấm Tiếp tục để xem phản hồi.')
+          : UX.t('Continue is a <div>: Tab skips right past it to "Skip for now", and screen readers do not expose role="button".', 'Nút Tiếp tục đang là thẻ <div>: phím Tab nhảy qua thẳng xuống "Bỏ qua lúc này" và trình đọc màn hình không thấy vai trò nút.'));
+    el.innerHTML = '<strong>' + label + '</strong> ' + msg;
+  }
+
+  function renderScorecard() {
+    const m = evalMetrics();
+    const box = $('#level-box');
+    box.className = 'ket' + (m.level === 'FAIL' ? ' hong' : m.level === 'A' ? ' luu-y' : '');
+
+    let tagText = '';
+    if (m.level === 'FAIL') {
+      tagText = UX.t('Sample checks: FAIL (Level A blocked)', 'Kiểm mẫu: CHƯA ĐẠT (rớt mức A)');
+    } else if (m.level === 'A') {
+      tagText = UX.t('Sample checks: passes tested Level A rules', 'Kiểm mẫu: đạt các mục mức A đang kiểm');
+    } else if (m.level === 'AA') {
+      tagText = UX.t('Sample checks: passes tested AA rules', 'Kiểm mẫu: đạt các mục AA đang kiểm');
+    } else {
+      tagText = UX.t('Passes selected AAA targets (contrast, button size)', 'Đạt các mục AAA được chọn (tương phản, cỡ nút)');
+    }
+    $('#level-tag').textContent = tagText;
+    $('#level-count').textContent = m.pourPassed + '/4 POUR';
+
+    let note = '';
+    if (m.level === 'FAIL') {
+      note = UX.t(
+        'This tool checks a small sample of WCAG 2.2 rules. At least one Level A check failed: even if contrast and button height pass AA, AA cannot pass until every Level A rule passes.',
+        'Trang này chỉ kiểm một số tiêu chí mẫu của WCAG 2.2. Ít nhất một mục mức A đang rớt: dù tương phản và chiều cao nút đã đạt AA, vẫn không thể đạt AA khi mức A chưa qua hết.'
+      );
+    } else if (m.level === 'A') {
+      note = UX.t(
+        'This tool checks a small sample of WCAG 2.2 rules. Tested Level A blockers cleared, but one or more tested AA checks (contrast, focus, target size, or live status) still fail.',
+        'Trang này chỉ kiểm một số tiêu chí mẫu của WCAG 2.2. Các lỗi mức A đang kiểm đã qua, nhưng còn mục mức AA bị rớt (tương phản, vòng focus, cỡ vùng bấm hoặc trạng thái động).'
+      );
+    } else if (m.level === 'AA') {
+      note = UX.t(
+        'Passes all tested AA sample rules (not a full 55-criterion audit). Raise contrast ≥ 7:1 and button height ≥ 44 px to hit the selected AAA targets too.',
+        'Đạt toàn bộ các mục AA mẫu trên trang này (chưa phải kiểm đủ cả 55 tiêu chí WCAG 2.2 AA). Tăng tương phản ≥ 7:1 và chiều cao nút ≥ 44 px để đạt thêm các mục AAA được chọn.'
+      );
+    } else {
+      note = UX.t(
+        'Passes all tested AA sample rules plus the selected AAA targets here (7:1 contrast for small text and 44 px button height); not a full 86-criterion AAA audit.',
+        'Đạt toàn bộ các mục AA mẫu kèm các mục AAA được chọn tại đây (tương phản 7:1 cho chữ nhỏ và nút cao 44 px); chưa phải kiểm đủ 86 tiêu chí AAA.'
+      );
+    }
+    $('#level-note').textContent = note;
+
+    const crStr = fmt(m.cr, 2) + ':1';
+    const bodyStatusEn = m.bodyAAA ? 'AAA' : m.bodyAA ? 'AA' : 'FAIL';
+    const bodyStatusVi = m.bodyAAA ? 'AAA' : m.bodyAA ? 'AA' : 'Rớt';
+    const smallStatusEn = m.smallAAA ? 'AAA' : m.smallAA ? 'AA' : 'FAIL';
+    const smallStatusVi = m.smallAAA ? 'AAA' : m.smallAA ? 'AA' : 'Rớt';
+    const smallTargetsEn = state.label ? '14 px label/link & 19 px semibold title' : '14 px link & 19 px semibold title';
+    const smallTargetsVi = state.label ? 'nhãn/liên kết 14 px & tiêu đề 19 px đậm 650' : 'liên kết 14 px & tiêu đề 19 px đậm 650';
+    const rows = [
+      {
+        title: UX.t('P · Perceivable (1.4.3 AA / 1.4.6 AAA)', 'P · Cảm nhận được (1.4.3 AA / 1.4.6 AAA)'),
+        pill: m.pAAA ? ['ok', 'AAA'] : m.pAA ? ['ok', 'AA'] : ['bad', UX.t('FAIL', 'RỚT')],
+        meta: m.bodyIsLarge
+          ? UX.t(
+              `Contrast ${crStr}: body ${fmt(state.font)} px (large ≥ 3.0:1) ${bodyStatusEn}; ${smallTargetsEn} (normal ≥ 4.5:1) ${smallStatusEn}.`,
+              `Tương phản ${crStr}: thân bài ${fmt(state.font)} px (chữ lớn ≥ 3,0:1) ${bodyStatusVi}; ${smallTargetsVi} (chữ thường ≥ 4,5:1) ${smallStatusVi}.`
+            )
+          : UX.t(
+              `Contrast ${crStr}: body ${fmt(state.font)} px and ${smallTargetsEn} are normal text (AA ≥ 4.5:1, AAA ≥ 7.0:1).`,
+              `Tương phản ${crStr}: thân bài ${fmt(state.font)} px và ${smallTargetsVi} đều là chữ thường (AA ≥ 4,5:1, AAA ≥ 7,0:1).`
+            )
+      },
+      {
+        title: UX.t('O · Operable (2.1.1 A / 2.4.7 AA / 2.5.8 AA)', 'O · Thao tác được (2.1.1 A / 2.4.7 AA / 2.5.8 AA)'),
+        pill: !m.oA ? ['bad', UX.t('FAIL A', 'RỚT A')] : m.oAAA ? ['ok', 'AAA'] : m.oAA ? ['ok', 'AA'] : ['warn', UX.t('FAIL AA', 'RỚT AA')],
+        meta: UX.t(
+          `Button ${fmt(state.btnH)} px tall, flush (0 px gap) above "Skip for now" (${state.btnH < 24 ? '24 px circle hits link: 2.5.8 FAIL' : state.btnH >= 44 ? '≥ 44 px AAA' : '≥ 24 px AA'}) · Keyboard: ${state.semantic ? 'OK' : 'Skipped'} · Focus: ${state.focus ? 'Visible' : 'Hidden'}.`,
+          `Nút cao ${fmt(state.btnH)} px, đặt sát (hở 0 px) trên "Bỏ qua lúc này" (${state.btnH < 24 ? 'vòng 24 px chạm liên kết: rớt 2.5.8' : state.btnH >= 44 ? '≥ 44 px AAA' : '≥ 24 px AA'}) · Bàn phím: ${state.semantic ? 'Đạt' : 'Bị bỏ qua'} · Focus: ${state.focus ? 'Rõ' : 'Bị ẩn'}.`
+        )
+      },
+      {
+        title: UX.t('U · Understandable (3.3.1 / 3.3.2 A)', 'U · Hiểu được (3.3.1 / 3.3.2 A)'),
+        pill: m.uA ? ['ok', 'A / AA'] : ['bad', UX.t('FAIL A', 'RỚT A')],
+        meta: state.label
+          ? UX.t('Visible <label for> paired with input, and error message explains the fix in text.', 'Có <label for> gắn với ô nhập và thông báo lỗi giải thích rõ bằng chữ.')
+          : UX.t('Placeholder-only input and red border alone fail 3.3.1 and 3.3.2 (Level A).', 'Chỉ dùng placeholder và viền đỏ đơn lẻ làm rớt 3.3.1 và 3.3.2 (mức A).')
+      },
+      {
+        title: UX.t('R · Robust (4.1.2 A / 4.1.3 AA)', 'R · Vững chắc (4.1.2 A / 4.1.3 AA)'),
+        pill: !m.rA ? ['bad', UX.t('FAIL A', 'RỚT A')] : m.rAA ? ['ok', 'AA'] : ['warn', UX.t('FAIL AA', 'RỚT AA')],
+        meta: UX.t(
+          `Element role: ${state.semantic ? 'button' : 'generic div'} · Status toast: ${state.status ? 'role="status"' : 'silent div'}.`,
+          `Vai trò thẻ: ${state.semantic ? 'button' : 'div thường'} · Thông báo: ${state.status ? 'role="status"' : 'div im lặng'}.`
+        )
+      }
+    ];
+
+    $('#pour-list').innerHTML = rows.map((r) =>
+      `<li class="pour-item"><span class="pour-name">${r.title}</span><span class="pill ${r.pill[0]}">${r.pill[1]}</span><span class="pour-meta">${r.meta}</span></li>`
+    ).join('');
+  }
+
+  function renderControls() {
+    $('#fg-color').value = state.fg;
+    $('#fg-read').textContent = state.fg;
+    $('#font-size').value = state.font;
+    $('#font-read').textContent = fmt(state.font) + ' px';
+    $('#btn-size').value = state.btnH;
+    $('#btn-read').textContent = fmt(state.btnH) + ' px';
+
+    $('#tog-semantic').setAttribute('aria-pressed', String(state.semantic));
+    $('#tog-focus').setAttribute('aria-pressed', String(state.focus));
+    $('#tog-label').setAttribute('aria-pressed', String(state.label));
+    $('#tog-status').setAttribute('aria-pressed', String(state.status));
+
+    $('#grp-presets').setAttribute('aria-label', UX.t('Presets', 'Cấu hình mẫu'));
+    $('#grp-toggles').setAttribute('aria-label', UX.t('POUR toggles', 'Bật tắt tiêu chí POUR'));
+    $('#grp-vers').setAttribute('aria-label', UX.t('WCAG versions', 'Các phiên bản WCAG'));
+
+    for (const id of ['broken', 'aa', 'aaa', 'chal']) {
+      $('#pre-' + id).setAttribute('aria-pressed', String(state.preset === id));
+    }
+  }
+
+  function renderTimeline() {
+    const v = VERSIONS[state.ver];
+    document.querySelectorAll('[data-ver]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ver === state.ver)));
+
+    const stats = $('#ver-stats');
+    const bar = $('#ver-bar');
+    if (state.ver === '1.0') {
+      stats.innerHTML = `
+        <div><span class="stat-lbl">${UX.t('Guidelines', 'Hướng dẫn')}</span><span class="so stat-val">${fmt(v.legacy)}</span></div>
+        <div><span class="stat-lbl">${UX.t('Model', 'Mô hình')}</span><span class="so stat-val">HTML</span></div>
+        <div><span class="stat-lbl">${UX.t('POUR?', 'Có POUR?')}</span><span class="so stat-val">${UX.t('No', 'Chưa')}</span></div>
+        <div><span class="stat-lbl">${UX.t('Year', 'Năm')}</span><span class="so stat-val">1999</span></div>`;
+      bar.innerHTML = `<div class="bar-aaa" style="width:100%"></div>`;
+    } else {
+      const targetAA = v.a + v.aa;
+      const total = targetAA + v.aaa;
+      stats.innerHTML = `
+        <div><span class="stat-lbl">Level A</span><span class="so stat-val">${fmt(v.a)}</span></div>
+        <div><span class="stat-lbl">Level AA</span><span class="so stat-val">${fmt(v.aa)}</span></div>
+        <div><span class="stat-lbl">${UX.t('AA target (A+AA)', 'Mục tiêu AA (A+AA)')}</span><span class="so stat-val">${fmt(targetAA)}</span></div>
+        <div><span class="stat-lbl">${UX.t('Total (incl. AAA)', 'Tổng (gồm AAA)')}</span><span class="so stat-val">${fmt(total)}</span></div>`;
+      bar.innerHTML =
+        `<div class="bar-a" style="width:${(v.a / total * 100).toFixed(1)}%"></div>` +
+        `<div class="bar-aa" style="width:${(v.aa / total * 100).toFixed(1)}%"></div>` +
+        `<div class="bar-aaa" style="width:${(v.aaa / total * 100).toFixed(1)}%"></div>`;
+    }
+    $('#ver-desc').textContent = UX.t(v.en, v.vi);
+  }
+
+  function renderQuiz() {
+    $('#quiz-list').innerHTML = QUIZ.map((q, i) => {
+      let fbText = '';
+      if (state.quizGraded[i]) {
+        fbText = state.answers[i] === q.ans
+          ? UX.t('Correct: ' + q.fbEn, 'Đúng: ' + q.fbVi)
+          : UX.t('Check again: ' + q.fbEn, 'Xem lại: ' + q.fbVi);
+      }
+      return `
+      <div class="quiz-q" data-qi="${i}">
+        <div><strong>${UX.t(q.en, q.vi)}</strong></div>
+        <div class="quiz-opts">
+          ${q.opts.map((o) => `<button type="button" data-q="${i}" data-k="${o.k}" aria-pressed="${state.answers[i] === o.k}">${UX.t(o.en, o.vi)}</button>`).join('')}
+        </div>
+        <p class="quiz-fb" id="qfb-${i}">${fbText}</p>
+      </div>`;
+    }).join('');
+
+    document.querySelectorAll('[data-q]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const qi = Number(btn.dataset.q);
+        state.answers[qi] = btn.dataset.k;
+        state.graded = false;
+        renderQuiz();
+        renderGradeOut();
+      });
+    });
+  }
+
+  function renderGradeOut() {
+    const out = $('#grade-out');
+    if (!state.graded) {
+      out.textContent = '';
+      return;
+    }
+    const m = evalMetrics();
+    const quizCorrect = QUIZ.reduce((acc, q, i) => acc + (state.answers[i] === q.ans ? 1 : 0), 0);
+    const score = m.pourPassed + quizCorrect;
+    if (score === 7 && m.passAA) {
+      out.textContent = UX.t(
+        '7/7 passed: your live card passes all 4 tested AA checks and all 3 triage answers are correct.',
+        'Đạt 7/7: thẻ mô phỏng qua đủ 4 nhóm kiểm mẫu mức AA và cả 3 câu tình huống đều đúng.'
+      );
+    } else {
+      out.textContent = UX.t(
+        `Score: ${score}/7 (Live card POUR: ${m.pourPassed}/4, Triage: ${quizCorrect}/3). Fix any failing row above and try again.`,
+        `Điểm: ${score}/7 (Thẻ mô phỏng POUR: ${m.pourPassed}/4, Tình huống: ${quizCorrect}/3). Sửa mục còn đỏ ở trên rồi chấm lại.`
+      );
+    }
+  }
+
+  function gradeChallenge() {
+    state.graded = true;
+    state.quizGraded = [true, true, true];
+    renderQuiz();
+    renderGradeOut();
+  }
+
+  function onCardControlChange() {
+    state.preset = '';
+    state.submitState = null;
+    state.srMsg = null;
+    state.graded = false;
+    renderControls();
+    renderPreview();
+    renderSrLog();
+    renderScorecard();
+    renderGradeOut();
+  }
+
+  function applyPreset(p) {
+    state.preset = p;
+    state.submitState = null;
+    state.srMsg = null;
+    state.graded = false;
+    if (p === 'broken' || p === 'chal') {
+      Object.assign(state, { fg: '#94a3b8', font: 15, btnH: 20, semantic: false, focus: false, label: false, status: false, email: '', savedEmail: 'ban@' });
+    } else if (p === 'aa') {
+      Object.assign(state, { fg: '#64748b', font: 16, btnH: 32, semantic: true, focus: true, label: true, status: true, email: 'ban@', savedEmail: 'ban@' });
+    } else if (p === 'aaa') {
+      Object.assign(state, { fg: '#1e293b', font: 16, btnH: 44, semantic: true, focus: true, label: true, status: true, email: 'ban@', savedEmail: 'ban@' });
+    }
+    if (p === 'chal') {
+      state.answers = [null, null, null];
+      state.quizGraded = [false, false, false];
+    }
+    renderAll();
+  }
+
+  function renderAll() {
+    renderControls();
+    renderPreview();
+    renderSrLog();
+    renderScorecard();
+    renderTimeline();
+    renderQuiz();
+    renderGradeOut();
+  }
+
+  $('#pre-broken').addEventListener('click', () => applyPreset('broken'));
+  $('#pre-aa').addEventListener('click', () => applyPreset('aa'));
+  $('#pre-aaa').addEventListener('click', () => applyPreset('aaa'));
+  $('#pre-chal').addEventListener('click', () => {
+    applyPreset('chal');
+    state.srMsg = {
+      en: 'Challenge loaded: fix all 4 POUR rows above to AA, then answer the 3 triage questions below and click Grade.',
+      vi: 'Đã nạp thử thách: sửa đủ 4 dòng POUR phía trên lên AA, rồi trả lời 3 câu bên dưới và bấm Chấm bài.'
+    };
+    renderSrLog();
+  });
+
+  $('#sim-email').addEventListener('input', (e) => {
+    state.email = e.target.value;
+    state.submitState = null;
+    state.srMsg = null;
+    renderPreview();
+    renderSrLog();
+  });
+
+  $('#fg-color').addEventListener('input', (e) => { state.fg = e.target.value; onCardControlChange(); });
+  document.querySelectorAll('.swatch').forEach((b) => b.addEventListener('click', () => { state.fg = b.dataset.hex; onCardControlChange(); }));
+  $('#font-size').addEventListener('input', (e) => { state.font = Number(e.target.value); onCardControlChange(); });
+  $('#btn-size').addEventListener('input', (e) => { state.btnH = Number(e.target.value); onCardControlChange(); });
+
+  $('#tog-semantic').addEventListener('click', () => { state.semantic = !state.semantic; onCardControlChange(); });
+  $('#tog-focus').addEventListener('click', () => { state.focus = !state.focus; onCardControlChange(); });
+  $('#tog-label').addEventListener('click', () => {
+    state.label = !state.label;
+    if (!state.label) {
+      if (state.email.trim()) state.savedEmail = state.email;
+      state.email = '';
+    } else if (!state.email.trim()) {
+      state.email = state.savedEmail || 'ban@';
+    }
+    onCardControlChange();
+  });
+  $('#tog-status').addEventListener('click', () => { state.status = !state.status; onCardControlChange(); });
+
+  document.querySelectorAll('[data-ver]').forEach((b) => b.addEventListener('click', () => { state.ver = b.dataset.ver; renderTimeline(); }));
+  $('#btn-grade').addEventListener('click', gradeChallenge);
+  $('#btn-reset-chal').addEventListener('click', () => applyPreset('chal'));
+
+  UX.khiDoiTieng(() => { renderAll(); });
+  applyPreset('aa');
+})();
+</script>
+</body></html>

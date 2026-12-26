@@ -1,0 +1,263 @@
+<span class="eyebrow">Chương 5 · Bài 5.1</span>
+<h2>Chữ: thang cỡ chữ, chiều cao dòng, phối font và dấu tiếng Việt</h2>
+<p class="lead">Học xong bài này, bạn tự lập thang cỡ chữ theo tỉ lệ, chỉnh chiều cao và độ dài dòng, phối font có căn cứ, bắt lỗi dấu Việt trong hai phút và tải font bằng <code>next/font</code>. Phần lớn màn hình là chữ, nên sửa đúng phần này làm giao diện sáng lên rất nhanh.</p>
+
+<h3>Một cảnh quen thuộc: vì sao trang web trông "cấn" trước cả khi đọc xong dòng đầu</h3>
+<p>Mở lại dashboard đồ án kỳ trước: mọi chức năng đều chạy mà nhìn vẫn bí. Soi CSS lộ bốn thủ phạm quen mặt. Tiêu đề chính ở <code>22px</code>, tiêu đề phụ <code>19px</code> nên hai bậc dính nhau. Chữ thân bài chỉ <code>14px</code>, còn <code>line-height: 1.2</code> ép dấu tiếng Việt chạm dòng trên. Đoạn văn trải <code>1100px</code> tới khoảng 130 ký tự/dòng, còn font đẹp tụt về Arial ở <code>đ</code>, <code>ơ</code>, <code>ư</code> và <code>ế</code>.</p>
+<p>Chữ tốt trên UI gồm đúng bốn bước đo được:</p>
+
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Thang cỡ chữ</span><span class="lz-d">Lấy <code>16px</code> làm mốc thân bài rồi nhân theo một tỉ lệ cố định.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Nhịp dòng và bề rộng</span><span class="lz-d">Giữ 45 đến 75 ký tự/dòng (từ khoảng <code>55ch</code>) và <code>line-height</code> không đơn vị.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Phối font</span><span class="lz-d">Một họ font tốt với 2 đến 3 độ đậm, hoặc tối đa hai họ tương phản rõ.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Dấu Việt và next/font</span><span class="lz-d">Kiểm 134 chữ có dấu và preload <code>vietnamese</code> ở <code>next/font</code>.</span></div>
+</div>
+
+<h3>Bước 1: Thang cỡ chữ (type scale), đừng đoán bừa từng pixel</h3>
+<p>Khi các bậc liền nhau chỉ lệch 2 đến 3 pixel, mắt không tách ngay được tiêu đề khỏi thân bài (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-4-phan-cap">Bài 5.4</a> nói sâu về phân cấp thị giác). Giống cầu thang có các bậc quá nông, người đọc khó nhận ra chỗ chuyển cấp.</p>
+<p><strong>Thang cỡ chữ theo tỉ lệ (modular type scale)</strong> bắt đầu từ cỡ mặc định trình duyệt <code>16px</code> (<code>1rem</code>) rồi nhân lặp lại theo cùng một tỉ lệ. Dashboard gọn dùng <strong>1,200</strong> (Minor Third), web app và blog dùng <strong>1,250</strong> (Major Third), bài dài dùng <strong>1,333</strong> (Perfect Fourth) để tiêu đề nổi hơn. Giữ 5 đến 6 bậc bằng <code>rem</code> trong biến CSS (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">Bài 6.2</a>). Bảng quy đổi nằm ở mục "Số đo cho người tò mò" bên dưới.</p>
+
+<pre><code class="language-css">/* TRƯỚC: đoán bừa từng cỡ pixel */
+.bad h1 { font-size: 22px; }
+.bad h2 { font-size: 19px; }
+.bad p  { font-size: 14px; }
+
+/* SAU: thang 1.25 bằng rem, H1 co giãn mượt */
+:root {
+  --text-sm: 0.81rem;   --text-base: 1rem;   --text-h3: 1.56rem;
+  --text-h2: 1.94rem;   --text-h1: clamp(2.2rem, 1.5vw + 1.75rem, 2.44rem);
+}
+.good h1 { font-size: var(--text-h1); font-weight: 700; }
+.good h2 { font-size: var(--text-h2); font-weight: 600; }
+.good h3 { font-size: var(--text-h3); font-weight: 600; }
+.good p  { font-size: var(--text-base); }</code></pre>
+
+<h3>Bước 2: Chiều cao dòng và độ dài dòng (45 đến 75 ký tự)</h3>
+<ul>
+  <li><strong>Độ dài dòng (measure) nằm trong 45 đến 75 ký tự/dòng.</strong> Mức êm mắt nhất là 60 đến 65 ký tự, như trang sách vừa tay. Vượt 85 ký tự như băng rôn ngang tường thì mắt dễ lạc hàng khi quay về lề trái, còn dưới 40 ký tự thì câu bị cắt vụn. Đơn vị <code>1ch</code> bằng bề rộng chữ số <code>0</code>, rộng hơn chữ cái trung bình, nên <code>65ch</code> hay vượt 75 ký tự với font không chân. Hãy bắt đầu khoảng <code>max-width: 55ch</code> rồi đếm thật trên một dòng đầy.</li>
+  <li><strong>Chiều cao dòng (line-height)</strong> giống khoảng trống giữa các tầng giá sách. Thân bài tiếng Anh hợp <strong>1,5 đến 1,6</strong>, còn tiếng Việt cần <strong>1,6 đến 1,7</strong> để chữ hai tầng dấu (<code>ế</code>, <code>ộ</code>, <code>ử</code>) không chạm dòng trên. Tiêu đề lớn siết về <strong>1,15 đến 1,25</strong>.</li>
+  <li><strong>Khoảng cách chữ (letter-spacing):</strong> tiêu đề từ <code>32px</code> trở lên siết nhẹ về <code>-0.02em</code>, nhãn in hoa nhỏ <code>12px</code> nới <code>0.05em</code>, còn thân bài giữ <code>0</code>.</li>
+</ul>
+<p><strong>WCAG 2.1 mục 1.4.12 (Text Spacing, mức AA)</strong> buộc trang không mất chữ khi người dùng nâng chiều cao dòng lên <code>1.5×</code>, cách đoạn <code>2×</code>, cách chữ <code>0.12×</code> và cách từ <code>0.16×</code> cỡ chữ (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-1-wcag">Bài 7.1</a>). Đừng nhốt chữ trong hộp cố định <code>height</code> kèm <code>overflow: hidden</code>.</p>
+
+<pre><code class="language-css">/* TRƯỚC: line-height theo % và chữ trải hết màn */
+.bad { font-size: 16px; line-height: 150%; width: 100%; }
+.bad h1 { font-size: 36px; }
+
+/* SAU: line-height không đơn vị và cột đọc khoảng 55ch (chỉnh theo font) */
+.good { font-size: 1rem; line-height: 1.65; }
+.good p { max-width: 55ch; margin-block-end: 1.25em; }
+.good h1 { font-size: 2.25rem; line-height: 1.18; letter-spacing: -0.02em; text-wrap: balance; }</code></pre>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: viết <code>line-height: 150%</code> hay <code>1.5em</code> trên <code>body</code>.</strong> CSS tính sẵn giá trị cố định trên thẻ cha rồi truyền cứng xuống con: với <code>body</code> <code>16px</code> là <code>24px</code> (<code>16 × 1,5</code>). Tiêu đề <code>36px</code> nhận <code>24px</code>, tỉ lệ chỉ còn <code>0,67</code>, nên khi xuống dòng thì các dòng đè nhau. Lỗi lộ ở DevTools Computed khi <code>line-height &lt; font-size</code>. Hãy luôn viết số không đơn vị như <code>1.65</code> hay <code>1.2</code>.</p></div>
+
+<p><strong>Thử làm sai xem sao:</strong> ở khối <code>.good</code> trên, đổi <code>line-height: 1.65</code> thành <code>150%</code>, tạm bỏ <code>line-height: 1.18</code> trên <code>.good h1</code> để tiêu đề kế thừa từ cha, rồi thu hẹp cửa sổ cho <code>h1</code> xuống hai dòng. Vì <code>2.25rem</code> (<code>36px</code>) chỉ nhận <code>24px</code>, chân chữ dòng trên đè lên dấu mũ dòng dưới. Xem xong thì khôi phục cả hai dòng.</p>
+
+<h3>Bước 3: Phối font gọn nhẹ mà vẫn có chiều sâu</h3>
+<p><strong>Một họ font không chân</strong> (2 đến 3 độ đậm) gánh được phần lớn ứng dụng: nạp <code>400</code> và <code>700</code>, hoặc thêm <code>600</code> cho tiêu đề phụ. Với blog hay landing page, phối hai họ tương phản rõ: tiêu đề có chân (Source Serif 4) cùng thân bài không chân (Be Vietnam Pro). Phối font giống phối đồ: hai font na ná như Inter và Roboto trông như mặc nhầm hai sắc xanh gần trùng nhau. Giữ tối đa hai họ chữ cộng một font <code>monospace</code> (chữ rộng đều) cho code, và bật <code>font-variant-numeric: tabular-nums</code> trên bảng số, giá để mỗi số chiếm ô đều như giấy kẻ ô ly, giúp cột số thẳng hàng.</p>
+
+<table>
+<thead><tr><th>Giao diện</th><th>Chọn font</th><th>Tỉ lệ</th><th>Line-height thân</th><th>Độ dài dòng</th></tr></thead>
+<tbody>
+<tr><td>Dashboard / SaaS</td><td>1 không chân + <code>tabular-nums</code></td><td>1,200</td><td>1,55–1,60 (EN), 1,60–1,65 (VI)</td><td>45–55ch</td></tr>
+<tr><td>Tài liệu / blog</td><td>1 không chân (hoặc có chân + không chân) + mono</td><td>1,250</td><td>1,50–1,60 (EN), 1,60–1,70 (VI)</td><td>50–58ch</td></tr>
+<tr><td>Landing / báo chí</td><td>Có chân/display + thân bài không chân</td><td>1,333</td><td>1,50–1,60 (EN), 1,60–1,70 (VI)</td><td>48–56ch</td></tr>
+<tr><td>Bảng số và giá</td><td>Font UI + <code>tabular-nums</code></td><td>1,200</td><td>1,40–1,50 (1 dòng)</td><td>Căn phải</td></tr>
+<tr><td>Code và log</td><td>1 monospace, <code>0.92rem</code> (rõ <code>0</code>/<code>O</code>)</td><td>–</td><td>1,55–1,65 (ASCII)</td><td>Cuộn ngang</td></tr>
+</tbody>
+</table>
+
+<h3>Bước 4: Dấu tiếng Việt và những kiểu lỗi font hay gặp</h3>
+<p>Tiếng Việt chồng dấu nguyên âm (<code>ă</code>, <code>â</code>, <code>ơ</code>, <code>ư</code>) và dấu thanh trên cùng một chữ. Trong 146 dạng chữ (144 dạng nguyên âm theo thanh điệu, thêm <code>đ</code> và <code>Đ</code>), có 134 chữ ngoài ASCII. Tới <strong>90 trên 134 chữ đó nằm ở khối Latin Extended Additional (<code>U+1E00–1EFF</code>)</strong>, nên font chỉ có Latin Extended-A vẫn vỡ dấu.</p>
+<p>Bạn cần phân biệt hai cách lưu Unicode là <strong>NFC</strong> và <strong>NFD</strong>. <strong>NFC</strong> (dựng sẵn) gộp chữ và dấu thành một ký tự như ghế lắp nguyên kiện, còn <strong>NFD</strong> (tách rời) tách chữ gốc với dấu rời như bộ tháo rời. Trong JavaScript, <code>.length</code> đếm đơn vị mã nên <code>"Tiếng Việt"</code> dài 10 ở NFC nhưng 14 ở NFD. Font thiếu dấu Việt lộ bốn lỗi: <strong>ô vuông (tofu <code>□</code>)</strong>, <strong>lệch font dự phòng</strong> khi Arial hay Times xen vào <code>ế</code>, <code>ộ</code>, <code>ử</code>, <code>đ</code>, <strong>dấu đặt lệch</strong>, đè lên móc hoặc tách rời khỏi chữ khi chuỗi ở dạng NFD (<a href="/courses/react/learn?lessonSlug=rx-3-4-tieng-viet">React 3.4</a>), và <strong>thiếu nét đậm hoặc nghiêng</strong>. Dán chuỗi thử vào cả ba nét thường, đậm, nghiêng rồi soi DevTools <strong>Computed</strong> mục <strong>Rendered Fonts</strong>: từ hai tên font trở lên nghĩa là thiếu dấu.</p>
+
+<pre><code class="language-text">Tiếng Việt: ă â đ ê ô ơ ư
+Ắ Ầ Ẩ Ẫ Ặ  Ế Ể Ễ Ệ  Ố Ổ Ỗ Ộ  Ớ Ở Ỡ Ợ  Ứ Ử Ữ Ự
+Người dùng ngưỡng cửa phở cuốn đậm đà.</code></pre>
+
+<p>Google Fonts miễn phí có bộ dấu Việt chỉn chu gồm <strong>Be Vietnam Pro</strong>, <strong>Inter</strong>, <strong>Plus Jakarta Sans</strong>, <strong>IBM Plex Sans</strong>, <strong>Noto Sans</strong>, <strong>Noto Serif</strong>, <strong>Merriweather</strong>, <strong>Source Serif 4</strong> và <strong>JetBrains Mono</strong>.</p>
+
+<h3>Bước 5: Tải font gọn gàng với <code>next/font</code></h3>
+<p>Gắn <code>&lt;link&gt;</code> Google Fonts tốn thêm kết nối ngoài và dễ gây <strong>CLS (nhảy bố cục)</strong> khi đổi font. Font web tách thành từng <strong>subset</strong> (tệp chứa một nhóm ký tự như <code>latin</code> hay <code>vietnamese</code>, giống kệ sách riêng), kèm <code>unicode-range</code> trong <code>@font-face</code> báo dải mã mỗi tệp phủ. Trong Next.js, <code>next/font/google</code> tự host mọi subset lúc build, bật <code>font-display: swap</code> và cân cỡ font dự phòng (<a href="/courses/nextjs/learn?lessonSlug=nextjs-18-4-fonts-assets">Next.js 18.4</a>).</p>
+
+<pre><code class="language-tsx">// app/layout.tsx
+import { Be_Vietnam_Pro } from 'next/font/google';
+
+const sans = Be_Vietnam_Pro({
+  subsets: ['latin', 'vietnamese'],
+  weight: ['400', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+// Gắn className={sans.variable} lên &lt;html lang="vi"&gt;
+// Rồi gán trong globals.css: body { font-family: var(--font-sans), sans-serif; }</code></pre>
+
+<p>Nếu dùng HTML thuần hay Vite, bạn tự host <code>.woff2</code> (hoặc dùng Fontsource), đặt <code>font-display: swap</code> trong <code>@font-face</code> và kiểm đủ hai dải <code>unicode-range</code> cho <code>latin</code> và <code>vietnamese</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chép <code>subsets: ['latin']</code> mà không hiểu tác dụng.</strong> Với <code>next/font/google</code>, <code>subsets</code> chỉ chọn tệp tải trước (preload): thiếu <code>'vietnamese'</code> thì chữ Việt vẫn tải qua <code>unicode-range</code> nhưng muộn hơn, dễ nháy font lúc đầu. Còn khi tự host <code>.woff2</code> hay dùng Fontsource, quên tệp <code>vietnamese</code> làm thiếu chữ ngoài <code>latin</code> và đẩy chúng về Arial. Luôn thêm <code>'vietnamese'</code> và chỉ nạp 2 đến 4 độ đậm cùng nét nghiêng thật sự dùng (hoặc variable font).</p></div>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title">Trang mô phỏng tương tác về chữ</span>
+    <span class="lc-sub">Chỉnh thang chữ, chiều cao dòng, bề rộng và dấu Việt với số ký tự/dòng đo từ DOM thật.</span>
+    <ul>
+      <li>Đổi qua lại giữa <strong>Hỏng</strong> và <strong>Đã sửa</strong>.</li>
+      <li>Kéo <strong>Bề rộng tối đa</strong> xem số ký tự/dòng đo thật vào khung 45 đến 75.</li>
+      <li>Chuyển <strong>Dấu tiếng Việt</strong> sang chế độ "Thiếu subset" và "Lỗi dấu" để luyện mắt bắt lỗi.</li>
+      <li>Bật tắt <code>tabular-nums</code> và giải thử thách 5 tiêu chí.</li>
+    </ul>
+    <a href="/tai-lieu/uxui/uxui-5-1-chu.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng về chữ</a>
+  </span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): khám bệnh và sửa chữ một trang thật</strong></p>
+<p>Xong bài này, trang của bạn rõ bậc tiêu đề ngay cái nhìn đầu, đoạn văn Việt đạt 45 đến 75 ký tự/dòng, không nhảy sang Arial ở nét đậm, nghiêng và không cắt chữ khi giãn khoảng cách.</p>
+<ol>
+  <li>Thay các cỡ pixel rải rác bằng năm biến CSS theo <code>rem</code> dùng tỉ lệ web ở Bước 1, kèm <code>clamp()</code> cho <code>h1</code>.</li>
+  <li>Đặt <code>line-height</code> không đơn vị cho thân bài tiếng Việt trên <code>body</code>, siết riêng <code>h1</code> và khoá đoạn văn bằng <code>max-width</code> theo <code>ch</code> trước khi đếm thật một dòng.</li>
+  <li>Nạp font tiếng Việt qua <code>next/font/google</code> (hoặc <code>@font-face</code>) đủ hai subset và nét nghiêng, dán chuỗi thử vào <code>h1</code>, <code>p</code>, <code>em</code> rồi kiểm Rendered Fonts.</li>
+  <li>Kiểm WCAG 1.4.12 bằng luật CSS tạm áp dụng bốn mức giãn ở Bước 2 rồi soi nút, nhãn, tiêu đề, đoạn văn xem có cắt chữ không.</li>
+  <li>Chọn đoạn văn chính (<code>$0</code>), chạy mã đo trong Console và bôi đen một dòng đầy trên desktop để đếm ký tự.</li>
+</ol>
+<pre><code class="language-css">/* Khung cần tự điền vào chỗ trống ___ */
+:root {
+  --text-sm: ___;  --text-base: ___;  --text-h3: ___;
+  --text-h2: ___;  --text-h1: clamp(___, ___, ___);
+}
+body { font-size: var(--text-base); line-height: ___; }
+h1   { font-size: var(--text-h1); line-height: ___; }
+p    { max-width: ___; }
+
+/* Cấu hình next/font/google */
+const sans = Be_Vietnam_Pro({
+  subsets: [___], weight: ['400', '600', '700'],
+  style: [___], variable: '--font-sans', display: 'swap',
+});</code></pre>
+<pre><code class="language-js">// Dụng cụ đo dán vào Console sau khi chọn đoạn văn chính ($0)
+const s = getComputedStyle($0);
+console.log({ px: parseFloat(s.fontSize), ratio: +(parseFloat(s.lineHeight) / parseFloat(s.fontSize)).toFixed(2) });
+// Bôi đen một dòng đầy trên desktop rồi chạy dòng dưới:
+getSelection().toString().length;</code></pre>
+<p><strong>Đạt khi:</strong> Console in <code>px &gt;= 16</code>. Tỉ lệ <code>ratio</code> nằm giữa <code>1.55</code> và <code>1.75</code>. Một dòng đầy trên desktop đếm được 45 đến 75 ký tự. Rendered Fonts chỉ hiện một font cho chữ Việt thường, đậm, nghiêng và WCAG 1.4.12 không cắt chữ.</p>
+</div>
+
+<details><summary>Nấc 1: hỏi ngược</summary>
+<ul>
+  <li>Từ cỡ mặc định trình duyệt, bạn nhân cùng một tỉ lệ mấy bậc để tiêu đề tách rõ khỏi đoạn văn?</li>
+  <li>Chiều cao dòng kèm phần trăm ở thẻ cha truyền xuống tiêu đề con hệ số linh hoạt hay con số cố định?</li>
+  <li>Chữ cái trung bình hẹp hơn chữ số <code>0</code>, vậy giá trị <code>ch</code> nên nhỏ hơn hay lớn hơn số ký tự mong muốn?</li>
+  <li>Mục nào trong DevTools báo trình duyệt đang vẽ chữ Việt bằng mấy họ font?</li>
+</ul>
+</details>
+
+<details><summary>Nấc 2: chỉ hướng</summary>
+<p>Lấy cỡ mặc định làm <code>--text-base</code>, chia một bậc cho cỡ nhỏ và nhân lên cho <code>h3</code>, <code>h2</code> theo tỉ lệ web ở Bước 1, còn <code>h1</code> bọc <code>clamp()</code> gồm ngưỡng thấp, biểu thức khung nhìn và ngưỡng trần. Cho <code>body</code> một <code>line-height</code> không đơn vị nằm trong khoảng dành cho thân bài tiếng Việt, cho <code>h1</code> một số trong khoảng dành cho tiêu đề, và đặt <code>max-width</code> theo <code>ch</code> thấp hơn số ký tự mục tiêu một chút. Khai báo đủ hai subset kèm nét đứng, nghiêng rồi chèn luật <code>!important</code> tạm để kiểm WCAG 1.4.12.</p>
+</details>
+
+<details><summary>Nấc 3: chỉ dòng</summary>
+<p>Năm biến là <code>--text-sm: 0.81rem</code>, <code>--text-base: 1rem</code>, <code>--text-h3: 1.56rem</code>, <code>--text-h2: 1.94rem</code> và <code>--text-h1: clamp(2.2rem, 1.5vw + 1.75rem, 2.44rem)</code>. Đặt <code>line-height: 1.65</code>, <code>font-family: var(--font-sans), sans-serif</code> trên <code>body</code>, <code>1.18</code> trên <code>h1</code> và <code>max-width: 55ch</code> trên <code>p</code>. Ở <code>next/font</code>, thêm <code>subsets: ['latin', 'vietnamese']</code>, <code>style: ['normal', 'italic']</code> và gắn <code>sans.variable</code> lên <code>&lt;html&gt;</code>. Luật WCAG 1.4.12: <code>* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }</code>.</p>
+</details>
+
+<details><summary>Mở khi đã thử: bài làm mẫu</summary>
+<p>Mã dưới đây đạt đủ mọi tiêu chí ở mục Đạt khi:</p>
+<pre><code class="language-css">/* globals.css */
+:root {
+  --text-sm: 0.81rem; --text-base: 1rem; --text-h3: 1.56rem;
+  --text-h2: 1.94rem; --text-h1: clamp(2.2rem, 1.5vw + 1.75rem, 2.44rem);
+}
+body { font-family: var(--font-sans), sans-serif; font-size: var(--text-base); line-height: 1.65; }
+h1 { font-size: var(--text-h1); font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: var(--text-h2); font-weight: 600; line-height: 1.2; }
+h3 { font-size: var(--text-h3); font-weight: 600; line-height: 1.3; }
+p  { max-width: 55ch; margin-block-end: 1.25em; }
+small { font-size: var(--text-sm); }
+button, .badge { min-height: 2.5rem; padding: 0.5rem 1rem; }
+/* Luật tạm kiểm WCAG 1.4.12:
+* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
+p { margin-bottom: 2em !important; } */</code></pre>
+<pre><code class="language-tsx">// app/layout.tsx
+import { Be_Vietnam_Pro } from 'next/font/google';
+import './globals.css';
+const sans = Be_Vietnam_Pro({
+  subsets: ['latin', 'vietnamese'], weight: ['400', '600', '700'],
+  style: ['normal', 'italic'], variable: '--font-sans', display: 'swap',
+});
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return &lt;html lang="vi" className={sans.variable}&gt;&lt;body&gt;{children}&lt;/body&gt;&lt;/html&gt;;
+}</code></pre>
+<p>Console trả <code>px: 16</code> và <code>ratio: 1.65</code>, <code>55ch</code> giữ mỗi dòng desktop trong 45 đến 75 ký tự, Rendered Fonts chỉ hiện Be Vietnam Pro, còn nút không đặt <code>height</code> cố định nên tự cao lên, không cắt chữ dưới WCAG 1.4.12.</p>
+</details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Ba thang cỡ chữ từ mốc <code>16px</code>:</p>
+<div class="out">Bậc         1,200 (App)     1,250 (Web)     1,333 (Bài dài)  Chiều cao dòng
+nhỏ   (-1)  13px (0,81rem)  13px (0,81rem)  12px (0,75rem)   1,50
+thân  ( 0)  16px ( 1,0rem)  16px ( 1,0rem)  16px ( 1,0rem)   1,60
+h3    (+2)  23px (1,44rem)  25px (1,56rem)  28px (1,75rem)   1,30
+h2    (+3)  28px (1,75rem)  31px (1,94rem)  38px (2,38rem)   1,20
+h1    (+4)  33px (2,06rem)  39px (2,44rem)  51px (3,19rem)   1,15</div>
+<p>Kế thừa chiều cao dòng và bề rộng cột:</p>
+<div class="out">Kế thừa line-height trên h1 (36px) đặt trong body (16px):
+  body { line-height: 150% }: h1 nhận 24px (tỉ lệ 0,67, các dòng đè lên nhau)
+  body { line-height: 1.5  }: h1 nhận 54px (tỉ lệ 1,50, an toàn; đặt riêng h1 là 1,2 sẽ thành 43,2px)
+
+Ước lượng số ký tự mỗi dòng ở cỡ 16px (bề rộng chữ trung bình khoảng 0,5em, tức 8px):
+  rộng  320px: khoảng  40 ký tự mỗi dòng (quá hẹp)
+  rộng  440px: khoảng  55 ký tự mỗi dòng (đẹp, trong khung 45 đến 75)
+  rộng  520px: khoảng  65 ký tự mỗi dòng (đẹp, trong khung 45 đến 75)
+  rộng  600px: khoảng  75 ký tự mỗi dòng (đẹp, trong khung 45 đến 75)
+  rộng  960px: khoảng 120 ký tự mỗi dòng (quá rộng)
+  rộng 1200px: khoảng 150 ký tự mỗi dòng (quá rộng)</div>
+<p>Khối Unicode và NFC so với NFD:</p>
+<div class="out">Nguyên âm mang dấu tiếng Việt cùng chữ đ/Đ: 146 dạng chữ (134 chữ ngoài ASCII)
+  Basic Latin (U+0000-007F)                   12 chữ
+  Latin-1 Supplement (U+0080-00FF)            32 chữ
+  Latin Extended-A (U+0100-017F)               8 chữ
+  Latin Extended-B (U+0180-024F)               4 chữ
+  Latin Extended Additional (U+1E00-1EFF)     90 chữ
+
+Độ dài chuỗi giữa NFC (dựng sẵn) và NFD (tách rời dấu):
+  "Tiếng Việt": NFC gồm 10 đơn vị mã, NFD gồm 14 đơn vị mã
+  "Người dùng": NFC gồm 10 đơn vị mã, NFD gồm 14 đơn vị mã
+  "Ngưỡng cửa": NFC gồm 10 đơn vị mã, NFD gồm 15 đơn vị mã</div>
+</details>
+
+<h3>Đi làm: câu hỏi reviewer và designer hay hỏi</h3>
+<ul>
+  <li><strong>"Sao mấy chữ tiếng Việt trong tiêu đề trông khác font xung quanh?"</strong><br>Thường do font thiếu <code>U+1E00–1EFF</code>, nét đậm <code>700</code> thiếu dấu Việt, hoặc bản tự host quên subset <code>vietnamese</code>. Với <code>next/font</code>, quên <code>'vietnamese'</code> chỉ mất preload nên dễ nháy font lúc đầu. Kiểm trong 10 giây ở DevTools Computed, mục Rendered Fonts.</li>
+  <li><strong>"Khung trang rộng 1200px, sao đọc bài vẫn mỏi?"</strong><br>Bề rộng lưới và bề rộng cột đọc khác nhau. Giữ <code>1200px</code> cho bố cục thẻ hay thanh bên, còn đoạn văn khoá khoảng <code>55ch</code> rồi đếm thật vào khung 45 đến 75 ký tự.</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng khi review PR:</strong> <em>"I checked Rendered Fonts in DevTools and saw Vietnamese diacritics falling back to Arial because our heading font lacked U+1E00–1EFF. I switched to Be Vietnam Pro with latin and vietnamese preloaded in next/font, capped prose at 55ch (~68 chars/line), and set body line-height to 1.65."</em></p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">type scale</span><span class="v">thang cỡ chữ: chuỗi cỡ tính từ mốc 16px nhân theo một tỉ lệ (1,200; 1,250 hoặc 1,333).</span></div>
+  <div class="kv"><span class="k">measure</span><span class="v">độ dài dòng: số ký tự trên mỗi dòng văn bản, lý tưởng là 45 đến 75.</span></div>
+  <div class="kv"><span class="k">line-height</span><span class="v">chiều cao dòng: khoảng dọc mỗi dòng; viết số không đơn vị để kế thừa an toàn.</span></div>
+  <div class="kv"><span class="k">x-height</span><span class="v">chiều cao chữ thường <code>x</code>: x-height lớn giúp chữ dễ đọc hơn ở cỡ nhỏ.</span></div>
+  <div class="kv"><span class="k">diacritics</span><span class="v">dấu phụ: tiếng Việt chồng hai tầng dấu, cần 90 chữ ở U+1E00–1EFF.</span></div>
+  <div class="kv"><span class="k">tabular-nums</span><span class="v">chữ số đồng bề rộng qua <code>font-variant-numeric</code> để cột số thẳng hàng.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Lấy <code>16px</code> làm gốc, tạo 5 đến 6 bậc theo một tỉ lệ: <code>1.200</code> cho app, <code>1.250</code> cho web và <code>1.333</code> cho bài dài.</li>
+  <li>Giữ mỗi dòng 45 đến 75 ký tự, bắt đầu khoảng <code>55ch</code> rồi đếm thật. Đặt <code>line-height</code> không đơn vị <code>1.6</code> đến <code>1.7</code> cho thân bài tiếng Việt, còn tiêu đề lớn trong <code>1.15</code> đến <code>1.25</code>.</li>
+  <li>Một họ font không chân đủ cho đa số app; nếu phối thì tối đa hai họ tương phản, và bật <code>tabular-nums</code> cho cột số.</li>
+  <li>Kiểm dấu Việt trong DevTools Rendered Fonts và preload <code>subsets: ['latin', 'vietnamese']</code> ở <code>next/font</code>, kèm tệp subset <code>vietnamese</code> khi tự host.</li>
+</ul>
+<p><strong>Tài liệu tham khảo:</strong> MDN Web Docs (<code>developer.mozilla.org</code>), W3C WCAG 2.1 1.4.12 (<code>w3.org</code>), web.dev Fonts (<code>web.dev</code>), Google Fonts Knowledge (<code>fonts.google.com</code>), Next.js Font Docs (<code>nextjs.org</code>). Bài liên quan: <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">Bài 5.3 Khoảng cách</a>.</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 5.2: Màu sắc, bảng màu và độ tương phản</span><span class="lc-sub">Kết hợp thang chữ với độ tương phản đạt chuẩn</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/nextjs/learn?lessonSlug=nextjs-18-4-fonts-assets">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Next.js 18.4: Font và tài nguyên tĩnh</span><span class="lc-sub">Đi sâu vào tự host font trong Next.js</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhà Hiên Trưa — Phiên bản có lỗi</title>
+<style>
+:root {
+  --bg: #f6f3ec;
+  --surface: #ffffff;
+  --ink: #1c2220;
+  --muted: #9ca3af;
+  --line: #ddd8cc;
+  --accent: #b3421c;
+  --sun-ray: rgba(226, 139, 54, 0.24);
+  --sun-ray-edge: rgba(179, 66, 28, 0.42);
+  --house-wall: #e8e2d5;
+  --house-room: #fbfaf6;
+  --house-roof: #3c423f;
+  --house-glass: #cde1e6;
+  --louver: #9c6b43;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 20px 80px;
+}
+
+.page-head {
+  max-width: 64ch;
+  margin: 0 0 32px;
+}
+
+.page-head h1 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.18;
+  font-weight: 680;
+}
+
+.page-sub {
+  margin: 0;
+  color: #6b7280;
+}
+
+/* Bug 1: overflow: hidden on ancestor breaks position: sticky */
+.story-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 32px;
+  overflow: hidden;
+}
+
+/* Bug 6: heavy pasted-on drop shadow */
+.stage-card {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.26);
+}
+
+.progress-rail {
+  height: 4px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0 0 14px;
+}
+
+.progress-fill {
+  width: 35%;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.stage-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-time {
+  font-size: 20px;
+  font-weight: 680;
+}
+
+.stage-angle {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Bug 7: tiny button, no reduced-motion guard, endless background animation */
+.stage-btn {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stage-frame {
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.sun-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.arc-guide {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+}
+
+.arc-live {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 359.3;
+  stroke-dashoffset: 240;
+}
+
+.film-ghost {
+  fill: var(--accent);
+}
+
+.film-arrow {
+  fill: none;
+  stroke: #525b56;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.55;
+}
+
+@keyframes driftSun {
+  0%, 100% { transform: translate(113.4px, 128.1px); }
+  50% { transform: translate(260px, 40px); }
+}
+
+#sun-orb {
+  animation: driftSun 3.6s linear infinite;
+}
+
+#sun-beam {
+  fill: var(--sun-ray);
+  stroke: var(--sun-ray-edge);
+  stroke-width: 1;
+}
+
+.stage-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.stage-caption {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.story-beats {
+  display: grid;
+  gap: 8px;
+}
+
+/* Bug 2: cramped padding & uneven margins; Bug 3: sluggish 1400ms & 80px slide; Bug 4: low contrast */
+.beat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 8px 10px;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0.35;
+  transform: translateY(80px);
+  transition: opacity 1400ms linear, transform 1400ms linear, top 1400ms linear;
+}
+
+.beat.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.beat:nth-child(2) {
+  margin-top: 30px;
+}
+
+.beat-time {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.beat h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.beat p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.beat p + p {
+  margin-top: 8px;
+}
+
+.page-foot {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  max-width: 64ch;
+  color: var(--muted);
+}
+
+@media (max-width: 820px) {
+  .story-track {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="page-head">
+    <h1>Mái hiên 1,2 mét giữ Nhà Hiên Trưa mát suốt ngày nắng</h1>
+    <p class="page-sub">Cuộn xuống để xem tia nắng dịch chuyển từ sáng sớm tới chiều muộn.</p>
+  </header>
+
+  <main class="story-track" id="story-track" data-loi="1">
+    <section class="stage-card" id="stage-card" data-loi="6" aria-label="Sơ đồ đường đi của mặt trời qua Nhà Hiên Trưa">
+      <div class="progress-rail" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="stage-head">
+        <div class="stage-meta">
+          <span class="stage-time" id="stage-time">07:30</span>
+          <span class="stage-angle" id="stage-angle">Góc nắng 28°</span>
+        </div>
+        <button type="button" class="stage-btn" id="replay-btn" data-loi="7">Đang tự chạy</button>
+      </div>
+
+      <div class="stage-frame">
+        <svg class="sun-scene" viewBox="0 0 520 300" role="img" aria-label="Mặt cắt Nhà Hiên Trưa">
+          <rect x="0" y="248" width="520" height="52" fill="var(--house-wall)" opacity="0.55" />
+          <line x1="20" y1="248" x2="500" y2="248" stroke="var(--line)" stroke-width="1.5" />
+          <path class="arc-guide" d="M 113.4 128.1 A 166 166 0 0 1 406.6 128.1" />
+          <path class="arc-live" id="sun-arc" d="M 113.4 128.1 A 166 166 0 0 1 406.6 128.1" />
+          <g class="filmstrip" aria-hidden="true">
+            <circle class="film-ghost" cx="113.4" cy="128.1" r="7" opacity="0.16" />
+            <circle class="film-ghost" cx="174.5" cy="63.7" r="7" opacity="0.22" />
+            <circle class="film-ghost" cx="260" cy="40" r="7" opacity="0.28" />
+            <circle class="film-ghost" cx="345.5" cy="63.7" r="7" opacity="0.22" />
+            <circle class="film-ghost" cx="406.6" cy="128.1" r="7" opacity="0.16" />
+            <path class="film-arrow" d="M 136 96 L 146 87 M 140 86 L 146 87 L 145 93" />
+            <path class="film-arrow" d="M 210 47 L 222 44 M 217 40 L 222 44 L 218 49" />
+            <path class="film-arrow" d="M 298 44 L 310 47 M 306 42 L 310 47 L 304 51" />
+            <path class="film-arrow" d="M 374 87 L 384 96 M 383 90 L 384 96 L 378 96" />
+          </g>
+          <g class="house-back">
+            <rect x="196" y="148" width="160" height="100" fill="var(--house-room)" stroke="var(--line)" stroke-width="1.5" />
+            <rect x="148" y="242" width="48" height="6" fill="var(--house-wall)" stroke="var(--line)" stroke-width="1" />
+            <rect x="242" y="220" width="44" height="28" rx="3" fill="var(--house-wall)" />
+          </g>
+          <polygon id="sun-beam" points="50.9,96.4 148,148 336.1,248 206.1,248 -79.2,96.4" />
+          <g class="house">
+            <rect x="193" y="148" width="6" height="100" fill="var(--house-glass)" opacity="0.72" />
+            <rect x="353" y="148" width="6" height="100" fill="var(--house-glass)" opacity="0.72" />
+            <rect x="148" y="136" width="236" height="12" rx="2" fill="var(--house-roof)" />
+          </g>
+          <g id="sun-orb">
+            <circle cx="0" cy="0" r="15" fill="var(--accent)" opacity="0.2" />
+            <circle cx="0" cy="0" r="8.5" fill="var(--accent)" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="stage-foot">
+        <p class="stage-caption" id="stage-caption">Nắng sớm nghiêng thấp, trải sâu 3,5 mét vào nền gạch.</p>
+      </div>
+    </section>
+
+    <div class="story-beats">
+      <article class="beat is-visible" data-step="0" data-loi="2">
+        <p class="beat-time">07:30 · Góc nắng 28°</p>
+        <h2>Nắng sớm đi sâu dưới mái hiên</h2>
+        <p>Đầu buổi sáng, mặt trời còn ở thấp phía đông nên tia nắng lọt thẳng qua khoảng trống dưới mái hiên dài 1,2 mét.</p>
+        <p>Ánh sáng dịu trải sâu chừng 3,5 mét vào nền gạch phòng khách, đủ làm ấm gian nhà sau đêm ẩm.</p>
+      </article>
+
+      <article class="beat" data-step="1" data-loi="3">
+        <p class="beat-time">10:00 · Góc nắng 52°</p>
+        <h2>Mái hiên bắt đầu cắt bớt tia gắt</h2>
+        <p>Khi mặt trời lên cao quá năm mươi độ, mép mái vươn ra phía trước đóng vai tấm rèm cố định.</p>
+        <p>Vệt nắng trong phòng thu gọn lại chỉ còn khoảng 0,75 mét sát khung cửa kính.</p>
+      </article>
+
+      <article class="beat is-visible" data-step="2" data-loi="4">
+        <p class="beat-time">12:30 · Góc nắng 82°</p>
+        <h2>Giữa trưa cả gian phòng râm mát</h2>
+        <p>Lúc nắng đứng bóng và gay gắt nhất trong ngày, tia sáng dừng ngay trên thềm gạch bên ngoài, cách mặt kính 0,85 mét.</p>
+        <p>Nhờ không có ánh nắng rọi trực tiếp qua kính, phòng giữ được cảm giác mát tự nhiên.</p>
+      </article>
+
+      <article class="beat is-visible" data-step="3" data-loi="5">
+        <p class="beat-time">16:30 · Góc nắng 28°</p>
+        <h2>Hàng lam gỗ lọc nắng chiều phía tây</h2>
+        <p>Buổi chiều mặt trời hạ thấp về phía tây, mái hiên ngắn không đủ chắn tia nắng xiên ngang.</p>
+        <p>Xưởng Đồi Gió đặt thêm hàng lam gỗ nghiêng ngoài vách kính sau để bẻ gãy tia nắng gắt.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="page-foot">
+    <p>Ghi chép ánh sáng từ hồ sơ mẫu Nhà Hiên Trưa (Xưởng Kiến Trúc Đồi Gió).</p>
+  </footer>
+</div>
+
+<script>
+/* Bug 5: hijacking mouse wheel scroll instead of letting native scroll run */
+window.addEventListener('wheel', (event) => {
+  event.preventDefault();
+  window.scrollBy(0, event.deltaY > 0 ? 180 : -180);
+}, { passive: false });
+
+/* Bug 3: manual scroll check with slow reveal and no scroll-progress binding */
+window.addEventListener('scroll', () => {
+  const beats = document.querySelectorAll('.beat');
+  beats.forEach((b) => {
+    if (b.getBoundingClientRect().top < window.innerHeight * 0.8) {
+      b.classList.add('is-visible');
+    }
+  });
+});
+</script>
+</body>
+</html>

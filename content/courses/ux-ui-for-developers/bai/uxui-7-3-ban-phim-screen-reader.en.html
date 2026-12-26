@@ -1,0 +1,250 @@
+<span class="eyebrow">Chapter 7 · Lesson 7.3</span>
+<h2>Keyboard and screen reader experience</h2>
+<p class="lead">After this lesson, you can design a logical Tab order, prevent modal keyboard traps, test in VoiceOver or NVDA the way real users browse, and write purpose-driven image <code>alt text</code>. A screen that feels clean with a mouse can still jam without one. If you took <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a> and <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-4-focus">Tailwind CSS 9.4</a>, you know ARIA and focus rings, so here we focus on design and testing.</p>
+
+<h3>One screen, no mouse: what breaks first</h3>
+<p>Unplug your mouse on a course-checkout page and try filtering free courses by keyboard alone. Press <code>Tab</code> once and focus jumps straight to Search on the right because of <code>tabindex="2"</code>. Press again and it loops to the logo, then skips the "Free courses" chip because it is a clickable <code>&lt;div&gt;</code>. On the card, "Save" sits left of "Enroll", yet <code>Tab</code> hits "Enroll" first and jumps backwards because CSS <code>order: -1</code> flipped them visually.</p>
+<p>Turn on a screen reader and three more issues appear. An icon-only close button announces just <code>"button"</code>. An image missing <code>alt</code> may read its filename or URL (like <code>"IMG_4821_final.webp"</code>), say just <code>"image"</code>, or be skipped depending on the reader and context. Closing the dialog drops focus instead of returning it to the trigger, a bug that hurts keyboard users even without a screen reader.</p>
+
+<h3>Step 1: designing Tab order before you code</h3>
+<p>Keyboard users move across controls with <code>Tab</code> and <code>Shift + Tab</code>. CSS <code>order</code> only rearranges controls visually on screen, while <code>Tab</code> still follows DOM order. Design around four WCAG 2.2 criteria and one practical rule:</p>
+<ul>
+  <li><strong>Keyboard operable (WCAG 2.1.1, Level A):</strong> every mouse action works with <code>Tab</code>, <code>Enter</code>, <code>Space</code>, arrows, or <code>Escape</code>.</li>
+  <li><strong>Logical focus order (WCAG 2.4.3, Level A):</strong> focus order must preserve meaning and operability, so in left-to-right layouts it usually matches visual order. As in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations 3.3</a>, CSS <code>order</code> and <code>row-reverse</code> do not change DOM order, so fix the HTML.</li>
+  <li><strong>Avoid positive <code>tabindex</code>:</strong> use only <code>0</code> to join natural DOM order, or <code>-1</code> for JavaScript <code>.focus()</code>. Use positive values like <code>tabindex="2"</code> exactly <strong>0 times</strong>.</li>
+  <li><strong>Bypass repeated blocks (WCAG 2.4.1, Level A):</strong> a common option is a focus-visible "Skip to main content" link at stop #1, like an express elevator straight to your floor instead of stopping at each floor. Typically add one past 5 to 8 nav links so users reach <code>&lt;main&gt;</code> in 2 keystrokes (<code>Tab</code>, then <code>Enter</code>).</li>
+  <li><strong>Clear sticky headers (WCAG 2.4.11, Level AA):</strong> for a <code>64px</code> sticky header, set <code>scroll-margin-top: 80px</code> (64 + 16px gap) on focusable elements so focused controls stay visible. See <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Lesson 7.2</a> for focus-ring contrast.</li>
+</ul>
+<p>Before handoff, add a Figma focus-order layer: number stops starting from 1, mark the skip-link target, and draw entry and exit arrows for each modal.</p>
+<pre><code class="language-html">&lt;!-- BEFORE: Enroll sits before Save in HTML, flipped by CSS order: -1 --&gt;
+&lt;div class="card-actions"&gt;
+  &lt;button&gt;Enroll&lt;/button&gt;
+  &lt;button class="save"&gt;Save&lt;/button&gt; &lt;!-- .save { order: -1; } --&gt;
+&lt;/div&gt;
+
+&lt;!-- AFTER: skip link jumps to #main; HTML puts Save before Enroll --&gt;
+&lt;a class="skip-link" href="#main"&gt;Skip to main content&lt;/a&gt;
+&lt;main id="main" tabindex="-1"&gt;
+  &lt;div class="card-actions"&gt;
+    &lt;button&gt;Save&lt;/button&gt;
+    &lt;button&gt;Enroll&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/main&gt;
+&lt;style&gt;
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus-visible {
+  position: fixed; top: 12px; left: 12px; z-index: 50;
+  padding: 8px 12px; background: #111827; color: #ffffff;
+}
+a, button, input { scroll-margin-top: 80px; } /* clears 64px sticky header */
+&lt;/style&gt;</code></pre>
+<p>In a script simulation on fixture data, the broken version skips the filter chip and reaches 6 of 7 controls. It has 1 positive <code>tabindex</code> and 2 backward jumps. The fixed version (with the skip link added) reaches all 8 controls left to right (full numbers at the end).</p>
+<p><strong>Now break it on purpose:</strong> add <code>tabindex="2"</code> to <code>Enroll</code> in the After snippet, reload the page, and press <code>Tab</code> without clicking first. Focus jumps straight to <code>Enroll</code> first, then leaps backwards to <code>Skip to main content</code> and <code>Save</code> on the next two presses. Remove <code>tabindex="2"</code> once you see the jump.</p>
+
+<h3>Step 2: how screen readers actually explore a page</h3>
+<p>Screen reader users do not press <code>Tab</code> to read articles because <code>Tab</code> skips plain text. They browse like opening a thick book's table of contents, jumping by <strong>headings</strong> (<code>h1</code> to <code>h6</code>) and <strong>landmarks</strong> (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>). Every element crosses five stages before speech; at step 3, the browser builds the <strong>accessibility tree</strong>, a page description for assistive technology where each node holds role, name, and state:</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Design &amp; copy</span><span class="lz-d">Heading outline, button verbs, and alt text.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Semantic HTML</span><span class="lz-d">Real <code>&lt;button&gt;</code>, landmarks, <code>alt</code>, <code>aria-live</code>.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Accessibility Tree</span><span class="lz-d">Computes <strong>role</strong>, <strong>name</strong>, and <strong>state</strong> (WCAG 4.1.2 A).</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Screen reader nav</span><span class="lz-d">VoiceOver Rotor or NVDA Elements List jumps by structure.</span></div>
+<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Speech / Braille</span><span class="lz-d">Reads name + role + state ("Free courses, toggle button, pressed").</span></div>
+</div>
+<p>Keep <strong>1</strong> <code>&lt;h1&gt;</code> per page, step cleanly from <code>h1</code> to <code>h2</code> to <code>h3</code>, and wrap landmarks (<a href="/courses/web-foundations/learn?lessonSlug=wf-2-3-semantic-html">Web Foundations 2.3</a>). Mark live updates like "Saved" with <code>role="status"</code> (WCAG 4.1.3 AA).</p>
+<p>Test with <strong>VoiceOver</strong> (macOS) or free <strong>NVDA</strong> (Windows), turning on <strong>Caption Panel</strong> (VoiceOver) or <strong>Speech Viewer</strong> (NVDA) to see every spoken line. In Safari on macOS, enable "Press Tab to highlight each item on a webpage" (or use <code>Option + Tab</code>) so <code>Tab</code> reaches links, since "Keyboard navigation" in System Settings only covers macOS controls. Below, <code>VO</code> means holding <code>Ctrl + Option</code>, the <code>NVDA</code> key is <code>Insert</code> (or <code>Caps Lock</code> if configured), and <strong>Browse mode</strong> is NVDA's page-reading mode.</p>
+<table>
+<thead><tr><th>Action</th><th>VoiceOver (macOS)</th><th>NVDA (Windows)</th><th>Check</th></tr></thead>
+<tbody>
+<tr><td>Turn on / off</td><td><code>Cmd + F5</code></td><td><code>Ctrl + Alt + N</code> / <code>Insert + Q</code></td><td>Start and stop cleanly</td></tr>
+<tr><td>Next / prev item</td><td><code>VO + Right / Left</code></td><td><code>Down / Up Arrow</code> (Browse mode)</td><td>Reading order of text and images</td></tr>
+<tr><td>Headings / landmarks</td><td><code>VO + U</code> (Web Rotor)</td><td><code>H</code>, <code>D</code>, or <code>NVDA + F7</code></td><td>Clean outline, no missing regions</td></tr>
+<tr><td>Controls / silence</td><td><code>Tab</code>, <code>VO + Space</code> / <code>Ctrl</code></td><td><code>Tab</code>, <code>Enter</code> / <code>Ctrl</code></td><td>Reachable controls, silence speech</td></tr>
+</tbody>
+</table>
+
+<h3>Step 3: dialogs and keyboard traps</h3>
+<p>A <strong>keyboard trap</strong> under WCAG 2.1.2 (Level A) is like a locked room with no inside handle: focus cannot leave by keyboard. An unmanaged modal is like a room without walls where <code>Tab</code> drifts onto dimmed background links. Follow four focus rules on every modal:</p>
+<ol>
+  <li>Move focus inside when it opens.</li>
+  <li>Keep <code>Tab</code> off the background page. Native <code>&lt;dialog&gt;</code> with <code>showModal()</code> sets the background <code>inert</code> (unfocusable and unclickable), though <code>Tab</code> can still reach the browser address bar and UI. Custom modals need JS to loop <code>Tab</code>.</li>
+  <li>Close on <code>Escape</code> or a clearly labeled Close button.</li>
+  <li>Return focus to the trigger button on close.</li>
+</ol>
+<div class="pitfall co-tieu-de"><p><strong>Trap: building buttons out of <code>&lt;div&gt;</code>.</strong> Clickable <code>&lt;div&gt;</code> elements get no Tab stop, ignore <code>Enter</code> or <code>Space</code>, and announce no button role. Tabbing across the screen spots them immediately, so switch to <code>&lt;button type="button"&gt;</code> for actions and <code>&lt;a href&gt;</code> for links.</p></div>
+
+<h3>Step 4: writing image alt text</h3>
+<p>Good <code>alt</code> text states the image's <strong>purpose</strong> (WCAG 1.1.1, Level A), like describing a photo to a friend over the phone. Keep it as short as possible while clear (no minimum length) and drop "Image of" because screen readers already say "image." Just as you skip the wallpaper border around a frame, decorative art takes <code>alt=""</code>. For decorative SVGs or icons beside text, add <code>aria-hidden="true"</code> to hide them from screen readers while keeping them visible.</p>
+<table>
+<thead><tr><th>Visual role</th><th>Rule</th><th>Good example</th><th>Mistake</th></tr></thead>
+<tbody>
+<tr><td>Informative photo</td><td>State the concrete fact</td><td><code>alt="Student navigating checkout with Tab key"</code></td><td><code>alt="Image of a photo of a student"</code></td></tr>
+<tr><td>Decorative flourish</td><td>Empty string to skip</td><td><code>alt=""</code> (or <code>aria-hidden="true"</code> on SVG)</td><td>Omitting <code>alt</code> (may read filename/URL, "image", or skip)</td></tr>
+<tr><td>Functional link/button</td><td>State destination/action</td><td><code>alt="CuongThai home"</code> on logo</td><td><code>alt="Blue letter C logo"</code></td></tr>
+<tr><td>Complex chart</td><td>Short summary + table</td><td><code>alt="Q3 signups rose 120 to 340, table below"</code></td><td>600-char wall inside <code>alt</code></td></tr>
+<tr><td>Icon beside text</td><td>Hide icon from screen readers</td><td><code>aria-hidden="true"</code> beside "Search"</td><td>Icon <code>alt="Search"</code> beside "Search"</td></tr>
+</tbody>
+</table>
+<pre><code class="language-html">&lt;!-- BEFORE: unnamed icon button, missing alt, redundant prefix --&gt;
+&lt;button&gt;&lt;span class="icon-x"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;img src="/uploads/IMG_4821_final.webp"&gt;
+&lt;img src="/uploads/typing.webp" alt="Image of a photo showing a student typing on a laptop keyboard"&gt;
+
+&lt;!-- AFTER: explicit name, concise alt, silent decoration --&gt;
+&lt;button type="button" aria-label="Close dialog"&gt;&lt;span class="icon-x" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;img src="/uploads/typing.webp" alt="Student navigating a checkout form with the Tab key"&gt;
+&lt;img src="/icons/sparkle-divider.svg" alt=""&gt;</code></pre>
+<p>In our six-case simulation, the three broken samples respectively lack a name, expose a filename, and repeat a redundant prefix, while the three fixed ones read cleanly or skip decoration (full output at the end).</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: omitting <code>alt</code> instead of <code>alt=""</code>, and unlabeled icon buttons.</strong> Missing <code>alt</code> behaves unpredictably: depending on the reader and context, it may read the filename or URL (like <code>IMG_4821_final.webp</code>), say just "image/graphic", or skip the image. An icon button without text or <code>aria-label</code> reads only <code>"button"</code>. Spot both in DevTools Elements &gt; Accessibility: every control needs a Name, and decorative art should vanish from the tree.</p></div>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <div class="lc-body">
+    <p class="lc-title">Interactive lab: Keyboard Tab order &amp; Screen Reader Simulator</p>
+    <ul>
+      <li><strong>Step Broken mode</strong> with <code>Tab</code> or the "Next Tab" button and watch focus jump backwards while skipping the fake chip.</li>
+      <li><strong>Switch Rotor views</strong> (Headings, Landmarks, Controls, Images) across Broken and Fixed modes.</li>
+      <li><strong>Open the Delete dialog</strong> and press <code>Tab</code> and <code>Escape</code> to test trapping and focus return.</li>
+      <li><strong>Finish the 4-question check</strong> at the bottom for instant WCAG 2.2 scoring.</li>
+    </ul>
+    <p><a href="/tai-lieu/uxui/uxui-7-3-ban-phim-screen-reader.html?lang=en" target="_blank" rel="noopener">Open interactive simulation (EN)</a></p>
+  </div>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (30 minutes): audit one real screen</strong></p>
+<p>When done, one of your own screens completes its main flow without a mouse, exposes real accessible names in DevTools, and reads cleanly in a screen reader.</p>
+<ol>
+  <li><strong>Finish one task by keyboard:</strong> open a page you built, put your mouse aside for 5 minutes, and complete one core flow plus every modal using only <code>Tab</code>, <code>Shift + Tab</code>, <code>Enter</code>, <code>Space</code>, arrows, and <code>Escape</code>.</li>
+  <li><strong>Inspect DevTools and run the Console check:</strong> check three icon buttons and three images in DevTools Elements &gt; Accessibility (the source of truth for names, while <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-4-kiem-a11y">Lesson 7.4</a> adds axe and Lighthouse), then paste this rough Console filter:</li>
+</ol>
+<pre><code class="language-js">const btnName = (b) =&gt; {
+  const lbl = b.getAttribute('aria-label')?.trim();
+  if (lbl) return lbl;
+  const by = (b.getAttribute('aria-labelledby') || '').split(/\s+/)
+    .map((id) =&gt; document.getElementById(id)?.textContent.trim()).filter(Boolean).join(' ');
+  if (by) return by;
+  const c = b.cloneNode(true);
+  c.querySelectorAll('[aria-hidden="true"]').forEach((n) =&gt; n.remove());
+  return c.textContent.trim()
+    || [...c.querySelectorAll('img[alt]')].map((i) =&gt; i.alt.trim()).find(Boolean)
+    || b.getAttribute('title')?.trim() || '';
+};
+console.table({
+  missingAlt: document.querySelectorAll('img:not([alt])').length,
+  positiveTabindex: [...document.querySelectorAll('[tabindex]')]
+    .filter((el) =&gt; Number(el.getAttribute('tabindex')) &gt; 0).length,
+  unnamedButtons: [...document.querySelectorAll('button')].filter((b) =&gt; !btnName(b)).length,
+});</code></pre>
+<ol start="3">
+  <li><strong>Listen in VoiceOver or NVDA:</strong> turn on Caption Panel or Speech Viewer to inspect headings, buttons, and images, then fix every bug.</li>
+  <li><strong>Fill the repair skeleton and re-test:</strong> fill the <code>___</code> blanks below (for a <code>64px</code> sticky header), then re-run both your keyboard pass and Console filter:</li>
+</ol>
+<pre><code class="language-html">&lt;main id="main" tabindex="___"&gt;&lt;img src="/icons/sparkle-divider.svg" alt="___"&gt;&lt;button type="button" id="op"&gt;Delete&lt;/button&gt;&lt;/main&gt;
+&lt;dialog id="del"&gt;&lt;button type="button" id="cx" aria-label="___"&gt;&lt;span aria-hidden="___"&gt;×&lt;/span&gt;&lt;/button&gt;&lt;/dialog&gt;
+&lt;style&gt;a,button,input{scroll-margin-top:___}&lt;/style&gt;
+&lt;script&gt;
+const $=id=&gt;document.getElementById(id),dialog=$('del'),trigger=$('op');
+trigger.onclick=()=&gt;dialog.showModal();$('cx').onclick=()=&gt;dialog.close();
+dialog.addEventListener('close',()=&gt;trigger.___());
+&lt;/script&gt;</code></pre>
+<p><strong>Done when:</strong> the Console filter prints <code>0</code> for all three counts and DevTools Accessibility confirms a real Name for every checked button. The main task and every modal work without a mouse and restore focus on close. VoiceOver or NVDA reads headings, controls, and images without filenames or "image of" clutter.</p>
+</div>
+
+<details><summary>Hint 1: a question back</summary><p>On an icon-only X button or decorative divider, where does a screen reader get a name and why should decorative art be skipped? When jumping to main content or pressing <code>Escape</code> on a dialog, where should focus land?</p></details>
+
+<details><summary>Hint 2: a direction</summary><p>The main region needs programmatic focus without adding a <code>Tab</code> stop. The scroll offset must clear the sticky header height. Name the action on the icon button and hide its glyph from the accessibility tree. Keep the alt attribute on decorative art with the value that skips it. Use the dialog's close event to move focus back to the trigger.</p></details>
+
+<details><summary>Hint 3: the exact line</summary><p>Put <code>tabindex="-1"</code> on <code>&lt;main&gt;</code> and <code>alt=""</code> on the decorative image. Put <code>aria-label="Close dialog"</code> on the icon button and <code>aria-hidden="true"</code> on its inner glyph. Add <code>scroll-margin-top: 80px</code> (clearing a <code>64px</code> header), and call <code>trigger.focus()</code> in the <code>&lt;dialog&gt;</code> <code>close</code> event so both Close and <code>Escape</code> restore focus.</p></details>
+
+<details><summary>Open after you have tried: a worked example</summary>
+<p>This runnable page has a skip link, filter toggle, Save, Enroll, Remove, and <code>&lt;dialog&gt;</code>. Every button works and Console prints <code>0</code> on all three rows.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="en"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;Course sample&lt;/title&gt;
+&lt;style&gt;
+.skip{position:absolute;left:-9999px}
+.skip:focus-visible{position:fixed;top:12px;left:12px;z-index:50;padding:8px 12px;background:#111827;color:#fff}
+header{position:sticky;top:0;height:64px;background:#fff}
+a,button,input{scroll-margin-top:80px}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;a class="skip" href="#main"&gt;Skip to main content&lt;/a&gt;
+&lt;header&gt;&lt;a href="#main"&gt;Home&lt;/a&gt;&lt;nav aria-label="Main"&gt;&lt;a href="#list"&gt;Courses&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;
+&lt;main id="main" tabindex="-1"&gt;
+&lt;h1&gt;Course catalog&lt;/h1&gt;
+&lt;button type="button" id="flt" aria-pressed="false"&gt;Free courses&lt;/button&gt;
+&lt;section id="list"&gt;&lt;h2&gt;Accessible design (Free)&lt;/h2&gt;
+&lt;img src="/uploads/typing.webp" alt="Student navigating checkout with Tab key"&gt;&lt;img src="/icons/sparkle-divider.svg" alt=""&gt;
+&lt;div&gt;&lt;button type="button" id="sv"&gt;Save&lt;/button&gt;&lt;button type="button" id="enr"&gt;Enroll&lt;/button&gt;&lt;button type="button" id="rm"&gt;Remove&lt;/button&gt;&lt;/div&gt;
+&lt;h2 id="paid"&gt;Design systems (Paid)&lt;/h2&gt;
+&lt;/section&gt;&lt;p id="msg" role="status"&gt;&lt;/p&gt;
+&lt;/main&gt;
+&lt;dialog id="dlg" aria-labelledby="dh"&gt;
+&lt;button type="button" id="cx" aria-label="Close dialog"&gt;&lt;span aria-hidden="true"&gt;×&lt;/span&gt;&lt;/button&gt;
+&lt;h2 id="dh"&gt;Remove this course?&lt;/h2&gt;
+&lt;button type="button" id="cnc"&gt;Cancel&lt;/button&gt;&lt;button type="button" id="ok"&gt;Confirm&lt;/button&gt;
+&lt;/dialog&gt;
+&lt;script&gt;
+const $=id=&gt;document.getElementById(id),msg=$('msg'),flt=$('flt'),dlg=$('dlg'),paid=$('paid');let trig=null;
+flt.onclick=()=&gt;{const on=flt.getAttribute('aria-pressed')==='true';flt.setAttribute('aria-pressed',!on);paid.hidden=!on;msg.textContent=on?'All courses.':'Free courses only.';};
+$('sv').onclick=()=&gt;msg.textContent='Saved.';
+$('enr').onclick=()=&gt;msg.textContent='Enrolled.';
+$('rm').onclick=e=&gt;{trig=e.currentTarget;dlg.showModal();};
+$('cx').onclick=$('cnc').onclick=()=&gt;dlg.close();
+$('ok').onclick=()=&gt;{msg.textContent='Removed.';dlg.close();};
+dlg.addEventListener('close',()=&gt;trig?.focus());
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre>
+</details>
+
+<details><summary>Numbers for the curious</summary>
+<p>Tab order simulation on fixture data for this checkout screen (<code>card-enroll</code> is Enroll):</p>
+<div class="out">[Before]
+  controls: 6/7 reachable | unreachable: 1 | tabindex&gt;0: 1 | backward jumps: 2
+  Tab sequence: search-btn → logo → nav-courses → nav-blog → card-enroll → card-save
+[After]
+  controls: 8/8 reachable | unreachable: 0 | tabindex&gt;0: 0 | backward jumps: 0
+  Tab sequence: skip-link → logo → nav-courses → nav-blog → search-btn → filter-chip → card-save → card-enroll</div>
+<p>Simulated screen reader output on fixture data (not literal VoiceOver or NVDA speech):</p>
+<div class="out">broken-icon-btn: "button" | Issue (no accessible name)
+fixed-icon-btn: "Close dialog, button" | OK
+broken-no-alt: "IMG_4821_final.webp, image" | Issue (missing alt; may read filename/URL, "image", or skip)
+broken-verbose-alt: "Image of a photo showing a student typing on a laptop keyboard, image" | Warning (redundant "Image of" prefix)
+fixed-informative-alt: "Student navigating a checkout form with the Tab key, image" | OK
+fixed-decorative-img: "(skipped silently)" | OK (decorative ignored)</div>
+</details>
+
+<h3>On the job: questions reviewers and interviewers ask</h3>
+<ul>
+  <li><strong>"Lighthouse gave us 100 on Accessibility. Why still test with keyboard and VoiceOver?"</strong><br>Automated tools only catch machine-readable issues like missing <code>alt</code> or low contrast. They cannot tell if <code>alt="photo1"</code> makes sense, if CSS reordering broke Tab flow, or if closing a modal loses focus.</li>
+  <li><strong>"How do <code>tabindex="0"</code>, <code>-1</code>, and <code>1</code> differ?"</strong><br><code>0</code> joins natural DOM Tab order. <code>-1</code> allows programmatic <code>.focus()</code> without a Tab stop. Positive numbers override the whole page and break easily, so avoid them.</li>
+</ul>
+<p><strong>Workplace phrase:</strong> "I ran a keyboard and VoiceOver pass on the checkout dialog: Tab order follows the visual layout, Escape returns focus to the trigger button, and every icon button and image has an explicit accessible name."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Tab order</span><span class="v">Sequence in which controls receive focus via Tab.</span></div>
+  <div class="kv"><span class="k">skip link</span><span class="v">First-stop link jumping past nav to main content.</span></div>
+  <div class="kv"><span class="k">keyboard trap</span><span class="v">Widget capturing focus with no keyboard exit.</span></div>
+  <div class="kv"><span class="k">accessibility tree</span><span class="v">Browser tree exposing roles, names, and states.</span></div>
+  <div class="kv"><span class="k">accessible name</span><span class="v">Label announced by screen readers for a control or image.</span></div>
+  <div class="kv"><span class="k">landmark</span><span class="v">Region (header, nav, main, footer) for direct jumps.</span></div>
+  <div class="kv"><span class="k">alt text</span><span class="v">Text conveying image purpose, or empty string for decoration.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Match DOM order to visual order, avoid positive <code>tabindex</code>, and add a skip link for long headers.</li>
+  <li>Add <code>scroll-margin-top</code> so sticky bars do not cover focused items (WCAG 2.4.11 AA).</li>
+  <li>Test in VoiceOver or NVDA via headings, landmarks, and Caption Panel / Speech Viewer.</li>
+  <li>Modals need four focus rules: move in, contain Tab, close on Escape, return to trigger.</li>
+  <li>Use native <code>&lt;button&gt;</code> and <code>&lt;a&gt;</code>, name icon buttons, and write <code>alt</code> by visual purpose.</li>
+</ul>
+<p><strong>Official sources:</strong> W3C WAI WCAG 2.2, ARIA Authoring Practices Guide (APG), and Alt Decision Tree (<code>w3.org</code>), MDN Accessibility and keyboard-navigable widgets (<code>developer.mozilla.org</code>), web.dev Learn Accessibility (<code>web.dev</code>), and NVDA User Guide (<code>nvaccess.org</code>).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 7.2: Contrast, focus rings and target size</span><span class="lc-sub">Visual accessibility paired with keyboard flows</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-4-kiem-a11y">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 7.4: Auditing accessibility</span><span class="lc-sub">Combining axe, Lighthouse, and manual checks</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

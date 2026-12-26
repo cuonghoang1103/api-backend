@@ -1,0 +1,390 @@
+<span class="eyebrow">Chương 5 · Bài 5.3</span>
+<h2>requestAnimationFrame và một đồng hồ chung</h2>
+<p class="lead">Học xong bài này, bạn thay được <code>setInterval</code> bằng <code>requestAnimationFrame</code> và tính bước chạy theo thời gian trôi qua có chặn trần để màn 120 Hz khớp máy 60 Hz. Bạn cũng gom được pha đọc DOM trước pha ghi, dùng một đồng hồ chung, dừng khi tab ẩn hay khuất màn hình, và chọn CSS hay Web Animations API khi phù hợp hơn.</p>
+
+<h3>1. Thanh chữ chạy hỏng trên chiếc laptop mới</h3>
+<p>Bạn dựng thanh chữ chạy bằng <code>setInterval(step, 16)</code> và cộng <code>x += 4</code> mỗi nhịp. Trên laptop 60 Hz, nó chạy khoảng 250 px/s, chỉ khựng vài lần mỗi giây nên bạn khó nhận ra rồi gộp mã. Ít phút sau, designer mở nó trên MacBook Pro 120 Hz: thanh chữ vẫn đi tầm 250 px/s nhưng gần nửa khung đứng yên.</p>
+<p>Đổi sang <code>requestAnimationFrame</code> mà giữ bước cộng cũ, tốc độ trên màn 120 Hz vọt lên 480 px/s, gấp đôi màn 60 Hz. Cùng lúc đó, ba widget khác chạy vòng lặp riêng và đốt CPU cả khi khuất màn hình.</p>
+
+<h3>2. Vì sao setInterval đánh nhau với màn hình</h3>
+<p>Như ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">Bài 5.1</a>, màn hình làm mới theo nhịp quét dọc cố định gọi là <strong>VSync (đồng bộ quét dọc)</strong>: 16,67 ms ở 60 Hz, rút còn 8,33 ms ở 120 Hz, và giãn thành 33,33 ms trên điện thoại 30 Hz tiết kiệm pin.</p>
+<p>Nhịp VSync giống chuyến phà rời bến đúng giờ. Hàm <code>setInterval</code> không biết VSync và chỉ nhận mili giây nguyên, như người giao hàng không nhìn lịch phà nên không khớp được 16,67 ms (1000 / 60). Đặt <code>16 ms</code> khiến 2,5 khung/giây bị tính đúp thừa khi hai lượt dồn lên một chuyến phà. Đặt <code>17 ms</code> lại hụt chừng 1,2 khung/giây (phà đi mà chưa có hàng mới) nên mắt thấy khựng.</p>
+<p>Còn <code>requestAnimationFrame(fn)</code> chạy ngay trước mỗi lần vẽ, như người trực bến gọi trước lúc phà rời bến, nên ở 60 Hz chạy tròn 60 lần/giây, không thừa không hụt.</p>
+<pre><code class="language-js">// Hỏng: hẹn giờ số nguyên lệch pha với VSync
+const id = setInterval(moveBanner, 16);
+
+// Sửa: bám sát nhịp làm mới màn hình
+let rafId = 0;
+function loop(now) {
+  moveBanner(now);
+  rafId = requestAnimationFrame(loop);
+}
+rafId = requestAnimationFrame(loop);</code></pre>
+<p>Hãy dùng <code>transform</code> và <code>opacity</code> trên luồng hợp thành (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a>) thay cho <code>left</code>. Vì JS ghi inline <code>el.style.transform</code> đè luật <code>@media</code> CSS, hãy kiểm <code>prefers-reduced-motion</code> trong JS và không chạy vòng lặp khi người dùng bật giảm chuyển động.</p>
+<pre><code class="language-css">.ticker-bad {
+  position: relative;
+  left: 0; /* ép dàn trang mỗi khung */
+}
+.ticker-good {
+  transform: translate3d(0, 0, 0); /* chạy trên luồng hợp thành */
+}</code></pre>
+
+<h3>3. Tính theo thời gian trôi qua, không theo số khung</h3>
+<p>Giữ <code>x += 4</code> trong <code>requestAnimationFrame</code> làm lệch tốc độ giữa các máy: 240 px/s ở 60 Hz, gấp đôi lên 480 px/s ở 120 Hz, tới 576 px/s ở 144 Hz, và tụt một nửa còn 120 px/s trên điện thoại 30 Hz tiết kiệm pin.</p>
+<p>Như đồng hồ xe đo km/giờ thay vì mét mỗi lần chớp mắt, hãy đặt <strong>vận tốc theo giây</strong> (<code>240 px/s</code>) rồi nhân với <strong>delta time (<code>dt</code>)</strong>, tức số giây trôi qua từ khung trước. Quãng đường mỗi giây luôn cố định dù màn hình quét nhanh hay chậm.</p>
+<p>Bạn cũng cần <strong>chặn trần <code>dt</code> (dt clamping)</strong> ở <code>50 ms</code> (<code>0,05 s</code>), như giới hạn bước tiến lớn nhất sau lúc khựng. Ở 240 px/s, chuyển tab hay khựng 500 ms mà không chặn làm vật nhảy 120 px. Khi chặn trần, khung kế tiếp chỉ tiến tối đa 12 px, bằng khoảng ba khung 60 Hz.</p>
+<pre><code class="language-js">const el = document.querySelector('.ticker-good');
+const SPEED = 240, MAX_DT = 0.05;
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let x = 0, last = 0, rafId = 0;
+function tick(now) {
+  const dt = last ? Math.min((now - last) / 1000, MAX_DT) : 0;
+  last = now;
+  x = (x + SPEED * dt) % 400;
+  el.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+  rafId = requestAnimationFrame(tick);
+}
+if (el &amp;&amp; !reduced) rafId = requestAnimationFrame(tick);</code></pre>
+<p><strong>Thử làm sai xem sao:</strong> Trong <code>tick</code>, tạm đổi dòng <code>dt</code> thành <code>const dt = last ? (now - last) / 1000 : 0;</code>. Chạy trang, đổi tab khoảng 1 giây rồi quay lại. Do trình duyệt ngừng <code>requestAnimationFrame</code> lúc tab ẩn, khung đầu khi quay lại cộng khoảng 240 px, làm thanh chữ nhảy hơn nửa đoạn 400 px. Xem xong trả lại <code>MAX_DT</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên chặn trần <code>dt</code> hoặc giữ <code>last</code> cũ sau lúc dừng.</strong> Chuyển tab 5 giây rồi quay lại, bạn sẽ thấy vật nhảy vọt hoặc hiệu ứng lò xo ra <code>NaN</code>. Hãy chặn <code>dt</code> ở <code>0,05 s</code> và đặt <code>last = 0</code> mỗi khi dừng hay chạy lại.</p></div>
+
+<h3>4. Đọc hết rồi mới ghi, tránh layout thrashing</h3>
+<p>Từ <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">Web Foundations 15.1</a>, ghi style đánh dấu bố cục cần tính lại (bẩn), còn đọc kích thước như <code>offsetWidth</code>, <code>scrollTop</code> hay <code>getBoundingClientRect()</code> ngay sau đó ép dàn trang đồng bộ. Lặp lại việc ghi rồi đọc trong cùng khung gọi là <strong>layout thrashing</strong>.</p>
+<p>Giống kê 40 ghế mà dịch mỗi chiếc lại gọi thợ đo phòng, đọc ghi xen kẽ 40 thanh ép dàn trang 40 lần/khung. Đo hết một lượt rồi kê chỉ tốn 1 lần. Kể cả khi từng widget tự đọc trước ghi sau, widget B chạy ngay sau widget A vẫn xen kẽ ghi rồi đọc trong cùng khung. Hãy tách mỗi nhịp thành bốn bước để mọi pha đọc xong trước khi ghi.</p>
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Cổng chặn</span><span class="lz-d">Bỏ qua nếu tab ẩn hoặc không có việc.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Tính giờ</span><span class="lz-d">Tính <code>dt</code>, chặn ở <code>0,05 s</code>.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Pha đọc</span><span class="lz-d">Chạy hết phép đo DOM trước.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Pha ghi</span><span class="lz-d">Gom liền mọi lệnh ghi <code>transform</code> và <code>opacity</code>.</span></div>
+</div>
+<pre><code class="language-js">const bars = [...document.querySelectorAll('.bar')];
+const phases = bars.map((_, i) =&gt; i * 0.4);
+let widths = [];
+const barTask = {
+  read() {
+    widths = bars.map((b) =&gt; b.parentElement.clientWidth); // 1. Đọc hết
+  },
+  write(dt) {                                              // 2. Ghi hết
+    bars.forEach((b, i) =&gt; {
+      phases[i] += dt * 2;
+      const ratio = widths[i] &gt; 0 ? 0.2 + 0.8 * (0.5 + 0.5 * Math.sin(phases[i])) : 0;
+      b.style.transform = `scaleX(${ratio.toFixed(3)})`;
+    });
+  },
+};
+// Đăng ký vào đồng hồ chung ở mục 5: clock.subscribe(barTask);</code></pre>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: dàn trang dồn dập giữa nhiều component rời nhau.</strong> Mười vòng <code>requestAnimationFrame</code> riêng trông gọn khi xem lẻ, nhưng chạy chung lại xen kẽ đọc và ghi mười lần mỗi khung. Bạn nhận ra lỗi qua khối Layout màu tím có tam giác đỏ Forced reflow ở tab Performance (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">Bài 5.4</a>). Hãy gom <code>read</code> và <code>write</code> vào một đồng hồ chung.</p></div>
+
+<h3>5. Nhiều hiệu ứng chung một đồng hồ (ca thật)</h3>
+<p>Trên cuongthai.com (đo 25/12/2026), robot, hộp quà, mười lăm ngôi sao và xe tuần lộc chạy nhịp riêng nên cộng dồn <strong>82 khung/giây</strong>. Gom về <strong>một đồng hồ chung</strong> ở nhịp <strong>12, 24 hoặc 36 lần/giây</strong> giúp tải ở ô 5 giây nặng nhất của luồng chính giảm từ <strong>6,6–7,4 %</strong> xuống <strong>4,1–4,3 %</strong>.</p>
+<p>Một <strong>đồng hồ chung (shared clock)</strong> như nhạc trưởng giữ nhịp cả dàn nhạc thay vì bốn nhạc công bật bốn máy đập nhịp riêng. Chỉ khoảng 30 dòng JS đã tạo một vòng <code>requestAnimationFrame</code>, tuỳ chọn nhịp thấp cho từng hiệu ứng, tách hai pha <code>read</code>/<code>write</code>, và tự tắt khi hết hiệu ứng.</p>
+<pre><code class="language-js">export function createClock() {
+  const subs = new Set();
+  let rafId = 0, last = 0;
+  function frame(now) {
+    rafId = 0;
+    if (document.hidden || !subs.size) { last = 0; return; }
+    const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+    last = now;
+    const due = [];
+    for (const s of subs) {
+      s.acc += dt;
+      s.elapsed += dt;
+      if (!s.interval || s.acc + 1e-9 &gt;= s.interval) {
+        s.dt = s.elapsed; s.elapsed = 0;
+        if (s.interval) s.acc = s.acc &gt;= s.interval ? s.acc % s.interval : 0;
+        due.push(s);
+      }
+    }
+    for (const s of due) s.read?.(s.dt, now);
+    for (const s of due) s.write?.(s.dt, now);
+    if (subs.size &amp;&amp; !rafId) rafId = requestAnimationFrame(frame);
+  }
+  const start = () =&gt; { if (!rafId &amp;&amp; !document.hidden &amp;&amp; subs.size) rafId = requestAnimationFrame(frame); };
+  const stop = () =&gt; { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } last = 0; };
+  document.addEventListener('visibilitychange', () =&gt; (document.hidden ? stop() : start()));
+  return {
+    subscribe({ fps = 0, read, write }) {
+      const s = { interval: fps &gt; 0 ? 1 / fps : 0, acc: 0, elapsed: 0, dt: 0, read, write };
+      subs.add(s); start();
+      return () =&gt; { subs.delete(s); if (!subs.size) stop(); };
+    },
+  };
+}</code></pre>
+<p>Trong phép thử bốn hiệu ứng chạy riêng (30, 15, 20 và 12 Hz), bốn hẹn giờ đánh thức trình duyệt 77 lần/giây. Gom vào một đồng hồ chung ở 60 Hz giảm còn 60 lần thức <code>requestAnimationFrame</code> (rAF)/giây: 44 khung có việc, 16 khung rỗi thoát ngay. Lưu ý <code>requestAnimationFrame</code> vẫn thức theo nhịp màn hình khi còn hiệu ứng đăng ký: 60 lần ở 60 Hz, 120 lần ở 120 Hz.</p>
+
+<h3>6. Dừng khi tab ẩn hoặc khuất màn hình</h3>
+<p>Sự kiện <code>visibilitychange</code> chỉ báo tab ẩn hay hiện, nên mã bạn phải tự dừng và đặt <code>last = 0</code> (trình duyệt tự ngừng <code>requestAnimationFrame</code> và bóp chậm <code>setInterval</code> ở tab ẩn). Còn khi phần tử cuộn khuất khung nhìn trên tab mở, trình duyệt <em>không</em> tự dừng vòng JS.</p>
+<p>Hãy bọc widget bằng <code>IntersectionObserver</code> (báo lúc phần tử vào hoặc ra khung nhìn) kèm <code>rootMargin: '80px'</code> để bật sớm 80 px. Nó như đèn cảm biến hành lang bật vài bước trước khi bạn tới và tắt lúc đi khuất, giữ tải CPU khuất màn hình ở 0 %. Trong React, trả về hàm dọn dẹp đó từ <code>useEffect</code> (<a href="/courses/react/learn?lessonSlug=rx-4-1-use-effect">React 4.1</a>).</p>
+<pre><code class="language-js">export function runWhileVisible(el, clock, task) {
+  let off = null;
+  const io = new IntersectionObserver((entries) =&gt; {
+    const e = entries[entries.length - 1];
+    if (!e) return;
+    if (e.isIntersecting &amp;&amp; !off) off = clock.subscribe(task);
+    else if (!e.isIntersecting &amp;&amp; off) { off(); off = null; }
+  }, { rootMargin: '80px' });
+  io.observe(el);
+  return () =&gt; { io.disconnect(); off?.(); };
+}</code></pre>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên huỷ vòng lặp khi unmount hay trong Strict Mode.</strong> Khi quay lại trang, chuyển động sẽ chạy nhanh gấp đôi vì hai vòng lặp cùng sửa một trạng thái. Hãy luôn gọi <code>cancelAnimationFrame(rafId)</code> hoặc hàm huỷ đăng ký lúc dọn dẹp.</p></div>
+
+<h3>7. Khi nào để CSS hoặc Web Animations API lo</h3>
+<p>Vòng lặp JS nhanh nhất là vòng lặp bạn không phải viết. Với <code>transform</code> và <code>opacity</code>, CSS transition hay keyframes (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">WF 12.2</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-5-4-hoat-anh">Tailwind 5.4</a>) cùng <strong>Web Animations API (WAAPI)</strong> (<code>el.animate()</code>) chạy trên luồng hợp thành nên vẫn mượt kể cả khi JS bận.</p>
+<table>
+  <thead><tr><th>Công cụ</th><th>Hợp nhất cho</th><th>Ngoài luồng chính?</th><th>Chọn khi</th></tr></thead>
+  <tbody>
+    <tr><td>CSS <code>transition</code> / <code>@keyframes</code></td><td>Hover, ngăn kéo, mờ dần, vòng tải</td><td>Có (<code>transform</code>, <code>opacity</code>)</td><td>Đầu và cuối cố định trong CSS</td></tr>
+    <tr><td>Web Animations API (<code>el.animate</code>)</td><td>Toạ độ động, đảo chiều, FLIP (đo vị trí đầu và cuối rồi dùng <code>transform</code> diễn lại đoạn chuyển)</td><td>Có (<code>transform</code>, <code>opacity</code>)</td><td>JS tính đầu và cuối một lần, trình duyệt chạy</td></tr>
+    <tr><td><code>requestAnimationFrame</code> + đồng hồ</td><td>Lò xo theo con trỏ chuột, canvas, phối nhịp</td><td>Không (luồng chính)</td><td>Mỗi khung cần tương tác, vật lý hoặc tự vẽ</td></tr>
+    <tr><td><code>setInterval</code> / <code>setTimeout</code></td><td>Đếm ngược 1 s, polling, debounce</td><td>Không (hẹn giờ thô)</td><td>Theo giây đồng hồ thật, không vẽ khung</td></tr>
+  </tbody>
+</table>
+<p>Xem <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">Bài 5.7</a> về thời lượng và đường cong tốc độ (easing). Đọc <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a> và <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">Tailwind 9.5</a> về <code>prefers-reduced-motion</code> cùng cách hạ nấc hiệu ứng theo máy.</p>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-3-raf-dong-ho.html?lang=vi">Mô phỏng tương tác: Đồng hồ chung và đồng bộ khung hình</a></span>
+    <span class="lc-sub">So bản hỏng với một đồng hồ chung kèm số đo thật:</span>
+    <ul>
+      <li>Ở <strong>Bản hỏng</strong> tại 120 Hz, xem <code>setInterval(16)</code> hụt gần nửa số khung VSync. Bật sửa lỗi 1 (<code>requestAnimationFrame</code>) để thấy tốc độ vọt lên 480 px/s cho tới khi đổi sửa lỗi 2 sang <code>dt</code>.</li>
+      <li>Chọn <strong>Theo dt (không chặn trần)</strong> rồi bấm <strong>Khựng 400 ms</strong> để xem cú nhảy chừng 100 px. Đổi sang <strong>Theo dt (chặn 50 ms)</strong> để thấy bước nhảy chặn ở 12 px.</li>
+      <li>Bật <strong>Ẩn / khuất</strong> rồi so <strong>Bản sửa</strong> với <strong>Bản hỏng</strong>: Bản sửa về 0 lần thức rAF/s còn Bản hỏng vẫn chạy.</li>
+      <li>Chọn 120 Hz, bật đủ bốn cách sửa rồi hoàn thành thử thách 4 câu.</li>
+    </ul>
+  </span>
+</div>
+
+<div class="callout ok">
+  <p><strong>🧪 Thực hành (30 phút): sửa một trang nhiều hiệu ứng hỏng</strong></p>
+  <p>Xong phần này, bạn có <code>raf-lab.html</code> với thanh chữ chạy, thanh tiến độ và 30 thanh đo chạy mượt trên một đồng hồ chung, về 0 nhịp/s khi khuất màn hình và không nhảy vọt lúc đổi tab.</p>
+  <ol>
+    <li>Tạo <code>raf-lab.html</code> cao 1.800 px, đặt ba phần tử ở đầu trang. Dựng bản hỏng dùng <code>setInterval</code>, bước theo khung, đọc <code>offsetWidth</code> xen kẽ ghi <code>style.width</code>, ghi 3 giây ở Performance để thấy Forced reflow và in nhịp <code>setInterval</code> ra Console để xác nhận vẫn tăng ở đáy trang.</li>
+    <li>Thay hẹn giờ rời bằng một <code>createClock()</code> chặn trần <code>dt</code> và đổi sang thuộc tính luồng hợp thành. Điền khung dưới kèm kiểm tra giảm chuyển động.</li>
+    <li>Tách 30 thanh đo thành hai pha đọc trước rồi ghi sau trên cùng đồng hồ đó.</li>
+    <li>Bọc vùng hiệu ứng bằng <code>runWhileVisible</code> dùng <code>IntersectionObserver</code> rồi chạy mã Console bên dưới ở đầu và đáy trang.</li>
+  </ol>
+  <pre><code class="language-js">const SPEED = ___;
+const MAX_DT = ___;
+const reduced = window.matchMedia('___').matches;
+
+const stage = document.querySelector('#stage');
+const ticker = document.querySelector('.ticker');
+const progress = document.querySelector('.progress');
+const bars = [...document.querySelectorAll('.bar')];
+const phases = bars.map((_, i) =&gt; i * 0.4);
+let widths = [];
+let x = 0, p = 0;
+
+const labTask = {
+  read() {
+    widths = bars.map((b) =&gt; b.parentElement.___);
+  },
+  write(dt) {
+    x = (x + SPEED * dt) % 400;
+    p = (p + dt * 0.2) % 1;
+    ticker.style.transform = `___(${x.toFixed(2)}px, 0, 0)`;
+    progress.style.transform = `___(${p.toFixed(3)})`;
+    bars.forEach((b, i) =&gt; {
+      phases[i] += dt * 2;
+      const ratio = widths[i] &gt; 0 ? 0.2 + 0.8 * (0.5 + 0.5 * Math.sin(phases[i])) : 0;
+      b.style.transform = `___(${ratio.toFixed(3)})`;
+    });
+  },
+};
+
+const clock = createClock();
+if (!reduced) runWhileVisible(stage, clock, labTask);</code></pre>
+  <p>Đoạn mã tự kiểm dán vào Console:</p>
+  <pre><code class="language-js">(() =&gt; {
+  const origReq = window.requestAnimationFrame.bind(window);
+  const origCancel = window.cancelAnimationFrame.bind(window);
+  let ticks = 0;
+  const pending = new Set();
+  window.requestAnimationFrame = (fn) =&gt; {
+    ticks += 1;
+    const id = origReq((t) =&gt; { pending.delete(id); fn(t); });
+    pending.add(id);
+    return id;
+  };
+  window.cancelAnimationFrame = (id) =&gt; {
+    pending.delete(id);
+    return origCancel(id);
+  };
+  setTimeout(() =&gt; {
+    window.requestAnimationFrame = origReq;
+    window.cancelAnimationFrame = origCancel;
+    console.log('ticks/s:', ticks, '| active rAF loops:', pending.size);
+  }, 1000);
+})();</code></pre>
+  <p><strong>Đạt khi:</strong> Performance báo 0 cảnh báo Forced reflow và mã Console ở đầu trang báo <code>active rAF loops: 1</code>. Cuộn qua vùng hiệu ứng thì <code>ticks/s</code> về <code>0</code>, và đổi tab 5 giây không nhảy vọt.</p>
+</div>
+
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi màn hình quét nhanh gấp đôi, đại lượng nào cần cố định theo giây thay vì theo số khung? Nếu tab ẩn lâu rồi mở lại, khoảng thời gian giữa hai khung lớn cỡ nào khi thiếu chặn trần? Vì sao mỗi thanh đọc kích thước rồi ghi style ngay lại ép dàn trang lặp lại?</p></details>
+
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt hằng vận tốc theo pixel mỗi giây và hằng chặn trần thời gian theo giây rồi dùng trong <code>createClock()</code>. Kiểm tra giảm chuyển động qua <code>window.matchMedia</code>, gom đọc chiều rộng phần tử cha vào <code>read()</code>, chỉ ghi <code>transform</code> dịch ngang và co giãn ngang trong <code>write(dt)</code>, rồi bọc vùng hiệu ứng bằng <code>IntersectionObserver</code> có vùng đệm.</p></details>
+
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>SPEED = 240</code>, <code>MAX_DT = 0.05</code> và <code>'(prefers-reduced-motion: reduce)'</code>. Trong <code>read()</code> đọc <code>clientWidth</code>, trong <code>write(dt)</code> dùng <code>translate3d</code> cho thanh chữ và <code>scaleX</code> (kèm <code>transform-origin: left center</code>) cho thanh tiến độ và thanh đo. Chép <code>createClock()</code> với <code>runWhileVisible()</code> từ mục 5–6 (bỏ <code>export</code>), chặn <code>dt</code> bằng <code>Math.min((now - last) / 1000, MAX_DT)</code>, đặt <code>last = 0</code> khi dừng, nghe <code>visibilitychange</code>, truyền <code>{ rootMargin: '80px' }</code> và gọi <code>off()</code> lúc <code>!e.isIntersecting</code>.</p></details>
+
+<details><summary>Mở khi đã thử: bài làm mẫu</summary>
+<p>Lưu thành <code>raf-lab.html</code> rồi mở trình duyệt để tự kiểm.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="vi"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Thực hành đồng hồ chung&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; min-height: 1800px; }
+    .track { width: 440px; height: 28px; overflow: hidden; background: #eee; margin-bottom: 12px; }
+    .ticker { width: 40px; height: 28px; background: #0f766e; will-change: transform; }
+    .progress { height: 12px; background: #2563eb; transform-origin: left center; margin-bottom: 12px; }
+    .bars { display: grid; gap: 4px; max-width: 440px; }
+    .bar-row { height: 8px; background: #e5e7eb; }
+    .bar { height: 100%; background: #d97706; transform-origin: left center; }
+    .spacer { height: 1400px; padding-top: 24px; color: #555; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;section id="stage"&gt;
+    &lt;div class="track"&gt;&lt;div class="ticker"&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="progress"&gt;&lt;/div&gt;
+    &lt;div class="bars" id="bars"&gt;&lt;/div&gt;
+  &lt;/section&gt;
+  &lt;div class="spacer"&gt;Cuộn xuống đây để vùng hiệu ứng khuất màn hình rồi kiểm tra Console.&lt;/div&gt;
+  &lt;script&gt;
+    const SPEED = 240;
+    const MAX_DT = 0.05;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const barsWrap = document.querySelector('#bars');
+    for (let i = 0; i &lt; 30; i += 1) {
+      const row = document.createElement('div');
+      row.className = 'bar-row';
+      const bar = document.createElement('div');
+      bar.className = 'bar';
+      row.appendChild(bar);
+      barsWrap.appendChild(row);
+    }
+
+    function createClock() {
+      const subs = new Set();
+      let rafId = 0, last = 0;
+      function frame(now) {
+        rafId = 0;
+        if (document.hidden || !subs.size) { last = 0; return; }
+        const dt = last ? Math.min((now - last) / 1000, MAX_DT) : 0;
+        last = now;
+        for (const s of subs) s.read?.(dt, now);
+        for (const s of subs) s.write?.(dt, now);
+        if (subs.size &amp;&amp; !rafId) rafId = requestAnimationFrame(frame);
+      }
+      const start = () =&gt; { if (!rafId &amp;&amp; !document.hidden &amp;&amp; subs.size) rafId = requestAnimationFrame(frame); };
+      const stop = () =&gt; { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } last = 0; };
+      document.addEventListener('visibilitychange', () =&gt; (document.hidden ? stop() : start()));
+      return {
+        subscribe(task) {
+          subs.add(task);
+          start();
+          return () =&gt; { subs.delete(task); if (!subs.size) stop(); };
+        },
+      };
+    }
+
+    function runWhileVisible(el, clock, task) {
+      let off = null;
+      const io = new IntersectionObserver((entries) =&gt; {
+        const e = entries[entries.length - 1];
+        if (!e) return;
+        if (e.isIntersecting &amp;&amp; !off) off = clock.subscribe(task);
+        else if (!e.isIntersecting &amp;&amp; off) { off(); off = null; }
+      }, { rootMargin: '80px' });
+      io.observe(el);
+      return () =&gt; { io.disconnect(); off?.(); };
+    }
+
+    const stage = document.querySelector('#stage');
+    const ticker = document.querySelector('.ticker');
+    const progress = document.querySelector('.progress');
+    const bars = [...document.querySelectorAll('.bar')];
+    const phases = bars.map((_, i) =&gt; i * 0.4);
+    let widths = [];
+    let x = 0, p = 0;
+
+    const labTask = {
+      read() {
+        widths = bars.map((b) =&gt; b.parentElement.clientWidth);
+      },
+      write(dt) {
+        x = (x + SPEED * dt) % 400;
+        p = (p + dt * 0.2) % 1;
+        ticker.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+        progress.style.transform = `scaleX(${p.toFixed(3)})`;
+        bars.forEach((b, i) =&gt; {
+          phases[i] += dt * 2;
+          const ratio = widths[i] &gt; 0 ? 0.2 + 0.8 * (0.5 + 0.5 * Math.sin(phases[i])) : 0;
+          b.style.transform = `scaleX(${ratio.toFixed(3)})`;
+        });
+      },
+    };
+
+    const clock = createClock();
+    if (!reduced) runWhileVisible(stage, clock, labTask);
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Kết quả chạy Node đối chiếu các con số trong bài:</p>
+<div class="out">Màn hình: 60 Hz (16,67 ms/khung), trạng thái ổn định (trung bình 600 giây, bỏ giây đầu)
+setInterval(16 ms):    62,50 lần/s | khớp 1 nhịp: 57,50 | trùng 2 nhịp (thừa): 2,50 | hụt 0 nhịp (khựng): 0,00
+setInterval(17 ms):    58,82 lần/s | khớp 1 nhịp: 58,82 | trùng 2 nhịp (thừa): 0,00 | hụt 0 nhịp (khựng): 1,18
+requestAnimationFrame: 60,00 lần/s | khớp 1 nhịp: 60,00 | trùng 2 nhịp (thừa): 0,00 | hụt 0 nhịp (khựng): 0,00</div>
+<div class="out">Tần số | Theo khung (+4 px) | Theo thời gian (240*dt) | Tỉ lệ tốc độ (theo khung)
+-------+--------------------+-------------------------+--------------------------
+30 Hz  | 120,0 px/s         | 240,0 px/s              | 0,50 lần
+60 Hz  | 240,0 px/s         | 240,0 px/s              | 1,00 lần
+120 Hz | 480,0 px/s         | 240,0 px/s              | 2,00 lần
+144 Hz | 576,0 px/s         | 240,0 px/s              | 2,40 lần
+Sau cú khựng 500 ms: không chặn dt nhảy +120,0 px | chặn trần 50 ms chỉ nhảy +12,0 px</div>
+<div class="out">4 hẹn giờ riêng (30 + 15 + 20 + 12 Hz): 77 lần thức hẹn giờ/s
+1 đồng hồ chung ở 60 Hz (cùng 4 hiệu ứng): 60 lần thức rAF/s (44 khung có việc, 16 khung rỗi)
+40 thanh/khung, đọc và ghi xen kẽ: 40 lần dàn trang/khung
+40 thanh/khung, đọc hết rồi mới ghi: 1 lần dàn trang/khung</div>
+</details>
+
+<h3>8. Hỏi đáp khi đi làm</h3>
+<ul>
+  <li><strong>Người review: "Màn mình thấy ổn mà, thêm <code>dt</code> làm gì?"</strong><br>Trả lời: "Máy chạy 30, 60, 90 hay 120 Hz. Cộng theo khung làm màn 120 Hz nhanh gấp đôi, màn 30 Hz chậm một nửa so với 60 Hz. Dùng <code>dt</code> chặn trần tốn ba dòng mà giữ đúng tốc độ mọi máy."</li>
+  <li><strong>Designer: "Năm widget trang chủ chạy năm vòng riêng được không?"</strong><br>Trả lời: "Mỗi component giữ mã vẽ riêng, nhưng cả năm nên dùng chung một đồng hồ để đọc trước ghi sau và dừng khi khuất màn hình qua <code>IntersectionObserver</code>."</li>
+  <li><strong>Người phỏng vấn: "Sao không dùng <code>requestAnimationFrame</code> cho mọi thứ?"</strong><br>Trả lời: "Nó chạy trên luồng chính nên JS bận sẽ rớt khung. CSS và WAAPI chạy <code>transform</code> và <code>opacity</code> trên luồng hợp thành. Dùng <code>requestAnimationFrame</code> cho canvas, vật lý theo con trỏ hoặc phối nhịp riêng."</li>
+</ul>
+<p><strong>Câu tiếng Anh đi làm:</strong> "Let's move these timers onto one <code>requestAnimationFrame</code> clock with clamped delta time and <code>IntersectionObserver</code> so speed stays consistent on 120 Hz displays without layout thrashing."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">requestAnimationFrame</span><span class="v">chạy callback ngay trước lần vẽ kế tiếp, khớp tần số màn hình.</span></div>
+  <div class="kv"><span class="k">VSync</span><span class="v">nhịp quét dọc cố định của màn hình (16,67 ms ở 60 Hz và 8,33 ms ở 120 Hz).</span></div>
+  <div class="kv"><span class="k">delta time (dt)</span><span class="v">thời gian trôi qua giữa hai khung (giây) để tốc độ độc lập với tần số quét.</span></div>
+  <div class="kv"><span class="k">dt clamping</span><span class="v">chặn trần <code>dt</code> (thường 50 ms) để khựng hay đổi tab không làm vật nhảy vọt.</span></div>
+  <div class="kv"><span class="k">layout thrashing</span><span class="v">ghi style và đọc kích thước xen kẽ trong một khung, ép dàn trang liên tục.</span></div>
+  <div class="kv"><span class="k">shared clock</span><span class="v">một vòng <code>requestAnimationFrame</code> chung gom pha đọc trước rồi mới ghi.</span></div>
+  <div class="kv"><span class="k">IntersectionObserver</span><span class="v">báo khi phần tử vào hoặc ra khỏi khung nhìn để dừng hiệu ứng khuất màn hình.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Không dùng <code>setInterval</code> cho khung hình vì mili giây nguyên lệch pha với VSync 16,67 ms (60 Hz) và 8,33 ms (120 Hz).</li>
+  <li>Nhân vận tốc với <code>dt</code> (giây) chặn trần ở <code>0,05 s</code> để màn 30, 60 và 120 Hz chạy cùng tốc độ.</li>
+  <li>Đọc hết DOM trước rồi mới ghi style trong mỗi khung để tránh layout thrashing.</li>
+  <li>Gom về một đồng hồ chung: trên cuongthai.com, đưa 82 khung/giây về nhịp 12, 24 hoặc 36 Hz giúp tải ở ô 5 giây nặng nhất của luồng chính giảm từ 6,6–7,4 % xuống 4,1–4,3 %.</li>
+  <li>Nghe <code>visibilitychange</code> để dừng và đặt lại đồng hồ khi tab ẩn, dùng <code>IntersectionObserver</code> để dừng phần tử khuất màn hình, và ưu tiên CSS hay WAAPI khi <code>transform</code> và <code>opacity</code> đã đủ.</li>
+</ul>
+
+<h3>Nguồn tham khảo</h3>
+<ul>
+  <li>MDN Web Docs (<code>developer.mozilla.org</code>): requestAnimationFrame, Page Visibility API, Intersection Observer API, Web Animations API.</li>
+  <li>web.dev (<code>web.dev</code>): Rendering performance, Avoid large complex layouts and layout thrashing.</li>
+  <li>WHATWG HTML Living Standard (<code>html.spec.whatwg.org</code>) và W3C Web Animations (<code>w3.org</code>).</li>
+</ul>

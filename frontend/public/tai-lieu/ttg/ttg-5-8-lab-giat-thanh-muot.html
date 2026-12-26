@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.8 — Lab: biến một trang giật thành trang mượt</title>
+<meta name="tieu-de-en" content="5.8 — Lab: turn a stuttering page into a smooth one">
+<meta name="tieu-de-vi" content="5.8 — Lab: biến một trang giật thành trang mượt">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.quiz-res{margin-top:var(--s4)}
+.lab-top{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+@media (max-width:860px){.lab-top{grid-template-columns:1fr}}
+.kpi-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);padding-bottom:var(--s3);margin-bottom:var(--s3);border-bottom:1px solid var(--ke)}
+@media (max-width:520px){.kpi-bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi-cell{display:grid;gap:2px;align-content:start}
+.kpi-label{font-size:13px;color:var(--phu);line-height:1.3}
+.kpi-val{font-size:var(--c3);line-height:1.2}
+.kpi-val.bad{color:var(--canh)}
+.kpi-val.warn{color:var(--vang)}
+.kpi-val.good{color:var(--nhan)}
+.chart-wrap{margin-bottom:var(--s3)}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);font-size:13px;color:var(--phu);margin-bottom:var(--s1);flex-wrap:wrap}
+#frame-chart{display:block;width:100%;height:96px;border-radius:6px;background:var(--nen)}
+.stage{position:relative;height:264px;overflow-y:auto;border:1px solid var(--ke);border-radius:8px;background:var(--nen);scroll-behavior:auto}
+.stage-head{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3);border-bottom:1px solid var(--ke);background:var(--mat);font-size:var(--c1);font-weight:600}
+.stage-head.xau-blur{background:color-mix(in srgb,var(--mat) 72%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.stage-pill{position:absolute;right:14px;top:52px;z-index:2;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--nhan-nen);color:var(--nhan);pointer-events:none}
+.stage-body{padding:var(--s3);padding-top:var(--s6);display:grid;gap:var(--s2)}
+.demo-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.demo-card{padding:var(--s2);border-bottom:1px solid var(--ke);background:var(--mat);border-radius:6px;font-size:13px;line-height:1.35}
+.review-zone{padding-top:var(--s3);border-top:1px solid var(--ke)}
+.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:var(--s2)}
+.review-item{padding:6px 8px;background:var(--mat);border-radius:4px;font-size:12px;color:var(--phu)}
+.review-item.cv-auto{content-visibility:auto;contain-intrinsic-size:28px}
+.ctrl-col{display:grid;gap:var(--s4);align-content:start}
+.btn-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);align-items:stretch}
+.btn-row button{width:100%;padding:var(--s2) var(--s3);font-size:var(--c1);line-height:1.25}
+.ctrl-group{padding-top:var(--s3);border-top:1px solid var(--ke);display:grid;gap:var(--s2)}
+.ctrl-title{font-size:13px;font-weight:600;color:var(--phu);margin:0}
+.bug-list{display:grid;gap:6px}
+.bug-row{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding:6px 0;border-bottom:1px solid var(--ke)}
+.bug-row:last-child{border-bottom:0}
+.bug-info{display:grid;gap:2px;min-width:0}
+.bug-name{font-size:var(--c1);font-weight:600;line-height:1.3}
+.bug-desc{font-size:12px;color:var(--phu);line-height:1.35}
+.toggle-btn{min-width:92px;flex-shrink:0;font-size:13px;padding:0 var(--s3)}
+.toggle-btn.is-bad{background:var(--canh-nen);border-color:var(--canh);color:var(--canh);font-weight:600}
+.toggle-btn.is-good{background:var(--nhan-nen);border-color:var(--nhan);color:var(--nhan);font-weight:600}
+.env-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);align-items:start}
+@media (max-width:520px){.env-row{grid-template-columns:1fr}}
+.env-row button{width:100%;font-size:13px;padding:var(--s2) var(--s3);line-height:1.25}
+.log-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s3)}
+.log-head h2{margin:0}
+.pr-box{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--ke)}
+.pr-text{font-family:var(--mono);font-size:13px;line-height:1.5;background:var(--ma);padding:var(--s3);border-radius:8px;margin:var(--s2) 0 0;white-space:pre-wrap;word-break:break-word}
+.quiz-list{display:grid;gap:var(--s4);margin-bottom:var(--s4)}
+.quiz-item{padding-top:var(--s3);border-top:1px solid var(--ke);display:grid;gap:var(--s2)}
+.quiz-item:first-child{border-top:0;padding-top:0}
+.quiz-clue{font-size:var(--c1);color:var(--phu);margin:0;max-width:none}
+.quiz-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+@media (max-width:680px){.quiz-opts{grid-template-columns:1fr}}
+.quiz-opt{text-align:left;padding:var(--s2) var(--s3);font-size:var(--c1);line-height:1.35;height:auto}
+.quiz-foot{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap}
+.status-line{font-size:var(--c1);color:var(--phu);margin:var(--s2) 0 0}
+.badge-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.badge-pass{background:var(--nhan-nen);color:var(--nhan)}
+.badge-fail{background:var(--canh-nen);color:var(--canh)}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-8-lab-giat-thanh-muot"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+<h1><span data-en>Lab: turn a stuttering page into a smooth one</span><span data-vi>Lab: biến một trang giật thành trang mượt</span></h1>
+<p class="phu"><span data-en>Toggle each of the five real bugs, run a live scroll test, measure frame times, log your before-and-after table, and pass the diagnosis check. Bugs 1, 3, and 4 add a calibrated synthetic load so frame spikes stay visible even on fast machines.</span><span data-vi>Bật tắt từng lỗi trong năm lỗi thật, chạy bài đo cuộn trực tiếp, xem thời gian khung hình, ghi bảng trước/sau và vượt qua bài kiểm tra bắt bệnh. Lỗi 1, 3 và 4 có cộng thêm tải giả lập ổn định để cú khựng hiện rõ kể cả trên máy mạnh.</span></p>
+
+<section class="san" aria-labelledby="h-lab">
+  <h2 id="h-lab" class="sr-only"><span data-en>Interactive five-bug smoothness lab</span><span data-vi>Phòng lab tương tác năm lỗi độ mượt</span></h2>
+  <div class="lab-top">
+    <div>
+      <div class="kpi-bar" aria-live="polite">
+        <div class="kpi-cell">
+          <span class="kpi-label"><span data-en>Slow (&gt; 25 ms)</span><span data-vi>Khung chậm (&gt; 25 ms)</span></span>
+          <span id="k-slow" class="so kpi-val">—</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-label"><span data-en>Max frame</span><span data-vi>Khung dài nhất</span></span>
+          <span id="k-max" class="so kpi-val">—</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-label"><span data-en>Review nodes</span><span data-vi>Số thẻ đánh giá</span></span>
+          <span id="k-nodes" class="so kpi-val">0</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-label"><span data-en>Hidden ticks</span><span data-vi>Lượt chạy lúc ẩn</span></span>
+          <span id="k-hidden" class="so kpi-val">0</span>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <div class="chart-head">
+          <span><span data-en>Recorded frame deltas (ms)</span><span data-vi>Thời gian từng khung đo được (ms)</span></span>
+          <span id="chart-meta" class="so"></span>
+        </div>
+        <canvas id="frame-chart" width="600" height="96" aria-label="Frame time chart"></canvas>
+      </div>
+
+      <div id="stage" class="stage" tabindex="0" aria-label="Scrollable test page">
+        <div id="stage-head" class="stage-head xau-blur">
+          <span><span data-en>Sticky Header</span><span data-vi>Thanh đầu trang dính</span></span>
+          <span id="tick-badge" class="so">0</span>
+        </div>
+        <div id="stage-pill" class="stage-pill"><span data-en>Promo badge</span><span data-vi>Nhãn nổi</span></div>
+        <div class="stage-body">
+          <div id="demo-cards" class="demo-cards"></div>
+          <div class="review-zone">
+            <strong id="review-title"><span data-en>Reviews (loads on scroll)</span><span data-vi>Đánh giá (tải khi cuộn tới)</span></strong>
+            <div id="review-grid" class="review-grid"></div>
+          </div>
+        </div>
+      </div>
+      <p id="run-status" class="status-line" aria-live="polite"></p>
+    </div>
+
+    <div class="ctrl-col">
+      <div class="btn-row">
+        <button id="btn-run" class="chinh" type="button"><span data-en>Run scroll test</span><span data-vi>Chạy đo cuộn</span></button>
+        <button id="btn-log" type="button"><span data-en>Log row to table</span><span data-vi>Ghi dòng vào bảng</span></button>
+        <button id="btn-broken" type="button"><span data-en>All 5 broken</span><span data-vi>Bật đủ 5 lỗi</span></button>
+        <button id="btn-fixed" type="button"><span data-en>All 5 fixed</span><span data-vi>Sửa hết 5 lỗi</span></button>
+      </div>
+
+      <div class="ctrl-group">
+        <p class="ctrl-title"><span data-en>Toggle each bug individually</span><span data-vi>Bật tắt từng lỗi một</span></p>
+        <div class="bug-list" id="bug-list"></div>
+      </div>
+
+      <div class="ctrl-group">
+        <p class="ctrl-title"><span data-en>Test environment</span><span data-vi>Cấu hình đo</span></p>
+        <div class="env-row">
+          <button id="btn-sw" type="button" aria-pressed="true"><span data-en>Software render: ON</span><span data-vi>Vẽ phần mềm: BẬT</span></button>
+          <button id="btn-hide" type="button" aria-pressed="false"><span data-en>Simulate hidden tab</span><span data-vi>Giả lập ẩn tab</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="h-log">
+  <div class="log-head">
+    <h2 id="h-log"><span data-en>Before and after measurement log</span><span data-vi>Bảng số đo trước và sau</span></h2>
+    <button id="btn-clear-log" type="button"><span data-en>Clear log</span><span data-vi>Xoá bảng</span></button>
+  </div>
+  <div class="cuon">
+    <table>
+      <thead>
+        <tr>
+          <th><span data-en>Run</span><span data-vi>Lần đo</span></th>
+          <th><span data-en>Active bugs</span><span data-vi>Lỗi đang bật</span></th>
+          <th><span data-en>Profile</span><span data-vi>Cấu hình</span></th>
+          <th><span data-en>Slow (&gt; 25 ms)</span><span data-vi>Chậm (&gt; 25 ms)</span></th>
+          <th><span data-en>Max frame</span><span data-vi>Khung dài nhất</span></th>
+          <th><span data-en>Hidden ticks</span><span data-vi>Chạy lúc ẩn</span></th>
+          <th><span data-en>Result</span><span data-vi>Kết quả</span></th>
+        </tr>
+      </thead>
+      <tbody id="log-body"></tbody>
+    </table>
+  </div>
+  <div class="pr-box">
+    <strong><span data-en>Auto-generated English PR summary (from your first and latest rows)</span><span data-vi>Câu tiếng Anh cho pull request (tự ghép từ dòng đầu và dòng mới nhất)</span></strong>
+    <p id="pr-summary" class="pr-text"></p>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="h-quiz">
+  <h2 id="h-quiz"><span data-en>Challenge: diagnose the trace and verify your fix</span><span data-vi>Thử thách: đọc dấu vết và xác nhận bản sửa</span></h2>
+  <p class="phu"><span data-en>Pick the right cause and fix for each case, and complete one clean scroll run above with all 5 bugs fixed.</span><span data-vi>Chọn đúng nguyên nhân cùng cách sửa cho từng tình huống, và chạy một lượt đo mượt ở trên khi đã tắt hết 5 lỗi.</span></p>
+  <div id="quiz-list" class="quiz-list"></div>
+  <div class="quiz-foot">
+    <button id="btn-grade" class="chinh" type="button"><span data-en>Check answers</span><span data-vi>Chấm bài</span></button>
+    <span id="live-check" class="phu"></span>
+  </div>
+  <div id="quiz-result" class="ket quiz-res" hidden></div>
+</section>
+</main>
+<script>
+(() => {
+  const $ = UX.$;
+  const BUGS = [
+    { id: 'blur', en: '1. Sticky backdrop blur (16 px)', vi: '1. Lớp mờ dính (blur 16 px)', dEn: 'Re-blurs moving pixels behind header on software render', dVi: 'Làm mờ lại nền đang cuộn ở máy vẽ phần mềm' },
+    { id: 'pos', en: '2. Animating left / top', vi: '2. Động bằng left / top', dEn: 'Layout + Paint each tick vs transform', dVi: 'Ép Layout + Paint mỗi nhịp thay vì transform' },
+    { id: 'thrash', en: '3. Read-write layout thrashing', vi: '3. Đọc ghi xen kẽ (thrashing)', dEn: 'Interleaved offsetHeight + style writes on scroll', dVi: 'Đọc offsetHeight xen kẽ ghi style lúc cuộn' },
+    { id: 'nodes', en: '4. 1,000 nodes built mid-scroll', vi: '4. Dựng 1.000 thẻ lúc cuộn', dEn: 'Synchronous append vs 40-node rAF chunks', dVi: 'Gắn liền 1.000 thẻ thay vì chia mẻ 40 thẻ' },
+    { id: 'timer', en: '5. Unstoppable setInterval(16)', vi: '5. setInterval(16) không dừng', dEn: 'Runs even when tab is hidden vs rAF pause', dVi: 'Vẫn chạy khi tab ẩn thay vì rAF tự dừng' },
+  ];
+
+  const state = {
+    bugs: { blur: true, pos: true, thrash: true, nodes: true, timer: true },
+    swRender: true,
+    hiddenTab: false,
+    hiddenTested: false,
+    running: false,
+    motionActive: false,
+    idleMs: 16.7,
+    frames: [],
+    lastResult: null,
+    reviewCount: 0,
+    hiddenTicks: 0,
+    ticks: 0,
+    logs: [],
+    cleanRunPassed: false,
+    answers: {},
+  };
+
+  let intervalId = 0;
+  let rafLoopId = 0;
+  let lastRafTs = 0;
+  let chunkRafId = 0;
+  let motionPhase = 0;
+  let reviewsTriggered = false;
+  let manualScrollTick = 0;
+  let activeRunSnap = null;
+
+  const fmt = (n, digits = 1) => Number(n).toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const fmtInt = (n) => Math.round(n).toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+
+  const stage = $('#stage');
+  const stageHead = $('#stage-head');
+  const stagePill = $('#stage-pill');
+  const demoCardsEl = $('#demo-cards');
+  const reviewGridEl = $('#review-grid');
+  const tickBadge = $('#tick-badge');
+  const canvas = $('#frame-chart');
+  const ctx = canvas.getContext('2d');
+
+  // Build 48 base cards inside stage
+  const baseCards = [];
+  for (let i = 0; i < 48; i++) {
+    const d = document.createElement('div');
+    d.className = 'demo-card';
+    d.dataset.idx = String(i);
+    demoCardsEl.appendChild(d);
+    baseCards.push(d);
+  }
+
+  function fillCardCopy() {
+    for (let i = 0; i < baseCards.length; i++) {
+      const extra = (i % 3 === 0) ? UX.t(' Compact spec row.', ' Chi tiết ngắn gọn.') : '';
+      baseCards[i].textContent = UX.t('Item ', 'Mục ') + fmtInt(i + 1) + ' · ' + UX.t('Product card', 'Thẻ sản phẩm') + extra;
+    }
+  }
+
+  function resetReviews() {
+    if (chunkRafId) { cancelAnimationFrame(chunkRafId); chunkRafId = 0; }
+    reviewsTriggered = false;
+    state.reviewCount = 0;
+    reviewGridEl.textContent = '';
+    $('#k-nodes').textContent = fmtInt(0);
+  }
+
+  function makeReviewNode(i, useCv) {
+    const el = document.createElement('div');
+    el.className = useCv ? 'review-item cv-auto' : 'review-item';
+    el.textContent = UX.t('Review #', 'Đánh giá #') + fmtInt(i + 1) + ' · ' + ((i % 5) + 1) + '/5';
+    return el;
+  }
+
+  function triggerReviews(isNodesBug = state.bugs.nodes) {
+    if (reviewsTriggered) return;
+    reviewsTriggered = true;
+    const total = 1000;
+    if (isNodesBug) {
+      const t0 = performance.now();
+      for (let i = 0; i < total; i++) {
+        reviewGridEl.appendChild(makeReviewNode(i, false));
+      }
+      // Force layout commit and top up calibrated synthetic load so the surge is clear on fast CPUs
+      void reviewGridEl.offsetHeight;
+      const spent = performance.now() - t0;
+      if (spent < 110) burnMs(110 - spent);
+      state.reviewCount = total;
+      $('#k-nodes').textContent = fmtInt(total);
+    } else {
+      let i = 0;
+      const batch = 40;
+      const step = () => {
+        const frag = document.createDocumentFragment();
+        const end = Math.min(i + batch, total);
+        for (; i < end; i++) frag.appendChild(makeReviewNode(i, true));
+        reviewGridEl.appendChild(frag);
+        state.reviewCount = i;
+        $('#k-nodes').textContent = fmtInt(i);
+        if (i < total) chunkRafId = requestAnimationFrame(step);
+        else chunkRafId = 0;
+      };
+      chunkRafId = requestAnimationFrame(step);
+    }
+  }
+
+  // Calibrated synthetic CPU load so Bugs 1, 3, and 4 visibly exceed budget even on fast machines
+  function burnMs(ms) {
+    if (ms <= 0) return 0;
+    const end = performance.now() + ms;
+    let acc = 0;
+    while (performance.now() < end) acc += Math.sqrt(acc + 1.5);
+    return acc;
+  }
+
+  function applyCardSizing(isThrash = state.bugs.thrash, heavyFrame = true) {
+    if (isThrash) {
+      const t0 = performance.now();
+      for (let i = 0; i < baseCards.length; i++) {
+        const c = baseCards[i];
+        c.style.minHeight = '';
+        const h = c.offsetHeight;
+        c.style.minHeight = Math.max(h, 44) + 'px';
+      }
+      if (heavyFrame) {
+        const spent = performance.now() - t0;
+        if (spent < 34) burnMs(34 - spent);
+      }
+    } else {
+      baseCards.forEach((c) => { c.style.minHeight = ''; });
+      const maxH = Math.max(...baseCards.map((c) => c.offsetHeight), 44);
+      for (let i = 0; i < baseCards.length; i++) {
+        baseCards[i].style.minHeight = maxH + 'px';
+      }
+    }
+  }
+
+  function stepBadgeMotion(dt = 16.67, isPosBug = activeRunSnap ? activeRunSnap.bugs.pos : state.bugs.pos) {
+    motionPhase += 0.14 * (dt / 16.67);
+    const dx = Math.round(Math.sin(motionPhase) * 14);
+    const dy = Math.round(Math.cos(motionPhase) * 8);
+    if (isPosBug) {
+      stagePill.style.transform = '';
+      stagePill.style.right = (14 + dx) + 'px';
+      stagePill.style.top = (52 + dy) + 'px';
+      void stagePill.offsetTop;
+    } else {
+      stagePill.style.right = '14px';
+      stagePill.style.top = '52px';
+      stagePill.style.transform = 'translate3d(' + (-dx) + 'px,' + dy + 'px,0)';
+    }
+  }
+
+  function stopTimers() {
+    if (intervalId) { clearInterval(intervalId); intervalId = 0; }
+    if (rafLoopId) { cancelAnimationFrame(rafLoopId); rafLoopId = 0; }
+    lastRafTs = 0;
+  }
+
+  function syncTimers() {
+    stopTimers();
+    const timerBug = activeRunSnap ? activeRunSnap.bugs.timer : state.bugs.timer;
+    if (!state.motionActive && !state.hiddenTab) return;
+    if (timerBug) {
+      // Simulate Chrome/Firefox ~1/s background-tab throttling when tab is hidden
+      const delay = state.hiddenTab && !state.motionActive ? 1000 : 16;
+      intervalId = setInterval(() => {
+        state.ticks++;
+        tickBadge.textContent = fmtInt(state.ticks);
+        if (state.hiddenTab || document.hidden) {
+          state.hiddenTicks++;
+          $('#k-hidden').textContent = fmtInt(state.hiddenTicks);
+          $('#k-hidden').className = 'so kpi-val bad';
+          if (state.lastResult && state.lastResult.timerBug === state.bugs.timer) {
+            state.lastResult.hiddenTested = true;
+            state.lastResult.hiddenTicks = state.hiddenTicks;
+            state.lastResult.pass = computePass(state.lastResult, state.lastResult, true, state.hiddenTicks);
+          }
+        }
+        if (state.motionActive && !state.hiddenTab) stepBadgeMotion(16);
+      }, delay);
+    } else {
+      const tick = (ts) => {
+        if (state.hiddenTab || document.hidden || !state.motionActive) {
+          rafLoopId = 0;
+          lastRafTs = 0;
+          return;
+        }
+        const dt = lastRafTs ? Math.min(ts - lastRafTs, 50) : 16.67;
+        lastRafTs = ts;
+        state.ticks++;
+        tickBadge.textContent = fmtInt(state.ticks);
+        stepBadgeMotion(dt);
+        rafLoopId = requestAnimationFrame(tick);
+      };
+      if (state.motionActive && !state.hiddenTab && !document.hidden) {
+        rafLoopId = requestAnimationFrame(tick);
+      }
+    }
+  }
+
+  function setControlsDisabled(disabled) {
+    for (const sel of ['#btn-run', '#btn-log', '#btn-broken', '#btn-fixed', '#btn-sw', '#btn-hide']) {
+      const el = $(sel);
+      if (el) el.disabled = disabled;
+    }
+    UX.$$('#bug-list .toggle-btn').forEach((b) => { b.disabled = disabled; });
+  }
+
+  function measureIdleCadence() {
+    const samples = [];
+    let prev = 0;
+    const step = (ts) => {
+      if (prev) samples.push(ts - prev);
+      prev = ts;
+      if (samples.length < 10) {
+        requestAnimationFrame(step);
+      } else {
+        samples.sort((a, b) => a - b);
+        const med = samples[Math.floor(samples.length / 2)];
+        if (med > 5 && med < 50) state.idleMs = med;
+      }
+    };
+    requestAnimationFrame(step);
+  }
+
+  function syncVisualState() {
+    stageHead.classList.toggle('xau-blur', state.bugs.blur);
+    if (!state.bugs.pos) {
+      stagePill.style.right = '14px';
+      stagePill.style.top = '52px';
+    }
+    if (!state.hiddenTab && state.hiddenTicks === 0) {
+      $('#k-hidden').className = 'so kpi-val good';
+    }
+    renderBugSwitches();
+    syncEnvButtons();
+    syncTimers();
+  }
+
+  function renderBugSwitches() {
+    const list = $('#bug-list');
+    list.textContent = '';
+    for (const b of BUGS) {
+      const on = state.bugs[b.id];
+      const row = document.createElement('div');
+      row.className = 'bug-row';
+      const info = document.createElement('div');
+      info.className = 'bug-info';
+      const name = document.createElement('span');
+      name.className = 'bug-name';
+      name.textContent = UX.t(b.en, b.vi);
+      const desc = document.createElement('span');
+      desc.className = 'bug-desc';
+      desc.textContent = UX.t(b.dEn, b.dVi);
+      info.append(name, desc);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'toggle-btn ' + (on ? 'is-bad' : 'is-good');
+      btn.setAttribute('role', 'switch');
+      btn.setAttribute('aria-checked', String(on));
+      btn.textContent = on ? UX.t('Broken', 'Đang lỗi') : UX.t('Fixed', 'Đã sửa');
+      btn.addEventListener('click', () => {
+        if (state.running) return;
+        state.bugs[b.id] = !state.bugs[b.id];
+        if (b.id === 'timer') {
+          state.hiddenTested = state.hiddenTab;
+          state.hiddenTicks = 0;
+          $('#k-hidden').textContent = fmtInt(0);
+          $('#k-hidden').className = 'so kpi-val ' + (state.hiddenTab && state.bugs.timer ? 'bad' : 'good');
+        }
+        syncVisualState();
+      });
+      if (state.running) btn.disabled = true;
+      row.append(info, btn);
+      list.appendChild(row);
+    }
+  }
+
+  function syncEnvButtons() {
+    const sw = $('#btn-sw');
+    sw.setAttribute('aria-pressed', String(state.swRender));
+    sw.textContent = state.swRender
+      ? UX.t('Software render: ON', 'Vẽ phần mềm: BẬT')
+      : UX.t('Software render: OFF', 'Vẽ phần mềm: TẮT');
+
+    const hd = $('#btn-hide');
+    hd.setAttribute('aria-pressed', String(state.hiddenTab));
+    hd.textContent = state.hiddenTab
+      ? UX.t('Tab hidden: ON', 'Giả ẩn tab: BẬT')
+      : UX.t('Simulate hidden tab', 'Giả lập ẩn tab');
+  }
+
+  function analyzeFrames(deltas, idleMs = state.idleMs) {
+    if (!deltas.length) return { pct: 0, max: 0, p95: 0, threshold: 25, slow: 0, count: 0 };
+    const sorted = [...deltas].sort((a, b) => a - b);
+    const pick = (q) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
+    const threshold = idleMs > 25 && idleMs < 36 ? idleMs * 1.5 : 25;
+    const slow = deltas.filter((v) => v > threshold).length;
+    return {
+      count: deltas.length,
+      slow,
+      pct: (slow / deltas.length) * 100,
+      p95: pick(0.95),
+      max: sorted[sorted.length - 1],
+      threshold,
+    };
+  }
+
+  function computePass(res, snap, hiddenTested, hiddenTicks) {
+    const limitPct = snap.sw ? 5 : 1;
+    const maxOk = res.max <= Math.max(res.threshold, 45);
+    const timerBug = snap.bugs ? snap.bugs.timer : snap.timerBug;
+    const posBug = snap.bugs ? snap.bugs.pos : snap.posBug;
+    const timerOk = !timerBug && (!hiddenTested || hiddenTicks === 0);
+    return res.pct < limitPct && maxOk && timerOk && !posBug;
+  }
+
+  function drawChart(deltas, threshold = 25) {
+    const cs = getComputedStyle(document.documentElement);
+    const bg = cs.getPropertyValue('--nen').trim();
+    const grid = cs.getPropertyValue('--ke').trim();
+    const ok = cs.getPropertyValue('--nhan').trim();
+    const warn = cs.getPropertyValue('--vang').trim();
+    const bad = cs.getPropertyValue('--canh').trim();
+    const txt = cs.getPropertyValue('--phu').trim();
+
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    const maxScale = Math.max(60, ...deltas, 40);
+    const yOf = (ms) => h - 10 - Math.min(ms, maxScale) / maxScale * (h - 22);
+
+    // 16.7 ms and threshold lines
+    ctx.strokeStyle = grid;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, yOf(16.7));
+    ctx.lineTo(w, yOf(16.7));
+    ctx.stroke();
+
+    ctx.strokeStyle = warn;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(0, yOf(threshold));
+    ctx.lineTo(w, yOf(threshold));
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    if (!deltas.length) {
+      ctx.fillStyle = txt;
+      ctx.font = '13px sans-serif';
+      ctx.fillText(UX.t('Click "Run scroll test" to record real frame times.', 'Bấm "Chạy đo cuộn" để ghi thời gian khung hình thật.'), 14, h / 2 + 4);
+      return;
+    }
+
+    const padX = 8;
+    const barW = Math.max(3, (w - padX * 2) / deltas.length - 2);
+    for (let i = 0; i < deltas.length; i++) {
+      const ms = deltas[i];
+      const y = yOf(ms);
+      const bh = Math.max(3, h - 10 - y);
+      const x = padX + i * ((w - padX * 2) / deltas.length);
+      ctx.fillStyle = ms > threshold ? bad : ms > 18 ? warn : ok;
+      ctx.fillRect(x, y, barW, bh);
+    }
+
+    ctx.fillStyle = txt;
+    ctx.font = '11px monospace';
+    ctx.fillText(fmt(threshold, 1) + ' ms', w - 58, Math.max(12, yOf(threshold) - 3));
+  }
+
+  function updateKpis(res) {
+    const kSlow = $('#k-slow');
+    const kMax = $('#k-max');
+    if (!res) {
+      kSlow.textContent = '—';
+      kMax.textContent = '—';
+      kSlow.className = 'so kpi-val';
+      kMax.className = 'so kpi-val';
+      $('#chart-meta').textContent = '';
+      return;
+    }
+    const limitPct = (res.sw ?? state.swRender) ? 5 : 1;
+    kSlow.textContent = fmt(res.pct, 1) + '%';
+    kMax.textContent = fmt(res.max, 1) + ' ms';
+    kSlow.className = 'so kpi-val ' + (res.pct < limitPct ? 'good' : res.pct < 12 ? 'warn' : 'bad');
+    kMax.className = 'so kpi-val ' + (res.max <= res.threshold ? 'good' : res.max < 50 ? 'warn' : 'bad');
+    $('#chart-meta').textContent = UX.t(
+      fmtInt(res.slow) + '/' + fmtInt(res.count) + ' slow · p95 ' + fmt(res.p95, 1) + ' ms',
+      fmtInt(res.slow) + '/' + fmtInt(res.count) + ' chậm · p95 ' + fmt(res.p95, 1) + ' ms'
+    );
+  }
+
+  stage.addEventListener('scroll', () => {
+    if (state.running) return;
+    manualScrollTick++;
+    if (stage.scrollTop > 160) triggerReviews(state.bugs.nodes);
+    if (state.bugs.thrash) applyCardSizing(true, manualScrollTick % 2 === 0);
+    if (state.bugs.blur && state.swRender && manualScrollTick % 3 === 0) burnMs(30);
+  });
+
+  function runScrollTest() {
+    if (state.running) return;
+    if (state.hiddenTab) {
+      state.hiddenTab = false;
+      syncEnvButtons();
+    }
+    const sum = activeBugSummary();
+    const runSnap = {
+      bugs: { ...state.bugs },
+      bugsEn: sum.en,
+      bugsVi: sum.vi,
+      bugCount: sum.count,
+      timerBug: state.bugs.timer,
+      posBug: state.bugs.pos,
+      blurBug: state.bugs.blur,
+      sw: state.swRender,
+    };
+    activeRunSnap = runSnap;
+    state.running = true;
+    state.motionActive = true;
+    state.frames = [];
+    resetReviews();
+    stage.scrollTop = 0;
+    setControlsDisabled(true);
+    $('#run-status').textContent = UX.t('Running a 1.6 s scroll sweep and measuring real frame deltas...', 'Đang chạy lượt cuộn 1,6 giây và đo khoảng cách từng khung thật...');
+    syncTimers();
+
+    const deltas = [];
+    const duration = 1600;
+    const start = performance.now();
+    let prev = start;
+    let frameIdx = 0;
+
+    function frame(now) {
+      const dt = now - prev;
+      prev = now;
+      if (now - start > 30) deltas.push(dt);
+      frameIdx++;
+      const t = Math.min(1, (now - start) / duration);
+      // Scroll down to 760px then back up to 80px
+      const targetY = t < 0.7 ? Math.round((t / 0.7) * 760) : Math.round(760 - ((t - 0.7) / 0.3) * 680);
+      stage.scrollTop = targetY;
+
+      if (stage.scrollTop > 160) triggerReviews(runSnap.bugs.nodes);
+      if (runSnap.bugs.thrash) applyCardSizing(true, frameIdx % 2 === 0);
+      if (runSnap.bugs.blur && runSnap.sw && frameIdx % 3 === 0) burnMs(30);
+
+      drawChart(deltas, state.idleMs > 25 && state.idleMs < 36 ? state.idleMs * 1.5 : 25);
+      if (t < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        state.running = false;
+        state.motionActive = false;
+        activeRunSnap = null;
+        stopTimers();
+        if (state.hiddenTab && state.bugs.timer) syncTimers();
+        setControlsDisabled(false);
+        state.frames = deltas;
+        const res = analyzeFrames(deltas, state.idleMs);
+        const limitPct = runSnap.sw ? 5 : 1;
+        const pass = computePass(res, runSnap, state.hiddenTested, state.hiddenTicks);
+        state.lastResult = {
+          ...res,
+          bugs: runSnap.bugs,
+          bugsEn: runSnap.bugsEn,
+          bugsVi: runSnap.bugsVi,
+          bugCount: runSnap.bugCount,
+          timerBug: runSnap.timerBug,
+          posBug: runSnap.posBug,
+          blurBug: runSnap.blurBug,
+          sw: runSnap.sw,
+          hiddenTested: state.hiddenTested,
+          hiddenTicks: state.hiddenTicks,
+          pass,
+        };
+        updateKpis(state.lastResult);
+        drawChart(deltas, res.threshold);
+
+        if (runSnap.bugCount === 0 && pass) {
+          state.cleanRunPassed = true;
+          updateLiveChallengeBadge();
+        }
+        const framesOk = res.pct < limitPct && res.max <= Math.max(res.threshold, 45);
+        if (pass && runSnap.blurBug && !runSnap.sw) {
+          $('#run-status').textContent = UX.t(
+            'Looks smooth on GPU desktop (' + fmt(res.pct, 1) + '% slow, max ' + fmt(res.max, 1) + ' ms), but Bug 1 (sticky blur) is still ON. Switch Software render ON to expose it.',
+            'Trên máy có GPU thấy mượt (' + fmt(res.pct, 1) + '% chậm, dài nhất ' + fmt(res.max, 1) + ' ms), nhưng Lỗi 1 (lớp mờ dính) vẫn bật. Bật Vẽ phần mềm để lộ lỗi.'
+          );
+        } else if (pass) {
+          $('#run-status').textContent = UX.t(
+            'Smooth pass: ' + fmt(res.pct, 1) + '% slow frames (limit < ' + fmtInt(limitPct) + '%), max ' + fmt(res.max, 1) + ' ms.',
+            'Đạt mượt: ' + fmt(res.pct, 1) + '% khung chậm (mốc < ' + fmtInt(limitPct) + '%), dài nhất ' + fmt(res.max, 1) + ' ms.'
+          );
+        } else if (framesOk && runSnap.timerBug) {
+          $('#run-status').textContent = UX.t(
+            'Not passing: scroll frames fit, but Bug 5 (setInterval) is still ON and keeps firing in hidden tabs.',
+            'Chưa đạt: khung cuộn lọt ngưỡng, nhưng Lỗi 5 (setInterval) vẫn bật và còn chạy khi ẩn tab.'
+          );
+        } else if (framesOk && runSnap.posBug) {
+          $('#run-status').textContent = UX.t(
+            'Not passing: frame times fit on this CPU, but Bug 2 (left/top) still triggers Layout + Paint every frame.',
+            'Chưa đạt: thời gian khung lọt trên máy này, nhưng Lỗi 2 (left/top) vẫn ép Layout + Paint mỗi khung.'
+          );
+        } else {
+          $('#run-status').textContent = UX.t(
+            'Stutter detected: ' + fmt(res.pct, 1) + '% slow frames (limit < ' + fmtInt(limitPct) + '%), max ' + fmt(res.max, 1) + ' ms. Fix bugs and re-test.',
+            'Phát hiện giật: ' + fmt(res.pct, 1) + '% khung chậm (mốc < ' + fmtInt(limitPct) + '%), dài nhất ' + fmt(res.max, 1) + ' ms. Tắt bớt lỗi rồi đo lại.'
+          );
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function activeBugSummary() {
+    const on = BUGS.filter((b) => state.bugs[b.id]).map((b) => b.id);
+    if (on.length === 5) return { en: 'All 5 bugs', vi: 'Đủ 5 lỗi', count: 5 };
+    if (on.length === 0) return { en: '0 bugs (all fixed)', vi: '0 lỗi (đã sửa hết)', count: 0 };
+    return { en: on.length + ' (' + on.join(', ') + ')', vi: on.length + ' (' + on.join(', ') + ')', count: on.length };
+  }
+
+  function renderLogs() {
+    const tbody = $('#log-body');
+    tbody.textContent = '';
+    if (!state.logs.length) {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 7;
+      td.className = 'phu';
+      td.textContent = UX.t('No runs logged yet. Run a scroll test and click "Log row to table".', 'Chưa có dòng nào. Hãy chạy đo cuộn rồi bấm "Ghi dòng vào bảng".');
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    } else {
+      state.logs.forEach((row, idx) => {
+        const tr = document.createElement('tr');
+        const cells = [
+          '#' + fmtInt(idx + 1),
+          UX.t(row.bugsEn, row.bugsVi),
+          row.sw ? UX.t('Software render', 'Vẽ phần mềm') : UX.t('GPU desktop', 'Máy có GPU'),
+          fmt(row.pct, 1) + '%',
+          fmt(row.max, 1) + ' ms',
+          row.hiddenTested ? fmtInt(row.hiddenTicks) : '—',
+        ];
+        cells.forEach((text) => {
+          const td = document.createElement('td');
+          td.textContent = text;
+          tr.appendChild(td);
+        });
+        const tdRes = document.createElement('td');
+        const span = document.createElement('span');
+        span.className = 'badge-tag ' + (row.pass ? 'badge-pass' : 'badge-fail');
+        span.textContent = row.pass ? UX.t('Pass', 'Đạt') : UX.t('Fail', 'Chưa đạt');
+        tdRes.appendChild(span);
+        tr.appendChild(tdRes);
+        tbody.appendChild(tr);
+      });
+    }
+    renderPrSummary();
+  }
+
+  function renderPrSummary() {
+    const el = $('#pr-summary');
+    if (state.logs.length < 2) {
+      el.textContent = UX.t(
+        'Log at least two runs under the same profile (baseline and after fixes) to generate an English PR summary.',
+        'Ghi ít nhất hai lượt đo cùng cấu hình (mốc đầu và sau khi sửa) để tự ghép câu tiếng Anh cho pull request.'
+      );
+      return;
+    }
+    const first = state.logs[0];
+    const last = state.logs[state.logs.length - 1];
+    if (first.sw !== last.sw) {
+      el.textContent = UX.t(
+        'First and latest rows use different profiles (GPU vs software render). Log baseline and fixed runs under the same profile.',
+        'Dòng đầu và dòng cuối đang khác cấu hình (GPU và vẽ phần mềm). Hãy ghi mốc đầu và bản sửa trên cùng một cấu hình.'
+      );
+      return;
+    }
+    const improved = (last.pct < first.pct || last.max < first.max) && last.pct <= first.pct && last.max <= first.max;
+    if (!(first.bugCount > last.bugCount && last.pass && improved)) {
+      el.textContent = UX.t(
+        'PR summary unlocks once the latest row fixes bugs from the first row, passes the budget, and reduces slow frames or max frame time.',
+        'Câu PR chỉ hiện khi dòng cuối đã sửa lỗi so với dòng đầu, đạt ngưỡng và giảm tỉ lệ khung chậm hoặc khung dài nhất.'
+      );
+      return;
+    }
+    const prof = last.sw ? 'software rendering' : 'desktop GPU';
+    const pct0 = first.pct.toFixed(1);
+    const max0 = first.max.toFixed(1);
+    const pct1 = last.pct.toFixed(1);
+    const max1 = last.max.toFixed(1);
+    const hiddenClause = last.hiddenTested
+      ? ', with ' + last.hiddenTicks + ' hidden-tab timer callbacks'
+      : '';
+    const metricClause = last.pct < first.pct
+      ? 'slow frames (> 25 ms) dropped from ' + pct0 + '% (max ' + max0 + ' ms) down to ' + pct1 + '% (max ' + max1 + ' ms)'
+      : 'max frame time dropped from ' + max0 + ' ms down to ' + max1 + ' ms (' + pct1 + '% slow > 25 ms)';
+    el.textContent =
+      'Measured under ' + prof + ' across a 1.6 s scroll sweep: ' +
+      metricClause + hiddenClause + ' after applying the fixes.';
+  }
+
+  // Diagnosis challenge (3 real scenarios)
+  const QUIZ = [
+    {
+      id: 'q1',
+      en: 'Case 1: Scrolling is 0% slow on a GPU laptop, but jumps to 28% frames > 25 ms under SwiftShader software rendering. Hiding the sticky top bar drops slow frames to 0.2%.',
+      vi: 'Tình huống 1: Cuộn đạt 0% khung chậm trên laptop có GPU, nhưng vọt lên 28% khung > 25 ms khi vẽ phần mềm SwiftShader. Giấu thanh đầu trang dính thì khung chậm tụt còn 0,2%.',
+      answer: 0,
+      opts: [
+        { en: 'Sticky backdrop-filter: blur(16px), replace with opaque fallback on software renderers', vi: 'Thanh dính dùng backdrop-filter: blur(16px), thay bằng nền đặc trên máy vẽ phần mềm' },
+        { en: 'setInterval(16), switch to requestAnimationFrame', vi: 'setInterval(16), chuyển sang requestAnimationFrame' },
+        { en: 'Animating left/top, switch to transform', vi: 'Động left/top, chuyển sang transform' },
+        { en: '1,000 DOM nodes on scroll, add content-visibility: auto', vi: 'Dựng 1.000 phần tử lúc cuộn, thêm content-visibility: auto' },
+      ],
+    },
+    {
+      id: 'q2',
+      en: 'Case 2: In DevTools Performance, a scroll handler shows a wall of 80 thin purple Layout slices marked "Forced reflow" inside a single loop.',
+      vi: 'Tình huống 2: Trong tab Performance, một hàm cuộn hiện bức tường 80 lát tím Layout mỏng kèm cảnh báo "Forced reflow" bên trong một vòng lặp.',
+      answer: 2,
+      opts: [
+        { en: 'Sticky blur, reduce blur radius to 8 px', vi: 'Lớp mờ dính, giảm bán kính blur xuống 8 px' },
+        { en: 'Unstoppable timer, listen to visibilitychange', vi: 'Bộ hẹn giờ không dừng, lắng nghe visibilitychange' },
+        { en: 'Interleaved DOM reads and writes, read all geometry first then write styles', vi: 'Đọc ghi DOM xen kẽ, đọc hết kích thước vào mảng trước rồi mới ghi kiểu' },
+        { en: 'Missing GPU layer, add will-change: transform to every card', vi: 'Thiếu lớp GPU, thêm will-change: transform cho mọi thẻ' },
+      ],
+    },
+    {
+      id: 'q3',
+      en: 'Case 3: Scrolling stays smooth at 16.7 ms until y = 300 px, where one frame freezes for 240 ms while the review section mounts, then returns to 16.7 ms.',
+      vi: 'Tình huống 3: Cuộn mượt ở 16,7 ms cho tới vị trí y = 300 px thì một khung đứng hình 240 ms lúc mục đánh giá gắn vào trang, sau đó mượt lại 16,7 ms.',
+      answer: 1,
+      opts: [
+        { en: 'Animating left/top, switch to opacity', vi: 'Động left/top, chuyển sang opacity' },
+        { en: 'Synchronous 1,000-node append mid-scroll, chunk with DocumentFragment or virtualise', vi: 'Gắn đồng bộ 1.000 nút giữa lúc cuộn, chia mẻ bằng DocumentFragment hoặc ảo hoá' },
+        { en: '30 Hz battery-saver screen, raise threshold to 50 ms', vi: 'Màn 30 Hz tiết kiệm pin, nâng ngưỡng lên 50 ms' },
+        { en: 'Sticky header, remove position: sticky', vi: 'Thanh đầu trang dính, bỏ position: sticky' },
+      ],
+    },
+  ];
+
+  function renderQuiz() {
+    const wrap = $('#quiz-list');
+    wrap.textContent = '';
+    for (const q of QUIZ) {
+      const box = document.createElement('div');
+      box.className = 'quiz-item';
+      const p = document.createElement('p');
+      p.className = 'quiz-clue';
+      p.textContent = UX.t(q.en, q.vi);
+      const opts = document.createElement('div');
+      opts.className = 'quiz-opts';
+      q.opts.forEach((o, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'quiz-opt';
+        b.setAttribute('aria-pressed', String(state.answers[q.id] === idx));
+        b.textContent = UX.t(o.en, o.vi);
+        b.addEventListener('click', () => {
+          state.answers[q.id] = idx;
+          renderQuiz();
+        });
+        opts.appendChild(b);
+      });
+      box.append(p, opts);
+      wrap.appendChild(box);
+    }
+    updateLiveChallengeBadge();
+  }
+
+  function updateLiveChallengeBadge() {
+    const el = $('#live-check');
+    el.textContent = state.cleanRunPassed
+      ? UX.t('Live repair check: passed (0 bugs active, < 5% slow).', 'Kiểm sửa trực tiếp: đã đạt (0 lỗi bật, < 5% khung chậm).')
+      : UX.t('Live repair check: fix all 5 bugs above and run a smooth scroll test.', 'Kiểm sửa trực tiếp: sửa hết 5 lỗi ở trên rồi chạy một lượt đo mượt.');
+  }
+
+  $('#btn-grade').addEventListener('click', () => {
+    let correct = 0;
+    for (const q of QUIZ) if (state.answers[q.id] === q.answer) correct++;
+    const total = QUIZ.length + 1;
+    const score = correct + (state.cleanRunPassed ? 1 : 0);
+    const out = $('#quiz-result');
+    out.hidden = false;
+    out.className = score === total ? 'ket' : score >= 2 ? 'ket luu-y' : 'ket hong';
+    out.textContent = score === total
+      ? UX.t(
+          'Score ' + fmtInt(score) + '/' + fmtInt(total) + ': every diagnosis is right and your live page passed the scroll budget.',
+          'Điểm ' + fmtInt(score) + '/' + fmtInt(total) + ': bắt đúng toàn bộ bệnh và trang mô phỏng của bạn đã đạt ngưỡng mượt.'
+        )
+      : UX.t(
+          'Score ' + fmtInt(score) + '/' + fmtInt(total) + ': ' + fmtInt(correct) + '/3 trace questions right' + (state.cleanRunPassed ? ', live repair passed.' : ', and remember to run a clean scroll test with all 5 bugs fixed.'),
+          'Điểm ' + fmtInt(score) + '/' + fmtInt(total) + ': đúng ' + fmtInt(correct) + '/3 câu đọc dấu vết' + (state.cleanRunPassed ? ', đã đạt lượt đo mượt.' : ', và nhớ tắt hết 5 lỗi rồi chạy một lượt đo cuộn ở trên.')
+        );
+  });
+
+  // Button wiring
+  $('#btn-run').addEventListener('click', runScrollTest);
+  $('#btn-log').addEventListener('click', () => {
+    if (state.running) return;
+    if (!state.lastResult) {
+      $('#run-status').textContent = UX.t('Run a scroll test first before logging a row.', 'Hãy chạy đo cuộn trước khi ghi một dòng vào bảng.');
+      return;
+    }
+    const r = state.lastResult;
+    state.logs.push({
+      bugsEn: r.bugsEn,
+      bugsVi: r.bugsVi,
+      bugCount: r.bugCount,
+      sw: r.sw,
+      pct: r.pct,
+      max: r.max,
+      hiddenTested: r.hiddenTested,
+      hiddenTicks: r.hiddenTicks,
+      pass: r.pass,
+    });
+    renderLogs();
+  });
+  $('#btn-broken').addEventListener('click', () => {
+    if (state.running) return;
+    for (const b of BUGS) state.bugs[b.id] = true;
+    state.hiddenTested = state.hiddenTab;
+    state.hiddenTicks = 0;
+    $('#k-hidden').textContent = fmtInt(0);
+    syncVisualState();
+  });
+  $('#btn-fixed').addEventListener('click', () => {
+    if (state.running) return;
+    for (const b of BUGS) state.bugs[b.id] = false;
+    state.hiddenTested = state.hiddenTab;
+    state.hiddenTicks = 0;
+    $('#k-hidden').textContent = fmtInt(0);
+    syncVisualState();
+  });
+  $('#btn-sw').addEventListener('click', () => {
+    if (state.running) return;
+    state.swRender = !state.swRender;
+    syncEnvButtons();
+  });
+  $('#btn-hide').addEventListener('click', () => {
+    if (state.running) return;
+    state.hiddenTab = !state.hiddenTab;
+    if (state.hiddenTab) {
+      state.hiddenTested = true;
+      state.hiddenTicks = 0;
+      $('#k-hidden').textContent = fmtInt(0);
+      $('#k-hidden').className = 'so kpi-val ' + (state.bugs.timer ? 'bad' : 'good');
+      if (state.lastResult && state.lastResult.timerBug === state.bugs.timer) {
+        state.lastResult.hiddenTested = true;
+        state.lastResult.hiddenTicks = 0;
+        state.lastResult.pass = computePass(state.lastResult, state.lastResult, true, 0);
+      }
+      syncTimers();
+      $('#run-status').textContent = state.bugs.timer
+        ? UX.t('Tab hidden simulated (~1 tick/s browser timer throttle): Hidden ticks still climb ~1/s because setInterval never pauses.', 'Đang giả lập ẩn tab (trình duyệt bóp timer còn ~1 lượt/giây): Lượt chạy lúc ẩn vẫn tăng khoảng 1 lần/giây vì setInterval không tự dừng.')
+        : UX.t('Tab hidden simulated: Hidden ticks stays at 0 because rAF pauses when hidden.', 'Đang giả lập ẩn tab: Lượt chạy lúc ẩn đứng yên ở 0 vì rAF tự dừng khi ẩn.');
+    } else {
+      syncTimers();
+    }
+    syncEnvButtons();
+  });
+  $('#btn-clear-log').addEventListener('click', () => {
+    state.logs = [];
+    renderLogs();
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (!state.bugs.timer) syncTimers();
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    drawChart(state.frames, state.lastResult ? state.lastResult.threshold : 25);
+  });
+
+  function renderAll() {
+    fillCardCopy();
+    syncVisualState();
+    updateKpis(state.lastResult);
+    drawChart(state.frames, state.lastResult ? state.lastResult.threshold : 25);
+    renderLogs();
+    renderQuiz();
+  }
+
+  UX.khiDoiTieng(renderAll);
+  measureIdleCadence();
+  renderAll();
+})();
+</script>
+</body></html>

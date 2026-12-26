@@ -1,0 +1,239 @@
+<span class="eyebrow">Chương 11 · Bài 11.2</span>
+<h2>Dựng thiết kế bằng React và Tailwind</h2>
+<p class="lead">Học xong bài này, bạn ánh xạ được component Figma sang prop React có kiểu và lớp Tailwind gọn gàng, nối token ngữ nghĩa vào biến CSS đạt WCAG AA cho nền sáng và tối, rồi kiểm lệch bằng chồng ảnh PNG 1x trước khi mở PR. Nhìn bằng mắt dễ sót lệch vài pixel, cộng dồn khiến trang dựng ra cứ sai sai.</p>
+
+<h3>Chiếc thẻ "giống thiết kế" mà nhìn vẫn lệch</h3>
+<p>Vừa xong <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-1-dev-mode">Bài 11.1</a>, bạn dựng thẻ khoá học rộng 360px theo cảm giác. Bạn chọn đệm <code>p-4</code>, khoảng cách <code>gap-2</code>, nút cao 36px (<code>h-9</code>) rồi chép thẳng <code>text-[#1d2320]</code> từ Dev Mode. Không có lỗi nào nên bạn đẩy code.</p>
+<p>Bình luận review ập tới ngay. Chữ chật, nút trên điện thoại quá nhỏ, thẻ ngắn hơn bản vẽ 38px và bật nền tối thì tiêu đề biến mất. Hãy thay đoán mò bằng vòng bốn bước:</p>
+
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Ánh xạ prop</span><span class="lz-d">Đổi Auto Layout sang Flex hoặc Grid, thuộc tính Figma sang prop TypeScript.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Nối token</span><span class="lz-d">Gắn màu, khoảng cách và bo góc vào biến CSS và lưới 4px.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Dựng trạng thái</span><span class="lz-d">Dựng đủ focus-visible, disabled, nền tối và xử lý chữ dài.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Chồng ảnh 1x</span><span class="lz-d">Phủ ảnh PNG 1x ở 390px và 1280px theo ngân sách sai số.</span></div>
+</div>
+
+<h3>Bước 1: ánh xạ component Figma sang component React</h3>
+<p>Trước khi viết lớp Tailwind, hãy đọc component Figma như đọc interface TypeScript. Hợp đồng prop (bộ tên và kiểu prop) giống phiếu đặt hàng giữa kiến trúc sư và xưởng mộc: bản vẽ ghi <code>Variant</code> và <code>Show Badge</code> thì React dùng đúng <code>variant</code> và <code>showBadge</code> thay vì tự đặt tên khác. Ôn nhanh tại <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-3-component">Component Figma</a>, <a href="/courses/react/learn?lessonSlug=rx-1-2-props">Props React</a> và <a href="/courses/tailwind-css/learn?lessonSlug=tw-4-4-bien-the-cva">Biến thể Tailwind</a>.</p>
+
+<table>
+<thead><tr><th>Figma</th><th>React và Tailwind</th><th>Quy tắc</th></tr></thead>
+<tbody>
+<tr><td>Auto Layout (xếp phần tử theo hàng hoặc cột)</td><td><code>flex flex-col</code> hoặc <code>flex-row</code> cùng <code>gap-*</code></td><td>Đặt <code>gap-*</code> ở phần tử cha, không rải margin lên con.</td></tr>
+<tr><td>Hug, Fill, Fixed (co theo nội dung, giãn kín cha, cố định cỡ)</td><td><code>w-fit</code> (Hug), <code>flex-1</code> trục chính hay <code>self-stretch</code>/<code>w-full</code> trục phụ (Fill), <code>w-90</code> (Fixed)</td><td>Với thẻ Fixed, dùng bề rộng co giãn có trần <code>w-full max-w-90</code> để không tràn màn 390px. Tailwind v4 dùng <code>max-w-90</code> (360px), v3 viết <code>max-w-[360px]</code>.</td></tr>
+<tr><td>Variant (biến thể)</td><td>Prop kiểu union kèm bảng tra lớp tĩnh</td><td>Viết đủ chuỗi lớp tĩnh để Tailwind biên dịch.</td></tr>
+<tr><td>Boolean và Text</td><td><code>showBadge?: boolean</code> và <code>string</code></td><td>Không khoá chiều cao chữ, để chữ tự xuống dòng.</td></tr>
+<tr><td>Instance swap (khe thay component con như icon)</td><td><code>icon?: ReactNode</code></td><td>Cố định khung icon bằng <code>size-5 shrink-0</code>.</td></tr>
+</tbody>
+</table>
+
+<pre><code class="language-tsx">// Trước: ghép lớp động mất màu + đoán chiều cao 36px
+const BadBtn = ({ color, label }: { color: string; label: string }) =&gt; (
+  &lt;button className={`bg-${color}-700 px-3 py-1.5 rounded text-white`}&gt;{label}&lt;/button&gt;
+);
+// Sau: biến thể khớp Figma, nút 44px (min-h-11), có vòng focus
+type Variant = 'primary' | 'secondary';
+const STYLES: Record&lt;Variant, string&gt; = { primary: 'bg-[var(--accent)] text-[var(--accent-ink)] border-transparent', secondary: 'bg-[var(--surface)] text-[var(--ink)] border-[var(--border)]' };
+export function ActionButton({ variant = 'primary', label, disabled, onClick }: { variant?: Variant; label: string; disabled?: boolean; onClick?: () =&gt; void }) {
+  return (
+    &lt;button type="button" disabled={disabled} onClick={onClick} className={`inline-flex min-h-11 items-center rounded-lg border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-[var(--accent)] disabled:opacity-50 ${STYLES[variant]}`}&gt;{label}&lt;/button&gt;
+  );
+}</code></pre>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 1: ghép chuỗi lớp Tailwind động và chép position: absolute từ Dev Mode.</strong> Kiểu viết <code>bg-${color}-700</code> mất màu lúc build (<a href="/courses/tailwind-css/learn?lessonSlug=tw-10-5-ai">Lớp động</a>). Chép <code>position: absolute; top: 88px</code> làm chữ đè lên nhau khi xuống dòng. Rà diff tìm lớp ghép động như <code>bg-${...}</code> và <code>absolute</code> thừa, thay bằng bảng tra chuỗi lớp tĩnh cùng Flex hoặc Grid.</p></div>
+
+<h3>Bước 2: đưa token Figma vào biến CSS và Tailwind</h3>
+<p>Cấu trúc token đã có ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Token thiết kế</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code">Đồng bộ Figma sang CSS</a> và <a href="/courses/tailwind-css/learn?lessonSlug=tw-6-1-mot-lop">Một lớp cho cả hai theme</a>. Biến CSS ngữ nghĩa giống nhãn cầu dao ghi tên phòng ("bếp", "hành lang") thay vì màu dây: khi sang nền tối, chỉ cần đổi giá trị của <code>--surface</code> và <code>--ink</code> ở một chỗ mà không sửa JSX. Khi code, giữ hai quy tắc:</p>
+<ul>
+  <li><strong>Lưới khoảng cách 4px:</strong> Lưới này giống lát sàn bằng một cỡ gạch 4px, đúng bằng nấc 1 Tailwind (<a href="/courses/tailwind-css/learn?lessonSlug=tw-1-1-nhan-bon">Số nhân 4px</a>). Nhờ vậy, <code>p-6</code> bằng 24px, <code>gap-3</code> bằng 12px và <code>min-h-11</code> bằng 44px. Gặp số lệch lưới như 13px trong Figma, quy về 12px (<code>gap-3</code>) rồi nhắn designer xác nhận.</li>
+  <li><strong>Tương phản và vùng bấm:</strong> WCAG 2.2 mục 1.4.3 (AA) đòi <strong>4,5:1</strong> trở lên so với nền cho chữ thường và từ <strong>3:1</strong> cho chữ lớn (từ 24px thường hoặc 18,66px đậm). Mục 1.4.11 đòi <strong>3:1</strong> so với màu kế cận cho chi tiết hình ảnh cần thiết để nhận ra điều khiển hoặc trạng thái như vòng focus hay viền ô nhập, không bắt buộc viền trang trí. Mục 2.5.8 đặt sàn vùng bấm tối thiểu 24x24px. Trên điện thoại, giữ nút từ <strong>44x44px</strong> (<code>min-h-11</code>) sẽ bấm êm hơn (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Vùng bấm A11y</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-1-tuong-phan">Soát tương phản</a>).</li>
+</ul>
+
+<pre><code class="language-css">/* Trước: mã hex cứng và gap 13px lệch lưới từ Dev Mode */
+.card-bad { background: #ffffff; color: #1d2320; padding: 16px; gap: 13px; border-radius: 8px; }
+
+/* Sau: biến CSS ngữ nghĩa cho nền sáng và nền tối */
+:root { --surface: #ffffff; --ink: #1d2320; --muted: #59625d; --accent: #0f6e56; --accent-ink: #ffffff; --border: #dcdcd3; }
+[data-theme="dark"] { --surface: #1c2225; --ink: #e9ecea; --muted: #a5afa9; --accent: #6fd0ae; --accent-ink: #14181a; --border: #333c3f; }</code></pre>
+
+<p>Đo theo công thức độ sáng tương đối WCAG 2.2, chữ tối dán cứng trên nền tối tụt về <strong>1,01:1</strong>, còn chữ phụ dán cứng chỉ 2,55:1 nên đều trượt AA. Biến ngữ nghĩa đạt AA ở hai nền mà JSX không rẽ nhánh theme: <code>--ink</code> đạt 15,99:1 nền sáng và 13,53:1 nền tối. Nút nền tối đổi chữ sang <code>#14181a</code> trên <code>#6fd0ae</code>, đạt 9,62:1 so với 6,20:1 ở nền sáng (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">Dark mode</a>).</p>
+
+<p><strong>Thử làm sai xem sao:</strong> Trong mô phỏng bên dưới, chọn "Mã màu cứng (#1d2320)" ở mục Cách gắn màu rồi đổi Nền xem thử sang Tối. Tiêu đề sẽ chìm gần như mất hút ở mức 1,01:1. Sau đó đổi sang "Token CSS ngữ nghĩa" để chữ sáng bật lại ngay.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 2: dán mã hex và ngoặc vuông pixel từ Dev Mode.</strong> Lớp như <code>text-[#59625d]</code> và <code>p-[15px]</code> phá nền tối lẫn lưới 4px. Trước khi commit, tìm <code>\[#</code> và <code>\[[0-9]+px\]</code> trong diff để đổi sang biến ngữ nghĩa hoặc nấc chuẩn Tailwind. Ở v4, trần 360px là <code>max-w-90</code>, còn v3 chỉ mở ngoại lệ cho trần bề rộng khung như <code>max-w-[360px]</code>.</p></div>
+
+<h3>Bước 3: kiểm lệch bằng chồng ảnh 1x</h3>
+<p>Liếc qua lại hai màn hình dễ sót lệch vài pixel. Kỹ thuật <strong>chồng ảnh PNG 1x (pixel overlay)</strong> giống đặt giấy can mờ lên bản vẽ: phủ ảnh xuất từ Figma lên thẻ thật thì mọi mép lệch lộ ngay trong một phút.</p>
+<ol>
+  <li>Xuất thẻ (hoặc cả trang) từ Figma ở mức <code>1x</code> cho hai bề rộng <strong>390px</strong> và <strong>1280px</strong>, lưu vào <code>public/</code> thành <code>spec-card-390.png</code> và <code>spec-card-1280.png</code>.</li>
+  <li>Đặt DevTools Device Toolbar đúng bề rộng đó ở mức phóng 100%, rồi phủ ảnh khớp toạ độ thẻ bằng <code>position: absolute</code>, <code>pointer-events: none</code> và <code>opacity: 0.45</code> (hoặc <code>mix-blend-mode: difference</code>).</li>
+  <li>Đối chiếu từng khác biệt theo bảng ngân sách sai số bên dưới.</li>
+</ol>
+
+<pre><code class="language-js">// Lưu PNG 1x vào public/ (đổi sang /spec-card-390.png ở 390px), Alt+O bật tắt
+// Xuất cả trang thì đặt top: '0', left: '0'
+(() =&gt; {
+  document.getElementById('__ov')?.remove();
+  const r = document.querySelector('article').getBoundingClientRect();
+  const img = Object.assign(document.createElement('img'), { id: '__ov', src: '/spec-card-1280.png' });
+  Object.assign(img.style, { position: 'absolute', top: `${r.top + scrollY}px`, left: `${r.left + scrollX}px`, zIndex: '99999', pointerEvents: 'none', opacity: '0.45' });
+  document.body.append(img);
+  addEventListener('keydown', (e) =&gt; { if (e.altKey &amp;&amp; e.code === 'KeyO') img.hidden = !img.hidden; });
+})();</code></pre>
+
+<p>Tính cả 2px viền trên dưới và 4px lề trên chân thẻ, bản chuẩn cao 232px còn bản đoán mò cao 194px. Bốn lỗi dọc (đệm, khoảng cách, phần thân, nút) làm hụt 40px trong khi tiêu đề bù 2px nên thiếu <strong>38px</strong>, cộng một lỗi bo góc 4px. Nối token và soi chồng ảnh xong, sai số cấu trúc về 0px tại đúng 232px.</p>
+<p>Ngân sách sai số giống thước thợ mộc: khớp khung phải khít 0px, còn đường chân chữ giữa các hệ điều hành lệch 1 đến 2px là bình thường. Dùng bảng này để quyết định khi nào bám bản vẽ hay ưu tiên trình duyệt:</p>
+
+<table>
+<thead><tr><th>Điểm lệch</th><th>Ngưỡng</th><th>Cách xử lý</th></tr></thead>
+<tbody>
+<tr><td>Đệm trong, khoảng cách, căn lề, bo góc</td><td>0px</td><td>Sửa theo đúng nấc token trên lưới 4px.</td></tr>
+<tr><td>Đường chân chữ giữa các hệ điều hành</td><td>1 đến 2px</td><td>Chấp nhận nếu font, cỡ, độ đậm và line-height khớp.</td></tr>
+<tr><td>Khoảng cách hay nút lệch từ 4px trở lên</td><td>Lỗi (từ 4px)</td><td>Sửa trước khi mở PR, soát nấc Tailwind và <code>box-sizing</code>.</td></tr>
+<tr><td>Tiêu đề dài hoặc thiếu ảnh</td><td>Co giãn</td><td>Để thẻ tự nở dọc, không cắt hay khoá chiều cao.</td></tr>
+<tr><td>Tương phản dưới 4,5:1 hay nút cao dưới 44px</td><td>A11y thắng</td><td>Sửa trong code rồi gửi số đo cho designer.</td></tr>
+<tr><td>Frame tĩnh trong Figma thiếu vòng focus</td><td>Giữ lại</td><td>Luôn giữ <code>focus-visible</code> (<a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">A11y</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-4-focus">Vòng focus</a>).</td></tr>
+</tbody>
+</table>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 3: khoá chiều cao cố định để khớp ảnh chồng.</strong> Lớp <code>h-[232px] overflow-hidden</code> khớp chữ mẫu ngắn, nhưng gặp tiêu đề hai dòng hoặc phóng chữ 125% sẽ cắt ngang nút bấm. Luôn thử chữ dài gấp đôi trước khi mở PR và dựng chiều cao bằng <code>padding</code>, <code>gap</code> và <code>min-h-*</code>.</p></div>
+
+<h3>Mô phỏng tương tác: soi lệch và sửa thẻ dựng hỏng</h3>
+<div class="link-card codelab"><span class="lc-ico">🎛️</span><span class="lc-body"><span class="lc-title"><a href="/tai-lieu/uxui/uxui-11-2-dung-lai.html?lang=vi">Mở trang mô phỏng ánh xạ React + Tailwind và chồng ảnh 1x</a></span><span class="lc-sub">Đo lệch pixel trực tiếp, tương phản WCAG sáng tối, JSX sinh tự động và thử thách QA 5 mục.</span></span></div>
+<ol>
+<li><strong>Bật Chồng mờ trên "Bản dựng lệch":</strong> Xem đệm 12px và nút 32px làm hụt chiều cao thẻ ra sao.</li>
+<li><strong>Đổi Nền xem thử sang Tối khi chọn "Mã màu cứng (#1d2320)":</strong> Xem tương phản tụt về 1,01:1 rồi đổi sang "Token CSS ngữ nghĩa".</li>
+<li><strong>Thử Variant và tiêu đề thật dài:</strong> Kiểm tra lớp Tailwind sinh ra vẫn gọn và không khoá chiều cao.</li>
+<li><strong>Vượt thử thách QA 5 mục:</strong> Bấm "Đặt lại thẻ hỏng", chỉnh đủ thông số rồi bấm "Chấm bài".</li>
+</ol>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành trên máy (30 phút): dựng lại thẻ Figma và soi chồng ảnh</strong></p>
+<p>Xong bài này, bạn có thẻ <code>CourseCard</code> khớp ảnh chồng Figma 1x ở 390px và 1280px, đọc rõ hai nền và tự giãn khi tiêu đề dài.</p>
+<ol>
+<li>Ở dự án Vite + React + Tailwind (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-0-1-cai-dat">Bài 0.1</a>), khai báo sáu biến màu Bước 2 (<code>--surface</code>, <code>--ink</code>, <code>--muted</code>, <code>--accent</code>, <code>--accent-ink</code>, <code>--border</code>) cho <code>:root</code> và <code>[data-theme="dark"]</code>, kèm nút đổi nền trong <code>App.tsx</code>.</li>
+<li>Viết <code>CourseCard.tsx</code> với prop khớp Figma (<code>variant</code>, <code>disabled</code>, <code>showBadge</code>, <code>title</code>, <code>description</code>, <code>price</code>, <code>onAction</code>), điền <code>___</code> theo đặc tả (rộng tối đa 360px, đệm 24px, khoảng cách 12px, bo góc 12px, line-height tiêu đề 1,3, nút cao 44px) để thẻ co giãn, đúng lưới 4px, đủ focus và disabled.</li>
+<li>Xuất PNG 1x thẻ Figma (từ Bài 11.1 hay chụp 1x thẻ "Bản chuẩn Figma") vào <code>public/spec-card-390.png</code> và <code>public/spec-card-1280.png</code>, phủ ảnh độ mờ 45% ở 390px và 1280px (zoom 100%) rồi sửa mọi chỗ lệch từ 4px trở lên.</li>
+<li>Chạy đoạn lệnh Console dưới để kiểm tra tràn ngang và chiều cao nút, soát tương phản qua DevTools hay CSS Overview, rồi thử một tiêu đề 65 ký tự và bảo đảm chữ không bị cắt.</li>
+</ol>
+<pre><code class="language-tsx">type Variant = 'primary' | 'secondary';
+const STYLES: Record&lt;Variant, string&gt; = { primary: '___', secondary: '___' };
+type Props = { variant?: Variant; disabled?: boolean; showBadge?: boolean; title: string; description: string; price: string; onAction?: () =&gt; void };
+export function CourseCard({ variant = 'primary', disabled, showBadge = true, title, description, price, onAction }: Props) {
+  return (
+    &lt;article className="flex flex-col border bg-[var(--surface)] text-[var(--ink)] border-[var(--border)] ___"&gt;
+      {showBadge &amp;&amp; &lt;span className="self-start inline-flex items-center rounded-full min-h-6 px-3 text-xs font-semibold text-[var(--accent)]"&gt;Chương 11&lt;/span&gt;}
+      &lt;h3 className="text-xl font-semibold ___"&gt;{title}&lt;/h3&gt;
+      &lt;p className="text-base leading-normal text-[var(--muted)]"&gt;{description}&lt;/p&gt;
+      &lt;div className="mt-1 flex flex-wrap items-center justify-between gap-3"&gt;
+        &lt;span className="text-lg font-semibold"&gt;{price}&lt;/span&gt;
+        &lt;button type="button" disabled={disabled} onClick={onAction} className={`inline-flex items-center rounded-lg border px-4 text-sm font-semibold ___ ${STYLES[variant]}`}&gt;{disabled ? 'Đã đăng ký' : 'Đăng ký ngay'}&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+  );
+}</code></pre>
+<pre><code class="language-js">// Đo trong Console sau khi dựng
+const b = document.querySelector('article button');
+console.log({ khongTran: document.documentElement.scrollWidth &lt;= innerWidth, caoNut: b ? Math.round(b.getBoundingClientRect().height) : null });</code></pre>
+<p><strong>Đạt khi:</strong> ảnh chồng 1x lệch cấu trúc 0px (đường chân chữ tối đa 2px), không còn mã hex hay ngoặc vuông pixel cho khoảng cách, hai nền đạt WCAG 1.4.3 AA (từ 4,5:1). Ở 390px, Console báo <code>khongTran: true</code> và <code>caoNut</code> từ 44 trở lên; tiêu đề 65 ký tự xuống dòng gọn.</p>
+</div>
+
+<details><summary>Nấc 1: hỏi ngược</summary>
+<p>Nếu khung thẻ khoá bề rộng cố định thì màn hình hẹp sẽ ra sao? Nhóm biến CSS ngữ nghĩa nào lo nền, chữ, viền cho hai biến thể nút để đổi theme không sửa JSX? Khi bấm Tab hay chạm trên điện thoại, nút cần trạng thái và chiều cao theo quy tắc nào?</p>
+</details>
+
+<details><summary>Nấc 2: chỉ hướng</summary>
+<p>Cho khung thẻ giãn hết cha nhưng đặt trần bề rộng chuẩn, chọn đệm, khoảng cách và bo góc theo lưới 4px. Trong bảng tra tĩnh, gán từng biến thể nút tới đúng nhóm biến ngữ nghĩa thay mã hex. Chỉnh chiều cao dòng tiêu đề khớp đặc tả, thêm cho nút chiều cao tối thiểu dễ bấm bằng ngón tay, vòng focus và độ mờ khi khoá.</p>
+</details>
+
+<details><summary>Nấc 3: chỉ dòng</summary>
+<ul>
+<li><code>STYLES.primary</code>: <code>bg-[var(--accent)] text-[var(--accent-ink)] border-transparent</code></li>
+<li><code>STYLES.secondary</code>: <code>bg-[var(--surface)] text-[var(--ink)] border-[var(--border)]</code></li>
+<li><code>&lt;article&gt;</code>: <code>w-full max-w-90 p-6 gap-3 rounded-xl</code> (v3: <code>max-w-[360px]</code>)</li>
+<li><code>&lt;h3&gt;</code>: <code>leading-[1.3]</code> và <code>&lt;button&gt;</code>: <code>min-h-11 focus-visible:outline-2 focus-visible:outline-[var(--accent)] disabled:opacity-50</code></li>
+</ul>
+<p>Nút đổi nền tối: giữ state <code>dark</code> bằng <code>useState(false)</code> trong <code>App.tsx</code>, khi bấm gọi <code>setDark(!dark)</code> cùng <code>document.documentElement.dataset.theme = !dark ? 'dark' : ''</code>, và gắn <code>bg-[var(--surface)] text-[var(--ink)]</code> cho vùng bọc ngoài lẫn nút đổi nền.</p>
+</details>
+
+<details><summary>Mở khi đã thử: bài làm mẫu</summary>
+<pre><code class="language-tsx">import { useState } from 'react';
+type Variant = 'primary' | 'secondary';
+const STYLES: Record&lt;Variant, string&gt; = { primary: 'bg-[var(--accent)] text-[var(--accent-ink)] border-transparent', secondary: 'bg-[var(--surface)] text-[var(--ink)] border-[var(--border)]' };
+type Props = { variant?: Variant; disabled?: boolean; showBadge?: boolean; title: string; description: string; price: string; onAction?: () =&gt; void };
+export function CourseCard({ variant = 'primary', disabled, showBadge = true, title, description, price, onAction }: Props) {
+  return (
+    &lt;article className="flex flex-col w-full max-w-90 p-6 gap-3 rounded-xl border bg-[var(--surface)] text-[var(--ink)] border-[var(--border)]"&gt;
+      {showBadge &amp;&amp; &lt;span className="self-start inline-flex items-center rounded-full min-h-6 px-3 text-xs font-semibold text-[var(--accent)]"&gt;Chương 11&lt;/span&gt;}
+      &lt;h3 className="text-xl leading-[1.3] font-semibold"&gt;{title}&lt;/h3&gt;
+      &lt;p className="text-base leading-normal text-[var(--muted)]"&gt;{description}&lt;/p&gt;
+      &lt;div className="mt-1 flex flex-wrap items-center justify-between gap-3"&gt;
+        &lt;span className="text-lg font-semibold"&gt;{price}&lt;/span&gt;
+        &lt;button type="button" disabled={disabled} onClick={onAction} className={`inline-flex min-h-11 items-center rounded-lg border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-[var(--accent)] disabled:opacity-50 ${STYLES[variant]}`}&gt;{disabled ? 'Đã đăng ký' : 'Đăng ký ngay'}&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+  );
+}
+export default function App() {
+  const [dark, setDark] = useState(false);
+  const [done, setDone] = useState(false);
+  const flip = () =&gt; { const n = !dark; setDark(n); document.documentElement.dataset.theme = n ? 'dark' : ''; };
+  return (
+    &lt;main className="min-h-screen bg-[var(--surface)] text-[var(--ink)] p-3 flex flex-col gap-4 items-start"&gt;
+      &lt;button type="button" onClick={flip} className="min-h-11 px-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"&gt;{dark ? 'Nền sáng' : 'Nền tối'}&lt;/button&gt;
+      &lt;CourseCard title="Dựng thiết kế React + Tailwind" description="Ánh xạ prop gọn gàng, nối token màu và kiểm lệch bằng chồng ảnh 1x." price="1.190.000 VND" disabled={done} onAction={() =&gt; setDone(true)} /&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+<p>Bài mẫu dùng biến CSS Bước 2, hai nút chạy thật và thẻ tự giãn khi tiêu đề dài.</p>
+</details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Tỉ lệ tương phản WCAG 2.2 và kiểm tra lưới 4px (<code>node chay/1-vi.mjs</code>):</p>
+<div class="out">Chữ cứng trên nền tối         1,01:1  không đạt AA
+Chữ phụ cứng trên nền tối     2,55:1  không đạt AA
+Biến --ink (nền sáng)        15,99:1  đạt AA
+Biến --ink (nền tối)         13,53:1  đạt AA
+Nút --accent (nền sáng)       6,20:1  đạt AA
+Nút --accent (nền tối)        9,62:1  đạt AA
+Đệm trong      24px  đúng lưới 4px (p-6)
+Khoảng cách    13px  quy về 12px (gap-3)
+Chiều cao nút  44px  đúng lưới 4px (min-h-11)</div>
+<p>So sánh tổng chiều cao giữa bản đoán mò và bản chuẩn 232px (<code>node chay/2-vi.mjs</code>):</p>
+<div class="out">Trước khi soi (đoán bằng mắt): đệm 16px, khoảng cách 8px, nút 36px, bo góc 8px
+  Tổng cao 194px so với chuẩn 232px (-38px), số lỗi từ 4px trở lên: 5 (đệm, khoảng cách, thân thẻ, nút, bo góc)
+Sau khi soi chồng ảnh: đệm 24px, khoảng cách 12px, nút 44px, bo góc 12px
+  Tổng cao 232px so với chuẩn 232px (0px), số lỗi từ 4px trở lên: 0 (không có)</div>
+</details>
+
+<h3>Đi làm: câu designer, reviewer và người phỏng vấn hay hỏi</h3>
+<ul>
+<li><strong>Designer: "Sao dòng tiêu đề trên Chrome nằm lệch 1px so với ảnh chồng Figma?"</strong><br>Trả lời tốt: "Font, cỡ, độ đậm, line-height khớp token, hộp dòng 26px và padding, gap lệch 0px trên ảnh chồng 1x. Độ lệch 1px ở đường chân chữ do bộ vẽ chữ hệ điều hành, trong ngưỡng 2px. Nếu hộp dòng cao thêm, mình kiểm tra line-height, font dự phòng hay chữ xuống dòng."</li>
+<li><strong>Reviewer: "Sao không dùng <code>text-[#1d2320]</code> thay cho biến CSS?"</strong><br>Trả lời tốt: "Tương phản mã hex cứng tụt về 1,01:1 trên nền tối. Biến ngữ nghĩa giúp một bộ lớp chạy đúng ở hai nền và gom chỗ đổi màu về một tệp."</li>
+<li><strong>Người phỏng vấn: "Làm sao tránh sửa giao diện qua lại năm vòng với designer?"</strong><br>Trả lời tốt: "Mình ánh xạ prop Figma sang TypeScript trước, quy khoảng cách về lưới 4px, thử nền tối và chữ dài, rồi chồng ảnh PNG 1x ở 390px và 1280px trước khi mở PR."</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng trong mô tả PR khi đi làm:</strong> <em>"Verified against the 1x Figma overlay at 390px and 1280px (0px structural drift). The only intentional tweaks are a 44px button target and WCAG AA muted contrast."</em></p>
+
+<h3>🗂 Thuật ngữ (EN - VI)</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">design handoff</span><span class="v">Bàn giao thiết kế: chuyển đặc tả, token và trạng thái từ Figma sang code thật.</span></div>
+<div class="kv"><span class="k">prop contract</span><span class="v">Hợp đồng prop: kiểu TypeScript phản ánh biến thể, cờ boolean, chuỗi chữ và khe thay component.</span></div>
+<div class="kv"><span class="k">Hug / Fill / Fixed</span><span class="v">Chế độ kích thước Auto Layout: Hug co theo nội dung (w-fit), Fill giãn đầy cha (flex-1 trục chính, w-full hay self-stretch trục phụ), Fixed khoá cỡ (w-90, hoặc co giãn có trần w-full max-w-90).</span></div>
+<div class="kv"><span class="k">semantic token</span><span class="v">Token ngữ nghĩa: biến CSS như --surface, --ink tự đổi theo nền sáng và tối.</span></div>
+<div class="kv"><span class="k">4px spacing grid</span><span class="v">Lưới khoảng cách 4px: mọi khoảng cách và đệm đều là bội số của 4px (nấc 1 Tailwind bằng 4px).</span></div>
+<div class="kv"><span class="k">1x PNG overlay</span><span class="v">Chồng ảnh 1x: phủ ảnh PNG xuất từ Figma lên trang thật để đo độ lệch.</span></div>
+<div class="kv"><span class="k">tolerance budget</span><span class="v">Ngân sách sai số: cấu trúc 0px, đường chân chữ tối đa 2px, lệch từ 4px trở lên tính là lỗi.</span></div>
+</div>
+
+<h3>📌 Tóm tắt và nguồn tham khảo</h3>
+<ul>
+<li>Ánh xạ thuộc tính Figma sang prop TypeScript và bảng tra lớp Tailwind tĩnh.</li>
+<li>Nối biến CSS ngữ nghĩa đạt WCAG 1.4.3 AA (từ 4,5:1) cho nền sáng và tối thay vì dán mã hex.</li>
+<li>Quy khoảng cách về lưới 4px, giữ nút cao từ 44px trở lên (<code>min-h-11</code>) và soi chồng ảnh 1x ở 390px lẫn 1280px.</li>
+</ul>
+<ul>
+<li><strong>React</strong> (<code>react.dev</code>), <strong>Tailwind CSS</strong> (<code>tailwindcss.com</code>), <strong>Figma Help</strong> (<code>help.figma.com</code>), <strong>MDN</strong> (<code>developer.mozilla.org</code>), <strong>W3C WCAG 2.2</strong> (<code>w3.org</code>: 1.4.3, 1.4.11, 2.5.8).</li>
+</ul>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-1-dev-mode"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Bài 11.1: Figma Dev Mode và đặc tả</span><span class="lc-sub">Đọc token, khoảng cách và trạng thái trước khi code</span></span><span class="lc-cta">Mở bài</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-3-ai-thiet-ke"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Bài 11.3: Công cụ AI trong thiết kế</span><span class="lc-sub">Vì sao giao diện AI sinh ra vẫn cần mắt người duyệt</span></span><span class="lc-cta">Mở bài</span></a>

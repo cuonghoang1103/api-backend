@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11.2 — Dựng thiết kế bằng React + Tailwind</title>
+<meta name="tieu-de-en" content="11.2 — Building the design in React + Tailwind">
+<meta name="tieu-de-vi" content="11.2 — Dựng thiết kế bằng React + Tailwind">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .intro { margin: 0 0 var(--s4); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); align-items: center; justify-content: space-between; padding-bottom: var(--s4); margin-bottom: var(--s4); border-bottom: 1px solid var(--ke); }
+  .btn-group { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+  .btn-group-label { font-size: var(--c1); color: var(--phu); margin-right: var(--s1); font-weight: 500; }
+  .workspace { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
+  @media (max-width: 860px) { .workspace { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Preview stage: flat canvas, no nested bordered card clutter */
+  .stage-wrap { display: grid; gap: var(--s4); align-content: start; }
+  .viewport-bar { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; justify-content: space-between; font-size: var(--c1); color: var(--phu); }
+  .canvas { padding: var(--s5) var(--s4); border-radius: var(--bo); display: flex; justify-content: center; align-items: flex-start; min-height: 296px; transition: background-color .15s ease; }
+  .canvas[data-preview-theme="light"] { background: #eeede6; }
+  .canvas[data-preview-theme="dark"] { background: #101416; }
+
+  .card-anchor { position: relative; width: 100%; max-width: 360px; }
+
+  /* Live built card */
+  .live-card { display: flex; flex-direction: column; border: 1px solid var(--card-border); background: var(--card-surface); color: var(--card-ink); }
+  .live-badge { align-self: flex-start; display: inline-flex; align-items: center; min-height: 24px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--card-badge-bg); color: var(--card-badge-ink); }
+  .live-title { margin: 0; font-size: 20px; font-weight: 650; color: var(--card-ink); }
+  .live-desc { margin: 0; font-size: 16px; line-height: 1.5; color: var(--card-muted); }
+  .live-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; flex-wrap: wrap; }
+  .live-price { font-size: 18px; font-weight: 680; font-variant-numeric: tabular-nums; color: var(--card-ink); }
+  .live-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; border-radius: 8px; border: 1px solid var(--card-btn-border); background: var(--card-btn-bg); color: var(--card-btn-ink); font-size: 14px; font-weight: 600; cursor: pointer; min-height: 0; }
+  .live-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .live-btn:focus-visible { outline: 3px solid var(--nhan); outline-offset: 2px; }
+
+  /* 1x Figma Spec Ghost Overlay (same spec typography & flow so 0px drift holds at 390px and 1280px) */
+  .spec-overlay { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; display: flex; flex-direction: column; padding: 24px; gap: 12px; border-radius: 12px; border: 1px dashed #c83e2b; background: rgba(200, 62, 43, 0.08); color: #7a1c10; }
+  .canvas[data-preview-theme="dark"] .spec-overlay { border-color: #ff8f7a; background: rgba(255, 143, 122, 0.12); color: #ffd4cc; }
+  .spec-overlay[data-mode="off"] { display: none; }
+  .spec-overlay[data-mode="outline"] { background: transparent; }
+  .spec-overlay[data-mode="outline"] .spec-box { background: transparent; }
+  .spec-box { position: relative; outline: 1px dashed currentColor; outline-offset: -1px; border-radius: 6px; background: rgba(200, 62, 43, 0.08); }
+  .spec-ghost { visibility: hidden; }
+  .spec-tag { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding: 0 8px; font-size: 11px; font-family: var(--mono); font-weight: 500; line-height: 1; white-space: nowrap; }
+  .spec-badge { align-self: flex-start; display: inline-flex; align-items: center; min-height: 24px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .spec-badge .spec-tag, .spec-btn .spec-tag { justify-content: center; }
+  .spec-title { margin: 0; font-size: 20px; font-weight: 650; line-height: 1.3; }
+  .spec-desc { margin: 0; font-size: 16px; line-height: 1.5; }
+  .spec-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 4px; flex-wrap: wrap; }
+  .spec-price { font-size: 18px; font-weight: 680; font-variant-numeric: tabular-nums; }
+  .spec-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 1px solid transparent; border-radius: 8px; font-size: 14px; font-weight: 600; }
+  .live-badge[hidden], .spec-box[hidden], .check-list[hidden], .ket[hidden] { display: none; }
+
+  .opacity-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s3); align-items: center; font-size: var(--c1); color: var(--phu); }
+  .opacity-row[hidden] { display: none; }
+
+  /* Telemetry strip: hairline-separated, zero nested boxes */
+  .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--s4); padding-top: var(--s4); border-top: 1px solid var(--ke); }
+  .metric { display: grid; gap: 2px; align-content: start; }
+  .metric-k { font-size: var(--c1); color: var(--phu); }
+  .metric-v { font-size: var(--c3); font-variant-numeric: tabular-nums; font-weight: 650; }
+  .ok-txt { color: var(--nhan); }
+  .bad-txt { color: var(--canh); }
+  .warn-txt { color: var(--vang); }
+
+  /* Right column: controls separated by clean hairlines */
+  .controls { display: grid; gap: var(--s4); align-content: start; }
+  .ctrl-group { display: grid; gap: var(--s3); padding-top: var(--s4); border-top: 1px solid var(--ke); }
+  .ctrl-group:first-child { padding-top: 0; border-top: 0; }
+  .ctrl-title { margin: 0; font-size: var(--c2); font-weight: 620; }
+  .ctrl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); align-items: start; }
+  @media (max-width: 520px) { .ctrl-grid { grid-template-columns: minmax(0, 1fr); } }
+  .field { display: grid; gap: var(--s1); font-size: var(--c1); color: var(--phu); }
+  .field select { width: 100%; }
+
+  /* Code and drift table section */
+  .split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
+  @media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
+  .code-out { margin: 0; font-size: 13px; line-height: 1.5; max-width: 100%; }
+  .pill-ok { color: var(--nhan); font-weight: 600; }
+  .pill-bad { color: var(--canh); font-weight: 600; }
+  .pill-warn { color: var(--vang); font-weight: 600; }
+
+  /* Challenge section */
+  .challenge-actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s3) 0; }
+  .check-list { list-style: none; padding: 0; margin: var(--s3) 0 0; display: grid; gap: var(--s2); }
+  .check-list li { display: flex; justify-content: space-between; gap: var(--s3); padding: var(--s2) 0; border-bottom: 1px solid var(--ke); font-size: var(--c1); }
+  .check-list li:last-child { border-bottom: 0; }
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-2-dung-lai">
+    <span data-en>Back to the lesson</span><span data-vi>Về bài học</span>
+  </a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1>
+  <span data-en>React + Tailwind Handoff and 1x Overlay Inspector</span>
+  <span data-vi>Mô phỏng ánh xạ React + Tailwind và chồng ảnh kiểm lệch 1x</span>
+</h1>
+<p class="phu intro">
+  <span data-en>Compare an eyeballed build with a token-mapped component, inspect live pixel drift against the 1x Figma spec, and test WCAG contrast in both light and dark modes.</span>
+  <span data-vi>So trực tiếp bản dựng đoán mò với component ánh xạ chuẩn token, đo độ lệch từng pixel so với khung Figma 1x và kiểm tương phản WCAG ở cả nền sáng lẫn nền tối.</span>
+</p>
+
+<section class="san" aria-labelledby="stage-heading">
+  <h2 id="stage-heading" class="sr-only">
+    <span data-en>Interactive component stage</span><span data-vi>Khung mô phỏng component trực tiếp</span>
+  </h2>
+
+  <div class="toolbar">
+    <div class="btn-group" role="group" aria-label="Preset">
+      <span class="btn-group-label"><span data-en>Preset:</span><span data-vi>Trạng thái:</span></span>
+      <button id="preset-bad" type="button" aria-pressed="true"><span data-en>Broken build</span><span data-vi>Bản dựng lệch</span></button>
+      <button id="preset-good" type="button" aria-pressed="false"><span data-en>Mapped spec</span><span data-vi>Bản chuẩn Figma</span></button>
+    </div>
+
+    <div class="btn-group" role="group" aria-label="Preview theme">
+      <span class="btn-group-label"><span data-en>Preview:</span><span data-vi>Nền xem thử:</span></span>
+      <button id="theme-light" type="button" aria-pressed="true"><span data-en>Light</span><span data-vi>Sáng</span></button>
+      <button id="theme-dark" type="button" aria-pressed="false"><span data-en>Dark</span><span data-vi>Tối</span></button>
+    </div>
+
+    <div class="btn-group" role="group" aria-label="Overlay mode">
+      <span class="btn-group-label"><span data-en>1x Overlay:</span><span data-vi>Chồng ảnh 1x:</span></span>
+      <button id="ov-off" type="button" aria-pressed="false"><span data-en>Off</span><span data-vi>Tắt</span></button>
+      <button id="ov-ghost" type="button" aria-pressed="true"><span data-en>Ghost</span><span data-vi>Chồng mờ</span></button>
+      <button id="ov-outline" type="button" aria-pressed="false"><span data-en>Outlines</span><span data-vi>Viền lệch</span></button>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="stage-wrap">
+      <div class="viewport-bar">
+        <span data-en>Frame width: max 360 px (Figma 1x spec in dashed red)</span>
+        <span data-vi>Bề rộng khung: tối đa 360 px (khung chuẩn Figma 1x nét đứt đỏ)</span>
+        <span class="so" id="live-size-label"></span>
+      </div>
+
+      <div class="canvas" id="preview-canvas" data-preview-theme="light">
+        <div class="card-anchor">
+          <article class="live-card" id="live-card">
+            <span class="live-badge" id="live-badge">
+              <span data-en>Chapter 11</span><span data-vi>Chương 11</span>
+            </span>
+            <h3 class="live-title" id="live-title"></h3>
+            <p class="live-desc" id="live-desc"></p>
+            <div class="live-foot">
+              <span class="live-price" id="live-price"></span>
+              <button class="live-btn" id="live-btn" type="button"></button>
+            </div>
+          </article>
+
+          <div class="spec-overlay" id="spec-overlay" data-mode="ghost" aria-hidden="true">
+            <div class="spec-box spec-badge" id="spec-badge"><span class="spec-ghost" id="spec-badge-ghost"></span><span class="spec-tag">badge 24px</span></div>
+            <div class="spec-box spec-title"><span class="spec-ghost" id="spec-title-ghost"></span><span class="spec-tag">title 20/26px</span></div>
+            <div class="spec-box spec-desc"><span class="spec-ghost" id="spec-desc-ghost"></span><span class="spec-tag">body 16/24px</span></div>
+            <div class="spec-foot">
+              <div class="spec-box spec-price"><span class="spec-ghost" id="spec-price-ghost"></span><span class="spec-tag">price</span></div>
+              <div class="spec-box spec-btn"><span class="spec-ghost" id="spec-btn-ghost"></span><span class="spec-tag">btn 44px</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="opacity-row" id="opacity-row">
+        <label for="ov-opacity"><span data-en>Overlay opacity</span><span data-vi>Độ mờ lớp chồng</span></label>
+        <input id="ov-opacity" type="range" min="15" max="90" value="50">
+        <span class="so" id="ov-opacity-val">50%</span>
+      </div>
+
+      <div class="metrics" aria-live="polite">
+        <div class="metric">
+          <span class="metric-k"><span data-en>Height drift vs 1x spec</span><span data-vi>Lệch chiều cao so với 1x</span></span>
+          <span class="metric-v" id="m-drift"></span>
+        </div>
+        <div class="metric">
+          <span class="metric-k"><span data-en>4px spacing grid</span><span data-vi>Khớp lưới khoảng cách 4px</span></span>
+          <span class="metric-v" id="m-grid"></span>
+        </div>
+        <div class="metric">
+          <span class="metric-k"><span data-en>Text contrast (active theme)</span><span data-vi>Tương phản chữ (nền đang xem)</span></span>
+          <span class="metric-v" id="m-contrast"></span>
+        </div>
+        <div class="metric">
+          <span class="metric-k"><span data-en>Button target height</span><span data-vi>Chiều cao vùng bấm nút</span></span>
+          <span class="metric-v" id="m-target"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl-group">
+        <h3 class="ctrl-title"><span data-en>Spacing, radius, and target size</span><span data-vi>Khoảng cách, góc bo và cỡ vùng bấm</span></h3>
+        <div class="ctrl-grid">
+          <label class="field">
+            <span><span data-en>Card padding (spec: 24 px)</span><span data-vi>Padding thẻ (chuẩn: 24 px)</span></span>
+            <select id="in-pad">
+              <option value="12">12 px (p-3)</option>
+              <option value="16">16 px (p-4)</option>
+              <option value="20">20 px (p-5)</option>
+              <option value="24">24 px (p-6)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span><span data-en>Vertical gap (spec: 12 px)</span><span data-vi>Khoảng cách dọc (chuẩn: 12 px)</span></span>
+            <select id="in-gap">
+              <option value="6">6 px (gap-[6px])</option>
+              <option value="8">8 px (gap-2)</option>
+              <option value="12">12 px (gap-3)</option>
+              <option value="16">16 px (gap-4)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span><span data-en>Border radius (spec: 12 px)</span><span data-vi>Bo góc thẻ (chuẩn: 12 px)</span></span>
+            <select id="in-rad">
+              <option value="4">4 px (rounded)</option>
+              <option value="8">8 px (rounded-lg)</option>
+              <option value="12">12 px (rounded-xl)</option>
+              <option value="20">20 px (rounded-[20px])</option>
+            </select>
+          </label>
+          <label class="field">
+            <span><span data-en>Button height (spec: 44 px)</span><span data-vi>Chiều cao nút (chuẩn: 44 px)</span></span>
+            <select id="in-btnh">
+              <option value="32">32 px (min-h-8)</option>
+              <option value="36">36 px (min-h-9)</option>
+              <option value="44">44 px (min-h-11)</option>
+              <option value="52">52 px (min-h-13)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <h3 class="ctrl-title"><span data-en>Tokens and Figma component props</span><span data-vi>Token màu và thuộc tính component Figma</span></h3>
+        <div class="ctrl-grid">
+          <label class="field">
+            <span><span data-en>Colour binding</span><span data-vi>Cách gắn màu</span></span>
+            <select id="in-tokens">
+              <option value="hardcoded" data-en-opt="Hardcoded hex (#1d2320)" data-vi-opt="Mã màu cứng (#1d2320)">Mã màu cứng (#1d2320)</option>
+              <option value="semantic" data-en-opt="Semantic CSS tokens" data-vi-opt="Token CSS ngữ nghĩa">Token CSS ngữ nghĩa</option>
+            </select>
+          </label>
+          <label class="field">
+            <span><span data-en>Variant prop</span><span data-vi>Prop biến thể (variant)</span></span>
+            <select id="in-variant">
+              <option value="primary">primary</option>
+              <option value="secondary">secondary</option>
+            </select>
+          </label>
+          <label class="field">
+            <span><span data-en>Title line-height (spec: 1.3)</span><span data-vi>Chiều cao dòng tiêu đề (chuẩn: 1,3)</span></span>
+            <select id="in-lh">
+              <option value="1.0">1.0 (leading-none)</option>
+              <option value="1.3">1.3 (leading-[1.3])</option>
+              <option value="1.6">1.6 (leading-relaxed)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span><span data-en>Content length test</span><span data-vi>Thử độ dài dữ liệu thật</span></span>
+            <select id="in-copy">
+              <option value="spec" data-en-opt="Spec text (1-line title)" data-vi-opt="Chữ mẫu (tiêu đề 1 dòng)">Chữ mẫu (tiêu đề 1 dòng)</option>
+              <option value="long" data-en-opt="Real long title (wraps)" data-vi-opt="Tiêu đề thật dài (xuống dòng)">Tiêu đề thật dài (xuống dòng)</option>
+            </select>
+          </label>
+        </div>
+        <div class="btn-group">
+          <button id="toggle-badge" type="button" aria-pressed="true"></button>
+          <button id="toggle-disabled" type="button" aria-pressed="false"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san">
+  <h2><span data-en>Generated React + Tailwind code and drift breakdown</span><span data-vi>Mã React + Tailwind sinh ra và bảng đo lệch từng mục</span></h2>
+  <div class="split">
+    <div>
+      <pre class="code-out"><code id="code-preview"></code></pre>
+    </div>
+    <div class="cuon">
+      <table>
+        <thead>
+          <tr>
+            <th><span data-en>Metric</span><span data-vi>Hạng mục</span></th>
+            <th><span data-en>Spec</span><span data-vi>Chuẩn</span></th>
+            <th><span data-en>Yours</span><span data-vi>Đang dựng</span></th>
+            <th><span data-en>Status</span><span data-vi>Đánh giá</span></th>
+          </tr>
+        </thead>
+        <tbody id="drift-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="san">
+  <h2><span data-en>Self-graded QA challenge</span><span data-vi>Thử thách tự chấm trước khi mở PR</span></h2>
+  <p>
+    <span data-en>Reset to the broken handoff card, use the 1x overlay and Dark mode toggle above to spot every bug, then fix the controls until all five QA checks pass.</span>
+    <span data-vi>Bấm đặt lại về bản dựng lệch, dùng lớp chồng ảnh 1x và nút xem nền tối ở trên để tìm đủ lỗi, rồi chỉnh các thông số cho tới khi vượt qua cả năm tiêu chí kiểm tra.</span>
+  </p>
+  <div class="challenge-actions">
+    <button id="btn-reset-ch" type="button"><span data-en>Reset broken card</span><span data-vi>Đặt lại thẻ hỏng</span></button>
+    <button id="btn-grade" type="button" class="chinh"><span data-en>Check my build</span><span data-vi>Chấm bài</span></button>
+  </div>
+  <div id="grade-box" class="ket" hidden role="status" aria-live="polite"></div>
+  <ul id="grade-list" class="check-list" hidden></ul>
+</section>
+</main>
+
+<script>
+(() => {
+  const SPEC = { pad: 24, gap: 12, rad: 12, btnh: 44, lh: 1.3 };
+  const state = {
+    pad: 12,
+    gap: 6,
+    rad: 4,
+    btnh: 32,
+    lh: 1.0,
+    tokens: 'hardcoded',
+    variant: 'primary',
+    disabled: false,
+    showBadge: true,
+    copy: 'spec',
+    theme: 'light',
+    overlay: 'ghost',
+    opacity: 50,
+  };
+
+  const $ = UX.$;
+  const loc = () => (UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+  const fmt = (n, dec = 0) => n.toLocaleString(loc(), { minimumFractionDigits: dec, maximumFractionDigits: dec });
+
+  function toLinear(c) {
+    const s = c / 255;
+    return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  }
+  function lum(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return 0.2126 * toLinear((n >> 16) & 255) + 0.7152 * toLinear((n >> 8) & 255) + 0.0722 * toLinear(n & 255);
+  }
+  function contrast(fg, bg) {
+    const a = lum(fg), b = lum(bg);
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  }
+
+  function paletteFor(theme, tokenMode, variant) {
+    const dark = theme === 'dark';
+    const surface = dark ? '#1c2225' : '#ffffff';
+    const border = dark ? '#333c3f' : '#dcdcd3';
+    if (tokenMode === 'hardcoded') {
+      const accent = '#0f6e56';
+      const ink = '#1d2320';
+      const muted = '#59625d';
+      const btnBg = variant === 'secondary' ? '#ffffff' : accent;
+      const btnInk = variant === 'secondary' ? ink : '#ffffff';
+      const btnBorder = variant === 'secondary' ? '#dcdcd3' : accent;
+      return { surface, border, ink, muted, badgeBg: '#e2f1ea', badgeInk: '#0f6e56', btnBg, btnInk, btnBorder };
+    }
+    const ink = dark ? '#e9ecea' : '#1d2320';
+    const muted = dark ? '#a5afa9' : '#59625d';
+    const accent = dark ? '#6fd0ae' : '#0f6e56';
+    const accentInk = dark ? '#14181a' : '#ffffff';
+    const badgeBg = dark ? '#17382f' : '#e2f1ea';
+    const badgeInk = accent;
+    const btnBg = variant === 'secondary' ? surface : accent;
+    const btnInk = variant === 'secondary' ? ink : accentInk;
+    const btnBorder = variant === 'secondary' ? border : accent;
+    return { surface, border, ink, muted, badgeBg, badgeInk, btnBg, btnInk, btnBorder };
+  }
+
+  function twPad(px) { return ({ 12: 'p-3', 16: 'p-4', 20: 'p-5', 24: 'p-6' })[px] || `p-[${px}px]`; }
+  function twGap(px) { return ({ 8: 'gap-2', 12: 'gap-3', 16: 'gap-4' })[px] || `gap-[${px}px]`; }
+  function twRad(px) { return ({ 4: 'rounded', 8: 'rounded-lg', 12: 'rounded-xl' })[px] || `rounded-[${px}px]`; }
+  function twBtnH(px) { return ({ 32: 'min-h-8', 36: 'min-h-9', 44: 'min-h-11', 52: 'min-h-13' })[px] || `min-h-[${px}px]`; }
+  function twLh(lh) { return lh === 1.0 ? 'leading-none' : lh === 1.3 ? 'leading-[1.3]' : 'leading-relaxed'; }
+
+  function syncControls() {
+    $('#in-pad').value = String(state.pad);
+    $('#in-gap').value = String(state.gap);
+    $('#in-rad').value = String(state.rad);
+    $('#in-btnh').value = String(state.btnh);
+    $('#in-lh').value = String(state.lh);
+    $('#in-tokens').value = state.tokens;
+    $('#in-variant').value = state.variant;
+    $('#in-copy').value = state.copy;
+    $('#ov-opacity').value = String(state.opacity);
+    $('#ov-opacity-val').textContent = `${fmt(state.opacity)}%`;
+
+    $('#theme-light').setAttribute('aria-pressed', String(state.theme === 'light'));
+    $('#theme-dark').setAttribute('aria-pressed', String(state.theme === 'dark'));
+    $('#ov-off').setAttribute('aria-pressed', String(state.overlay === 'off'));
+    $('#ov-ghost').setAttribute('aria-pressed', String(state.overlay === 'ghost'));
+    $('#ov-outline').setAttribute('aria-pressed', String(state.overlay === 'outline'));
+
+    const isGood = state.pad === SPEC.pad && state.gap === SPEC.gap && state.rad === SPEC.rad && state.btnh === SPEC.btnh && state.lh === SPEC.lh && state.tokens === 'semantic';
+    const isBad = state.pad === 12 && state.gap === 6 && state.rad === 4 && state.btnh === 32 && state.lh === 1.0 && state.tokens === 'hardcoded';
+    $('#preset-good').setAttribute('aria-pressed', String(isGood));
+    $('#preset-bad').setAttribute('aria-pressed', String(isBad));
+
+    const badgeBtn = $('#toggle-badge');
+    badgeBtn.setAttribute('aria-pressed', String(state.showBadge));
+    badgeBtn.textContent = state.showBadge
+      ? UX.t('Prop showBadge: true', 'Prop showBadge: bật (true)')
+      : UX.t('Prop showBadge: false', 'Prop showBadge: tắt (false)');
+
+    const disBtn = $('#toggle-disabled');
+    disBtn.setAttribute('aria-pressed', String(state.disabled));
+    disBtn.textContent = state.disabled
+      ? UX.t('Prop disabled: true', 'Prop disabled: bật (true)')
+      : UX.t('Prop disabled: false', 'Prop disabled: tắt (false)');
+
+    // Localize <option> labels that have data-en-opt / data-vi-opt
+    UX.$$('option[data-en-opt]').forEach((opt) => {
+      opt.textContent = UX.lang === 'vi' ? opt.dataset.viOpt : opt.dataset.enOpt;
+    });
+  }
+
+  function render() {
+    syncControls();
+    const canvas = $('#preview-canvas');
+    canvas.dataset.previewTheme = state.theme;
+
+    const pal = paletteFor(state.theme, state.tokens, state.variant);
+    const card = $('#live-card');
+    card.style.setProperty('--card-surface', pal.surface);
+    card.style.setProperty('--card-border', pal.border);
+    card.style.setProperty('--card-ink', pal.ink);
+    card.style.setProperty('--card-muted', pal.muted);
+    card.style.setProperty('--card-badge-bg', pal.badgeBg);
+    card.style.setProperty('--card-badge-ink', pal.badgeInk);
+    card.style.setProperty('--card-btn-bg', pal.btnBg);
+    card.style.setProperty('--card-btn-ink', pal.btnInk);
+    card.style.setProperty('--card-btn-border', pal.btnBorder);
+
+    card.style.padding = `${state.pad}px`;
+    card.style.gap = `${state.gap}px`;
+    card.style.borderRadius = `${state.rad}px`;
+
+    const badge = $('#live-badge');
+    badge.hidden = !state.showBadge;
+    $('#spec-badge').hidden = !state.showBadge;
+
+    const specTitleText = UX.t('React + Tailwind Handoff', 'Dựng thiết kế React + Tailwind');
+    const title = $('#live-title');
+    title.style.lineHeight = String(state.lh);
+    title.textContent = state.copy === 'spec'
+      ? specTitleText
+      : UX.t('Building Accessible Figma Components in React and Tailwind Without Visual Drift', 'Dựng component Figma chuẩn tiếp cận bằng React và Tailwind không bị lệch bố cục');
+
+    const descText = UX.t(
+      'Map Figma props cleanly, bind tokens, and run a 1x overlay check.',
+      'Ánh xạ prop gọn gàng, nối token màu và kiểm lệch bằng chồng ảnh 1x.'
+    );
+    const desc = $('#live-desc');
+    desc.textContent = descText;
+
+    const priceText = `${fmt(1190000)} VND`;
+    $('#live-price').textContent = priceText;
+
+    const btnText = state.disabled
+      ? UX.t('Enrolled', 'Đã đăng ký')
+      : UX.t('Enroll now', 'Đăng ký ngay');
+    const btn = $('#live-btn');
+    btn.style.minHeight = `${state.btnh}px`;
+    btn.disabled = state.disabled;
+    btn.textContent = btnText;
+
+    // Keep spec ghost content in sync with spec copy so 0px drift holds at 390px and 1280px
+    $('#spec-badge-ghost').textContent = UX.t('Chapter 11', 'Chương 11');
+    $('#spec-title-ghost').textContent = specTitleText;
+    $('#spec-desc-ghost').textContent = descText;
+    $('#spec-price-ghost').textContent = priceText;
+    $('#spec-btn-ghost').textContent = btnText;
+
+    // Overlay visibility & opacity
+    const ov = $('#spec-overlay');
+    ov.dataset.mode = state.overlay;
+    ov.style.opacity = state.overlay === 'ghost' ? String(state.opacity / 100) : '1';
+    $('#opacity-row').hidden = state.overlay !== 'ghost';
+
+    // Measure live rendered heights via getBoundingClientRect
+    const liveRect = card.getBoundingClientRect();
+    const prevMode = ov.dataset.mode;
+    if (prevMode === 'off') {
+      ov.style.visibility = 'hidden';
+      ov.dataset.mode = 'outline';
+    }
+    const specRect = ov.getBoundingClientRect();
+    if (prevMode === 'off') {
+      ov.dataset.mode = 'off';
+      ov.style.visibility = '';
+    }
+
+    const liveH = Math.round(liveRect.height);
+    const specH = Math.round(specRect.height);
+    const diffH = liveH - specH;
+
+    $('#live-size-label').textContent = `${Math.round(liveRect.width)} x ${liveH} px`;
+
+    // Telemetry 1: height drift
+    const mDrift = $('#m-drift');
+    const signH = diffH > 0 ? `+${fmt(diffH)}` : fmt(diffH);
+    const structOk = state.pad === SPEC.pad && state.gap === SPEC.gap && state.rad === SPEC.rad && state.btnh === SPEC.btnh && state.lh === SPEC.lh;
+    if (state.copy === 'long') {
+      mDrift.textContent = structOk
+        ? `${signH} px (${UX.t('fluid wrap', 'nở theo chữ')})`
+        : `${signH} px (${UX.t('wraps, layout off', 'nở chữ, cấu trúc lệch')})`;
+      mDrift.className = 'metric-v ' + (structOk ? 'ok-txt' : 'bad-txt');
+    } else {
+      const absH = Math.abs(diffH);
+      mDrift.textContent = `${signH} px`;
+      mDrift.className = 'metric-v ' + (absH <= 2 ? 'ok-txt' : absH >= 4 ? 'bad-txt' : 'warn-txt');
+    }
+
+    // Telemetry 2: 4px grid check
+    const vals = [state.pad, state.gap, state.rad, state.btnh];
+    const onGrid = vals.filter((v) => v % 4 === 0).length;
+    const mGrid = $('#m-grid');
+    mGrid.textContent = `${fmt(onGrid)} / ${fmt(vals.length)} ${UX.t('on 4px grid', 'khớp lưới 4px')}`;
+    mGrid.className = 'metric-v ' + (onGrid === vals.length ? 'ok-txt' : 'bad-txt');
+
+    // Telemetry 3: WCAG contrast (worst of ink/surface, muted/surface, btnInk/btnBg in active theme)
+    const cInk = contrast(pal.ink, pal.surface);
+    const cMuted = contrast(pal.muted, pal.surface);
+    const cBtn = contrast(pal.btnInk, pal.btnBg);
+    const minC = Math.min(cInk, cMuted, cBtn);
+    const mContrast = $('#m-contrast');
+    mContrast.textContent = `${fmt(minC, 2)}:1 (${minC >= 4.5 ? 'AA PASS' : 'FAIL'})`;
+    mContrast.className = 'metric-v ' + (minC >= 4.5 ? 'ok-txt' : 'bad-txt');
+
+    // Telemetry 4: Button target height
+    const mTarget = $('#m-target');
+    if (state.btnh === SPEC.btnh) {
+      mTarget.textContent = `${fmt(state.btnh)} px (${UX.t('PASS · 44px spec', 'ĐẠT · chuẩn 44px')})`;
+      mTarget.className = 'metric-v ok-txt';
+    } else if (state.btnh > SPEC.btnh) {
+      mTarget.textContent = `${fmt(state.btnh)} px (${UX.t(`+${fmt(state.btnh - SPEC.btnh)}px vs spec`, `lệch +${fmt(state.btnh - SPEC.btnh)}px`)})`;
+      mTarget.className = 'metric-v warn-txt';
+    } else {
+      mTarget.textContent = `${fmt(state.btnh)} px (${UX.t('TOO SMALL', 'QUÁ NHỎ')})`;
+      mTarget.className = 'metric-v bad-txt';
+    }
+
+    // Generated React + Tailwind code (matches rendered preview colors and full card markup)
+    const colorCls = state.tokens === 'semantic'
+      ? 'bg-[var(--surface)] text-[var(--ink)] border-[var(--border)]'
+      : 'bg-[var(--surface)] text-[#1d2320] border-[var(--border)]';
+    const mutedCls = state.tokens === 'semantic' ? 'text-[var(--muted)]' : 'text-[#59625d]';
+    const btnCls = state.variant === 'secondary'
+      ? (state.tokens === 'semantic' ? 'bg-[var(--surface)] text-[var(--ink)] border-[var(--border)]' : 'bg-[#ffffff] text-[#1d2320] border-[#dcdcd3]')
+      : (state.tokens === 'semantic' ? 'bg-[var(--accent)] text-[var(--accent-ink)] border-transparent' : 'bg-[#0f6e56] text-[#ffffff] border-transparent');
+
+    const disabledAttr = state.disabled ? ' disabled' : '';
+    $('#code-preview').textContent = [
+      `<CourseCard variant="${state.variant}"${disabledAttr} showBadge={${state.showBadge}} />`,
+      '',
+      `<article className="flex w-full max-w-90 flex-col border`,
+      `  ${twPad(state.pad)} ${twGap(state.gap)} ${twRad(state.rad)}`,
+      `  ${colorCls}">`,
+      state.showBadge ? `  <span className="inline-flex min-h-6 items-center self-start rounded-full px-3 text-xs font-semibold">...</span>` : `  {/* showBadge is false */}`,
+      `  <h3 className="text-xl font-semibold ${twLh(state.lh)}">{title}</h3>`,
+      `  <p className="text-base leading-normal ${mutedCls}">{description}</p>`,
+      `  <div className="mt-1 flex flex-wrap items-center justify-between gap-3">`,
+      `    <span className="text-lg font-semibold tabular-nums">{price}</span>`,
+      `    <button type="button" disabled={${state.disabled}}`,
+      `      className="inline-flex ${twBtnH(state.btnh)} items-center justify-center rounded-lg border px-4 text-sm font-semibold`,
+      `        focus-visible:outline-2 focus-visible:outline-[var(--accent)] disabled:opacity-50`,
+      `        ${btnCls}">`,
+      `      {actionLabel}`,
+      `    </button>`,
+      `  </div>`,
+      `</article>`,
+    ].join('\n');
+
+    // Drift table
+    const darkPal = paletteFor('dark', state.tokens, state.variant);
+    const darkMin = Math.min(contrast(darkPal.ink, darkPal.surface), contrast(darkPal.muted, darkPal.surface), contrast(darkPal.btnInk, darkPal.btnBg));
+    const btnStatus = state.btnh === SPEC.btnh
+      ? ['ok', UX.t('0 px drift (>= 44 px)', 'Lệch 0 px (>= 44 px)')]
+      : state.btnh > SPEC.btnh
+        ? ['warn', UX.t(`+${fmt(state.btnh - SPEC.btnh)} px (off spec)`, `+${fmt(state.btnh - SPEC.btnh)} px (lệch chuẩn)`)]
+        : ['bad', UX.t('Under 44 px', 'Dưới 44 px')];
+    const rows = [
+      [UX.t('Card padding', 'Padding thẻ'), `${fmt(SPEC.pad)} px`, `${fmt(state.pad)} px`, state.pad === SPEC.pad ? 'ok' : 'bad', state.pad === SPEC.pad ? UX.t('0 px drift', 'Lệch 0 px') : `${fmt(state.pad - SPEC.pad)} px`],
+      [UX.t('Vertical gap', 'Khoảng cách dọc'), `${fmt(SPEC.gap)} px`, `${fmt(state.gap)} px`, state.gap === SPEC.gap ? 'ok' : 'bad', state.gap === SPEC.gap ? UX.t('0 px drift', 'Lệch 0 px') : `${fmt(state.gap - SPEC.gap)} px`],
+      [UX.t('Border radius', 'Bo góc'), `${fmt(SPEC.rad)} px`, `${fmt(state.rad)} px`, state.rad === SPEC.rad ? 'ok' : 'bad', state.rad === SPEC.rad ? UX.t('0 px drift', 'Lệch 0 px') : `${fmt(state.rad - SPEC.rad)} px`],
+      [UX.t('Button height', 'Chiều cao nút'), `${fmt(SPEC.btnh)} px`, `${fmt(state.btnh)} px`, btnStatus[0], btnStatus[1]],
+      [UX.t('Dark mode contrast', 'Tương phản nền tối'), `${fmt(4.5, 1)}:1`, `${fmt(darkMin, 2)}:1`, darkMin >= 4.5 ? 'ok' : 'bad', darkMin >= 4.5 ? 'AA PASS' : 'FAIL'],
+    ];
+
+    const tbody = $('#drift-tbody');
+    tbody.innerHTML = rows.map(([k, s, u, cls, note]) => {
+      const c = cls === 'ok' ? 'pill-ok' : cls === 'warn' ? 'pill-warn' : 'pill-bad';
+      return `<tr><td>${k}</td><td class="so">${s}</td><td class="so">${u}</td><td class="${c}">${note}</td></tr>`;
+    }).join('');
+  }
+
+  function gradeChallenge() {
+    const lightPal = paletteFor('light', state.tokens, state.variant);
+    const darkPal = paletteFor('dark', state.tokens, state.variant);
+    const minLight = Math.min(contrast(lightPal.ink, lightPal.surface), contrast(lightPal.muted, lightPal.surface), contrast(lightPal.btnInk, lightPal.btnBg));
+    const minDark = Math.min(contrast(darkPal.ink, darkPal.surface), contrast(darkPal.muted, darkPal.surface), contrast(darkPal.btnInk, darkPal.btnBg));
+
+    const checks = [
+      {
+        ok: state.pad === SPEC.pad && state.gap === SPEC.gap && state.lh === SPEC.lh,
+        label: UX.t('Padding (24 px), gap (12 px), and title line-height (1.3) match 1x spec', 'Padding (24 px), gap (12 px) và line-height tiêu đề (1,3) khớp chuẩn 1x'),
+        detail: `${fmt(state.pad)} / ${fmt(state.gap)} px · lh ${fmt(state.lh, 1)}`,
+      },
+      {
+        ok: [state.pad, state.gap, state.rad, state.btnh].every((v) => v % 4 === 0),
+        label: UX.t('All four dimensions snap to the 4px spacing grid', 'Cả bốn thông số kích thước đều nằm trên lưới 4px'),
+        detail: `${[state.pad, state.gap, state.rad, state.btnh].filter((v) => v % 4 === 0).length} / 4`,
+      },
+      {
+        ok: state.rad === SPEC.rad,
+        label: UX.t('Border radius matches the 12 px (rounded-xl) token', 'Bo góc khớp token 12 px (rounded-xl)'),
+        detail: `${fmt(state.rad)} px`,
+      },
+      {
+        ok: state.btnh === SPEC.btnh,
+        label: UX.t('Button target height matches the 44 px spec (meets >= 44 px touch target)', 'Chiều cao vùng bấm nút khớp đúng chuẩn 44 px (đạt tối thiểu 44 px)'),
+        detail: `${fmt(state.btnh)} px`,
+      },
+      {
+        ok: state.tokens === 'semantic' && minLight >= 4.5 && minDark >= 4.5,
+        label: UX.t('Semantic CSS tokens pass WCAG 1.4.3 AA (>= 4.5:1) in Light and Dark modes', 'Token CSS ngữ nghĩa đạt WCAG 1.4.3 AA (>= 4,5:1) ở cả nền sáng và nền tối'),
+        detail: `${UX.t('Light', 'Sáng')} ${fmt(minLight, 2)}:1 · ${UX.t('Dark', 'Tối')} ${fmt(minDark, 2)}:1`,
+      },
+    ];
+
+    const passed = checks.filter((c) => c.ok).length;
+    const box = $('#grade-box');
+    const list = $('#grade-list');
+    box.hidden = false;
+    list.hidden = false;
+    box.className = passed === checks.length ? 'ket' : 'ket hong';
+    box.textContent = passed === checks.length
+      ? UX.t(`PASS (${passed}/5): Ready to open your pull request with 0 px structural drift and AA contrast in both themes.`, `ĐẠT (${passed}/5): Đủ chuẩn mở pull request với sai số cấu trúc 0 px và đạt tương phản AA ở cả hai nền.`)
+      : UX.t(`NOT YET (${passed}/5): Fix the failing items below using the 1x overlay and Dark mode toggle.`, `CHƯA ĐẠT (${passed}/5): Hãy sửa các mục chưa đạt bên dưới bằng lớp chồng ảnh 1x và nút xem nền tối.`);
+
+    list.innerHTML = checks.map((c) => {
+      const cls = c.ok ? 'pill-ok' : 'pill-bad';
+      const tag = c.ok ? UX.t('PASS', 'ĐẠT') : UX.t('FAIL', 'CHƯA ĐẠT');
+      return `<li><span>${c.label}</span><span class="${cls} so">${tag} (${c.detail})</span></li>`;
+    }).join('');
+  }
+
+  function applyBroken() {
+    Object.assign(state, { pad: 12, gap: 6, rad: 4, btnh: 32, lh: 1.0, tokens: 'hardcoded', variant: 'primary', disabled: false, showBadge: true, copy: 'spec', overlay: 'ghost' });
+    $('#grade-box').hidden = true;
+    $('#grade-list').hidden = true;
+    render();
+  }
+
+  function applyMapped() {
+    Object.assign(state, { pad: 24, gap: 12, rad: 12, btnh: 44, lh: 1.3, tokens: 'semantic', variant: 'primary', disabled: false, showBadge: true, copy: 'spec' });
+    render();
+  }
+
+  $('#preset-bad').addEventListener('click', applyBroken);
+  $('#preset-good').addEventListener('click', applyMapped);
+  $('#theme-light').addEventListener('click', () => { state.theme = 'light'; render(); });
+  $('#theme-dark').addEventListener('click', () => { state.theme = 'dark'; render(); });
+  $('#ov-off').addEventListener('click', () => { state.overlay = 'off'; render(); });
+  $('#ov-ghost').addEventListener('click', () => { state.overlay = 'ghost'; render(); });
+  $('#ov-outline').addEventListener('click', () => { state.overlay = 'outline'; render(); });
+  $('#ov-opacity').addEventListener('input', (e) => { state.opacity = Number(e.target.value); render(); });
+
+  $('#in-pad').addEventListener('change', (e) => { state.pad = Number(e.target.value); render(); });
+  $('#in-gap').addEventListener('change', (e) => { state.gap = Number(e.target.value); render(); });
+  $('#in-rad').addEventListener('change', (e) => { state.rad = Number(e.target.value); render(); });
+  $('#in-btnh').addEventListener('change', (e) => { state.btnh = Number(e.target.value); render(); });
+  $('#in-lh').addEventListener('change', (e) => { state.lh = Number(e.target.value); render(); });
+  $('#in-tokens').addEventListener('change', (e) => { state.tokens = e.target.value; render(); });
+  $('#in-variant').addEventListener('change', (e) => { state.variant = e.target.value; render(); });
+  $('#in-copy').addEventListener('change', (e) => { state.copy = e.target.value; render(); });
+  $('#toggle-badge').addEventListener('click', () => { state.showBadge = !state.showBadge; render(); });
+  $('#toggle-disabled').addEventListener('click', () => { state.disabled = !state.disabled; render(); });
+
+  $('#btn-reset-ch').addEventListener('click', applyBroken);
+  $('#btn-grade').addEventListener('click', gradeChallenge);
+
+  UX.khiDoiTieng(() => {
+    render();
+    if (!$('#grade-box').hidden) gradeChallenge();
+  });
+
+  window.addEventListener('resize', render);
+  render();
+})();
+</script>
+</body></html>

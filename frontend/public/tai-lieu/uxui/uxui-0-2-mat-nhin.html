@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0.2 — Luyện mắt: thiết kế lại một màn hình trong 30 phút</title>
+<meta name="tieu-de-en" content="0.2 — Training your eye: redesigning a screen in 30 minutes">
+<meta name="tieu-de-vi" content="0.2 — Luyện mắt: thiết kế lại một màn hình trong 30 phút">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  body > main { max-width: 1160px; }
+  .mo-dau { margin-bottom: var(--s4); }
+  .mo-dau p { margin: 0; }
+
+  .hang-nut { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin-bottom: var(--s4); }
+  .hang-nut .diem-tong { margin-left: auto; font-size: var(--c1); color: var(--phu); }
+  .hang-nut .diem-tong strong { color: var(--chu); font-size: var(--c3); }
+
+  .khung-chinh {
+    display: grid;
+    gap: var(--s4);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .hang-nut .diem-tong { margin-left: 0; width: 100%; }
+  }
+
+  .san-xem {
+    background: #efeee8;
+    border-radius: 8px;
+    padding: var(--s3);
+    overflow-x: auto;
+    min-width: 0;
+  }
+  .nhan-san {
+    font-size: 13px;
+    color: #59625d;
+    margin: 0 0 var(--s2);
+  }
+
+  /* Simulated light-surface course card whose exact hex colors match WCAG calculations */
+  .man-thu {
+    background: #ffffff;
+    border: 1px solid #dcdcd3;
+    border-radius: 10px;
+    color: #1d2320;
+    transition: padding 140ms ease, box-shadow 140ms ease;
+    min-width: 0;
+  }
+  .man-thu.xau-bong {
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+    color: #000000;
+  }
+  .man-thu-trong { transition: padding 140ms ease; }
+  .man-thu-trong.xau-vien {
+    border: 1px solid #d1d5db;
+    padding: 9px;
+    border-radius: 6px;
+  }
+  .man-thu-meta { transition: margin-top 140ms ease; }
+  .man-thu-meta.xau-vien {
+    border: 1px solid #d1d5db;
+    padding: 7px;
+    border-radius: 6px;
+  }
+  .man-thu-tieu-de {
+    margin: 0;
+    font-weight: 650;
+    line-height: 1.25;
+  }
+  .man-thu-tieu-de.xau-lech { text-align: center; }
+  .man-thu-doan {
+    margin: 0;
+    font-size: 16px;
+  }
+  .man-thu-phu {
+    margin: 0;
+    font-size: 14px;
+  }
+  .man-thu-gia {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    font-size: 18px;
+    margin: 0;
+  }
+  .man-thu-nut-hang {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .man-thu-nut-hang.xau-lech { justify-content: flex-end; }
+  .nut-demo {
+    font: 600 14px/1 var(--font);
+    border-radius: 8px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    cursor: default;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: auto;
+  }
+  .nut-demo-phu-sach {
+    background: transparent;
+    color: #1d2320;
+    border-color: #767e79;
+    font-weight: 500;
+  }
+
+  /* Live metrics strip (no nested box borders, separated by clean hairlines) */
+  .cot-do { min-width: 0; }
+  .cot-do h3 { margin: 0 0 var(--s3); font-size: var(--c2); }
+  .luoi-so {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--s3) var(--s4);
+    padding-bottom: var(--s4);
+    border-bottom: 1px solid var(--ke);
+  }
+  @media (max-width: 960px) {
+    .luoi-so { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .luoi-so { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .o-so { display: grid; gap: 2px; }
+  .o-so .nhan { font-size: 13px; color: var(--phu); }
+  .o-so .gia-tri { font-size: var(--c3); font-variant-numeric: tabular-nums; font-weight: 650; }
+  .o-so .trang-thai { font-size: 13px; font-weight: 600; }
+  .dat { color: var(--nhan); }
+  .truot { color: var(--canh); }
+
+  /* Lever controls: 3 columns aligned at top edge, separated by hairline */
+  .khu-don-bay {
+    margin-top: var(--s5);
+    padding-top: var(--s4);
+    border-top: 1px solid var(--ke);
+    display: grid;
+    gap: var(--s5);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .khu-don-bay { grid-template-columns: minmax(0, 1fr); }
+  }
+  .nhom-bay { display: grid; gap: var(--s3); align-content: start; min-width: 0; }
+  .nhom-bay h3 { margin: 0; font-size: var(--c2); }
+  .truong { display: grid; gap: 2px; }
+  .truong-dau {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s2);
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+  .truong-dau .so { color: var(--chu); }
+  .truong input[type=range] { margin: 0; }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .tom-tat-nhanh { margin-top: var(--s3); font-size: var(--c1); }
+  .hang-cham { margin-top: var(--s2); }
+  .khung-kq { margin-top: var(--s4); }
+  .khu-don-bay .nut-bat-tat {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s2);
+  }
+  .nut-bat-tat {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+  }
+  .nut-bat-tat button {
+    font-size: var(--c1);
+    padding: 0 var(--s3);
+  }
+
+  /* 10-point live checklist */
+  .khu-kiem {
+    margin-top: var(--s5);
+    padding-top: var(--s4);
+    border-top: 1px solid var(--ke);
+  }
+  .khu-kiem h3 { margin: 0 0 var(--s3); font-size: var(--c2); }
+  .danh-sach-10 {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s2) var(--s5);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 720px) {
+    .danh-sach-10 { grid-template-columns: minmax(0, 1fr); }
+  }
+  .muc-kiem {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s3);
+    padding: var(--s2) 0;
+    border-bottom: 1px solid var(--ke);
+    font-size: var(--c1);
+    align-items: baseline;
+  }
+  .muc-kiem .chi-tiet { color: var(--phu); font-size: 13px; margin-left: var(--s1); }
+  .huy-hieu {
+    font-size: 13px;
+    font-weight: 650;
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .huy-hieu.dat { background: var(--nhan-nen); color: var(--nhan); }
+  .huy-hieu.truot { background: var(--canh-nen); color: var(--canh); }
+
+  /* Challenge section */
+  .thu-thach-luoi {
+    display: grid;
+    gap: var(--s5);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .thu-thach-luoi { grid-template-columns: minmax(0, 1fr); }
+  }
+  .bang-cham {
+    list-style: none;
+    margin: var(--s3) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s2);
+    font-size: var(--c1);
+  }
+  .bang-cham li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s3);
+    padding-bottom: var(--s2);
+    border-bottom: 1px solid var(--ke);
+  }
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-0-2-mat-nhin">
+    <span data-en>Back to the lesson</span>
+    <span data-vi>Về bài học</span>
+  </a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<header class="mo-dau">
+  <h1>
+    <span data-en>30-minute eye trainer: live 10-flaw screen auditor</span>
+    <span data-vi>Luyện mắt 30 phút: máy soát 10 lỗi giao diện trực tiếp</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Toggle broken vs. fixed, adjust spacing, type, and color one lever at a time, and watch live WCAG contrast and layout metrics update.</span>
+    <span data-vi>Chuyển qua lại giữa bản hỏng và bản đã sửa, kéo từng đòn bẩy khoảng cách, chữ và màu rồi xem số đo tương phản WCAG cùng bố cục đổi ngay lập tức.</span>
+  </p>
+</header>
+
+<section class="san" aria-labelledby="tieu-de-mo-phong">
+  <h2 id="tieu-de-mo-phong" class="sr-only">
+    <span data-en>Interactive screen redesign simulator</span>
+    <span data-vi>Trình mô phỏng thiết kế lại màn hình</span>
+  </h2>
+
+  <div class="hang-nut" role="group" aria-label="Presets">
+    <button type="button" id="preset-broken" aria-pressed="true">
+      <span data-en>Broken (0/10)</span>
+      <span data-vi>Hỏng (0/10)</span>
+    </button>
+    <button type="button" id="preset-spacing" aria-pressed="false">
+      <span data-en>1. Fix spacing</span>
+      <span data-vi>1. Sửa khoảng cách</span>
+    </button>
+    <button type="button" id="preset-type" aria-pressed="false">
+      <span data-en>2. Fix type</span>
+      <span data-vi>2. Sửa cỡ chữ</span>
+    </button>
+    <button type="button" id="preset-fixed" aria-pressed="false">
+      <span data-en>3. Fixed (10/10)</span>
+      <span data-vi>3. Đã sửa (10/10)</span>
+    </button>
+    <span class="diem-tong">
+      <span data-en>Audit score:</span>
+      <span data-vi>Điểm soát lỗi:</span>
+      <strong id="diem-tong-so" class="so">0 / 10</strong>
+    </span>
+  </div>
+
+  <div class="khung-chinh">
+    <div class="san-xem">
+      <p class="nhan-san">
+        <span data-en>Simulated screen (light surface, 1:1 computed colors)</span>
+        <span data-vi>Màn hình mô phỏng (nền sáng, màu tính tương phản 1:1)</span>
+      </p>
+      <div id="the-mau" class="man-thu">
+        <div id="the-trong" class="man-thu-trong">
+          <p id="mau-nhan" class="man-thu-phu"></p>
+          <h3 id="mau-tieu-de" class="man-thu-tieu-de"></h3>
+          <p id="mau-doan" class="man-thu-doan"></p>
+          <div id="the-meta" class="man-thu-meta">
+            <p id="mau-gia" class="man-thu-gia"></p>
+            <p id="mau-ghi-chu" class="man-thu-phu"></p>
+          </div>
+          <div id="mau-hang-nut" class="man-thu-nut-hang">
+            <span id="nut-chinh" class="nut-demo"></span>
+            <span id="nut-luu" class="nut-demo"></span>
+            <span id="nut-chia-se" class="nut-demo"></span>
+            <span id="nut-xoa" class="nut-demo"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cot-do">
+      <h3>
+        <span data-en>Live computed measurements</span>
+        <span data-vi>Số đo tính trực tiếp bằng mã</span>
+      </h3>
+      <div class="luoi-so">
+        <div class="o-so">
+          <span class="nhan"><span data-en>Muted text contrast</span><span data-vi>Tương phản chữ phụ</span></span>
+          <span id="so-cr-phu" class="gia-tri">2.54:1</span>
+          <span id="st-cr-phu" class="trang-thai truot">FAIL</span>
+        </div>
+        <div class="o-so">
+          <span class="nhan"><span data-en>Primary button contrast</span><span data-vi>Tương phản nút chính</span></span>
+          <span id="so-cr-nut" class="gia-tri">1.92:1</span>
+          <span id="st-cr-nut" class="trang-thai truot">FAIL</span>
+        </div>
+        <div class="o-so">
+          <span class="nhan"><span data-en>Type ratio (title/body)</span><span data-vi>Tỉ lệ tiêu đề/thân bài</span></span>
+          <span id="so-ti-le" class="gia-tri">1.20x</span>
+          <span id="st-ti-le" class="trang-thai truot">FAIL</span>
+        </div>
+        <div class="o-so">
+          <span class="nhan"><span data-en>Body measure &amp; line-height</span><span data-vi>Bề rộng dòng &amp; cao dòng</span></span>
+          <span id="so-dong" class="gia-tri">92 ch · 1.15</span>
+          <span id="st-dong" class="trang-thai truot">FAIL</span>
+        </div>
+        <div class="o-so">
+          <span class="nhan"><span data-en>Spacing (pad / gap)</span><span data-vi>Khoảng cách (lề / nhóm)</span></span>
+          <span id="so-khoang" class="gia-tri">13 / 7 px</span>
+          <span id="st-khoang" class="trang-thai truot">FAIL</span>
+        </div>
+        <div class="o-so">
+          <span class="nhan"><span data-en>Target height &amp; accents</span><span data-vi>Cỡ nút &amp; số màu nhấn</span></span>
+          <span id="so-nut" class="gia-tri">28 px · 4</span>
+          <span id="st-nut" class="trang-thai truot">FAIL</span>
+        </div>
+      </div>
+      <p id="tom-tat-nhanh" class="phu tom-tat-nhanh"></p>
+    </div>
+  </div>
+
+  <div class="khu-don-bay">
+    <div class="nhom-bay">
+      <h3><span data-en>Lever 1: Spacing &amp; structure</span><span data-vi>Đòn bẩy 1: Khoảng cách &amp; cấu trúc</span></h3>
+      <div class="truong">
+        <div class="truong-dau">
+          <label for="in-pad"><span data-en>Card padding</span><span data-vi>Padding thẻ</span></label>
+          <span id="out-pad" class="so">13 px</span>
+        </div>
+        <input id="in-pad" type="range" min="8" max="32" step="1" value="13">
+      </div>
+      <div class="truong">
+        <div class="truong-dau">
+          <label for="in-gap"><span data-en>Gap between sections</span><span data-vi>Khoảng giữa các nhóm</span></label>
+          <span id="out-gap" class="so">7 px</span>
+        </div>
+        <input id="in-gap" type="range" min="4" max="32" step="1" value="7">
+      </div>
+      <div class="nut-bat-tat">
+        <button type="button" id="btn-boxes" aria-pressed="false">
+          <span data-en>Remove nested boxes</span>
+          <span data-vi>Bỏ hộp lồng viền</span>
+        </button>
+        <button type="button" id="btn-align" aria-pressed="false">
+          <span data-en>Clean left axis</span>
+          <span data-vi>Căn 1 trục trái</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="nhom-bay">
+      <h3><span data-en>Lever 2: Type &amp; readability</span><span data-vi>Đòn bẩy 2: Cỡ chữ &amp; nhịp đọc</span></h3>
+      <div class="truong">
+        <div class="truong-dau">
+          <label for="in-title"><span data-en>Title size (body = <span class="body-px">15</span> px)</span><span data-vi>Cỡ tiêu đề (thân = <span class="body-px">15</span> px)</span></label>
+          <span id="out-title" class="so">18 px</span>
+        </div>
+        <input id="in-title" type="range" min="16" max="30" step="1" value="18">
+      </div>
+      <div class="truong">
+        <div class="truong-dau">
+          <label for="in-lh"><span data-en>Body line-height</span><span data-vi>Chiều cao dòng thân bài</span></label>
+          <span id="out-lh" class="so">1.15</span>
+        </div>
+        <input id="in-lh" type="range" min="1.1" max="1.7" step="0.05" value="1.15">
+      </div>
+      <div class="truong">
+        <div class="truong-dau">
+          <label for="in-ch"><span data-en>Max line width</span><span data-vi>Bề rộng tối đa dòng chữ</span></label>
+          <span id="out-ch" class="so">92 ch</span>
+        </div>
+        <input id="in-ch" type="range" min="44" max="92" step="1" value="92">
+      </div>
+    </div>
+
+    <div class="nhom-bay">
+      <h3><span data-en>Lever 3: Color &amp; controls</span><span data-vi>Đòn bẩy 3: Màu sắc &amp; nút bấm</span></h3>
+      <div class="truong">
+        <div class="truong-dau">
+          <label for="in-muted"><span data-en>Muted text tone</span><span data-vi>Độ đậm chữ phụ</span></label>
+          <span id="out-muted" class="so">#9ca3af</span>
+        </div>
+        <select id="in-muted">
+          <option value="#9ca3af">#9ca3af</option>
+          <option value="#7c8580">#7c8580</option>
+          <option value="#59625d">#59625d</option>
+          <option value="#3f4743">#3f4743</option>
+        </select>
+      </div>
+      <div class="truong">
+        <div class="truong-dau">
+          <label for="in-cta"><span data-en>Primary button color</span><span data-vi>Màu nút hành động chính</span></label>
+          <span id="out-cta" class="so">#34d399</span>
+        </div>
+        <select id="in-cta">
+          <option value="#34d399">#34d399</option>
+          <option value="#10b981">#10b981</option>
+          <option value="#0f6e56">#0f6e56</option>
+          <option value="#114d3d">#114d3d</option>
+        </select>
+      </div>
+      <div class="truong">
+        <div class="truong-dau">
+          <label for="in-btn-h"><span data-en>Button height</span><span data-vi>Chiều cao nút bấm</span></label>
+          <span id="out-btn-h" class="so">28 px</span>
+        </div>
+        <input id="in-btn-h" type="range" min="28" max="48" step="2" value="28">
+      </div>
+      <div class="nut-bat-tat">
+        <button type="button" id="btn-accent" aria-pressed="false">
+          <span data-en>1 primary accent</span>
+          <span data-vi>1 màu nhấn chính</span>
+        </button>
+        <button type="button" id="btn-calm" aria-pressed="false">
+          <span data-en>Calm surface</span>
+          <span data-vi>Bỏ bóng gắt</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="khu-kiem">
+    <h3>
+      <span data-en>Live 10-flaw checklist</span>
+      <span data-vi>Bảng kiểm 10 lỗi cập nhật trực tiếp</span>
+    </h3>
+    <ul id="ds-10" class="danh-sach-10"></ul>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-thu-thach">
+  <h2 id="tieu-de-thu-thach">
+    <span data-en>Graded challenge: fix this billing alert card</span>
+    <span data-vi>Thử thách có máy chấm: sửa thẻ thông báo hoá đơn này</span>
+  </h2>
+  <p class="phu">
+    <span data-en>Apply the same three-lever workflow to a brand-new broken card below. Adjust the seven controls until you think all six rules pass, then click Grade my fix.</span>
+    <span data-vi>Áp dụng đúng quy trình ba đòn bẩy cho chiếc thẻ hỏng mới dưới đây. Chỉnh bảy điều khiển để đạt đủ sáu tiêu chí rồi bấm Chấm bài sửa.</span>
+  </p>
+
+  <div class="thu-thach-luoi">
+    <div class="san-xem">
+      <p class="nhan-san">
+        <span data-en>Billing alert card (target: 6/6 rules)</span>
+        <span data-vi>Thẻ thông báo hoá đơn (mục tiêu: 6/6 tiêu chí)</span>
+      </p>
+      <div id="tt-card" class="man-thu">
+        <div id="tt-inner" class="man-thu-trong">
+          <p id="tt-tag" class="man-thu-phu"></p>
+          <h3 id="tt-title" class="man-thu-tieu-de"></h3>
+          <p id="tt-body" class="man-thu-doan"></p>
+          <p id="tt-amount" class="man-thu-gia"></p>
+          <div id="tt-actions" class="man-thu-nut-hang">
+            <span id="tt-btn1" class="nut-demo"></span>
+            <span id="tt-btn2" class="nut-demo"></span>
+            <span id="tt-btn3" class="nut-demo"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nhom-bay">
+      <div class="truong">
+        <div class="truong-dau">
+          <label for="c-pad"><span data-en>Card padding (4px scale, &gt;= 16px)</span><span data-vi>Padding thẻ (bội số 4px, &gt;= 16px)</span></label>
+          <span id="co-pad" class="so">11 px</span>
+        </div>
+        <input id="c-pad" type="range" min="8" max="32" step="1" value="11">
+      </div>
+      <div class="truong">
+        <div class="truong-dau">
+          <label for="c-title"><span data-en>Title size (body = 16 px)</span><span data-vi>Cỡ tiêu đề (thân = 16 px)</span></label>
+          <span id="co-title" class="so">17 px</span>
+        </div>
+        <input id="c-title" type="range" min="16" max="28" step="1" value="17">
+      </div>
+      <div class="truong">
+        <div class="truong-dau">
+          <label for="c-lh"><span data-en>Body line-height</span><span data-vi>Chiều cao dòng thân bài</span></label>
+          <span id="co-lh" class="so">1.15</span>
+        </div>
+        <input id="c-lh" type="range" min="1.1" max="1.7" step="0.05" value="1.15">
+      </div>
+      <div class="truong">
+        <div class="truong-dau">
+          <label for="c-color"><span data-en>Palette (muted text + CTA)</span><span data-vi>Cặp màu (chữ phụ + nút chính)</span></label>
+        </div>
+        <select id="c-color">
+          <option value="bad">#9ca3af + #f59e0b</option>
+          <option value="half">#59625d + #34d399</option>
+          <option value="good">#59625d + #0f6e56</option>
+        </select>
+      </div>
+      <div class="truong">
+        <div class="truong-dau">
+          <label for="c-btn-h"><span data-en>Button height</span><span data-vi>Chiều cao nút bấm</span></label>
+          <span id="co-btn-h" class="so">28 px</span>
+        </div>
+        <input id="c-btn-h" type="range" min="28" max="48" step="2" value="28">
+      </div>
+      <div class="nut-bat-tat">
+        <button type="button" id="c-flat" aria-pressed="false">
+          <span data-en>Remove inner border</span>
+          <span data-vi>Bỏ viền lồng trong</span>
+        </button>
+        <button type="button" id="c-one" aria-pressed="false">
+          <span data-en>1 primary CTA only</span>
+          <span data-vi>Chỉ 1 nút màu nhấn</span>
+        </button>
+      </div>
+      <div class="nut-bat-tat hang-cham">
+        <button type="button" id="c-grade" class="chinh">
+          <span data-en>Grade my fix</span>
+          <span data-vi>Chấm bài sửa</span>
+        </button>
+        <button type="button" id="c-reset">
+          <span data-en>Reset challenge</span>
+          <span data-vi>Làm lại</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tt-ket-qua" class="khung-kq" aria-live="polite"></div>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+
+  function hexToRgb(hex) {
+    const c = hex.replace('#', '');
+    return [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16) / 255);
+  }
+  function relLum(hex) {
+    const [r, g, b] = hexToRgb(hex).map((v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  function contrast(fg, bg) {
+    const a = relLum(fg), b = relLum(bg);
+    const l1 = Math.max(a, b), l2 = Math.min(a, b);
+    return (l1 + 0.05) / (l2 + 0.05);
+  }
+  function fmt(num, digits = 0) {
+    const loc = UX.lang === 'vi' ? 'vi-VN' : 'en-US';
+    return num.toLocaleString(loc, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  }
+
+  const PRESETS = {
+    broken:  { pad: 13, gap: 7,  noBoxes: false, cleanAlign: false, body: 15, title: 18, lh: 1.15, ch: 92, muted: '#9ca3af', cta: '#34d399', btnH: 28, oneAccent: false, calm: false },
+    spacing: { pad: 24, gap: 20, noBoxes: true,  cleanAlign: true,  body: 15, title: 18, lh: 1.15, ch: 92, muted: '#9ca3af', cta: '#34d399', btnH: 28, oneAccent: false, calm: false },
+    type:    { pad: 24, gap: 20, noBoxes: true,  cleanAlign: true,  body: 16, title: 24, lh: 1.55, ch: 60, muted: '#9ca3af', cta: '#34d399', btnH: 28, oneAccent: false, calm: false },
+    fixed:   { pad: 24, gap: 24, noBoxes: true,  cleanAlign: true,  body: 16, title: 24, lh: 1.55, ch: 60, muted: '#59625d', cta: '#0f6e56', btnH: 44, oneAccent: true,  calm: true  },
+  };
+
+  let state = { ...PRESETS.broken };
+  let activePreset = 'broken';
+
+  const els = {
+    pad: $('#in-pad'), gap: $('#in-gap'), title: $('#in-title'), lh: $('#in-lh'), ch: $('#in-ch'),
+    muted: $('#in-muted'), cta: $('#in-cta'), btnH: $('#in-btn-h'),
+    btnBoxes: $('#btn-boxes'), btnAlign: $('#btn-align'), btnAccent: $('#btn-accent'), btnCalm: $('#btn-calm'),
+  };
+
+  function syncControls() {
+    els.pad.value = state.pad;
+    els.gap.value = state.gap;
+    els.title.value = state.title;
+    els.lh.value = state.lh;
+    els.ch.value = state.ch;
+    els.muted.value = state.muted;
+    els.cta.value = state.cta;
+    els.btnH.value = state.btnH;
+    els.btnBoxes.setAttribute('aria-pressed', String(state.noBoxes));
+    els.btnAlign.setAttribute('aria-pressed', String(state.cleanAlign));
+    els.btnAccent.setAttribute('aria-pressed', String(state.oneAccent));
+    els.btnCalm.setAttribute('aria-pressed', String(state.calm));
+    ['broken', 'spacing', 'type', 'fixed'].forEach((k) => {
+      $('#preset-' + k).setAttribute('aria-pressed', String(activePreset === k));
+    });
+  }
+
+  function updateSelectLabels() {
+    [...els.muted.options].forEach((opt) => {
+      const cr = contrast(opt.value, '#ffffff');
+      const tag = cr >= 7 ? ' AAA' : cr >= 4.5 ? ' AA' : '';
+      opt.textContent = `${opt.value} (${fmt(cr, 2)}:1${tag})`;
+    });
+    [...els.cta.options].forEach((opt) => {
+      const cr = contrast('#ffffff', opt.value);
+      const tag = cr >= 7 ? ' AAA' : cr >= 4.5 ? ' AA' : '';
+      opt.textContent = `${opt.value} (${fmt(cr, 2)}:1${tag})`;
+    });
+  }
+
+  function renderMain() {
+    updateSelectLabels();
+    const secColors = ['#3b82f6', '#f59e0b', '#ef4444'];
+    const crMuted = contrast(state.muted, '#ffffff');
+    const crCta = contrast('#ffffff', state.cta);
+    const crSecMin = state.oneAccent
+      ? contrast('#1d2320', '#ffffff')
+      : Math.min(...secColors.map((c) => contrast('#ffffff', c)));
+    const minTextCr = Math.min(crMuted, crCta, crSecMin);
+    const ratio = state.title / state.body;
+    const onGrid = state.pad % 4 === 0 && state.gap % 4 === 0;
+    const goodSpace = state.pad >= 16 && state.gap >= 16;
+
+    // Update simulated card copy (bilingual + locale numbers)
+    $('#mau-nhan').textContent = UX.t('COHORT 12 · STARTS MONDAY', 'KHOÁ 12 · KHAI GIẢNG THỨ HAI');
+    $('#mau-tieu-de').textContent = UX.t('Web Foundations: HTML, CSS & Layout', 'Nền tảng Web: HTML, CSS và Bố cục');
+    $('#mau-doan').textContent = UX.t(
+      'Build six small interfaces with real DevTools measurements. Every lesson pairs live CSS edits with contrast, spacing, line-length, and keyboard checks so you can debug UI like code.',
+      'Tự dựng sáu giao diện nhỏ kèm số đo thật trong DevTools. Mỗi bài ghép sửa CSS trực tiếp với kiểm tra tương phản, khoảng cách, bề rộng dòng và bàn phím để bạn gỡ lỗi UI như gỡ lỗi code.'
+    );
+    const fee = fmt(1190000);
+    $('#mau-gia').textContent = UX.t(`${fee} VND`, `${fee} ₫`);
+    $('#mau-ghi-chu').textContent = UX.t(
+      `Includes ${fmt(16.7, 1)} hours of hands-on labs and code reviews`,
+      `Gồm ${fmt(16.7, 1)} giờ thực hành trực tiếp và góp ý mã`
+    );
+    $('#nut-chinh').textContent = UX.t('Enroll now', 'Đăng ký ngay');
+    $('#nut-luu').textContent = UX.t('Save', 'Lưu lại');
+    $('#nut-chia-se').textContent = UX.t('Share', 'Chia sẻ');
+    $('#nut-xoa').textContent = UX.t('Remove', 'Bỏ qua');
+
+    // Apply styles to simulated card
+    const card = $('#the-mau');
+    card.style.padding = state.pad + 'px';
+    card.classList.toggle('xau-bong', !state.calm);
+
+    const inner = $('#the-trong');
+    inner.classList.toggle('xau-vien', !state.noBoxes);
+
+    const meta = $('#the-meta');
+    meta.classList.toggle('xau-vien', !state.noBoxes);
+    meta.style.marginTop = state.gap + 'px';
+
+    const titleEl = $('#mau-tieu-de');
+    titleEl.style.fontSize = state.title + 'px';
+    titleEl.style.marginTop = '8px';
+    titleEl.classList.toggle('xau-lech', !state.cleanAlign);
+
+    const bodyEl = $('#mau-doan');
+    bodyEl.style.fontSize = state.body + 'px';
+    bodyEl.style.lineHeight = String(state.lh);
+    bodyEl.style.maxWidth = state.ch + 'ch';
+    bodyEl.style.marginTop = (state.gap >= 16 ? 8 : 4) + 'px';
+
+    $('#mau-nhan').style.color = state.muted;
+    $('#mau-ghi-chu').style.color = state.muted;
+    $('#mau-ghi-chu').style.marginTop = '4px';
+
+    const row = $('#mau-hang-nut');
+    row.style.marginTop = state.gap + 'px';
+    row.classList.toggle('xau-lech', !state.cleanAlign);
+
+    const primaryBtn = $('#nut-chinh');
+    primaryBtn.style.height = state.btnH + 'px';
+    primaryBtn.style.background = state.cta;
+    primaryBtn.style.color = '#ffffff';
+    primaryBtn.style.borderColor = state.cta;
+
+    ['#nut-luu', '#nut-chia-se', '#nut-xoa'].forEach((id, idx) => {
+      const b = $(id);
+      b.style.height = state.btnH + 'px';
+      if (state.oneAccent) {
+        b.className = 'nut-demo nut-demo-phu-sach';
+        b.style.background = 'transparent';
+        b.style.color = '#1d2320';
+        b.style.borderColor = '#767e79';
+      } else {
+        b.className = 'nut-demo';
+        b.style.background = secColors[idx];
+        b.style.color = '#ffffff';
+        b.style.borderColor = secColors[idx];
+      }
+    });
+
+    // Update control labels
+    $('#out-pad').textContent = `${fmt(state.pad)} px`;
+    $('#out-gap').textContent = `${fmt(state.gap)} px`;
+    $('#out-title').textContent = `${fmt(state.title)} px`;
+    document.querySelectorAll('.body-px').forEach((el) => { el.textContent = fmt(state.body); });
+    $('#out-lh').textContent = fmt(state.lh, 2);
+    $('#out-ch').textContent = `${fmt(state.ch)} ch`;
+    $('#out-muted').textContent = state.muted;
+    $('#out-cta').textContent = state.cta;
+    $('#out-btn-h').textContent = `${fmt(state.btnH)} px`;
+
+    // Evaluate 10 checks
+    const goodMeasure = state.ch >= 45 && state.ch <= 65;
+    const checks = [
+      { ok: goodSpace, en: 'Generous padding & section gap (>= 16 px)', vi: 'Padding & khoảng giữa các nhóm (>= 16 px)', val: `${fmt(state.pad)} / ${fmt(state.gap)} px` },
+      { ok: onGrid, en: 'Spacing snapped to 4px scale', vi: 'Khoảng cách thuộc bội số 4px', val: onGrid ? '4px' : `${fmt(state.pad)}, ${fmt(state.gap)}` },
+      { ok: state.cleanAlign, en: 'Single clean left alignment axis', vi: 'Căn thẳng theo một trục dọc bên trái', val: state.cleanAlign ? '1' : '3' },
+      { ok: state.noBoxes, en: 'No nested bordered boxes inside card', vi: 'Không lồng hộp viền bên trong thẻ', val: state.noBoxes ? '1' : '3' },
+      { ok: ratio >= 1.5, en: 'Clear type jump (title/body >= 1.5x)', vi: 'Bước nhảy chữ rõ (tiêu đề/thân >= 1,5x)', val: `${fmt(ratio, 2)}x` },
+      { ok: state.lh >= 1.5 && goodMeasure, en: 'Readable lines (lh >= 1.5, 45-65 ch)', vi: 'Dòng dễ đọc (cao >= 1,5; 45-65 ch)', val: `${fmt(state.ch)} ch · ${fmt(state.lh, 2)}` },
+      { ok: minTextCr >= 4.5, en: 'WCAG 2.2 AA text contrast (>= 4.5:1)', vi: 'Tương phản chữ đạt WCAG 2.2 AA (>= 4,5:1)', val: `${fmt(minTextCr, 2)}:1` },
+      { ok: state.oneAccent, en: 'One solid accent for primary action', vi: 'Chỉ một nút màu nhấn cho hành động chính', val: state.oneAccent ? '1' : '4' },
+      { ok: state.btnH >= 44, en: 'Comfortable target height (>= 44 px)', vi: 'Chiều cao vùng bấm thoải mái (>= 44 px)', val: `${fmt(state.btnH)} px` },
+      { ok: state.calm, en: 'Calm neutral surface (no heavy shadow)', vi: 'Bề mặt dịu, không bóng đổ nặng tay', val: state.calm ? 'OK' : '!' },
+    ];
+
+    const passed = checks.filter((c) => c.ok).length;
+    $('#diem-tong-so').textContent = `${fmt(passed)} / ${fmt(10)}`;
+
+    const passTxt = UX.t('PASS', 'ĐẠT');
+    const failTxt = UX.t('FAIL', 'CHƯA ĐẠT');
+
+    function setMetric(valId, stId, text, ok) {
+      $(valId).textContent = text;
+      const st = $(stId);
+      st.textContent = ok ? passTxt : failTxt;
+      st.className = 'trang-thai ' + (ok ? 'dat' : 'truot');
+    }
+
+    setMetric('#so-cr-phu', '#st-cr-phu', `${fmt(crMuted, 2)}:1`, crMuted >= 4.5);
+    setMetric('#so-cr-nut', '#st-cr-nut', `${fmt(crCta, 2)}:1`, crCta >= 4.5);
+    setMetric('#so-ti-le', '#st-ti-le', `${fmt(ratio, 2)}x`, ratio >= 1.5);
+    setMetric('#so-dong', '#st-dong', `${fmt(state.ch)} ch · ${fmt(state.lh, 2)}`, state.lh >= 1.5 && goodMeasure);
+    setMetric('#so-khoang', '#st-khoang', `${fmt(state.pad)} / ${fmt(state.gap)} px`, goodSpace && onGrid);
+    setMetric('#so-nut', '#st-nut', `${fmt(state.btnH)} px · ${state.oneAccent ? 1 : 4}`, state.btnH >= 44 && state.oneAccent);
+
+    $('#tom-tat-nhanh').textContent = passed === 10
+      ? UX.t('All 10 checks pass. Notice how calm and scannable the card looks without adding a single decorative element.', 'Cả 10 mục đều đạt. Để ý thẻ dịu mắt và dễ lướt hẳn lên mà không cần thêm chi tiết trang trí nào.')
+      : UX.t(`${10 - passed} flaws left. Fix spacing and borders first, then type, then color and button height.`, `Còn ${10 - passed} lỗi. Hãy sửa khoảng cách và bỏ viền lồng trước, tới chữ, rồi mới tới màu và cỡ nút.`);
+
+    const ul = $('#ds-10');
+    ul.innerHTML = '';
+    checks.forEach((c, idx) => {
+      const li = document.createElement('li');
+      li.className = 'muc-kiem';
+      const left = document.createElement('span');
+      left.textContent = `${idx + 1}. ${UX.t(c.en, c.vi)}`;
+      const det = document.createElement('span');
+      det.className = 'chi-tiet';
+      det.textContent = `(${c.val})`;
+      left.appendChild(det);
+
+      const badge = document.createElement('span');
+      badge.className = 'huy-hieu ' + (c.ok ? 'dat' : 'truot');
+      badge.textContent = c.ok ? passTxt : failTxt;
+
+      li.append(left, badge);
+      ul.appendChild(li);
+    });
+  }
+
+  function setCustom(patch) {
+    activePreset = 'custom';
+    state = { ...state, ...patch };
+    syncControls();
+    renderMain();
+  }
+
+  ['broken', 'spacing', 'type', 'fixed'].forEach((k) => {
+    $('#preset-' + k).addEventListener('click', () => {
+      activePreset = k;
+      state = { ...PRESETS[k] };
+      syncControls();
+      renderMain();
+    });
+  });
+
+  els.pad.addEventListener('input', (e) => setCustom({ pad: Number(e.target.value) }));
+  els.gap.addEventListener('input', (e) => setCustom({ gap: Number(e.target.value) }));
+  els.title.addEventListener('input', (e) => setCustom({ title: Number(e.target.value) }));
+  els.lh.addEventListener('input', (e) => setCustom({ lh: Number(e.target.value) }));
+  els.ch.addEventListener('input', (e) => setCustom({ ch: Number(e.target.value) }));
+  els.muted.addEventListener('change', (e) => setCustom({ muted: e.target.value }));
+  els.cta.addEventListener('change', (e) => setCustom({ cta: e.target.value }));
+  els.btnH.addEventListener('input', (e) => setCustom({ btnH: Number(e.target.value) }));
+  els.btnBoxes.addEventListener('click', () => setCustom({ noBoxes: !state.noBoxes }));
+  els.btnAlign.addEventListener('click', () => setCustom({ cleanAlign: !state.cleanAlign }));
+  els.btnAccent.addEventListener('click', () => setCustom({ oneAccent: !state.oneAccent }));
+  els.btnCalm.addEventListener('click', () => setCustom({ calm: !state.calm }));
+
+  // Graded challenge state
+  const C_INIT = { pad: 11, title: 17, lh: 1.15, color: 'bad', btnH: 28, flat: false, one: false };
+  const C_PALETTES = {
+    bad:  { muted: '#9ca3af', cta: '#f59e0b' },
+    half: { muted: '#59625d', cta: '#34d399' },
+    good: { muted: '#59625d', cta: '#0f6e56' },
+  };
+  let chState = { ...C_INIT };
+  let gradedOnce = false;
+
+  function renderChallenge() {
+    const pal = C_PALETTES[chState.color];
+    $('#co-pad').textContent = `${fmt(chState.pad)} px`;
+    $('#co-title').textContent = `${fmt(chState.title)} px`;
+    $('#co-lh').textContent = fmt(chState.lh, 2);
+    $('#co-btn-h').textContent = `${fmt(chState.btnH)} px`;
+    $('#c-pad').value = chState.pad;
+    $('#c-title').value = chState.title;
+    $('#c-lh').value = chState.lh;
+    $('#c-color').value = chState.color;
+    $('#c-btn-h').value = chState.btnH;
+    $('#c-flat').setAttribute('aria-pressed', String(chState.flat));
+    $('#c-one').setAttribute('aria-pressed', String(chState.one));
+
+    const card = $('#tt-card');
+    card.style.padding = chState.pad + 'px';
+    const inner = $('#tt-inner');
+    inner.classList.toggle('xau-vien', !chState.flat);
+
+    $('#tt-tag').textContent = UX.t('INVOICE #4021 · DUE IN 3 DAYS', 'HOÁ ĐƠN #4021 · HẠN TRONG 3 NGÀY');
+    $('#tt-tag').style.color = pal.muted;
+    $('#tt-title').textContent = UX.t('Team workspace renewal', 'Gia hạn không gian làm việc nhóm');
+    $('#tt-title').style.fontSize = chState.title + 'px';
+    $('#tt-title').style.marginTop = '8px';
+    $('#tt-body').textContent = UX.t(
+      'Your Pro team plan renews automatically this Friday. Update your card or download the VAT receipt before billing runs.',
+      'Gói Pro của nhóm sẽ tự động gia hạn vào thứ Sáu này. Bạn có thể đổi thẻ hoặc tải hoá đơn VAT trước khi hệ thống trừ tiền.'
+    );
+    $('#tt-body').style.lineHeight = String(chState.lh);
+    $('#tt-body').style.maxWidth = '58ch';
+    $('#tt-body').style.marginTop = '8px';
+
+    const amt = fmt(1190000);
+    $('#tt-amount').textContent = UX.t(`${amt} VND (VAT included)`, `${amt} ₫ (đã gồm VAT)`);
+    $('#tt-amount').style.marginTop = '16px';
+
+    $('#tt-actions').style.marginTop = '16px';
+    $('#tt-btn1').textContent = UX.t('Pay invoice', 'Thanh toán ngay');
+    $('#tt-btn2').textContent = UX.t('Download PDF', 'Tải PDF');
+    $('#tt-btn3').textContent = UX.t('Cancel plan', 'Huỷ gói');
+
+    const b1 = $('#tt-btn1');
+    b1.style.height = chState.btnH + 'px';
+    b1.style.background = pal.cta;
+    b1.style.color = '#ffffff';
+    b1.style.borderColor = pal.cta;
+
+    [['#tt-btn2', '#3b82f6'], ['#tt-btn3', '#ef4444']].forEach(([id, col]) => {
+      const b = $(id);
+      b.style.height = chState.btnH + 'px';
+      if (chState.one) {
+        b.className = 'nut-demo nut-demo-phu-sach';
+        b.style.background = 'transparent';
+        b.style.color = '#1d2320';
+        b.style.borderColor = '#767e79';
+      } else {
+        b.className = 'nut-demo';
+        b.style.background = col;
+        b.style.color = '#ffffff';
+        b.style.borderColor = col;
+      }
+    });
+
+    if (gradedOnce) gradeChallenge();
+  }
+
+  function gradeChallenge() {
+    gradedOnce = true;
+    const pal = C_PALETTES[chState.color];
+    const crM = contrast(pal.muted, '#ffffff');
+    const crB = contrast('#ffffff', pal.cta);
+    const ratio = chState.title / 16;
+
+    const rules = [
+      { ok: chState.pad >= 16 && chState.pad % 4 === 0, en: 'Padding on 4px scale and >= 16 px', vi: 'Padding thuộc bội số 4px và >= 16 px', val: `${fmt(chState.pad)} px` },
+      { ok: chState.flat, en: 'Removed nested inner border', vi: 'Đã bỏ khung viền lồng bên trong', val: chState.flat ? 'OK' : UX.t('Nested', 'Còn lồng') },
+      { ok: ratio >= 1.5 && chState.lh >= 1.5, en: 'Clear type scale (>= 1.5x) and line-height >= 1.5', vi: 'Tỉ lệ tiêu đề >= 1,5x và cao dòng >= 1,5', val: `${fmt(ratio, 2)}x · ${fmt(chState.lh, 2)}` },
+      { ok: crM >= 4.5 && crB >= 4.5, en: 'Both muted text and CTA clear WCAG AA (>= 4.5:1)', vi: 'Cả chữ phụ và nút chính đạt AA (>= 4,5:1)', val: `${fmt(crM, 2)}:1 / ${fmt(crB, 2)}:1` },
+      { ok: chState.one, en: 'Single primary accent button', vi: 'Chỉ một nút màu nhấn duy nhất', val: chState.one ? '1' : '3' },
+      { ok: chState.btnH >= 44, en: 'Button height >= 44 px', vi: 'Chiều cao nút >= 44 px', val: `${fmt(chState.btnH)} px` },
+    ];
+
+    const score = rules.filter((r) => r.ok).length;
+    const box = $('#tt-ket-qua');
+    box.innerHTML = '';
+
+    const banner = document.createElement('div');
+    banner.className = 'ket' + (score === 6 ? '' : score >= 4 ? ' luu-y' : ' hong');
+    const strong = document.createElement('strong');
+    strong.textContent = score === 6
+      ? UX.t(`6 / 6 passed. Solid 30-minute eye-training pass.`, `Đạt 6 / 6 tiêu chí. Bạn đã nắm chắc quy trình sửa 3 đòn bẩy.`)
+      : UX.t(`${score} / 6 passed. Check the failed numbers below and adjust.`, `Đạt ${score} / 6 tiêu chí. Xem các số chưa đạt bên dưới rồi chỉnh tiếp.`);
+    banner.appendChild(strong);
+
+    const ul = document.createElement('ul');
+    ul.className = 'bang-cham';
+    rules.forEach((r) => {
+      const li = document.createElement('li');
+      const left = document.createElement('span');
+      left.textContent = UX.t(r.en, r.vi);
+      const right = document.createElement('span');
+      right.className = 'so ' + (r.ok ? 'dat' : 'truot');
+      right.textContent = `${r.val} · ${r.ok ? UX.t('PASS', 'ĐẠT') : UX.t('FAIL', 'CHƯA ĐẠT')}`;
+      li.append(left, right);
+      ul.appendChild(li);
+    });
+
+    box.append(banner, ul);
+  }
+
+  $('#c-pad').addEventListener('input', (e) => { chState.pad = Number(e.target.value); renderChallenge(); });
+  $('#c-title').addEventListener('input', (e) => { chState.title = Number(e.target.value); renderChallenge(); });
+  $('#c-lh').addEventListener('input', (e) => { chState.lh = Number(e.target.value); renderChallenge(); });
+  $('#c-color').addEventListener('change', (e) => { chState.color = e.target.value; renderChallenge(); });
+  $('#c-btn-h').addEventListener('input', (e) => { chState.btnH = Number(e.target.value); renderChallenge(); });
+  $('#c-flat').addEventListener('click', () => { chState.flat = !chState.flat; renderChallenge(); });
+  $('#c-one').addEventListener('click', () => { chState.one = !chState.one; renderChallenge(); });
+  $('#c-grade').addEventListener('click', gradeChallenge);
+  $('#c-reset').addEventListener('click', () => {
+    chState = { ...C_INIT };
+    gradedOnce = false;
+    $('#tt-ket-qua').innerHTML = '';
+    renderChallenge();
+  });
+
+  UX.khiDoiTieng(() => {
+    renderMain();
+    renderChallenge();
+  });
+
+  syncControls();
+  renderMain();
+  renderChallenge();
+})();
+</script>
+</body></html>

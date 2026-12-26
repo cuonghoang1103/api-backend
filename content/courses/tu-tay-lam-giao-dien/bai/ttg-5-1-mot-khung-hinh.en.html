@@ -1,0 +1,292 @@
+<span class="eyebrow">Chapter 5 · Lesson 5.1</span>
+<h2>How the browser draws one frame, and the 16.7 ms budget</h2>
+<p class="lead">After this lesson, you can trace the five stages inside one frame and compute real millisecond budgets for 30, 60, and 120 Hz screens. You will also explain why one dropped frame feels worse than steady 30 Hz, and tell when scrolling stays smooth during busy JavaScript.</p>
+
+<h3>A flipbook that stalls mid-page</h3>
+<p>Picture a slide-out filter drawer moving from the left. On a fast laptop it glides cleanly, yet on a mid-range phone or during a React update it stalls halfway and snaps to the edge. No console error appears and the final position is right, yet the UI feels heavy right away.</p>
+<p>Think of a paper flipbook. A display flashes still images on a fixed clock called <strong>VSync</strong> (vertical synchronization). Finish drawing before the beat and motion looks smooth. Finish late and the screen repeats the old image, then jumps ahead on the next beat: a <strong>dropped frame (jank)</strong>.</p>
+
+<h3>Inside one frame: JS, style, layout, paint, composite</h3>
+<p><a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">Web Foundations 15.1</a> covers how HTML and CSS produce the first paint. Once live, each frame runs up to five stages of the <strong>rendering pipeline</strong> before VSync. Like changing scenes onstage, measuring and placing props (Layout) and repainting flats (Paint) cost far more than sliding painted flats on tracks (Composite). The earlier a change lands, the more stages rerun.</p>
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">JavaScript</span><span class="lz-d">Event handlers, timers, <code>requestAnimationFrame</code>, React renders, and DOM updates on the main thread.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Style</span><span class="lz-d">Matches CSS selectors and computes new style values for affected elements.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Layout</span><span class="lz-d">Computes box geometry including width, height, and x, y coordinates, also called reflow.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Paint</span><span class="lz-d">Draws text, borders, colors, and shadows into pixel tiles for layers.</span></div>
+  <div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Composite</span><span class="lz-d">Stacks painted layers on the GPU with transforms and opacity for the final image.</span></div>
+</div>
+<p>Lesson <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">5.2</a> inspects each CSS property. For now, use this table:</p>
+<table>
+  <thead>
+    <tr><th>Change</th><th>Stages that rerun</th><th>Cost</th><th>When to use</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>left</code>, <code>top</code>, <code>width</code>, <code>height</code>, text</td><td>Style, Layout, Paint, Composite</td><td>Highest</td><td>Static layout changes, avoid per-frame motion</td></tr>
+    <tr><td><code>color</code>, <code>background-color</code>, <code>box-shadow</code></td><td>Style, Paint, Composite</td><td>Medium</td><td>Short hover or focus states on small elements</td></tr>
+    <tr><td><code>transform</code>, <code>opacity</code></td><td>Composite only (CSS animation on a promoted layer; JS updates add a tiny Style step)</td><td>Lowest</td><td>Continuous motion: drawers, cards, modals</td></tr>
+  </tbody>
+</table>
+<p>Browsers achieve Composite-only updates by lifting the element onto a <strong>promoted layer</strong> on the GPU. Like drawing a car on a clear acetate sheet over a background painting, you slide or fade the sheet without repainting behind it. Browsers promote an element during active <code>transform</code> or <code>opacity</code> animations, or with <code>will-change: transform</code>, skipping Layout and Paint.</p>
+<p>Compare our drawer before and after the fix (syntax in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">WF 12.2</a>). Both take 220 ms, yet their per-frame cost differs sharply:</p>
+<pre><code class="language-css">/* Before: Layout + Paint + Composite every frame */
+.drawer-bad {
+  position: fixed;
+  top: 0;
+  left: -320px;
+  width: 320px;
+  transition: left 220ms ease-out;
+}
+.drawer-bad.is-open {
+  left: 0;
+}
+
+/* After: Composite only every frame */
+.drawer-good {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 320px;
+  transform: translateX(-100%);
+  transition: transform 220ms ease-out;
+}
+.drawer-good.is-open {
+  transform: translateX(0);
+}</code></pre>
+
+<h3>Frame budgets: 60, 120, and 30 Hz in milliseconds</h3>
+<p>Divide 1,000 ms by refresh rate (Hz) to get the <strong>frame budget</strong>. Each VSync acts like a train departing on time: miss it by a millisecond and you wait a full cycle. Browser housekeeping (input, layer management, GPU submission) is not fixed, yet typically takes 4 to 6 ms per frame. That is why web.dev budgets roughly 10 ms for app code at 60 Hz.</p>
+<p>Assuming 4 ms of overhead per frame, the table in <strong>Numbers for the curious</strong> below shows a sharp cliff: a 12 ms task passes at 60 Hz, yet at 120 Hz even a 6 ms task drops frames. Aim for the targets below:</p>
+<table>
+  <thead>
+    <tr><th>Screen</th><th>Exact budget</th><th>Safe app target</th><th>Common devices</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>30 Hz</td><td>33.33 ms</td><td>Under 25 ms</td><td>Battery-saver mode, browsers throttled to 30 fps</td></tr>
+    <tr><td>60 Hz</td><td>16.67 ms</td><td>Under 10 to 12 ms</td><td>Standard laptops, office monitors, mid-range phones</td></tr>
+    <tr><td>120 Hz</td><td>8.33 ms</td><td>Under 3 to 4 ms</td><td>Modern flagship phones, high-refresh laptops</td></tr>
+    <tr><td>144 Hz</td><td>6.94 ms</td><td>Under 2 to 2.5 ms</td><td>Gaming laptops and external monitors</td></tr>
+  </tbody>
+</table>
+
+<h3>What a dropped frame looks like to the eye</h3>
+<p>Imagine a card moving at 300 px/s on a 60 Hz screen. On a steady beat, it advances 5.0 px every 16.67 ms. If frame four hits a 42 ms JS stall, the screen repeats the old frame twice. After holding 50.0 ms, the card leaps 15.0 px (three times normal) to catch up.</p>
+<p>Human eyes accept steady 30 Hz like 24 fps cinema, yet spot broken rhythm instantly. The four 12-frame runs in <strong>Numbers for the curious</strong> below measure median frame hold <code>p50</code>, longest hold <code>max</code>, step jump, and <code>p90/p10</code> (the 90th percentile divided by the 10th, equal to <code>1.00x</code> when steady). Steady 30 Hz keeps <code>p90/p10</code> at <code>1.00x</code> with <code>max</code> equal to <code>p50</code>, drops zero frames, and moves the card in even 10.0 px steps. The 60 Hz run with one 42 ms spike also shows <code>p90/p10</code> at <code>1.00x</code> because one isolated spike sits above p90. Its average stays at 51 fps, yet <code>max</code> jumps to 50.0 ms with two dropped frames. Read <code>p90/p10</code> with <code>max</code> and drop count to tell steady 30 Hz from jank (Lesson <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">5.6</a>).</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: trusting average FPS.</strong> Suppose one 150 ms freeze lands inside 60 frames. Average speed stays near 52 fps, yet everyone feels the stutter. Measure <code>max</code> and the share of frames over 1.5 times the budget (25 ms at 60 Hz), then fix the biggest spike first.</p></div>
+
+<h3>Main thread vs compositor thread: why scrolling survives busy JS (until it does not)</h3>
+<p>Modern browsers keep scrolling smooth during busy JS like a restaurant with one cook (<strong>main thread</strong>) handling one dish at a time and a server (<strong>compositor thread</strong>) gliding pre-plated trays without waiting for the kitchen:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Main thread</span><span class="lz-t">JS, Style, Layout, Paint</span><span class="lz-d">Runs the event loop (<a href="/courses/web-foundations/learn?lessonSlug=wf-5-1-event-loop">WF 5.1</a>), React renders (<a href="/courses/react/learn?lessonSlug=rx-8-1-do">React 8.1</a>), and layout math, one task at a time.</span></div>
+  <div class="lz-layer"><span class="lz-k">Compositor thread</span><span class="lz-t">Scrolls and composites layers</span><span class="lz-d">Shifts pre-painted tiles on VSync independently of JS. Drives native scroll, pinch-zoom, and CSS <code>transform</code>/<code>opacity</code> animations.</span></div>
+</div>
+<p>Because native scroll runs on the compositor, a 100 ms JS task freezes clicks while scrolling stays smooth. Scrolling or scroll-linked visuals break in four cases:</p>
+<ol>
+  <li><strong>Non-passive <code>wheel</code>/<code>touch</code> listeners:</strong> The <code>scroll</code> event is not cancelable, so <code>passive</code> only affects <code>wheel</code>, <code>touchstart</code>, and <code>touchmove</code>. Chrome defaults those to passive on <code>window</code>, <code>document</code>, and <code>body</code>, yet omitting <code>{ passive: true }</code> on an inner container makes the server wait on the cook in case JS calls <code>preventDefault()</code>.</li>
+  <li><strong>Scroll-linked JS changing layout or paint:</strong> Writing <code>top</code>, <code>height</code>, or <code>box-shadow</code> inside <code>scroll</code> does not block native scroll directly, yet scroll-linked elements lag behind content and clog main-thread repaints.</li>
+  <li><strong>Sticky blurs over scrolling content:</strong> <code>backdrop-filter: blur(16px)</code> re-blurs pixels every frame. Under software rendering via SwiftShader (no GPU), <code>cuongthai.com</code> logged 12% to 35% slow scroll frames. Slow frames there meant frames over 25 ms. Lesson <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">5.5</a> measured this blur on an isolated test page. With blur enabled, slow frames hit 26% to 32%. Removing it dropped them to 0% to 0.3%.</li>
+  <li><strong>Mounting huge DOM trees mid-scroll:</strong> In one case under 4x CPU throttling, the page mounted about 600 elements mid-scroll. Layout took 150 to 200 ms, freezing animations and clicks, while fast scrolling into unpainted areas can flash blank tiles.</li>
+</ol>
+<pre><code class="language-js">// Before: forces the compositor to wait for JS on every wheel event in this container
+panel.addEventListener('wheel', (e) =&gt; trackWheelDirection(e.deltaY));
+
+// After: guarantees no preventDefault(), keeping scrolling on the compositor
+// (To read panel.scrollTop for a badge, use a 'scroll' listener instead.)
+panel.addEventListener('wheel', (e) =&gt; trackWheelDirection(e.deltaY), { passive: true });</code></pre>
+<div class="pitfall co-tieu-de"><p><strong>Trap: testing only on a fast laptop.</strong> Fast CPUs and hardware GPUs mask non-passive listeners and heavy blurs. Test with 4x CPU throttling and software rendering (Lesson <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">5.4</a>), and add <code>{ passive: true }</code> when not calling <code>preventDefault()</code>.</p></div>
+
+<h3>Try it yourself: overflow one frame budget</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-1-mot-khung-hinh.html?lang=en" target="_blank" rel="noopener">Interactive simulator: Frame budget and dropped frames</a></span>
+    <span class="lc-sub">Compare Broken vs Fixed presets, change refresh rates (30/60/120 Hz), trigger 45 ms spikes, and complete the 3-task challenge.</span>
+  </span>
+</div>
+<p>Open the simulator on <strong>Fixed</strong> and press <strong>Start</strong>, then switch to <code>left / width</code> with 10 ms JS to see frames cross 16.7 ms with red bars. Next set JS back to 4 ms, try <code>background</code> at <strong>120 Hz</strong> (8.3 ms) to watch frames drop until you return to <code>transform</code>. Finally click <strong>Trigger 45 ms JS spike</strong> under <strong>Passive</strong> and <strong>Blocking</strong> scroll to watch Lane 2 glide, then freeze.</p>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (25 minutes): build a two-lane jank meter locally</strong></p>
+<p>When done, you will have <code>frame-lab.html</code> open in Chrome to see a compositor animation glide through a JS block while a layout animation stalls.</p>
+<ol>
+  <li>Build two equal horizontal tracks with matching square boxes: slide Box A with a layout-offset property, and slide Box B over the same distance and timing with a compositor-only property.</li>
+  <li>Add a <strong>Block 45 ms</strong> button using <code>performance.now()</code> to hold the main thread for that duration on every click.</li>
+  <li>Open the file in Chrome, open <strong>Show Rendering</strong> via the DevTools Command Menu, and turn on <strong>Frame Rendering Stats</strong> plus <strong>Paint flashing</strong> to watch green repaints.</li>
+  <li>Paste this 600-frame counter into Console and run it twice: once idle, and once clicking the block button three times to count frames over 25 ms.</li>
+</ol>
+<pre><code class="language-css">.box-a {
+  position: ___;
+  animation: slide-a ___ linear infinite alternate;
+}
+
+@keyframes slide-a {
+  from { ___: ___; }
+  to { ___: ___; }
+}
+
+.box-b {
+  animation: slide-b ___ linear infinite alternate;
+}
+
+@keyframes slide-b {
+  from { ___: ___; }
+  to { ___: ___; }
+}</code></pre>
+<pre><code class="language-js">blockBtn.addEventListener('click', () =&gt; {
+  const t0 = performance.now();
+  while (___) {}
+});</code></pre>
+<pre><code class="language-js">let last = performance.now();
+let slow = 0;
+let n = 0;
+
+function f(t) {
+  if (t - last &gt; 25) slow++;
+  last = t;
+  if (++n &lt; 600) {
+    requestAnimationFrame(f);
+  } else {
+    console.log({ n, slow, pct: ((slow / n) * 100).toFixed(1) + '%' });
+  }
+}
+
+requestAnimationFrame(f);</code></pre>
+<p><strong>Done when:</strong> Box B never flashes green in Paint flashing, and clicking stalls Box A while Box B glides smoothly. Console logs near <code>0%</code> slow frames when idle. The clicking run logs at least 3 frames over <code>25 ms</code>.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>Which two properties from the cost table slide a box sideways through different pipeline paths? Which positioning mode does the layout-offset box need? How should the blocking loop check elapsed time since the start timestamp?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Put two square boxes on equal horizontal tracks sharing the same distance and timing. Box A needs a positioning mode that allows offsetting from its normal spot plus a horizontal edge offset, while Box B uses a horizontal geometric translation on the compositor. The button holds an empty loop while elapsed time stays under your target stall length.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Make tracks <code>360px</code> wide and boxes <code>48px</code> square. Fill <code>position: relative</code> and <code>2s</code> on <code>.box-a</code>. In <code>@keyframes slide-a</code>, run <code>left</code> from <code>0px</code> to <code>300px</code>. Keep <code>2s</code> on <code>.box-b</code>. In <code>@keyframes slide-b</code>, run <code>transform</code> from <code>translateX(0)</code> to <code>translateX(300px)</code>. The loop condition is <code>performance.now() - t0 &lt; 45</code>.</p></details>
+<details><summary>Open after you have tried: a worked example</summary>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Two-lane jank meter&lt;/title&gt;
+  &lt;style&gt;
+    body {
+      font-family: system-ui, sans-serif;
+      padding: 24px;
+    }
+    .track {
+      width: 360px;
+      padding: 6px;
+      margin: 12px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    .box {
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+    .box-a {
+      position: relative;
+      background: #c2410c;
+      animation: slide-a 2s linear infinite alternate;
+    }
+    .box-b {
+      background: #0f766e;
+      animation: slide-b 2s linear infinite alternate;
+    }
+    @keyframes slide-a {
+      from { left: 0px; }
+      to { left: 300px; }
+    }
+    @keyframes slide-b {
+      from { transform: translateX(0); }
+      to { transform: translateX(300px); }
+    }
+    button {
+      margin-top: 12px;
+      padding: 8px 14px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;Box A (animated with left)&lt;/p&gt;
+  &lt;div class="track"&gt;&lt;div class="box box-a"&gt;A&lt;/div&gt;&lt;/div&gt;
+  &lt;p&gt;Box B (animated with transform)&lt;/p&gt;
+  &lt;div class="track"&gt;&lt;div class="box box-b"&gt;B&lt;/div&gt;&lt;/div&gt;
+  &lt;button id="block-btn" type="button"&gt;Block 45 ms&lt;/button&gt;
+  &lt;script&gt;
+    const blockBtn = document.getElementById('block-btn');
+    blockBtn.addEventListener('click', () =&gt; {
+      const t0 = performance.now();
+      while (performance.now() - t0 &lt; 45) {}
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Box A updates <code>left</code>, running Layout and Paint on the main thread and stalling on clicks. Box B animates only <code>transform</code> on the compositor and glides through the stall.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> Add <code>position: relative</code> to <code>.box-b</code> and change <code>@keyframes slide-b</code> to <code>left: 0px</code> and <code>left: 300px</code>. Save, reload the page in Chrome with Paint flashing on, and click the block button. Box B flashes green every frame and both boxes stall together. Once you see it, switch <code>slide-b</code> back to <code>transform</code>.</p>
+
+<details><summary>Numbers for the curious</summary>
+<p>Frame budgets and dropped frames by app work time (assuming 4 ms of browser overhead):</p>
+<div class="out">Refresh | Budget   | App (-4 ms) |  6 ms  | 12 ms  | 20 ms  | 42 ms
+--------+----------+-------------+--------+--------+--------+-------
+30 Hz   | 33.33 ms | 29.33 ms    | 0 drop | 0 drop | 0 drop | 1 drop
+60 Hz   | 16.67 ms | 12.67 ms    | 0 drop | 0 drop | 1 drop | 2 drop
+120 Hz  | 8.33 ms  | 4.33 ms     | 1 drop | 1 drop | 2 drop | 5 drop
+144 Hz  | 6.94 ms  | 2.94 ms     | 1 drop | 2 drop | 3 drop | 6 drop</div>
+<p>Four 12-frame runs for a card moving at 300 px/s:</p>
+<div class="out">Steady 60 Hz (8 ms)       | p50 16.7 ms | max 16.7 ms | p90/p10 1.00x | step  5.0 to  5.0 px |  0 drop (60 fps)
+Steady 30 Hz (12 ms)      | p50 33.3 ms | max 33.3 ms | p90/p10 1.00x | step 10.0 to 10.0 px |  0 drop (30 fps)
+60 Hz + one 42 ms spike   | p50 16.7 ms | max 50.0 ms | p90/p10 1.00x | step  5.0 to 15.0 px |  2 drop (51 fps)
+60 Hz + jank every 3rd    | p50 16.7 ms | max 33.3 ms | p90/p10 2.00x | step  5.0 to 10.0 px |  4 drop (45 fps)</div>
+</details>
+
+<h3>At work: questions from reviewers and interviewers</h3>
+<p><strong>Designer: "Smooth on your MacBook, choppy on my Android phone. Why?"</strong><br>
+Answer: "Animating <code>left</code> forces Layout and Paint every frame. The laptop finishes under 16.7 ms while the phone crosses 20 ms and misses VSync. Switching to <code>transform: translateX()</code> moves it to the compositor."</p>
+<p><strong>Interviewer: "Why does scrolling stay smooth during busy JS, and when does it break?"</strong><br>
+Answer: "Native scroll shifts pre-painted tiles on the compositor thread. It breaks with non-passive <code>wheel</code>/<code>touchmove</code> listeners, scroll-linked layout edits, or sticky blurs under software rendering."</p>
+<p><strong>English sentence for a PR comment:</strong> <code>Animating left triggers Layout and Paint every frame, pushing us past the 16.7 ms budget on mid-range phones; switching to transform: translateX() keeps it on the compositor thread.</code></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">VSync</span><span class="v">Display refresh beat telling the GPU when to show the next frame (16.67 ms at 60 Hz).</span></div>
+  <div class="kv"><span class="k">frame budget</span><span class="v">Total time allowed per frame before VSync (1,000 ms / Hz).</span></div>
+  <div class="kv"><span class="k">jank (dropped frame)</span><span class="v">A missed VSync that holds the old image an extra beat, then jumps forward.</span></div>
+  <div class="kv"><span class="k">rendering pipeline</span><span class="v">The five per-frame stages: JS, Style, Layout, Paint, and Composite.</span></div>
+  <div class="kv"><span class="k">main thread</span><span class="v">Runs JS, style, layout, and paint recording one task at a time.</span></div>
+  <div class="kv"><span class="k">compositor thread</span><span class="v">Scrolls painted tiles and animates transform/opacity independently of JS.</span></div>
+  <div class="kv"><span class="k">passive listener</span><span class="v">Listener with <code>{ passive: true }</code> promising not to call <code>preventDefault()</code>.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Frame budgets are 33.33 ms at 30 Hz, 16.67 ms at 60 Hz, and 8.33 ms at 120 Hz. On every screen, leave roughly 4 to 6 ms for browser housekeeping.</li>
+  <li>Skipping Layout and Paint with <code>transform</code> or <code>opacity</code> is far cheaper than animating <code>left</code> or <code>width</code>.</li>
+  <li>Eyes spot broken rhythm rather than steady 30 Hz. Track <code>max</code> and the share of frames over 1.5 times the budget instead of trusting average FPS. On 60 Hz, that threshold is 25 ms.</li>
+  <li>Scrolling survives busy JS via the compositor thread unless non-passive <code>wheel</code>/<code>touch</code> listeners, scroll-linked layout edits, or sticky blurs get in the way.</li>
+</ul>
+
+<h3>Sources and next lessons</h3>
+<ul>
+  <li><strong>MDN</strong> (<code>developer.mozilla.org</code>): Rendering performance, CSS animation performance, <code>addEventListener</code> passive option.</li>
+  <li><strong>web.dev</strong> (<code>web.dev</code>): Rendering Performance, Stick to compositor-only properties.</li>
+  <li><strong>Chrome for Developers</strong> (<code>developer.chrome.com</code>): Inside look at modern web browser (Part 3).</li>
+  <li><strong>W3C</strong> (<code>w3.org</code>): Performance Timeline and Long Animation Frames specs.</li>
+</ul>
+<a class="link-card lien-ket-cheo" href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Web Foundations 15.1: From HTML to pixels</span><span class="lc-sub">DOM, CSSOM, first paint, and layout thrashing measured</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 5.2: Cheap and expensive properties</span><span class="lc-sub">Why transform and opacity beat left, height, box-shadow, and blur</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 5.5: Real case: the sticky blurred navbar</span><span class="lc-sub">How one backdrop-filter drove 26 to 32% slow frames on an isolated test page</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

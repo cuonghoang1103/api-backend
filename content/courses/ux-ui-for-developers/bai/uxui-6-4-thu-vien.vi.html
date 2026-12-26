@@ -1,0 +1,216 @@
+<span class="eyebrow">Chương 6 · Bài 6.4</span>
+<h2>Dựng thư viện component nhỏ có tài liệu</h2>
+<p class="lead">Biến token thành thư viện 5 đến 8 component trên nền shadcn/ui, đặt tên prop theo vai trò để chặn tổ hợp lỗi và giữ tài liệu sống bằng Storybook. Thiếu khối gốc và tài liệu sống, cả nhóm sẽ dán mỗi màn hình một kiểu nút khác nhau.</p>
+
+<h3>Cảnh quen thuộc: sáu nút bấm trên bốn màn hình</h3>
+<p>Tới tuần thứ sáu của đồ án React, các nút bắt đầu lệch nhau. Trang đăng nhập dùng <code>BlueBtn</code> (chữ trắng trên <code>#60a5fa</code>, tương phản 2,54:1, trượt AA), cỡ nhỏ chỉ cao ~23,6px. Trang cài đặt dùng <code>DeleteActionBtn</code> (<code>isRed, isSmall</code>), còn trang thanh toán viết style tại chỗ.</p>
+<p>Gom mọi nút về một khối gốc bám <strong>token ngữ nghĩa</strong> (biến CSS theo vai trò như <code>--btn-primary-bg</code> thay mã hex, từ <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code">Bài 6.3</a>). Giống xưởng mộc dùng chung bộ khuôn thay vì để từng thợ tự ước lượng, nút giữ đều cỡ và khi đổi màu hay chế độ tối chỉ cần thay token. Ta chốt 32px (<code>sm</code>), 40px (<code>md</code>) và 44px (<code>lg</code>).</p>
+<pre><code class="language-css">/* TRƯỚC: màu cứng (2,54:1, trượt AA), .small ~23,6px (&lt; 24px AA) */
+.blue-btn{background:#60a5fa;color:#fff;padding:7px 13px;border:1px solid transparent;border-radius:5px;line-height:1.3}
+.blue-btn.small{padding:3px 8px;font-size:12px}
+
+/* src/styles/tokens.css (ngoài src/components/ui/) */
+:root{--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--radius-md:8px;
+  --btn-primary-bg:#0f6e56;--btn-primary-fg:#fff;--btn-danger-bg:#a33b1f;--btn-danger-fg:#fff;
+  --surface-subtle:#f0efe8;--text-main:#1d2320;--border-default:#c9c9be;--focus-ring:#0f6e56}
+[data-theme="dark"]{--btn-primary-bg:#6fd0ae;--btn-primary-fg:#1c2225;--btn-danger-bg:#f2a08a;--btn-danger-fg:#1c2225;
+  --surface-subtle:#262e31;--text-main:#e9ecea;--border-default:#465256;--focus-ring:#6fd0ae}
+
+/* SAU: token ngữ nghĩa, thang cỡ rõ, vòng focus nổi bật */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);border:1px solid transparent;border-radius:var(--radius-md);font-weight:600;cursor:pointer}
+.btn[data-size="sm"]{min-height:32px;padding:0 var(--space-3);font-size:14px}
+.btn[data-size="md"]{min-height:40px;padding:0 var(--space-4);font-size:15px}
+.btn[data-size="lg"]{min-height:44px;padding:0 var(--space-5);font-size:16px}
+.btn[data-variant="primary"]{background:var(--btn-primary-bg);color:var(--btn-primary-fg)}
+.btn[data-variant="secondary"]{background:var(--surface-subtle);color:var(--text-main);border-color:var(--border-default)}
+.btn[data-variant="destructive"]{background:var(--btn-danger-bg);color:var(--btn-danger-fg)}
+.btn[data-variant="ghost"]{background:transparent;color:var(--text-main)}
+.btn:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}</code></pre>
+<p>Chế độ tối tự đổi qua token. Cả ba cỡ vượt sàn 24x24 px (WCAG 2.2 mục 2.5.8 AA), chỉ <code>lg</code> đạt 44x44 px (AAA 2.5.5 và Apple HIG 44 pt); chưa cỡ nào tới 48 dp của Material 3 nên màn cảm ứng cần <code>lg</code> hoặc mở rộng vùng chạm.</p>
+
+<h3>Ba lớp kiến trúc (và vì sao shadcn/ui giúp khởi đầu nhanh)</h3>
+<p>Thư viện khởi đầu gồm ba lớp. Lớp hành vi giống khung xương và dây điện trong nhà: nó lo bàn phím và a11y, còn bạn sơn lớp ngoài bằng token CSS.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Lớp 1 · Hành vi</span><span class="lz-t">Headless primitive</span><span class="lz-d">Radix hay Base UI lo <strong>bẫy focus</strong> (giữ Tab trong modal), Escape, mũi tên và <strong>ARIA</strong> (vai trò/trạng thái cho trình đọc màn hình) không kèm CSS (<a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>, <a href="/courses/react/learn?lessonSlug=rx-13-1-compound-headless">13.1</a>).</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 2 · UI tự chủ</span><span class="lz-t"><code>components/ui/</code></span><span class="lz-d">Lớp bọc React mỏng trong repo gắn token, thang cỡ và prop.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 3 · Tài liệu</span><span class="lz-t">Danh mục Storybook</span><span class="lz-d">Chạy component thật qua mọi biến thể, trạng thái, bề rộng và nền sáng tối.</span></div>
+</div>
+<p><strong>shadcn/ui</strong> chép mã nguồn vào <code>src/components/ui/</code> thay vì giấu trong <code>node_modules</code>, giống mang công thức về bếp nhà để sửa ngay khi cần. Trong Vite React-TS + Tailwind, chạy <code>npx shadcn@latest init</code> rồi <code>npx shadcn@latest add button badge input</code>. Khởi đầu với 5 đến 8 khối gốc (<code>Button, Input, Label, Badge, Card, Alert, Dialog, Select</code>), chỉ thêm mẫu mới khi 3+ màn hình dùng lại.</p>
+<p>Chép xong hãy đồng bộ chuẩn: <code>Button</code> của shadcn dùng <code>default, outline, secondary, destructive, ghost, link</code>, cỡ <code>default</code> (khác 32/40/44px) và <code>--primary, --destructive, --ring</code>. Hãy đổi sang tên Figma (<code>primary, md</code>, 32/40/44px) hoặc thống nhất tên shadcn ở cả hai nơi.</p>
+<table>
+<thead><tr><th>Cách làm</th><th>Hợp khi nào</th><th>Đánh đổi chính</th><th>Quy mô đầu</th></tr></thead>
+<tbody>
+<tr><td>Tự viết từ đầu</td><td>Khối tĩnh đơn giản hoặc học sâu a11y</td><td>Dễ sót lỗi modal, select, bẫy focus</td><td>3–5 khối</td></tr>
+<tr><td>Chép mã (shadcn/ui)</td><td>App React + Tailwind cần nhận diện riêng</td><td>Tự bảo trì tệp chép trong repo</td><td>5–8 khối gốc</td></tr>
+<tr><td>Thư viện npm (MUI, Ant)</td><td>Trang quản trị ưu tiên tốc độ</td><td>Khó ghi đè theme, gói tải nặng hơn</td><td>20+ widget</td></tr>
+</tbody>
+</table>
+
+<h3>Quy tắc đặt tên và biến thể: chấm dứt bùng nổ boolean</h3>
+<p><strong>1. Đặt tên theo vai trò, không theo vẻ ngoài.</strong> <code>isBlue</code> sai nghĩa khi đổi màu thương hiệu, còn <code>isBig</code> mơ hồ khi thêm cỡ mới. Dùng vai trò ngữ nghĩa (<code>variant="primary" | "secondary" | "destructive" | "ghost"</code>) và thang cỡ chung (<code>size="sm" | "md" | "lg"</code>), khớp 1-1 với Figma (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-3-component">Bài 4.3</a>) và cách đặt tên trong Tailwind (<a href="/courses/tailwind-css/learn?lessonSlug=tw-5-3-dat-ten">bài Tailwind 5.3</a>).</p>
+<p><strong>2. Thay cờ boolean chồng chéo bằng kiểu union hữu hạn</strong> (kiểu TypeScript khoá prop vào tập chuỗi như <code>'sm' | 'md' | 'lg'</code>, hay gọi là enum). Chồng boolean giống dãy công tắc bật cả "đèn đỏ" lẫn "đèn xanh", còn union giống núm xoay chỉ chọn một nấc. Mỗi boolean nhân đôi trạng thái (<code>2^n</code>), nên giữ 2 đến 3 trục: 3 đến 5 biến thể, 3 cỡ cùng <code>disabled</code> hay <code>loading</code> (xem <code>cva</code> ở <a href="/courses/tailwind-css/learn?lessonSlug=tw-4-3-hop-dong">Tailwind 4.3</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-4-4-bien-the-cva">4.4</a>).</p>
+<pre><code class="language-tsx">// TRƯỚC: 5 boolean cho phép &lt;Button isPrimary isDanger isOutline /&gt;
+type BadButtonProps = { isPrimary?: boolean; isSecondary?: boolean; isDanger?: boolean; isOutline?: boolean; isSmall?: boolean; };
+
+// SAU: các trục ngữ nghĩa hữu hạn để TypeScript chặn xung đột
+type ButtonProps = React.ButtonHTMLAttributes&lt;HTMLButtonElement&gt; &amp; { variant?: 'primary' | 'secondary' | 'destructive' | 'ghost'; size?: 'sm' | 'md' | 'lg'; loading?: boolean; };
+export function Button({ variant = 'primary', size = 'md', loading = false, disabled, className = '', children, ...rest }: ButtonProps) {
+  return &lt;button type={rest.type ?? 'button'} data-variant={variant} data-size={size} aria-busy={loading || undefined} disabled={disabled || loading} className={`btn ${className}`.trim()} {...rest}&gt;{loading ? 'Đang xử lý...' : children}&lt;/button&gt;;
+}</code></pre>
+<p>Script Node cho thấy 5 boolean sinh 32 trạng thái nhưng 20 tổ hợp xung đột hoặc mơ hồ (62,5% hỏng), còn ma trận enum 4x3 chỉ có 12 tổ hợp với 0% lỗi (xem mục gập "Số đo cho người tò mò").</p>
+<p><strong>Thử làm sai xem sao:</strong> xoá <code>|| loading</code> thành <code>disabled={disabled}</code>, truyền <code>loading</code> kèm <code>onClick</code> in log rồi bấm hai lần. Nút hiện "Đang xử lý..." nhưng Console vẫn ghi cả hai cú bấm vì <code>aria-busy</code> chỉ báo cho trình đọc màn hình chứ không chặn bấm; xem xong trả lại <code>disabled={disabled || loading}</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: thêm "chỉ một cờ boolean nữa".</strong> Nhận ra khi component có hơn hai cờ vẻ ngoài (<code>isCompact, isOutline, isRed</code>). Gom các lựa chọn loại trừ nhau vào một prop union (<code>variant</code> hay <code>tone</code>) để TypeScript chặn xung đột.</p></div>
+
+<h3>Storybook: tài liệu khó lỗi thời hơn</h3>
+<p>Bảng prop trên wiki giống ảnh thực đơn năm ngoái: món đổi mà ảnh vẫn yên. <strong>Storybook</strong> giống tủ kính quầy bánh vì chạy component React thật, giữ bản xem và bảng prop khớp mã (story viết tay như <code>AllVariants</code> vẫn cần cập nhật khi thêm biến thể). Mỗi <strong>story</strong> là một trạng thái export trong <code>*.stories.tsx</code>. Cài trong Vite bằng <code>npm create storybook@latest</code> và <code>npx storybook add @storybook/addon-a11y</code>.</p>
+<p>Với <strong>CSF3</strong> (Component Story Format 3) và <code>tags: ['autodocs']</code>, Storybook tự sinh bảng prop. Mức sàn PR: khối tĩnh như <code>Badge</code> cần 3 story (<code>Default</code>, <code>AllVariants</code> đủ cỡ, <code>LongLabel</code> 240px); khối tương tác cần 4+ (thêm <code>Disabled</code>, cộng <code>Loading</code> cho <code>Button</code> hay <code>Invalid</code> cho <code>Input</code>). Nhấn <code>Tab</code> kiểm focus bằng tay, còn <code>@storybook/addon-a11y</code> (axe-core) kiểm tương phản, nhãn và ARIA.</p>
+<pre><code class="language-tsx">// Button.stories.tsx (CSF3)
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Button } from './Button';
+export default { title: 'UI/Button', component: Button, tags: ['autodocs'], args: { children: 'Lưu thay đổi', variant: 'primary', size: 'md' } } satisfies Meta&lt;typeof Button&gt;;
+type Story = StoryObj&lt;typeof Button&gt;;
+export const Default: Story = {};
+export const AllVariants: Story = {
+  render: () =&gt; (&lt;div className="space-y-2"&gt;
+    &lt;div className="story-row"&gt;&lt;Button variant="primary"&gt;Lưu&lt;/Button&gt;&lt;Button variant="secondary"&gt;Huỷ&lt;/Button&gt;&lt;Button variant="destructive"&gt;Xoá&lt;/Button&gt;&lt;Button variant="ghost"&gt;Thêm&lt;/Button&gt;&lt;/div&gt;
+    &lt;div className="story-row"&gt;&lt;Button size="sm"&gt;Nhỏ 32&lt;/Button&gt;&lt;Button size="md"&gt;Vừa 40&lt;/Button&gt;&lt;Button size="lg"&gt;Lớn 44&lt;/Button&gt;&lt;/div&gt;
+  &lt;/div&gt;),
+};
+export const Disabled: Story = { args: { disabled: true } };
+export const Loading: Story = { args: { loading: true } };
+export const LongLabel: Story = { args: { children: 'Xác nhận cập nhật hồ sơ người dùng ngay' }, decorators: [(S) =&gt; &lt;div className="w-[240px]"&gt;&lt;S /&gt;&lt;/div&gt;] };</code></pre>
+<p>Tách rõ khối gốc khỏi tính năng nghiệp vụ:</p>
+<table>
+<thead><tr><th>Ví dụ component</th><th>Thư mục đặt</th><th>Vì sao</th></tr></thead>
+<tbody>
+<tr><td><code>Button, Input, Badge, Dialog</code></td><td><code>src/components/ui/</code></td><td>Thuần giao diện, bám token, lặp 3+ màn hình</td></tr>
+<tr><td><code>FormField</code> (Nhãn + Ô nhập + Lỗi)</td><td><code>src/components/ui/</code></td><td>Mẫu ghép UI thuần lặp ở mọi biểu mẫu</td></tr>
+<tr><td><code>DeleteAccountModal</code> (Dialog + API)</td><td><code>src/features/account/</code></td><td>Chứa logic nghiệp vụ, ghép từ khối <code>ui/</code></td></tr>
+</tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: "component thần thánh" và story ca đẹp.</strong> Nhét gọi API vào <code>ui/Button</code> sẽ trói thư viện vào một tính năng, còn chỉ viết <code>Default</code> ("OK") sẽ che lỗi tràn nhãn và nền tối. Giữ <code>ui/</code> thuần và áp đủ mức sàn story.</p></div>
+
+<h3>Thử trực tiếp: bàn thử API và kiểm tra thư viện</h3>
+<div class="link-card codelab">
+<span class="lc-ico">🧪</span>
+<span class="lc-body">
+<span class="lc-title"><a href="/tai-lieu/uxui/uxui-6-4-thu-vien.html?lang=vi">Mở mô phỏng: Bàn thử thư viện component</a></span>
+<span class="lc-sub">So prop boolean hỏng với ma trận biến thể bám token, kèm đo tương phản, chiều cao và bài kiểm.</span>
+<ul>
+<li>Ở <strong>API hỏng</strong>, bật thêm <code>isRed</code> (cùng <code>isBlue</code> và <code>isSmall</code> đang bật) để thấy xung đột tăng và tương phản tụt dưới 2,54:1; bật <code>isBig</code> thì xung đột cỡ tăng, còn tương phản giữ nguyên.</li>
+<li>Chọn nhãn tiếng Việt dài ở khung 240px để so lỗi cắt chữ với xuống dòng gọn.</li>
+<li>Sang <strong>API đã sửa</strong> và kiểm bốn biến thể trên hai nền: đều đạt AA, cỡ <code>lg</code> cao 44px.</li>
+<li>Làm thử thách soát PR tới khi đạt 4/4.</li>
+</ul>
+</span>
+</div>
+<p>Một script Node trong <strong>CI</strong> (tích hợp liên tục, kiểm tự động mỗi PR) quét thẳng <code>src/components/ui/</code>:</p>
+<pre><code class="language-js">// scripts/audit-ui.mjs (node scripts/audit-ui.mjs src/components/ui)
+import fs from 'node:fs'; import path from 'node:path';
+const dir = process.argv[2] ?? 'src/components/ui';
+const bad = /^(is)?(blue|red|green|gray|grey|white|black|big|small|large|bold|compact)$/i;
+for (const f of fs.readdirSync(dir).filter((x) =&gt; x.endsWith('.tsx') &amp;&amp; !x.endsWith('.stories.tsx'))) {
+  const s = fs.readFileSync(path.join(dir, f), 'utf8');
+  const hex = (s.match(/#[0-9a-f]{3,8}\b/gi) ?? []).length;
+  const props = [...s.matchAll(/(?:type|interface)\s+\w*Props[^{;]*\{([^}]+)\}/g)].flatMap((b) =&gt; [...b[1].matchAll(/(\w+)\??\s*:/g)].map((m) =&gt; m[1])).filter((p) =&gt; bad.test(p));
+  const req = /&lt;(button|input|select|textarea)\b/.test(s) ? ['Default', 'AllVariants', 'Disabled', 'LongLabel'] : ['Default', 'AllVariants', 'LongLabel'];
+  const sf = path.join(dir, f.replace(/\.tsx$/, '.stories.tsx'));
+  const st = fs.existsSync(sf) ? fs.readFileSync(sf, 'utf8') : '';
+  const miss = req.filter((n) =&gt; !new RegExp(`export\\s+const\\s+${n}\\b`).test(st));
+  if (hex || props.length || miss.length) console.log(f, { props, hex, miss });
+}</code></pre>
+<p>Quét kèm WCAG 1.4.3 trên thư mục viết vội (<code>BlueBtn, StatusTag, TextBox</code>) lộ 7 prop vẻ ngoài, 8 mã hex cứng, 2 cặp trượt AA (thấp nhất 1,59:1) và 2/11 story (18%). Dọn sang <code>Button, Badge, Input</code> và tách <code>tokens.css</code> ra ngoài <code>ui/</code> đưa mọi lỗi về 0, tương phản thấp nhất lên 6,20:1 và story đạt 11/11 (100%).</p>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): dựng thư viện mini ba component</strong></p>
+<p>Xong bài này, bạn có thư viện <code>Button, Badge, Input</code> bám token riêng và danh mục kiểm đủ trạng thái sáng tối.</p>
+<ol>
+<li>Trong Vite React-TS + Tailwind, dùng shadcn/ui chép <code>Button, Badge, Input</code> vào <code>src/components/ui/</code> (hoặc tự tạo), đặt <code>tokens.css</code> ngoài <code>ui/</code>.</li>
+<li>Đổi prop sang vai trò ngữ nghĩa và thang cỡ chung. Điền chỗ trống cho <code>Badge, Input</code>, rồi chỉnh <code>Button</code>: 4 biến thể <code>primary, secondary, destructive, ghost</code>, cỡ 32/40/44px và <code>loading</code>.</li>
+<li>Cài Storybook cùng <code>@storybook/addon-a11y</code> (hoặc <code>Catalog.tsx</code>) và viết đủ story nền tảng, gồm trạng thái vô hiệu và nhãn dài trong khung hẹp.</li>
+<li>Đo nút lớn trong DevTools, nhấn <code>Tab</code> xem <code>:focus-visible</code>, kiểm tương phản hai nền và chạy <code>grep -rnE '#[0-9a-fA-F]{3,8}\b' src/components/ui/</code>.</li>
+</ol>
+<pre><code class="language-tsx">type BadgeProps = { tone?: ___; size?: ___; children: React.ReactNode };
+export const Badge = ({ tone = 'neutral', size = 'sm', children }: BadgeProps) =&gt; &lt;span className="badge" data-tone={___} data-size={___}&gt;{children}&lt;/span&gt;;
+type InputProps = Omit&lt;React.InputHTMLAttributes&lt;HTMLInputElement&gt;, 'size'&gt; &amp; { size?: ___; invalid?: ___ };
+export const Input = ({ size = 'md', invalid = false, ...r }: InputProps) =&gt; &lt;input className="input" data-size={size} aria-invalid={___} {...r} /&gt;;
+// Story: Badge (___, ___, ___), Input (___, ___, ___, ___)</code></pre>
+<p>Mở story <code>AllVariants</code> của <code>Button</code> ở khung di động, chọn ngữ cảnh <code>storybook-preview-iframe</code> trong Console (hoặc mở <code>iframe.html</code>) rồi dán để đo nút lớn và tràn ngang:</p>
+<pre><code class="language-js">console.log({ lg: document.querySelector('button[data-size="lg"]')?.getBoundingClientRect().height, tran: document.documentElement.scrollWidth &gt; innerWidth });</code></pre>
+<p><strong>Đạt khi:</strong> hết prop vẻ ngoài, <code>grep</code> trả 0 mã hex trong <code>ui/</code>, nút <code>lg</code> cao 44px+. Mọi story vừa khung 390px không cuộn ngang, <code>Tab</code> thấy vòng focus và các cặp màu đạt WCAG AA (4,5:1+) cả sáng tối.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu mai đổi màu thương hiệu và thêm cỡ mới, tên prop nào vẫn đúng nghĩa? Giữa thẻ nhãn chỉ đọc và ô nhập tương tác, khối nào cần trạng thái vô hiệu? Vì sao tệp mã màu nên ở ngoài thư mục component?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Gom sắc thái <code>Badge</code> vào trục union theo mục đích thay tên màu kèm trục cỡ ngắn. Cho <code>Input</code> dùng chung thang cỡ nút và nối cờ lỗi vào ARIA chỉ khi ô sai. Viết story đúng mức sàn và bọc nhãn dài trong khung hẹp.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p><code>Badge.tsx</code>: <code>tone?: 'neutral' | 'success' | 'warning' | 'danger'; size?: 'sm' | 'md'</code>, <code>data-tone={tone} data-size={size}</code>. <code>Input.tsx</code>: <code>size?: 'sm' | 'md' | 'lg'; invalid?: boolean</code>, <code>aria-invalid={invalid || undefined}</code> (<code>Omit&lt;..., 'size'&gt;</code> tránh <code>size</code> dạng số). <code>Button</code>: 4 vai trò trên, 32/40/44px, <code>disabled={disabled || loading}</code>. Thêm token sáng/tối (<code>--surface-base, --ok-bg/fg, --warn-bg/fg, --err-bg/fg</code>) vào <code>tokens.css</code> ngoài <code>ui/</code> cùng CSS <code>.badge</code> (4 tone, 2 cỡ) và <code>.input</code> (3 cỡ, <code>[aria-invalid="true"]</code>, <code>:focus-visible</code>). Story: <code>Default, AllVariants, LongLabel</code> (240px) cho <code>Badge</code>, thêm <code>Disabled</code> cho <code>Input, Button</code> (cộng <code>Loading</code>).</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-tsx">type BadgeProps = { tone?: 'neutral' | 'success' | 'warning' | 'danger'; size?: 'sm' | 'md'; children: React.ReactNode };
+export const Badge = ({ tone = 'neutral', size = 'sm', children }: BadgeProps) =&gt; &lt;span className="badge" data-tone={tone} data-size={size}&gt;{children}&lt;/span&gt;;
+type InputProps = Omit&lt;React.InputHTMLAttributes&lt;HTMLInputElement&gt;, 'size'&gt; &amp; { size?: 'sm' | 'md' | 'lg'; invalid?: boolean };
+export const Input = ({ size = 'md', invalid = false, ...r }: InputProps) =&gt; &lt;input className="input" data-size={size} aria-invalid={invalid || undefined} {...r} /&gt;;
+// Input.stories.tsx (Badge: Default, AllVariants 4 tone x 2 cỡ, LongLabel 240px)
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Input } from './Input';
+export default { title: 'UI/Input', component: Input, tags: ['autodocs'], args: { 'aria-label': 'Email', placeholder: 'Email' } } satisfies Meta&lt;typeof Input&gt;;
+type S = StoryObj&lt;typeof Input&gt;;
+export const Default: S = {};
+export const AllVariants: S = { render: () =&gt; &lt;div className="grid gap-2"&gt;&lt;Input aria-label="sm" size="sm" /&gt;&lt;Input aria-label="md" size="md" /&gt;&lt;Input aria-label="lg" size="lg" invalid /&gt;&lt;/div&gt; };
+export const Disabled: S = { args: { disabled: true, defaultValue: 'Khoá' } };
+export const LongLabel: S = { args: { defaultValue: 'email-rat-dai@congty-mau.vn' }, decorators: [(C) =&gt; &lt;div className="w-[240px]"&gt;&lt;C /&gt;&lt;/div&gt;] };</code></pre><pre><code class="language-css">/* tokens.css (+Badge &amp; Input) */
+:root{--surface-base:#ffffff;--ok-bg:#e2f1ea;--ok-fg:#0f5132;--warn-bg:#fef3c7;--warn-fg:#78350f;--err-bg:#fde8e4;--err-fg:#991b1b}
+[data-theme="dark"]{--surface-base:#181e21;--ok-bg:#17382f;--ok-fg:#6fd0ae;--warn-bg:#3b2c12;--warn-fg:#fbbf24;--err-bg:#3f1d1b;--err-fg:#fca5a5}
+.badge{display:inline-flex;align-items:center;max-width:100%;border-radius:999px;font-weight:600}
+.badge[data-size="sm"]{padding:2px 8px;font-size:12px} .badge[data-size="md"]{padding:4px 12px;font-size:14px}
+.badge[data-tone="neutral"]{background:var(--surface-subtle);color:var(--text-main)}
+.badge[data-tone="success"]{background:var(--ok-bg);color:var(--ok-fg)}
+.badge[data-tone="warning"]{background:var(--warn-bg);color:var(--warn-fg)}
+.badge[data-tone="danger"]{background:var(--err-bg);color:var(--err-fg)}
+.input{width:100%;max-width:100%;box-sizing:border-box;background:var(--surface-base);color:var(--text-main);border:1px solid var(--border-default);border-radius:var(--radius-md)}
+.input[data-size="sm"]{min-height:32px;padding:0 var(--space-3);font-size:14px}
+.input[data-size="md"]{min-height:40px;padding:0 var(--space-4);font-size:15px}
+.input[data-size="lg"]{min-height:44px;padding:0 var(--space-5);font-size:16px}
+.input[aria-invalid="true"]{border-color:var(--btn-danger-bg)} .input:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}</code></pre><p>Ghép cùng <code>Button</code> và <code>tokens.css</code> ở trên, <code>ui/</code> có 0 prop vẻ ngoài, 0 mã hex, 11/11 story vừa khung 390px và đạt AA cả hai nền.</p></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Kết quả từ hai script Node đo tổ hợp prop và quét thư mục mẫu:</p>
+<div class="out">Prop boolean (5 cờ: isPrimary, isSecondary, isDanger, isOutline, isSmall)
+  tổng số tổ hợp:       32
+  xung đột tông màu:    16  (ví dụ isPrimary + isDanger)
+  thiếu tông màu:       2   (không chọn cờ nào)
+  mơ hồ kiểu viền:      2   (isPrimary + isOutline)
+  trạng thái hợp lý:    12  (62,5% tổ hợp bị lỗi hoặc mơ hồ)
+
+Ma trận enum (variant: 4 vai trò x size: 3 cỡ)
+  tổng số tổ hợp:       12  (primary, secondary, destructive, ghost x sm, md, lg)
+  tổ hợp lỗi:           0   (0,0% hỏng nhờ kiểm kiểu)</div>
+<div class="out">Trước chuẩn hoá | prop theo vẻ ngoài:  7 | mã hex cứng:  8 | trượt AA: 2 (thấp nhất 1,59:1) | story: 2/11 (18%)
+Sau chuẩn hoá   | prop theo vẻ ngoài:  0 | mã hex cứng:  0 | trượt AA: 0 (thấp nhất 6,20:1) | story: 11/11 (100%)</div>
+</details>
+
+<h3>Hỏi đáp khi đi làm</h3>
+<ul>
+<li><strong>Tech lead: "Sao dùng shadcn/ui thay MUI hay tự viết?"</strong><br>Trả lời: "Headless primitive lo bẫy focus và ARIA, còn giữ tệp trong repo giúp gắn thẳng token CSS không cần ghi đè."</li>
+<li><strong>Reviewer: "Thêm <code>isGreen</code>, <code>isCompact</code> được không?"</strong><br>Trả lời: "Boolean vẻ ngoài dễ xung đột và gãy khi đổi màu hay thêm cỡ. Nên hỏi designer cần vai trò <code>success</code> hay dùng <code>secondary</code> + <code>sm</code>."</li>
+<li><strong>Phỏng vấn: "Làm sao giữ thư viện khớp Figma?"</strong><br>Trả lời: "Khớp tên Figma 1-1 với union React, sinh biến CSS từ một nguồn và cập nhật Storybook cùng PR."</li>
+</ul>
+<p><strong>Câu tiếng Anh khi review PR:</strong> <em>"Before adding another boolean prop, can we map this to a semantic variant and add a Storybook story for long labels so design and QA can verify it?"</em></p>
+
+<h3>🗂 Thuật ngữ (EN - VI)</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">component primitive</span><span class="v">Khối gốc thuần UI (Button, Input, Dialog).</span></div>
+<div class="kv"><span class="k">headless UI</span><span class="v">Thư viện lo a11y, không áp sẵn CSS.</span></div>
+<div class="kv"><span class="k">copy-and-own</span><span class="v">Mô hình shadcn/ui chép mã vào repo.</span></div>
+<div class="kv"><span class="k">boolean explosion</span><span class="v">2^n trạng thái dễ lỗi khi chồng boolean.</span></div>
+<div class="kv"><span class="k">variant matrix</span><span class="v">Trạng thái hữu hạn từ trục union.</span></div>
+<div class="kv"><span class="k">story (CSF3)</span><span class="v">Export hiển thị một trạng thái Storybook.</span></div>
+<div class="kv"><span class="k">rule of three</span><span class="v">Đưa mẫu vào <code>ui/</code> khi 3+ màn hình dùng.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Bắt đầu với 5 đến 8 khối gốc bám token, chờ lặp 3 màn hình rồi mới thêm.</li>
+<li>Dùng shadcn/ui ghép headless primitive với lớp bọc tự chủ, rồi chỉnh biến thể, cỡ và token khớp chuẩn.</li>
+<li>Đặt tên prop theo vai trò (<code>variant, size</code>), khớp Figma 1-1 và dùng union để đưa tổ hợp lỗi từ 62,5% về 0%.</li>
+<li>Áp mức sàn story (3 khối tĩnh như <code>Badge</code>, 4+ gồm <code>Disabled</code> cho khối tương tác) và tách nghiệp vụ khỏi <code>ui/</code>.</li>
+</ul>
+<p><strong>Nguồn:</strong> shadcn/ui (<code>ui.shadcn.com</code>) · Storybook (<code>storybook.js.org</code>) · Radix (<code>radix-ui.com</code>) · WCAG 2.2 (<code>w3.org</code>) · Apple HIG (<code>developer.apple.com</code>) · Material 3 (<code>m3.material.io</code>).</p>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-3-figma-code"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">UX/UI 6.3 · Đồng bộ token từ Figma sang biến CSS</span><span class="lc-sub">Nguồn gốc các biến ngữ nghĩa dùng trong thư viện</span></span><span class="lc-cta">Mở bài</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/tailwind-css/learn?lessonSlug=tw-4-4-bien-the-cva"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Tailwind CSS 4.4 · Biến thể: từ chuỗi if tới ma trận khai báo</span><span class="lc-sub">Viết ma trận biến thể bằng cva và tailwind-merge</span></span><span class="lc-cta">Mở bài</span></a>

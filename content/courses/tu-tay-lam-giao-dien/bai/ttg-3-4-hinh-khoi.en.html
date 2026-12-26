@@ -1,0 +1,299 @@
+<span class="eyebrow">Chapter 3 · Lesson 3.4</span>
+<h2>Shapes with clip-path and mask</h2>
+<p class="lead">By the end of this lesson, you will have a standalone HTML file typed by hand showing two real paper pieces on a desk: a chamfered pottery exhibition pass whose schedule strip dissolves softly on the right, and a handmade print card with an oval window that opens smoothly on click, a serrated torn bottom edge, and contour-hugging shadows.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before reading any CSS, open <a href="/tai-lieu/ttg/ttg-3-4-hinh-khoi/mau.html" target="_blank" rel="noopener">the model page in your browser</a>, narrow the window, and click the inspect button. Write three quick eye guesses to compare at the end.</p>
+<ol>
+  <li>How many pixels deep are the four beveled corners cut into the exhibition pass?</li>
+  <li>When the print card on the right is closed, roughly what percentage of the width and height does the oval window cover?</li>
+  <li>About how wide and tall is each tooth on the torn bottom edge of the print card?</li>
+</ol>
+
+<h3>Peeling the model into paper layers</h3>
+<p>The model works like physical cardstock rather than a plain web box with flashy tricks.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Ticket shell</span><span class="lz-t">Chamfered polygon cardstock</span><span class="lz-d">Slices all four square corners into matching diagonal bevels.</span></div>
+  <div class="lz-layer"><span class="lz-k">Print window</span><span class="lz-t">Curved morphing aperture</span><span class="lz-d">Cuts an oval mat in the center that opens smoothly on click.</span></div>
+  <div class="lz-layer"><span class="lz-k">Edge masks</span><span class="lz-t">Soft fade and torn teeth</span><span class="lz-d">Dissolves the overflowing schedule on the right and tears the card bottom.</span></div>
+  <div class="lz-layer"><span class="lz-k">Shadow wrapper</span><span class="lz-t">Contour-hugging drop shadow</span><span class="lz-d">Wraps each card outside so shadows trace every bevel and tooth.</span></div>
+</div>
+<p>Now open <a href="/tai-lieu/ttg/ttg-3-4-hinh-khoi/bat-dau.html" target="_blank" rel="noopener">the starter file</a> and save it inside your lesson folder. Because it loads custom fonts, download <a href="/tai-lieu/ttg/phong.zip">the font bundle</a> and unzip the <code>phong</code> folder right next to your lesson folder. The file already includes the HTML wrappers, inline SVG illustrations, light and dark color tokens, and Grid layout (see <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">the CSS Grid lesson</a> if needed). Type all five steps right below <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: cut four chamfered corners with a polygon</h3>
+<p>In the starter file, the ticket still has four square corners. We slice those corners with a geometric cutout called <code>clip-path</code>, like laying a steel ruler on cardstock and drawing a knife through eight clockwise points so everything inside stays while the outside vanishes.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-4-hinh-khoi/buoc-1.webp" width="1120" height="620" loading="lazy" alt="The exhibition pass on the left now has four even chamfered corners while the print card remains square"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Set a <code>--cut</code> custom property for the corner depth and add a mild <code>border-radius</code> fallback for older browsers. Inside the <code>@supports</code> check, use <code>clip-path</code> with <code>polygon()</code> and <code>calc()</code> subtraction so every corner holds forty-five degrees at any width.</p>
+<pre><code>.pass {
+  --cut: ___;
+  border-radius: ___;
+}
+
+@supports (clip-path: polygon(0 0)) {
+  .pass {
+    border-radius: 0;
+    clip-path: polygon(
+      var(--cut) 0,
+      ___ 0,
+      100% var(--cut),
+      100% ___,
+      calc(100% - var(--cut)) 100%,
+      var(--cut) 100%,
+      0 ___,
+      0 var(--cut)
+    );
+  }
+}</code></pre>
+<p><strong>You got it when:</strong> all four pass corners show sharp diagonal bevels, and narrowing the window to phone width keeps every bevel identical without flattening.</p>
+<details><summary>Hint 1: a question back</summary><p>How many vertices do you visit slicing all four corners of a rectangle, and why do percent coordinates skew on wide cards?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a clear spacing-scale depth and a mild fallback curve. For the right and bottom vertices, think about measuring inward from the far edges rather than from zero.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>--cut: 16px</code> and the fallback to <code>border-radius: 10px</code>. Fill all three missing polygon vertices with <code>calc(100% - var(--cut))</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>.pass {
+  --cut: 16px;
+  border-radius: 10px;
+}
+
+@supports (clip-path: polygon(0 0)) {
+  .pass {
+    border-radius: 0;
+    clip-path: polygon(
+      var(--cut) 0,
+      calc(100% - var(--cut)) 0,
+      100% var(--cut),
+      100% calc(100% - var(--cut)),
+      calc(100% - var(--cut)) 100%,
+      var(--cut) 100%,
+      0 calc(100% - var(--cut)),
+      0 var(--cut)
+    );
+  }
+}</code></pre><p>Fixed pixel offsets keep forty-five-degree bevels across every viewport width, while older browsers fall back cleanly to rounded corners.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>--cut</code> to <code>48px</code>. All four bevels slice three times deeper into long diagonal edges and crowd the stub text below; restore your previous value afterward.</p>
+
+<h3>Step 2: cut a curved frame and morph its shape</h3>
+<p>The print card currently exposes its red corner seal right away. After this step, the jar rests inside an oval paper mat like a camera iris, and clicking the button smoothly opens that oval until every corner shows.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-4-hinh-khoi/buoc-2.webp" width="1120" height="620" loading="lazy" alt="The ceramic print window on the right card is now clipped into a centered oval"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Add a rounded <code>border-radius</code> fallback to <code>.print-frame</code>. Inside the <code>@supports</code> check, cut a centered oval with <code>ellipse()</code>, fill in the duration for <code>transition</code> (review <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">the transitions lesson</a> if needed), and define the open state on <code>.is-open</code>.</p>
+<pre><code>.print-frame {
+  border-radius: ___;
+}
+
+@supports (clip-path: ellipse(50% 50%)) {
+  .print-frame {
+    border-radius: 0;
+    clip-path: ellipse(___ at 50% 50%);
+    transition: clip-path ___ cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .print-card.is-open .print-frame {
+    clip-path: ellipse(___ at 50% 50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .print-frame {
+    transition: none;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lessons 4.2 and 4.7:</strong> <code>cubic-bezier(0.22, 1, 0.36, 1)</code> is a timing curve that starts quickly and brakes smoothly (Lesson 4.2). The <code>prefers-reduced-motion: reduce</code> block disables motion for people sensitive to movement (Lesson 4.7; see <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">the motion adaptation lesson</a>).</p></div>
+<p><strong>You got it when:</strong> the ash-glaze jar sits inside a centered oval hiding the red seal, and clicking the button glides the oval open to all four corners and back closed on the second click.</p>
+<details><summary>Hint 1: a question back</summary><p>Is the diagonal from center to corner longer than half a rectangle's width?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Think about how curved the fallback should look. For the two oval states, compare the center-to-edge distance against the center-to-corner distance, and pick a brisk duration.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set the fallback to <code>999px</code>. Use <code>44% 46%</code> for the closed oval and <code>72% 72%</code> for the open oval. Set the transition duration to <code>320ms</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>.print-frame {
+  border-radius: 999px;
+}
+
+@supports (clip-path: ellipse(50% 50%)) {
+  .print-frame {
+    border-radius: 0;
+    clip-path: ellipse(44% 46% at 50% 50%);
+    transition: clip-path 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .print-card.is-open .print-frame {
+    clip-path: ellipse(72% 72% at 50% 50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .print-frame {
+    transition: none;
+  }
+}</code></pre><p>Matching ellipse functions interpolate smoothly frame by frame. Because the corners sit farther from the center than the edges, the open radius must pass 70.71% to uncover all four corners.</p></details>
+<p><strong>Now break it on purpose:</strong> swap the open state to <code>polygon(0 0, 100% 0, 100% 100%, 0 100%)</code> and click the button. The frame snaps in one frame instead of gliding; restore the ellipse afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Pitfall: mixing shape functions or polygon vertex counts when morphing.</strong> CSS only interpolates smoothly when both states use the same function and point count. Animating <code>clip-path</code> still costs paint work, so keep it short and click-triggered; see <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">the cheap vs expensive properties lesson</a>.</p></div>
+
+<h3>Step 3: fade the schedule strip edge with a mask</h3>
+<p>The third schedule label gets chopped mid-word at the right edge. We add an alpha sheet called <code>mask-image</code>, like frosted glass over ink: solid mask pixels reveal the text and transparent pixels dissolve it cleanly into both light and dark paper.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-4-hinh-khoi/buoc-3.webp" width="1120" height="620" loading="lazy" alt="The schedule strip inside the pass now fades softly at its right edge instead of chopping letters"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Inside a <code>@supports</code> check for <code>mask-image</code>, apply a left-to-right linear gradient on <code>.program-fade</code> with three stops so most labels stay crisp before dissolving at the right edge. Putting the mask on the wrapper keeps the fade anchored while items scroll.</p>
+<pre><code>@supports (mask-image: linear-gradient(#000, transparent)) {
+  .program-fade {
+    mask-image: linear-gradient(to right, ___, ___, ___);
+  }
+}</code></pre>
+<p><strong>You got it when:</strong> the third label fades smoothly into the paper in both themes instead of chopping mid-word, and scrolling horizontally pulls hidden labels out of the mist.</p>
+<details><summary>Hint 1: a question back</summary><p>Why should the mask stay solid across most of the strip before fading at the right edge?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Remember CSS masks read opacity rather than color hue. Think about how much of the strip needs full legibility before fading out near the right boundary.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The three stops are <code>#000 0%</code>, <code>#000 78%</code>, and <code>transparent 100%</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>@supports (mask-image: linear-gradient(#000, transparent)) {
+  .program-fade {
+    mask-image: linear-gradient(to right, #000 0%, #000 78%, transparent 100%);
+  }
+}</code></pre><p>Over three-quarters of the strip keeps full contrast while the soft edge signals scrolling; unprefixed <code>mask-image</code> works across all current major browsers.</p></details>
+<p><strong>Now break it on purpose:</strong> change both <code>#000</code> stops to solid white <code>#fff</code>. Nothing disappears because CSS masks default to alpha transparency rather than black-and-white luminance; restore the values afterward.</p>
+
+<h3>Step 4: carve a torn paper edge with a two-layer mask</h3>
+<p>The bottom edge of the print card is still straight. We use <code>conic-gradient()</code> to fill color by angle around a center, like opening a folding paper fan from the bottom edge: the swept angle stays solid as one triangular tooth while everything outside turns transparent.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-4-hinh-khoi/buoc-4.webp" width="1120" height="620" loading="lazy" alt="The bottom of the print card on the right now displays even serrated paper teeth below the button"></p>
+<p><strong>Try it first</strong> for about 10 minutes. This mask uses two layers, a solid sheet over the card body and a row of teeth along the bottom; wherever either layer is solid, the paper stays. Fill in the fan angle, the size of one tooth tile, the height the body sheet leaves out (remembering a one-pixel overlap with the teeth), and <code>padding-bottom</code> so the button has breathing room.</p>
+<pre><code>@supports (mask-image: conic-gradient(#000, transparent)) {
+  .print-card {
+    padding-bottom: ___;
+    mask-image:
+      linear-gradient(#000 0 0),
+      conic-gradient(from -45deg at bottom, ___, transparent 0);
+    mask-size: 100% calc(100% - ___), ___;
+    mask-position: top left, bottom left;
+    mask-repeat: no-repeat, repeat-x;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now:</strong> <code>linear-gradient(#000 0 0)</code> paints the solid sheet over the body. Inside <code>conic-gradient()</code>, <code>from -45deg at bottom</code> sets the pivot at the bottom center and tilts it left, while <code>transparent 0</code> cuts sharply to clear. Both <code>mask-position</code> and <code>mask-repeat</code> already pin the body sheet top left and tile the teeth horizontally along the bottom.</p></div>
+<p><strong>You got it when:</strong> crisp triangular teeth run evenly across the bottom with no hairline crack above them, and the button sits cleanly clear.</p>
+<details><summary>Hint 1: a question back</summary><p>If a symmetric triangular tooth is twice as wide as it is tall, what is the angle at its tip, and how much should the upper sheet subtract for a one-pixel overlap?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Size the bottom padding so subtracting the teeth still leaves a bit more than the side margin. Think about the tip angle of a symmetric triangle tooth, how its width relates to its height, and how much the body sheet subtracts to overlap the teeth.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>padding-bottom: 32px</code> and the conic sweep to <code>#000 90deg</code>. Fill in <code>7px</code> and <code>16px 8px</code> for the sizes.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>@supports (mask-image: conic-gradient(#000, transparent)) {
+  .print-card {
+    padding-bottom: 32px;
+    mask-image:
+      linear-gradient(#000 0 0),
+      conic-gradient(from -45deg at bottom, #000 90deg, transparent 0);
+    mask-size: 100% calc(100% - 7px), 16px 8px;
+    mask-position: top left, bottom left;
+    mask-repeat: no-repeat, repeat-x;
+  }
+}</code></pre><p>The one-pixel overlap prevents subpixel cracks on zoomed screens, and generous bottom padding keeps the button clear of the cut teeth.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>calc(100% - 7px)</code> to <code>100%</code>. The teeth vanish immediately because the solid upper sheet covers down to the bottom edge, hiding the cutouts; restore it afterward.</p>
+
+<h3>Step 5: cast a shadow that follows the cut edges</h3>
+<p>Both pieces now look cut and torn, yet they sit flat against the desk. Placing <code>box-shadow</code> directly on <code>.pass</code> or <code>.print-card</code> fails because <code>clip-path</code> and <code>mask-image</code> slice the shadow off completely. Instead, we put <code>filter: drop-shadow()</code> on the outer wrappers <code>.pass-wrap</code> and <code>.print-wrap</code>, like shining an overhead lamp after cutting the paper so shadows trace every bevel and tooth.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-4-hinh-khoi/buoc-5.webp" width="1120" height="620" loading="lazy" alt="Both the chamfered pass and the serrated print card now cast soft contour-hugging shadows"></p>
+<p><strong>Try it first</strong> for about 5 minutes. Inside a <code>@supports</code> check for <code>filter: drop-shadow(...)</code>, select both outer wrappers and chain two <code>drop-shadow()</code> layers: a tight contact shadow with <code>--shadow-tight</code> and a softer ambient layer with <code>--shadow-soft</code> (the two-layer rule from Lesson 3.1).</p>
+<pre><code>@supports (filter: drop-shadow(0 1px 1px #000)) {
+  .pass-wrap,
+  ___ {
+    filter:
+      drop-shadow(___ var(--shadow-tight))
+      drop-shadow(___ var(--shadow-soft));
+  }
+}</code></pre>
+<p><strong>You got it when:</strong> a tight contact shadow and soft ambient glow hug all four pass bevels and every torn tooth in both light and dark modes.</p>
+<details><summary>Hint 1: a question back</summary><p>Why must the shadow filter live on the parent wrapper rather than the clipped element itself?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Check the HTML to target both outer wrappers. Split the shadow into two roles: one close edge to ground the paper on the desk, and a deeper, softer layer for gentle lift.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Add <code>.print-wrap</code> as the second selector, using <code>0 2px 3px</code> and <code>0 12px 20px</code> for the two layers.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>@supports (filter: drop-shadow(0 1px 1px #000)) {
+  .pass-wrap,
+  .print-wrap {
+    filter:
+      drop-shadow(0 2px 3px var(--shadow-tight))
+      drop-shadow(0 12px 20px var(--shadow-soft));
+  }
+}</code></pre><p>The filter reads each child's composited alpha silhouette so shadows track beveled corners and torn teeth cleanly in both themes.</p></details>
+<p><strong>Now break it on purpose:</strong> remove <code>filter</code> from <code>.pass-wrap</code> and put <code>box-shadow: 0 12px 24px rgba(31, 28, 24, 0.25)</code> directly on <code>.pass</code>. The shadow vanishes completely because <code>clip-path</code> clips <code>box-shadow</code> away; restore the wrapper filter afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Pitfall: applying <code>filter: drop-shadow()</code> to long scrolling lists or animating its blur.</strong> Blurring an off-screen alpha mask costs more paint work than rectangular <code>box-shadow</code>. Lightweight alternative: keep static <code>drop-shadow()</code> for a few cut-out focal pieces, and use <code>box-shadow</code> or a thin border on standard card lists.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Open the interactive lab: drag, spot mistakes, and self-grade</span><span class="lc-sub">Adjust six shape sliders, compare box-shadow against drop-shadow, and grade your code.</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-3-4-hinh-khoi.html?lang=en">Open lab</a>
+</div>
+<p>Check your three guesses from the start. Each pass bevel cuts 16 px along both edges, the closed oval spans 44% wide by 46% tall, and each torn tooth is 16 px wide by 8 px tall.</p>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Model measurement</th><th>Why this value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Pass chamfer (<code>.pass</code>)</td><td><code>--cut: 16px</code>, 8 vertices</td><td>Fixed pixels hold a 45-degree bevel at every width.</td></tr>
+    <tr><td>Curved frame (<code>.print-frame</code>)</td><td>Closed <code>44% 46%</code>, open <code>72% 72%</code>, 320 ms</td><td>Clears the 70.71% corner distance with the same function.</td></tr>
+    <tr><td>Fade edge (<code>.program-fade</code>)</td><td>Solid to 78%, clear at 100%</td><td>Keeps labels crisp while hinting at horizontal scroll.</td></tr>
+    <tr><td>Torn edge (<code>.print-card</code>)</td><td>16 x 8 px, 1 px overlap, 32 px padding</td><td>Prevents subpixel seams and leaves 24 px under the button.</td></tr>
+    <tr><td>Contour shadow (<code>.pass-wrap</code>, <code>.print-wrap</code>)</td><td>Contact layer shifts 2 px with 3 px blur; ambient layer shifts 12 px with 20 px blur.</td><td>Follows cut silhouettes while staying static to save paint cost.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">45-degree corner chamfer at 16 px: diagonal edge is 22.63 px, staying consistent at every card width.
+Minimum symmetric ellipse radius to uncover all four corners: 70.71%; the model uses 72% so corners open cleanly.
+Clearance between the button bottom and the 8 px teeth (16 px repeat): 24 px, keeping the label clear.
+Light paper contrast: primary ink 15.86:1, muted text 7.20:1, accent 6.66:1.
+Dark paper contrast: primary ink 13.58:1, muted text 7.13:1, accent 6.35:1.
+Ugly version muted description contrast: 2.20:1 on light paper, well below the 4.5:1 AA floor.</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-3-4-hinh-khoi/xau.html" target="_blank" rel="noopener">the ugly version</a>, set a 5-minute timer to find all 7 flaws, then check the key.</p>
+<details><summary>Answer key for the 7 mistakes</summary>
+<ol>
+  <li>A percentage polygon on <code>.pass-art</code> stretches the bevel unevenly and chops the top two corners of the artwork into skewed diagonals.</li>
+  <li>The description in <code>.pass-body</code> falls to 2.20:1 contrast with tight padding.</li>
+  <li>The schedule in <code>.program-fade</code> chops mid-word without a fade mask or scrolling.</li>
+  <li>Putting <code>box-shadow</code> directly on clipped <code>.pass</code> and <code>.pass-stub</code> erases the shadow.</li>
+  <li>The <code>.print-frame</code> oval is cramped and switches from <code>ellipse()</code> to <code>polygon()</code>, snapping abruptly.</li>
+  <li>Deep teeth with only 6 px bottom padding carve notches into the button.</li>
+  <li>An overly opaque <code>drop-shadow()</code> on <code>.print-wrap</code> makes paper look like heavy plastic.</li>
+</ol>
+</details>
+
+<h3>Self-grade and overlay</h3>
+<p>Paste your code into Self-grade on <a href="/tai-lieu/ttg/ttg-3-4-hinh-khoi.html?lang=en#tu-cham">the interactive lab</a> to test all 7 checks and slide the overlay over the model. Afterward, open <a href="/tai-lieu/ttg/ttg-3-4-hinh-khoi/loi-giai.html" target="_blank" rel="noopener">the full model solution</a> to compare structure and comments.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Main practice (30 to 45 minutes, no AI)</strong></p>
+<p>Turn your finished file into a print piece of your own by changing at least three design choices while passing all 7 checks. Keep these eight classes so the grader can measure them: <code>.pass-wrap</code>, <code>.pass</code>, <code>.pass-desc</code>, <code>.program-fade</code>, <code>.program-list</code>, <code>.print-wrap</code>, <code>.print-card</code>, and <code>.print-frame</code>.</p>
+<ul>
+  <li>Chamfer on <code>.pass</code>: adjust the notch depth freely (such as 10 px or 24 px) while keeping at least 6 polygon vertices using <code>px</code> or <code>calc()</code> without loose percentages.</li>
+  <li>Curved cutout on <code>.print-frame</code>: switch to <code>circle()</code> or a rounded <code>inset()</code> arch, keeping a matching function in <code>.is-open</code> and a transition from 120 ms to 600 ms.</li>
+  <li>Torn edge on <code>.print-card</code>: swap teeth for postage scallops via <code>radial-gradient()</code> with horizontal repeat and <code>padding-bottom</code> of at least 24 px.</li>
+  <li>Palette and shadow: pick fresh paper tones while keeping description contrast at least 4.5:1 and drop-shadow alpha at most 0.50.</li>
+</ul>
+<p><strong>Done when:</strong> your custom piece reads like real paper in light and dark modes, never overflows at 390 px, and passes all 7 checks.</p>
+</div>
+<p>Afterward, write a three-line <strong>design journal</strong> entry:</p>
+<ol>
+  <li>Which choices did you change from the model?</li>
+  <li>Why did those choices look right to your eye?</li>
+  <li>Which option did you try and drop?</li>
+</ol>
+<p>Example entry: 1. I swapped the pointed teeth for 18 px postage scallops via <code>radial-gradient()</code> and trimmed the chamfer to 12 px for a documentary film pass. 2. Scallops suited the cream stock better to my eye, and a 12 px bevel kept breathing room at 390 px. 3. I tried opening the frame into a diamond, but diagonal corners still hid the stamp, so I chose an arch <code>inset()</code>.</p>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "Why did you add a wrapper with <code>filter: drop-shadow()</code> instead of putting <code>box-shadow</code> right on the clipped card, and what is the trade-off?"</p>
+<p><strong>30-second sample answer:</strong> "Both <code>clip-path</code> and <code>mask-image</code> clip everything outside the element boundary, including its own <code>box-shadow</code>, so a regular shadow disappears. Putting a static <code>filter: drop-shadow()</code> on an outer wrapper behind <code>@supports</code> lets the shadow trace the beveled corners and torn edge. For a long list later, I would consider <code>box-shadow</code> or a thin border instead, since I have not measured paint cost at scale."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">clip-path</span><span class="v">Geometric cutout that hides outer pixels without changing layout flow.</span></div>
+  <div class="kv"><span class="k">polygon()</span><span class="v">Multi-point cutout defined by ordered x-y coordinate pairs.</span></div>
+  <div class="kv"><span class="k">ellipse()</span><span class="v">Curved oval cutout set by horizontal radius, vertical radius, and center.</span></div>
+  <div class="kv"><span class="k">mask-image</span><span class="v">Alpha transparency sheet used for soft fades or torn silhouettes.</span></div>
+  <div class="kv"><span class="k">drop-shadow()</span><span class="v">Filter shadow that traces the visible alpha contour of child elements.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Use <code>clip-path: polygon()</code> with <code>calc()</code> for consistent pixel bevels, and keep matching shape functions when morphing.</li>
+  <li>Use <code>mask-image</code> for theme-safe edge fades or repeating torn edges, remembering CSS masks read alpha opacity.</li>
+  <li>Place static <code>filter: drop-shadow()</code> on an outer wrapper for cut shapes, keeping clean fallbacks outside <code>@supports</code> and disabling motion in <code>prefers-reduced-motion</code>.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: clip-path (developer.mozilla.org)</span><span class="lc-sub">Official guide to polygon cuts, curved shapes, and interpolation rules.</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: mask-image (developer.mozilla.org)</span><span class="lc-sub">Reference for layering, sizing, positioning, and tiling CSS masks.</span></span>
+</a>

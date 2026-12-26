@@ -1,0 +1,244 @@
+<span class="eyebrow">Chương 1 · Bài 1.3</span>
+<h2>Các định luật UX: Fitts, Hick, Jakob, Miller, Tesler</h2>
+<p class="lead">Học xong bài này, bạn sẽ chỉ ra vì sao giao diện không lỗi console vẫn làm người dùng mệt. Bạn cũng đo và sửa được giao diện đó trong DevTools nhờ năm định luật về tay, não và mã nguồn.</p>
+
+<h3>Một màn hình thanh toán làm người dùng mệt ngay khi mở</h3>
+<p>Trang thanh toán trả 200 OK, không lỗi console, nhưng bạn cùng lớp mở trên điện thoại vẫn khựng:</p>
+<ul>
+  <li>Nút đóng khuyến mãi chỉ 18 nhân 18 px ở góc trên, nên ngón cái bấm trượt hai lần.</li>
+  <li>Mười một nút giống nhau xếp một hàng, khiến mắt phải đọc hết mới thấy nút Xác nhận.</li>
+  <li>Logo đặt bên phải, giỏ hàng núp góc dưới trái, nên mắt nhìn nhầm góc trước.</li>
+  <li>Mười ô nhập xếp liền một khối, còn form báo lỗi khi số điện thoại có dấu cách.</li>
+</ul>
+<p>Không có lỗi JS nào cả. Các điểm vướng đều ngược cách tay bấm, cách não chọn, thói quen cũ và trí nhớ ngắn hạn.</p>
+
+<h3>Năm định luật trong một bức tranh: ngón tay, bộ não và mã nguồn</h3>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Fitts</span><span class="lz-t">Nút to và gần bấm nhanh hơn</span><span class="lz-d">Vùng bấm 44 nhân 44 px, nút chính gần con trỏ hay ngón cái, tách Xoá khỏi Lưu.</span></div>
+<div class="lz-layer"><span class="lz-k">Hick</span><span class="lz-t">Nhiều lựa chọn thì chọn lâu</span><span class="lz-d">Một CTA (call to action, nút hành động chính), 3 đến 5 nút hiện sẵn, cất lệnh ít dùng vào Thêm.</span></div>
+<div class="lz-layer"><span class="lz-k">Jakob</span><span class="lz-t">Người dùng quen web khác trước</span><span class="lz-d">Giữ vị trí quen: logo góc trên trái, tìm kiếm đầu trang, tài khoản góc trên phải.</span></div>
+<div class="lz-layer"><span class="lz-k">Miller</span><span class="lz-t">Trí nhớ ngắn hạn giữ ít cụm</span><span class="lz-d">Tách số thành cụm 3 đến 4 chữ số cho trí nhớ. Chia form 3 đến 4 ô là kinh nghiệm dễ quét.</span></div>
+<div class="lz-layer"><span class="lz-k">Tesler</span><span class="lz-t">Độ phức tạp chuyển chỗ, không mất</span><span class="lz-d">Mã nguồn lo định dạng, giá trị mặc định và tính tổng thay người dùng.</span></div>
+</div>
+
+<h3>Bước 1: Định luật Fitts (nút quan trọng phải to và gần)</h3>
+<p>Công tắc đèn bản to cạnh cửa giúp tay gạt là trúng ngay, còn nút bé trên cao buộc bạn rướn tay rồi chỉnh chậm lại. Paul Fitts (1954) mô hình hoá tốc độ chạm. Dạng Shannon tính <strong>chỉ số độ khó (ID)</strong> bằng <code>ID = log2(D / W + 1)</code>, đơn vị <strong>bit</strong> (độ khó cơ số 2), với <code>D</code> là khoảng cách, <code>W</code> là bề rộng theo hướng tay đi tới. Thời gian di chuyển <code>MT = a + b * ID</code> có <code>a</code>, <code>b</code> là hằng số theo người và thiết bị. Nút nhỏ hay xa đều dễ bấm trượt.</p>
+<ul>
+  <li><strong>24 nhân 24 CSS px:</strong> mốc cơ bản WCAG 2.2 SC 2.5.8 mức AA (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Bài 7.2</a>). Nút bé hơn vẫn đạt nếu vòng tròn đường kính 24 px ở tâm nút không chạm nút khác hay vòng của nút bé khác. Chuẩn có ngoại lệ cho link trong câu, control tương đương, control mặc định trình duyệt và trường hợp bắt buộc.</li>
+  <li><strong>Vùng chạm thoải mái:</strong> Apple HIG khuyên <strong>44 nhân 44 pt</strong>. Material 3 khuyên <strong>48 nhân 48 dp</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-3-nen-tang">Bài 8.3</a>).</li>
+  <li><strong>Khoảng hở:</strong> các nút cách nhau 8 đến 12 px. Đặt Xoá đầu nhóm HTML (trước Lưu) để <code>margin-right: auto</code> đẩy các nút còn lại sang đầu đối diện.</li>
+</ul>
+<p>Bạn giữ icon 18 đến 20 px và nới hộp bấm lên 44 nhân 44 px nhờ padding và Flexbox (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">bài 3.3 khoá Nền tảng web</a>):</p>
+<pre><code class="language-html">&lt;!-- Nút Xoá phải đứng đầu trong HTML, trước Lưu, thì margin-right: auto mới đẩy Lưu ra xa --&gt;
+&lt;div class="actions"&gt;
+  &lt;button type="button" class="btn-danger"&gt;Xoá&lt;/button&gt;
+  &lt;button type="button" class="btn-secondary"&gt;Huỷ&lt;/button&gt;
+  &lt;button type="button" class="btn-primary"&gt;Lưu&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+<pre><code class="language-css">/* Trước: hộp bấm bé 18px, nút dính sát nhau */
+.icon-btn-bad { padding: 0; width: 18px; height: 18px; }
+.actions-bad { display: flex; gap: 4px; }
+
+/* Sau: hộp bấm 44x44px, đẩy nút Xoá (đứng đầu HTML) tách khỏi Lưu */
+.icon-btn { display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; padding: 10px; }
+.actions { display: flex; align-items: center; gap: 12px; }
+.actions .btn-danger { margin-right: auto; }</code></pre>
+<p><strong>Thử làm sai xem sao:</strong> chuyển Xoá xuống cuối <code>.actions</code> (sau Lưu) nhưng giữ <code>margin-right: auto</code>. Mở trang xem: ba nút dồn sang trái (Xoá sát Lưu), khoảng trống dạt sang phải. Xem xong thì đưa Xoá về đầu.</p>
+<p>Đổi icon 18 px (cách 360 px) thành nút 48 px (cách 120 px) tăng diện tích bấm hơn 7 lần, ID giảm từ 4,39 xuống 1,81 bit. Trên điện thoại, nút chính ngang đáy màn hình cao 48 px tạo vùng chạm rộng trong tầm ngón cái.</p>
+
+<h3>Bước 2: Định luật Hick và Miller (ít lựa chọn hơn, chia nhóm rõ)</h3>
+<p>Quán cơm có ba món chính thì bạn gọi trong vài giây, còn thực đơn mười mấy món ngang hàng khiến bạn phân vân lâu hơn mới chọn được. <strong>Định luật Hick</strong> (1952) tính thời gian chọn <code>T = a + b * log2(n + 1)</code>, với <code>n</code> là số lựa chọn, <code>a</code> và <code>b</code> là hằng số theo người và thiết bị, còn <code>log2(n + 1)</code> đo lượng lựa chọn (<strong>bit</strong>). Khi <code>n</code> lớn, nhân đôi nút ngang hàng sẽ thêm gần 1 bit.</p>
+<p>Số điện thoại 10 chữ số liền nhau rất khó nhớ, nhưng tách 3 cụm ngắn thì nhớ gọn hơn hẳn. <strong>Định luật Miller</strong> (1956) nêu trí nhớ ngắn hạn giữ khoảng 7 cộng trừ 2 mục. Sau này, <strong>Cowan (2001)</strong> ước lượng vùng tập trung trực tiếp chỉ khoảng <strong>4 cụm</strong>, dẫn tới quy tắc <strong>chia cụm (chunking)</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-4-tam-ly">Bài 1.4</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-1-ia">3.1</a>).</p>
+<ul>
+  <li><strong>Gọn thanh nút:</strong> giữ một nút chính, 3 đến 5 nút hiện sẵn, cất lệnh ít dùng vào <code>&lt;details&gt;</code> (<strong>hiển thị dần, progressive disclosure</strong>).</li>
+  <li><strong>Tách cụm đúng chỗ:</strong> chia số thành cụm 3 đến 4 chữ số cho trí nhớ (Miller). Chia form thành nhóm 3 đến 4 ô có tiêu đề là kinh nghiệm dễ quét, không phải luật Miller, vì nhãn luôn hiện sẵn nên không phải nhớ.</li>
+</ul>
+<pre><code class="language-html">&lt;!-- Trước: 11 nút ngang hàng --&gt;
+&lt;div class="toolbar-bad"&gt;&lt;button&gt;Save&lt;/button&gt;&lt;button&gt;Publish&lt;/button&gt;&lt;button&gt;Export&lt;/button&gt;...&lt;/div&gt;
+&lt;!-- Sau: 1 nút chính, 1 nút phụ, lệnh hiếm vào Thêm --&gt;
+&lt;div class="toolbar"&gt;
+  &lt;button class="btn-primary"&gt;Publish&lt;/button&gt;
+  &lt;button class="btn-secondary"&gt;Draft&lt;/button&gt;
+  &lt;details&gt;&lt;summary&gt;More&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;button type="button"&gt;Export CSV&lt;/button&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;
+&lt;/div&gt;</code></pre>
+<p>Số thẻ 16 chữ số cũng nên tách thành 4 cụm cho dễ đọc. Ngoại lệ luật Hick: khi biết sẵn mục cần chọn (tỉnh thành, mã hàng), danh sách có tìm kiếm nhanh hơn menu nhiều tầng.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: hiểu luật Miller là "menu tối đa 7 mục" rồi giấu cài đặt qua nhiều menu con.</strong> Nhận ra khi phải bấm ba tầng menu cho tám mục. Hãy bày hết trên một trang, tách bằng tiêu đề và khoảng trắng thành cụm 3 đến 4 mục.</p></div>
+
+<h3>Bước 3: Định luật Jakob (tận dụng thói quen từ web khác)</h3>
+<p>Bạn quen xoay vòi nước sang trái là nước nóng, nên gặp khách sạn lắp ngược là mở nhầm ngay lần đầu. Jakob Nielsen (2000) chỉ ra <strong>người dùng dành phần lớn thời gian ở web khác</strong> và mang sẵn mô hình tư duy quen thuộc (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-1-norman">1.1</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-2-heuristics">1.2</a>).</p>
+<ul>
+  <li><strong>Logo góc trên trái</strong> về trang chủ. Điều hướng nằm đầu trang (máy tính) hoặc đáy hay nút Menu (điện thoại).</li>
+  <li><strong>Tìm kiếm</strong> nằm đầu trang, <strong>Tài khoản và Giỏ hàng</strong> ở góc trên phải, còn hộp thoại đóng bằng <code>×</code> hoặc <code>Escape</code>.</li>
+</ul>
+<p>Sáng tạo ở giá trị sản phẩm, đừng đảo chiều cuộn hay giấu điều hướng.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: phá quy ước điều hướng để portfolio trông độc lạ.</strong> Nhận ra khi lăn chuột dọc mà trang trượt ngang hoặc menu ẩn sau biểu tượng không nhãn. Giữ vị trí chuẩn và tạo bản sắc bằng chữ, màu và nội dung.</p></div>
+
+<h3>Bước 4: Định luật Tesler (độ phức tạp chuyển chỗ, không mất đi)</h3>
+<p>Hộp số tự động không xoá bánh răng mà chuyển việc sang số từ tài xế vào máy. Trong phần mềm, Larry Tesler (thập niên 1980) gọi đó là <strong>định luật bảo toàn độ phức tạp</strong>: phần phức tạp cốt lõi chỉ chuyển giữa <strong>mã nguồn</strong> và <strong>người dùng</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form">Bài 9.3</a>):</p>
+<pre><code class="language-js">// Chuẩn hoá đầu vào trong JS; tiền tệ lấy từ thiết lập tài khoản/cửa hàng (đổi được), locale chỉ dùng để định dạng
+export function normalizePhone(raw) {
+  const digits = raw.replace(/\D/g, '');
+  return digits.startsWith('84') && digits.length === 11 ? '0' + digits.slice(2) : digits;
+}
+export function formatPrice(amount, { currency, storeCurrency = 'VND' } = {}) {
+  const locale = navigator.language || 'vi-VN';
+  return new Intl.NumberFormat(locale, { style: 'currency', currency: currency || storeCurrency }).format(amount);
+}</code></pre>
+<p>Trong ví dụ thanh toán giả định (số tự đặt để minh hoạ) ở mục "Số đo cho người tò mò" bên dưới, tổng vẫn là <strong>12 việc</strong>. Việc người dùng phải làm giảm từ 10 xuống 4, còn việc mã đảm nhận tăng từ 2 lên 8. Người rành vẫn có thể chỉnh tay.</p>
+
+<h3>Bảng quyết định: triệu chứng ứng với luật nào</h3>
+<table>
+<thead><tr><th>Triệu chứng</th><th>Định luật</th><th>Cách sửa kèm con số</th><th>Ngoại lệ</th></tr></thead>
+<tbody>
+  <tr><td>Bấm trượt icon hoặc nhầm nút Xoá</td><td>Fitts</td><td>Hộp bấm 44 đến 48 px, hở 8 đến 12 px, tách Xoá</td><td>Liên kết trong đoạn văn</td></tr>
+  <tr><td>Khựng trước thanh công cụ đông nút</td><td>Hick</td><td>1 nút chính, 3 đến 5 nút hiện sẵn, cất lệnh ít dùng vào Thêm</td><td>Danh sách tra cứu có tìm kiếm</td></tr>
+  <tr><td>Nhìn nhầm góc khi tìm ô tìm kiếm</td><td>Jakob</td><td>Logo góc trên trái, tìm kiếm đầu trang, tài khoản góc trên phải</td><td>Phần mềm chuyên ngành (CAD, âm thanh)</td></tr>
+  <tr><td>Gõ nhầm số hoặc ngán form dài</td><td>Miller</td><td>Cụm 3 đến 4 chữ số (trí nhớ), nhóm 3 đến 4 ô (dễ quét)</td><td>Form ngắn tối đa 5 ô</td></tr>
+  <tr><td>Tự xoá dấu cách hay cộng tiền</td><td>Tesler</td><td>Chuẩn hoá bằng JS, mặc định cửa hàng, tự tính tổng</td><td>Tuỳ chỉnh cho người rành</td></tr>
+</tbody>
+</table>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-1-3-dinh-luat.html?lang=vi">Trang mô phỏng: Tự tay đo năm định luật UX trực tiếp</a></span>
+    <span class="lc-sub">Thử bốn thí nghiệm:</span>
+    <ul>
+      <li><strong>Fitts:</strong> đổi Trạng thái hỏng (20 px, xa) sang Đã sửa (52 px, gần) để so thời gian bấm thật (ms) với ID.</li>
+      <li><strong>Hick và Miller:</strong> kéo số nút từ 12 xuống 3 và bật chia cụm để xem số bit giảm.</li>
+      <li><strong>Jakob và Tesler:</strong> bật quy ước đầu trang và hàm JS khi tổng độ phức tạp luôn là 9 việc.</li>
+      <li><strong>Thử thách:</strong> trả lời 4 câu review ở cuối trang và xem máy chấm ngay.</li>
+    </ul>
+  </span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): soát và sửa một màn hình</strong></p>
+<p>Xong phần này, bạn có màn hình đặt hàng gọn ở 390 px: nút dễ chạm, thanh công cụ gọn, form chia nhóm rõ và số điện thoại có gạch ngang vẫn hợp lệ.</p>
+<ol>
+  <li><strong>Quét nút quá bé:</strong> mở màn hình form, quản trị hoặc thanh toán rồi dán đoạn mã đo dưới đây vào DevTools Console.</li>
+</ol>
+<pre><code class="language-js">const sel = 'button, a, summary, input[type="button"], input[type="submit"], input[type="reset"], input[type="checkbox"], input[type="radio"], [role="button"]';
+[...document.querySelectorAll(sel)].flatMap((el) =&gt; {
+  const r = el.getBoundingClientRect(), min = Math.min(r.width, r.height);
+  return r.width &amp;&amp; r.height &amp;&amp; min &lt; 44 ? [{ text: (el.textContent || el.value || el.ariaLabel || '').trim().slice(0, 18), w: Math.round(r.width), h: Math.round(r.height), aa: min &gt;= 24 }] : [];
+});</code></pre>
+<ol start="2">
+  <li><strong>Nới vùng bấm và tách Xoá (Fitts):</strong> đặt cỡ đủ chạm cho nút thanh công cụ và form, thêm khoảng hở bằng Flexbox rồi đẩy Xoá sang đầu đối diện ở khung CSS.</li>
+  <li><strong>Gọn thanh nút và gom ô nhập (Hick, Miller):</strong> giữ một nút chính, cất lệnh ít dùng vào <code>&lt;details&gt;</code> và chia form dài bằng <code>&lt;fieldset&gt;</code> và <code>&lt;legend&gt;</code>.</li>
+  <li><strong>Giữ vị trí quen và chuẩn hoá bằng mã (Jakob, Tesler):</strong> gắn link trang chủ cho logo góc trên trái và điền khung JS để <code>0912-345-678</code> vẫn hợp lệ.</li>
+</ol>
+<pre><code class="language-css">.toolbar button, .actions button { min-width: ___; min-height: ___; }
+.actions { display: flex; flex-wrap: wrap; gap: ___; }
+.actions .btn-danger { ___: auto; }</code></pre>
+<pre><code class="language-js">function normalizePhone(raw) {
+  const digits = raw.replace(___, '');
+  return digits.startsWith('84') &amp;&amp; digits.length === 11 ? ___ : digits;
+}</code></pre>
+<p><strong>Đạt khi:</strong> chạy lại mã trong Console không còn nút thanh công cụ hay form nào dưới 44 px (trừ link trong đoạn văn). Màn rộng 390 px không tràn ngang (<code>document.documentElement.scrollWidth &lt;= document.documentElement.clientWidth</code>). Mỗi nhóm tối đa 4 ô (trừ form ngắn tối đa 5 ô) và số điện thoại có gạch ngang vẫn hợp lệ.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi Xoá đứng đầu nhóm HTML, cạnh nào cần lề tự động để đẩy Lưu ra xa? Trên thanh nút, đâu là việc chính duy nhất? Khi dán số có gạch ngang, hàm nên giữ loại ký tự nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng cỡ chạm thoải mái thay mốc tối thiểu, thêm khoảng hở nhỏ và xuống hàng tránh tràn ngang. Đặt Xoá đầu hàng, rồi nghĩ xem khoảng trống thừa cần nằm ở đâu để tách Xoá khỏi hai nút còn lại. Cất lệnh ít dùng vào menu gập, gom ô thành cụm ngắn có tiêu đề, lọc ký tự không phải số rồi đổi mã quốc gia về đầu nội địa.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>min-width: 44px</code>, <code>min-height: 44px</code> và <code>gap: 12px</code>. Logo (thẻ <code>a</code>) và <code>summary</code> cũng cần hai kích thước tối thiểu đó, kèm <code>display: inline-flex</code>. Giữ Xoá đầu HTML, điền <code>margin-right: auto</code>, <code>flex-wrap: wrap</code> cho màn 390 px. HTML: bọc logo bằng <code>&lt;a href="/"&gt;</code>, cất lệnh ít dùng vào <code>&lt;details&gt;&lt;summary&gt;Thêm&lt;/summary&gt;...&lt;/details&gt;</code>, chia form từ 6 ô vào các <code>&lt;fieldset&gt;</code> tối đa 4 ô có <code>&lt;legend&gt;</code>. JS: điền <code>/\D/g</code>, <code>'0' + digits.slice(2)</code>, kiểm <code>clean = normalizePhone(raw)</code> bằng <code>/^0\d{9}$/.test(clean)</code>.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="vi"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;title&gt;Thanh toán&lt;/title&gt;
+&lt;style&gt;
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; max-width: 480px; font: 16px/1.4 sans-serif; }
+  header, .toolbar, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  header { justify-content: space-between; margin-bottom: 12px; }
+  a, button, summary { min-width: 44px; min-height: 44px; padding: 10px 14px; display: inline-flex; align-items: center; justify-content: center; }
+  fieldset { margin: 0 0 12px; padding: 12px; }
+  label { display: block; margin-bottom: 8px; }
+  input { width: 100%; min-height: 44px; padding: 8px; }
+  .actions .btn-danger { margin-right: auto; }
+  .btn-primary { font-weight: 700; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;header&gt;&lt;a href="/"&gt;Cửa hàng&lt;/a&gt;
+  &lt;div class="toolbar"&gt;&lt;button type="button" id="draft"&gt;Lưu nháp&lt;/button&gt;
+    &lt;details&gt;&lt;summary&gt;Thêm&lt;/summary&gt;&lt;button type="button" id="exp"&gt;Xuất hoá đơn&lt;/button&gt;&lt;/details&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+&lt;form id="f"&gt;
+  &lt;fieldset&gt;&lt;legend&gt;Người nhận&lt;/legend&gt;
+    &lt;label&gt;Họ tên &lt;input value="Minh An"&gt;&lt;/label&gt;
+    &lt;label&gt;Điện thoại &lt;input id="phone" value="0912-345-678"&gt;&lt;/label&gt;
+    &lt;label&gt;Email &lt;input type="email" value="an@example.com"&gt;&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;fieldset&gt;&lt;legend&gt;Giao hàng&lt;/legend&gt;
+    &lt;label&gt;Địa chỉ &lt;input value="12 Lê Lợi"&gt;&lt;/label&gt;
+    &lt;label&gt;Thành phố &lt;input value="Đà Nẵng"&gt;&lt;/label&gt;
+    &lt;label&gt;Ghi chú &lt;input value="Gọi trước"&gt;&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;div class="actions"&gt;
+    &lt;button type="button" class="btn-danger" id="del"&gt;Xoá đơn&lt;/button&gt;
+    &lt;button type="button" id="cancel"&gt;Huỷ&lt;/button&gt;
+    &lt;button type="submit" class="btn-primary"&gt;Xác nhận&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;&lt;p id="msg" aria-live="polite"&gt;&lt;/p&gt;
+&lt;script&gt;
+  const $ = (id) =&gt; document.getElementById(id);
+  const norm = (s) =&gt; { const d = s.replace(/\D/g, ''); return d.startsWith('84') &amp;&amp; d.length === 11 ? '0' + d.slice(2) : d; };
+  $('f').onsubmit = (e) =&gt; { e.preventDefault(); const c = norm($('phone').value); $('msg').textContent = /^0\d{9}$/.test(c) ? 'Đã nhận số ' + c : 'Cần đủ 10 chữ số.'; };
+  $('draft').onclick = () =&gt; { $('msg').textContent = 'Đã lưu nháp.'; };
+  $('exp').onclick = () =&gt; { $('msg').textContent = 'Đã xuất hoá đơn.'; };
+  $('del').onclick = () =&gt; { $('f').reset(); $('msg').textContent = 'Đã xoá đơn.'; };
+  $('cancel').onclick = () =&gt; { $('f').reset(); $('msg').textContent = 'Đã huỷ.'; };
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre><p>Mọi nút, thẻ <code>summary</code> và logo đều đạt tối thiểu 44 px. Sáu ô tách làm hai nhóm 3 ô, chỉ Xác nhận là nút chính, bấm nút nào cũng có phản hồi.</p></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p><code>chay/1-fitts-vi.mjs</code> (mô hình <code>MT = 50 + 150 * ID</code> ms, hằng số đổi theo người và thiết bị):</p>
+<div class="out">Icon bé (xa)         18x18 px  D=360 px  ID=4,39 bit  MT ~709 ms  diện tích    324 px2  mốc 24 px: chưa đạt  mốc 44 px: nhỏ
+Nút nhỏ (vừa)        28x28 px  D=240 px  ID=3,26 bit  MT ~539 ms  diện tích    784 px2  mốc 24 px: đạt AA    mốc 44 px: nhỏ
+Vùng chạm (gần)      48x48 px  D=120 px  ID=1,81 bit  MT ~321 ms  diện tích  2.304 px2  mốc 24 px: đạt AA    mốc 44 px: đạt
+Nút đáy (ngón cái)  358x48 px  D= 72 px  ID=1,32 bit  MT ~248 ms  diện tích 17.184 px2  mốc 24 px: đạt AA    mốc 44 px: đạt</div>
+<p><code>chay/2-hick-miller-vi.mjs</code> (mô hình <code>T = 200 + 155 * bit</code> ms, hằng số đổi theo người và tác vụ):</p>
+<div class="out">n =  2 lựa chọn   log2(n + 1) = 1,58 bit   ước tính 446 ms
+n =  4 lựa chọn   log2(n + 1) = 2,32 bit   ước tính 560 ms
+n =  8 lựa chọn   log2(n + 1) = 3,17 bit   ước tính 691 ms
+n = 16 lựa chọn   log2(n + 1) = 4,09 bit   ước tính 834 ms
+n = 32 lựa chọn   log2(n + 1) = 5,04 bit   ước tính 982 ms
+---
+Số điện thoại liền  0912345678 (10 chữ số) thành 0912 345 678 (3 cụm)
+Số thẻ liền         4532198476203841 (16 chữ số) thành 4532 1984 7620 3841 (4 cụm)</div>
+<p><code>chay/3-audit-ui-vi.mjs</code> (ví dụ giả định Trước và Sau cho năm định luật):</p>
+<div class="out">Trước | Fitts nhỏ nhất 26 px, ID 3,82 bit | Hick 11 nút (3,58 bit) | Miller tối đa 10 ô/nhóm | Jakob 1/4 | Tesler người dùng 10 + mã 2 = 12
+Sau   | Fitts nhỏ nhất 48 px, ID 1,58 bit | Hick  3 nút (2,00 bit) | Miller tối đa  3 ô/nhóm | Jakob 4/4 | Tesler người dùng  4 + mã 8 = 12</div>
+</details>
+
+<h3>Đi làm: câu hỏi từ reviewer và phỏng vấn</h3>
+<p><strong>1. Reviewer hỏi: "Cất nút vào Thêm có khó tìm không?"</strong><br>
+Theo luật Hick, bày lệnh ít dùng ngang nút chính làm chậm việc chính. Giữ một nút chính, một nút phụ hiện ngoài, cất lệnh ít dùng vào Thêm. Số liệu cho thấy lệnh nào dùng nhiều thì đưa ra lại.</p>
+<p><strong>2. Stakeholder hỏi: "Đưa menu trên máy tính xuống đáy cho lạ được không?"</strong><br>
+Theo luật Jakob, người dùng quen bố cục web khác. Đổi chỗ điều hướng gây ma sát trước khi đọc nội dung, nên hãy tạo khác biệt bằng tốc độ và độ tinh tế.</p>
+<p><strong>3. Người phỏng vấn hỏi: "Cho ví dụ định luật Tesler từ code bạn viết."</strong><br>
+Người dùng hay gặp lỗi khi dán số điện thoại có dấu cách, nên mình đưa việc lọc dấu cách vào hàm JS 4 dòng thay vì bắt họ tự xoá.</p>
+<p><strong>Câu tiếng Anh dùng khi review:</strong> <em>"I kept one primary CTA and moved four rare actions into an overflow menu to cut decision friction (Hick's Law), and raised icon hit targets to 44 by 44 px (Fitts's Law)."</em></p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Fitts's Law</span><span class="v">định luật Fitts: thời gian chạm phụ thuộc khoảng cách và cỡ nút, to và gần thì nhanh hơn.</span></div>
+  <div class="kv"><span class="k">touch target</span><span class="v">vùng bấm: hộp nhận cú bấm, thường rộng hơn icon nhờ padding.</span></div>
+  <div class="kv"><span class="k">Hick's Law</span><span class="v">định luật Hick: thời gian chọn tăng theo logarit số lựa chọn, lựa chọn phức tạp cũng làm chậm quyết định.</span></div>
+  <div class="kv"><span class="k">progressive disclosure</span><span class="v">hiển thị dần: hiện nút cốt lõi trước rồi mở tuỳ chọn ít dùng khi cần.</span></div>
+  <div class="kv"><span class="k">Jakob's Law</span><span class="v">định luật Jakob: người dùng quen web khác nên quy ước quen thuộc hiệu quả hơn.</span></div>
+  <div class="kv"><span class="k">Miller's Law</span><span class="v">định luật Miller: trí nhớ ngắn hạn giữ ít cụm nên cần chia nhóm dữ liệu.</span></div>
+  <div class="kv"><span class="k">Tesler's Law</span><span class="v">định luật Tesler: độ phức tạp không mất đi mà chuyển giữa người dùng và mã nguồn.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li><strong>Fitts:</strong> giữ vùng bấm 44 đến 48 px, đặt nút chính gần con trỏ hay ngón cái, tách nút Xoá. WCAG 2.2 SC 2.5.8 AA lấy mốc 24 px kèm ngoại lệ khoảng cách và vài trường hợp khác.</li>
+  <li><strong>Hick:</strong> giữ một nút chính, 3 đến 5 nút hiện sẵn, cất lệnh ít dùng vào Thêm.</li>
+  <li><strong>Miller:</strong> tách số thành cụm 3 đến 4 chữ số cho trí nhớ. Chia form 3 đến 4 ô có tiêu đề là kinh nghiệm dễ quét.</li>
+  <li><strong>Jakob:</strong> giữ vị trí chuẩn đầu trang và sáng tạo ở giá trị sản phẩm.</li>
+  <li><strong>Tesler:</strong> chuẩn hoá đầu vào, dùng giá trị mặc định cửa hàng hay tài khoản trong mã, vẫn chừa lối chỉnh tay.</li>
+</ul>
+
+<a class="link-card" href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener"><span class="lc-ico">📘</span><span class="lc-body"><span class="lc-title">W3C WCAG 2.2 (w3.org)</span><span class="lc-sub">SC 2.5.8 Target Size (Minimum): 24 nhân 24 px AA</span></span></a>
+<a class="link-card" href="https://developer.apple.com/design/human-interface-guidelines" target="_blank" rel="noopener"><span class="lc-ico">🍏</span><span class="lc-body"><span class="lc-title">Apple HIG (developer.apple.com)</span><span class="lc-sub">Vùng chạm 44 nhân 44 pt</span></span></a>
+<a class="link-card" href="https://m3.material.io/" target="_blank" rel="noopener"><span class="lc-ico">📐</span><span class="lc-body"><span class="lc-title">Material Design 3 (m3.material.io)</span><span class="lc-sub">Vùng chạm 48 nhân 48 dp</span></span></a>
+<a class="link-card" href="https://www.nngroup.com/" target="_blank" rel="noopener"><span class="lc-ico">🧭</span><span class="lc-body"><span class="lc-title">Nielsen Norman Group (nngroup.com)</span><span class="lc-sub">Jakob, Fitts và chia cụm</span></span></a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-4-tam-ly" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Bài 1.4: Tải nhận thức và dark pattern</span><span class="lc-sub">Trí nhớ, quét mắt, đạo đức</span></span><span class="lc-cta">Mở bài</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Bài 7.2: Tương phản, focus và cỡ vùng bấm</span><span class="lc-sub">Quy tắc vùng bấm WCAG 2.2</span></span><span class="lc-cta">Mở bài</span></a>

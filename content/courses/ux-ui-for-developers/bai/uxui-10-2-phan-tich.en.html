@@ -1,0 +1,267 @@
+<span class="eyebrow">Chapter 10 · Lesson 10.2</span>
+<h2>Analysing findings and prioritising fixes</h2>
+<p class="lead">After this lesson, you turn five test sessions into an issue matrix, rank fixes by severity times frequency, cut 15 to 45 s clips, and write a one-page sprint report (1 to 2 weeks). A good test (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">Lesson 10.1</a>) changes nothing if videos sit unwatched or cosmetic tweaks beat blockers.</p>
+
+<h3>Friday afternoon: five recordings, zero agreement</h3>
+<p>Friday after five checkout tests: two hours of video and two dev-days. The loudest voice remembers P4 wanting a left sidebar. Another spots a 4px footer shift on 1440px screens and calls it a 20-minute fix. Meanwhile, 4/5 users clicked a grey Submit button with phone blank, saw no error, and thought the site froze.</p>
+<p>Without a filter, teams fix easy tweaks or follow the last speaker. Analysis aims dev hours where users get stuck.</p>
+
+<h3>Step 1: build a rainbow matrix within 24 hours</h3>
+<p>Do not rewatch all five videos first. Within 24 hours, map notes into a <strong>rainbow spreadsheet</strong>: issues as rows and testers (P1 to P5) as columns so one glance shows how many stumbled. For rough notes, review affinity mapping in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop">Lesson 2.3</a>.</p>
+<p>Keep one rule: log <strong>what happened</strong>, not <strong>what the user asked for</strong>, like a doctor separating a symptom from self-prescribed surgery. Clicking Submit three times with phone blank and asking "Did the site freeze?" is an observation, while saying "Add a red popup" is a wish. Distinguish <strong>P1 to P5</strong> (testers) from <strong>P0 to P3</strong> in Step 2 (P0 fix before release to P3 backlog).</p>
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Log actions</span><span class="lz-d">Record P1 to P5 actions within 24 h.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Merge issues</span><span class="lz-d">Group root causes and count users.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Score &amp; rank</span><span class="lz-d">Multiply severity by frequency.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Cut clips</span><span class="lz-d">One 15 to 45 s clip per P0 and P1.</span></div>
+  <div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Write 1 page</span><span class="lz-d">Under 350 words, owners, re-test date.</span></div>
+</div>
+
+<h3>Step 2: rank by severity times frequency, tie-break by effort</h3>
+<p>Jakob Nielsen's 0 to 4 severity scale (Nielsen Norman Group) blends frequency, impact, and persistence. To avoid counting frequency twice, score issues 1 to 4 on <strong>impact and persistence only</strong>, then multiply by observed frequency.</p>
+<ul>
+  <li><strong>1 (Cosmetic):</strong> minor visual flaw fixed only with spare time.</li>
+  <li><strong>2 (Minor):</strong> brief hesitation; the user recovers alone.</li>
+  <li><strong>3 (Major):</strong> heavy slowdown, errors, or awkward workarounds.</li>
+  <li><strong>4 (Usability catastrophe):</strong> blocks completion or loses data; fix before release.</li>
+</ul>
+<p>This works like emergency-room triage: a patient who cannot breathe goes first even alone, while five paper cuts wait. In software triage, raw score is <code>severity * affectedUsers</code> (max 20), and <strong>every Severity 4 blocker with at least one affected user is P0</strong>, even at 1/5 frequency. Sort Sev 4 first, then raw score, using effort only to break ties. Save the five findings as <code>findings.json</code> and the script as <code>triage.mjs</code>, then run <code>node triage.mjs findings.json</code>.</p>
+<pre><code class="language-json">[
+  {"id":"F1","observation":"Submit looks frozen","severity":4,"users":[1,1,0,1,1],"effortDays":0.5,"clip":"P2 04:12-04:39 (27s)","owner":"FE (Minh)"},
+  {"id":"F2","observation":"Coupon link blends in","severity":3,"users":[1,0,1,1,0],"effortDays":0.5,"clip":"P3 06:05-06:34 (29s)","owner":"FE (Minh)"},
+  {"id":"F3","observation":"Order code below fold","severity":2,"users":[1,1,1,0,1],"effortDays":1.0,"clip":"P1 09:18-09:41 (23s)","owner":"FE (Lan)"},
+  {"id":"F4","observation":"Footer shifts 4px","severity":1,"users":[1,1,1,1,1],"effortDays":0.25,"clip":"P5 00:40-00:52 (12s)","owner":"Backlog"},
+  {"id":"F5","observation":"Left sidebar wish","severity":2,"users":[0,0,0,1,0],"effortDays":1.75,"clip":"P4 11:02-11:38 (36s)","owner":"Backlog"}
+]</code></pre>
+<pre><code class="language-js">// triage.mjs — node triage.mjs findings.json
+import fs from 'node:fs';
+const rows = JSON.parse(fs.readFileSync(process.argv[2] ?? 'findings.json', 'utf8'))
+  .map((f) =&gt; {
+    const freq = f.users.reduce((a, b) =&gt; a + b, 0);
+    const score = f.severity * freq;
+    const perDay = score / f.effortDays;
+    const tier = f.severity === 4 || score &gt;= 12 ? 'P0' : score &gt;= 8 ? 'P1' : score &gt;= 5 ? 'P2' : 'P3';
+    return { ...f, freq, score, perDay, tier };
+  })
+  .filter((f) =&gt; f.freq &gt; 0)
+  .sort((a, b) =&gt; Number(b.severity === 4) - Number(a.severity === 4) || b.score - a.score || b.perDay - a.perDay);
+
+const total = rows.reduce((s, f) =&gt; s + f.score, 0);
+console.log('ID  Sev  Freq  Score  Effort  Score/d  Tier  Clip');
+for (const f of rows) {
+  console.log(`${f.id}  ${String(f.severity).padStart(3)}  ${f.freq}/5   ${String(f.score).padStart(5)}  ${f.effortDays.toFixed(2).padStart(5)}d  ${f.perDay.toFixed(1).padStart(7)}  ${f.tier}    ${f.clip}`);
+}
+let used = 0; const picked = [];
+for (const f of rows) if (used + f.effortDays &lt;= 2.0 + 1e-9) { picked.push(f); used += f.effortDays; }
+const cleared = picked.reduce((s, f) =&gt; s + f.score, 0);
+console.log(`\n2.0d sprint pick: ${picked.map((f) =&gt; f.id).join(' + ')} = ${used.toFixed(1)}d | pain cleared: ${cleared}/${total} (${total ? ((cleared / total) * 100).toFixed(1) : '0.0'}%)`);</code></pre>
+<p>Our five findings are F1 (Sev 4, 4/5, 0.50d), F2 (Sev 3, 3/5, 0.50d), F3 (Sev 2, 4/5, 1.00d), F4 (Sev 1, 0.25d), and F5 (Sev 2, 1/5, 1.75d). Nobody stumbled on F4, so its behaviour count is 0/5. For this issue, we test an upper-bound exception counting all 5/5 screens to show that Severity 1 still caps its score at 5 even at 20.0 points/day. Pain points are the sum of <code>severity × users</code>: 16 + 9 + 8 + 5 + 2 = 40. Packing P0 and score first picks F1, F2, and F3 in 2.0d, clearing 33/40 points (82.5%).</p>
+<p><strong>Now break it on purpose:</strong> in <code>triage.mjs</code>, drop both blocker and score checks in <code>sort</code> to sort only by <code>b.perDay - a.perDay</code>. Re-running on <code>findings.json</code> above puts F4 after F1 and drops F3; output prints <code>1.3d</code> (actually 1.25d, 0.75d unused) and cuts cleared pain from 82.5% to 75%. Restore the sort line afterwards.</p>
+<table>
+  <thead><tr><th>Tier</th><th>Rule (5 users)</th><th>Action</th><th>Checkout example</th></tr></thead>
+  <tbody>
+    <tr><td><strong>P0</strong></td><td>Sev 4, or 12 to 20</td><td>Fix before release</td><td>F1: Submit frozen (4/5)</td></tr>
+    <tr><td><strong>P1</strong></td><td>Score 8 to 11</td><td>Fix this sprint</td><td>F2: Coupon and F3: Order ID</td></tr>
+    <tr><td><strong>P2</strong></td><td>Score 5 to 7</td><td>Next sprint</td><td>F4: 4px footer shift</td></tr>
+    <tr><td><strong>P3</strong></td><td>Score 1 to 4, or 1/5 wish</td><td>Backlog</td><td>F5: Sidebar wish (1/5, 1.75d)</td></tr>
+  </tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Trap: fixing quick wins or chasing the loudest voice.</strong> Closing cosmetic tickets feels fast while users fail checkout on F1. One tester wanting a sidebar is a sample of one, so check frequency first.</p></div>
+
+<h3>Step 3: link the top finding to a concrete CSS fix</h3>
+<p>Analysis must end in testable code. On F1, a disabled button hid why submission failed. Applying forms (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form">Lesson 9.3</a>), errors (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi">Lesson 9.2</a>), and contrast (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">Lesson 5.2</a>), keep Submit enabled, validate on click, focus the first invalid field, and show an error.</p>
+<pre><code class="language-css">/* Before: disabled (2.05:1), silent on click */
+.btn-submit-before { background: #e5e7eb; color: #9ca3af; padding: 8px 14px; cursor: not-allowed; }
+/* After: enabled (6.20:1, 44px) + inline error (5.58:1) */
+.btn-submit-after { background: #0f6e56; color: #ffffff; min-height: 44px; padding: 0 20px; border-radius: 8px; }
+.btn-submit-after:focus-visible { outline: 3px solid #0f6e56; outline-offset: 2px; }
+.field-error-after { color: #a33b1f; background: #fbe9e2; padding: 8px 12px; border-radius: 6px; }</code></pre>
+<p>Under WCAG 2.1 SC 1.4.3, normal text needs 4.5:1 contrast for AA. The old disabled button sits at 2.05:1 (exempt while disabled). Once enabled, 1.4.3 applies, and both the button (6.20:1) and error (5.58:1) pass AA. Its 44px height meets AAA 2.5.5, above the 24px WCAG 2.2 AA 2.5.8 min.</p>
+
+<h3>Step 4: cut 15 to 45 second video clips as evidence</h3>
+<p>Saying "checkout feels unclear" invites opinions. Playing a 27-second clip of a tester clicking Submit three times and asking "Did the site freeze?" ends the debate right away, like instant replay replacing ten minutes of argument with 20 seconds of footage.</p>
+<ul>
+  <li><strong>15 to 45 seconds per single clip:</strong> keep 5 s setup, the snag, and 5 s reaction. As a rule of thumb, single clips over 60 s get skipped.</li>
+  <li><strong>1 clip per P0 or P1:</strong> share the clearest case and list timestamps for other affected testers beside it.</li>
+  <li><strong>Ticket-ready names:</strong> use <code>F1-P2-04m12s.mp4</code> so devs jump right to the bug.</li>
+  <li><strong>Mask PII (personally identifiable information):</strong> blur emails, phones, and cards first.</li>
+</ul>
+<div class="pitfall co-tieu-de"><p><strong>Trap: mocking participants or leaking private data.</strong> Tests judge the UI, not the person. Confirm recording consent (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">Lesson 10.1</a>) and mask personal fields.</p></div>
+
+<h3>Step 5: write a one-page report read in two minutes</h3>
+<p>Skip 25-page decks and write a <strong>one-page report under 350 words</strong> in <code>report.md</code>, like a kitchen handover note putting urgent items, owners, and re-check time first. Include context, two lines on what worked, 3 to 5 P0/P1 bullets as <code>- [P0] F1 ... | Clip: P2 04:12-04:39 (27s) | Fix: ... | Owner: FE (Minh)</code>, P2/P3 backlog notes, and a re-test date with 3 new users (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-3-kiem-thu">Lesson 12.3</a>). Save this script as <code>lint-report.mjs</code>.</p>
+<pre><code class="language-js">// lint-report.mjs — run: node lint-report.mjs report.md
+import fs from 'node:fs';
+const md = fs.readFileSync(process.argv[2] ?? 'report.md', 'utf8');
+const words = md.trim().split(/\s+/).length;
+const items = md.split('\n').filter((l) =&gt; /^- \[P[01]\]/.test(l.trim()));
+const clipRe = /Clip:\s*P\d+\s+\d{2}:\d{2}-\d{2}:\d{2}\s+\((\d+)s\)/;
+const ownerRe = /Owner:\s*\S+/;
+const missingClip = items.filter((l) =&gt; !clipRe.test(l)).length;
+const missingOwner = items.filter((l) =&gt; !ownerRe.test(l)).length;
+const maxSec = Math.max(0, ...items.map((l) =&gt; Number(l.match(clipRe)?.[1] ?? 0)));
+const ok = words &lt;= 350 &amp;&amp; items.length &gt;= 3 &amp;&amp; items.length &lt;= 5 &amp;&amp; !missingClip &amp;&amp; !missingOwner &amp;&amp; maxSec &lt;= 45;
+console.log(`Word count:      ${words} words (limit &lt;= 350 -&gt; ${words &lt;= 350 ? 'OK' : 'TOO LONG'})`);
+console.log(`P0/P1 findings:  ${items.length} (target 3-5 -&gt; ${items.length &gt;= 3 &amp;&amp; items.length &lt;= 5 ? 'OK' : 'CHECK'})`);
+console.log(`Missing clips:   ${missingClip} | longest clip: ${maxSec}s (limit &lt;= 45s -&gt; ${maxSec &lt;= 45 ? 'OK' : 'TOO LONG'})`);
+console.log(`Missing owners:  ${missingOwner}`);
+console.log(`Report status:   ${ok ? 'READY FOR SPRINT PLANNING' : 'NEEDS FIXES'}`);</code></pre>
+<p>Run <code>lint-report.mjs</code> on the worked-example <code>report.md</code> below: it counts 151 words (under 350), 3 P0/P1 items, zero missing clips or owners, and a 29s longest clip inside the 45s cap.</p>
+<table>
+  <thead><tr><th>Situation</th><th>Best artefact</th><th>Target size</th><th>Why it works</th></tr></thead>
+  <tbody>
+    <tr><td>Sprint planning</td><td>One-page report + 3 clips</td><td>Under 350 words</td><td>Read in 2 min and open tickets</td></tr>
+    <tr><td>Single UI bug in PR</td><td>Short clip + before/after</td><td>15 to 30 seconds</td><td>Proves the fix with no meeting</td></tr>
+    <tr><td>Leadership buy-in</td><td>Highlight reel (3 to 4 clips)</td><td>2 to 3 minutes</td><td>Builds empathy across roles</td></tr>
+    <tr><td>Impact at scale</td><td>Analytics funnel and SUS (System Usability Scale)</td><td>See Lesson 10.3</td><td>Pairs "why" with "how many"</td></tr>
+  </tbody>
+</table>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-10-2-phan-tich.html?lang=en">Interactive workbench: Usability triage &amp; one-page report</a></span>
+    <span class="lc-sub">Compare broken triage vs Severity x Frequency, play clips, and pass the grader.</span>
+    <ul>
+      <li>Toggle <strong>Broken</strong> vs <strong>Fixed</strong> to compare 17.5% vs 82.5% pain cleared in 2.0d.</li>
+      <li>Drag <strong>Sprint budget</strong> and toggle P1 to P5 to recalculate tiers live.</li>
+      <li>Click a row to load its <strong>evidence clip</strong>, then press play. Toggle P1 to P5 or change severity to watch the <strong>one-page report</strong> update.</li>
+      <li>Beat the <strong>Sprint Triage Challenge</strong> until it prints 4/4.</li>
+    </ul>
+  </span>
+</div>
+
+<div class="callout ok">
+  <p><strong>🧪 Practice (30 minutes): score five sessions and ship a one-page report</strong></p>
+  <p>When done, you have a sprint bundle: a script that never drops single-user blockers, accessible CSS, a PII-masked clip, and a linted report.</p>
+  <ol>
+    <li>Use Lesson 10.1 notes or Step 2's findings (30 min vs ~2 h for five new tests). Save <code>findings.json</code> with all seven fields (<code>id, observation, severity (1-4), users (five 0/1 flags), effortDays, clip, owner</code>), keeping F1 to F5 and adding a single-user crash as F6.</li>
+    <li>Extend <code>triage.mjs</code> to read budget from args and flag deferred P0/P1 items, then run <code>node triage.mjs findings.json</code> so a single-user blocker ranks at the top of the sprint.</li>
+    <li>Fill <code>fix.css</code> for the bordered coupon button (F2). In DevTools, check contrast of at least 4.5:1 (WCAG 1.4.3 AA) and height of at least 44px (AAA 2.5.5, above the 24px AA 2.5.8 minimum).</li>
+    <li>Trim a PII-masked clip, write <code>report.md</code> (Step 5 layout), and run <code>node lint-report.mjs report.md</code>.</li>
+  </ol>
+  <pre><code>// 1. Add F6 to findings.json
+{"id":"F6","observation":"Intl card crashes","severity":___,"users":[___],"effortDays":0.5,"clip":"___","owner":"BE (An)"}
+// 2. Extend triage.mjs (use budget instead of 2.0)
+const budget = Number(process.argv[3] ?? ___);
+const deferredHigh = rows.filter((f) =&gt; !picked.includes(f) &amp;&amp; (___));
+const missedSev4 = rows.some((f) =&gt; f.severity === ___ &amp;&amp; !picked.includes(f));
+console.log('Deferred P0/P1:', deferredHigh.map((f) =&gt; f.id).join(', ') || 'none', '| Missed Sev 4:', missedSev4);
+/* 3. fix.css for F2 button */
+.btn-coupon-after { background: #ffffff; color: ___; border: 2px solid ___; min-height: ___; padding: 0 16px; border-radius: 8px; }
+.btn-coupon-after:focus-visible { outline: 3px solid ___; outline-offset: 2px; }
+// 4. P0 line in report.md
+- [___] F6 (1/5, Sev 4, 0.50d): Intl card crashes | Clip: ___ | Fix: ___ | Owner: ___</code></pre>
+  <p><strong>Done when:</strong> <code>node triage.mjs findings.json</code> puts F1, F6 in P0 and prints <code>Deferred P0/P1: F3 | Missed Sev 4: false</code>. <code>lint-report.mjs</code> confirms &lt;= 350 words, 3 to 5 P0/P1 items, clips &lt;= 45 s, and zero missing clips or owners. DevTools confirms AA (4.5:1) and 44px on F2.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>Once F6 (0.50d) joins F1 to F5, which P1 item drops out of 2.0d? Which two checks filter deferred P0/P1 rows? What minimum contrast does WCAG 1.4.3 AA require on white?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Give F6 top severity with one hit. Default budget to 2.0, filter unpicked P0/P1 rows, and check for unpicked Sev 4 rows. Use dark blue on white for text, border, focus at 44px. Include tier, clip seconds, and owner in Markdown.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>"severity":4</code>, <code>"users":[0,0,1,0,0]</code>, <code>"clip":"P3 07:10-07:38 (28s)"</code>. Fill <code>2.0</code>, <code>f.tier === 'P0' || f.tier === 'P1'</code>, and <code>4</code> in <code>triage.mjs</code>. Use <code>#1d4ed8</code> (6.70:1) and <code>min-height: 44px</code> in <code>fix.css</code>. Write <code>- [P0] F6 (1/5, Sev 4, 0.50d): Intl card crashes | Clip: P3 07:10-07:38 (28s) | Fix: Handle gateway error cleanly. | Owner: BE (An)</code>.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><pre><code>// findings.json (F1-F5 + F6)
+[
+  {"id":"F1","observation":"Submit looks frozen","severity":4,"users":[1,1,0,1,1],"effortDays":0.5,"clip":"P2 04:12-04:39 (27s)","owner":"FE (Minh)"},
+  {"id":"F2","observation":"Coupon link blends in","severity":3,"users":[1,0,1,1,0],"effortDays":0.5,"clip":"P3 06:05-06:34 (29s)","owner":"FE (Minh)"},
+  {"id":"F3","observation":"Order code below fold","severity":2,"users":[1,1,1,0,1],"effortDays":1.0,"clip":"P1 09:18-09:41 (23s)","owner":"FE (Lan)"},
+  {"id":"F4","observation":"Footer shifts 4px","severity":1,"users":[1,1,1,1,1],"effortDays":0.25,"clip":"P5 00:40-00:52 (12s)","owner":"Backlog"},
+  {"id":"F5","observation":"Left sidebar wish","severity":2,"users":[0,0,0,1,0],"effortDays":1.75,"clip":"P4 11:02-11:38 (36s)","owner":"Backlog"},
+  {"id":"F6","observation":"Intl card crashes","severity":4,"users":[0,0,1,0,0],"effortDays":0.5,"clip":"P3 07:10-07:38 (28s)","owner":"BE (An)"}
+]
+
+/* fix.css (F2: 6.70:1 AA) */
+.btn-coupon-after { background: #ffffff; color: #1d4ed8; border: 2px solid #1d4ed8; min-height: 44px; padding: 0 16px; border-radius: 8px; }
+.btn-coupon-after:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+
+# Checkout Usability Test: 1-Page Report
+Context: 5 moderated sessions, 20 min each, build v1.4.
+Worked well: 5/5 picked a plan in under 25 s and understood total price.
+
+## Top P0/P1 fixes for this 2.0d sprint (F1 + F6 + F2 + F4, 34/44 = 77.3% pain cleared)
+- [P0] F1 (4/5, Sev 4, 0.50d): Submit looks frozen | Clip: P2 04:12-04:39 (27s) | Fix: Keep Submit enabled, show inline error. | Owner: FE (Minh)
+- [P0] F6 (1/5, Sev 4, 0.50d): Intl card crashes | Clip: P3 07:10-07:38 (28s) | Fix: Handle gateway error cleanly. | Owner: BE (An)
+- [P1] F2 (3/5, Sev 3, 0.50d): Coupon link blends in | Clip: P3 06:05-06:34 (29s) | Fix: Add bordered coupon button. | Owner: FE (Minh)
+
+Deferred P1: F3 (1.00d, order code below fold). Fits remaining 0.25d: F4. Backlog: F5.
+Next test: Re-test 3 new users on Friday after deploy.</code></pre><p><code>node triage.mjs findings.json</code> puts F1, F6 in P0, packs <code>F1 + F6 + F2 + F4</code> in 1.75d (printed <code>1.8d</code>, 34/44 = 77.3%), and prints <code>Deferred P0/P1: F3 | Missed Sev 4: false</code>. <code>lint-report.mjs</code> confirms 151 words, 3 P0/P1 items, 29s max clip, and zero missing clips or owners.</p></details>
+
+<details><summary>Numbers for the curious</summary>
+<p>Step 2 (<code>triage.mjs</code>):</p>
+<div class="out">ID  Sev  Freq  Score  Effort  Score/d  Tier  Clip
+F1    4  4/5      16   0.50d     32.0  P0    P2 04:12-04:39 (27s)
+F2    3  3/5       9   0.50d     18.0  P1    P3 06:05-06:34 (29s)
+F3    2  4/5       8   1.00d      8.0  P1    P1 09:18-09:41 (23s)
+F4    1  5/5       5   0.25d     20.0  P2    P5 00:40-00:52 (12s)
+F5    2  1/5       2   1.75d      1.1  P3    P4 11:02-11:38 (36s)
+
+2.0d sprint pick: F1 + F2 + F3 = 2.0d | pain cleared: 33/40 (82.5%)</div>
+<p>Step 3 (WCAG 2.1):</p>
+<div class="out">Before disabled button (#9ca3af on #e5e7eb): 2.05:1  hard to read (disabled: WCAG 1.4.3 exempt)
+After primary button  (#ffffff on #0f6e56): 6.20:1  meets AA (4.5:1 min)
+After inline error    (#a33b1f on #fbe9e2): 5.58:1  meets AA (4.5:1 min)</div>
+<p>Step 5 (<code>lint-report.mjs</code> on worked example):</p>
+<div class="out">Word count:      151 words (limit &lt;= 350 -&gt; OK)
+P0/P1 findings:  3 (target 3-5 -&gt; OK)
+Missing clips:   0 | longest clip: 29s (limit &lt;= 45s -&gt; OK)
+Missing owners:  0
+Report status:   READY FOR SPRINT PLANNING</div>
+</details>
+
+<h3>At work: questions from reviewers, PMs, and interviewers</h3>
+<ul>
+  <li><strong>"Only five users tested this. Is it real or noise?"</strong><br>
+  When 3 or 4 independent testers hit the same snag unprompted, the UI caused it. Wishes (1/5) stay P3 until <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong">Lesson 10.3</a> confirms them.</li>
+  <li><strong>"Why fix one form bug instead of five quick visual tickets?"</strong><br>
+  A Sev 4 blocker stops checkout, while five Sev 1 tweaks do not lift completion. Blockers yield the highest value per dev-day.</li>
+  <li><strong>"A stakeholder watched one session and wants a sidebar rewrite."</strong><br>
+  Show the matrix (only 1/5 asked for a sidebar), play the 27s clip blocking 4/5 users, and frame the sprint budget.</li>
+</ul>
+<p><strong>Sprint phrase:</strong> "Four of five users were blocked on submit in this 27s clip, so fixing the top three issues clears over 80% of friction in two days."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Rainbow spreadsheet</span><span class="v">Issue-by-tester (P1 to P5) matrix showing patterns.</span></div>
+  <div class="kv"><span class="k">Severity (0 to 4)</span><span class="v">Nielsen's 0 to 4 scale, scored on impact and persistence first.</span></div>
+  <div class="kv"><span class="k">Frequency</span><span class="v">How many testers hit an issue (e.g. 4/5).</span></div>
+  <div class="kv"><span class="k">Persistence</span><span class="v">Whether an issue repeats on later visits.</span></div>
+  <div class="kv"><span class="k">Observation vs wish</span><span class="v">Observed struggle vs a tester's casual feature idea.</span></div>
+  <div class="kv"><span class="k">Highlight clip</span><span class="v">A 15 to 45 s timestamped clip proving one finding.</span></div>
+  <div class="kv"><span class="k">One-page report</span><span class="v">Under 350 words: P0/P1 fixes, clips, owners, re-test date.</span></div>
+  <div class="kv"><span class="k">Effort tie-breaker</span><span class="v">Using dev-days to pick among tied scores.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Build a P1 to P5 matrix in 24 h; log actions, not wishes.</li>
+  <li>Rank by <strong>Severity (1 to 4) x Frequency (1 to 5)</strong>; Sev 4 is always P0.</li>
+  <li>Use effort only as a tie-breaker so cosmetic tweaks never beat blockers.</li>
+  <li>Attach one <strong>15 to 45 s clip</strong> (PII blurred) per P0/P1 issue.</li>
+  <li>Keep the report under <strong>350 words</strong> with owners and a re-test date.</li>
+  <li>Pair "why" with quantitative metrics in Lesson 10.3.</li>
+</ul>
+
+<a class="link-card" href="https://www.nngroup.com/" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Nielsen Norman Group (nngroup.com)</span><span class="lc-sub">Severity Ratings &amp; Usability Testing 101</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WAI (w3.org)</span><span class="lc-sub">WCAG 2.1 / 2.2 contrast (1.4.3) &amp; target size</span></span>
+</a>
+<a class="link-card" href="https://www.gov.uk/service-manual" target="_blank" rel="noopener">
+  <span class="lc-ico">📙</span>
+  <span class="lc-body"><span class="lc-title">GOV.UK Service Manual (gov.uk)</span><span class="lc-sub">Analysing research sessions &amp; sharing findings</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 10.1: Usability test with five users</span><span class="lc-sub">Tasks, think-aloud, and consent</span></span>
+  <span class="lc-cta">Open</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 10.3: Measuring UX at scale</span><span class="lc-sub">Success rate, time, SUS, funnels</span></span>
+  <span class="lc-cta">Open</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-3-kiem-thu" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 12.3: Test the prototype and iterate</span><span class="lc-sub">Triage loop in the capstone</span></span>
+  <span class="lc-cta">Open</span>
+</a>

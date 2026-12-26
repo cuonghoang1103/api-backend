@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8.1 — Bàn chỉnh dark mode</title>
+<meta name="tieu-de-en" content="8.1 — Dark mode workbench">
+<meta name="tieu-de-vi" content="8.1 — Bàn chỉnh dark mode">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.presets{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4);align-items:center}
+.presets button{padding:0 var(--s3);font-size:var(--c1);white-space:nowrap}
+.bench{display:grid;gap:var(--s5);grid-template-columns:1fr;align-items:start}
+@media (min-width:880px){.bench{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}}
+.stage{border:1px solid var(--ke);border-radius:var(--bo);padding:var(--s4);transition:background-color .15s,color .15s}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding-bottom:var(--s3);margin-bottom:var(--s4);border-bottom:1px solid transparent;font-size:var(--c1)}
+.stage-brand{font-weight:700;letter-spacing:-.01em}
+.stage-nav{display:flex;gap:var(--s3);flex-wrap:wrap}
+.stage-card{border-radius:var(--bo);padding:var(--s4);margin-bottom:var(--s3);transition:background-color .15s,border-color .15s}
+.stage-card h3{margin:0 0 var(--s2);font-size:var(--c3);line-height:1.3}
+.stage-card p{margin:0 0 var(--s3);font-size:var(--c1);max-width:none}
+.stage-meta{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;justify-content:space-between;margin-top:var(--s3)}
+.stage-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s4);border-radius:8px;border:0;font-weight:650;font-size:var(--c1);cursor:default}
+.stage-link{text-decoration:underline;text-underline-offset:3px;font-weight:600;font-size:var(--c1)}
+.stage-modal{border-radius:var(--bo);padding:var(--s3) var(--s4);font-size:var(--c1);display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.stage-tag{font-size:12px;font-weight:650;padding:3px 8px;border-radius:6px}
+.controls-col{display:grid;gap:var(--s4);min-width:0}
+.ctrl-grid{display:grid;gap:var(--s3) var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));align-items:start}
+.ctrl{display:grid;gap:4px;font-size:var(--c1);color:var(--phu);min-width:0}
+.ctrl-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);color:var(--chu)}
+.ctrl-val{font-family:var(--mono);font-size:13px;color:var(--phu)}
+.toggle-row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:start;padding-top:var(--s2);border-top:1px solid var(--ke)}
+.toggle-row button{font-size:var(--c1);padding:0 var(--s3)}
+.metrics{border-top:1px solid var(--ke);padding-top:var(--s3)}
+.metrics table{font-size:13px}
+.metrics th,.metrics td{padding:6px var(--s2)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:650;white-space:nowrap}
+.pill-ok{background:var(--nhan-nen);color:var(--nhan)}
+.pill-warn{background:var(--vang-nen);color:var(--vang)}
+.pill-fail{background:var(--canh-nen);color:var(--canh)}
+.tokens-line{font-family:var(--mono);font-size:12px;color:var(--phu);padding-top:var(--s3);margin-top:var(--s3);border-top:1px solid var(--ke);word-break:break-word}
+.chal-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s3);margin-bottom:var(--s3)}
+.chal-head h2{margin:0}
+.chal-actions{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.chal-list{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s2)}
+.chal-list li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--ke);font-size:var(--c1);flex-wrap:wrap}
+.chal-list li:last-child{border-bottom:0}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+<h1><span data-en>Dark mode workbench &amp; contrast checker</span><span data-vi>Bàn chỉnh dark mode và bộ đo tương phản</span></h1>
+<p class="phu"><span data-en>Compare a broken inversion against a tuned dark palette, adjust surface elevation and accent lightness, and pass the 5-rule WCAG check below.</span><span data-vi>So trực tiếp bản đảo màu hỏng với bản tối cân chỉnh đúng, kéo độ nổi bề mặt cùng màu nhấn và vượt qua bài chấm 5 tiêu chí WCAG bên dưới.</span></p>
+
+<section class="san" aria-label="Dark mode workbench">
+  <div class="presets" role="group" aria-label="Presets">
+    <button type="button" id="pre-bad" aria-pressed="false"><span data-en>Broken (inverted)</span><span data-vi>Bản hỏng (đảo màu)</span></button>
+    <button type="button" id="pre-good" aria-pressed="true"><span data-en>Fixed (tuned dark)</span><span data-vi>Đã sửa (tối chuẩn)</span></button>
+    <button type="button" id="pre-bug" aria-pressed="false"><span data-en>.theme-dark vs .dark bug</span><span data-vi>Lỗi .theme-dark vs .dark</span></button>
+    <button type="button" id="pre-light" aria-pressed="false"><span data-en>Light reference</span><span data-vi>Bản sáng mẫu</span></button>
+  </div>
+
+  <div class="bench">
+    <div>
+      <div class="stage" id="stage" aria-live="polite">
+        <div class="stage-head" id="stage-head">
+          <span class="stage-brand">cuongthai.com</span>
+          <div class="stage-nav">
+            <span id="stage-nav-1" data-en>Courses</span><span id="stage-nav-1v" data-vi>Khoá học</span>
+            <span class="stage-link" id="stage-nav-link"><span data-en>Dark mode 8.1</span><span data-vi>Dark mode 8.1</span></span>
+          </div>
+        </div>
+
+        <article class="stage-card" id="stage-card">
+          <h3 id="stage-title"><span data-en>Level 1 card: surface elevation</span><span data-vi>Thẻ tầng 1: độ nổi bề mặt</span></h3>
+          <p id="stage-body"><span data-en>Good dark mode skips pure black, lifts cards with a lighter surface plus a 1px border, and adjusts accent contrast for both links and buttons.</span><span data-vi>Dark mode đúng bỏ nền đen tuyền, nâng thẻ bằng lớp sáng hơn kèm viền 1px, và chỉnh màu nhấn để cả link lẫn nút đều đạt chuẩn AA.</span></p>
+          <p id="stage-muted"><span data-en>Secondary metadata · </span><span data-vi>Thông tin phụ · </span><span class="so" id="stage-count">1,240</span> <span data-en>active learners</span><span data-vi>người đang học</span></p>
+          <div class="stage-meta">
+            <span class="stage-link" id="stage-link"><span data-en>Read contrast notes</span><span data-vi>Xem ghi chú tương phản</span></span>
+            <span class="stage-cta" id="stage-btn"><span data-en>Save theme</span><span data-vi>Lưu giao diện</span></span>
+          </div>
+        </article>
+
+        <div class="stage-modal" id="stage-modal">
+          <div>
+            <strong id="modal-title"><span data-en>Level 2 · Popover / menu</span><span data-vi>Popover / menu tầng 2</span></strong>
+            <div id="modal-sub"></div>
+          </div>
+          <span class="stage-tag" id="modal-tag">AA</span>
+        </div>
+      </div>
+
+      <div class="tokens-line" id="tokens-out"></div>
+    </div>
+
+    <div class="controls-col">
+      <div class="ctrl-grid">
+        <label class="ctrl" for="sl-canvas">
+          <span class="ctrl-top"><span><span data-en>Canvas lightness</span><span data-vi>Độ sáng nền trang</span></span><span class="ctrl-val so" id="val-canvas"></span></span>
+          <input id="sl-canvas" type="range" min="0" max="18" step="1" value="9">
+        </label>
+        <label class="ctrl" for="sl-elev">
+          <span class="ctrl-top"><span><span data-en>Card elevation step</span><span data-vi>Bậc nâng thẻ</span></span><span class="ctrl-val so" id="val-elev"></span></span>
+          <input id="sl-elev" type="range" min="0" max="10" step="1" value="4">
+        </label>
+        <label class="ctrl" for="sl-text">
+          <span class="ctrl-top"><span><span data-en>Body text lightness</span><span data-vi>Độ sáng chữ chính</span></span><span class="ctrl-val so" id="val-text"></span></span>
+          <input id="sl-text" type="range" min="15" max="100" step="1" value="91">
+        </label>
+        <label class="ctrl" for="sl-accent">
+          <span class="ctrl-top"><span><span data-en>Accent lightness</span><span data-vi>Độ sáng màu nhấn</span></span><span class="ctrl-val so" id="val-accent"></span></span>
+          <input id="sl-accent" type="range" min="24" max="76" step="1" value="57">
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <button type="button" id="btn-border" aria-pressed="true"><span data-en>1px border: On</span><span data-vi>Viền 1px: Bật</span></button>
+        <button type="button" id="btn-ink" aria-pressed="true"><span data-en>Button ink: Dark</span><span data-vi>Chữ nút: Tối</span></button>
+        <button type="button" id="btn-bug" aria-pressed="false"><span data-en>Selector bug: Off</span><span data-vi>Lỗi selector: Tắt</span></button>
+      </div>
+
+      <div class="metrics">
+        <div class="cuon">
+          <table>
+            <thead>
+              <tr>
+                <th><span data-en>Pair measured</span><span data-vi>Cặp đang đo</span></th>
+                <th><span data-en>Ratio</span><span data-vi>Tỉ lệ</span></th>
+                <th><span data-en>Status</span><span data-vi>Trạng thái</span></th>
+              </tr>
+            </thead>
+            <tbody id="metrics-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="chal-heading">
+  <div class="chal-head">
+    <h2 id="chal-heading"><span data-en>Challenge: fix the broken dark palette</span><span data-vi>Thử thách: sửa bảng màu dark mode hỏng</span></h2>
+    <div class="chal-actions">
+      <button type="button" id="chal-reset"><span data-en>Load broken start</span><span data-vi>Nạp đề bài hỏng</span></button>
+      <button type="button" id="chal-grade" class="chinh"><span data-en>Grade my palette</span><span data-vi>Chấm bảng màu</span></button>
+    </div>
+  </div>
+  <p class="phu"><span data-en>Load the broken state, then tune the sliders and toggles above until all 5 design and WCAG AA rules pass at once.</span><span data-vi>Bấm nạp đề bài hỏng, rồi chỉnh các thanh kéo và nút phía trên tới khi đạt đủ cả 5 quy tắc thiết kế và WCAG AA cùng lúc.</span></p>
+  <div id="chal-banner" class="ket luu-y" role="status" aria-live="polite"></div>
+  <ul class="chal-list" id="chal-list"></ul>
+</section>
+</main>
+<script>
+(() => {
+  const S = {
+    mode: 'dark',
+    canvasL: 9,
+    elevStep: 4,
+    textL: 91,
+    accentL: 57,
+    borderOn: true,
+    darkBtnInk: true,
+    selectorBug: false,
+    graded: false
+  };
+
+  function hslToHex(h, s, l) {
+    s /= 100; l /= 100;
+    const k = (n) => (n + h / 30) % 12;
+    const a = s * Math.min(l, 1 - l);
+    const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+    return '#' + [f(0), f(8), f(4)].map((x) => Math.round(x * 255).toString(16).padStart(2, '0')).join('');
+  }
+
+  function hexToRgb(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function relLum(hex) {
+    const [r, g, b] = hexToRgb(hex).map((c) => {
+      const v = c / 255;
+      return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  function contrast(a, b) {
+    const l1 = relLum(a), l2 = relLum(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function fmt(num, dec) {
+    const loc = UX.lang === 'vi' ? 'vi-VN' : 'en-US';
+    return Number(num).toLocaleString(loc, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+
+  function palette() {
+    if (S.mode === 'light') {
+      return {
+        canvas: '#f7f6f2',
+        card: '#ffffff',
+        popover: '#ffffff',
+        border: '#dcdcd3',
+        tokenText: '#1d2320',
+        tokenMuted: '#59625d',
+        text: '#1d2320',
+        muted: '#59625d',
+        accent: '#0f6e56',
+        btnInk: '#ffffff',
+        shadow: '0 6px 18px rgba(0, 0, 0, 0.08)'
+      };
+    }
+    const isLessonSurface = S.canvasL === 9 && S.elevStep === 4;
+    const sat = S.canvasL === 0 ? 0 : 14;
+    const canvas = S.canvasL === 9 ? '#14181a' : hslToHex(200, sat, S.canvasL);
+    const cardL = Math.min(32, S.canvasL + S.elevStep);
+    const popoverL = Math.min(38, S.canvasL + S.elevStep * 2);
+    const card = isLessonSurface
+      ? '#1c2226'
+      : hslToHex(203, S.elevStep === 0 && S.canvasL === 0 ? 0 : 15, cardL);
+    const popover = isLessonSurface
+      ? '#242c31'
+      : hslToHex(203, S.elevStep === 0 && S.canvasL === 0 ? 0 : 15, popoverL);
+    const border = !S.borderOn
+      ? 'transparent'
+      : isLessonSurface
+        ? '#344047'
+        : hslToHex(202, 15.4, Math.min(44, cardL + 11.1));
+    const tokenText = S.textL === 91 ? '#e6eae8' : hslToHex(150, S.textL === 100 ? 0 : 9, S.textL);
+    const mutedL = Math.max(35, Math.min(72, Math.round(S.textL * 0.706)));
+    const tokenMuted = S.textL === 91 ? '#9fa9a4' : hslToHex(150, 6, mutedL);
+    const text = S.selectorBug ? '#1d2320' : tokenText;
+    const muted = S.selectorBug ? '#59625d' : tokenMuted;
+    const accent = S.accentL === 57
+      ? '#5ec4a2'
+      : S.accentL === 25
+        ? '#0f6e56'
+        : hslToHex(S.accentL < 38 ? 165 : 160, S.accentL < 38 ? 76 : 46.4, S.accentL);
+    const btnInk = S.darkBtnInk ? '#0e1412' : '#ffffff';
+    const shadow = S.elevStep === 0 && !S.borderOn ? '0 8px 24px rgba(0, 0, 0, 0.45)' : 'none';
+    return { canvas, card, popover, border, tokenText, tokenMuted, text, muted, accent, btnInk, shadow };
+  }
+
+  function evaluate(p) {
+    const rBodyCanvas = contrast(p.text, p.canvas);
+    const rBodyCard = contrast(p.text, p.card);
+    const rMutedCard = contrast(p.muted, p.card);
+    const rBodyPopover = contrast(p.text, p.popover);
+    const rMutedPopover = contrast(p.muted, p.popover);
+    const rAccentCard = contrast(p.accent, p.card);
+    const rBtn = contrast(p.btnInk, p.accent);
+    const rSurface = contrast(p.card, p.canvas);
+    const halation = S.mode === 'dark' && S.canvasL === 0 && rBodyCanvas >= 19;
+    return { rBodyCanvas, rBodyCard, rMutedCard, rBodyPopover, rMutedPopover, rAccentCard, rBtn, rSurface, halation };
+  }
+
+  function pill(cls, text) {
+    return '<span class="pill ' + cls + '">' + text + '</span>';
+  }
+
+  function setPressed(id) {
+    ['pre-bad', 'pre-good', 'pre-bug', 'pre-light'].forEach((k) => {
+      UX.$('#' + k).setAttribute('aria-pressed', String(k === id));
+    });
+  }
+
+  function syncButtons() {
+    const bBorder = UX.$('#btn-border');
+    bBorder.setAttribute('aria-pressed', String(S.borderOn));
+    bBorder.innerHTML = S.borderOn
+      ? '<span data-en>1px border: On</span><span data-vi>Viền 1px: Bật</span>'
+      : '<span data-en>1px border: Off</span><span data-vi>Viền 1px: Tắt</span>';
+
+    const bInk = UX.$('#btn-ink');
+    bInk.setAttribute('aria-pressed', String(S.darkBtnInk));
+    bInk.innerHTML = S.darkBtnInk
+      ? '<span data-en>Button ink: Dark</span><span data-vi>Chữ nút: Tối</span>'
+      : '<span data-en>Button ink: White</span><span data-vi>Chữ nút: Trắng</span>';
+
+    const bBug = UX.$('#btn-bug');
+    bBug.setAttribute('aria-pressed', String(S.selectorBug));
+    bBug.innerHTML = S.selectorBug
+      ? '<span data-en>Selector bug: On</span><span data-vi>Lỗi selector: Bật</span>'
+      : '<span data-en>Selector bug: Off</span><span data-vi>Lỗi selector: Tắt</span>';
+  }
+
+  function checks(p, m) {
+    const isDark = S.mode === 'dark';
+    const minMuted = Math.min(m.rMutedCard, m.rMutedPopover);
+    return [
+      {
+        ok: isDark && S.canvasL >= 8 && S.canvasL <= 11,
+        en: 'Non-pure-black charcoal canvas (lightness 8% to 11%)',
+        vi: 'Nền than không đen tuyệt đối (độ sáng 8% đến 11%)',
+        val: isDark ? fmt(S.canvasL, 0) + '% (' + p.canvas + ')' : UX.t('Light mode', 'Bản sáng')
+      },
+      {
+        ok: isDark && S.elevStep >= 3 && S.borderOn,
+        en: 'Card elevation via lighter surface (>= +3%) + 1px border',
+        vi: 'Tạo độ nổi thẻ bằng lớp sáng hơn (>= +3%) + viền 1px',
+        val: '+' + fmt(S.elevStep, 0) + '% · ' + (S.borderOn ? '1px' : UX.t('no border', 'tắt viền'))
+      },
+      {
+        ok: isDark && !S.selectorBug && S.textL >= 88 && S.textL <= 93 && m.rBodyCard >= 7.0 && m.rBodyCard <= 16.5 && m.rBodyPopover >= 4.5 && minMuted >= 4.5,
+        en: 'Off-white text (88%–93%, 7.0:1–16.5:1), muted >= 4.5:1 on card & Level 2, no selector bug',
+        vi: 'Chữ chính trắng ngà (88%–93%, 7,0:1–16,5:1), chữ phụ >= 4,5:1 trên thẻ & tầng 2, hết lỗi selector',
+        val: fmt(S.textL, 0) + '% · ' + fmt(m.rBodyCard, 2) + ':1 / ' + fmt(minMuted, 2) + ':1'
+      },
+      {
+        ok: isDark && m.rAccentCard >= 4.5,
+        en: 'Accent link on card clears WCAG AA (>= 4.5:1)',
+        vi: 'Link màu nhấn trên thẻ đạt WCAG AA (>= 4,5:1)',
+        val: fmt(m.rAccentCard, 2) + ':1'
+      },
+      {
+        ok: isDark && m.rBtn >= 4.5,
+        en: 'Primary button ink on accent clears WCAG AA (>= 4.5:1)',
+        vi: 'Chữ nút chính trên nền nhấn đạt WCAG AA (>= 4,5:1)',
+        val: fmt(m.rBtn, 2) + ':1'
+      }
+    ];
+  }
+
+  function renderChallenge(p, m) {
+    const list = checks(p, m);
+    const passed = list.filter((c) => c.ok).length;
+    const banner = UX.$('#chal-banner');
+    const ul = UX.$('#chal-list');
+
+    if (!S.graded) {
+      banner.className = 'ket luu-y';
+      banner.textContent = UX.t(
+        'Adjust the dark tokens above, then click "Grade my palette" to check all 5 rules.',
+        'Chỉnh các token tối phía trên rồi bấm "Chấm bảng màu" để kiểm đủ 5 tiêu chí.'
+      );
+    } else if (passed === list.length) {
+      banner.className = 'ket';
+      banner.textContent = UX.t(
+        '5 / 5 passed. Your dark palette avoids halation, separates surfaces cleanly, and passes WCAG AA.',
+        'Đạt 5 / 5. Bảng màu tối của bạn tránh được loá chữ, tách tầng rõ và đạt chuẩn WCAG AA.'
+      );
+    } else {
+      banner.className = passed >= 3 ? 'ket luu-y' : 'ket hong';
+      const firstFail = list.find((c) => !c.ok);
+      banner.textContent = UX.t(
+        passed + ' / 5 passed. Fix next: ' + firstFail.en + '.',
+        'Đạt ' + passed + ' / 5. Cần sửa tiếp: ' + firstFail.vi + '.'
+      );
+    }
+
+    ul.innerHTML = list.map((c) => {
+      const badge = S.graded
+        ? (c.ok ? pill('pill-ok', UX.t('Pass', 'Đạt')) : pill('pill-fail', UX.t('Fail', 'Chưa đạt')))
+        : pill('pill-warn', UX.t('Not graded', 'Chưa chấm'));
+      return '<li><span>' + UX.t(c.en, c.vi) + '</span><span><span class="so">' + c.val + '</span> ' + badge + '</span></li>';
+    }).join('');
+  }
+
+  function render() {
+    const p = palette();
+    const m = evaluate(p);
+
+    const stage = UX.$('#stage');
+    stage.style.background = p.canvas;
+    stage.style.color = p.text;
+    stage.style.borderColor = S.mode === 'light' ? '#dcdcd3' : '#344047';
+
+    const head = UX.$('#stage-head');
+    head.style.borderBottomColor = p.border === 'transparent' ? 'rgba(255,255,255,0.04)' : p.border;
+
+    const card = UX.$('#stage-card');
+    card.style.background = p.card;
+    card.style.border = p.border === 'transparent' ? '1px solid transparent' : '1px solid ' + p.border;
+    card.style.boxShadow = p.shadow;
+    card.classList.toggle('xau-bong', p.shadow !== 'none' && S.mode === 'dark');
+
+    UX.$('#stage-title').style.color = p.text;
+    UX.$('#stage-body').style.color = p.text;
+    UX.$('#stage-muted').style.color = p.muted;
+    UX.$('#stage-count').textContent = fmt(1240, 0);
+    UX.$('#stage-link').style.color = p.accent;
+    UX.$('#stage-nav-link').style.color = p.accent;
+
+    const btn = UX.$('#stage-btn');
+    btn.style.background = p.accent;
+    btn.style.color = p.btnInk;
+
+    const modal = UX.$('#stage-modal');
+    modal.style.background = p.popover;
+    modal.style.border = p.border === 'transparent' ? '1px solid transparent' : '1px solid ' + p.border;
+    modal.style.boxShadow = p.shadow;
+    UX.$('#modal-title').style.color = p.text;
+    const modalSub = UX.$('#modal-sub');
+    modalSub.style.color = p.muted;
+    modalSub.textContent = S.mode === 'light'
+      ? UX.t('Same white surface as the card; soft shadows show depth in light mode.', 'Cùng nền trắng với thẻ; bản sáng tạo độ nổi bằng bóng đổ nhẹ.')
+      : S.elevStep === 0
+        ? UX.t('Same fill as the card (0% step): layers blend together.', 'Cùng màu nền với thẻ (bậc 0%): các tầng dính bệt vào nhau.')
+        : UX.t('One step lighter than the card below it (modals sit one step higher at Level 3).', 'Sáng hơn một bậc so với thẻ bên dưới (modal nằm cao hơn một bậc ở tầng 3).');
+
+    const tag = UX.$('#modal-tag');
+    tag.style.background = p.accent;
+    tag.style.color = p.btnInk;
+    const allAA = m.rBodyCard >= 4.5 && m.rMutedCard >= 4.5 &&
+      m.rBodyPopover >= 4.5 && m.rMutedPopover >= 4.5 &&
+      m.rAccentCard >= 4.5 && m.rBtn >= 4.5 && !m.halation;
+    tag.textContent = allAA ? 'AA OK' : 'CHECK';
+
+    UX.$('#sl-canvas').value = S.canvasL;
+    UX.$('#sl-elev').value = S.elevStep;
+    UX.$('#sl-text').value = S.textL;
+    UX.$('#sl-accent').value = S.accentL;
+
+    UX.$('#val-canvas').textContent = fmt(S.canvasL, 0) + '% · ' + p.canvas;
+    UX.$('#val-elev').textContent = '+' + fmt(S.elevStep, 0) + '% · ' + p.card;
+    UX.$('#val-text').textContent = fmt(S.textL, 0) + '% · ' + p.tokenText;
+    UX.$('#val-accent').textContent = fmt(S.accentL, 0) + '% · ' + p.accent;
+
+    const disabled = S.mode === 'light';
+    ['sl-canvas', 'sl-elev', 'sl-text', 'sl-accent', 'btn-border', 'btn-ink', 'btn-bug'].forEach((id) => {
+      UX.$('#' + id).disabled = disabled;
+    });
+
+    syncButtons();
+
+    const bugNote = S.mode === 'dark' && S.selectorBug
+      ? UX.t('  |  dark: missed -> rendered text #1d2320', '  |  dark: không khớp -> chữ còn #1d2320')
+      : '';
+    UX.$('#tokens-out').textContent =
+      '--bg: ' + p.canvas + '; --surface-1: ' + p.card + '; --surface-2: ' + p.popover +
+      '; --border: ' + p.border + '; --text: ' + p.tokenText + '; --muted: ' + p.tokenMuted +
+      '; --accent: ' + p.accent + '; --accent-ink: ' + p.btnInk + ';' + bugNote;
+
+    const rows = [
+      [
+        UX.t('Body text on card', 'Chữ chính trên thẻ'),
+        fmt(m.rBodyCard, 2) + ':1',
+        m.rBodyCard < 4.5
+          ? pill('pill-fail', UX.t('Fail (< 4.5:1)', 'Rớt (< 4,5:1)'))
+          : m.halation
+            ? pill('pill-warn', UX.t('Halation risk', 'Dễ loá chữ'))
+            : m.rBodyCard >= 7
+              ? pill('pill-ok', UX.t('AA+AAA', 'Đạt AA+AAA'))
+              : pill('pill-ok', UX.t('AA', 'Đạt AA'))
+      ],
+      [
+        UX.t('Muted text on card', 'Chữ phụ trên thẻ'),
+        fmt(m.rMutedCard, 2) + ':1',
+        m.rMutedCard >= 4.5 ? pill('pill-ok', UX.t('Pass AA', 'Đạt AA')) : pill('pill-fail', UX.t('Fail AA', 'Rớt AA'))
+      ],
+      [
+        UX.t('Muted text on Level 2', 'Chữ phụ trên tầng 2'),
+        fmt(m.rMutedPopover, 2) + ':1',
+        m.rMutedPopover >= 4.5 ? pill('pill-ok', UX.t('Pass AA', 'Đạt AA')) : pill('pill-fail', UX.t('Fail AA', 'Rớt AA'))
+      ],
+      [
+        UX.t('Accent link on card', 'Link nhấn trên thẻ'),
+        fmt(m.rAccentCard, 2) + ':1',
+        m.rAccentCard >= 4.5 ? pill('pill-ok', UX.t('Pass AA', 'Đạt AA')) : pill('pill-fail', UX.t('Fail AA', 'Rớt AA'))
+      ],
+      [
+        UX.t('Button ink on accent', 'Chữ nút trên nền nhấn'),
+        fmt(m.rBtn, 2) + ':1',
+        m.rBtn >= 4.5 ? pill('pill-ok', UX.t('Pass AA', 'Đạt AA')) : pill('pill-fail', UX.t('Fail AA', 'Rớt AA'))
+      ],
+      [
+        UX.t('Card vs canvas step', 'Tách lớp thẻ / nền'),
+        fmt(m.rSurface, 2) + ':1',
+        (S.mode === 'light' || (S.elevStep >= 3 && S.borderOn))
+          ? pill('pill-ok', UX.t('Clear layer', 'Tách lớp rõ'))
+          : pill('pill-fail', UX.t('Blends in', 'Chìm vào nền'))
+      ]
+    ];
+
+    UX.$('#metrics-body').innerHTML = rows.map((r) =>
+      '<tr><td>' + r[0] + '</td><td class="so">' + r[1] + '</td><td>' + r[2] + '</td></tr>'
+    ).join('');
+
+    renderChallenge(p, m);
+  }
+
+  function applyBroken() {
+    Object.assign(S, { mode: 'dark', canvasL: 0, elevStep: 0, textL: 100, accentL: 25, borderOn: false, darkBtnInk: false, selectorBug: false, graded: false });
+    setPressed('pre-bad');
+    render();
+  }
+
+  function applyFixed() {
+    Object.assign(S, { mode: 'dark', canvasL: 9, elevStep: 4, textL: 91, accentL: 57, borderOn: true, darkBtnInk: true, selectorBug: false, graded: false });
+    setPressed('pre-good');
+    render();
+  }
+
+  function applyBug() {
+    Object.assign(S, { mode: 'dark', canvasL: 9, elevStep: 4, textL: 91, accentL: 57, borderOn: true, darkBtnInk: true, selectorBug: true, graded: false });
+    setPressed('pre-bug');
+    render();
+  }
+
+  function applyLight() {
+    Object.assign(S, { mode: 'light', graded: false });
+    setPressed('pre-light');
+    render();
+  }
+
+  addEventListener('DOMContentLoaded', () => {
+    UX.$('#pre-bad').addEventListener('click', applyBroken);
+    UX.$('#pre-good').addEventListener('click', applyFixed);
+    UX.$('#pre-bug').addEventListener('click', applyBug);
+    UX.$('#pre-light').addEventListener('click', applyLight);
+
+    const onEdit = () => { S.mode = 'dark'; S.graded = false; setPressed(''); render(); };
+    UX.$('#sl-canvas').addEventListener('input', (e) => { S.canvasL = Number(e.target.value); onEdit(); });
+    UX.$('#sl-elev').addEventListener('input', (e) => { S.elevStep = Number(e.target.value); onEdit(); });
+    UX.$('#sl-text').addEventListener('input', (e) => { S.textL = Number(e.target.value); onEdit(); });
+    UX.$('#sl-accent').addEventListener('input', (e) => { S.accentL = Number(e.target.value); onEdit(); });
+
+    UX.$('#btn-border').addEventListener('click', () => { S.borderOn = !S.borderOn; onEdit(); });
+    UX.$('#btn-ink').addEventListener('click', () => { S.darkBtnInk = !S.darkBtnInk; onEdit(); });
+    UX.$('#btn-bug').addEventListener('click', () => { S.selectorBug = !S.selectorBug; onEdit(); });
+
+    UX.$('#chal-reset').addEventListener('click', () => {
+      Object.assign(S, { mode: 'dark', canvasL: 0, elevStep: 0, textL: 100, accentL: 25, borderOn: false, darkBtnInk: false, selectorBug: true, graded: false });
+      setPressed('pre-bad');
+      render();
+    });
+    UX.$('#chal-grade').addEventListener('click', () => { S.graded = true; render(); });
+
+    UX.khiDoiTieng(render);
+    render();
+  });
+})();
+</script>
+</body></html>

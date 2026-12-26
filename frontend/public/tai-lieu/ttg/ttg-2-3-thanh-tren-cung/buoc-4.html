@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="chup" content="1120x1810">
+<title>Trang Giấy — Bước 4</title>
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --bar-bg: rgba(247, 245, 240, 0.92);
+    --ink: #1b1f1c;
+    --muted: #535c56;
+    --line: #e0ddd4;
+    --accent: #a83b1e;
+    --accent-hover: #8c2f16;
+    --on-accent: #ffffff;
+    --hover-bg: rgba(27, 31, 28, 0.06);
+    --accent-soft: rgba(168, 59, 30, 0.1);
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141615;
+      --surface: #1d211f;
+      --bar-bg: rgba(20, 22, 21, 0.92);
+      --ink: #ecebe6;
+      --muted: #a3aba5;
+      --line: #2e3431;
+      --accent: #e87c5d;
+      --accent-hover: #f19175;
+      --on-accent: #141615;
+      --hover-bg: rgba(236, 235, 230, 0.08);
+      --accent-soft: rgba(232, 124, 93, 0.15);
+      color-scheme: dark;
+    }
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.65 var(--font);
+  }
+
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .hero {
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero h1 {
+    margin: 0 0 16px;
+    font-size: clamp(28px, 4.5vw, 40px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .hero-sub {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--muted);
+    font-size: 17px;
+  }
+
+  .section {
+    padding: 48px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section:last-of-type {
+    border-bottom: 0;
+  }
+
+  .section h2 {
+    margin: 0 0 14px;
+    font-size: 22px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    font-weight: 650;
+  }
+
+  .section p {
+    margin: 0 0 14px;
+    color: var(--muted);
+  }
+
+  .section p:last-child {
+    margin-bottom: 0;
+  }
+
+  .shelf-list {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .shelf-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 16px 18px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .shelf-title {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .shelf-meta {
+    font-size: 14px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .note-quote {
+    margin: 18px 0;
+    padding: 18px 20px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--ink);
+  }
+
+  .site-foot {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px 48px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    * {
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Step 1: Three-zone bar and true horizontal centering */
+  .topbar-inner {
+    max-width: 1120px;
+    min-height: 64px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; /* equal side tracks keep the nav centered */
+    align-items: center;
+    gap: 16px;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 8px;
+  }
+
+  .mobile-menu {
+    display: none;
+  }
+
+  /* Step 2: Optical centering for brand mark and buttons */
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 10px;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .brand-mark {
+    flex-shrink: 0;
+    transform: translateY(-1px); /* lifts the mark to match cap-height center */
+  }
+
+  .btn-ghost,
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .btn-ghost {
+    color: var(--muted);
+  }
+
+  .btn-ghost:hover {
+    background-color: var(--hover-bg);
+    color: var(--ink);
+  }
+
+  .btn-primary {
+    padding: 10px 18px; /* wider side padding keeps rectangular buttons balanced */
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--accent-hover);
+  }
+
+  /* Step 3: Active link, hover feedback, and keyboard focus */
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .nav-link:hover {
+    background-color: var(--hover-bg);
+    color: var(--ink);
+  }
+
+  .nav-link[aria-current="page"] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .nav-link[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--accent);
+  }
+
+  .brand:focus-visible,
+  .nav-link:focus-visible,
+  .btn-ghost:focus-visible,
+  .btn-primary:focus-visible,
+  .menu-toggle:focus-visible,
+  .drawer-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Step 4: Sticky top bar that never hides headings */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: var(--bar-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero,
+  .section {
+    scroll-margin-top: 84px; /* 65px bar (64px + 1px border) plus 19px top clearance */
+  }
+</style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#dau-trang">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="13" height="17" rx="2.5" fill="var(--bg)" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M10 7a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v14l-5.5-3.2L10 21V7Z" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Trang Giấy</span>
+      </a>
+
+      <nav class="nav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#tu-sach" aria-current="page">Tủ sách</a></li>
+          <li><a class="nav-link" href="#bai-doc">Bài đọc</a></li>
+          <li><a class="nav-link" href="#ghi-chu">Ghi chú dài</a></li>
+          <li><a class="nav-link" href="#ve-tui-minh">Về tụi mình</a></li>
+        </ul>
+      </nav>
+
+      <div class="actions">
+        <a class="btn-ghost" href="#dang-nhap">Đăng nhập</a>
+        <a class="btn-primary" href="#bat-dau">Tạo tủ sách</a>
+      </div>
+
+      <details class="mobile-menu">
+        <summary class="menu-toggle">
+          <svg class="menu-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+          <span class="menu-label">Mục lục</span>
+        </summary>
+        <div class="mobile-drawer">
+          <a class="drawer-link" href="#tu-sach" aria-current="page">Tủ sách</a>
+          <a class="drawer-link" href="#bai-doc">Bài đọc</a>
+          <a class="drawer-link" href="#ghi-chu">Ghi chú dài</a>
+          <a class="drawer-link" href="#ve-tui-minh">Về tụi mình</a>
+          <div class="drawer-actions">
+            <a class="btn-ghost" href="#dang-nhap">Đăng nhập</a>
+            <a class="btn-primary" href="#bat-dau">Tạo tủ sách</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="dau-trang">
+      <h1>Một góc đọc chậm, lưu ghi chú theo từng trang sách</h1>
+      <p class="hero-sub">Trang Giấy giữ lại những đoạn bạn gạch chân, xếp gọn theo từng cuốn và mở lại bất cứ lúc nào mà không lẫn vào bảng tin ồn ào.</p>
+    </section>
+
+    <section class="section" id="tu-sach">
+      <h2>Tủ sách đang mở</h2>
+      <p>Mỗi cuốn sách giữ riêng phần tóm lược ngắn và những đoạn bạn muốn đọc lại sau vài tháng.</p>
+      <ul class="shelf-list">
+        <li class="shelf-item">
+          <span class="shelf-title">Nghệ thuật nhìn kỹ</span>
+          <span class="shelf-meta">142 / 284 trang · 50%</span>
+        </li>
+        <li class="shelf-item">
+          <span class="shelf-title">Chữ và khoảng trống</span>
+          <span class="shelf-meta">96 / 240 trang · 40%</span>
+        </li>
+        <li class="shelf-item">
+          <span class="shelf-title">Ghi chép bên bàn gỗ</span>
+          <span class="shelf-meta">210 / 210 trang · 100%</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="bai-doc">
+      <h2>Bài đọc cuối tuần</h2>
+      <p>Đọc một chương dài trên màn hình thường khó hơn đọc sách giấy vì ánh mắt hay bị kéo đi bởi thanh công cụ dày đặc. Khi phần đầu trang giữ lại đúng những lối đi cần thiết, người đọc yên tâm cuộn xuống mà không thấy chật chội.</p>
+      <p>Cuối tuần này tủ đọc gợi ý ba bài tiểu luận ngắn về cách ghi chú bên lề, cách đặt câu hỏi sau mỗi chương và cách gom ý tưởng từ hai cuốn sách khác ngành.</p>
+    </section>
+
+    <section class="section" id="ghi-chu">
+      <h2>Ghi chú dài gần đây</h2>
+      <blockquote class="note-quote">Một ghi chú hữu ích không chép nguyên câu của tác giả, mà viết lại điều khiến mình dừng tay ở trang đó.</blockquote>
+      <p>Bạn có thể gắn thẻ theo chủ đề hoặc ngày đọc để khi cần viết bài, mọi đoạn trích đã nằm sẵn trên cùng một trang sạch sẽ.</p>
+    </section>
+
+    <section class="section" id="ve-tui-minh">
+      <h2>Về tụi mình</h2>
+      <p>Trang Giấy được làm bởi một nhóm nhỏ ở Sài Gòn thích đọc sách giấy nhưng cần chỗ lưu ghi chú bền lâu trên web. Tụi mình chọn làm ít tính năng, giữ giao diện tĩnh lặng và chạy nhẹ ngay cả trên điện thoại cũ.</p>
+      <p>Mọi ghi chú đều xuất ra tệp văn bản thuần bất cứ lúc nào, để công sức đọc của bạn luôn thuộc về bạn.</p>
+    </section>
+  </main>
+
+  <footer class="site-foot">Trang Giấy · Không gian lưu ghi chú đọc sách</footer>
+
+  <script>
+    const menu = document.querySelector('.mobile-menu');
+    const links = document.querySelectorAll('.nav-link, .drawer-link');
+    links.forEach((link) => {
+      link.addEventListener('click', () => {
+        const href = link.getAttribute('href');
+        links.forEach((other) => {
+          if (other.getAttribute('href') === href) other.setAttribute('aria-current', 'page');
+          else other.removeAttribute('aria-current');
+        });
+        if (menu) menu.removeAttribute('open');
+      });
+    });
+  </script>
+</body>
+</html>

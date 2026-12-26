@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="chup" content="1120x880">
+<title>Xưởng Đất Mộc — Bộ sưu tập mùa thu</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --art-bg: #ede9df;
+    --ink: #1e1c1a;
+    --muted: #5a554e;
+    --accent: #8c4a27;
+    --accent-soft: #f2e6de;
+    --line: #dfd9cc;
+    --shadow-oval: #c9c0b1;
+    --radius-lg: 16px;
+    --radius-md: 8px;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151412;
+      --surface: #1f1d1a;
+      --art-bg: #292622;
+      --ink: #f0ece4;
+      --muted: #aba398;
+      --accent: #d98d62;
+      --accent-soft: #31241c;
+      --line: #34302a;
+      --shadow-oval: #1a1815;
+      color-scheme: dark;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.55 var(--font);
+  }
+
+  .wrap {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 28px 24px 32px;
+  }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .brand {
+    margin: 0 0 2px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(24px, 3vw, 30px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 650;
+  }
+
+  .sub {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: 550 14px/1 var(--font);
+    cursor: pointer;
+  }
+
+  .btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn:focus-visible,
+  .card:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+  }
+
+  .btn-primary:hover {
+    color: var(--bg);
+    opacity: 0.92;
+  }
+
+  .stage {
+    display: grid;
+  }
+
+  .grid,
+  .detail {
+    grid-area: 1 / 1;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+  }
+
+  .card:nth-child(1) { --i: 0; }
+  .card:nth-child(2) { --i: 1; }
+  .card:nth-child(3) { --i: 2; }
+  .card:nth-child(4) { --i: 3; }
+  .card:nth-child(5) { --i: 4; }
+  .card:nth-child(6) { --i: 5; }
+
+  .card-art {
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    border-radius: var(--radius-md);
+    background: var(--art-bg);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .card-art svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .card-info {
+    display: block;
+    padding: 10px 6px 4px;
+  }
+
+  .card-title {
+    display: block;
+    margin: 0 0 2px;
+    font-size: 16px;
+    font-weight: 620;
+    line-height: 1.3;
+  }
+
+  .card-meta {
+    display: block;
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+    align-self: start;
+    padding: 20px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+    background-color: transparent;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .stage.is-detail .detail {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    background-color: var(--surface);
+    border-color: var(--line);
+    transition: background-color 200ms ease-out 80ms, border-color 200ms ease-out 80ms;
+  }
+
+  .stage.is-detail .grid {
+    pointer-events: none;
+  }
+
+  .stage.is-detail .card:not(.is-other) {
+    opacity: 0;
+    transition: none;
+  }
+
+  .detail-art {
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    border-radius: var(--radius-md);
+    background: var(--art-bg);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .detail-art svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .detail-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .detail-step:nth-child(1) { --step: 0; }
+  .detail-step:nth-child(2) { --step: 1; }
+  .detail-step:nth-child(3) { --step: 2; }
+  .detail-step:nth-child(4) { --step: 3; }
+
+  .detail-maker {
+    margin: 0 0 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .detail-title {
+    margin: 0;
+    font-size: clamp(22px, 2.6vw, 28px);
+    line-height: 1.22;
+    font-weight: 650;
+  }
+
+  .detail-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .detail-specs strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .detail-desc {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink);
+    max-width: 46ch;
+  }
+
+  .detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 4px;
+  }
+
+  .filmstrip {
+    margin-top: 20px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  .filmstrip svg {
+    width: 100%;
+    height: 112px;
+    display: block;
+  }
+
+  @media (max-width: 820px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .detail {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .wrap {
+      padding: 20px 16px 28px;
+    }
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Step 1: staggered card entrance */
+  .card {
+    transition-property: transform, opacity; /* compositor-only properties */
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); /* brisk start, soft landing */
+    transition-delay: calc(var(--i) * 50ms);
+  }
+
+  .grid.is-entering .card {
+    opacity: 0;
+    transform: translateY(16px); /* short rise keeps the motion calm */
+    transition: none;
+  }
+
+  /* Step 2: cap stagger delay so long lists stay brisk */
+  .grid .card {
+    --stagger: 50ms;
+    --delay-cap: 150ms; /* total entrance stays at 430ms even if more cards are added */
+    transition-delay: min(calc(var(--i) * var(--stagger)), var(--delay-cap));
+  }
+
+  /* Step 3: clear siblings fast, then cascade detail copy */
+  .card.is-other {
+    opacity: 0;
+    transform: scale(0.96);
+    transition-property: opacity, transform;
+    transition-duration: 150ms; /* exits leave fast before detail lands */
+    transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
+    transition-delay: 0ms;
+  }
+
+  .detail-step {
+    transition-property: transform, opacity;
+    transition-duration: 240ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(90ms + var(--step) * 50ms); /* follows the hero, finishes at 480ms */
+  }
+
+  .detail.is-preparing .detail-step {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: none;
+  }
+
+  /* Step 5: respect prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    .grid .card,
+    .card,
+    .card.is-other,
+    .detail-step {
+      transition-duration: 0.01ms;
+      transition-delay: 0ms;
+    }
+    .grid.is-entering .card,
+    .card.is-other,
+    .detail.is-preparing .detail-step {
+      transform: none;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div>
+      <p class="brand">Xưởng Đất Mộc</p>
+      <h1>Bộ sưu tập mùa thu</h1>
+      <p class="sub">Sáu món gốm nung củi, bấm vào từng món để xem chi tiết.</p>
+    </div>
+    <button class="btn" id="btn-replay" type="button">Chạy lại</button>
+  </header>
+
+  <section class="stage" id="stage">
+    <div class="grid" id="card-grid">
+      <button class="card" type="button" data-id="0">
+        <span class="card-art">
+          <svg viewBox="0 0 240 150" aria-hidden="true">
+            <ellipse cx="120" cy="128" rx="44" ry="7" fill="var(--shadow-oval)"/>
+            <path d="M106 32h28l-3 18c16 14 23 36 16 74H93c-7-38 0-60 16-74z" fill="#7c7469"/>
+            <path d="M106 32h28l-3 18c11 9 18 22 19 36-18-6-42-6-60 0 1-14 8-27 19-36z" fill="#b7afa3"/>
+            <rect x="104" y="28" width="32" height="6" rx="3" fill="#635c52"/>
+          </svg>
+        </span>
+        <span class="card-info">
+          <span class="card-title">Bình cổ hẹp men tro</span>
+          <span class="card-meta">Lê Minh An · 680.000 đ</span>
+        </span>
+      </button>
+
+      <button class="card" type="button" data-id="1">
+        <span class="card-art">
+          <svg viewBox="0 0 240 150" aria-hidden="true">
+            <ellipse cx="116" cy="128" rx="52" ry="7" fill="var(--shadow-oval)"/>
+            <path d="M150 76h34c6 0 10 4 10 10s-4 10-10 10h-28z" fill="#8b4528"/>
+            <path d="M84 82l-28-14c-4-2-3-8 2-9l28 6z" fill="#a65838"/>
+            <path d="M78 72c0-18 16-28 38-28s38 10 38 28v26c0 16-14 28-38 28s-38-12-38-28z" fill="#a65838"/>
+            <ellipse cx="116" cy="48" rx="28" ry="8" fill="#c67855"/>
+            <circle cx="116" cy="39" r="6" fill="#8b4528"/>
+          </svg>
+        </span>
+        <span class="card-info">
+          <span class="card-title">Ấm trà đất đỏ quai ngang</span>
+          <span class="card-meta">Trần Thu Hà · 890.000 đ</span>
+        </span>
+      </button>
+
+      <button class="card" type="button" data-id="2">
+        <span class="card-art">
+          <svg viewBox="0 0 240 150" aria-hidden="true">
+            <ellipse cx="120" cy="128" rx="38" ry="7" fill="var(--shadow-oval)"/>
+            <path d="M98 112h44l-4 14h-36z" fill="#4f6356"/>
+            <path d="M76 48c8 0 88 0 88 0-4 38-14 66-44 66S80 86 76 48z" fill="#6b8273"/>
+            <ellipse cx="120" cy="48" rx="44" ry="8" fill="#96ab9d"/>
+          </svg>
+        </span>
+        <span class="card-info">
+          <span class="card-title">Chén uống trà dáng chuông</span>
+          <span class="card-meta">Phạm Quốc Huy · 210.000 đ</span>
+        </span>
+      </button>
+
+      <button class="card" type="button" data-id="3">
+        <span class="card-art">
+          <svg viewBox="0 0 240 150" aria-hidden="true">
+            <ellipse cx="120" cy="122" rx="68" ry="9" fill="var(--shadow-oval)"/>
+            <path d="M46 78c10 30 36 42 74 42s64-12 74-42z" fill="#576e5a"/>
+            <ellipse cx="120" cy="78" rx="74" ry="18" fill="#6c8570"/>
+            <ellipse cx="120" cy="80" rx="50" ry="11" fill="#8ca68f"/>
+          </svg>
+        </span>
+        <span class="card-info">
+          <span class="card-title">Đĩa sâu lòng men rêu</span>
+          <span class="card-meta">Nguyễn Hải Yến · 420.000 đ</span>
+        </span>
+      </button>
+
+      <button class="card" type="button" data-id="4">
+        <span class="card-art">
+          <svg viewBox="0 0 240 150" aria-hidden="true">
+            <ellipse cx="120" cy="128" rx="40" ry="7" fill="var(--shadow-oval)"/>
+            <path d="M128 60c12-16 20-26 30-34" stroke="#5f745c" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <ellipse cx="152" cy="34" rx="10" ry="5" transform="rotate(-32 152 34)" fill="#6f876b"/>
+            <path d="M98 54l44 10c10 18 10 42 2 62H96c-10-20-10-46 2-72z" fill="#8c7d6b"/>
+            <path d="M98 54l44 10-4 8-42-10z" fill="#b4a694"/>
+          </svg>
+        </span>
+        <span class="card-info">
+          <span class="card-title">Lọ hoa miệng lệch</span>
+          <span class="card-meta">Lê Minh An · 340.000 đ</span>
+        </span>
+      </button>
+
+      <button class="card" type="button" data-id="5">
+        <span class="card-art">
+          <svg viewBox="0 0 240 150" aria-hidden="true">
+            <ellipse cx="120" cy="126" rx="46" ry="7" fill="var(--shadow-oval)"/>
+            <path d="M96 112h48l-4 12h-40z" fill="#7c6c5e"/>
+            <path d="M62 58h116c-6 36-24 56-58 56S68 94 62 58z" fill="#dfd7c8"/>
+            <ellipse cx="120" cy="58" rx="58" ry="11" fill="#ede7dc"/>
+            <circle cx="96" cy="84" r="2" fill="#7c6c5e"/>
+            <circle cx="136" cy="92" r="1.8" fill="#7c6c5e"/>
+            <circle cx="148" cy="76" r="1.5" fill="#7c6c5e"/>
+          </svg>
+        </span>
+        <span class="card-info">
+          <span class="card-title">Bát cơm men trắng ngà</span>
+          <span class="card-meta">Trần Thu Hà · 180.000 đ</span>
+        </span>
+      </button>
+    </div>
+
+    <article class="detail" id="detail-view" aria-hidden="true" inert>
+      <div class="detail-art" id="detail-art"></div>
+      <div class="detail-body">
+        <div class="detail-step">
+          <p class="detail-maker" id="detail-maker"></p>
+          <h2 class="detail-title" id="detail-title"></h2>
+        </div>
+        <div class="detail-step detail-specs" id="detail-specs"></div>
+        <p class="detail-step detail-desc" id="detail-desc"></p>
+        <div class="detail-step detail-actions">
+          <button class="btn btn-primary" id="btn-back" type="button">Quay lại danh sách</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="filmstrip" id="filmstrip" aria-hidden="true"></section>
+</main>
+
+<script>
+  const ITEMS = [
+    {
+      title: 'Bình cổ hẹp men tro',
+      maker: 'Lê Minh An',
+      size: 'Cao 24 cm',
+      price: '680.000 đ',
+      desc: 'Nung củi ba ngày ở góc lò thấp, lớp tro bay bám tự nhiên tạo vệt xám ấm quanh vai bình.'
+    },
+    {
+      title: 'Ấm trà đất đỏ quai ngang',
+      maker: 'Trần Thu Hà',
+      size: 'Dung tích 220 ml',
+      price: '890.000 đ',
+      desc: 'Đất sét lọc mịn không tráng men trong lòng để giữ hương trà ô long qua nhiều lần pha.'
+    },
+    {
+      title: 'Chén uống trà dáng chuông',
+      maker: 'Phạm Quốc Huy',
+      size: 'Dung tích 90 ml',
+      price: '210.000 đ',
+      desc: 'Miệng chén hơi loe cho hương trà mở nhanh, chân chén tiện gờ cao cầm không nóng tay.'
+    },
+    {
+      title: 'Đĩa sâu lòng men rêu',
+      maker: 'Nguyễn Hải Yến',
+      size: 'Đường kính 21 cm',
+      price: '420.000 đ',
+      desc: 'Lớp men xanh rêu đọng dày ở đáy đĩa, mép đĩa vê tay hơi lượn sóng theo vòng bàn xoay.'
+    },
+    {
+      title: 'Lọ hoa miệng lệch',
+      maker: 'Lê Minh An',
+      size: 'Cao 14 cm',
+      price: '340.000 đ',
+      desc: 'Chỉ cắm một cành lá hoặc hai bông hoa nhỏ, bề mặt giữ nguyên vết xước nhẹ của lược tre.'
+    },
+    {
+      title: 'Bát cơm men trắng ngà',
+      maker: 'Trần Thu Hà',
+      size: 'Đường kính 12 cm',
+      price: '180.000 đ',
+      desc: 'Trọng lượng nhẹ vừa lòng bàn tay, lớp men ngà có chấm sắt li ti sau khi ra lò.'
+    }
+  ];
+
+  const stage = document.getElementById('stage');
+  const grid = document.getElementById('card-grid');
+  const cards = [...grid.querySelectorAll('.card')];
+  const detail = document.getElementById('detail-view');
+  const detailArt = document.getElementById('detail-art');
+  const detailMaker = document.getElementById('detail-maker');
+  const detailTitle = document.getElementById('detail-title');
+  const detailSpecs = document.getElementById('detail-specs');
+  const detailDesc = document.getElementById('detail-desc');
+  const btnBack = document.getElementById('btn-back');
+  const btnReplay = document.getElementById('btn-replay');
+  const filmstrip = document.getElementById('filmstrip');
+  let activeIndex = -1;
+  let rafId = 0;
+
+  function clearInlineFlip() {
+    document.querySelectorAll('.card-art, .detail-art').forEach((n) => {
+      n.style.transition = '';
+      n.style.transform = '';
+      n.style.transformOrigin = '';
+    });
+  }
+
+  function replayGrid() {
+    if (stage.classList.contains('is-detail')) closeDetail();
+    cancelAnimationFrame(rafId);
+    grid.classList.add('is-entering');
+    void grid.offsetWidth;
+    rafId = requestAnimationFrame(() => {
+      grid.classList.remove('is-entering');
+    });
+  }
+
+  function openDetail(index) {
+    const item = ITEMS[index];
+    const card = cards[index];
+    if (!item || !card) return;
+    clearInlineFlip();
+    if (stage.getBoundingClientRect().top < 0) {
+      stage.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+    const cardArt = card.querySelector('.card-art');
+    const firstRect = cardArt.getBoundingClientRect();
+
+    activeIndex = index;
+    detailArt.innerHTML = cardArt.innerHTML;
+    detailMaker.textContent = item.maker;
+    detailTitle.textContent = item.title;
+    detailSpecs.innerHTML = `<span><strong>Kích thước:</strong> ${item.size}</span><span><strong>Giá:</strong> ${item.price}</span>`;
+    detailDesc.textContent = item.desc;
+
+    cards.forEach((c, idx) => c.classList.toggle('is-other', idx !== index));
+    detail.classList.add('is-preparing');
+    stage.classList.add('is-detail');
+    grid.inert = true;
+    detail.inert = false;
+    detail.setAttribute('aria-hidden', 'false');
+
+    void detail.offsetWidth;
+    if (typeof window.runFlip === 'function') {
+      window.runFlip(firstRect, detailArt, 'open');
+    }
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(() => {
+      detail.classList.remove('is-preparing');
+    });
+    btnBack.focus({ preventScroll: true });
+  }
+
+  function closeDetail() {
+    if (activeIndex < 0) return;
+    clearInlineFlip();
+    const card = cards[activeIndex];
+    const cardArt = card.querySelector('.card-art');
+    const firstRect = detailArt.getBoundingClientRect();
+
+    card.style.transition = 'none';
+    stage.classList.remove('is-detail');
+    grid.inert = false;
+    detail.inert = true;
+    detail.setAttribute('aria-hidden', 'true');
+    cards.forEach((c) => c.classList.remove('is-other'));
+
+    void card.offsetWidth;
+    card.style.transition = '';
+    if (typeof window.runFlip === 'function') {
+      window.runFlip(firstRect, cardArt, 'close');
+    }
+    card.focus({ preventScroll: true });
+    activeIndex = -1;
+  }
+
+  cards.forEach((card, idx) => {
+    card.style.setProperty('--i', idx);
+    card.addEventListener('click', () => openDetail(idx));
+  });
+  btnBack.addEventListener('click', closeDetail);
+  btnReplay.addEventListener('click', replayGrid);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeIndex >= 0) closeDetail();
+  });
+
+  /* Motion filmstrip preview (provided in starter) */
+  function renderFilmstrip() {
+    if (!filmstrip) return;
+    const c0 = getComputedStyle(cards[0]);
+    const c1 = getComputedStyle(cards[1]);
+    const c3 = getComputedStyle(cards[3]);
+    const c5 = getComputedStyle(cards[5]);
+    const steps = [...detail.querySelectorAll('.detail-step')];
+    const s0 = getComputedStyle(steps[0]);
+    const s2 = getComputedStyle(steps[2]);
+
+    const dur = parseFloat(c0.transitionDuration) || 0;
+    const d1 = parseFloat(c1.transitionDelay) || 0;
+    const d3 = parseFloat(c3.transitionDelay) || 0;
+    const d5 = parseFloat(c5.transitionDelay) || 0;
+    const reducedNow = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasGuardFn = typeof window.runFlip === 'function' && typeof window.shouldSkipMotion === 'function';
+    const hasStagger = (dur > 0.05 && d1 > 0.01) || (reducedNow && hasGuardFn);
+    const hasCap = hasStagger && (d5 <= d3 + 0.005 || (reducedNow && hasGuardFn));
+    const hasDetail = hasCap && ((parseFloat(s2.transitionDelay) || 0) > (parseFloat(s0.transitionDelay) || 0) || (reducedNow && hasGuardFn));
+    const hasFlip = hasDetail && typeof window.runFlip === 'function';
+    const hasGuard = hasFlip && typeof window.shouldSkipMotion === 'function';
+
+    const defs = '<defs><marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1l8 4-8 4z" fill="var(--accent)"/></marker></defs>';
+    let body = '';
+
+    if (!hasStagger) {
+      for (let i = 0; i < 6; i++) {
+        const x = 44 + i * 164;
+        body += `<rect x="${x}" y="34" width="128" height="44" rx="8" fill="var(--art-bg)" stroke="var(--line)"/>`;
+      }
+    } else if (!hasCap) {
+      const ops = [0.14, 0.24, 0.38, 0.6, 1];
+      for (let i = 0; i < 6; i++) {
+        const x = 36 + i * 164;
+        const lag = i * 4;
+        ops.forEach((op, k) => {
+          const y = 62 - k * 9 + lag * 0.4;
+          body += `<rect x="${x}" y="${y.toFixed(1)}" width="116" height="28" rx="7" fill="var(--accent)" fill-opacity="${(op * 0.38).toFixed(2)}" stroke="var(--accent)" stroke-opacity="${op}"/>`;
+        });
+        body += `<line x1="${x + 128}" y1="84" x2="${x + 128}" y2="24" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr)"/>`;
+      }
+    } else if (!hasDetail) {
+      const ops = [0.14, 0.24, 0.38, 0.6, 1];
+      for (let i = 0; i < 6; i++) {
+        const startX = 48 + Math.min(i, 3) * 100;
+        const cy = 8 + i * 14;
+        ops.forEach((op, k) => {
+          const cx = startX + k * 100;
+          body += `<rect x="${cx}" y="${cy}" width="160" height="10" rx="4" fill="var(--accent)" fill-opacity="${(op * 0.38).toFixed(2)}" stroke="var(--accent)" stroke-opacity="${op}"/>`;
+        });
+      }
+      body += '<line x1="916" y1="6" x2="916" y2="94" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>';
+      body += '<path d="M48 102H906" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr)"/>';
+    } else if (!hasFlip) {
+      const outOps = [0.85, 0.55, 0.32, 0.14];
+      outOps.forEach((op, k) => {
+        const x = 44 + k * 42;
+        const sc = 1 - k * 0.08;
+        const w = 112 * sc;
+        const h = 44 * sc;
+        body += `<rect x="${x}" y="${34 + k * 5}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="8" fill="var(--muted)" fill-opacity="${(op * 0.32).toFixed(2)}" stroke="var(--muted)" stroke-opacity="${op}"/>`;
+      });
+      body += '<path d="M84 96H268" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr)"/>';
+      const inOps = [0.14, 0.26, 0.44, 0.68, 1];
+      for (let r = 0; r < 4; r++) {
+        const bx = 420 + r * 140;
+        inOps.forEach((op, k) => {
+          body += `<rect x="${bx}" y="${74 - k * 11}" width="110" height="14" rx="5" fill="var(--accent)" fill-opacity="${(op * 0.38).toFixed(2)}" stroke="var(--accent)" stroke-opacity="${op}"/>`;
+        });
+        body += `<line x1="${bx + 120}" y1="86" x2="${bx + 120}" y2="26" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arr)"/>`;
+      }
+    } else if (!hasGuard) {
+      const frames = [
+        { x: 46, y: 52, w: 96, h: 46, op: 0.16 },
+        { x: 186, y: 44, w: 118, h: 56, op: 0.28 },
+        { x: 350, y: 34, w: 142, h: 66, op: 0.45 },
+        { x: 540, y: 24, w: 168, h: 76, op: 0.7 },
+        { x: 760, y: 14, w: 196, h: 86, op: 1 }
+      ];
+      frames.forEach((f) => {
+        body += `<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" rx="10" fill="var(--accent)" fill-opacity="${(f.op * 0.26).toFixed(2)}" stroke="var(--accent)" stroke-opacity="${f.op}" stroke-width="1.6"/>`;
+      });
+      body += '<path d="M100 94Q450 6 742 54" stroke="var(--accent)" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>';
+    } else {
+      const frames = [
+        { x: 34, y: 52, w: 72, h: 38, op: 0.16 },
+        { x: 126, y: 44, w: 88, h: 46, op: 0.3 },
+        { x: 236, y: 34, w: 106, h: 54, op: 0.52 },
+        { x: 368, y: 22, w: 126, h: 66, op: 0.78 },
+        { x: 516, y: 14, w: 146, h: 76, op: 1 }
+      ];
+      frames.forEach((f) => {
+        body += `<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" rx="9" fill="var(--accent)" fill-opacity="${(f.op * 0.25).toFixed(2)}" stroke="var(--accent)" stroke-opacity="${f.op}" stroke-width="1.5"/>`;
+      });
+      body += '<path d="M76 92Q290 12 504 48" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr)"/>';
+      body += '<line x1="704" y1="14" x2="704" y2="98" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/>';
+      [0.16, 0.34, 0.62, 1].forEach((op, k) => {
+        const x = 744 + k * 58;
+        body += `<rect x="${x}" y="28" width="44" height="56" rx="8" fill="var(--muted)" fill-opacity="${(op * 0.3).toFixed(2)}" stroke="var(--muted)" stroke-opacity="${op}" stroke-width="1.4"/>`;
+      });
+    }
+
+    filmstrip.innerHTML = `<svg viewBox="0 0 1000 112" aria-hidden="true">${defs}${body}</svg>`;
+  }
+
+  /* Step 4: hand-written FLIP animation */
+  window.runFlip = function runFlip(firstRect, el, direction) {
+    if (window.shouldSkipMotion && window.shouldSkipMotion()) return;
+    const duration = direction === 'close' ? 300 : 340;
+    const lastRect = el.getBoundingClientRect();
+    const dx = firstRect.left - lastRect.left;
+    const dy = firstRect.top - lastRect.top;
+    const sx = firstRect.width / lastRect.width;
+    const sy = firstRect.height / lastRect.height;
+
+    el.style.transformOrigin = 'top left'; /* matches top-left delta coordinates */
+    el.style.transition = 'none';
+    el.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+
+    void el.offsetWidth; /* force reflow before starting the play transition */
+
+    el.style.transition = `transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+    el.style.transform = 'none';
+
+    el.addEventListener('transitionend', () => {
+      el.style.transition = '';
+      el.style.transform = '';
+      el.style.transformOrigin = '';
+    }, { once: true });
+  };
+
+  /* Step 5: skip FLIP under reduced motion and clean up on hide */
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  window.shouldSkipMotion = function shouldSkipMotion() {
+    return motionQuery.matches || document.hidden;
+  };
+  function resetMotionStyles() {
+    document.querySelectorAll('.card-art, .detail-art').forEach((node) => {
+      node.style.transition = '';
+      node.style.transform = '';
+      node.style.transformOrigin = '';
+    });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) resetMotionStyles();
+  });
+  window.addEventListener('pagehide', resetMotionStyles);
+
+  renderFilmstrip();
+</script>
+</body>
+</html>

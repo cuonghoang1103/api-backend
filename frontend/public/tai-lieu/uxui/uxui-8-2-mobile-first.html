@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8.2 — Mobile-first và bố cục responsive</title>
+<meta name="tieu-de-en" content="8.2 — Mobile-first and responsive layouts">
+<meta name="tieu-de-vi" content="8.2 — Mobile-first và bố cục responsive">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mo-dau{margin-bottom:var(--s4)}
+.mo-dau h1{margin-bottom:var(--s1)}
+.mo-dau p{margin-bottom:0}
+
+/* Top control bar: aligned at top edge, clean rows without orphan wrap at 1280px */
+.thanh-dk{display:grid;gap:var(--s4);grid-template-columns:1fr;align-items:start;padding-bottom:var(--s4);border-bottom:1px solid var(--ke)}
+@media (min-width:900px){.thanh-dk{grid-template-columns:auto 1fr auto}}
+.nhom-dk{display:grid;gap:var(--s2);align-content:start}
+.nhan-dk{font-size:var(--c1);color:var(--phu);font-weight:600}
+.hang-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.hang-nut button{padding:0 var(--s3);font-size:var(--c1);white-space:nowrap}
+.truot-wrap{display:grid;gap:var(--s1);min-width:220px}
+.truot-dau{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);font-size:var(--c1)}
+.tuy-chon-phu{display:grid;gap:var(--s3) var(--s5);grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:start;padding:var(--s3) 0;border-bottom:1px solid var(--ke)}
+.tuy-chon-phu label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu);min-width:0}
+.tuy-chon-phu select{width:100%;min-width:0;max-width:100%}
+
+/* Live metrics strip: no nested boxes, separated by hairline borders */
+.chi-so{display:grid;gap:var(--s3) var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));padding:var(--s4) 0;border-bottom:1px solid var(--ke)}
+.o-so{display:grid;gap:2px;align-content:start}
+.o-so .ten{font-size:13px;color:var(--phu)}
+.o-so .gia{font-size:18px;font-variant-numeric:tabular-nums;font-weight:650;line-height:1.25}
+.o-so .phu-chu{font-size:13px;color:var(--phu)}
+.tot{color:var(--nhan)}
+.loi{color:var(--canh)}
+.canh-bao{color:var(--vang)}
+
+/* Viewport preview stage: never causes outer horizontal overflow even at 390px */
+.san-khau{padding-top:var(--s4)}
+.thanh-cua-so{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s2);margin-bottom:var(--s2);font-size:var(--c1);color:var(--phu)}
+.khung-boc{width:100%;overflow:hidden}
+.cua-so{border:1px solid var(--ke);border-radius:8px;background:var(--nen);transform-origin:top left;overflow-x:auto;overflow-y:hidden}
+
+/* Simulated app inside viewport (driven purely by simulated width via data attributes) */
+.app-mock{background:var(--nen);color:var(--chu);font-size:15px;line-height:1.55;position:relative;min-height:360px}
+.app-dau{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--mat);border-bottom:1px solid var(--ke)}
+.app-logo{font-weight:700;font-size:16px;white-space:nowrap}
+.app-links{display:flex;gap:12px;margin-left:auto}
+.app-links a{color:var(--chu);text-decoration:none;white-space:nowrap;font-size:14px;display:inline-flex;align-items:center}
+.app-menu-btn{margin-left:auto;min-width:44px;min-height:44px;padding:0 12px;font-size:14px;display:none;align-items:center;justify-content:center}
+.app-drawer{display:none;flex-direction:column;background:var(--mat);border-bottom:1px solid var(--ke);padding:8px 16px}
+.app-drawer a{color:var(--chu);text-decoration:none;display:flex;align-items:center;min-height:44px;padding:0 8px;border-bottom:1px solid var(--ke)}
+.app-drawer a:last-child{border-bottom:0}
+.app-drawer[data-open="true"]{display:flex}
+
+.app-than{display:flex;gap:16px;padding:16px;align-items:start}
+.app-ben{flex:0 0 180px;border-right:1px solid var(--ke);padding-right:16px;font-size:14px}
+.app-ben strong{display:block;margin-bottom:8px}
+.app-ben ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.app-ben li{padding:6px 0;color:var(--phu)}
+.app-chinh{flex:1}
+.app-chinh h3{margin:0 0 8px;font-size:18px;line-height:1.3}
+.app-van{margin:0 0 16px;font-size:15px;color:var(--chu)}
+
+.app-the-luoi{display:grid;gap:12px;margin-bottom:16px}
+.app-the{background:var(--mat);border:1px solid var(--ke);border-radius:8px;padding:12px}
+.app-the strong{display:block;font-size:15px;margin-bottom:4px}
+.app-the p{margin:0 0 6px;font-size:14px;color:var(--phu);max-width:none}
+.app-url{font-family:var(--mono);font-size:12px;color:var(--nhan);display:block}
+
+/* Simulated invoice table */
+.app-bang-boc{max-width:100%}
+.app-bang{width:100%;border-collapse:collapse;font-size:14px;background:var(--mat)}
+.app-bang th,.app-bang td{padding:8px 10px;border-bottom:1px solid var(--ke);text-align:left;white-space:nowrap}
+.app-bang th{font-size:13px;color:var(--phu);font-weight:600}
+.app-bang .so-tien{text-align:right;font-variant-numeric:tabular-nums}
+.app-cuon-goi-y{font-size:12px;color:var(--phu);margin:0 0 6px;display:none}
+
+/* Bottom navigation bar + overflow More menu */
+.app-more-menu{display:none;flex-direction:column;background:var(--mat);border-top:1px solid var(--ke);padding:6px 16px}
+.app-more-menu a{color:var(--chu);text-decoration:none;display:flex;align-items:center;min-height:44px;padding:0 8px;border-bottom:1px solid var(--ke)}
+.app-more-menu a:last-child{border-bottom:0}
+.app-more-menu[data-open="true"]{display:flex}
+.app-day{display:none;grid-template-columns:repeat(4,1fr);background:var(--mat);border-top:1px solid var(--ke);margin-top:8px}
+.app-day button{border:0;border-radius:0;background:transparent;min-height:56px;padding:6px 4px;font-size:13px;display:grid;place-items:center;gap:2px;color:var(--phu)}
+.app-day button[aria-current="page"]{color:var(--nhan);font-weight:650}
+
+/* Broken mode styles inside preview */
+.app-mock.xau .app-links a{font-size:13px;padding:4px 6px;min-height:28px;min-width:74px}
+.app-mock.xau .app-chinh{min-width:auto}
+.app-mock.xau .app-van{max-width:none}
+.app-mock.xau .app-the-luoi{grid-template-columns:repeat(3,220px)}
+.app-mock.xau .app-url{white-space:nowrap}
+.app-mock.xau .app-bang{min-width:620px}
+
+/* Fixed mode styles inside preview */
+.app-mock.tot-fix .app-chinh{min-width:0;max-width:100%}
+.app-mock.tot-fix .app-van{max-width:55ch}
+.app-mock.tot-fix .app-url{overflow-wrap:anywhere}
+.app-mock.tot-fix .app-links a{min-height:44px;padding:0 10px}
+.app-mock.tot-fix .app-the-luoi{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.app-mock.tot-fix .app-bang-boc{overflow-x:auto;max-width:100%}
+
+/* Stack sidebar below main content (never display:none) and switch nav below 768px */
+.app-mock.tot-fix[data-mobile="1"] .app-than{flex-direction:column;align-items:stretch;padding:12px 16px}
+.app-mock.tot-fix[data-mobile="1"] .app-chinh{width:100%;order:1}
+.app-mock.tot-fix[data-mobile="1"] .app-ben{order:2;flex:none;width:100%;border-right:0;border-top:1px solid var(--ke);padding:12px 0 0}
+.app-mock.tot-fix[data-mobile="1"] .app-ben ul{display:flex;flex-wrap:wrap;gap:6px 16px}
+.app-mock.tot-fix[data-mobile="1"] .app-ben li{padding:2px 0}
+.app-mock.tot-fix[data-nav="drawer"][data-mobile="1"] .app-links{display:none}
+.app-mock.tot-fix[data-nav="drawer"][data-mobile="1"] .app-menu-btn{display:inline-flex}
+.app-mock.tot-fix[data-nav="bottom"][data-mobile="1"] .app-links{display:none}
+.app-mock.tot-fix[data-nav="bottom"][data-mobile="1"] .app-day{display:grid}
+
+/* Table strategies in fixed mode */
+.app-mock.tot-fix[data-table="scroll"] .app-bang{min-width:600px}
+.app-mock.tot-fix[data-table="scroll"] .app-bang th:first-child,
+.app-mock.tot-fix[data-table="scroll"] .app-bang td:first-child{position:sticky;left:0;background:var(--mat);z-index:1;border-right:1px solid var(--ke)}
+.app-mock.tot-fix[data-table="scroll"][data-table-narrow="1"] .app-cuon-goi-y{display:block}
+
+.app-mock.tot-fix[data-table="cards"][data-table-narrow="1"] .app-bang thead{display:none}
+.app-mock.tot-fix[data-table="cards"][data-table-narrow="1"] .app-bang,
+.app-mock.tot-fix[data-table="cards"][data-table-narrow="1"] .app-bang tbody{display:block;width:100%}
+.app-mock.tot-fix[data-table="cards"][data-table-narrow="1"] .app-bang tr{display:block;border-bottom:1px solid var(--ke);padding:10px 0}
+.app-mock.tot-fix[data-table="cards"][data-table-narrow="1"] .app-bang tr:last-child{border-bottom:0}
+.app-mock.tot-fix[data-table="cards"][data-table-narrow="1"] .app-bang td{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border:0;white-space:normal}
+.app-mock.tot-fix[data-table="cards"][data-table-narrow="1"] .app-bang td::before{content:attr(data-label);color:var(--phu);font-weight:600;flex-shrink:0}
+
+.app-mock.tot-fix[data-table="priority"][data-table-narrow="1"] .col-phu{display:none}
+.app-mock.tot-fix[data-table="priority"][data-table-narrow="1"] .app-uu-tien-goi-y{display:block}
+.app-uu-tien-goi-y{font-size:12px;color:var(--vang);margin:0 0 6px;display:none}
+
+/* Challenge section */
+.thu-thach-luoi{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:start;margin:var(--s4) 0}
+.thu-thach-luoi label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu);min-width:0}
+.thu-thach-luoi select{width:100%;min-width:0;max-width:100%}
+.ds-kiem{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;gap:var(--s2)}
+.ds-kiem li{display:flex;gap:var(--s2);align-items:baseline;font-size:var(--c1);padding-top:var(--s2);border-top:1px solid var(--ke)}
+.ds-kiem li:first-child{border-top:0;padding-top:0}
+.nhan-kq{font-weight:650;min-width:54px}
+.cho-thu-thach{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--ke)}
+
+/* Hidden zero-footprint sandbox for real 320px & 1024px DOM grading */
+.tt-do-boc{position:fixed;top:0;left:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
+.tt-do{box-sizing:border-box;font:400 15px/1.5 var(--font)}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-2-mobile-first"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<div class="mo-dau">
+  <h1><span data-en>Mobile-first and responsive layouts</span><span data-vi>Mobile-first và bố cục responsive</span></h1>
+  <p class="phu"><span data-en>Drag the simulated viewport from 320 px to 1280 px, compare desktop-first breakage with mobile-first fixes, and inspect live DOM measurements.</span><span data-vi>Kéo khung xem từ 320 px tới 1280 px, so lỗi desktop-first với bản mobile-first đã sửa, và xem số đo DOM thật đổi ngay lập tức.</span></p>
+</div>
+
+<section class="san" aria-labelledby="td-mp">
+  <h2 id="td-mp" class="sr-only"><span data-en>Interactive responsive viewport lab</span><span data-vi>Phòng thí nghiệm khung xem responsive</span></h2>
+
+  <div class="thanh-dk">
+    <div class="nhom-dk">
+      <span class="nhan-dk"><span data-en>Layout state</span><span data-vi>Trạng thái bố cục</span></span>
+      <div class="hang-nut" role="group" aria-label="Layout mode">
+        <button id="nut-hong" type="button" aria-pressed="true"><span data-en>Broken (Desktop-first)</span><span data-vi>Hỏng (Desktop-first)</span></button>
+        <button id="nut-sua" type="button" aria-pressed="false"><span data-en>Fixed (Mobile-first)</span><span data-vi>Đã sửa (Mobile-first)</span></button>
+      </div>
+    </div>
+
+    <div class="nhom-dk truot-wrap">
+      <div class="truot-dau">
+        <label class="nhan-dk" for="thanh-rong"><span data-en>Viewport width</span><span data-vi>Bề rộng khung xem</span></label>
+        <span class="so" id="hien-rong">320 px</span>
+      </div>
+      <input id="thanh-rong" type="range" min="320" max="1280" step="2" value="320">
+    </div>
+
+    <div class="nhom-dk">
+      <span class="nhan-dk"><span data-en>Quick presets</span><span data-vi>Mốc kiểm nhanh</span></span>
+      <div class="hang-nut">
+        <button type="button" class="moc-nut" data-vw="320" aria-pressed="true">320 px</button>
+        <button type="button" class="moc-nut" data-vw="390" aria-pressed="false">390 px</button>
+        <button type="button" class="moc-nut" data-vw="768" aria-pressed="false">768 px</button>
+        <button type="button" class="moc-nut" data-vw="1280" aria-pressed="false">1280 px</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tuy-chon-phu">
+    <label>
+      <span><span data-en>Mobile navigation (&lt; 768 px)</span><span data-vi>Điều hướng điện thoại (&lt; 768 px)</span></span>
+      <select id="chon-nav">
+        <option value="drawer" data-en-opt="Top bar + drawer (6 links)" data-vi-opt="Thanh trên + ngăn kéo (6 mục)">Thanh trên + ngăn kéo (6 mục)</option>
+        <option value="bottom" data-en-opt="Bottom tab bar (3 primary + More)" data-vi-opt="Thanh tab đáy (3 mục chính + Thêm)">Thanh tab đáy (3 mục chính + Thêm)</option>
+      </select>
+    </label>
+    <label>
+      <span><span data-en>Wide table strategy (&lt; 640 px)</span><span data-vi>Xử lý bảng rộng (&lt; 640 px)</span></span>
+      <select id="chon-bang">
+        <option value="scroll" data-en-opt="Scroll wrapper + sticky first col" data-vi-opt="Khung cuộn ngang + ghim cột đầu">Khung cuộn ngang + ghim cột đầu</option>
+        <option value="cards" data-en-opt="Stacked cards (data-label)" data-vi-opt="Thẻ xếp dọc (data-label)">Thẻ xếp dọc (data-label)</option>
+        <option value="priority" data-en-opt="Priority cols (3 cols + scroll fallback)" data-vi-opt="Cột ưu tiên (3 cột + cuộn dự phòng)">Cột ưu tiên (3 cột + cuộn dự phòng)</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="chi-so" aria-live="polite">
+    <div class="o-so">
+      <span class="ten"><span data-en>Page overflow</span><span data-vi>Tràn ngang trang</span></span>
+      <span class="gia" id="so-tran">0 px</span>
+      <span class="phu-chu" id="ghi-tran"></span>
+    </div>
+    <div class="o-so">
+      <span class="ten"><span data-en>Reading measure</span><span data-vi>Độ dài dòng đọc</span></span>
+      <span class="gia" id="so-ch">0</span>
+      <span class="phu-chu" id="ghi-ch"></span>
+    </div>
+    <div class="o-so">
+      <span class="ten"><span data-en>Min nav tap target</span><span data-vi>Vùng bấm nav nhỏ nhất</span></span>
+      <span class="gia" id="so-nut">0 px</span>
+      <span class="phu-chu" id="ghi-nut"></span>
+    </div>
+    <div class="o-so">
+      <span class="ten"><span data-en>Card grid</span><span data-vi>Lưới thẻ</span></span>
+      <span class="gia" id="so-cot">1</span>
+      <span class="phu-chu" id="ghi-cot"></span>
+    </div>
+    <div class="o-so">
+      <span class="ten"><span data-en>WCAG 1.4.10 Reflow</span><span data-vi>WCAG 1.4.10 Reflow</span></span>
+      <span class="gia" id="so-wcag"></span>
+      <span class="phu-chu" id="ghi-wcag"></span>
+    </div>
+  </div>
+
+  <div class="san-khau">
+    <div class="thanh-cua-so">
+      <span id="nhan-cua-so"></span>
+      <span id="ti-le-thu"></span>
+    </div>
+    <div class="khung-boc" id="khung-boc">
+      <div class="cua-so" id="cua-so">
+        <div class="app-mock xau" id="app-mock" data-mobile="1" data-table-narrow="1" data-nav="drawer" data-table="scroll">
+          <header class="app-dau">
+            <span class="app-logo">EduBoard</span>
+            <nav class="app-links" aria-label="Primary preview navigation">
+              <a href="#p" onclick="return false"><span data-en>Overview</span><span data-vi>Tổng quan</span></a>
+              <a href="#p" onclick="return false"><span data-en>Courses</span><span data-vi>Khoá học</span></a>
+              <a href="#p" onclick="return false"><span data-en>Invoices</span><span data-vi>Hoá đơn</span></a>
+              <a href="#p" onclick="return false"><span data-en>Schedule</span><span data-vi>Lịch học</span></a>
+              <a href="#p" onclick="return false"><span data-en>Notes</span><span data-vi>Ghi chú</span></a>
+              <a href="#p" onclick="return false"><span data-en>Settings</span><span data-vi>Cài đặt</span></a>
+            </nav>
+            <button type="button" class="app-menu-btn" id="app-menu-btn" aria-expanded="false" aria-controls="app-drawer">
+              <span data-en>Menu</span><span data-vi>Menu</span>
+            </button>
+          </header>
+          <nav class="app-drawer" id="app-drawer" data-open="false" aria-label="Mobile drawer navigation">
+            <a href="#p" onclick="return false"><span data-en>Overview</span><span data-vi>Tổng quan</span></a>
+            <a href="#p" onclick="return false"><span data-en>Courses</span><span data-vi>Khoá học</span></a>
+            <a href="#p" onclick="return false"><span data-en>Invoices</span><span data-vi>Hoá đơn</span></a>
+            <a href="#p" onclick="return false"><span data-en>Schedule</span><span data-vi>Lịch học</span></a>
+            <a href="#p" onclick="return false"><span data-en>Notes</span><span data-vi>Ghi chú</span></a>
+            <a href="#p" onclick="return false"><span data-en>Settings</span><span data-vi>Cài đặt</span></a>
+          </nav>
+
+          <div class="app-than">
+            <aside class="app-ben">
+              <strong><span data-en>Workspace</span><span data-vi>Không gian học</span></strong>
+              <ul>
+                <li><span data-en>Active tracks</span><span data-vi>Lộ trình đang học</span></li>
+                <li><span data-en>Saved labs</span><span data-vi>Bài lab đã lưu</span></li>
+                <li><span data-en>Receipts</span><span data-vi>Biên lai học phí</span></li>
+              </ul>
+            </aside>
+            <div class="app-chinh" id="app-chinh">
+              <h3><span data-en>Semester summary</span><span data-vi>Tổng kết học kỳ</span></h3>
+              <p class="app-van" id="app-van"><span data-en>Comfortable body lines sit between 45 and 75 characters. When a fixed sidebar squeezes narrow screens or wide layouts omit max-width, reading slows down immediately.</span><span data-vi>Độ dài dòng dễ đọc nằm trong khoảng 45 đến 75 ký tự. Khi thanh bên cố định ép màn nhỏ hoặc màn rộng quên đặt max-width, tốc độ đọc giảm rõ rệt.</span></p>
+
+              <div class="app-the-luoi" id="app-the-luoi">
+                <article class="app-the">
+                  <strong><span data-en>UX/UI Track</span><span data-vi>Khoá UX/UI</span></strong>
+                  <p><span data-en>8 of 12 lessons done</span><span data-vi>Xong 8 trên 12 bài</span></p>
+                  <span class="app-url">/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-2-mobile-first</span>
+                </article>
+                <article class="app-the">
+                  <strong><span data-en>Web Foundations</span><span data-vi>Nền tảng Web</span></strong>
+                  <p><span data-en>14 of 15 chapters</span><span data-vi>14 trên 15 chương</span></p>
+                </article>
+                <article class="app-the">
+                  <strong><span data-en>React + TypeScript</span><span data-vi>React + TypeScript</span></strong>
+                  <p><span data-en>In progress · Lab 8</span><span data-vi>Đang học · Lab 8</span></p>
+                </article>
+              </div>
+
+              <p class="app-cuon-goi-y"><span data-en>Swipe table horizontally; Order ID stays pinned.</span><span data-vi>Vuốt ngang bảng; cột Mã đơn luôn được ghim.</span></p>
+              <p class="app-uu-tien-goi-y"><span data-en>Student and Status are hidden below 640 px; add a row detail drawer in real apps.</span><span data-vi>Cột Học viên và Trạng thái đang ẩn dưới 640 px; sản phẩm thật cần thêm nút xem chi tiết dòng.</span></p>
+              <div class="app-bang-boc" id="app-bang-boc">
+                <table class="app-bang" id="app-bang">
+                  <thead>
+                    <tr>
+                      <th><span data-en>Order ID</span><span data-vi>Mã đơn</span></th>
+                      <th class="col-phu"><span data-en>Student</span><span data-vi>Học viên</span></th>
+                      <th><span data-en>Course</span><span data-vi>Khoá học</span></th>
+                      <th class="col-phu"><span data-en>Status</span><span data-vi>Trạng thái</span></th>
+                      <th class="so-tien"><span data-en>Amount</span><span data-vi>Số tiền</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="bang-than"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <nav class="app-more-menu" id="app-more-menu" data-open="false" aria-label="More navigation links">
+            <a href="#p" onclick="return false"><span data-en>Schedule</span><span data-vi>Lịch học</span></a>
+            <a href="#p" onclick="return false"><span data-en>Notes</span><span data-vi>Ghi chú</span></a>
+            <a href="#p" onclick="return false"><span data-en>Settings</span><span data-vi>Cài đặt</span></a>
+          </nav>
+          <nav class="app-day" id="app-day" aria-label="Bottom tab navigation">
+            <button type="button" aria-current="page" data-tab="0"><span data-en>Overview</span><span data-vi>Tổng quan</span></button>
+            <button type="button" data-tab="1"><span data-en>Courses</span><span data-vi>Khoá học</span></button>
+            <button type="button" data-tab="2"><span data-en>Invoices</span><span data-vi>Hoá đơn</span></button>
+            <button type="button" data-tab="3" id="app-more-btn" aria-expanded="false" aria-controls="app-more-menu"><span data-en>More</span><span data-vi>Thêm</span></button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="td-tt">
+  <h2 id="td-tt"><span data-en>Challenge: rescue a broken dashboard for 320 px and 1024 px</span><span data-vi>Thử thách: sửa trang dashboard hỏng cho cả 320 px và 1024 px</span></h2>
+  <p class="phu"><span data-en>Pick the right responsive rule for each of the four bugs below. The grader renders your choices and measures real DOM layout at both 320 px (WCAG 1.4.10 Reflow) and 1024 px (desktop balance).</span><span data-vi>Chọn quy tắc responsive đúng cho từng lỗi trong bốn mục dưới đây. Máy chấm sẽ dựng thử lựa chọn của bạn và đo DOM thật ở cả 320 px (WCAG 1.4.10 Reflow) lẫn 1024 px (bố cục desktop).</span></p>
+
+  <div class="thu-thach-luoi">
+    <label>
+      <span><span data-en>1. Card grid rule</span><span data-vi>1. Quy tắc lưới thẻ</span></span>
+      <select id="tt-grid">
+        <option value="fixed" data-en-opt="repeat(3, 280px) fixed" data-vi-opt="repeat(3, 280px) cố định">repeat(3, 280px) cố định</option>
+        <option value="onecol" data-en-opt="Always 1 column (1fr)" data-vi-opt="Luôn giữ 1 cột (1fr)">Luôn giữ 1 cột (1fr)</option>
+        <option value="autofit" data-en-opt="repeat(auto-fit, minmax(min(100%, 240px), 1fr))" data-vi-opt="repeat(auto-fit, minmax(min(100%, 240px), 1fr))">repeat(auto-fit, minmax(min(100%, 240px), 1fr))</option>
+      </select>
+    </label>
+    <label>
+      <span><span data-en>2. Flex child &amp; long URL</span><span data-vi>2. Cột flex và URL dài</span></span>
+      <select id="tt-flex">
+        <option value="auto" data-en-opt="Default min-width: auto" data-vi-opt="Mặc định min-width: auto">Mặc định min-width: auto</option>
+        <option value="hidebody" data-en-opt="overflow-x: hidden on html, body" data-vi-opt="overflow-x: hidden trên html, body">overflow-x: hidden trên html, body</option>
+        <option value="minzero" data-en-opt="min-width: 0 + overflow-wrap: anywhere" data-vi-opt="min-width: 0 + overflow-wrap: anywhere">min-width: 0 + overflow-wrap: anywhere</option>
+      </select>
+    </label>
+    <label>
+      <span><span data-en>3. Navigation (6 links) below 768 px</span><span data-vi>3. Điều hướng (6 mục) dưới 768 px</span></span>
+      <select id="tt-nav">
+        <option value="tinyrow" data-en-opt="Keep 6 desktop links (28 px tall)" data-vi-opt="Giữ 6 link desktop (cao 28 px)">Giữ 6 link desktop (cao 28 px)</option>
+        <option value="drawer44" data-en-opt="Top bar + drawer (44 px targets)" data-vi-opt="Thanh trên + ngăn kéo (nút 44 px)">Thanh trên + ngăn kéo (nút 44 px)</option>
+        <option value="bottom4" data-en-opt="Bottom bar with 4 tabs (56 px tall)" data-vi-opt="Thanh đáy 4 tab (cao 56 px)">Thanh đáy 4 tab (cao 56 px)</option>
+      </select>
+    </label>
+    <label>
+      <span><span data-en>4. 5-column invoice table (&lt; 640 px)</span><span data-vi>4. Bảng hoá đơn 5 cột (&lt; 640 px)</span></span>
+      <select id="tt-table">
+        <option value="raw" data-en-opt="Unwrapped 640 px table" data-vi-opt="Bảng trần rộng 640 px">Bảng trần rộng 640 px</option>
+        <option value="hidecols" data-en-opt="Hide Status &amp; Amount with display: none" data-vi-opt="Ẩn Trạng thái &amp; Số tiền bằng display: none">Ẩn Trạng thái &amp; Số tiền bằng display: none</option>
+        <option value="scrollsticky" data-en-opt="Scroll wrapper + sticky first column" data-vi-opt="Khung cuộn ngang + ghim cột đầu">Khung cuộn ngang + ghim cột đầu</option>
+        <option value="cardstack" data-en-opt="Stacked cards using data-label" data-vi-opt="Thẻ xếp dọc dùng data-label">Thẻ xếp dọc dùng data-label</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="hang-nut">
+    <button id="nut-cham" type="button" class="chinh"><span data-en>Grade my fixes</span><span data-vi>Chấm bài của mình</span></button>
+    <button id="nut-dat-lai" type="button"><span data-en>Reset</span><span data-vi>Đặt lại</span></button>
+  </div>
+
+  <div class="cho-thu-thach" id="kq-thu-thach" aria-live="polite" hidden></div>
+  <div class="tt-do-boc" aria-hidden="true"><div class="tt-do" id="tt-do"></div></div>
+</section>
+</main>
+
+<script>
+(() => {
+  const { $, $$, t, khiDoiTieng } = window.UX;
+
+  const DON_HANG = [
+    { id: 'INV-2041', student: 'Minh Anh', enCourse: 'UX/UI for Devs', viCourse: 'UX/UI cho Dev', enStatus: 'Paid', viStatus: 'Đã thanh toán', vnd: 1190000 },
+    { id: 'INV-2042', student: 'Gia Bảo', enCourse: 'React + TS', viCourse: 'React + TS', enStatus: 'Paid', viStatus: 'Đã thanh toán', vnd: 2450000 },
+    { id: 'INV-2043', student: 'Thu Hà', enCourse: 'Web Foundations', viCourse: 'Nền tảng Web', enStatus: 'Pending', viStatus: 'Chờ xác nhận', vnd: 890000 }
+  ];
+
+  const state = {
+    mode: 'broken',
+    vw: 320,
+    nav: 'drawer',
+    table: 'scroll',
+    drawerOpen: false,
+    moreOpen: false,
+    activeTab: 0
+  };
+
+  const fmtNum = (n, frac = 0) => n.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+    minimumFractionDigits: frac,
+    maximumFractionDigits: frac
+  });
+
+  const fmtVnd = (n) => UX.lang === 'vi' ? fmtNum(n) + ' ₫' : fmtNum(n) + ' VND';
+
+  const capNhatSelect = () => {
+    $$('select option').forEach((opt) => {
+      const en = opt.getAttribute('data-en-opt');
+      const vi = opt.getAttribute('data-vi-opt');
+      if (en && vi) opt.textContent = t(en, vi);
+    });
+  };
+
+  const veBang = () => {
+    const tbody = $('#bang-than');
+    const lbl = {
+      id: t('Order ID', 'Mã đơn'),
+      student: t('Student', 'Học viên'),
+      course: t('Course', 'Khoá học'),
+      status: t('Status', 'Trạng thái'),
+      amount: t('Amount', 'Số tiền')
+    };
+    tbody.innerHTML = DON_HANG.map((r) => `
+      <tr>
+        <td data-label="${lbl.id}">${r.id}</td>
+        <td class="col-phu" data-label="${lbl.student}">${r.student}</td>
+        <td data-label="${lbl.course}">${t(r.enCourse, r.viCourse)}</td>
+        <td class="col-phu" data-label="${lbl.status}">${t(r.enStatus, r.viStatus)}</td>
+        <td class="so-tien" data-label="${lbl.amount}">${fmtVnd(r.vnd)}</td>
+      </tr>
+    `).join('');
+  };
+
+  const doVaVe = () => {
+    const mock = $('#app-mock');
+    const cuaSo = $('#cua-so');
+    const boc = $('#khung-boc');
+    const vw = state.vw;
+    const isFixed = state.mode === 'fixed';
+    const isMobile = vw < 768;
+    const isTableNarrow = vw < 640;
+
+    // Update control states
+    $('#nut-hong').setAttribute('aria-pressed', String(!isFixed));
+    $('#nut-sua').setAttribute('aria-pressed', String(isFixed));
+    $('#chon-nav').disabled = !isFixed;
+    $('#chon-bang').disabled = !isFixed;
+    $('#thanh-rong').value = vw;
+    $('#hien-rong').textContent = `${fmtNum(vw)} px (${fmtNum(vw / 16, 1)} rem)`;
+    $$('.moc-nut').forEach((b) => {
+      const m = Number(b.dataset.vw);
+      b.textContent = `${fmtNum(m)} px`;
+      b.setAttribute('aria-pressed', String(m === vw));
+    });
+
+    // Apply layout mode & content-driven attributes on simulated app
+    mock.className = 'app-mock ' + (isFixed ? 'tot-fix' : 'xau');
+    mock.dataset.mobile = isMobile ? '1' : '0';
+    mock.dataset.tableNarrow = isTableNarrow ? '1' : '0';
+    mock.dataset.nav = state.nav;
+    mock.dataset.table = state.table;
+
+    // Drawer / More menu open state only when mobile + matching nav + fixed
+    const showDrawer = isFixed && isMobile && state.nav === 'drawer' && state.drawerOpen;
+    $('#app-drawer').dataset.open = String(showDrawer);
+    $('#app-menu-btn').setAttribute('aria-expanded', String(showDrawer));
+
+    const showMore = isFixed && isMobile && state.nav === 'bottom' && state.moreOpen;
+    $('#app-more-menu').dataset.open = String(showMore);
+    $('#app-more-btn').setAttribute('aria-expanded', String(showMore));
+
+    // Set unscaled viewport width first, measure real CSS layout metrics
+    cuaSo.style.transform = 'none';
+    cuaSo.style.width = vw + 'px';
+    boc.style.height = 'auto';
+
+    // Real DOM measurements in unscaled CSS pixels
+    const overflowPx = Math.max(0, Math.round(cuaSo.scrollWidth - cuaSo.clientWidth));
+    const paraW = Math.round($('#app-van').offsetWidth);
+    const estChars = Math.max(1, Math.round(paraW / 7.5));
+
+    // Measure smallest visible nav interactive target
+    let minTarget = 44;
+    if (!isFixed) {
+      const links = $$('.app-links a');
+      minTarget = Math.min(...links.map((a) => Math.round(a.offsetHeight)));
+    } else if (isMobile && state.nav === 'drawer') {
+      minTarget = Math.round($('#app-menu-btn').offsetHeight);
+    } else if (isMobile && state.nav === 'bottom') {
+      const tabs = $$('#app-day button');
+      minTarget = Math.min(...tabs.map((b) => Math.min(Math.round(b.offsetWidth), Math.round(b.offsetHeight))));
+    } else {
+      const links = $$('.app-links a');
+      minTarget = Math.min(...links.map((a) => Math.round(a.offsetHeight)));
+    }
+
+    // Count actual rendered columns in the card grid from offsetTop
+    const cards = $$('.app-the');
+    const firstTop = cards[0] ? cards[0].offsetTop : 0;
+    const renderedCols = cards.filter((c) => Math.abs(c.offsetTop - firstTop) <= 4).length;
+
+    // Scale preview cleanly if simulated width > host container width (zero host overflow!)
+    const hostW = Math.max(240, Math.floor(boc.clientWidth));
+    const scale = vw > hostW ? hostW / vw : 1;
+    const unscaledH = cuaSo.offsetHeight;
+    if (scale < 1) {
+      cuaSo.style.transform = `scale(${scale})`;
+      boc.style.height = Math.ceil(unscaledH * scale) + 'px';
+    } else {
+      cuaSo.style.transform = 'none';
+      boc.style.height = 'auto';
+    }
+
+    // Update window bar
+    $('#nhan-cua-so').textContent = t(
+      `Simulated window: ${fmtNum(vw)} px · ${isFixed ? 'Mobile-first' : 'Desktop-first'}`,
+      `Khung giả lập: ${fmtNum(vw)} px · ${isFixed ? 'Mobile-first' : 'Desktop-first'}`
+    );
+    $('#ti-le-thu').textContent = scale < 1
+      ? t(`Scaled to ${fmtNum(Math.round(scale * 100))}% to fit screen`, `Thu về ${fmtNum(Math.round(scale * 100))}% cho vừa màn`)
+      : t('Scale: 100% (1:1)', 'Tỉ lệ: 100% (1:1)');
+
+    // Render live metrics
+    const elTran = $('#so-tran');
+    elTran.textContent = overflowPx > 0 ? `+${fmtNum(overflowPx)} px` : '0 px';
+    elTran.className = 'gia ' + (overflowPx === 0 ? 'tot' : 'loi');
+    $('#ghi-tran').textContent = overflowPx === 0
+      ? t('Zero page overflow', 'Không tràn ngang trang')
+      : t('Scrolls horizontally', 'Bị tràn cuộn ngang');
+
+    const elCh = $('#so-ch');
+    elCh.textContent = t(`${fmtNum(estChars)} chars`, `${fmtNum(estChars)} ký tự`);
+    const chOk = estChars >= 35 && estChars <= 75;
+    elCh.className = 'gia ' + (chOk ? 'tot' : (estChars < 35 ? 'loi' : 'canh-bao'));
+    $('#ghi-ch').textContent = estChars < 35
+      ? t('Crushed (< 35 chars)', 'Bị ép quá hẹp (< 35 ký tự)')
+      : estChars > 75
+        ? t('Too wide (> 75 chars)', 'Quá dài (> 75 ký tự)')
+        : t('Target 45–75 chars', 'Chuẩn 45–75 ký tự');
+
+    const elNut = $('#so-nut');
+    elNut.textContent = `${fmtNum(minTarget)} px`;
+    elNut.className = 'gia ' + (minTarget >= 44 ? 'tot' : 'loi');
+    $('#ghi-nut').textContent = minTarget >= 44
+      ? t('Meets 44 pt / CSS px HIG', 'Đạt chuẩn 44 pt / CSS px')
+      : t('Below 44 pt / CSS px target', 'Dưới mức 44 pt / CSS px');
+
+    const elCot = $('#so-cot');
+    elCot.textContent = t(`${renderedCols} col${renderedCols > 1 ? 's' : ''}`, `${renderedCols} cột`);
+    elCot.className = 'gia';
+    $('#ghi-cot').textContent = isFixed
+      ? t('Content-driven (auto-fit)', 'Tự ngắt theo nội dung')
+      : t('Fixed 3 x 220 px', 'Cứng 3 x 220 px');
+
+    // WCAG 1.4.10 Reflow checks horizontal page overflow only (not tap targets or measure)
+    const elWcag = $('#so-wcag');
+    const reflowPass = overflowPx === 0;
+    elWcag.textContent = reflowPass ? t('PASS', 'ĐẠT') : t('FAIL', 'CHƯA ĐẠT');
+    elWcag.className = 'gia ' + (reflowPass ? 'tot' : 'loi');
+    $('#ghi-wcag').textContent = vw <= 320
+      ? t('At 320 px target (400% zoom)', 'Mốc chuẩn 320 px (phóng 400%)')
+      : t(`Overflow at ${fmtNum(vw)} px (1.4.10 tests 320 px)`, `Tràn tại ${fmtNum(vw)} px (1.4.10 kiểm 320 px)`);
+  };
+
+  // Real DOM measurement grader at 320 px and 1024 px
+  const doThuThach = (g, f, n, tb) => {
+    const lab = $('#tt-do');
+    const countCols = (gridEl) => {
+      const items = [...gridEl.children];
+      const top0 = items[0] ? items[0].offsetTop : 0;
+      return items.filter((el) => Math.abs(el.offsetTop - top0) <= 4).length;
+    };
+
+    // 1. Measure card grid at 320 px and 1024 px
+    const colRule = g === 'autofit'
+      ? 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))'
+      : g === 'onecol' ? '1fr' : 'repeat(3, 280px)';
+    lab.innerHTML = `<div class="g-wrap" style="padding:16px;width:320px;box-sizing:border-box"><div class="g-grid" style="display:grid;gap:16px;grid-template-columns:${colRule}"><div style="padding:8px">A</div><div style="padding:8px">B</div><div style="padding:8px">C</div></div></div>`;
+    const gWrap = lab.querySelector('.g-wrap');
+    const gGrid = lab.querySelector('.g-grid');
+    const gOv320 = Math.max(0, Math.round(gWrap.scrollWidth - gWrap.clientWidth));
+    const gCols320 = countCols(gGrid);
+    gWrap.style.width = '1024px';
+    const gOv1024 = Math.max(0, Math.round(gWrap.scrollWidth - gWrap.clientWidth));
+    const gCols1024 = countCols(gGrid);
+
+    // 2. Measure flex child + 60-char URL at 320 px
+    const fWrapOv = f === 'hidebody' ? 'overflow-x:hidden;' : '';
+    const fMinW = f === 'minzero' ? 'min-width:0;' : 'min-width:auto;';
+    const fUrlWrap = f === 'minzero' ? 'overflow-wrap:anywhere;' : 'white-space:nowrap;';
+    lab.innerHTML = `<div class="f-wrap" style="width:320px;padding:16px;display:flex;gap:12px;box-sizing:border-box;${fWrapOv}"><div style="flex:0 0 80px">Meta</div><div style="flex:1;${fMinW}"><span style="font-family:monospace;font-size:12px;display:block;${fUrlWrap}">/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-2-mobile-first</span></div></div>`;
+    const fWrap = lab.querySelector('.f-wrap');
+    const fOv320 = Math.max(0, Math.round(fWrap.scrollWidth - fWrap.clientWidth));
+
+    // 3. Measure 6-link navigation at 320 px (overflow, min target height, reachable links)
+    let nOv320 = 0;
+    let nMinH = 0;
+    let nLinks = 0;
+    if (n === 'tinyrow') {
+      lab.innerHTML = `<div class="n-wrap" style="width:320px;padding:8px 16px;display:flex;align-items:center;gap:12px;box-sizing:border-box"><span>Logo</span><div style="display:flex;gap:12px">${['Overview','Courses','Invoices','Schedule','Notes','Settings'].map((x) => `<a style="min-width:74px;min-height:28px;display:inline-flex;align-items:center;white-space:nowrap">${x}</a>`).join('')}</div></div>`;
+      const nWrap = lab.querySelector('.n-wrap');
+      const items = [...nWrap.querySelectorAll('a')];
+      nOv320 = Math.max(0, Math.round(nWrap.scrollWidth - nWrap.clientWidth));
+      nMinH = Math.min(...items.map((a) => Math.round(a.offsetHeight)));
+      nLinks = items.length;
+    } else if (n === 'drawer44') {
+      lab.innerHTML = `<div class="n-wrap" style="width:320px;box-sizing:border-box"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:8px 16px"><span>Logo</span><button style="min-width:44px;min-height:44px;margin-left:auto">Menu</button><div style="display:flex;flex-direction:column;width:100%">${['Overview','Courses','Invoices','Schedule','Notes','Settings'].map((x) => `<a style="min-height:44px;display:flex;align-items:center">${x}</a>`).join('')}</div></div></div>`;
+      const nWrap = lab.querySelector('.n-wrap');
+      const targets = [...nWrap.querySelectorAll('button,a')];
+      nOv320 = Math.max(0, Math.round(nWrap.scrollWidth - nWrap.clientWidth));
+      nMinH = Math.min(...targets.map((el) => Math.round(el.offsetHeight)));
+      nLinks = nWrap.querySelectorAll('a').length;
+    } else {
+      lab.innerHTML = `<div class="n-wrap" style="width:320px;box-sizing:border-box"><div style="display:grid;grid-template-columns:repeat(4,1fr)">${['Overview','Courses','Invoices','Profile'].map((x) => `<button style="min-height:56px;border:0">${x}</button>`).join('')}</div></div>`;
+      const nWrap = lab.querySelector('.n-wrap');
+      const tabs = [...nWrap.querySelectorAll('button')];
+      nOv320 = Math.max(0, Math.round(nWrap.scrollWidth - nWrap.clientWidth));
+      nMinH = Math.min(...tabs.map((el) => Math.round(el.offsetHeight)));
+      nLinks = tabs.length;
+    }
+
+    // 4. Measure 5-column invoice table at 320 px (page overflow + reachable fields)
+    const cells = ['INV-2041', 'Minh Anh', 'UX/UI', 'Paid', '1.190.000'];
+    if (tb === 'raw') {
+      lab.innerHTML = `<div class="t-page" style="width:320px;padding:16px;box-sizing:border-box"><table style="min-width:640px;border-collapse:collapse"><tr>${cells.map((c) => `<td>${c}</td>`).join('')}</tr></table></div>`;
+    } else if (tb === 'hidecols') {
+      lab.innerHTML = `<div class="t-page" style="width:320px;padding:16px;box-sizing:border-box"><table style="width:100%;border-collapse:collapse"><tr>${cells.map((c, i) => `<td style="${i >= 3 ? 'display:none' : ''}">${c}</td>`).join('')}</tr></table></div>`;
+    } else if (tb === 'scrollsticky') {
+      lab.innerHTML = `<div class="t-page" style="width:320px;padding:16px;box-sizing:border-box"><div style="overflow-x:auto;max-width:100%"><table style="min-width:640px;border-collapse:collapse"><tr>${cells.map((c) => `<td>${c}</td>`).join('')}</tr></table></div></div>`;
+    } else {
+      lab.innerHTML = `<div class="t-page" style="width:320px;padding:16px;box-sizing:border-box"><table style="display:block;width:100%"><tbody style="display:block;width:100%"><tr style="display:block">${cells.map((c) => `<td style="display:flex;justify-content:space-between">${c}</td>`).join('')}</tr></tbody></table></div>`;
+    }
+    const tPage = lab.querySelector('.t-page');
+    const tOv320 = Math.max(0, Math.round(tPage.scrollWidth - tPage.clientWidth));
+    const tVisible = [...tPage.querySelectorAll('td')].filter((td) => td.offsetWidth > 0 && td.offsetHeight > 0).length;
+
+    lab.innerHTML = '';
+    return { gOv320, gCols320, gOv1024, gCols1024, fOv320, nOv320, nMinH, nLinks, tOv320, tVisible };
+  };
+
+  let daCham = false;
+  const chamBai = () => {
+    daCham = true;
+    const g = $('#tt-grid').value;
+    const f = $('#tt-flex').value;
+    const n = $('#tt-nav').value;
+    const tb = $('#tt-table').value;
+    const m = doThuThach(g, f, n, tb);
+
+    const checks = [
+      {
+        ok: m.gOv320 === 0 && m.gCols320 === 1 && m.gCols1024 >= 3 && m.gOv1024 === 0,
+        en: m.gOv320 === 0 && m.gCols1024 >= 3
+          ? `Measured: ${m.gCols320} col at 320 px (${m.gOv320} px overflow), ${m.gCols1024} cols at ${fmtNum(1024)} px.`
+          : m.gOv320 === 0
+            ? `Measured: ${m.gOv320} px overflow at 320 px, but still ${m.gCols1024} col at ${fmtNum(1024)} px (wastes desktop width).`
+            : `Measured: +${fmtNum(m.gOv320)} px overflow at 320 px (${m.gCols320} fixed columns).`,
+        vi: m.gOv320 === 0 && m.gCols1024 >= 3
+          ? `Đo thật: ${m.gCols320} cột ở 320 px (tràn ${m.gOv320} px), ${m.gCols1024} cột ở ${fmtNum(1024)} px.`
+          : m.gOv320 === 0
+            ? `Đo thật: tràn ${m.gOv320} px ở 320 px, nhưng ở ${fmtNum(1024)} px vẫn chỉ ${m.gCols1024} cột (lãng phí chiều ngang desktop).`
+            : `Đo thật: tràn +${fmtNum(m.gOv320)} px ở 320 px (cứng ${m.gCols320} cột).`
+      },
+      {
+        ok: f === 'minzero' && m.fOv320 === 0,
+        en: f === 'minzero' && m.fOv320 === 0
+          ? `Measured at 320 px: 0 px overflow — flex column shrinks and wraps the 60-char URL.`
+          : f === 'hidebody'
+            ? `Measured at 320 px: ${fmtNum(m.fOv320)} px of content clipped off-screen; overflow-x: hidden on a wrapper or on both html and body also breaks position: sticky.`
+            : `Measured at 320 px: +${fmtNum(m.fOv320)} px overflow — min-width: auto refuses to shrink below the unbroken URL.`,
+        vi: f === 'minzero' && m.fOv320 === 0
+          ? `Đo thật ở 320 px: tràn 0 px — cột flex co nhỏ và ngắt gọn URL 60 ký tự.`
+          : f === 'hidebody'
+            ? `Đo thật ở 320 px: cắt cụt ${fmtNum(m.fOv320)} px nội dung; đặt overflow-x: hidden trên phần tử bọc hoặc trên cả html lẫn body còn làm hỏng position: sticky.`
+            : `Đo thật ở 320 px: tràn +${fmtNum(m.fOv320)} px — min-width: auto không chịu co nhỏ hơn URL liền.`
+      },
+      {
+        ok: m.nOv320 === 0 && m.nMinH >= 44 && m.nLinks === 6,
+        en: m.nOv320 === 0 && m.nMinH >= 44 && m.nLinks === 6
+          ? `Measured at 320 px: 0 px overflow, ${m.nMinH} px min tap target, all ${m.nLinks}/6 links reachable.`
+          : m.nLinks < 6
+            ? `Measured at 320 px: 0 px overflow and ${m.nMinH} px tabs, but only ${m.nLinks}/6 links reachable (drops Schedule, Notes, Settings). For 6+ links use top bar + drawer, or turn tab 4 into a More menu.`
+            : `Measured at 320 px: +${fmtNum(m.nOv320)} px overflow and ${m.nMinH} px tall links (below 44 pt / CSS px).`,
+        vi: m.nOv320 === 0 && m.nMinH >= 44 && m.nLinks === 6
+          ? `Đo thật ở 320 px: tràn 0 px, vùng bấm nhỏ nhất ${m.nMinH} px, giữ đủ ${m.nLinks}/6 liên kết.`
+          : m.nLinks < 6
+            ? `Đo thật ở 320 px: tràn 0 px và tab cao ${m.nMinH} px, nhưng chỉ còn ${m.nLinks}/6 mục (mất Lịch học, Ghi chú, Cài đặt). Với 6+ mục hãy dùng thanh trên + ngăn kéo, hoặc đổi tab 4 thành mục Thêm.`
+            : `Đo thật ở 320 px: tràn +${fmtNum(m.nOv320)} px và link chỉ cao ${m.nMinH} px (dưới mức 44 pt / CSS px).`
+      },
+      {
+        ok: m.tOv320 === 0 && m.tVisible === 5,
+        en: m.tOv320 === 0 && m.tVisible === 5
+          ? `Measured at 320 px: 0 px page overflow and all ${m.tVisible}/5 invoice columns reachable.`
+          : m.tVisible < 5
+            ? `Measured at 320 px: 0 px overflow, but only ${m.tVisible}/5 columns visible — hiding Status & Amount deletes essential data.`
+            : `Measured at 320 px: +${fmtNum(m.tOv320)} px page overflow from the unwrapped 640 px table.`,
+        vi: m.tOv320 === 0 && m.tVisible === 5
+          ? `Đo thật ở 320 px: tràn toàn trang 0 px và đọc đủ ${m.tVisible}/5 cột hoá đơn.`
+          : m.tVisible < 5
+            ? `Đo thật ở 320 px: tràn 0 px, nhưng chỉ còn ${m.tVisible}/5 cột — ẩn Trạng thái & Số tiền làm mất dữ liệu cần dùng.`
+            : `Đo thật ở 320 px: bảng trần 640 px gây tràn toàn trang +${fmtNum(m.tOv320)} px.`
+      }
+    ];
+
+    const passed = checks.filter((c) => c.ok).length;
+    const box = $('#kq-thu-thach');
+    box.hidden = false;
+    const headClass = passed === 4 ? 'ket' : 'ket hong';
+    const headMsg = passed === 4
+      ? t(`4 / 4 passed: measured 0 px overflow at 320 px WCAG Reflow and balanced layout at ${fmtNum(1024)} px.`, `Đạt 4 / 4: đo thật tràn 0 px ở mốc 320 px WCAG Reflow và bố cục cân đối ở ${fmtNum(1024)} px.`)
+      : t(`${passed} / 4 passed: fix the remaining items below and check again.`, `Đạt ${passed} / 4: hãy sửa các mục chưa đạt bên dưới rồi chấm lại.`);
+
+    box.innerHTML = `<div class="${headClass}"><strong>${headMsg}</strong></div><ul class="ds-kiem">${
+      checks.map((c) => `<li><span class="nhan-kq ${c.ok ? 'tot' : 'loi'}">${c.ok ? t('PASS', 'ĐẠT') : t('FIX', 'SỬA')}</span><span>${t(c.en, c.vi)}</span></li>`).join('')
+    }</ul>`;
+  };
+
+  // Event bindings
+  $('#nut-hong').addEventListener('click', () => { state.mode = 'broken'; doVaVe(); });
+  $('#nut-sua').addEventListener('click', () => { state.mode = 'fixed'; doVaVe(); });
+  $('#thanh-rong').addEventListener('input', (e) => { state.vw = Number(e.target.value); doVaVe(); });
+  $$('.moc-nut').forEach((b) => b.addEventListener('click', () => { state.vw = Number(b.dataset.vw); doVaVe(); }));
+  $('#chon-nav').addEventListener('change', (e) => { state.nav = e.target.value; state.drawerOpen = false; state.moreOpen = false; doVaVe(); });
+  $('#chon-bang').addEventListener('change', (e) => { state.table = e.target.value; doVaVe(); });
+
+  $('#app-menu-btn').addEventListener('click', () => { state.drawerOpen = !state.drawerOpen; doVaVe(); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (state.drawerOpen) {
+        state.drawerOpen = false;
+        doVaVe();
+        $('#app-menu-btn').focus();
+      } else if (state.moreOpen) {
+        state.moreOpen = false;
+        doVaVe();
+        $('#app-more-btn').focus();
+      }
+    }
+  });
+  $$('#app-day button').forEach((b) => b.addEventListener('click', () => {
+    const tab = Number(b.dataset.tab);
+    if (tab === 3) {
+      state.moreOpen = !state.moreOpen;
+      doVaVe();
+      return;
+    }
+    state.moreOpen = false;
+    state.activeTab = tab;
+    $$('#app-day button').forEach((x) => x.removeAttribute('aria-current'));
+    b.setAttribute('aria-current', 'page');
+    doVaVe();
+  }));
+
+  $('#nut-cham').addEventListener('click', chamBai);
+  $('#nut-dat-lai').addEventListener('click', () => {
+    $('#tt-grid').value = 'fixed';
+    $('#tt-flex').value = 'auto';
+    $('#tt-nav').value = 'tinyrow';
+    $('#tt-table').value = 'raw';
+    daCham = false;
+    $('#kq-thu-thach').hidden = true;
+  });
+
+  addEventListener('resize', () => { doVaVe(); });
+
+  const khoiDong = () => {
+    capNhatSelect();
+    veBang();
+    doVaVe();
+    if (daCham) chamBai();
+  };
+
+  khiDoiTieng(khoiDong);
+  addEventListener('DOMContentLoaded', khoiDong);
+})();
+</script>
+</body></html>

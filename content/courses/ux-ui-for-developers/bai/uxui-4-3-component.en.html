@@ -1,0 +1,233 @@
+<span class="eyebrow">Chapter 4 · Lesson 4.3</span>
+<h2>Components, variants and properties</h2>
+<p class="lead">Build a reusable Figma button with 6 states, swap icons or content slots without detaching, curb variant explosion with Boolean, Text, and Instance swap, and map cleanly to React props.</p>
+
+<h3>The broken screen: 18 screens, 54 buttons</h3>
+<p>With Auto Layout (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-2-figma-co-ban">4.2</a>), copying a button feels fast. Two weeks later, 18 screens hold 54 drifting buttons: Screen 1's is 40px tall, Screen 7's shrinks to 30px on <code>#74b9a0</code> (white text 2.29:1, failing WCAG 1.4.3 AA 4.5:1), and Screen 14's is 32px with 12px radius.</p>
+<p>Fixing all 54 to 44px height and 8px radius takes 54 manual edits. Like <a href="/courses/react/learn?lessonSlug=rx-1-1-component">React 1.1</a> extracting <code>&lt;Button /&gt;</code> over repeated JSX, Figma uses components.</p>
+
+<h3>Main component, instance, and overrides</h3>
+<p>Picture a team kit. The master pattern sets cut and color, each jersey copies it, and names and numbers survive collar edits. A separate shirt drifts on the next update.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Main component</span><span class="lz-t">Definition</span><span class="lz-d">Source of truth like <code>function Button(props)</code>. Edits update its instances. In a Component Set, edit all variants or bind a shared variable.</span></div>
+<div class="lz-layer"><span class="lz-k">Instance</span><span class="lz-t">Call site</span><span class="lz-d">Live screen copy like <code>&lt;Button /&gt;</code>, inheriting layout and styles.</span></div>
+<div class="lz-layer"><span class="lz-k">Override</span><span class="lz-t">Local props</span><span class="lz-d">Label, icon, or variant kept when main updates.</span></div>
+<div class="lz-layer"><span class="lz-k">Detach instance</span><span class="lz-t">Copy-paste JSX</span><span class="lz-d">Cuts the link into a plain frame, blocking future updates.</span></div>
+</div>
+<p>Two habits: the <strong>rule of 2</strong> (2+ screens means a main component) and <strong>override content, not geometry</strong>.</p>
+
+<h3>A button with 6 real states (before and after)</h3>
+<p>A good button acts like a control key: clear at rest, shifted on hover, deeper on press, ringed on focus, dim when locked, and busy without resizing. Every interactive button needs <strong>6 states</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">3.3</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">7.2</a>):</p>
+<ul>
+<li><strong>default, hover, active:</strong> resting, hover, pressed. Normal text (under 24px or bold under 18.66px) needs at least <strong>4.5:1</strong> on its fill (WCAG 1.4.3 AA). Large text (24px+ or bold 18.66px+) needs <strong>3:1</strong>.</li>
+<li><strong>focus:</strong> a keyboard <code>:focus-visible</code> ring is <strong>3px</strong> solid, <strong>2px</strong> outside, at least <strong>3:1</strong> on the page (WCAG 1.4.11).</li>
+<li><strong>disabled and loading:</strong> WCAG 1.4.3 exempts inactive controls, yet readable muted text signals a lock. In <code>loading</code>, hide the label (<code>opacity: 0</code>) under a spinner to keep width and accessible name. Use <code>aria-busy="true"</code> and <code>aria-disabled="true"</code> over <code>disabled</code> to keep focus, and block clicks in JS.</li>
+</ul>
+<p>4px grid: <code>sm</code> <strong>36px</strong> (<strong>12px</strong> side pad), <code>md</code> <strong>44px</strong> (<strong>16px</strong> side pad, Apple HIG <strong>44pt</strong>, clears WCAG 2.2 SC 2.5.8 AA <strong>24x24px</strong>), <code>lg</code> <strong>52px</strong> (<strong>20px</strong> side pad). Icons <strong>16px</strong> or <strong>20px</strong>, <strong>8px</strong> gap. Compare ad-hoc CSS with an 18-pair contract (3 intents x 6 states, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">6.2</a>):</p>
+<pre><code class="language-css">/* BEFORE: ad-hoc copies (drifting heights, low contrast, no focus) */
+.btn-save {height:30px; padding:0 10px; background:#74b9a0; color:#fff; border:0; outline:none}
+.btn-delete {height:32px; padding:0 14px; background:#ef6c57; color:#fff; border:0; border-radius:12px}
+.btn-cancel {height:28px; padding:0 8px; background:#f7f6f2; color:#8a918d; border:1px solid #ddd}
+
+/* AFTER: 1 component + 3 intents x 6 states */
+.btn {position:relative; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; min-width:44px; padding:0 16px; border-radius:8px; font:600 16px/1.2 system-ui, sans-serif; border:1px solid var(--bd, transparent); background:var(--bg); color:var(--fg, #fff); cursor:pointer}
+.btn[data-size="sm"] {min-height:36px; padding:0 12px; font-size:14px}
+.btn[data-size="lg"] {min-height:52px; padding:0 20px}
+.btn[data-full="true"] {width:100%; justify-content:center}
+.btn[data-intent="primary"] {--bg:#0f6e56; --hv:#0b5845; --ac:#084234}
+.btn[data-intent="secondary"] {--bg:#fff; --hv:#eeede6; --ac:#e2e1d8; --fg:#1d2320; --bd:#6d7570; --bh:#59625d; --ba:#454d49}
+.btn[data-intent="danger"] {--bg:#a33b1f; --hv:#852f18; --ac:#692412}
+.btn:hover:not(:disabled), .btn[aria-busy="true"]:not(:disabled) {background:var(--hv); border-color:var(--bh, transparent)}
+.btn:active:not(:disabled, [aria-busy="true"]) {background:var(--ac); border-color:var(--ba, transparent)}
+.btn:focus-visible {outline:3px solid #0f6e56; outline-offset:2px}
+.btn:disabled {background:#e6e8e5; color:#59625d; border-color:transparent; cursor:not-allowed}
+.btn[aria-busy="true"] {cursor:progress}
+.btn-content {display:inline-flex; align-items:center; gap:8px}
+.btn[aria-busy="true"] .btn-content {opacity:0}
+.btn-spin {position:absolute; width:16px; height:16px; border:2px solid; border-top-color:transparent; border-radius:50%; animation:btn-spin .8s linear infinite}
+@keyframes btn-spin {to {transform:rotate(360deg)}}</code></pre>
+<p>Checks show all 3 ad-hoc buttons sit at 28–32px and fail 4.5:1. At md it is 44px tall; default, hover, active and loading text is 6.20:1+. Secondary border hits 4.74:1 on white, focus ring 5.74:1 on page. Full numbers sit in "Numbers for the curious".</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: designing only default state and killing focus rings.</strong> Spot it when a Component Set lacks <code>focus</code> or <code>disabled</code>, or CSS sets <code>outline: none</code> with no replacement. Add all 6 states first.</p></div>
+
+<h3>Variants vs Component Properties</h3>
+<p>Four terms: a <strong>variant</strong> is one version (<code>primary / md / hover</code>). An <strong>axis</strong> varies (<code>intent</code>, <code>size</code>, <code>state</code>). A <strong>Component Set</strong> groups variants by axis. A <strong>Component Property</strong> (Text, Boolean, Instance swap) edits text, toggles layers, or swaps icons without new variants.</p>
+<p>Like a bubble tea menu: a card per tea, size, and 8-topping combo fills the wall like stuffing Variants. Keep base drinks by tea and size (Variant), a topping toggle (Boolean), topping picker (Instance swap), and name (Text).</p>
+<p>Variant axes multiply: 3 intents, 3 sizes, and 6 states yield 54 variants. Adding 2 icon toggles, 8 icons, and <code>fullWidth</code> (Hug vs Fill) inflates that to 3,456. Keep 54 variants for styles, move icons to 2 Boolean and 2 Instance swap props, add 1 Text label, and set full width via <code>Fill container</code> per instance (Figma Booleans toggle layers, not width). That cuts variants 64x. Separately, radius edits on 18 screens drop from 54 to 1 by using instances linked to a Component Set or shared variable.</p>
+<table>
+<thead><tr><th>Figma property</th><th>Use when</th><th>Avoid when</th><th>React prop</th></tr></thead>
+<tbody>
+<tr><td><strong>Variant</strong></td><td>Styles change together (<code>intent</code>, <code>size</code>, <code>state</code>).</td><td>Toggling layers, text, or icons.</td><td><code>intent?: 'primary' | 'secondary' | 'danger'</code></td></tr>
+<tr><td><strong>Boolean</strong></td><td>Hiding or showing a layer (<code>showLeading</code>, <code>showTrailing</code>).</td><td>Swapping themes or width (<code>fullWidth</code>).</td><td><code>leadingIcon?: ReactNode</code> (merged)</td></tr>
+<tr><td><strong>Text</strong></td><td>Editing labels in the panel.</td><td>Multi-block layouts.</td><td><code>children: ReactNode</code></td></tr>
+<tr><td><strong>Instance swap</strong></td><td>Swapping a nested icon or slot.</td><td>Simple on/off without swapping.</td><td><code>leadingIcon?: ReactNode</code></td></tr>
+<tr><td><strong>Nested properties</strong></td><td>Surfacing child props (SearchBar).</td><td>Deeper than 2 levels.</td><td>Forwarded props</td></tr>
+</tbody>
+</table>
+<p>Two Instance swap tips: wrap icons in <strong>20x20px</strong> frames with vector layers named <code>Vector</code> to keep color overrides. Like a photo frame with a removable back, give Cards or Dialogs a <code>Slot / Content</code> using Instance swap, like React <code>children</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: detaching an instance to edit text or add content.</strong> Spot it when the purple diamond becomes a plain frame (<code>#</code>) and main edits stop syncing. Use Text, Boolean + Instance swap, or Slot.</p></div>
+
+<h3>Mapping Figma properties to React props</h3>
+<p>Design and code align when sharing drawer labels. Match Figma axes to TypeScript props where they correspond (<a href="/courses/react/learn?lessonSlug=rx-1-2-props">React 1.2</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-2-dung-lai">11.2</a>) and agree on 4 exceptions. There is no <code>state</code> prop because CSS handles <code>hover</code>, <code>active</code>, and <code>focus</code>, leaving only <code>disabled</code> and <code>loading</code>. <code>label</code> maps to <code>children</code>. Each icon toggle/swap pair merges into <code>leadingIcon</code> or <code>trailingIcon</code>. <code>fullWidth</code> is code-only while Figma uses <code>Fill container</code>:</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Variants</span><span class="lz-d"><code>intent</code>, <code>size</code>, <code>state</code>.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Properties</span><span class="lz-d">Text, Boolean, Instance swap.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">React props</span><span class="lz-d">Unions and <code>ReactNode</code>.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Declarative CSS</span><span class="lz-d">Data-attrs or CVA (<a href="/courses/tailwind-css/learn?lessonSlug=tw-4-4-bien-the-cva">Tailwind CSS 4.4</a>).</span></div>
+</div>
+<pre><code class="language-tsx">export interface ButtonProps extends React.ButtonHTMLAttributes&lt;HTMLButtonElement&gt; {
+  intent?: 'primary' | 'secondary' | 'danger';
+  size?: 'sm' | 'md' | 'lg';
+  leadingIcon?: React.ReactNode; // showLeading+leadingIcon
+  trailingIcon?: React.ReactNode; // showTrailing+trailingIcon
+  fullWidth?: boolean; // Figma: Fill container
+  loading?: boolean;
+  children: React.ReactNode; // Figma label (Text)
+}
+export function Button({ intent = 'primary', size = 'md', leadingIcon, trailingIcon, fullWidth, loading, disabled, className, onClick, children, ...rest }: ButtonProps) {
+  return (
+    &lt;button type="button" className={className ? `btn ${className}` : 'btn'} data-intent={intent} data-size={size} data-full={fullWidth ? 'true' : undefined} disabled={disabled} aria-busy={loading || undefined} aria-disabled={loading || undefined} onClick={(e) =&gt; { if (loading) { e.preventDefault(); return; } onClick?.(e); }} {...rest}&gt;
+      &lt;span className="btn-content"&gt;{leadingIcon &amp;&amp; &lt;span aria-hidden="true"&gt;{leadingIcon}&lt;/span&gt;}&lt;span&gt;{children}&lt;/span&gt;{trailingIcon &amp;&amp; &lt;span aria-hidden="true"&gt;{trailingIcon}&lt;/span&gt;}&lt;/span&gt;
+      {loading &amp;&amp; &lt;span className="btn-spin" aria-hidden="true" /&gt;}
+    &lt;/button&gt;
+  );
+}</code></pre>
+<p>This contract covers 54 variants and 6 states. All 5 Figma properties plus <code>Fill container</code> map to <code>ButtonProps</code>. <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-4-prototype">4.4</a> builds prototypes, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-4-thu-vien">6.4</a> builds a library.</p>
+
+<h3>Try it live: Component, Variant and Property Studio</h3>
+<div class="link-card codelab">
+<span class="lc-ico">🎛️</span>
+<span class="lc-body">
+<a class="lc-title" href="/tai-lieu/uxui/uxui-4-3-component.html?lang=en">Open simulation: Component, Variant &amp; Property Studio</a>
+<span class="lc-sub">Compare detached copies vs linked instances, live contrast and variants, then try the challenge.</span>
+<ul>
+<li>Toggle <em>Broken</em> vs <em>Fixed</em>, edit radius, compare 0/3 vs 3/3 sync and 2.29:1 vs 6.20:1.</li>
+<li>Switch <em>Variants + Properties</em> (54) to <em>All as Variants</em> (3,456).</li>
+<li>Cycle all 6 states and icons while checking live React JSX.</li>
+<li>Classify all 6 attributes and pick an md height of at least 44px until the grader prints 7/7.</li>
+</ul>
+</span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (30 min): build a 6-state Button in Figma and verify in DevTools</strong></p>
+<p>You will build a 6-state Button Component Set in Figma that syncs radius edits, plus <code>button-lab.html</code> showing a focus ring on <code>Tab</code>.</p>
+<ol>
+<li>Create 4 icon Components (<code>Icon/Plus</code>, <code>Icon/Check</code>, <code>Icon/Trash</code>, <code>Icon/ArrowRight</code>) in matching square frames with identical vector names to keep colors.</li>
+<li>Build an <code>md</code> Auto Layout frame with <code>Icon/Check</code>, text, and <code>Icon/ArrowRight</code> inside, then make it a Component. Bind Text (<code>label</code>) and 2 Boolean + Instance swap pairs (<code>showLeading</code>/<code>leadingIcon</code>, <code>showTrailing</code>/<code>trailingIcon</code>).</li>
+<li>Expand into a Component Set covering every <code>intent</code> and <code>state</code> at <code>md</code>, taking colors from the "AFTER" CSS above.</li>
+<li>Place 3 instances with overrides, then edit radius across the Component Set (or shared variable) to verify sync.</li>
+<li>Save the starter as <code>button-lab.html</code>, paste AFTER base and color rules, fill <code>___</code>, test <code>Tab</code>, and run Console.</li>
+</ol>
+<pre><code class="language-html">&lt;!doctype html&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;
+/* Paste AFTER base + color rules, fill blanks */
+.btn{min-height:___;padding:0 ___;gap:___;border-radius:___}
+.btn:focus-visible{outline:___ solid #0f6e56;outline-offset:___}
+.btn[aria-busy="true"] .btn-content{opacity:___}
+&lt;/style&gt;
+&lt;button class="btn" data-intent="___"&gt;&lt;span class="btn-content"&gt;Save changes&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn" data-intent="___"&gt;Cancel&lt;/button&gt;
+&lt;button class="btn" data-intent="___"&gt;Delete&lt;/button&gt;</code></pre>
+<pre><code class="language-js">[...document.querySelectorAll('.btn')].map((b) =&gt; ({ text: b.textContent.trim(), h: Math.round(b.getBoundingClientRect().height), ok44: b.getBoundingClientRect().height &gt;= 44 }));</code></pre>
+<p><strong>Done when:</strong> Figma has 18 <code>md</code> variants and Component Set radius edits sync all 3 instances while keeping overrides. Console prints <code>ok44: true</code> for all 3, <code>Tab</code> shows a 3px ring, DevTools passes AA text (4.5:1), and a two-color contrast checker passes secondary border and focus ring at 3:1+ on their background.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>What tells Figma to keep color overrides when swapping icons? If you edit radius on one variant, do instances of other variants update? Which CSS property hides text visually while holding width during loading?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Wrap 4 icons in matching square frames with identical vector names. Put icons and text in Auto Layout before making the Component. Edit Component Set radius across all variants or a shared variable. In HTML, use touch sizing, offset the focus ring, hide the loading label via transparency, and set 3 intents on <code>data-intent</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>In Figma: <code>20x20px</code> icon frames, vector <code>Vector</code>. <code>md</code> height <code>44px</code>, side pad <code>16px</code>, gap <code>8px</code>, radius <code>8px</code>. Combine 3 <code>intent</code> and 6 <code>state</code> for 18 variants, select all 18 to set radius <code>12px</code>. In HTML: paste AFTER base and color rules, fill <code>44px</code>, <code>16px</code>, <code>8px</code>, <code>8px</code>, <code>3px</code>, <code>2px</code>, <code>0</code>, and <code>primary</code>, <code>secondary</code>, <code>danger</code>.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><pre><code class="language-html">&lt;!doctype html&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;
+body{background:#f7f6f2;font:16px system-ui;padding:24px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:8px;font:600 16px/1.2 system-ui;border:1px solid var(--bd,#0000);background:var(--bg);color:var(--fg,#fff);cursor:pointer}
+.btn:hover:not(:disabled),.btn[aria-busy="true"]:not(:disabled){background:var(--hv);border-color:var(--bh,#0000)}
+.btn:active:not(:disabled,[aria-busy="true"]){background:var(--ac);border-color:var(--ba,#0000)}
+.btn[data-intent="primary"]{--bg:#0f6e56;--hv:#0b5845;--ac:#084234}
+.btn[data-intent="secondary"]{--bg:#fff;--hv:#eeede6;--ac:#e2e1d8;--fg:#1d2320;--bd:#6d7570;--bh:#59625d;--ba:#454d49}
+.btn[data-intent="danger"]{--bg:#a33b1f;--hv:#852f18;--ac:#692412}
+.btn:focus-visible{outline:3px solid #0f6e56;outline-offset:2px}
+.btn:disabled{background:#e6e8e5;color:#59625d;border-color:#0000;cursor:not-allowed}
+.btn[aria-busy="true"]{cursor:progress}
+.btn[aria-busy="true"] .btn-content{opacity:0}
+.btn-spin{display:none;position:absolute;width:16px;height:16px;border:2px solid;border-top-color:#0000;border-radius:50%;animation:s .8s linear infinite}
+.btn[aria-busy="true"] .btn-spin{display:block}
+@keyframes s{to{transform:rotate(360deg)}}
+&lt;/style&gt;
+&lt;button class="btn" id="sv" data-intent="primary"&gt;&lt;span class="btn-content"&gt;Save changes&lt;/span&gt;&lt;span class="btn-spin" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn" id="cn" data-intent="secondary"&gt;Cancel&lt;/button&gt;
+&lt;button class="btn" id="dl" data-intent="danger"&gt;Delete&lt;/button&gt;
+&lt;p id="msg" role="status"&gt;&lt;/p&gt;
+&lt;script&gt;
+let t;const $=s=&gt;document.querySelector(s),m=$('#msg'),s=$('#sv');
+const busy=v=&gt;['aria-busy','aria-disabled'].forEach(a=&gt;v?s.setAttribute(a,'true'):s.removeAttribute(a));
+s.onclick=()=&gt;{if(s.getAttribute('aria-busy'))return;busy(1);m.textContent='Saving...';t=setTimeout(()=&gt;{busy(0);m.textContent='Saved.';},1200)};
+$('#cn').onclick=()=&gt;{clearTimeout(t);busy(0);m.textContent='Cancelled.'};
+$('#dl').onclick=()=&gt;m.textContent='Deleted.';
+&lt;/script&gt;</code></pre><p>Click Save changes to watch loading hold width, Cancel to abort, Delete to update the status line.</p></details>
+<p><strong>Now break it on purpose:</strong> in the worked <code>button-lab.html</code> above, change <code>opacity: 0</code> in <code>.btn[aria-busy="true"] .btn-content</code> to <code>display: none</code> and click Save changes. It shrinks to <code>min-width: 44px</code>, pulling Cancel and Delete left, then snaps back after 1.2s. Restore <code>opacity: 0</code>.</p>
+
+<details><summary>Numbers for the curious</summary>
+<p>WCAG contrast and heights before vs after:</p>
+<div class="out">Before ad-hoc primary         2.29:1 (min 4.5) fail, 30px small
+Before ad-hoc danger          3.02:1 (min 4.5) fail, 32px small
+Before ad-hoc secondary       2.98:1 (min 4.5) fail, 28px small
+After  primary / default      6.20:1 (min 4.5) pass, 44px ok
+After  primary / hover+load   8.41:1 (min 4.5) pass, 44px ok
+After  primary / active      11.42:1 (min 4.5) pass, 44px ok
+After  secondary / default   15.99:1 (min 4.5) pass, 44px ok
+After  secondary / hover+load 13.62:1 (min 4.5) pass, 44px ok
+After  secondary / active    12.18:1 (min 4.5) pass, 44px ok
+After  secondary / border     4.74:1 (min 3.0) pass, 44px ok
+After  danger / default       6.56:1 (min 4.5) pass, 44px ok
+After  danger / hover+load    8.69:1 (min 4.5) pass, 44px ok
+After  danger / active       11.28:1 (min 4.5) pass, 44px ok
+After  focus ring / page      5.74:1 (min 3.0) pass, 44px ok</div>
+<p>Variant counts and edit cost across 18 screens:</p>
+<div class="out">All axes as Variants: 3,456 variants (3 x 3 x 6 x 2 x 2 x 8 x 2)
+Variants + Properties: 54 variants (3 x 3 x 6) + 2 Boolean + 2 Instance swap + 1 Text
+Full width in Figma: Auto Layout Fill container per instance (0 extra variants)
+Variant reduction: 64x fewer variants to maintain
+Radius edit on 18 screens: 54 manual edits (detached) vs 1 edit (Component Set or variable)</div>
+<p>Figma-to-React contract audit:</p>
+<div class="out">Component: Button
+Variant matrix: 3 intents x 3 sizes x 6 states = 54
+Missing required states: none (6/6 covered)
+Exposed properties (5):
+- label (Text): maps to children: ReactNode
+- showLeading (Boolean): maps to leadingIcon?: ReactNode
+- leadingIcon (Instance swap): merged into leadingIcon
+- showTrailing (Boolean): maps to trailingIcon?: ReactNode
+- trailingIcon (Instance swap): merged into trailingIcon
+Instance layout: Fill container (Auto Layout resizing) maps to fullWidth?: boolean</div>
+</details>
+
+<h3>On-the-job Q&amp;A</h3>
+<p><strong>Q1 (Review): "Why not put icon toggles and icons in Variants?"</strong><br>
+<em>Answer:</em> "Variants multiply: adding icon toggles, 8 icons, and <code>fullWidth</code> turns 54 variants into 3,456. Boolean plus Instance swap keeps 54 and maps to <code>leadingIcon</code> and <code>trailingIcon</code> in React."</p>
+<p><strong>Q2 (Interview): "A teammate detached Card for a chart. How do you fix it?"</strong><br>
+<em>Answer:</em> "Add a placeholder in Card exposed via Instance swap, like React <code>children</code>, so the shell stays linked."</p>
+<p><strong>Workplace English:</strong> <em>"Could we expose the leading icon as a Boolean plus Instance swap property instead of adding variants, so it maps cleanly to our React ButtonProps?"</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">main component</span><span class="v">Master definition. Edits propagate to linked instances.</span></div>
+<div class="kv"><span class="k">instance</span><span class="v">Live copy on a screen, like a React call site.</span></div>
+<div class="kv"><span class="k">override</span><span class="v">Local text, icon, or variant kept across main edits.</span></div>
+<div class="kv"><span class="k">detach instance</span><span class="v">Breaking the link permanently into a plain frame.</span></div>
+<div class="kv"><span class="k">variant / component set</span><span class="v">Component version and set grouped by axes (intent, size, state).</span></div>
+<div class="kv"><span class="k">instance swap</span><span class="v">Swapping a nested icon or slot without detaching.</span></div>
+<div class="kv"><span class="k">slot pattern</span><span class="v">Swappable placeholder in Card/Modal like React children.</span></div>
+</div>
+
+<h3>📌 Summary and sources</h3>
+<ul>
+<li>Rule of 2: any piece on 2+ screens belongs in a Main Component.</li>
+<li>Ship 6 states: 44px md height, 4.5:1 normal text (3:1 large), 3px focus ring at 3:1 on page.</li>
+<li>Use Variants for multi-style shifts, Boolean/Text/Instance swap for the rest (54 vs 3,456), and Fill container for fullWidth.</li>
+<li>Wrap icons in 20x20px frames with vector layers named Vector, and use Slots instead of detaching.</li>
+<li>Match Figma axes to React props where they correspond, and agree on exceptions (state, label, icons, fullWidth).</li>
+</ul>
+<ul>
+<li><strong>Figma Help Center</strong> (<code>help.figma.com</code>): Components, variants, component properties.</li>
+<li><strong>W3C WCAG 2.2</strong> (<code>w3.org</code>): SC 1.4.3, SC 1.4.11, SC 2.5.8.</li>
+<li><strong>MDN</strong> (<code>developer.mozilla.org</code>), <strong>Material 3</strong> (<code>m3.material.io</code>), <strong>Apple HIG</strong> (<code>developer.apple.com</code>), <strong>React</strong> (<code>react.dev</code>).</li>
+</ul>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-2-figma-co-ban"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Lesson 4.2: Figma essentials</span><span class="lc-sub">Frames, Auto Layout, and constraints</span></span><span class="lc-cta">Open</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-4-prototype"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Lesson 4.4: Interactive prototypes</span><span class="lc-sub">Wiring component variants for testing</span></span><span class="lc-cta">Open</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/tailwind-css/learn?lessonSlug=tw-4-4-bien-the-cva"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Tailwind CSS 4.4: Variants with CVA</span><span class="lc-sub">Declarative variant maps in TypeScript</span></span><span class="lc-cta">Open</span></a>

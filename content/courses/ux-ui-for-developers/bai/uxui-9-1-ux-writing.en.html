@@ -1,0 +1,232 @@
+<span class="eyebrow">Chapter 9 · Lesson 9.1</span>
+<h2>UX writing in Vietnamese: clear, short, human</h2>
+<p class="lead">After this lesson you can turn vague buttons into verb-first labels, lock a Vietnamese app to one pronoun pair, remove backend jargon, and keep Vietnamese and English aligned without meaning drift or broken layouts. Clean spacing still fails when words make users guess.</p>
+
+<h3>A dialog that makes you stop and guess</h3>
+<p>Picture a React student project. You edit a profile, press Back by mistake, and a modal asks: "Are you sure you want to cancel cancelling your edit?" Below sit <code>OK</code> and <code>Cancel</code>. Next screen, the header calls you <code>Quý khách</code>, the hint calls you <code>bạn</code>, and a failed request shows <code>Error 403: Session token null</code>.</p>
+<p>Nothing in CSS is broken, yet users stall because they have to decode the system model. <strong>UX writing</strong> solves this through <strong>microcopy</strong> on buttons, headings, helpers, tabs, and dialogs. Microcopy works like signposts in a building: hallways may be wide, yet if a door says "Confirm" instead of "Parking exit", visitors still stop and guess.</p>
+
+<h3>Step 1: put a specific verb on every button</h3>
+<p>Users skim rather than read every word, so each button must stand on its own. Generic labels like <code>OK</code>, <code>Yes</code>, <code>Confirm</code>, or <code>Submit</code> force a re-read of the dialog. Buttons act like labels on a home breaker panel: a switch marked "Turn on" makes you hesitate, while "Turn on kitchen lights" names action and target before you click.</p>
+<ul>
+  <li><strong>Short enough to scan:</strong> aim for 1 to 3 words in English. Keep Vietnamese within 2 to 4 space-separated syllables (<code>tiếng</code>). Familiar single-word actions work when context is obvious (<code>Save</code> / <code>Lưu</code>, <code>Close</code> / <code>Đóng</code>), while labels needing clarity like <code>Huỷ đăng ký nhận tin</code> may run longer if they do not clip.</li>
+  <li><strong>Verb + Object:</strong> write <code>Save profile</code> (<code>Lưu hồ sơ</code>) instead of <code>Submit</code> (<code>Gửi</code>), and write <code>Discard draft</code> (<code>Bỏ bản nháp</code>) instead of <code>OK</code> (<code>Đồng ý</code>). Omit the object only on familiar actions when context is clear, like <code>Close</code> (<code>Đóng</code>) on a read-only dialog or <code>Save</code> (<code>Lưu</code>) at the end of a form.</li>
+  <li><strong>Roughly 20 characters or fewer on primary labels:</strong> as a rule of thumb, this keeps side-by-side buttons comfortable on narrow phone screens.</li>
+</ul>
+<p>Pair descriptive verbs with flexible CSS so Vietnamese labels never clip and targets stay at least 44px tall:</p>
+<pre><code class="language-css">/* Before: fixed width clips real verbs */
+.btn-bad { width: 96px; height: 36px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* After: 44px target, flexible width, clean wrap on narrow screens */
+.btn-good { min-height: 44px; padding: 10px 16px; white-space: normal; line-height: 1.3; }</code></pre>
+<p><strong>Now break it on purpose:</strong> change <code>.btn-good</code> to <code>width: 96px</code>, <code>white-space: nowrap</code>, <code>overflow: hidden</code>, and <code>text-overflow: ellipsis</code> with <code>Thanh toán gói Pro</code>. Text longer than the space left inside the 96px button after padding (about 64px) clips into an ellipsis despite tight copy. Or switch the simulator language to Vietnamese (or open it with <code>?lang=vi</code>), pick <strong>Rewritten copy</strong> on <strong>Checkout</strong>, then <strong>Fixed 112px buttons</strong>. When done, remove <code>width: 96px</code> and clipping rules, then restore <code>white-space: normal</code>.</p>
+<p>Across five common actions, descriptive verbs dropped generic labels from 5/5 to 0/5. All five new labels stay at most 3 EN words or 3 VI syllables. For links, naming the destination instead of <code>Click here</code> helps meet WCAG 2.2 criterion 2.4.4 (Link Purpose (In Context), Level A; see <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-3-ban-phim-screen-reader">Lesson 7.3</a>). Audit a screen in four steps:</p>
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Name the action</span><span class="lz-d"><code>Verb + Object</code> in 1 to 3 EN words or 2 to 4 VI syllables.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Lock one voice</span><span class="lz-d">Keep one Vietnamese pronoun pair app-wide.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Cut tech jargon</span><span class="lz-d">Replace HTTP codes and DB nouns with user outcomes.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Check both locales</span><span class="lz-d">Verify meaning parity and expansion at 390px.</span></div>
+</div>
+
+<h3>Step 2: pick one voice and one pronoun pair</h3>
+<p><strong>Voice</strong> is your product's steady personality, while <strong>tone</strong> shifts with the moment. Just as a close friend keeps one character whether celebrating or reporting a flat tire, your product keeps one voice and shifts tone from upbeat on success to calm during errors.</p>
+<p>English uses <code>you</code> everywhere, while Vietnamese pronouns encode social distance. Lock <strong>1 user pronoun and 1 product pronoun</strong> app-wide in a five-line copy guide: user pronoun, product pronoun, overall voice, error tone, and banned pronouns and jargon.</p>
+<table>
+  <thead>
+    <tr><th>Pronoun pair (VI)</th><th>Voice</th><th>Best fit</th><th>Avoid when</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>bạn</code> / <code>mình</code></td><td>Warm, peer-to-peer</td><td>Learning apps, student tools</td><td>Banking, legal, billing</td></tr>
+    <tr><td><code>bạn</code> / <code>chúng tôi</code></td><td>Polite, direct</td><td>SaaS, e-commerce, work apps</td><td>Casual peer communities</td></tr>
+    <tr><td><code>quý khách</code> / <code>chúng tôi</code></td><td>Formal service</td><td>Banks, insurance, gov portals</td><td>Everyday dev or student apps</td></tr>
+    <tr><td><code>bạn</code> / omitted self</td><td>Concise action UI</td><td>Buttons, tabs, tooltips</td><td>Warm onboarding flows</td></tr>
+  </tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Trap: pronoun drift across teammates and AI drafts.</strong> One screen says <code>Quý khách</code>, an AI modal says <code>Người dùng</code>, and a toast says <code>Bạn</code>. Search your locale JSON for banned pronouns, then lock one pair with a lint script.</p></div>
+
+<h3>Step 3: translate system language into user language</h3>
+<p>Words like <code>entity</code>, <code>record</code>, <code>null</code>, <code>sync</code>, <code>validate</code>, <code>token</code>, and code <code>403</code> belong in server logs, not on screens. Think of a mechanic logging sensor codes in the shop sheet while telling the owner plainly that the battery is weak and needs a charge. Speaking the user's language is Nielsen's heuristic #2 (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-2-heuristics">Lesson 1.2</a>).</p>
+<p>Target <strong>0 raw HTTP codes or database nouns</strong> in normal copy. Keep helper sentences under <strong>15 to 20 words</strong>, while full error flows and empty states live in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi">Lesson 9.2</a>.</p>
+<pre><code class="language-js">const USER_PRONOUNS = ['quý khách', 'anh/chị', 'người dùng', 'bạn'];
+const SELF_PRONOUNS = ['chúng tôi', 'hệ thống', 'mình'];
+const JARGON_PATTERNS = [
+  /\b(?:lỗi|error|http)\s*(?:4\d\d|5\d\d)\b/gi,
+  /\b(?:ERR_[A-Z0-9_]+|[A-Z]{2,}_[A-Z0-9_]+)\b/g,
+  /\b(?:tokens?|sessions?|null|entit(?:y|ies)|records?|sync|validate|databases?|endpoints?)\b/gi,
+];
+
+function lintCopy(messages) {
+  const raw = messages.join(' ').normalize('NFC');
+  const lower = raw.toLowerCase();
+  const userPronouns = USER_PRONOUNS.filter((p) =&gt; lower.includes(p));
+  const selfPronouns = SELF_PRONOUNS.filter((p) =&gt; lower.includes(p));
+  const jargon = [...new Set(JARGON_PATTERNS.flatMap((re) =&gt;
+    [...raw.matchAll(re)].map((m) =&gt; (re.flags.includes('i') ? m[0].toLowerCase() : m[0]))
+  ))];
+  const avgTokens = messages.length
+    ? (messages.reduce((s, m) =&gt; s + m.trim().split(/\s+/).filter(Boolean).length, 0) / messages.length).toFixed(1)
+    : '0.0';
+  return { userPronouns, selfPronouns, jargon, avgTokens };
+}</code></pre>
+<p>Running <code>lintCopy</code> on four Vietnamese sample messages caught 4 user pronouns, 2 self pronouns, and 10 jargon terms. After rewriting, it found 1 pair (<code>bạn</code> and <code>mình</code>) and 0 jargon, while average length shrank from 12.0 to 11.5 tokens per message.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: printing <code>err.message</code> or backend enums straight to the UI.</strong> Users end up seeing <code>ERR_INVALID_JWT</code> or <code>PENDING_SYNC</code>. Spot it with DevTools Offline mode and a mock server or MSW returning HTTP 403 or 500. Fix it by mapping API error codes to curated strings with one calm fallback.</p></div>
+
+<h3>Step 4: write bilingual Vietnamese and English without meaning drift</h3>
+<p>Bilingual apps break in two ways. <strong>Meaning drift</strong> happens when literal translation changes the promised outcome, like translating a "15-minute drop-off" sign as "Overnight parking". <strong>Text expansion</strong> happens when Vietnamese overflows English-sized boxes, like packing winter coats into a suitcase sized for summer t-shirts. Separate high-risk pairs by real action:</p>
+<table>
+  <thead>
+    <tr><th>English pair</th><th>Real difference</th><th>Clear Vietnamese pair</th><th>Drift to avoid</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>Remove</code> vs <code>Delete</code></td><td>Unlink vs destroy forever</td><td><code>Gỡ khỏi nhóm</code> vs <code>Xoá vĩnh viễn</code></td><td>Using <code>Xoá</code> for both</td></tr>
+    <tr><td><code>Cancel</code> vs <code>Close</code></td><td>Abort task vs dismiss view</td><td><code>Huỷ thao tác</code> vs <code>Đóng</code></td><td>Using <code>Huỷ</code> on read-only modals</td></tr>
+    <tr><td><code>Sign in</code> vs <code>Sign up</code></td><td>Existing vs new account</td><td><code>Đăng nhập</code> vs <code>Đăng ký</code></td><td>Mixing <code>Log in</code> / <code>Sign in</code></td></tr>
+    <tr><td><code>Save</code> vs <code>Apply</code></td><td>Persist vs filter temporarily</td><td><code>Lưu</code> vs <code>Áp dụng</code></td><td>Using <code>Lưu</code> on a search filter</td></tr>
+  </tbody>
+</table>
+<p>Pair flexible rows with diacritic-safe line height (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">Lesson 5.1</a>) and <code>Intl</code> formatting (<a href="/courses/react/learn?lessonSlug=rx-13-4-bao-mat-i18n">React 13.4</a>):</p>
+<pre><code class="language-css">.action-row { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.action-row button { flex: 0 1 auto; min-height: 44px; padding: 10px 16px; line-height: 1.35; }</code></pre>
+<p>Measuring eight labels with <code>Intl.Segmenter</code> by <strong>grapheme</strong> (each visible character, including Vietnamese diacritics), total length grew from 67 to 81 graphemes (+20.9% in Vietnamese). <code>Save</code> shrank 25% to <code>Lưu</code>, <code>Edit</code> jumped +125% to <code>Chỉnh sửa</code>, and <code>Unsubscribe</code> rose +82% to <code>Huỷ đăng ký nhận tin</code>. <code>Intl.NumberFormat</code> and <code>Intl.DateTimeFormat</code> also swap number separators and date formats between <code>en-US</code> and <code>vi-VN</code>. Always test the longer locale at 390px width.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: concatenating translated fragments in JS.</strong> Code like <code>t('delete') + ' ' + n + ' ' + t('file')</code> scrambles word order across languages. Scan for <code>+</code> between <code>t()</code> calls, then use full templates with <code>Intl.PluralRules</code> or ICU plural syntax like <code>"{count, plural, one {Delete # file} other {Delete # files}}"</code> (Vietnamese needs one form, <code>"Xoá {count} tệp"</code>) and format numbers with <code>Intl.NumberFormat</code>.</p></div>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-9-1-ux-writing.html?lang=en" target="_blank" rel="noopener">Interactive simulator: Vietnamese and bilingual UX writing studio</a></span>
+    <span class="lc-sub">Compare broken vs rewritten copy, drag container width, and test your own buttons live.</span>
+    <ul>
+      <li>Flip <strong>Broken copy</strong> vs <strong>Rewritten copy</strong> across three scenarios to watch error counts drop.</li>
+      <li>Try <strong>Side-by-side EN + VI</strong> or <strong>Fixed 112px buttons</strong> at <strong>300px</strong> width to see expansion and clipping.</li>
+      <li>Test <code>OK</code> / <code>Xác nhận</code> in the custom button box, rewrite them, then beat the 4-question challenge.</li>
+    </ul>
+  </span>
+</div>
+
+<div class="callout ok">
+  <p><strong>🧪 Practice lab (30 minutes): audit and rewrite one screen</strong></p>
+  <p>By the end of this lab, you will have a cleaned bilingual copy file for one real screen, a checker reporting zero errors, and unclipped phone buttons.</p>
+  <ol>
+    <li>Collect every button label and screen message (headings, helpers, status lines) from one screen into <code>copy-audit.json</code>. Split it into <code>en</code> and <code>vi</code> branches, each holding <code>buttons</code> and <code>messages</code> arrays.</li>
+    <li>Create <code>audit-copy.mjs</code> from the skeleton below, fill the three <code>___</code> blanks with generic labels, Vietnamese user pronouns, and jargon regex patterns, then run <code>node audit-copy.mjs</code>:
+<pre><code class="language-js">import fs from 'node:fs';
+const GENERIC = new Set([___]);
+const USER_PRONOUNS = [___];
+const JARGON = [___];
+const data = JSON.parse(fs.readFileSync('copy-audit.json', 'utf8'));
+for (const lang of ['en', 'vi']) {
+  const { buttons = [], messages = [] } = data[lang] ?? {};
+  const generic = buttons.filter((b) =&gt; GENERIC.has(b.trim().normalize('NFC').toLowerCase()));
+  const raw = [...buttons, ...messages].join(' ').normalize('NFC');
+  const pronouns = lang === 'vi' ? USER_PRONOUNS.filter((p) =&gt; raw.toLowerCase().includes(p)) : [];
+  const jargon = [...new Set(JARGON.flatMap((re) =&gt; [...raw.matchAll(re)].map((m) =&gt; (re.flags.includes('i') ? m[0].toLowerCase() : m[0]))))];
+  console.log(lang.toUpperCase(), { generic: generic.length, pronouns: pronouns.length, jargon: jargon.length, details: { generic, pronouns, jargon } });
+}</code></pre></li>
+    <li>Rewrite flagged strings with <code>Verb + Object</code>, lock one Vietnamese pronoun pair, remove backend words, and check bilingual pairs. Re-run <code>node audit-copy.mjs</code> to verify.</li>
+    <li>Open DevTools at a 390px phone width, test both locales, and paste this snippet into Console to measure overflow, button heights, and clipping:
+<pre><code class="language-js">console.log({ fitsWidth: document.documentElement.scrollWidth &lt;= document.documentElement.clientWidth,
+  heights: [...document.querySelectorAll('button')].map((b) =&gt; Math.round(b.getBoundingClientRect().height)),
+  clipped: [...document.querySelectorAll('button')].filter((b) =&gt; b.scrollWidth &gt; b.clientWidth).length });</code></pre></li>
+  </ol>
+  <p><strong>Done when:</strong> <code>node audit-copy.mjs</code> prints <code>generic: 0</code> and <code>jargon: 0</code> in both locales. For <code>VI</code>, it prints <code>pronouns: 1</code>. At 390px in both locales, every button is at least 44px tall, <code>clipped</code> is 0, and <code>fitsWidth</code> (<code>scrollWidth &lt;= clientWidth</code>) is <code>true</code>.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>Cover the dialog text above and look only at the button: can you tell what clicking it does? Read every Vietnamese line together: how many ways are you addressing the reader? Do any words belong only in server logs?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Fill the first blank with vague labels in both languages, including both Vietnamese tone-mark spellings. Fill the second blank with the Vietnamese user pronouns teammates mix across screens. Fill the third blank with patterns for HTTP error codes, uppercase underscore constants, and database or session nouns. While rewriting pairs, separate unlinking from permanent deletion and aborting from dismissing.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The three lines for the blanks in <code>audit-copy.mjs</code>:</p>
+<pre><code class="language-js">const GENERIC = new Set(['ok','yes','no','submit','confirm','cancel','click here','next','đồng ý','có','không','gửi','xác nhận','huỷ','hủy','bấm vào đây','tiếp']);
+const USER_PRONOUNS = ['quý khách', 'anh/chị', 'người dùng', 'bạn'];
+const JARGON = [/\b(?:lỗi|error|http)\s*(?:4\d\d|5\d\d)\b/gi, /\b(?:ERR_[A-Z0-9_]+|[A-Z]{2,}_[A-Z0-9_]+)\b/g, /\b(?:tokens?|sessions?|null|entit(?:y|ies)|records?|sync|validate|databases?|endpoints?)\b/gi];</code></pre>
+<p>Watch three easy slip-ups when rewriting: translate <code>Remove member</code> as <code>Gỡ thành viên</code> rather than <code>Xoá</code>, pair <code>Close</code> with <code>Đóng</code>, and use only <code>bạn</code> / <code>mình</code>. To prevent clipping at 390px, set <code>flex-wrap: wrap</code> on the row and <code>min-height: 44px; white-space: normal</code> on each button.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><p>A sample cleaned <code>copy-audit.json</code> and runnable <code>audit-copy.mjs</code>:</p>
+<pre><code class="language-json">{"en":{"buttons":["Save profile","Remove member","Close"],"messages":["Your display name is updated.","This email already has an account. Sign in or use another email."]},"vi":{"buttons":["Lưu hồ sơ","Gỡ thành viên","Đóng"],"messages":["Mình đã cập nhật tên hiển thị của bạn.","Email này đã có tài khoản. Bạn hãy đăng nhập hoặc dùng email khác."]}}</code></pre>
+<pre><code class="language-js">import fs from 'node:fs';
+const GENERIC = new Set(['ok','yes','no','submit','confirm','cancel','click here','next','đồng ý','có','không','gửi','xác nhận','huỷ','hủy','bấm vào đây','tiếp']);
+const USER_PRONOUNS = ['quý khách', 'anh/chị', 'người dùng', 'bạn'];
+const JARGON = [/\b(?:lỗi|error|http)\s*(?:4\d\d|5\d\d)\b/gi, /\b(?:ERR_[A-Z0-9_]+|[A-Z]{2,}_[A-Z0-9_]+)\b/g, /\b(?:tokens?|sessions?|null|entit(?:y|ies)|records?|sync|validate|databases?|endpoints?)\b/gi];
+const data = JSON.parse(fs.readFileSync('copy-audit.json', 'utf8'));
+for (const lang of ['en', 'vi']) {
+  const { buttons = [], messages = [] } = data[lang] ?? {};
+  const generic = buttons.filter((b) =&gt; GENERIC.has(b.trim().normalize('NFC').toLowerCase()));
+  const raw = [...buttons, ...messages].join(' ').normalize('NFC');
+  const pronouns = lang === 'vi' ? USER_PRONOUNS.filter((p) =&gt; raw.toLowerCase().includes(p)) : [];
+  const jargon = [...new Set(JARGON.flatMap((re) =&gt; [...raw.matchAll(re)].map((m) =&gt; (re.flags.includes('i') ? m[0].toLowerCase() : m[0]))))];
+  console.log(lang.toUpperCase(), { generic: generic.length, pronouns: pronouns.length, jargon: jargon.length, details: { generic, pronouns, jargon } });
+}</code></pre>
+<p>Running <code>node audit-copy.mjs</code> prints <code>generic: 0</code>, <code>jargon: 0</code> in both locales, and <code>pronouns: 1</code> for <code>VI</code>. This sample only covers the JSON and script; render these labels in <code>.action-row</code> from Step 4 on your own screen and run the 390px Console check to verify 44px height, <code>clipped: 0</code>, and <code>fitsWidth: true</code>.</p></details>
+
+<details><summary>Numbers for the curious</summary>
+<p>Five button pairs:</p>
+<div class="out">CASE                     | BEFORE (EN / VI)          | GENERIC | AFTER (EN / VI)               | TOKENS (EN/VI)
+-------------------------+---------------------------+---------+-------------------------------+---------------
+Discard unsaved post     | OK / Đồng ý               | yes     | Discard draft / Bỏ bản nháp   | 2 / 3
+Save profile form        | Submit / Gửi              | yes     | Save profile / Lưu hồ sơ      | 2 / 3
+Remove member from group | Yes / Có                  | yes     | Remove member / Gỡ thành viên | 2 / 3
+Export invoice PDF       | Click here / Bấm vào đây  | yes     | Download PDF / Tải tệp PDF    | 2 / 3
+Cancel subscription      | Confirm / Xác nhận        | yes     | End Pro plan / Huỷ gói Pro    | 3 / 3
+Summary: generic before 5/5, after 0/5 · all rewritten labels are at most 3 EN words or 3 VI syllables</div>
+<p>Four Vietnamese sample messages:</p>
+<div class="out">BEFORE (4 sample messages)
+  user pronouns (4): quý khách, anh/chị, người dùng, bạn
+  self pronouns (2): chúng tôi, hệ thống
+  tech jargon   (10): lỗi 403, validate, record, database, session, token, null, sync, entity, endpoint
+  avg tokens/msg:    12.0
+AFTER (4 sample messages)
+  user pronouns (1): bạn
+  self pronouns (1): mình
+  tech jargon   (0): none
+  avg tokens/msg:    11.5</div>
+<p>Grapheme expansion and <code>Intl</code> formatting:</p>
+<div class="out">ENGLISH         | VIETNAMESE            | EN  | VI  | CHANGE
+----------------+-----------------------+-----+-----+--------
+Save            | Lưu                   |   4 |   3 |   -25%
+Edit            | Chỉnh sửa             |   4 |   9 |  +125%
+Search          | Tìm kiếm              |   6 |   8 |   +33%
+Settings        | Cài đặt               |   8 |   7 |   -13%
+Sign out        | Đăng xuất             |   8 |   9 |   +13%
+Save changes    | Lưu thay đổi          |  12 |  12 |    +0%
+Delete account  | Xoá tài khoản         |  14 |  13 |    -7%
+Unsubscribe     | Huỷ đăng ký nhận tin  |  11 |  20 |   +82%
+Total graphemes: EN 67, VI 81 (+20.9%) · largest jump: Edit to Chỉnh sửa (+125%)
+Intl.NumberFormat  en-US: 1,190,000 | 16.7
+Intl.NumberFormat  vi-VN: 1.190.000 | 16,7
+Intl.DateTimeFormat en-US: Apr 9, 2026
+Intl.DateTimeFormat vi-VN: 9 thg 4, 2026</div>
+</details>
+
+<h3>At work: questions designers and reviewers ask</h3>
+<ul>
+  <li><strong>"Why rewrite placeholder buttons before final copy arrives?"</strong> Realistic verbs expose mobile overflow early and verify whether two buttons actually trigger distinct actions before review.</li>
+  <li><strong>"Why did the Vietnamese tab bar break when English fit?"</strong> Across the eight sample labels above, length shifts from -25% (<code>Save</code> to <code>Lưu</code>) to +125% (<code>Edit</code> to <code>Chỉnh sửa</code>). Drop fixed widths and test the longer locale at 390px.</li>
+  <li><strong>PR comment to use at work:</strong> <code>"Can we replace 'Confirm' with 'Delete workspace' and keep one pronoun pair across this flow? I also tested the Vietnamese label at 390px so the button does not clip."</code></li>
+</ul>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">UX writing</span><span class="v">Writing interface text so users understand states and actions without guessing.</span></div>
+  <div class="kv"><span class="k">microcopy</span><span class="v">Short UI text across buttons, helpers, tabs, tooltips, and dialogs.</span></div>
+  <div class="kv"><span class="k">voice vs tone</span><span class="v">Voice stays steady app-wide, while tone adapts to the user's moment.</span></div>
+  <div class="kv"><span class="k">Verb + Object</span><span class="v">Button pattern naming both action and target, such as Save profile.</span></div>
+  <div class="kv"><span class="k">meaning drift</span><span class="v">Translation bug where one locale promises a different action or risk.</span></div>
+  <div class="kv"><span class="k">text expansion</span><span class="v">Length growth between languages that breaks fixed-width layouts.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Use <code>Verb + Object</code> instead of <code>OK</code> or <code>Submit</code>, staying within 1 to 3 EN words or 2 to 4 VI syllables (allowing familiar labels like <code>Save</code> and <code>Close</code>).</li>
+  <li>Lock Vietnamese copy to one pronoun pair and keep zero raw HTTP codes or database nouns.</li>
+  <li>Align bilingual pairs by outcome (<code>Remove</code> vs <code>Delete</code>, <code>Cancel</code> vs <code>Close</code>).</li>
+  <li>Use flexible CSS for Vietnamese expansion (up to +125%) and format numbers and dates with <code>Intl</code>.</li>
+</ul>
+
+<p><strong>Official sources:</strong> Material Design 3: Writing (<code>m3.material.io</code>) · Apple HIG: Writing (<code>developer.apple.com</code>) · Nielsen Norman Group: UX Writing (<code>nngroup.com</code>) · MDN Web Docs: Intl API (<code>developer.mozilla.org</code>) · W3C WCAG 2.2: 2.4.4 Link Purpose (<code>w3.org</code>).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 9.2: Error messages, confirmations and empty states</span><span class="lc-sub">Errors without blaming users and safe destructive prompts</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 9.3: Form design: labels, validation, input types</span><span class="lc-sub">Visible labels, inline validation, and mobile keyboards</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.6 — Vì sao nhiều giao diện trông như máy làm</title>
+<meta name="tieu-de-en" content="1.6 — Why interfaces look machine-made: interactive lab">
+<meta name="tieu-de-vi" content="1.6 — Vì sao nhiều giao diện trông như máy làm: mô phỏng">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4)}
+.tabs button{padding:0 var(--s4);font-size:var(--c1)}
+.panel[hidden]{display:none}
+.layout-lab{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:start}
+.layout-lab > *{min-width:0}
+.layout-lab pre{max-width:100%;overflow-x:auto}
+@media (max-width:860px){.layout-lab{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--nen);border:1px solid var(--ke);border-radius:var(--bo);padding:var(--s4);overflow:hidden}
+.demo-page{
+  --d-bg:#f6f3ec;--d-surface:#fdfcf9;--d-ink:#1b1916;--d-muted:#5c564c;
+  --d-line:#ddd6c8;--d-accent:#9a3b1c;--d-accent-ink:#fdfcf9;--d-soft:#f0e3da;
+  background:var(--d-bg);color:var(--d-ink);border-radius:8px;padding:20px;
+  font-family:var(--font);transition:background .15s,color .15s;
+}
+@media (prefers-color-scheme:dark){
+  .demo-page{
+    --d-bg:#151412;--d-surface:#1e1c19;--d-ink:#f1ece2;--d-muted:#aba396;
+    --d-line:#332f29;--d-accent:#e07b55;--d-accent-ink:#151412;--d-soft:#31251f;
+  }
+}
+.demo-page.is-purple{--d-accent:#5b5ce6;--d-accent-ink:#ffffff;--d-soft:#f3f4ff}
+@media (prefers-color-scheme:dark){.demo-page.is-purple{--d-accent:#818cf8;--d-accent-ink:#111322;--d-soft:#262848}}
+.demo-shell{border-radius:14px;padding:0;border:0 solid transparent;background:transparent}
+.demo-shell.boxed{background:var(--d-surface);border:1px solid var(--d-line);padding:18px}
+.demo-pill{display:inline-block;max-width:100%;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--d-accent);background:var(--d-soft);padding:4px 10px;border-radius:999px;margin:0 0 10px}
+.demo-pill[hidden]{display:none}
+.demo-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:var(--d-gap,48px);align-items:center}
+@media (max-width:600px){
+  .stage{padding:var(--s3)}
+  .demo-page{padding:14px}
+  .demo-shell.boxed{padding:12px}
+  .demo-hero{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+.demo-hero.centered{grid-template-columns:minmax(0,1fr);text-align:center}
+.demo-hero h3{
+  font-family:Georgia,"Times New Roman",serif;font-weight:500;
+  font-size:var(--d-h1,36px);line-height:var(--d-lh,1.12);
+  letter-spacing:-.02em;margin:0 0 12px;max-width:16ch;color:var(--d-ink);
+}
+.demo-hero.centered h3{margin-left:auto;margin-right:auto;max-width:24ch}
+.demo-lead{font-size:14px;line-height:1.55;color:var(--d-muted);margin:0 0 16px;max-width:42ch}
+.demo-hero.centered .demo-lead{margin-left:auto;margin-right:auto}
+.demo-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.demo-hero.centered .demo-actions{justify-content:center}
+.demo-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--d-accent);color:var(--d-accent-ink);font-size:13px;font-weight:600}
+.demo-link{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:500;color:var(--d-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--d-line)}
+.demo-link.boxed{padding:0 16px;border-radius:8px;background:var(--d-ink);color:var(--d-bg);text-decoration:none;font-weight:600}
+.demo-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+@media (max-width:600px){.demo-stats{grid-template-columns:minmax(0,1fr)}}
+.demo-stats[hidden]{display:none}
+.demo-stat{background:var(--d-bg);border:1px solid var(--d-line);border-radius:8px;padding:8px;text-align:center}
+.demo-stat strong{display:block;font-size:15px;color:var(--d-accent)}
+.demo-stat span{font-size:12px;color:var(--d-muted)}
+.demo-card{
+  background:var(--d-surface);border:1px solid var(--d-line);border-radius:12px;
+  padding:16px;box-shadow:var(--d-shadow,0 1px 2px rgba(27,25,22,.06));text-align:left;
+}
+.demo-meta{font-size:12px;color:var(--d-muted);margin:0 0 2px}
+.demo-book{font-size:14px;font-weight:600;margin:0 0 10px}
+.demo-quote{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:14px;line-height:1.5;margin:0 0 12px;color:var(--d-ink)}
+.demo-quote.boxed{background:var(--d-bg);border:1px solid var(--d-line);border-radius:12px;padding:10px;font-style:normal;font-family:var(--font);font-size:13px}
+.demo-prow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:12px;color:var(--d-muted);padding-top:10px;border-top:1px solid var(--d-line);margin-bottom:6px}
+.demo-track{height:6px;border-radius:999px;background:var(--d-soft);overflow:hidden}
+.demo-fill{width:67%;height:100%;background:var(--d-accent);border-radius:999px}
+.demo-feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px;padding-top:16px;border-top:1px solid var(--d-line)}
+@media (max-width:600px){.demo-feats{grid-template-columns:minmax(0,1fr);gap:12px}}
+.demo-feat{padding:0;border:0 solid transparent;background:transparent;border-radius:10px}
+.demo-feat.boxed{background:var(--d-surface);border:1px solid var(--d-line);padding:12px;box-shadow:var(--d-shadow,0 1px 2px rgba(27,25,22,.06))}
+.demo-num{display:block;font-size:12px;font-weight:650;color:var(--d-accent);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.demo-ico{width:30px;height:30px;border-radius:999px;background:var(--d-soft);color:var(--d-accent);display:inline-flex;align-items:center;justify-content:center;margin-bottom:6px}
+.demo-ico[hidden],.demo-num[hidden]{display:none}
+.demo-feat h4{font-size:13px;font-weight:600;margin:0 0 4px}
+.demo-feat p{font-size:12px;line-height:1.45;color:var(--d-muted);margin:0}
+.ctrl-grid{display:grid;gap:var(--s3)}
+.ctrl-row{display:grid;gap:4px;font-size:var(--c1)}
+.ctrl-top{display:flex;justify-content:space-between;gap:var(--s2);align-items:baseline}
+.ctrl-top label{color:var(--chu);font-weight:500}
+.diff-tag{font-size:12px;color:var(--phu)}
+.diff-tag.off{color:var(--canh);font-weight:600}
+.toggles{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0}
+.toggles button{font-size:13px;padding:0 var(--s3)}
+.btn-row{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
+.code-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);margin:var(--s3) 0 var(--s2)}
+.frame-wrap{border:1px solid var(--ke);border-radius:var(--bo);overflow:hidden;background:var(--mat)}
+.frame-wrap iframe{display:block;width:100%;border:0}
+.xau-frame{height:760px}
+.bug-list{display:grid;gap:var(--s2);margin-top:var(--s3)}
+.bug-item{background:var(--nhan-nen);border-radius:8px;padding:var(--s3) var(--s4);font-size:var(--c1)}
+.bug-item strong{display:block;margin-bottom:2px}
+.code-editors{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:0 0 var(--s3)}
+.code-editors label{display:grid;gap:var(--s1);font-size:var(--c1);font-weight:500}
+textarea{font:400 13px/1.5 var(--mono);color:var(--chu);background:var(--mat);border:1px solid var(--ke);border-radius:8px;padding:var(--s3);min-height:210px;resize:vertical;width:100%}
+.check-grid{display:grid;gap:var(--s2);margin:var(--s3) 0}
+.check-row{border-radius:8px;padding:var(--s3) var(--s4);font-size:var(--c1);background:var(--nhan-nen)}
+.check-row.fail{background:var(--canh-nen)}
+.check-row strong{display:block;margin-bottom:2px}
+.overlay-box{position:relative;border:1px solid var(--ke);border-radius:var(--bo);overflow:hidden;height:680px;background:var(--mat)}
+.overlay-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#ov-user{pointer-events:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-1-6-giong-ai-lam">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>1.6 — Why interfaces look machine-made</span>
+    <span data-vi>1.6 — Vì sao nhiều giao diện trông như máy làm</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Turn each dial away from the model to see how default choices stack up, find all 7 flaws in the machine-made page, then grade your own HTML and CSS.</span>
+    <span data-vi>Kéo từng thông số lệch khỏi mẫu để thấy các lựa chọn mặc định cộng dồn ra sao, tìm đủ 7 lỗi trên bản giống máy làm, rồi tự chấm mã HTML và CSS của bạn.</span>
+  </p>
+
+  <div class="tabs" role="tablist" aria-label="Modes">
+    <button type="button" role="tab" id="tab-keo" aria-selected="true" aria-pressed="true" aria-controls="p-keo">
+      <span data-en>1. Try the dials</span>
+      <span data-vi>1. Kéo thử</span>
+    </button>
+    <button type="button" role="tab" id="tab-loi" aria-selected="false" aria-pressed="false" aria-controls="p-loi">
+      <span data-en>2. Spot 7 flaws</span>
+      <span data-vi>2. Tìm 7 lỗi</span>
+    </button>
+    <button type="button" role="tab" id="tab-cham" aria-selected="false" aria-pressed="false" aria-controls="p-cham">
+      <span data-en>3. Self-grader &amp; overlay</span>
+      <span data-vi>3. Tự chấm &amp; chồng hình</span>
+    </button>
+  </div>
+
+  <!-- SECTION 1: KEO THU -->
+  <section class="san panel" id="p-keo" role="tabpanel" aria-labelledby="tab-keo">
+    <div class="layout-lab">
+      <div class="stage">
+        <div class="demo-page" id="demo-page">
+          <div class="demo-shell" id="demo-shell">
+            <div class="demo-hero" id="demo-hero">
+              <div>
+                <span class="demo-pill" id="demo-pill" hidden>NỀN TẢNG ĐỌC SÁCH THẾ HỆ MỚI</span>
+                <h3>Ghi lại điều đáng nhớ sau mỗi chương sách.</h3>
+                <p class="demo-lead">Một cuốn sổ mạng gọn nhẹ cho người đọc chậm. Lưu đoạn trích, ghi vài dòng suy nghĩ, và mở lại đúng trang bạn dừng lần trước.</p>
+                <div class="demo-actions">
+                  <span class="demo-btn">Mở cuốn sổ đầu tiên</span>
+                  <span class="demo-link" id="demo-link">Xem cách ghi chép →</span>
+                </div>
+                <div class="demo-stats" id="demo-stats" hidden>
+                  <div class="demo-stat"><strong>12.000+</strong><span>Người đọc</span></div>
+                  <div class="demo-stat"><strong>99,8 %</strong><span>Hài lòng</span></div>
+                  <div class="demo-stat"><strong>24/7</strong><span>Đồng bộ</span></div>
+                </div>
+              </div>
+              <div class="demo-card" id="demo-card">
+                <p class="demo-meta">Đang đọc · Lâm Thảo</p>
+                <p class="demo-book">Những cánh cửa khó mở</p>
+                <p class="demo-quote" id="demo-quote">“Khi một cánh cửa cần dán chữ Kéo, lỗi không nằm ở người mở.”</p>
+                <div class="demo-prow"><span>Đã đọc 4 trên 6 chương</span><strong>67 %</strong></div>
+                <div class="demo-track"><div class="demo-fill"></div></div>
+              </div>
+            </div>
+            <div class="demo-feats" id="demo-feats">
+              <div class="demo-feat">
+                <span class="demo-num">01</span>
+                <span class="demo-ico" hidden aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg></span>
+                <h4>Một tờ cho mỗi cuốn</h4>
+                <p>Mọi đoạn trích và ghi chú nằm liền trên một trang.</p>
+              </div>
+              <div class="demo-feat">
+                <span class="demo-num">02</span>
+                <span class="demo-ico" hidden aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span>
+                <h4>Không đứt mạch đọc</h4>
+                <p>Chữ thoáng trên nền giấy ấm ở cả sáng lẫn tối.</p>
+              </div>
+              <div class="demo-feat">
+                <span class="demo-num">03</span>
+                <span class="demo-ico" hidden aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <h4>Quay lại đúng trang dở</h4>
+                <p>Giữ sẵn số chương đã xong và đoạn trích gần nhất.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="btn-row" style="margin-top:0">
+          <button type="button" class="chinh" id="btn-reset">
+            <span data-en>Reset to model</span>
+            <span data-vi>Về mẫu</span>
+          </button>
+          <button type="button" id="btn-ai">
+            <span data-en>Machine-made preset</span>
+            <span data-vi>Bật kiểu máy làm</span>
+          </button>
+        </div>
+
+        <div class="ctrl-grid">
+          <div class="ctrl-row">
+            <div class="ctrl-top">
+              <label for="s-boxes"><span data-en>Box layers</span><span data-vi>Số lớp hộp</span></label>
+              <span class="so" id="v-boxes">1</span>
+            </div>
+            <input type="range" id="s-boxes" min="1" max="3" step="1" value="1">
+            <span class="diff-tag" id="d-boxes"></span>
+          </div>
+
+          <div class="ctrl-row">
+            <div class="ctrl-top">
+              <label for="s-shadow"><span data-en>Shadow blur</span><span data-vi>Độ mờ bóng đổ</span></label>
+              <span class="so" id="v-shadow">2 px</span>
+            </div>
+            <input type="range" id="s-shadow" min="0" max="48" step="2" value="2">
+            <span class="diff-tag" id="d-shadow"></span>
+          </div>
+
+          <div class="ctrl-row">
+            <div class="ctrl-top">
+              <label for="s-h1"><span data-en>Headline size</span><span data-vi>Cỡ tiêu đề chính</span></label>
+              <span class="so" id="v-h1">48 px</span>
+            </div>
+            <input type="range" id="s-h1" min="26" max="56" step="2" value="48">
+            <span class="diff-tag" id="d-h1"></span>
+          </div>
+
+          <div class="ctrl-row">
+            <div class="ctrl-top">
+              <label for="s-lh"><span data-en>Headline line-height</span><span data-vi>Chiều cao dòng tiêu đề</span></label>
+              <span class="so" id="v-lh">1,12</span>
+            </div>
+            <input type="range" id="s-lh" min="1.00" max="1.64" step="0.02" value="1.12">
+            <span class="diff-tag" id="d-lh"></span>
+          </div>
+
+          <div class="ctrl-row">
+            <div class="ctrl-top">
+              <label for="s-gap"><span data-en>Hero column gap</span><span data-vi>Khoảng giữa hai cột</span></label>
+              <span class="so" id="v-gap">48 px</span>
+            </div>
+            <input type="range" id="s-gap" min="16" max="64" step="4" value="48">
+            <span class="diff-tag" id="d-gap"></span>
+          </div>
+        </div>
+
+        <div class="toggles">
+          <button type="button" id="t-icons" aria-pressed="false">
+            <span data-en>Scattered icon circles</span>
+            <span data-vi>Vòng tròn biểu tượng</span>
+          </button>
+          <button type="button" id="t-fluff" aria-pressed="false">
+            <span data-en>Eyebrow pill &amp; 3 stats</span>
+            <span data-vi>Nhãn in hoa &amp; 3 số khoe</span>
+          </button>
+          <button type="button" id="t-btn2" aria-pressed="false">
+            <span data-en>Competing 2nd button</span>
+            <span data-vi>Nút phụ đóng khung</span>
+          </button>
+          <button type="button" id="t-purple" aria-pressed="false">
+            <span data-en>Default indigo accent</span>
+            <span data-vi>Màu tím xanh mặc định</span>
+          </button>
+        </div>
+
+        <div class="ket" id="diff-summary"></div>
+
+        <div class="code-head">
+          <strong><span data-en>Changed CSS lines</span><span data-vi>Những dòng CSS đang đổi</span></strong>
+          <button type="button" id="btn-copy">
+            <span data-en>Copy CSS</span>
+            <span data-vi>Chép CSS</span>
+          </button>
+        </div>
+        <pre><code id="css-out"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: TIM LOI -->
+  <section class="san panel" id="p-loi" role="tabpanel" aria-labelledby="tab-loi" hidden>
+    <div class="btn-row" style="margin-top:0;align-items:center">
+      <div class="ket" id="bug-score" style="margin:0;flex:1 1 220px"></div>
+      <button type="button" id="btn-hint">
+        <span data-en>Hint (highlight one)</span>
+        <span data-vi>Gợi ý (khoanh một chỗ)</span>
+      </button>
+      <button type="button" id="btn-bug-reset">
+        <span data-en>Start over</span>
+        <span data-vi>Tìm lại từ đầu</span>
+      </button>
+    </div>
+    <p class="phu">
+      <span data-en>Click directly on any part of the machine-made page below that looks wrong. You can also press Tab and Enter inside the frame.</span>
+      <span data-vi>Bấm thẳng vào chỗ bạn thấy sai trên trang giống máy làm bên dưới. Bạn cũng có thể dùng phím Tab và Enter trong khung.</span>
+    </p>
+    <div class="frame-wrap" data-xau>
+      <iframe id="xau-frame" class="xau-frame" title="Phiên bản xấu để tìm 7 lỗi" src="ttg-1-6-giong-ai-lam/xau.html"></iframe>
+    </div>
+    <div class="bug-list" id="bug-list" aria-live="polite"></div>
+  </section>
+
+  <!-- SECTION 3: TU CHAM & CHONG HINH -->
+  <section class="san panel" id="p-cham" role="tabpanel" aria-labelledby="tab-cham" hidden>
+    <p class="phu">
+      <span data-en>Paste your HTML and CSS below (or paste your entire HTML file into the HTML box). The grader renders your page inside a script-free sandbox and measures real layout geometry.</span>
+      <span data-vi>Dán mã HTML và CSS của bạn vào dưới đây (hoặc dán trọn tệp HTML vào ô HTML). Máy chấm dựng trang trong hộp cát không chạy script rồi đo thật kích thước và kiểu hiển thị.</span>
+    </p>
+
+    <div class="btn-row">
+      <button type="button" class="chinh" id="btn-grade">
+        <span data-en>Grade my code</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button type="button" id="btn-load-good">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button type="button" id="btn-load-bad">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+    </div>
+
+    <div class="code-editors">
+      <label>
+        <span><span data-en>HTML (body or full file)</span><span data-vi>HTML (phần thân hoặc cả tệp)</span></span>
+        <textarea id="in-html" spellcheck="false"></textarea>
+      </label>
+      <label>
+        <span><span data-en>CSS (optional if already inside &lt;style&gt;)</span><span data-vi>CSS (để trống nếu đã có sẵn trong &lt;style&gt;)</span></span>
+        <textarea id="in-css" spellcheck="false"></textarea>
+      </label>
+    </div>
+
+    <div class="ket" id="grade-summary" aria-live="polite"></div>
+    <div class="check-grid" id="grade-list"></div>
+
+    <h3>
+      <span data-en>Overlay your page on the model</span>
+      <span data-vi>Chồng bản của bạn lên mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label style="flex:1 1 260px">
+        <span><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span>: <strong class="so" id="v-alpha">50 %</strong></span>
+        <input type="range" id="s-alpha" min="0" max="100" step="5" value="50">
+      </label>
+    </div>
+    <div class="overlay-box">
+      <iframe id="ov-model" title="Trang mẫu" src="ttg-1-6-giong-ai-lam/mau.html"></iframe>
+      <iframe id="ov-user" title="Bản của bạn" sandbox="allow-same-origin" style="opacity:.5"></iframe>
+    </div>
+  </section>
+  <iframe id="grade-frame" title="Khung đo" sandbox="allow-same-origin" style="position:absolute;left:-9999px;top:0;width:1280px;height:800px;border:0"></iframe>
+</main>
+
+<script>
+(() => {
+  const SLUG = 'ttg-1-6-giong-ai-lam';
+  const $ = UX.$;
+  const $$ = UX.$$;
+  const fmtLang = (n, lang, d = 0) => n.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmt = (n, d = 0) => fmtLang(n, UX.lang, d);
+
+  // Tabs
+  const tabs = [['tab-keo', 'p-keo'], ['tab-loi', 'p-loi'], ['tab-cham', 'p-cham']];
+  tabs.forEach(([tid, pid]) => {
+    $('#' + tid).addEventListener('click', () => {
+      tabs.forEach(([t, p]) => {
+        const on = t === tid;
+        $('#' + t).setAttribute('aria-selected', String(on));
+        $('#' + t).setAttribute('aria-pressed', String(on));
+        $('#' + p).hidden = !on;
+      });
+    });
+  });
+
+  // Helper to fetch sibling file with local tep/ fallback
+  async function fetchSample(name) {
+    for (const p of [`${SLUG}/${name}.html`, `tep/${name}.html`]) {
+      try {
+        const r = await fetch(p);
+        if (r.ok) return await r.text();
+      } catch {}
+    }
+    return '';
+  }
+
+  // Ensure iframes fall back to tep/ when opened locally inside lam/<slug>/
+  let phongHref = 'phong/phong.css';
+  async function initFrames() {
+    let base = SLUG;
+    try {
+      const r = await fetch(`${SLUG}/mau.html`, { method: 'HEAD' });
+      if (!r.ok) base = 'tep';
+    } catch { base = 'tep'; }
+    if (base !== SLUG) {
+      $('#xau-frame').src = `${base}/xau.html`;
+      $('#ov-model').src = `${base}/mau.html`;
+    }
+    for (const p of ['phong/phong.css', 'nguon/phong/phong.css', '../phong/phong.css']) {
+      try {
+        const r = await fetch(p, { method: 'HEAD' });
+        if (r.ok) { phongHref = new URL(p, location.href).href; break; }
+      } catch {}
+    }
+  }
+  const framesReady = initFrames();
+
+  // ================= SECTION 1: DIALS =================
+  const MODEL = { boxes: 1, shadow: 2, h1: 48, lh: 1.12, gap: 48, icons: false, fluff: false, btn2: false, purple: false };
+  const state = { ...MODEL };
+
+  const setPressed = (id, on) => $('#' + id).setAttribute('aria-pressed', String(on));
+
+  function renderDials() {
+    const page = $('#demo-page');
+    const shell = $('#demo-shell');
+    const hero = $('#demo-hero');
+    const quote = $('#demo-quote');
+    const feats = $$('#demo-feats .demo-feat');
+
+    page.classList.toggle('is-purple', state.purple);
+    shell.classList.toggle('boxed', state.boxes >= 3);
+    quote.classList.toggle('boxed', state.boxes >= 3);
+    feats.forEach((f) => f.classList.toggle('boxed', state.boxes >= 2));
+
+    const shadowVal = state.shadow === 0 ? 'none' : state.shadow <= 4
+      ? `0 1px ${state.shadow}px rgba(27, 25, 22, 0.06)`
+      : `0 ${Math.round(state.shadow / 2)}px ${state.shadow}px rgba(15, 23, 42, ${(0.08 + state.shadow / 180).toFixed(2)})`;
+    page.style.setProperty('--d-shadow', shadowVal);
+    page.style.setProperty('--d-h1', Math.round(state.h1 * 0.72) + 'px');
+    page.style.setProperty('--d-lh', String(state.lh));
+    page.style.setProperty('--d-gap', Math.round(state.gap * 0.7) + 'px');
+
+    hero.classList.toggle('centered', state.fluff);
+    $('#demo-pill').hidden = !state.fluff;
+    $('#demo-stats').hidden = !state.fluff;
+    $('#demo-link').classList.toggle('boxed', state.btn2);
+    $$('#demo-feats .demo-num').forEach((el) => { el.hidden = state.icons; });
+    $$('#demo-feats .demo-ico').forEach((el) => { el.hidden = !state.icons; });
+
+    // Labels & diffs
+    $('#v-boxes').textContent = fmt(state.boxes);
+    $('#v-shadow').textContent = fmt(state.shadow) + ' px';
+    $('#v-h1').textContent = fmt(state.h1) + ' px';
+    $('#v-lh').textContent = fmt(state.lh, 2);
+    $('#v-gap').textContent = fmt(state.gap) + ' px';
+
+    const diffs = [];
+    const showDiff = (id, cur, mod, unit, dec = 0) => {
+      const el = $('#' + id);
+      const d = Number((cur - mod).toFixed(2));
+      if (d === 0) {
+        el.className = 'diff-tag';
+        el.textContent = UX.t(`Matches model (${fmt(mod, dec)}${unit})`, `Khớp mẫu (${fmt(mod, dec)}${unit})`);
+      } else {
+        const sign = d > 0 ? '+' : '';
+        el.className = 'diff-tag off';
+        el.textContent = UX.t(`Off model by ${sign}${fmt(d, dec)}${unit} (model ${fmt(mod, dec)}${unit})`, `Lệch mẫu ${sign}${fmt(d, dec)}${unit} (mẫu ${fmt(mod, dec)}${unit})`);
+        diffs.push(id);
+      }
+    };
+    showDiff('d-boxes', state.boxes, MODEL.boxes, '');
+    showDiff('d-shadow', state.shadow, MODEL.shadow, ' px');
+    showDiff('d-h1', state.h1, MODEL.h1, ' px');
+    showDiff('d-lh', state.lh, MODEL.lh, '', 2);
+    showDiff('d-gap', state.gap, MODEL.gap, ' px');
+
+    ['icons', 'fluff', 'btn2', 'purple'].forEach((k) => { if (state[k] !== MODEL[k]) diffs.push(k); });
+
+    const sum = $('#diff-summary');
+    sum.className = diffs.length ? 'ket luu-y' : 'ket';
+    sum.textContent = diffs.length
+      ? UX.t(`${diffs.length} of 9 settings differ from the model.`, `Đang có ${diffs.length} trên 9 thông số lệch khỏi mẫu.`)
+      : UX.t('All 9 settings match the model: one focal point, one box, grounded shadow, purposeful details.', 'Cả 9 thông số đều khớp mẫu: một ý chính, một hộp duy nhất, bóng sát nền, chi tiết có lý do.');
+
+    const lines = [
+      `/* Box layers: ${state.boxes} (${state.boxes === 1 ? 'model: 1 surface only' : state.boxes === 2 ? 'features boxed' : 'nested boxes'}) */`,
+      `.hero { gap: ${state.gap}px;${state.fluff ? ' grid-template-columns: 1fr; text-align: center;' : ''} }`,
+      `.hero h1 { font-size: ${state.h1}px; line-height: ${state.lh.toFixed(2)}; }`,
+      `.preview { box-shadow: ${shadowVal}; }`,
+      state.boxes >= 2 ? `.feature { background: var(--surface); border: 1px solid var(--line); padding: 20px; }` : `.feature { background: transparent; border: 0; }`,
+      state.btn2 ? `.btn-link { background: var(--ink); color: var(--bg); padding: 0 20px; border-radius: 8px; }` : `.btn-link { background: transparent; text-decoration: underline; }`,
+      state.purple ? `:root { --accent: #5b5ce6; }` : `:root { --accent: #9a3b1c; }`
+    ];
+    $('#css-out').textContent = lines.join('\n');
+  }
+
+  [['s-boxes', 'boxes', Number], ['s-shadow', 'shadow', Number], ['s-h1', 'h1', Number], ['s-lh', 'lh', Number], ['s-gap', 'gap', Number]].forEach(([id, key, parse]) => {
+    $('#' + id).addEventListener('input', (e) => { state[key] = parse(e.target.value); renderDials(); });
+  });
+  [['t-icons', 'icons'], ['t-fluff', 'fluff'], ['t-btn2', 'btn2'], ['t-purple', 'purple']].forEach(([id, key]) => {
+    $('#' + id).addEventListener('click', () => { state[key] = !state[key]; setPressed(id, state[key]); renderDials(); });
+  });
+
+  function applyPreset(p) {
+    Object.assign(state, p);
+    $('#s-boxes').value = state.boxes;
+    $('#s-shadow').value = state.shadow;
+    $('#s-h1').value = state.h1;
+    $('#s-lh').value = state.lh;
+    $('#s-gap').value = state.gap;
+    setPressed('t-icons', state.icons);
+    setPressed('t-fluff', state.fluff);
+    setPressed('t-btn2', state.btn2);
+    setPressed('t-purple', state.purple);
+    renderDials();
+  }
+  $('#btn-reset').addEventListener('click', () => applyPreset(MODEL));
+  $('#btn-ai').addEventListener('click', () => applyPreset({ boxes: 3, shadow: 44, h1: 38, lh: 1.32, gap: 24, icons: true, fluff: true, btn2: true, purple: true }));
+
+  $('#btn-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#css-out').textContent);
+      $('#btn-copy').textContent = UX.t('Copied', 'Đã chép');
+      setTimeout(() => { $('#btn-copy').textContent = UX.t('Copy CSS', 'Chép CSS'); }, 1400);
+    } catch {}
+  });
+
+  // ================= SECTION 2: SPOT 7 FLAWS =================
+  const BUGS = {
+    1: {
+      en: ['Decorative uppercase pill', 'A tiny all-caps badge above the headline adds clutter before the reader sees the real point.', 'Delete the eyebrow pill and let the headline open the page directly.'],
+      vi: ['Nhãn nhỏ in hoa trang trí', 'Miếng nhãn in hoa lơ lửng trên tiêu đề kéo mắt sang chi tiết thừa trước khi đọc được ý chính.', 'Xoá hẳn nhãn này để tiêu đề mở thẳng vào câu chuyện.']
+    },
+    2: {
+      en: ['Default purple-blue gradient', 'A loud purple-to-indigo blend looks generic, and white text misses AA on both ends (3.96:1 on the lighter purple stop and 4.47:1 on the darker indigo stop).', 'Switch to one solid accent colour that fits the subject and clears 4.5:1 contrast.'],
+      vi: ['Chuyển màu tím xanh mặc định', 'Dải chuyển tím xanh trông rập khuôn, và chữ trắng trượt mức AA ở cả hai đầu (3,96:1 ở nửa tím nhạt và 4,47:1 ở nửa chàm đậm).', 'Đổi sang một màu nhấn đặc hợp với chủ đề đọc sách và đạt tương phản trên 4,5:1.']
+    },
+    3: {
+      en: ['Two buttons fighting to be primary', 'Giving the secondary link a solid dark box and thick border makes both actions shout at the same volume.', 'Keep one filled primary button and step the second action back to an underlined text link.'] ,
+      vi: ['Hai nút tranh nhau làm chính', 'Đóng hộp nền đậm cộng viền dày cho lựa chọn phụ khiến cả hai nút cùng kêu to ngang nhau.', 'Chỉ giữ một nút nền đặc và hạ lựa chọn phụ xuống thành liên kết gạch chân mảnh.']
+    },
+    4: {
+      en: ['Boastful 3-number stat row', 'Three boxed numbers (12,000+, 99.8%, 24/7) wedge between the headline and the real preview without proving anything.', 'Remove vanity numbers and let the concrete sample note speak for itself.'] ,
+      vi: ['Hàng ba con số khoe rỗng', 'Ba ô số liệu (12.000+, 99,8 %, 24/7) chen vào giữa tiêu đề và tờ ghi chú mẫu mà không chứng minh được gì.', 'Bỏ hẳn hàng số khoe để tờ ghi chú thật đứng làm bằng chứng.']
+    },
+    5: {
+      en: ['Heavy, muddy drop shadow', 'A 48 px dark shadow makes the flat note sheet float awkwardly in fog like a generic template.', 'Replace it with a 1 px hairline border and a subtle 2 px contact shadow.'] ,
+      vi: ['Bóng đổ dày và nặng', 'Lớp bóng mờ tới 48 px làm tờ ghi chú lơ lửng giả tạo trong màn xám đục.', 'Thay bằng viền mảnh 1 px và bóng tiếp xúc nhẹ chừng 2 px.']
+    },
+    6: {
+      en: ['Nested box around the quote', 'Wrapping the quote inside a second bordered box in the middle of the note card adds four extra edges for no reason.', 'Remove the inner box completely and separate the quote with italic serif type alone.'],
+      vi: ['Hộp lồng hộp quanh câu trích', 'Bọc câu trích trong một khung viền thứ hai chen giữa tờ ghi chú tạo thêm bốn đường biên nhiễu mắt không cần thiết.', 'Bỏ hẳn chiếc hộp bên trong và tách câu trích bằng kiểu chữ có chân in nghiêng.']
+    },
+    7: {
+      en: ['Boxed feature cards with scattered icon circles', 'Three generic icons inside tinted circles plus three full card borders repeat what the headings already say.', 'Drop the boxes and icons; use one top hairline and tabular numbers 01, 02, 03.'] ,
+      vi: ['Thẻ đóng hộp kèm biểu tượng rải khắp', 'Ba biểu tượng chung chung trong vòng tròn màu cộng ba khung viền kín không thêm nghĩa nào ngoài lời chữ.', 'Bỏ khung và biểu tượng; dùng một đường kẻ ngang mảnh và số thứ tự 01, 02, 03.']
+    }
+  };
+
+  const found = new Set();
+  let hinted = null;
+
+  function renderBugs() {
+    const n = found.size;
+    const sc = $('#bug-score');
+    sc.className = n === 7 ? 'ket' : 'ket luu-y';
+    sc.textContent = n === 7
+      ? UX.t('Found 7 / 7 flaws. Every one came from accepting a default instead of making a choice.', 'Đã tìm đủ 7 / 7 lỗi. Lỗi nào cũng sinh ra từ việc để nguyên lựa chọn mặc định.')
+      : UX.t(`Found ${n} / 7 flaws`, `Đã tìm thấy ${n} / 7 lỗi`);
+
+    const list = $('#bug-list');
+    list.innerHTML = '';
+    [...found].sort((a, b) => a - b).forEach((id) => {
+      const [title, why, fix] = BUGS[id][UX.lang];
+      const div = document.createElement('div');
+      div.className = 'bug-item';
+      div.innerHTML = `<strong>#${id} · ${title}</strong><div>${why}</div><div><em>${UX.t('Fix:', 'Cách sửa:')}</em> ${fix}</div>`;
+      list.appendChild(div);
+    });
+  }
+
+  function wireXauFrame() {
+    const f = $('#xau-frame');
+    let doc;
+    try { doc = f.contentDocument; } catch { return; }
+    if (!doc || !doc.body) return;
+    if (!doc.getElementById('lab-xau-style')) {
+      const st = doc.createElement('style');
+      st.id = 'lab-xau-style';
+      st.textContent = `[data-loi]{cursor:pointer;transition:outline-offset .15s}[data-loi]:hover{outline:2px dashed #0f6e56;outline-offset:3px}[data-loi].da-tim{outline:3px solid #0f6e56;outline-offset:3px}[data-loi].goi-y{outline:3px dashed #a33b1f;outline-offset:5px}`;
+      doc.head.appendChild(st);
+    }
+    doc.querySelectorAll('[data-loi]').forEach((el) => {
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'button');
+      el.classList.toggle('da-tim', found.has(Number(el.dataset.loi)));
+      el.classList.toggle('goi-y', hinted === Number(el.dataset.loi));
+    });
+    if (doc.body.dataset.wired) return;
+    doc.body.dataset.wired = '1';
+    const pick = (el) => {
+      if (!el) return;
+      const id = Number(el.dataset.loi);
+      if (!BUGS[id]) return;
+      found.add(id);
+      if (hinted === id) hinted = null;
+      el.classList.remove('goi-y');
+      el.classList.add('da-tim');
+      renderBugs();
+    };
+    doc.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-loi]');
+      if (t) { e.preventDefault(); pick(t); }
+    });
+    doc.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const t = e.target.closest('[data-loi]');
+        if (t) { e.preventDefault(); pick(t); }
+      }
+    });
+  }
+
+  $('#xau-frame').addEventListener('load', wireXauFrame);
+
+  $('#btn-hint').addEventListener('click', () => {
+    const f = $('#xau-frame');
+    let doc;
+    try { doc = f.contentDocument; } catch { return; }
+    if (!doc) return;
+    const next = [1, 2, 3, 4, 5, 6, 7].find((i) => !found.has(i));
+    if (!next) return;
+    hinted = next;
+    doc.querySelectorAll('[data-loi]').forEach((el) => {
+      const isTarget = Number(el.dataset.loi) === next;
+      el.classList.toggle('goi-y', isTarget);
+      if (isTarget) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  $('#btn-bug-reset').addEventListener('click', () => {
+    found.clear();
+    hinted = null;
+    wireXauFrame();
+    renderBugs();
+  });
+
+  // ================= SECTION 3: SELF-GRADER =================
+  function buildDoc(htmlRaw, cssRaw) {
+    const h = htmlRaw.trim();
+    const c = cssRaw.trim();
+    if (!h && !c) return '';
+    const fontTag = `<link rel="stylesheet" href="${phongHref}">`;
+    if (/<html[\s>]/i.test(h)) {
+      let cleaned = h.replace(/<script[\s\S]*?<\/script>/gi, '');
+      cleaned = cleaned.replace(/href=(["'])[^"']*phong\.css\1/gi, `href="${phongHref}"`);
+      if (!/phong\.css/i.test(cleaned)) {
+        cleaned = /<\/head>/i.test(cleaned) ? cleaned.replace(/<\/head>/i, `${fontTag}</head>`) : fontTag + cleaned;
+      }
+      return c ? cleaned.replace(/<\/head>/i, `<style>${c}</style></head>`) : cleaned;
+    }
+    return `<!doctype html><html lang="vi"><head><meta charset="utf-8">${fontTag}<style>${c}</style></head><body>${h.replace(/<script[\s\S]*?<\/script>/gi, '')}</body></html>`;
+  }
+
+  function parseBlur(shadow) {
+    if (!shadow || shadow === 'none') return 0;
+    const layers = shadow.split(/,(?![^(]*\))/);
+    let maxVal = 0;
+    for (const layer of layers) {
+      const stripped = layer.replace(/rgba?\([^)]*\)|hsla?\([^)]*\)|#[0-9a-f]+|\binset\b/gi, '');
+      const nums = [...stripped.matchAll(/(-?\d+(?:\.\d+)?)px/g)].map((m) => parseFloat(m[1]));
+      const blur = nums[2] ?? 0;
+      const spread = Math.max(0, nums[3] ?? 0);
+      maxVal = Math.max(maxVal, blur + spread);
+    }
+    return maxVal;
+  }
+
+  function hasFocusOutline(doc, el) {
+    if (!doc || !el) return false;
+    const walk = (rules) => {
+      for (const r of rules) {
+        if (r.selectorText && /:focus(-visible)?\b/.test(r.selectorText)) {
+          const out = (r.style.getPropertyValue('outline') || r.style.getPropertyValue('outline-width') || '').trim();
+          const styleVal = (r.style.getPropertyValue('outline-style') || '').trim();
+          if (out && !/^(none|0(px)?)$/i.test(out) && !/^none$/i.test(styleVal)) {
+            for (const sel of r.selectorText.split(',')) {
+              if (!/:focus(-visible)?\b/.test(sel)) continue;
+              const base = sel.replace(/:focus-visible|:focus/g, '').trim() || '*';
+              try { if (el.matches(base)) return true; } catch {}
+            }
+          }
+        }
+        if (r.cssRules && r.cssRules.length && walk(r.cssRules)) return true;
+      }
+      return false;
+    };
+    for (const sheet of doc.styleSheets) {
+      try { if (sheet.cssRules && walk(sheet.cssRules)) return true; } catch {}
+    }
+    return false;
+  }
+
+  function isTransparent(col) {
+    return !col || col === 'transparent' || /rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\)/.test(col);
+  }
+
+  let lastResults = null;
+
+  function renderGradeResults() {
+    const sum = $('#grade-summary');
+    const list = $('#grade-list');
+    if (!lastResults) {
+      sum.className = 'ket luu-y';
+      sum.textContent = UX.t('Paste your code or click "Paste model solution" to run the 7 checks.', 'Dán mã của bạn hoặc bấm "Dán lời giải mẫu" để chạy 7 tiêu chí kiểm tra.');
+      list.innerHTML = '';
+      return;
+    }
+    const ok = lastResults.filter((r) => r.pass).length;
+    sum.className = ok === lastResults.length ? 'ket' : 'ket hong';
+    sum.textContent = UX.t(`Passed ${ok} / ${lastResults.length} criteria`, `Đạt ${ok} / ${lastResults.length} tiêu chí`);
+    list.innerHTML = '';
+    lastResults.forEach((r) => {
+      const div = document.createElement('div');
+      div.className = 'check-row' + (r.pass ? '' : ' fail');
+      const name = UX.lang === 'vi' ? r.viName : r.enName;
+      const detail = UX.lang === 'vi' ? r.viDetail : r.enDetail;
+      div.innerHTML = `<strong>${r.pass ? '✓' : '✗'} ${name}</strong><div>${detail}</div>`;
+      list.appendChild(div);
+    });
+  }
+
+  async function runGrade() {
+    await framesReady;
+    const docStr = buildDoc($('#in-html').value, $('#in-css').value);
+    if (!docStr) { lastResults = null; renderGradeResults(); return; }
+    const frame = $('#grade-frame');
+    const ovUser = $('#ov-user');
+    ovUser.srcdoc = docStr;
+    frame.onload = () => {
+      const d = frame.contentDocument;
+      const w = frame.contentWindow;
+      if (!d || !w) return;
+      const cs = (el) => el ? w.getComputedStyle(el) : null;
+      const results = [];
+
+      // 1. Step 1: Page frame & 2-col focal layout
+      const pageEl = d.querySelector('.page') || d.querySelector('main');
+      const heroEl = d.querySelector('.hero');
+      const preview = d.querySelector('.preview') || d.querySelector('.preview-box') || d.querySelector('aside');
+      const heroCopy = d.querySelector('.hero-copy') || (heroEl ? [...heroEl.children].find((el) => el !== preview) : null);
+      const pageW = pageEl ? Math.round(pageEl.getBoundingClientRect().width) : 0;
+      const sideBySide = heroCopy && preview && preview.getBoundingClientRect().left >= heroCopy.getBoundingClientRect().right - 2;
+      const c1 = pageW >= 720 && pageW <= 1120 && Boolean(sideBySide);
+      results.push({
+        pass: c1,
+        enName: 'Step 1 — Framed page and side-by-side focal hero',
+        viName: 'Bước 1 — Khung trang gọn và bố cục hai cột ở màn rộng',
+        enDetail: `Measured container width ${pageW} px, preview beside copy: ${sideBySide ? 'yes' : 'no'}. Target: 720–1120 px and side-by-side in .hero (check .page max-width and .hero grid-template-columns).`,
+        viDetail: `Đo bề rộng khung ${pageW} px, tờ ghi chú đứng cạnh chữ: ${sideBySide ? 'có' : 'chưa'}. Cần: 720–1120 px và hai cột cạnh nhau trong .hero (kiểm tra max-width của .page và grid-template-columns của .hero).`
+      });
+
+      // 2. Step 1: Headline hierarchy, serif voice & left focus
+      const h1 = d.querySelector('h1');
+      const lead = d.querySelector('.lead');
+      const h1s = cs(h1), leads = cs(lead);
+      const h1Size = h1s ? parseFloat(h1s.fontSize) : 0;
+      const leadSize = leads ? parseFloat(leads.fontSize) : 16;
+      const lhRatio = h1s && h1Size ? parseFloat(h1s.lineHeight) / h1Size : 0;
+      const scaleRatio = leadSize ? h1Size / leadSize : 0;
+      const notCentered = h1s ? h1s.textAlign !== 'center' : false;
+      const mutedDiff = h1s && leads ? h1s.color !== leads.color : false;
+      const isSerif = h1s ? /(?:^|[,\s"'])(ui-serif|serif|newsreader|fraunces|georgia|times|garamond|merriweather|lora|playfair|cambria|baskerville)(?=$|[,\s"'])/i.test(h1s.fontFamily) : false;
+      const c2 = h1Size >= 32 && h1Size <= 56 && lhRatio >= 1.0 && lhRatio <= 1.28 && scaleRatio >= 1.8 && notCentered && mutedDiff && isSerif;
+      results.push({
+        pass: c2,
+        enName: 'Step 1 — Serif headline hierarchy and stepped-back lead',
+        viName: 'Bước 1 — Thứ bậc tiêu đề có chân rõ ràng và đoạn dẫn lùi lại',
+        enDetail: `Measured h1 ${h1Size.toFixed(0)} px (${scaleRatio.toFixed(2)}x lead), line-height ${lhRatio.toFixed(2)}, serif: ${isSerif ? 'yes' : 'no'}, align ${h1s ? h1s.textAlign : 'none'}, lead muted: ${mutedDiff ? 'yes' : 'no'}. Target: 32–56 px (>= 1.8x .lead), line-height 1.00–1.28, serif font, not centered, different muted colour on .lead.`,
+        viDetail: `Đo h1 ${fmtLang(h1Size, 'vi', 0)} px (gấp ${fmtLang(scaleRatio, 'vi', 2)} lần .lead), chiều cao dòng ${fmtLang(lhRatio, 'vi', 2)}, chữ có chân: ${isSerif ? 'có' : 'chưa'}, căn chữ ${h1s ? h1s.textAlign : 'không'}, đoạn dẫn khác màu: ${mutedDiff ? 'có' : 'chưa'}. Cần: 32–56 px (tối thiểu gấp 1,8 lần .lead), dòng 1,00–1,28, phông có chân, không căn giữa, .lead dùng màu phụ.`
+      });
+
+      // 3. Step 2: Solid primary button, >= 44px, no gradient, focus ring
+      const btn1 = d.querySelector('.btn-primary');
+      const b1s = cs(btn1);
+      const b1H = btn1 ? Math.round(btn1.getBoundingClientRect().height) : 0;
+      const noGrad = b1s ? b1s.backgroundImage === 'none' : false;
+      const hasBg = b1s ? !isTransparent(b1s.backgroundColor) : false;
+      const b1Focus = hasFocusOutline(d, btn1);
+      const c3 = b1H >= 44 && noGrad && hasBg && b1Focus;
+      results.push({
+        pass: c3,
+        enName: 'Step 2 — Solid primary button (no gradient, >= 44 px, focus outline)',
+        viName: 'Bước 2 — Một nút chính màu đặc (không chuyển màu, cao >= 44 px, có vòng chọn phím)',
+        enDetail: `Measured height ${b1H} px, solid background: ${hasBg && noGrad ? 'yes' : 'no'}, focus outline: ${b1Focus ? 'yes' : 'no'}. Target: height >= 44 px, solid background with background-image: none, and :focus-visible outline on .btn-primary.`,
+        viDetail: `Đo chiều cao ${b1H} px, nền màu đặc không chuyển màu: ${hasBg && noGrad ? 'đạt' : 'chưa'}, vòng chọn :focus-visible: ${b1Focus ? 'có' : 'chưa'}. Cần: chiều cao >= 44 px, nền đặc và có outline khi focus ở .btn-primary.`
+      });
+
+      // 4. Step 2: Stepped-back secondary link
+      const btn2 = d.querySelector('.btn-link') || d.querySelector('.btn-secondary');
+      const b2s = cs(btn2);
+      const b2H = btn2 ? Math.round(btn2.getBoundingClientRect().height) : 0;
+      const b2Plain = b2s ? isTransparent(b2s.backgroundColor) && parseFloat(b2s.borderTopWidth) === 0 : false;
+      const b2Under = b2s ? b2s.textDecorationLine.includes('underline') : false;
+      const b2Focus = hasFocusOutline(d, btn2);
+      const c4 = Boolean(btn2) && b2H >= 44 && b2Plain && b2Under && b2Focus;
+      results.push({
+        pass: c4,
+        enName: 'Step 2 — Secondary action stays a quiet underlined link',
+        viName: 'Bước 2 — Lựa chọn phụ giữ dạng liên kết gạch chân, không tranh vai chính',
+        enDetail: `Measured height ${b2H} px, unboxed transparent link: ${b2Plain ? 'yes' : 'no'}, underlined: ${b2Under ? 'yes' : 'no'}, focus outline: ${b2Focus ? 'yes' : 'no'}. Target: height >= 44 px, transparent background, 0 px border, underline, and :focus-visible outline on .btn-link.`,
+        viDetail: `Đo chiều cao ${b2H} px, không nền và không viền hộp: ${b2Plain ? 'đạt' : 'chưa'}, gạch chân: ${b2Under ? 'có' : 'chưa'}, vòng chọn :focus-visible: ${b2Focus ? 'có' : 'chưa'}. Cần: chiều cao >= 44 px, nền trong suốt, không khung, có gạch chân và outline khi focus ở .btn-link.`
+      });
+
+      // 5. Step 3: One quiet sheet, no nested boxes, no heavy shadow, italic quote
+      const ps = cs(preview);
+      const blur = ps ? parseBlur(ps.boxShadow) : 99;
+      const hasSheet = ps ? !isTransparent(ps.backgroundColor) && parseFloat(ps.borderTopWidth) >= 1 : false;
+      const nestedBoxes = preview ? [...preview.querySelectorAll('*')].filter((el) => {
+        if (el.classList.contains('progress-track') || el.classList.contains('progress-fill')) return false;
+        const s = cs(el);
+        const topB = parseFloat(s.borderTopWidth) >= 1;
+        const botB = parseFloat(s.borderBottomWidth) >= 1;
+        const leftB = parseFloat(s.borderLeftWidth) >= 1;
+        const rightB = parseFloat(s.borderRightWidth) >= 1;
+        return (topB && botB && leftB && rightB) || (topB && botB && !isTransparent(s.backgroundColor));
+      }).length : 1;
+      const quoteEl = preview ? preview.querySelector('.book-quote, blockquote') : null;
+      const qs = cs(quoteEl);
+      const quoteItalic = qs ? (qs.fontStyle === 'italic' || qs.fontStyle === 'oblique') : false;
+      const c5 = hasSheet && blur <= 12 && nestedBoxes === 0 && quoteItalic;
+      results.push({
+        pass: c5,
+        enName: 'Step 3 — Single quiet sheet (light shadow, 0 nested boxes, italic quote)',
+        viName: 'Bước 3 — Tờ ghi chú một lớp (bóng nhẹ, 0 hộp lồng, câu trích in nghiêng)',
+        enDetail: `Measured shadow blur+spread ${blur} px, nested bordered boxes: ${nestedBoxes}, italic quote: ${quoteItalic ? 'yes' : 'no'}. Target: bordered surface on .preview, shadow <= 12 px across all layers, 0 nested boxes, italic quote.`,
+        viDetail: `Đo độ mờ và lan bóng ${blur} px, số hộp có viền lồng bên trong: ${nestedBoxes}, câu trích in nghiêng: ${quoteItalic ? 'có' : 'chưa'}. Cần: .preview có nền và viền mảnh, bóng <= 12 px ở mọi lớp, 0 hộp lồng và câu trích in nghiêng.`
+      });
+
+      // 6. Step 3: Progress bar matches 67%
+      const track = d.querySelector('.progress-track');
+      const fill = d.querySelector('.progress-fill');
+      const trackRect = track ? track.getBoundingClientRect() : { width: 0, height: 0 };
+      const fillRect = fill ? fill.getBoundingClientRect() : { width: 0, height: 0 };
+      const pct = trackRect.width > 0 ? (fillRect.width / trackRect.width) * 100 : 0;
+      const fs = cs(fill);
+      const fillSolid = fs ? fs.backgroundImage === 'none' && !isTransparent(fs.backgroundColor) : false;
+      const c6 = trackRect.height >= 4 && trackRect.height <= 12 && pct >= 64 && pct <= 70 && fillSolid;
+      results.push({
+        pass: c6,
+        enName: 'Step 3 — Progress bar matches 4 of 6 chapters (67%)',
+        viName: 'Bước 3 — Thanh tiến độ khớp 4 trên 6 chương (67 %)',
+        enDetail: `Measured bar height ${trackRect.height.toFixed(0)} px, fill ${pct.toFixed(1)}%, solid colour: ${fillSolid ? 'yes' : 'no'}. Target: height 4–12 px, fill 64–70% with solid accent on .progress-fill.`,
+        viDetail: `Đo chiều cao thanh ${fmtLang(trackRect.height, 'vi', 0)} px, phần tô ${fmtLang(pct, 'vi', 1)} %, màu đặc: ${fillSolid ? 'có' : 'chưa'}. Cần: cao 4–12 px, rộng 64–70 % và dùng màu đặc ở .progress-fill.`
+      });
+
+      // 7. Step 4: Three unboxed feature columns separated by hairline, accent numerals, zero icons
+      const featWrap = d.querySelector('.features') || d.querySelector('.features-grid');
+      const featCandidates = featWrap ? [...featWrap.querySelectorAll(':scope > .feature, :scope > .feature-card, :scope > article')] : [];
+      const featItems = featCandidates.length ? featCandidates : (featWrap ? [...featWrap.children].filter((el) => el.tagName !== 'HR' && !/^H[1-6]$/.test(el.tagName)) : []);
+      const fws = cs(featWrap);
+      const topRule = Boolean((fws && parseFloat(fws.borderTopWidth) >= 1) || (featWrap && (featWrap.previousElementSibling?.tagName === 'HR' || featWrap.querySelector(':scope > hr'))));
+      const inRow = featItems.length === 3 && featItems[1].getBoundingClientRect().left > featItems[0].getBoundingClientRect().right - 2 && featItems[2].getBoundingClientRect().left > featItems[1].getBoundingClientRect().right - 2;
+      const unboxed = featItems.length === 3 && featItems.every((it) => {
+        const s = cs(it);
+        return isTransparent(s.backgroundColor) && parseFloat(s.borderTopWidth) === 0;
+      });
+      const iconCount = featWrap ? featWrap.querySelectorAll('svg').length : 0;
+      const numEls = featWrap ? [...featWrap.querySelectorAll('.feature-num')] : [];
+      const bodyCol = cs(d.body)?.color;
+      const numAccented = numEls.length === 3 && numEls.every((el) => {
+        const c = cs(el)?.color;
+        return Boolean(c && c !== bodyCol && !isTransparent(c));
+      });
+      const c7 = topRule && inRow && unboxed && iconCount === 0 && numAccented;
+      results.push({
+        pass: c7,
+        enName: 'Step 4 — Three unboxed feature columns with hairline, accent numbers, and zero icons',
+        viName: 'Bước 4 — Ba cột tính năng không đóng hộp, có kẻ ngang, số màu nhấn và không rải biểu tượng',
+        enDetail: `Measured top divider: ${topRule ? 'yes' : 'no'}, 3 columns in one row: ${inRow ? 'yes' : 'no'}, unboxed items: ${unboxed ? 'yes' : 'no'}, accented numerals: ${numAccented ? 'yes' : 'no'}, SVG icons: ${iconCount}. Target: 1 px top rule (or &lt;hr&gt;), 3 side-by-side unboxed articles, accent-coloured .feature-num, 0 decorative SVGs.`,
+        viDetail: `Đo kẻ ngang trên: ${topRule ? 'có' : 'chưa'}, 3 cột trên một hàng: ${inRow ? 'có' : 'chưa'}, bỏ hộp quanh từng mục: ${unboxed ? 'có' : 'chưa'}, số màu nhấn: ${numAccented ? 'có' : 'chưa'}, số SVG: ${iconCount}. Cần: viền trên 1 px (hoặc thẻ hr), 3 cột không đóng khung, .feature-num mang màu nhấn và 0 biểu tượng.`
+      });
+
+      lastResults = results;
+      renderGradeResults();
+    };
+    frame.srcdoc = docStr;
+  }
+
+  $('#btn-grade').addEventListener('click', runGrade);
+
+  async function loadIntoGrader(name) {
+    await framesReady;
+    const raw = await fetchSample(name);
+    if (!raw) return;
+    const styleMatch = raw.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
+    const bodyMatch = raw.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+    $('#in-html').value = bodyMatch ? bodyMatch[1].trim() : raw;
+    $('#in-css').value = styleMatch ? styleMatch[1].trim() : '';
+    runGrade();
+  }
+
+  $('#btn-load-good').addEventListener('click', () => loadIntoGrader('loi-giai'));
+  $('#btn-load-bad').addEventListener('click', () => loadIntoGrader('xau'));
+
+  $('#s-alpha').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    $('#v-alpha').textContent = fmt(v) + ' %';
+    $('#ov-user').style.opacity = String(v / 100);
+  });
+
+  UX.khiDoiTieng(() => {
+    renderDials();
+    renderBugs();
+    renderGradeResults();
+  });
+
+  renderDials();
+  renderBugs();
+  renderGradeResults();
+})();
+</script>
+</body>
+</html>

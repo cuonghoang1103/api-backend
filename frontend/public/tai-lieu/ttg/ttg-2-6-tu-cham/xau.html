@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bàn tự chấm chồng ảnh (bản xấu)</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f3f3ef;
+  color: #1f2421;
+  font: 400 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 20px 14px 32px; }
+.head h1 { margin: 0; font-size: 24px; }
+.sub { margin: 4px 0 14px; color: #5c635f; }
+.bench { display: grid; gap: 16px; }
+.notes-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.panel { background: #ffffff; border: 1px solid #d7d7d0; border-radius: 14px; padding: 14px; }
+.panel h2 { margin: 0 0 10px; font-size: 16px; }
+
+/* Bug 2: cramped 26px buttons, tight gaps, weak active state */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+}
+.control-group { display: flex; flex-wrap: wrap; gap: 3px; }
+.btn {
+  min-height: 26px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid #cfcfca;
+  background: #ffffff;
+  color: #2b302d;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn[aria-pressed="true"] {
+  background: #ecece6;
+  border-color: #c8c8c0;
+  color: #2b302d;
+}
+.slider-label { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: #555; }
+.slider-label input { width: 90px; }
+
+.stage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; margin-top: 10px; }
+.frame-box { margin: 0; }
+
+/* Bug 1: unlocked frame height + stretched object-fit: fill + washed-out 0.45 difference opacity */
+.overlay-frame {
+  position: relative;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid #d4d4cc;
+  background: #efefef;
+}
+.shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.shot-ref { object-fit: cover; }
+.shot-mine {
+  object-fit: fill;
+  opacity: 0.45;
+  mix-blend-mode: difference;
+}
+
+/* Bug 3: zero-tolerance noisy diff canvas + heavy shadow */
+.diff-frame {
+  height: 320px;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid #d4d4cc;
+  background: #efefef;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+}
+#diffCanvas { width: 100%; height: 100%; display: block; }
+
+/* Bug 4: low-contrast muted caption jammed against the frame */
+.frame-cap {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #a5aba7;
+}
+
+/* Bug 5: heavy shadow and identical gray badges */
+.triage {
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+}
+.triage-list { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.triage-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: #ecece6;
+  font-size: 14px;
+}
+.badge {
+  flex: 0 0 auto;
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #d8dad6;
+  color: #4f5552;
+}
+
+/* Bug 6: inline scores after uneven round names, no tabular-nums, 3px bar without track */
+.round-list {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.round-row {
+  display: block;
+  font-size: 14px;
+}
+.round-score {
+  margin-left: 6px;
+  font-weight: 600;
+  color: #444;
+}
+.round-bar {
+  display: block;
+  height: 3px;
+  margin-top: 3px;
+  background: transparent;
+}
+.round-fill {
+  display: block;
+  height: 100%;
+  background: #77837d;
+}
+.p1 { width: 84.7%; }
+.p2 { width: 98.0%; }
+.p3 { width: 99.8%; }
+
+/* Bug 7: no focus outline, clashing colors, flush against list */
+.save-btn {
+  width: 100%;
+  margin-top: 2px;
+  min-height: 34px;
+  background: #dc2626;
+  color: #ffffff;
+  border: 2px solid #2563eb;
+  border-radius: 4px;
+  font-weight: 600;
+  outline: none;
+}
+.save-btn:focus { outline: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <h1>Bàn tự chấm chồng ảnh</h1>
+    <p class="sub">Đặt ảnh bài làm lên khung ảnh mẫu, soi chỗ lệch rồi ghi điểm qua từng vòng.</p>
+  </header>
+
+  <main class="bench">
+    <section class="panel">
+      <div class="controls" data-loi="2">
+        <div class="control-group">
+          <button type="button" class="btn" data-round="0" aria-pressed="true">Vòng 1</button>
+          <button type="button" class="btn" data-round="1" aria-pressed="false">Vòng 2</button>
+          <button type="button" class="btn" data-round="2" aria-pressed="false">Vòng 3</button>
+        </div>
+        <div class="control-group">
+          <button type="button" class="btn" id="btnBlend" aria-pressed="false">Chồng mờ</button>
+          <button type="button" class="btn" id="btnDiff" aria-pressed="true">Soi hiệu số</button>
+        </div>
+        <label class="slider-label">
+          <span>Độ mờ</span>
+          <input id="opacityInput" type="range" min="0" max="100" value="45">
+        </label>
+      </div>
+
+      <div class="stage-grid">
+        <figure class="frame-box">
+          <div class="overlay-frame is-diff" id="overlayFrame" data-loi="1">
+            <img class="shot shot-ref" id="imgRef" alt="Ảnh mẫu chuẩn" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'640'%20height%3D'360'%20viewBox%3D'0%200%20640%20360'%3E%3Crect%20width%3D'640'%20height%3D'360'%20fill%3D'%23f6f5f0'%2F%3E%3Crect%20x%3D'110'%20y%3D'30'%20width%3D'420'%20height%3D'300'%20rx%3D'16'%20fill%3D'%23ffffff'%20stroke%3D'%23dbd9d0'%2F%3E%3Cdefs%3E%3CclipPath%20id%3D'c'%3E%3Crect%20x%3D'118'%20y%3D'38'%20width%3D'404'%20height%3D'136'%20rx%3D'8'%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D'url(%23c)'%3E%3Crect%20x%3D'118'%20y%3D'38'%20width%3D'404'%20height%3D'136'%20fill%3D'%23e4efe9'%2F%3E%3Ccircle%20cx%3D'468'%20cy%3D'78'%20r%3D'18'%20fill%3D'%23e6c88a'%2F%3E%3Cpath%20d%3D'M118%20150%20Q230%2092%20350%20132%20T522%20118%20L522%20174%20L118%20174%20Z'%20fill%3D'%2386b8a5'%2F%3E%3Cpath%20d%3D'M118%20174%20Q260%20116%20402%20152%20T522%20142%20L522%20174%20Z'%20fill%3D'%231f6e57'%2F%3E%3C%2Fg%3E%3Ctext%20x%3D'130'%20y%3D'206'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'19'%20font-weight%3D'600'%20fill%3D'%231b211e'%3ES%E1%BB%95%20tay%20b%E1%BB%91%20c%E1%BB%A5c%20web%20c%C4%83n%20b%E1%BA%A3n%3C%2Ftext%3E%3Ctext%20x%3D'130'%20y%3D'230'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'14'%20fill%3D'%23525c56'%3ES%C3%A1u%20b%C3%A0i%20th%E1%BB%B1c%20h%C3%A0nh%20t%E1%BB%B1%20g%C3%B5%20t%E1%BB%AB%20khung%20tr%E1%BA%AFng.%3C%2Ftext%3E%3Crect%20x%3D'130'%20y%3D'248'%20width%3D'220'%20height%3D'6'%20rx%3D'3'%20fill%3D'%23e6e4dc'%2F%3E%3Crect%20x%3D'130'%20y%3D'248'%20width%3D'147'%20height%3D'6'%20rx%3D'3'%20fill%3D'%230f6e56'%2F%3E%3Ctext%20x%3D'364'%20y%3D'255'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'13'%20fill%3D'%23525c56'%3E4%20%2F%206%20b%C3%A0i%20%C2%B7%2067%25%3C%2Ftext%3E%3Crect%20x%3D'130'%20y%3D'274'%20width%3D'132'%20height%3D'36'%20rx%3D'8'%20fill%3D'%230f6e56'%2F%3E%3Ctext%20x%3D'196'%20y%3D'297'%20text-anchor%3D'middle'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'14'%20font-weight%3D'600'%20fill%3D'%23ffffff'%3EH%E1%BB%8Dc%20ti%E1%BA%BFp%3C%2Ftext%3E%3Ctext%20x%3D'282'%20y%3D'297'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'14'%20font-weight%3D'500'%20fill%3D'%230f6e56'%3EXem%20m%E1%BB%A5c%20l%E1%BB%A5c%3C%2Ftext%3E%3C%2Fsvg%3E">
+            <img class="shot shot-mine" id="imgMine" alt="Ảnh bài làm cần chấm" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'640'%20height%3D'360'%20viewBox%3D'0%200%20640%20360'%3E%3Crect%20width%3D'640'%20height%3D'360'%20fill%3D'%23f6f5f0'%2F%3E%3Crect%20x%3D'110'%20y%3D'30'%20width%3D'420'%20height%3D'300'%20rx%3D'4'%20fill%3D'%23fafaf7'%20stroke%3D'%23dbd9d0'%2F%3E%3Cdefs%3E%3CclipPath%20id%3D'c1'%3E%3Crect%20x%3D'118'%20y%3D'38'%20width%3D'404'%20height%3D'116'%20rx%3D'16'%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D'url(%23c1)'%3E%3Crect%20x%3D'118'%20y%3D'38'%20width%3D'404'%20height%3D'116'%20fill%3D'%23e4efe9'%2F%3E%3Ccircle%20cx%3D'468'%20cy%3D'72'%20r%3D'18'%20fill%3D'%23e6c88a'%2F%3E%3Cpath%20d%3D'M118%20132%20Q230%2076%20350%20114%20T522%20100%20L522%20154%20L118%20154%20Z'%20fill%3D'%2386b8a5'%2F%3E%3Cpath%20d%3D'M118%20154%20Q260%2098%20402%20134%20T522%20124%20L522%20154%20Z'%20fill%3D'%231f6e57'%2F%3E%3C%2Fg%3E%3Ctext%20x%3D'144'%20y%3D'188'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'19'%20font-weight%3D'600'%20fill%3D'%231b211e'%3ES%E1%BB%95%20tay%20b%E1%BB%91%20c%E1%BB%A5c%20web%20c%C4%83n%20b%E1%BA%A3n%3C%2Ftext%3E%3Ctext%20x%3D'144'%20y%3D'212'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'14'%20fill%3D'%23525c56'%3ES%C3%A1u%20b%C3%A0i%20th%E1%BB%B1c%20h%C3%A0nh%20t%E1%BB%B1%20g%C3%B5%20t%E1%BB%AB%20khung%20tr%E1%BA%AFng.%3C%2Ftext%3E%3Crect%20x%3D'144'%20y%3D'232'%20width%3D'220'%20height%3D'6'%20rx%3D'3'%20fill%3D'%23e6e4dc'%2F%3E%3Crect%20x%3D'144'%20y%3D'232'%20width%3D'147'%20height%3D'6'%20rx%3D'3'%20fill%3D'%230f6e56'%2F%3E%3Ctext%20x%3D'378'%20y%3D'239'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'13'%20fill%3D'%23525c56'%3E4%20%2F%206%20b%C3%A0i%20%C2%B7%2067%25%3C%2Ftext%3E%3Crect%20x%3D'144'%20y%3D'258'%20width%3D'114'%20height%3D'34'%20rx%3D'4'%20fill%3D'%230f6e56'%2F%3E%3Ctext%20x%3D'201'%20y%3D'280'%20text-anchor%3D'middle'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'14'%20font-weight%3D'600'%20fill%3D'%23ffffff'%3EH%E1%BB%8Dc%20ti%E1%BA%BFp%3C%2Ftext%3E%3Ctext%20x%3D'276'%20y%3D'280'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'14'%20font-weight%3D'500'%20fill%3D'%230f6e56'%3EXem%20m%E1%BB%A5c%20l%E1%BB%A5c%3C%2Ftext%3E%3C%2Fsvg%3E">
+          </div>
+          <figcaption class="frame-cap">Khung chồng ảnh</figcaption>
+        </figure>
+
+        <figure class="frame-box">
+          <div class="diff-frame" data-loi="3">
+            <canvas id="diffCanvas" width="640" height="360"></canvas>
+          </div>
+          <figcaption class="frame-cap" id="diffSummary" data-loi="4">Đang tính điểm lệch…</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="notes-grid">
+      <section class="panel triage" data-loi="5">
+        <h2>Phân loại chỗ lệch</h2>
+        <ul class="triage-list">
+          <li class="triage-item">
+            <span class="badge badge-fix">Đáng sửa</span>
+            <span>Ảnh bìa hụt chiều cao kéo toàn bộ phần chữ và thanh tiến độ xô lên trên.</span>
+          </li>
+          <li class="triage-item">
+            <span class="badge badge-fix">Đáng sửa</span>
+            <span>Nút chính lệch vị trí, hẹp hơn bản mẫu và bo góc trong phình ra ở bốn góc.</span>
+          </li>
+          <li class="triage-item">
+            <span class="badge badge-skip">Bỏ qua</span>
+            <span>Viền mảnh quanh dấu tiếng Việt do cách làm mượt phông khác nhẹ giữa hai máy.</span>
+          </li>
+          <li class="triage-item">
+            <span class="badge badge-skip">Bỏ qua</span>
+            <span>Sắc nền thẻ chênh rất nhỏ do nén ảnh chụp, mắt thường gần như không phân biệt được.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="panel rounds">
+        <h2>Sổ điểm qua từng vòng</h2>
+        <ol class="round-list" id="roundList" data-loi="6">
+          <li class="round-row">
+            <span class="round-name">Vòng 1 · Chép lần đầu</span>
+            <span class="round-score">84,7%</span>
+            <span class="round-bar"><span class="round-fill p1"></span></span>
+          </li>
+          <li class="round-row">
+            <span class="round-name">Vòng 2 · Sửa đệm và bo góc</span>
+            <span class="round-score">98,0%</span>
+            <span class="round-bar"><span class="round-fill p2"></span></span>
+          </li>
+          <li class="round-row">
+            <span class="round-name">Vòng 3 · Căn lại nút và chữ</span>
+            <span class="round-score">99,8%</span>
+            <span class="round-bar"><span class="round-fill p3"></span></span>
+          </li>
+        </ol>
+        <button type="button" class="btn save-btn" id="saveRound" data-loi="7">Lưu điểm hiện tại vào sổ</button>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+const imgRef = document.getElementById('imgRef');
+const imgMine = document.getElementById('imgMine');
+const diffCanvas = document.getElementById('diffCanvas');
+const diffCtx = diffCanvas.getContext('2d');
+const diffSummary = document.getElementById('diffSummary');
+
+function drawNoisyDiff() {
+  if (!imgRef.complete || !imgMine.complete || !imgRef.naturalWidth || !imgMine.naturalWidth) return;
+  const w = diffCanvas.width, h = diffCanvas.height;
+  const bufA = document.createElement('canvas');
+  const bufB = document.createElement('canvas');
+  bufA.width = bufB.width = w;
+  bufA.height = bufB.height = h;
+  const cA = bufA.getContext('2d', { willReadFrequently: true });
+  const cB = bufB.getContext('2d', { willReadFrequently: true });
+  cA.drawImage(imgRef, 0, 0, w, h);
+  cB.drawImage(imgMine, 0, 0, w, h);
+  const a = cA.getImageData(0, 0, w, h).data;
+  const b = cB.getImageData(0, 0, w, h).data;
+  const out = diffCtx.createImageData(w, h);
+  let changed = 0;
+  for (let i = 0; i < a.length; i += 4) {
+    const delta = Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2]));
+    if (delta > 0) {
+      changed++;
+      out.data[i] = 220; out.data[i + 1] = 38; out.data[i + 2] = 38; out.data[i + 3] = 255;
+    } else {
+      const g = Math.round(a[i] * 0.299 + a[i + 1] * 0.587 + a[i + 2] * 0.114);
+      out.data[i] = g; out.data[i + 1] = g; out.data[i + 2] = g; out.data[i + 3] = 80;
+    }
+  }
+  diffCtx.putImageData(out, 0, 0);
+  const pct = (((w * h - changed) / (w * h)) * 100).toFixed(1).replace('.', ',');
+  diffSummary.textContent = `Khớp ${pct}% · ${changed.toLocaleString('vi-VN')} điểm ảnh lệch (ngưỡng 0)`;
+}
+
+imgRef.addEventListener('load', drawNoisyDiff);
+imgMine.addEventListener('load', drawNoisyDiff);
+window.addEventListener('load', drawNoisyDiff);
+</script>
+</body>
+</html>

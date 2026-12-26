@@ -1,0 +1,238 @@
+<span class="eyebrow">Chương 4 · Bài 4.2</span>
+<h2>Figma cơ bản: frame, Auto Layout và constraint</h2>
+<p class="lead">Tự biến bản phác thảo xám thành bố cục Figma co giãn từ 1280 px xuống 320 px mà không kéo tay từng lớp. Bạn sẽ dịch thẳng thiết lập Figma sang CSS Flexbox và positioning, làm nhanh hơn nhờ phím tắt cốt lõi. Bố cục dựng bằng hình chữ nhật rời sẽ vỡ ngay khi bạn đổi chữ hay thu hẹp màn hình.</p>
+
+<h3>Vì sao hình chữ nhật rời vỡ ngay khi đổi một chữ</h3>
+<p>Giả sử bạn dựng lại bản phác thảo ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-1-phac-thao">Bài 4.1</a> thành thẻ 640 px bằng hình chữ nhật rời, ảnh tròn 44 × 44 px và Group. Ai đó đổi nhãn nút "Học" thành "Đăng ký ngay", hoặc xin thêm bản điện thoại rộng 390 px.</p>
+<p>Chữ lập tức tràn khỏi nút. Bạn kéo nút rộng ra thì nút đè lên tiêu đề, còn bóp tiêu đề thì chữ rớt dòng đè lên mô tả. Chỉ đổi một nhãn ngắn mà phải sửa tay dây chuyền vì bạn đang dùng Figma như Paint thay vì HTML và CSS.</p>
+
+<h3>Frame và Group: đâu mới là thẻ <code>&lt;div&gt;</code> thật</h3>
+<p><strong>Frame (khung bố cục)</strong> là thẻ <code>&lt;div&gt;</code> thật, giống chiếc hộp bìa cứng có thành hộp rõ ràng. Nó có cỡ riêng, nền, bo góc, đệm <code>padding</code> (khi bật Auto Layout) và <strong>Clip content (cắt phần tràn)</strong> như <code>overflow: hidden</code> để giấu phần thừa vượt thành hộp.</p>
+<p><strong>Group (nhóm chọn)</strong> chỉ như sợi dây chun buộc tạm vài món đồ để dời cùng lúc. Nó không có nền hay đệm, kéo giãn sẽ làm méo tỉ lệ icon. Hãy dùng Frame cho mọi màn hình (điện thoại <code>390 × 844</code>, máy tính <code>1440 × 900</code>) và mọi khối UI.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Frame ngoài</span><span class="lz-t">Màn hình hoặc vùng chứa (<code>&lt;section&gt;</code>)</span><span class="lz-d">Đặt cỡ (1280 hay 390 px), Clip content và mép ghim Constraint.</span></div>
+  <div class="lz-layer"><span class="lz-k">Auto Layout</span><span class="lz-t">Vùng chứa Flex (<code>display: flex</code>)</span><span class="lz-d">Quản lý hướng xếp, xuống dòng, <code>padding</code>, <code>gap</code> và căn chỉnh.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp con</span><span class="lz-t">Mục flex hoặc hộp ghim</span><span class="lz-d">Đặt <code>Fixed</code>, <code>Hug</code> hay <code>Fill</code> từng trục, hoặc dùng Constraint ngoài Auto Layout.</span></div>
+</div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quen tay bấm Group thay vì Frame.</strong> Phím <code>Cmd/Ctrl + G</code> tạo Group (biểu tượng ô nét đứt), không thêm được đệm, nền hay Auto Layout. Sửa bằng cách đổi sang Frame ở bảng Design, hoặc bấm <code>Shift + A</code>.</p></div>
+
+<h3>Auto Layout chính là CSS Flexbox đổi tên gọn hơn</h3>
+<p>Bạn đã quen hai trục flex, <code>gap</code> và wrap ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations 3.3</a> cùng mô hình hộp ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-2-box-model">Bài 3.2</a>. Hãy hình dung Auto Layout như chiếc kệ sách có vách ngăn đều (<code>gap</code>) và thành kệ lót đệm (<code>padding</code>), nơi cuốn sách dày hơn sẽ đẩy cuốn bên cạnh dịch ra thay vì đè lên nhau. Trên kệ đó, <code>Fixed</code> là khối gỗ giữ nguyên bề rộng, <code>Hug contents</code> là túi vải ôm sát nội dung, còn <code>Fill container</code> là gối lò xo lấp chỗ thừa và co tới bề rộng tối thiểu.</p>
+<p>Giữ khoảng cách theo bội số <code>4</code> và <code>8 px</code> (nối tới <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">Bài 5.3</a>): mục gần nhau dùng khe <code>8 px</code>, trong thẻ dùng <code>12 px</code>, nút đặt đệm <code>12 px</code> trên dưới và <code>16 px</code> trái phải (cao tối thiểu <code>44 px</code> để dễ chạm), còn vỏ thẻ đặt đệm trong <code>16</code> đến <code>24 px</code>.</p>
+<table>
+  <thead><tr><th>Auto Layout</th><th>Tương đương CSS</th><th>Giá trị khởi đầu</th></tr></thead>
+  <tbody>
+    <tr><td>Ngang / Dọc / Wrap</td><td><code>display: flex; flex-direction; flex-wrap</code></td><td>Hàng cho thanh, cột cho danh sách, bật wrap cho thẻ</td></tr>
+    <tr><td>Gap / Padding</td><td><code>gap</code> / <code>padding</code></td><td>Khe <code>8</code> đến <code>12 px</code>, đệm <code>12px 16px</code> hay <code>16 px</code></td></tr>
+    <tr><td>Căn chỉnh / Auto</td><td><code>justify-content</code> + <code>align-items</code></td><td>Trái-giữa cho hàng, <code>space-between</code> cho thanh điều hướng</td></tr>
+    <tr><td>Fixed (cố định)</td><td><code>width: 44px; flex: 0 0 44px</code></td><td>Icon, ảnh đại diện <code>44 × 44 px</code> và thanh bên</td></tr>
+    <tr><td>Hug contents (ôm chữ)</td><td><code>width: fit-content; flex: 0 0 auto</code></td><td>Nút và nhãn tự giãn theo chữ</td></tr>
+    <tr><td>Fill container (lấp đầy)</td><td><code>flex: 1 1 0; min-width: 0</code></td><td>Khối chữ, ô nhập và thẻ responsive</td></tr>
+  </tbody>
+</table>
+<p>So thẻ hỏng (cả ba lớp con <code>Fixed</code>, tắt wrap) với thẻ Auto Layout chuẩn ở <code>640 px</code> máy tính, <code>358 px</code> điện thoại (<code>390 px</code> trừ hai lề <code>16 px</code>) và khung hẹp <code>320 px</code>:</p>
+<pre><code class="language-css">/* Hỏng: tất cả Fixed, tắt wrap */
+.card-bad { display: flex; flex-wrap: nowrap; gap: 12px; padding: 16px; }
+.card-bad .avatar { flex: 0 0 44px; } .card-bad .text { flex: 0 0 320px; } .card-bad .cta { flex: 0 0 120px; }
+
+/* Đã sửa: Fixed 44 + chữ Fill (min 140px) + nút Hug + bật Wrap */
+.card-ok { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px; }
+.card-ok .avatar { flex: 0 0 44px; } .card-ok .text { flex: 1 1 140px; min-width: 140px; }
+.card-ok .cta { flex: 0 0 auto; padding: 12px 16px; min-height: 44px; }</code></pre>
+<p>Ở thẻ hỏng, khung <code>640 px</code> chưa tràn, xuống <code>358 px</code> tràn <code>182 px</code>, tới <code>320 px</code> tràn <code>220 px</code>. Thẻ đã sửa luôn tràn <code>0 px</code>: khối chữ giãn <code>428 px</code> ở <code>640 px</code>, co còn <code>146 px</code> cạnh nút ở <code>358 px</code>. Tới <code>320 px</code>, lòng thẻ (đã trừ đệm) chỉ còn <code>288 px</code>, nhỏ hơn tối thiểu một hàng là <code>320 px</code> (với nút <code>112 px</code>), nên Wrap đưa nút xuống hàng hai (tràn <code>0 px</code>) và trả <code>232 px</code> cho chữ.</p>
+<p><strong>Thử làm sai xem sao:</strong> mở trang mô phỏng bên dưới ở tab <strong>Auto Layout</strong>, bấm <strong>Nạp bản đã sửa</strong>, đổi <strong>Xuống dòng (Wrap)</strong> sang <code>Off (nowrap)</code> rồi bấm khổ <code>320</code>. Vạch đỏ sẽ bật ở mép phải, nút trồi ra khỏi khung và độ tràn báo <code>+32 px</code>. Xem xong, bật lại <code>On (wrap)</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chữ Fixed, hoặc nút Fill trong hàng ngang.</strong> Chữ đặt <code>Fixed</code> dư khoảng trống trên desktop và bị cắt hay tràn trên mobile, còn nút <code>Fill</code> phình thành dải màu dài. Giữ icon <code>Fixed</code>, chữ và ô nhập <code>Fill</code>, nút <code>Hug</code> (chỉ đặt nút <code>Fill</code> trong cột dọc mobile).</p></div>
+
+<h3>Constraint: ghim responsive ngoài Auto Layout</h3>
+<p>Các lớp bám mép khung cha như nút đóng ở góc, đường kẻ hay chấm báo trên avatar dùng <strong>Constraint (ràng buộc vị trí)</strong>, giống CSS <code>position: absolute</code> (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Web Foundations 12.1</a>). Cách này đi cùng điểm ngắt (breakpoint) ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive">Web Foundations 3.5</a> và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-2-mobile-first">Bài 8.2</a>.</p>
+<p>Hãy hình dung Constraint như ghim giấy lên tường phòng: ghim <code>Right</code> thì tường bên phải dịch tới đâu, nút đi theo tới đó, còn căng <code>Left &amp; Right</code> như dải băng chun thì phòng rộng thêm bao nhiêu, ô tìm kiếm dài ra bấy nhiêu. Constraint chỉ đổi vị trí hay kích thước lớp khi Frame cha đổi cỡ, không làm lớp dính khi cuộn (thanh dính khi cuộn cần thiết lập cố định vị trí cuộn riêng giống <code>sticky</code> hay <code>fixed</code>). Constraint chạy trên lớp con trực tiếp của Frame thường, hoặc lớp con bật công tắc <strong>Ignore Auto Layout</strong> ở bảng Design để tách khỏi dòng xếp Auto Layout như <code>position: absolute</code>.</p>
+<pre><code class="language-css">.topbar { position: relative; height: 64px; }
+.topbar .logo  { position: absolute; left: 16px; width: 36px; }  /* Left */
+.topbar .input { position: absolute; left: 68px; right: 76px; }  /* Left &amp; Right */
+.topbar .close { position: absolute; right: 16px; width: 44px; } /* Right */</code></pre>
+<p>Kéo thanh tiêu đề từ <code>390 px</code> lên <code>768 px</code> (gốc: logo <code>36 px</code> cách mép trái <code>16 px</code>, ô tìm kiếm <code>246 px</code>, nút đóng <code>44 px</code> cách mép phải <code>16 px</code>). Do mặc định ghim <code>Top + Left</code>, nút đóng đứng lạc cách mép phải <code>394 px</code> ở <code>768 px</code>. Ghim đúng <code>Left</code>, <code>Left &amp; Right</code> và <code>Right</code> giữ chắc hai lề <code>16 px</code> cùng nút đóng <code>44 px</code>, để ô tìm kiếm giãn thành <code>624 px</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đặt Scale cho icon hay nút bấm.</strong> Chế độ <code>Scale</code> giống in hình lên tấm cao su rồi kéo giãn theo bề ngang: chỗ đặt và bề rộng cùng nhân theo tỉ lệ đổi cỡ (như <code>768 / 390</code>, gần <code>1,97</code> lần), làm méo mọi lớp đang đặt <code>Scale</code>. Nút đóng <code>44 px</code> phình thành <code>87 px</code>, còn lề <code>16 px</code> nới lên <code>31 px</code>. Chỉ dùng <code>Scale</code> cho hình minh hoạ, còn nút UI ghim bằng <code>Left</code>, <code>Right</code>, <code>Center</code> hay <code>Left &amp; Right</code>.</p></div>
+
+<table>
+  <thead><tr><th>Thứ bạn đang dựng</th><th>Dùng trong Figma</th><th>Mô hình CSS tương ứng</th></tr></thead>
+  <tbody>
+    <tr><td>Màn hình, hộp thoại, vỏ thẻ</td><td>Frame</td><td><code>&lt;div&gt;</code> có cỡ và Clip content</td></tr>
+    <tr><td>Nút, thanh điều hướng, hàng thẻ, form</td><td>Auto Layout</td><td><code>display: flex</code> với gap, padding và wrap</td></tr>
+    <tr><td>Nút đóng ở góc, chấm báo trên avatar, đường kẻ</td><td>Constraint / Ignore Auto Layout</td><td><code>position: absolute</code> ghim mép cha</td></tr>
+    <tr><td>Nét trang trí dời tạm cùng lúc</td><td>Group</td><td>Bó chọn tạm, không dùng cho UI</td></tr>
+    <tr><td>Thành phần lặp nhiều màn hình</td><td>Component</td><td>Bản gốc có biến thể (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-3-component">Bài 4.3</a>)</td></tr>
+  </tbody>
+</table>
+
+<h3>Những phím tắt nên thuộc</h3>
+<p>Figma hay đổi vị trí icon giữa các bản cập nhật, nên hãy nhớ tên chức năng và phím tắt:</p>
+<table>
+  <thead><tr><th>Chức năng</th><th>macOS / Windows</th><th>Khi nào bấm</th></tr></thead>
+  <tbody>
+    <tr><td>Frame / Chữ</td><td><code>F</code> / <code>T</code></td><td>Tạo khung hoặc lớp chữ mới</td></tr>
+    <tr><td>Bật Auto Layout</td><td><code>Shift + A</code></td><td>Bọc các lớp vào khung flex</td></tr>
+    <tr><td>Bọc thành Frame</td><td><code>Cmd+Opt+G</code> / <code>Ctrl+Alt+G</code></td><td>Bọc thành Frame thay vì Group</td></tr>
+    <tr><td>Đo khoảng cách</td><td>Chọn lớp + giữ <code>Option</code> / <code>Alt</code></td><td>Rê chuột sang lớp khác hay Frame cha xem đúng px</td></tr>
+    <tr><td>Nhân đôi / Đổi tên</td><td><code>Cmd+D</code>, <code>Cmd+R</code> / <code>Ctrl+D</code>, <code>Ctrl+R</code></td><td>Nhân thẻ trong Auto Layout và đặt tên lớp</td></tr>
+    <tr><td>Chọn sâu lớp con</td><td><code>Cmd+Click</code> / <code>Ctrl+Click</code></td><td>Chọn thẳng chữ hay icon nằm sâu</td></tr>
+    <tr><td>Thu phóng / Kéo bảng</td><td><code>Shift+1</code>, <code>Shift+2</code>, <code>Space+Kéo</code></td><td>Xem toàn cảnh, phóng vừa khung, kéo vùng nhìn an toàn</td></tr>
+  </tbody>
+</table>
+<p>Kế tiếp bạn học Component (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-3-component">Bài 4.3</a>), prototype (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-4-prototype">Bài 4.4</a>) và Dev Mode (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-1-dev-mode">Bài 11.1</a>).</p>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-4-2-figma-co-ban.html?lang=vi">Trang mô phỏng: Xưởng thử Auto Layout và Constraint</a></span>
+    <span class="lc-sub">Kéo chiều rộng trực tiếp, xem số đo pixel thật cùng mã CSS và vượt qua máy chấm.</span>
+    <ol>
+      <li>Ở <strong>Auto Layout</strong>, bấm <strong>Nạp bản hỏng</strong> tại <code>358 px</code> và đọc độ tràn <code>+182 px</code>.</li>
+      <li>Đặt chữ <strong>Fill</strong>, nút <strong>Hug</strong>, bật <strong>Wrap</strong> rồi kéo xuống <code>320 px</code> để độ tràn về <code>0 px</code>.</li>
+      <li>Sang <strong>Constraint</strong>, so sánh <strong>Nạp bản hỏng</strong> và <strong>Nạp bẫy Scale</strong> ở <code>768 px</code>.</li>
+      <li>Bấm <strong>Kiểm tra cấu hình</strong> tới khi cả tám tiêu chí đạt trên mọi màn hình.</li>
+    </ol>
+  </span>
+</div>
+
+<div class="callout ok">
+  <p><strong>🧪 Thực hành trên máy (30 phút): dựng thẻ responsive trên Figma và Chrome</strong></p>
+  <p>Xong phần này, bạn có hai màn hình Figma và tệp <code>card.html</code> chạy trên Chrome; ở đó thanh tiêu đề giữ đúng hai lề, còn thẻ tự xuống dòng và không cắt chữ.</p>
+  <ol>
+    <li>Mở Figma (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-0-1-cai-dat">Bài 0.1</a>), bấm <code>F</code> dựng hai Frame màn hình: máy tính <code>1280 × 720</code> và điện thoại <code>390 × 844</code>.</li>
+    <li>Dựng thanh tiêu đề cao <code>64 px</code> trên điện thoại (logo vuông, ô tìm kiếm, nút đóng) với Constraint phù hợp. Nhân đôi sang máy tính, kéo rộng thành <code>1280 px</code>, chọn một lớp trước rồi giữ <code>Option/Alt</code> rê sang lớp khác hay Frame cha để kiểm hai lề ngoài.</li>
+    <li>Dựng thẻ ngang Auto Layout (<code>Shift + A</code>) gồm avatar, cụm tiêu đề và mô tả xếp dọc, cùng nút bấm. Mở menu cạnh ô <code>W</code>/<code>H</code> ở bảng Design chọn chế độ co giãn, thêm <strong>Add min width</strong> cho chữ và <strong>Add min height</strong> cho nút.</li>
+    <li>Đổi nhãn nút thành "Đăng ký khoá học", kéo thẻ từ <code>640 px</code> xuống <code>320 px</code> xác nhận không cắt chữ.</li>
+    <li>Dựng lại cả hai phần vào <code>card.html</code> (có <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> trong <code>&lt;head&gt;</code>) theo khung CSS dưới đây. Mở DevTools (<code>Cmd+Option+I</code> / <code>Ctrl+Shift+I</code>), bấm <code>Cmd/Ctrl + Shift + M</code>, thử <code>1280</code>, <code>768</code>, <code>390</code> và <code>320 px</code> cùng dòng tự kiểm ở Console.</li>
+  </ol>
+  <pre><code class="language-css">.card {
+  display: flex;
+  flex-wrap: ___;
+  align-items: center;
+  gap: ___;
+  padding: ___;
+}
+.card .avatar { flex: 0 0 ___; }
+.card .text   { flex: ___; min-width: ___; }
+.card .cta    { flex: ___; padding: ___; min-height: ___; }</code></pre>
+  <p>Dòng tự kiểm dán vào Console: <code>document.documentElement.scrollWidth &lt;= window.innerWidth &amp;&amp; document.querySelector('.cta').getBoundingClientRect().height &gt;= 44</code></p>
+  <p><strong>Đạt khi:</strong> thẻ trên Figma không cắt chữ khi kéo từ <code>640 px</code> xuống <code>320 px</code>, thanh tiêu đề trên khung <code>390 px</code> và <code>1280 px</code> giữ hai lề đều đúng <code>16 px</code>, và Console trả về <code>true</code> ở cả bốn bề rộng.</p>
+</div>
+<details>
+  <summary>Nấc 1: hỏi ngược</summary>
+  <p>Khi thanh tiêu đề giãn rộng, lớp nào cần bám mép trái, lớp nào cần bám mép phải, và lớp ở giữa nên tự kéo dài ra sao? Còn khi thẻ quá hẹp cho một hàng, bạn muốn chữ bị bóp hay muốn nút tự xuống hàng dưới?</p>
+</details>
+<details>
+  <summary>Nấc 2: chỉ hướng</summary>
+  <p>Ở thanh tiêu đề, với từng lớp hãy xét khi khung rộng thêm thì khoảng cách tới mép nào phải giữ nguyên và kích thước nào được phép đổi. Ở thẻ, hãy xét lớp nào cần giữ cỡ, lớp nào được nhận phần chỗ thừa và hàng xử lý ra sao khi khung quá hẹp.</p>
+</details>
+<details>
+  <summary>Nấc 3: chỉ dòng</summary>
+  <p>Trong Figma, dựng thanh tiêu đề <code>390 × 64</code>: logo <code>36 × 36</code> ghim <code>Left</code> (<code>x = 16</code>), ô tìm kiếm <code>Left &amp; Right</code> (cách trái <code>68 px</code>, phải <code>76 px</code>), nút đóng <code>44 × 44</code> ghim <code>Right</code> (cách phải <code>16 px</code>). Thẻ Auto Layout bật <strong>Wrap</strong>, <code>padding: 16</code>, <code>gap: 12</code>: avatar <code>44 × 44</code> đặt <code>Fixed</code>, chữ đặt <code>Fill</code> kèm <strong>Add min width</strong> <code>140</code>, nút đặt <code>Hug</code>, đệm <code>12 16 px</code>, <strong>Add min height</strong> <code>44</code>.</p>
+  <p>Trong <code>card.html</code>, thêm <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> ở <code>&lt;head&gt;</code> và dùng lại 4 dòng CSS của <code>.topbar</code> (1 dòng <code>relative</code>, 3 dòng <code>absolute</code>; riêng <code>&lt;input&gt;</code> dùng <code>width: calc(100% - 144px)</code>). Ở <code>.card</code>, điền <code>flex-wrap: wrap</code>, <code>gap: 12px</code>, <code>padding: 16px</code>. Với <code>.avatar</code>, điền <code>flex: 0 0 44px</code>. Với <code>.text</code>, điền <code>flex: 1 1 140px</code>, <code>min-width: 140px</code>. Với <code>.cta</code>, điền <code>flex: 0 0 auto</code>, <code>padding: 12px 16px</code>, <code>min-height: 44px</code>.</p>
+</details>
+<details>
+  <summary>Mở khi đã thử: bài làm mẫu</summary>
+  <p>Bản <code>card.html</code> dưới đây đạt <code>true</code> ở cả bốn bề rộng và cả hai nút đều phản hồi khi bấm:</p>
+  <pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="vi"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Bài 4.2&lt;/title&gt;
+  &lt;style&gt;
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    .topbar { position: relative; height: 64px; border-bottom: 1px solid #ddd; }
+    .logo { position: absolute; left: 16px; top: 14px; width: 36px; height: 36px; display: grid; place-items: center; background: #e0f2fe; }
+    .input { position: absolute; left: 68px; width: calc(100% - 144px); top: 14px; height: 36px; padding: 0 12px; }
+    .close { position: absolute; right: 16px; top: 10px; width: 44px; height: 44px; cursor: pointer; }
+    .card { max-width: 640px; margin: 24px auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px; border: 1px solid #ddd; }
+    .avatar { flex: 0 0 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #e0f2fe; }
+    .text { flex: 1 1 140px; min-width: 140px; }
+    .text h1, .text p { margin: 0; }
+    .cta { flex: 0 0 auto; padding: 12px 16px; min-height: 44px; background: #0f766e; color: #fff; border: 0; cursor: pointer; }
+    .cta.done { background: #1c1917; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="topbar"&gt;
+    &lt;div class="logo"&gt;UX&lt;/div&gt;
+    &lt;input class="input" type="search" placeholder="Tìm bài học..." aria-label="Tìm bài học"&gt;
+    &lt;button class="close" type="button" aria-label="Xoá ô tìm kiếm"&gt;×&lt;/button&gt;
+  &lt;/header&gt;
+  &lt;main class="card"&gt;
+    &lt;div class="avatar"&gt;UX&lt;/div&gt;
+    &lt;div class="text"&gt;&lt;h1&gt;Auto Layout trong Figma&lt;/h1&gt;&lt;p&gt;Frame, padding, gap, Fill và Hug.&lt;/p&gt;&lt;/div&gt;
+    &lt;button class="cta" type="button" aria-pressed="false"&gt;Đăng ký khoá học&lt;/button&gt;
+  &lt;/main&gt;
+  &lt;script&gt;
+    const input = document.querySelector('.input');
+    document.querySelector('.close').addEventListener('click', () =&gt; { input.value = ''; input.focus(); });
+    const cta = document.querySelector('.cta');
+    cta.addEventListener('click', () =&gt; {
+      const ok = cta.classList.toggle('done');
+      cta.setAttribute('aria-pressed', String(ok));
+      cta.textContent = ok ? 'Đã đăng ký' : 'Đăng ký khoá học';
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</details>
+
+<details>
+  <summary>Số đo cho người tò mò</summary>
+  <p>Ở khung <code>320 px</code>, một hàng ngang cần tối thiểu <code>44 + 12 + 140 + 12 + 112 = 320 px</code>. Con số này lớn hơn lòng thẻ <code>288 px</code> nên bật Wrap sẽ đưa nút xuống hàng hai.</p>
+  <div class="out">Bản hỏng (tất cả khoá cố định, không xuống dòng, đệm 16 px, khe 12 px):
+  Khung 640 px (lòng 608 px): 44 + 320 + 120 | 1 dòng | tràn 0 px
+  Khung 358 px (lòng 326 px): 44 + 320 + 120 | 1 dòng | tràn 182 px
+  Khung 320 px (lòng 288 px): 44 + 320 + 120 | 1 dòng | tràn 220 px
+Bản đã sửa (ảnh cố định 44 px, chữ lấp đầy tối thiểu 140 px, nút ôm chữ 112 px, có xuống dòng):
+  Khung 640 px (lòng 608 px): 44 + 428 + 112 | 1 dòng | tràn 0 px
+  Khung 358 px (lòng 326 px): 44 + 146 + 112 | 1 dòng | tràn 0 px
+  Khung 320 px (lòng 288 px): 44 + 232 + 112 | 2 dòng | tràn 0 px</div>
+  <div class="out">Kéo thanh tiêu đề từ 390 px lên 768 px (gấp 1,97 lần, gốc: logo 36 px, ô tìm 246 px, nút đóng 44 px):
+Mặc định (ghim trái cả ba): logo x=16 rộng 36 px | ô tìm x=68 rộng 246 px | nút đóng x=330 rộng 44 px, cách mép phải 394 px
+Bẫy phóng theo tỉ lệ (cả ba): logo x=32 rộng 71 px | ô tìm x=134 rộng 484 px | nút đóng x=650 rộng 87 px, cách mép phải 31 px
+Ghim đúng (Trái / Hai mép / Phải): logo x=16 rộng 36 px | ô tìm x=68 rộng 624 px | nút đóng x=708 rộng 44 px, cách mép phải 16 px</div>
+</details>
+
+<h3>Hỏi đáp khi đi làm và phỏng vấn</h3>
+<ul>
+  <li><strong>Designer / người phỏng vấn: "Làm wireframe nhanh mà, sao phải bật Auto Layout?"</strong><br>Trả lời: "Kéo tay chỉ nhanh tới lúc đổi chữ hay làm bản 390 px. Chỉ cần <code>Shift + A</code> là giữ chắc padding, gap và wrap khớp thẳng với Flexbox."</li>
+  <li><strong>Reviewer: "Khi nào vẫn cần Constraint?"</strong><br>Trả lời: "Cho lớp ghim mép ngoài dòng xếp như nút đóng ở góc, đường kẻ hay chấm báo trên avatar (bật Ignore Auto Layout). Không đặt <code>Scale</code> cho nút UI."</li>
+  <li><strong>Bạn cùng nhóm: "Figma để Fill rồi, sao CSS Flexbox vẫn tràn?"</strong><br>Trả lời: "Mục flex CSS mặc định có <code>min-width: auto</code>. Thêm <code>min-width: 0</code> (hoặc <code>min-width: 140px</code> kèm <code>flex-wrap: wrap</code>) để phần tử co như Fill."</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng khi bàn giao hoặc review PR:</strong> <em>"I set the text frame to Fill with a 140 px minimum width and kept the CTA button on Hug with Wrap enabled, so the card resizes cleanly from 640 px down to 320 px without clipping."</em></p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Frame</span><span class="v">Khung bố cục (<code>&lt;div&gt;</code>) có cỡ, nền, Clip content, Auto Layout và Constraint.</span></div>
+  <div class="kv"><span class="k">Group</span><span class="v">Bó chọn tạm, kéo giãn sẽ làm các lớp con co giãn theo và có thể làm méo chúng.</span></div>
+  <div class="kv"><span class="k">Auto Layout</span><span class="v">Cơ chế bố cục kiểu Flexbox điều khiển hướng, wrap, padding, gap và căn chỉnh.</span></div>
+  <div class="kv"><span class="k">Hug / Fill / Fixed</span><span class="v">Tương ứng <code>fit-content</code>, <code>flex: 1 1 0; min-width: 0</code>, hoặc khoá cứng số px.</span></div>
+  <div class="kv"><span class="k">Constraints</span><span class="v">Quy tắc ghim mép (<code>Left</code>, <code>Right</code>, <code>Left &amp; Right</code>, <code>Center</code>, <code>Scale</code>) trong Frame thường hay khi bật Ignore Auto Layout.</span></div>
+  <div class="kv"><span class="k">Clip content</span><span class="v">Ẩn phần tử con vượt ngoài mép Frame (<code>overflow: hidden</code>).</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Dùng <strong>Frame</strong> (<code>F</code>) cho mọi màn hình và khối UI, không dùng Group.</li>
+  <li><strong>Auto Layout</strong> (<code>Shift + A</code>) ánh xạ sang Flexbox với hướng xếp, <code>wrap</code>, đệm trong <code>12</code> tới <code>24 px</code> và khe <code>8</code> tới <code>16 px</code>.</li>
+  <li>Phối hợp chế độ co giãn: <code>Fixed</code> cho icon <code>44 × 44 px</code>, <code>Fill</code> kèm <code>min-width</code> cho chữ, và <code>Hug</code> cho nút.</li>
+  <li>Dùng <strong>Constraint</strong> cho lớp ghim mép và tránh đặt <code>Scale</code> cho nút UI.</li>
+  <li>Kéo thử mọi thành phần từ <code>640</code> xuống <code>320 px</code> với chữ dài hơn trước khi code.</li>
+</ul>
+
+<a class="link-card" href="https://help.figma.com/" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">Figma Help Center (help.figma.com)</span><span class="lc-sub">Frame và Group, Auto Layout, Constraint, phím tắt</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">CSS Flexible Box Layout và CSS positioning</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-3-component" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 4.3: Component, variant và property</span><span class="lc-sub">Biến Frame Auto Layout thành component tái sử dụng</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

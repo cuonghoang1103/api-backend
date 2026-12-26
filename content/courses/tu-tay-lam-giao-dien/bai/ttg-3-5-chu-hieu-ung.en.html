@@ -1,0 +1,368 @@
+<span class="eyebrow">Chapter 3 · Lesson 3.5</span>
+<h2>Text with effects that stay readable</h2>
+<p class="lead">By the end of this lesson, you will have a hand-typed exhibition poster on your machine in plain HTML and CSS. It combines image-filled ink lettering, outlined type that keeps accented marks open, engraved letterpress text, and a word-by-word reveal that screen readers still announce smoothly.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before reading ahead, open the <a href="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung/mau.html" target="_blank" rel="noopener">model poster</a>, switch to dark mode, resize to phone width, and click the replay button. Jot down three quick guesses by eye so we can compare at the end:</p>
+<ol>
+  <li>Inside the marbled main headline, even at its lightest terracotta band, do you guess the contrast against the cream paper is closer to 3:1, 5:1, or 7:1?</li>
+  <li>Look closely at the thin black border around the outlined title on the left card, especially the curved accent mark: does the visible outer line look closer to 1.5 px, 3 px, or 5 px wide?</li>
+  <li>Look at the engraved title on the right card, which looks softer than solid black: do you guess its contrast against the stone surface is around 3:1, 4.5:1, or above 6:1?</li>
+</ol>
+<p>Keep those three notes aside and leave DevTools closed for now.</p>
+
+<h3>Breaking the poster into four layers</h3>
+<p>We break the poster down into four focused text layers:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Image-filled headline</span><span class="lz-d">Clips a marbled ink pattern inside large letterforms while keeping a solid ink fallback ready.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Outlined display title</span><span class="lz-d">Traces a crisp border around a short heading so counters stay open and accents never clog.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Engraved heading</span><span class="lz-d">Places a tight shadow pair along one light direction so letters look pressed into heavy cardstock.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Staggered word reveal</span><span class="lz-d">Keeps one intact phrase for screen readers while visual word spans rise smoothly on click.</span></div>
+</div>
+<p>Now open the <a href="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung/bat-dau.html" target="_blank" rel="noopener">starter file</a> and save it locally. Because it loads Fraunces and Be Vietnam Pro, download the <a href="/tai-lieu/ttg/phong.zip">font bundle</a>, unzip it, and place the <code>phong</code> folder next to your lesson folder. The HTML, light and dark tokens, SVG texture, and replay script are ready; type right under <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: Fill a headline with an image texture, with a fallback</h3>
+<p>In the starter file, the main title is flat dark ink. Picture laying a paper stencil over watercolor: the marbled ink sits behind the letters, the glyphs cut windows through the paper, and the foreground ink must not cover the texture behind it. An <code>@supports</code> block checks whether the browser understands a rule before applying what sits inside, so a solid fallback outside stays safe for browsers that cannot clip text. Because the headline stays still, the browser rarely has to repaint it. If you want an even lighter option, just use a single solid color.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung/buoc-1.webp" width="1120" height="840" loading="lazy" alt="Poster after step 1: the main headline shows indigo, terracotta, and deep green ink marbling while other titles remain flat"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Add top-and-bottom <code>padding-block</code> on <code>.hero-title</code> so the descenders on "g", "y", and the under-dot on <code>ự</code> never get clipped. Inside <code>@supports</code>, point <code>background-image</code> to the preset texture token, use the same keyword on <code>-webkit-background-clip</code> and <code>background-clip</code>, and pick a <code>color</code> value that lets the texture show through.</p>
+<pre><code>.hero-title {
+  color: var(--accent);
+  padding-block: ___;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .hero-title {
+    background-image: ___;
+    background-size: cover;
+    background-position: center;
+    -webkit-background-clip: ___;
+    background-clip: ___;
+    color: ___;
+  }
+}
+
+.hero-title::selection {
+  background: var(--accent);
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 2.5:</strong> <code>clamp()</code> in the starter file keeps font size between a minimum and a maximum. Also, <code>::selection</code> (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-1-css-basics">CSS basics</a>) sets the highlight colors when a reader selects the headline. The line <code>-webkit-text-fill-color: #ffffff</code> keeps the selected text white, so type it as shown.</p></div>
+<p><strong>You got it when:</strong> the main headline reveals indigo, umber, terracotta, and deep green bands inside the letters, with the descenders on "g", "y", and the under-dot on <code>ự</code> intact.</p>
+<details><summary>Hint 1: a question back</summary><p>If the ink pattern sits behind the text and the letters stay opaque, which layer shows? And why do descenders like "g", "y", and under-dots need extra vertical room?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Add a tiny vertical padding relative to font size to leave room for descenders and under-dots. Inside the feature query, ask three things: where does the image come from, which region may the background appear in, and how much should the text color cover it?</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>padding-block: 0.1em</code>, <code>background-image: var(--ink-texture)</code>, <code>-webkit-background-clip: text</code>, <code>background-clip: text</code>, and <code>color: transparent</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>.hero-title {
+  color: var(--accent);
+  padding-block: 0.1em;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .hero-title {
+    background-image: var(--ink-texture);
+    background-size: cover;
+    background-position: center;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.hero-title::selection {
+  background: var(--accent);
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+}</code></pre><p>The fallback outside <code>@supports</code> prevents invisible headlines, and vertical padding keeps descenders and under-dots inside the clip box.</p></details>
+<p><strong>Now break it on purpose:</strong> delete <code>color: transparent</code> and reload. The marbled texture vanishes and solid terracotta takes over because the opaque fill covers the clipped background. Put it back afterward.</p>
+
+<h3>Step 2: Draw crisp outlined type without choking accents</h3>
+<p>On the left card, the display title is still solid black. Picture yarn glued right along a penciled letter edge, with a paper cutout of the letter laid on top: the inner half of the yarn is hidden and only the outer half stays visible, so accents remain open. Modern browsers support both <code>-webkit-text-stroke</code> and <code>paint-order</code>. We still wrap them in <code>@supports</code> so any browser without support shows solid ink.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung/buoc-2.webp" width="1120" height="840" loading="lazy" alt="Poster after step 2: the left card title is crisp hollow outlined type with open counters"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Inside <code>@supports</code>, choose a <code>color</code> so the letter interior looks hollow. Add <code>-webkit-text-stroke</code> in the main ink token, then use <code>paint-order</code> to decide which layer sits on top of the other.</p>
+<pre><code>.stroke-title {
+  color: var(--ink);
+}
+
+@supports (-webkit-text-stroke: 1px #000) {
+  .stroke-title {
+    color: ___;
+    -webkit-text-stroke: ___;
+    paint-order: ___;
+  }
+}</code></pre>
+<p><strong>You got it when:</strong> the left card title looks hollow against the card with an even outer border, and the bowls and accent hook stay wide open.</p>
+<details><summary>Hint 1: a question back</summary><p>To cover the inward half of a centered outline so it never squeezes letter interiors, which layer must paint first and which layer sits on top?</p></details>
+<details><summary>Hint 2: a direction</summary><p>What behind the letters should the interior match to look hollow? Pair a modest border width with the main ink token, then ask which of the two layers, stroke or fill, must paint second?</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Write <code>color: var(--surface)</code>, <code>-webkit-text-stroke: 3px var(--ink)</code>, and <code>paint-order: stroke fill</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>.stroke-title {
+  color: var(--ink);
+}
+
+@supports (-webkit-text-stroke: 1px #000) {
+  .stroke-title {
+    color: var(--surface);
+    -webkit-text-stroke: 3px var(--ink);
+    paint-order: stroke fill;
+  }
+}</code></pre><p>Painting the fill over the stroke conceals the inner border half, keeping accented letters crisp.</p></details>
+<p><strong>Now break it on purpose:</strong> remove <code>paint-order: stroke fill</code> and raise the stroke to <code>6px</code>. The dark border eats inward and nearly seals the letter counters and accent hook shut. Restore both lines afterward.</p>
+
+<h3>Step 3: Engrave a heading with two crisp light-and-shadow lines</h3>
+<p>On the right card, the heading still sits flat. Picture a shallow groove carved into stone under an overhead lamp (same light direction as Lesson 3.1): opposite walls react differently, one in dark shadow and the other catching a bright glint. Every browser understands <code>text-shadow</code>, so you do not need a separate fallback. Avoid large blur radii because they cost more to repaint. If the background behind the text is busy, simply drop the shadow.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung/buoc-3.webp" width="1120" height="840" loading="lazy" alt="Poster after step 3: the right card heading looks recessed into the stone panel"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Point <code>color</code> on <code>.engrave-title</code> to the engraved-ink token from <code>:root</code>. Then fill in horizontal offset, vertical offset, and blur radius for both <code>text-shadow</code> lines.</p>
+<pre><code>.engrave-title {
+  color: ___;
+  letter-spacing: -0.01em;
+  text-shadow:
+    ___ var(--engrave-dark),
+    ___ var(--engrave-light);
+}</code></pre>
+<p><strong>You got it when:</strong> the right card heading looks pressed downward into the card with sharp edges and no fuzzy halo, and stays readable in dark mode.</p>
+<details><summary>Hint 1: a question back</summary><p>Under an overhead lamp shining down on a carved groove, does the upper wall or the lower lip fall into shadow? And should a carved edge be blurred?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick the engraved-ink token from the top of the stylesheet. For both shadows, think about light falling straight from overhead: whether the edge shifts sideways, whether carved stone has blur or sharp lines, and which wall sits in shadow.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>color: var(--engrave-ink)</code>, <code>0 -1px 0</code> for the dark layer, and <code>0 1px 0</code> for the light layer.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>.engrave-title {
+  color: var(--engrave-ink);
+  letter-spacing: -0.01em;
+  text-shadow:
+    0 -1px 0 var(--engrave-dark),
+    0 1px 0 var(--engrave-light);
+}</code></pre><p>Two opposite one-pixel shifts with zero blur create clean recessed depth without softening glyph edges.</p></details>
+<p><strong>Now break it on purpose:</strong> swap the vertical signs to <code>0 1px 0</code> for the dark layer and <code>0 -1px 0</code> for the light layer. The heading flips immediately from carved inward to embossed outward just from reversing light direction. Put them back afterward.</p>
+
+<h3>Step 4: Reveal words one by one while screen readers read smoothly</h3>
+<p>After Step 3, the closing motto appears twice because the HTML prints two scripts for one stage: an intact phrase in <code>.sr-only</code> for screen readers, while <code>aria-hidden="true"</code> tells screen readers to skip the visual word spans so the motto is never read twice. We animate only <code>opacity</code> and <code>transform</code> so the browser never has to recalculate layout (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Transitions and animations</a>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Cheap and expensive properties</a>), and turn motion off inside <code>prefers-reduced-motion</code>.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung/buoc-4.webp" width="1120" height="800" loading="lazy" alt="Finished poster after step 4: the bottom motto appears once cleanly above the replay button"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Set <code>position</code> on <code>.sr-only</code> to pull it out of layout flow, and set <code>display</code> on <code>.reveal-word</code> so each <code>span</code> obeys <code>transform</code>. Inside <code>@keyframes</code> (which names the starting <code>from</code> and ending <code>to</code> states of an animation), fill in starting <code>opacity</code> and <code>translateY()</code>, then disable <code>animation</code> under reduced motion.</p>
+<pre><code>.sr-only {
+  position: ___;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.reveal-word {
+  display: ___;
+}
+
+@keyframes word-rise {
+  from {
+    opacity: ___;
+    transform: translateY(___);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-title.is-playing .reveal-word {
+  animation: word-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-title.is-playing .reveal-word:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.reveal-title.is-playing .reveal-word:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.reveal-title.is-playing .reveal-word:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+.reveal-title.is-playing .reveal-word:nth-child(5) {
+  animation-delay: 280ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-title.is-playing .reveal-word {
+    animation: ___;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lessons 4.2 and 4.5:</strong> <code>clip-path: inset(50%)</code> (Lesson 3.4) collapses the visible box from all four edges to the center so eyes skip it while screen readers keep reading. <code>cubic-bezier(0.22, 1, 0.36, 1)</code> (Lesson 4.2) starts briskly and settles gently. <code>:nth-child(n)</code> (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-1-css-basics">CSS basics</a>) targets each word by position, and <code>animation-delay</code> (Lesson 4.5) offsets each start time so words enter in sequence.</p></div>
+<p><strong>You got it when:</strong> the duplicated motto collapses into a single heading, and clicking replay lifts each word smoothly without shifting the text below.</p>
+<details><summary>Hint 1: a question back</summary><p>Why does a plain inline <code>span</code> ignore <code>transform</code>? And if you hid <code>.sr-only</code> with <code>display: none</code>, would a screen reader still announce it?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Take the screen-reader copy out of normal flow so eyes see one heading while assistive tools keep reading it. Give each animated word a display mode that accepts transforms, ask whether eyes should see the word before it enters and which direction it comes from, and turn motion off when reduced motion is active.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Write <code>position: absolute</code>, <code>display: inline-block</code>, <code>opacity: 0</code>, <code>transform: translateY(12px)</code>, and <code>animation: none</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.reveal-word {
+  display: inline-block;
+}
+
+@keyframes word-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-title.is-playing .reveal-word {
+  animation: word-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-title.is-playing .reveal-word:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.reveal-title.is-playing .reveal-word:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.reveal-title.is-playing .reveal-word:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+.reveal-title.is-playing .reveal-word:nth-child(5) {
+  animation-delay: 280ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-title.is-playing .reveal-word {
+    animation: none;
+  }
+}</code></pre><p>Screen readers announce one smooth sentence from <code>.sr-only</code>, while the visual spans animate only cheap compositor properties.</p></details>
+<p><strong>Now break it on purpose:</strong> temporarily add <code>display: none</code> to <code>.sr-only</code>. Nothing changes to the eye, but open the Accessibility tree in DevTools and you will see the whole sentence is gone. Remove it afterward.</p>
+
+<h3>Compare with the model</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung.html?lang=en" target="_blank" rel="noopener">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Lesson 3.5 interactive lab</span><span class="lc-sub">Pull six real knobs, spot seven flaws, and grade your own file</span></span>
+  <span class="lc-cta">Open lab</span>
+</a>
+<p>Check your three opening guesses: the lightest terracotta stop in the marbled headline hits 6.93:1 against the cream paper, right near 7:1. The visible outer border around the outlined title is only 1.5 px wide because the fill covers the inner 1.5 px. And the engraved title looks gentle yet still hits 6.23:1 on the stone panel, well past 4.5:1.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Part</th>
+      <th>Value</th>
+      <th>Why this value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Image-fill padding</td>
+      <td><code>padding-block: 0.1em</code></td>
+      <td>Keeps descenders ("g", "y") and the under-dot (<code>ự</code>) safely inside the clip box.</td>
+    </tr>
+    <tr>
+      <td>Fallback ink</td>
+      <td><code>#8b3620</code> · <code>#df886a</code></td>
+      <td>Passes 6.8:1 in both themes when text clipping is unsupported.</td>
+    </tr>
+    <tr>
+      <td>Outlined title</td>
+      <td><code>3px</code> + <code>stroke fill</code></td>
+      <td>Covers the inner half, leaving a sharp 1.5 px outer rim.</td>
+    </tr>
+    <tr>
+      <td>Engraved lines</td>
+      <td><code>0 -1px 0</code> · <code>0 1px 0</code></td>
+      <td>Zero blur stays sharp, paints fast, and passes 6.2:1 contrast.</td>
+    </tr>
+    <tr>
+      <td>Word reveal</td>
+      <td><code>70ms</code> · 2 to 5 words</td>
+      <td>Finishes in 700 ms; reserved for short headings while body text stays plain.</td>
+    </tr>
+  </tbody>
+</table>
+<details>
+  <summary>Numbers for the curious</summary>
+  <div class="out">Light mode: the solid fallback on the image-filled headline hits 6.93:1, and the lightest pigment stop inside the SVG fill hits 6.93:1, both well above AA.
+Light mode: the stroked outline reaches 13.08:1 on the stone panel, the engraved heading reaches 6.23:1, and the muted caption reaches 5.88:1.
+Dark mode: the solid fallback hits 6.84:1, the dimmest SVG pigment stop hits 6.84:1, and the engraved heading hits 7.43:1.
+Ugly version: the washed-out texture drops to 1.48:1 and the pale caption drops to 1.79:1, failing even the 3.00:1 threshold for large text.
+Word counts for the four styled headings are 4, 3, 3, and 5 words; the full word reveal finishes in 700 ms.</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: placing <code>color: transparent</code> outside <code>@supports</code> or omitting vertical padding.</strong> Without text-clip support the headline vanishes completely, and without <code>padding-block</code> descenders like "g", "y", and the under-dot on <code>ự</code> get sliced off. Always keep a solid fallback first and add roughly <code>0.1em</code> of vertical padding.</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: styling body paragraphs with text effects or animating textures and blur.</strong> Clipped fills or strokes on multi-line copy exhaust readers, while animating <code>background-position</code> or <code>filter: blur()</code> forces heavy repaints. Reserve effects for short headings and animate only <code>opacity</code> and <code>transform</code>.</p></div>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung/xau.html" target="_blank" rel="noopener">ugly version</a> (or section 2 of the lab) and hunt all 7 mistakes in 5 minutes before checking the answers.</p>
+<details>
+  <summary>Answer key: 7 flaws in the ugly version</summary>
+  <ol>
+    <li>The image-filled title drops to 1.48:1 contrast, clips accents and descenders at 0.88 line-height, and skips <code>@supports</code>.</li>
+    <li>The three-line opening paragraph reuses image fill across normal body copy, straining the eye.</li>
+    <li>The outlined heading uses a 6 px stroke without <code>paint-order: stroke fill</code>, eating inward and clogging accents.</li>
+    <li>The engraved heading uses a 10 px downward blur, looking muddy and floating instead of carved.</li>
+    <li>The engraved card caption falls to 1.79:1 contrast, failing AA readability.</li>
+    <li>The bottom heading splits into bare letter spans with no <code>.sr-only</code> phrase or <code>aria-hidden</code>, breaking screen-reader speech.</li>
+    <li>The replay button shrinks to 26 px tall, below 44 px, and removes keyboard focus with <code>outline: none</code>.</li>
+  </ol>
+</details>
+
+<h3>Self-check and overlay</h3>
+<p>Open section 3 of the <a href="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung.html?lang=en" target="_blank" rel="noopener">interactive lab</a>, paste your HTML and CSS to measure all 7 criteria, and scrub the overlay over the model. Once every check passes, open the <a href="/tai-lieu/ttg/ttg-3-5-chu-hieu-ung/loi-giai.html" target="_blank" rel="noopener">reference solution</a> to compare.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Practice (35 minutes, no AI) — a poster for your own fictional event</strong></p>
+  <p>Turn your finished file into a poster for a fictional pottery studio or book fair with at least three choices of your own:</p>
+  <ul>
+    <li>Write four new headings of 2 to 5 words and keep body paragraphs plain. Update <code>.sr-only</code> and the <code>span.reveal-word</code> items so they stay in sync.</li>
+    <li>Build a new light and dark palette plus SVG pigment colors, keeping engraved text and notes at 4.5:1 or higher.</li>
+    <li>Tune image-fill padding from <code>0.1em</code> to <code>0.22em</code>. You can also adjust stroke width from <code>2px</code> to <code>4px</code>, keeping <code>paint-order: stroke fill</code>.</li>
+  </ul>
+  <p>Keep the classes <code>.hero-title</code>, <code>.hero-lead</code>, <code>.stroke-title</code>, <code>.engrave-title</code>, <code>.panel-engrave</code>, <code>.panel-note</code>, <code>.reveal-title</code>, <code>.sr-only</code>, <code>.reveal-visual</code>, <code>.reveal-word</code>, and <code>.replay-btn</code> (at least 44 px tall); colors, fonts, and SVG art are all yours.</p>
+  <p><strong>Done when:</strong> you pass 7 of 7 checks in the lab, both themes stay clean with zero scroll at 390 px, and you finish a 3-line <strong>design journal</strong>:</p>
+  <ol>
+    <li>What did you choose to change?</li>
+    <li>Why did you pick that option?</li>
+    <li>What did you discard after seeing it?</li>
+  </ol>
+  <p><em>Example:</em> (1) I shifted the SVG bands to indigo and ochre on warm ivory paper and set the stroke to 3.5 px. (2) To my eye, indigo fits ceramics better and 3.5 px stays crisp around accents. (3) I dropped a pale sage fill because contrast fell to 2.4:1.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "When building an image-filled headline and a word-by-word reveal, how do you protect readability, performance, and screen readers?"</p>
+<p><strong>30-second answer:</strong> "I protect readability at three points. For image-filled text, I keep an AA solid fallback outside <code>@supports</code>, enable <code>background-clip: text</code> inside it, and add vertical padding so descenders and under-dots never clip. For word reveals, I keep one phrase in <code>.sr-only</code>, mark split spans <code>aria-hidden="true"</code>, animate only <code>opacity</code> and <code>transform</code>, and honor <code>prefers-reduced-motion</code>. I restrict effects to short headings so body copy stays legible and cheap to paint, then measure contrast across both light and dark modes."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">background-clip: text</span><span class="v">clips a background image or color strictly inside the glyph shapes.</span></div>
+  <div class="kv"><span class="k">@supports</span><span class="v">feature query that applies a CSS block only when the browser understands the tested rule.</span></div>
+  <div class="kv"><span class="k">paint-order</span><span class="v">controls whether the browser draws the stroke before or after the letter fill.</span></div>
+  <div class="kv"><span class="k">sr-only</span><span class="v">hides text visually while keeping it intact in the accessibility tree.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">media query detecting when a user asks the system to reduce animation.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Place a solid fallback outside <code>@supports</code> for image-filled and outlined headings, add <code>padding-block</code> to protect descenders and under-dots, and use <code>paint-order: stroke fill</code> so borders never eat inward.</li>
+  <li>Engraved text feels physical with two crisp zero-blur <code>text-shadow</code> lines aligned to one light direction rather than heavy blur.</li>
+  <li>For word reveals, keep the complete sentence in <code>.sr-only</code>, mark split spans <code>aria-hidden="true"</code>, animate only <code>opacity</code> and <code>transform</code>, and keep decorative effects on short headings only.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/background-clip" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Official reference for background-clip and its text value</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/paint-order" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Official reference for paint-order and prefers-reduced-motion</span></span>
+</a>

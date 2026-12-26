@@ -1,0 +1,228 @@
+<span class="eyebrow">Chương 1 · Bài 1.4</span>
+<h2>Tải nhận thức, sự chú ý và dark pattern</h2>
+<p class="lead">Học xong bài này, bạn biết dọn màn hình rối mà không bỏ tính năng thật, canh CSS cho khối chữ dày để người dùng thấy ý chính trong 3 giây, soát dark pattern (mẫu thiết kế lừa dối) trong mã, và phản biện bằng số liệu khi bị nhờ giấu nút huỷ hay tick sẵn gói phụ.</p>
+
+<h3>Một cảnh quen thuộc: trang không ai đọc</h3>
+<p>Bạn gom giá gói, hạn gia hạn, hoá đơn, gói phụ trả phí và liên kết huỷ vào cùng một thẻ. Bạn cùng lớp dùng thử chưa tới 10 giây đã hỏi "Mỗi tháng bao nhiêu tiền?", lỡ để nguyên gói phụ tick sẵn từ mẫu form bạn chép về, rồi tìm mãi mới thấy dòng huỷ mờ. Không phải họ ẩu, mà vì sự chú ý rất hẹp và trí nhớ ngắn hạn đầy nhanh. UX tốt tôn trọng những giới hạn đó, còn dark pattern cố tình khai thác chúng.</p>
+
+<h3>Bước 1: tải nhận thức, và phần bạn kiểm soát được</h3>
+<p><strong>Tải nhận thức (cognitive load)</strong> là công sức trí óc cần để làm xong việc. Như lúc nấu món mới, công thức khó là việc bắt buộc, bếp bừa với hũ gia vị không nhãn là nhiễu, còn nhớ chỗ hũ muối cho lần sau là học có ích. Nhà tâm lý học John Sweller chia tải nhận thức thành ba loại:</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Nội tại (intrinsic)</span><span class="lz-t">độ khó của việc</span><span class="lz-d">So sánh gói cần suy nghĩ. Bạn chia nhỏ bước (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-3-dinh-luat">Bài 1.3</a>), chứ không xoá tải này về 0 được.</span></div>
+<div class="lz-layer"><span class="lz-k">Ngoại lai (extraneous)</span><span class="lz-t">nhiễu từ giao diện</span><span class="lz-d">Chữ dày đặc, nút nổi ngang nhau, nhãn mơ hồ hay bắt nhớ trang trước. Bạn cắt nhiễu này bằng bố cục và câu chữ.</span></div>
+<div class="lz-layer"><span class="lz-k">Xây dựng (germane)</span><span class="lz-t">học cách app chạy</span><span class="lz-d">Mẫu nhất quán tạo mô hình tư duy rõ (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-1-norman">Bài 1.1</a>), giúp lần sau dùng nhẹ hơn.</span></div>
+</div>
+<p>Màn hình rối mà không rõ lý do thường do <strong>tải ngoại lai</strong> cao. Bạn áp dụng ba giới hạn sau:</p>
+<ul>
+  <li><strong>Một hành động chính mỗi màn hình:</strong> tô nền màu nhấn cho một nút và làm dịu nút phụ (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-4-phan-cap">Bài 5.4</a>).</li>
+  <li><strong>Nhóm 3 đến 5 mục:</strong> danh sách dài hơn thì tách bằng tiêu đề phụ và khoảng trắng.</li>
+  <li><strong>Đoạn văn ngắn:</strong> giữ mỗi đoạn 2 đến 3 câu (35 đến 50 từ) để mắt đọc hết, và bày sẵn ngữ cảnh để nhận ra thay vì nhớ (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-2-heuristics">Bài 1.2</a>).</li>
+</ul>
+
+<h3>Bước 2: người dùng quét chứ không đọc (mẫu chữ F)</h3>
+<p>Nghiên cứu theo dõi mắt của Nielsen Norman Group (NN/g) cho thấy trên trang dày chữ thiếu điểm neo, phần lớn người dùng không đọc từng chữ, như người vội liếc bảng tin kín chữ. Mắt họ thường quét ngang hai lượt ở trên rồi trượt dọc mép trái theo <strong>mẫu chữ F (F-shaped pattern)</strong>. Khi có tiêu đề phụ và gạch đầu dòng rõ như thực đơn chia mục, mắt thường chuyển sang <strong>mẫu bánh nhiều tầng (layer-cake pattern)</strong>, nhảy gọn giữa các tiêu đề.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Quét ngang đầu</span><span class="lz-d">Đặt tên gói và giá ở tiêu đề và dòng đầu.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Quét ngang thứ hai</span><span class="lz-d">Đưa danh từ hay số chính lên 2 đến 3 từ đầu.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Trượt dọc mép trái</span><span class="lz-d">Danh sách căn trái dễ thấy, chữ bên phải hay bị bỏ qua.</span></div>
+</div>
+<p>Để dễ quét, bạn giữ <strong>measure</strong> (độ rộng dòng) khoảng <strong>45 đến 75 ký tự</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">Bài 5.1</a>), căn trái và tách trọng lượng nút. Vì <code>ch</code> là bề rộng số <code>0</code> của font đang dùng và chữ thường hẹp hơn, hãy đặt <code>60ch</code> đến <code>65ch</code> rồi đếm một dòng thật. Ở CSS dưới, nút cao tối thiểu <code>44px</code> vượt sàn vùng bấm <strong>24×24 CSS px</strong> của <strong>WCAG 2.5.8 AA</strong> (trừ liên kết trong câu và mục tiêu đủ khoảng cách).</p>
+<pre><code class="language-css">/* Trước: ~95-103ch ở cỡ 16px tuỳ font, căn giữa, nút nào cũng nổi như nhau */
+.billing-bad { max-width: 920px; text-align: center; line-height: 1.3; }
+.billing-bad button, .billing-bad a { background: #0f6e56; color: #fff; }
+
+/* Sau: độ rộng ~60-65ch (~65-75 ký tự), neo mép trái, 1 hành động chính */
+.billing-good { max-width: 65ch; text-align: left; line-height: 1.6; }
+.billing-good h3 { margin: 24px 0 8px; }
+.billing-good .btn-primary { background: #0f6e56; color: #fff; min-height: 44px; }
+.billing-good .btn-secondary { background: transparent; color: #1d2320; border: 1px solid #dcdcd3; min-height: 44px; }</code></pre>
+<p>Khi kiểm hai mẫu thẻ, bản hỏng khai báo độ rộng 108ch, có một khối 76 từ và không có tiêu đề. Bản sửa khai báo 62ch, đoạn dài nhất chỉ 11 từ (xem mục "Số đo cho người tò mò" bên dưới).</p>
+<p><strong>Thử làm sai xem sao:</strong> lưu bài làm mẫu thành file <code>.html</code>, ở <code>.card</code> đổi <code>62ch</code> thành <code>920px</code> và <code>left</code> thành <code>center</code> rồi mở rộng trình duyệt. Thẻ giãn rộng với mép trái thụt thò làm mắt khó trượt dọc quét chữ. Xem xong trả lại.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: căn giữa đoạn nhiều dòng và giấu số chính ở cuối câu.</strong> Mép trái thụt thò cản lượt trượt dọc, còn giá tiền cuối câu dài dễ bị bỏ sót. Hãy căn trái đoạn từ ba dòng trở lên và đưa dữ kiện lên đầu câu, như "Gia hạn 199.000 đ/tháng vào ngày 15".</p></div>
+
+<h3>Bước 3: dark pattern, gọi tên và mổ xẻ bằng mã</h3>
+<p>Nhà nghiên cứu UX Harry Brignull đặt tên <strong>dark pattern</strong> (hay <strong>deceptive pattern</strong>) cho mẹo giao diện cố tình lái người dùng vào lựa chọn ngoài ý muốn. Nó như tiệm mở cửa vào rộng thênh thang nhưng giấu lối ra sau năm cửa không biển chỉ dẫn, còn nhân viên bỏ thêm hàng vào giỏ khi bạn lơ đãng. Quên làm nút huỷ là thiếu sót UX, còn cho đăng ký bằng 1 cú bấm nhưng bắt đi qua 5 màn hình mới huỷ được là dark pattern.</p>
+<ul>
+  <li><strong>Nhà trọ gián (roach motel hay huỷ khó):</strong> 1 cú bấm để đăng ký, 5 màn hình hoặc gọi điện để rời đi.</li>
+  <li><strong>Tick sẵn (preselection):</strong> gắn <code>checked</code> lên ô gói phụ hay email quảng cáo, mong người đọc lướt không thấy.</li>
+  <li><strong>Đánh lạc hướng thị giác:</strong> nút "Giữ gói" sáng cạnh chữ xám quá mờ cho "Huỷ gói" sẽ rớt <strong>WCAG 2.2 mục 1.4.3 AA</strong> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Bài 7.2</a>). Chữ thường cần tương phản từ <strong>4,5:1</strong> so với nền, chữ lớn (từ <strong>24px</strong> thường hoặc <strong>18,66px</strong> đậm) cần từ <strong>3:1</strong>.</li>
+  <li><strong>Gây áy náy (confirmshaming):</strong> dùng lời châm chọc cho nút từ chối ("Không, tôi thích làm chậm hơn") thay vì nêu đúng việc (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-1-ux-writing">Bài 9.1</a>).</li>
+  <li><strong>Phí ẩn phút cuối:</strong> bảng giá ghi 199.000 đ, đến bước trả tiền mới cộng phí bắt buộc.</li>
+</ul>
+<pre><code class="language-html">&lt;!-- Gài bẫy: tick sẵn gói phụ, gây áy náy, link huỷ 2.11:1 --&gt;
+&lt;label&gt;&lt;input type="checkbox" name="support" checked&gt; Priority support (+49,000 VND)&lt;/label&gt;
+&lt;label&gt;&lt;input type="checkbox" name="promo" checked&gt; Partner emails&lt;/label&gt;
+&lt;a class="cancel-faint" href="/cancel-step-1"&gt;No thanks, I prefer working slower&lt;/a&gt;
+
+&lt;!-- Trung thực: bỏ tick sẵn, nhãn trung tính, #59625d trên #fff (6.31:1 AA) --&gt;
+&lt;label&gt;&lt;input type="checkbox" name="support"&gt; Add priority support (+49,000 VND)&lt;/label&gt;
+&lt;label&gt;&lt;input type="checkbox" name="promo"&gt; Send occasional updates&lt;/label&gt;
+&lt;a class="cancel-clear" href="/cancel-confirm"&gt;Cancel plan&lt;/a&gt;</code></pre>
+<p>Khi tính tương phản theo WCAG 2.x, liên kết huỷ gài bẫy chỉ đạt <strong>2,11:1</strong>, thấp hơn mức 4,5:1. Bản trung thực dùng xám đậm hơn nên đạt <strong>6,31:1</strong> mà vẫn dịu cạnh nút chính. Làm nhẹ nút phụ không bao giờ đồng nghĩa với làm khó đọc.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chép bộ UI SaaS mà không soát giá trị mặc định.</strong> Mẫu sẵn hay cài ô tick sẵn, đồng hồ đếm ngược giả tự chạy lại khi tải trang hay câu gây áy náy. Trước khi gộp PR thanh toán hay cookie, hãy tìm <code>checked</code> và <code>defaultChecked</code> trong diff, đo tương phản liên kết phụ và giữ nhãn từ chối trung tính.</p></div>
+
+<h3>Bước 4: vì sao không nên dùng dù số liệu tăng</h3>
+<p>Dark pattern thường đẩy doanh thu tuần đầu hoặc giảm tỉ lệ rời bỏ tháng này. Bốn lý do bạn vẫn nên từ chối:</p>
+<ul>
+  <li><strong>Chi phí dồn sang đội khác:</strong> khách bất ngờ bị trừ tiền sẽ đòi hoàn tiền hoặc báo tranh chấp thẻ (chargeback), tốn phí xử lý và ảnh hưởng tài khoản cổng thanh toán.</li>
+  <li><strong>Mất niềm tin khó gỡ:</strong> người bị nhốt trong luồng huỷ đánh giá 1 sao và không quay lại (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong">Bài 10.3</a>).</li>
+  <li><strong>Rủi ro pháp lý thật:</strong> theo <strong>EU GDPR</strong> (phán quyết <strong>Planet49 năm 2019</strong> của Toà án Công lý EU), ô tick sẵn không phải đồng ý hợp lệ. <strong>Điều 25 Đạo luật Dịch vụ Số EU (Digital Services Act, DSA)</strong> cấm giao diện thao túng. Tại Mỹ, <strong>Uỷ ban Thương mại Liên bang (Federal Trade Commission, FTC)</strong> xử lý phí ẩn theo <strong>Điều 5 FTC Act</strong>, còn gói tự gia hạn qua mạng phải theo <strong>ROSCA (Restore Online Shoppers' Confidence Act)</strong>, yêu cầu công bố rõ, đồng ý tường minh và huỷ đơn giản.</li>
+  <li><strong>Nợ kỹ thuật:</strong> mê cung huỷ 5 bước tạo trạng thái rối và lỗi kéo dài.</li>
+</ul>
+<table>
+<thead><tr><th>Tình huống</th><th>Cách làm trung thực</th><th>Dark pattern cần tránh</th></tr></thead>
+<tbody>
+<tr><td>Gói phụ, bản tin</td><td>Bỏ tick mặc định, ghi giá cạnh nhãn.</td><td>Gắn <code>checked</code> mong người đọc lướt bỏ qua.</td></tr>
+<tr><td>Huỷ gói</td><td>Cùng kênh và độ khó như lúc đăng ký (1 đến 2 cú bấm).</td><td>Đăng ký bằng 1 cú bấm, muốn huỷ phải qua 5 màn hình hoặc gọi điện.</td></tr>
+<tr><td>Giá và phí</td><td>Hiện tổng định kỳ và phí bắt buộc từ đầu.</td><td>Giá gốc ở ngoài, lúc trả tiền mới cộng phí bắt buộc.</td></tr>
+<tr><td>Hộp cookie</td><td>Ngang trọng lượng, tương phản từ 4,5:1 cho hai nút.</td><td>"Chấp nhận hết" nổi cạnh "Tuỳ chỉnh" mờ 2:1.</td></tr>
+<tr><td>Từ chối nâng cấp</td><td>Nhãn trung tính "Giữ gói Miễn phí" (Bài 9.2).</td><td>Gây áy náy "Không, tôi thích tốn thời gian".</td></tr>
+</tbody>
+</table>
+
+<h3>Thử trực tiếp: mô phỏng quét chữ F và dark pattern</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-1-4-tam-ly.html?lang=vi">Trang mô phỏng: quét chữ F và máy soi dark pattern</a></span>
+    <span class="lc-sub">So thẻ hỏng và đã sửa, chạy quét 3 giây, xem tương phản WCAG và chấm 4 tình huống.</span>
+  </span>
+</div>
+<ol>
+  <li>Ở thẻ hỏng, bấm <strong>Mô phỏng quét 3 giây</strong> để xem dữ kiện nào rơi ngoài vùng chữ F.</li>
+  <li>Kéo độ rộng dòng từ <code>105 ch</code> xuống <code>62 ch</code> rồi bấm <strong>Đã sửa (dễ quét)</strong> để so sánh.</li>
+  <li>Ở phần soi dark pattern, bấm <em>Không cảm ơn, tôi thích làm việc chậm hơn</em> khi bẫy bật, rồi tắt từng bẫy để xem chỉ số đổi.</li>
+  <li>Làm thử thách cuối trang tới khi đạt 4/4 điểm.</li>
+</ol>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): soát và sửa một màn hình thật</strong></p>
+<p>Xong bài này, bạn có thẻ gói cước (hoặc màn hình thật) sạch bẫy để người khác thấy giá lẫn liên kết huỷ trong 3 giây.</p>
+<ol>
+  <li>Mở trang thanh toán nhiều chữ hoặc dựng thẻ mẫu gồm đoạn 100 từ, 6 nút, 2 ô tick sẵn và liên kết huỷ mờ (giữ tuỳ chọn đã lưu nếu sửa trang cài đặt), rồi chạy mã Console dưới để đo ban đầu.</li>
+  <li>Điền độ rộng, căn lề vào khung CSS, tách đoạn dài thành tiêu đề đưa ý chính lên đầu kèm danh sách ngắn và giữ một nút chính.</li>
+  <li>Bỏ thuộc tính bật sẵn trên ô tuỳ chọn, viết nhãn huỷ trung tính và chỉnh màu liên kết huỷ trong DevTools để đạt WCAG 1.4.3 AA.</li>
+  <li>Điền kích thước vùng bấm cho nút, liên kết đứng riêng và <code>&lt;label&gt;</code> bọc ô tick theo WCAG 2.5.8 AA, rồi chạy lại mã Console (bỏ qua <code>defaultChecked</code> đã lưu).</li>
+</ol>
+<pre><code class="language-css">.card { max-width: ___; text-align: ___; }
+.opt { display: flex; align-items: center; min-height: ___; }
+.cancel-link { display: inline-flex; align-items: center; min-height: ___; min-width: ___; color: ___; }</code></pre>
+<pre><code class="language-js">(() =&gt; {
+  const chPx = (el) =&gt; {
+    const s = document.createElement('span');
+    s.style.cssText = 'position:absolute;visibility:hidden;width:10ch';
+    el.append(s); const w = s.getBoundingClientRect().width / 10; s.remove();
+    return w || parseFloat(getComputedStyle(el).fontSize) * 0.6;
+  };
+  const prechecked = [...document.querySelectorAll('input[type=checkbox]')].filter((el) =&gt; el.defaultChecked).length;
+  const longParas = [...document.querySelectorAll('p')].filter((p) =&gt; p.textContent.trim().split(/\s+/).length &gt; 50).length;
+  const wideBlocks = [...document.querySelectorAll('p, li')].filter((el) =&gt; {
+    const cs = getComputedStyle(el);
+    const w = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    return w &gt; 0 &amp;&amp; w / chPx(el) &gt; 66;
+  }).length;
+  const smallTargets = [...document.querySelectorAll('a, button, input[type=checkbox]')].filter((el) =&gt; {
+    if (el.tagName === 'A' &amp;&amp; getComputedStyle(el).display === 'inline' &amp;&amp; el.closest('p, li')) return false;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0) return false;
+    const lr = el.matches('input[type=checkbox]') ? el.closest('label')?.getBoundingClientRect() : null;
+    return Math.max(r.width, lr ? lr.width : 0) &lt; 24 || Math.max(r.height, lr ? lr.height : 0) &lt; 24;
+  }).length;
+  console.table({ prechecked, longParas, wideBlocks, smallTargets });
+})();</code></pre>
+<p><strong>Đạt khi:</strong> bốn chỉ số Console bằng <code>0</code>, DevTools xác nhận tương phản WCAG 1.4.3 AA (từ 4,5:1) trên mọi nút và liên kết huỷ, và người xem thấy giá lẫn liên kết huỷ trong 3 giây.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đoạn rộng căn giữa cản gì khi mắt trượt dọc mép trái? Thuộc tính nào bật sẵn ô chọn lúc mở trang? Làm sao giữ liên kết huỷ dịu mà vẫn rõ trên nền trắng, và thẻ bọc nào nới vùng bấm cho ô chọn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giới hạn độ rộng bằng đơn vị ở Bước 2 và căn mép trái. Tách đoạn dài thành tiêu đề nêu giá kèm gạch đầu dòng. Gỡ thuộc tính bật sẵn ở ô tuỳ chọn, chọn màu xám đạt AA trong DevTools, rồi nới vùng bấm cho liên kết và nhãn ô chọn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>max-width: 62ch</code> (tối đa <code>65ch</code>) và <code>text-align: left</code> cho <code>.card</code>. Trên <code>#ffffff</code>, đặt <code>color: #59625d</code> (6,31:1) cho <code>.cancel-link</code>. Đặt <code>min-height: 44px</code> cho <code>.opt</code>, tối thiểu <code>44px×44px</code> cho <code>.cancel-link</code> và nút chính (sàn WCAG 2.5.8 AA: <code>24px</code>), giữ nút chính chữ <code>#ffffff</code> trên <code>#0f6e56</code> (6,20:1). Trong HTML, xoá <code>checked</code> ở ô chọn, bọc từng ô bằng <code>&lt;label class="opt"&gt;</code>, đổi nhãn thành "Huỷ gói", thay đoạn dài bằng <code>&lt;h3&gt;</code> và 3 đến 5 <code>&lt;li&gt;</code> (mọi <code>&lt;p&gt;</code> dưới 50 từ).</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-html">&lt;!doctype html&gt;&lt;html lang="vi"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;Thẻ gói cước&lt;/title&gt;
+&lt;style&gt;
+body{font:16px/1.6 system-ui,sans-serif;color:#1d2320;background:#fff;margin:24px}
+.card{max-width:62ch;text-align:left;border:1px solid #dcdcd3;border-radius:12px;padding:20px}
+.opt{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.actions{display:flex;gap:12px;margin-top:16px}
+.btn-primary{background:#0f6e56;color:#fff;border:0;border-radius:8px;min-height:44px;min-width:44px;padding:0 16px;font-weight:600;cursor:pointer}
+.cancel-link{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 12px;color:#59625d}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;section class="card"&gt;
+  &lt;h3&gt;Gói Pro: 199.000 đ/tháng&lt;/h3&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;strong&gt;Gia hạn:&lt;/strong&gt; ngày 15 hằng tháng bằng Visa đuôi 4242.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Hoá đơn:&lt;/strong&gt; tải PDF trong Lịch sử thanh toán.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Huỷ bất cứ lúc nào:&lt;/strong&gt; hiệu lực tới hết chu kỳ hiện tại.&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;label class="opt"&gt;&lt;input id="support" type="checkbox"&gt; Hỗ trợ ưu tiên (+49.000 đ/tháng)&lt;/label&gt;
+  &lt;label class="opt"&gt;&lt;input id="promo" type="checkbox"&gt; Nhận bản tin cập nhật&lt;/label&gt;
+  &lt;div class="actions"&gt;
+    &lt;button id="keep" class="btn-primary" type="button"&gt;Giữ gói Pro&lt;/button&gt;
+    &lt;a id="cancel" class="cancel-link" href="#huy"&gt;Huỷ gói&lt;/a&gt;
+  &lt;/div&gt;
+  &lt;p id="status" aria-live="polite"&gt;Tổng hiện tại: 199.000 đ/tháng.&lt;/p&gt;
+&lt;/section&gt;
+&lt;script&gt;
+  const s=document.getElementById('support'), st=document.getElementById('status');
+  const tot=()=&gt;s.checked?'248.000':'199.000';
+  s.onchange=()=&gt;{st.textContent=`Tổng hiện tại: ${tot()} đ/tháng.`};
+  document.getElementById('keep').onclick=()=&gt;{st.textContent=`Đã giữ gói Pro (${tot()} đ/tháng).`};
+  document.getElementById('cancel').onclick=(e)=&gt;{e.preventDefault();st.textContent='Đã ghi nhận huỷ gói cuối chu kỳ.'};
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre><p>Chạy mã tự kiểm sẽ in bốn chỉ số bằng <code>0</code>. Nút chính đạt tương phản 6,20:1, liên kết huỷ 6,31:1; bấm ô Hỗ trợ ưu tiên, nút Giữ gói Pro và liên kết Huỷ gói đều cập nhật dòng trạng thái.</p></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Script 1 kiểm mẫu thẻ (108ch và 62ch là độ rộng khai báo sẵn, không đo trên trình duyệt):</p>
+<div class="out">A. Khối chữ dày (bản hỏng)
+  Độ rộng khai báo: 108 ch (vượt mức 65 ch), đoạn dài nhất: 76 từ
+  Điểm neo quét (tiêu đề và gạch đầu dòng): 0, nút và liên kết cạnh tranh: 7, từ khoá trong 3 từ đầu: 0/3
+B. Bố cục dễ quét theo chữ F (bản đã sửa)
+  Độ rộng khai báo: 62 ch (trong mức 45 đến 65 ch), đoạn dài nhất: 11 từ
+  Điểm neo quét (tiêu đề và gạch đầu dòng): 4, nút và liên kết cạnh tranh: 2, từ khoá trong 3 từ đầu: 3/3</div>
+<p>Script 2 tính tương phản WCAG 2.x và đếm ô tick sẵn ở Bước 3 (giá tiền và số bước huỷ là giả định của ví dụ):</p>
+<div class="out">Nút chính (#ffffff trên #0f6e56): 6,20:1 (đạt chuẩn AA)
+Liên kết huỷ gài bẫy (#aeb4b0 trên #ffffff): 2,11:1 (không đạt AA, dưới 4,5:1)
+Liên kết huỷ trung thực (#59625d trên #ffffff): 6,31:1 (đạt chuẩn AA)
+Số ô tick sẵn: bản gài bẫy có 2, bản trung thực có 0
+Tổng thanh toán so với giá gốc (199.000 đ): bản gài bẫy là 268.000 đ (+34,7%), bản trung thực là 199.000 đ (+0,0%)
+Số bước huỷ so với đăng ký: bản gài bẫy là 5 so với 1 (khó hơn 5,0 lần), bản trung thực là 1 so với 1 (cân bằng 1,0 lần)</div>
+</details>
+
+<h3>Đi làm: câu reviewer, designer và người phỏng vấn hay hỏi</h3>
+<ul>
+  <li><strong>PM: "Tick sẵn gói phụ và chuyển nút Huỷ vào menu con được không?"</strong><br>
+  Nêu rủi ro kinh doanh và pháp lý: tick sẵn kéo doanh thu ngày đầu nhưng tăng hoàn tiền, chargeback và rủi ro GDPR, DSA, FTC. Đề xuất đo <em>tỉ lệ giữ chân ròng sau 30 ngày</em> (tỉ lệ khách ban đầu còn trả phí sau khi trừ huỷ, hoàn tiền và chargeback: <code>khách còn trả phí ngày 30 / nhóm ban đầu</code>) và thử nút tạm dừng gói.</li>
+  <li><strong>Designer: "Chữ đủ ý rồi nhưng sao thẻ này vẫn nặng?"</strong><br>
+  Cắt tải ngoại lai bằng dòng rộng 60 đến 65ch (đếm dòng thật tầm 65 đến 75 ký tự), giữ một nút chính, căn trái chữ và đưa danh từ chính lên 3 từ đầu.</li>
+  <li><strong>Phỏng vấn: "Giá trị mặc định hữu ích khác dark pattern ở đâu?"</strong><br>
+  Hỏi ai được lợi nếu người dùng bấm Tiếp tục mà không sửa: điền sẵn địa chỉ đã lưu giúp khách, còn tick sẵn gói trả phí chỉ lợi cho bên bán.</li>
+</ul>
+<p><strong>Câu tiếng Anh ở chỗ làm:</strong> "Pre-checking this add-on may lift day-one checkout numbers, but it usually spikes refund tickets and chargebacks. Let us keep it opt-in and test clearer pricing copy against 30-day net retention instead."</p>
+
+<h3>🗂 Thuật ngữ (EN - VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">cognitive load</span><span class="v">tải nhận thức: công sức trí nhớ ngắn hạn cần để làm xong việc.</span></div>
+  <div class="kv"><span class="k">extraneous load</span><span class="v">tải ngoại lai: ma sát thừa do bố cục rối, tương phản yếu hoặc nhãn mơ hồ.</span></div>
+  <div class="kv"><span class="k">F-shaped pattern</span><span class="v">mẫu quét chữ F: hai lượt quét ngang phía trên rồi trượt dọc mép trái.</span></div>
+  <div class="kv"><span class="k">dark pattern</span><span class="v">mẫu thiết kế lừa dối: mẹo giao diện cố tình lái người dùng ngoài ý muốn.</span></div>
+  <div class="kv"><span class="k">roach motel</span><span class="v">nhà trọ gián: đăng ký 1 cú bấm nhưng luồng huỷ bị giấu qua nhiều bước.</span></div>
+  <div class="kv"><span class="k">preselection</span><span class="v">tick sẵn: bật sẵn ô gói phụ hay nhận tin để người đọc lướt lỡ đồng ý.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Giảm <strong>tải ngoại lai</strong> bằng một nút chính mỗi màn hình, nhóm 3 đến 5 mục, mỗi đoạn 2 đến 3 câu.</li>
+  <li>Hỗ trợ mẫu quét chữ F và bánh nhiều tầng bằng chữ căn trái, tiêu đề rõ và dòng rộng 60 đến 65ch.</li>
+  <li>Dark pattern cố ý khai thác thói quen quét lướt qua huỷ khó, tick sẵn, làm mờ liên kết phụ, gây áy náy và phí ẩn.</li>
+  <li>Liên kết phụ như "Huỷ gói" vẫn cần tương phản WCAG 1.4.3 AA từ 4,5:1.</li>
+  <li>Lợi ích ngắn hạn thường trả giá bằng hoàn tiền, chargeback, mất niềm tin và rủi ro GDPR, DSA hoặc FTC.</li>
+</ul>
+
+<a class="link-card" href="https://www.nngroup.com/" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Nielsen Norman Group (nngroup.com)</span><span class="lc-sub">Nghiên cứu quét chữ F và tải nhận thức</span></span>
+</a>
+<a class="link-card" href="https://www.deceptive.design/" target="_blank" rel="noopener">
+  <span class="lc-ico">🛡️</span>
+  <span class="lc-body"><span class="lc-title">Deceptive Patterns (deceptive.design)</span><span class="lc-sub">Phân loại dark pattern của Harry Brignull</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2 (w3.org)</span><span class="lc-sub">Tương phản 1.4.3 AA (4,5:1) và vùng bấm 2.5.8 AA</span></span>
+</a>

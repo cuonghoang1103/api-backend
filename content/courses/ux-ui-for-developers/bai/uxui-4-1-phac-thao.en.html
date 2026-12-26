@@ -1,0 +1,259 @@
+<span class="eyebrow">Chapter 4 · Lesson 4.1</span>
+<h2>Sketching and low-fidelity wireframes</h2>
+<p class="lead">After this lesson you can sketch eight layouts on paper in eight minutes with Crazy 8s, build a grayscale wireframe with real copy and readable contrast, and run a structure-first review.</p>
+
+<h3>A two-hour detour over button color</h3>
+<p>A third-year student builds a course checkout page for a team project. They open React and Tailwind right away, spending two hours on a blue gradient header, shadows, icons, dummy Latin "Lorem ipsum" copy, and three bright buttons ("Buy now", "Apply coupon", "Save for later").</p>
+<p>In the 20-minute review, the team spends 18 minutes debating blue shades and corners. Nobody notices the total sits below the fold (off the first screen, visible only after scrolling), three buttons fight for focus, and an invalid coupon has no error state. Architects agree on walls before picking tile. Paper sketches and gray wireframes are your floor plan.</p>
+
+<h3>Step 1: paper and pen before any screen</h3>
+<p>Spend <strong>5 to 10 minutes</strong> on paper before opening Figma or VS Code. Software pulls you into padding, fonts, and Auto Layout while you still need to decide what belongs on screen. Discarding a paper sketch loses 30 seconds of drawing instead of two hours of code, breaking <strong>sunk-cost bias</strong>: defending a weak layout because you spent time building it, like staying in a slow half-hour lunch line even when a shorter, better counter opens next door.</p>
+<ul>
+  <li><strong>Thick pen, no eraser:</strong> A 0.7 mm gel pen or medium marker blocks tiny details and pushes you to draw a fresh box instead of erasing.</li>
+  <li><strong>Five basic shapes:</strong> Rectangles stand for cards, buttons, and inputs, and a crossed box marks an image or video. A thick bar means heading, thin lines mean body copy, and a circle means avatar or icon.</li>
+  <li><strong>Rough frame ratios:</strong> Sketch phone frames at <strong>1:2</strong> (5 × 10 cm). Sketch desktop frames at <strong>16:10</strong> (10 × 6 cm). Any block outside that frame sits below the first screen, so decide whether it is worth scrolling for.</li>
+  <li><strong>Start from mapped flows:</strong> List user steps and error paths first (see <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong">3.2</a> and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">3.3</a>).</li>
+</ul>
+
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Flow and states</span><span class="lz-d">List goal, steps, and empty, loading, error states.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Paper Crazy 8s</span><span class="lz-d">8 minutes, 8 layouts for the hardest screen.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Grayscale wireframe</span><span class="lz-d">30 to 60 min in 5 grays with real copy.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Review first</span><span class="lz-d">Fix structure before color polish or code.</span></div>
+</div>
+
+<h3>Step 2: Crazy 8s, eight layouts in eight minutes</h3>
+<p>Most developers code their first layout idea, usually a copy of the last site they opened. <strong>Crazy 8s</strong> from the Google Ventures Design Sprint breaks that habit, like choosing where to eat: the first three names that come to mind are your usual places, and new ones show up only after that.</p>
+<ol>
+  <li><strong>Fold one A4 sheet in half three times:</strong> A 210 × 297 mm sheet becomes <strong>eight panels</strong>. Each panel measures roughly 74 × 105 mm, upright for mobile or sideways for desktop.</li>
+  <li><strong>Write one goal at the top:</strong> For example, "Review total, apply a coupon, confirm enrollment."</li>
+  <li><strong>Set an 8-minute timer:</strong> Give yourself 60 seconds per panel to draw <strong>eight different layouts for the same screen</strong>, not eight steps of a flow.</li>
+  <li><strong>Push past panel three:</strong> The first three panels usually capture defaults. Panels 4 to 8 push you toward fresh layouts like a sticky bottom total bar, a collapsed coupon row, or a focused card with a drawer.</li>
+  <li><strong>Circle one winner in 2 minutes:</strong> Pick the clearest panel or combine the best top and bottom halves.</li>
+</ol>
+<p>If you can read it 5 minutes later, you succeeded. See how drawn zones map to HTML in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5b-wireframes">Web Foundations 3.5b</a>.</p>
+
+<h3>Step 3: grayscale wireframes keep reviews on structure</h3>
+<p>Turn the winner into a <strong>low-fidelity wireframe</strong> in Figma, Excalidraw, or plain HTML using pure gray. It acts like an unpainted white cardboard model on a table: everyone sees it is unfinished, so they discuss rooms instead of wall paint. Brand colors, shadows, or photos signal a final screen and pull meetings into taste.</p>
+<ul>
+  <li><strong>No brand colors, five gray stops max:</strong> Use white canvas (<code>#ffffff</code>) and a light surface (<code>#f2f2f2</code>) for grouped panels. Use <code>#767676</code> for input borders, <code>#595959</code> for secondary text, and <code>#1a1a1a</code> for primary text and the main button.</li>
+  <li><strong>One system font, three sizes max:</strong> Pair a <code>24px</code> heading with <code>16px</code> body and buttons for a 1.5× jump. Put helper text at <code>14px</code>.</li>
+  <li><strong>One primary CTA (call to action: the main action button) per screen:</strong> Treat it like the single lit exit sign in a dark theater, giving only it a solid <code>#1a1a1a</code> fill with white text. Secondary actions stay outlined or plain text.</li>
+  <li><strong>Touch target height at least 44 px:</strong> WCAG 2.2 2.5.8 (AA) requires <strong>24 × 24 CSS px</strong>. Apple HIG and WCAG 2.5.5 (AAA) recommend <strong>44 × 44 px</strong>.</li>
+  <li><strong>Real copy, zero Lorem ipsum:</strong> Dummy text acts like placing identical cardboard boxes in a room, only to find later that the real sofa blocks the door. Real titles, prices, and verbs expose wrapping early (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-1-ux-writing">9.1</a>).</li>
+</ul>
+
+<p>Contrast still matters in gray because pale <code>#9a9a9a</code> text or <code>#cccccc</code> borders vanish on projectors. Here are the five CSS tokens:</p>
+<pre><code class="language-css">:root {
+  --wf-canvas: #ffffff;   /* page background */
+  --wf-surface: #f2f2f2;  /* grouped panel */
+  --wf-border: #767676;   /* input border (4.54:1 on white) */
+  --wf-muted: #595959;    /* secondary copy */
+  --wf-ink: #1a1a1a;      /* headings, body, single primary CTA */
+}</code></pre>
+<p>WCAG 2.2 1.4.3 AA requires 4.5:1 for text, and 1.4.11 AA requires 3.0:1 for borders. Every pair from these five tokens clears that bar, from 4.54:1 up to 17.40:1. Two counter-examples fail: <code>#9a9a9a</code> text on <code>#f2f2f2</code> (2.51:1) and a <code>#cccccc</code> border on white (1.61:1). If gray lacks hierarchy, color (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">5.2</a>) will not save it.</p>
+
+<h3>Step 4: before and after in real HTML and CSS</h3>
+<p>Compare an early-polished screen with a clean grayscale wireframe, including both CSS and audited HTML:</p>
+<pre><code class="language-html">&lt;!-- Before: 7 non-gray colors, gradient, shadow, Lorem copy, 3 CTAs, 32px buttons --&gt;
+&lt;style&gt;
+  .page { background: linear-gradient(135deg, #eff6ff, #fef3c7); color: #1e3a8a; }
+  .card { background: #ffffff; box-shadow: 0 18px 36px rgba(0,0,0,0.18); border: 1px solid #93c5fd; }
+  .btn-primary { background: #2563eb; color: #ffffff; height: 32px; }
+  .btn-promo { background: #f97316; color: #ffffff; height: 32px; }
+  .btn-save { background: #16a34a; color: #ffffff; height: 32px; }
+&lt;/style&gt;
+&lt;main class="page"&gt;
+  &lt;section class="card"&gt;
+    &lt;h1&gt;Lorem ipsum dolor sit amet&lt;/h1&gt;
+    &lt;p&gt;Consectetur adipiscing elit, sed do eiusmod tempor.&lt;/p&gt;
+    &lt;button class="btn-primary"&gt;Click here&lt;/button&gt;
+    &lt;button class="btn-primary btn-promo"&gt;Apply code&lt;/button&gt;
+    &lt;button class="btn-primary btn-save"&gt;Save later&lt;/button&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+<pre><code class="language-html">&lt;!-- After: pure grayscale, real copy, 1 primary CTA, 44px controls --&gt;
+&lt;style&gt;
+  .page { background: #ffffff; color: #1a1a1a; font-family: system-ui, sans-serif; }
+  .card { background: #f2f2f2; border: 1px solid #767676; }
+  button { font: inherit; }
+  .btn-primary { background: #1a1a1a; color: #ffffff; min-height: 44px; }
+  .btn-secondary { background: #ffffff; color: #1a1a1a; border: 1px solid #595959; min-height: 44px; }
+&lt;/style&gt;
+&lt;main class="page"&gt;
+  &lt;section class="card"&gt;
+    &lt;h1&gt;Enroll in UX/UI for Developers&lt;/h1&gt;
+    &lt;p&gt;Total due today: 1,190,000 VND. Lifetime access to 48 lessons.&lt;/p&gt;
+    &lt;button class="btn-primary"&gt;Confirm enrollment&lt;/button&gt;
+    &lt;button class="btn-secondary"&gt;Apply discount code&lt;/button&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+<p>Our Node audit counts 7 non-gray colors, 2 effects, 5 dummy-copy hits, 3 primary buttons, and 32 px height in the early version. The grayscale wireframe drops the first three to 0, keeps 1 primary CTA, and sets height to 44 px.</p>
+<p><strong>Now break it on purpose:</strong> Save the "After" snippet as an <code>.html</code> file with <code>&lt;meta charset="utf-8"&gt;</code> and open it in your browser, then set <code>.btn-secondary</code> to <code>background: #1a1a1a</code> and <code>color: #ffffff</code> like the main button, and lower <code>min-height</code> on both buttons to <code>30px</code>. Lean back an arm's length and run a <strong>squint test</strong>, blurring your eyes like reading a street sign without glasses: two equally dark bars compete at once, and both controls shrink into cramped strips. Then restore <code>.btn-secondary</code> to white with <code>#1a1a1a</code> text, a <code>#595959</code> border, and <code>min-height: 44px</code>.</p>
+<p>Once approved, moving to Figma (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-2-figma-co-ban">4.2</a>) or prototypes (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-4-prototype">4.4</a>) stays easy. When ready to code, see how to split components in <a href="/courses/react/learn?lessonSlug=rx-1-4-chia-nho">React 1.4</a>.</p>
+
+<h3>When to sketch, wireframe, or code directly</h3>
+<table>
+  <thead>
+    <tr><th>Format</th><th>Best time</th><th>Time</th><th>Allowed details</th><th>Main question</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Paper / Crazy 8s</strong></td><td>New screen, unclear layout</td><td>5–15 min</td><td>5 shapes, short titles, arrows</td><td>What layouts exist past guess 1?</td></tr>
+    <tr><td><strong>Grayscale wireframe</strong></td><td>Structure and state review</td><td>30–60 min</td><td>5 grays, 1 font, 3 sizes, real copy</td><td>Is priority clear and states covered?</td></tr>
+    <tr><td><strong>High-fi mockup (Ch. 5)</strong></td><td>Visual polish after lock</td><td>Half day+</td><td>Brand palette, tokens, icons</td><td>Fits visual system and AA?</td></tr>
+    <tr><td><strong>Direct code</strong></td><td>Small edit in existing UI</td><td>15–45 min</td><td>Existing repo components</td><td>How does it feel with live data?</td></tr>
+  </tbody>
+</table>
+
+<h3>Try it live: wireframe and Crazy 8s simulator</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-4-1-phac-thao.html?lang=en" target="_blank" rel="noopener">Open simulator: Grayscale Wireframe &amp; Crazy 8s Lab</a></span>
+    <span class="lc-sub">Compare premature polish vs grayscale with live contrast math, run Crazy 8s, and pass the graded challenge.</span>
+  </span>
+  <ol>
+    <li>Toggle between <strong>Broken</strong> and <strong>Fixed</strong> to see feedback shift from color to structure.</li>
+    <li>Drag secondary gray below <code>4.5:1</code> and toggle <strong>Squint test</strong> to see labels fade.</li>
+    <li>Raise primary CTAs to <code>3</code> and drop height to <code>30 px</code> to break priority in gray.</li>
+    <li>Finish an eight-panel <strong>Crazy 8s</strong> round, then fix all 5 defects in the bottom challenge to score 5/5.</li>
+  </ol>
+</div>
+
+<h3>Three traps developers hit early</h3>
+<div class="pitfall co-tieu-de">
+  <p><strong>Trap 1: polishing pixels before agreeing on structure.</strong> You spend 45 minutes picking Tailwind blues while unsure where filters sit. Lock the file to 5 grays with no shadows, gradients, or photos until review approves the layout.</p>
+</div>
+<div class="pitfall co-tieu-de">
+  <p><strong>Trap 2: filling wireframes with Lorem ipsum.</strong> A layout built on "Title", "Button", and neat Latin breaks once a 60-character Vietnamese label arrives. Write real copy from day one and test one extra-long string per block.</p>
+</div>
+<div class="pitfall co-tieu-de">
+  <p><strong>Trap 3: drawing only the happy path.</strong> If you only draw six neat cards and valid input, you miss empty visits, slow Wi-Fi, and invalid codes. Add short empty, loading, and error notes beside the wireframe.</p>
+</div>
+
+<div class="callout ok">
+  <p><strong>🧪 Practice lab (30 min): Crazy 8s to verified grayscale HTML wireframe</strong></p>
+  <p>When finished, you have a folded A4 sketch sheet and a pure-gray <code>wireframe.html</code> page with real copy ready for review.</p>
+  <ol>
+    <li><strong>Paper Crazy 8s (10 min):</strong> Fold an A4 sheet into 8 panels, sketch 8 layouts for a checkout or project screen in 8 minutes with a thick pen, and circle the clearest winner.</li>
+    <li><strong>Build HTML and gray CSS (15 min):</strong> Create <code>wireframe.html</code> with real copy: heading, summary card, coupon input, two working buttons, and empty, loading, error notes. Fill each <code>___</code> using the Step 3 grays, font, sizes, and touch height.</li>
+    <li><strong>Self-check in DevTools (5 min):</strong> Test at phone and desktop widths, check contrast in DevTools, and run the Console script.</li>
+  </ol>
+  <pre><code class="language-css">:root {
+  --wf-canvas: ___;
+  --wf-surface: ___;
+  --wf-border: ___;
+  --wf-muted: ___;
+  --wf-ink: ___;
+}
+* { box-sizing: border-box; }
+body { font-family: ___; font-size: ___; background: var(--wf-canvas); color: var(--wf-ink); }
+h1 { font-size: ___; }
+.helper { font-size: ___; color: var(--wf-muted); }
+input, button { font: inherit; min-height: ___; }
+.btn-primary { background: ___; color: ___; border: 1px solid ___; }
+.btn-secondary { background: ___; color: ___; border: 1px solid ___; }</code></pre>
+  <pre><code class="language-js">(() =&gt; {
+  const isBad = (c) =&gt; {
+    const n = c.match(/[\d.]+/g)?.map(Number);
+    return n &amp;&amp; n.length &gt;= 3 &amp;&amp; (n[3] ?? 1) &gt; 0 &amp;&amp; Math.max(n[0], n[1], n[2]) - Math.min(n[0], n[1], n[2]) &gt; 5;
+  };
+  const badColors = [...document.querySelectorAll('body, body *')].filter((el) =&gt; {
+    const s = getComputedStyle(el);
+    const borders = ['Top', 'Right', 'Bottom', 'Left']
+      .filter((d) =&gt; parseFloat(s[`border${d}Width`]) &gt; 0)
+      .map((d) =&gt; s[`border${d}Color`]);
+    return s.backgroundImage !== 'none' || [s.color, s.backgroundColor, ...borders].some(isBad);
+  }).length;
+  const smallBtns = [...document.querySelectorAll('button, input')].filter((el) =&gt; el.getBoundingClientRect().height &lt; 44).length;
+  console.log({ badColors, smallBtns, hasLorem: /lorem|ipsum/i.test(document.body.innerText), overflow: document.documentElement.scrollWidth &gt; document.documentElement.clientWidth });
+})();</code></pre>
+  <p><strong>Done when:</strong> your sheet holds 8 panels with 1 winner circled. At both 390 px and 1280 px, Console logs <code>{ badColors: 0, smallBtns: 0, hasLorem: false, overflow: false }</code>. Only 1 solid dark CTA exists and DevTools confirms at least 4.5:1 contrast on all text.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>When you squint at the page, which block should be darkest so it catches your eye first? If the secondary button also has a solid fill, how can someone tell which click comes first? Could a rigid coupon row be causing mobile overflow?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Assign the Step 3 grays from lightest background to darkest text, and use one system font across all three sizes. Apply the Step 3 touch height, keep the secondary button outlined, and let the coupon row wrap.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>--wf-canvas: #ffffff;</code>, <code>--wf-surface: #f2f2f2;</code>, <code>--wf-border: #767676;</code>, <code>--wf-muted: #595959;</code>, <code>--wf-ink: #1a1a1a;</code>. Put <code>font-family: system-ui, sans-serif;</code> and <code>16px</code> on <code>body</code>, <code>24px</code> on <code>h1</code>, <code>14px</code> on <code>.helper</code>, <code>font: inherit;</code> and <code>min-height: 44px;</code> on <code>input, button</code>. Give <code>.btn-primary</code> <code>var(--wf-ink)</code> fill and border with <code>var(--wf-canvas)</code> text, and flip <code>.btn-secondary</code> to <code>var(--wf-canvas)</code> fill, <code>var(--wf-ink)</code> text, <code>var(--wf-muted)</code> border. Avoid 390 px overflow with <code>display: flex; flex-wrap: wrap;</code> on the coupon row, <code>min-width: 0; flex: 1 1 180px;</code> on the input, and <code>onclick</code> handlers updating status.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;title&gt;Checkout wireframe&lt;/title&gt;
+&lt;style&gt;
+:root{--wf-canvas:#ffffff;--wf-surface:#f2f2f2;--wf-border:#767676;--wf-muted:#595959;--wf-ink:#1a1a1a}
+*{box-sizing:border-box}body{margin:0;padding:16px;font-family:system-ui,sans-serif;font-size:16px;background:var(--wf-canvas);color:var(--wf-ink)}
+main{max-width:480px;margin:0 auto}h1{font-size:24px;margin:0 0 12px}
+.card{background:var(--wf-surface);border:1px solid var(--wf-border);padding:16px;margin-bottom:16px}
+.helper{font-size:14px;color:var(--wf-muted);margin:8px 0 0}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+input{flex:1 1 180px;min-width:0;min-height:44px;padding:8px 12px;font:inherit;background:var(--wf-canvas);color:var(--wf-ink);border:1px solid var(--wf-border)}
+button{min-height:44px;padding:8px 16px;font:inherit;cursor:pointer}
+.btn-primary{background:var(--wf-ink);color:var(--wf-canvas);border:1px solid var(--wf-ink)}
+.btn-secondary{background:var(--wf-canvas);color:var(--wf-ink);border:1px solid var(--wf-muted)}
+.states{border-top:1px dashed var(--wf-border);margin-top:16px;padding-top:10px;font-size:14px;color:var(--wf-muted)}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;
+  &lt;h1&gt;Enroll in UX/UI for Developers&lt;/h1&gt;
+  &lt;section class="card"&gt;
+    &lt;p&gt;Total due today: &lt;strong id="total"&gt;1,190,000 VND&lt;/strong&gt;. Lifetime access to 48 lessons.&lt;/p&gt;
+    &lt;label class="helper" for="coupon"&gt;Discount code (try UXUI20 or leave blank)&lt;/label&gt;
+    &lt;div class="row"&gt;&lt;input id="coupon" type="text"&gt;&lt;button id="apply" class="btn-secondary" type="button"&gt;Apply code&lt;/button&gt;&lt;/div&gt;
+    &lt;p id="status" class="helper" role="status" aria-live="polite"&gt;No discount code applied.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;button id="confirm" class="btn-primary" type="button"&gt;Confirm enrollment&lt;/button&gt;
+  &lt;aside class="states"&gt;States: Empty (link to catalog). Loading (disable confirm button). Error (inline message below input).&lt;/aside&gt;
+&lt;/main&gt;&lt;script&gt;
+const total=document.getElementById('total'),st=document.getElementById('status'),inp=document.getElementById('coupon');
+document.getElementById('apply').onclick=()=&gt;{if(inp.value.trim().toUpperCase()==='UXUI20'){total.textContent='952,000 VND';st.textContent='Applied 20% off with UXUI20.';}else{total.textContent='1,190,000 VND';st.textContent='Error: code is empty or invalid.';}};
+document.getElementById('confirm').onclick=()=&gt;{st.textContent='Enrollment recorded: '+total.textContent+'.';};
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre><p>This example uses the five gray tokens, keeps buttons and inputs at least 44 px tall, wraps cleanly at 390 px, and responds when either button is clicked.</p></details>
+
+<details><summary>Numbers for the curious</summary>
+<p>WCAG 2.2 contrast ratios computed in Node for Step 3:</p>
+<div class="out">Meets  17.40:1  (min 4.5:1, WCAG 1.4.3 AA text)  Primary text and main button (#1a1a1a on #ffffff)
+Meets  15.55:1  (min 4.5:1, WCAG 1.4.3 AA text)  Primary text on surface (#1a1a1a on #f2f2f2)
+Meets   7.00:1  (min 4.5:1, WCAG 1.4.3 AA text)  Secondary text (#595959 on #ffffff)
+Meets   6.26:1  (min 4.5:1, WCAG 1.4.3 AA text)  Secondary text on surface (#595959 on #f2f2f2)
+Meets   4.54:1  (min 3.0:1, WCAG 1.4.11 AA UI)  Input border (#767676 on #ffffff)
+Below   2.51:1  (min 4.5:1, WCAG 1.4.3 AA text)  Faint helper text (#9a9a9a on #f2f2f2)
+Below   1.61:1  (min 3.0:1, WCAG 1.4.11 AA UI)  Faint input border (#cccccc on #ffffff)</div>
+<p>Node structural audit output for Step 4:</p>
+<div class="out">Early polished      | non-gray: 7 | lorem: 5 | primary CTAs: 3 | decor fx: 2 | min btn: 32 px | Needs fix
+Grayscale wireframe | non-gray: 0 | lorem: 0 | primary CTAs: 1 | decor fx: 0 | min btn: 44 px | Ready</div>
+</details>
+
+<h3>Questions at work and in interviews</h3>
+<ul>
+  <li><strong>"Why draw gray boxes instead of coding straight in React?"</strong><br>
+  "Eight minutes on paper tests eight layouts before coding, and a grayscale wireframe catches missing states in a 15-minute review instead of a PR rewrite."</li>
+  <li><strong>"This gray wireframe looks unfinished. Can you add colors first?"</strong><br>
+  "Grayscale is deliberate for this round so we lock down hierarchy and error states first. Brand colors and typography come right after sign-off."</li>
+  <li><strong>"When is it okay to skip wireframing?"</strong><br>
+  "When reusing an existing design-system pattern with no layout ambiguity, like adding one field to an existing form."</li>
+</ul>
+<p><strong>Workplace English line:</strong> <em>"I kept this wireframe in grayscale on purpose so we can validate the layout hierarchy and edge states first before debating brand colors."</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">sketch</span><span class="v">Fast pen-and-paper drawing to explore layouts before opening software.</span></div>
+  <div class="kv"><span class="k">low-fidelity wireframe</span><span class="v">Grayscale blueprint showing content priority, zones, and actions without polish.</span></div>
+  <div class="kv"><span class="k">Crazy 8s</span><span class="v">8-minute sprint (60 seconds per panel) to push past your first idea.</span></div>
+  <div class="kv"><span class="k">grayscale hierarchy</span><span class="v">Reading order via size, spacing, weight, and 5 neutral grays instead of hue.</span></div>
+  <div class="kv"><span class="k">squint test</span><span class="v">Blurring your eyes to verify the heading and primary CTA stand out.</span></div>
+  <div class="kv"><span class="k">Lorem ipsum</span><span class="v">Dummy Latin text that hides line-wrapping and UX copy bugs.</span></div>
+  <div class="kv"><span class="k">sunk-cost bias</span><span class="v">Defending a weak layout because you already spent hours polishing it.</span></div>
+</div>
+
+<h3>📌 Summary and sources</h3>
+<ul>
+  <li>Sketch on paper 5 to 10 minutes with a thick pen and five shapes so weak layouts stay cheap to drop.</li>
+  <li>Run Crazy 8s on one folded A4 sheet with eight panels (60 seconds each) for eight layouts of one screen.</li>
+  <li>Keep five readable grays, zero brand colors, one font, and three sizes. Use one primary CTA, touch targets at least 44 px tall, and real copy.</li>
+  <li>Annotate empty, loading, and error states, and check WCAG AA contrast (4.5:1 text, 3.0:1 borders).</li>
+</ul>
+<p><strong>Official sources:</strong> Nielsen Norman Group (<code>nngroup.com</code>, low-fidelity wireframes), Google Ventures (<code>gv.com</code>, Design Sprint Crazy 8s), W3C WAI (<code>w3.org</code>, WCAG 2.2 criteria 1.4.3, 1.4.11, 2.5.8), Apple HIG (<code>developer.apple.com</code>, 44 pt touch targets), Figma Help Center (<code>help.figma.com</code>, wireframing and FigJam).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-2-figma-co-ban" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Next: 4.2 Figma essentials</span><span class="lc-sub">Turn your grayscale wireframe into frames, Auto Layout, and constraints</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">3.3 Designing every state</span><span class="lc-sub">Empty, loading, error, and partial states to annotate beside your wireframe</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

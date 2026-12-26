@@ -1,0 +1,273 @@
+<span class="eyebrow">Chapter 2 · Lesson 2.2</span>
+<h2>Observation, surveys and analytics as research</h2>
+<p class="lead">After this lesson, you can run a 15-minute observation session, fix leading survey prompts, read funnel drop-offs and click signals, and mask PII (personally identifiable information such as emails, phone numbers, and names) before enabling session replay (recording a session for playback). Interviews only show what users remember and feel polite enough to say, while these three tools catch real UI bugs for free.</p>
+
+<h3>An everyday broken UI: the promo pill nobody could click</h3>
+<p>You finish a workshop signup page and drop the link in group chat, where four friends send hearts. A week later, the database shows 120 people opened the course list and 108 reached registration. Only 65 finished, and nobody spoke up.</p>
+<p>You sit beside one classmate and stay quiet while they register. At 8 seconds, they click a green pill reading <code>Student discount 20%</code>, a static <code>&lt;span&gt;</code>. They click twice more, type a code, hit a 28 px "Apply" button three times, get zero feedback, and close the tab. Twenty seconds of watching beat a week of guessing. After <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-1-phong-van">Lesson 2.1</a> on interviews, this lesson adds three zero-budget tools.</p>
+
+<h3>Step 1: Watching a classmate use your app</h3>
+<p>Contextual observation means watching someone complete a real task on your build and logging actions instead of opinions. It is like taking a mechanic for a short ride when your car rattles, rather than imitating the sound later at the shop. Early on, <strong>two to three classmates</strong> for <strong>10 to 15 minutes</strong> each catch the loudest friction. For formal five-user prototype tests later, see <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">Lesson 10.1</a>.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Give one goal</span><span class="lz-d">Skip click hints. Say: "Register for the React workshop using your student code."</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Stay silent</span><span class="lz-d">Do not step in on pauses. Help only if they stay stuck for 20 to 30 seconds.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Log timestamps</span><span class="lz-d">Write <code>00:08 paused 4s on badge</code>, not guesses. Ask consent before recording.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">One debrief</span><span class="lz-d">Afterward, ask: "What did you expect when you clicked there?"</span></div>
+</div>
+<p>Watch for four signals: pauses over <strong>3 seconds</strong>, backtracking (Back button or repeated scrolling), misclicks on static text, and workarounds (zooming in or copying text to notes). Remind them you are testing the interface, never them.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: rescuing the user mid-task.</strong> Saying "Just click the green button" when they pause erases the bug you came to find. Stay quiet unless they stay stuck for 20 to 30 seconds.</p></div>
+
+<h3>Step 2: Writing survey questions that do not lead</h3>
+<p>Observation shows <em>why</em> a few people get stuck, while a short survey checks whether the issue repeats. Asking diners "Wasn't the soup delicious and the room spotless?" makes both classic mistakes: praise nudges polite agreement, and two topics leave the owner guessing what to fix.</p>
+<p>Keep four rules in mind. Limit the survey to <strong>5 to 7 questions</strong>, about <strong>2 to 3 minutes</strong>. Use a <strong>balanced 5-point scale</strong> (two negative, one neutral, two positive). Anchor frequency to a <strong>specific window</strong> ("in the past 7 days") and ask <strong>one topic per question</strong>.</p>
+<p>This Node linter scans <code>q.text</code> for leading words and vague frequency, then checks double-barreled topics ("and") and unbalanced scales using <code>topics</code>, <code>scale.pos</code>, and <code>scale.neg</code>. Because the regex scans English words only, extend <code>LEADING</code>/<code>VAGUE</code> for other languages, replace <code>\b</code> with space boundaries like <code>/(^|\s)(and|và)(\s|$)/i</code> for accented words, and still review by hand:</p>
+<pre><code class="language-javascript">const LEADING = /\b(amazing|awesome|easy|fast|simple|intuitive|frustrating|terrible|love)\b/i;
+const VAGUE = /\b(often|usually|frequently|regularly|sometimes)\b/i;
+function lintSurvey(questions) {
+  return questions.map((q, idx) =&gt; {
+    const flags = [];
+    if (LEADING.test(q.text)) flags.push('leading-word');
+    if (/\band\b/i.test(q.text) &amp;&amp; q.topics &gt; 1) flags.push('double-barreled');
+    if (VAGUE.test(q.text)) flags.push('vague-frequency');
+    if (q.scale &amp;&amp; q.scale.pos !== q.scale.neg) flags.push('unbalanced-scale');
+    return { id: idx + 1, flags };
+  });
+}
+const before = [
+  { text: 'How easy and intuitive was our fast registration flow?', topics: 2, scale: { pos: 4, neg: 1 } },
+  { text: 'How often do you use the search filter?', topics: 1, scale: null },
+  { text: 'Would you recommend our amazing app to friends?', topics: 1, scale: { pos: 3, neg: 1 } },
+];
+console.log(lintSurvey(before));</code></pre>
+<p>The three drafts trigger 6 flags, while the rewrites below bring the count to 0:</p>
+<ul>
+<li><strong>Q1:</strong> Replace the leading, two-topic opener with "Which step in registration took you the longest today?"</li>
+<li><strong>Q2:</strong> Replace "often" with "In the past 7 days, how many times did you use the filter?" (0, 1–2, 3–5, or 6+).</li>
+<li><strong>Q3:</strong> Replace the "amazing app" prompt with "How clear were the fee details?" (1 Very unclear to 5 Very clear).</li>
+</ul>
+<div class="pitfall co-tieu-de"><p><strong>Trap: big percentages from tiny samples.</strong> Saying "75% want dark mode" sounds huge. From 12 friends, that is only 9 people, so report raw counts ("9 of 12") and treat small forms as clues.</p></div>
+
+<h3>Step 3: Analytics, heatmaps and session replay as research</h3>
+<p>A funnel works like water meters on every floor of a building: the meters show the second floor loses a third of the flow, yet you still walk up (observation) to see why the pipe leaks. Analytics tells you <em>where</em> and <em>how many</em> leave, while observation explains <em>why</em>.</p>
+<p>Track <strong>3 to 5 core funnel events</strong> instead of 50 noisy clicks, along with two signals captured by analytics/replay SDKs. A <strong>dead click</strong> hits a static element with no DOM or URL change, like pressing a light switch painted on a wall. A <strong>rage click</strong> is three or more rapid clicks within ~1 second inside roughly 30 px, like hammering an unlit elevator button. Here is an excerpt simulating 120 sessions:</p>
+<pre><code class="language-javascript">// Excerpt from the simulated 120-session script (matches report below)
+const sessions = Array.from({ length: 120 }, (_, i) =&gt; {
+  const step2 = i &lt; 108;
+  return {
+    deadClicks: step2 ? (i % 5 === 0 ? 2 : i % 3 === 0 ? 1 : 0) : 0,
+    rageClicks: step2 &amp;&amp; i &lt; 31 ? 1 : 0,
+  };
+});
+const deadTotal = sessions.reduce((a, x) =&gt; a + x.deadClicks, 0);
+const deadSessions = sessions.filter((x) =&gt; x.deadClicks &gt; 0).length;
+const rageSessions = sessions.filter((x) =&gt; x.rageClicks &gt; 0).length;
+console.log({ deadTotal, deadSessions, rageSessions });</code></pre>
+<p>In 120 simulated sessions, 108 reach Step 2 (details and promo). Only 72 move to payment (a 33.3% drop), and 65 confirm. On Step 2, <code>.promo-pill</code> gets 72 dead clicks across 50 of 108 sessions (46.3%), while <code>#apply-coupon</code> triggers rage clicks in 31 of 108 sessions (28.7%), with a 40-second median time. Here is the CSS and JS fix:</p>
+<pre><code class="language-css">/* BEFORE: static span mimics a button; cramped 28px Apply lacks busy state */
+.promo-pill { display: inline-block; padding: 6px 12px; border: 1px solid #0f6e56;
+  border-radius: 999px; background: #e2f1ea; color: #0f6e56; cursor: pointer; }
+#apply-coupon { height: 28px; padding: 0 8px; }
+
+/* AFTER: static note looks static; 44px target + busy styling for JS state */
+.promo-note { display: block; padding: 8px 12px; background: #eeede6;
+  color: #1d2320; border-radius: 6px; cursor: default; }
+#apply-coupon { min-height: 44px; min-width: 44px; padding: 0 16px; }
+#apply-coupon[aria-busy="true"] { opacity: 0.7; cursor: wait; }</code></pre>
+<pre><code class="language-javascript">const applyCoupon = () =&gt; new Promise((r) =&gt; {
+  console.log('call');
+  setTimeout(() =&gt; { console.log('done'); r(); }, 2000);
+});
+const btn = document.querySelector('#apply-coupon');
+btn.addEventListener('click', async () =&gt; {
+  if (btn.getAttribute('aria-busy') === 'true') return;
+  btn.setAttribute('aria-busy', 'true');
+  btn.textContent = 'Checking...';
+  try { await applyCoupon(); } finally {
+    btn.removeAttribute('aria-busy');
+    btn.textContent = 'Apply code';
+  }
+});</code></pre>
+<p>Removing <code>cursor: pointer</code> and the pill border helps stop dead clicks. Sizing <code>#apply-coupon</code> to at least 44×44 px helps prevent mis-taps and beats WCAG 2.2 AA 2.5.8 (24×24 CSS px). Setting <code>aria-busy="true"</code>, ignoring clicks while busy, and switching the label to "Checking..." reduces rage clicks, especially on touchscreens where <code>cursor: wait</code> does nothing.</p>
+<p><strong>Now break it on purpose:</strong> Delete <code>if (btn.getAttribute('aria-busy') === 'true') return;</code>, open Console, and click three times within two seconds. You will count three overlapping <code>call</code> logs, and the label resets to "Apply code" before all three <code>done</code> logs appear. Put the guard back afterward.</p>
+<p>For GA4 and funnels, see <a href="/courses/seo-analytics">SEO and Analytics</a>. For UX metrics like SUS (System Usability Scale), see <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong">Lesson 10.3</a>.</p>
+
+<h3>Step 4: Privacy in heatmaps and session replay</h3>
+<p>Session replay records DOM trees and mutations to play sessions back like video, much like a checkout camera that must never capture the PIN pad or card numbers. Unmasked on checkout, replay can leak emails, phone numbers, cards, or names to a third party. Defaults vary: rrweb does not mask all inputs by default, whereas Sentry Replay does.</p>
+<ul>
+<li>Turn on input masking in SDK config, like <code>rrweb.record({ emit, maskAllInputs: true })</code> or Sentry's <code>replayIntegration({ maskAllInputs: true })</code>.</li>
+<li>Mask displayed PII like <code>.order-summary-name</code> using your tool's marker (<code>rr-mask</code>, <code>data-sentry-mask</code>, <code>data-clarity-mask</code>) or <code>data-replay-mask</code> declared in config (<code>maskTextSelector: '[data-replay-mask]'</code> in rrweb, as the attribute alone hides nothing).</li>
+<li>Exclude payment and password routes, get consent before recording, set short retention per policy, and inspect DevTools Network.</li>
+</ul>
+<pre><code class="language-javascript">function capture(list, maskAllInputs, maskAttrSelectors) {
+  let leaked = 0;
+  const out = list.map((f) =&gt; {
+    const shouldMask = (maskAllInputs &amp;&amp; f.tag === 'input') || maskAttrSelectors.has(f.selector);
+    const recorded = shouldMask ? '[MASKED]' : f.value;
+    if (f.pii &amp;&amp; recorded !== '[MASKED]') leaked++;
+    return { selector: f.selector, recorded, pii: f.pii };
+  });
+  return { leaked, piiTotal: list.filter((f) =&gt; f.pii).length, out };
+}</code></pre>
+<p>Unmasked, all 5 sample PII fields (email, phone, card, password, and <code>.order-summary-name</code>) leak. Masking all inputs plus <code>.order-summary-name</code> drops leaks to 0 while keeping <code>#course-filter</code> visible.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: assuming password masking is enough.</strong> Tools often hide <code>type="password"</code> while still recording emails, phones, notes, and names in summaries. Mask all inputs in your SDK, mark displayed PII, and turn replay off on payment pages.</p></div>
+
+<h3>When to use which method</h3>
+<table>
+<thead><tr><th>Method</th><th>Best question</th><th>Budget and rule-of-thumb sample</th><th>Main blind spot</th></tr></thead>
+<tbody>
+<tr><td><strong>Observation</strong></td><td>Why did users pause or work around UI?</td><td>Free, 2–3 classmates, 10–15 min</td><td>Cannot measure scale</td></tr>
+<tr><td><strong>Short survey</strong></td><td>Does a pain point repeat widely?</td><td>Free, 5–7 Qs, 20+ replies</td><td>Self-reported, wording bias</td></tr>
+<tr><td><strong>Funnel analytics</strong></td><td>Which step leaks, and how much?</td><td>Free tier, 100+ sessions</td><td>Shows <em>where</em>, not <em>why</em></td></tr>
+<tr><td><strong>Heatmap / replay</strong></td><td>Where do dead and rage clicks cluster?</td><td>Free tier, 50+ sessions / page</td><td>PII leaks if unmasked, 1 clip misleads</td></tr>
+</tbody>
+</table>
+<p>Those counts (20+, 50+, and 100+) are practical rules of thumb, not statistical significance standards. Measure funnels and hotspots first, observe two to three users on the leaking step to learn why, then confirm with a short survey. You will group these notes in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop">Lesson 2.3</a>.</p>
+
+<h3>Interactive simulation: inspect one broken checkout</h3>
+<div class="link-card codelab">
+<span class="lc-ico">🔬</span>
+<div class="lc-body">
+<span class="lc-title">Budget Research Workbench: Observation, Survey Bias and Replay Privacy</span>
+<span class="lc-sub">Compare Broken vs. Fixed UI, try the three simulated tools, and take the 4-scenario audit.</span>
+<ul>
+<li>In <strong>Broken UI</strong>, click the promo pill and triple-click <strong>Apply</strong> to watch dead and rage clicks climb.</li>
+<li>Enable <strong>Click heatmap</strong> and press <strong>Play 1 session</strong> to view a dead-click session log.</li>
+<li>Open <strong>Replay &amp; PII</strong> and toggle masks until exposed PII drops from 4/4 to 0/4.</li>
+<li>In <strong>Survey bias analyzer</strong>, switch prompts to Neutral and drag past 7 questions.</li>
+</ul>
+<p><a href="/tai-lieu/uxui/uxui-2-2-quan-sat.html?lang=en" target="_blank" rel="noopener">Open interactive simulation (English)</a></p>
+</div>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (30 minutes): audit one screen of your project</strong></p>
+<p>When finished, you will hold a real observation log, a clean short survey, a working PII masking config, and a Console audit on your screen.</p>
+<ol>
+<li><strong>Observe a real run:</strong> Give a classmate one real goal in your app with no click hints. Stay silent on pauses, help only if stuck a long time, and log timestamped actions without guessing.</li>
+<li><strong>Draft a neutral survey:</strong> Write single-topic questions with a concrete window and balanced scales. Run them through <code>lintSurvey</code> (extending keywords if non-English) and review by hand.</li>
+<li><strong>Mask PII, fix buttons, and measure:</strong> Fill the <code>___</code> blanks in <code>rrweb.record</code> to hide all inputs and rendered PII, resize small buttons with busy feedback, then run the Console check and inspect Network.</li>
+</ol>
+<pre><code class="language-javascript">// Fill both option names and the text-mask selector for rrweb
+const events = [];
+rrweb.record({
+  emit: (e) =&gt; events.push(e),
+  ___: true,
+  ___: '___',
+});</code></pre>
+<pre><code class="language-javascript">// Self-check tool for Chrome DevTools Console
+const maskSel = '[data-replay-mask], .rr-mask, [data-sentry-mask], [data-clarity-mask]';
+const untaggedInputs = [...document.querySelectorAll('input, textarea')].filter((el) =&gt; !el.matches(maskSel));
+const maskedNodes = document.querySelectorAll(maskSel).length;
+const smallBtns = [...document.querySelectorAll('button, [role="button"]')]
+  .filter((el) =&gt; { const r = el.getBoundingClientRect(); return r.width &gt; 0 &amp;&amp; (r.width &lt; 44 || r.height &lt; 44); });
+console.table({ untaggedInputs: untaggedInputs.length, maskedNodes, buttonsUnder44px: smallBtns.length });</code></pre>
+<p><strong>Done when:</strong> you have at least 5 factual <code>mm:ss + action</code> notes, logging pauses over 3 seconds and helping only after 20 to 30 seconds stuck. Your 5 survey questions hit 0 flags after linting and manual review. Primary buttons reach 44×44 px (<code>buttonsUnder44px: 0</code>), every displayed PII block matches <code>maskSel</code>, and DevTools Network or a test replay ships no raw PII.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>If you jump in with directions when your classmate pauses, what bug disappears? Do any draft questions praise the app or pack two topics? If you put a custom attribute on a name without declaring it in the recorder, how would the library know to hide it?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Log only timestamps and visible actions, and wait long enough before helping. Swap vague frequency words for a concrete window and keep scale ends equal. In the rrweb frame, the first blank turns on input hiding while the second wires your custom HTML attribute into config.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill <code>rrweb.record</code> with <code>maskAllInputs</code> in the first blank, and <code>maskTextSelector</code> with <code>'[data-replay-mask]'</code> in the second, then add <code>data-replay-mask</code> to displayed names or emails. Log pauses over 3 seconds, wait 20 to 30 seconds before helping, and gather at least 5 notes like <code>00:08 paused 4s on badge</code>. Write 5 survey questions using "in the past 7 days" and a balanced 5-point scale, then run <code>lintSurvey</code> and review by hand. Set small buttons to <code>min-width: 44px</code> and <code>min-height: 44px</code>, set <code>aria-busy="true"</code> on click, and remove it when done.</p></details>
+<details><summary>Open after you have tried: a worked example</summary>
+<p><strong>Observation:</strong> <code>00:04 scrolled to fees</code>, <code>00:09 paused 4s on pill</code>, <code>00:14 clicked pill twice</code>, <code>00:21 typed code and clicked Apply</code>, <code>00:26 paused 5s and clicked again</code>.</p>
+<p><strong>Survey (0 flags):</strong> (1) Which step took longest? (2) In the past 7 days, how many times did you use the filter? (3) How clear were fees (balanced 1–5)? (4) What slowed code entry? (5) How clear was the confirm button (balanced 1–5)?</p>
+<pre><code class="language-html">&lt;style&gt;
+  #apply-coupon { min-width: 44px; min-height: 44px; padding: 0 16px; }
+  #apply-coupon[aria-busy="true"] { opacity: 0.7; cursor: wait; }
+&lt;/style&gt;
+&lt;p class="order-summary-name" data-replay-mask&gt;Tran Gia Linh&lt;/p&gt;
+&lt;input id="student-email" type="email" placeholder="Student email"&gt;
+&lt;button id="apply-coupon" type="button"&gt;Apply code&lt;/button&gt;
+&lt;p id="coupon-status" role="status"&gt;&lt;/p&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/rrweb@latest/dist/rrweb.umd.min.cjs"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const btn = document.querySelector('#apply-coupon');
+  const out = document.querySelector('#coupon-status');
+  btn.addEventListener('click', async () =&gt; {
+    if (btn.getAttribute('aria-busy') === 'true') return;
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = 'Checking...';
+    await new Promise((r) =&gt; setTimeout(r, 400));
+    out.textContent = '20% discount applied.';
+    btn.removeAttribute('aria-busy');
+    btn.textContent = 'Apply code';
+  });
+  const events = [];
+  if (window.rrweb) {
+    window.rrweb.record({
+      emit: (e) =&gt; events.push(e),
+      maskAllInputs: true,
+      maskTextSelector: '[data-replay-mask]',
+    });
+  }
+&lt;/script&gt;</code></pre>
+<p>Console reports <code>buttonsUnder44px: 0</code> and <code>maskedNodes: 1</code> (<code>untaggedInputs: 1</code> is covered by <code>maskAllInputs: true</code>). Clicking "Apply code" blocks repeat clicks and shows "20% discount applied." Once rrweb loads and you type in the email field, inspect <code>events</code> or a test replay to confirm no raw PII appears.</p>
+</details>
+
+<details><summary>Numbers for the curious</summary>
+<p><strong>Survey linter:</strong></p>
+<div class="out">Before rewrite: 6 issue(s)
+  Q1: leading-word, double-barreled, unbalanced-scale
+  Q2: vague-frequency
+  Q3: leading-word, unbalanced-scale
+After rewrite : 0 issue(s)
+  Q1: clear
+  Q2: clear
+  Q3: clear</div>
+<p><strong>Simulated 120-session funnel:</strong></p>
+<div class="out">Simulated funnel (120 sessions):
+  Step 1 Course list     : 120 (100.0%)
+  Step 2 Details &amp; promo : 108 (90.0%)  drop from prev: 10.0%
+  Step 3 Payment info    :  72 (60.0%)  drop from prev: 33.3%
+  Step 4 Confirmed       :  65 (54.2%)  drop from prev: 9.7%
+Step 2 friction signals:
+  dead clicks (.promo-pill)  : 72 clicks across 50/108 sessions (46.3%)
+  rage clicks (#apply-coupon): 31/108 sessions (28.7%)
+  median time on Step 2      : 40.0 s</div>
+<p><strong>PII masking check:</strong></p>
+<div class="out">Unmasked replay: 5/5 PII fields leaked
+  Leaked #student-email      : linh.tran@uni.edu.vn
+  Leaked #student-phone      : 0912345678
+  Leaked #card-number        : 4242-4242-4242-1111
+  Leaked #account-pass       : s3cr3tPass!
+  Leaked .order-summary-name : Tran Gia Linh
+Masked replay  : 0/5 PII fields leaked
+  Safe   #course-filter      : frontend
+  Safe   #student-email      : [masked]
+  Safe   #student-phone      : [masked]
+  Safe   #card-number        : [masked]
+  Safe   #account-pass       : [masked]
+  Safe   .order-summary-name : [masked]</div>
+</details>
+
+<h3>At work: questions from reviewers and interviewers</h3>
+<ul>
+<li><strong>PR reviewer:</strong> "Why add session replay to checkout?"<br><strong>Good answer:</strong> Cite the Step 2 drop-off, confirm <code>maskAllInputs: true</code>, mark displayed PII (<code>maskTextSelector: '[data-replay-mask]'</code> or <code>rr-mask</code>), exclude payment and password routes, get consent before recording, and keep short retention.</li>
+<li><strong>Interviewer:</strong> "How do you validate UI changes with zero budget?"<br><strong>Good answer:</strong> Find the worst funnel drop-off, silently observe two to three users with timestamps, ship the fix, and re-measure completion plus a 5-question survey.</li>
+</ul>
+<p><strong>English sentence for standups or PRs:</strong> <em>"Analytics showed a 33% drop on Step 2, and watching two users revealed dead clicks on the promo badge, so we removed the button styling and masked all checkout inputs before enabling replay."</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">contextual observation</span><span class="v">Watching someone do a real task without hints, logging timestamped actions.</span></div>
+<div class="kv"><span class="k">leading question</span><span class="v">Wording that nudges respondents toward a positive or expected answer.</span></div>
+<div class="kv"><span class="k">double-barreled question</span><span class="v">One question asking about two separate topics at once.</span></div>
+<div class="kv"><span class="k">funnel drop-off</span><span class="v">Share of sessions leaving between one flow step and the next.</span></div>
+<div class="kv"><span class="k">dead click</span><span class="v">Click on a non-interactive element causing no UI change.</span></div>
+<div class="kv"><span class="k">rage click</span><span class="v">Three or more rapid clicks in one spot within ~1 s, signaling broken feedback.</span></div>
+<div class="kv"><span class="k">PII masking</span><span class="v">Redacting personal data (emails, phones, cards, names) before replay ships.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+<li>Observe two to three classmates for 10 to 15 minutes. Stay silent unless they stay stuck 20 to 30 seconds, and log timestamped pauses over 3 seconds.</li>
+<li>Keep surveys to 5 to 7 neutral, single-topic questions with concrete windows and balanced scales.</li>
+<li>Pair analytics (<em>where</em> drop-offs and dead/rage clicks happen) with observation (<em>why</em>) to fix the real cause.</li>
+<li>Mask all inputs, mark displayed PII, exclude payment and password routes, get consent before recording, set short retention, and check DevTools Network.</li>
+</ul>
+<p><strong>Sources:</strong> Nielsen Norman Group (<code>nngroup.com</code>), W3C WCAG 2.2 Target Size 2.5.8 (<code>w3.org</code>), MDN Web Docs on web privacy and <code>aria-busy</code> (<code>developer.mozilla.org</code>), and web.dev measurement guides (<code>web.dev</code>).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/seo-analytics" target="_blank" rel="noopener">
+<span class="lc-ico">📊</span><span class="lc-body"><span class="lc-title">Course: SEO and Analytics</span><span class="lc-sub">Full setup for GA4, custom events, funnels, and traffic measurement</span></span><span class="lc-cta">Open course</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop" target="_blank" rel="noopener">
+<span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Lesson 2.3: Synthesis, affinity maps and personas</span><span class="lc-sub">Turning raw notes and survey data into clear themes</span></span><span class="lc-cta">Open lesson</span>
+</a>

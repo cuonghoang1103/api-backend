@@ -1,0 +1,194 @@
+{
+ "uxui-0-1-cai-dat": {
+  "en": "Set up a practical UX/UI toolkit for developers: Excalidraw for fast flows, Figma Starter or Education with contrast and Iconify plugins, and a local React + Tailwind playground to verify real pixels.",
+  "vi": "Thiết lập bộ công cụ UX/UI gọn nhẹ cho lập trình viên: Excalidraw vẽ luồng nhanh, Figma gói Starter hoặc Education kèm plugin kiểm tương phản và Iconify, cùng sân chơi React + Tailwind để kiểm chứng trên trình duyệt thật."
+ },
+ "uxui-0-2-mat-nhin": {
+  "en": "Learn a repeatable 30-minute eye-training workflow: capture a screen you built, spot 10 measurable visual flaws, fix them in CSS using spacing, type size, and color, and verify the before-and-after result.",
+  "vi": "Học quy trình luyện mắt trong 30 phút: chụp một màn hình bạn từng làm, soát 10 lỗi đo được theo danh sách, sửa bằng khoảng cách, cỡ chữ và màu sắc, rồi so sánh trước và sau bằng số đo thật."
+ },
+ "uxui-1-1-norman": {
+  "en": "Learn why users hesitate on developer-built interfaces using Don Norman's core principles: affordances, signifiers, response-time feedback, and mental models. Walk away with concrete contrast, target-size, and latency numbers you can apply directly in HTML, CSS, and JavaScript.",
+  "vi": "Hiểu vì sao người dùng lúng túng trước giao diện lập trình viên làm qua bốn nguyên lý cốt lõi của Don Norman: affordance, dấu hiệu, phản hồi theo ngưỡng thời gian và mô hình tư duy. Học xong bạn có ngay con số tương phản, vùng bấm và độ trễ để áp vào HTML, CSS và JavaScript."
+ },
+ "uxui-1-2-heuristics": {
+  "en": "Learn Jakob Nielsen's 10 usability heuristics in plain developer terms, with response-time thresholds, before/after HTML, CSS, and JS fixes, and a severity-scored heuristic audit of a cuongthai.com page.",
+  "vi": "Học 10 heuristics khả dụng của Jakob Nielsen bằng ngôn ngữ lập trình viên, kèm ngưỡng thời gian phản hồi, mã HTML/CSS/JS trước và sau khi sửa, cùng quy trình chấm điểm ưu tiên khi đánh giá một trang của cuongthai.com."
+ },
+ "uxui-1-3-dinh-luat": {
+  "en": "Apply five classic UX laws (Fitts, Hick, Jakob, Miller, and Tesler) as concrete CSS and JavaScript rules: right-sized touch targets, fewer visible choices, familiar layout slots, chunked inputs, and code that absorbs user friction.",
+  "vi": "Biến năm định luật UX kinh điển (Fitts, Hick, Jakob, Miller, Tesler) thành quy tắc CSS và JavaScript dùng ngay: nút đủ to và gần, ít lựa chọn hơn, vị trí quen thuộc, chia nhóm dữ liệu và viết mã gánh độ phức tạp thay người dùng."
+ },
+ "uxui-1-4-tam-ly": {
+  "en": "Learn how human working memory and F-shaped scanning shape what users notice on your screen, how to cut extraneous cognitive load with CSS and layout structure, and how to spot and replace dark patterns like hard-to-cancel flows and pre-checked boxes.",
+  "vi": "Hiểu cách trí nhớ ngắn hạn và thói quen quét chữ F quyết định người dùng thấy gì trên màn hình, cách cắt giảm tải nhận thức dư thừa bằng CSS và cấu trúc nội dung, đồng thời nhận diện và thay thế các dark pattern như huỷ gói khó hay ô tick sẵn."
+ },
+ "uxui-10-1-usability-test": {
+  "en": "Run a five-user usability test on your own prototype or app: understand Nielsen's discovery curve, write non-leading task scenarios, facilitate think-aloud sessions without helping, and turn observations into concrete CSS fixes.",
+  "vi": "Tự tổ chức usability test với năm người trên prototype hoặc app của bạn: hiểu đường cong phát hiện lỗi của Nielsen, viết kịch bản nhiệm vụ không lộ giao diện, điều phối nói to suy nghĩ mà không giúp, và biến quan sát thành bản sửa CSS cụ thể."
+ },
+ "uxui-10-2-phan-tich": {
+  "en": "Turn raw notes and recordings from five usability sessions into a ranked fix list using severity times frequency, short video clips as evidence, and a one-page report engineers actually act on.",
+  "vi": "Biến ghi chú và video từ năm buổi usability test thành danh sách việc cần sửa theo mức độ nghiêm trọng nhân tần suất, đoạn video ngắn làm bằng chứng và báo cáo một trang đội ngũ đọc xong làm được ngay."
+ },
+ "uxui-10-3-do-luong": {
+  "en": "Measure UX with task success rates, median task time, the System Usability Scale (SUS), conversion funnels, and A/B tests. Learn how quantitative numbers and qualitative usability tests fill in each other's blind spots.",
+  "vi": "Đo UX bằng tỉ lệ hoàn thành tác vụ, trung vị thời gian, thang điểm SUS, phễu chuyển đổi và kiểm thử A/B. Biết cách kết hợp số liệu định lượng với quan sát định tính để sửa đúng chỗ hỏng."
+ },
+ "uxui-11-1-dev-mode": {
+  "en": "Read Figma Dev Mode redlines, design tokens, and component states without copying fragile CSS. Learn how to audit interaction and error specs and write clear developer annotations before writing code.",
+  "vi": "Đọc thông số khoảng cách, token và trạng thái trong Figma Dev Mode mà không vướng bẫy copy CSS cứng. Biết cách soát đặc tả tương tác, trạng thái lỗi và viết ghi chú bàn giao rõ ràng trước khi viết code."
+ },
+ "uxui-11-2-dung-lai": {
+  "en": "Turn a Figma design into clean React and Tailwind code by mapping component properties to typed props, wiring semantic tokens into CSS variables, and catching visual drift with a 1x overlay check before opening a pull request.",
+  "vi": "Chuyển một thiết kế Figma thành mã React và Tailwind gọn gàng: ánh xạ thuộc tính component sang prop có kiểu, nối token ngữ nghĩa vào biến CSS, và soi lệch bằng kỹ thuật chồng ảnh 1x trước khi gửi pull request."
+ },
+ "uxui-11-3-ai-thiet-ke": {
+  "en": "Learn where AI tools genuinely speed up UI design (ideas, rough visuals, layout scaffolding), why unconstrained prompts produce generic and broken interfaces, and how to review and fix AI output with real measurements.",
+  "vi": "Hiểu rõ công cụ AI làm tốt việc gì trong thiết kế UI (sinh ý tưởng, ảnh nháp, dựng khung code), vì sao prompt mơ hồ tạo ra giao diện na ná nhau và đầy lỗi ngầm, cùng quy trình duyệt và sửa bằng số đo thật."
+ },
+ "uxui-11-4-portfolio": {
+  "en": "Turn a student or engineering project into a concise UX case study following problem, research, options, and measured before/after results, and present it clearly in a 5-minute interview walkthrough.",
+  "vi": "Biến dự án học tập hay dự án lập trình thành một case study UX gọn rõ theo mạch vấn đề, nghiên cứu, phương án và kết quả trước/sau có số liệu, rồi trình bày mạch lạc trong buổi phỏng vấn 5 phút."
+ },
+ "uxui-12-1-nghien-cuu": {
+  "en": "Kick off the capstone redesign by measuring a live funnel, running five focused user interviews, completing a heuristic and CSS audit, and ranking every finding into one evidence-backed backlog.",
+  "vi": "Bắt đầu dự án cuối khoá bằng cách đo phễu hiện tại, chạy năm cuộc phỏng vấn ngắn, đánh giá heuristic kèm đo CSS, rồi xếp hạng mọi phát hiện thành một danh sách vấn đề có ưu tiên rõ ràng."
+ },
+ "uxui-12-2-thiet-ke": {
+  "en": "Turn Lesson 12.1 research into a redesigned user flow, greyscale wireframes, light and dark semantic tokens, a clickable Figma prototype, and an automated WCAG AA audit ready for usability testing.",
+  "vi": "Chuyển danh sách vấn đề ở bài 12.1 thành luồng mới gọn hơn, wireframe xám, bộ token sáng/tối, prototype Figma bấm được và bảng kiểm WCAG AA chạy bằng mã để sẵn sàng thử nghiệm."
+ },
+ "uxui-12-3-kiem-thu": {
+  "en": "Put your capstone prototype in front of five real users, triage what breaks by severity and frequency, fix the top blockers, and re-test with fresh participants before writing production code.",
+  "vi": "Đưa prototype dự án cuối khoá ra trước năm người dùng thật, xếp ưu tiên lỗi theo mức độ nghiêm trọng nhân tần suất, sửa các điểm tắc lớn nhất rồi kiểm thử lại với người mới trước khi bắt tay vào code thật."
+ },
+ "uxui-12-4-dung-do": {
+  "en": "Turn a tested capstone prototype into production React/Next + Tailwind code, deploy it in Docker on a VPS behind Cloudflare without stale-chunk bugs, and run an honest before/after measurement.",
+  "vi": "Chuyển prototype cuối khoá đã kiểm thử thành mã React/Next + Tailwind sẵn sàng chạy thật, deploy bằng Docker lên VPS sau Cloudflare mà không gặp lỗi chunk cũ, và so số liệu trước/sau một cách trung thực."
+ },
+ "uxui-12-5-tong-ket": {
+  "en": "Run a full-course UX/UI ship-readiness checklist on your capstone, package the work into a scannable one-page portfolio case study with real before/after measurements, and defend your design decisions in a 3-minute interview walkthrough.",
+  "vi": "Rà soát dự án cuối khoá qua bộ checklist tổng hợp cả khoá, đóng gói thành một bài case study gọn một trang có số đo trước/sau thật, và kể mạch lạc quyết định thiết kế trong buổi phỏng vấn 3 phút."
+ },
+ "uxui-2-1-phong-van": {
+  "en": "Run 20-minute user interviews that uncover real past behavior instead of polite lies, using The Mom Test rules, ethical recording consent, and structured note-taking.",
+  "vi": "Tổ chức cuộc phỏng vấn người dùng 20 phút để đào ra hành vi quá khứ thật thay vì lời khen xã giao, áp dụng quy tắc The Mom Test, xin phép ghi âm đúng cách và ghi chép tách biệt sự thật khỏi suy đoán."
+ },
+ "uxui-2-2-quan-sat": {
+  "en": "Run zero-budget user research by watching classmates use your app, writing non-leading surveys, and reading heatmaps and session replays without leaking user privacy.",
+  "vi": "Tự nghiên cứu người dùng với chi phí bằng không: ngồi xem bạn cùng lớp dùng app, viết câu hỏi khảo sát không dẫn dắt, và đọc heatmap cùng session replay mà không làm lộ quyền riêng tư."
+ },
+ "uxui-2-3-tong-hop": {
+  "en": "Turn raw interview and observation notes into buildable product decisions using bottom-up affinity maps, evidence-based personas, and Jobs to be Done statements.",
+  "vi": "Biến ghi chú phỏng vấn và quan sát thành quyết định thiết kế rõ ràng bằng affinity map, persona dựa trên dữ liệu và câu Jobs to be Done."
+ },
+ "uxui-2-4-hanh-trinh": {
+  "en": "Turn raw interview notes into a 5-stage journey map with real emotion curves and pain points, frame one sharp problem statement with How Might We prompts, and score candidates so you fix the single bottleneck that matters most.",
+  "vi": "Biến ghi chú phỏng vấn thành bản đồ hành trình 5 bước có đường cảm xúc và điểm đau cụ thể, rút ra một phát biểu vấn đề sắc nét kèm câu hỏi How Might We, rồi chấm điểm để chọn đúng một nút thắt đáng sửa nhất."
+ },
+ "uxui-3-1-ia": {
+  "en": "Learn how to organize screens, name labels clearly, and separate primary, secondary, and utility navigation using sitemaps, card sorting, and real code. Stop burying good features where users never look.",
+  "vi": "Cách sắp xếp màn hình, đặt nhãn dễ hiểu và tách điều hướng chính, phụ, tiện ích bằng sơ đồ trang, card sorting và code thật. Đừng để một tính năng làm rất kỹ bị chôn ở chỗ người dùng không bao giờ tìm ra."
+ },
+ "uxui-3-2-luong": {
+  "en": "Learn to map user flows and task flows for sign-up, Pro checkout, and assignment submission before writing code. Catch dead ends, add recovery branches for every error, and cut unnecessary steps using real step counts.",
+  "vi": "Học cách vẽ luồng người dùng và luồng tác vụ cho đăng ký, mua gói Pro và nộp bài trước khi mở trình soạn mã. Tìm ra điểm cụt, nối nhánh lỗi có lối thoát và đếm bước để cắt bớt ma sát thừa."
+ },
+ "uxui-3-3-trang-thai": {
+  "en": "Learn to design all five states of every data-driven screen: empty states that teach the next step, loading patterns matched to real time thresholds and zero layout shift, isolated partial failures, recoverable errors, and calm success feedback.",
+  "vi": "Học cách thiết kế đủ năm trạng thái cho mọi màn hình có dữ liệu: trạng thái rỗng chỉ rõ bước tiếp theo, trạng thái đang tải theo đúng mốc thời gian và không nhảy bố cục, lỗi một phần được cô lập, lỗi có lối thoát và phản hồi thành công rõ ràng."
+ },
+ "uxui-4-1-phac-thao": {
+  "en": "Learn how to explore eight layout ideas on paper in eight minutes with Crazy 8s, then build strict grayscale low-fidelity wireframes with real copy so team reviews focus on structure instead of color.",
+  "vi": "Học cách phác thảo tám phương án bố cục trên giấy trong tám phút bằng Crazy 8s, rồi dựng wireframe độ trung thực thấp chỉ dùng sắc xám và chữ thật để buổi góp ý tập trung vào cấu trúc thay vì màu sắc."
+ },
+ "uxui-4-2-figma-co-ban": {
+  "en": "Learn Figma through the CSS model you already know: why Frames act like divs, how Auto Layout maps directly to Flexbox, when Constraints pin responsive layers, and the keyboard shortcuts worth memorizing.",
+  "vi": "Học Figma qua đúng mô hình CSS bạn đã biết: vì sao Frame giống thẻ div, Auto Layout ánh xạ thẳng sang Flexbox thế nào, khi nào dùng Constraint để ghim responsive, và những phím tắt nên thuộc."
+ },
+ "uxui-4-3-component": {
+  "en": "Build reusable Figma button components with full interaction states, variants, and component properties (Boolean, Text, Instance swap), then map them cleanly to React props without variant explosion.",
+  "vi": "Dựng component nút dùng lại trong Figma với đủ trạng thái, variant và property (Boolean, Text, Instance swap), rồi ánh xạ rõ ràng sang props của React mà không làm nổ số lượng variant."
+ },
+ "uxui-4-4-prototype": {
+  "en": "Connect Figma frames into clickable flows with Smart Animate, clear overlays, and zero dead ends. Share focused prototype links for actionable comments so you can test and fix navigation bugs before writing code.",
+  "vi": "Kết nối các màn hình Figma thành luồng bấm được bằng Smart Animate, overlay đóng được và không có ngõ cụt. Chia sẻ link prototype gọn gàng để nhận góp ý đúng trọng tâm, kiểm thử và sửa lỗi luồng trước khi viết code."
+ },
+ "uxui-5-1-chu": {
+  "en": "Build readable interfaces using concrete typography rules: a modular type scale, unitless line height, 45 to 75 characters per line, clean font pairing, verified Vietnamese diacritics, and self-hosted fonts with next/font.",
+  "vi": "Làm giao diện dễ đọc bằng những con số dùng ngay: thang cỡ chữ theo tỉ lệ, chiều cao dòng không đơn vị, 45 đến 75 ký tự mỗi dòng, phối font gọn, kiểm dấu tiếng Việt không lỗi và tải font chuẩn với next/font."
+ },
+ "uxui-5-2-mau": {
+  "en": "Build a clean UI color system from scratch using neutral, primary, and status roles, a 50 to 900 tonal scale, WCAG 4.5:1 contrast math, and OKLCH perceptual lightness.",
+  "vi": "Tự dựng hệ thống màu gọn mắt cho giao diện từ ba nhóm trung tính, màu chính, trạng thái, thang 50 đến 900, tỉ lệ tương phản WCAG 4,5:1 và hệ màu OKLCH."
+ },
+ "uxui-5-3-khoang-cach": {
+  "en": "Why developer UIs often look cluttered even when every component works, and how to fix them with the 4/8 spacing scale, Gestalt proximity, and a 12-column responsive grid.",
+  "vi": "Vì sao giao diện lập trình viên làm hay trông rối dù từng phần đều chạy đúng, và cách sửa bằng thang khoảng cách 4/8, quy luật gần nhau Gestalt cùng lưới 12 cột."
+ },
+ "uxui-5-4-phan-cap": {
+  "en": "Guide the user's eye with size, weight, color, and position instead of letting every element shout. Learn to keep one primary action per screen, de-emphasize secondary details while passing WCAG AA contrast, and audit composition with real numbers.",
+  "vi": "Dẫn mắt người dùng bằng cỡ chữ, độ đậm, màu sắc và vị trí thay vì để mọi phần tử cùng tranh nhau nổi bật. Bạn sẽ biết giữ đúng một hành động chính mỗi màn, làm mờ thứ phụ mà vẫn đạt chuẩn tương phản WCAG AA, và tự kiểm bố cục bằng số đo thật."
+ },
+ "uxui-5-5-icon-anh": {
+  "en": "Build visual polish with one consistent icon set, fixed aspect ratios that stop layout jumps, and purposeful 100 to 300 ms transitions that respect prefers-reduced-motion.",
+  "vi": "Làm giao diện gọn và chuyên nghiệp bằng một bộ icon nhất quán, ảnh cố định tỉ lệ chống nhảy bố cục, và chuyển động 100 đến 300 ms có mục đích kèm hỗ trợ prefers-reduced-motion."
+ },
+ "uxui-6-1-design-system": {
+  "en": "Understand the four parts of a real design system (principles, tokens, components, and documentation), how it differs from a UI kit or component library, and how Material, Apple HIG, and Ant Design compare. Use practical rules of thumb to decide when a small team should build one instead of over-engineering.",
+  "vi": "Hiểu bốn phần của một design system thật (nguyên tắc, token, component và tài liệu), cách phân biệt với UI kit hay thư viện component, và so sánh Material, Apple HIG, Ant Design. Dùng các mốc kinh nghiệm thực tế để chọn lúc đội nhỏ nên làm, tránh vẽ rắn thêm chân."
+ },
+ "uxui-6-2-token": {
+  "en": "Structure design tokens into primitive, semantic, and component tiers (blue-600 -> color-action-primary -> button-primary-bg), organize Figma Variables with collections and modes, and validate W3C DTCG 2025.10 JSON.",
+  "vi": "Tổ chức design token thành ba tầng nguyên thuỷ, ngữ nghĩa và component (blue-600 -> color-action-primary -> button-primary-bg), dựng Figma Variables theo collection và mode, và kiểm tra JSON theo định dạng W3C DTCG 2025.10."
+ },
+ "uxui-6-3-figma-code": {
+  "en": "Build a repeatable pipeline from Figma Variables to CSS custom properties and Tailwind using DTCG JSON (W3C Community Group format) and Style Dictionary, complete with automated dark-mode and contrast checks.",
+  "vi": "Dựng đường ống đồng bộ từ Figma Variables sang biến CSS và Tailwind bằng JSON định dạng DTCG (W3C Community Group) và Style Dictionary, kèm bước tự động kiểm dark mode và độ tương phản."
+ },
+ "uxui-6-4-thu-vien": {
+  "en": "Build a small, maintainable React component library starting from shadcn/ui, design clean semantic props and variant matrices, and document every state in Storybook so UI stays consistent as a project grows.",
+  "vi": "Dựng một thư viện component React gọn gàng bắt đầu từ shadcn/ui, đặt tên prop và ma trận biến thể theo ngữ nghĩa, và viết tài liệu sống bằng Storybook để giao diện giữ được sự nhất quán khi dự án lớn dần."
+ },
+ "uxui-7-1-wcag": {
+  "en": "Understand how WCAG evolved from 1.0 to 2.2, use the four POUR principles with concrete numbers to spot broken UI, and choose between levels A, AA, and AAA with neutral legal context.",
+  "vi": "Hiểu lộ trình WCAG từ 1.0 tới 2.2, dùng bốn nguyên tắc POUR kèm con số cụ thể để bắt lỗi giao diện, và phân biệt mức A, AA, AAA cùng bối cảnh pháp lý ở các nước."
+ },
+ "uxui-7-2-thiet-ke-a11y": {
+  "en": "Design accessible interfaces by applying WCAG 2.2 rules for text and UI contrast, visible unobscured focus rings, minimum target sizes (SC 2.5.8), and colour-independent feedback.",
+  "vi": "Thiết kế giao diện dễ tiếp cận theo WCAG 2.2: tương phản cho chữ và thành phần UI, vòng focus rõ và không bị che, cỡ vùng bấm tối thiểu (2.5.8), và phản hồi không chỉ dựa vào màu."
+ },
+ "uxui-7-3-ban-phim-screen-reader": {
+  "en": "Design and test keyboard navigation, logical Tab order, modal focus management, real VoiceOver/NVDA reading flows, and effective image alt text under WCAG 2.2.",
+  "vi": "Thiết kế và kiểm thử trải nghiệm bàn phím, thứ tự Tab hợp lý, quản lý focus trong modal, đọc thử bằng VoiceOver/NVDA và viết chú thích ảnh đúng chuẩn WCAG 2.2."
+ },
+ "uxui-7-4-kiem-a11y": {
+  "en": "Why axe and Lighthouse catch only part of accessibility defects, how to run a 20-minute manual audit across keyboard, zoom, targets and the Accessibility Tree, and how to log issues with clear severity levels so teams fix what blocks users first.",
+  "vi": "Vì sao axe và Lighthouse chỉ bắt được một phần lỗi khả năng tiếp cận, cách chạy quy trình kiểm thủ công 20 phút qua bàn phím, phóng to, vùng bấm và Accessibility Tree, cùng cách ghi lỗi theo mức độ nghiêm trọng để đội ngũ sửa đúng thứ đang chặn người dùng."
+ },
+ "uxui-8-1-dark-mode": {
+  "en": "Design dark mode as a deliberate second palette instead of flipping black and white: choose charcoal surfaces, show elevation with lighter layers, adjust accent saturation and button ink, and prevent selector mismatches like .theme-dark vs Tailwind's dark:.",
+  "vi": "Thiết kế dark mode như một bảng màu riêng thay vì chỉ đảo trắng đen: chọn nền than thay cho đen tuyệt đối, tạo độ nổi bằng lớp sáng hơn, điều chỉnh màu nhấn cùng chữ trên nút, và tránh lỗi lệch lớp như .theme-dark với dark: của Tailwind."
+ },
+ "uxui-8-2-mobile-first": {
+  "en": "Design and build mobile-first layouts with content-driven breakpoints, thumb-friendly phone navigation, narrow-screen data tables, and zero horizontal overflow down to 320 CSS px.",
+  "vi": "Thiết kế và dựng bố cục mobile-first với breakpoint theo nội dung, điều hướng dễ bấm trên điện thoại, bảng dữ liệu rộng trên màn hẹp, và không tràn ngang ngay cả ở cửa sổ 320 CSS px."
+ },
+ "uxui-8-3-nen-tang": {
+  "en": "Learn why shipping the same web layout to iOS, Android, and desktop feels foreign, with exact touch-target sizes, safe-area CSS, desktop workspace patterns, and gesture rules you can apply right away.",
+  "vi": "Hiểu vì sao bê nguyên layout web sang iOS, Android và desktop lại thấy lạc quẻ, kèm con số vùng bấm, CSS vùng an toàn, bố cục app desktop và quy tắc cử chỉ dùng được ngay."
+ },
+ "uxui-9-1-ux-writing": {
+  "en": "Write clear, concise, human interface copy for Vietnamese and bilingual apps: specific verb-first buttons, one consistent pronoun pair, zero backend jargon, and layouts that survive Vietnamese text expansion.",
+  "vi": "Viết chữ giao diện rõ, ngắn và có tính người cho ứng dụng tiếng Việt và song ngữ: đặt động từ cụ thể lên nút, giữ một cặp xưng hô nhất quán, bỏ thuật ngữ kỹ thuật và giữ bố cục vững khi chữ tiếng Việt giãn dài."
+ },
+ "uxui-9-2-thong-bao-loi": {
+  "en": "Write error messages that explain what happened and how to fix it without blaming the user, match confirmation friction to real risk, and turn empty states into clear next steps.",
+  "vi": "Viết thông báo lỗi nói rõ chuyện gì xảy ra và làm gì tiếp mà không đổ lỗi người dùng, chọn mức xác nhận theo rủi ro thật, và biến trạng thái rỗng thành điểm bắt đầu rõ ràng."
+ },
+ "uxui-9-3-form": {
+  "en": "Design web forms people actually finish: keep labels visible with WCAG-passing contrast, validate on blur and clear errors as users fix them, trigger the right mobile keyboard, and split long forms into clean steps.",
+  "vi": "Thiết kế form web để người dùng điền tới bước cuối: giữ nhãn luôn hiện đủ tương phản, kiểm tra khi rời ô và xoá lỗi ngay khi sửa đúng, mở đúng bàn phím điện thoại, và chia form dài thành từng bước gọn."
+ }
+}

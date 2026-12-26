@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="chup" content="1120x480">
+<title>Bước 1 — Ba chất liệu trên cùng một bàn thử</title>
+<style>
+  :root {
+    --bg: #ebe7df;
+    --ink: #1e1c19;
+    --muted: #59544c;
+    --line: #d4cec3;
+    --card-plain: #f5f2ec;
+    --card-muted: #59544c;
+    --card-rule: rgba(30, 28, 25, 0.14);
+    --btn-bg: #f5f2ec;
+    --btn-active-bg: #1e1c19;
+    --btn-active-ink: #f5f2ec;
+
+    --paper-bg: #f8f4eb;
+    --paper-ink: #211d18;
+    --paper-muted: #5c5448;
+    --paper-rule: rgba(33, 29, 24, 0.14);
+    --paper-edge: #ddd5c6;
+    --paper-top: rgba(255, 255, 255, 0.85);
+    --paper-contact: rgba(33, 26, 16, 0.13);
+    --paper-shadow: rgba(33, 26, 16, 0.12);
+    --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+
+    --metal-dark: #bcc3cb;
+    --metal-mid: #d5dbe2;
+    --metal-shine: #f4f7fa;
+    --metal-hair: rgba(255, 255, 255, 0.16);
+    --metal-ink: #181d23;
+    --metal-muted: #404954;
+    --metal-rule: rgba(24, 29, 35, 0.15);
+    --metal-edge: #9ba4af;
+    --metal-top: rgba(255, 255, 255, 0.82);
+    --metal-bottom: rgba(22, 28, 36, 0.34);
+    --metal-shadow: rgba(18, 24, 32, 0.22);
+
+    --neon-box: #12141a;
+    --neon-frame: #2a2f3a;
+    --neon-core: #fff5ef;
+    --neon-glow: #ff5a36;
+    --neon-deep: rgba(230, 62, 24, 0.55);
+    --neon-spill: rgba(255, 90, 54, 0.16);
+    --neon-ink: #ece8e4;
+    --neon-muted: #b4b9c4;
+    --neon-rule: rgba(255, 245, 239, 0.14);
+    --neon-shadow: rgba(10, 12, 18, 0.34);
+
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --font-serif: ui-serif, Georgia, "Times New Roman", serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #13161b;
+      --ink: #ece9e2;
+      --muted: #a3a8b0;
+      --line: #2a3038;
+      --card-plain: #1b1f26;
+      --card-muted: #a3a8b0;
+      --card-rule: rgba(236, 233, 226, 0.12);
+      --btn-bg: #1b1f26;
+      --btn-active-bg: #ece9e2;
+      --btn-active-ink: #13161b;
+
+      --paper-bg: #dfd7c8;
+      --paper-ink: #1e1a15;
+      --paper-muted: #524a40;
+      --paper-rule: rgba(30, 26, 21, 0.16);
+      --paper-edge: #c4bba9;
+      --paper-top: rgba(255, 252, 244, 0.55);
+      --paper-contact: rgba(0, 0, 0, 0.44);
+      --paper-shadow: rgba(0, 0, 0, 0.42);
+
+      --metal-dark: #242a32;
+      --metal-mid: #323a45;
+      --metal-shine: #4c5766;
+      --metal-hair: rgba(255, 255, 255, 0.06);
+      --metal-ink: #f0f4f8;
+      --metal-muted: #d5dde6;
+      --metal-rule: rgba(240, 244, 248, 0.14);
+      --metal-edge: #495360;
+      --metal-top: rgba(255, 255, 255, 0.28);
+      --metal-bottom: rgba(0, 0, 0, 0.55);
+      --metal-shadow: rgba(0, 0, 0, 0.45);
+
+      --neon-box: #0e1015;
+      --neon-frame: #282e39;
+      --neon-spill: rgba(255, 90, 54, 0.2);
+      --neon-shadow: rgba(0, 0, 0, 0.55);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.55 var(--font-sans);
+    padding: 28px 24px 44px;
+  }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+
+  .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 28px;
+  }
+
+  .page-head h1 {
+    margin: 0 0 4px;
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.2;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+
+  .page-head p {
+    margin: 0;
+    color: var(--muted);
+    max-width: 56ch;
+  }
+
+  .btn-lite {
+    font: 500 14px/1 var(--font-sans);
+    color: var(--ink);
+    background: var(--btn-bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0 16px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  .btn-lite[aria-pressed="true"] {
+    background: var(--btn-active-bg);
+    color: var(--btn-active-ink);
+    border-color: var(--btn-active-bg);
+  }
+
+  .btn-lite:focus-visible {
+    outline: 3px solid var(--neon-glow);
+    outline-offset: 2px;
+  }
+
+  .bench {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .swatch {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px;
+    background: var(--card-plain);
+    border: 1px solid var(--line);
+    border-radius: 0;
+  }
+
+  .neon-tube {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%;
+  }
+
+  .meta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .tag {
+    font: 500 13px/1.3 var(--font-mono);
+    color: var(--card-muted);
+  }
+
+  .mark {
+    flex: 0 0 auto;
+    color: var(--card-muted);
+  }
+
+  .swatch h2 {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.25;
+    font-weight: 650;
+  }
+
+  .paper h2 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .metal h2 {
+    letter-spacing: -0.015em;
+  }
+
+  .neon-sign {
+    font-size: 23px;
+    font-weight: 700;
+  }
+
+  .desc {
+    margin: 0;
+    color: var(--card-muted);
+  }
+
+  .meta-foot {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--card-rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--card-muted);
+  }
+
+  .code {
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+
+  /* Step 1: Paper surface, cut edge, and soft diffuse shadow */
+  .paper {
+    --card-muted: var(--paper-muted);
+    --card-rule: var(--paper-rule);
+    background-color: var(--paper-bg);
+    color: var(--paper-ink);
+    border: 1px solid var(--paper-edge);
+    border-radius: 6px;
+    box-shadow:
+      inset 0 1px 0 var(--paper-top),
+      0 1px 2px var(--paper-contact),
+      0 12px 28px var(--paper-shadow);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page-head">
+    <div>
+      <h1>Ba chất liệu trên cùng một bàn thử</h1>
+      <p>Phiếu mời, thẻ hội viên và biển phòng thu đặt cạnh nhau dưới cùng một ánh đèn.</p>
+    </div>
+    <button class="btn-lite" id="toggle-lite" type="button" aria-pressed="false">Chế độ nhẹ</button>
+  </header>
+
+  <main class="bench" id="bench">
+    <article class="swatch paper" id="mat-paper">
+      <div class="meta-top">
+        <span class="tag">Phiếu mời · Số 042</span>
+        <svg class="mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.25"/>
+          <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.25"/>
+          <path d="M12 2.5v3M12 18.5v3" stroke="currentColor" stroke-width="1.25"/>
+        </svg>
+      </div>
+      <h2>Đêm nghe đĩa than mùa thu</h2>
+      <p class="desc">Mười hai bản thu cũ phát trực tiếp từ đầu kim. Cửa mở sớm nửa giờ để bạn chọn chỗ gần loa.</p>
+      <div class="meta-foot">
+        <span>Thứ Bảy, 19:30 · Kho B4, Hàng Mây</span>
+        <span class="code">1 khách</span>
+      </div>
+    </article>
+
+    <article class="swatch metal" id="mat-metal">
+      <div class="meta-top">
+        <span class="tag">Thẻ hội viên · Bàn 14</span>
+        <svg class="mark" width="28" height="20" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="26" height="18" rx="3" stroke="currentColor" stroke-width="1.25"/>
+          <path d="M1 7.5h8.5M18.5 7.5H27M1 12.5h8.5M18.5 12.5H27M9.5 1v18M18.5 1v18" stroke="currentColor" stroke-width="1.1"/>
+        </svg>
+      </div>
+      <h2>Xưởng Chế Tác Phố Cũ</h2>
+      <p class="desc">Cho phép dùng máy tiện gỗ, phòng tối rửa phim và tủ dụng cụ cầm tay vào các tối trong tuần.</p>
+      <div class="meta-foot">
+        <span>Lê Minh Khôi</span>
+        <span class="code">Hạn 12/2027</span>
+      </div>
+    </article>
+
+    <article class="swatch neon" id="mat-neon">
+      <div class="neon-tube">
+        <div class="meta-top">
+          <span class="tag">Phòng thu B4 · Tầng 2</span>
+          <svg class="mark" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="4" fill="currentColor"/>
+            <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.25" stroke-dasharray="2 3"/>
+          </svg>
+        </div>
+        <h2 class="neon-sign">ĐANG THU ÂM</h2>
+        <p class="desc">Vui lòng gõ nhẹ trước khi đẩy cửa. Ca tối nay kết thúc lúc 22 giờ 30 phút.</p>
+        <div class="meta-foot">
+          <span>Cổng sau, ngõ 18</span>
+          <span class="code">Mở cửa</span>
+        </div>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script>
+  const btn = document.getElementById('toggle-lite');
+  const bench = document.getElementById('bench');
+  if (btn && bench) {
+    btn.addEventListener('click', () => {
+      const on = bench.classList.toggle('lite');
+      btn.setAttribute('aria-pressed', String(on));
+    });
+  }
+</script>
+</body>
+</html>

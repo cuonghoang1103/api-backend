@@ -1,0 +1,225 @@
+<span class="eyebrow">Chapter 9 · Lesson 9.2</span>
+<h2>Error messages, confirmations and empty states</h2>
+<p class="lead">After this lesson, you will turn errors into short fixes, match confirmation friction to risk, and build empty states with clear next steps. Users judge apps when payment fails, a delete misfires, or search hits zero.</p>
+
+<h3>A checkout screen that pushes users away</h3>
+<p>Picture a student signup form. A visitor fills four fields and clicks <strong>Pay 1,190,000 VND</strong>. Two seconds later, <code>Error 422: Invalid input</code> flashes at the top and all four fields clear. Tapping trash deletes a note without Undo, while <strong>Sign out</strong> pops up <em>"Are you sure? [Cancel] [OK]"</em>. A typo shows <code>No data</code>. Lesson <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-1-ux-writing">9.1</a> covered UX voice; this lesson fixes these three moments.</p>
+
+<h3>1. Error messages: what happened, no blame, what to do next</h3>
+<p>Like a bank teller when you miss a line on a slip: instead of shouting a code and tearing it, they keep it, point below, and say what to write. Nielsen's ninth heuristic (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-2-heuristics">1.2</a>) calls for plain language, a clear cause, and a fix.</p>
+<p>Use three parts: state <strong>what happened</strong> without HTTP codes (<code>422</code>, <code>500</code>), say <strong>why</strong> if it helps, and give <strong>one next step</strong>. Keep each message to one or two short sentences, at most 20 words and <strong>75 characters</strong> in total. Drop blaming lines like <em>"you forgot"</em> or <em>"invalid input"</em>.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Problem occurs</span><span class="lz-d">Keep typed text.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Plain words</span><span class="lz-d">Skip <code>ERR_422</code>.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Right spot</span><span class="lz-d">4 to 8 px below, text cue.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Give the fix</span><span class="lz-d">Rule, example, or Retry.</span></div>
+</div>
+<table>
+<thead><tr><th>Situation</th><th>Before (blaming / vague)</th><th>After (neutral + next step)</th></tr></thead>
+<tbody>
+<tr><td>Email typo</td><td><code>Error 422: Invalid input.</code></td><td>Enter an email with @, like name@example.com.</td></tr>
+<tr><td>Short password</td><td>You entered an invalid password.</td><td>Password needs at least 8 characters. Add 3 more.</td></tr>
+<tr><td>File too large</td><td><code>ERR_UPLOAD_413: File upload exception.</code></td><td>This photo is 12 MB. Choose a JPG or PNG under 5 MB.</td></tr>
+</tbody>
+</table>
+<p>WCAG 2.2 criterion 1.4.3 requires AA contrast of at least <strong>4.5:1</strong> for normal text, and <strong>3:1</strong> for large text (24 px regular or 18.66 px bold). On white <code>#ffffff</code>, <code>#ef4444</code> hits <strong>3.76:1</strong> (fails AA), while <code>#b42318</code> hits <strong>6.57:1</strong>. On dark <code>#1c2225</code>, <code>#b42318</code> drops to <strong>2.45:1</strong>, so use <code>#f2a08a</code> (<strong>7.79:1</strong>).</p>
+<p>Never rely on colour alone (1.4.1). Add a text cue, set <code>aria-invalid</code>, and wire <code>aria-describedby</code> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">7.2</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-3-ban-phim-screen-reader">7.3</a>, <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form">9.3</a>).</p>
+<pre><code class="language-html">&lt;!-- BEFORE --&gt;
+&lt;input class="bad-in" type="email" value="an.nguyen"&gt;&lt;p class="bad-err"&gt;Invalid input&lt;/p&gt;
+&lt;!-- AFTER --&gt;
+&lt;label for="email"&gt;Work email&lt;/label&gt;
+&lt;input id="email" class="in" type="email" value="an.nguyen" aria-invalid="true" aria-describedby="email-err"&gt;
+&lt;p id="email-err" class="err" role="alert"&gt;&lt;strong&gt;Error:&lt;/strong&gt; Enter an email with @, like name@example.com.&lt;/p&gt;
+/* CSS */
+.bad-err{color:#ef4444;font-size:13px}
+.in{border:2px solid #b42318;min-height:44px;padding:0 12px}
+.err{color:#b42318;font-size:14px;line-height:1.5;margin:6px 0 0;max-width:65ch}</code></pre>
+<div class="pitfall co-tieu-de"><p><strong>Trap: wiping input or showing errors in a 3-second toast (auto-dismissing banner).</strong> Clearing fields or hiding guidance forces guesswork. Keep typed values and inline errors until fixed (<a href="/courses/web-foundations/learn?lessonSlug=wf-15-2-error-handling">Web Foundations 15.2</a>, <a href="/courses/react/learn?lessonSlug=rx-3-3-loi">React 3.3</a>).</p></div>
+
+<h3>2. Confirmations: match friction to risk, not habit</h3>
+<p>A car chiming on every glovebox open trains you to mute it and miss an overheating engine. Showing <em>"Are you sure? [Cancel] [OK]"</em> on every delete causes <strong>habituation</strong> (alert fatigue).</p>
+<p>Match friction to two questions: <strong>is it reversible</strong> and <strong>how wide is the blast radius</strong>? Reversible actions act like a desk bin: run immediately with a <strong>5 to 8 s</strong> <strong>Undo</strong> toast pausing on hover/focus, skipping modals (blocking dialogs). Save named modals with specific verbs instead of <em>Cancel / OK</em> for permanent loss like a shredder, and require typing the name for shared spaces.</p>
+<table>
+<thead><tr><th>Action</th><th>Reversible?</th><th>Pattern</th><th>Button pair</th><th>Keyboard safety</th></tr></thead>
+<tbody>
+<tr><td>Archive 1 note</td><td>Yes (Trash)</td><td>Instant + Undo (5 to 8 s)</td><td>Undo (44 px+)</td><td>Keep list focus, <code>aria-live="polite"</code></td></tr>
+<tr><td>Revoke API key</td><td>No</td><td>Named modal</td><td>Keep key / Revoke key</td><td>Focus Keep key, Escape closes</td></tr>
+<tr><td>Delete workspace</td><td>No (14 users)</td><td>Typed-name modal</td><td>Keep workspace / Delete workspace</td><td>Disable until name matches</td></tr>
+</tbody>
+</table>
+<pre><code class="language-html">&lt;!-- BEFORE --&gt;
+&lt;dialog&gt;&lt;h3&gt;Confirm&lt;/h3&gt;&lt;p&gt;Are you sure?&lt;/p&gt;&lt;button&gt;Cancel&lt;/button&gt;&lt;button autofocus&gt;OK&lt;/button&gt;&lt;/dialog&gt;
+&lt;!-- AFTER --&gt;
+&lt;button id="open-btn"&gt;Revoke&lt;/button&gt; &lt;span id="key-st"&gt;Active&lt;/span&gt;
+&lt;dialog id="revoke-dlg" aria-labelledby="t" aria-describedby="d"&gt;
+&lt;h3 id="t"&gt;Revoke API key "prod-checkout"?&lt;/h3&gt;
+&lt;p id="d"&gt;Apps using this key lose access right away. You cannot undo this.&lt;/p&gt;
+&lt;form method="dialog" class="dlg-act"&gt;
+&lt;button value="cancel" autofocus&gt;Keep key&lt;/button&gt;
+&lt;button value="revoke" class="btn-danger"&gt;Revoke key&lt;/button&gt;
+&lt;/form&gt;&lt;/dialog&gt;
+/* JS: showModal() enables Escape and keeps focus inside the dialog */
+const $=s=&gt;document.getElementById(s),dlg=$('revoke-dlg'),openBtn=$('open-btn');
+const revokeKey=()=&gt;{$('key-st').textContent='Revoked';};
+openBtn.addEventListener('click',()=&gt;{dlg.returnValue='';dlg.showModal();});
+dlg.addEventListener('close',()=&gt;{if(dlg.returnValue==='revoke')revokeKey();});
+/* CSS */
+.dlg-act{display:flex;gap:12px;justify-content:flex-end;margin-top:20px}
+.dlg-act button{min-height:44px;padding:0 16px;border-radius:8px}
+.btn-danger{background:#b42318;color:#fff;border:0}</code></pre>
+<p><strong>Now break it on purpose:</strong> in this snippet (or the worked example below), move <code>autofocus</code> to <code>Revoke key</code>, open the dialog, and press <strong>Enter</strong>. It closes with <code>returnValue</code> as <code>"revoke"</code>, runs <code>revokeKey()</code>, and changes <em>"Active"</em> to <em>"Revoked"</em>. Move <code>autofocus</code> back.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: pairing "Cancel" with "Cancel Pro plan".</strong> Two "Cancel" buttons force guesswork. Label the safe exit after the kept state: <strong>Keep Pro plan</strong> and <strong>Cancel plan</strong>.</p></div>
+
+<h3>3. Empty states: turn a dead end into a starting point</h3>
+<p>Empty shelves tell four stories: a new shop, none in your size, a cleared rack, or a broken delivery truck. Lesson <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">3.3</a> mapped the five states and <a href="/courses/react/learn?lessonSlug=rx-6-4-loi-api">React 6.4</a> covered fetching. Separate these <strong>four reasons</strong> instead of showing <code>No data</code>.</p>
+<table>
+<thead><tr><th>Empty type</th><th>What to say</th><th>Next action</th></tr></thead>
+<tbody>
+<tr><td>First use</td><td>One sentence on what belongs here</td><td>1 button (<strong>Create first invoice</strong>)</td></tr>
+<tr><td>Filtered / search</td><td>Echo query or filter count</td><td>1 reset (<strong>Clear 2 filters</strong>)</td></tr>
+<tr><td>Cleared / done</td><td>Calm note ("All caught up")</td><td>None required</td></tr>
+<tr><td>API failure</td><td>State loading failed and data is safe</td><td><strong>Try again</strong> button</td></tr>
+</tbody>
+</table>
+<p>Keep empty blocks in <strong>38 to 45 ch</strong> (320 to 420 px), a 3-to-6-word heading, one 10-to-18-word sentence, and at most one button at least <strong>44 px tall</strong>.</p>
+<pre><code class="language-html">&lt;!-- BEFORE --&gt;
+&lt;div class="bad-empty"&gt;No data&lt;/div&gt;
+&lt;!-- AFTER (keep role="status" in the DOM; only update its text) --&gt;
+&lt;section class="empty"&gt;&lt;div role="status"&gt;
+&lt;h3&gt;No invoices match "q3-report"&lt;/h3&gt;
+&lt;p&gt;Check the spelling or clear the 2 active filters to view all 18 invoices.&lt;/p&gt;
+&lt;/div&gt;&lt;button type="button" class="btn-primary"&gt;Clear 2 filters&lt;/button&gt;&lt;/section&gt;
+/* CSS */
+.empty{max-width:42ch;margin:32px auto;padding:24px 16px;text-align:center}
+.btn-primary{min-height:44px;padding:0 18px;border-radius:8px}</code></pre>
+<div class="pitfall co-tieu-de"><p><strong>Trap: showing an empty account on an outage.</strong> Writing <code>const orders = data ?? [];</code> and rendering <code>&lt;EmptyOrders /&gt;</code> at 0 tells users <em>"You have no orders yet"</em> on 503. Check <code>isLoading</code> and <code>isError</code> (React Query or <code>try/catch</code>) before <code>length === 0</code>.</p></div>
+
+<h3>4. Try it live in the simulator</h3>
+<div class="link-card codelab"><span class="lc-ico">🎛️</span><span class="lc-body"><span class="lc-title"><a href="/tai-lieu/uxui/uxui-9-2-thong-bao-loi.html?lang=en">Open the interactive simulator (Lesson 9.2)</a></span><span class="lc-sub">Compare broken vs fixed errors, WCAG contrast, confirmations, empty states and a 4-case challenge.</span></span></div>
+<ul>
+<li>In <strong>Error messages</strong>, toggle <em>Broken</em> vs <em>Fixed</em>, submit to check input survival, compare <code>#ef4444</code> and <code>#b42318</code>.</li>
+<li>Flip jargon, blame, next step, and keeping input to move score from <code>0 / 4</code> to <code>4 / 4</code>.</li>
+<li>In <strong>Confirmations</strong>, compare <em>Archive 1 note</em> (5 s Undo) with <em>Delete workspace</em> (typed guard).</li>
+<li>In <strong>Empty states</strong>, pick <em>API 503 failure</em>, toggle <em>Keep API errors separate</em>, then finish the 4-question challenge.</li>
+</ul>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (30 minutes): audit and rebuild three failure states</strong></p>
+<p>Build a live HTML/JS page for AA errors, Undo, a safe dialog, and a list separating errors.</p>
+<ol>
+<li>Pick a form and list, or fill the skeleton into <code>index.html</code>. Create <code>items.json</code> beside it (<code>["Item 1","Item 2","Item 3","Item 4","Item 5"]</code>), run <code>python3 -m http.server</code> (not <code>file://</code>) so <code>fetch('items.json')</code> works on <strong>Reload</strong>.</li>
+<li>Rewrite errors into a plain cause and fix (at most 75 characters, no HTTP codes). Keep text, set <code>aria-invalid</code>, wire <code>aria-describedby</code>, pick an AA colour.</li>
+<li>Replace a reversible delete modal with instant action plus an <strong>Undo</strong> toast pausing on hover/focus. Build a <code>&lt;dialog&gt;</code> for permanent delete focusing the safe button and closing on Escape.</li>
+<li>Split first-use, 0-match filter, and API failure (check error before length). Check contrast in DevTools Elements, set <strong>Offline</strong>, click <strong>Reload</strong> without refreshing, test with <strong>Tab</strong>, <strong>Enter</strong>, <strong>Escape</strong>.</li>
+</ol>
+<pre><code class="language-html">&lt;!-- Fill ___ --&gt;
+&lt;!doctype html&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;
+input,button{min-height:44px}.err{color:___;font-size:14px}[aria-invalid=true]{border:2px solid #b42318}
+&lt;/style&gt;
+&lt;form id="f" novalidate&gt;&lt;label for="email"&gt;Email&lt;/label&gt;&lt;input id="email" value="an.nguyen"&gt;&lt;button&gt;Save&lt;/button&gt;&lt;p id="email-err" class="err" role="alert"&gt;&lt;/p&gt;&lt;p id="email-ok" role="status"&gt;&lt;/p&gt;&lt;/form&gt;
+&lt;p id="note"&gt;Note &lt;button id="arch"&gt;Archive&lt;/button&gt;&lt;/p&gt;
+&lt;div role="status"&gt;&lt;p id="toast" hidden&gt;Archived &lt;button id="undo"&gt;Undo&lt;/button&gt;&lt;/p&gt;&lt;/div&gt;
+&lt;p&gt;Key &lt;button id="openRevoke"&gt;Revoke&lt;/button&gt; &lt;span id="ks"&gt;Active&lt;/span&gt;&lt;/p&gt;
+&lt;dialog id="revoke-dlg"&gt;&lt;h3&gt;Revoke key?&lt;/h3&gt;&lt;form method="dialog"&gt;&lt;button value="cancel" ___&gt;Keep key&lt;/button&gt;&lt;button value="revoke"&gt;Revoke&lt;/button&gt;&lt;/form&gt;&lt;/dialog&gt;
+&lt;input id="q" placeholder="Filter"&gt;&lt;button id="reload"&gt;Reload&lt;/button&gt;&lt;div id="box" role="status"&gt;&lt;/div&gt;&lt;ul id="ul"&gt;&lt;/ul&gt;
+&lt;script&gt;
+const $=s=&gt;document.getElementById(s),el=(t,s,o)=&gt;Object.assign(document.createElement(t),{textContent:s,...o});
+const em=$('email'),toast=$('toast'),dlg=$('revoke-dlg'),box=$('box');
+let timer,items=[1,2,3,4,5].map(n=&gt;'Item '+n),isErr=false;
+const stop=()=&gt;clearTimeout(timer),hideToast=()=&gt;toast.hidden=true,run=()=&gt;{stop();timer=setTimeout(hideToast,___);};
+$('f').onsubmit=e=&gt;{e.preventDefault();/* ___ form */};
+$('arch').onclick=()=&gt;{$('note').hidden=true;toast.hidden=false;run();};
+$('undo').onclick=()=&gt;{/* ___ Undo */};
+toast.onmouseenter=toast.onfocusin=stop;toast.onmouseleave=toast.onfocusout=()=&gt;!toast.hidden&amp;&amp;run();
+$('openRevoke').onclick=()=&gt;{dlg.returnValue='';dlg.___();};
+dlg.onclose=()=&gt;{if(dlg.returnValue==='revoke'){$('ks').textContent='Revoked';$('openRevoke').disabled=true;}};
+const show=(m,b,fn)=&gt;box.replaceChildren(el('p',m),el('button',b,{onclick:fn}));
+function render(){/* ___ render #box, #ul */}
+async function load(){isErr=false;try{const r=await fetch('items.json');if(!r.ok)throw 0;items=await r.json();}catch{___}render();}
+/* ___ wire #q, #reload, render() */
+&lt;/script&gt;</code></pre>
+<p>Paste in Console after submitting a bad email:</p>
+<pre><code class="language-js">(()=&gt;{const $=s=&gt;document.querySelector(s),i=$('#email'),e=$('#'+i?.getAttribute('aria-describedby'));console.log({val:i?.value,inv:i?.getAttribute('aria-invalid'),col:e&amp;&amp;getComputedStyle(e).color,safe:$('#revoke-dlg [value=cancel]')?.hasAttribute('autofocus')});})();</code></pre>
+<p><strong>Done when:</strong> errors hit 4.5:1 without HTTP codes, keep text, Undo restores the note, Enter on open never deletes, Escape closes it, and Offline shows Try again instead of "No items yet".</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>Which attribute links input to error? Which button holds focus on open? Which method enables Escape? What shows Offline if length runs first?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use darker AA red on light backgrounds. On submit, keep text, link invalid input to <code>#email-err</code>, write success to <code>#email-ok</code>. Put <code>autofocus</code> on the safe button, clear <code>dlg.returnValue</code> before <code>showModal()</code>, pause Undo on hover/focus, reset error flag before <code>try</code> and check first.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill <code>#b42318</code> (dark <code>#f2a08a</code>), <code>autofocus</code>, <code>6000</code> (ms), <code>dlg.showModal()</code>. Submit keeps <code>em.value</code>, sets <code>aria-invalid="true"</code>, <code>aria-describedby="email-err"</code>, writes <code>#email-err</code>, clears <code>#email-ok</code> if invalid, else removes description, clears error, writes <code>#email-ok</code>. Undo: <code>stop();$('note').hidden=false;hideToast();</code>. In <code>render()</code>, clear <code>#ul</code>, <code>#box</code>, check <code>if(isErr)</code> before <code>!items.length</code>, <code>!ls.length</code> via <code>textContent</code>. Loader: <code>async function load(){isErr=false;try{const r=await fetch('items.json');if(!r.ok)throw 0;items=await r.json();}catch{isErr=true;}render();}</code>, wire <code>$('q').oninput=render;$('reload').onclick=load;render();</code>.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><pre><code class="language-html">&lt;!doctype html&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;
+input,button{min-height:44px}.err{color:#b42318;font-size:14px}[aria-invalid=true]{border:2px solid #b42318}
+&lt;/style&gt;
+&lt;form id="f" novalidate&gt;&lt;label for="email"&gt;Email&lt;/label&gt;&lt;input id="email" value="an.nguyen"&gt;&lt;button&gt;Save&lt;/button&gt;&lt;p id="email-err" class="err" role="alert"&gt;&lt;/p&gt;&lt;p id="email-ok" role="status"&gt;&lt;/p&gt;&lt;/form&gt;
+&lt;p id="note"&gt;Note &lt;button id="arch"&gt;Archive&lt;/button&gt;&lt;/p&gt;
+&lt;div role="status"&gt;&lt;p id="toast" hidden&gt;Archived &lt;button id="undo"&gt;Undo&lt;/button&gt;&lt;/p&gt;&lt;/div&gt;
+&lt;p&gt;Key &lt;button id="openRevoke"&gt;Revoke&lt;/button&gt; &lt;span id="ks"&gt;Active&lt;/span&gt;&lt;/p&gt;
+&lt;dialog id="revoke-dlg"&gt;&lt;h3&gt;Revoke key?&lt;/h3&gt;&lt;form method="dialog"&gt;&lt;button value="cancel" autofocus&gt;Keep key&lt;/button&gt;&lt;button value="revoke"&gt;Revoke&lt;/button&gt;&lt;/form&gt;&lt;/dialog&gt;
+&lt;input id="q" placeholder="Filter"&gt;&lt;button id="reload"&gt;Reload&lt;/button&gt;&lt;div id="box" role="status"&gt;&lt;/div&gt;&lt;ul id="ul"&gt;&lt;/ul&gt;
+&lt;script&gt;
+const $=s=&gt;document.getElementById(s),el=(t,s,o)=&gt;Object.assign(document.createElement(t),{textContent:s,...o});
+const em=$('email'),toast=$('toast'),dlg=$('revoke-dlg'),box=$('box'),q=$('q'),ul=$('ul');
+let timer,items=[1,2,3,4,5].map(n=&gt;'Item '+n),isErr=false;
+$('f').onsubmit=e=&gt;{e.preventDefault();const v=em.value.trim(),g=/^\S+@\S+\.\S+$/.test(v),a='aria-describedby';em.setAttribute('aria-invalid',!g);g?em.removeAttribute(a):em.setAttribute(a,'email-err');$('email-err').textContent=g?'':'Error: Enter an email with @, like name@example.com.';$('email-ok').textContent=g?'Saved: '+v:'';if(!g)em.focus();};
+const stop=()=&gt;clearTimeout(timer),hideToast=()=&gt;toast.hidden=true,run=()=&gt;{stop();timer=setTimeout(hideToast,6000);};
+$('arch').onclick=()=&gt;{$('note').hidden=true;toast.hidden=false;run();};
+$('undo').onclick=()=&gt;{stop();$('note').hidden=false;hideToast();};
+toast.onmouseenter=toast.onfocusin=stop;toast.onmouseleave=toast.onfocusout=()=&gt;!toast.hidden&amp;&amp;run();
+$('openRevoke').onclick=()=&gt;{dlg.returnValue='';dlg.showModal();};
+dlg.onclose=()=&gt;{if(dlg.returnValue==='revoke'){$('ks').textContent='Revoked';$('openRevoke').disabled=true;}};
+const show=(m,b,fn)=&gt;box.replaceChildren(el('p',m),el('button',b,{onclick:fn}));
+function render(){ul.replaceChildren();box.replaceChildren();if(isErr)return show('Could not load list. Data is safe.','Try again',load);const k=q.value.trim().toLowerCase(),ls=items.filter(x=&gt;x.toLowerCase().includes(k));if(!items.length)return show('No items yet.','Add item',()=&gt;{items=['Item 1'];render();});if(!ls.length)return show(`No match for "${k}".`,'Clear',()=&gt;{q.value='';render();});ul.append(...ls.map(x=&gt;el('li',x)));}
+async function load(){isErr=false;try{const r=await fetch('items.json');if(!r.ok)throw 0;items=await r.json();}catch{isErr=true;}render();}
+q.oninput=render;$('reload').onclick=load;render();
+&lt;/script&gt;</code></pre><p>Save <code>index.html</code> beside <code>items.json</code>, run <code>python3 -m http.server</code> so every button works: <code>#b42318</code> hits 6.57:1, success writes <code>#email-ok</code>, Undo pauses on hover/focus, <code>showModal()</code> focuses <strong>Keep key</strong>, <code>render()</code> checks <code>isErr</code> first.</p></details>
+
+<details><summary>Numbers for the curious</summary>
+<p>Contrast table computed with Node, and a confirmation-pattern classification table printed from a script:</p>
+<div class="out">WCAG 1.4.3 AA contrast check (normal text needs at least 4.5:1):
+  Light fail  (#ef4444 on #ffffff): 3.76:1 (fails AA)
+  Light pass  (#b42318 on #ffffff): 6.57:1 (passes AA)
+  Light tint  (#a33b1f on #fbe9e2): 5.58:1 (passes AA)
+  Dark fail   (#b42318 on #1c2225): 2.45:1 (fails AA)
+  Dark pass   (#f2a08a on #1c2225): 7.79:1 (passes AA)
+  Dark tint   (#f2a08a on #40241c): 6.84:1 (passes AA)</div>
+<div class="out">Confirmation pattern matrix:
+  Archive 1 note                | rev: yes | Instant action with Undo toast (5 to 8 s)
+    old: Cancel / OK (vague) | new: Undo (5 s toast) (clear)
+  Delete 1 draft                | rev: yes | Instant action with Undo toast (5 to 8 s)
+    old: No / Yes (vague) | new: Undo (5 s toast) (clear)
+  Revoke API key                | rev: no  | Specific confirmation modal
+    old: Cancel / Confirm (vague) | new: Keep key / Revoke key (clear)
+  Cancel Pro plan               | rev: no  | Specific confirmation modal
+    old: Cancel / Cancel (vague) | new: Keep Pro plan / Cancel plan (clear)
+  Delete workspace (14 members) | rev: no  | Typed-name confirmation modal
+    old: Cancel / OK (vague) | new: Keep workspace / Type name and Delete (clear)</div>
+</details>
+
+<h3>5. At work: reviewer and interview questions</h3>
+<ul>
+<li><strong>"Why not show <code>error.message</code> from backend?"</strong> Backend strings are for logs (<code>unique constraint users_email_key</code>) and leak schema details. Map codes to friendly copy at the API boundary and log raw errors privately.</li>
+<li><strong>"PM wants 'Are you sure?' on every delete. How do you push back?"</strong> Explain habituation, where frequent popups train autopilot clicks. Propose soft-delete with a 6-second Undo toast for reversible deletes, saving modals for permanent loss.</li>
+</ul>
+<p><strong>Phrase you can use at work:</strong> <em>"Since archiving is reversible, let's replace the confirmation modal with a six-second Undo toast so users don't get alert fatigue, and save the confirmation dialog for permanent workspace deletion."</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">inline error</span><span class="v">Error text 4 to 8 px below the input.</span></div>
+<div class="kv"><span class="k">habituation</span><span class="v">Alert fatigue where popups train autopilot OK clicks.</span></div>
+<div class="kv"><span class="k">blast radius</span><span class="v">How much data or team work suffers on a mis-click.</span></div>
+<div class="kv"><span class="k">typed confirmation</span><span class="v">Requiring the exact name to unlock permanent delete.</span></div>
+<div class="kv"><span class="k">empty state</span><span class="v">UI for zero items: first use, search, done, or error.</span></div>
+<div class="kv"><span class="k">aria-describedby</span><span class="v">Attribute linking an input to its error for screen readers.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+<li>Keep each error to 1–2 short sentences (at most 75 characters): plain cause, no blame or HTTP codes, one fix.</li>
+<li>Keep typed input, place errors 4 to 8 px below, wire <code>aria-describedby</code>, meet 4.5:1 contrast.</li>
+<li>Match friction to risk: 5-to-8 s Undo for reversible actions, named modal for permanent deletes, typed guard for workspaces.</li>
+<li>Avoid double-Cancel or vague <code>OK</code>/<code>Yes</code>, focus the safe button first, close on Escape.</li>
+<li>Separate first-use, filtered-search, cleared, and API-error states so outages never claim data is gone.</li>
+</ul>
+
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener"><span class="lc-ico">📘</span><span class="lc-body"><span class="lc-title">W3C WCAG 2.2 Quick Reference (1.4.1, 1.4.3, 3.3.1, 3.3.3)</span><span class="lc-sub">w3.org · Contrast, colour, error ID and suggestion</span></span></a>
+<a class="link-card" href="https://www.nngroup.com/" target="_blank" rel="noopener"><span class="lc-ico">📗</span><span class="lc-body"><span class="lc-title">Nielsen Norman Group: Error-Message Guidelines &amp; Confirmation Dialogs</span><span class="lc-sub">nngroup.com · Error copy, habituation, Undo vs modals</span></span></a>
+<a class="link-card" href="https://developer.mozilla.org/" target="_blank" rel="noopener"><span class="lc-ico">📙</span><span class="lc-body"><span class="lc-title">MDN Web Docs: HTML dialog &amp; ARIA live regions</span><span class="lc-sub">developer.mozilla.org · Focus, Escape, aria-invalid, aria-describedby</span></span></a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Lesson 9.3: Form design</span><span class="lc-sub">Labels, on-blur validation, mobile keyboards</span></span><span class="lc-cta">Open lesson</span></a>

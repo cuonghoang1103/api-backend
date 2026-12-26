@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7.4 — Bàn kiểm khả năng tiếp cận</title>
+<meta name="tieu-de-en" content="7.4 — Accessibility Audit Bench">
+<meta name="tieu-de-vi" content="7.4 — Bàn kiểm khả năng tiếp cận">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.thanh-cong-cu{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:start;padding-bottom:var(--s4);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+.nhom-nut{display:grid;gap:var(--s1)}
+.nhan-nhom{font-size:var(--c1);color:var(--phu);font-weight:600}
+.hang-nut{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.hang-nut button{padding:0 var(--s3);font-size:var(--c1)}
+
+.san-hai{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
+@media (max-width:860px){.san-hai{grid-template-columns:1fr}}
+
+.cot-trai{display:grid;gap:var(--s4)}
+.cot-phai{display:grid;gap:var(--s4);padding-left:var(--s5);border-left:1px solid var(--ke)}
+@media (max-width:860px){.cot-phai{padding-left:0;border-left:0;padding-top:var(--s4);border-top:1px solid var(--ke)}}
+
+.tieu-de-khu{font-size:var(--c1);text-transform:uppercase;letter-spacing:.04em;color:var(--phu);font-weight:650;margin:0}
+
+.mau-dau{display:flex;justify-content:space-between;align-items:start;gap:var(--s3)}
+.mau-dau-nut{display:flex;align-items:center;gap:2px}
+.mau-dau-nut.tot-cach{gap:var(--s2)}
+.mau-tieu-de{font-size:var(--c3);font-weight:650;margin:0}
+.mau-anh-khung{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--ke);border-bottom:1px solid var(--ke)}
+.mau-anh{width:56px;height:44px;border-radius:6px;background:var(--ma);color:var(--phu);display:grid;place-items:center;font-size:12px;font-weight:650;flex:0 0 auto}
+.mau-alt{font-family:var(--mono);font-size:12px;color:var(--phu)}
+
+.mau-form{display:grid;gap:var(--s3)}
+.mau-nhom{display:grid;gap:var(--s1)}
+.mau-nhom label{font-size:var(--c1);font-weight:600;color:var(--chu)}
+.mau-nhom input{font:inherit;color:inherit;min-height:44px;border:1px solid var(--ke);border-radius:8px;background:var(--mat);padding:0 var(--s4);width:100%;max-width:100%}
+.mau-ghi-chu{font-size:var(--c1);margin:0}
+.mau-loi-chu{font-size:var(--c1);color:var(--canh);font-weight:600;margin:0}
+.mau-hang-hanh-dong{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+
+/* Deliberate broken specimen states toggled by JS */
+.xau-tuong-phan{color:#8a9490}
+@media (prefers-color-scheme:dark){.xau-tuong-phan{color:#5e6964}}
+.tot-tuong-phan{color:#55605b}
+@media (prefers-color-scheme:dark){.tot-tuong-phan{color:#b4bfb9}}
+.tot-vien{border-color:#6d7772!important}
+@media (prefers-color-scheme:dark){.tot-vien{border-color:#8a9690!important}}
+.xau-vien-do{border-color:var(--canh)!important}
+.xau-div-nut{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s3);border:1px solid var(--ke);border-radius:8px;cursor:pointer;user-select:none;font-size:var(--c1);color:var(--chu)}
+.xau-nut-tro-giup{min-height:28px;width:28px;height:28px;padding:0;font-size:13px;line-height:1;border-radius:6px;display:grid;place-items:center}
+.xau-nut-nho{min-height:18px;width:18px;height:18px;padding:0;font-size:12px;line-height:1;border-radius:4px;display:grid;place-items:center}
+.tot-nut-dong{min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;font-weight:650}
+.xau-mat-focus:focus,.xau-mat-focus:focus-visible{outline:none}
+
+.dang-tab{outline:3px solid var(--nhan);outline-offset:3px}
+.dang-tab.xau-vong-an{outline:2px dashed var(--canh);outline-offset:3px}
+
+.chi-so-luoi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);padding-bottom:var(--s3);border-bottom:1px solid var(--ke)}
+@media (max-width:560px){.chi-so-luoi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chi-so-muc{display:grid;gap:2px}
+.chi-so-nhan{font-size:13px;color:var(--phu)}
+.chi-so-gia-tri{font-size:var(--c3);font-variant-numeric:tabular-nums;font-weight:650}
+.chi-so-gia-tri.dat{color:var(--nhan)}
+.chi-so-gia-tri.truot{color:var(--canh)}
+.chi-so-chu-thich{font-size:12px;color:var(--phu);margin:calc(-1 * var(--s2)) 0 0}
+
+.tab-thanh{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;padding-top:var(--s3);border-top:1px solid var(--ke)}
+.tab-trang-thai{font-size:var(--c1);color:var(--phu);flex:1 1 200px}
+
+.the-muc{display:inline-block;font-size:12px;font-weight:650;padding:2px 8px;border-radius:999px;background:var(--ma);color:var(--chu)}
+.the-muc.blocker{background:var(--canh-nen);color:var(--canh)}
+.the-muc.serious{background:var(--vang-nen);color:var(--vang)}
+.the-muc.moderate{background:var(--ma);color:var(--chu)}
+.the-muc.minor{background:var(--ma);color:var(--phu)}
+
+.thu-thach-dong{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(130px,.7fr) minmax(140px,.8fr);gap:var(--s3);align-items:start;padding:var(--s3) 0;border-bottom:1px solid var(--ke)}
+@media (max-width:720px){.thu-thach-dong{grid-template-columns:1fr}}
+.thu-thach-dong select{width:100%;font-size:var(--c1)}
+.thu-thach-phan-hoi{grid-column:1 / -1;font-size:var(--c1);margin-top:var(--s1)}
+.thu-thach-phan-hoi.dung{color:var(--nhan);font-weight:600}
+.thu-thach-phan-hoi.sai{color:var(--canh);font-weight:600}
+.hanh-dong-cuoi{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-top:var(--s4)}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-4-kiem-a11y">
+    <span data-en>Back to the lesson</span><span data-vi>Về bài học</span>
+  </a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1>
+  <span data-en>Accessibility Audit Bench</span>
+  <span data-vi>Bàn kiểm khả năng tiếp cận</span>
+</h1>
+<p class="phu">
+  <span data-en>Compare a broken screen, an auto-fixed screen that scores 100 while hiding five manual defects, and a fully audited fix.</span>
+  <span data-vi>So trực tiếp màn hình hỏng, màn hình chỉ sửa lỗi tự động (đạt 100 điểm nhưng còn 5 lỗi thủ công) và bản đã sửa trọn vẹn.</span>
+</p>
+
+<section class="san" aria-labelledby="tieu-de-san">
+  <div class="thanh-cong-cu">
+    <div class="nhom-nut">
+      <span class="nhan-nhom" id="tieu-de-san">
+        <span data-en>1. Screen version</span><span data-vi>1. Phiên bản màn hình</span>
+      </span>
+      <div class="hang-nut" role="group" aria-labelledby="tieu-de-san">
+        <button type="button" data-state="broken" aria-pressed="true">
+          <span data-en>Broken (8 defects)</span><span data-vi>Hỏng (8 lỗi)</span>
+        </button>
+        <button type="button" data-state="auto-only" aria-pressed="false">
+          <span data-en>Auto-fixed only (100 score)</span><span data-vi>Chỉ sửa tự động (100 điểm)</span>
+        </button>
+        <button type="button" data-state="fixed" aria-pressed="false">
+          <span data-en>Fully fixed (0 defects)</span><span data-vi>Đã sửa đủ (0 lỗi)</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="nhom-nut">
+      <span class="nhan-nhom" id="tieu-de-cach-kiem">
+        <span data-en>2. Audit method</span><span data-vi>2. Cách kiểm</span>
+      </span>
+      <div class="hang-nut" role="group" aria-labelledby="tieu-de-cach-kiem">
+        <button type="button" data-lens="auto" aria-pressed="true">
+          <span data-en>Automated scan only</span><span data-vi>Chỉ quét tự động</span>
+        </button>
+        <button type="button" data-lens="both" aria-pressed="false">
+          <span data-en>Auto + Manual audit</span><span data-vi>Tự động + Thủ công</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="san-hai">
+    <div class="cot-trai">
+      <p class="tieu-de-khu">
+        <span data-en>Live checkout specimen</span><span data-vi>Mẫu trang thanh toán đang kiểm</span>
+      </p>
+
+      <div id="mau-kiem"></div>
+
+      <div class="tab-thanh">
+        <button type="button" id="nut-buoc-tab">
+          <span data-en>Step through Tab order</span><span data-vi>Đi từng bước Tab</span>
+        </button>
+        <span id="trang-thai-tab" class="tab-trang-thai" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="cot-phai">
+      <p class="tieu-de-khu">
+        <span data-en>Live audit measurements</span><span data-vi>Số đo kiểm thực tế</span>
+      </p>
+
+      <div class="chi-so-luoi" id="bang-chi-so"></div>
+      <p class="chi-so-chu-thich" id="chu-thich-chi-so"></p>
+
+      <div id="tom-tat-ket" class="ket" aria-live="polite"></div>
+
+      <div class="cuon">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-en>Severity</span><span data-vi>Mức độ</span></th>
+              <th><span data-en>WCAG 2.2</span><span data-vi>WCAG 2.2</span></th>
+              <th><span data-en>Caught by</span><span data-vi>Bắt bởi</span></th>
+              <th><span data-en>Finding</span><span data-vi>Mô tả lỗi</span></th>
+            </tr>
+          </thead>
+          <tbody id="bang-loi"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-thu-thach">
+  <h2 id="tieu-de-thu-thach">
+    <span data-en>Challenge: classify 5 audit findings</span>
+    <span data-vi>Thử thách: phân loại 5 lỗi kiểm tiếp cận</span>
+  </h2>
+  <p class="phu">
+    <span data-en>For each finding, choose whether automated scanners catch it or manual testing is needed, then pick its severity level.</span>
+    <span data-vi>Với mỗi lỗi dưới đây, chọn xem công cụ tự động có bắt được không hay cần kiểm thủ công, rồi chọn đúng mức độ nghiêm trọng.</span>
+  </p>
+
+  <div id="danh-sach-thu-thach"></div>
+
+  <div class="hanh-dong-cuoi">
+    <button type="button" class="chinh" id="nut-cham">
+      <span data-en>Grade my audit</span><span data-vi>Chấm bài của tôi</span>
+    </button>
+    <button type="button" id="nut-lam-lai">
+      <span data-en>Reset</span><span data-vi>Làm lại</span>
+    </button>
+    <span id="ket-qua-cham" class="so" aria-live="polite"></span>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  let state = 'broken';
+  let lens = 'auto';
+  let tabIndex = -1;
+
+  const fmt = (n, d = 0) => n.toLocaleString(
+    UX.lang === 'vi' ? 'vi-VN' : 'en-US',
+    { minimumFractionDigits: d, maximumFractionDigits: d }
+  );
+
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function parseRgb(str) {
+    const m = String(str).match(/\d+/g);
+    return m ? m.slice(0, 3).map(Number) : [255, 255, 255];
+  }
+
+  function relLum([r, g, b]) {
+    const f = (c) => {
+      const s = c / 255;
+      return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+
+  function contrastFromEl(el) {
+    const cs = getComputedStyle(el);
+    const fg = parseRgb(cs.color);
+    let bg = parseRgb(getComputedStyle(document.querySelector('.san')).backgroundColor);
+    const ownBg = cs.backgroundColor;
+    if (ownBg && ownBg !== 'rgba(0, 0, 0, 0)' && ownBg !== 'transparent') {
+      bg = parseRgb(ownBg);
+    }
+    const l1 = relLum(fg);
+    const l2 = relLum(bg);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  const DEFECTS = [
+    {
+      id: 'missing-label',
+      via: 'auto',
+      sev: 'serious',
+      wcag: '1.3.1 A',
+      presentIn: ['broken'],
+      en: 'Email input has no <label>, aria-label, or accessible name.',
+      vi: 'Ô nhập email không có thẻ <label>, aria-label hay tên tiếp cận nào.'
+    },
+    {
+      id: 'empty-icon-btn',
+      via: 'auto',
+      sev: 'blocker',
+      wcag: '4.1.2 A',
+      presentIn: ['broken'],
+      en: 'Close icon button has no accessible name (no text or aria-label).',
+      vi: 'Nút đóng dạng icon không có tên tiếp cận (không chữ, không aria-label).'
+    },
+    {
+      id: 'low-contrast',
+      via: 'auto',
+      sev: 'serious',
+      wcag: '1.4.3 AA',
+      presentIn: ['broken'],
+      en: 'Helper note contrast falls below 4.5:1.',
+      vi: 'Chữ ghi chú có độ tương phản dưới ngưỡng 4,5:1.'
+    },
+    {
+      id: 'bad-alt',
+      via: 'manual',
+      sev: 'minor',
+      wcag: '1.1.1 A',
+      presentIn: ['broken', 'auto-only'],
+      en: 'alt="IMG_4029.jpg" is non-empty, so scanners pass it, but repeats a filename beside the title.',
+      vi: 'alt="IMG_4029.jpg" không rỗng nên máy cho qua, nhưng lặp tên file ngay cạnh tiêu đề đang hiện rõ.'
+    },
+    {
+      id: 'div-button',
+      via: 'manual',
+      sev: 'blocker',
+      wcag: '2.1.1 A',
+      presentIn: ['broken', 'auto-only'],
+      en: '"Apply code" is a <div> with click handler only; Tab skips it completely.',
+      vi: '"Áp mã" là thẻ <div> chỉ bắt sự kiện click; phím Tab nhảy bỏ qua hoàn toàn.'
+    },
+    {
+      id: 'no-focus',
+      via: 'manual',
+      sev: 'serious',
+      wcag: '2.4.7 AA',
+      presentIn: ['broken', 'auto-only'],
+      en: '"Pay now" suppresses its focus outline, hiding keyboard position.',
+      vi: 'Nút "Thanh toán" tắt vòng focus, người dùng bàn phím không biết đang đứng đâu.'
+    },
+    {
+      id: 'tiny-target',
+      via: 'manual',
+      sev: 'moderate',
+      wcag: '2.5.8 AA',
+      presentIn: ['broken', 'auto-only'],
+      en: 'Close button is 18 x 18 px only 2 px from Help (fails 2.5.8 AA size and 24 px-circle spacing; caught if WCAG 2.2 target-size is enabled).',
+      vi: 'Nút đóng chỉ 18 x 18 px và cách nút Trợ giúp 2 px (trượt 2.5.8 AA về cỡ lẫn khoảng cách vòng tròn 24 px; máy bắt được nếu bật target-size WCAG 2.2).'
+    },
+    {
+      id: 'colour-only-err',
+      via: 'manual',
+      sev: 'serious',
+      wcag: '1.4.1 A',
+      presentIn: ['broken', 'auto-only'],
+      en: 'Invalid email is indicated only by a red border with no error text or alert.',
+      vi: 'Email sai chỉ đổi viền sang đỏ, không có dòng thông báo lỗi hay aria-describedby.'
+    }
+  ];
+
+  const CHALLENGES = [
+    {
+      id: 'c1',
+      en: 'Checkout "Pay now" control is a <div onclick="pay()"> with no tabindex or keyboard handler.',
+      vi: 'Nút "Thanh toán" được viết bằng <div onclick="pay()">, không có tabindex hay xử lý phím.',
+      method: 'manual',
+      sev: 'blocker',
+      whyEn: 'Manual + Blocker: automated scanners cannot reliably guess which <div> is a button, and keyboard users are completely blocked from paying (2.1.1 A).',
+      whyVi: 'Thủ công + Blocker: máy quét không đoán chắc được thẻ <div> nào là nút bấm, và người dùng bàn phím bị chặn hẳn không thanh toán được (2.1.1 A).'
+    },
+    {
+      id: 'c2',
+      en: 'Body paragraph text uses #999999 on #ffffff (measured contrast ratio 2.85:1).',
+      vi: 'Đoạn văn chính dùng màu #999999 trên nền #ffffff (tỉ lệ tương phản đo được 2,85:1).',
+      method: 'auto',
+      sev: 'serious',
+      whyEn: 'Automated + Serious: axe and Lighthouse compute solid-background contrast directly, and 2.85:1 makes reading very hard for low-vision users (1.4.3 AA).',
+      whyVi: 'Tự động + Serious: axe và Lighthouse tính thẳng tương phản trên nền đơn sắc, và mức 2,85:1 gây rất khó đọc cho người thị lực yếu (1.4.3 AA).'
+    },
+    {
+      id: 'c3',
+      en: 'Opening the "Delete account" confirmation modal leaves keyboard focus on the background page, and Escape does nothing.',
+      vi: 'Mở hộp thoại xác nhận "Xoá tài khoản" nhưng focus vẫn nằm lại ở trang nền phía sau và bấm Escape không đóng được.',
+      method: 'manual',
+      sev: 'blocker',
+      whyEn: 'Manual + Blocker: focus containment and Escape closing require live keyboard testing; focus leaking behind the dialog breaks focus order (2.4.3 A), and Escape is the expected ARIA APG dialog exit.',
+      whyVi: 'Thủ công + Blocker: giữ focus trong hộp thoại và đóng bằng Escape phải thử tay trực tiếp; focus lọt ra trang nền vi phạm thứ tự focus (2.4.3 A), còn Escape là cách thoát khuyến nghị theo mẫu dialog ARIA APG.'
+    },
+    {
+      id: 'c4',
+      en: 'A product card photo has alt="photo_final_v2.png" right above the visible product title.',
+      vi: 'Ảnh sản phẩm trong thẻ đặt alt="photo_final_v2.png" ngay phía trên tiêu đề sản phẩm đang hiện rõ.',
+      method: 'manual',
+      sev: 'minor',
+      whyEn: 'Manual + Minor: scanners see a non-empty alt and pass it; repeating a filename next to a visible product title adds screen-reader noise without blocking the task (1.1.1 A).',
+      whyVi: 'Thủ công + Minor: máy thấy alt không rỗng nên cho qua; lặp tên file ngay trên tiêu đề sản phẩm đang hiện rõ chỉ gây nhiễu nhẹ cho trình đọc màn hình chứ không chặn tác vụ (1.1.1 A).'
+    },
+    {
+      id: 'c5',
+      en: 'A marketing page jumps from <h1> straight to <h4> while the visual text remains readable.',
+      vi: 'Trang giới thiệu nhảy thẳng từ thẻ <h1> sang <h4> dù phần chữ nhìn bằng mắt vẫn dễ đọc.',
+      method: 'auto',
+      sev: 'minor',
+      whyEn: 'Automated + Minor: scanners detect skipped heading levels immediately, and the impact on task completion is low compared to blockers.',
+      whyVi: 'Tự động + Minor: bộ quét bắt ngay lỗi nhảy cấp heading, còn ảnh hưởng lên việc hoàn thành tác vụ chính ở mức nhẹ.'
+    }
+  ];
+
+  function sevLabel(s) {
+    const map = {
+      blocker: UX.t('Blocker', 'Blocker'),
+      serious: UX.t('Serious', 'Serious'),
+      moderate: UX.t('Moderate', 'Moderate'),
+      minor: UX.t('Minor', 'Minor')
+    };
+    return map[s] || s;
+  }
+
+  function renderSpecimen() {
+    const host = UX.$('#mau-kiem');
+    const isBroken = state === 'broken';
+    const isFixed = state === 'fixed';
+
+    const closeBtnClass = isFixed ? 'tot-nut-dong tot-vien' : 'xau-nut-nho';
+    const helpBtnClass = isFixed ? 'tot-nut-dong tot-vien' : 'xau-nut-tro-giup';
+    const closeAria = isBroken ? '' : ` aria-label="${UX.t('Close order summary', 'Đóng tóm tắt đơn hàng')}"`;
+    const closeIconSize = isFixed ? 16 : 12;
+    const altText = isFixed
+      ? UX.t('Course cover: UX/UI for Developers', 'Ảnh bìa khoá học: UX/UI cho lập trình viên')
+      : 'IMG_4029.jpg';
+
+    const labelHtml = isBroken
+      ? ''
+      : `<label for="mau-email">${UX.t('Email for receipt', 'Email nhận biên lai')}</label>`;
+
+    const inputClass = isFixed ? 'tot-vien' : 'xau-vien-do';
+    const placeholderAttr = isBroken ? '' : ` placeholder="${UX.t('Email address', 'Địa chỉ email')}"`;
+    const errHtml = isFixed
+      ? `<p class="mau-loi-chu" id="mau-loi" role="alert">${UX.t('Error: enter a valid email address such as name@example.com.', 'Lỗi: hãy nhập địa chỉ email hợp lệ như ten@example.com.')}</p>`
+      : '';
+
+    const noteClass = isBroken ? 'mau-ghi-chu xau-tuong-phan' : 'mau-ghi-chu tot-tuong-phan';
+
+    const promoHtml = isFixed
+      ? `<button type="button" id="mau-promo" class="tot-vien">${UX.t('Apply code', 'Áp mã giảm giá')}</button>`
+      : `<div class="xau-div-nut" id="mau-promo" data-skip="true">${UX.t('Apply code', 'Áp mã giảm giá')}</div>`;
+
+    const payClass = isFixed ? 'chinh' : 'chinh xau-mat-focus';
+
+    host.innerHTML = `
+      <div class="mau-dau">
+        <div>
+          <p class="mau-tieu-de">${UX.t('Complete enrolment', 'Hoàn tất đăng ký')}</p>
+        </div>
+        <div class="mau-dau-nut${isFixed ? ' tot-cach' : ''}">
+          <button type="button" id="mau-tro-giup" class="${helpBtnClass}" aria-label="${UX.t('Order help', 'Trợ giúp đơn hàng')}">?</button>
+          <button type="button" id="mau-dong" class="${closeBtnClass}"${closeAria}><svg viewBox="0 0 16 16" width="${closeIconSize}" height="${closeIconSize}" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+      <div class="mau-anh-khung">
+        <div class="mau-anh" aria-hidden="true">UI</div>
+        <div>
+          <div><strong>${UX.t('UX/UI for Developers', 'UX/UI cho lập trình viên')}</strong></div>
+          <div class="mau-alt">alt="${altText}"</div>
+        </div>
+      </div>
+      <div class="mau-form">
+        <div class="mau-nhom">
+          ${labelHtml}
+          <input id="mau-email" type="email" value="sinh-vien@"${placeholderAttr} class="${inputClass}" ${isFixed ? 'aria-invalid="true" aria-describedby="mau-loi"' : ''}>
+          ${errHtml}
+          <p id="mau-ghi-chu" class="${noteClass}">${UX.t('Invoice is sent right after payment.', 'Hoá đơn sẽ gửi ngay sau khi thanh toán.')}</p>
+        </div>
+        <div class="mau-hang-hanh-dong">
+          ${promoHtml}
+          <button type="button" id="mau-pay" class="${payClass}">${UX.t('Pay now', 'Thanh toán')}</button>
+        </div>
+      </div>
+    `;
+
+    tabIndex = -1;
+    UX.$('#trang-thai-tab').textContent = UX.t(
+      'Click "Step through Tab order" to inspect keyboard stops.',
+      'Bấm "Đi từng bước Tab" để xem bàn phím đi qua những nút nào.'
+    );
+  }
+
+  function renderMetricsAndTable() {
+    const activeAll = DEFECTS.filter((d) => d.presentIn.includes(state));
+    const activeAuto = activeAll.filter((d) => d.via === 'auto');
+    const visibleDefects = lens === 'auto' ? activeAuto : activeAll;
+
+    const autoScore = Math.max(0, Math.round(100 - activeAuto.length * 12.5));
+    const noteEl = UX.$('#mau-ghi-chu');
+    const closeEl = UX.$('#mau-dong');
+
+    const ratio = noteEl ? contrastFromEl(noteEl) : 0;
+    const rect = closeEl ? closeEl.getBoundingClientRect() : { width: 0, height: 0 };
+    const targetW = Math.round(rect.width);
+    const targetH = Math.round(rect.height);
+    const tabCount = state === 'fixed' ? 5 : 4; // help, close, email, pay (skips div promo)
+
+    const contrastPass = ratio >= 4.5;
+    const targetPass = targetW >= 24 && targetH >= 24;
+    const tabPass = tabCount === 5;
+
+    UX.$('#bang-chi-so').innerHTML = `
+      <div class="chi-so-muc">
+        <span class="chi-so-nhan">${UX.t('Auto score (demo)', 'Điểm tự động (minh hoạ)')}</span>
+        <span class="chi-so-gia-tri ${autoScore === 100 ? 'dat' : 'truot'}">${fmt(autoScore)} / ${fmt(100)}</span>
+      </div>
+      <div class="chi-so-muc">
+        <span class="chi-so-nhan">${UX.t('Note contrast', 'Tương phản chữ')}</span>
+        <span class="chi-so-gia-tri ${contrastPass ? 'dat' : 'truot'}">${fmt(ratio, 2)}:1</span>
+      </div>
+      <div class="chi-so-muc">
+        <span class="chi-so-nhan">${UX.t('Close target', 'Vùng bấm nút đóng')}</span>
+        <span class="chi-so-gia-tri ${targetPass ? 'dat' : 'truot'}">${fmt(targetW)} x ${fmt(targetH)} px</span>
+      </div>
+      <div class="chi-so-muc">
+        <span class="chi-so-nhan">${UX.t('Tab stops', 'Điểm dừng Tab')}</span>
+        <span class="chi-so-gia-tri ${tabPass ? 'dat' : 'truot'}">${fmt(tabCount)} / ${fmt(5)}</span>
+      </div>
+    `;
+
+    UX.$('#chu-thich-chi-so').textContent = UX.t(
+      'Auto score is an illustrative demo figure, not Lighthouse\'s weighted formula. Contrast, target size, and Tab stops are measured from the live DOM.',
+      'Điểm tự động chỉ mang tính minh hoạ, không phải công thức trọng số của Lighthouse. Tương phản, cỡ vùng bấm và điểm dừng Tab được đo trực tiếp từ DOM.'
+    );
+
+    const summary = UX.$('#tom-tat-ket');
+    summary.className = 'ket';
+    if (state === 'fixed') {
+      summary.textContent = UX.t(
+        '0 automated violations and 0 manual defects. Contrast, target size, keyboard order, focus ring, and error text all pass WCAG 2.2 AA.',
+        '0 lỗi tự động và 0 lỗi thủ công. Tương phản, cỡ vùng bấm, thứ tự Tab, vòng focus và dòng báo lỗi đều đạt WCAG 2.2 AA.'
+      );
+    } else if (state === 'auto-only' && lens === 'auto') {
+      summary.className = 'ket luu-y';
+      summary.textContent = UX.t(
+        'False green light: automated scan reports 0 violations (100/100), yet 5 real manual defects are still shipping. Switch to "Auto + Manual audit" to reveal them.',
+        'Đèn xanh giả: quét tự động báo 0 lỗi (100/100), nhưng 5 lỗi thủ công thật sự vẫn đang lên production. Chuyển sang "Tự động + Thủ công" để nhìn thấy chúng.'
+      );
+    } else {
+      summary.className = 'ket hong';
+      const missed = activeAll.length - visibleDefects.length;
+      if (lens === 'auto') {
+        summary.textContent = UX.t(
+          `Automated scan caught ${fmt(visibleDefects.length)} of ${fmt(activeAll.length)} real defects (${fmt(missed)} manual barriers missed).`,
+          `Quét tự động bắt được ${fmt(visibleDefects.length)} trên ${fmt(activeAll.length)} lỗi thật (bỏ lọt ${fmt(missed)} rào cản cần kiểm thủ công).`
+        );
+      } else {
+        const blockers = activeAll.filter((d) => d.sev === 'blocker').length;
+        const serious = activeAll.filter((d) => d.sev === 'serious').length;
+        summary.textContent = UX.t(
+          `Full audit found ${fmt(activeAll.length)} defects (${fmt(blockers)} Blocker, ${fmt(serious)} Serious). Automated checks alone caught ${fmt(activeAuto.length)}.`,
+          `Kiểm đầy đủ phát hiện ${fmt(activeAll.length)} lỗi (${fmt(blockers)} Blocker, ${fmt(serious)} Serious). Riêng quét tự động chỉ bắt được ${fmt(activeAuto.length)}.`
+        );
+      }
+    }
+
+    const tbody = UX.$('#bang-loi');
+    if (!visibleDefects.length) {
+      tbody.innerHTML = `<tr><td colspan="4" class="phu">${UX.t('No defects reported by the selected audit method.', 'Không có lỗi nào hiện ra với cách kiểm đang chọn.')}</td></tr>`;
+    } else {
+      tbody.innerHTML = visibleDefects.map((d) => `
+        <tr>
+          <td><span class="the-muc ${d.sev}">${sevLabel(d.sev)}</span></td>
+          <td><code>${d.wcag}</code></td>
+          <td>${d.via === 'auto' ? UX.t('Auto', 'Tự động') : UX.t('Manual', 'Thủ công')}</td>
+          <td>${esc(UX.t(d.en, d.vi))}</td>
+        </tr>
+      `).join('');
+    }
+  }
+
+  function stepTab() {
+    const stops = [
+      { id: '#mau-tro-giup', labelEn: 'Help button', labelVi: 'Nút trợ giúp' },
+      { id: '#mau-dong', labelEn: 'Close button', labelVi: 'Nút đóng' },
+      { id: '#mau-email', labelEn: 'Email input', labelVi: 'Ô nhập email' },
+      ...(state === 'fixed'
+        ? [{ id: '#mau-promo', labelEn: 'Apply code button', labelVi: 'Nút áp mã giảm giá' }]
+        : []),
+      { id: '#mau-pay', labelEn: 'Pay now button', labelVi: 'Nút thanh toán', hiddenRing: state !== 'fixed' }
+    ];
+
+    UX.$$('.dang-tab', UX.$('#mau-kiem')).forEach((el) => el.classList.remove('dang-tab', 'xau-vong-an'));
+    tabIndex = (tabIndex + 1) % stops.length;
+    const cur = stops[tabIndex];
+    const el = UX.$(cur.id);
+    if (el) {
+      el.classList.add('dang-tab');
+      if (cur.hiddenRing) el.classList.add('xau-vong-an');
+    }
+
+    const skipNote = state === 'fixed'
+      ? ''
+      : UX.t(' (Skipped: "Apply code" <div> is unreachable!)', ' (Đã nhảy qua: thẻ <div> "Áp mã" không thể tới bằng Tab!)');
+    const ringNote = cur.hiddenRing
+      ? UX.t(' Real outline is hidden by outline: none (shown dashed here so you can spot the trap).', ' Vòng focus thật bị ẩn bởi outline: none (hiển thị nét đứt ở đây để bạn thấy bẫy).')
+      : '';
+
+    UX.$('#trang-thai-tab').textContent = UX.t(
+      `Tab stop ${fmt(tabIndex + 1)} of ${fmt(stops.length)}: ${cur.labelEn}.${skipNote}${ringNote}`,
+      `Điểm Tab ${fmt(tabIndex + 1)} trên ${fmt(stops.length)}: ${cur.labelVi}.${skipNote}${ringNote}`
+    );
+  }
+
+  function renderChallenge(preserveValues = false) {
+    const saved = {};
+    if (preserveValues) {
+      CHALLENGES.forEach((c) => {
+        const m = UX.$(`#m-${c.id}`);
+        const s = UX.$(`#s-${c.id}`);
+        if (m && s) saved[c.id] = { m: m.value, s: s.value };
+      });
+    }
+
+    const host = UX.$('#danh-sach-thu-thach');
+    host.innerHTML = CHALLENGES.map((c, idx) => `
+      <div class="thu-thach-dong" data-cid="${c.id}">
+        <div><strong>${fmt(idx + 1)}.</strong> ${esc(UX.t(c.en, c.vi))}</div>
+        <div>
+          <label class="nhan-nhom" for="m-${c.id}">${UX.t('Caught by', 'Bắt bởi')}</label>
+          <select id="m-${c.id}">
+            <option value="">${UX.t('Choose...', 'Chọn...')}</option>
+            <option value="auto">${UX.t('Automated scan', 'Quét tự động')}</option>
+            <option value="manual">${UX.t('Manual check', 'Kiểm thủ công')}</option>
+          </select>
+        </div>
+        <div>
+          <label class="nhan-nhom" for="s-${c.id}">${UX.t('Severity', 'Mức độ')}</label>
+          <select id="s-${c.id}">
+            <option value="">${UX.t('Choose...', 'Chọn...')}</option>
+            <option value="blocker">Blocker</option>
+            <option value="serious">Serious</option>
+            <option value="moderate">Moderate</option>
+            <option value="minor">Minor</option>
+          </select>
+        </div>
+        <div class="thu-thach-phan-hoi" id="fb-${c.id}"></div>
+      </div>
+    `).join('');
+
+    if (preserveValues) {
+      CHALLENGES.forEach((c) => {
+        if (saved[c.id]) {
+          UX.$(`#m-${c.id}`).value = saved[c.id].m;
+          UX.$(`#s-${c.id}`).value = saved[c.id].s;
+        }
+      });
+    }
+  }
+
+  function gradeChallenge() {
+    let score = 0;
+    const max = CHALLENGES.length * 2;
+    CHALLENGES.forEach((c) => {
+      const mVal = UX.$(`#m-${c.id}`).value;
+      const sVal = UX.$(`#s-${c.id}`).value;
+      const mOk = mVal === c.method;
+      const sOk = sVal === c.sev;
+      if (mOk) score += 1;
+      if (sOk) score += 1;
+      const fb = UX.$(`#fb-${c.id}`);
+      const allOk = mOk && sOk;
+      fb.className = 'thu-thach-phan-hoi ' + (allOk ? 'dung' : 'sai');
+      fb.textContent = (allOk ? UX.t('Correct. ', 'Đúng. ') : UX.t('Review: ', 'Xem lại: ')) + UX.t(c.whyEn, c.whyVi);
+    });
+    UX.$('#ket-qua-cham').textContent = UX.t(
+      `Score: ${fmt(score)} / ${fmt(max)}`,
+      `Điểm: ${fmt(score)} / ${fmt(max)}`
+    );
+  }
+
+  function updateAll() {
+    renderSpecimen();
+    renderMetricsAndTable();
+  }
+
+  addEventListener('DOMContentLoaded', () => {
+    UX.$$('[data-state]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state = btn.dataset.state;
+        UX.$$('[data-state]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        updateAll();
+      });
+    });
+
+    UX.$$('[data-lens]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        lens = btn.dataset.lens;
+        UX.$$('[data-lens]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        renderMetricsAndTable();
+      });
+    });
+
+    UX.$('#nut-buoc-tab').addEventListener('click', stepTab);
+    UX.$('#nut-cham').addEventListener('click', gradeChallenge);
+    UX.$('#nut-lam-lai').addEventListener('click', () => {
+      renderChallenge(false);
+      UX.$('#ket-qua-cham').textContent = '';
+    });
+
+    updateAll();
+    renderChallenge(false);
+
+    UX.khiDoiTieng(() => {
+      updateAll();
+      renderChallenge(true);
+      UX.$('#ket-qua-cham').textContent = '';
+    });
+  });
+})();
+</script>
+</body></html>

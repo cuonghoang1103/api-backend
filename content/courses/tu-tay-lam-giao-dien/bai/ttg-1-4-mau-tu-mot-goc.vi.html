@@ -1,0 +1,423 @@
+<span class="eyebrow">Chương 1 · Bài 1.4</span>
+<h2>Cả bảng màu từ một màu gốc với OKLCH</h2>
+<p class="lead">Học xong bài này, bạn tự tay dựng bảng màu sáng và tối cho trang đặt chỗ xưởng gốm bằng OKLCH. Bạn sẽ nắm ba nút vặn sáng, đậm, sắc và giải thích rõ lựa chọn khi phỏng vấn.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc/mau.html" target="_blank" rel="noopener">trang mẫu của bài này</a>, bấm ba nút màu men rồi xem thêm nền tối nếu tiện. Chưa mở DevTools vội; ghi ba câu đoán sau ra giấy để cuối bài mình so lại:</p>
+<ol>
+  <li>Nền trang và hai thẻ là trắng xám thuần, hay mang hơi ấm đất nung giống nút bấm?</li>
+  <li>Trên màn hình, phần nào mang màu nhấn đậm và phần nào đứng yên tĩnh?</li>
+  <li>Khi đổi sang "Men ngọc" hay "Men chàm", trang đổi hàng chục mã màu hay chỉ một con số?</li>
+</ol>
+
+<h3>Mổ trang mẫu thành bốn lớp màu</h3>
+<p>Bạn chia trang thành bốn lớp màu rõ nhiệm vụ:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Nền và bề mặt</span><span class="lz-d">Lo nền trang, mặt thẻ, khung ghi chú và đường kẻ mảnh.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Hai bậc chữ đọc</span><span class="lz-d">Lo chữ chính và các nhãn phụ để mắt quét theo thứ bậc.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Điểm nhấn chính</span><span class="lz-d">Lo những chỗ kéo mắt tới hành động và trạng thái quan trọng nhất.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Trạng thái chọn và nền tối</span><span class="lz-d">Lo mục đang chọn, vòng chọn phím và chế độ tối.</span></div>
+</div>
+<p>Mở <a href="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy. Tệp đã sẵn HTML, bố cục và nút đổi men; bạn gõ CSS dưới dòng <code>/* Your code starts here */</code>. Cần ôn biến CSS thì xem <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">bài Token thiết kế và chế độ sáng/tối</a>.</p>
+
+<h3>Bước 1: Đặt màu gốc và dựng bốn bậc bề mặt trung tính</h3>
+<p>OKLCH tách mỗi màu thành ba thông số riêng: độ sáng cho biết màu sáng hay tối, góc màu chọn sắc trên vòng 360 độ, còn độ đậm sắc giống như ống nhỏ giọt pha màu vào nước trong. Bạn đặt góc màu đất nung rồi nhỏ một giọt sắc cực nhẹ vào bốn bề mặt để trang thoát khỏi vẻ trắng bệch.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc/buoc-1.webp" width="1040" height="700" loading="lazy" alt="Trang xưởng gốm sau Bước 1 với nền giấy ấm, thẻ sáng hơn và viền pha sắc đất nung"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trong <code>oklch()</code>, ô đầu là độ sáng viết bằng phần trăm; ô sau là độ đậm sắc, 0 là xám còn khoảng 0,1 đã là màu rõ. Bạn đặt <code>--h</code> làm góc màu gốc, <code>--bg</code> cho nền trang, <code>--surface</code> sáng hơn cho thẻ, <code>--surface-subtle</code> trầm hơn cho khung ghi chú và <code>--border</code> cho viền, rồi gắn vào <code>background</code> và <code>border-color</code>.</p>
+<pre><code>:root {
+  --h: ___;
+  --bg: oklch(___ ___ var(--h));
+  --surface: oklch(___ ___ var(--h));
+  --surface-subtle: oklch(___ ___ var(--h));
+  --border: oklch(___ ___ var(--h));
+}
+
+body {
+  background: ___;
+}
+
+.sheet,
+.summary,
+.slot,
+.glaze,
+.btn-ghost {
+  background: ___;
+  border-color: ___;
+}
+
+.note,
+.progress-track,
+.btn-ghost:hover,
+.slot:hover,
+.glaze:hover {
+  background: ___;
+}
+
+.topbar,
+.note,
+.schedule-item,
+.fee-row {
+  border-color: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> nền trang ấm nhẹ, hai thẻ sáng hơn nền một nhịp, khung ghi chú lùi êm và bấm "Men ngọc" thì bốn lớp cùng đổi sắc.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Bạn chừa bao nhiêu khoảng giữa nền và thẻ để vẫn thấy hai lớp? Muốn nền dịu mắt thay vì phủ màu gắt thì giọt sắc nên nhỏ hay đậm?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đất nung ở góc cam đỏ. Độ sáng giảm dần từ thẻ xuống nền, ghi chú rồi viền; độ đậm cả bốn sát không, rồi gọi biến bên dưới.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>--h: 38</code>, <code>--bg: oklch(96.5% 0.01 var(--h))</code>, <code>--surface: oklch(99% 0.003 var(--h))</code>, <code>--surface-subtle: oklch(93.5% 0.014 var(--h))</code>, <code>--border: oklch(87% 0.016 var(--h))</code>; bên dưới bạn điền <code>var(--bg)</code>, <code>var(--surface)</code>, <code>var(--border)</code>, <code>var(--surface-subtle)</code> và <code>var(--border)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code>/* Step 1: base hue and tinted neutral surfaces */
+:root {
+  --h: 38;
+  --bg: oklch(96.5% 0.01 var(--h));
+  --surface: oklch(99% 0.003 var(--h));
+  --surface-subtle: oklch(93.5% 0.014 var(--h));
+  --border: oklch(87% 0.016 var(--h));
+}
+
+body {
+  background: var(--bg);
+}
+
+.sheet,
+.summary,
+.slot,
+.glaze,
+.btn-ghost {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.note,
+.progress-track,
+.btn-ghost:hover,
+.slot:hover,
+.glaze:hover {
+  background: var(--surface-subtle);
+}
+
+.topbar,
+.note,
+.schedule-item,
+.fee-row {
+  border-color: var(--border);
+}</code></pre>
+<p>Bốn nấc sáng tách lớp không cần bóng đổ, còn giọt sắc nhỏ giữ cả trang cùng hơi ấm.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> tăng độ đậm <code>--bg</code> từ <code>0.01</code> lên <code>0.08</code>. Nền trang hoá cam đào gắt, tranh mắt với thẻ. Xem xong trả lại <code>0.01</code>.</p>
+
+<h3>Bước 2: Pha màu gốc vào hai bậc chữ đọc</h3>
+<p>Chữ đen tuyền trên giấy ấm trông cứng như băng keo đen dán đè lên giấy thủ công. Pha một giọt <code>--h</code> vào chữ chính lẫn chữ phụ giúp mực thấm vào giấy mà vẫn nét.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc/buoc-2.webp" width="1040" height="700" loading="lazy" alt="Trang xưởng gốm sau Bước 2 với chữ chính màu nâu than ấm và chữ phụ xám ấm dễ đọc"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Bạn tạo <code>--ink</code> cho chữ chính và <code>--ink-muted</code> sáng hơn cho giờ học, mô tả và nhãn phí, rồi gắn vào <code>color</code> bên dưới.</p>
+<pre><code>:root {
+  --ink: oklch(___ ___ var(--h));
+  --ink-muted: oklch(___ ___ var(--h));
+}
+
+body,
+.slot,
+.glaze,
+.btn-ghost {
+  color: ___;
+}
+
+.lead,
+.glaze-label,
+.meta,
+.schedule-time,
+.fee-label,
+.fine-print,
+.nav-link {
+  color: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> tiêu đề, giờ học và dòng phụ cùng ngả từ đen xám trung tính sang nâu ấm hoà vào nền giấy, và bấm "Men ngọc" thì chữ cũng đổi tông theo.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Muốn chữ phụ lùi sau chữ chính mà vẫn rõ trên khung ghi chú, độ sáng nên gần giữa hay sát vùng sáng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ độ đậm bằng viền Bước 1 để chữ không ngả nâu đỏ. Chữ chính đặt gần đáy, chữ phụ gần giữa rồi gắn vào hai dòng <code>color</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Viết <code>--ink: oklch(22% 0.016 var(--h))</code>, <code>--ink-muted: oklch(47% 0.016 var(--h))</code> rồi điền <code>var(--ink)</code> và <code>var(--ink-muted)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code>/* Step 2: tinted primary and muted inks */
+:root {
+  --ink: oklch(22% 0.016 var(--h));
+  --ink-muted: oklch(47% 0.016 var(--h));
+}
+
+body,
+.slot,
+.glaze,
+.btn-ghost {
+  color: var(--ink);
+}
+
+.lead,
+.glaze-label,
+.meta,
+.schedule-time,
+.fee-label,
+.fine-print,
+.nav-link {
+  color: var(--ink-muted);
+}</code></pre>
+<p>Hai mức 22% và 47% tạo thứ bậc rõ mà chữ phụ vẫn nét trên khung ghi chú.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> nâng độ sáng <code>--ink-muted</code> từ <code>47%</code> lên <code>74%</code>. Giờ học và nhãn phí chìm hẳn vào nền, rất khó đọc rõ trên khung ghi chú (Bài 1.5 sẽ đo kỹ độ tương phản). Xem xong trả lại <code>47%</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: trộn xám chết vào nền pha sắc.</strong> Đặt nền ấm rồi dùng <code>#000000</code> cho chữ và <code>#cbd5e1</code> cho viền sẽ lộ ngay sự lệch tông. Hãy cho mọi bậc trung tính dùng chung <code>--h</code> với độ đậm nhỏ.</p></div>
+
+<h3>Bước 3: Dựng màu nhấn đậm cho hành động chính</h3>
+<p>Nút "Giữ một chỗ" vẫn xám xịt giữa trang. Ta đưa màu nhấn đậm vào như đóng con dấu sáp đỏ lên bì thư kem để mắt thấy ngay hành động chính. Vì OKLCH giữ độ sáng cảm nhận đều qua mọi góc màu, chỉ cần chốt một mức sáng là chữ trên nút vẫn rõ khi bạn bấm đổi sang màu men khác.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc/buoc-3.webp" width="1040" height="700" loading="lazy" alt="Trang xưởng gốm sau Bước 3 với nút chính, thanh tiến độ và biểu tượng chén gốm mang màu đất nung đậm"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Bạn đặt <code>--accent</code> cho màu nhấn, <code>--accent-hover</code> trầm hơn khi rê và <code>--on-accent</code> gần trắng cho chữ nút. Bên dưới, bạn dùng <code>background</code> tô nút chính và thanh tiến độ, <code>border-color</code> đồng bộ viền nút, <code>color</code> tô chữ nút, hình chén và mục đang mở, còn <code>border-bottom-color</code> kẻ gạch chân mục đó.</p>
+<pre><code>:root {
+  --accent: oklch(___ ___ var(--h));
+  --accent-hover: oklch(___ ___ var(--h));
+  --on-accent: oklch(___ ___ var(--h));
+}
+
+.btn-primary {
+  background: ___;
+  border-color: ___;
+  color: ___;
+}
+
+.btn-primary:hover {
+  background: ___;
+  border-color: ___;
+}
+
+.progress-fill {
+  background: ___;
+}
+
+.brand-mark,
+.nav-link.is-current {
+  color: ___;
+}
+
+.nav-link.is-current {
+  border-bottom-color: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> nút "Giữ một chỗ" nổi bật hẳn lên với chữ sáng rõ, rê chuột thì trầm xuống một nhịp, còn thanh tiến độ và biểu tượng chén ăn khớp cùng màu trong khi nút phụ vẫn yên tĩnh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Muốn chữ trắng rõ ở mọi góc, nền nút nên ở giữa thang hay vùng sáng? Khi rê, hạ sáng hay đổi góc chắc tay hơn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt <code>--accent</code> ở giữa thang với độ đậm vừa tay. Giữ độ đậm rồi hạ sáng cho <code>--accent-hover</code>, đặt <code>--on-accent</code> gần trắng và gắn vào các ô dưới.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>--accent: oklch(50% 0.12 var(--h))</code>, <code>--accent-hover: oklch(43% 0.12 var(--h))</code>, <code>--on-accent: oklch(99% 0.003 var(--h))</code>. Ở nút chính, <code>background</code> và <code>border-color</code> là <code>var(--accent)</code>, <code>color</code> là <code>var(--on-accent)</code>; khi rê, cả <code>background</code> và <code>border-color</code> là <code>var(--accent-hover)</code>; ba phần còn lại dùng <code>var(--accent)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code>/* Step 3: strong accent for primary action and key indicators */
+:root {
+  --accent: oklch(50% 0.12 var(--h));
+  --accent-hover: oklch(43% 0.12 var(--h));
+  --on-accent: oklch(99% 0.003 var(--h));
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.progress-fill {
+  background: var(--accent);
+}
+
+.brand-mark,
+.nav-link.is-current {
+  color: var(--accent);
+}
+
+.nav-link.is-current {
+  border-bottom-color: var(--accent);
+}</code></pre>
+<p>Độ sáng 50% và độ đậm 0,12 giúp nút chính đạt AA ở cả 360 góc màu.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> tăng độ sáng <code>--accent</code> từ <code>50%</code> lên <code>74%</code>. Nút chính hoá hồng cam nhợt và chữ sáng gần như biến mất. Xem xong trả lại <code>50%</code>.</p>
+
+<h3>Bước 4: Dùng màu nhấn nhạt cho chi tiết chọn lọc</h3>
+<p>Dùng màu nhấn như nêm chanh ớt vào tô phở: vừa tay thì dậy vị, quá đà thì hỏng tô. Tô đậm cả nhãn chỗ trống lẫn nút khung giờ sẽ khiến cột phải tranh nhau, nên ta pha cặp màu nhấn nhạt cho các chi tiết đang chọn để nút chính vẫn nổi bật nhất.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc/buoc-4.webp" width="1040" height="700" loading="lazy" alt="Trang xưởng gốm hoàn chỉnh sau Bước 4 với nhãn chỗ trống và nút đang chọn pha màu nhấn nhạt hài hoà"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Bạn thêm <code>--accent-soft</code> cho nền nhấn nhạt và <code>--accent-ink</code> cho chữ đậm, rồi gắn vào <code>background</code> và <code>color</code> của nhãn và nút đang chọn. Phần vòng chọn bàn phím và khối nền tối bên dưới đã điền sẵn giá trị để bạn dán kèm cho đủ bản hoàn chỉnh.</p>
+<pre><code>:root {
+  --accent-soft: oklch(___ ___ var(--h));
+  --accent-ink: oklch(___ ___ var(--h));
+}
+
+.badge,
+.slot.is-active,
+.glaze.is-active {
+  background: ___;
+  color: ___;
+}
+
+.slot.is-active,
+.glaze.is-active {
+  border-color: var(--accent);
+}
+
+:is(a, button):focus-visible {
+  outline-color: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: oklch(18% 0.01 var(--h));
+    --surface: oklch(23% 0.012 var(--h));
+    --surface-subtle: oklch(28% 0.014 var(--h));
+    --border: oklch(35% 0.016 var(--h));
+    --ink: oklch(94% 0.008 var(--h));
+    --ink-muted: oklch(74% 0.014 var(--h));
+    --accent: oklch(74% 0.11 var(--h));
+    --accent-hover: oklch(80% 0.1 var(--h));
+    --on-accent: oklch(18% 0.018 var(--h));
+    --accent-soft: oklch(29% 0.038 var(--h));
+    --accent-ink: oklch(86% 0.075 var(--h));
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 1.5 và Bài 10.3:</strong> Khối <code>@media (prefers-color-scheme: dark)</code> (Bài 1.5) tự bật bộ biến nền tối khi máy người đọc đặt chế độ tối mà vẫn dùng chung <code>--h</code>. Dòng <code>color-scheme: dark</code> (Bài 1.5) báo cho trình duyệt đổi luôn thanh cuộn và thành phần hệ thống sang nền tối. Bộ chọn <code>:is(a, button):focus-visible</code> (Bài 10.3) gom liên kết và nút bấm để hiện vòng chọn đồng màu khi người đọc bấm phím Tab.</p></div>
+<p><strong>Đúng rồi khi:</strong> nhãn chỗ trống và nút đang chọn phủ sắc đất nung dịu với chữ nâu đỏ nét, bấm Tab hiện vòng chọn đồng màu, và đổi sang nền tối thì cả trang chuyển sang than ấm đồng bộ khi đổi màu men.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Muốn nhãn và nút đang chọn vẫn mang sắc đất nung mà không tranh mắt với nút chính, nền nhấn nhạt nên sáng gần khung ghi chú hay đậm gần nút chính? Để chữ trên nền nhạt đó đọc rõ, độ sáng của chữ nên đậm hay nhạt hơn màu nhấn chính?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt <code>--accent-soft</code> sáng gần khung ghi chú nhưng đậm sắc hơn nhẹ, đặt <code>--accent-ink</code> tối hơn màu nhấn chính với độ đậm vừa phải, rồi gắn vào <code>background</code> và <code>color</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>--accent-soft: oklch(93% 0.03 var(--h))</code> và <code>--accent-ink: oklch(38% 0.09 var(--h))</code>, rồi gắn <code>var(--accent-soft)</code> vào <code>background</code> và <code>var(--accent-ink)</code> vào <code>color</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code>/* Step 4: soft accent for selected states, focus ring, and dark mode */
+:root {
+  --accent-soft: oklch(93% 0.03 var(--h));
+  --accent-ink: oklch(38% 0.09 var(--h));
+}
+
+.badge,
+.slot.is-active,
+.glaze.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.slot.is-active,
+.glaze.is-active {
+  border-color: var(--accent);
+}
+
+:is(a, button):focus-visible {
+  outline-color: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: oklch(18% 0.01 var(--h));
+    --surface: oklch(23% 0.012 var(--h));
+    --surface-subtle: oklch(28% 0.014 var(--h));
+    --border: oklch(35% 0.016 var(--h));
+    --ink: oklch(94% 0.008 var(--h));
+    --ink-muted: oklch(74% 0.014 var(--h));
+    --accent: oklch(74% 0.11 var(--h));
+    --accent-hover: oklch(80% 0.1 var(--h));
+    --on-accent: oklch(18% 0.018 var(--h));
+    --accent-soft: oklch(29% 0.038 var(--h));
+    --accent-ink: oklch(86% 0.075 var(--h));
+  }
+}</code></pre>
+<p>Cặp nhấn nhạt 93% và 38% giữ nhãn và mục đang chọn rõ ràng mà không tranh mắt với nút chính, còn toàn bộ biến sáng tối đều xoay theo <code>--h</code>.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> gán thêm <code>background: var(--accent-soft)</code> cho <code>.sheet</code> và <code>.note</code>. Thẻ trái sẽ ngả hồng nhạt còn khung ghi chú chìm mất vào thẻ vì trùng màu nền, khiến cả cột trái tranh mắt với nút chính. Xem xong bỏ dòng màu thử này đi.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: tô màu nhấn cho mọi khối quan trọng.</strong> Phủ màu đậm lên ghi chú và nút phụ làm trang mất trọng tâm. Theo kinh nghiệm, giữ khoảng bốn phần năm màn hình ở thang trung tính giúp màu nhấn dẫn mắt hiệu quả hơn.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title"><a href="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc.html?lang=vi">Mở trang mô phỏng bài 1.4</a></span><span class="lc-sub">Kéo năm nút vặn OKLCH, đổi sáng tối, xem tương phản trực tiếp và chép CSS.</span></span>
+</div>
+<p>So lại ba câu đoán đầu bài: nền và thẻ đều pha sắc theo góc 38 độ, phần lớn trang ở thang trung tính để màu nhấn đậm tập trung vào nút chính, thanh tiến độ, hình chén và mục đang mở, còn bấm đổi màu men chỉ thay đúng biến <code>--h</code>.</p>
+<table>
+  <thead><tr><th>Vai trò màu</th><th>Nền sáng</th><th>Nền tối</th><th>Vì sao chọn mức này</th></tr></thead>
+  <tbody>
+    <tr><td>Nền trang (<code>--bg</code>)</td><td><code>96.5% 0.01</code></td><td><code>18% 0.01</code></td><td>Pha sắc vừa ấm mà không thành mảng màu chói.</td></tr>
+    <tr><td>Mặt thẻ (<code>--surface</code>)</td><td><code>99% 0.003</code></td><td><code>23% 0.012</code></td><td>Sáng hơn nền ở cả hai chế độ để thẻ tự nổi.</td></tr>
+    <tr><td>Chữ chính / phụ</td><td><code>22% / 47%</code></td><td><code>94% / 74%</code></td><td>Rõ thứ bậc và vượt chuẩn đọc AA trên khung ghi chú.</td></tr>
+    <tr><td>Màu nhấn (<code>--accent</code>)</td><td><code>50% 0.12</code></td><td><code>74% 0.11</code></td><td>Giữ độ sáng cảm nhận đều và đạt chuẩn đọc AA ở mọi góc.</td></tr>
+    <tr><td>Nhấn nhạt (<code>--accent-soft</code>)</td><td><code>93% 0.03</code></td><td><code>29% 0.038</code></td><td>Đánh dấu mục đang chọn mà không tranh chỗ nút chính.</td></tr>
+  </tbody>
+</table>
+<p>Một lưu ý về độ đậm: màn hình phổ thông giống hộp bút chỉ có chừng ấy màu, gọi là dải sRGB. Bạn đòi đậm vượt ngoài hộp bút đó thì trình duyệt đành lấy cây gần nhất ở sát biên, gọi là bị kẹp màu.</p>
+<p><strong>Thử làm sai xem sao:</strong> trong tệp CSS của bạn, đặt <code>--h: 200</code> rồi tăng độ đậm của <code>--accent</code> từ <code>0.2</code> lên <code>0.3</code>. Màu nút gần như không đậm thêm vì cả hai mức đều vượt biên hiển thị của màn hình. Xem xong trả lại <code>--h: 38</code> và <code>0.12</code>.</p>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Cùng độ sáng 48% và độ bão hoà 58% trong HSL: chữ trắng trên vàng chỉ đạt 1,91 lần (trượt AA), còn trên xanh dương nhảy lên 8,76 lần.
+Cùng độ sáng 50% và độ đậm 0,12 trong OKLCH: vàng đất đạt 5,80 lần, xanh chàm đạt 5,82 lần.
+Quét đủ 360 góc màu với OKLCH: nút chính luôn nằm trong khoảng 5,22 đến 6,23 lần, góc nào cũng đạt AA.
+Nền sáng (góc 38 độ): chữ chính trên thẻ đạt 16,87 lần, chữ phụ trên khung ghi chú đạt 5,65 lần.
+Nền sáng (góc 38 độ): chữ trên nút chính đạt 6,15 lần, nhãn trạng thái đạt 8,40 lần.
+Nền tối (góc 38 độ): chữ chính trên thẻ đạt 14,17 lần, chữ phụ trên khung ghi chú đạt 6,32 lần.
+Nền tối (góc 38 độ): chữ trên nút chính đạt 7,86 lần, nhãn trạng thái đạt 9,12 lần.</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và tự tìm bảy lỗi màu trong năm phút, hoặc bấm từng chỗ sai ở mục 2 của trang mô phỏng.</p>
+<details><summary>Đáp án bảy lỗi</summary>
+<ol>
+  <li>Nền trang đậm 0,085 nên hoá cam gắt, tranh mắt với thẻ.</li>
+  <li>Hai thẻ dùng chữ đen kịt và viền xám lạnh lạc tông.</li>
+  <li>Chữ phụ sáng 75% làm tương phản tụt còn khoảng 2,2 lần.</li>
+  <li>Nhãn, thanh tiến độ và mục chọn nhảy sang xanh ngọc chọi tông đất nung.</li>
+  <li>Khung ghi chú tô cam đậm, cướp mắt khỏi nút chính.</li>
+  <li>Nút chính sáng 75% với chữ trắng làm chữ chìm, trượt AA.</li>
+  <li>Nút phụ đổ xanh dương đậm tranh ưu tiên với nút chính.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Dán HTML và CSS vào mục 3 của <a href="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc.html?lang=vi">trang mô phỏng</a> để chấm tám tiêu chí và chồng hình lên mẫu, rồi đối chiếu <a href="/tai-lieu/ttg/ttg-1-4-mau-tu-mot-goc/loi-giai.html" target="_blank" rel="noopener">tệp lời giải mẫu</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành chính (30–45 phút, không dùng AI): đổi bảng màu theo gu riêng</strong></p>
+<p>Đổi nội dung thành buổi sinh hoạt bạn thích, rồi chỉnh ít nhất ba quyết định màu mà vẫn đạt đủ tám tiêu chí của máy chấm. Bạn đặt tên biến CSS tự do và chọn góc màu gốc bất kỳ từ 0 đến 360 độ, chỉ cần giữ các lớp <code>.sheet</code>, <code>.note</code>, <code>.schedule-time</code>, <code>.btn-primary</code>, <code>.badge</code>, <code>.progress-fill</code>, <code>.btn-ghost</code> cùng khối nền tối đi theo góc màu đó.</p>
+<details><summary>Ngưỡng máy chấm</summary>
+<p>Trong máy chấm và các dòng dưới, L là độ sáng còn C là độ đậm.</p>
+<ul>
+  <li>Ở nền sáng, nền trang <code>body</code> cần có độ sáng (L) từ 93% đến dưới 98% và chỉ pha rất nhẹ với độ đậm (C) từ 0,004 đến 0,025. Thẻ <code>.sheet</code> cần độ sáng từ 97% trở lên, độ đậm tối đa 0,012 và sáng hơn nền trang trên 1 điểm. Viền thẻ cần độ đậm từ 0,005 trở lên, còn khung ghi chú <code>.note</code> giữ độ sáng từ 88% đến 96% với độ đậm từ 0,005 đến 0,028.</li>
+  <li>Chữ chính trên thẻ cần độ sáng từ 14% đến 32%, độ đậm từ 0,004 đến 0,035 và đạt tương phản ít nhất 10 lần. Chữ phụ <code>.schedule-time</code> giữ độ sáng từ 38% đến 56%, độ đậm từ 0,004 đến 0,035 và đạt tương phản tối thiểu 4,5 lần.</li>
+  <li>Nút chính <code>.btn-primary</code> cần độ đậm từ 0,08 đến 0,22 và chữ đạt tương phản tối thiểu 4,5 lần. Thanh tiến độ <code>.progress-fill</code> giữ độ đậm từ 0,08 trở lên và lệch góc tối đa 25 độ so với nút chính. Nhãn <code>.badge</code> cần độ sáng từ 86% đến 96%, độ đậm từ 0,015 đến 0,06, lệch tối đa 25 độ và đạt tương phản từ 4,5 lần trở lên. Nút phụ <code>.btn-ghost</code> giữ nền sáng từ 90% trở lên với độ đậm tối đa 0,025, còn chữ giữ độ sáng tối đa 35%.</li>
+</ul>
+</details>
+<p><strong>Đạt khi:</strong> vượt đủ tám tiêu chí, đọc êm cả hai nền ở 390px và 1280px, kèm ba dòng nhật ký.</p>
+</div>
+<p>Ghi ba dòng <strong>nhật ký thiết kế</strong> vào sổ:</p>
+<ol>
+  <li><strong>Chọn gì:</strong> góc màu gốc và hai chỉnh sửa bạn chốt.</li>
+  <li><strong>Vì sao:</strong> lý do theo mắt nhìn và số đo.</li>
+  <li><strong>Bỏ gì:</strong> phương án bạn thử rồi bỏ, vì sao.</li>
+</ol>
+<p>Ví dụ nhật ký: mình chọn góc 250 cho câu lạc bộ đọc sách, hạ nền xuống 95,5% và tăng độ đậm nút chính lên 0,14. Theo mắt mình tông xanh chàm đọc lịch êm mà nút chính vẫn đạt AA. Mình thử nhãn vàng chanh rồi bỏ vì chọi tông chàm.</p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Vì sao bạn dựng bảng màu OKLCH từ một biến góc màu thay vì chọn tay mã hex hay HSL?"</p>
+<p><strong>Trả lời 30 giây:</strong> "Trong bài tập này mình so với HSL: cùng độ sáng, chữ trắng đạt trên xanh nhưng trượt trên vàng. Dựng OKLCH quanh một biến <code>--h</code> giúp pha sắc đồng bộ cho nền và chữ, còn nút chính ở độ sáng 50% luôn đạt AA ở mọi góc. Đánh đổi là ở một số góc, 0,12 đã vượt sRGB và trình duyệt phải ép màu về, nên mình kiểm lại từng góc đang dùng ở cả hai nền."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "In this exercise I compared with HSL: at the same lightness, white text passed on blue but failed on yellow. An OKLCH palette around one hue variable unifies neutrals and keeps a 50% button above AA at every hue. At some angles 0.12 exceeds sRGB and gets clamped, so I verify each hue I use in both themes."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">OKLCH</span><span class="v">Không gian màu CSS tách riêng sáng cảm nhận, đậm sắc và góc màu.</span></div>
+  <div class="kv"><span class="k">Lightness (L)</span><span class="v">Độ sáng cảm nhận từ tối tới sáng khớp gần mắt người.</span></div>
+  <div class="kv"><span class="k">Chroma (C)</span><span class="v">Độ đậm của sắc màu, bằng 0 cho ra xám thuần.</span></div>
+  <div class="kv"><span class="k">Hue (H)</span><span class="v">Góc trên vòng 360 độ chọn sắc đỏ, vàng, lục hay lam.</span></div>
+  <div class="kv"><span class="k">Tinted neutral</span><span class="v">Màu trung tính pha giọt màu gốc để trang hoà tông.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>OKLCH tách sáng, đậm và sắc để xoay góc màu mà độ sáng cảm nhận đứng yên.</li>
+  <li>Pha độ đậm rất nhỏ vào nền, thẻ, viền và mực giúp cả trang thống nhất.</li>
+  <li>Giữ phần lớn trang ở thang trung tính, dành màu nhấn đậm cho nút chính và nhấn nhạt cho mục đang chọn.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về hàm màu oklch() trong CSS.</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/TR/css-color-4/#ok-lab" target="_blank" rel="noopener">
+  <span class="lc-ico">📐</span>
+  <span class="lc-body"><span class="lc-title">W3C CSS Color Module Level 4 (w3.org)</span><span class="lc-sub">Đặc tả chuẩn của Oklab và OKLCH trên web.</span></span>
+</a>

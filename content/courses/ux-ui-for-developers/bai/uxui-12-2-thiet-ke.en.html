@@ -1,0 +1,242 @@
+<span class="eyebrow">Chapter 12 · Lesson 12.2</span>
+<h2>Design: flows, wireframes, visual design, tokens</h2>
+<p class="lead">From your Lesson 12.1 audit, you package a full redesign: shorter flow, grey wireframes, Light and Dark tokens, clickable Figma prototype, and WCAG AA checks. This order stops you from polishing broken steps or dark themes that fail contrast.</p>
+
+<h3>First: what breaks when you style too early</h3>
+<p>A student redesigns a Pro checkout, picks bright teal, and polishes cards for six hours. Two minutes into a walkthrough, three bugs appear. The 1,190,000 VND total hides until step 5, an expired code clears the email field, and dark mode hides helper text on pure black.</p>
+<p>The flaw is sequence, not taste. It works like renovating a room: you lock down doorways before painting, because tearing down a painted wall wastes the job. Walk through these four gates to catch flaws while fixes are still cheap:</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Flow and states</span><span class="lz-d">Cut 12.1 friction, show total early, cover empty, loading, error, partial, success.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Grey wireframes</span><span class="lz-d">Layout 390px and 1280px in grey so reviews focus on hierarchy and copy.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Visuals and tokens</span><span class="lz-d">Apply a 4/8px scale, one accent, and 3-layer Light and Dark tokens.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Prototype and AA</span><span class="lz-d">Wire happy and error paths in Figma, then check WCAG AA before 12.3.</span></div>
+</div>
+
+<h3>Step 1: cut the flow with Lesson 12.1 evidence</h3>
+<p>Tie each P0 or P1 issue from <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-1-nghien-cuu">12.1</a> to a flow cut. The old checkout ran six screens: plan, account gate, six-field address, coupon page, VAT review, and payment. It also designed only success.</p>
+<p>The happy path and edge states work like a cashier's shift. If they only practice smooth card taps and skip an empty shelf, slow terminal, or expired voucher, the counter stalls immediately. Using <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-2-luong">3.2</a> and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">3.3</a>, cap digital checkout at 3 steps. Show the total on step 1 and cover all 5 states:</p>
+<pre><code class="language-js">const afterFlow = {
+  steps: [
+    { id: 'plan-and-summary', inputs: 1, clicks: 1 },
+    { id: 'contact-and-pay', inputs: 4, clicks: 2 },
+    { id: 'confirmation', inputs: 0, clicks: 0 },
+  ],
+  firstPriceVisibleStep: 1,
+  edgeStates: { empty: true, loading: true, error: true, partial: true, success: true },
+};</code></pre>
+<p>Before touching color, the flow is already lighter. You cut from 6 to 3 screens and drop 11 inputs, including 6 unneeded address fields. Clicks fall from 8 to 3, and state coverage rises from 1/5 to 5/5. The total appears on step 1 instead of step 5.</p>
+
+<h3>Step 2: greyscale wireframes and Auto Layout</h3>
+<p>Freeze the flow, then draw grey wireframes (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-5b-wireframes">Web Foundations 3.5b</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-1-phac-thao">4.1</a>). A grey wireframe works like a pencil floor plan before paint swatches arrive, keeping reviews on layout and copy. Follow three rules:</p>
+<ul>
+<li><strong>Two widths side by side:</strong> place <code>390px</code> (phone) beside <code>1280px</code> (desktop) so narrow layouts scale cleanly.</li>
+<li><strong>Readable lines:</strong> cap helper and error copy with <code>max-width: 65ch</code>. One <code>1ch</code> equals the width of digit <code>0</code> in the font, not strictly one character. Let mobile wrap freely with no minimum width, and size Figma desktop text boxes to 45–75 characters per line.</li>
+<li><strong>Touch targets:</strong> keep buttons and inputs at least <code>44px</code> tall. WCAG 2.2 SC 2.5.8 AA sets a <code>24×24</code> CSS px floor, while <code>44×44px</code> matches Apple HIG for comfort.</li>
+</ul>
+<p>In Figma, work by feature name: group blocks with <strong>Auto Layout</strong> (<code>8px</code>, <code>16px</code>, <code>24px</code>) and build <strong>Components and Variants</strong> for control states. Save prototype links for Step 4 after binding tokens.</p>
+<table>
+<thead><tr><th>Question</th><th>Right artifact</th><th>Why wait on the next stage</th></tr></thead>
+<tbody>
+<tr><td>Are steps redundant?</td><td>Box-and-arrow flow (15 min)</td><td>Deleting one box beats redrawing three screens.</td></tr>
+<tr><td>Is total clear at 390px?</td><td>Greyscale wireframe (45 min)</td><td>Color hides weak hierarchy and missing labels.</td></tr>
+<tr><td>Do Light/Dark hold up?</td><td>Screens bound to Variables</td><td>You tune tokens only after layout is locked.</td></tr>
+<tr><td>Can users exit errors?</td><td>Clickable Figma prototype</td><td>Static frames hide dead ends and missing Back links.</td></tr>
+</tbody>
+</table>
+
+<h3>Step 3: visual hierarchy and Light/Dark tokens</h3>
+<p>Clean UI relies on visual hierarchy (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-4-phan-cap">5.4</a>) and design tokens, which are named variables for shared colors and spacing (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">6.2</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>). Use one accent per screen, <code>16px</code> body text, and <code>1.5–1.6</code> line height. Separate blocks with a <code>4/8px</code> scale (<code>4–48px</code>) instead of nested boxes.</p>
+<p>Three-layer Variables and CSS variables work like phone contacts. The raw number is primitive, "Emergency contact" is semantic, and speed-dial is the component layer so a number change updates one spot:</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">1. Primitive</span><span class="lz-t">raw palette and scale</span><span class="lz-d"><code>--teal-700: #0f6e56</code>, <code>--neutral-800: #1b2124</code>, <code>--space-4: 16px</code>. Never used directly in components.</span></div>
+<div class="lz-layer"><span class="lz-k">2. Semantic</span><span class="lz-t">role per theme</span><span class="lz-d"><code>--bg-surface</code>, <code>--text-muted</code>, <code>--accent-bg</code>, <code>--error-text</code>. Swaps between Light and Dark.</span></div>
+<div class="lz-layer"><span class="lz-k">3. Component</span><span class="lz-t">scoped overrides</span><span class="lz-d"><code>--btn-primary-bg: var(--accent-bg)</code>. Keeps React and Tailwind classes identical across themes.</span></div>
+</div>
+<p>In dark mode (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">8.1</a>), skip pure black <code>#000000</code> and heavy shadows. Like a dark grey card on a black desk: the card is lighter in tone than the desk, so you see the edge without shadows. We lift cards from <code>#131719</code> to <code>#1b2124</code>. Light buttons pair <code>#0f6e56</code> with white text, while dark mode shifts to <code>#67cca8</code> with <code>#0b1c17</code> ink:</p>
+<pre><code class="language-css">/* BEFORE: hardcoded hex, 34px target, no focus ring, pure black dark mode */
+.pay-bad { background: #20a87e; color: #fff; height: 34px; border: 0; }
+.pay-bad:focus { outline: none; }
+.dark .note-bad { background: #000; color: #5c6360; }
+
+/* AFTER: semantic tokens, 44px target, visible focus, elevated dark surface */
+:root {
+  --bg-canvas: #f6f5f0; --bg-surface: #ffffff; --text-primary: #1b2124;
+  --text-muted: #525c57; --border-input: #6d7772;
+  --accent-bg: #0f6e56; --accent-text: #ffffff; --error-text: #9f2a1a; --error-bg: #fdf0ed;
+}
+[data-theme="dark"] {
+  --bg-canvas: #131719; --bg-surface: #1b2124; --text-primary: #eef2f0;
+  --text-muted: #a7b1ac; --border-input: #7b878d;
+  --accent-bg: #67cca8; --accent-text: #0b1c17; --error-text: #f7b2a6; --error-bg: #3a1f1c;
+}
+.pay-btn { min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--accent-bg); color: var(--accent-text); }
+.pay-btn:focus-visible { outline: 3px solid var(--accent-bg); outline-offset: 2px; }</code></pre>
+<p>Export tokens to <code>tokens.json</code> so Step 3 and Step 4 share one file:</p>
+<pre><code class="language-json">{
+  "primitive": {
+    "color": { "neutral-0": "#ffffff", "neutral-50": "#f6f5f0", "neutral-100": "#eef2f0", "neutral-250": "#a7b1ac", "neutral-300": "#6d7772", "neutral-450": "#7b878d", "neutral-600": "#525c57", "neutral-800": "#1b2124", "neutral-900": "#131719", "neutral-950": "#0b1c17", "teal-700": "#0f6e56", "teal-300": "#67cca8", "red-700": "#9f2a1a", "red-50": "#fdf0ed", "red-200": "#f7b2a6", "red-950": "#3a1f1c" },
+    "space": { "s1": 4, "s2": 8, "s3": 12, "s4": 16, "s5": 24, "s6": 32, "s7": 48 }
+  },
+  "semantic": {
+    "light": { "bg-canvas": "neutral-50", "bg-surface": "neutral-0", "text-primary": "neutral-800", "text-muted": "neutral-600", "border-input": "neutral-300", "accent-bg": "teal-700", "accent-text": "neutral-0", "error-text": "red-700", "error-bg": "red-50" },
+    "dark":  { "bg-canvas": "neutral-900", "bg-surface": "neutral-800", "text-primary": "neutral-100", "text-muted": "neutral-250", "border-input": "neutral-450", "accent-bg": "teal-300", "accent-text": "neutral-950", "error-text": "red-200", "error-bg": "red-950" }
+  }
+}</code></pre>
+<p>Run this Node script to confirm 1-to-1 Light and Dark parity with zero broken aliases:</p>
+<pre><code class="language-js">import fs from 'node:fs';
+const tokens = JSON.parse(fs.readFileSync('tokens.json', 'utf8'));
+const l = Object.keys(tokens.semantic.light), d = Object.keys(tokens.semantic.dark);
+const missingDark = l.filter((k) => !d.includes(k)).length;
+const missingLight = d.filter((k) => !l.includes(k)).length;
+let broken = 0;
+for (const m of ['light', 'dark'])
+  for (const a of Object.values(tokens.semantic[m])) if (!tokens.primitive.color[a]) broken++;
+const off4 = Object.values(tokens.primitive.space).filter((px) => px % 4 !== 0).length;
+console.log({ primitive: Object.keys(tokens.primitive.color).length, light: l.length, dark: d.length, missingDark, missingLight, broken, off4 });</code></pre>
+<p>The sample holds 16 primitive colors and 9 semantic keys per mode, with zero missing keys, broken aliases, or off-<code>4px</code> steps.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: naming tokens after colors instead of roles.</strong> <code>--green-btn</code> misleads after a dark-mode tweak or rebrand. Name by role like <code>--accent-bg</code> or <code>--text-muted</code> and keep Light and Dark symmetrical.</p></div>
+
+<h3>Step 4: Figma prototype and automated WCAG AA gate</h3>
+<p>Once tokens are bound, wire <strong>Prototype</strong> links in Figma (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-4-prototype">4.4</a>) across the happy path, every Back button, and at least one error branch before 12.3 testing.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: prototyping only the happy path.</strong> Linking first screen to last looks done until a tester enters an expired code or clicks Back and hits a dead frame. Always link Back and one error path before 12.3.</p></div>
+<p>Never eyeball contrast because room light fools your eyes. Contrast acts like a ruler comparing ink against paper, from black ink on white down to faint pencil on newsprint. Check every pair in <code>tokens.json</code> with W3C WCAG 2.1/2.2 relative luminance (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-1-wcag">7.1</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">7.2</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-1-tuong-phan">Tailwind 9.1</a>, <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>):</p>
+<ul>
+<li><strong>SC 1.4.3 AA:</strong> normal text needs at least <code>4.5:1</code> against its background. Large text needs at least <code>3:1</code>, starting at <code>24px</code> regular or <code>18.66px</code> bold.</li>
+<li><strong>SC 1.4.11 AA:</strong> input borders, icons, and focus rings need at least <code>3:1</code> against adjacent surfaces.</li>
+<li><strong>SC 1.4.1 A:</strong> never convey state through color alone without text or an icon.</li>
+<li><strong>SC 2.5.8 AA:</strong> target size floor is <code>24×24px</code> (WCAG 2.2), while we use <code>44×44px</code>.</li>
+</ul>
+<pre><code class="language-js">import fs from 'node:fs';
+const { primitive, semantic } = JSON.parse(fs.readFileSync('tokens.json', 'utf8'));
+const hex = (v) => primitive?.color?.[v] ?? v;
+function luminance(h) {
+  const c = h.replace('#', '');
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const v = parseInt(c.slice(i, i + 2), 16) / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+const contrast = (a, b) => (Math.max(luminance(a), luminance(b)) + 0.05) / (Math.min(luminance(a), luminance(b)) + 0.05);
+const pairs = [
+  ['text-primary', 'bg-surface', 4.5], ['text-muted', 'bg-surface', 4.5],
+  ['accent-text', 'accent-bg', 4.5], ['border-input', 'bg-surface', 3.0], ['error-text', 'error-bg', 4.5],
+];
+let fails = 0;
+for (const mode of ['light', 'dark']) {
+  for (const [fg, bg, min] of pairs) {
+    const r = contrast(hex(semantic[mode][fg]), hex(semantic[mode][bg]));
+    if (r < min) fails++;
+    console.log(`${mode.padEnd(5)} ${fg}/${bg}`.padEnd(32), `${r.toFixed(2)}:1`, r >= min ? 'Pass' : 'Fail');
+  }
+}
+console.log(`Failures: ${fails}`);</code></pre>
+<p>On the broken palette, all four pairs fail. Bright teal <code>#20a87e</code> with white text scores <code>3.02:1</code>, failing 1.4.3 AA. Light-mode muted text hits <code>2.81:1</code>, and dark muted text on <code>#000000</code> hits <code>3.41:1</code>. Dark borders on black drop to <code>1.57:1</code>, failing 1.4.11 AA.</p>
+<p>With the new <code>tokens.json</code>, all 10 pairs pass. Light accent <code>#0f6e56</code> with white text hits <code>6.20:1</code>. Dark <code>#67cca8</code> with <code>#0b1c17</code> hits <code>9.04:1</code>.</p>
+<p><strong>Now break it on purpose:</strong> open <code>tokens.json</code>, change dark <code>accent-text</code> from <code>neutral-950</code> to <code>neutral-0</code>, and re-run. Ratio drops from <code>9.04:1</code> to <code>1.95:1</code>, printing <code>Fail</code> and <code>Failures: 1</code> since <code>#ffffff</code> is too close in luminance to <code>#67cca8</code>. Restore <code>neutral-950</code> afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: checking only body text on a light background.</strong> Real failures hide in muted labels, bright buttons, and dark borders on black. Always script every pair across both themes.</p></div>
+
+<h3>Interactive simulation</h3>
+<div class="link-card codelab">
+<span class="lc-ico">🎛️</span>
+<span class="lc-body"><span class="lc-title"><a href="/tai-lieu/uxui/uxui-12-2-thiet-ke.html?lang=en">Open simulation: Capstone Redesign Workbench</a></span><span class="lc-sub">Compare broken vs fixed checkout, toggle wireframe/visual and light/dark tokens, and pass the AA grader.</span></span>
+</div>
+<ol>
+<li>Toggle <strong>Broken (before)</strong> and <strong>Fixed (after)</strong> to compare steps, clicks, price step, and WCAG badges.</li>
+<li>Switch <strong>Wireframe</strong> to <strong>Visual</strong> and <strong>Light</strong> to <strong>Dark</strong> to see layout hold steady while tokens swap.</li>
+<li>Lower button height under <code>44px</code> and lighten muted text to fail height and 1.4.3. Lighten the border to fail 1.4.11 and drag <code>max-width</code> outside <code>45–75ch</code> to fail <code>ch</code>.</li>
+<li>Finish the <strong>Ship-ready challenge</strong> until the grader reports 4/4 dark-mode checks passing.</li>
+</ol>
+
+<div class="callout ok">
+<p><strong>🧪 Practice lab (35 min): package your capstone redesign</strong></p>
+<p>When finished, you have a clickable Figma prototype with error recovery plus <code>tokens.json</code> and CSS passing WCAG AA in both themes.</p>
+<ol>
+<li>Turn your top three Lesson 12.1 issues into a shorter digital flow, show the total on screen one, and sketch every edge state.</li>
+<li>Draw greyscale wireframes for phone and desktop with <strong>Auto Layout</strong> and <strong>Components and Variants</strong>, keeping lines readable and controls comfortable.</li>
+<li>Create symmetrical semantic tokens with <strong>Variables</strong> (multiple modes in one collection need a Figma plan with modes like Education, while free Starter uses two collections or defines Dark mode in <code>tokens.json</code> and CSS).</li>
+<li>Wire a Figma <strong>Prototype</strong> for happy path, Back, and one error branch, export <code>tokens.json</code> to run Step 3 and 4 scripts, then fill in the CSS blanks below.</li>
+</ol>
+<pre><code class="language-css">/* Fill in values for helper width, controls, focus, and dark mode */
+.helper-text { max-width: ___; }
+.pay-btn { min-height: ___; background: var(--accent-bg); color: var(--accent-text); }
+.pay-btn:focus-visible { outline: ___ solid var(--accent-bg); outline-offset: ___; }
+[data-theme="dark"] {
+  --bg-canvas: ___; --bg-surface: ___;
+  --accent-bg: ___; --accent-text: ___;
+}</code></pre>
+<p><strong>Done when:</strong> Node prints 0 failures across themes, normal text at <code>4.5:1</code> or higher, borders or large text at <code>3:1</code> or higher. A peer completes the task and exits one error in Figma. On your <code>390px</code> frame, no layer overflows and controls are at least <code>44px</code> tall (save DevTools <code>scrollWidth</code> for 12.4). Next: <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-3-kiem-thu">12.3</a> and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-4-dung-do">12.4</a>.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>If an old screen does not help show the total or finish paying, should it stay? In dark mode, should a card sit lighter than the canvas or match it? If you lighten the dark-mode button, should its label be light or dark?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Merge plan and price onto screen one, drop unneeded address fields, and cover all edge states. Place the phone frame beside desktop and space elements on a steady rhythm. Keep controls tall with clear focus. On desktop, cap helper lines using the unit based on the width of digit 0. On mobile, let text wrap freely. In dark mode, skip pure black, lift cards, put dark ink on the bright button, and link Back plus an expired-coupon branch.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Cap flow at 3 steps, show total on step 1, cover 5 states (empty, loading, error, partial, success). Size frames <code>390px</code> and <code>1280px</code>, <code>8px</code> Auto Layout. Fill <code>max-width: 65ch</code>, <code>min-height: 44px</code>, <code>outline: 3px solid var(--accent-bg)</code>, <code>outline-offset: 2px</code>. Dark: <code>--bg-canvas: #131719</code>, <code>--bg-surface: #1b2124</code>, <code>--accent-bg: #67cca8</code>, <code>--accent-text: #0b1c17</code>, muted <code>#a7b1ac</code>, border <code>#7b878d</code>, all 9 keys in both Light and Dark in <code>tokens.json</code>, Back + error links, run both scripts.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><p>Completed CSS paired with the 9-token <code>tokens.json</code> from Step 3:</p><pre><code class="language-css">:root {
+  --bg-canvas: #f6f5f0; --bg-surface: #ffffff; --text-primary: #1b2124;
+  --text-muted: #525c57; --border-input: #6d7772;
+  --accent-bg: #0f6e56; --accent-text: #ffffff; --error-text: #9f2a1a; --error-bg: #fdf0ed;
+}
+[data-theme="dark"] {
+  --bg-canvas: #131719; --bg-surface: #1b2124; --text-primary: #eef2f0;
+  --text-muted: #a7b1ac; --border-input: #7b878d;
+  --accent-bg: #67cca8; --accent-text: #0b1c17; --error-text: #f7b2a6; --error-bg: #3a1f1c;
+}
+.helper-text { max-width: 65ch; }
+.pay-btn { min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--accent-bg); color: var(--accent-text); }
+.pay-btn:focus-visible { outline: 3px solid var(--accent-bg); outline-offset: 2px; }</code></pre><p>Figma links 3 screens at <code>390px</code> and <code>1280px</code> (all 5 states): Plan with price, Contact and pay, Confirmation. Back links return cleanly, expired coupon shows an error while keeping email, nothing overflows <code>390px</code>, controls are at least <code>44px</code>, a peer finishes and exits the error, and both scripts print 0 errors.</p></details>
+
+<details><summary>Numbers for the curious</summary>
+<p>Old vs redesigned flow in Step 1:</p>
+<div class="out">Flow                   Steps  Inputs  Clicks  Total shown  Edge states
+----------------------------------------------------------------------
+Before (12.1 audit)        6      16       8       step 5          1/5
+After (12.2 redesign)      3       5       3       step 1          5/5
+Delta: -3 steps, -11 inputs, -5 clicks</div>
+<p>Summary report for <code>tokens.json</code> key parity in Step 3 (printed by a separate handoff-check script instead of the raw object above):</p>
+<div class="out">Primitive colors: 16
+Semantic keys   : 9 light, 9 dark
+Key parity      : missingDark=0, missingLight=0
+Broken aliases  : 0
+Off-4px spacing : 0
+Status          : ready for handoff</div>
+<p>Output of the Step 4 WCAG contrast script:</p>
+<div class="out">light text-primary/bg-surface    16.28:1 Pass
+light text-muted/bg-surface      6.94:1 Pass
+light accent-text/accent-bg      6.20:1 Pass
+light border-input/bg-surface    4.63:1 Pass
+light error-text/error-bg        6.69:1 Pass
+dark  text-primary/bg-surface    14.42:1 Pass
+dark  text-muted/bg-surface      7.39:1 Pass
+dark  accent-text/accent-bg      9.04:1 Pass
+dark  border-input/bg-surface    4.41:1 Pass
+dark  error-text/error-bg        8.53:1 Pass
+Failures: 0</div>
+</details>
+
+<h3>Questions at work</h3>
+<p><strong>1. Reviewer: "Why draw grey wireframes instead of jumping into final components?"</strong><br>
+Answer: "The flow diagram cut three steps before drawing, and grey wireframes locked layout and step-1 pricing before styling. Changing those after Light and Dark variants takes far more rework."</p>
+<p><strong>2. Tech lead: "Can we reuse light brand teal in dark mode?"</strong><br>
+Answer: "Putting <code>#0f6e56</code> on <code>#1b2124</code> loses contrast, while <code>#67cca8</code> with white text fails 1.4.3 AA. Semantic mode tokens keep one CSS class and pass AA in both themes."</p>
+<p><strong>Workplace phrase:</strong> <em>"I updated our light and dark semantic tokens, verified every text and border pair passes WCAG 2.2 AA with our contrast script, and linked the coupon error branch in Figma for testing."</em></p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">low-fidelity wireframe</span><span class="v">Greyscale layout focused on hierarchy, copy, and spacing before color.</span></div>
+<div class="kv"><span class="k">happy path / edge state</span><span class="v">Ideal path compared against empty, loading, error, and partial states.</span></div>
+<div class="kv"><span class="k">primitive / semantic token</span><span class="v">Raw values like teal-700 mapped to role aliases like accent-bg.</span></div>
+<div class="kv"><span class="k">WCAG 1.4.3 (AA)</span><span class="v">Text contrast: 4.5:1 normal, 3:1 large text (24px or 18.66px bold).</span></div>
+<div class="kv"><span class="k">WCAG 1.4.11 (AA)</span><span class="v">Non-text contrast: at least 3:1 for borders, icons, and focus rings.</span></div>
+<div class="kv"><span class="k">WCAG 2.5.8 (AA)</span><span class="v">Target Size in WCAG 2.2: 24×24 CSS px floor, 44×44px for comfort.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+<li>Follow four gates in order: flow and states, grey wireframes, visuals with semantic tokens, then prototype and WCAG AA checks.</li>
+<li>Tie cuts to 12.1, design <code>390px</code> beside <code>1280px</code>, cap lines at <code>max-width: 65ch</code> (mobile wraps freely), and keep controls at least <code>44px</code>.</li>
+<li>Use 3-layer tokens with 1-to-1 Light and Dark parity and check WCAG 2.2 AA by script before 12.3.</li>
+</ul>
+
+<a class="link-card" href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener"><span class="lc-ico">📘</span><span class="lc-body"><span class="lc-title">W3C: WCAG 2.2 Specification</span><span class="lc-sub">w3.org · 1.4.3 Contrast, 1.4.11 Non-text, 2.5.8 Target Size</span></span></a>
+<a class="link-card" href="https://help.figma.com/" target="_blank" rel="noopener"><span class="lc-ico">🎨</span><span class="lc-body"><span class="lc-title">Figma Help Center</span><span class="lc-sub">help.figma.com · Auto Layout, Variables, Prototyping</span></span></a>
+<a class="link-card" href="https://m3.material.io/" target="_blank" rel="noopener"><span class="lc-ico">📐</span><span class="lc-body"><span class="lc-title">Material Design 3: Color Roles and Dark Theme</span><span class="lc-sub">m3.material.io · Surface elevation and dark tokens</span></span></a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-3-kiem-thu" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Lesson 12.3: Test the prototype and iterate</span><span class="lc-sub">Next: 5-user usability test on this Figma prototype</span></span><span class="lc-cta">Open lesson</span></a>

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng ký lớp học phần — Bản xấu</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 28px 16px;
+    display: grid;
+    place-items: start center;
+    background: #f3f4f6;
+    color: #1f2937;
+    font: 400 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .sheet {
+    width: 100%;
+    max-width: 720px;
+    padding: 28px 32px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  }
+
+  .sheet-head {
+    margin-bottom: 20px;
+  }
+
+  .sheet-head h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 650;
+  }
+
+  .sheet-head p {
+    margin: 0;
+    font-size: 14px;
+    color: #6b7280;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+  }
+
+  .field-full {
+    grid-column: 1 / -1;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .field-label {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: #374151;
+  }
+
+  .control {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .input {
+    width: 100%;
+    height: 36px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #1f2937;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+  }
+
+  .input:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+    border-color: #2563eb;
+  }
+
+  /* Mistake 1: Search icon overlaps text because left padding is too small */
+  .field-search .icon-left {
+    position: absolute;
+    left: 10px;
+    width: 18px;
+    height: 18px;
+    color: #6b7280;
+    pointer-events: none;
+  }
+
+  .field-search .input {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .clear-btn {
+    position: absolute;
+    right: 6px;
+    width: 20px;
+    height: 20px;
+    border: 0;
+    background: transparent;
+    color: #9ca3af;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  /* Mistake 2: Helper hint drifts far from its own input and has low contrast */
+  .bad-hint {
+    margin: 18px 0 0;
+    font-size: 11px;
+    color: #adb5bd;
+  }
+
+  /* Mistake 3: No visible label, relies on faint placeholder that disappears while typing */
+  .field-name {
+    justify-content: flex-end;
+  }
+
+  .field-name .input::placeholder {
+    color: #b5bbc0;
+  }
+
+  /* Mistake 4: Cramped height, tiny 12px text, nearly invisible border, heavy shadow */
+  .field-user .input {
+    height: 29px;
+    font-size: 12px;
+    padding: 2px 8px;
+    border: 1px solid #e2e4e8;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  }
+
+  .valid-note {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #22c55e;
+  }
+
+  /* Mistake 5: Error indicated only by harsh red border, no icon or shape */
+  .field-email .input {
+    border: 1.5px solid #ff0000;
+  }
+
+  /* Mistake 6: Vague blaming error message with no hint on how to fix */
+  .bad-err {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #ff0000;
+  }
+
+  /* Mistake 7: Tiny password toggle button with no right padding and outline removed */
+  .field-password .input {
+    padding-right: 10px;
+  }
+
+  .toggle-btn {
+    position: absolute;
+    right: 6px;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #6b7280;
+    font-size: 11px;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .hint {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #6b7280;
+  }
+
+  .sheet-foot {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .submit-btn {
+    height: 36px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 6px;
+    background: #0f6e56;
+    color: #ffffff;
+    font: 600 14px/1 inherit;
+    cursor: pointer;
+  }
+
+  @media (max-width: 620px) {
+    .sheet {
+      padding: 20px 16px;
+    }
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="sheet" data-xau>
+  <header class="sheet-head">
+    <h1>Đăng ký lớp học phần</h1>
+    <p>Điền thông tin bên dưới để giữ chỗ thực hành cho học kỳ mới.</p>
+  </header>
+
+  <form class="form-grid" novalidate>
+    <div class="field field-full field-search">
+      <label class="field-label" for="x-course">Tìm lớp học phần</label>
+      <div class="control" data-loi="1">
+        <svg class="icon-left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input class="input" id="x-course" type="search" value="Thiết kế giao diện">
+        <button class="clear-btn" type="button" aria-label="Xoá">×</button>
+      </div>
+      <p class="bad-hint" data-loi="2">Gõ mã môn hoặc tên giảng viên để lọc nhanh danh sách lớp.</p>
+    </div>
+
+    <div class="field field-name" data-loi="3">
+      <div class="control">
+        <input class="input" id="x-name" type="text" placeholder="Họ và tên (in trên phiếu hoàn thành)">
+      </div>
+      <p class="hint">Vui lòng nhập đầy đủ dấu tiếng Việt.</p>
+    </div>
+
+    <div class="field field-user">
+      <label class="field-label" for="x-user">Tên tài khoản</label>
+      <div class="control" data-loi="4">
+        <input class="input" id="x-user" type="text" value="minhkhoi.dev">
+      </div>
+      <p class="valid-note">Hợp lệ</p>
+    </div>
+
+    <div class="field field-email">
+      <label class="field-label" for="x-email">Thư điện tử</label>
+      <div class="control" data-loi="5">
+        <input class="input" id="x-email" type="email" value="minhkhoi@sv">
+      </div>
+      <p class="bad-err" data-loi="6">Sai định dạng!</p>
+    </div>
+
+    <div class="field field-password">
+      <label class="field-label" for="x-pass">Mật khẩu mới</label>
+      <div class="control" data-loi="7">
+        <input class="input" id="x-pass" type="password" value="HocTap2026!RatDaiDeThayDeChu">
+        <button class="toggle-btn" type="button" aria-label="Hiện mật khẩu">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+      <p class="hint">Tối thiểu tám ký tự, nên có chữ hoa và chữ số.</p>
+    </div>
+
+    <div class="sheet-foot">
+      <button class="submit-btn" type="submit">Lưu hồ sơ</button>
+    </div>
+  </form>
+</main>
+<script>
+  document.querySelector('form')?.addEventListener('submit', (e) => e.preventDefault());
+</script>
+</body>
+</html>

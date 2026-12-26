@@ -1,0 +1,229 @@
+<span class="eyebrow">Chương 2 · Bài 2.1</span>
+<h2>Phỏng vấn người dùng không bị nói dối</h2>
+<p class="lead">Học xong bài này, bạn viết được câu hỏi đào ra hành vi quá khứ thật thay vì lời khen, chạy buổi phỏng vấn 20 phút, xin phép ghi âm tử tế và tách sự thật khỏi ý kiến khi ghi chép. CSS đẹp không cứu nổi tính năng chẳng ai cần.</p>
+
+<h3>Chín người bạn gật đầu, không ai đăng nhập</h3>
+<p>Hình dung bạn làm đồ án năm ba bằng React: app gom hạn nộp. Bạn vẽ hai màn hình rồi hỏi mười bạn cùng lớp: "Nếu mình làm app gom deadline và tự nhắc, bạn có dùng không?" Chín bạn gật đầu. Bốn tuần sau, ba người đăng ký. Sang thứ Sáu, không ai đăng nhập lại.</p>
+<p>Họ không cố lừa bạn, chỉ là ai cũng lịch sự và đoán tương lai rất dở. Hỏi "bạn có dùng không?" giống tối Chủ nhật hỏi người bạn xem tuần tới có chạy bộ mỗi sáng không: họ gật cho bản thân lý tưởng, nhưng sáng thứ Ba lại tắt báo thức. Như ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-1-norman">bài 1.1</a>, mental model (mô hình tư duy) của bạn và người dùng hiếm khi khớp. User interview (phỏng vấn người dùng) phơi bày độ lệch đó sớm, còn câu hỏi sai tạo tự tin giả.</p>
+
+<h3>The Mom Test: ba quy tắc chặn lời khen xã giao</h3>
+<p>Rob Fitzpatrick nêu phép thử trong <em>The Mom Test</em>: đừng hỏi mẹ ý tưởng có hay không, vì thương bạn nên mẹ sẽ khen. Hãy hỏi về đời sống thật của bà, như bác sĩ hỏi tối qua bạn ăn gì chứ không hỏi tháng sau có bớt đường không. Ba quy tắc dưới đây từ sách, còn mốc tự đo do bài gợi ý (không phải số của Fitzpatrick):</p>
+<ol>
+  <li><strong>Nói về cuộc sống họ, đừng nói về ý tưởng mình.</strong> Dành 0 phút giới thiệu app trong 15 phút đầu của buổi 20 phút. Hễ họ nghe ý tưởng, phép lịch sự sẽ bật lên.</li>
+  <li><strong>Hỏi chuyện cụ thể trong quá khứ, không hỏi tương lai.</strong> Bỏ "Bạn có dùng không?" và "Bạn có hay...". Mọi câu hỏi chính đều neo vào một sự việc trong 7 tới 30 ngày qua.</li>
+  <li><strong>Nói ít lại và nghe nhiều hơn.</strong> Giữ tỉ lệ nói dưới 30% (đẹp nhất 20%–25% bạn, 75%–80% họ). Sau khi họ dứt câu, đếm thầm 3 tới 5 giây vì chi tiết thật hay nằm ở suy nghĩ thứ hai.</li>
+</ol>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Tầng 1: Nhiễu</span><span class="lz-t">Lời khen và lời hứa tương lai</span><span class="lz-d">"Nhìn gọn đấy, ra mắt là mình dùng." Câu này không giúp gì cho thiết kế, hãy kéo ngay câu chuyện về tuần rồi.</span></div>
+<div class="lz-layer"><span class="lz-k">Tầng 2: Manh mối</span><span class="lz-t">Thói quen chung và gợi ý tính năng</span><span class="lz-d">"Thêm tóm tắt AI đi." Tự nó chưa đủ tin, hỏi lần gần nhất vấn đề đó xảy ra.</span></div>
+<div class="lz-layer"><span class="lz-k">Tầng 3: Bằng chứng</span><span class="lz-t">Hành động quá khứ, cách chữa cháy (workaround) và chi phí</span><span class="lz-d">"Thứ Ba tuần rồi mình lỡ lab 3 trong nhóm chat, cuộn 40 phút nên giờ dán note quanh laptop."</span></div>
+</div>
+<table>
+<thead><tr><th>Câu hỏi hỏng</th><th>Vì sao bị nói dối</th><th>Viết lại theo The Mom Test</th></tr></thead>
+<tbody>
+<tr><td>"Bạn thấy app deadline này hay không?"</td><td>Xin lời khen nên bạn bè luôn gật.</td><td>"Tuần rồi bạn theo dõi hạn nộp bằng cách nào?"</td></tr>
+<tr><td>"Nếu có công cụ đồng bộ hạn nộp, bạn sẽ dùng chứ?"</td><td>Hypothetical question (câu hỏi giả định) ép người nghe đoán tương lai.</td><td>"Kể mình nghe lần gần nhất bạn nộp trễ bài."</td></tr>
+<tr><td>"Bạn có ghét lục nhóm chat không?"</td><td>Leading question (câu hỏi dẫn dắt) ép người nghe đồng ý.</td><td>"Ba lần cập nhật bài tập gần nhất đến từ đâu?"</td></tr>
+<tr><td>"Bạn sẽ trả bao nhiêu mỗi tháng?"</td><td>Giá giả định dễ nói nhưng hiếm ai trả.</td><td>"Bạn từng tải hay trả tiền app nào cho việc này chưa?"</td></tr>
+<tr><td>"Mình nên thêm tính năng gì?"</td><td>Tạo ra danh sách ước mơ vô căn cứ.</td><td>"Cho mình xem tờ note hay trang tính hôm qua bạn mở."</td></tr>
+</tbody>
+</table>
+
+<h3>Soát bộ câu hỏi như soát code</h3>
+<p>Coi kịch bản như bài unit test: bài test luôn trả <code>true</code> thì vô ích. Lưu đoạn Node này thành <code>audit.mjs</code> để soát mảng chuỗi <code>script.json</code> (<code>["Câu 1", ...]</code>), bắt bẫy tương lai, xin khen và dẫn dắt:</p>
+<pre><code class="language-js">import fs from 'node:fs';
+const RULES = [
+  { name: 'future',     re: /\b(would you|will you|if we built|do you usually|what features? should)\b|sẽ dùng|nếu mình làm|sẽ trả|bạn có hay|bạn có thường|thêm tính năng gì/i },
+  { name: 'compliment', re: /\b(do you like|good idea|looks? clean|useful|how much would you pay)\b|hay không|nhìn gọn|hữu ích không/i },
+  { name: 'leading',    re: /\b(don't you hate|isn't it annoying|wouldn't it be better)\b|có ghét|có thấy phiền|có thấy bực/i },
+];
+const PAST_ANCHOR = /\b(last time|last week|walk me through|show me|what did you|how did you|where did|have you)\b|lần .*gần nhất|tuần rồi|kể mình nghe|cho mình xem|bằng cách nào|từng/i;
+
+const qs = JSON.parse(fs.readFileSync('script.json', 'utf8'));
+const traps = qs.flatMap((q) => RULES.filter((r) => r.re.test(q)).map((r) => r.name));
+const past = qs.filter((q) => PAST_ANCHOR.test(q)).length;
+console.log(`past-anchored: ${past}/${qs.length} | traps: ${traps.length} (${traps.join(', ') || 'none'})`);</code></pre>
+<p>Xét hai kịch bản 20 phút mẫu (xem Số đo cho người tò mò, số từ tự đặt để minh hoạ, không phải số đo thật). Ở kịch bản hỏng, người hỏi mải giới thiệu app nên nói 62% với 0 câu neo quá khứ. Kịch bản Mom Test đạt 5 trên 6 câu neo quá khứ, sạch bẫy, tỉ lệ nói chỉ 22% (nhường gần 4/5 buổi cho họ kể).</p>
+<p><strong>Thử làm sai xem sao:</strong> ghi <code>["Tuần rồi bạn theo dõi hạn nộp bằng cách nào?"]</code> vào <code>script.json</code> rồi chạy <code>node audit.mjs</code> để thấy <code>past-anchored: 1/1</code>, <code>0</code> bẫy. Đổi thành <code>["Nếu mình làm app nhắc hạn, bạn sẽ dùng chứ?"]</code> rồi chạy lại: còn <code>0/1</code> và bật 1 cờ <code>future</code>. Xem xong đổi lại.</p>
+
+<h3>Kịch bản phỏng vấn 20 phút dùng được ngay</h3>
+<p>Giữ các buổi đầu 20 phút để họ dễ nhận lời mà vẫn đào sâu được một lần vướng thật. Bắt đầu với khoảng 5 buổi trước khi tổng hợp ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop">bài 2.3</a>, rồi chạy trọn vòng 5 buổi ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-1-nghien-cuu">bài 12.1</a>.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">0–2 phút</span><span class="lz-t">Chào hỏi và xin phép</span><span class="lz-d">Nêu mục đích, nhắc không có đúng sai và xin phép trước khi ghi âm.</span></div>
+<div class="lz-step"><span class="lz-k">2–5 phút</span><span class="lz-t">Làm ấm bối cảnh</span><span class="lz-d">Hỏi 2 câu nhẹ về lịch tuần hoặc công cụ họ dùng.</span></div>
+<div class="lz-step"><span class="lz-k">5–15 phút</span><span class="lz-t">Đào sâu quá khứ</span><span class="lz-d">Lần theo 1–2 lần gần nhất, hỏi "Rồi sao?" và "Cho mình xem."</span></div>
+<div class="lz-step"><span class="lz-k">15–18 phút</span><span class="lz-t">Cách chữa cháy và chi phí</span><span class="lz-d">Hỏi họ đã thử gì, vướng đâu và tốn bao nhiêu công sức.</span></div>
+<div class="lz-step"><span class="lz-k">18–20 phút</span><span class="lz-t">Khép lại và xin giới thiệu</span><span class="lz-d">Hỏi "Mình quên hỏi gì không?" và "Ai khác làm cách khác bạn không?"</span></div>
+</div>
+<p>Câu xin phép ở phút đầu: <em>"Cảm ơn bạn dành 20 phút. Mình tìm hiểu cách sinh viên theo dõi bài tập, không có đúng sai. Mình xin ghi âm nhé? Chỉ mình nghe, ghi chú dùng P1, còn bản ghi âm xoá sau 14 ngày. Không tiện thì mình ghi tay."</em></p>
+<table>
+<thead><tr><th>Điều bạn cần biết</th><th>Cách làm phù hợp</th><th>Bài học</th></tr></thead>
+<tbody>
+<tr><td>Vì sao vấn đề xảy ra, cách chữa cháy, bối cảnh</td><td>Phỏng vấn người dùng 20 phút</td><td>Bài 2.1</td></tr>
+<tr><td>Người dùng thật sự bấm vào đâu mà không cần tự kể</td><td>Quan sát trực tiếp và analytics</td><td><a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-2-quan-sat">Bài 2.2</a></td></tr>
+<tr><td>Vấn đề đã biết phổ biến cỡ nào ở nhóm hơn 50 người</td><td>Khảo sát ngắn không dẫn dắt</td><td><a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-2-quan-sat">Bài 2.2</a></td></tr>
+<tr><td>Người dùng có làm xong tác vụ trên giao diện không</td><td>Usability test với 5 người</td><td><a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">Bài 10.1</a></td></tr>
+</tbody>
+</table>
+
+<h3>Xin phép ghi âm và ghi chép giữ sạch sự thật</h3>
+<p>Informed consent (đồng thuận có thông tin): xin phép trước khi ghi âm, nêu rõ ai nghe, mục đích và hạn xoá (14–30 ngày). Nếu họ từ chối thì ghi tay. Không đưa tên thật, mã sinh viên hay ảnh chat riêng lên GitHub mà ẩn danh thành <code>P1</code>, <code>P2</code>, <code>P3</code>.</p>
+<p>Tách dữ liệu gốc khỏi suy luận giống như cất ảnh chụp hiện trường và sổ ghi giả thuyết ở hai chỗ riêng, để khỏi lẫn lời họ với điều bạn đoán. Dọn ghi chú trong 15–30 phút sau cuộc gọi và gắn nhãn:</p>
+<ul>
+  <li><code>[FACT]</code> ghi sự việc quá khứ kiểm chứng được.</li>
+  <li><code>[QUOTE]</code> chép nguyên văn trong ngoặc kép.</li>
+  <li><code>[ARTIFACT]</code> ghi vật chứng họ cho xem như note, trang tính hay ảnh chat.</li>
+  <li><code>[OPINION]</code> đánh dấu ý thích hay dự đoán tương lai.</li>
+  <li><code>[INTERPRETATION]</code> tách suy luận của bạn khỏi dữ liệu thô.</li>
+</ul>
+<pre><code class="language-txt"># notes-p1.txt (đã ẩn danh, dọn sau cuộc gọi 10 phút)
+[FACT] Missed lab 3 deadline last Tuesday because it was buried in a Zalo group
+[ARTIFACT] Showed a yellow sticky note taped to laptop bezel with 4 due dates
+[QUOTE] "I installed two calendar apps last semester and uninstalled both after 3 days"
+[OPINION] "An AI study coach sounds cool"</code></pre>
+<p>Trong 5 buổi mẫu (xem Số đo cho người tò mò), riêng <code>P3</code> vượt mốc nói 30% vì người hỏi chiếm 47% số từ. Ba bạn khen trợ lý AI nhưng 0 bạn từng thử nên chưa làm vội. Còn 3 trên 5 bạn (<code>P1</code>, <code>P4</code>, <code>P5</code>) sót hạn nộp giữa cổng học tập online (LMS) và nhóm chat. Cách chữa cháy thủ công được chứng minh bởi 1 sự thật và 3 vật chứng. Bạn tổng hợp tiếp ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop">bài 2.3</a> và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-4-hanh-trinh">bài 2.4</a>.</p>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title">Trang mô phỏng: Phỏng vấn hỏng so với The Mom Test</span>
+    <span class="lc-sub">So tỉ lệ nói, soát câu hỏi và làm thử thách. <a href="/tai-lieu/uxui/uxui-2-1-phong-van.html?lang=vi">Mở mô phỏng</a></span>
+    <ol>
+      <li>Đổi qua lại giữa hai nút nạp mẫu để xem tỉ lệ nói vượt hay dưới mốc 30%.</li>
+      <li>Ở mẫu Mom Test, chọn phương án A tại giai đoạn đào sâu (5–15 phút) để xem dữ kiện giảm.</li>
+      <li>Thử câu hỏi của bạn trong Bộ soát câu hỏi và sửa để vượt 80 điểm với 0 bẫy.</li>
+      <li>Làm thử thách cuối trang với mục tiêu đúng từ 4 trên 5 tình huống.</li>
+    </ol>
+  </span>
+</div>
+
+<h3>Ba cái bẫy lập trình viên hay dính</h3>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 1: nhảy vào giới thiệu app khi họ ngập ngừng.</strong> Bạn khoe app bấm một nút là xong, đẩy tỉ lệ nói vượt 30% còn họ chỉ gật gù. Sửa: cấm mình nhắc ý tưởng 15 phút đầu, đếm thầm tới 4 rồi hỏi "Sau đó bạn làm gì?"</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 2: nghe gợi ý tính năng là mở ticket ngay.</strong> Họ bảo "Thêm xuất PDF đi" là bạn lao vào code, ghi chú toàn tên nút thay vì vấn đề. Sửa: hỏi "Lần gần nhất bạn muốn nút đó, bạn đang cố làm gì?"</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 3: chỉ phỏng vấn bạn thân ngành IT.</strong> Bạn cùng phòng vừa nể bạn, vừa chung thói quen VS Code nên ai cũng khen. Sửa: tìm ít nhất 3 trên 5 người ngoài nhóm bạn code thân.</p></div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (60 phút): chạy một buổi The Mom Test và tự kiểm ghi chú</strong></p>
+<p>Xong phần này, bạn có bộ câu hỏi sạch bẫy đã kiểm bằng Node và tệp ghi chú tách sự việc khỏi lời khen.</p>
+<ol>
+  <li>Chọn vấn đề thật (chia tiền trọ, hạn nộp), điền 6 câu hỏi mở vào mảng JSON <code>script.json</code>, không nhắc app.</li>
+  <li>Chạy <code>node audit.mjs</code> ở trên, sửa tới khi báo 0 bẫy và ít nhất 4 câu neo quá khứ.</li>
+  <li>Hẹn một người bạn trò chuyện 15–20 phút, xin phép trước; chỉ ghi âm khi họ đồng ý rõ, không thì ghi tay.</li>
+  <li>Trong 20 phút sau cuộc gọi, dọn <code>notes-p1.txt</code>, gắn nhãn từng dòng và xoá tên thật.</li>
+  <li>Ước lượng tỉ lệ nói (đếm từ, bấm giờ ghi âm hay số phút nói trên 20 phút) rồi đếm <code>[FACT]</code> theo từng nhận định.</li>
+</ol>
+<pre><code class="language-txt">// script.json — điền bộ câu hỏi mở bám quá khứ, không nhắc app
+[
+  "___",
+  "___",
+  "___",
+  "___",
+  "___",
+  "___"
+]
+
+// notes-p1.txt — ẩn danh người trả lời và gắn nhãn từng dòng
+# Mã người tham gia: ___
+[___] (sự việc đã xảy ra gần đây)
+[___] "(câu nói nguyên văn)"
+[___] (vật chứng họ cho xem)
+[___] (ý thích hoặc dự đoán)
+[___] (suy luận của bạn)</code></pre>
+<p><strong>Đạt khi:</strong> <code>node audit.mjs</code> báo <code>0</code> bẫy và ít nhất 4 câu neo quá khứ. Tỉ lệ nói dưới 30%. <code>notes-p1.txt</code> có ít nhất 3 <code>[FACT]</code> trong 30 ngày qua, 2 <code>[QUOTE]</code> nguyên văn và không có tên thật.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi bạn thân hỏi về app họ làm, kiểu câu nào khiến bạn khen cho vui thay vì kể chuyện tuần rồi? Dấu hiệu nào cho thấy một dòng là việc thật, không phải suy đoán?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Xếp câu hỏi theo mạch quá khứ: bối cảnh, lần vướng gần nhất, cách xử lý, vật chứng, thứ từng thử và giới thiệu người tiếp theo. Trong ghi chú, tách sự việc, câu nguyên văn, vật chứng, mong muốn, suy luận rồi đổi tên thật thành mã ngắn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ở <code>script.json</code>, mở 6 câu bằng <code>"Tuần rồi ... bằng cách nào?"</code>, <code>"Kể mình nghe lần gần nhất ..."</code>, <code>"Hôm đó bạn xử lý ... bằng cách nào?"</code>, <code>"Cho mình xem ..."</code>, <code>"Bạn từng thử ... chưa?"</code> và <code>"Còn ai khác ... không?"</code>, tránh <code>sẽ dùng</code>, <code>hay không</code>, <code>có ghét</code>. Tỉ lệ nói bằng từ bạn nói chia tổng từ. Ở <code>notes-p1.txt</code>, dùng <code>P1</code> và 5 nhãn <code>[FACT]</code>, <code>[QUOTE]</code>, <code>[ARTIFACT]</code>, <code>[OPINION]</code>, <code>[INTERPRETATION]</code> (ít nhất 3 <code>[FACT]</code> trong 30 ngày qua, 2 <code>[QUOTE]</code> nguyên văn).</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-txt">// script.json (chủ đề chia tiền trọ — node audit.mjs báo past-anchored: 5/6 | traps: 0)
+[
+  "Tuần rồi phòng bạn theo dõi tiền điện nước bằng cách nào?",
+  "Kể mình nghe lần gần nhất phòng bạn bị lệch tiền hoặc thu trễ.",
+  "Hôm đó bạn xử lý khoản lệch đó bằng cách nào?",
+  "Cho mình xem bảng tính hoặc đoạn chat chốt tiền tháng trước.",
+  "Bạn từng thử app chia tiền nào trong học kỳ này chưa?",
+  "Còn phòng nào bên cạnh có cách chia khác phòng bạn không?"
+]
+
+// notes-p1.txt (đã ẩn danh, dọn sau 15 phút | tỉ lệ bạn nói: 110 / 550 từ = 20%)
+# Mã người tham gia: P1
+[FACT] Cách đây 12 ngày quên cộng hoá đơn mạng 180.000 đồng vào tổng phòng và tự ứng tiền trước
+[FACT] Tối Chủ nhật tuần rồi lướt nhóm chat phòng suốt 30 phút để tìm lại ảnh hoá đơn điện
+[FACT] Hai tuần trước cài một app chia tiền rồi gỡ sau 4 ngày vì bạn cùng phòng không tạo tài khoản
+[ARTIFACT] Cho xem ghi chú điện thoại liệt kê 4 khoản chi kèm dấu tick người đã đóng
+[QUOTE] "Mình ngại nhắc tiền từng bạn nên toàn tự ứng trước cho xong."
+[QUOTE] "Bảo cả phòng tạo tài khoản mới thì không ai chịu mở đâu."
+[OPINION] "Có app tự chia theo từng hoá đơn nghe cũng tiện."
+[INTERPRETATION] Rào cản bắt cả phòng đăng ký tài khoản khiến app chia tiền bị bỏ sớm hơn lỗi tính nhầm.
+
+// Đếm [FACT] theo nhận định:
+// - Sót hoặc khó tìm hoá đơn: 2 [FACT]
+// - Bạn cùng phòng bỏ app cần tạo tài khoản: 1 [FACT]
+// - Muốn app tự chia hoá đơn: 0 [FACT], 1 [OPINION] (chưa làm vội)</code></pre><p>Khi chạy <code>node audit.mjs</code>, bộ mẫu đạt 5/6 câu neo quá khứ và 0 bẫy. Tỉ lệ nói là 20%. Ghi chú không có tên thật, có 3 <code>[FACT]</code> trong 30 ngày qua và 2 <code>[QUOTE]</code> nguyên văn.</p></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Kết quả <code>chay/1-audit-script-vi.mjs</code>:</p>
+<div class="out">Kịch bản hỏng      20 phút | câu neo quá khứ: 0/6 | bẫy: 6 (tương lai: 3, xin khen: 2, dẫn dắt: 1) | tỉ lệ bạn nói: 62% | chưa đạt
+Kịch bản Mom Test  20 phút | câu neo quá khứ: 5/6 | bẫy: 0 (tương lai: 0, xin khen: 0, dẫn dắt: 0) | tỉ lệ bạn nói: 22% | đạt</div>
+<p>Kết quả <code>chay/2-score-notes-vi.mjs</code>:</p>
+<div class="out">Số buổi: 5 | buổi nói quá 30%: P3 (47%)
+Số dòng theo nhãn: [FACT] 5, [QUOTE] 4, [ARTIFACT] 3, [OPINION] 4, [INTERPRETATION] 2
+Nhận định: mất hạn nộp giữa nhóm chat và LMS              | sự thật: 3, vật chứng: 0, ý kiến: 0 | kết luận: đã kiểm chứng
+Nhận định: chữa cháy thủ công (giấy note, tự nhắn, sheet) | sự thật: 1, vật chứng: 3, ý kiến: 0 | kết luận: đã kiểm chứng
+Nhận định: muốn trợ lý AI hoặc tóm tắt bài                | sự thật: 0, vật chứng: 0, ý kiến: 3 | kết luận: mới là ý kiến (chưa làm vội)</div>
+</details>
+
+<h3>Đi làm gặp câu này: PM, designer và người phỏng vấn hay hỏi</h3>
+<ul>
+  <li><strong>"Sao không hỏi thẳng họ có cần tính năng này không?"</strong> Câu giả định kéo ra cái gật đầu xã giao, còn cách chữa cháy quá khứ mới chứng minh nỗi đau thật.</li>
+  <li><strong>"Hai ngày nữa lên kế hoạch sprint rồi, phỏng vấn có chậm không?"</strong> 3–5 buổi 20 phút tốn 2–4 tiếng gồm cả dọn ghi chú, rẻ hơn hai sprint làm sai hướng.</li>
+  <li><strong>"Khách bảo thêm tính năng X, làm luôn nhé?"</strong> Ghi lại như manh mối, hỏi lần gần nhất họ kẹt ở đâu và xem người khác có gặp cùng nguyên nhân không.</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng ở chỗ làm:</strong> "Before we scope this feature, could we run three 20-minute calls on how users handled this workflow last week instead of asking whether they would use our mock-up?"</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">user interview</span><span class="v">phỏng vấn người dùng: trò chuyện 1-1 tìm hiểu thói quen và điểm vướng quá khứ.</span></div>
+  <div class="kv"><span class="k">The Mom Test</span><span class="v">quy tắc của Rob Fitzpatrick: hỏi chuyện quá khứ để lời khen không làm lệch dữ liệu.</span></div>
+  <div class="kv"><span class="k">leading question</span><span class="v">câu hỏi dẫn dắt: câu hỏi đẩy người nghe trả lời theo ý bạn.</span></div>
+  <div class="kv"><span class="k">hypothetical question</span><span class="v">câu hỏi giả định: dạng "bạn có dùng không" chỉ thu về dự đoán thiếu tin cậy.</span></div>
+  <div class="kv"><span class="k">workaround</span><span class="v">cách chữa cháy thủ công (giấy note, tự nhắn tin, trang tính) chứng minh vấn đề thật.</span></div>
+  <div class="kv"><span class="k">informed consent</span><span class="v">đồng thuận có thông tin: xin phép trước khi ghi âm, nêu ai nghe, mục đích và hạn xoá.</span></div>
+  <div class="kv"><span class="k">talk-to-listen ratio</span><span class="v">tỉ lệ nói và nghe: giữ phần nói của bạn dưới 30%.</span></div>
+  <div class="kv"><span class="k">raw quote vs interpretation</span><span class="v">trích dẫn gốc và suy đoán: tách câu nguyên văn và sự thật khỏi phỏng đoán.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Bỏ câu "Bạn có dùng không?" vì bạn bè sẽ gật đầu rồi không đăng nhập.</li>
+  <li>The Mom Test: không giới thiệu app trong 15 phút đầu, giữ tỉ lệ nói dưới 30% và hỏi chuyện 7–30 ngày qua.</li>
+  <li>Buổi 20 phút gồm 5 nhịp: xin phép, làm ấm, đào sâu quá khứ, chữa cháy và khép lại.</li>
+  <li>Xin phép trước khi ghi âm, hẹn xoá sau 14–30 ngày và ẩn danh thành <code>P1</code>, <code>P2</code>, <code>P3</code>.</li>
+  <li>Dọn ghi chú trong 15–30 phút sau cuộc gọi và gắn 5 nhãn để tách sự thật khỏi ý kiến.</li>
+</ul>
+<a class="link-card" href="https://www.momtestbook.com/" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">The Mom Test (momtestbook.com)</span><span class="lc-sub">Trang của Rob Fitzpatrick về phỏng vấn không bị nói dối</span></span>
+</a>
+<a class="link-card" href="https://www.nngroup.com/" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Nielsen Norman Group (nngroup.com)</span><span class="lc-sub">Tài liệu về phỏng vấn người dùng và nghiên cứu định tính</span></span>
+</a>
+<a class="link-card" href="https://www.gov.uk/" target="_blank" rel="noopener">
+  <span class="lc-ico">📙</span>
+  <span class="lc-body"><span class="lc-title">GOV.UK Service Manual (gov.uk)</span><span class="lc-sub">Chuẩn xin phép ghi âm, ghi chép và quyền riêng tư</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-2-quan-sat" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 2.2: Quan sát, khảo sát và analytics</span><span class="lc-sub">Xem hành vi thật và số liệu sử dụng</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-2-3-tong-hop" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 2.3: Affinity map, persona và JTBD</span><span class="lc-sub">Biến ghi chú thành mẫu vấn đề rõ ràng</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 10.1: Tổ chức usability test với năm người</span><span class="lc-sub">Xem người dùng làm tác vụ trên giao diện</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hộp việc hôm nay (bản nhiều lỗi chuyển động)</title>
+<style>
+:root {
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --surface-soft: #f9f8f4;
+  --ink: #1b221f;
+  --muted: #525d58;
+  --line: #dfddd4;
+  --accent: #14634e;
+  --accent-soft: #e3f1ec;
+  --accent-ink: #ffffff;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.5 var(--font);
+  padding: 20px 16px 32px;
+}
+
+@keyframes bob-tag {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.7); opacity: 0.3; }
+}
+@keyframes pulse-cta {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+  50% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+}
+
+.desk {
+  max-width: 1040px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+}
+.desk-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.desk-title { margin: 0 0 4px; font-size: 23px; font-weight: 680; }
+.desk-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.status-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.status-pill { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-weight: 500; }
+/* Flaw 1: Status dot pulses and badge bobs endlessly */
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+.new-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  animation: bob-tag 1.5s ease-in-out infinite;
+}
+
+.desk-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.tool-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 14px/1 var(--font);
+  cursor: pointer;
+}
+/* Flaw 6: Reduced-motion button toggles state, yet no @media (prefers-reduced-motion: reduce) exists */
+.tool-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+/* Flaw 2: High-frequency filter tabs bounce slowly (480ms) and jump up */
+.tab-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font: 500 14px/1 var(--font);
+  cursor: pointer;
+  transition: all 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tab-btn[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  transform: translateY(-5px);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 20px;
+  align-items: start;
+}
+.task-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+/* Flaw 4: Rows jump up with a heavy shadow on every hover */
+.task-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  transition: all 420ms ease;
+}
+.task-row:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(15, 23, 20, 0.2);
+}
+.task-row.is-selected { border-color: var(--accent); background: #f2f7f5; }
+.task-row.is-hidden { display: none; }
+
+.check-wrap { display: grid; place-items: center; width: 44px; height: 44px; }
+/* Flaw 3: 100x-a-day checkbox spins 180deg and scales slowly */
+.check-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1.5px solid var(--muted);
+  background: var(--surface);
+  color: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.check-btn[aria-checked="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  transform: rotate(180deg) scale(1.18);
+}
+.check-btn svg { width: 14px; height: 14px; display: block; }
+
+.task-body { min-width: 0; text-align: left; border: 0; background: none; color: inherit; font: inherit; padding: 4px 2px; cursor: pointer; }
+.task-name { display: block; font-weight: 550; line-height: 1.35; }
+.task-row.is-done .task-name { color: var(--muted); text-decoration: line-through; }
+.task-sub { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.open-btn { min-height: 36px; padding: 0 10px; border-radius: 8px; border: 0; background: transparent; color: var(--accent); font: 600 13px/1 var(--font); cursor: pointer; }
+
+/* Flaw 5: Detail panel travels 120px with scale zoom and 680ms overshoot */
+.detail-panel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  padding: 18px;
+  opacity: 0;
+  transform: translateX(120px) scale(0.82);
+  transition: transform 680ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 680ms ease;
+}
+.detail-panel.is-open { opacity: 1; transform: translateX(0) scale(1); }
+.detail-kicker { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.detail-title { margin: 0 0 12px; font-size: 17px; line-height: 1.35; font-weight: 650; }
+.detail-note { margin: 0 0 14px; font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.detail-facts { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13.5px; color: var(--muted); }
+.detail-facts strong { color: var(--ink); }
+.detail-actions { display: flex; gap: 8px; }
+
+/* Flaw 7: Primary CTA button pulses nonstop with low-contrast bright green */
+.primary-btn {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: #22c55e;
+  color: #ffffff;
+  font: 600 14px/1 var(--font);
+  cursor: pointer;
+  animation: pulse-cta 1.6s ease-in-out infinite;
+}
+.ghost-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 14px/1 var(--font);
+  cursor: pointer;
+}
+
+@media (max-width: 860px) { .board { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="desk" id="desk">
+  <header class="desk-head">
+    <div>
+      <h1 class="desk-title">Hộp việc hôm nay</h1>
+      <div class="desk-meta">
+        <span>Tiệm Sách Cỏ Mây</span>
+        <span aria-hidden="true">·</span>
+        <span id="progress-text">2 trên 5 việc xong (40%)</span>
+        <span class="status-badges" data-loi="1">
+          <span class="status-pill"><span class="live-dot" aria-hidden="true"></span>Đang nhận đơn</span>
+          <span class="new-tag" id="new-tag">3 việc chờ</span>
+        </span>
+      </div>
+    </div>
+    <div class="desk-tools">
+      <button class="tool-btn" type="button" id="btn-replay">Chạy lại</button>
+      <button class="tool-btn" type="button" id="btn-reduce" aria-pressed="false" data-loi="6">Giảm động</button>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Lọc công việc" data-loi="2">
+    <button class="tab-btn" type="button" role="tab" data-filter="all" aria-selected="true">Tất cả (5)</button>
+    <button class="tab-btn" type="button" role="tab" data-filter="todo" aria-selected="false">Chờ xử lý (3)</button>
+    <button class="tab-btn" type="button" role="tab" data-filter="done" aria-selected="false">Đã xong (2)</button>
+  </div>
+
+  <section class="board">
+    <ul class="task-list" id="task-list">
+      <li class="task-row is-selected" data-id="0" data-done="false">
+        <span class="check-wrap"><button class="check-btn" type="button" role="checkbox" aria-checked="false" aria-label="Đánh dấu xong đơn 418" data-loi="3"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button></span>
+        <button class="task-body" type="button"><span class="task-name">Xác nhận đơn đặt trước cuốn "Gió mùa qua phố cũ"</span><span class="task-sub">Đơn #418 · Hẹn giao 14:00</span></button>
+        <button class="open-btn" type="button">Xem</button>
+      </li>
+      <li class="task-row" data-id="1" data-done="false" data-loi="4">
+        <span class="check-wrap"><button class="check-btn" type="button" role="checkbox" aria-checked="false" aria-label="Đánh dấu xong biên nhận Minh Khuê"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button></span>
+        <button class="task-body" type="button"><span class="task-name">Gửi biên nhận cho chị Minh Khuê (3 cuốn)</span><span class="task-sub">Đơn #415 · Đã chuyển khoản</span></button>
+        <button class="open-btn" type="button">Xem</button>
+      </li>
+      <li class="task-row" data-id="2" data-done="false">
+        <span class="check-wrap"><button class="check-btn" type="button" role="checkbox" aria-checked="false" aria-label="Đánh dấu xong kiểm kho bản in lần hai"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button></span>
+        <button class="task-body" type="button"><span class="task-name">Kiểm lại số lượng bản in lần hai ở kệ văn học</span><span class="task-sub">Kho nội bộ · Trước 17:00</span></button>
+        <button class="open-btn" type="button">Xem</button>
+      </li>
+      <li class="task-row is-done" data-id="3" data-done="true">
+        <span class="check-wrap"><button class="check-btn" type="button" role="checkbox" aria-checked="true" aria-label="Đánh dấu xong tin nhắn bọc sách"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button></span>
+        <button class="task-body" type="button"><span class="task-name">Trả lời tin nhắn hỏi phí bọc sách giấy kraft</span><span class="task-sub">Khách mới · 09:20</span></button>
+        <button class="open-btn" type="button">Xem</button>
+      </li>
+      <li class="task-row is-done" data-id="4" data-done="true">
+        <span class="check-wrap"><button class="check-btn" type="button" role="checkbox" aria-checked="true" aria-label="Đánh dấu xong cập nhật giờ mở cửa"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button></span>
+        <button class="task-body" type="button"><span class="task-name">Cập nhật giờ mở cửa ngày thứ Bảy trên bảng tin</span><span class="task-sub">Thông báo · 08:45</span></button>
+        <button class="open-btn" type="button">Xem</button>
+      </li>
+    </ul>
+
+    <aside class="detail-panel is-open" id="detail-panel" data-loi="5">
+      <p class="detail-kicker" id="detail-kicker">Đơn #418 · Chờ xử lý</p>
+      <h2 class="detail-title" id="detail-title">Xác nhận đơn đặt trước cuốn "Gió mùa qua phố cũ"</h2>
+      <p class="detail-note" id="detail-note">Khách nhờ gói bằng giấy nâu, kẹp thêm tấm thiệp nhỏ ghi lời chúc sinh nhật.</p>
+      <ul class="detail-facts" id="detail-facts">
+        <li><strong>Người nhận:</strong> Trần Gia Huy</li>
+        <li><strong>Khung giờ:</strong> 14:00 đến 15:30 hôm nay</li>
+        <li><strong>Ghi chú:</strong> Đã cọc trước tại quầy</li>
+      </ul>
+      <div class="detail-actions">
+        <button class="primary-btn" type="button" id="detail-toggle-done" data-loi="7">Đánh dấu xong</button>
+        <button class="ghost-btn" type="button" id="detail-reopen">Mở lại khung</button>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<script>
+(() => {
+  const ITEMS = [
+    { kicker: 'Đơn #418', title: 'Xác nhận đơn đặt trước cuốn "Gió mùa qua phố cũ"', note: 'Khách nhờ gói bằng giấy nâu, kẹp thêm tấm thiệp nhỏ ghi lời chúc sinh nhật.', person: 'Trần Gia Huy', window: '14:00 đến 15:30 hôm nay', pay: 'Đã cọc trước tại quầy' },
+    { kicker: 'Đơn #415', title: 'Gửi biên nhận cho chị Minh Khuê (3 cuốn)', note: 'Gửi bản PDF biên nhận qua thư điện tử và ghi rõ mã đơn trên phong bì.', person: 'Lê Minh Khuê', window: 'Trước 16:00 hôm nay', pay: 'Đã chuyển khoản đủ' },
+    { kicker: 'Kho nội bộ', title: 'Kiểm lại số lượng bản in lần hai ở kệ văn học', note: 'Đếm lại kệ B2 và B3, ghi số cuốn còn nguyên bọc để đặt in thêm nếu dưới 10 cuốn.', person: 'Phạm Quốc Khánh', window: 'Trước 17:00 hôm nay', pay: 'Việc nội bộ' },
+    { kicker: 'Khách mới', title: 'Trả lời tin nhắn hỏi phí bọc sách giấy kraft', note: 'Tiệm bọc miễn phí với đơn từ hai cuốn trở lên, khách đã nhận trả lời lúc 09:20.', person: 'Nguyễn Thảo Vy', window: 'Đã phản hồi', pay: 'Chưa phát sinh đơn' },
+    { kicker: 'Thông báo', title: 'Cập nhật giờ mở cửa ngày thứ Bảy trên bảng tin', note: 'Thứ Bảy tuần này tiệm mở từ 08:30 đến 21:00 để chuẩn bị buổi trò chuyện sách.', person: 'Nhóm trực quầy', window: 'Đã đăng 08:45', pay: 'Việc nội bộ' }
+  ];
+  const list = document.getElementById('task-list');
+  const panel = document.getElementById('detail-panel');
+  let selectedId = 0;
+  let currentFilter = 'all';
+  let panelTimer = null;
+
+  function syncCounts() {
+    const rows = [...list.querySelectorAll('.task-row')];
+    const doneCount = rows.filter((r) => r.dataset.done === 'true').length;
+    const todoCount = rows.length - doneCount;
+    const pct = Math.round((doneCount / rows.length) * 100);
+    document.getElementById('progress-text').textContent = `${doneCount} trên ${rows.length} việc xong (${pct}%)`;
+    document.getElementById('new-tag').textContent = `${todoCount} việc chờ`;
+    rows.forEach((r) => {
+      const done = r.dataset.done === 'true';
+      r.classList.toggle('is-hidden', (currentFilter === 'todo' && done) || (currentFilter === 'done' && !done));
+    });
+  }
+
+  function renderDetail(id) {
+    selectedId = id;
+    const item = ITEMS[id];
+    list.querySelectorAll('.task-row').forEach((r) => r.classList.toggle('is-selected', Number(r.dataset.id) === id));
+    clearTimeout(panelTimer);
+    panel.style.transition = 'none';
+    panel.classList.remove('is-open');
+    document.getElementById('detail-kicker').textContent = item.kicker;
+    document.getElementById('detail-title').textContent = item.title;
+    document.getElementById('detail-note').textContent = item.note;
+    document.getElementById('detail-facts').innerHTML =
+      `<li><strong>Người nhận:</strong> ${item.person}</li>` +
+      `<li><strong>Khung giờ:</strong> ${item.window}</li>` +
+      `<li><strong>Ghi chú:</strong> ${item.pay}</li>`;
+    void panel.offsetWidth;
+    panel.style.transition = '';
+    void panel.offsetWidth;
+    panelTimer = setTimeout(() => panel.classList.add('is-open'), 20);
+  }
+
+  function toggleDone(id) {
+    const row = list.querySelector(`.task-row[data-id="${id}"]`);
+    if (!row) return;
+    const next = row.dataset.done !== 'true';
+    row.dataset.done = String(next);
+    row.classList.toggle('is-done', next);
+    row.querySelector('.check-btn').setAttribute('aria-checked', String(next));
+    syncCounts();
+  }
+
+  list.addEventListener('click', (e) => {
+    const row = e.target.closest('.task-row');
+    if (!row) return;
+    const id = Number(row.dataset.id);
+    if (e.target.closest('.check-btn')) { toggleDone(id); return; }
+    renderDetail(id);
+  });
+
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentFilter = btn.dataset.filter;
+      document.querySelectorAll('.tab-btn').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      syncCounts();
+    });
+  });
+
+  document.getElementById('detail-toggle-done').addEventListener('click', () => toggleDone(selectedId));
+  document.getElementById('detail-reopen').addEventListener('click', () => renderDetail(selectedId));
+  document.getElementById('btn-replay').addEventListener('click', () => renderDetail((selectedId + 1) % 3));
+  document.getElementById('btn-reduce').addEventListener('click', (e) => {
+    const next = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(next));
+  });
+})();
+</script>
+</body>
+</html>

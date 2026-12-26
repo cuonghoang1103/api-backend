@@ -1,0 +1,225 @@
+<span class="eyebrow">Chương 9 · Bài 9.2</span>
+<h2>Thông báo lỗi, xác nhận và trạng thái rỗng</h2>
+<p class="lead">Học xong bài này, bạn sẽ viết câu lỗi thành hướng dẫn sửa gọn, chọn mức xác nhận theo rủi ro và dựng trạng thái rỗng rõ bước tiếp. Người dùng đánh giá app lúc thanh toán hỏng, lỡ xoá hoặc ra 0 kết quả.</p>
+
+<h3>Một màn hình thanh toán khiến người dùng bỏ đi</h3>
+<p>Hình dung form trong đồ án sinh viên. Khách điền bốn ô rồi bấm <strong>Thanh toán 1.190.000 đ</strong>. Hai giây sau, <code>Error 422: Invalid input</code> hiện đầu trang và bốn ô bị xoá trắng. Chạm nhầm thùng rác là ghi chú mất luôn không Hoàn tác, còn <strong>Đăng xuất</strong> lại bật <em>"Bạn có chắc không? [Huỷ] [OK]"</em>. Tìm sai chữ thì ra <code>No data</code>. Bài <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-1-ux-writing">9.1</a> nói về giọng văn UX, bài này xử lý ba tình huống đó.</p>
+
+<h3>1. Thông báo lỗi: chuyện gì xảy ra, không đổ lỗi, làm gì tiếp</h3>
+<p>Như giao dịch viên ngân hàng khi bạn sót dòng trên phiếu nộp tiền: họ không hét mã rồi xé phiếu, mà giữ tờ giấy, chỉ dưới ô thiếu và nói cần điền gì. Nguyên tắc số 9 của Nielsen (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-2-heuristics">Bài 1.2</a>) yêu cầu câu lỗi dùng lời thường, gọi đúng vấn đề và chỉ cách sửa.</p>
+<p>Bám ba phần: nêu <strong>chuyện gì xảy ra</strong> bỏ mã HTTP (<code>422</code>, <code>500</code>), nói <strong>vì sao</strong> khi giúp sửa, và đưa <strong>một bước tiếp</strong>. Giữ mỗi câu lỗi trong một đến hai câu ngắn, tối đa 20 từ và <strong>75 ký tự</strong> tổng cộng. Bỏ cụm đổ lỗi hay mơ hồ như <em>"bạn quên nhập"</em> hay <em>"dữ liệu không hợp lệ"</em>.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Lỗi phát sinh</span><span class="lz-d">Giữ chữ vừa gõ.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Lời thường</span><span class="lz-d">Bỏ mã <code>ERR_422</code>.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Đặt đúng chỗ</span><span class="lz-d">Dưới ô 4 đến 8 px, có nhãn chữ.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Chỉ cách sửa</span><span class="lz-d">Quy tắc, ví dụ hoặc Thử lại.</span></div>
+</div>
+<table>
+<thead><tr><th>Tình huống</th><th>Trước (đổ lỗi / mơ hồ)</th><th>Sau (trung tính + bước tiếp)</th></tr></thead>
+<tbody>
+<tr><td>Thiếu @ email</td><td><code>Error 422: Invalid input.</code></td><td>Nhập email có dấu @, ví dụ ten@example.com.</td></tr>
+<tr><td>Mật khẩu ngắn</td><td>Bạn đã nhập mật khẩu không hợp lệ.</td><td>Mật khẩu cần ít nhất 8 ký tự. Thêm 3 ký tự nữa.</td></tr>
+<tr><td>Ảnh quá nặng</td><td><code>ERR_UPLOAD_413: File upload exception.</code></td><td>Ảnh này nặng 12 MB. Chọn JPG hoặc PNG dưới 5 MB.</td></tr>
+</tbody>
+</table>
+<p>WCAG 2.2 mục 1.4.3 đòi tương phản AA từ <strong>4,5:1 trở lên</strong> cho chữ thường, còn từ <strong>3:1 trở lên</strong> cho chữ lớn (24 px thường hoặc 18,66 px đậm). Trên trắng <code>#ffffff</code>, <code>#ef4444</code> chỉ đạt <strong>3,76:1</strong> (trượt AA), còn <code>#b42318</code> đạt <strong>6,57:1</strong>. Trên tối <code>#1c2225</code>, <code>#b42318</code> còn <strong>2,45:1</strong> nên dùng <code>#f2a08a</code> (<strong>7,79:1</strong>).</p>
+<p>Đừng chỉ dùng màu đỏ (mục 1.4.1). Thêm nhãn chữ, bật <code>aria-invalid</code> và nối <code>aria-describedby</code> vào câu lỗi (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">7.2</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-3-ban-phim-screen-reader">7.3</a>, <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form">9.3</a>).</p>
+<pre><code class="language-html">&lt;!-- TRƯỚC --&gt;
+&lt;input class="bad-in" type="email" value="an.nguyen"&gt;&lt;p class="bad-err"&gt;Invalid input&lt;/p&gt;
+&lt;!-- SAU --&gt;
+&lt;label for="email"&gt;Email công việc&lt;/label&gt;
+&lt;input id="email" class="in" type="email" value="an.nguyen" aria-invalid="true" aria-describedby="email-err"&gt;
+&lt;p id="email-err" class="err" role="alert"&gt;&lt;strong&gt;Lỗi:&lt;/strong&gt; Nhập email có dấu @, ví dụ ten@example.com.&lt;/p&gt;
+/* CSS */
+.bad-err{color:#ef4444;font-size:13px}
+.in{border:2px solid #b42318;min-height:44px;padding:0 12px}
+.err{color:#b42318;font-size:14px;line-height:1.5;margin:6px 0 0;max-width:65ch}</code></pre>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: xoá ô vừa gõ hoặc hiện lỗi trong toast 3 giây (thông báo tự tắt).</strong> Làm trắng form hay tắt sớm buộc người dùng đoán lại. Giữ chữ đã gõ và để lỗi nội tuyến tới khi sửa xong (<a href="/courses/web-foundations/learn?lessonSlug=wf-15-2-error-handling">Web Foundations 15.2</a>, <a href="/courses/react/learn?lessonSlug=rx-3-3-loi">React 3.3</a>).</p></div>
+
+<h3>2. Xác nhận hành động nguy hiểm: chọn mức cản theo rủi ro, không theo thói quen</h3>
+<p>Xe hễ mở hộc đồ là réo chuông khiến tài xế tắt theo phản xạ và bỏ lỡ cảnh báo động cơ quá nhiệt. Hiện <em>"Bạn có chắc không? [Huỷ] [OK]"</em> trước mọi nút xoá cũng gây <strong>habituation (chai lì cảnh báo)</strong>.</p>
+<p>Chọn mức cản theo hai câu hỏi: <strong>hoàn tác được không</strong> và <strong>phạm vi ảnh hưởng (blast radius) tới đâu</strong>. Việc hoàn tác được như ném giấy vào sọt rác: làm ngay kèm <strong>Hoàn tác</strong> <strong>5 đến 8 giây</strong> (dừng khi di chuột/focus), không bật modal (hộp thoại chặn trang). Việc xoá vĩnh viễn, như đưa giấy vào máy huỷ, mới cần modal động từ cụ thể thay <em>Huỷ / OK</em>, còn xoá tài nguyên dùng chung phải bắt gõ lại tên.</p>
+<table>
+<thead><tr><th>Hành động</th><th>Hoàn tác?</th><th>Mẫu nên dùng</th><th>Cặp nút</th><th>An toàn bàn phím</th></tr></thead>
+<tbody>
+<tr><td>Lưu trữ 1 ghi chú</td><td>Có (Thùng rác)</td><td>Làm ngay + Hoàn tác (5 đến 8 s)</td><td>Hoàn tác (từ 44 px)</td><td>Giữ focus danh sách, <code>aria-live="polite"</code></td></tr>
+<tr><td>Thu hồi khoá API</td><td>Không</td><td>Modal gọi tên</td><td>Giữ khoá / Thu hồi khoá</td><td>Focus Giữ khoá trước, Escape đóng</td></tr>
+<tr><td>Xoá workspace</td><td>Không (14 người)</td><td>Modal gõ lại tên</td><td>Giữ workspace / Xoá workspace</td><td>Khoá nút xoá tới khi khớp tên</td></tr>
+</tbody>
+</table>
+<pre><code class="language-html">&lt;!-- TRƯỚC --&gt;
+&lt;dialog&gt;&lt;h3&gt;Xác nhận&lt;/h3&gt;&lt;p&gt;Bạn có chắc không?&lt;/p&gt;&lt;button&gt;Huỷ&lt;/button&gt;&lt;button autofocus&gt;OK&lt;/button&gt;&lt;/dialog&gt;
+&lt;!-- SAU --&gt;
+&lt;button id="open-btn"&gt;Thu hồi&lt;/button&gt; &lt;span id="key-st"&gt;Đang chạy&lt;/span&gt;
+&lt;dialog id="revoke-dlg" aria-labelledby="t" aria-describedby="d"&gt;
+&lt;h3 id="t"&gt;Thu hồi khoá API "prod-checkout"?&lt;/h3&gt;
+&lt;p id="d"&gt;Ứng dụng dùng khoá này sẽ mất quyền ngay. Không thể hoàn tác.&lt;/p&gt;
+&lt;form method="dialog" class="dlg-act"&gt;
+&lt;button value="cancel" autofocus&gt;Giữ khoá&lt;/button&gt;
+&lt;button value="revoke" class="btn-danger"&gt;Thu hồi khoá&lt;/button&gt;
+&lt;/form&gt;&lt;/dialog&gt;
+/* JS: gọi showModal() để Escape đóng được và giữ focus trong hộp thoại */
+const $=id=&gt;document.getElementById(id),dlg=$('revoke-dlg'),openBtn=$('open-btn');
+const revokeKey=()=&gt;{$('key-st').textContent='Đã thu hồi';};
+openBtn.addEventListener('click',()=&gt;{dlg.returnValue='';dlg.showModal();});
+dlg.addEventListener('close',()=&gt;{if(dlg.returnValue==='revoke')revokeKey();});
+/* CSS */
+.dlg-act{display:flex;gap:12px;justify-content:flex-end;margin-top:20px}
+.dlg-act button{min-height:44px;padding:0 16px;border-radius:8px}
+.btn-danger{background:#b42318;color:#fff;border:0}</code></pre>
+<p><strong>Thử làm sai xem sao:</strong> trên đoạn mã này (hoặc bài làm mẫu cuối bài), chuyển <code>autofocus</code> sang <code>Thu hồi khoá</code>, mở hộp thoại rồi bấm <strong>Enter</strong>. Hộp thoại đóng với <code>returnValue</code> là <code>"revoke"</code>, gọi <code>revokeKey()</code> và đổi <em>"Đang chạy"</em> thành <em>"Đã thu hồi"</em>. Xong, trả <code>autofocus</code> về <code>Giữ khoá</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đặt "Huỷ" cạnh "Huỷ gói Pro".</strong> Hai nút cùng chữ "Huỷ" buộc người dùng đoán nút đóng. Đặt nút thoát theo trạng thái giữ nguyên: <strong>Giữ gói Pro</strong> và <strong>Huỷ gói</strong>.</p></div>
+
+<h3>3. Trạng thái rỗng: biến ngõ cụt thành điểm bắt đầu</h3>
+<p>Kệ trống kể bốn chuyện: tiệm mới mở, hết cỡ bạn tìm, kệ giao hàng đã xong đơn, hoặc xe giao hỏng. Bài <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">3.3</a> nêu năm trạng thái và <a href="/courses/react/learn?lessonSlug=rx-6-4-loi-api">React 6.4</a> chỉ cách nối dữ liệu. Tách <strong>bốn lý do</strong> có 0 mục thay vì hiện <code>No data</code>.</p>
+<table>
+<thead><tr><th>Loại rỗng</th><th>Cần nói gì</th><th>Hành động tiếp theo</th></tr></thead>
+<tbody>
+<tr><td>Lần đầu dùng</td><td>Một câu nêu mục này dùng làm gì</td><td>1 nút chính (<strong>Tạo hoá đơn đầu tiên</strong>)</td></tr>
+<tr><td>Đang lọc / tìm</td><td>Nhắc từ khoá hoặc số bộ lọc đang bật</td><td>1 nút gỡ nhanh (<strong>Gỡ 2 bộ lọc</strong>)</td></tr>
+<tr><td>Đã làm hết</td><td>Báo nhẹ nhàng ("Bạn đã xem hết")</td><td>Không bắt buộc nút chính</td></tr>
+<tr><td>Lỗi API</td><td>Nói chưa tải được và dữ liệu an toàn</td><td>Nút <strong>Thử lại</strong></td></tr>
+</tbody>
+</table>
+<p>Giữ khối rỗng trong <strong>38 đến 45 ch</strong> (320 đến 420 px), tiêu đề 3 đến 6 từ, một câu phụ 10 đến 18 từ và tối đa một nút chính cao từ <strong>44 px trở lên</strong>.</p>
+<pre><code class="language-html">&lt;!-- TRƯỚC --&gt;
+&lt;div class="bad-empty"&gt;No data&lt;/div&gt;
+&lt;!-- SAU (giữ sẵn role="status" trong DOM; chỉ đổi chữ bên trong) --&gt;
+&lt;section class="empty"&gt;&lt;div role="status"&gt;
+&lt;h3&gt;Không có hoá đơn nào khớp "q3-report"&lt;/h3&gt;
+&lt;p&gt;Kiểm tra chính tả hoặc gỡ 2 bộ lọc đang bật để xem cả 18 hoá đơn.&lt;/p&gt;
+&lt;/div&gt;&lt;button type="button" class="btn-primary"&gt;Gỡ 2 bộ lọc&lt;/button&gt;&lt;/section&gt;
+/* CSS */
+.empty{max-width:42ch;margin:32px auto;padding:24px 16px;text-align:center}
+.btn-primary{min-height:44px;padding:0 18px;border-radius:8px}</code></pre>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: hiện tài khoản trống khi API lỗi.</strong> Viết <code>const orders = data ?? [];</code> rồi vẽ <code>&lt;EmptyOrders /&gt;</code> lúc độ dài 0 sẽ báo <em>"Bạn chưa có đơn hàng nào"</em> khi máy chủ 503. Luôn xét <code>isLoading</code> và <code>isError</code> (cờ từ React Query hoặc <code>try/catch</code>) trước <code>length === 0</code>.</p></div>
+
+<h3>4. Thử trực tiếp trên trang mô phỏng</h3>
+<div class="link-card codelab"><span class="lc-ico">🎛️</span><span class="lc-body"><span class="lc-title"><a href="/tai-lieu/uxui/uxui-9-2-thong-bao-loi.html?lang=vi">Mở trang mô phỏng tương tác (Bài 9.2)</a></span><span class="lc-sub">So bản hỏng/sửa cho câu lỗi, tương phản WCAG, xác nhận, trạng thái rỗng và thử thách 4 câu.</span></span></div>
+<ul>
+<li>Ở <strong>Thông báo lỗi</strong>, đổi <em>Bản hỏng</em> sang <em>Bản đã sửa</em>, bấm Gửi xem chữ còn không, so <code>#ef4444</code> với <code>#b42318</code>.</li>
+<li>Bật tắt các quy tắc (mã lỗi, đổ lỗi, bước tiếp, giữ chữ) xem điểm lên từ <code>0 / 4</code> tới <code>4 / 4</code>.</li>
+<li>Ở <strong>Xác nhận</strong>, so <em>Lưu trữ 1 ghi chú</em> (Hoàn tác 5 s) với <em>Xoá workspace</em> (gõ tên).</li>
+<li>Ở <strong>Trạng thái rỗng</strong>, chọn <em>Lỗi API 503</em>, tắt <em>Tách lỗi API</em>, rồi làm 4 câu thử thách.</li>
+</ul>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): rà và sửa ba trạng thái lỗi</strong></p>
+<p>Dựng trang HTML/JS thật cho lỗi đạt AA, Hoàn tác, hộp thoại an toàn và danh sách tách lỗi mạng.</p>
+<ol>
+<li>Chọn form và danh sách từ dự án, hoặc điền khung dưới thành <code>index.html</code>. Tạo <code>items.json</code> cùng thư mục (<code>["Mục 1","Mục 2","Mục 3","Mục 4","Mục 5"]</code>) rồi chạy <code>python3 -m http.server</code> (tránh <code>file://</code>) để <code>fetch('items.json')</code> chạy khi bấm <strong>Tải lại</strong>.</li>
+<li>Viết lại lỗi bằng nguyên nhân thường và một bước sửa, tối đa 75 ký tự, bỏ mã HTTP. Giữ chữ đã gõ, bật <code>aria-invalid</code>, nối <code>aria-describedby</code> và chọn màu AA.</li>
+<li>Đổi popup xoá hoàn tác được sang làm ngay kèm <strong>Hoàn tác</strong> dừng khi di chuột/focus. Dựng <code>&lt;dialog&gt;</code> cho xoá vĩnh viễn, focus nút an toàn và đóng bằng Escape.</li>
+<li>Tách lần đầu, lọc 0 mục và lỗi API (xét lỗi trước độ dài mảng). Đo tương phản ở DevTools Elements, bật <strong>Offline</strong> rồi bấm <strong>Tải lại</strong> (không tải lại trang), thử <strong>Tab</strong>, <strong>Enter</strong>, <strong>Escape</strong>.</li>
+</ol>
+<pre><code class="language-html">&lt;!-- Điền ___ --&gt;
+&lt;!doctype html&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;
+input,button{min-height:44px}.err{color:___;font-size:14px}[aria-invalid=true]{border:2px solid #b42318}
+&lt;/style&gt;
+&lt;form id="f" novalidate&gt;&lt;label for="email"&gt;Email&lt;/label&gt;&lt;input id="email" value="an.nguyen"&gt;&lt;button&gt;Lưu&lt;/button&gt;&lt;p id="email-err" class="err" role="alert"&gt;&lt;/p&gt;&lt;p id="email-ok" role="status"&gt;&lt;/p&gt;&lt;/form&gt;
+&lt;p id="note"&gt;Ghi chú &lt;button id="arch"&gt;Lưu trữ&lt;/button&gt;&lt;/p&gt;
+&lt;div role="status"&gt;&lt;p id="toast" hidden&gt;Đã lưu trữ &lt;button id="undo"&gt;Hoàn tác&lt;/button&gt;&lt;/p&gt;&lt;/div&gt;
+&lt;p&gt;Khoá &lt;button id="openRevoke"&gt;Thu hồi&lt;/button&gt; &lt;span id="ks"&gt;Đang chạy&lt;/span&gt;&lt;/p&gt;
+&lt;dialog id="revoke-dlg"&gt;&lt;h3&gt;Thu hồi khoá?&lt;/h3&gt;&lt;form method="dialog"&gt;&lt;button value="cancel" ___&gt;Giữ khoá&lt;/button&gt;&lt;button value="revoke"&gt;Thu hồi&lt;/button&gt;&lt;/form&gt;&lt;/dialog&gt;
+&lt;input id="q" placeholder="Lọc"&gt;&lt;button id="reload"&gt;Tải lại&lt;/button&gt;&lt;div id="box" role="status"&gt;&lt;/div&gt;&lt;ul id="ul"&gt;&lt;/ul&gt;
+&lt;script&gt;
+const $=s=&gt;document.getElementById(s),el=(t,s,o)=&gt;Object.assign(document.createElement(t),{textContent:s,...o});
+const em=$('email'),toast=$('toast'),dlg=$('revoke-dlg'),box=$('box');
+let timer,items=[1,2,3,4,5].map(n=&gt;'Mục '+n),isErr=false;
+const stop=()=&gt;clearTimeout(timer),hideToast=()=&gt;toast.hidden=true,run=()=&gt;{stop();timer=setTimeout(hideToast,___);};
+$('f').onsubmit=e=&gt;{e.preventDefault();/* ___ form */};
+$('arch').onclick=()=&gt;{$('note').hidden=true;toast.hidden=false;run();};
+$('undo').onclick=()=&gt;{/* ___ Hoàn tác */};
+toast.onmouseenter=toast.onfocusin=stop;toast.onmouseleave=toast.onfocusout=()=&gt;!toast.hidden&amp;&amp;run();
+$('openRevoke').onclick=()=&gt;{dlg.returnValue='';dlg.___();};
+dlg.onclose=()=&gt;{if(dlg.returnValue==='revoke'){$('ks').textContent='Đã thu hồi';$('openRevoke').disabled=true;}};
+const show=(m,b,fn)=&gt;box.replaceChildren(el('p',m),el('button',b,{onclick:fn}));
+function render(){/* ___ vẽ #box, #ul */}
+async function load(){isErr=false;try{const r=await fetch('items.json');if(!r.ok)throw 0;items=await r.json();}catch{___}render();}
+/* ___ gắn #q, #reload, render() */
+&lt;/script&gt;</code></pre>
+<p>Dán vào Console sau khi gửi email sai:</p>
+<pre><code class="language-js">(()=&gt;{const $=s=&gt;document.querySelector(s),i=$('#email'),e=$('#'+i?.getAttribute('aria-describedby'));console.log({val:i?.value,inv:i?.getAttribute('aria-invalid'),col:e&amp;&amp;getComputedStyle(e).color,safe:$('#revoke-dlg [value=cancel]')?.hasAttribute('autofocus')});})();</code></pre>
+<p><strong>Đạt khi:</strong> lỗi từ 4,5:1 trở lên, bỏ mã HTTP, giữ chữ gõ, Hoàn tác khôi phục được, Enter khi mở không xoá, Escape đóng được và Offline hiện Thử lại thay vì "Chưa có mục nào".</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Thuộc tính nào nối ô với câu lỗi? Nút nào giữ focus khi mở? Phương thức nào bật Escape? Xét mảng rỗng trước cờ lỗi thì Offline hiện gì?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng đỏ đậm đạt AA trên nền sáng. Gửi form phải giữ chữ, nối ô sai với <code>#email-err</code> và ghi thành công vào <code>#email-ok</code>. Đặt <code>autofocus</code> ở nút giữ dữ liệu, xoá <code>dlg.returnValue</code> trước <code>showModal()</code>, dừng Hoàn tác khi di chuột/focus, đặt lại cờ lỗi trước <code>try</code> rồi xét trước mảng rỗng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>#b42318</code> (tối <code>#f2a08a</code>), <code>autofocus</code>, <code>6000</code> (ms), <code>dlg.showModal()</code>. Form giữ <code>em.value</code>, sai gắn <code>aria-invalid="true"</code>, <code>aria-describedby="email-err"</code>, ghi <code>#email-err</code>, xoá <code>#email-ok</code>, đúng gỡ mô tả, xoá lỗi, ghi <code>#email-ok</code>. Hoàn tác: <code>stop();$('note').hidden=false;hideToast();</code>. Thân <code>render()</code> xoá <code>#ul</code>, <code>#box</code>, xét <code>if(isErr)</code> trước <code>!items.length</code>, <code>!ls.length</code> bằng <code>textContent</code>. Tải: <code>async function load(){isErr=false;try{const r=await fetch('items.json');if(!r.ok)throw 0;items=await r.json();}catch{isErr=true;}render();}</code>, gắn <code>$('q').oninput=render;$('reload').onclick=load;render();</code>.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-html">&lt;!doctype html&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;
+input,button{min-height:44px}.err{color:#b42318;font-size:14px}[aria-invalid=true]{border:2px solid #b42318}
+&lt;/style&gt;
+&lt;form id="f" novalidate&gt;&lt;label for="email"&gt;Email&lt;/label&gt;&lt;input id="email" value="an.nguyen"&gt;&lt;button&gt;Lưu&lt;/button&gt;&lt;p id="email-err" class="err" role="alert"&gt;&lt;/p&gt;&lt;p id="email-ok" role="status"&gt;&lt;/p&gt;&lt;/form&gt;
+&lt;p id="note"&gt;Ghi chú &lt;button id="arch"&gt;Lưu trữ&lt;/button&gt;&lt;/p&gt;
+&lt;div role="status"&gt;&lt;p id="toast" hidden&gt;Đã lưu trữ &lt;button id="undo"&gt;Hoàn tác&lt;/button&gt;&lt;/p&gt;&lt;/div&gt;
+&lt;p&gt;Khoá &lt;button id="openRevoke"&gt;Thu hồi&lt;/button&gt; &lt;span id="ks"&gt;Đang chạy&lt;/span&gt;&lt;/p&gt;
+&lt;dialog id="revoke-dlg"&gt;&lt;h3&gt;Thu hồi khoá?&lt;/h3&gt;&lt;form method="dialog"&gt;&lt;button value="cancel" autofocus&gt;Giữ khoá&lt;/button&gt;&lt;button value="revoke"&gt;Thu hồi&lt;/button&gt;&lt;/form&gt;&lt;/dialog&gt;
+&lt;input id="q" placeholder="Lọc"&gt;&lt;button id="reload"&gt;Tải lại&lt;/button&gt;&lt;div id="box" role="status"&gt;&lt;/div&gt;&lt;ul id="ul"&gt;&lt;/ul&gt;
+&lt;script&gt;
+const $=s=&gt;document.getElementById(s),el=(t,s,o)=&gt;Object.assign(document.createElement(t),{textContent:s,...o});
+const em=$('email'),toast=$('toast'),dlg=$('revoke-dlg'),box=$('box'),q=$('q'),ul=$('ul');
+let timer,items=[1,2,3,4,5].map(n=&gt;'Mục '+n),isErr=false;
+$('f').onsubmit=e=&gt;{e.preventDefault();const v=em.value.trim(),g=/^\S+@\S+\.\S+$/.test(v),a='aria-describedby';em.setAttribute('aria-invalid',!g);g?em.removeAttribute(a):em.setAttribute(a,'email-err');$('email-err').textContent=g?'':'Lỗi: Nhập email có @, vd ten@example.com.';$('email-ok').textContent=g?'Đã lưu: '+v:'';if(!g)em.focus();};
+const stop=()=&gt;clearTimeout(timer),hideToast=()=&gt;toast.hidden=true,run=()=&gt;{stop();timer=setTimeout(hideToast,6000);};
+$('arch').onclick=()=&gt;{$('note').hidden=true;toast.hidden=false;run();};
+$('undo').onclick=()=&gt;{stop();$('note').hidden=false;hideToast();};
+toast.onmouseenter=toast.onfocusin=stop;toast.onmouseleave=toast.onfocusout=()=&gt;!toast.hidden&amp;&amp;run();
+$('openRevoke').onclick=()=&gt;{dlg.returnValue='';dlg.showModal();};
+dlg.onclose=()=&gt;{if(dlg.returnValue==='revoke'){$('ks').textContent='Đã thu hồi';$('openRevoke').disabled=true;}};
+const show=(m,b,fn)=&gt;box.replaceChildren(el('p',m),el('button',b,{onclick:fn}));
+function render(){ul.replaceChildren();box.replaceChildren();if(isErr)return show('Chưa tải được. Dữ liệu an toàn.','Thử lại',load);const k=q.value.trim().toLowerCase(),ls=items.filter(x=&gt;x.toLowerCase().includes(k));if(!items.length)return show('Chưa có mục nào.','Tạo mục',()=&gt;{items=['Mục 1'];render();});if(!ls.length)return show(`Không khớp "${k}".`,'Gỡ lọc',()=&gt;{q.value='';render();});ul.append(...ls.map(x=&gt;el('li',x)));}
+async function load(){isErr=false;try{const r=await fetch('items.json');if(!r.ok)throw 0;items=await r.json();}catch{isErr=true;}render();}
+q.oninput=render;$('reload').onclick=load;render();
+&lt;/script&gt;</code></pre><p>Lưu <code>index.html</code> cạnh <code>items.json</code>, chạy <code>python3 -m http.server</code> để mọi nút chạy thật: <code>#b42318</code> đạt 6,57:1, thành công ghi <code>#email-ok</code>, Hoàn tác dừng khi di chuột/focus, <code>showModal()</code> focus <strong>Giữ khoá</strong>, <code>render()</code> xét <code>isErr</code> trước.</p></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Bảng tương phản tính bằng Node, và bảng phân loại mẫu xác nhận in từ một script:</p>
+<div class="out">Kiểm tra tương phản WCAG 1.4.3 AA (chữ thường cần từ 4,5:1 trở lên):
+  Nền sáng chưa đạt (#ef4444 trên #ffffff): 3,76:1 (trượt AA)
+  Nền sáng đạt      (#b42318 trên #ffffff): 6,57:1 (đạt AA)
+  Nền hồng nhạt đạt (#a33b1f trên #fbe9e2): 5,58:1 (đạt AA)
+  Nền tối chưa đạt  (#b42318 trên #1c2225): 2,45:1 (trượt AA)
+  Nền tối đạt       (#f2a08a trên #1c2225): 7,79:1 (đạt AA)
+  Nền tối trầm đạt  (#f2a08a trên #40241c): 6,84:1 (đạt AA)</div>
+<div class="out">Bảng chọn mức xác nhận theo rủi ro:
+  Lưu trữ 1 ghi chú         | hoàn tác: có    | Làm ngay kèm thanh Hoàn tác (5 đến 8 giây)
+    nút cũ: Huỷ / OK (mơ hồ) | nút mới: Hoàn tác (thanh 5 giây) (rõ ràng)
+  Xoá 1 bản nháp            | hoàn tác: có    | Làm ngay kèm thanh Hoàn tác (5 đến 8 giây)
+    nút cũ: Không / Có (mơ hồ) | nút mới: Hoàn tác (thanh 5 giây) (rõ ràng)
+  Thu hồi khoá API          | hoàn tác: không | Hộp thoại gọi đúng tên hành động
+    nút cũ: Huỷ / Xác nhận (mơ hồ) | nút mới: Giữ khoá / Thu hồi khoá (rõ ràng)
+  Huỷ gói Pro               | hoàn tác: không | Hộp thoại gọi đúng tên hành động
+    nút cũ: Huỷ / Huỷ (mơ hồ) | nút mới: Giữ gói Pro / Huỷ gói (rõ ràng)
+  Xoá workspace (14 người)  | hoàn tác: không | Hộp thoại bắt gõ lại tên
+    nút cũ: Huỷ / OK (mơ hồ) | nút mới: Giữ workspace / Gõ tên và Xoá (rõ ràng)</div>
+</details>
+
+<h3>5. Khi đi làm: câu hỏi reviewer và phỏng vấn</h3>
+<ul>
+<li><strong>"Sao không hiện <code>error.message</code> từ backend?"</strong> Chuỗi backend viết cho log (<code>unique constraint users_email_key</code>) và lộ cấu trúc bảng. Ánh xạ mã lỗi sang lời thân thiện ở biên API rồi ghi log riêng.</li>
+<li><strong>"PM muốn nút xoá nào cũng bật popup 'Bạn có chắc không?', bạn góp ý sao?"</strong> Nêu chai lì cảnh báo khiến người dùng bấm theo quán tính. Đề xuất xoá mềm kèm Hoàn tác 6 giây cho việc hoàn tác được, dành modal cho xoá vĩnh viễn.</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng ở chỗ làm:</strong> <em>"Since archiving is reversible, let's replace the confirmation modal with a six-second Undo toast so users don't get alert fatigue, and save the confirmation dialog for permanent workspace deletion."</em></p>
+
+<h3>🗂 Thuật ngữ (EN - VI)</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">inline error</span><span class="v">lỗi nội tuyến: đặt dưới ô 4 đến 8 px.</span></div>
+<div class="kv"><span class="k">habituation</span><span class="v">chai lì cảnh báo: nhiều popup làm người dùng bấm OK theo phản xạ.</span></div>
+<div class="kv"><span class="k">blast radius</span><span class="v">phạm vi ảnh hưởng: mức thiệt hại khi lỡ tay.</span></div>
+<div class="kv"><span class="k">typed confirmation</span><span class="v">xác nhận gõ lại tên: gõ đúng tên mới mở nút xoá rủi ro cao.</span></div>
+<div class="kv"><span class="k">empty state</span><span class="v">trạng thái rỗng: 0 mục, tách lần đầu, lọc, xong và lỗi.</span></div>
+<div class="kv"><span class="k">aria-describedby</span><span class="v">thuộc tính nối ô nhập với câu lỗi cho trình đọc màn hình.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Giữ câu lỗi trong 1 đến 2 câu ngắn (tối đa 75 ký tự): nguyên nhân thường, bỏ đổ lỗi và mã HTTP, kèm một bước sửa.</li>
+<li>Giữ chữ đã gõ, đặt lỗi dưới ô 4 đến 8 px, nối <code>aria-describedby</code> và giữ tương phản từ 4,5:1 trở lên.</li>
+<li>Chọn cản theo rủi ro: Hoàn tác 5 đến 8 s cho việc hoàn tác được, modal gọi tên cho xoá vĩnh viễn, gõ tên cho xoá phạm vi lớn.</li>
+<li>Tránh hai nút cùng chữ "Huỷ" hay <code>OK</code>, <code>Có</code>. Focus nút an toàn trước và đóng bằng Escape.</li>
+<li>Tách lần đầu, lọc 0 khớp, đã xong và lỗi API để sự cố mạng không báo mất dữ liệu.</li>
+</ul>
+
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener"><span class="lc-ico">📘</span><span class="lc-body"><span class="lc-title">W3C WCAG 2.2 Quick Reference (1.4.1, 1.4.3, 3.3.1, 3.3.3)</span><span class="lc-sub">w3.org · Tương phản, màu, nhận diện và gợi ý sửa lỗi</span></span></a>
+<a class="link-card" href="https://www.nngroup.com/" target="_blank" rel="noopener"><span class="lc-ico">📗</span><span class="lc-body"><span class="lc-title">Nielsen Norman Group: Error-Message Guidelines &amp; Confirmation Dialogs</span><span class="lc-sub">nngroup.com · Câu lỗi, chai lì và Undo hay modal</span></span></a>
+<a class="link-card" href="https://developer.mozilla.org/" target="_blank" rel="noopener"><span class="lc-ico">📙</span><span class="lc-body"><span class="lc-title">MDN Web Docs: HTML dialog &amp; ARIA live regions</span><span class="lc-sub">developer.mozilla.org · Focus, Escape, aria-invalid, aria-describedby</span></span></a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Bài 9.3: Thiết kế form</span><span class="lc-sub">Nhãn luôn hiện, kiểm tra khi rời ô, bàn phím di động</span></span><span class="lc-cta">Mở bài</span></a>

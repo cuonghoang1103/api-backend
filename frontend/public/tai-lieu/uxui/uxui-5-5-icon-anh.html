@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.5 — Mô phỏng icon, hình ảnh và chuyển động</title>
+<meta name="tieu-de-en" content="5.5 — Icons, images and motion sandbox">
+<meta name="tieu-de-vi" content="5.5 — Mô phỏng icon, hình ảnh và chuyển động">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.intro{margin-bottom:var(--s4)}
+.intro h1{margin-bottom:var(--s1)}
+.intro p{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4)}
+.tabs button{flex:1 1 170px;font-size:var(--c1);padding:0 var(--s3);white-space:nowrap}
+.panel-head{display:flex;flex-wrap:wrap;gap:var(--s3);justify-content:space-between;align-items:center;padding-bottom:var(--s3);margin-bottom:var(--s4);border-bottom:1px solid var(--ke)}
+.panel-head h2{font-size:var(--c3);margin:0}
+.presets{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.presets button{font-size:var(--c1);padding:0 var(--s3)}
+.split{display:grid;gap:var(--s5);grid-template-columns:minmax(260px,340px) minmax(0,1fr);align-items:start}
+@media (max-width:780px){.split{grid-template-columns:1fr}}
+.controls{display:grid;gap:var(--s3);align-content:start}
+.ctrl{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu);align-content:start}
+.ctrl strong{color:var(--chu);font-weight:600}
+.ctrl-row{display:grid;gap:var(--s3);grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+@media (max-width:480px){.ctrl-row{grid-template-columns:1fr}}
+.stage{display:grid;gap:var(--s4);padding-left:var(--s5);border-left:1px solid var(--ke)}
+@media (max-width:780px){.stage{padding-left:0;border-left:0;padding-top:var(--s4);border-top:1px solid var(--ke)}}
+.metrics{display:grid;gap:var(--s3);grid-template-columns:repeat(3,minmax(0,1fr));padding-top:var(--s3);border-top:1px solid var(--ke)}
+@media (max-width:540px){.metrics{grid-template-columns:1fr}}
+.metric{display:grid;gap:2px;align-content:start}
+.metric .m-label{font-size:13px;color:var(--phu)}
+.metric .m-val{font-size:var(--c3);line-height:1.25}
+.metric .m-note{font-size:13px;color:var(--phu)}
+.ok-txt{color:var(--nhan)}
+.bad-txt{color:var(--canh)}
+.warn-txt{color:var(--vang)}
+
+/* Panel 1: Icon showcase */
+.bar-demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--ke)}
+.icon-strip{display:flex;align-items:center;gap:var(--s2)}
+.ico-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;background:transparent;border:1px solid var(--ke);border-radius:8px}
+.inline-row{display:flex;align-items:center;gap:var(--s2);max-width:210px;padding:var(--s2) var(--s3);border:1px solid var(--ke);border-radius:8px;font-size:var(--c1);line-height:1.35}
+.zoom-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4)}
+.grid-box{width:96px;height:96px;display:grid;place-items:center;border:1px solid var(--ke);border-radius:8px;flex-shrink:0}
+.zoom-info{font-size:var(--c1);color:var(--phu);max-width:42ch}
+
+/* Panel 2: Image & CLS showcase */
+.phone-frame{max-width:360px;width:100%;border:1px solid var(--ke);border-radius:8px;padding:var(--s3)}
+.phone-meta{font-size:12px;color:var(--phu);margin-bottom:var(--s2)}
+.img-slot{width:100%;overflow:hidden;border-radius:6px;background:var(--ma);margin-bottom:var(--s3)}
+.img-slot img{display:block;width:100%;height:100%}
+.img-slot.unreserved{height:0;margin-bottom:0}
+.card-copy h3{font-size:var(--c2);margin:0 0 var(--s1)}
+.card-copy p{font-size:var(--c1);color:var(--phu);margin:0 0 var(--s3)}
+.card-copy button{width:100%;font-size:var(--c1)}
+.jump-tag{display:inline-block;margin-top:var(--s2);font-size:13px;color:var(--phu)}
+
+/* Panel 3: Motion showcase */
+.motion-row{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1fr) 220px;align-items:start}
+@media (max-width:600px){.motion-row{grid-template-columns:1fr}}
+.drawer-track{min-height:156px;display:grid;align-content:start;gap:var(--s2)}
+.drawer-panel{padding:var(--s3);border:1px solid var(--ke);border-radius:8px}
+.drawer-panel h3{font-size:var(--c2);margin:0 0 var(--s1)}
+.drawer-panel p{font-size:var(--c1);color:var(--phu);margin:0}
+.state-note{font-size:13px;margin:0}
+.curve-box{display:grid;gap:var(--s1)}
+.curve-box svg{width:100%;height:auto;display:block;border:1px solid var(--ke);border-radius:8px}
+.curve-cap{font-size:12px;color:var(--phu)}
+
+/* Panel 4: Challenge */
+.chal-actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s2)}
+.chal-card{max-width:380px;width:100%;padding:var(--s3);border:1px solid var(--ke);border-radius:8px}
+.chal-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s2)}
+.chal-icons{display:flex;align-items:center;gap:var(--s1)}
+.chal-copy{font-size:var(--c1);margin:0}
+.chal-drawer{margin-top:var(--s2);padding-top:var(--s2);border-top:1px solid var(--ke);font-size:var(--c1);color:var(--phu)}
+.chal-card .state-note{margin-top:var(--s2)}
+.grade-list{list-style:none;padding:0;margin:0;display:grid;gap:var(--s2);font-size:var(--c1)}
+.grade-list li{display:flex;justify-content:space-between;gap:var(--s3);padding-bottom:var(--s2);border-bottom:1px solid var(--ke)}
+.grade-list li:last-child{border-bottom:0;padding-bottom:0}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-5-icon-anh"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<div class="intro">
+  <h1><span data-en>Icons, images and motion sandbox</span><span data-vi>Mô phỏng icon, hình ảnh và chuyển động</span></h1>
+  <p class="phu"><span data-en>Toggle broken vs fixed states, read live contrast, CLS and easing numbers, then pass the 4-point card challenge.</span><span data-vi>So trực tiếp trạng thái hỏng và đã sửa, đọc số đo tương phản, CLS và đường cong easing thật, rồi vượt thử thách 4 tiêu chí.</span></p>
+</div>
+
+<div class="tabs" role="tablist" aria-label="Lab sections">
+  <button type="button" role="tab" id="tab-icons" aria-controls="panel-icons" aria-selected="true" aria-pressed="true"><span data-en>1. Icon set</span><span data-vi>1. Bộ icon</span></button>
+  <button type="button" role="tab" id="tab-cls" aria-controls="panel-cls" aria-selected="false" aria-pressed="false"><span data-en>2. Aspect ratio &amp; CLS</span><span data-vi>2. Tỉ lệ ảnh &amp; CLS</span></button>
+  <button type="button" role="tab" id="tab-motion" aria-controls="panel-motion" aria-selected="false" aria-pressed="false"><span data-en>3. Motion &amp; reduce</span><span data-vi>3. Chuyển động</span></button>
+  <button type="button" role="tab" id="tab-chal" aria-controls="panel-chal" aria-selected="false" aria-pressed="false"><span data-en>4. Fix-it challenge</span><span data-vi>4. Thử thách</span></button>
+</div>
+
+<!-- PANEL 1: ICONS -->
+<section class="san" id="panel-icons" role="tabpanel" aria-labelledby="tab-icons">
+  <div class="panel-head">
+    <h2><span data-en>One consistent icon set &amp; WCAG 1.4.11 contrast</span><span data-vi>Một bộ icon nhất quán và tương phản WCAG 1.4.11</span></h2>
+    <div class="presets">
+      <button type="button" id="ico-broken"><span data-en>Broken (mixed sets)</span><span data-vi>Hỏng (trộn bộ)</span></button>
+      <button type="button" id="ico-fixed" class="chinh"><span data-en>Fixed (unified 24×24 grid)</span><span data-vi>Đã sửa (đồng bộ lưới 24×24)</span></button>
+    </div>
+  </div>
+  <div class="split">
+    <div class="controls">
+      <label class="ctrl">
+        <span><span data-en>Icon family consistency</span><span data-vi>Độ đồng nhất bộ icon</span></span>
+        <select id="ico-mode">
+          <option value="mixed" data-en="Mixed (3 packs: 1px, 2.5px, filled)" data-vi="Trộn 3 bộ (nét 1px, 2,5px, tô đặc)">Trộn 3 bộ (nét 1px, 2,5px, tô đặc)</option>
+          <option value="unified" selected data-en="Unified 24x24 outline set" data-vi="Một bộ nét 24x24 đồng nhất">Một bộ nét 24x24 đồng nhất</option>
+        </select>
+      </label>
+      <div class="ctrl-row">
+        <label class="ctrl">
+          <span><span data-en>Rendered size</span><span data-vi>Cỡ hiển thị</span></span>
+          <select id="ico-size">
+            <option value="16">16 px</option>
+            <option value="20" selected>20 px</option>
+            <option value="24">24 px</option>
+            <option value="32">32 px</option>
+            <option value="48">48 px</option>
+          </select>
+        </label>
+        <label class="ctrl">
+          <span><span data-en>Icon colour tone</span><span data-vi>Độ đậm màu icon</span></span>
+          <select id="ico-tone">
+            <option value="faint" data-en="Faint grey (low contrast)" data-vi="Xám mờ (tương phản thấp)">Xám mờ (tương phản thấp)</option>
+            <option value="secondary" selected data-en="Secondary ink (AA pass)" data-vi="Màu phụ (đạt AA)">Màu phụ (đạt AA)</option>
+            <option value="primary" data-en="Primary ink (high)" data-vi="Màu chính (rất rõ)">Màu chính (rất rõ)</option>
+            <option value="accent" data-en="Accent colour" data-vi="Màu nhấn">Màu nhấn</option>
+          </select>
+        </label>
+      </div>
+      <label class="ctrl">
+        <span><span data-en>Base stroke width (24px grid):</span><span data-vi>Độ dày nét gốc (lưới 24px):</span> <strong id="ico-stroke-out" class="so">1,75 px</strong></span>
+        <input id="ico-stroke" type="range" min="1" max="3" step="0.25" value="1.75">
+      </label>
+    </div>
+
+    <div class="stage">
+      <div class="bar-demo">
+        <div class="icon-strip" id="ico-toolbar" aria-label="Sample toolbar"></div>
+        <div class="inline-row" id="ico-inline"></div>
+      </div>
+      <div class="zoom-wrap">
+        <div class="grid-box" id="ico-zoom" aria-hidden="true"></div>
+        <div class="zoom-info" id="ico-zoom-note"></div>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <span class="m-label"><span data-en>WCAG 1.4.11 contrast</span><span data-vi>Tương phản WCAG 1.4.11</span></span>
+          <span class="m-val so" id="m-ico-cr">--</span>
+          <span class="m-note" id="m-ico-cr-note">--</span>
+        </div>
+        <div class="metric">
+          <span class="m-label"><span data-en>Stroke spread</span><span data-vi>Chênh lệch nét</span></span>
+          <span class="m-val so" id="m-ico-spread">--</span>
+          <span class="m-note" id="m-ico-spread-note">--</span>
+        </div>
+        <div class="metric">
+          <span class="m-label"><span data-en>Rendered stroke</span><span data-vi>Nét vẽ thực tế</span></span>
+          <span class="m-val so" id="m-ico-scale">--</span>
+          <span class="m-note" id="m-ico-scale-note">--</span>
+        </div>
+      </div>
+      <div class="ket" id="ico-verdict" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PANEL 2: ASPECT RATIO & CLS -->
+<section class="san" id="panel-cls" role="tabpanel" aria-labelledby="tab-cls" hidden>
+  <div class="panel-head">
+    <h2><span data-en>Fixed aspect ratios &amp; Cumulative Layout Shift (CLS)</span><span data-vi>Tỉ lệ ảnh cố định và chỉ số nhảy bố cục (CLS)</span></h2>
+    <div class="presets">
+      <button type="button" id="cls-broken"><span data-en>Broken (no ratio)</span><span data-vi>Hỏng (không tỉ lệ)</span></button>
+      <button type="button" id="cls-fixed" class="chinh"><span data-en>Fixed (16:9 cover)</span><span data-vi>Đã sửa (16:9 cover)</span></button>
+    </div>
+  </div>
+  <div class="split">
+    <div class="controls">
+      <div class="ctrl-row">
+        <label class="ctrl">
+          <span><span data-en>Reserve aspect-ratio</span><span data-vi>Giữ chỗ aspect-ratio</span></span>
+          <select id="cls-reserve">
+            <option value="off" data-en="Off (height 0 until loaded)" data-vi="Tắt (cao 0 tới khi tải xong)">Tắt (cao 0 tới khi tải xong)</option>
+            <option value="on" selected data-en="On (reserved slot)" data-vi="Bật (giữ đúng khung)">Bật (giữ đúng khung)</option>
+          </select>
+        </label>
+        <label class="ctrl">
+          <span><span data-en>Card ratio</span><span data-vi>Tỉ lệ khung</span></span>
+          <select id="cls-ratio">
+            <option value="16/9" selected>16:9</option>
+            <option value="4/3">4:3</option>
+            <option value="1/1">1:1</option>
+          </select>
+        </label>
+      </div>
+      <label class="ctrl">
+        <span><span data-en>Image fit (object-fit)</span><span data-vi>Cách lấp khung (object-fit)</span></span>
+        <select id="cls-fit">
+          <option value="fill" data-en="fill (stretches image)" data-vi="fill (kéo méo ảnh)">fill (kéo méo ảnh)</option>
+          <option value="cover" selected data-en="cover (crops cleanly)" data-vi="cover (cắt gọn giữ tỉ lệ)">cover (cắt gọn giữ tỉ lệ)</option>
+          <option value="contain" data-en="contain (letterbox bars)" data-vi="contain (chừa viền trống)">contain (chừa viền trống)</option>
+        </select>
+      </label>
+      <label class="ctrl">
+        <span><span data-en>Simulated network delay:</span><span data-vi>Độ trễ mạng giả lập:</span> <strong id="cls-delay-out" class="so">600 ms</strong></span>
+        <input id="cls-delay" type="range" min="200" max="1500" step="100" value="600">
+      </label>
+      <button type="button" id="cls-run" class="chinh"><span data-en>Simulate image load</span><span data-vi>Giả lập tải ảnh</span></button>
+    </div>
+
+    <div class="stage">
+      <div class="phone-frame">
+        <div class="phone-meta"><span data-en>390 px mobile column · photo natural ratio 4:3 (circular sun test)</span><span data-vi>Cột di động 390 px · ảnh gốc tỉ lệ 4:3 (mặt trời tròn để soi độ méo)</span></div>
+        <div class="img-slot" id="cls-slot">
+          <img id="cls-img" alt="">
+        </div>
+        <div class="card-copy">
+          <h3><span data-en>Visual hierarchy and media polish</span><span data-vi>Phân cấp thị giác và hoàn thiện hình ảnh</span></h3>
+          <p><span data-en>Watch whether this button moves downward when the cover photo finishes loading.</span><span data-vi>Quan sát xem nút bên dưới có bị đẩy tụt xuống khi ảnh bìa tải xong hay không.</span></p>
+          <button type="button" id="cls-target-btn"><span data-en>Start lesson</span><span data-vi>Bắt đầu học</span></button>
+          <span class="jump-tag" id="cls-status" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <span class="m-label"><span data-en>Button jump</span><span data-vi>Độ nhảy của nút</span></span>
+          <span class="m-val so" id="m-cls-jump">--</span>
+          <span class="m-note" id="m-cls-jump-note">--</span>
+        </div>
+        <div class="metric">
+          <span class="m-label"><span data-en>Computed CLS (390x844)</span><span data-vi>Điểm CLS (390x844)</span></span>
+          <span class="m-val so" id="m-cls-score">--</span>
+          <span class="m-note" id="m-cls-score-note">--</span>
+        </div>
+        <div class="metric">
+          <span class="m-label"><span data-en>Aspect distortion</span><span data-vi>Độ kéo méo ảnh</span></span>
+          <span class="m-val so" id="m-cls-distort">--</span>
+          <span class="m-note" id="m-cls-distort-note">--</span>
+        </div>
+      </div>
+      <div class="ket" id="cls-verdict" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PANEL 3: MOTION & REDUCED MOTION -->
+<section class="san" id="panel-motion" role="tabpanel" aria-labelledby="tab-motion" hidden>
+  <div class="panel-head">
+    <h2><span data-en>Purposeful motion (150–300 ms) &amp; prefers-reduced-motion</span><span data-vi>Chuyển động 150–300 ms có mục đích và prefers-reduced-motion</span></h2>
+    <div class="presets">
+      <button type="button" id="mot-broken"><span data-en>Broken (750ms linear)</span><span data-vi>Hỏng (750ms linear)</span></button>
+      <button type="button" id="mot-fixed" class="chinh"><span data-en>Fixed (220ms decelerate)</span><span data-vi>Đã sửa (220ms giảm tốc)</span></button>
+    </div>
+  </div>
+  <div class="split">
+    <div class="controls">
+      <label class="ctrl">
+        <span><span data-en>Duration:</span><span data-vi>Thời lượng:</span> <strong id="mot-dur-out" class="so">220 ms</strong></span>
+        <input id="mot-dur" type="range" min="50" max="900" step="10" value="220">
+      </label>
+      <div class="ctrl-row">
+        <label class="ctrl">
+          <span><span data-en>Easing curve</span><span data-vi>Đường cong easing</span></span>
+          <select id="mot-ease">
+            <option value="ease-out" selected data-en="decelerate (0, 0, 0.2, 1)" data-vi="giảm tốc (0, 0, 0.2, 1)">giảm tốc (0, 0, 0.2, 1)</option>
+            <option value="ease-in" data-en="accelerate (0.4, 0, 1, 1)" data-vi="tăng tốc (0.4, 0, 1, 1)">tăng tốc (0.4, 0, 1, 1)</option>
+            <option value="linear" data-en="linear (0, 0, 1, 1)" data-vi="linear (0, 0, 1, 1)">linear (0, 0, 1, 1)</option>
+            <option value="overshoot" data-en="overshoot (0.34, 1.56, 0.64, 1)" data-vi="overshoot (0.34, 1.56, 0.64, 1)">overshoot (0.34, 1.56, 0.64, 1)</option>
+          </select>
+        </label>
+        <label class="ctrl">
+          <span><span data-en>Animated property</span><span data-vi>Thuộc tính chuyển động</span></span>
+          <select id="mot-prop">
+            <option value="composite" selected data-en="transform + opacity (GPU)" data-vi="transform + opacity (GPU)">transform + opacity (GPU)</option>
+            <option value="layout" data-en="margin-top (Layout)" data-vi="margin-top (Layout)">margin-top (Layout)</option>
+          </select>
+        </label>
+      </div>
+      <label class="ctrl">
+        <span><span data-en>Emulate prefers-reduced-motion</span><span data-vi>Giả lập prefers-reduced-motion</span></span>
+        <select id="mot-reduce">
+          <option value="no-preference" selected data-en="no-preference (normal motion)" data-vi="no-preference (chuyển động thường)">no-preference (chuyển động thường)</option>
+          <option value="reduce" data-en="reduce (fade only, no travel)" data-vi="reduce (chỉ mờ dần, bỏ trượt)">reduce (chỉ mờ dần, bỏ trượt)</option>
+        </select>
+      </label>
+      <button type="button" id="mot-toggle" class="chinh"><span data-en>Toggle preview panel</span><span data-vi>Mở hoặc đóng ngăn xem thử</span></button>
+    </div>
+
+    <div class="stage">
+      <div class="motion-row">
+        <div class="drawer-track">
+          <div class="drawer-panel" id="mot-panel" data-open="true">
+            <h3><span data-en>Filter drawer</span><span data-vi>Ngăn bộ lọc</span></h3>
+            <p><span data-en>Click "Toggle preview panel" to trigger the transition on demand. Notice how fast it settles and whether it travels when reduced motion is on.</span><span data-vi>Bấm "Mở hoặc đóng ngăn xem thử" để chạy chuyển động theo ý bạn. Chú ý tốc độ dừng và cách nó đổi sang mờ dần khi bật giảm chuyển động.</span></p>
+          </div>
+          <p class="phu state-note" id="mot-state-note" aria-live="polite"></p>
+        </div>
+        <div class="curve-box">
+          <svg id="mot-curve-svg" viewBox="0 0 220 110" aria-hidden="true"></svg>
+          <span class="curve-cap" id="mot-curve-cap"></span>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <span class="m-label"><span data-en>Frames (60 / 120 Hz)</span><span data-vi>Số khung (60 / 120 Hz)</span></span>
+          <span class="m-val so" id="m-mot-frames">--</span>
+          <span class="m-note" id="m-mot-frames-note">--</span>
+        </div>
+        <div class="metric">
+          <span class="m-label"><span data-en>Distance at 25% time</span><span data-vi>Quãng đường ở 25% thời gian</span></span>
+          <span class="m-val so" id="m-mot-p25">--</span>
+          <span class="m-note" id="m-mot-p25-note">--</span>
+        </div>
+        <div class="metric">
+          <span class="m-label"><span data-en>Rendering stage</span><span data-vi>Bước trên đường ống</span></span>
+          <span class="m-val so" id="m-mot-pipe">--</span>
+          <span class="m-note" id="m-mot-pipe-note">--</span>
+        </div>
+      </div>
+      <div class="ket" id="mot-verdict" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PANEL 4: CHALLENGE -->
+<section class="san" id="panel-chal" role="tabpanel" aria-labelledby="tab-chal" hidden>
+  <div class="panel-head">
+    <h2><span data-en>Challenge: repair all 4 visual defects on one card</span><span data-vi>Thử thách: sửa đủ 4 lỗi trên một thẻ sản phẩm</span></h2>
+    <div class="presets">
+      <button type="button" id="chal-reset"><span data-en>Reset broken card</span><span data-vi>Đặt lại thẻ hỏng</span></button>
+    </div>
+  </div>
+  <div class="split">
+    <div class="controls">
+      <label class="ctrl">
+        <span><span data-en>1. Toolbar icons &amp; contrast</span><span data-vi>1. Bộ icon &amp; độ tương phản</span></span>
+        <select id="ch-icons">
+          <option value="mixed-faint" selected data-en="Mixed packs + faint grey (2.54:1)" data-vi="Trộn nhiều bộ + xám mờ (2,54:1)">Trộn nhiều bộ + xám mờ (2,54:1)</option>
+          <option value="unified-faint" data-en="Unified 24×24 grid + faint grey (2.54:1)" data-vi="Một bộ lưới 24×24 + xám mờ (2,54:1)">Một bộ lưới 24×24 + xám mờ (2,54:1)</option>
+          <option value="unified-aa" data-en="Unified 24×24 grid + accessible ink (>= 3:1)" data-vi="Một bộ lưới 24×24 + màu đạt AA (>= 3:1)">Một bộ lưới 24×24 + màu đạt AA (>= 3:1)</option>
+        </select>
+      </label>
+      <label class="ctrl">
+        <span><span data-en>2. Cover photo ratio &amp; crop</span><span data-vi>2. Tỉ lệ ảnh bìa &amp; cách cắt</span></span>
+        <select id="ch-img">
+          <option value="none-fill" selected data-en="No aspect-ratio + object-fit: fill" data-vi="Không tỉ lệ + kéo giãn fill">Không tỉ lệ + kéo giãn fill</option>
+          <option value="ratio-fill" data-en="Fixed 16:9 + object-fit: fill" data-vi="Cố định 16:9 + kéo giãn fill">Cố định 16:9 + kéo giãn fill</option>
+          <option value="ratio-cover" data-en="Fixed 16:9 + object-fit: cover" data-vi="Cố định 16:9 + object-fit: cover">Cố định 16:9 + object-fit: cover</option>
+        </select>
+      </label>
+      <label class="ctrl">
+        <span><span data-en>3. Detail drawer transition</span><span data-vi>3. Chuyển động ngăn chi tiết</span></span>
+        <select id="ch-mot">
+          <option value="slow-linear" selected data-en="720 ms linear (animates margin-top)" data-vi="720 ms linear (động margin-top)">720 ms linear (động margin-top)</option>
+          <option value="too-fast" data-en="40 ms linear (blink)" data-vi="40 ms linear (chớp tắt)">40 ms linear (chớp tắt)</option>
+          <option value="crisp-gpu" data-en="220 ms decelerate (transform + opacity)" data-vi="220 ms giảm tốc (transform + opacity)">220 ms giảm tốc (transform + opacity)</option>
+        </select>
+      </label>
+      <label class="ctrl">
+        <span><span data-en>4. prefers-reduced-motion rule</span><span data-vi>4. Quy tắc prefers-reduced-motion</span></span>
+        <select id="ch-red">
+          <option value="none" selected data-en="None (keeps sliding 12 px)" data-vi="Không có (vẫn trượt 12 px)">Không có (vẫn trượt 12 px)</option>
+          <option value="hide-all" data-en="Remove open/close visual feedback" data-vi="Xoá luôn phản hồi mở/đóng">Xoá luôn phản hồi mở/đóng</option>
+          <option value="fade-only" data-en="Remove slide, keep 100 ms opacity fade" data-vi="Bỏ trượt, giữ mờ dần 100 ms">Bỏ trượt, giữ mờ dần 100 ms</option>
+        </select>
+      </label>
+      <label class="ctrl">
+        <span><span data-en>Preview prefers-reduced-motion</span><span data-vi>Giả lập prefers-reduced-motion</span></span>
+        <select id="ch-emulate-reduce">
+          <option value="no-preference" selected data-en="Off (normal motion)" data-vi="Tắt (chuyển động thường)">Tắt (chuyển động thường)</option>
+          <option value="reduce" data-en="On (emulate reduce)" data-vi="Bật (giả lập reduce)">Bật (giả lập reduce)</option>
+        </select>
+      </label>
+      <div class="chal-actions">
+        <button type="button" id="ch-preview-btn"><span data-en>Toggle card details</span><span data-vi>Thử đóng/mở chi tiết</span></button>
+        <button type="button" id="ch-grade-btn" class="chinh"><span data-en>Check my fix</span><span data-vi>Chấm bài</span></button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="chal-card">
+        <div class="chal-bar">
+          <strong><span data-en>Lesson 5.5 Card</span><span data-vi>Thẻ Bài 5.5</span></strong>
+          <div class="chal-icons" id="ch-icon-bar"></div>
+        </div>
+        <div class="img-slot" id="ch-img-slot">
+          <img id="ch-img-el" alt="">
+        </div>
+        <p class="chal-copy"><span data-en>Consistent icons, reserved 16:9 frame and crisp feedback.</span><span data-vi>Icon đồng bộ, khung 16:9 giữ chỗ và phản hồi gọn gàng.</span></p>
+        <div class="chal-drawer" id="ch-drawer" data-open="true"><span data-en>Details: 4 checks active (contrast, aspect ratio, motion budget, reduced motion).</span><span data-vi>Chi tiết: 4 tiêu chí đang chạy (tương phản, tỉ lệ ảnh, thời lượng chuyển động, giảm chuyển động).</span></div>
+        <p class="phu state-note" id="ch-state-note" aria-live="polite"></p>
+      </div>
+      <ul class="grade-list" id="ch-checklist"></ul>
+      <div class="ket" id="ch-verdict" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const { $, $$, t } = window.UX;
+  const fmt = (n, d = 0) => n.toLocaleString(window.UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+    minimumFractionDigits: d,
+    maximumFractionDigits: d,
+  });
+
+  // --- Colour contrast helpers (WCAG 2.x relative luminance) ---
+  function lin(c) { const s = c / 255; return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); }
+  function lum(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  }
+  function contrast(fg, bg) {
+    const a = lum(fg), b = lum(bg);
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  }
+  const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
+  function themeColors() {
+    const d = darkMQ.matches;
+    return d
+      ? { surface: '#1c2225', faint: '#525b60', secondary: '#a5afa9', primary: '#e9ecea', accent: '#6fd0ae' }
+      : { surface: '#ffffff', faint: '#9ca3af', secondary: '#59625d', primary: '#1d2320', accent: '#0f6e56' };
+  }
+
+  // --- SVG Icon paths (24x24 grid) ---
+  const PATHS = {
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/>',
+    bookmark: '<path d="M6 4h12v16l-6-4-6 4z"/>',
+    share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.3 13.3l7.4 4.4M15.7 6.3l-7.4 4.4"/>',
+    trash: '<path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13"/>',
+  };
+  function makeSvg(name, size, stroke, filled, color, shrinkOff) {
+    const f = filled ? color : 'none';
+    const sw = filled ? 0 : stroke;
+    const sh = shrinkOff ? '' : 'flex-shrink:0;';
+    return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" style="${sh}display:block" fill="${f}" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[name]}</svg>`;
+  }
+
+  // --- Inline data-URI SVG photo (natural 4:3, with a true circle sun so stretching is unmistakable) ---
+  function photoDataUri() {
+    const d = darkMQ.matches;
+    const sky = d ? '%2323333b' : '%23d9ebe3';
+    const hill1 = d ? '%231b4d3e' : '%234f8f76';
+    const hill2 = d ? '%2313362c' : '%231f5f4b';
+    const sun = d ? '%23eac06b' : '%23d9822b';
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' width='400' height='300'>` +
+      `<rect width='400' height='300' fill='${sky}'/>` +
+      `<circle cx='285' cy='92' r='44' fill='${sun}'/>` +
+      `<path d='M0 230 Q105 140 210 215 T400 200 L400 300 L0 300 Z' fill='${hill1}'/>` +
+      `<path d='M0 255 Q140 195 270 250 T400 240 L400 300 L0 300 Z' fill='${hill2}'/>` +
+      `</svg>`;
+    return `data:image/svg+xml;utf8,${svg}`;
+  }
+
+  // --- Cubic-bezier math ---
+  const CURVES = {
+    'ease-out': { p: [0, 0, 0.2, 1], css: 'cubic-bezier(0, 0, 0.2, 1)' },
+    'ease-in': { p: [0.4, 0, 1, 1], css: 'cubic-bezier(0.4, 0, 1, 1)' },
+    'linear': { p: [0, 0, 1, 1], css: 'linear' },
+    'overshoot': { p: [0.34, 1.56, 0.64, 1], css: 'cubic-bezier(0.34, 1.56, 0.64, 1)' },
+  };
+  function cubicAt(p1, p2, u) { const inv = 1 - u; return 3 * inv * inv * u * p1 + 3 * inv * u * u * p2 + u * u * u; }
+  function bezierY(p, targetX) {
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 36; i++) {
+      const m = (lo + hi) / 2;
+      if (cubicAt(p[0], p[2], m) < targetX) lo = m; else hi = m;
+    }
+    return cubicAt(p[1], p[3], (lo + hi) / 2);
+  }
+
+  // --- Translate <option> labels when language toggles ---
+  function syncSelectLabels() {
+    const l = window.UX.lang;
+    $$('option[data-en]').forEach((o) => {
+      o.textContent = o.getAttribute('data-' + l) || o.textContent;
+    });
+  }
+
+  // --- Tab switching ---
+  const tabs = $$('[role="tab"]');
+  const panels = $$('[role="tabpanel"]');
+  function selectTab(idx) {
+    tabs.forEach((b, i) => {
+      const on = i === idx;
+      b.setAttribute('aria-selected', String(on));
+      b.setAttribute('aria-pressed', String(on));
+      panels[i].hidden = !on;
+    });
+  }
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => selectTab(i));
+    b.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); selectTab((i + 1) % tabs.length); tabs[(i + 1) % tabs.length].focus(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); selectTab((i + tabs.length - 1) % tabs.length); tabs[(i + tabs.length - 1) % tabs.length].focus(); }
+    });
+  });
+
+  // =====================================================
+  // PANEL 1: ICONS
+  // =====================================================
+  function renderIcons() {
+    const mode = $('#ico-mode').value;
+    const size = Number($('#ico-size').value);
+    const stroke = Number($('#ico-stroke').value);
+    const tone = $('#ico-tone').value;
+    const tc = themeColors();
+    const color = tc[tone];
+    const cr = contrast(color, tc.surface);
+    const isMixed = mode === 'mixed';
+
+    $('#ico-stroke').disabled = isMixed;
+    $('#ico-stroke-out').textContent = isMixed
+      ? t('1.0 / 2.5 / filled', '1,0 / 2,5 / tô đặc')
+      : `${fmt(stroke, 2)} px`;
+
+    const items = isMixed
+      ? [
+          { n: 'search', s: Math.max(14, size - 4), sw: 1.0, fill: false, label: t('Search', 'Tìm kiếm') },
+          { n: 'bookmark', s: size + 2, sw: 0, fill: true, label: t('Bookmark', 'Lưu bài') },
+          { n: 'share', s: size, sw: 2.5, fill: false, label: t('Share', 'Chia sẻ') },
+          { n: 'trash', s: Math.max(16, size - 2), sw: 1.25, fill: false, label: t('Delete', 'Xoá') },
+        ]
+      : [
+          { n: 'search', s: size, sw: stroke, fill: false, label: t('Search', 'Tìm kiếm') },
+          { n: 'bookmark', s: size, sw: stroke, fill: false, label: t('Bookmark', 'Lưu bài') },
+          { n: 'share', s: size, sw: stroke, fill: false, label: t('Share', 'Chia sẻ') },
+          { n: 'trash', s: size, sw: stroke, fill: false, label: t('Delete', 'Xoá') },
+        ];
+
+    $('#ico-toolbar').innerHTML = items.map((it) =>
+      `<button type="button" class="ico-btn" aria-label="${it.label}">${makeSvg(it.n, it.s, it.sw, it.fill, color, false)}</button>`,
+    ).join('');
+
+    const inlineSvg = makeSvg('bookmark', isMixed ? 22 : Math.min(size, 24), isMixed ? 2.5 : stroke, false, color, isMixed);
+    $('#ico-inline').innerHTML = `${inlineSvg}<span>${t('Save notes for responsive typography and icons', 'Lưu ghi chú cho bài chữ và bộ icon')}</span>`;
+
+    // Zoomed 24x24 pixel grid inspector
+    const zoomStroke = isMixed ? 2.5 : stroke;
+    const gridLines = '<path d="M0 6H24M0 12H24M0 18H24M6 0V24M12 0V24M18 0V24" stroke="currentColor" stroke-opacity="0.16" stroke-width="0.35"/>';
+    $('#ico-zoom').innerHTML = `<svg viewBox="0 0 24 24" width="76" height="76" fill="${isMixed ? color : 'none'}" stroke="${color}" stroke-width="${isMixed ? 0 : zoomStroke}" stroke-linecap="round" stroke-linejoin="round">${gridLines}${PATHS.bookmark}</svg>`;
+    $('#ico-zoom-note').textContent = isMixed
+      ? t('Mixed toolbar: search uses 1.0 px stroke, share uses 2.5 px, bookmark is solid filled, and the inline icon lacks flex-shrink: 0.', 'Thanh công cụ trộn bộ: tìm kiếm dùng nét 1,0 px, chia sẻ nét 2,5 px, lưu bài tô đặc, và icon cạnh chữ thiếu flex-shrink: 0.')
+      : t('Unified 24×24 grid: every sibling shares one stroke weight, one visual density, and flex-shrink: 0 beside wrapping text.', 'Chung lưới 24×24: mọi nút cạnh nhau dùng cùng độ dày nét, cùng độ đậm thị giác và có flex-shrink: 0 khi chữ xuống dòng.');
+
+    const strokedItems = items.filter((it) => !it.fill);
+    const renderedList = strokedItems.map((it) => (it.sw * it.s) / 24);
+    const minStroke = Math.min(...renderedList);
+    const maxStroke = Math.max(...renderedList);
+    const spread = isMixed ? (maxStroke - minStroke) : 0;
+    const renderedStroke = (stroke * size) / 24;
+    const crPass = cr >= 3.0;
+    const scaleTooThin = !isMixed && renderedStroke < 1.1;
+    const scaleTooThick = !isMixed && renderedStroke > 3.0;
+    const scaleOk = !scaleTooThin && !scaleTooThick;
+
+    $('#m-ico-cr').textContent = `${fmt(cr, 2)}:1`;
+    $('#m-ico-cr').className = 'm-val so ' + (crPass ? 'ok-txt' : 'bad-txt');
+    $('#m-ico-cr-note').textContent = crPass ? t('Pass AA (>= 3:1)', 'Đạt AA (>= 3:1)') : t('Fail AA (< 3:1)', 'Không đạt AA (< 3:1)');
+
+    $('#m-ico-spread').textContent = isMixed ? `${fmt(spread, 2)} px` : `${fmt(0, 1)} px`;
+    $('#m-ico-spread').className = 'm-val so ' + (spread === 0 ? 'ok-txt' : 'bad-txt');
+    $('#m-ico-spread-note').textContent = spread === 0 ? t('Uniform family', 'Đồng nhất một bộ') : t('Mixed weights/styles', 'Lệch nét và kiểu');
+
+    if (isMixed) {
+      $('#m-ico-scale').textContent = `${fmt(minStroke, 2)}–${fmt(maxStroke, 2)} px`;
+      $('#m-ico-scale').className = 'm-val so bad-txt';
+      $('#m-ico-scale-note').textContent = t('Mixed strokes + solid at ' + size + ' px', 'Lệch nét + tô đặc ở ' + size + ' px');
+    } else {
+      $('#m-ico-scale').textContent = `${fmt(renderedStroke, 2)} px`;
+      $('#m-ico-scale').className = 'm-val so ' + (scaleOk ? 'ok-txt' : 'warn-txt');
+      $('#m-ico-scale-note').textContent = scaleTooThick
+        ? t('Too chunky at ' + size + ' px', 'Nét quá dày ở ' + size + ' px')
+        : scaleTooThin
+          ? t('Too thin at ' + size + ' px', 'Nét quá mảnh ở ' + size + ' px')
+          : t('Balanced at ' + size + ' px', 'Cân đối ở ' + size + ' px');
+    }
+
+    const v = $('#ico-verdict');
+    if (!isMixed && crPass && scaleOk) {
+      v.className = 'ket';
+      v.textContent = t('Pass: one icon set, WCAG 1.4.11 contrast met, and stroke stays crisp at this size.', 'Đạt: dùng một bộ icon đồng nhất, đủ tương phản WCAG 1.4.11 và độ dày nét hợp lý ở cỡ này.');
+    } else {
+      v.className = 'ket hong';
+      const reasons = [];
+      if (isMixed) reasons.push(t('icons come from mixed sets', 'icon đang trộn từ nhiều bộ'));
+      if (!crPass) reasons.push(t('contrast is below 3:1', 'tương phản dưới mức 3:1'));
+      if (scaleTooThin) reasons.push(t('scaled stroke (' + fmt(renderedStroke, 2) + ' px) is too thin: raise stroke-width', 'nét vẽ ở cỡ này (' + fmt(renderedStroke, 2) + ' px) quá mảnh: hãy tăng stroke-width'));
+      if (scaleTooThick) reasons.push(t('scaled stroke (' + fmt(renderedStroke, 2) + ' px) looks heavy: lower stroke-width or use an illustration', 'nét vẽ khi phóng to (' + fmt(renderedStroke, 2) + ' px) bị thô: hãy giảm stroke-width hoặc đổi sang minh hoạ'));
+      v.textContent = t('Needs fix: ', 'Cần sửa: ') + reasons.join('; ') + '.';
+    }
+  }
+
+  $('#ico-broken').addEventListener('click', () => {
+    $('#ico-mode').value = 'mixed';
+    $('#ico-size').value = '20';
+    $('#ico-tone').value = 'faint';
+    renderIcons();
+  });
+  $('#ico-fixed').addEventListener('click', () => {
+    $('#ico-mode').value = 'unified';
+    $('#ico-size').value = '20';
+    $('#ico-stroke').value = '1.75';
+    $('#ico-tone').value = 'secondary';
+    renderIcons();
+  });
+  ['#ico-mode', '#ico-size', '#ico-stroke', '#ico-tone'].forEach((s) => $(s).addEventListener('input', renderIcons));
+
+  // =====================================================
+  // PANEL 2: ASPECT RATIO & CLS
+  // =====================================================
+  let clsTimer = null;
+  let lastMeasuredJump = 0;
+  let clsStatusState = 'idle';
+
+  function ratioNum(str) {
+    const [a, b] = str.split('/').map(Number);
+    return a / b;
+  }
+
+  function computeMobileCls(jumpPx) {
+    const vw = 390, vh = 844, cardW = 358, topY = 72, contentH = 420;
+    const prevTop = Math.max(0, topY);
+    const prevBot = Math.min(vh, topY + contentH);
+    const currTop = Math.max(0, topY + jumpPx);
+    const currBot = Math.min(vh, topY + jumpPx + contentH);
+    const prevH = Math.max(0, prevBot - prevTop);
+    const currH = Math.max(0, currBot - currTop);
+    const overlapH = Math.max(0, Math.min(prevBot, currBot) - Math.max(prevTop, currTop));
+    const impactedH = prevH + currH - overlapH;
+    return ((cardW * impactedH) / (vw * vh)) * (jumpPx / Math.max(vw, vh));
+  }
+
+  function renderClsStatus() {
+    const delay = Number($('#cls-delay').value);
+    if (clsStatusState === 'loading') {
+      $('#cls-status').textContent = t('Loading image (' + fmt(delay) + ' ms)...', 'Đang tải ảnh (' + fmt(delay) + ' ms)...');
+    } else if (clsStatusState === 'done') {
+      $('#cls-status').textContent = lastMeasuredJump > 0
+        ? t('Image arrived: button jumped down ' + fmt(lastMeasuredJump) + ' px!', 'Ảnh vừa tải xong: nút bị đẩy tụt ' + fmt(lastMeasuredJump) + ' px!')
+        : t('Image arrived: 0 px jump. Button never moved.', 'Ảnh vừa tải xong: nhảy 0 px. Nút không nhúc nhích.');
+    } else {
+      $('#cls-status').textContent = t('Click "Simulate image load" to watch the jump.', 'Bấm "Giả lập tải ảnh" để xem độ nhảy.');
+    }
+  }
+
+  function applyClsStatic(isLoading) {
+    const reserve = $('#cls-reserve').value === 'on';
+    const ratioStr = $('#cls-ratio').value;
+    const fit = $('#cls-fit').value;
+    const slot = $('#cls-slot');
+    const img = $('#cls-img');
+    const delay = Number($('#cls-delay').value);
+
+    $('#cls-delay-out').textContent = `${fmt(delay)} ms`;
+    img.src = photoDataUri();
+    img.alt = t('Sample landscape illustration with circular sun', 'Ảnh phong cảnh mẫu có mặt trời hình tròn');
+    img.style.objectFit = fit;
+
+    if (isLoading) {
+      img.style.visibility = 'hidden';
+      if (reserve) {
+        slot.className = 'img-slot';
+        slot.style.aspectRatio = ratioStr;
+        slot.style.height = '';
+      } else {
+        slot.className = 'img-slot unreserved';
+        slot.style.aspectRatio = 'auto';
+        slot.style.height = '0px';
+      }
+    } else {
+      img.style.visibility = 'visible';
+      slot.className = 'img-slot';
+      slot.style.aspectRatio = ratioStr;
+      slot.style.height = '';
+    }
+
+    // Compute predicted & measured metrics
+    const r = ratioNum(ratioStr);
+    const natR = 4 / 3;
+    const predictedJump = reserve ? 0 : Math.round(358 / r);
+    const hasMeasured = !reserve && clsStatusState === 'done';
+    const jumpShown = reserve ? 0 : (hasMeasured ? lastMeasuredJump : predictedJump);
+    const clsScore = computeMobileCls(predictedJump);
+    const distort = fit === 'fill' ? Math.max(r / natR, natR / r) : 1.0;
+
+    $('#m-cls-jump').textContent = `${fmt(jumpShown)} px`;
+    $('#m-cls-jump').className = 'm-val so ' + (jumpShown === 0 ? 'ok-txt' : 'bad-txt');
+    $('#m-cls-jump-note').textContent = reserve
+      ? t('Button stays anchored', 'Nút đứng yên một chỗ')
+      : hasMeasured
+        ? t('Measured here (358 px col: ' + fmt(predictedJump) + ' px)', 'Đo thực tế (cột 358 px: ' + fmt(predictedJump) + ' px)')
+        : t('Predicted for 358 px column', 'Ước tính cho cột 358 px');
+
+    $('#m-cls-score').textContent = fmt(clsScore, 3);
+    $('#m-cls-score').className = 'm-val so ' + (clsScore <= 0.1 ? 'ok-txt' : clsScore <= 0.25 ? 'warn-txt' : 'bad-txt');
+    $('#m-cls-score-note').textContent = clsScore <= 0.1
+      ? t('Good (<= 0.10)', 'Tốt (<= 0,10)')
+      : clsScore <= 0.25 ? t('Needs improvement', 'Cần cải thiện') : t('Poor (> 0.25)', 'Kém (> 0,25)');
+
+    $('#m-cls-distort').textContent = `${fmt(distort, 2)}×`;
+    $('#m-cls-distort').className = 'm-val so ' + (distort <= 1.02 ? 'ok-txt' : 'bad-txt');
+    $('#m-cls-distort-note').textContent = distort <= 1.02
+      ? t('Sun stays a true circle', 'Mặt trời giữ đúng hình tròn')
+      : t('Stretched into an oval', 'Bị kéo méo thành hình bầu dục');
+
+    const v = $('#cls-verdict');
+    if (reserve && distort <= 1.02) {
+      v.className = 'ket';
+      v.textContent = t('Pass: aspect-ratio reserves the exact height before pixels arrive (CLS = 0.000) and proportions remain true.', 'Đạt: aspect-ratio giữ đúng chiều cao trước khi ảnh tải về (CLS = 0,000) và ảnh không bị méo.');
+    } else {
+      v.className = 'ket hong';
+      const issues = [];
+      if (!reserve) issues.push(t('unreserved image shifts the button by ' + fmt(jumpShown) + ' px (358 px col CLS ' + fmt(clsScore, 3) + ')', 'ảnh không giữ chỗ đẩy nút tụt xuống ' + fmt(jumpShown) + ' px (CLS cột 358 px: ' + fmt(clsScore, 3) + ')'));
+      if (distort > 1.02) issues.push(t('object-fit: fill stretches the 4:3 photo by ' + fmt(distort, 2) + '×', 'object-fit: fill kéo méo ảnh gốc 4:3 tới ' + fmt(distort, 2) + '×'));
+      v.textContent = t('Needs fix: ', 'Cần sửa: ') + issues.join('; ') + '.';
+    }
+    renderClsStatus();
+  }
+
+  function simulateLoad() {
+    clearTimeout(clsTimer);
+    const delay = Number($('#cls-delay').value);
+    const btn = $('#cls-target-btn');
+    clsStatusState = 'loading';
+    applyClsStatic(true);
+    const yBefore = btn.getBoundingClientRect().top;
+    clsTimer = setTimeout(() => {
+      applyClsStatic(false);
+      const yAfter = btn.getBoundingClientRect().top;
+      lastMeasuredJump = Math.max(0, Math.round(yAfter - yBefore));
+      clsStatusState = 'done';
+      applyClsStatic(false);
+    }, delay);
+  }
+
+  $('#cls-broken').addEventListener('click', () => {
+    $('#cls-reserve').value = 'off';
+    $('#cls-ratio').value = '16/9';
+    $('#cls-fit').value = 'fill';
+    lastMeasuredJump = 0;
+    simulateLoad();
+  });
+  $('#cls-fixed').addEventListener('click', () => {
+    $('#cls-reserve').value = 'on';
+    $('#cls-ratio').value = '16/9';
+    $('#cls-fit').value = 'cover';
+    lastMeasuredJump = 0;
+    simulateLoad();
+  });
+  $('#cls-run').addEventListener('click', simulateLoad);
+  ['#cls-reserve', '#cls-ratio', '#cls-fit', '#cls-delay'].forEach((s) => $(s).addEventListener('input', () => {
+    clearTimeout(clsTimer);
+    lastMeasuredJump = 0;
+    clsStatusState = 'idle';
+    applyClsStatic(false);
+  }));
+
+  // =====================================================
+  // PANEL 3: MOTION & PREFERS-REDUCED-MOTION
+  // =====================================================
+  let motOpen = true;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $('#mot-reduce').value = 'reduce';
+  }
+
+  function drawCurve(curveKey, reduced) {
+    const svg = $('#mot-curve-svg');
+    const c = CURVES[curveKey];
+    const pts = [];
+    for (let i = 0; i <= 24; i++) {
+      const xNorm = i / 24;
+      const yNorm = reduced ? (xNorm > 0 ? 1 : 0) : bezierY(c.p, xNorm);
+      const x = 18 + xNorm * 184;
+      const y = 92 - yNorm * 72;
+      pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+    const p25 = reduced ? 1 : bezierY(c.p, 0.25);
+    const dotX = (18 + 0.25 * 184).toFixed(1);
+    const dotY = (92 - p25 * 72).toFixed(1);
+    svg.innerHTML =
+      `<line x1="18" y1="92" x2="202" y2="92" stroke="currentColor" stroke-opacity="0.25"/>` +
+      `<line x1="18" y1="20" x2="18" y2="92" stroke="currentColor" stroke-opacity="0.25"/>` +
+      `<line x1="${dotX}" y1="20" x2="${dotX}" y2="92" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="3 3"/>` +
+      `<polyline fill="none" stroke="var(--nhan)" stroke-width="2.5" points="${pts.join(' ')}"/>` +
+      `<circle cx="${dotX}" cy="${dotY}" r="4.5" fill="var(--nhan)"/>`;
+    $('#mot-curve-cap').textContent = reduced
+      ? t('Reduced motion: travel removed (fade in place)', 'Giảm chuyển động: bỏ dịch chuyển (mờ tại chỗ)')
+      : t('Dot marks 25% of elapsed time (' + fmt(Math.round(p25 * 100)) + '% distance)', 'Chấm đánh dấu mốc 25% thời gian (' + fmt(Math.round(p25 * 100)) + '% quãng đường)');
+  }
+
+  function renderMotionMetrics() {
+    const dur = Number($('#mot-dur').value);
+    const easeKey = $('#mot-ease').value;
+    const prop = $('#mot-prop').value;
+    const reduced = $('#mot-reduce').value === 'reduce';
+    const effDur = reduced ? Math.min(dur, 100) : dur;
+
+    $('#mot-dur-out').textContent = `${fmt(dur)} ms`;
+    drawCurve(easeKey, reduced);
+
+    const f60 = Math.max(1, Math.round(effDur / (1000 / 60)));
+    const f120 = Math.max(1, Math.round(effDur / (1000 / 120)));
+    const p25 = Math.round(bezierY(CURVES[easeKey].p, 0.25) * 100);
+
+    const durGood = dur >= 150 && dur <= 300;
+    const easeGood = easeKey === 'ease-out' || easeKey === 'ease-in';
+    const propGood = prop === 'composite';
+
+    $('#m-mot-frames').textContent = `${fmt(f60)} / ${fmt(f120)}`;
+    $('#m-mot-frames').className = 'm-val so ' + (durGood || reduced ? 'ok-txt' : 'warn-txt');
+    $('#m-mot-frames-note').textContent = reduced
+      ? t('Capped to ' + fmt(effDur) + ' ms fade', 'Rút gọn còn mờ ' + fmt(effDur) + ' ms')
+      : dur < 120 ? t('Very abrupt (< 120 ms)', 'Quá đột ngột (< 120 ms)')
+      : dur <= 300 ? t('Sweet spot (150–300 ms)', 'Vùng đẹp (150–300 ms)')
+      : t('Sluggish (> 300 ms)', 'Chậm chạp (> 300 ms)');
+
+    $('#m-mot-p25').textContent = reduced ? t('No slide', 'Không trượt') : `${fmt(p25)}%`;
+    $('#m-mot-p25').className = 'm-val so ' + (reduced || easeKey === 'ease-out' ? 'ok-txt' : 'warn-txt');
+    $('#m-mot-p25-note').textContent = reduced
+      ? t('Respects vestibular safety', 'An toàn cho người nhạy chuyển động')
+      : easeKey === 'ease-out' ? t('Fast start, smooth settle', 'Vào nhanh, hãm êm')
+      : easeKey === 'linear' ? t('Constant speed feels stiff', 'Tốc độ đều trông cứng')
+      : easeKey === 'ease-in' ? t('Slow start (better for exits)', 'Khởi đầu chậm (hợp lúc đóng)')
+      : t('Bounces past target', 'Nảy vượt quá đích');
+
+    const effPropGood = reduced ? true : propGood;
+    $('#m-mot-pipe').textContent = reduced
+      ? t('Composite (opacity)', 'Chỉ Composite (opacity)')
+      : propGood ? t('Composite', 'Chỉ Composite') : t('Layout + Paint', 'Layout + Paint');
+    $('#m-mot-pipe').className = 'm-val so ' + (effPropGood ? 'ok-txt' : 'bad-txt');
+    $('#m-mot-pipe-note').textContent = reduced
+      ? t('Reduced mode fades opacity only', 'Chế độ giảm động chỉ mờ opacity')
+      : propGood
+        ? t('Cheap GPU layer update', 'Nhẹ, chạy trên GPU')
+        : t('Forces reflow every frame', 'Ép dàn trang mỗi khung');
+
+    const v = $('#mot-verdict');
+    if (reduced) {
+      v.className = 'ket';
+      v.textContent = t(
+        'Reduced motion active: travel and layout motion are replaced with a ' + fmt(effDur) + ' ms opacity fade on the compositor.',
+        'Đang bật giảm chuyển động: bỏ dịch chuyển và thay bằng mờ opacity ' + fmt(effDur) + ' ms trên lớp ghép để vẫn rõ trạng thái.',
+      );
+    } else if (durGood && easeKey === 'ease-out' && propGood) {
+      v.className = 'ket';
+      v.textContent = t('Pass: 150–300 ms decelerate (0, 0, 0.2, 1) on transform and opacity feels crisp on both 60 Hz and 120 Hz screens.', 'Đạt: 150–300 ms đường cong giảm tốc (0, 0, 0.2, 1) trên transform và opacity cho cảm giác dứt khoát trên cả màn 60 Hz lẫn 120 Hz.');
+    } else {
+      v.className = 'ket hong';
+      const errs = [];
+      const easeLabel = easeKey === 'ease-in' ? t('accelerate', 'tăng tốc') : easeKey;
+      if (!durGood) errs.push(t('duration ' + fmt(dur) + ' ms sits outside 150–300 ms', 'thời lượng ' + fmt(dur) + ' ms nằm ngoài vùng 150–300 ms'));
+      if (easeKey !== 'ease-out') errs.push(t(easeLabel + ' feels less responsive than decelerate (0, 0, 0.2, 1) for entering UI', easeLabel + ' kém dứt khoát hơn đường cong giảm tốc (0, 0, 0.2, 1) khi mở giao diện'));
+      if (!propGood) errs.push(t('animating margin-top triggers layout every frame', 'động margin-top ép dàn trang ở mỗi khung'));
+      v.textContent = t('Needs fix: ', 'Cần sửa: ') + errs.join('; ') + '.';
+    }
+    $('#mot-state-note').textContent = motOpen
+      ? t('Panel state: open', 'Trạng thái ngăn: đang mở')
+      : t('Panel state: closed', 'Trạng thái ngăn: đang đóng');
+  }
+
+  function applyPanelStyle(animate) {
+    const p = $('#mot-panel');
+    const dur = Number($('#mot-dur').value);
+    const easeCss = CURVES[$('#mot-ease').value].css;
+    const prop = $('#mot-prop').value;
+    const reduced = $('#mot-reduce').value === 'reduce';
+    const effDur = Math.min(dur, 100);
+
+    if (!animate) {
+      p.style.setProperty('transition', 'none', 'important');
+    } else if (reduced) {
+      p.style.setProperty('transition', `opacity ${effDur}ms ease-out`, 'important');
+    } else if (prop === 'composite') {
+      p.style.setProperty('transition', `transform ${dur}ms ${easeCss}, opacity ${Math.min(dur, 240)}ms ${easeCss}`, 'important');
+    } else {
+      p.style.setProperty('transition', `margin-top ${dur}ms ${easeCss}, opacity ${dur}ms ${easeCss}`, 'important');
+    }
+
+    p.dataset.open = String(motOpen);
+    if (motOpen) {
+      p.style.opacity = '1';
+      p.style.transform = 'translateY(0)';
+      p.style.marginTop = '0px';
+    } else {
+      p.style.opacity = '0.15';
+      if (reduced) {
+        p.style.transform = 'translateY(0)';
+        p.style.marginTop = '0px';
+      } else if (prop === 'composite') {
+        p.style.transform = 'translateY(18px)';
+        p.style.marginTop = '0px';
+      } else {
+        p.style.transform = 'translateY(0)';
+        p.style.marginTop = '22px';
+      }
+    }
+    renderMotionMetrics();
+  }
+
+  $('#mot-toggle').addEventListener('click', () => {
+    motOpen = !motOpen;
+    applyPanelStyle(true);
+  });
+  $('#mot-broken').addEventListener('click', () => {
+    $('#mot-dur').value = '750';
+    $('#mot-ease').value = 'linear';
+    $('#mot-prop').value = 'layout';
+    $('#mot-reduce').value = 'no-preference';
+    motOpen = !motOpen;
+    applyPanelStyle(true);
+  });
+  $('#mot-fixed').addEventListener('click', () => {
+    $('#mot-dur').value = '220';
+    $('#mot-ease').value = 'ease-out';
+    $('#mot-prop').value = 'composite';
+    $('#mot-reduce').value = 'no-preference';
+    motOpen = !motOpen;
+    applyPanelStyle(true);
+  });
+  ['#mot-dur', '#mot-ease', '#mot-prop', '#mot-reduce'].forEach((s) => $(s).addEventListener('input', () => applyPanelStyle(false)));
+
+  // =====================================================
+  // PANEL 4: CHALLENGE AUTO-GRADER
+  // =====================================================
+  let chOpen = true;
+  let chGraded = false;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $('#ch-emulate-reduce').value = 'reduce';
+  }
+
+  function syncChallengeOptionLabels() {
+    const tc = themeColors();
+    const faintCr = fmt(contrast(tc.faint, tc.surface), 2);
+    const optMixed = $('#ch-icons option[value="mixed-faint"]');
+    const optUniFaint = $('#ch-icons option[value="unified-faint"]');
+    if (optMixed) {
+      optMixed.textContent = t(`Mixed packs + faint grey (${faintCr}:1)`, `Trộn nhiều bộ + xám mờ (${faintCr}:1)`);
+    }
+    if (optUniFaint) {
+      optUniFaint.textContent = t(`Unified 24×24 grid + faint grey (${faintCr}:1)`, `Một bộ lưới 24×24 + xám mờ (${faintCr}:1)`);
+    }
+  }
+
+  function renderChallenge(animateDrawer) {
+    syncChallengeOptionLabels();
+    const ic = $('#ch-icons').value;
+    const im = $('#ch-img').value;
+    const mo = $('#ch-mot').value;
+    const re = $('#ch-red').value;
+    const emulateReduce = $('#ch-emulate-reduce').value === 'reduce';
+    const tc = themeColors();
+    const secCr = fmt(contrast(tc.secondary, tc.surface), 2);
+
+    // Icons preview
+    const col = ic === 'unified-aa' ? tc.secondary : tc.faint;
+    const mixed = ic === 'mixed-faint';
+    $('#ch-icon-bar').innerHTML = mixed
+      ? makeSvg('search', 16, 1.0, false, col, false) + makeSvg('bookmark', 22, 0, true, col, false) + makeSvg('share', 20, 2.5, false, col, false)
+      : makeSvg('search', 20, 1.75, false, col, false) + makeSvg('bookmark', 20, 1.75, false, col, false) + makeSvg('share', 20, 1.75, false, col, false);
+
+    // Image preview
+    const slot = $('#ch-img-slot');
+    const imgEl = $('#ch-img-el');
+    imgEl.src = photoDataUri();
+    imgEl.alt = t('Challenge card cover preview', 'Ảnh bìa xem trước của thẻ thử thách');
+    if (im === 'none-fill') {
+      slot.style.aspectRatio = 'auto';
+      slot.style.height = '110px';
+    } else {
+      slot.style.aspectRatio = '16 / 9';
+      slot.style.height = '';
+    }
+    imgEl.style.objectFit = im === 'ratio-cover' ? 'cover' : 'fill';
+
+    // Drawer preview
+    const dr = $('#ch-drawer');
+    const dur = mo === 'slow-linear' ? 720 : mo === 'too-fast' ? 40 : 220;
+    const ease = mo === 'crisp-gpu' ? 'cubic-bezier(0, 0, 0.2, 1)' : 'linear';
+    dr.dataset.open = String(chOpen);
+
+    if (emulateReduce && re === 'fade-only') {
+      dr.style.setProperty('transition', animateDrawer ? 'opacity 100ms ease-out' : 'none', 'important');
+      dr.style.opacity = chOpen ? '1' : '0.2';
+      dr.style.transform = 'translateY(0)';
+      dr.style.marginTop = '';
+    } else if (emulateReduce && re === 'hide-all') {
+      dr.style.setProperty('transition', 'none', 'important');
+      dr.style.opacity = chOpen ? '1' : '0';
+      dr.style.transform = 'translateY(0)';
+      dr.style.marginTop = '';
+    } else if (mo === 'slow-linear') {
+      dr.style.setProperty('transition', animateDrawer ? `margin-top ${dur}ms linear, opacity ${dur}ms linear` : 'none', 'important');
+      dr.style.opacity = chOpen ? '1' : '0.2';
+      dr.style.transform = 'translateY(0)';
+      dr.style.marginTop = chOpen ? '' : '20px';
+    } else {
+      dr.style.setProperty('transition', animateDrawer ? `transform ${dur}ms ${ease}, opacity ${dur}ms ${ease}` : 'none', 'important');
+      dr.style.opacity = chOpen ? '1' : '0.2';
+      dr.style.transform = chOpen ? 'translateY(0)' : 'translateY(12px)';
+      dr.style.marginTop = '';
+    }
+
+    $('#ch-state-note').textContent = (emulateReduce && re === 'hide-all')
+      ? (chOpen ? t('Details: open (instant cut, no transition cue)', 'Chi tiết: đang mở (đổi tức thì, mất dấu hiệu chuyển trạng thái)') : t('Details: closed (instant cut, no transition cue)', 'Chi tiết: đang đóng (đổi tức thì, mất dấu hiệu chuyển trạng thái)'))
+      : (chOpen ? t('Details: open', 'Chi tiết: đang mở') : t('Details: closed', 'Chi tiết: đang đóng'));
+
+    // Checks
+    const checks = [
+      {
+        pass: ic === 'unified-aa',
+        name: t('1. Unified 24×24 grid icons & >= 3:1 contrast', '1. Một bộ icon lưới 24×24 & tương phản >= 3:1'),
+        detail: ic === 'unified-aa' ? t(`Pass (${secCr}:1)`, `Đạt (${secCr}:1)`) : t('Fail (mixed or < 3:1)', 'Chưa đạt (trộn bộ hoặc < 3:1)'),
+      },
+      {
+        pass: im === 'ratio-cover',
+        name: t('2. Fixed 16:9 ratio (CLS 0) & object-fit: cover', '2. Cố định tỉ lệ 16:9 (CLS 0) & object-fit: cover'),
+        detail: im === 'ratio-cover' ? t('Pass (CLS 0.000, 1.00×)', 'Đạt (CLS 0,000, 1,00×)') : t('Fail (jumps or stretches)', 'Chưa đạt (nhảy khung hoặc méo ảnh)'),
+      },
+      {
+        pass: mo === 'crisp-gpu',
+        name: t('3. Motion 150–300 ms decelerate on transform/opacity', '3. Chuyển động 150–300 ms giảm tốc trên transform/opacity'),
+        detail: mo === 'crisp-gpu' ? t('Pass (220 ms GPU)', 'Đạt (220 ms GPU)') : t('Fail (' + fmt(dur) + ' ms linear)', 'Chưa đạt (' + fmt(dur) + ' ms linear)'),
+      },
+      {
+        pass: re === 'fade-only',
+        name: t('4. prefers-reduced-motion keeps state feedback', '4. prefers-reduced-motion vẫn giữ phản hồi trạng thái'),
+        detail: re === 'fade-only' ? t('Pass (fade in place)', 'Đạt (mờ dần tại chỗ)') : t('Fail (slides or hides feedback)', 'Chưa đạt (vẫn trượt hoặc mất phản hồi)'),
+      },
+    ];
+
+    $('#ch-checklist').innerHTML = checks.map((c) => {
+      const cls = !chGraded ? 'phu' : (c.pass ? 'ok-txt' : 'bad-txt');
+      const val = !chGraded ? t('Not checked yet', 'Chưa chấm') : c.detail;
+      return `<li><span>${c.name}</span><strong class="${cls}">${val}</strong></li>`;
+    }).join('');
+
+    const v = $('#ch-verdict');
+    if (!chGraded) {
+      v.className = 'ket luu-y';
+      v.textContent = t('Adjust the 4 settings on the left, then click "Check my fix".', 'Chỉnh 4 mục bên trái rồi bấm "Chấm bài" để kiểm tra.');
+    } else {
+      const score = checks.filter((c) => c.pass).length;
+      if (score === 4) {
+        v.className = 'ket';
+        v.textContent = t('Score: 4/4. All four defects fixed; the card is ready to ship.', 'Điểm: 4/4. Đã sửa xong cả bốn lỗi; thẻ đã đủ chuẩn đưa lên sản phẩm.');
+      } else {
+        v.className = 'ket hong';
+        v.textContent = t(`Score: ${fmt(score)}/4. Review the failed items above and try again.`, `Điểm: ${fmt(score)}/4. Xem lại các mục chưa đạt ở trên rồi thử lại nhé.`);
+      }
+    }
+  }
+
+  $('#ch-preview-btn').addEventListener('click', () => { chOpen = !chOpen; renderChallenge(true); });
+  $('#ch-grade-btn').addEventListener('click', () => { chGraded = true; renderChallenge(false); });
+  $('#chal-reset').addEventListener('click', () => {
+    $('#ch-icons').value = 'mixed-faint';
+    $('#ch-img').value = 'none-fill';
+    $('#ch-mot').value = 'slow-linear';
+    $('#ch-red').value = 'none';
+    chGraded = false;
+    chOpen = true;
+    renderChallenge(false);
+  });
+  ['#ch-icons', '#ch-img', '#ch-mot', '#ch-red', '#ch-emulate-reduce'].forEach((s) => $(s).addEventListener('change', () => renderChallenge(false)));
+
+  function renderAll() {
+    syncSelectLabels();
+    renderIcons();
+    applyClsStatic(false);
+    applyPanelStyle(false);
+    renderChallenge(false);
+  }
+
+  window.UX.khiDoiTieng(renderAll);
+  darkMQ.addEventListener('change', renderAll);
+  addEventListener('DOMContentLoaded', renderAll);
+})();
+</script>
+</body></html>

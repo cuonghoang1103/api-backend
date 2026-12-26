@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12.3 — Kiểm thử prototype và lặp</title>
+<meta name="tieu-de-en" content="12.3 — Test the prototype and iterate">
+<meta name="tieu-de-vi" content="12.3 — Kiểm thử prototype và lặp">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.phu-dau{margin-bottom:var(--s4);max-width:72ch}
+.thanh-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;padding-bottom:var(--s4);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+.thanh-nut .phai{margin-left:auto;display:flex;flex-wrap:wrap;gap:var(--s2)}
+.luoi-chinh{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}
+.cot-phai{border-left:1px solid var(--ke);padding-left:var(--s5);min-width:0}
+.cot-trai{min-width:0}
+.nhan-vung{font-size:var(--c1);font-weight:600;color:var(--phu);margin:0 0 var(--s3);letter-spacing:.01em}
+.dau-proto{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);margin-bottom:var(--s3)}
+.dau-proto h2{font-size:var(--c3);margin:0}
+.nut-doi-goi{min-height:44px;padding:0 var(--s3);font-size:var(--c1);background:transparent;border:1px solid var(--ke);color:var(--nhan);font-weight:600}
+.nut-doi-goi.an{display:none}
+.dong-gia{display:flex;justify-content:space-between;gap:var(--s3);padding:var(--s2) 0;font-size:var(--c1);border-bottom:1px solid var(--ke)}
+.dong-gia.tong{font-size:var(--c2);font-weight:650;border-bottom:0;padding-top:var(--s3)}
+.dong-gia.an-phi{display:none}
+.truong{margin:var(--s3) 0}
+.truong label{display:block;font-size:var(--c1);font-weight:600;margin-bottom:var(--s1);color:var(--chu)}
+.truong label.an-nhan{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.hang-ma{display:flex;gap:var(--s2);align-items:stretch}
+.hang-ma input{flex:1;min-width:0}
+.truong input[type=text]{width:100%}
+.truong input.o-xau{min-height:34px;font-size:var(--c1);border-color:var(--ke)}
+.truong input.o-loi-xau{border:2px solid var(--canh)}
+.loi-inline{margin-top:var(--s2);padding:var(--s2) var(--s3);border-radius:8px;background:var(--canh-nen);color:var(--canh);font-size:var(--c1);font-weight:500}
+.ok-inline{margin-top:var(--s2);padding:var(--s2) var(--s3);border-radius:8px;background:var(--nhan-nen);color:var(--nhan);font-size:var(--c1);font-weight:500}
+.cta-proto{width:100%;margin-top:var(--s4)}
+.cta-xau{min-height:30px;height:30px;padding:0 var(--s3);font-size:14px;font-weight:400;background:#e6e8e5;color:#7a857f;border:1px solid #d5d8d4}
+.cta-xau:hover{border-color:#c2c7c1}
+.cta-tot{min-height:48px;padding:10px var(--s4);font-size:var(--c2);line-height:1.3;font-weight:650;background:var(--nhan);color:var(--mat);border:1px solid var(--nhan)}
+.chi-so{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);padding-bottom:var(--s4);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+.chi-so .o-so{min-width:0}
+.chi-so .ten{font-size:13px;color:var(--phu);display:block;margin-bottom:2px}
+.chi-so .gia-tri{font-size:var(--c3);font-weight:650;font-variant-numeric:tabular-nums;display:block}
+.the-trang-thai{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600}
+.the-dat{background:var(--nhan-nen);color:var(--nhan)}
+.the-truot{background:var(--canh-nen);color:var(--canh)}
+.the-luu-y{background:var(--vang-nen);color:var(--vang)}
+.ds-sua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2) var(--s4);padding-bottom:var(--s4);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+.muc-sua{display:flex;align-items:flex-start;gap:var(--s2);min-height:44px;padding:var(--s2) 0;cursor:pointer;font-size:var(--c1);color:var(--chu)}
+.muc-sua input{width:20px;height:20px;margin:2px 0 0;flex:0 0 20px;accent-color:var(--nhan)}
+.so-sanh-vong{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);padding-top:var(--s3);margin-top:var(--s3);border-top:1px solid var(--ke);font-size:var(--c1)}
+.dieu-khien-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);align-items:start;margin-bottom:var(--s4)}
+.dieu-khien-top label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+.thanh-bar-khung{height:10px;background:var(--ma);border-radius:6px;overflow:hidden;min-width:100px}
+.thanh-bar{height:100%;background:var(--nhan);border-radius:6px}
+.muc-chon{display:flex;align-items:flex-start;gap:var(--s3);min-height:44px;padding:var(--s2) 0;border-bottom:1px solid var(--ke);cursor:pointer;font-size:var(--c1)}
+.muc-chon:last-child{border-bottom:0}
+.muc-chon input{width:20px;height:20px;margin:2px 0 0;flex:0 0 20px;accent-color:var(--nhan)}
+.phan-thach{padding-top:var(--s4);margin-top:var(--s4);border-top:1px solid var(--ke)}
+.phan-thach:first-of-type{padding-top:0;margin-top:0;border-top:0}
+.nut-cham{margin-top:var(--s4);display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.vung-ket-cham{margin-top:var(--s4)}
+@media (max-width:860px){
+  .luoi-chinh{grid-template-columns:1fr}
+  .cot-phai{border-left:0;padding-left:0;border-top:1px solid var(--ke);padding-top:var(--s4)}
+  .thanh-nut .phai{margin-left:0}
+}
+@media (max-width:560px){
+  .chi-so,.ds-sua,.so-sanh-vong,.dieu-khien-top{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-3-kiem-thu"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1><span data-en>Prototype Test &amp; Iteration Lab</span><span data-vi>Phòng lab kiểm thử prototype và lặp</span></h1>
+<p class="phu phu-dau">
+  <span data-en>Interact with the broken Round 1 checkout prototype, toggle fixes one by one, watch real WCAG contrast and target height update, and compare Round 1 against Round 2 across five fresh users.</span>
+  <span data-vi>Tự bấm prototype thanh toán bản hỏng ở Vòng 1, bật từng bản sửa, xem số đo tương phản WCAG cùng chiều cao nút đổi ngay, rồi so Vòng 1 với Vòng 2 trên năm người dùng mới.</span>
+</p>
+
+<section class="san" aria-labelledby="tieu-de-san1">
+  <div class="thanh-nut" role="group" aria-label="Prototype presets">
+    <button id="btn-r1" type="button" aria-pressed="true"><span data-en>Round 1 (broken)</span><span data-vi>Vòng 1 (bản hỏng)</span></button>
+    <button id="btn-r2" type="button" aria-pressed="false"><span data-en>Round 2 (all 4 fixes)</span><span data-vi>Vòng 2 (đủ 4 bản sửa)</span></button>
+    <div class="phai">
+      <button id="btn-chay-test" type="button" class="chinh"><span data-en>Run 5-user test round</span><span data-vi>Chạy vòng test 5 người</span></button>
+    </div>
+  </div>
+
+  <div class="luoi-chinh">
+    <div class="cot-trai">
+      <p id="tieu-de-san1" class="nhan-vung"><span data-en>Clickable prototype (try entering SAVE20 or paying)</span><span data-vi>Prototype bấm được (thử nhập mã SAVE20 hoặc bấm thanh toán)</span></p>
+      <div class="dau-proto">
+        <h2 id="ten-goi"><span data-en>Pro Monthly Plan</span><span data-vi>Gói Pro theo tháng</span></h2>
+        <button id="btn-doi-goi" type="button" class="nut-doi-goi an"><span data-en>Change plan</span><span data-vi>Đổi gói</span></button>
+      </div>
+
+      <div id="bang-gia">
+        <div class="dong-gia">
+          <span><span data-en>Plan subtotal</span><span data-vi>Giá gói cơ bản</span></span>
+          <span class="so" id="gia-goc"></span>
+        </div>
+        <div class="dong-gia an-phi" id="dong-vat">
+          <span><span data-en>VAT (10%, shown upfront)</span><span data-vi>Thuế VAT (10%, báo trước)</span></span>
+          <span class="so" id="gia-vat"></span>
+        </div>
+        <div class="dong-gia tong">
+          <span><span data-en>Total due today</span><span data-vi>Tổng thanh toán hôm nay</span></span>
+          <span class="so" id="gia-tong"></span>
+        </div>
+      </div>
+
+      <div class="truong">
+        <label id="lbl-email" for="inp-email" class="an-nhan"><span data-en>Receipt email</span><span data-vi>Email nhận hoá đơn</span></label>
+        <input id="inp-email" type="text" autocomplete="email" class="o-xau">
+        <div id="loi-email" aria-live="polite"></div>
+      </div>
+
+      <div class="truong">
+        <label id="lbl-coupon" for="inp-coupon" class="an-nhan"><span data-en>Coupon code (optional)</span><span data-vi>Mã giảm giá (không bắt buộc)</span></label>
+        <div class="hang-ma">
+          <input id="inp-coupon" type="text" class="o-xau">
+          <button id="btn-ap-ma" type="button"><span data-en>Apply</span><span data-vi>Áp dụng</span></button>
+        </div>
+        <div id="loi-coupon" aria-live="polite"></div>
+      </div>
+
+      <button id="cta-proto" type="button" class="cta-proto cta-xau"></button>
+      <div id="phan-hoi-proto" aria-live="polite"></div>
+    </div>
+
+    <div class="cot-phai">
+      <p class="nhan-vung"><span data-en>Measured UI metrics &amp; 5-user test results</span><span data-vi>Số đo UI thật và kết quả test 5 người</span></p>
+      <div class="chi-so">
+        <div class="o-so">
+          <span class="ten"><span data-en>CTA contrast</span><span data-vi>Tương phản nút chính</span></span>
+          <span class="gia-tri" id="so-tuong-phan">-</span>
+          <span class="the-trang-thai" id="the-tuong-phan">-</span>
+        </div>
+        <div class="o-so">
+          <span class="ten"><span data-en>CTA height</span><span data-vi>Chiều cao nút chính</span></span>
+          <span class="gia-tri" id="so-chieu-cao">-</span>
+          <span class="the-trang-thai" id="the-chieu-cao">-</span>
+        </div>
+        <div class="o-so">
+          <span class="ten"><span data-en>5-user completion</span><span data-vi>Tỉ lệ xong (5 người)</span></span>
+          <span class="gia-tri" id="so-hoan-thanh">-</span>
+          <span class="the-trang-thai" id="the-hoan-thanh">-</span>
+        </div>
+      </div>
+
+      <div class="ds-sua" role="group" aria-label="Toggle fixes">
+        <label class="muc-sua"><input type="checkbox" id="fix-cta"><span><span data-en>Fix 1: AA contrast + &gt;= 48px clear CTA</span><span data-vi>Sửa 1: Tương phản AA + nút tối thiểu 48px rõ nghĩa</span></span></label>
+        <label class="muc-sua"><input type="checkbox" id="fix-vat"><span><span data-en>Fix 2: Upfront VAT + coupon feedback</span><span data-vi>Sửa 2: Báo trước VAT + phản hồi mã giảm giá</span></span></label>
+        <label class="muc-sua"><input type="checkbox" id="fix-form"><span><span data-en>Fix 3: Persistent labels + clear errors</span><span data-vi>Sửa 3: Nhãn luôn hiện + báo lỗi cụ thể</span></span></label>
+        <label class="muc-sua"><input type="checkbox" id="fix-back"><span><span data-en>Fix 4: Visible "Change plan" escape</span><span data-vi>Sửa 4: Hiện nút "Đổi gói" dễ quay lại</span></span></label>
+      </div>
+
+      <div class="cuon">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-en>User</span><span data-vi>Người</span></th>
+              <th><span data-en>Outcome</span><span data-vi>Kết quả</span></th>
+              <th><span data-en>Time</span><span data-vi>Thời gian</span></th>
+              <th><span data-en>Observed note</span><span data-vi>Ghi nhận thực tế</span></th>
+            </tr>
+          </thead>
+          <tbody id="bang-nguoi"></tbody>
+        </table>
+      </div>
+
+      <div class="so-sanh-vong" id="so-sanh-vong" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-duong-cong">
+  <h2 id="tieu-de-duong-cong"><span data-en>Why two rounds of 5 beat one round of 10</span><span data-vi>Vì sao hai vòng 5 người lợi hơn một vòng 10 người</span></h2>
+  <p class="phu">
+    <span data-en>Adjust participants per round (n) and single-user detection probability (L) in Nielsen's model 1 - (1 - L)^n: both plans yield the same theoretical discovery rate, while splitting lets you fix and verify in between.</span>
+    <span data-vi>Kéo số người mỗi vòng (n) và xác suất phát hiện của một người (L) trong mô hình Nielsen 1 - (1 - L)^n: hai phương án cho cùng tỉ lệ phát hiện lý thuyết, nhưng chia vòng giúp bạn sửa ở giữa và kiểm chứng.</span>
+  </p>
+  <div class="dieu-khien-top">
+    <label for="rng-n">
+      <span><span data-en>Participants per round (n):</span><span data-vi>Số người mỗi vòng (n):</span> <strong class="so" id="val-n">5</strong></span>
+      <input id="rng-n" type="range" min="1" max="15" step="1" value="5">
+    </label>
+    <label for="rng-l">
+      <span><span data-en>Detection rate per user (L):</span><span data-vi>Xác suất phát hiện mỗi người (L):</span> <strong class="so" id="val-l">0.31</strong></span>
+      <input id="rng-l" type="range" min="0.15" max="0.50" step="0.01" value="0.31">
+    </label>
+  </div>
+  <div class="cuon">
+    <table>
+      <thead>
+        <tr>
+          <th><span data-en>Test plan</span><span data-vi>Phương án test</span></th>
+          <th><span data-en>Expected issues found</span><span data-vi>Tỉ lệ phát hiện ước tính</span></th>
+          <th><span data-en>Fixes verified</span><span data-vi>Bản sửa được kiểm chứng</span></th>
+          <th><span data-en>Share</span><span data-vi>Tỉ lệ</span></th>
+        </tr>
+      </thead>
+      <tbody id="bang-cong"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-thu-thach">
+  <h2 id="tieu-de-thu-thach"><span data-en>Challenge: triage Round 1 and pass Round 2 exit criteria</span><span data-vi>Thử thách: phân loại Vòng 1 và đạt tiêu chí dừng Vòng 2</span></h2>
+  <p class="phu">
+    <span data-en>Complete all three checks below, then grade your decisions.</span>
+    <span data-vi>Hoàn thành đủ ba phần dưới đây rồi bấm chấm bài để kiểm tra quyết định của bạn.</span>
+  </p>
+
+  <div class="phan-thach">
+    <h3><span data-en>1. Pick the exact 2 highest-priority issues to fix before Round 2</span><span data-vi>1. Chọn đúng 2 lỗi ưu tiên cao nhất cần sửa trước Vòng 2</span></h3>
+    <div id="ds-triage">
+      <label class="muc-chon"><input type="checkbox" name="triage" value="a"><span><span data-en>A. Hidden 10% VAT only appears on final confirmation (Severity 4, 5/5 users)</span><span data-vi>A. Phí VAT 10% bị ẩn, tới bước xác nhận cuối mới hiện (Mức 4, 5/5 người)</span></span></label>
+      <label class="muc-chon"><input type="checkbox" name="triage" value="b"><span><span data-en>B. Footer Privacy Policy link is not wired in Figma (Severity 1, 1/5 users)</span><span data-vi>B. Link Chính sách bảo mật ở chân trang chưa nối trong Figma (Mức 1, 1/5 người)</span></span></label>
+      <label class="muc-chon"><input type="checkbox" name="triage" value="c"><span><span data-en>C. Muted 30px "Continue" button missed on mobile (Severity 4, 4/5 users)</span><span data-vi>C. Nút "Tiếp tục" mờ cao 30px bị bỏ sót trên điện thoại (Mức 4, 4/5 người)</span></span></label>
+      <label class="muc-chon"><input type="checkbox" name="triage" value="d"><span><span data-en>D. One tester prefers blue over green for the accent color (Severity 1, 1/5 users)</span><span data-vi>D. Một người thử thích màu xanh dương hơn xanh lá cho màu nhấn (Mức 1, 1/5 người)</span></span></label>
+    </div>
+  </div>
+
+  <div class="phan-thach">
+    <h3><span data-en>2. Who should test your updated Round 2 prototype?</span><span data-vi>2. Ai nên là người kiểm thử bản prototype đã sửa ở Vòng 2?</span></h3>
+    <div id="ds-chien-luoc">
+      <label class="muc-chon"><input type="radio" name="r2plan" value="same"><span><span data-en>The same 5 users from Round 1 so the comparison is "apples to apples"</span><span data-vi>Đúng 5 người của Vòng 1 để so sánh cho "công bằng"</span></span></label>
+      <label class="muc-chon"><input type="radio" name="r2plan" value="fresh"><span><span data-en>3 to 5 fresh users who never saw Round 1, running all core tasks to verify fixes and catch regressions</span><span data-vi>3 tới 5 người mới chưa từng thấy Vòng 1, chạy đủ các tác vụ chính để kiểm chứng bản sửa và bắt lỗi thụt lùi</span></span></label>
+      <label class="muc-chon"><input type="radio" name="r2plan" value="skip"><span><span data-en>Skip Round 2 and start coding immediately to save sprint time</span><span data-vi>Bỏ qua Vòng 2 và code luôn cho kịp tiến độ sprint</span></span></label>
+    </div>
+  </div>
+
+  <div class="phan-thach">
+    <h3><span data-en>3. Prototype exit check (verified live from the lab above)</span><span data-vi>3. Tiêu chí dừng trên prototype (máy tự kiểm trực tiếp từ khung mô phỏng ở trên)</span></h3>
+    <p class="phu">
+      <span data-en>Make sure the top prototype passes CTA contrast (&gt;= 4.5:1), CTA height (&gt;= 44px), and has a completed test run with &gt;= 80% completion and 0 blockers.</span>
+      <span data-vi>Đảm bảo prototype phía trên đạt tương phản nút chính (&gt;= 4,5:1), chiều cao nút (&gt;= 44px), và đã chạy vòng test đạt hoàn thành &gt;= 80% cùng 0 lỗi chặn.</span>
+    </p>
+  </div>
+
+  <div class="nut-cham">
+    <button id="btn-cham" type="button" class="chinh"><span data-en>Grade my work</span><span data-vi>Chấm bài</span></button>
+    <button id="btn-dat-lai" type="button"><span data-en>Reset challenge</span><span data-vi>Làm lại</span></button>
+  </div>
+  <div id="ket-qua-cham" class="vung-ket-cham" aria-live="polite"></div>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const state = {
+    fixes: { cta: false, vat: false, form: false, back: false },
+    plan: 'monthly',
+    couponApplied: false,
+    r1Baseline: null,
+    lastRun: null,
+    running: false
+  };
+
+  const PRICES = { monthly: 1081818, yearly: 9900000 };
+  const locale = () => (UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+  const fmtInt = (n) => Math.round(n).toLocaleString(locale());
+  const fmtDec = (n, d = 1) => Number(n).toLocaleString(locale(), { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmtMoney = (n) => (UX.lang === 'vi' ? `${fmtInt(n)} đ` : `${fmtInt(n)} VND`);
+
+  const parseRgb = (s) => {
+    const m = s.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    return m ? [+m[1], +m[2], +m[3]] : [0, 0, 0];
+  };
+  const lin = (c) => {
+    const x = c / 255;
+    return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+  };
+  const contrastRgb = (fg, bg) => {
+    const l1 = 0.2126 * lin(fg[0]) + 0.7152 * lin(fg[1]) + 0.0722 * lin(fg[2]);
+    const l2 = 0.2126 * lin(bg[0]) + 0.7152 * lin(bg[1]) + 0.0722 * lin(bg[2]);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  };
+
+  const getTotals = () => {
+    const base = PRICES[state.plan];
+    const discount = state.couponApplied ? Math.round(base * 0.1) : 0;
+    const sub = base - discount;
+    const vat = Math.round(sub * 0.1);
+    const total = sub + vat;
+    return { sub, vat, total };
+  };
+
+  const buildUsers = () => {
+    const f = state.fixes;
+    const offset = (f.cta || f.vat || f.form || f.back) ? 5 : 0;
+    const list = [
+      {
+        id: `P${1 + offset}`,
+        fail: false,
+        hes: !f.vat || !f.cta || !f.form,
+        sec: 22 + (!f.cta ? 20 : 0) + (!f.vat ? 18 : 0) + (!f.form ? 8 : 0),
+        noteEn: !f.vat ? 'Hesitated 18s over surprise 10% VAT before finishing'
+          : !f.cta ? 'Scanned past muted 30px Continue button twice'
+          : !f.form ? 'Forgot email field format once placeholder disappeared'
+          : 'Completed smoothly on first try',
+        noteVi: !f.vat ? 'Khựng 18 giây vì phí VAT 10% bất ngờ rồi mới bấm tiếp'
+          : !f.cta ? 'Lướt mắt qua nút Tiếp tục mờ cao 30px hai lần'
+          : !f.form ? 'Quên định dạng email sau khi placeholder biến mất'
+          : 'Hoàn thành trơn tru ngay lần đầu'
+      },
+      {
+        id: `P${2 + offset}`,
+        fail: !f.cta || !f.vat,
+        hes: !f.form || !f.back,
+        sec: 24 + (!f.cta ? 31 : 0) + (!f.vat ? 19 : 0) + (!f.back ? 9 : 0) + (!f.form ? 8 : 0),
+        noteEn: !f.cta ? 'Asked "where is the pay button?" and abandoned task'
+          : !f.vat ? 'Aborted checkout because total jumped 10% without warning'
+          : !f.back ? 'Used browser Back to switch plan, losing typed email'
+          : !f.form ? 'Paused to guess email field format after placeholder vanished'
+          : 'Checked breakdown, switched plan once, paid cleanly',
+        noteVi: !f.cta ? 'Hỏi "nút thanh toán đâu?" rồi bỏ dở nhiệm vụ'
+          : !f.vat ? 'Dừng thanh toán vì tổng tiền tăng thêm 10% không báo trước'
+          : !f.back ? 'Bấm Back trình duyệt để đổi gói, mất email đã gõ'
+          : !f.form ? 'Dừng lại đoán định dạng ô email sau khi placeholder biến mất'
+          : 'Xem bảng giá, đổi gói một lần, thanh toán gọn'
+      },
+      {
+        id: `P${3 + offset}`,
+        fail: !f.vat && !f.form,
+        hes: !f.vat || !f.form || !f.cta,
+        sec: 27 + (!f.vat ? 35 : 0) + (!f.form ? 22 : 0) + (!f.cta ? 14 : 0),
+        noteEn: !f.vat ? 'Typed SAVE20, got zero feedback, thought prototype froze'
+          : !f.form ? 'Saw red border with no message, guessed wrong format'
+          : !f.cta ? 'Double-tapped tiny 30px button on phone width'
+          : 'Tested invalid coupon, read inline message, finished',
+        noteVi: !f.vat ? 'Nhập SAVE20 không thấy báo gì, tưởng bản mẫu bị treo'
+          : !f.form ? 'Thấy viền đỏ không có chữ giải thích, đoán sai định dạng'
+          : !f.cta ? 'Bấm trượt nút 30px trên màn hình điện thoại'
+          : 'Thử mã sai, đọc dòng báo rõ ràng rồi hoàn tất'
+      },
+      {
+        id: `P${4 + offset}`,
+        fail: false,
+        hes: !f.back || !f.cta || !f.vat,
+        sec: 25 + (!f.back ? 18 : 0) + (!f.cta ? 16 : 0) + (!f.vat ? 14 : 0),
+        noteEn: !f.back ? 'Struggled to switch plans without browser Back, then finished'
+          : !f.cta ? 'Hesitated on generic "Continue" label'
+          : !f.vat ? 'Paused to calculate why total did not match subtotal'
+          : 'Used Change plan link, kept email intact, completed',
+        noteVi: !f.back ? 'Loay hoay tìm chỗ đổi gói rồi mới hoàn thành được'
+          : !f.cta ? 'Ngập ngừng vì chữ "Tiếp tục" không rõ có trừ tiền chưa'
+          : !f.vat ? 'Dừng lại tự cộng nhẩm xem vì sao tổng lệch giá gói'
+          : 'Dùng nút Đổi gói, giữ nguyên email, hoàn thành nhanh'
+      },
+      {
+        id: `P${5 + offset}`,
+        fail: !f.vat || !f.form,
+        hes: !f.cta || !f.back,
+        sec: 26 + (!f.vat ? 28 : 0) + (!f.form ? 18 : 0) + (!f.cta ? 12 : 0) + (!f.back ? 9 : 0),
+        noteEn: !f.vat ? 'Distrusted hidden fee and closed checkout'
+          : !f.form ? 'Stuck on empty email validation with no recovery hint'
+          : !f.cta ? 'Found button after scrolling back up and down'
+          : !f.back ? 'Looked around for a way to change plan before paying'
+          : 'Completed in under 30s with zero errors',
+        noteVi: !f.vat ? 'Mất tin tưởng vì phí ẩn nên thoát màn hình thanh toán'
+          : !f.form ? 'Kẹt ở lỗi bỏ trống email vì không có gợi ý cách sửa'
+          : !f.cta ? 'Cuộn lên xuống mới nhận ra nút ở cuối trang'
+          : !f.back ? 'Loay hoay tìm chỗ đổi gói một lúc rồi mới thanh toán'
+          : 'Hoàn thành dưới 30 giây, không mắc lỗi nào'
+      }
+    ];
+    return list.map((u) => ({
+      ...u,
+      status: u.fail ? 'fail' : u.hes ? 'hesitate' : 'pass'
+    }));
+  };
+
+  const median = (arr) => {
+    const s = [...arr].sort((a, b) => a - b);
+    const m = Math.floor(s.length / 2);
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  };
+
+  const measureUi = () => {
+    const cta = $('#cta-proto');
+    const cs = getComputedStyle(cta);
+    const ratio = contrastRgb(parseRgb(cs.color), parseRgb(cs.backgroundColor));
+    const height = Math.round(cta.getBoundingClientRect().height);
+    $('#so-tuong-phan').textContent = `${fmtDec(ratio, 2)}:1`;
+    const passC = ratio >= 4.5;
+    const badgeC = $('#the-tuong-phan');
+    badgeC.textContent = passC ? UX.t('Pass AA (4.5:1)', 'Đạt AA (4,5:1)') : UX.t('Fail AA (< 4.5:1)', 'Trượt AA (< 4,5:1)');
+    badgeC.className = 'the-trang-thai ' + (passC ? 'the-dat' : 'the-truot');
+
+    $('#so-chieu-cao').textContent = `${fmtInt(height)} px`;
+    const passH = height >= 44;
+    const badgeH = $('#the-chieu-cao');
+    badgeH.textContent = passH
+      ? UX.t('Touch OK (>= 44px)', 'Đạt vùng bấm (>= 44px)')
+      : height >= 24
+        ? UX.t('Passes 2.5.8 AA, < 44px', 'Đạt 2.5.8 AA, < 44px')
+        : UX.t('Fails 2.5.8 AA (< 24px)', 'Trượt 2.5.8 AA (< 24px)');
+    badgeH.className = 'the-trang-thai ' + (passH ? 'the-dat' : height >= 24 ? 'the-luu-y' : 'the-truot');
+
+    return { ratio, height, passC, passH };
+  };
+
+  const renderPrototype = () => {
+    const f = state.fixes;
+    $('#fix-cta').checked = f.cta;
+    $('#fix-vat').checked = f.vat;
+    $('#fix-form').checked = f.form;
+    $('#fix-back').checked = f.back;
+
+    const allOff = !f.cta && !f.vat && !f.form && !f.back;
+    const allOn = f.cta && f.vat && f.form && f.back;
+    $('#btn-r1').setAttribute('aria-pressed', String(allOff));
+    $('#btn-r2').setAttribute('aria-pressed', String(allOn));
+
+    $('#ten-goi').textContent = state.plan === 'monthly'
+      ? UX.t('Pro Monthly Plan', 'Gói Pro theo tháng')
+      : UX.t('Pro Yearly Plan', 'Gói Pro theo năm');
+
+    $('#btn-doi-goi').classList.toggle('an', !f.back);
+
+    const { sub, vat, total } = getTotals();
+    $('#gia-goc').textContent = fmtMoney(sub);
+    $('#gia-vat').textContent = fmtMoney(vat);
+    $('#dong-vat').classList.toggle('an-phi', !f.vat);
+    $('#gia-tong').textContent = fmtMoney(f.vat ? total : sub);
+
+    $('#lbl-email').classList.toggle('an-nhan', !f.form);
+    $('#lbl-coupon').classList.toggle('an-nhan', !f.form);
+    const inpEmail = $('#inp-email');
+    const inpCoupon = $('#inp-coupon');
+    inpEmail.className = f.form ? '' : 'o-xau';
+    inpCoupon.className = f.form ? '' : 'o-xau';
+    inpEmail.placeholder = f.form ? 'an.nguyen@example.edu.vn' : UX.t('Email...', 'Nhập email...');
+    inpCoupon.placeholder = f.form ? UX.t('Try PRO10', 'Thử PRO10') : UX.t('Coupon...', 'Mã giảm giá...');
+
+    const cta = $('#cta-proto');
+    cta.className = 'cta-proto ' + (f.cta ? 'cta-tot' : 'cta-xau');
+    cta.textContent = f.cta
+      ? UX.t(`Pay ${fmtMoney(f.vat ? total : sub)}`, `Thanh toán ${fmtMoney(f.vat ? total : sub)}`)
+      : UX.t('Continue', 'Tiếp tục');
+
+    requestAnimationFrame(measureUi);
+  };
+
+  const renderTestTable = (users) => {
+    const tbody = $('#bang-nguoi');
+    tbody.innerHTML = '';
+    for (const u of users) {
+      const tr = document.createElement('tr');
+      const statusText = u.status === 'pass'
+        ? UX.t('Pass', 'Đạt')
+        : u.status === 'hesitate'
+          ? UX.t('Hesitated', 'Ngập ngừng')
+          : UX.t('Failed', 'Thất bại');
+      const badgeCls = u.status === 'pass' ? 'the-dat' : u.status === 'hesitate' ? 'the-luu-y' : 'the-truot';
+      tr.innerHTML = `<td class="so">${u.id}</td><td><span class="the-trang-thai ${badgeCls}">${statusText}</span></td><td class="so">${fmtInt(u.sec)} s</td><td>${UX.lang === 'vi' ? u.noteVi : u.noteEn}</td>`;
+      tbody.append(tr);
+    }
+
+    const done = users.filter((u) => u.status !== 'fail').length;
+    const rate = Math.round((done / users.length) * 100);
+    const med = median(users.map((u) => u.sec));
+    const blockers = users.filter((u) => u.status === 'fail').length;
+
+    $('#so-hoan-thanh').textContent = `${fmtInt(rate)}%`;
+    const badgeR = $('#the-hoan-thanh');
+    const passR = rate >= 80 && blockers === 0;
+    badgeR.textContent = passR
+      ? UX.t(`Median ${fmtInt(med)} s · 0 blockers`, `Trung vị ${fmtInt(med)} s · 0 lỗi chặn`)
+      : UX.t(`Median ${fmtInt(med)} s · ${blockers} failed`, `Trung vị ${fmtInt(med)} s · ${blockers} trượt`);
+    badgeR.className = 'the-trang-thai ' + (passR ? 'the-dat' : 'the-truot');
+
+    state.lastRun = { rate, med, blockers, users };
+    if (!state.r1Baseline) {
+      state.r1Baseline = { rate, med, blockers };
+    }
+
+    const b = state.r1Baseline;
+    const reg = rate < b.rate || med > b.med;
+    const cohort = users[0]?.id === 'P6' ? 'P6-P10' : 'P1-P5';
+    const box = $('#so-sanh-vong');
+    box.innerHTML = `
+      <div><strong>${UX.t('Baseline (Round 1, P1-P5)', 'Mốc đầu (Vòng 1, P1-P5)')}:</strong> <span class="so">${fmtInt(b.rate)}%</span> · ${UX.t('median', 'trung vị')} <span class="so">${fmtInt(b.med)} s</span></div>
+      <div><strong>${UX.t(`Current round (${cohort})`, `Vòng hiện tại (${cohort})`)}:</strong> <span class="so">${fmtInt(rate)}%</span> · ${UX.t('median', 'trung vị')} <span class="so">${fmtInt(med)} s</span> · ${reg ? UX.t('Regression detected', 'Có thụt lùi') : UX.t('0 regressions', '0 lỗi thụt lùi')}</div>
+    `;
+  };
+
+  const runFiveUserTest = (animate) => {
+    if (state.running) return;
+    const users = buildUsers();
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!animate || reduced) {
+      renderTestTable(users);
+      return;
+    }
+    state.running = true;
+    const shown = [];
+    $('#bang-nguoi').innerHTML = '';
+    let i = 0;
+    const step = () => {
+      shown.push(users[i]);
+      renderTestTable(shown);
+      i++;
+      if (i < users.length) {
+        setTimeout(step, 140);
+      } else {
+        state.running = false;
+      }
+    };
+    step();
+  };
+
+  const renderCurve = () => {
+    const n = Number($('#rng-n').value);
+    const L = Number($('#rng-l').value);
+    $('#val-n').textContent = fmtInt(n);
+    $('#val-l').textContent = fmtDec(L, 2);
+
+    const pOneBig = (1 - Math.pow(1 - L, n * 2)) * 100;
+    const pR1 = (1 - Math.pow(1 - L, n)) * 100;
+    const pR2Extra = (100 - pR1) * (pR1 / 100);
+    const pTwoSmall = pR1 + pR2Extra;
+
+    const rows = [
+      {
+        plan: UX.t(`1 round x ${fmtInt(n)} users`, `1 vòng x ${fmtInt(n)} người`),
+        pct: pR1,
+        ver: UX.t('0 rounds verified', '0 vòng kiểm chứng')
+      },
+      {
+        plan: UX.t(`1 big round x ${fmtInt(n * 2)} users`, `1 vòng lớn x ${fmtInt(n * 2)} người`),
+        pct: pOneBig,
+        ver: UX.t('0 fixes verified before build', '0 bản sửa được kiểm chứng trước khi code')
+      },
+      {
+        plan: UX.t(`2 rounds x ${fmtInt(n)} users (fix in between)`, `2 vòng x ${fmtInt(n)} người (sửa ở giữa)`),
+        pct: pTwoSmall,
+        ver: UX.t(`R1 blockers fixed & verified in R2 (+${fmtDec(pR2Extra, 1)}% more)`, `Sửa lỗi Vòng 1 & kiểm chứng ở Vòng 2 (+${fmtDec(pR2Extra, 1)}%)`)
+      }
+    ];
+
+    const tbody = $('#bang-cong');
+    tbody.innerHTML = '';
+    for (const r of rows) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${r.plan}</td><td class="so">${fmtDec(r.pct, 1)}%</td><td>${r.ver}</td><td><div class="thanh-bar-khung"><div class="thanh-bar" style="width:${Math.min(100, r.pct).toFixed(1)}%"></div></div></td>`;
+      tbody.append(tr);
+    }
+  };
+
+  const gradeChallenge = () => {
+    const picked = UX.$$('input[name="triage"]:checked').map((x) => x.value).sort().join(',');
+    const c1 = picked === 'a,c';
+
+    const r2 = $('input[name="r2plan"]:checked')?.value;
+    const c2 = r2 === 'fresh';
+
+    const m = measureUi();
+    const lr = state.lastRun;
+    const c3 = m.passC && m.passH && lr && lr.rate >= 80 && lr.blockers === 0;
+
+    const box = $('#ket-qua-cham');
+    const allPass = c1 && c2 && c3;
+    const lines = [
+      c1
+        ? UX.t('1. Triage: Pass (A = 20 and C = 16 are the two Severity 4 blockers).', '1. Phân loại lỗi: Đạt (A = 20 và C = 16 là hai lỗi chặn mức 4).')
+        : UX.t('1. Triage: Check again. Multiply severity x frequency and pick only the two Severity 4 blockers.', '1. Phân loại lỗi: Chưa đúng. Nhân mức nghiêm trọng với tần suất và chọn đúng hai lỗi chặn mức 4.'),
+      c2
+        ? UX.t('2. Round 2 strategy: Pass (fresh users avoid the learning effect and catch regressions).', '2. Chiến lược Vòng 2: Đạt (người mới tránh hiệu ứng học thuộc và bắt được lỗi thụt lùi).')
+        : UX.t('2. Round 2 strategy: Check again. Re-testing the same users suffers from the learning effect, and skipping Round 2 ships unverified fixes.', '2. Chiến lược Vòng 2: Chưa đúng. Test lại người cũ bị hiệu ứng học thuộc, còn bỏ qua Vòng 2 sẽ code bản sửa chưa kiểm chứng.'),
+      c3
+        ? UX.t('3. Live prototype exit check: Pass (AA contrast, >= 44px height, >= 80% completion, 0 blockers).', '3. Tiêu chí dừng trên prototype: Đạt (tương phản AA, chiều cao >= 44px, hoàn thành >= 80%, 0 lỗi chặn).')
+        : UX.t('3. Live prototype exit check: Not met yet. Toggle fixes in the top lab and click "Run 5-user test round" until contrast passes AA, height >= 44px, and completion >= 80% with 0 blockers.', '3. Tiêu chí dừng trên prototype: Chưa đạt. Bật các bản sửa ở khung trên rồi bấm "Chạy vòng test 5 người" tới khi tương phản đạt AA, chiều cao >= 44px và hoàn thành >= 80%, 0 lỗi chặn.')
+    ];
+    box.className = 'vung-ket-cham ket' + (allPass ? '' : ' hong');
+    box.innerHTML = `<p><strong>${allPass ? UX.t('All 3 checks passed. Ready to build in Lesson 12.4.', 'Đạt cả 3 tiêu chí. Bản thiết kế sẵn sàng mang sang Bài 12.4 để dựng code.') : UX.t('Not ready to ship yet:', 'Chưa đủ điều kiện chốt thiết kế:')}</strong></p><p>${lines.join('<br>')}</p>`;
+  };
+
+  addEventListener('DOMContentLoaded', () => {
+    $('#btn-r1').addEventListener('click', () => {
+      state.fixes = { cta: false, vat: false, form: false, back: false };
+      state.couponApplied = false;
+      $('#loi-email').innerHTML = '';
+      $('#loi-coupon').innerHTML = '';
+      $('#phan-hoi-proto').innerHTML = '';
+      renderPrototype();
+      runFiveUserTest(false);
+    });
+
+    $('#btn-r2').addEventListener('click', () => {
+      state.fixes = { cta: true, vat: true, form: true, back: true };
+      $('#loi-email').innerHTML = '';
+      $('#loi-coupon').innerHTML = '';
+      $('#phan-hoi-proto').innerHTML = '';
+      renderPrototype();
+      runFiveUserTest(false);
+    });
+
+    for (const key of ['cta', 'vat', 'form', 'back']) {
+      $('#fix-' + key).addEventListener('change', (e) => {
+        state.fixes[key] = e.target.checked;
+        $('#loi-email').innerHTML = '';
+        $('#loi-coupon').innerHTML = '';
+        $('#phan-hoi-proto').innerHTML = '';
+        renderPrototype();
+        runFiveUserTest(false);
+      });
+    }
+
+    $('#btn-chay-test').addEventListener('click', () => runFiveUserTest(true));
+
+    $('#btn-doi-goi').addEventListener('click', () => {
+      state.plan = state.plan === 'monthly' ? 'yearly' : 'monthly';
+      renderPrototype();
+    });
+
+    $('#btn-ap-ma').addEventListener('click', () => {
+      const code = $('#inp-coupon').value.trim().toUpperCase();
+      const box = $('#loi-coupon');
+      if (code === 'PRO10') {
+        state.couponApplied = true;
+        renderPrototype();
+        box.innerHTML = `<div class="ok-inline">${UX.t('Code PRO10 applied: 10% off.', 'Đã áp dụng mã PRO10: giảm 10%.')}</div>`;
+      } else {
+        state.couponApplied = false;
+        renderPrototype();
+        if (state.fixes.vat) {
+          box.innerHTML = `<div class="loi-inline">${UX.t('Code not recognized. Try PRO10 or continue without a coupon.', 'Không nhận ra mã này. Thử mã PRO10 hoặc tiếp tục không cần mã.')}</div>`;
+        } else {
+          box.innerHTML = '';
+        }
+      }
+    });
+
+    $('#cta-proto').addEventListener('click', () => {
+      const email = $('#inp-email').value.trim();
+      const errBox = $('#loi-email');
+      const outBox = $('#phan-hoi-proto');
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!valid) {
+        if (state.fixes.form) {
+          errBox.innerHTML = `<div class="loi-inline">${UX.t('Enter a valid email such as name@domain.com so we can send your receipt.', 'Nhập email hợp lệ (ví dụ ten@mien.com) để nhận hoá đơn.')}</div>`;
+        } else {
+          $('#inp-email').classList.add('o-loi-xau');
+          errBox.innerHTML = '';
+        }
+        outBox.innerHTML = '';
+        return;
+      }
+      errBox.innerHTML = '';
+      $('#inp-email').classList.remove('o-loi-xau');
+      const { total } = getTotals();
+      if (!state.fixes.vat) {
+        outBox.innerHTML = `<div class="loi-inline">${UX.t(`Surprise charge: 10% VAT was just added, bringing total to ${fmtMoney(total)}. Users in Round 1 stopped here.`, `Phí bất ngờ: 10% VAT vừa được cộng thêm, nâng tổng lên ${fmtMoney(total)}. Người dùng ở Vòng 1 đã dừng lại ngay bước này.`)}</div>`;
+      } else {
+        outBox.innerHTML = `<div class="ok-inline">${UX.t(`Order confirmed for ${fmtMoney(total)}. Receipt sent to ${email}.`, `Xác nhận đơn hàng ${fmtMoney(total)}. Hoá đơn đã gửi tới ${email}.`)}</div>`;
+      }
+    });
+
+    $('#rng-n').addEventListener('input', renderCurve);
+    $('#rng-l').addEventListener('input', renderCurve);
+    $('#btn-cham').addEventListener('click', gradeChallenge);
+    $('#btn-dat-lai').addEventListener('click', () => {
+      UX.$$('input[name="triage"], input[name="r2plan"]').forEach((x) => { x.checked = false; });
+      $('#ket-qua-cham').className = 'vung-ket-cham';
+      $('#ket-qua-cham').innerHTML = '';
+    });
+
+    const redrawAll = () => {
+      renderPrototype();
+      renderTestTable(buildUsers());
+      renderCurve();
+      if ($('#ket-qua-cham').innerHTML) gradeChallenge();
+    };
+    UX.khiDoiTieng(redrawAll);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => requestAnimationFrame(measureUi));
+    redrawAll();
+  });
+})();
+</script>
+</body></html>

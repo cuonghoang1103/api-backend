@@ -1,0 +1,246 @@
+<span class="eyebrow">Chương 7 · Bài 7.4</span>
+<h2>Kiểm khả năng tiếp cận: tự động và thủ công</h2>
+<p class="lead">Học xong bài này, bạn tự chạy được quy trình kiểm tiếp cận 20 phút cho mọi màn hình, dùng số đo giải thích vì sao máy quét chỉ bắt một phần lỗi, đi trọn lượt kiểm thủ công và viết phiếu lỗi có mức độ để cả đội sửa.</p>
+
+<h3>Trang đạt 100 điểm nhưng không ai hoàn tất được</h3>
+<p>Một lập trình viên làm xong trang thanh toán, thấy Lighthouse Accessibility báo điểm xanh 100 rồi gộp mã. Mười phút sau, đồng đội bỏ chuột để thử bằng bàn phím. Tab nhảy qua nút "Áp mã" vì đó là thẻ <code>&lt;div&gt;</code>. Tới nút "Thanh toán", vòng focus mất hút do <code>outline: none</code>. Khi nhập sai email, ô chỉ đổi viền đỏ mà không có chữ báo lỗi, còn phóng to 200% thì tổng tiền tràn khỏi màn hình.</p>
+<p>Lighthouse không báo lỗi nào. Các bài trước đã dạy WCAG 2.2 (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-1-wcag">7.1</a>), tương phản, focus và vùng bấm (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">7.2</a>), bàn phím và trình đọc màn hình (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-3-ban-phim-screen-reader">7.3</a>). Cách viết mã ở <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-1-tuong-phan">Tailwind 9.1</a> và <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-4-focus">9.4</a>. Bài này dạy kiểm màn hình chạy thật và ghi lỗi rõ ràng.</p>
+
+<h3>1. Công cụ tự động bắt cấu trúc, không bắt được trải nghiệm</h3>
+<p>Máy quét tự động giống bộ kiểm chính tả: bắt nhanh từ viết sai, nhưng không biết câu có nghĩa không. <strong>axe DevTools</strong> và <strong>Lighthouse Accessibility</strong> (chạy trên bộ quy tắc <strong>axe-core</strong>) quét DOM và CSS đã tính theo luật cố định: thiếu <code>alt</code>, <code>&lt;input&gt;</code> thiếu nhãn, nút icon <code>&lt;button&gt;</code> thiếu tên đọc, <code>tabindex</code> dương, ARIA sai cú pháp và tương phản trên nền phẳng.</p>
+<p>Máy không đánh giá được ngữ nghĩa hay tương tác thật: <code>alt="IMG_4029.jpg"</code> có ích không, <code>&lt;div onclick&gt;</code> có phải nút bấm không, modal có giữ focus bên trong và đóng được bằng phím không, hay viền đỏ có đủ để báo lỗi không. Nhiều tiêu chí WCAG 2.2 AA cần người thật kiểm.</p>
+<p>Đây là mẫu trang thanh toán gài 12 lỗi WCAG 2.2 AA:</p>
+<pre><code class="language-html">&lt;section class="checkout-card"&gt;
+  &lt;img src="course-thumb.jpg"&gt;
+  &lt;img src="instructor.jpg" alt="IMG_4029.jpg"&gt;
+  &lt;input id="email" type="email" class="err-only"&gt;
+  &lt;div class="promo-btn" onclick="applyPromo()"&gt;Apply code&lt;/div&gt;
+  &lt;div class="header-actions"&gt;
+    &lt;button aria-label="Help"&gt;?&lt;/button&gt;
+    &lt;button class="icon-close"&gt;&lt;svg viewBox="0 0 16 16"&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class="muted-note"&gt;By paying, you agree to our &lt;a href="/terms" tabindex="5"&gt;Terms&lt;/a&gt;.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+<p>Script Node tự viết với 5 luật tĩnh chỉ bắt 5 trên 12 lỗi (xem "Số đo cho người tò mò" cuối bài). Bảy lỗi còn lại liệt kê sẵn để đối chiếu, không do script phát hiện. Trên trình duyệt thật, Lighthouse hay axe bật bộ WCAG 2.2 còn dùng luật <code>target-size</code> để bắt thêm lỗi ở nút đóng 18x18 px, chỉ cách nút Help 2px, nâng lên 6 trên 12. Sáu lỗi còn lại cần người thật kiểm, nhiều lỗi chặn cứng thanh toán. Hãy chạy máy dọn nhanh lỗi máy móc trước, rồi kiểm thủ công.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: coi "Lighthouse 100" là bằng chứng trang đã tiếp cận tốt.</strong> Bạn nhận ra ngay khi thấy PR chỉ dán ảnh điểm 100 mà không kiểm bàn phím hay phóng to. 0 lỗi tự động chỉ là vạch xuất phát, không phải vạch đích.</p></div>
+
+<h3>2. Quy trình kiểm bốn lượt trong 20 phút</h3>
+<p>Trước khi phát hành màn hình hoặc duyệt PR giao diện, hãy đi bốn lượt theo thứ tự:</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">Lượt 1 · 3 phút</span><span class="lz-t">Quét tự động nền</span><span class="lz-d">Chạy axe DevTools và Lighthouse trên trạng thái mặc định, rồi chạy lại khi đang hiện lỗi hoặc mở modal, menu (Lighthouse chọn chế độ <strong>Snapshot</strong> để không tải lại trang). Dọn lỗi máy móc trước.</span></div>
+<div class="lz-step"><span class="lz-k">Lượt 2 · 6 phút</span><span class="lz-t">Chỉ dùng bàn phím</span><span class="lz-d">Bỏ chuột, dùng Tab, Shift+Tab, Enter, Space, Esc và mũi tên. Kiểm tới được mọi nút (2.1.1 A), đúng thứ tự (2.4.3 A), vòng focus rõ (2.4.7 AA), phần tử focus không bị header dính hay banner che kín (2.4.11 AA) và không kẹt phím (2.1.2 A).</span></div>
+<div class="lz-step"><span class="lz-k">Lượt 3 · 5 phút</span><span class="lz-t">Phóng to, reflow và vùng bấm</span><span class="lz-d">Phóng to 200% (1.4.4 AA) và thu về 320px không cuộn ngang (1.4.10 AA). Kiểm vùng bấm từ 24x24 CSS px (2.5.8 AA, nên 44x44 px), dấu hiệu ngoài màu (1.4.1 A) và <code>prefers-reduced-motion</code>.</span></div>
+<div class="lz-step"><span class="lz-k">Lượt 4 · 6 phút</span><span class="lz-t">Tree và trình đọc màn hình</span><span class="lz-d">Soát Accessibility Tree trong DevTools và đi một luồng bằng VoiceOver hay NVDA. Kiểm vai trò, tên, trạng thái (4.1.2 A), báo lỗi tức thì (4.1.3 AA), heading và <code>alt</code> có nghĩa (1.1.1 A).</span></div>
+</div>
+
+<p>Nếu trang web là bản in cho mắt nhìn, <strong>Accessibility Tree</strong> giống kịch bản phát thanh trình duyệt đưa cho công nghệ hỗ trợ: mỗi điều khiển khai rõ vai trò, tên và trạng thái. Còn <strong>reflow</strong> giống rót nước từ bát rộng sang ly cao hẹp: nội dung tự xếp dọc vừa màn hình hẹp, không tràn ngang.</p>
+
+<table>
+<thead><tr><th>Công cụ / Phép kiểm</th><th>Bắt tốt</th><th>Hay bỏ sót</th><th>Khi nào chạy</th></tr></thead>
+<tbody>
+<tr><td><strong>axe / Lighthouse / CI</strong></td><td>Thiếu nhãn, <code>alt</code>, nút thiếu tên, tương phản nền phẳng, <code>tabindex</code> dương, ARIA sai cú pháp, vùng bấm nhỏ nằm sát nhau (<code>target-size</code>)</td><td>Nghĩa <code>alt</code>, focus lọt modal hay kẹt phím, luồng phím, lỗi chỉ bằng màu, reflow</td><td>Mọi PR và CI (<a href="/courses/web-foundations/learn?lessonSlug=wf-13-4-mocking-ci">bài 13.4 khoá Nền tảng web</a>)</td></tr>
+<tr><td><strong>Lượt bàn phím</strong></td><td>Nút <code>&lt;div&gt;</code>, mất focus, Tab nhảy cóc, modal lọt focus hay kẹt phím</td><td>Tương phản, câu chữ trình đọc màn hình</td><td>Mọi PR có tương tác</td></tr>
+<tr><td><strong>Phóng 200% và 320px</strong></td><td>Cắt chữ, đè nút, cuộn ngang, vùng bấm nhỏ và ngoại lệ 2.5.8</td><td>Thông báo trình đọc màn hình, trạng thái ARIA</td><td>Mọi bản sửa CSS hay layout</td></tr>
+<tr><td><strong>A11y Tree và trình đọc màn hình</strong></td><td>Sai vai trò, lỗi câm lặng, <code>alt</code> vô nghĩa, widget tự viết</td><td>Vùng bấm, tương phản vòng focus</td><td>Luồng chính và widget</td></tr>
+</tbody>
+</table>
+
+<p>Mốc WCAG 2.2 AA: chữ thường từ <strong>4,5:1</strong>, chữ lớn từ <strong>3:1</strong> so với nền (1.4.3 AA; chữ lớn từ 24px thường hoặc 18,66px đậm). Viền UI và vòng focus từ <strong>3:1</strong> so với nền kề cạnh (1.4.11 AA). Vùng bấm tối thiểu <strong>24x24 CSS px</strong> (2.5.8 AA, nên <strong>44x44 px</strong>), trừ năm ngoại lệ: vòng tròn 24px không chồng lấn, link trong dòng, control mặc định của trình duyệt (chưa bị chỉnh kiểu), nút tương đương hoặc bắt buộc về trình bày. Trang phải reflow gọn ở chiều rộng <strong>320px</strong> không cuộn ngang (1.4.10 AA).</p>
+<pre><code class="language-css">/* Before: fails 1.4.3, 1.4.11, 2.4.7, 2.5.8, 1.4.10 */
+.checkout-card  { width: 720px; }
+.muted-note     { color: #8a9490; background: #ffffff; font-size: 14px; }
+.field-input    { border: 1px solid #b5beb9; }
+.header-actions { display: flex; gap: 2px; }
+.icon-close     { width: 18px; height: 18px; }
+button:focus    { outline: none; }
+
+/* After: passes WCAG 2.2 AA (delete the button:focus { outline: none; } rule above) */
+.checkout-card  { width: min(100%, 720px); }
+.muted-note     { color: #55605b; background: #ffffff; font-size: 14px; }
+.field-input    { border: 1px solid #6d7772; }
+.header-actions { display: flex; gap: 8px; }
+.icon-close     { min-width: 44px; min-height: 44px; }
+:focus-visible  { outline: 3px solid #0f6e56; outline-offset: 2px; }</code></pre>
+<p>Chỉnh màu xong, tương phản chữ phụ tăng từ 3,13:1 lên 6,54:1 và viền ô nhập từ 1,90:1 lên 4,63:1 trên nền trắng. Vòng focus mới đạt 6,20:1, vượt mốc 3:1.</p>
+<p><strong>Thử làm sai xem sao:</strong> tạo nhanh một tệp HTML gồm đoạn markup <code>.checkout-card</code> ở mục 1 kèm khối CSS "After" bên trên rồi mở trên trình duyệt. Trong DevTools, đổi <code>.checkout-card</code> về <code>width: 720px</code> và thu khung về 320px: hơn nửa thẻ bị cắt bên phải và thanh cuộn ngang hiện ra. Thêm lại <code>button:focus { outline: none; }</code> rồi bấm Tab qua các nút, vòng focus xanh sẽ biến mất. Xem xong thì hoàn tác.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ kiểm lúc trang mới tải trên màn hình rộng.</strong> Lỗi nặng hay trốn trong trạng thái động: lỗi form, modal mở, menu, chế độ tối và khung 320px. Hãy kích hoạt lỗi, mở hộp thoại, kéo về 320px rồi chạy lại axe, Lighthouse Snapshot và lượt bàn phím.</p></div>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🔬</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-7-4-kiem-a11y.html?lang=vi">Trang mô phỏng: Bàn kiểm khả năng tiếp cận</a></span>
+    <span class="lc-sub">Thử bốn việc: (1) chọn Chỉ sửa tự động để thấy điểm 100 dù còn 5 lỗi thủ công, (2) bấm "Đi từng bước Tab" để tìm nút bị bỏ qua, (3) so tương phản và vùng bấm giữa bản Hỏng và Đã sửa đủ, (4) đạt 10/10 ở thử thách 5 ca.</span>
+  </span>
+</div>
+
+<h3>3. Ghi lỗi có mức độ</h3>
+<p>Ghi chú kiểu "Cải thiện tiếp cận" sẽ nằm im trong backlog. Phân loại mức độ (<strong>severity triage</strong>) giống bàn tiếp nhận cấp cứu: ca nguy kịch cứu ngay, ca nặng xử lý kế, vết trầy nhẹ để sau. Hãy gắn mức độ theo tác động lên người dùng và viết phiếu tái hiện được kèm mã WCAG 2.2.</p>
+<table>
+<thead><tr><th>Mức độ</th><th>Tác động người dùng</th><th>Ví dụ</th><th>Quy tắc phát hành</th></tr></thead>
+<tbody>
+<tr><td><strong>Blocker</strong></td><td>Chặn hẳn tác vụ chính</td><td>Nút thanh toán <code>&lt;div&gt;</code>, modal lọt focus hoặc kẹt phím, nút đóng thiếu tên đọc</td><td>Chặn phát hành, sửa ngay</td></tr>
+<tr><td><strong>Serious</strong></td><td>Rào cản lớn, không có cách lách</td><td>Ô nhập thiếu nhãn, mất focus, chữ 3,1:1, báo lỗi chỉ bằng viền đỏ, tràn ngang ở 320px</td><td>Sửa trước khi ra mắt</td></tr>
+<tr><td><strong>Moderate</strong></td><td>Gây vướng rõ, vẫn làm được</td><td>Nút icon 18x18 px, <code>tabindex="5"</code> nhảy cóc, ảnh phụ thiếu <code>alt</code></td><td>Xếp sprint kế</td></tr>
+<tr><td><strong>Minor</strong></td><td>Lỗi đánh bóng nhỏ</td><td><code>alt</code> thừa chứa tên file, nhảy cấp heading trang trí</td><td>Gom đợt đánh bóng UI</td></tr>
+</tbody>
+</table>
+
+<p>Modal mở phải giữ focus bên trong và đóng được bằng phím. Focus lọt ra nền sau (2.4.3 A) hay kẹt không thoát được (2.1.2 A) đều là Blocker. Trong 12 lỗi mẫu, axe WCAG 2.2 và Lighthouse trên trình duyệt chỉ bắt 1 trên 3 Blocker và 2 trên 5 Serious (xem "Số đo cho người tò mò"). Chỉ sửa theo máy vẫn để lọt 5 lỗi Blocker và Serious.</p>
+
+<p>Mỗi nguyên nhân gốc ghi thành một phiếu tám trường ngắn gọn:</p>
+<pre><code class="language-markdown">Title:    [A11Y][Blocker] "Apply code" control is unreachable by keyboard
+Severity: Blocker (blocks promo redemption for keyboard users)
+WCAG 2.2: 2.1.1 Keyboard (Level A)
+Location: /checkout -&gt; PromoCodeBar.tsx (.promo-btn)
+Repro:    1. Open /checkout and Tab through the form. 2. Focus skips .promo-btn.
+Actual:   &lt;div class="promo-btn" onclick&gt; never receives focus or Enter/Space.
+Expected: &lt;button type="button"&gt; receives focus and activates on Enter/Space.
+Fix:      Replace &lt;div class="promo-btn"&gt; with &lt;button type="button"&gt;.</code></pre>
+<p>Sửa xong Blocker và Serious, hãy khoá thành quả bằng <code>axe-core</code> trên CI (<a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-13-4-mocking-ci">bài 13.4 khoá Nền tảng web</a>).</p>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): tự kiểm trọn một màn hình</strong></p>
+<p>Xong thực hành, bạn có màn hình chạy trọn bằng bàn phím ở khung hẹp, sạch lỗi tự động ở trạng thái thường, lỗi và hộp thoại, kèm ít nhất ba phiếu đã phân loại.</p>
+<ol>
+  <li><strong>Quét trạng thái động:</strong> Mở màn hình tương tác bạn từng làm (form, thanh toán, cài đặt hay modal), kích hoạt lỗi, mở hộp thoại hay menu rồi chạy axe DevTools và Lighthouse không tải lại trang.</li>
+  <li><strong>Đi trọn bằng bàn phím:</strong> Bỏ chuột, dùng Tab, Shift+Tab, Enter, Space và Esc đi hết luồng chính, ghi lại nút bị nhảy qua, chỗ mất vòng focus và bẫy kẹt phím.</li>
+  <li><strong>Đo phóng to, reflow và vùng bấm:</strong> Phóng to tới mức chuẩn cho thị lực yếu và thu khung về cỡ điện thoại nhỏ, rồi dán mã đo bên dưới vào Console.</li>
+  <li><strong>Soát cây tiếp cận:</strong> Mở ngăn Accessibility trong DevTools (thêm VoiceOver hay NVDA nếu có) để kiểm vai trò, tên đọc và báo lỗi.</li>
+  <li><strong>Ghi phiếu và sửa:</strong> Điền ít nhất ba phiếu vào khung trống bên dưới, sửa sạch hai mức chặn phát hành rồi kiểm lại.</li>
+</ol>
+<pre><code class="language-js">// Dụng cụ đo dán vào Console ở chiều rộng điện thoại nhỏ
+console.log('Không cuộn ngang:', document.documentElement.scrollWidth &lt;= document.documentElement.clientWidth);
+console.log('Vùng bấm nhỏ:', [...document.querySelectorAll('a,button,input,select')].filter((el) =&gt; {
+  const r = el.getBoundingClientRect();
+  return r.width &gt; 0 &amp;&amp; (r.width &lt; 24 || r.height &lt; 24);
+}));</code></pre>
+<pre><code class="language-markdown">Title:    [A11Y][___] ___
+Severity: ___ (___)
+WCAG 2.2: ___
+Location: ___
+Repro:    1. ___ 2. ___
+Actual:   ___
+Expected: ___
+Fix:      ___</code></pre>
+<p><strong>Đạt khi:</strong> axe DevTools báo 0 lỗi ở trạng thái thường, lỗi và khi mở hộp thoại hoặc menu. Trang chạy trọn bằng bàn phím, vòng focus rõ ở mọi điểm dừng. Console trả về <code>true</code> ở 320px. Mọi vùng bấm nhỏ đạt từ 24x24 px hoặc ghi rõ ngoại lệ 2.5.8, kèm ít nhất 3 phiếu đã phân loại và sửa sạch Blocker, Serious.</p>
+</div>
+
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi chạy Lighthouse mặc định trên form đang hiện lỗi, trình duyệt đã làm gì khiến lỗi biến mất? Với mỗi lỗi tìm được, người chỉ dùng bàn phím có làm xong việc chính không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đổi Lighthouse sang chế độ chụp DOM hiện tại thay vì tải lại. Tách mỗi nguyên nhân gốc một phiếu, xếp mức độ theo tác động lên tác vụ chính, rồi tra lại mục 2 và 3 để lấy mã tiêu chí. Kiểm ngoại lệ vùng bấm trước khi sửa.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Chọn <strong>Snapshot</strong> trong Lighthouse, kiểm phóng to <strong>200%</strong> (1.4.4 AA) và rộng <strong>320px</strong> (1.4.10 AA). Điền tám ô: <code>Title</code> (<code>[A11Y][Mức độ] Mô tả</code>), <code>Severity</code> (<code>Blocker</code>, <code>Serious</code>, <code>Moderate</code> hay <code>Minor</code> kèm tác động), <code>WCAG 2.2</code> (như <code>2.1.1 Keyboard</code>, <code>1.4.10 Reflow</code>), <code>Location</code> (đường dẫn và selector), <code>Repro</code> (2–3 bước), <code>Actual</code>, <code>Expected</code> và <code>Fix</code> (đổi <code>&lt;div&gt;</code> sang <code>&lt;button type="button"&gt;</code>, bỏ <code>outline: none</code>, đặt <code>width: min(100%, 720px)</code>, hoặc nâng vùng bấm lên tối thiểu 24x24 px, hay ghi ngoại lệ 2.5.8). Sửa sạch <code>Blocker</code>, <code>Serious</code> rồi kiểm lại.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><p>Ba phiếu dưới đây minh hoạ cách điền đủ 8 trường (1 Blocker, 1 Serious, 1 Moderate) trên trang mẫu <code>/checkout</code>, chưa đủ một mình để đạt tiêu chí Đạt khi. Phần tóm tắt ngay sau đó liệt kê nốt các lỗi Blocker, Serious và lỗi axe còn lại cần sửa trước khi chạy nhật ký kiểm lại:</p><pre><code class="language-markdown">--- Phiếu 1 (Blocker, đã sửa) ---
+Title:    [A11Y][Blocker] Nút "Áp mã" không tới được bằng bàn phím
+Severity: Blocker (chặn nhập mã giảm giá với người dùng bàn phím)
+WCAG 2.2: 2.1.1 Keyboard (Level A)
+Location: /checkout -&gt; PromoCodeBar.tsx (.promo-btn)
+Repro:    1. Mở /checkout, bấm Tab qua form. 2. Focus nhảy qua .promo-btn.
+Actual:   &lt;div class="promo-btn" onclick&gt; không nhận focus hay Enter/Space.
+Expected: &lt;button type="button"&gt; nhận focus và áp mã khi bấm Enter/Space.
+Fix:      Đổi &lt;div class="promo-btn"&gt; thành &lt;button type="button" class="promo-btn"&gt;.
+
+--- Phiếu 2 (Serious, đã sửa) ---
+Title:    [A11Y][Serious] Thẻ thanh toán tràn ngang ở 320px
+Severity: Serious (người dùng màn hình nhỏ phải cuộn ngang để thanh toán)
+WCAG 2.2: 1.4.10 Reflow (Level AA)
+Location: /checkout -&gt; CheckoutCard.css (.checkout-card)
+Repro:    1. Mở /checkout ở 320px. 2. Chạy lệnh đo scrollWidth &lt;= clientWidth.
+Actual:   width: 720px gây cuộn ngang, Console trả về false.
+Expected: Khung co gọn trong 320px, Console trả về true.
+Fix:      Đổi width: 720px thành width: min(100%, 720px).
+
+--- Phiếu 3 (Moderate, đã sửa và ghi ngoại lệ) ---
+Title:    [A11Y][Moderate] Nút đóng cỡ 18x18 px đặt sát nút Trợ giúp
+Severity: Moderate (dễ bấm nhầm sang nút Trợ giúp khi đóng hộp thoại)
+WCAG 2.2: 2.5.8 Target Size (Minimum) (Level AA)
+Location: /checkout -&gt; HeaderActions.css (.icon-close)
+Repro:    1. Mở /checkout, chạy lệnh lọc vùng bấm nhỏ trong Console. 2. .icon-close hiện 18x18 px, cách Help 2px.
+Actual:   Vùng bấm dưới 24x24 px và chồng vòng tròn 24px sang nút kế bên.
+Expected: Vùng bấm đạt từ 24x24 px (nên 44x44 px) có khoảng hở.
+Fix:      Đặt min-width: 44px, min-height: 44px cho .icon-close, gap: 8px cho .header-actions. Link "Terms" nằm trong câu ghi chú giữ nguyên theo ngoại lệ inline của 2.5.8.
+
+--- Các lỗi Blocker, Serious và lỗi axe khác trên trang mẫu (cũng cần lập phiếu và sửa) ---
+- Blocker 4.1.2 A: thêm aria-label="Close" cho nút .icon-close.
+- Blocker 2.4.3 A / ARIA APG: giữ focus bên trong modal xác nhận và cho đóng bằng phím Esc.
+- Serious 1.3.1 A: gắn &lt;label for="email"&gt; cho ô #email.
+- Serious 1.4.3 / 1.4.11 AA: chỉnh .muted-note (#55605b) và viền ô nhập (#6d7772) đạt tương phản.
+- Serious 2.4.7 AA: xoá button:focus { outline: none; } và thêm vòng :focus-visible.
+- Serious 1.4.1 A / 4.1.3 AA: thêm chữ báo lỗi gắn aria-describedby và role="alert" khi sai email.
+- Lỗi axe còn lại (Moderate): thêm alt mô tả cho course-thumb.jpg (1.1.1 A), bỏ tabindex="5" trên link "Terms" (2.4.3 A).
+
+--- Kiểm lại (sau khi sửa đủ các lỗi trên) ---
+- axe DevTools (thường + lỗi email + mở hộp thoại): 0 lỗi
+- Bàn phím: Tab, Enter, Space, Esc chạy trọn, vòng :focus-visible rõ mọi điểm dừng
+- Phóng 200% và A11y Tree: không cắt đè chữ, đủ vai trò và tên đọc
+- Console 320px: Không cuộn ngang: true | Vùng bấm nhỏ: [a] (1 link "Terms" inline ngoại lệ 2.5.8)</code></pre></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Script tĩnh 5 luật trên mẫu 12 lỗi:</p>
+<div class="out">Kiểm mẫu trang thanh toán (12 lỗi WCAG 2.2 AA gài sẵn, script tĩnh 5 luật):
+Script tĩnh bắt được: 5 / 12
+  [Tự động]     1.1.1 A   Thẻ &lt;img&gt; thiếu thuộc tính alt
+  [Tự động]     1.3.1 A   Ô &lt;input id="email"&gt; không có &lt;label&gt; hay aria-label
+  [Tự động]     4.1.2 A   Nút &lt;button class="icon-close"&gt; không có tên đọc tiếp cận
+  [Tự động]     1.4.3 AA  .muted-note tương phản 3,13:1, thấp hơn mức 4,50:1 (#8a9490 trên #ffffff)
+  [Tự động]     2.4.3 A   tabindex="5" làm xáo thứ tự bàn phím tự nhiên (luật tabindex của axe)
+Chưa bắt được bằng script tĩnh (đối chiếu danh sách lỗi gài): 7 / 12
+  [Trình duyệt] 2.5.8 AA  .icon-close cỡ 18x18 px, cách nút Help 2px (Lighthouse và axe bật WCAG 2.2 target-size sẽ bắt)
+  [Thủ công]    1.1.1 A   alt="IMG_4029.jpg" không rỗng nên máy quét cho qua
+  [Thủ công]    2.1.1 A   &lt;div class="promo-btn" onclick&gt; không tới được bằng Tab hay Enter
+  [Thủ công]    2.4.7 AA  button:focus { outline: none } làm mất vòng focus
+  [Thủ công]    1.4.1 A   .err-only chỉ đổi viền đỏ khi sai, không có chữ báo lỗi
+  [Thủ công]    1.4.10 AA Khung cố định 720px gây cuộn ngang ở màn hình 320px
+  [Thủ công]    2.4.3 A   Modal xác nhận để focus lọt ra nền sau (và không đóng bằng Escape theo ARIA APG)</div>
+<p>Tương phản trước và sau khi sửa CSS:</p>
+<div class="out">Đối chiếu tỉ lệ tương phản (WCAG 2.2 AA):
+Trước sửa | chữ phụ #8a9490 trên #ffffff: 3,13:1 (tối thiểu 4,5:1), chưa đạt
+Sau sửa   | chữ phụ #55605b trên #ffffff: 6,54:1 (tối thiểu 4,5:1), đạt
+Trước sửa | viền ô nhập #b5beb9 trên #ffffff: 1,90:1 (tối thiểu 3,0:1), chưa đạt
+Sau sửa   | viền ô nhập #6d7772 trên #ffffff: 4,63:1 (tối thiểu 3,0:1), đạt
+Sau sửa   | vòng focus #0f6e56 trên #ffffff: 6,20:1 (tối thiểu 3,0:1), đạt</div>
+<p>Phân loại 12 lỗi:</p>
+<div class="out">Tổng hợp phân loại (12 lỗi; đối chiếu axe WCAG 2.2 trên trình duyệt và Lighthouse):
+Blocker   tổng 3 (máy bắt 1, thủ công 2)
+Serious   tổng 5 (máy bắt 2, thủ công 3)
+Moderate  tổng 3 (máy bắt 3, thủ công 0)
+Minor     tổng 1 (máy bắt 0, thủ công 1)
+Nếu chỉ sửa lỗi máy quét báo, vẫn còn 5 lỗi Blocker và Serious lọt ra sản phẩm.</div>
+</details>
+
+<h3>Đi làm: câu reviewer, PM và phỏng vấn hay hỏi</h3>
+<ul>
+  <li><strong>Reviewer: "Lighthouse chấm 100 rồi, sao vẫn chặn PR?"</strong><br>"Lighthouse chỉ kiểm luật tĩnh trên DOM ban đầu. Kiểm bàn phím và khung 320px cho thấy nút áp mã là <code>&lt;div&gt;</code> bị Tab bỏ qua và báo lỗi chỉ đổi viền đỏ, đều vi phạm WCAG mức A."</li>
+  <li><strong>PM: "Trước ngày ra mắt hai ngày còn 18 lỗi tiếp cận, sửa gì trước?"</strong><br>"Sửa hết Blocker và Serious trên luồng chính như đăng ký và thanh toán trước. Lỗi Moderate và Minor chuyển sang sprint sau."</li>
+  <li><strong>Phỏng vấn: "Bạn kiểm khả năng tiếp cận thế nào trước khi phát hành?"</strong><br>"Dọn lỗi axe trước, rồi kiểm thủ công bàn phím, phóng 200%, reflow 320px, vùng bấm và Accessibility Tree trên trạng thái lỗi lẫn modal, rồi ghi phiếu có mức độ và mã WCAG 2.2."</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng khi review PR hoặc standup:</strong> "Automated axe checks pass with zero violations, and I completed a manual keyboard, 320px reflow, and Accessibility Tree pass. Two Blocker keyboard bugs are logged and fixed before merge."</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">axe-core</span><span class="v">Bộ quy tắc mã nguồn mở đứng sau axe DevTools, Lighthouse và kiểm CI.</span></div>
+  <div class="kv"><span class="k">manual audit</span><span class="v">Kiểm thủ công qua bàn phím, vòng focus, phóng to, reflow, dấu hiệu ngoài màu và trình đọc màn hình.</span></div>
+  <div class="kv"><span class="k">Accessibility Tree</span><span class="v">Cây tiếp cận trình duyệt dùng để báo vai trò, tên đọc và trạng thái cho công nghệ hỗ trợ.</span></div>
+  <div class="kv"><span class="k">reflow (1.4.10 AA)</span><span class="v">Nội dung tự dàn gọn ở chiều rộng 320px, không cần cuộn ngang.</span></div>
+  <div class="kv"><span class="k">target size (2.5.8 AA)</span><span class="v">Vùng bấm tối thiểu 24x24 CSS px (nên 44x44 px), trừ ngoại lệ vòng tròn 24px, link trong dòng, control mặc định chưa bị chỉnh kiểu, nút tương đương hoặc bắt buộc về trình bày.</span></div>
+  <div class="kv"><span class="k">severity triage</span><span class="v">Phân loại lỗi thành Blocker, Serious, Moderate và Minor theo mức chặn tác vụ chính.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Script tĩnh tự viết bắt 5/12 lỗi mẫu, máy quét trình duyệt bật luật target-size WCAG 2.2 bắt 6/12. Điểm 100 chưa chứng minh trang tiếp cận tốt.</li>
+  <li>Chạy quy trình bốn lượt 20 phút trên trạng thái mặc định lẫn động như lỗi form, modal, chế độ tối và khung 320px.</li>
+  <li>Mốc WCAG 2.2 AA: chữ thường từ 4,5:1, chữ lớn (từ 24px thường hay 18,66px đậm) từ 3:1 so với nền. Viền UI và vòng focus từ 3:1, vùng bấm từ 24x24 px, khung 320px không cuộn ngang.</li>
+  <li>Mỗi nguyên nhân gốc ghi một phiếu có Mức độ, mã WCAG 2.2, bước tái hiện và cách sửa. Sửa hết Blocker và Serious trước khi ra mắt.</li>
+</ul>
+
+<h3>Nguồn chính thức và bài liên quan</h3>
+<ul>
+  <li><strong>W3C WAI</strong>: WCAG 2.2 và Easy Checks (<code>w3.org</code>)</li>
+  <li><strong>MDN</strong>: Hướng dẫn Accessibility và Accessibility Inspector (<code>developer.mozilla.org</code>)</li>
+  <li><strong>web.dev</strong>: Lộ trình Accessibility và mục kiểm Lighthouse (<code>web.dev</code>)</li>
+  <li><strong>Deque</strong>: Tài liệu quy tắc axe-core và các mức nghiêm trọng (<code>deque.com</code>)</li>
+</ul>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-3-ban-phim-screen-reader">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 7.3: Trải nghiệm bàn phím và trình đọc màn hình</span><span class="lc-sub">Thứ tự Tab, VoiceOver, NVDA và alt làm nền cho Lượt 2 và Lượt 4</span></span>
+  <span class="lc-cta">Mở bài học</span>
+</a>

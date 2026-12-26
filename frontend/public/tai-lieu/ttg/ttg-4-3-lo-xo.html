@@ -1,0 +1,1483 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.3 — Lò xo, từ công thức trở lên · Trang mô phỏng</title>
+<meta name="tieu-de-en" content="4.3 — Springs from the formula up · Interactive Lab">
+<meta name="tieu-de-vi" content="4.3 — Lò xo, từ công thức trở lên · Trang mô phỏng">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+.luoi-chinh {
+  display: grid;
+  gap: var(--s4);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+}
+
+.luoi-chinh > div {
+  min-width: 0;
+}
+
+@media (max-width: 820px) {
+  .luoi-chinh {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.thanh-tab {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--ma);
+  margin-bottom: var(--s3);
+  overflow: hidden;
+}
+
+.vien-lo-xo {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc((100% - 12px) / 4);
+  border-radius: 8px;
+  background: var(--nhan-nen);
+  border: 2px solid var(--nhan);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.nut-tab {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--phu);
+  font-size: clamp(12px, 3.3vw, 14px);
+  font-weight: 560;
+}
+
+.nut-tab[aria-selected="true"] {
+  color: var(--chu);
+  font-weight: 650;
+}
+
+.duong-cong-thu {
+  position: relative;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--ma);
+  padding: 3px;
+  margin-bottom: var(--s3);
+  overflow: hidden;
+}
+
+.vien-cong {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 4);
+  border-radius: 5px;
+  background: var(--vang);
+  will-change: transform;
+}
+
+.do-thi-khung {
+  background: var(--nen);
+  border: 1px solid var(--ke);
+  border-radius: 10px;
+  padding: var(--s3);
+  margin-bottom: var(--s3);
+}
+
+.do-thi-svg {
+  display: block;
+  width: 100%;
+  height: 180px;
+}
+
+.chu-giai {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  font-size: 13px;
+  color: var(--phu);
+  margin-top: var(--s2);
+}
+
+.cham {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.cham-lo-xo {
+  background: var(--nhan);
+}
+
+.cham-cong {
+  background: var(--vang);
+}
+
+.chi-so-hang {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: var(--s2);
+  margin-bottom: var(--s3);
+}
+
+.chi-so-o {
+  background: var(--nen);
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  padding: var(--s2) var(--s3);
+}
+
+.chi-so-o span {
+  display: block;
+  font-size: 12px;
+  color: var(--phu);
+}
+
+.chi-so-o strong {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lech-mau {
+  font-size: 14px;
+  color: var(--phu);
+  margin-bottom: var(--s3);
+}
+
+.thanh-keo {
+  display: grid;
+  gap: var(--s2);
+  margin-bottom: var(--s3);
+}
+
+.hang-keo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px var(--s3);
+}
+
+.hang-keo label {
+  font-size: 14px;
+  color: var(--phu);
+}
+
+.hang-keo input[type="range"] {
+  grid-column: 1 / -1;
+  min-height: 44px;
+  margin: 0;
+}
+
+.hang-nut {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-bottom: var(--s3);
+}
+
+.ma-dau {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s2);
+}
+
+/* Section 2: Spot the 7 flaws */
+[data-xau] {
+  background: #f6f4ef;
+  color: #1a211e;
+  border: 1px solid var(--ke);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: var(--s3);
+}
+
+.xau-card {
+  background: #ffffff;
+  border: 1px solid #dedbd2;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.32);
+}
+
+.xau-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.xau-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  color: #1a211e;
+}
+
+.xau-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #55605b;
+}
+
+.xau-guard {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #dedbd2;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #55605b;
+  font-size: 13px;
+}
+
+.xau-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 6px;
+  border-radius: 16px;
+  background: #ece9e1;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.xau-pill {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: calc(6px + (100% - 12px) / 4);
+  width: calc((100% - 12px) / 4);
+  border-radius: 16px;
+  background: #0f6e56;
+  pointer-events: none;
+}
+
+.xau-tab {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 2px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: clamp(12px, 3vw, 13px);
+  font-weight: 560;
+  color: #55605b;
+}
+
+@media (max-width: 480px) {
+  [data-xau] {
+    padding: 12px;
+  }
+  .xau-card {
+    padding: 14px;
+  }
+}
+
+.xau-tab.on {
+  color: #ffffff;
+}
+
+.xau-scene {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #dedbd2;
+  margin-bottom: 14px;
+}
+
+.xau-copy {
+  padding: 6px 8px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.xau-copy h4 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  color: #1a211e;
+}
+
+.xau-copy p {
+  margin: 0;
+  font-size: 14px;
+  color: #55605b;
+}
+
+.xau-meta {
+  display: inline-block;
+  font-size: 13px;
+  color: #b4b8b2;
+  padding: 4px 10px;
+  border-radius: 8px;
+  margin: 0 0 12px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+}
+
+.xau-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: #0f6e56;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 550;
+  border: 0;
+}
+
+.xau-rail {
+  margin-bottom: 12px;
+  padding: 6px;
+  border-radius: 10px;
+}
+
+.xau-rail-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a211e;
+  margin-bottom: 6px;
+}
+
+.xau-strip {
+  position: relative;
+  height: 40px;
+  border-radius: 10px;
+  background: #ece9e1;
+  overflow: hidden;
+}
+
+.xau-ghost {
+  position: absolute;
+  top: 7px;
+  height: 26px;
+  width: 22%;
+  border-radius: 6px;
+  background: #0f6e56;
+}
+
+.xau-rail.curve .xau-ghost {
+  background: #7c6750;
+}
+
+[data-xau] [data-loi] {
+  cursor: pointer;
+  transition: outline-color 140ms ease-out;
+}
+
+[data-xau] [data-loi].da-tim {
+  outline: 3px solid #0f6e56;
+  outline-offset: 2px;
+}
+
+[data-xau] [data-loi].goi-y {
+  outline: 3px dashed #a33b1f;
+  outline-offset: 3px;
+}
+
+.ds-loi {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+/* Section 3: Grader & overlay */
+textarea.o-ma {
+  width: 100%;
+  min-height: 210px;
+  padding: var(--s3);
+  border: 1px solid var(--ke);
+  border-radius: 10px;
+  background: var(--nen);
+  color: var(--chu);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+  margin-bottom: var(--s3);
+}
+
+.bang-cham {
+  display: grid;
+  gap: var(--s2);
+  margin: var(--s3) 0;
+}
+
+.chong-khung {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  border: 1px solid var(--ke);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--nen);
+}
+
+.chong-khung iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.khung-an {
+  position: fixed;
+  width: 820px;
+  height: 620px;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  z-index: -1;
+  border: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-4-3-lo-xo">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>4.3 — Springs from the formula up</span>
+    <span data-vi>4.3 — Lò xo, từ công thức trở lên</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Pull the parameters, spot seven motion mistakes, and run the sandboxed self-grader on your code.</span>
+    <span data-vi>Kéo thử các thông số lò xo, tìm bảy lỗi chuyển động ở bản xấu và tự chấm mã của bạn trong khung cách ly.</span>
+  </p>
+
+  <!-- Section 1: Kéo thử -->
+  <section class="san" id="muc-keo">
+    <h2>
+      <span data-en>1. Pull the spring parameters</span>
+      <span data-vi>1. Kéo thử thông số lò xo</span>
+    </h2>
+    <div class="luoi-chinh">
+      <div>
+        <div class="thanh-tab" role="tablist" aria-label="Đài Mây">
+          <div class="vien-lo-xo" id="lab-pill" aria-hidden="true"></div>
+          <button class="nut-tab" role="tab" aria-selected="true" data-i="0" type="button">Mưa hiên</button>
+          <button class="nut-tab" role="tab" aria-selected="false" data-i="1" type="button">Quán khuya</button>
+          <button class="nut-tab" role="tab" aria-selected="false" data-i="2" type="button">Đèn bàn</button>
+          <button class="nut-tab" role="tab" aria-selected="false" data-i="3" type="button">Tàu đêm</button>
+        </div>
+        <div class="duong-cong-thu" aria-hidden="true">
+          <div class="vien-cong" id="lab-curve-pill"></div>
+        </div>
+
+        <div class="hang-nut">
+          <button id="btn-play" class="chinh" type="button">
+            <span data-en>Play motion</span>
+            <span data-vi>Chạy thử</span>
+          </button>
+          <button id="mode-single" type="button" aria-pressed="false">
+            <span data-en>Single jump</span>
+            <span data-vi>Chạy một mạch</span>
+          </button>
+          <button id="mode-cut" type="button" aria-pressed="true">
+            <span data-en>Mid-flight interrupt</span>
+            <span data-vi>Ngắt giữa chừng</span>
+          </button>
+          <button id="btn-reset" type="button">
+            <span data-en>Reset to model</span>
+            <span data-vi>Về mẫu</span>
+          </button>
+        </div>
+
+        <div class="do-thi-khung">
+          <svg id="graph" class="do-thi-svg" viewBox="0 0 520 180" role="img" aria-label="Position over time graph"></svg>
+          <div class="chu-giai">
+            <span><i class="cham cham-lo-xo"></i><span data-en>Spring (keeps velocity)</span><span data-vi>Lò xo (giữ vận tốc)</span></span>
+            <span><i class="cham cham-cong"></i><span data-en>Fixed CSS curve</span><span data-vi>Đường cong cố định</span></span>
+          </div>
+        </div>
+
+        <div class="chi-so-hang" id="metrics"></div>
+        <div class="lech-mau" id="diff-note"></div>
+      </div>
+
+      <div>
+        <div class="thanh-keo">
+          <div class="hang-keo">
+            <label for="sl-k"><span data-en>Stiffness (k)</span><span data-vi>Độ cứng (stiffness)</span></label>
+            <span class="so" id="val-k">240</span>
+            <input id="sl-k" type="range" min="60" max="500" step="10" value="240">
+          </div>
+          <div class="hang-keo">
+            <label for="sl-c"><span data-en>Damping (c)</span><span data-vi>Độ cản (damping)</span></label>
+            <span class="so" id="val-c">20</span>
+            <input id="sl-c" type="range" min="4" max="60" step="1" value="20">
+          </div>
+          <div class="hang-keo">
+            <label for="sl-m"><span data-en>Mass (m)</span><span data-vi>Khối lượng (mass)</span></label>
+            <span class="so" id="val-m">1,0</span>
+            <input id="sl-m" type="range" min="0.4" max="4.0" step="0.1" value="1.0">
+          </div>
+          <div class="hang-keo">
+            <label for="sl-cut"><span data-en>Interrupt at (ms)</span><span data-vi>Thời điểm ngắt (ms)</span></label>
+            <span class="so" id="val-cut">80 ms</span>
+            <input id="sl-cut" type="range" min="40" max="240" step="10" value="80">
+          </div>
+          <div class="hang-keo">
+            <label for="sl-dur"><span data-en>Comparison curve duration</span><span data-vi>Thời lượng đường cong</span></label>
+            <span class="so" id="val-dur">420 ms</span>
+            <input id="sl-dur" type="range" min="150" max="1000" step="10" value="420">
+          </div>
+        </div>
+
+        <div class="ma-dau">
+          <strong>
+            <span data-en>Live code</span>
+            <span data-vi>Dòng mã đang đổi</span>
+          </strong>
+          <button id="btn-copy" type="button">
+            <span data-en>Copy code</span>
+            <span data-vi>Chép mã</span>
+          </button>
+        </div>
+        <pre><code id="live-code"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Tìm lỗi -->
+  <section class="san" id="muc-loi">
+    <h2>
+      <span data-en>2. Spot the 7 mistakes</span>
+      <span data-vi>2. Tìm 7 lỗi trong bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click each flawed area in the ugly version below (or open <a href="ttg-4-3-lo-xo/xau.html" target="_blank" rel="noopener">the standalone ugly file</a>). Found: <strong class="so" id="count-found">0/7</strong>.</span>
+      <span data-vi>Bấm vào từng vùng thấy sai ở bản xấu dưới đây (hoặc mở <a href="ttg-4-3-lo-xo/xau.html" target="_blank" rel="noopener">tệp bản xấu riêng</a>). Đã tìm: <strong class="so" id="count-found-vi">0/7</strong>.</span>
+    </p>
+    <div class="hang-nut">
+      <button id="btn-hint" type="button">
+        <span data-en>Hint</span>
+        <span data-vi>Gợi ý</span>
+      </button>
+      <button id="btn-reset-loi" type="button">
+        <span data-en>Reset</span>
+        <span data-vi>Làm lại</span>
+      </button>
+    </div>
+
+    <div data-xau id="khung-xau">
+      <div class="xau-card">
+        <div class="xau-head">
+          <div>
+            <p class="xau-title">Đài Mây</p>
+            <p class="xau-sub"><span data-en>Pick a background sound for quiet focus.</span><span data-vi>Chọn âm nền cho phiên làm việc yên tĩnh.</span></p>
+          </div>
+          <button class="xau-guard" data-loi="6" type="button"><span data-en>Reduce motion</span><span data-vi>Giảm chuyển động</span></button>
+        </div>
+
+        <div class="xau-track" data-loi="2" tabindex="0" role="button" aria-label="Tab track area">
+          <div class="xau-pill"></div>
+          <span class="xau-tab">Mưa hiên</span>
+          <span class="xau-tab on">Quán khuya</span>
+          <span class="xau-tab">Đèn bàn</span>
+          <span class="xau-tab">Tàu đêm</span>
+        </div>
+
+        <div class="xau-scene">
+          <div class="xau-copy" data-loi="4" tabindex="0" role="button" aria-label="Text description block">
+            <h4><span data-en>Late-night cafe</span><span data-vi>Quán cà phê khuya</span></h4>
+            <p><span data-en>Soft porcelain clinks and a distant espresso machine keep the room warm for solo work.</span><span data-vi>Tiếng tách sứ chạm đĩa nhỏ và máy pha cà phê từ xa, giữ nền âm vừa đủ ấm khi làm việc một mình.</span></p>
+          </div>
+          <div class="xau-meta" data-loi="7" tabindex="0" role="button" aria-label="Metadata label"><span data-en>Soft murmur · Warm tone · 60 min</span><span data-vi>Tạp âm dịu · Độ ấm vừa · 60 phút</span></div>
+          <div>
+            <button class="xau-btn" data-loi="3" type="button"><span data-en>Redirect mid-flight</span><span data-vi>Đổi giữa chừng</span></button>
+          </div>
+        </div>
+
+        <div class="xau-rail" data-loi="1" tabindex="0" role="button" aria-label="Spring strip">
+          <div class="xau-rail-title"><span data-en>Primary motion</span><span data-vi>Chuyển động chính</span></div>
+          <div class="xau-strip">
+            <div class="xau-ghost" style="left:2%;opacity:0.18"></div>
+            <div class="xau-ghost" style="left:64%;opacity:0.32"></div>
+            <div class="xau-ghost" style="left:78%;opacity:0.48"></div>
+            <div class="xau-ghost" style="left:32%;opacity:0.70"></div>
+            <div class="xau-ghost" style="left:58%;opacity:1"></div>
+          </div>
+        </div>
+
+        <div class="xau-rail curve" data-loi="5" tabindex="0" role="button" aria-label="Comparison curve strip">
+          <div class="xau-rail-title"><span data-en>Comparison rail</span><span data-vi>Bản đối chiếu</span></div>
+          <div class="xau-strip">
+            <div class="xau-ghost" style="left:2%;opacity:0.18"></div>
+            <div class="xau-ghost" style="left:16%;opacity:0.32"></div>
+            <div class="xau-ghost" style="left:30%;opacity:0.48"></div>
+            <div class="xau-ghost" style="left:44%;opacity:0.70"></div>
+            <div class="xau-ghost" style="left:58%;opacity:1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-loi" id="loi-feedback"></div>
+  </section>
+
+  <!-- Section 3: Tự chấm -->
+  <section class="san" id="muc-cham">
+    <h2>
+      <span data-en>3. Self-grader and visual overlay</span>
+      <span data-vi>3. Tự chấm mã và chồng hình so với mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file (HTML + CSS + JS) below. It runs inside an isolated <code>sandbox="allow-scripts"</code> frame with a 4-second timeout and sends measurements back via <code>postMessage</code>.</span>
+      <span data-vi>Dán toàn bộ tệp HTML (gồm HTML, CSS và JS) của bạn vào ô dưới đây. Máy chấm chạy mã trong khung cách ly <code>sandbox="allow-scripts"</code> có giới hạn 4 giây rồi gửi kết quả đo ra qua <code>postMessage</code>.</span>
+    </p>
+    <div class="hang-nut">
+      <button id="btn-grade" class="chinh" type="button">
+        <span data-en>Grade my code</span>
+        <span data-vi>Chấm mã của tôi</span>
+      </button>
+      <button id="btn-paste-sol" type="button">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button id="btn-paste-bad" type="button">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+    </div>
+
+    <textarea id="code-input" class="o-ma" aria-label="Paste your HTML code here" placeholder="<!doctype html>..."></textarea>
+    <div id="grade-summary" class="ket" hidden></div>
+    <div id="grade-list" class="bang-cham"></div>
+
+    <h3>
+      <span data-en>Overlay comparison on the model</span>
+      <span data-vi>Chồng bản của bạn lên mẫu</span>
+    </h3>
+    <div class="hang-keo" style="max-width:340px;margin-bottom:var(--s3)">
+      <label for="sl-opacity">
+        <span data-en>Your build opacity</span>
+        <span data-vi>Độ rõ bản của bạn</span>
+      </label>
+      <span class="so" id="val-opacity">50%</span>
+      <input id="sl-opacity" type="range" min="0" max="100" step="5" value="50">
+    </div>
+    <div class="chong-khung">
+      <iframe id="model-frame" src="ttg-4-3-lo-xo/mau.html" title="Model reference"></iframe>
+      <iframe id="user-overlay" sandbox="allow-scripts" title="Your build overlay" style="opacity:0.5"></iframe>
+    </div>
+  </section>
+
+  <iframe id="grade-frame" class="khung-an" sandbox="allow-scripts" title="Isolated grader frame"></iframe>
+</main>
+
+<script>
+(() => {
+  const DEFAULTS = { k: 240, c: 20, m: 1.0, cutMs: 80, durMs: 420 };
+  const state = { ...DEFAULTS, mode: 'cut' };
+  const reducedMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const fmt = (n, d = 1) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+  const fmtInt = (n) => Math.round(n).toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+
+  /* --- Section 1: Spring physics workbench --- */
+  const slK = UX.$('#sl-k');
+  const slC = UX.$('#sl-c');
+  const slM = UX.$('#sl-m');
+  const slCut = UX.$('#sl-cut');
+  const slDur = UX.$('#sl-dur');
+  const labPill = UX.$('#lab-pill');
+  const labCurvePill = UX.$('#lab-curve-pill');
+  const labTabs = UX.$$('.nut-tab');
+  const track = UX.$('.thanh-tab');
+  const graphEl = UX.$('#graph');
+  const metricsEl = UX.$('#metrics');
+  const diffEl = UX.$('#diff-note');
+  const liveCodeEl = UX.$('#live-code');
+
+  let live = { x: 0, v: 0, target: 0 };
+  let liveRaf = 0;
+  let liveLast = 0;
+  let liveCutTimer = 0;
+  let liveIdx = 0;
+
+  function labTabX(i) {
+    return i * ((track.clientWidth - 12) / 4);
+  }
+
+  function applyLivePill() {
+    labPill.style.transform = `translate3d(${live.x}px, 0, 0)`;
+  }
+
+  function stopLive() {
+    if (liveRaf) {
+      cancelAnimationFrame(liveRaf);
+      liveRaf = 0;
+    }
+    clearTimeout(liveCutTimer);
+  }
+
+  function tickLive(now) {
+    const dt = Math.min((now - liveLast) / 1000, 0.05);
+    liveLast = now;
+    const a = (-state.k * (live.x - live.target) - state.c * live.v) / state.m;
+    live.v += a * dt;
+    live.x += live.v * dt;
+    applyLivePill();
+    if (Math.abs(live.target - live.x) < 0.5 && Math.abs(live.v) < 0.5) {
+      live.x = live.target;
+      live.v = 0;
+      applyLivePill();
+      liveRaf = 0;
+      return;
+    }
+    liveRaf = requestAnimationFrame(tickLive);
+  }
+
+  function setLabTab(i, instant = false) {
+    liveIdx = i;
+    labTabs.forEach((b, idx) => b.setAttribute('aria-selected', String(idx === i)));
+    const targetX = labTabX(i);
+    if (instant || reducedMQ.matches) {
+      stopLive();
+      live.x = targetX;
+      live.target = targetX;
+      live.v = 0;
+      applyLivePill();
+      labCurvePill.style.transition = 'none';
+      labCurvePill.style.transform = `translate3d(${targetX}px, 0, 0)`;
+      return;
+    }
+    live.target = targetX;
+    if (!liveRaf) {
+      liveLast = performance.now();
+      liveRaf = requestAnimationFrame(tickLive);
+    }
+    labCurvePill.style.transition = `transform ${state.durMs}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+    labCurvePill.style.transform = `translate3d(${targetX}px, 0, 0)`;
+  }
+
+  function evalBezier(u, x1, y1, x2, y2) {
+    const c = Math.max(0, Math.min(1, u));
+    let lo = 0, hi = 1, t = c;
+    for (let i = 0; i < 14; i++) {
+      t = (lo + hi) / 2;
+      const x = 3 * (1 - t) * (1 - t) * t * x1 + 3 * (1 - t) * t * t * x2 + t * t * t;
+      if (x < c) lo = t; else hi = t;
+    }
+    return 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t;
+  }
+
+  function simulateAll() {
+    const dt = 1 / 60;
+    const d1 = 360;
+    const d2 = 120;
+    const totalS = 1.2;
+    const steps = Math.round(totalS / dt);
+    const maxSteps = 600;
+    const springPts = [];
+    const curvePts = [];
+
+    let x = 0, v = 0, target = d1;
+    let maxX = 0, peakMs = 0, settleMs = 0;
+    let settled = false, cutDone = false, cutX = 0, turnX = 0;
+    const isCut = state.mode === 'cut';
+
+    for (let i = 0; i <= maxSteps; i++) {
+      const tMs = i * dt * 1000;
+      if (isCut && !cutDone && tMs >= state.cutMs) {
+        target = d2;
+        cutX = x;
+        turnX = x;
+        cutDone = true;
+      }
+      if (i <= steps) springPts.push([tMs, x]);
+      if (!isCut && x > maxX) { maxX = x; peakMs = tMs; }
+      if (cutDone && x > turnX) turnX = x;
+      if ((!isCut || cutDone) && !settled && i > 2 && Math.abs(target - x) < 0.5 && Math.abs(v) < 0.5) {
+        settleMs = Math.round(tMs);
+        settled = true;
+      }
+      if (i > steps && settled) break;
+      const a = (-state.k * (x - target) - state.c * v) / state.m;
+      v += a * dt;
+      x += v * dt;
+    }
+
+    const dur = state.durMs;
+    const cutCurveX = d1 * evalBezier(state.cutMs / dur, 0.22, 1, 0.36, 1);
+    for (let i = 0; i <= steps; i++) {
+      const tMs = i * dt * 1000;
+      let cx;
+      if (!isCut) {
+        cx = d1 * evalBezier(tMs / dur, 0.22, 1, 0.36, 1);
+      } else if (tMs < state.cutMs) {
+        cx = d1 * evalBezier(tMs / dur, 0.22, 1, 0.36, 1);
+      } else {
+        const u = (tMs - state.cutMs) / dur;
+        cx = cutCurveX + (d2 - cutCurveX) * evalBezier(u, 0.22, 1, 0.36, 1);
+      }
+      curvePts.push([tMs, cx]);
+    }
+
+    const zeta = state.c / (2 * Math.sqrt(state.k * state.m));
+    const overshootPx = Math.max(0, maxX - d1);
+    const overshootPct = (overshootPx / d1) * 100;
+    const driftPx = Math.max(0, turnX - cutX);
+    return { springPts, curvePts, zeta, overshootPx, overshootPct, peakMs: Math.round(peakMs), settleMs, settled, driftPx, isCut };
+  }
+
+  function renderWorkbench() {
+    UX.$('#val-k').textContent = String(state.k);
+    UX.$('#val-c').textContent = String(state.c);
+    UX.$('#val-m').textContent = fmt(state.m, 1);
+    UX.$('#val-cut').textContent = `${state.cutMs} ms`;
+    UX.$('#val-dur').textContent = `${state.durMs} ms`;
+
+    const sim = simulateAll();
+    const padL = 34, padR = 14, padT = 14, padB = 22;
+    const W = 520, H = 180;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const maxVal = 460;
+    const sx = (tMs) => padL + (tMs / 1200) * plotW;
+    const sy = (val) => padT + plotH - (Math.max(-40, Math.min(maxVal, val)) / maxVal) * plotH;
+
+    const toPath = (pts) => pts.map((p, idx) => `${idx ? 'L' : 'M'}${sx(p[0]).toFixed(1)} ${sy(p[1]).toFixed(1)}`).join(' ');
+    const targetY = sy(sim.isCut ? 120 : 360);
+    const cutLineX = sx(state.cutMs);
+
+    let svg = `<line x1="${padL}" y1="${sy(0).toFixed(1)}" x2="${W - padR}" y2="${sy(0).toFixed(1)}" stroke="var(--ke)" stroke-width="1"/>`;
+    svg += `<line x1="${padL}" y1="${targetY.toFixed(1)}" x2="${W - padR}" y2="${targetY.toFixed(1)}" stroke="var(--ke)" stroke-width="1" stroke-dasharray="4 4"/>`;
+    if (sim.isCut) {
+      svg += `<line x1="${cutLineX.toFixed(1)}" y1="${padT}" x2="${cutLineX.toFixed(1)}" y2="${H - padB}" stroke="var(--canh)" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+      svg += `<text x="${(cutLineX + 4).toFixed(1)}" y="${padT + 12}" fill="var(--canh)" font-size="12">${state.cutMs} ms</text>`;
+    }
+    svg += `<path d="${toPath(sim.curvePts)}" fill="none" stroke="var(--vang)" stroke-width="2" stroke-dasharray="6 4"/>`;
+    svg += `<path d="${toPath(sim.springPts)}" fill="none" stroke="var(--nhan)" stroke-width="2.5"/>`;
+    svg += `<text x="4" y="${(sy(360) + 4).toFixed(1)}" fill="var(--phu)" font-size="12">360</text>`;
+    svg += `<text x="4" y="${(sy(120) + 4).toFixed(1)}" fill="var(--phu)" font-size="12">120</text>`;
+    svg += `<text x="${padL}" y="${H - 4}" fill="var(--phu)" font-size="12">0 ms</text>`;
+    svg += `<text x="${W - padR - 48}" y="${H - 4}" fill="var(--phu)" font-size="12">1200 ms</text>`;
+    graphEl.innerHTML = svg;
+
+    const metricLabel3 = sim.isCut
+      ? UX.t('Drift after cut', 'Đà trôi sau ngắt')
+      : UX.t('Overshoot', 'Độ đi lố');
+    const metricVal3 = sim.isCut
+      ? `${fmt(sim.driftPx, 1)} px`
+      : `${fmt(sim.overshootPct, 1)}% (${fmt(sim.overshootPx, 1)} px)`;
+
+    const settleText = sim.settled
+      ? `${fmtInt(sim.settleMs)} ms`
+      : UX.t('over 10,000 ms', 'hơn 10.000 ms');
+
+    metricsEl.innerHTML = `
+      <div class="chi-so-o"><span>${UX.t('Damping ratio (ζ)', 'Tỉ số cản (ζ)')}</span><strong>${fmt(sim.zeta, 2)}</strong></div>
+      <div class="chi-so-o"><span>${metricLabel3}</span><strong>${metricVal3}</strong></div>
+      <div class="chi-so-o"><span>${UX.t('Settling time', 'Thời gian ổn định')}</span><strong>${settleText}</strong></div>
+    `;
+
+    const diffs = [];
+    if (state.k !== DEFAULTS.k) diffs.push(`stiffness: ${state.k > DEFAULTS.k ? '+' : ''}${state.k - DEFAULTS.k}`);
+    if (state.c !== DEFAULTS.c) diffs.push(`damping: ${state.c > DEFAULTS.c ? '+' : ''}${state.c - DEFAULTS.c}`);
+    if (Math.abs(state.m - DEFAULTS.m) > 0.01) diffs.push(`mass: ${state.m > DEFAULTS.m ? '+' : ''}${fmt(state.m - DEFAULTS.m, 1)}`);
+    if (state.cutMs !== DEFAULTS.cutMs) diffs.push(`cut: ${state.cutMs > DEFAULTS.cutMs ? '+' : ''}${state.cutMs - DEFAULTS.cutMs} ms`);
+    if (state.durMs !== DEFAULTS.durMs) diffs.push(`curve: ${state.durMs > DEFAULTS.durMs ? '+' : ''}${state.durMs - DEFAULTS.durMs} ms`);
+
+    diffEl.textContent = diffs.length
+      ? UX.t('Off from model: ', 'Đang lệch mẫu: ') + diffs.join(' · ')
+      : UX.t('Matching the model values exactly.', 'Đang khớp hoàn toàn với thông số mẫu.');
+
+    liveCodeEl.textContent =
+`const SPRING = {
+  stiffness: ${state.k},
+  damping: ${state.c},
+  mass: ${state.m.toFixed(1)}
+};
+
+/* Mid-flight redirect after ${state.cutMs}ms */
+cutTimer = setTimeout(() => moveToTab(1), ${state.cutMs});
+
+/* Fixed-curve comparison */
+.curve-pill {
+  transition: transform ${state.durMs}ms cubic-bezier(0.22, 1, 0.36, 1);
+}`;
+  }
+
+  function playDemo() {
+    stopLive();
+    setLabTab(0, true);
+    labCurvePill.getBoundingClientRect();
+    if (state.mode === 'single') {
+      setLabTab(3);
+    } else {
+      setLabTab(3);
+      liveCutTimer = setTimeout(() => setLabTab(1), state.cutMs);
+    }
+  }
+
+  [slK, slC, slM, slCut, slDur].forEach((el) => {
+    el.addEventListener('input', () => {
+      state.k = Number(slK.value);
+      state.c = Number(slC.value);
+      state.m = Number(slM.value);
+      state.cutMs = Number(slCut.value);
+      state.durMs = Number(slDur.value);
+      renderWorkbench();
+    });
+  });
+
+  UX.$('#btn-play').addEventListener('click', playDemo);
+  UX.$('#mode-single').addEventListener('click', () => {
+    state.mode = 'single';
+    UX.$('#mode-single').setAttribute('aria-pressed', 'true');
+    UX.$('#mode-cut').setAttribute('aria-pressed', 'false');
+    renderWorkbench();
+  });
+  UX.$('#mode-cut').addEventListener('click', () => {
+    state.mode = 'cut';
+    UX.$('#mode-single').setAttribute('aria-pressed', 'false');
+    UX.$('#mode-cut').setAttribute('aria-pressed', 'true');
+    renderWorkbench();
+  });
+  UX.$('#btn-reset').addEventListener('click', () => {
+    Object.assign(state, DEFAULTS);
+    slK.value = String(state.k);
+    slC.value = String(state.c);
+    slM.value = String(state.m);
+    slCut.value = String(state.cutMs);
+    slDur.value = String(state.durMs);
+    renderWorkbench();
+  });
+  UX.$('#btn-copy').addEventListener('click', () => {
+    if (navigator.clipboard) navigator.clipboard.writeText(liveCodeEl.textContent).catch(() => {});
+  });
+  labTabs.forEach((btn, i) => btn.addEventListener('click', () => setLabTab(i)));
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopLive();
+  });
+  window.addEventListener('resize', () => setLabTab(liveIdx, true));
+  window.addEventListener('pagehide', stopLive);
+
+  /* --- Section 2: Spot the 7 flaws --- */
+  const FLAWS = {
+    1: {
+      en: ['Over-bouncy low damping (damping: 4)', 'The pill shoots way past the destination and wobbles for over a second, distracting the reader.', 'Raise damping to around 20 so the damping ratio sits near 0.65 and settles quickly.'],
+      vi: ['Độ cản quá thấp nên nảy loạng choạng (damping: 4)', 'Viên thuốc vọt quá đích rất xa rồi lắc qua lắc lại lâu mới dừng, gây mỏi mắt.', 'Tăng damping lên quanh 20 để tỉ số cản đạt cỡ 0,65 và dừng gọn.']
+    },
+    2: {
+      en: ['Inner corner radius equals outer radius (16px inside 16px)', 'Matching outer and inner radii widens the diagonal corner gap so the pill looks detached from the track.', 'Subtract the 6px track padding from the 16px outer radius to get 10px for the inner pill.'] ,
+      vi: ['Bo góc trong bằng bo góc ngoài (16px trong 16px)', 'Hai bán kính bằng nhau làm khe ở bốn góc phình rộng hơn cạnh thẳng, viên thuốc như bị tuột khỏi rãnh.', 'Lấy góc vỏ 16px trừ khoảng đệm 6px để đặt góc viên thuốc là 10px.']
+    },
+    3: {
+      en: ['Resetting velocity to zero on mid-flight redirect', 'Zeroing pill.v makes the pill slam into an invisible wall before reversing, throwing away the main benefit of a spring.', 'Change only pill.target in moveToTab and leave pill.v untouched so momentum turns smoothly.'] ,
+      vi: ['Xoá vận tốc về 0 khi đổi hướng giữa chừng', 'Đặt lại pill.v = 0 khiến viên thuốc khựng gắt như đụng tường rồi mới quay đầu, mất hẳn ưu thế của lò xo.', 'Chỉ đổi pill.target trong moveToTab và giữ nguyên pill.v để đà cũ vòng lại mượt.']
+    },
+    4: {
+      en: ['Bouncing text block instead of a quiet fade', 'Applying an overshooting bounce to body copy makes the text jump vertically and harder to read.', 'Use a subtle 180ms ease-out opacity transition for text changes because opacity has no physical momentum.'] ,
+      vi: ['Cho khối chữ nảy lố thay vì mờ dần dịu', 'Áp hiệu ứng nảy lên đoạn văn khiến chữ nhảy lên xuống mỗi lần đổi thẻ và khó đọc.', 'Dùng transition opacity 180ms ease-out vì độ mờ chữ không có khối lượng hay quán tính.']
+    },
+    5: {
+      en: ['Sluggish linear comparison curve (1400ms linear)', 'A 1.4-second linear slide moves at a robotic constant speed and drags far too long.', 'Use a brisk 420ms cubic-bezier(0.22, 1, 0.36, 1) ease-out curve for the comparison rail.'] ,
+      vi: ['Đường cong đối chiếu tuyến tính quá chậm (1400ms linear)', 'Chuyển động đều tăm tắp suốt 1,4 giây không có tăng giảm tốc, vừa cứng vừa lê thê.', 'Đổi sang 420ms cubic-bezier(0.22, 1, 0.36, 1) để vào nhanh và giảm tốc êm.']
+    },
+    6: {
+      en: ['Missing prefers-reduced-motion guard and dead toggle', 'Users sensitive to motion have no way to disable the spring or transitions, and the button does nothing.', 'Add @media (prefers-reduced-motion: reduce), read window.matchMedia in JS, and wire the toggle button.'] ,
+      vi: ['Thiếu bảo vệ prefers-reduced-motion và nút tắt vô hiệu', 'Người dễ chóng mặt không thể tắt chuyển động, còn nút Giảm chuyển động bấm không có tác dụng.', 'Thêm @media (prefers-reduced-motion: reduce), đọc window.matchMedia trong JS và nối nút tắt.']
+    },
+    7: {
+      en: ['Heavy black shadow and weak contrast on metadata', 'Light gray text (#b4b8b2) on white drops near 2:1 contrast and fails AA, while the dark drop shadow looks muddy.', 'Use the muted token (#55605b, over 6:1 contrast) and remove the heavy shadow from the metadata line.'] ,
+      vi: ['Bóng đen dày và chữ phụ tương phản quá yếu', 'Chữ xám nhạt (#b4b8b2) trên nền trắng chỉ đạt khoảng 2:1 nên trượt chuẩn AA, kèm bóng đen đè nặng mắt.', 'Dùng màu chữ phụ đạt chuẩn (#55605b, trên 6:1) và bỏ bóng đổ đen đặc.']
+    }
+  };
+
+  const foundSet = new Set();
+  const xauRoot = UX.$('#khung-xau');
+  const feedbackEl = UX.$('#loi-feedback');
+
+  function renderFlaws() {
+    const c = `${foundSet.size}/7`;
+    UX.$('#count-found').textContent = c;
+    UX.$('#count-found-vi').textContent = c;
+    feedbackEl.innerHTML = [...foundSet].sort().map((id) => {
+      const f = FLAWS[id][UX.lang];
+      return `<div class="ket"><strong>#${id} · ${f[0]}</strong><br>${f[1]}<br><em>${UX.t('Fix: ', 'Cách sửa: ')}${f[2]}</em></div>`;
+    }).join('');
+  }
+
+  function pickFlaw(el) {
+    const id = Number(el.getAttribute('data-loi'));
+    if (!id) return;
+    el.classList.remove('goi-y');
+    el.classList.add('da-tim');
+    foundSet.add(id);
+    renderFlaws();
+  }
+
+  xauRoot.addEventListener('click', (e) => {
+    const hit = e.target.closest('[data-loi]');
+    if (hit) pickFlaw(hit);
+  });
+  xauRoot.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const hit = e.target.closest('[data-loi]');
+      if (hit) { e.preventDefault(); pickFlaw(hit); }
+    }
+  });
+  UX.$('#btn-hint').addEventListener('click', () => {
+    UX.$$('[data-loi]', xauRoot).forEach((el) => el.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!foundSet.has(i)) {
+        const target = xauRoot.querySelector(`[data-loi="${i}"]`);
+        if (target) { target.classList.add('goi-y'); target.focus(); }
+        break;
+      }
+    }
+  });
+  UX.$('#btn-reset-loi').addEventListener('click', () => {
+    foundSet.clear();
+    UX.$$('[data-loi]', xauRoot).forEach((el) => el.classList.remove('da-tim', 'goi-y'));
+    renderFlaws();
+  });
+
+  /* --- Section 3: Sandboxed srcdoc self-grader (NO allow-same-origin) --- */
+  const codeInput = UX.$('#code-input');
+  const gradeFrame = UX.$('#grade-frame');
+  const userOverlay = UX.$('#user-overlay');
+  const gradeSummary = UX.$('#grade-summary');
+  const gradeList = UX.$('#grade-list');
+  const slOpacity = UX.$('#sl-opacity');
+
+  let activeToken = '';
+  let gradeTimeout = 0;
+
+  function buildHarness(token, rawHtml) {
+    const encoded = JSON.stringify(rawHtml).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
+    return `
+<script>
+window.addEventListener('load', () => {
+  setTimeout(() => {
+  const TOKEN = ${JSON.stringify(token)};
+  const SRC = ${encoded};
+  const out = [];
+  const push = (id, ok, got, need, fixEn, fixVi) => out.push({ id, ok, got, need, fixEn, fixVi });
+  const cancelLoop = () => {
+    try {
+      if (typeof rafId !== 'undefined' && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    } catch {}
+  };
+
+  /* Pre-check CSS @media (prefers-reduced-motion) before stripping it for base transition checks */
+  let hasReducedMedia = false;
+  try {
+    for (const sheet of document.styleSheets) {
+      for (const rule of sheet.cssRules || []) {
+        if (rule.conditionText && rule.conditionText.includes('prefers-reduced-motion')) {
+          hasReducedMedia = true;
+        }
+      }
+    }
+  } catch {}
+
+  /* 1. stepSpring formula, convergence and overshoot */
+  try {
+    if (typeof stepSpring !== 'function') {
+      push(1, false, 'missing stepSpring()', '0%–20% overshoot, settle <= 2200ms', 'Define SPRING and stepSpring(s, dt) from Step 1.', 'Viết đối tượng SPRING và hàm stepSpring(s, dt) ở Bước 1.');
+    } else {
+      const sim = { x: 0, v: 0, target: 360 };
+      let maxX = 0, settleMs = 2600, settled = false;
+      for (let i = 1; i <= 150; i++) {
+        stepSpring(sim, 1 / 60);
+        if (sim.x > maxX) maxX = sim.x;
+        if (!settled && Math.abs(360 - sim.x) < 0.5 && Math.abs(sim.v) < 0.5) {
+          settleMs = Math.round((i / 60) * 1000);
+          settled = true;
+          break;
+        }
+      }
+      const overshootPct = Math.max(0, ((maxX - 360) / 360) * 100);
+      const ok = settled && overshootPct <= 20 && settleMs <= 2200;
+      push(1, ok, 'overshoot ' + overshootPct.toFixed(1) + '%, settle ' + settleMs + 'ms', 'overshoot <= 20%, settle <= 2200ms', 'Tune stiffness and damping in Step 1 so the spring settles cleanly.', 'Chỉnh stiffness và damping ở Bước 1 để lò xo dừng gọn không rung lắc.');
+    }
+  } catch (e) {
+    push(1, false, 'error: ' + e.message, 'working stepSpring()', 'Check stepSpring(s, dt) syntax in Step 1.', 'Kiểm tra lại cú pháp hàm stepSpring(s, dt) ở Bước 1.');
+  }
+
+  /* 2. Behavioral test of tick(now), dt cap, rest threshold, and startSpring() */
+  try {
+    if (typeof tick !== 'function' || typeof startSpring !== 'function' || typeof pill !== 'object') {
+      push(2, false, 'missing tick() or startSpring()', 'capped dt + position/velocity rest check', 'Define tick(now) and startSpring() in Step 2.', 'Viết hàm tick(now) và startSpring() ở Bước 2.');
+    } else {
+      cancelLoop();
+      /* Jump 0.5s in one frame: a capped dt keeps pill.x bounded (< 1000), uncapped explodes > 10000 */
+      pill.x = 0; pill.v = 0; pill.target = 360;
+      lastTime = 1000;
+      tick(1500);
+      const jumpX = pill.x;
+      cancelLoop();
+      const dtCapped = Number.isFinite(jumpX) && jumpX > 0 && jumpX < 1000;
+
+      /* Near target with tiny velocity must snap and stop */
+      pill.x = 359.9; pill.v = 0.1; pill.target = 360;
+      rafId = 999; lastTime = 2000;
+      tick(2016.67);
+      const stopsAtRest = !rafId && Math.abs(pill.x - 360) < 0.01 && pill.v === 0;
+      cancelLoop();
+
+      /* Near target with high velocity must NOT stop */
+      pill.x = 359.95; pill.v = 50; pill.target = 360;
+      rafId = 0; lastTime = 3000;
+      tick(3000.1);
+      const checksVelocity = rafId !== 0;
+      cancelLoop();
+
+      /* startSpring must kick off a frame loop */
+      rafId = 0;
+      startSpring();
+      const startsLoop = rafId !== 0;
+      cancelLoop();
+
+      const ok = dtCapped && stopsAtRest && checksVelocity && startsLoop;
+      push(
+        2,
+        ok,
+        '0.5s jump x=' + Math.round(jumpX) + 'px, ' + (stopsAtRest ? 'stops at rest' : 'never stops') + ', ' + (checksVelocity ? 'checks v' : 'ignores v'),
+        '0.5s jump < 1000px + stops at rest + checks v',
+        'Cap dt in tick(now), check both distance and velocity before stopping, and schedule frames in startSpring().',
+        'Chặn trần dt trong tick(now), kiểm tra cả khoảng cách lẫn vận tốc trước khi dừng và bật vòng lặp trong startSpring().'
+      );
+    }
+  } catch (e) {
+    push(2, false, 'error: ' + e.message, 'working rAF loop', 'Check Step 2 loop.', 'Kiểm tra lại vòng lặp ở Bước 2.');
+  }
+
+  /* 3. Step 3: moveToTab updates target, keeps velocity, and starts the loop */
+  try {
+    if (typeof moveToTab !== 'function' || typeof pill !== 'object') {
+      push(3, false, 'missing moveToTab()', 'updates target, keeps pill.v, starts loop', 'Define moveToTab(index) in Step 3 without resetting pill.v.', 'Viết hàm moveToTab(index) ở Bước 3 và không đặt lại pill.v.');
+    } else {
+      cancelLoop();
+      pill.x = 140; pill.v = 1800; pill.target = 360;
+      moveToTab(0);
+      const keptV = pill.v;
+      const target0 = pill.target;
+      const started = rafId !== 0;
+      let moved = false;
+      if (started && typeof tick === 'function') {
+        const beforeX = pill.x;
+        tick(lastTime + 16.67);
+        moved = Math.abs(pill.x - beforeX) > 1;
+      }
+      cancelLoop();
+      moveToTab(2);
+      const target2 = pill.target;
+      cancelLoop();
+      const ok = target0 === 0 && target2 !== target0 && keptV >= 1400 && started && moved;
+      push(
+        3,
+        ok,
+        'v=' + Math.round(keptV) + ' px/s, ' + (started && moved ? 'runs loop' : 'loop idle'),
+        'v >= 1400 px/s + updates target + runs loop',
+        'Update pill.target with tabX(index), leave pill.v untouched, and call startSpring() in moveToTab(index).',
+        'Gán pill.target bằng tabX(index), giữ nguyên pill.v và gọi startSpring() trong moveToTab(index).'
+      );
+    }
+  } catch (e) {
+    push(3, false, 'error: ' + e.message, 'preserved velocity + live loop', 'Check moveToTab(index) in Step 3.', 'Kiểm tra lại moveToTab(index) ở Bước 3.');
+  }
+
+  /* 4. Step 3: runInterruptDemo cancels old timer and redirects mid-flight */
+  try {
+    if (typeof runInterruptDemo !== 'function' || typeof pill !== 'object') {
+      push(4, false, 'missing runInterruptDemo()', 'cancels old timer + mid-flight redirect', 'Define runInterruptDemo() in Step 3 to launch then redirect mid-flight.', 'Viết hàm runInterruptDemo() ở Bước 3 để huỷ hẹn cũ rồi đổi đích giữa chừng.');
+    } else {
+      cancelLoop();
+      const origST = window.setTimeout;
+      const origCT = window.clearTimeout;
+      let nextId = 50001;
+      const clearedIds = new Set();
+      const timers1 = [];
+      window.clearTimeout = (id) => { clearedIds.add(id); return origCT(id); };
+      window.setTimeout = (fn, ms) => {
+        const id = nextId++;
+        timers1.push({ id, fn, ms });
+        return id;
+      };
+      let initialTarget = 0;
+      let redirected = false;
+      let keptMomentum = false;
+      let redirectTimerId = -1;
+      let clearedOld = false;
+      try {
+        runInterruptDemo();
+        initialTarget = pill.target;
+        cancelLoop();
+        for (const item of timers1) {
+          if (typeof item.fn === 'function' && item.ms >= 20 && item.ms <= 300) {
+            pill.v = 1200;
+            const beforeT = pill.target;
+            item.fn();
+            cancelLoop();
+            if (pill.target !== beforeT) {
+              redirected = true;
+              keptMomentum = pill.v >= 900;
+              redirectTimerId = item.id;
+            }
+          }
+        }
+        runInterruptDemo();
+        cancelLoop();
+        clearedOld = redirectTimerId > 0 && clearedIds.has(redirectTimerId);
+      } finally {
+        window.setTimeout = origST;
+        window.clearTimeout = origCT;
+        cancelLoop();
+      }
+      const ok = initialTarget !== 0 && redirected && keptMomentum && clearedOld;
+      push(
+        4,
+        ok,
+        (redirected ? 'redirects' : 'no redirect') + ', ' + (clearedOld ? 'clears timer' : 'no clearTimeout'),
+        'clearTimeout + mid-flight redirect keeping v',
+        'Clear cutTimer, move to the far tab, and schedule a mid-flight moveToTab() inside runInterruptDemo().',
+        'Huỷ cutTimer cũ, cho chạy sang thẻ xa rồi hẹn gọi moveToTab() giữa chừng trong runInterruptDemo().'
+      );
+    }
+  } catch (e) {
+    push(4, false, 'error: ' + e.message, 'working runInterruptDemo()', 'Check runInterruptDemo() in Step 3.', 'Kiểm tra lại runInterruptDemo() ở Bước 3.');
+  }
+
+  /* 5. Step 4: Comparison CSS curve, quiet text fade, and moveCurveTo() */
+  try {
+    /* Strip prefers-reduced-motion rules inside this isolated frame so OS reduced-motion does not zero durations */
+    for (const sheet of document.styleSheets) {
+      const rules = sheet.cssRules || [];
+      for (let i = rules.length - 1; i >= 0; i--) {
+        if (rules[i].conditionText && rules[i].conditionText.includes('prefers-reduced-motion')) {
+          sheet.deleteRule(i);
+        }
+      }
+    }
+    const splitTop = (s) => {
+      const res = []; let cur = '', depth = 0;
+      for (const ch of s || '') {
+        if (ch === '(') depth++;
+        else if (ch === ')') depth--;
+        if (ch === ',' && depth === 0) { res.push(cur.trim()); cur = ''; }
+        else cur += ch;
+      }
+      if (cur.trim()) res.push(cur.trim());
+      return res;
+    };
+    const parseMs = (tok) => {
+      const s = (tok || '').trim();
+      if (!s) return 0;
+      return s.endsWith('ms') ? parseFloat(s) : parseFloat(s) * 1000;
+    };
+    const readTrans = (el, prop) => {
+      const st = getComputedStyle(el);
+      const props = splitTop(st.transitionProperty).map((x) => x.toLowerCase());
+      const durs = splitTop(st.transitionDuration).map(parseMs);
+      const fns = splitTop(st.transitionTimingFunction);
+      let idx = props.indexOf(prop);
+      if (idx < 0) idx = props.indexOf('all');
+      if (idx < 0) return { found: false, prop: props.join(', '), dur: 0, fn: fns[0] || '' };
+      return { found: true, prop: props[idx], dur: durs[idx % durs.length] || 0, fn: fns[idx % fns.length] || '' };
+    };
+
+    const curveEl = document.getElementById('curve-pill') || document.querySelector('.curve-pill');
+    const bodyEl = document.getElementById('scene-body') || document.querySelector('.scene-body');
+    if (curveEl && bodyEl) {
+      curveEl.style.transition = '';
+      const ct = readTrans(curveEl, 'transform');
+      const bt = readTrans(bodyEl, 'opacity');
+      const nonLinear = ct.found && !(/^linear\\b/i.test(ct.fn) || /^cubic-bezier\\(\\s*0\\s*,\\s*0\\s*,\\s*1\\s*,\\s*1\\s*\\)$/i.test(ct.fn));
+      let movesCurve = false;
+      if (typeof moveCurveTo === 'function') {
+        curveEl.style.transition = 'none';
+        curveEl.style.transform = '';
+        moveCurveTo(0);
+        const t0 = curveEl.style.transform;
+        moveCurveTo(2);
+        const t2 = curveEl.style.transform;
+        movesCurve = /translate/i.test(t2) && t2 !== t0;
+      }
+      const ok = ct.found && ct.dur >= 180 && ct.dur <= 700 && nonLinear && bt.found && bt.dur >= 80 && bt.dur <= 350 && movesCurve;
+      push(
+        5,
+        ok,
+        'curve ' + Math.round(ct.dur) + 'ms ' + ct.fn + '; text ' + (bt.found ? bt.prop : 'none') + ' ' + Math.round(bt.dur) + 'ms; ' + (movesCurve ? 'moveCurveTo ok' : 'no moveCurveTo'),
+        'curve 180–700ms non-linear; text opacity 80–350ms; moveCurveTo()',
+        'Set .curve-pill transition (180–700ms cubic-bezier), .scene-body opacity transition (80–350ms ease-out), and moveCurveTo(index) in Step 4.',
+        'Đặt transition cho .curve-pill (180–700ms cubic-bezier), opacity cho .scene-body (80–350ms ease-out) và hàm moveCurveTo(index) ở Bước 4.'
+      );
+    } else {
+      push(5, false, 'missing .curve-pill or .scene-body', '.curve-pill + .scene-body', 'Keep .curve-pill and .scene-body from bat-dau.html.', 'Giữ .curve-pill và .scene-body từ bat-dau.html.');
+    }
+  } catch (e) {
+    push(5, false, 'error: ' + e.message, 'curve + fade CSS + moveCurveTo()', 'Check Step 4 CSS rules and moveCurveTo().', 'Kiểm tra lại luật CSS và hàm moveCurveTo() ở Bước 4.');
+  }
+
+  /* 6. Step 5: prefers-reduced-motion in CSS and JS */
+  try {
+    const hasJsCheck = /prefers-reduced-motion/.test(SRC) && /matchMedia/.test(SRC) && typeof shouldReduceMotion === 'function';
+    const ok = hasReducedMedia && hasJsCheck;
+    push(6, ok, (hasReducedMedia ? 'CSS @media' : 'no CSS @media') + ', ' + (hasJsCheck ? 'JS matchMedia' : 'no JS guard'), 'CSS @media + JS matchMedia', 'Add @media (prefers-reduced-motion: reduce) and shouldReduceMotion() in Step 5.', 'Thêm luật @media (prefers-reduced-motion: reduce) và hàm shouldReduceMotion() ở Bước 5.');
+  } catch (e) {
+    push(6, false, 'error', 'reduced-motion guard', 'Check Step 5 reduced-motion rules.', 'Kiểm tra lại phần giảm chuyển động ở Bước 5.');
+  }
+
+  /* 7. Step 5: Pause on hidden tab and clean up on pagehide */
+  try {
+    const hasVis = /visibilitychange/.test(SRC) && (/document\\.hidden/.test(SRC) || /visibilityState/.test(SRC));
+    const hasHide = /pagehide/.test(SRC) && /cancelAnimationFrame/.test(SRC);
+    let stopsLoop = false;
+    if (typeof stopSpring === 'function') {
+      rafId = requestAnimationFrame(() => {});
+      stopSpring();
+      stopsLoop = !rafId;
+      cancelLoop();
+    }
+    const ok = hasVis && hasHide && stopsLoop;
+    push(7, ok, (hasVis ? 'visibilitychange' : 'no visibilitychange') + ', ' + (hasHide ? 'pagehide+cAF' : 'no cleanup') + ', ' + (stopsLoop ? 'stopSpring ok' : 'stopSpring idle'), 'visibilitychange + pagehide + stopSpring()', 'Add stopSpring(), visibilitychange pause, and pagehide cleanup in Step 5.', 'Thêm stopSpring(), bộ nghe visibilitychange và pagehide ở Bước 5.');
+  } catch (e) {
+    push(7, false, 'error', 'lifecycle cleanup', 'Check Step 5 event listeners.', 'Kiểm tra lại các bộ nghe dừng và dọn ở Bước 5.');
+  }
+
+  parent.postMessage({ type: 'ttg43-grade', token: TOKEN, results: out }, '*');
+  }, 80);
+});
+</` + `script>`;
+  }
+
+  const TITLES = {
+    1: ['Step 1: Spring physics and settling', 'Bước 1: Công thức lò xo và độ dừng êm'],
+    2: ['Step 2: Twenty-line loop, dt cap, and rest check', 'Bước 2: Vòng lặp hai mươi dòng, trần dt và ngưỡng dừng'],
+    3: ['Step 3: moveToTab keeps velocity and runs the loop', 'Bước 3: moveToTab giữ vận tốc và chạy vòng lặp'],
+    4: ['Step 3: runInterruptDemo redirects mid-flight', 'Bước 3: runInterruptDemo đổi hướng giữa chừng'],
+    5: ['Step 4: Comparison curve, moveCurveTo, and quiet fade', 'Bước 4: Đường cong đối chiếu, moveCurveTo và chữ mờ dịu'],
+    6: ['Step 5: prefers-reduced-motion guard', 'Bước 5: Bảo vệ prefers-reduced-motion'],
+    7: ['Step 5: Hidden-tab pause and exit cleanup', 'Bước 5: Dừng khi ẩn tab và dọn khi rời trang']
+  };
+
+  let lastResults = null;
+
+  function renderGradeResults() {
+    if (!lastResults) return;
+    const passed = lastResults.filter((r) => r.ok).length;
+    gradeSummary.hidden = false;
+    gradeSummary.className = 'ket' + (passed === lastResults.length ? '' : ' hong');
+    gradeSummary.textContent = UX.t(
+      `Result: ${passed}/${lastResults.length} criteria passed.`,
+      `Kết quả: đạt ${passed}/${lastResults.length} tiêu chí.`
+    );
+    gradeList.innerHTML = lastResults.map((r) => {
+      const title = UX.t(TITLES[r.id][0], TITLES[r.id][1]);
+      const fix = UX.t(r.fixEn, r.fixVi);
+      return `<div class="ket ${r.ok ? '' : 'hong'}"><strong>${r.ok ? '✓' : '✗'} ${title}</strong><br>${UX.t('Measured: ', 'Đo được: ')}<code>${r.got}</code> · ${UX.t('Needed: ', 'Cần: ')}<code>${r.need}</code>${r.ok ? '' : '<br>' + fix}</div>`;
+    }).join('');
+  }
+
+  window.addEventListener('message', (event) => {
+    if (event.source !== gradeFrame.contentWindow) return;
+    if (!event.data || event.data.type !== 'ttg43-grade' || event.data.token !== activeToken) return;
+    clearTimeout(gradeTimeout);
+    lastResults = event.data.results;
+    renderGradeResults();
+  });
+
+  function runGrader() {
+    const raw = codeInput.value.trim();
+    if (!raw) return;
+    clearTimeout(gradeTimeout);
+    activeToken = String(Date.now()) + '-' + Math.random().toString(36).slice(2);
+    const harness = buildHarness(activeToken, raw);
+    const injected = raw.includes('</body>') ? raw.replace('</body>', () => harness + '</body>') : raw + harness;
+    gradeSummary.hidden = false;
+    gradeSummary.className = 'ket luu-y';
+    gradeSummary.textContent = UX.t('Running inside isolated sandbox…', 'Đang chạy thử trong khung cách ly…');
+    gradeList.innerHTML = '';
+    gradeFrame.srcdoc = injected;
+    userOverlay.srcdoc = raw;
+
+    gradeTimeout = setTimeout(() => {
+      gradeFrame.srcdoc = '';
+      gradeSummary.className = 'ket hong';
+      gradeSummary.textContent = UX.t(
+        'Timed out after 4 seconds: check for an infinite loop or syntax error in your script.',
+        'Quá 4 giây chưa nhận được phản hồi: hãy kiểm tra vòng lặp vô hạn hoặc lỗi cú pháp trong mã.'
+      );
+    }, 4000);
+  }
+
+  async function loadSample(url) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      codeInput.value = await res.text();
+      runGrader();
+    } catch {
+      gradeSummary.hidden = false;
+      gradeSummary.className = 'ket luu-y';
+      gradeSummary.textContent = UX.t(
+        'Could not fetch sample over file://. Open the page over a local server or copy directly from ' + url,
+        'Trình duyệt chặn đọc tệp khi mở trực tiếp bằng file://. Hãy mở qua máy chủ cục bộ hoặc chép mã từ ' + url
+      );
+    }
+  }
+
+  UX.$('#btn-grade').addEventListener('click', runGrader);
+  UX.$('#btn-paste-sol').addEventListener('click', () => loadSample('ttg-4-3-lo-xo/loi-giai.html'));
+  UX.$('#btn-paste-bad').addEventListener('click', () => loadSample('ttg-4-3-lo-xo/xau.html'));
+  slOpacity.addEventListener('input', () => {
+    const v = Number(slOpacity.value);
+    UX.$('#val-opacity').textContent = `${v}%`;
+    userOverlay.style.opacity = String(v / 100);
+  });
+
+  UX.khiDoiTieng(() => {
+    renderWorkbench();
+    renderFlaws();
+    renderGradeResults();
+  });
+
+  addEventListener('DOMContentLoaded', () => {
+    setLabTab(0, true);
+    renderWorkbench();
+    renderFlaws();
+  });
+})();
+</script>
+</body>
+</html>

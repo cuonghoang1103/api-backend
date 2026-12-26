@@ -1,0 +1,282 @@
+<span class="eyebrow">Chapter 7 · Lesson 7.1</span>
+<h2>WCAG: POUR principles and levels A/AA/AAA</h2>
+<p class="lead">After this lesson you can sort accessibility bugs into POUR, read WCAG 2.2 codes like 1.4.3 (AA) or 2.5.8 (AA), and explain why AA is the practical target. Accessibility is not last-minute polish. It decides whether users finish your flow or get blocked halfway.</p>
+<h3>Start with one broken card</h3>
+<p>Picture a signup card from a class project. With a mouse on a bright laptop it looks tidy, yet four people open it the same afternoon:</p>
+<ul>
+<li>A student on a sunny bus cannot read light grey text (<code>#94a3b8</code> on white) at 2.56:1 contrast.</li>
+<li>A dev with a sprained wrist presses <code>Tab</code>, but Continue is a <code>&lt;div onclick&gt;</code> that cannot take focus, so keyboard skips it. It is also 20 px tall and sets <code>outline: none</code>.</li>
+<li>A visitor leaves email blank, sees only a red border around a placeholder-only input with no label, and must guess the error.</li>
+<li>A screen-reader user submits, and a "Saved" toast vanishes in 3 seconds without being announced.</li>
+</ul>
+<p>Each failure breaks one pillar of the W3C <strong>Web Content Accessibility Guidelines (WCAG)</strong>.</p>
+<h3>From WCAG 1.0 (1999) to 2.2 (2023)</h3>
+<p>WCAG moved from static HTML checklists to technology-agnostic user outcomes across web JS, mobile, and PDF. Every 2.x release is backwards compatible: passing 2.2 AA also passes 2.1 AA and 2.0 AA.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1.0 · 1999</span><span class="lz-t">HTML checklist</span><span class="lz-d">The first release had 14 rules for static HTML, hard to apply to JS apps and mobile.</span></div>
+<div class="lz-step"><span class="lz-k">2.0 · 2008</span><span class="lz-t">POUR principles</span><span class="lz-d">This version introduced POUR and 61 testable criteria across A, AA, and AAA.</span></div>
+<div class="lz-step"><span class="lz-k">2.1 · 2018</span><span class="lz-t">Mobile, low vision</span><span class="lz-d">Added 17 rules: touch, 3:1 UI contrast, status roles, and 320 px reflow wrapping into one column with no horizontal scroll.</span></div>
+<div class="lz-step"><span class="lz-k">2.2 · 2023</span><span class="lz-t">Focus, targets, login</span><span class="lz-d">Added 9 rules (24×24 px targets, unobscured focus, paste-friendly login) and dropped 4.1.1 Parsing.</span></div></div>
+<p>WCAG 2.2 has 86 active criteria. Its AA target covers <strong>55 criteria</strong> (31 Level A plus 24 Level AA). Rule 4.1.1 Parsing was removed because assistive tech reads the browser's parsed tree rather than raw HTML. Remaining syntax bugs that affect users are covered by criteria like 1.3.1 and 4.1.2.</p>
+<h3>The four POUR principles, with numbers</h3>
+<p>Think of a POUR-ready site like a well-built train station. Clear signs or speakers let everyone sense info (Perceivable), ramps and easy doors let anyone move (Operable), consistent guides keep steps clear (Understandable), and standard fittings work with assistive gear like wheelchairs or canes (Robust). The first digit of every WCAG code numbers these groups 1 to 4.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">1 · Perceivable</span><span class="lz-t">Users sense content</span><span class="lz-d">Images need <code>alt</code> (1.1.1 A). Normal text needs at least 4.5:1 contrast against background, large text 3:1 (1.4.3 AA). Pages support 200% text zoom (1.4.4 AA) and 320 px reflow without horizontal scroll (1.4.10 AA).</span></div>
+<div class="lz-layer"><span class="lz-k">2 · Operable</span><span class="lz-t">Users navigate and act</span><span class="lz-d">Controls work by keyboard (2.1.1 A) without trapping focus in a region users cannot leave by keyboard (2.1.2 A). Focus rings stay visible (2.4.7 AA) and clear of sticky bars (2.4.11 AA, 2.2). Targets need 24×24 CSS px or spacing (2.5.8 AA, 2.2).</span></div>
+<div class="lz-layer"><span class="lz-k">3 · Understandable</span><span class="lz-t">Content makes sense</span><span class="lz-d">Pages set <code>lang</code> (3.1.1 A) and do not shift context on focus (3.2.1 A). Errors use text (3.3.1 A), and inputs have explicit labels (3.3.2 A). Login lets you paste passwords without memory tests (3.3.8 AA, 2.2).</span></div>
+<div class="lz-layer"><span class="lz-k">4 · Robust</span><span class="lz-t">Assistive tech parses it</span><span class="lz-d">Controls expose name, role, state (4.1.2 A, automatic in native HTML). Status updates use <code>role="status"</code> without stealing focus (4.1.3 AA).</span></div></div>
+<p>Under 1.4.3 (AA), large text starts at 24 px regular or 18.66 px bold. Contrast ratio (1:1 to 21:1) works like faint pencil versus dark ink on white paper in sunlight: wider brightness gaps keep text readable. Changing <code>#94a3b8</code> to <code>#64748b</code> lifts contrast from 2.56:1 to 4.76:1, clearing 4.5:1 AA. For palettes see <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">Lesson 5.2</a> and <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-1-tuong-phan">Tailwind CSS 9.1</a>.</p>
+<h3>Before and after: HTML and CSS</h3>
+<p>Compare the broken card with its fix as two runnable files (<a href="/courses/web-foundations/learn?lessonSlug=wf-2-3-semantic-html">Web Foundations 2.3</a>, <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>). Here <code>:focus-visible</code> works like a TV screen highlight on the active button, and <code>role="status"</code> like a speaker reading a brief announcement while you keep filling out a form: you hear it without pausing or moving.</p>
+<pre><code class="language-html">&lt;!-- Before: save as wcag-lab.html (fails P, O, U, and R) --&gt;
+&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+  &lt;style&gt;
+    .card { color: #94a3b8; background: #ffffff; max-width: 320px; }
+    .err  { border: 1px solid #dc2626; }
+    .btn  { height: 20px; width: 90px; outline: none; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="card"&gt;
+    &lt;img src="lock.png"&gt;
+    &lt;input type="email" placeholder="Email" class="err"&gt;
+    &lt;div class="btn" onclick="submitForm()"&gt;Continue&lt;/div&gt;
+    &lt;div class="toast" id="toast"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;script&gt;
+    function submitForm() {
+      document.getElementById('toast').textContent = 'Saved';
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre><code class="language-html">&lt;!-- After: fixed card (passes all 9 sample POUR checks) --&gt;
+&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+  &lt;style&gt;
+    .card { color: #1e293b; background: #ffffff; max-width: 320px; }
+    .err  { border: 1px solid #b91c1c; }
+    .btn  { min-height: 44px; min-width: 90px; }
+    .btn:focus-visible { outline: 3px solid #0f6e56; outline-offset: 2px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;form class="card" id="signup" novalidate&gt;
+    &lt;img src="lock.png" alt=""&gt;
+    &lt;label for="email"&gt;Work email&lt;/label&gt;
+    &lt;input id="email" type="email" aria-describedby="email-err" aria-invalid="true" class="err"&gt;
+    &lt;p id="email-err"&gt;Error: enter a valid email address.&lt;/p&gt;
+    &lt;button type="submit" class="btn"&gt;Continue&lt;/button&gt;
+    &lt;p role="status" class="toast" id="toast"&gt;&lt;/p&gt;
+  &lt;/form&gt;
+  &lt;script&gt;
+    document.getElementById('signup').addEventListener('submit', (e) =&gt; {
+      e.preventDefault();
+      const input = document.getElementById('email');
+      const err = document.getElementById('email-err');
+      const toast = document.getElementById('toast');
+      const bad = !input.checkValidity() || !input.value.trim();
+      input.setAttribute('aria-invalid', String(bad));
+      input.classList.toggle('err', bad);
+      err.hidden = !bad;
+      toast.textContent = bad ? '' : 'Saved';
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Across 9 sample POUR checks, Before fails all 9 while After passes all 9. Contrast jumps from 2.56:1 to 14.63:1, and button height grows from 20 px to 44 px. See visual rules in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Lesson 7.2</a> and keyboard/screen-reader flows in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-3-ban-phim-screen-reader">Lesson 7.3</a>.</p>
+<h3>Levels A, AA, and AAA: why AA is practical</h3>
+<p>WCAG levels are <strong>cumulative</strong> like floors of a building: AA stands on A. One Level A failure drops the page to Fail even when every AA rule passes. Level A leaves faded text and missing focus, while W3C advises against requiring AAA site-wide. Ship <strong>WCAG 2.2 AA everywhere</strong> and borrow AAA wins like 44×44 px buttons.</p>
+<table>
+<thead>
+<tr><th>Level</th><th>WCAG 2.2</th><th>Key rules</th><th>When to use</th></tr></thead><tbody>
+<tr><td><strong>A</strong></td><td>31 rules</td><td>Alt (1.1.1), keyboard (2.1.1), no trap (2.1.2), <code>lang</code> (3.1.1), role/name (4.1.2).</td><td>Treat only as a bare minimum for urgent fixes to errors that block users.</td></tr>
+<tr><td><strong>AA</strong></td><td>55 (A + AA)</td><td>4.5:1 or 3:1 contrast (1.4.3), 200% zoom (1.4.4), 320 px reflow (1.4.10), visible unobscured focus (2.4.7, 2.4.11), 24×24 px target (2.5.8), status roles (4.1.3).</td><td><strong>Default target</strong> for web apps, SaaS, e-commerce, and public portals.</td></tr>
+<tr><td><strong>AAA</strong></td><td>86 (all)</td><td>7:1 contrast (1.4.6), 44×44 px target (2.5.5), sign language (1.2.6).</td><td><strong>Selective</strong> upgrades for body copy, primary buttons, or medical/senior flows.</td></tr></tbody></table>
+<h3>Accessibility laws around the world</h3>
+<p>Legal obligations vary by jurisdiction and change over time, so confirm compliance with counsel. Technically, most frameworks point to WCAG 2.0, 2.1, or 2.2 at <strong>Level AA</strong>:</p>
+<table>
+<thead>
+<tr><th>Region</th><th>Framework</th><th>Technical baseline</th></tr></thead><tbody>
+<tr><td><strong>EU</strong></td><td>European Accessibility Act (2019/882, from June 2025 for covered products and services) and Web Accessibility Directive.</td><td>EN 301 549 (WCAG 2.1 AA, updating toward 2.2).</td></tr>
+<tr><td><strong>US</strong></td><td>Section 508 (federal) and ADA (Title II 2024 state/local, Title III commercial disputes).</td><td>WCAG 2.0 AA (508) and WCAG 2.1 AA (ADA Title II).</td></tr>
+<tr><td><strong>UK</strong></td><td>Public Sector Bodies Accessibility Regulations 2018 and Equality Act 2010.</td><td>WCAG 2.2 AA for public sites and mobile apps.</td></tr>
+<tr><td><strong>Canada</strong></td><td>Accessible Canada Act (regs amended late 2025, federal) and Ontario AODA.</td><td>CAN/ASC-EN 301 549 (2.1 AA) federal, Ontario AODA 2.0 AA.</td></tr>
+<tr><td><strong>Japan</strong></td><td>JIS X 8341-3:2016 and Act for Eliminating Discrimination against Persons with Disabilities.</td><td>WCAG 2.0 AA, public guidance encourages 2.1 and 2.2.</td></tr>
+<tr><td><strong>Vietnam &amp; export</strong></td><td>Law on Persons with Disabilities (2010), Circular 26/2020/TT-BTTTT, global contracts.</td><td>State portals require WCAG 1.0 and recommend 2.0 (ISO/IEC 40500) and 2.1. EU, US, UK contracts often specify 2.1 or 2.2 AA.</td></tr></tbody></table>
+<h3>Interactive simulator</h3>
+<div class="link-card codelab"><span class="lc-ico">🎛️</span>
+<span class="lc-body"><span class="lc-title"><a href="/tai-lieu/uxui/uxui-7-1-wcag.html?lang=en">Open the WCAG 2.2 POUR &amp; Level Inspector</a></span>
+<span class="lc-sub">Adjust contrast, font size, target height, semantics, focus rings, and status roles to watch WCAG 2.2 levels update live.</span></span></div>
+<ol>
+<li>Pick <strong>Broken UI (Fail)</strong> and press <code>Tab</code> in the preview to see the <code>&lt;div&gt;</code> button skipped while contrast sits at 2.56:1.</li>
+<li>Switch to <strong>WCAG 2.2 AA (Target)</strong> and drag button height below 24 px. Rule <code>2.5.8 (AA)</code> fails because Continue sits flush above an adjacent link (under 24 px fails only when a 24 px circle intersects another target).</li>
+<li>While contrast and height still pass AA, turn off <strong>Native &lt;button&gt;</strong> to watch one Level A failure drop the badge from AA to Fail.</li>
+<li>Start <strong>Challenge: fix to AA</strong> and pass all 7 graded checks.</li>
+</ol>
+<h3>Common traps</h3>
+<div class="pitfall co-tieu-de"><p><strong>Trap 1: "Lighthouse 100 means WCAG AA."</strong> Scanners catch contrast, missing <code>alt</code>, and ARIA syntax (HTML attributes like <code>role</code> or <code>aria-label</code> exposing role and state to assistive tech), which is only part of WCAG. They miss unhelpful alt text, bad Tab order, and sticky headers hiding focus (2.4.11). Pair scans with keyboard and 200% zoom checks (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-4-kiem-a11y">Lesson 7.4</a>).</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap 2: Removing focus rings or using clickable divs.</strong> <code>*:focus { outline: none; }</code> without a visible replacement focus style breaks <code>2.4.7 (AA)</code>. A <code>&lt;div onClick&gt;</code> breaks <code>2.1.1 (A)</code> and <code>4.1.2 (A)</code>. Use native <code>&lt;button&gt;</code> with <code>:focus-visible</code> (<a href="/courses/tailwind-css/learn?lessonSlug=tw-9-4-focus">Tailwind CSS 9.4</a>).</p></div>
+<div class="callout ok">
+<p><strong>🧪 Lab (25 minutes): upgrade the broken card to WCAG 2.2 AA</strong></p>
+<p>When done, you will have a <code>wcag-lab.html</code> file that submits cleanly by keyboard and clears contrast and Accessibility tree checks.</p>
+<ol>
+<li>Save the "Before" file as <code>wcag-lab.html</code> and open it in Chrome or Firefox.</li>
+<li>Run a 3-minute POUR pass: press <code>Tab</code> (O), inspect the error without colour clues (U), and open the Accessibility tree in Chrome (Elements then Accessibility pane) or Firefox (dedicated Accessibility tab) (R). For Perceivable (P), test 200% text zoom (1.4.4) and 320 CSS px reflow, equal to 1280 px at 400% zoom (1.4.10), separately.</li>
+<li>Without copying "After", update <code>&lt;html&gt;</code>, <code>&lt;style&gt;</code>, and <code>&lt;body&gt;</code> in <code>wcag-lab.html</code> from the skeleton below and fill each <code>___</code> to fix all four POUR gaps (page language, decorative icon, contrast, linked label and error with <code>aria-invalid</code>, native button with <code>:focus-visible</code>, live status on valid submit).</li>
+<li>Verify AA in the DevTools colour picker, then paste the snippet below into Console to check language, button size, labels, and overflow.</li>
+</ol>
+<pre><code class="language-html">&lt;!-- Fill each ___ in wcag-lab.html --&gt;
+&lt;html lang="___"&gt;
+/* &lt;style&gt; */
+.card { color: ___; background: #ffffff; max-width: 320px; }
+.btn  { min-height: ___; min-width: 90px; }
+.btn:focus-visible { outline: ___; outline-offset: 2px; }
+&lt;!-- &lt;body&gt; --&gt;
+&lt;form class="card" id="reset-form" novalidate&gt;
+  &lt;img src="lock.png" alt="___"&gt;
+  &lt;label ___="recovery"&gt;Recovery email&lt;/label&gt;
+  &lt;input id="recovery" type="email" ___="recovery-err" aria-invalid="true" class="err"&gt;
+  &lt;p id="recovery-err"&gt;Error: enter a valid email address.&lt;/p&gt;
+  &lt;___ type="submit" class="btn"&gt;Send link&lt;/___&gt;
+  &lt;p role="___" class="toast" id="toast"&gt;&lt;/p&gt;
+&lt;/form&gt;
+&lt;script&gt;
+  document.getElementById('reset-form').addEventListener('submit', (e) =&gt; {
+    ___;
+    const i = document.getElementById('recovery'), err = document.getElementById('recovery-err');
+    const toast = document.getElementById('toast'), bad = !i.checkValidity() || !i.value.trim();
+    i.setAttribute('aria-invalid', String(bad)); i.classList.toggle('err', bad);
+    err.hidden = !bad; toast.textContent = ___;
+  });
+&lt;/script&gt;</code></pre>
+<pre><code class="language-js">// Paste into Console to measure
+(() =&gt; {
+  const b = document.querySelector('.btn'), r = b?.getBoundingClientRect();
+  console.log({
+    lang: document.documentElement.lang || '(empty)',
+    imgAlt: document.querySelector('img')?.hasAttribute('alt'),
+    labels: document.querySelector('input[type="email"]')?.labels?.length ?? 0,
+    btn: b?.tagName, size: r ? `${Math.round(r.width)}x${Math.round(r.height)}px` : '0',
+    toastRole: document.getElementById('toast')?.getAttribute('role') || '(empty)',
+    overflowX: document.documentElement.scrollWidth &gt; window.innerWidth,
+  });
+})();</code></pre>
+<p><strong>Done when:</strong> <code>Tab</code> and <code>Enter</code> submit without reloading while showing a clear focus ring. DevTools shows at least 4.5:1 contrast, and the button is at least 24×24 px (ideally 44×44 px). Zero horizontal scroll appears at 320 px, and the Accessibility pane shows role <code>button</code> for the button, <code>textbox</code> for the email input, and clear names for both.</p></div>
+<details><summary>Hint 1: a question back</summary>
+<p>If the lock icon is purely decorative, should a screen reader announce its filename? When you press <code>Enter</code> inside a <code>&lt;form&gt;</code> without cancelling submit, what does the browser do? How can assistive tech notice the toast changed without stealing focus?</p>
+</details>
+<details><summary>Hint 2: a direction</summary>
+<p>Set page language and leave the decorative icon alt empty. Pick dark ink on white, touch-friendly button height, and a clear focus outline. Link label to input id, wire error via ARIA description, use a native button, and give toast a status role. Cancel reload in JS and show the message only when valid.</p>
+</details>
+<details><summary>Hint 3: the exact line</summary>
+<p>Fill in order: <code>lang="en"</code>, <code>color: #1e293b</code>, <code>min-height: 44px</code>, <code>outline: 3px solid #0f6e56</code>, <code>alt=""</code>, <code>for="recovery"</code>, <code>aria-describedby="recovery-err"</code>, <code>&lt;button type="submit" class="btn"&gt;Send link&lt;/button&gt;</code>, <code>role="status"</code>. In the submit handler, place <code>e.preventDefault();</code> at the top and <code>toast.textContent = bad ? '' : 'Reset link sent.';</code> at the end.</p>
+</details>
+<details><summary>Open after you have tried: a worked example</summary>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+  &lt;style&gt;
+    .card { color: #1e293b; background: #ffffff; max-width: 320px; }
+    .err  { border: 1px solid #b91c1c; }
+    .btn  { min-height: 44px; min-width: 90px; }
+    .btn:focus-visible { outline: 3px solid #0f6e56; outline-offset: 2px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;form class="card" id="reset-form" novalidate&gt;
+    &lt;img src="lock.png" alt=""&gt;
+    &lt;label for="recovery"&gt;Recovery email&lt;/label&gt;
+    &lt;input id="recovery" type="email" aria-describedby="recovery-err" aria-invalid="true" class="err"&gt;
+    &lt;p id="recovery-err"&gt;Error: enter a valid email address.&lt;/p&gt;
+    &lt;button type="submit" class="btn"&gt;Send link&lt;/button&gt;
+    &lt;p role="status" class="toast" id="toast"&gt;&lt;/p&gt;
+  &lt;/form&gt;
+  &lt;script&gt;
+    document.getElementById('reset-form').addEventListener('submit', (e) =&gt; {
+      e.preventDefault();
+      const i = document.getElementById('recovery'), err = document.getElementById('recovery-err');
+      const toast = document.getElementById('toast'), bad = !i.checkValidity() || !i.value.trim();
+      i.setAttribute('aria-invalid', String(bad)); i.classList.toggle('err', bad);
+      err.hidden = !bad; toast.textContent = bad ? '' : 'Reset link sent.';
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Type a valid email and click <strong>Send link</strong> or press <code>Enter</code>: the error hides, <code>aria-invalid</code> flips to <code>false</code>, and <code>role="status"</code> announces the update without reloading.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> in <code>wcag-lab.html</code>, replace <code>.btn:focus-visible</code> with <code>.btn:focus { outline: none; }</code> and reload. Type a valid email and press <code>Tab</code> once: the cursor leaves the email box, yet Send link shows no ring; <code>Enter</code> still hides the error and shows "Reset link sent." Restore <code>:focus-visible</code> afterward.</p>
+<details><summary>Numbers for the curious</summary>
+<p>Active WCAG 2.x criteria:</p>
+<div class="out">WCAG 2.x active success criteria
+WCAG 2.0 (2008)  A: 25  AA: 13  AAA: 23  | AA target (A + AA): 38  Total: 61
+WCAG 2.1 (2018)  A: 30  AA: 20  AAA: 28  | AA target (A + AA): 50  Total: 78
+WCAG 2.2 (2023)  A: 31  AA: 24  AAA: 31  | AA target (A + AA): 55  Total: 86</div>
+<p>Luminance contrast for five real pairs:</p>
+<div class="out">Contrast ratio (WCAG 1.4.3 AA and 1.4.6 AAA)
+Muted grey on white    #94a3b8 / #ffffff   2.56:1  AA (4.5): Fail  Large (3.0): Fail  AAA (7.0): Fail
+Medium grey on white   #64748b / #ffffff   4.76:1  AA (4.5): Pass  Large (3.0): Pass  AAA (7.0): Fail
+Slate text on white    #475569 / #ffffff   7.58:1  AA (4.5): Pass  Large (3.0): Pass  AAA (7.0): Pass
+Dark ink on white      #1e293b / #ffffff  14.63:1  AA (4.5): Pass  Large (3.0): Pass  AAA (7.0): Pass
+White on teal button   #ffffff / #0f6e56   6.20:1  AA (4.5): Pass  Large (3.0): Pass  AAA (7.0): Fail</div>
+<p>Audit across 9 basic POUR checks:</p>
+<div class="out">Before (broken card) | Passed 0/9 sample checks
+[Fail] P 1.1.1 (A)   img has alt
+[Fail] P 1.4.3 (AA)  contrast 2.56:1 (needs 4.5:1)
+[Fail] O 2.1.1 (A)   native button (keyboard)
+[Fail] O 2.4.7 (AA)  focus ring kept
+[Fail] O 2.5.8 (AA)  target height 20 px (needs 24 px)
+[Fail] U 3.1.1 (A)   html lang set
+[Fail] U 3.3.2 (A)   explicit label
+[Fail] R 4.1.2 (A)   no clickable div
+[Fail] R 4.1.3 (AA)  live status message
+
+After (fixed card) | Passed 9/9 sample checks
+[Pass] P 1.1.1 (A)   img has alt
+[Pass] P 1.4.3 (AA)  contrast 14.63:1 (needs 4.5:1)
+[Pass] O 2.1.1 (A)   native button (keyboard)
+[Pass] O 2.4.7 (AA)  focus ring kept
+[Pass] O 2.5.8 (AA)  target height 44 px (needs 24 px)
+[Pass] U 3.1.1 (A)   html lang set
+[Pass] U 3.3.2 (A)   explicit label
+[Pass] R 4.1.2 (A)   no clickable div
+[Pass] R 4.1.3 (AA)  live status message</div>
+</details>
+<h3>Questions you will hear at work</h3>
+<ul>
+<li><strong>"It is an internal tool, why bother?"</strong> "Native buttons, clear labels, and 4.5:1 contrast cost almost nothing up front and speed up keyboard users."</li>
+<li><strong>"Why AA instead of AAA?"</strong> "WCAG 2.2 AA (55 rules) is the practical standard across laws and design systems. We hit AA everywhere and borrow 44 px buttons from AAA."</li>
+<li><strong>"What is new in WCAG 2.2 for devs?"</strong> "24×24 CSS px targets (2.5.8), unobscured focus behind sticky bars (2.4.11), and paste-friendly login (3.3.8)."</li>
+</ul>
+<p><strong>Phrase for PR reviews:</strong> <em>"We target WCAG 2.2 AA here: this button needs at least a 24 by 24 pixel hit area and 4.5 to 1 contrast, and using a native button avoids a Level A keyboard failure."</em></p>
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+<div class="kv"><span class="k">WCAG 2.2</span><span class="v">W3C standard (2023) with 86 active rules across A, AA, and AAA.</span></div>
+<div class="kv"><span class="k">POUR</span><span class="v">Perceivable, Operable, Understandable, and Robust.</span></div>
+<div class="kv"><span class="k">Success criterion</span><span class="v">Testable rule (e.g. 1.4.3) assigned to level A, AA, or AAA.</span></div>
+<div class="kv"><span class="k">Conformance level</span><span class="v">Cumulative tier: AA requires every A and every AA rule.</span></div>
+<div class="kv"><span class="k">Contrast ratio</span><span class="v">Luminance ratio 1:1 to 21:1. Rule 1.4.3 AA needs 4.5:1 normal and 3:1 large.</span></div>
+<div class="kv"><span class="k">Large text</span><span class="v">At least 24 px regular or 18.66 px bold under WCAG.</span></div>
+<div class="kv"><span class="k">Target size (2.5.8)</span><span class="v">WCAG 2.2 AA minimum pointer target is 24×24 CSS px.</span></div></div>
+<h3>📌 Summary</h3>
+<ul>
+<li>WCAG evolved from 1.0 (1999) through 2.0 (2008) and 2.1 (2018) to 2.2 (2023) with 86 active criteria.</li>
+<li>Every rule maps to POUR: Perceivable (1.x), Operable (2.x), Understandable (3.x), Robust (4.x).</li>
+<li>WCAG 2.2 AA combines 31 A and 24 AA rules into 55 criteria. Ship AA site-wide and borrow 44×44 px targets from AAA.</li>
+<li>Major laws (EU EAA/EN 301 549, US 508/ADA Title II, UK, Canada ACA/AODA, Japan JIS X 8341-3) map to Level AA.</li>
+</ul>
+<p><strong>Official references:</strong> WCAG 2.2, WCAG 2 Overview, Web Accessibility Laws and Policies (<code>w3.org</code>), Accessibility on MDN (<code>developer.mozilla.org</code>), Learn Accessibility (<code>web.dev</code>).</p>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y"><span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Lesson 7.2: Contrast, focus, target size, and colour</span><span class="lc-sub">Deep dive into visual and pointer rules</span></span>
+<span class="lc-cta">Next lesson</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-4-kiem-a11y"><span class="lc-ico">🔗</span>
+<span class="lc-body"><span class="lc-title">Lesson 7.4: Automated and manual auditing</span><span class="lc-sub">Combining axe, Lighthouse, and manual checks</span></span>
+<span class="lc-cta">Open lesson</span></a>

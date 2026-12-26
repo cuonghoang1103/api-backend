@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="chup" content="1040x700">
+<title>Xưởng Gốm Mộc — Bước 4</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #000000;
+  font: 400 15px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 20px 36px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #d4d4d4;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  display: block;
+  flex: none;
+  color: #555555;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #666666;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 550;
+  border-bottom: 2px solid transparent;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.sheet,
+.summary {
+  background: #ffffff;
+  border: 1px solid #d4d4d4;
+  border-radius: 16px;
+  padding: 26px;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: clamp(23px, 3vw, 29px);
+  line-height: 1.22;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin: 0 0 20px;
+  color: #666666;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.glaze-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.glaze-label {
+  font-size: 13.5px;
+  color: #666666;
+  margin-right: 4px;
+}
+
+.glaze {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #d4d4d4;
+  background: #ffffff;
+  color: #000000;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.section-title {
+  margin: 24px 0 10px;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.schedule {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.schedule-item {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid #d4d4d4;
+}
+
+.schedule-time {
+  color: #666666;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.schedule-desc {
+  font-size: 14.5px;
+}
+
+.note {
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #d4d4d4;
+  background: #f5f5f5;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #ebebeb;
+  color: #222222;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.meta {
+  color: #666666;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #ececec;
+  overflow: hidden;
+  margin: 12px 0 22px;
+}
+
+.progress-fill {
+  width: 67%;
+  height: 100%;
+  border-radius: inherit;
+  background: #888888;
+}
+
+.price {
+  margin: 0 0 14px;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.fees {
+  margin: 0 0 18px;
+}
+
+.fee-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid #d4d4d4;
+  font-size: 14px;
+}
+
+.fee-label {
+  color: #666666;
+}
+
+.fee-amount {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.slot {
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #d4d4d4;
+  background: #ffffff;
+  color: #000000;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.actions {
+  display: grid;
+  gap: 10px;
+}
+
+.btn {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid #d4d4d4;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary {
+  min-height: 46px;
+  background: #e5e5e5;
+  border-color: #cccccc;
+  color: #111111;
+}
+
+.btn-ghost {
+  background: #ffffff;
+  color: #111111;
+  font-weight: 550;
+}
+
+.fine-print {
+  margin: 14px 0 0;
+  color: #666666;
+  font-size: 13px;
+  text-align: center;
+}
+
+:is(a, button):focus-visible {
+  outline: 2px solid #555555;
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .sheet,
+  .summary {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .schedule-item {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .slots {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Step 1: base hue and tinted neutral surfaces */
+:root {
+  --h: 38;
+  --bg: oklch(96.5% 0.01 var(--h));
+  --surface: oklch(99% 0.003 var(--h));
+  --surface-subtle: oklch(93.5% 0.014 var(--h));
+  --border: oklch(87% 0.016 var(--h));
+}
+
+body {
+  background: var(--bg);
+}
+
+.sheet,
+.summary,
+.slot,
+.glaze,
+.btn-ghost {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.note,
+.progress-track,
+.btn-ghost:hover,
+.slot:hover,
+.glaze:hover {
+  background: var(--surface-subtle);
+}
+
+.topbar,
+.note,
+.schedule-item,
+.fee-row {
+  border-color: var(--border);
+}
+
+/* Step 2: tinted primary and muted inks */
+:root {
+  --ink: oklch(22% 0.016 var(--h));
+  --ink-muted: oklch(47% 0.016 var(--h));
+}
+
+body,
+.slot,
+.glaze,
+.btn-ghost {
+  color: var(--ink);
+}
+
+.lead,
+.glaze-label,
+.meta,
+.schedule-time,
+.fee-label,
+.fine-print,
+.nav-link {
+  color: var(--ink-muted);
+}
+
+/* Step 3: strong accent for primary action and key indicators */
+:root {
+  --accent: oklch(50% 0.12 var(--h));
+  --accent-hover: oklch(43% 0.12 var(--h));
+  --on-accent: oklch(99% 0.003 var(--h));
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.progress-fill {
+  background: var(--accent);
+}
+
+.brand-mark,
+.nav-link.is-current {
+  color: var(--accent);
+}
+
+.nav-link.is-current {
+  border-bottom-color: var(--accent);
+}
+
+/* Step 4: soft accent for selected states, focus ring, and dark mode */
+:root {
+  --accent-soft: oklch(93% 0.03 var(--h));
+  --accent-ink: oklch(38% 0.09 var(--h));
+}
+
+.badge,
+.slot.is-active,
+.glaze.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.slot.is-active,
+.glaze.is-active {
+  border-color: var(--accent);
+}
+
+:is(a, button):focus-visible {
+  outline-color: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: oklch(18% 0.01 var(--h));
+    --surface: oklch(23% 0.012 var(--h));
+    --surface-subtle: oklch(28% 0.014 var(--h));
+    --border: oklch(35% 0.016 var(--h));
+    --ink: oklch(94% 0.008 var(--h));
+    --ink-muted: oklch(74% 0.014 var(--h));
+    --accent: oklch(74% 0.11 var(--h));
+    --accent-hover: oklch(80% 0.1 var(--h));
+    --on-accent: oklch(18% 0.018 var(--h));
+    --accent-soft: oklch(29% 0.038 var(--h));
+    --accent-ink: oklch(86% 0.075 var(--h));
+  }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M5 12h18c0 6.2-3.8 10-9 10S5 18.2 5 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M9 22h10M11 8c0-1.6 1.5-2.2 1.5-3.8M16 8c0-1.6 1.5-2.2 1.5-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>Xưởng Gốm Mộc</span>
+    </div>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a class="nav-link is-current" href="#lich">Lịch cuối tuần</a>
+      <a class="nav-link" href="#mau">Tác phẩm mẫu</a>
+    </nav>
+  </header>
+
+  <main class="layout" id="lich">
+    <section class="sheet">
+      <h1>Buổi nặn chén trà bằng tay</h1>
+      <p class="lead">Tự tay xoay một chiếc chén gốm đất thô theo dáng bạn thích, chọn màu men và mang về sau khi xưởng nung chín. Không cần biết nặn gốm từ trước.</p>
+
+      <div class="glaze-bar" role="group" aria-label="Chọn màu men thử">
+        <span class="glaze-label">Màu men thử:</span>
+        <button type="button" class="glaze is-active" data-glaze="dat-nung" aria-pressed="true">Đất nung</button>
+        <button type="button" class="glaze" data-glaze="men-ngoc" aria-pressed="false">Men ngọc</button>
+        <button type="button" class="glaze" data-glaze="men-cham" aria-pressed="false">Men chàm</button>
+      </div>
+
+      <h2 class="section-title">Lịch trình buổi học</h2>
+      <ol class="schedule">
+        <li class="schedule-item">
+          <span class="schedule-time">14:00 – 14:30</span>
+          <span class="schedule-desc">Làm quen đất sét và cắt phôi</span>
+        </li>
+        <li class="schedule-item">
+          <span class="schedule-time">14:30 – 16:00</span>
+          <span class="schedule-desc">Tạo dáng chén bằng tay, tỉa miệng chén và khắc dấu riêng dưới đáy</span>
+        </li>
+        <li class="schedule-item">
+          <span class="schedule-time">16:00 – 16:45</span>
+          <span class="schedule-desc">Phủ lớp men lót và ghi phiếu hẹn ngày nhận</span>
+        </li>
+      </ol>
+
+      <p class="note">Đã bao gồm đất sét, tạp dề, men gốm và hai lần nung lò. Bạn nhận lại chén sau 10 ngày tại xưởng ở quận Phú Nhuận.</p>
+    </section>
+
+    <aside class="summary" aria-label="Đăng ký tham gia">
+      <div class="status-row">
+        <span class="badge">Còn 4 trên 12 chỗ</span>
+        <span class="meta">Đã giữ 67%</span>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100" aria-label="Tỉ lệ chỗ đã đặt">
+        <div class="progress-fill"></div>
+      </div>
+
+      <p class="price">320.000 đ <span class="meta">/ người</span></p>
+
+      <dl class="fees">
+        <div class="fee-row">
+          <dt class="fee-label">Đất sét và dụng cụ tại xưởng</dt>
+          <dd class="fee-amount">250.000 đ</dd>
+        </div>
+        <div class="fee-row">
+          <dt class="fee-label">Tráng men và nung hai lượt</dt>
+          <dd class="fee-amount">70.000 đ</dd>
+        </div>
+      </dl>
+
+      <div class="slots" role="group" aria-label="Chọn khung giờ">
+        <button type="button" class="slot is-active" aria-pressed="true">Thứ Bảy · 14:00</button>
+        <button type="button" class="slot" aria-pressed="false">Chủ Nhật · 09:30</button>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary">Giữ một chỗ</button>
+        <button type="button" class="btn btn-ghost">Lưu lịch nhắc</button>
+      </div>
+
+      <p class="fine-print">Đổi lịch miễn phí trước 24 giờ qua tin nhắn xưởng.</p>
+    </aside>
+  </main>
+</div>
+
+<script>
+const glazes = document.querySelectorAll('.glaze');
+const glazeHues = { 'men-ngoc': '165', 'men-cham': '250' };
+glazes.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    glazes.forEach((b) => {
+      b.classList.toggle('is-active', b === btn);
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
+    const hue = glazeHues[btn.dataset.glaze];
+    if (hue) document.documentElement.style.setProperty('--h', hue);
+    else document.documentElement.style.removeProperty('--h');
+  });
+});
+
+const slots = document.querySelectorAll('.slot');
+slots.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    slots.forEach((b) => {
+      b.classList.toggle('is-active', b === btn);
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
+  });
+});
+</script>
+</body>
+</html>

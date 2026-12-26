@@ -1,0 +1,548 @@
+<span class="eyebrow">Chương 2 · Bài 2.4</span>
+<h2>Ô nhập và mọi trạng thái của nó</h2>
+<p class="lead">Cuối bài này, bạn sẽ tự tay gõ xong một biểu mẫu năm ô nhập đủ mọi trạng thái ở cả nền sáng lẫn tối. Bạn cũng sẽ giải thích được từng lựa chọn khi phỏng vấn.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-2-4-o-nhap/mau.html" target="_blank" rel="noopener">trang mẫu</a>, bấm thử từng ô rồi nhìn kỹ để đoán ba điều sau:</p>
+<ol>
+  <li>Mỗi ô nhập cao bao nhiêu điểm ảnh, và bốn góc bo tròn bao nhiêu?</li>
+  <li>Viền ô thường dày mấy điểm ảnh, còn vòng sáng quanh ô Họ và tên toả ra ngoài bao nhiêu?</li>
+  <li>Ở chế độ tối, nền ô nhập sáng hơn hay tối hơn mặt thẻ?</li>
+</ol>
+<p>Đừng mở DevTools đo vội. Ghi ba dự đoán ra nháp để cuối bài so lại.</p>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Bóc mẫu ra theo nhiệm vụ, một ô nhập gồm bốn lớp:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Nhãn và dòng gợi ý</span><span class="lz-d">Nhãn đứng trên ô, còn dòng nhỏ bên dưới nhắc quy cách nhập.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Khung ô nền tảng</span><span class="lz-d">Khung giữ vùng chạm rộng, chữ rõ dấu Việt và viền dễ thấy.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Phản hồi và trạng thái</span><span class="lz-d">Rê chuột, chọn ô, tự điền, lỗi và thành công đều rõ mà không chỉ dùng màu.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Phụ kiện trong ô</span><span class="lz-d">Nút mật khẩu, kính lúp và nút xoá nằm gọn trong ô.</span></div>
+</div>
+<p>Mở <a href="/tai-lieu/ttg/ttg-2-4-o-nhap/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu thành <code>o-nhap.html</code>. Tệp có sẵn HTML năm ô, biểu tượng, biến màu sáng tối, nút lưu (Bài 2.1) và phần JavaScript; bạn gõ CSS mới dưới dòng <code>/* Your code starts here */</code>. Cần ôn lại thì xem <a href="/courses/web-foundations/learn?lessonSlug=wf-2-4-forms">Biểu mẫu</a> và <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a>.</p>
+
+<h3>Bước 1: nhãn, khung ô và chữ gợi ý</h3>
+<p>Ở tệp bắt đầu, nhãn dính sát ô bé xíu, còn gợi ý trôi xa vì lề mặc định. Trường nhập giống ngăn kéo dán tên: tên trên tay nắm, khe kéo đủ cao và ghi chú sát dưới. Đường viền cũng phải đủ đậm để nhìn ra ngay mép ô.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-4-o-nhap/buoc-1.webp" width="920" height="700" loading="lazy" alt="Năm ô đã có khung cao, góc bo; ô tìm kiếm ở trên, bốn ô chia hai cột; biểu tượng và nút còn nằm ngoài khung"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Trên <code>.field</code>, bạn điền <code>gap</code> để nhãn và gợi ý sát khung. Trên <code>.input</code>, <code>min-height</code> giữ vùng chạm, <code>font-size</code> tránh di động phóng to, <code>border</code> vẽ viền rõ, còn <code>border-radius</code> làm mềm góc.</p>
+<pre><code>  .field {
+    display: flex;
+    flex-direction: column;
+    gap: ___;
+  }
+
+  .field-label {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .input {
+    width: 100%;
+    min-height: ___;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: ___;
+    line-height: 1.4;
+    color: var(--ink);
+    background: var(--field-bg);
+    border: ___;
+    border-radius: ___;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .input::placeholder {
+    color: var(--placeholder);
+  }
+
+  .hint,
+  .msg {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }</code></pre>
+<p><strong>Đúng rồi khi:</strong> mọi ô kéo hết cột, cao bằng nhau, góc bo mềm và dòng gợi ý của ô Họ và tên bám sát đáy ô.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Ngón tay cần chiều cao bao nhiêu, và dưới cỡ chữ nào thì Safari tự phóng to?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Khe trong ô phải nhỏ hơn khe giữa hai hàng. Chọn chiều cao chuẩn chạm, cỡ chữ ngang thân bài, góc hơi bo và viền đậm hơn một điểm ảnh.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ở <code>.field</code> đặt <code>gap: 6px</code>. Trên <code>.input</code> đặt <code>min-height: 44px</code>, <code>font-size: 16px</code>, <code>border: 1.5px solid var(--border)</code> và <code>border-radius: 10px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>  /* Step 1: Field anatomy — label, input box, and helper text */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* keeps label and helper tied tighter to this field than to neighbors */
+  }
+
+  .field-label {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .input {
+    width: 100%;
+    min-height: 44px; /* meets touch-target height and leaves room for Vietnamese accents */
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 16px; /* prevents iOS Safari auto-zoom on focus */
+    line-height: 1.4;
+    color: var(--ink);
+    background: var(--field-bg);
+    border: 1.5px solid var(--border); /* exceeds 3:1 non-text contrast in both themes */
+    border-radius: 10px;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .input::placeholder {
+    color: var(--placeholder);
+  }
+
+  .hint,
+  .msg {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }</code></pre><p>Chiều cao 44 điểm ảnh đạt vùng chạm và chữ 16 điểm ảnh tránh trình duyệt di động tự phóng to.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> hạ <code>min-height</code> xuống <code>30px</code> và <code>padding</code> xuống <code>2px 14px</code> thì ô co xuống đúng 30 điểm ảnh, thấp hơn hẳn vùng chạm. Đổi tiếp <code>--border</code> ở nền sáng thành <code>#e2e1d8</code> thì tương phản tụt còn 1,3 lần, viền gần lẫn vào nền trắng. Xem xong bạn trả lại hết.</p>
+
+<h3>Bước 2: rê chuột và vòng sáng khi chọn ô</h3>
+<p>Lúc này bấm vào ô chỉ hiện viền mặc định thô, rê chuột chưa phản hồi, còn khi trình duyệt tự điền, ô bị tô một lớp nền lạ. Vòng sáng khi chọn giống ngọn đèn bàn bật lên tờ giấy đang viết: sáng rõ mà không làm giấy nhích đi.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-4-o-nhap/buoc-2.webp" width="920" height="700" loading="lazy" alt="Ô Họ và tên nổi bật với đường viền màu nhấn kèm quầng sáng dịu ôm ngoài khung"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trên <code>.input:hover</code>, bạn đổi <code>border-color</code> cho viền sẫm nhẹ khi rê chuột. Lớp <code>.is-focused</code> dựng sẵn trạng thái chọn và tự gỡ khi bạn bấm ô. Trên <code>.input:focus, .input.is-focused</code>, <code>outline</code> giữ đường ẩn màu, <code>border-color</code> dùng màu nhấn, còn <code>box-shadow</code> vẽ vòng sáng ngoài khung.</p>
+<pre><code>  .input:hover {
+    border-color: ___;
+  }
+
+  .input:focus,
+  .input.is-focused {
+    outline: ___;
+    border-color: ___;
+    box-shadow: ___;
+  }</code></pre>
+<p><strong>Đúng rồi khi:</strong> ô Họ và tên có viền nhấn kèm quầng sáng, chữ bên trong đứng yên khi bấm ra vào, và rê chuột sang các ô khác làm viền sẫm nhẹ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Viền dày thêm sẽ đẩy chữ ra sao, và thuộc tính nào vẽ vòng ngoài hộp?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Các biến màu đã có ở đầu tệp. Đừng xoá viền bao mặc định mà giữ nó ẩn màu để chế độ tương phản cao vẫn hiện.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ở <code>.input:hover</code> đặt <code>border-color: var(--border-hover)</code>. Trên <code>.input:focus, .input.is-focused</code> đặt <code>outline: 2px solid transparent</code>, <code>border-color: var(--accent)</code> và <code>box-shadow: 0 0 0 3.5px var(--accent-ring)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>  /* Step 2: Hover, focus ring, and browser autofill */
+  .input:hover {
+    border-color: var(--border-hover);
+  }
+
+  .input:focus,
+  .input.is-focused {
+    outline: 2px solid transparent; /* stays visible in Windows High Contrast mode */
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3.5px var(--accent-ring); /* outer ring avoids 1.5px border-width jitter */
+  }
+
+  .input:-webkit-autofill,
+  .input:-webkit-autofill:hover,
+  .input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--ink);
+    box-shadow: 0 0 0 1000px var(--autofill-bg) inset; /* covers native yellow/blue fill */
+    transition: background-color 9999s ease-out 0s;
+  }
+
+  .input:-webkit-autofill:focus {
+    box-shadow: 0 0 0 1000px var(--autofill-bg) inset, 0 0 0 3.5px var(--accent-ring);
+  }</code></pre><p>Với ô nhập chữ, cả <code>:focus</code> lẫn <code>:focus-visible</code> đều khớp sau bấm chuột hay nhấn Tab nên viết <code>:focus</code> là đủ.</p></details>
+<div class="callout">
+  <p><strong>Mượn trước (học kỹ ở Bài 3.1 và <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Bài 12.2</a>):</strong> Dán hai luật dưới đây ngay sau luật chọn ô để phủ nền tự điền. Bóng <code>inset</code> thay nền, <code>-webkit-text-fill-color</code> giữ màu chữ, còn <code>transition: background-color 9999s ease-out 0s</code> hoãn màu mặc định; bạn điền lại vòng sáng vừa làm sau dấu phẩy.</p>
+  <pre class="cho-san"><code>  .input:-webkit-autofill,
+  .input:-webkit-autofill:hover,
+  .input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--ink);
+    box-shadow: 0 0 0 1000px var(--autofill-bg) inset;
+    transition: background-color 9999s ease-out 0s;
+  }
+
+  .input:-webkit-autofill:focus {
+    box-shadow: 0 0 0 1000px var(--autofill-bg) inset, ___;
+  }</code></pre>
+</div>
+<p><strong>Thử làm sai xem sao:</strong> thay <code>box-shadow</code> trên <code>.input:focus</code> bằng <code>border-width: 3px</code> rồi bấm ra vào ô Họ và tên: viền dày thêm đẩy chữ bên trong nhích nhẹ sang phải khiến ô giật rõ. Xem xong bạn trả lại.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: viết <code>outline: none</code> mà không vẽ vòng thay.</strong> Người dùng bàn phím sẽ lạc hoàn toàn. Luôn ghép <code>box-shadow</code> ngoài khung với <code>outline: 2px solid transparent</code>.</p></div>
+
+<h3>Bước 3: báo lỗi và thành công không chỉ bằng màu</h3>
+<p>Hai biểu tượng của ô Tên tài khoản và Thư điện tử đang rơi ngoài khung, còn viền và lời báo giống hệt ô thường. Tín hiệu trạng thái nên giống biển báo giao thông: màu đi cùng hình dạng riêng và câu chỉ sửa để người mù màu vẫn đọc ra ngay.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-4-o-nhap/buoc-3.webp" width="920" height="600" loading="lazy" alt="Ô Tên tài khoản có viền xanh lá kèm dấu tích bên phải, ô Thư điện tử có viền đỏ, nền nhẹ, dấu chấm than và lời chỉ sửa"></p>
+<p><strong>Bạn thử trước</strong> chừng 9 phút. Trên <code>.control</code>, <code>position</code> đặt mốc cho hình. Trên <code>.status-icon</code>, <code>position</code> và <code>right</code> ghim hình vào cạnh phải, còn <code>pointer-events</code> cho cú bấm đi xuyên qua. Với <code>.is-error</code> và <code>.is-valid</code>, <code>border-color</code> đổi màu khung, <code>background</code> phủ nền đỏ nhẹ, <code>padding-right</code> chặn chữ đè hình, <code>box-shadow</code> tô vòng chọn và <code>color</code> nhuộm biểu tượng cùng lời báo.</p>
+<pre><code>  .control {
+    position: ___;
+    display: flex;
+    align-items: center;
+  }
+
+  .status-icon {
+    position: ___;
+    right: ___;
+    width: 18px;
+    height: 18px;
+    pointer-events: ___;
+    flex-shrink: 0;
+  }
+
+  .is-error .input {
+    border-color: ___;
+    background: ___;
+    padding-right: ___;
+  }
+
+  .is-error .input:focus {
+    border-color: ___;
+    box-shadow: ___;
+  }
+
+  .is-error .status-icon,
+  .is-error .msg {
+    color: ___;
+  }
+
+  .is-valid .input {
+    border-color: ___;
+    padding-right: ___;
+  }
+
+  .is-valid .input:focus {
+    border-color: ___;
+    box-shadow: ___;
+  }
+
+  .is-valid .status-icon,
+  .is-valid .msg {
+    color: ___;
+  }
+
+  .msg {
+    font-weight: 500;
+  }</code></pre>
+<p><strong>Đúng rồi khi:</strong> dấu tích và dấu chấm than nằm gọn mép phải, gõ địa chỉ dài chữ dừng trước hình, còn ô lỗi có viền đỏ, nền nhẹ và câu chỉ sửa.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Hình chiếm những khoảng nào tính từ mép phải, và chữ phải dừng trước đâu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt <code>.control</code> làm mốc, ghim hình sát cạnh phải và tắt bắt chuột. Biến màu ở đầu tệp; đệm phải cộng lề phải, bề rộng hình và khe thở.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ở <code>.control</code> đặt <code>position: relative</code>; trên <code>.status-icon</code> đặt <code>position: absolute</code>, <code>right: 12px</code> và <code>pointer-events: none</code>. Với <code>.is-error</code> đặt <code>border-color: var(--error)</code>, <code>background: var(--error-bg)</code>, <code>padding-right: 40px</code>, <code>color: var(--error)</code> và <code>box-shadow: 0 0 0 3.5px var(--error-ring)</code> lúc chọn. Với <code>.is-valid</code> đặt <code>border-color: var(--success)</code>, <code>padding-right: 40px</code>, <code>color: var(--success)</code> và <code>box-shadow: 0 0 0 3.5px var(--success-ring)</code> lúc chọn.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>  /* Step 3: Error and success states beyond color alone */
+  .control {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .status-icon {
+    position: absolute;
+    right: 12px;
+    width: 18px;
+    height: 18px;
+    pointer-events: none; /* lets clicks pass straight through to the input */
+    flex-shrink: 0;
+  }
+
+  .is-error .input {
+    border-color: var(--error);
+    background: var(--error-bg);
+    padding-right: 40px; /* keeps long text from running under the status icon */
+  }
+
+  .is-error .input:focus {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3.5px var(--error-ring);
+  }
+
+  .is-error .status-icon,
+  .is-error .msg {
+    color: var(--error);
+  }
+
+  .is-valid .input {
+    border-color: var(--success);
+    padding-right: 40px;
+  }
+
+  .is-valid .input:focus {
+    border-color: var(--success);
+    box-shadow: 0 0 0 3.5px var(--success-ring);
+  }
+
+  .is-valid .status-icon,
+  .is-valid .msg {
+    color: var(--success);
+  }
+
+  .msg {
+    font-weight: 500;
+  }</code></pre><p>Màu, biểu tượng và câu chỉ sửa đi cùng <code>aria-invalid</code> và <code>aria-describedby</code> giúp cả mắt thường lẫn trình đọc màn hình hiểu ngay.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá <code>padding-right: 40px</code> ở <code>.is-error .input</code> rồi gõ <code>nguyenminhkhoi.k65@student.university.edu.vn</code>. Đuôi địa chỉ sẽ chạy thẳng xuống dưới dấu chấm than. Xem xong bạn đặt lại.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: bỏ nhãn rồi dùng <code>placeholder</code> làm tên trường.</strong> Vừa gõ ký tự đầu là chữ mờ biến mất, người dùng quên mất ô hỏi gì (xem bài <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form">Thiết kế form</a>).</p></div>
+
+<h3>Bước 4: ô mật khẩu và nút hiện hoặc ẩn</h3>
+<p>Nút <code>Hiện</code> đang đứng ngoài làm ô Mật khẩu mới hẹp hơn các ô khác. Nút này giống nắp che lỗ nhòm lắp phẳng trên cửa: nằm gọn trong khung, đủ lớn cho ngón cái bấm trúng, còn hàng chấm dừng trước mép nút.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-4-o-nhap/buoc-4.webp" width="920" height="580" loading="lazy" alt="Nút Hiện nằm gọn bên phải trong lòng ô Mật khẩu mới, thẳng hàng với cạnh cột"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trên <code>.field-password .input</code>, <code>padding-right</code> giữ chấm mật khẩu dừng trước nút. Trên <code>.toggle-btn</code>, <code>position</code> ghim nút vào ô, <code>height</code> kéo cao bằng khung, còn <code>min-width</code> giữ vùng bấm rộng. Trên <code>.toggle-btn:focus-visible</code>, <code>outline-offset</code> âm kéo khung chọn vào trong viền.</p>
+<pre><code>  .field-password .input {
+    padding-right: ___;
+  }
+
+  .toggle-btn {
+    position: ___;
+    right: 0;
+    top: 0;
+    height: ___;
+    min-width: ___;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 0 9px 9px 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .toggle-btn:hover {
+    color: var(--ink);
+  }
+
+  .toggle-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: ___;
+  }</code></pre>
+<p><strong>Đúng rồi khi:</strong> nút <code>Hiện</code> nằm gọn góc phải để ô mật khẩu rộng ngang các ô khác, bấm thì đổi sang <code>Ẩn</code>, còn nhấn Tab thấy khung chọn trong viền.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi nút rộng hơn vùng chạm chuẩn để chứa chữ <code>Hiện</code>, đệm phải nên cộng thêm bao nhiêu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ghim nút vào góc phải, kéo cao hết khung và đặt bề rộng tối thiểu lớn hơn chiều cao ô. Cộng thêm khe thở cho đệm phải và dùng số âm nhỏ cho độ lệch tiêu điểm.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ở <code>.field-password .input</code> đặt <code>padding-right: 68px</code>. Trên <code>.toggle-btn</code> đặt <code>position: absolute</code>, <code>height: 100%</code> và <code>min-width: 56px</code>, còn trên <code>.toggle-btn:focus-visible</code> đặt <code>outline-offset: -3px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>  /* Step 4: Password field and show/hide toggle */
+  .field-password .input {
+    padding-right: 68px; /* 56px toggle width plus 12px breathing room */
+  }
+
+  .toggle-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    min-width: 56px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 0 9px 9px 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .toggle-btn:hover {
+    color: var(--ink);
+  }
+
+  .toggle-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px; /* keeps keyboard ring neatly inside the input edge */
+  }</code></pre><p>Nút cao 44 và rộng tối thiểu 56 điểm ảnh giúp ngón tay bấm êm mà vẫn gọn.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá <code>padding-right: 68px</code> trên <code>.field-password .input</code> rồi gõ mật khẩu thật dài. Hàng chấm sẽ chui xuống dưới chữ <code>Hiện</code>. Xem xong bạn đặt lại <code>68px</code>.</p>
+
+<h3>Bước 5: ô tìm kiếm, kính lúp và nút xoá</h3>
+<p>Ở hàng đầu, kính lúp và nút xoá đứng ngoài khung, còn trên Chrome hay Safari, ô <code>type="search"</code> lại tự chèn thêm dấu chéo xanh thứ hai. Ô tìm kiếm giống ngăn mục lục thư viện: góc trái dập kính lúp, góc phải có đúng một cần xoá, còn tem thừa thì bóc đi.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-4-o-nhap/buoc-5.webp" width="920" height="580" loading="lazy" alt="Trọn bộ năm ô nhập hoàn chỉnh với kính lúp bên trái và đúng một nút xoá bên phải trong ô tìm kiếm"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Trên <code>.field-search .input</code>, <code>padding-left</code> tránh kính lúp và <code>padding-right</code> tránh nút xoá. Trên <code>::-webkit-search-cancel-button</code>, <code>-webkit-appearance</code> và <code>appearance</code> tắt dấu chéo mặc định. Kế tiếp, <code>left</code> đặt vị trí <code>.icon-left</code>, <code>width</code> giữ vùng chạm <code>.clear-btn</code>, còn <code>display</code> trên <code>.clear-btn[hidden]</code> giấu nút lúc ô trống. Trên <code>.clear-btn:focus-visible</code>, bạn thêm cùng dòng <code>outline-offset</code> âm đã viết ở Bước 4.</p>
+<pre><code>  .field-search .input {
+    padding-left: ___;
+    padding-right: ___;
+  }
+
+  .field-search .input::-webkit-search-cancel-button {
+    -webkit-appearance: ___;
+    appearance: ___;
+  }
+
+  .icon-left {
+    position: absolute;
+    left: ___;
+    width: 18px;
+    height: 18px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .clear-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: ___;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 0 9px 9px 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .clear-btn:hover {
+    color: var(--ink);
+  }
+
+  .clear-btn:focus-visible {
+    outline: 2px solid var(--accent);
+  }
+
+  .clear-btn[hidden] {
+    display: ___;
+  }</code></pre>
+<p><strong>Đúng rồi khi:</strong> kính lúp nằm gọn mép trái, chữ bắt đầu thoáng sau nó, bên phải chỉ có một nút xoá và bấm thì chữ lẫn nút cùng biến mất.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao thuộc tính <code>hidden</code> không giấu được nút khi CSS của bạn đặt <code>display: grid</code>?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt lề kính lúp cân với đệm ô, rồi cộng bề rộng hình và khe thở cho đệm trái. Nút xoá vuông bằng chiều cao ô; hai chỗ ẩn dùng từ khoá tắt hiển thị.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ở <code>.field-search .input</code> đặt <code>padding-left: 42px</code>, <code>padding-right: 44px</code>, rồi đặt <code>-webkit-appearance: none</code> và <code>appearance: none</code> cho dấu chéo mặc định. Trên <code>.icon-left</code> đặt <code>left: 13px</code>, trên <code>.clear-btn</code> đặt <code>width: 44px</code>, còn <code>.clear-btn[hidden]</code> đặt <code>display: none</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>  /* Step 5: Search field with leading icon and clear button */
+  .field-search .input {
+    padding-left: 42px; /* 1.5px border + 42px padding minus 13px offset and 18px icon leaves 12.5px gap */
+    padding-right: 44px; /* matches the 44px clear button width */
+  }
+
+  .field-search .input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none; /* hides duplicate browser clear icon */
+  }
+
+  .icon-left {
+    position: absolute;
+    left: 13px;
+    width: 18px;
+    height: 18px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .clear-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 44px; /* full 44x44 touch target */
+    height: 100%;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 0 9px 9px 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .clear-btn:hover {
+    color: var(--ink);
+  }
+
+  .clear-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+  }
+
+  .clear-btn[hidden] {
+    display: none; /* restores hidden attribute over display: grid */
+  }</code></pre><p>Luật bạn viết thắng <code>[hidden]</code> mặc định, nên cần khai báo rõ để giấu nút xoá khi ô trống.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá <code>padding-left: 42px</code> ở <code>.field-search .input</code>, chữ đầu sẽ đè lên kính lúp. Tiếp đó, xoá <code>.clear-btn[hidden]</code> rồi bấm nút xoá: chữ mất nhưng nút vẫn nằm đó, vì <code>display: grid</code> bạn viết thắng luật <code>[hidden]</code> mặc định. Xem xong bạn trả lại.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Trang mô phỏng bài 2.4</span>
+    <span class="lc-sub">Kéo chiều cao, bo góc, vòng sáng, thang xám và tự điền trực tiếp</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-2-4-o-nhap.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Đối chiếu ba dự đoán: ô cao 44 điểm ảnh, bo góc 10 điểm ảnh; viền dày 1,5 điểm ảnh, vòng sáng toả 3,5 điểm ảnh; ở nền tối nền ô <code>#13181a</code> tối hơn mặt thẻ <code>#191f21</code> (xem mốc tương phản 3 lần ở bài <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Thiết kế cho tương phản và focus</a>).</p>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo</th><th>Vì sao số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Chiều cao và cỡ chữ</td><td><code>44px</code> / <code>16px</code></td><td>Đủ vùng chạm, thoáng dấu Việt và tránh iOS tự phóng to.</td></tr>
+    <tr><td>Viền mặc định</td><td><code>1.5px</code> (3,37 lần)</td><td>Vượt mốc 3 lần nên không mờ trên màn hình nhạt.</td></tr>
+    <tr><td>Vòng sáng khi chọn</td><td><code>0 0 0 3.5px</code></td><td>Vẽ ngoài hộp nên chữ không bị giật 1,5 điểm ảnh.</td></tr>
+    <tr><td>Đệm phải lỗi và mật khẩu</td><td><code>40px</code> / <code>68px</code></td><td>Chừa chỗ cho biểu tượng hay nút trước chữ dài.</td></tr>
+    <tr><td>Đệm ô tìm kiếm</td><td><code>42px</code> / <code>44px</code></td><td>Giữ khe 12,5 điểm ảnh sau kính lúp và nút xoá 44 điểm ảnh.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Nền sáng, chữ chính trên nền ô: 17,22 lần, đạt AAA
+Nền sáng, chữ mờ gợi ý trong ô: 4,91 lần, đạt AA
+Nền sáng, viền ô trên nền ô: 3,37 lần, vượt mốc 3 lần
+Nền sáng, chữ lỗi trên nền thẻ: 6,57 lần, đạt AA
+Nền sáng, chữ thành công trên nền thẻ: 6,45 lần, đạt AA
+Nền tối, viền ô trên nền ô: 3,42 lần, vượt mốc 3 lần
+Nền tối, chữ lỗi trên nền thẻ: 6,74 lần, đạt AA
+Khoảng hở kính lúp tới chữ ở ô tìm kiếm: 12,5 điểm ảnh (viền 1,5 cộng đệm trái 42 trừ lề 13 và hình 18)</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-2-4-o-nhap/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> để tìm 7 lỗi trong 5 phút, hoặc bấm trực tiếp ở mục 2 của trang mô phỏng.</p>
+<details><summary>Đáp án 7 lỗi trong phiên bản xấu</summary>
+<ol>
+  <li>Kính lúp đè lên chữ vì đệm trái chỉ 10 điểm ảnh.</li>
+  <li>Gợi ý cách ô 18 điểm ảnh, trôi gần hàng dưới và quá nhạt.</li>
+  <li>Ô Họ và tên bỏ nhãn, dùng chữ mờ tương phản chỉ 1,94 lần.</li>
+  <li>Ô Tên tài khoản cao 29 điểm ảnh, viền mờ 1,27 lần và bóng dày.</li>
+  <li>Ô Thư điện tử chỉ báo lỗi bằng viền đỏ, thiếu biểu tượng.</li>
+  <li>Lời báo lỗi chỉ viết sai định dạng, không chỉ cách sửa.</li>
+  <li>Nút mật khẩu nhỏ 20 điểm ảnh, xoá viền phím và thiếu đệm phải.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và đối chiếu lời giải</h3>
+<p>Vào mục 3 của <a href="/tai-lieu/ttg/ttg-2-4-o-nhap.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a> để dán <code>o-nhap.html</code>, chấm bài và chồng hình, rồi so với <a href="/tai-lieu/ttg/ttg-2-4-o-nhap/loi-giai.html" target="_blank" rel="noopener">tệp lời giải</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Bài làm chính (30 đến 45 phút, tự tay làm không dùng AI)</strong></p>
+  <p>Từ <code>o-nhap.html</code>, bạn đổi ít nhất ba quyết định theo gu riêng mà vẫn đạt 7 trên 7 tiêu chí, giữ nguyên mọi <code>id</code> và lớp gốc của <code>bat-dau.html</code>.</p>
+  <p>Các số đo dưới đây tính bằng điểm ảnh. Bạn giữ chiều cao ô từ 44 đến 56, chữ từ 16 đến 20, đệm ngang từ 12 đến 20 và bo góc từ 6 đến 16. Viền cần dày 1 đến 2,5 với tương phản từ 3 lần, còn khe nhãn và gợi ý nằm trong 4 đến 10 với cỡ gợi ý không quá 14. Biểu tượng trạng thái cách mép phải 8 đến 16, còn hai nút trong ô đều đạt tối thiểu 44. Ô lỗi và hợp lệ chừa đệm phải từ 36, riêng ô mật khẩu từ 60; ô tìm kiếm chừa trái từ 36 và phải từ 40. Bạn giữ luật rê chuột, vòng chọn, tự điền, <code>outline-offset</code> âm trên <code>.toggle-btn:focus-visible</code>, ẩn dấu chéo và <code>[hidden]</code>; tự do đổi màu, phông, chiều cao 48 hay bo góc 6 hoặc 14.</p>
+  <p><strong>Đạt khi:</strong> qua 7 trên 7 tiêu chí, gọn ở 390 và 1280 điểm ảnh, rõ ở nền tối và thang xám.</p>
+</div>
+<p>Xong việc, viết <strong>nhật ký thiết kế</strong> đúng ba dòng:</p>
+<ol>
+  <li>Bạn chọn đổi gì?</li>
+  <li>Vì sao bạn chọn vậy?</li>
+  <li>Bạn đã bỏ phương án nào?</li>
+</ol>
+<p>Ví dụ ba dòng:</p>
+<ol>
+  <li>Mình đổi màu nhấn sang xanh chàm <code>#1d4ed8</code>, tăng ô lên <code>48px</code> và hạ bo góc xuống <code>6px</code>.</li>
+  <li>Mình thích vẻ sắc gọn nhưng bấm điện thoại vẫn rộng tay.</li>
+  <li>Mình bỏ bo góc <code>16px</code> vì ô nhìn mềm quá so với nút lưu.</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Khi tự dựng ô nhập và trạng thái lỗi, bạn để ý gì và kiểm chứng ra sao?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Nhiều form chỉ báo lỗi bằng màu đỏ, viền dưới 3 lần hoặc làm dày viền khi chọn khiến chữ giật. Mình giữ ô cao 44 điểm ảnh, chữ 16 điểm ảnh tránh phóng to di động, vẽ vòng chọn bằng <code>box-shadow</code> ngoài khung và ghép màu lỗi với biểu tượng cùng câu chỉ sửa. Đánh đổi là phải chừa đệm phải 40 đến 68 điểm ảnh cho chữ dài. Mình đã nhìn bằng mắt và đo lại: ở cả hai nền, viền đạt tương phản trên 3,3 lần và vẫn rõ ở thang xám."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I keep 44px height, 16px text, and an outer box-shadow ring so text never jumps. Errors pair color with an icon and fix text, and my checks clear 3.3:1 border contrast in both themes."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">focus ring</span><span class="v">vòng sáng cho thấy ngay ô đang nhận phím gõ.</span></div>
+  <div class="kv"><span class="k">autofill</span><span class="v">tự điền của trình duyệt, dễ đè nền lạ lên màu của bạn.</span></div>
+  <div class="kv"><span class="k">non-text contrast</span><span class="v">tương phản phi văn bản, yêu cầu viền và dấu hiệu trạng thái đạt tối thiểu 3 lần.</span></div>
+  <div class="kv"><span class="k">touch target</span><span class="v">vùng chạm tối thiểu 44 điểm ảnh để ngón tay bấm trúng.</span></div>
+  <div class="kv"><span class="k">aria-describedby</span><span class="v">thuộc tính nối ô nhập với dòng gợi ý hoặc báo lỗi.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Giữ nhãn trên ô, chiều cao từ 44 điểm ảnh, chữ từ 16 điểm ảnh và viền vượt mốc 3 lần.</li>
+  <li>Vẽ vòng chọn bằng <code>box-shadow</code> ngoài khung kèm <code>outline: 2px solid transparent</code> để chữ đứng yên.</li>
+  <li>Ghép màu lỗi với biểu tượng cùng câu chỉ sửa và chừa đủ đệm cho phụ kiện.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs — HTML input element</span><span class="lc-sub">developer.mozilla.org · Tài liệu chuẩn về thẻ input</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📐</span>
+  <span class="lc-body"><span class="lc-title">W3C WAI — Understanding Non-text Contrast</span><span class="lc-sub">w3.org · Chuẩn tương phản 3:1 cho thành phần giao diện</span></span>
+</a>

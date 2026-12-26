@@ -1,0 +1,230 @@
+<span class="eyebrow">Chương 5 · Bài 5.4</span>
+<h2>Phân cấp thị giác và bố cục</h2>
+<p class="lead">Học xong bài này, bạn mở màn hình mình vừa code sẽ thấy ngay vì sao mọi thứ đều đều, rối mắt, rồi sửa gọn bằng bốn đòn bẩy: cỡ chữ, độ đậm, màu sắc và vị trí.</p>
+
+<h3>Cảnh quen thuộc: màn hình mà thứ nào cũng đòi nổi</h3>
+<p>Hình dung thẻ nâng cấp gói bạn làm xong chiều thứ Sáu. API chạy trơn, trên điện thoại không vỡ khung, nhưng nhìn vẫn rối. Tiêu đề 18px đậm, giá bên dưới cũng đậm ở 16px. Ghi chú 15px dùng màu đen sẫm, từng dòng nằm trong hộp viền xám riêng, đáy thẻ có ba nút tô đặc: Huỷ, So sánh gói, Xác nhận nâng cấp.</p>
+<p>Code không sai, nhưng người dùng phải khựng lại dò xem đọc gì trước và bấm nút nào. Người dùng khựng lại như vậy là vì màn hình thiếu <strong>phân cấp thị giác (visual hierarchy)</strong>: xếp bậc để mắt chạm điểm một, lướt điểm hai rồi bỏ qua điểm ba khi chưa cần. Cách xếp này giống trang nhất báo giấy, nơi tít lớn báo tin chính từ xa còn ngày phát hành nhỏ ở góc. Đi cùng phân cấp là <strong>bố cục (composition)</strong>: sắp các phần đó chung một khung bằng căn lề, gom nhóm và khoảng trắng, như thực đơn thẳng mép, chia nhóm món để mắt trượt xuống. Như <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-4-tam-ly">Bài 1.4</a> đã chỉ, đa số người dùng quét nhanh thay vì đọc từng chữ.</p>
+
+<h3>Bốn đòn bẩy: cỡ chữ, độ đậm, màu sắc và vị trí</h3>
+<p>Phân cấp thị giác đến từ bốn nút vặn CSS. Chỉ cần chỉnh một hoặc hai nút đủ rõ để bước nhảy trông có chủ ý.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">1. Cỡ chữ</span><span class="lz-t">Bước nhảy rõ</span><span class="lz-d">Tiêu đề cần lớn hơn chữ thân ít nhất <strong>1,5 lần</strong>. Tiêu đề <code>24px</code> trên thân <code>16px</code> tách rõ. Còn tiêu đề <code>18px</code> trên thân <code>16px</code> chỉ đạt 1,13 lần, trông như gõ nhầm (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">5.1</a>).</span></div>
+<div class="lz-layer"><span class="lz-k">2. Độ đậm</span><span class="lz-t">Cách ít nhất 200</span><span class="lz-d">Tiêu đề dùng độ đậm <code>600</code> hoặc <code>700</code>. Chữ thân và ghi chú giữ nét thường <code>400</code>. Mức <code>500</code> quá sát <code>600</code> nên khó tách bậc. Một màn hình chỉ cần hai độ đậm.</span></div>
+<div class="lz-layer"><span class="lz-k">3. Màu sắc</span><span class="lz-t">Tách bằng tương phản</span><span class="lz-d">Chữ chính giữ tương phản <code>12:1</code>–<code>16:1</code> với nền. Chữ phụ hạ xám dịu <code>4,5:1</code>–<code>7,5:1</code>, dành <strong>một</strong> màu nhấn cho nút chính (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">5.2</a>).</span></div>
+<div class="lz-layer"><span class="lz-k">4. Vị trí</span><span class="lz-t">Trên trái và khoảng thở</span><span class="lz-d">Với chữ viết từ trái sang phải, mắt thường chạm góc trên trái trước. Chừa <code>24px</code>–<code>32px</code> khoảng trống quanh tiêu đề hay CTA (call to action, nút kêu gọi hành động chính) giúp chúng nổi hơn kẻ viền (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">5.3</a>).</span></div>
+</div>
+<p>Giữa hai bậc kế nhau, chỉ chỉnh <strong>tối đa hai đòn bẩy</strong>. Khi tiêu đề đã gấp 1,5 lần chữ thân và đậm, giữ màu trung tính sẫm, dành màu nhấn cho nút bấm.</p>
+
+<h3>Làm mờ thứ phụ thay vì tô đậm thứ chính</h3>
+<p>Khi tiêu đề hơi chìm, nhiều người đẩy nó to hơn, kẻ viền dày và gắn nhãn màu rực, kéo dòng phụ phình theo thành cuộc đua âm lượng. Chuyện này giống bàn chỉnh âm buổi diễn: vặn to cả nhạc nền lẫn giọng hát chỉ gây chói tai, còn kéo nhỏ nhạc nền thì giọng hát tự nổi rõ.</p>
+<p>Hãy <strong>hạ âm lượng phần phụ</strong> trước: đưa nhãn, ngày giờ và ghi chú xuống <code>14px</code>, nét thường <code>400</code>, xám dịu rồi xoá viền thừa bên trong. Theo <strong>WCAG 2.2 tiêu chí 1.4.3 (mức AA)</strong>, chữ thường cần tương phản tối thiểu <strong>4,5:1</strong> với nền. Chữ lớn (từ <code>24px</code> thường hoặc <code>18,66px</code> đậm) chỉ cần <strong>3:1</strong>. Bộ token CSS sau đạt chuẩn cả nền sáng lẫn tối:</p>
+<pre><code class="language-css">:root { --surface: #ffffff; --text-primary: #1d2320; --text-secondary: #59625d; }
+@media (prefers-color-scheme: dark) {
+  :root { --surface: #1c2225; --text-primary: #e9ecea; --text-secondary: #a5afa9; }
+}</code></pre>
+<p>Trên nền trắng <code>#ffffff</code>, hạ tương phản chữ phụ từ <code>15,99:1</code> xuống <code>6,31:1</code> giúp tách bậc ngay mà vẫn dư mốc AA 4,5:1. Đẩy nhạt tới <code>#9aa39e</code> thì tương phản tụt còn <code>2,59:1</code>, trượt AA và mờ trên màn hình giảm sáng. Nền tối <code>#1c2225</code> cũng vậy: chữ phụ <code>#a5afa9</code> đạt <code>7,13:1</code>, còn <code>#606b6f</code> trượt AA ở <code>2,94:1</code> (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">Bài 8.1</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-1-tuong-phan">Tailwind CSS 9.1</a>).</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: làm mờ chữ bằng <code>opacity: 0.4</code>.</strong> Giảm độ đục trên chữ xám kéo tương phản xuống dưới 3:1 và trượt WCAG 1.4.3 AA. <strong>Cách nhận ra:</strong> lấy màu điểm ảnh hiển thị (hoặc trộn màu chữ với nền) rồi đo tương phản, vì ô chọn màu trong DevTools bỏ qua <code>opacity</code>. <strong>Cách sửa:</strong> dùng token màu ngữ nghĩa đã đo sẵn trên từng nền.</p></div>
+
+<h3>Một hành động chính trên mỗi màn hình</h3>
+<p>Mỗi màn hình hay hộp thoại chỉ nên có <strong>tối đa một hành động chính (CTA)</strong> tô đặc màu nhấn. Ba nút tô đặc cạnh nhau giống ba biển báo cùng nhấp nháy đỏ ở ngã tư, buộc người dùng dừng lại đọc hết nhãn.</p>
+<p>Giữ vùng bấm cao từ <code>44px</code> cho dễ chạm. <strong>WCAG 2.2 tiêu chí 2.5.8</strong> yêu cầu vùng bấm tối thiểu 24x24 CSS px. <strong>Tiêu chí 1.4.11</strong> đòi tương phản 3:1 với màu kề cận cho phần hình ảnh cần thiết để nhận ra thành phần và trạng thái, chứ không bắt buộc mọi viền hay nền nút đều đạt.</p>
+<table>
+<thead><tr><th>Vai trò phần tử</th><th>Cỡ và độ đậm</th><th>Màu sắc và khung</th><th>Giới hạn</th></tr></thead>
+<tbody>
+<tr><td>Hành động chính (CTA)</td><td><code>16px</code>, <code>700</code></td><td>Nền đặc màu nhấn, tương phản chữ từ 4,5:1, cao từ <code>44px</code></td><td>Tối đa 1</td></tr>
+<tr><td>Hành động phụ</td><td><code>16px</code>, <code>400</code></td><td>Nền mặt thẻ, viền trung tính <code>1px</code>, chữ chính</td><td>1 đến 2</td></tr>
+<tr><td>Bậc ba hoặc Huỷ</td><td><code>14px</code>–<code>16px</code>, <code>400</code></td><td>Không nền, không viền, chữ phụ, tách khoảng trống</td><td>Vừa đủ</td></tr>
+<tr><td>Điểm neo chính (tiêu đề hoặc KPI, con số chỉ tiêu chính)</td><td><code>24px</code>–<code>32px</code>, <code>700</code></td><td>Chữ chính (12:1–16:1), có khoảng thở phía trên</td><td>1 điểm neo</td></tr>
+<tr><td>Ghi chú và thông tin phụ</td><td><code>14px</code>, <code>400</code></td><td>Xám dịu (4,5:1–7,5:1), không bọc hộp</td><td>Ngắn gọn</td></tr>
+</tbody>
+</table>
+<p>Chỉ dùng màu đỏ cảnh báo cho xác nhận xoá hoặc thao tác nguy hiểm, đừng đặt nút đỏ đặc tranh với nút Lưu ở form thường.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: hai hoặc ba nút tô đặc cạnh nhau.</strong> Đáy hộp thoại có nút "Huỷ" xám đặc, "Lưu nháp" xanh dương đặc và "Xuất bản" xanh lá đặc biến cú bấm thành bài đọc hiểu. <strong>Cách nhận ra:</strong> nheo mắt nhìn hàng nút đáy, nếu nhiều khối đậm nổi ngang nhau là CTA đang tranh nhau. <strong>Cách sửa:</strong> giữ một nút chính tô đặc, hạ các nút kia thành nút viền hoặc chữ trơn.</p></div>
+
+<h3>Bố cục: điểm hút mắt, đường gióng và CSS trước/sau</h3>
+<p>Bố cục tốt nối các bậc thành đường đọc ba nhịp:</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Chạm một điểm neo</span><span class="lz-d">Tiêu đề hoặc giá ghim ở góc trên trái để người xem định vị ngay.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Quét theo một mép trái</span><span class="lz-d">Chữ thân và ghi chú gióng thẳng một trục, tách bằng <code>16px</code> đến <code>24px</code> khoảng trống thay vì hộp lồng.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Chốt ở cuối luồng</span><span class="lz-d">Một nút chính duy nhất khép luồng đọc, nút phụ đứng gọn bên cạnh.</span></div>
+</div>
+<p>Flexbox và Grid lo cột hàng (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Web Foundations 3.4</a>). Chỉ cần giữ một trục gióng chung và bỏ viền thừa:</p>
+<pre><code class="language-css">/* TRUOC: co chu sat nhau, chu phu dam, long khung, 3 nut dac */
+.before .title { font-size: 18px; font-weight: 600; color: #1d2320; }
+.before .body  { font-size: 16px; font-weight: 500; color: #1d2320; }
+.before .meta  { font-size: 15px; font-weight: 500; color: #1d2320; }
+.before .inner { border: 1px solid #cfd4d0; padding: 12px; margin-top: 8px; }
+.before .btn   { background: #0f6e56; color: #fff; border: none; }
+
+/* SAU: nhay 1.5x, chu phu diu AA, 1 khung ngoai + 1 ke manh, 1 CTA */
+.after .title { font-size: 24px; font-weight: 700; color: #1d2320; }
+.after .body  { font-size: 16px; font-weight: 400; color: #1d2320; }
+.after .meta  { font-size: 14px; font-weight: 400; color: #59625d; }
+.after .group { padding-top: 16px; border-top: 1px solid #dcdcd3; }
+.after .btn-primary, .after .btn-secondary, .after .btn-quiet { min-height: 44px; padding: 0 16px; }
+.after .btn-primary   { background: #0f6e56; color: #fff; border: 1px solid #0f6e56; font-weight: 700; }
+.after .btn-secondary { background: #fff; color: #1d2320; border: 1px solid #dcdcd3; font-weight: 400; }
+.after .btn-quiet     { background: transparent; color: #59625d; border: 0; font-weight: 400; }</code></pre>
+<p>Bản trước chỉ đạt tỉ lệ tiêu đề/thân 1,13 lần, chênh độ đậm 100. Chữ phụ giữ tương phản <code>15,99:1</code> như chữ chính, còn thẻ gánh 3 nút chính và 4 khung viền. Bản sau đạt 1,50 lần, chênh độ đậm 300. Tương phản chữ phụ dịu về <code>6,31:1</code> vẫn đạt AA, còn thẻ chỉ giữ một nút chính và một khung ngoài.</p>
+<p>Kiểm nhanh màn hình trong năm giây bằng <strong>phép thử nheo mắt (squint test)</strong>, như lùi năm bước nhìn mặt tiền cửa hàng để chữ nhỏ nhòe hết, chỉ còn biển tiệm và lối vào. Bật <code>filter: blur(5px)</code> trong DevTools rồi kiểm tra xem có đúng chỉ điểm neo chính và nút chính nổi lên không.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: lồng thẻ có viền trong thẻ có viền.</strong> Viền thêm lúc debug Flexbox hay bị bỏ quên, gây rối mắt và thu hẹp khoảng trắng. <strong>Cách nhận ra:</strong> đếm số lớp viền từ nền trang vào tới chữ sâu nhất. Hơn một khung thường là dư. <strong>Cách sửa:</strong> giữ một khung ngoài, tách nhóm bằng <code>16px</code>–<code>24px</code> khoảng trống. Cần chia rõ hơn thì thêm một đường kẻ <code>1px</code>.</p></div>
+
+<h3>Phòng thí nghiệm tương tác</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-5-4-phan-cap.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng: Phòng thí nghiệm phân cấp thị giác và bố cục</a></span>
+    <span class="lc-sub">Chỉnh cỡ tiêu đề, độ dịu chữ phụ, số nút chính và kiểu khung với số đo thật.</span>
+    <ul>
+      <li>Chuyển qua lại <strong>Hỏng (cùng tranh nổi)</strong> và <strong>Đã sửa (phân cấp rõ)</strong>, rồi bật <strong>Thử nheo mắt (mờ 5px)</strong>.</li>
+      <li>Kéo <strong>Làm dịu chữ phụ</strong> tới khi tương phản dưới 4,5:1 để thấy mốc báo đỏ chuẩn AA.</li>
+      <li>Đổi <strong>Số nút chính trên màn</strong> từ 1 lên 3 để thấy điểm dừng của mắt biến mất.</li>
+      <li>Đạt đủ 4 tiêu chí ở <strong>Thử thách: sửa màn hình hoá đơn đang hỏng</strong> cuối trang.</li>
+    </ul>
+  </span>
+</div>
+
+<h3>Thực hành trên máy bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): soát và sửa một màn hình thật</strong></p>
+<p>Xong bài này, bạn có thẻ hay hộp thoại thoáng mắt ngay từ cái nhìn đầu, kèm ảnh trước và sau ở máy tính lẫn điện thoại.</p>
+<ol>
+<li>Chọn một thẻ hay hộp thoại đang rối (hoặc dựng từ khung HTML và CSS bên dưới), chụp ảnh gốc ở <code>1280px</code> và <code>390px</code>.</li>
+<li>Thêm <code>filter: blur(5px)</code> vào thẻ trong DevTools, ghi hai vị trí mắt chạm trước rồi tắt mờ.</li>
+<li>Giữ một nút tô đặc cho tác vụ chính, hạ các nút còn lại thành nút viền hay chữ trơn nhưng giữ vùng bấm đủ cao.</li>
+<li>Tách chữ thành ba bậc (tiêu đề, chữ thân, ghi chú) bằng cỡ chữ, độ đậm và xám dịu đạt WCAG AA trong DevTools.</li>
+<li>Xoá viền lồng bên trong để chỉ giữ một khung ngoài, tách nhóm bằng khoảng trống phía trên mỗi nhóm và tối đa một đường kẻ mảnh.</li>
+</ol>
+<pre><code class="language-html">&lt;style&gt;
+.card .title { font-size: ___; font-weight: ___; color: #1d2320; }
+.card .body  { font-size: ___; font-weight: ___; color: #1d2320; }
+.card .meta  { font-size: ___; font-weight: ___; color: ___; }
+.card .group { padding-top: ___; border-top: ___; }
+.card button { min-height: ___; padding: 0 16px; }
+.card .btn-primary   { background: #0f6e56; color: #fff; border: 1px solid #0f6e56; font-weight: ___; }
+.card .btn-secondary { background: ___; color: #1d2320; border: ___; font-weight: ___; }
+.card .btn-quiet     { background: ___; color: ___; border: 0; font-weight: ___; }
+&lt;/style&gt;
+&lt;section class="card"&gt;
+  &lt;h2 class="title"&gt;Nâng cấp gói Pro&lt;/h2&gt;
+  &lt;p class="body"&gt;Mở toàn bộ bài thực hành tương tác và góp ý dự án trong 12 tháng.&lt;/p&gt;
+  &lt;div class="group"&gt;&lt;p class="meta"&gt;Gia hạn ngày 25/12/2027, huỷ bất cứ lúc nào.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="actions"&gt;
+    &lt;button type="button" class="btn-primary"&gt;Xác nhận nâng cấp&lt;/button&gt;
+    &lt;button type="button" class="btn-secondary"&gt;So sánh gói&lt;/button&gt;
+    &lt;button type="button" class="btn-quiet"&gt;Huỷ&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+<pre><code class="language-js">(() =&gt; {
+  // Thay .card, h2/h3 va .body bang selector tren man hinh cua ban (chon dung chu than, tranh eyebrow/meta)
+  const r = document.querySelector('.card');
+  const titleEl = r?.querySelector('h2, h3');
+  const bodyEl = r?.querySelector('.body');
+  if (!r || !titleEl || !bodyEl) return console.warn('Hay doi selector cho khop the, tieu de va doan chu than cua ban.');
+  const h = parseFloat(getComputedStyle(titleEl).fontSize);
+  const p = parseFloat(getComputedStyle(bodyEl).fontSize);
+  const btns = [...r.querySelectorAll('button, a.btn')].map((b) =&gt; Math.round(b.getBoundingClientRect().height));
+  console.log({ titleToBody: +(h / p).toFixed(2), buttonHeightsPx: btns, noOverflow: document.documentElement.scrollWidth &lt;= innerWidth });
+})();</code></pre>
+<p><strong>Đạt khi:</strong> Console in <code>titleToBody</code> từ <code>1.5</code> trở lên, mọi nút trong <code>buttonHeightsPx</code> từ <code>44</code> trở lên và <code>noOverflow</code> là <code>true</code> ở <code>390px</code>. Trong DevTools, tương phản chữ phụ tối thiểu 4,5:1, còn một nút đặc, hết viền lồng. Khi làm mờ <code>5px</code>, ảnh sau chỉ nổi một điểm neo và một nút chính.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi nheo mắt nhìn thẻ, mắt bạn bị kéo về mấy chỗ cùng lúc? Bậc chữ nào đang nói to ngang bậc ngay trên nó? Nút nào là lý do chính người dùng mở thẻ này, và khung viền bên trong có giúp đọc nhanh hơn không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hãy hạ độ nổi phần phụ trước khi đẩy tiêu đề lên và kiểm tra chuẩn WCAG AA trong DevTools. Tiếp theo, xếp ba nút đáy thẻ thành ba mức nhấn khác nhau nhưng vẫn giữ vùng bấm dễ chạm. Cuối cùng, xem khung viền nào bên trong là thừa để thay bằng khoảng trắng tách nhóm.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bật phép thử nheo mắt bằng <code>filter: blur(5px)</code>. Đặt <code>.title</code>: <code>font-size: 24px</code>, <code>font-weight: 700</code>. Đặt <code>.body</code>: <code>font-size: 16px</code>, <code>font-weight: 400</code>. Đặt <code>.meta</code>: <code>font-size: 14px</code>, <code>font-weight: 400</code> và <code>color: #59625d</code> (tương phản 6,31:1 trên nền trắng).</p><p>Đặt <code>.group</code>: <code>padding-top: 16px</code> (tới <code>24px</code>), <code>border-top: 1px solid #dcdcd3</code>. Đặt <code>button</code>: <code>min-height: 44px</code>, <code>.btn-primary</code>: <code>font-weight: 700</code>. Với <code>.btn-secondary</code>, đặt <code>background: #fff</code>, <code>border: 1px solid #dcdcd3</code>, <code>font-weight: 400</code>. Với <code>.btn-quiet</code>, đặt <code>background: transparent</code>, <code>color: #59625d</code>, <code>font-weight: 400</code>.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><p>Lưu mã dưới thành tệp <code>.html</code> rồi mở trên trình duyệt. Cả ba nút đều phản hồi khi bấm:</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="vi"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;title&gt;Thẻ gói Pro&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box} body{margin:0;padding:16px;background:#f6f6f2;font:16px/1.5 system-ui,sans-serif;color:#1d2320}
+.card{max-width:480px;margin:0 auto;background:#fff;border:1px solid #dcdcd3;border-radius:12px;padding:24px}
+.card .title{margin:0 0 8px;font-size:24px;font-weight:700;line-height:1.25}
+.card .body{margin:0 0 16px;font-size:16px;font-weight:400}
+.card .meta{margin:0;font-size:14px;font-weight:400;color:#59625d}
+.card .group{padding-top:16px;border-top:1px solid #dcdcd3;margin-top:16px}
+.card .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.card button{min-height:44px;padding:0 16px;border-radius:8px;font-size:16px;cursor:pointer}
+.card .btn-primary{background:#0f6e56;color:#fff;border:1px solid #0f6e56;font-weight:700}
+.card .btn-secondary{background:#fff;color:#1d2320;border:1px solid #dcdcd3;font-weight:400}
+.card .btn-quiet{background:transparent;color:#59625d;border:0;font-weight:400}
+.card .status{margin-top:12px}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;section class="card"&gt;
+  &lt;h2 class="title"&gt;Nâng cấp lên gói Pro&lt;/h2&gt;
+  &lt;p class="body"&gt;Mở toàn bộ bài thực hành tương tác và góp ý dự án cùng mentor trong 12 tháng.&lt;/p&gt;
+  &lt;div class="group"&gt;&lt;p class="meta"&gt;1.190.000 đ mỗi năm. Gia hạn ngày 25/12/2027, huỷ bất cứ lúc nào.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="actions"&gt;
+    &lt;button type="button" class="btn-primary" id="b1"&gt;Xác nhận nâng cấp&lt;/button&gt;
+    &lt;button type="button" class="btn-secondary" id="b2"&gt;So sánh gói&lt;/button&gt;
+    &lt;button type="button" class="btn-quiet" id="b3"&gt;Huỷ&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class="meta status" id="st" aria-live="polite"&gt;&lt;/p&gt;
+&lt;/section&gt;
+&lt;script&gt;
+const st = document.getElementById('st');
+document.getElementById('b1').addEventListener('click', () =&gt; { st.textContent = 'Đã xác nhận nâng cấp gói Pro.'; });
+document.getElementById('b2').addEventListener('click', () =&gt; { st.textContent = 'Gói Pro mở thêm toàn bộ bài thực hành và góp ý dự án.'; });
+document.getElementById('b3').addEventListener('click', () =&gt; { st.textContent = 'Đã huỷ, gói hiện tại của bạn vẫn giữ nguyên.'; });
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre>
+<p>Mẫu này đạt tỉ lệ tiêu đề/thân 1,5 lần và tương phản chữ phụ 6,31:1. Cả ba nút đều cao <code>44px</code>, chỉ có một khung ngoài và một nút đặc.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> trong tệp <code>.html</code> của bài làm mẫu ở trên, đổi <code>.card .btn-secondary</code> sang <code>background: #0f6e56</code> và <code>color: #fff</code> (giống màu <code>.card .btn-primary</code>), rồi thêm <code>filter: blur(5px)</code> lên thẻ <code>.card</code> trong DevTools. Dưới lớp mờ, hàng đáy thành hai mảng đậm tranh nhau làm mất điểm chốt. Xem xong trả lại <code>background: #fff</code> và <code>color: #1d2320</code>.</p>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Độ tương phản WCAG 2.2 trên nền sáng và tối:</p>
+<div class="out">Nền sáng | Chữ chính        | #1d2320 trên #ffffff | 15,99:1 | đạt AAA và AA
+Nền sáng | Chữ phụ (dịu AA) | #59625d trên #ffffff |  6,31:1 | đạt AA
+Nền sáng | Chữ mờ (sát mốc) | #6b746f trên #ffffff |  4,82:1 | đạt AA
+Nền sáng | Quá mờ           | #9aa39e trên #ffffff |  2,59:1 | chưa đạt AA
+Nền tối  | Chữ chính        | #e9ecea trên #1c2225 | 13,53:1 | đạt AAA và AA
+Nền tối  | Chữ phụ (dịu AA) | #a5afa9 trên #1c2225 |  7,13:1 | đạt AAA và AA
+Nền tối  | Quá mờ           | #606b6f trên #1c2225 |  2,94:1 | chưa đạt AA</div>
+<p>Thông số thẻ trước và sau khi sửa:</p>
+<div class="out">Trước khi sửa (phẳng và rối)
+  Cỡ tiêu đề / chữ thân: 18px / 16px, gấp 1,13 lần (chênh độ đậm: 100)
+  Chữ chính / chữ phụ:   15,99:1 và 15,99:1 (chênh 0,00, chữ phụ đạt AA)
+  Số nút chính:          3 | Số khung viền: 4
+Sau khi sửa (rõ bậc)
+  Cỡ tiêu đề / chữ thân: 24px / 16px, gấp 1,50 lần (chênh độ đậm: 300)
+  Chữ chính / chữ phụ:   15,99:1 và 6,31:1 (chênh 9,68, chữ phụ đạt AA)
+  Số nút chính:          1 | Số khung viền: 1</div>
+</details>
+
+<h3>Đi làm: câu hỏi review và phỏng vấn</h3>
+<p><strong>1. "PM muốn cả Xuất CSV và Tạo báo cáo đều là nút chính tô đặc. Bạn nói sao?"</strong><br>
+Hai nút đặc cạnh nhau chia đôi sự chú ý. Giữ nút cốt lõi tô đặc và đặt nút kia dạng viền bên cạnh. Câu tiếng Anh dùng khi họp: <em>"If we style both buttons as primary, neither stands out. Let us keep Create Report solid as the main flow and make Export CSV a secondary outline button so both stay easy to spot without competing."</em></p>
+<p><strong>2. "Vì sao bạn làm nhạt nhãn phụ thay vì phóng to tiêu đề?"</strong><br>
+Tiêu đề quá lớn tốn chỗ dọc, dễ gãy dòng ở <code>390px</code> và kéo chữ quanh đó phình theo. Hạ độ nổi nhãn phụ giúp tách bậc gọn, miễn tương phản đạt từ 4,5:1 theo WCAG 1.4.3 AA.</p>
+<p><strong>3. "Bạn kiểm phân cấp thế nào trước khi merge một PR giao diện?"</strong><br>
+Dùng các mốc đo được: làm mờ <code>5px</code> để chắc chỉ một điểm neo và một CTA nổi lên, tỉ lệ tiêu đề/thân ít nhất 1,5 lần, tương phản chữ phụ tối thiểu 4,5:1 ở nền sáng lẫn tối và hết khung lồng.</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">visual hierarchy</span><span class="v">phân cấp thị giác: xếp bậc để mắt thấy đúng thứ tự chính, phụ, thứ yếu.</span></div>
+  <div class="kv"><span class="k">composition</span><span class="v">bố cục: sắp các phần chung một khung bằng căn lề, khoảng trắng và gom nhóm.</span></div>
+  <div class="kv"><span class="k">focal point</span><span class="v">điểm hút mắt: điểm neo chủ đạo kéo ánh nhìn đầu tiên.</span></div>
+  <div class="kv"><span class="k">visual weight</span><span class="v">trọng lượng thị giác: độ hút mắt từ cỡ chữ, độ đậm, tương phản, màu nền và khoảng trống.</span></div>
+  <div class="kv"><span class="k">primary action (CTA)</span><span class="v">hành động chính: nút tô đặc duy nhất cho tác vụ cốt lõi của màn hình.</span></div>
+  <div class="kv"><span class="k">de-emphasis</span><span class="v">làm dịu phần phụ: giảm độ nổi chữ phụ và viền để phần chính tự nổi.</span></div>
+  <div class="kv"><span class="k">squint test</span><span class="v">phép thử nheo mắt: làm mờ 5px để kiểm chứng chỉ điểm neo và nút chính nổi lên.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Dẫn mắt bằng bước nhảy cỡ chữ ít nhất 1,5 lần, độ đậm cách ít nhất 200, tương phản và vị trí kèm khoảng trắng.</li>
+  <li>Mỗi bước chuyển bậc chỉ chỉnh một hoặc hai đòn bẩy.</li>
+  <li>Hạ độ nổi chữ phụ trước khi tăng chữ chính, giữ tương phản tối thiểu 4,5:1 theo WCAG 1.4.3 AA.</li>
+  <li>Mỗi màn hình tối đa một nút chính tô đặc, vùng bấm cao tối thiểu 44px.</li>
+  <li>Tránh lồng khung trong khung, dùng khoảng trắng hoặc một đường kẻ 1px.</li>
+  <li>Làm mờ 5px trước khi merge để chắc chỉ một điểm neo và một CTA nổi rõ.</li>
+</ul>
+<p><strong>Nguồn:</strong> W3C WCAG 2.2 SC 1.4.3, 1.4.11, 2.5.8 (w3.org) · Material Design 3 Typography &amp; Buttons (m3.material.io) · Apple HIG Layout &amp; Buttons (developer.apple.com) · Nielsen Norman Group Visual Hierarchy (nngroup.com) · MDN Web Docs (developer.mozilla.org) · web.dev Contrast (web.dev).</p>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-3-khoang-cach">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 5.3: Khoảng cách, lưới và gom nhóm</span><span class="lc-sub">Dùng thang 4/8 để khoảng trắng thay cho viền thừa</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-5-icon-anh">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 5.5: Icon, hình ảnh và chuyển động</span><span class="lc-sub">Tiếp theo: bộ icon nhất quán, ảnh ổn định và chuyển động có mục đích</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

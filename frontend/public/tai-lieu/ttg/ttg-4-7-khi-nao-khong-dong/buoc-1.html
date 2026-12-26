@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="chup" content="1120x790">
+<title>Hộp việc hôm nay — Tiệm Sách Cỏ Mây</title>
+<style>
+:root {
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --surface-soft: #f9f8f4;
+  --ink: #1b221f;
+  --muted: #525d58;
+  --line: #dfddd4;
+  --accent: #14634e;
+  --accent-soft: #e3f1ec;
+  --accent-ink: #ffffff;
+  --warn: #a3431e;
+  --warn-soft: #f9eae3;
+  --row-hover: #f3f6f4;
+  --radius-outer: 16px;
+  --radius-inner: 10px;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131716;
+    --surface: #1b211f;
+    --surface-soft: #222927;
+    --ink: #edf1ef;
+    --muted: #a1aca7;
+    --line: #2f3835;
+    --accent: #68cba7;
+    --accent-soft: #18362c;
+    --accent-ink: #0f1b17;
+    --warn: #f0a082;
+    --warn-soft: #3a231b;
+    --row-hover: #212a27;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.5 var(--font);
+  padding: 20px 16px 32px;
+}
+
+.desk {
+  max-width: 1040px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-outer);
+  padding: 24px;
+}
+
+.desk-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.desk-title {
+  margin: 0 0 4px;
+  font-size: clamp(20px, 2.4vw, 24px);
+  line-height: 1.25;
+  font-weight: 680;
+  letter-spacing: -0.015em;
+}
+
+.desk-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  flex: none;
+}
+
+.new-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.desk-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tool-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 14px/1 var(--font);
+  cursor: pointer;
+}
+.tool-btn:hover { border-color: var(--accent); }
+.tool-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tab-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font: 500 14px/1 var(--font);
+  cursor: pointer;
+}
+.tab-btn:hover { border-color: var(--accent); }
+
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 20px;
+  align-items: start;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.task-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-inner);
+  background: var(--surface);
+}
+.task-row:hover { background: var(--row-hover); }
+.task-row.is-selected {
+  border-color: var(--accent);
+  background: var(--row-hover);
+}
+.task-row.is-hidden { display: none; }
+
+.check-wrap {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.check-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1.5px solid var(--muted);
+  background: var(--surface);
+  color: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.check-btn svg { width: 14px; height: 14px; display: block; }
+
+.task-body {
+  min-width: 0;
+  text-align: left;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 4px 2px;
+  cursor: pointer;
+}
+.task-name {
+  display: block;
+  font-weight: 550;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.task-row.is-done .task-name {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.task-sub {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.open-btn {
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--accent);
+  font: 600 13px/1 var(--font);
+  cursor: pointer;
+}
+.open-btn:hover { background: var(--accent-soft); }
+
+.detail-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-inner);
+  background: var(--surface-soft);
+  padding: 18px;
+}
+.detail-kicker {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+.detail-title {
+  margin: 0 0 12px;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 650;
+}
+.detail-note {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.detail-facts {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.detail-facts strong { color: var(--ink); font-weight: 600; }
+.detail-actions {
+  display: flex;
+  gap: 8px;
+}
+.primary-btn {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 600 14px/1 var(--font);
+  cursor: pointer;
+}
+.ghost-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 14px/1 var(--font);
+  cursor: pointer;
+}
+
+.filmstrip {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.filmstrip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.filmstrip-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.filmstrip-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.lane {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  padding: 8px 10px;
+}
+.lane-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+.lane svg {
+  width: 100%;
+  height: 48px;
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .board { grid-template-columns: 1fr; }
+  .filmstrip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  body { padding: 12px 10px 24px; }
+  .desk { padding: 16px; }
+  .filmstrip-grid { grid-template-columns: 1fr; }
+}
+
+/* Existing over-animated styles handed over before cleanup */
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.65); opacity: 0.35; }
+}
+@keyframes bob-tag {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.live-dot {
+  animation: pulse-ring 1.6s ease-in-out infinite;
+}
+.new-tag {
+  animation: bob-tag 2.2s ease-in-out infinite;
+}
+.task-row {
+  transition: transform 360ms ease, box-shadow 360ms ease, background-color 360ms ease;
+}
+.task-row:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(20, 26, 24, 0.09);
+}
+.check-btn {
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 420ms ease, border-color 420ms ease;
+}
+.check-btn[aria-checked="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  transform: rotate(180deg) scale(1.12);
+}
+.tab-btn {
+  transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 380ms ease, color 380ms ease;
+}
+.tab-btn[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  transform: translateY(-3px);
+}
+.detail-panel {
+  opacity: 0;
+  transform: translateX(96px) scale(0.88);
+  transition: transform 640ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 640ms ease;
+}
+.detail-panel.is-open {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* Comparison mode restores the original noisy styles on demand */
+.desk.is-before .live-dot { animation: pulse-ring 1.6s ease-in-out infinite; }
+.desk.is-before .new-tag { animation: bob-tag 2.2s ease-in-out infinite; }
+.desk.is-before .task-row { transition: transform 360ms ease, box-shadow 360ms ease, background-color 360ms ease; }
+.desk.is-before .task-row:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(20, 26, 24, 0.09); }
+.desk.is-before .check-btn { transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 420ms ease, border-color 420ms ease; }
+.desk.is-before .check-btn[aria-checked="true"] { transform: rotate(180deg) scale(1.12); }
+.desk.is-before .tab-btn { transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 380ms ease, color 380ms ease; }
+.desk.is-before .tab-btn[aria-selected="true"] { transform: translateY(-3px); }
+.desk.is-before .detail-panel { opacity: 0; transform: translateX(96px) scale(0.88); transition: transform 640ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 640ms ease; }
+.desk.is-before .detail-panel.is-open { opacity: 1; transform: translateX(0) scale(1); }
+
+/* Your code starts here */
+
+/* Step 1: Stop decorative loops and hover jumps */
+.live-dot,
+.new-tag {
+  animation: none; /* ambient badges should never compete with reading */
+}
+
+.task-row:hover {
+  transform: none; /* keep the list steady while scanning */
+  box-shadow: none;
+}
+</style>
+</head>
+<body>
+<main class="desk" id="desk">
+  <header class="desk-head">
+    <div>
+      <h1 class="desk-title">Hộp việc hôm nay</h1>
+      <div class="desk-meta">
+        <span>Tiệm Sách Cỏ Mây</span>
+        <span aria-hidden="true">·</span>
+        <span id="progress-text">2 trên 5 việc xong (40%)</span>
+        <span class="status-pill"><span class="live-dot" id="live-dot" aria-hidden="true"></span>Đang nhận đơn</span>
+        <span class="new-tag" id="new-tag">3 việc chờ</span>
+      </div>
+    </div>
+    <div class="desk-tools">
+      <button class="tool-btn" type="button" id="btn-replay">Chạy lại</button>
+      <button class="tool-btn" type="button" id="btn-compare" aria-pressed="false">So bản cũ</button>
+      <button class="tool-btn" type="button" id="btn-reduce" aria-pressed="false">Giảm động</button>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Lọc công việc">
+    <button class="tab-btn" type="button" role="tab" data-filter="all" aria-selected="true">Tất cả (5)</button>
+    <button class="tab-btn" type="button" role="tab" data-filter="todo" aria-selected="false">Chờ xử lý (3)</button>
+    <button class="tab-btn" type="button" role="tab" data-filter="done" aria-selected="false">Đã xong (2)</button>
+  </div>
+
+  <section class="board">
+    <ul class="task-list" id="task-list">
+      <li class="task-row is-selected" data-id="0" data-done="false">
+        <span class="check-wrap"><button class="check-btn" type="button" role="checkbox" aria-checked="false" aria-label="Đánh dấu xong đơn 418"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button></span>
+        <button class="task-body" type="button"><span class="task-name">Xác nhận đơn đặt trước cuốn "Gió mùa qua phố cũ"</span><span class="task-sub">Đơn #418 · Hẹn giao 14:00</span></button>
+        <button class="open-btn" type="button">Xem</button>
+      </li>
+      <li class="task-row" data-id="1" data-done="false">
+        <span class="check-wrap"><button class="check-btn" type="button" role="checkbox" aria-checked="false" aria-label="Đánh dấu xong biên nhận Minh Khuê"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button></span>
+        <button class="task-body" type="button"><span class="task-name">Gửi biên nhận cho chị Minh Khuê (3 cuốn)</span><span class="task-sub">Đơn #415 · Đã chuyển khoản</span></button>
+        <button class="open-btn" type="button">Xem</button>
+      </li>
+      <li class="task-row" data-id="2" data-done="false">
+        <span class="check-wrap"><button class="check-btn" type="button" role="checkbox" aria-checked="false" aria-label="Đánh dấu xong kiểm kho bản in lần hai"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button></span>
+        <button class="task-body" type="button"><span class="task-name">Kiểm lại số lượng bản in lần hai ở kệ văn học</span><span class="task-sub">Kho nội bộ · Trước 17:00</span></button>
+        <button class="open-btn" type="button">Xem</button>
+      </li>
+      <li class="task-row is-done" data-id="3" data-done="true">
+        <span class="check-wrap"><button class="check-btn" type="button" role="checkbox" aria-checked="true" aria-label="Đánh dấu xong tin nhắn bọc sách"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button></span>
+        <button class="task-body" type="button"><span class="task-name">Trả lời tin nhắn hỏi phí bọc sách giấy kraft</span><span class="task-sub">Khách mới · 09:20</span></button>
+        <button class="open-btn" type="button">Xem</button>
+      </li>
+      <li class="task-row is-done" data-id="4" data-done="true">
+        <span class="check-wrap"><button class="check-btn" type="button" role="checkbox" aria-checked="true" aria-label="Đánh dấu xong cập nhật giờ mở cửa"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button></span>
+        <button class="task-body" type="button"><span class="task-name">Cập nhật giờ mở cửa ngày thứ Bảy trên bảng tin</span><span class="task-sub">Thông báo · 08:45</span></button>
+        <button class="open-btn" type="button">Xem</button>
+      </li>
+    </ul>
+
+    <aside class="detail-panel is-open" id="detail-panel" aria-live="polite">
+      <p class="detail-kicker" id="detail-kicker">Đơn #418 · Chờ xử lý</p>
+      <h2 class="detail-title" id="detail-title">Xác nhận đơn đặt trước cuốn "Gió mùa qua phố cũ"</h2>
+      <p class="detail-note" id="detail-note">Khách nhờ gói bằng giấy nâu, kẹp thêm tấm thiệp nhỏ ghi lời chúc sinh nhật.</p>
+      <ul class="detail-facts" id="detail-facts">
+        <li><strong>Người nhận:</strong> Trần Gia Huy</li>
+        <li><strong>Khung giờ:</strong> 14:00 đến 15:30 hôm nay</li>
+        <li><strong>Ghi chú:</strong> Đã cọc trước tại quầy</li>
+      </ul>
+      <div class="detail-actions">
+        <button class="primary-btn" type="button" id="detail-toggle-done">Đánh dấu xong</button>
+        <button class="ghost-btn" type="button" id="detail-reopen">Mở lại khung</button>
+      </div>
+    </aside>
+  </section>
+
+  <section class="filmstrip" id="filmstrip" aria-label="Dải khung hình chuyển động">
+    <div class="filmstrip-head">
+      <h2 class="filmstrip-title">Dải khung hình chuyển động</h2>
+    </div>
+    <div class="filmstrip-grid" id="filmstrip-grid"></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const ITEMS = [
+    { kicker: 'Đơn #418', title: 'Xác nhận đơn đặt trước cuốn "Gió mùa qua phố cũ"', note: 'Khách nhờ gói bằng giấy nâu, kẹp thêm tấm thiệp nhỏ ghi lời chúc sinh nhật.', person: 'Trần Gia Huy', window: '14:00 đến 15:30 hôm nay', pay: 'Đã cọc trước tại quầy' },
+    { kicker: 'Đơn #415', title: 'Gửi biên nhận cho chị Minh Khuê (3 cuốn)', note: 'Gửi bản PDF biên nhận qua thư điện tử và ghi rõ mã đơn trên phong bì.', person: 'Lê Minh Khuê', window: 'Trước 16:00 hôm nay', pay: 'Đã chuyển khoản đủ' },
+    { kicker: 'Kho nội bộ', title: 'Kiểm lại số lượng bản in lần hai ở kệ văn học', note: 'Đếm lại kệ B2 và B3, ghi số cuốn còn nguyên bọc để đặt in thêm nếu dưới 10 cuốn.', person: 'Phạm Quốc Khánh', window: 'Trước 17:00 hôm nay', pay: 'Việc nội bộ' },
+    { kicker: 'Khách mới', title: 'Trả lời tin nhắn hỏi phí bọc sách giấy kraft', note: 'Tiệm bọc miễn phí với đơn từ hai cuốn trở lên, khách đã nhận trả lời lúc 09:20.', person: 'Nguyễn Thảo Vy', window: 'Đã phản hồi', pay: 'Chưa phát sinh đơn' },
+    { kicker: 'Thông báo', title: 'Cập nhật giờ mở cửa ngày thứ Bảy trên bảng tin', note: 'Thứ Bảy tuần này tiệm mở từ 08:30 đến 21:00 để chuẩn bị buổi trò chuyện sách.', person: 'Nhóm trực quầy', window: 'Đã đăng 08:45', pay: 'Việc nội bộ' }
+  ];
+
+  const desk = document.getElementById('desk');
+  const list = document.getElementById('task-list');
+  const panel = document.getElementById('detail-panel');
+  const progressText = document.getElementById('progress-text');
+  const newTag = document.getElementById('new-tag');
+  const stripGrid = document.getElementById('filmstrip-grid');
+  let selectedId = 0;
+  let currentFilter = 'all';
+  let timers = [];
+  let panelTimer = null;
+
+  function parseMs(val) {
+    const first = String(val || '0s').split(',')[0].trim();
+    if (first.endsWith('ms')) return parseFloat(first) || 0;
+    if (first.endsWith('s')) return (parseFloat(first) || 0) * 1000;
+    return 0;
+  }
+
+  function clearTimers() {
+    timers.forEach((id) => clearTimeout(id));
+    timers = [];
+    clearTimeout(panelTimer);
+    panelTimer = null;
+  }
+  window.stopDemo = clearTimers;
+
+  function syncCounts() {
+    const rows = [...list.querySelectorAll('.task-row')];
+    const doneCount = rows.filter((r) => r.dataset.done === 'true').length;
+    const todoCount = rows.length - doneCount;
+    const pct = Math.round((doneCount / rows.length) * 100);
+    progressText.textContent = `${doneCount} trên ${rows.length} việc xong (${pct}%)`;
+    newTag.textContent = `${todoCount} việc chờ`;
+    const tabAll = document.querySelector('[data-filter="all"]');
+    const tabTodo = document.querySelector('[data-filter="todo"]');
+    const tabDone = document.querySelector('[data-filter="done"]');
+    if (tabAll) tabAll.textContent = `Tất cả (${rows.length})`;
+    if (tabTodo) tabTodo.textContent = `Chờ xử lý (${todoCount})`;
+    if (tabDone) tabDone.textContent = `Đã xong (${doneCount})`;
+    rows.forEach((r) => {
+      const done = r.dataset.done === 'true';
+      const hide = (currentFilter === 'todo' && done) || (currentFilter === 'done' && !done);
+      r.classList.toggle('is-hidden', hide);
+    });
+  }
+
+  function renderDetail(id, animate) {
+    selectedId = id;
+    const row = list.querySelector(`.task-row[data-id="${id}"]`);
+    const item = ITEMS[id];
+    const done = row && row.dataset.done === 'true';
+    list.querySelectorAll('.task-row').forEach((r) => r.classList.toggle('is-selected', Number(r.dataset.id) === id));
+    const fill = () => {
+      document.getElementById('detail-kicker').textContent = `${item.kicker} · ${done ? 'Đã xong' : 'Chờ xử lý'}`;
+      document.getElementById('detail-title').textContent = item.title;
+      document.getElementById('detail-note').textContent = item.note;
+      document.getElementById('detail-facts').innerHTML =
+        `<li><strong>Người nhận:</strong> ${item.person}</li>` +
+        `<li><strong>Khung giờ:</strong> ${item.window}</li>` +
+        `<li><strong>Ghi chú:</strong> ${item.pay}</li>`;
+      document.getElementById('detail-toggle-done').textContent = done ? 'Mở lại việc này' : 'Đánh dấu xong';
+    };
+    const allow = typeof window.canRunMotion === 'function' ? window.canRunMotion() : true;
+    clearTimeout(panelTimer);
+    if (!animate || !allow) {
+      panel.style.transition = '';
+      fill();
+      panel.classList.add('is-open');
+      return;
+    }
+    panel.style.transition = 'none';
+    panel.classList.remove('is-open');
+    fill();
+    void panel.offsetWidth;
+    panel.style.transition = '';
+    void panel.offsetWidth;
+    panelTimer = setTimeout(() => panel.classList.add('is-open'), 20);
+  }
+
+  function toggleDone(id) {
+    const row = list.querySelector(`.task-row[data-id="${id}"]`);
+    if (!row) return;
+    const next = row.dataset.done !== 'true';
+    row.dataset.done = String(next);
+    row.classList.toggle('is-done', next);
+    const cb = row.querySelector('.check-btn');
+    if (cb) cb.setAttribute('aria-checked', String(next));
+    syncCounts();
+    if (selectedId === id) renderDetail(id, false);
+  }
+
+  function readReducedMediaRules() {
+    let css = '';
+    let hasPanelCalm = false;
+    let hasFastControls = false;
+    for (const sheet of document.styleSheets) {
+      let rules;
+      try { rules = sheet.cssRules; } catch { continue; }
+      for (const r of rules) {
+        if (r.type === CSSRule.MEDIA_RULE && /prefers-reduced-motion\s*:\s*reduce/i.test(r.conditionText)) {
+          for (const inner of r.cssRules) {
+            const sel = inner.selectorText || '';
+            const body = inner.style.cssText || '';
+            const scoped = sel.split(',').map((s) => `.desk.is-reduced ${s.trim()}`).join(', ');
+            css += `${scoped} { ${body} }\n`;
+            if (/\.detail-panel/.test(sel) && /transform\s*:\s*none/i.test(body)) hasPanelCalm = true;
+            if (/check-btn|tab-btn|task-row|\*/.test(sel) && parseMs(inner.style.transitionDuration) <= 10) hasFastControls = true;
+          }
+        }
+      }
+    }
+    return { css, ok: hasPanelCalm && hasFastControls };
+  }
+
+  function syncReducedPreview(on) {
+    let tag = document.getElementById('reduce-preview-style');
+    if (!tag) {
+      tag = document.createElement('style');
+      tag.id = 'reduce-preview-style';
+      document.head.appendChild(tag);
+    }
+    const info = readReducedMediaRules();
+    tag.textContent = on ? info.css : '';
+    desk.classList.toggle('is-reduced', on);
+  }
+
+  function drawFilmstrip() {
+    const before = desk.classList.contains('is-before');
+    const dotAnim = getComputedStyle(document.getElementById('live-dot')).animationName;
+    const tagAnim = getComputedStyle(document.getElementById('new-tag')).animationName;
+    const lane1Calm = dotAnim === 'none' && tagAnim === 'none';
+
+    const cb = list.querySelector('.check-btn[aria-checked="true"]') || list.querySelector('.check-btn');
+    const cbDur = parseMs(getComputedStyle(cb).transitionDuration);
+    const cbTrans = getComputedStyle(cb).transform;
+    const lane2Calm = cbDur <= 120 && cbTrans === 'none';
+
+    const wasReduced = desk.classList.contains('is-reduced');
+    if (wasReduced) desk.classList.remove('is-reduced');
+    const prevOpen = panel.classList.contains('is-open');
+    const pDur = parseMs(getComputedStyle(panel).transitionDuration);
+    const prevTrans = panel.style.transition;
+    panel.style.transition = 'none';
+    panel.classList.remove('is-open');
+    void panel.offsetWidth;
+    const ps = getComputedStyle(panel);
+    const mat = new DOMMatrixReadOnly(ps.transform === 'none' ? undefined : ps.transform);
+    let tx = mat.m41;
+    let ty = mat.m42;
+    if (ps.translate && ps.translate !== 'none') {
+      const parts = ps.translate.split(/\s+/);
+      tx += parseFloat(parts[0]) || 0;
+      ty += parseFloat(parts[1]) || 0;
+    }
+    let sx = Math.hypot(mat.a, mat.b);
+    let sy = Math.hypot(mat.c, mat.d);
+    if (ps.scale && ps.scale !== 'none') {
+      const sp = ps.scale.split(/\s+/);
+      const s1 = parseFloat(sp[0]) || 1;
+      const s2 = sp[1] !== undefined ? (parseFloat(sp[1]) || 1) : s1;
+      sx *= s1;
+      sy *= s2;
+    }
+    const pTx = Math.hypot(tx, ty);
+    const pScaleOk = Math.abs(sx - 1) < 0.02 && Math.abs(sy - 1) < 0.02;
+    if (prevOpen) panel.classList.add('is-open');
+    void panel.offsetWidth;
+    panel.style.transition = prevTrans;
+    if (wasReduced) desk.classList.add('is-reduced');
+    const lane3Calm = pTx > 0 && pTx <= 24 && pScaleOk && pDur <= 280;
+
+    const redInfo = readReducedMediaRules();
+    const lane4Calm = !before && redInfo.ok;
+
+    const userScript = (document.getElementById('bai-lam') || {}).textContent || '';
+    const lane5Calm = !before && typeof window.canRunMotion === 'function' && /visibilitychange/.test(userScript) && /pagehide/.test(userScript);
+
+    const accent = 'var(--accent)';
+    const warn = 'var(--warn)';
+    const line = 'var(--line)';
+
+    const svg1 = lane1Calm
+      ? `<svg viewBox="0 0 180 48" aria-hidden="true"><line x1="18" y1="24" x2="162" y2="24" stroke="${line}" stroke-dasharray="3 4"/><circle cx="90" cy="24" r="9" fill="${accent}"/></svg>`
+      : `<svg viewBox="0 0 180 48" aria-hidden="true"><path d="M26 30 Q58 8 90 26 T154 22" fill="none" stroke="${warn}" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="30" cy="28" r="7" fill="${warn}" opacity="0.18"/><circle cx="60" cy="18" r="8.5" fill="${warn}" opacity="0.34"/><circle cx="90" cy="26" r="10.5" fill="${warn}" opacity="0.55"/><circle cx="122" cy="16" r="8.5" fill="${warn}" opacity="0.76"/><circle cx="152" cy="22" r="7" fill="${warn}"/><path d="M148 16 L156 22 L148 28" fill="none" stroke="${warn}" stroke-width="1.6"/></svg>`;
+
+    const svg2 = lane2Calm
+      ? `<svg viewBox="0 0 180 48" aria-hidden="true"><rect x="66" y="13" width="22" height="22" rx="5" fill="${accent}" opacity="0.22"/><rect x="82" y="13" width="22" height="22" rx="5" fill="${accent}"/><path d="M90 24 L95 29 L101 20" fill="none" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round"/><path d="M52 24 H62 M59 20 L63 24 L59 28" fill="none" stroke="${accent}" stroke-width="1.5"/></svg>`
+      : `<svg viewBox="0 0 180 48" aria-hidden="true"><path d="M22 30 Q86 6 154 24" fill="none" stroke="${warn}" stroke-width="1.5"/><path d="M148 19 L156 24 L149 30" fill="none" stroke="${warn}" stroke-width="1.5"/><rect x="20" y="18" width="18" height="18" rx="4" fill="${warn}" opacity="0.16" transform="rotate(15 29 27)"/><rect x="52" y="12" width="19" height="19" rx="4" fill="${warn}" opacity="0.34" transform="rotate(60 61 21)"/><rect x="86" y="10" width="20" height="20" rx="4" fill="${warn}" opacity="0.56" transform="rotate(110 96 20)"/><rect x="118" y="13" width="21" height="21" rx="4" fill="${warn}" opacity="0.78" transform="rotate(150 128 23)"/><rect x="144" y="15" width="20" height="20" rx="4" fill="${warn}" transform="rotate(180 154 25)"/></svg>`;
+
+    const svg3 = lane3Calm
+      ? `<svg viewBox="0 0 180 48" aria-hidden="true"><line x1="138" y1="6" x2="138" y2="42" stroke="${line}" stroke-width="1.5"/><rect x="92" y="11" width="26" height="26" rx="5" fill="${accent}" opacity="0.14"/><rect x="100" y="11" width="26" height="26" rx="5" fill="${accent}" opacity="0.28"/><rect x="106" y="11" width="26" height="26" rx="5" fill="${accent}" opacity="0.48"/><rect x="110" y="11" width="26" height="26" rx="5" fill="${accent}" opacity="0.72"/><rect x="112" y="11" width="26" height="26" rx="5" fill="${accent}"/><path d="M56 24 H86 M81 19 L87 24 L81 29" fill="none" stroke="${accent}" stroke-width="1.6"/></svg>`
+      : `<svg viewBox="0 0 180 48" aria-hidden="true"><line x1="136" y1="6" x2="136" y2="42" stroke="${line}" stroke-width="1.5"/><rect x="14" y="15" width="18" height="18" rx="4" fill="${warn}" opacity="0.14"/><rect x="44" y="13" width="21" height="21" rx="4" fill="${warn}" opacity="0.30"/><rect x="78" y="11" width="24" height="24" rx="5" fill="${warn}" opacity="0.52"/><rect x="114" y="10" width="26" height="26" rx="5" fill="${warn}" opacity="0.76"/><rect x="140" y="11" width="26" height="26" rx="5" fill="${warn}"/><path d="M18 39 H156 M150 35 L157 39 L150 43" fill="none" stroke="${warn}" stroke-width="1.5"/></svg>`;
+
+    const svg4 = lane4Calm
+      ? `<svg viewBox="0 0 180 48" aria-hidden="true"><rect x="77" y="11" width="26" height="26" rx="5" fill="${accent}" opacity="0.22"/><rect x="77" y="11" width="26" height="26" rx="5" fill="${accent}" opacity="0.55"/><rect x="77" y="11" width="26" height="26" rx="5" fill="${accent}"/><line x1="24" y1="24" x2="64" y2="24" stroke="${line}" stroke-dasharray="3 3"/><line x1="116" y1="24" x2="156" y2="24" stroke="${line}" stroke-dasharray="3 3"/></svg>`
+      : `<svg viewBox="0 0 180 48" aria-hidden="true"><rect x="20" y="12" width="22" height="22" rx="4" fill="${warn}" opacity="0.18"/><rect x="52" y="12" width="22" height="22" rx="4" fill="${warn}" opacity="0.38"/><rect x="86" y="12" width="22" height="22" rx="4" fill="${warn}" opacity="0.62"/><rect x="120" y="12" width="22" height="22" rx="4" fill="${warn}"/><path d="M24 40 H150 M144 36 L151 40 L144 44" fill="none" stroke="${warn}" stroke-width="1.5"/></svg>`;
+
+    const svg5 = lane5Calm
+      ? `<svg viewBox="0 0 180 48" aria-hidden="true"><line x1="20" y1="24" x2="72" y2="24" stroke="${accent}" stroke-width="2"/><rect x="76" y="13" width="6" height="22" rx="2" fill="${accent}"/><rect x="88" y="13" width="6" height="22" rx="2" fill="${accent}"/><line x1="102" y1="24" x2="160" y2="24" stroke="${line}" stroke-dasharray="3 4"/></svg>`
+      : `<svg viewBox="0 0 180 48" aria-hidden="true"><path d="M18 24 C34 8, 50 40, 66 24 C82 8, 98 40, 114 24 C130 8, 146 40, 162 24" fill="none" stroke="${warn}" stroke-width="1.8" stroke-dasharray="4 3"/><circle cx="34" cy="18" r="4" fill="${warn}" opacity="0.25"/><circle cx="66" cy="24" r="4" fill="${warn}" opacity="0.45"/><circle cx="98" cy="30" r="4" fill="${warn}" opacity="0.7"/><circle cx="130" cy="18" r="4" fill="${warn}"/><path d="M156 19 L164 24 L156 29" fill="none" stroke="${warn}" stroke-width="1.6"/></svg>`;
+
+    stripGrid.innerHTML = [
+      ['Nhãn góc trên', svg1],
+      ['Ô đánh dấu', svg2],
+      ['Khung chi tiết', svg3],
+      ['Khi giảm động', svg4],
+      ['Lớp chạy tự động', svg5]
+    ].map(([name, svg]) => `<div class="lane"><p class="lane-name">${name}</p>${svg}</div>`).join('');
+  }
+
+  list.addEventListener('click', (e) => {
+    const row = e.target.closest('.task-row');
+    if (!row) return;
+    const id = Number(row.dataset.id);
+    if (e.target.closest('.check-btn')) {
+      toggleDone(id);
+      return;
+    }
+    renderDetail(id, true);
+  });
+
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentFilter = btn.dataset.filter;
+      document.querySelectorAll('.tab-btn').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      syncCounts();
+    });
+  });
+
+  document.getElementById('detail-toggle-done').addEventListener('click', () => toggleDone(selectedId));
+  document.getElementById('detail-reopen').addEventListener('click', () => renderDetail(selectedId, true));
+
+  document.getElementById('btn-compare').addEventListener('click', (e) => {
+    const next = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(next));
+    desk.classList.toggle('is-before', next);
+    drawFilmstrip();
+  });
+
+  document.getElementById('btn-reduce').addEventListener('click', (e) => {
+    const next = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(next));
+    syncReducedPreview(next);
+    drawFilmstrip();
+  });
+
+  document.getElementById('btn-replay').addEventListener('click', () => {
+    clearTimers();
+    const allow = typeof window.canRunMotion === 'function' ? window.canRunMotion() : true;
+    const reducedBtn = document.getElementById('btn-reduce').getAttribute('aria-pressed') === 'true';
+    if (!allow || reducedBtn) {
+      renderDetail((selectedId + 1) % 3, false);
+      return;
+    }
+    const nextId = (selectedId + 1) % 3;
+    renderDetail(nextId, true);
+    timers.push(setTimeout(() => toggleDone(nextId), 320));
+    timers.push(setTimeout(() => toggleDone(nextId), 780));
+  });
+
+  syncCounts();
+  window.addEventListener('load', drawFilmstrip);
+  drawFilmstrip();
+})();
+</script>
+<script id="bai-lam">
+/* Your JS starts here */
+</script>
+</body>
+</html>

@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.1 — Norman UI Lab</title>
+<meta name="tieu-de-en" content="1.1 — Affordances, signifiers, feedback and mental models">
+<meta name="tieu-de-vi" content="1.1 — Affordance, dấu hiệu, phản hồi và mô hình tư duy">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .hang-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:0 0 var(--s4)}
+  .hang-nut .nhom-phai{margin-left:auto}
+  .chia-ngang{border:0;border-top:1px solid var(--ke);margin:var(--s4) 0}
+  .san-hai{display:grid;gap:var(--s5);grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+  .xem-truoc{padding:var(--s3) 0}
+  .dong-don{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding-bottom:var(--s3);border-bottom:1px solid var(--ke);margin-bottom:var(--s4)}
+  .ten-goi{font-weight:600}
+  .hanh-dong-mau{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;min-height:60px;margin-bottom:var(--s3)}
+  .trang-thai-mau{min-height:26px;font-size:var(--c1);color:var(--phu);margin:0}
+  .trang-thai-mau.tot{color:var(--nhan);font-weight:600}
+  .trang-thai-mau.loi{color:var(--canh);font-weight:600}
+
+  /* Cac kieu cua nut mo phong: nut-xau-* minh hoa loi co y */
+  #nut-dat{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);border-radius:8px;padding:0 var(--s4);font:600 var(--c2)/1.2 var(--font);cursor:pointer;min-height:0;transition:transform .08s ease}
+  #nut-dat.co-phan-hoi:active:not([aria-disabled="true"]){transform:translateY(1px)}
+  #nut-dat[aria-disabled="true"]{cursor:wait}
+  #nut-dat.nut-xau-chu{background:transparent;border:1px solid transparent;color:var(--phu);font-weight:400;padding:0 var(--s1)}
+  #nut-dat.nut-xau-vien{background:var(--mat);border:1px solid var(--ke);color:var(--chu);font-weight:500}
+  #nut-dat.nut-tot{background:var(--nhan);border:1px solid var(--nhan);color:var(--mat)}
+  #nut-dat.nut-xau-focus:focus,#nut-dat.nut-xau-focus:focus-visible{outline:none}
+
+  .chi-so{margin:0;padding:0;list-style:none}
+  .chi-so li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--ke);font-size:var(--c1)}
+  .chi-so li:last-child{border-bottom:0}
+  .nhan-so{color:var(--phu)}
+  .gia-tri-so{display:inline-flex;align-items:center;gap:var(--s2);text-align:right}
+  .the-dat,.the-truot,.the-canh{font-size:12px;font-weight:650;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .the-dat{background:var(--nhan-nen);color:var(--nhan)}
+  .the-truot{background:var(--canh-nen);color:var(--canh)}
+  .the-canh{background:var(--vang-nen);color:var(--vang)}
+
+  .luoi-dk{display:grid;gap:var(--s4) var(--s5);grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  @media (max-width:680px){.luoi-dk{grid-template-columns:1fr}}
+  .nhom-dk{display:grid;gap:var(--s2);align-content:start}
+  .tieu-de-dk{font-size:var(--c1);font-weight:600;color:var(--chu);margin:0;display:flex;justify-content:space-between;gap:var(--s2)}
+  .hang-chon{display:flex;flex-wrap:wrap;gap:var(--s2)}
+  .hang-chon button{padding:0 var(--s3);font-size:var(--c1);white-space:nowrap}
+
+  .ds-mo-hinh{list-style:none;margin:0;padding:0}
+  .ds-mo-hinh li{padding:var(--s3) 0;border-bottom:1px solid var(--ke);display:grid;gap:var(--s2)}
+  .ds-mo-hinh li:last-child{border-bottom:0}
+  .dong-mh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s3)}
+  .mau-ui{font-weight:600}
+  .mau-ui.xau-ma{font-family:var(--mono);font-size:.92em;color:var(--canh)}
+  .giai-thich-mh{font-size:var(--c1);color:var(--phu);margin:0}
+
+  .cau-hoi{padding:var(--s3) 0;border-bottom:1px solid var(--ke)}
+  .cau-hoi:last-of-type{border-bottom:0}
+  .cau-hoi fieldset{border:0;margin:0;padding:0;display:grid;gap:var(--s2)}
+  .cau-hoi legend{font-weight:600;margin-bottom:var(--s2);padding:0}
+  .chon-radio{display:flex;align-items:center;gap:var(--s3);min-height:44px;padding:var(--s2) 0;cursor:pointer;font-size:var(--c1)}
+  .chon-radio input{width:20px;height:20px;margin:0;accent-color:var(--nhan);flex-shrink:0}
+  .nhan-xet-cau{font-size:var(--c1);margin:var(--s2) 0 0}
+  .nhan-xet-cau.dat{color:var(--nhan);font-weight:600}
+  .nhan-xet-cau.sai{color:var(--canh);font-weight:600}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-1-norman">
+    <span data-en>Back to the lesson</span><span data-vi>Về bài học</span>
+  </a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1>
+  <span data-en>1.1 — Norman UI Lab</span>
+  <span data-vi>1.1 — Phòng thí nghiệm Norman UI</span>
+</h1>
+<p class="phu">
+  <span data-en>Toggle broken vs. fixed controls, click rapidly during simulated latency, and inspect real WCAG contrast and target-size measurements.</span>
+  <span data-vi>Đổi qua lại giữa giao diện hỏng và đã sửa, bấm liên tiếp trong độ trễ giả lập, và xem số đo tương phản WCAG cùng kích thước vùng bấm thật.</span>
+</p>
+
+<section class="san" aria-labelledby="td-1">
+  <h2 id="td-1">
+    <span data-en>1. Signifiers, target size, and feedback</span>
+    <span data-vi>1. Dấu hiệu, vùng bấm và phản hồi</span>
+  </h2>
+
+  <div class="hang-nut" role="group" aria-labelledby="td-1">
+    <button id="mau-hong" type="button" aria-pressed="true">
+      <span data-en>Broken UI</span><span data-vi>Giao diện hỏng</span>
+    </button>
+    <button id="mau-tot" type="button" aria-pressed="false">
+      <span data-en>Fixed UI</span><span data-vi>Đã sửa</span>
+    </button>
+    <button id="dat-lai-dem" type="button" class="nhom-phai">
+      <span data-en>Reset counters</span><span data-vi>Đặt lại bộ đếm</span>
+    </button>
+  </div>
+
+  <div class="san-hai">
+    <div class="xem-truoc" id="san-mau">
+      <div class="dong-don">
+        <span class="ten-goi">
+          <span data-en>UX/UI for Developers (Pro)</span>
+          <span data-vi>Khoá UX/UI cho lập trình viên (Pro)</span>
+        </span>
+        <span class="so" id="gia-don"></span>
+      </div>
+
+      <div class="hanh-dong-mau">
+        <button id="nut-dat" type="button"></button>
+        <button id="nut-huy" type="button">
+          <span data-en>Cancel</span><span data-vi>Huỷ</span>
+        </button>
+      </div>
+
+      <p id="trang-thai-don" class="trang-thai-mau" aria-live="polite"></p>
+      <p class="phu" style="font-size:var(--c1);margin-top:var(--s3);margin-bottom:0">
+        <span data-en>Try clicking "Place order" 3 times rapidly while the delay runs, or press Tab to check focus.</span>
+        <span data-vi>Thử bấm "Đặt hàng" 3 lần liên tiếp trong lúc máy đang chờ, hoặc nhấn Tab để kiểm vòng focus.</span>
+      </p>
+    </div>
+
+    <ul class="chi-so" aria-labelledby="td-1">
+      <li>
+        <span class="nhan-so"><span data-en>Text contrast (WCAG 1.4.3, &ge; 4.5:1)</span><span data-vi>Tương phản chữ (WCAG 1.4.3, &ge; 4,5:1)</span></span>
+        <span class="gia-tri-so"><span class="so" id="so-chu"></span><span id="the-chu"></span></span>
+      </li>
+      <li>
+        <span class="nhan-so"><span data-en>Boundary/fill signifier (guideline &ge; 3.0:1)</span><span data-vi>Dấu hiệu viền/nền (khuyến nghị &ge; 3,0:1)</span></span>
+        <span class="gia-tri-so"><span class="so" id="so-vien"></span><span id="the-vien"></span></span>
+      </li>
+      <li>
+        <span class="nhan-so"><span data-en>Target size (floor 24px, aim &ge; 44px)</span><span data-vi>Vùng bấm (sàn 24px, nên &ge; 44px)</span></span>
+        <span class="gia-tri-so"><span class="so" id="so-co"></span><span id="the-co"></span></span>
+      </li>
+      <li>
+        <span class="nhan-so"><span data-en>First visual response</span><span data-vi>Phản hồi hình ảnh đầu tiên</span></span>
+        <span class="gia-tri-so"><span class="so" id="so-phan-hoi"></span><span id="the-phan-hoi"></span></span>
+      </li>
+      <li>
+        <span class="nhan-so"><span data-en>Requests sent / duplicates / blocked</span><span data-vi>Số request gửi / trùng / bị chặn</span></span>
+        <span class="gia-tri-so"><span class="so" id="so-gui"></span><span id="the-gui"></span></span>
+      </li>
+    </ul>
+  </div>
+
+  <hr class="chia-ngang">
+
+  <div class="luoi-dk">
+    <div class="nhom-dk">
+      <p class="tieu-de-dk"><span data-en>Button signifier style</span><span data-vi>Kiểu dấu hiệu của nút</span></p>
+      <div class="hang-chon">
+        <button type="button" data-kieu="chu" aria-pressed="true"><span data-en>Plain text</span><span data-vi>Chữ trần</span></button>
+        <button type="button" data-kieu="vien" aria-pressed="false"><span data-en>Faint border</span><span data-vi>Viền mờ</span></button>
+        <button type="button" data-kieu="dac" aria-pressed="false"><span data-en>Solid fill</span><span data-vi>Nền đặc</span></button>
+      </div>
+    </div>
+
+    <div class="nhom-dk">
+      <label for="thanh-cao" class="tieu-de-dk">
+        <span><span data-en>Button height</span><span data-vi>Chiều cao nút</span></span>
+        <span class="so" id="hien-cao"></span>
+      </label>
+      <input id="thanh-cao" type="range" min="20" max="56" step="2" value="24">
+    </div>
+
+    <div class="nhom-dk">
+      <p class="tieu-de-dk"><span data-en>Keyboard focus ring</span><span data-vi>Vòng focus bàn phím</span></p>
+      <div class="hang-chon">
+        <button type="button" data-focus="off" aria-pressed="true"><span data-en>Hidden</span><span data-vi>Ẩn (outline: none)</span></button>
+        <button type="button" data-focus="on" aria-pressed="false"><span data-en>Visible</span><span data-vi>Hiện rõ</span></button>
+      </div>
+    </div>
+
+    <div class="nhom-dk">
+      <label for="thanh-tre" class="tieu-de-dk">
+        <span><span data-en>Simulated server latency</span><span data-vi>Độ trễ máy chủ giả lập</span></span>
+        <span class="so" id="hien-tre"></span>
+      </label>
+      <input id="thanh-tre" type="range" min="50" max="3000" step="50" value="1800">
+    </div>
+
+    <div class="nhom-dk">
+      <p class="tieu-de-dk"><span data-en>Click feedback &amp; lock</span><span data-vi>Phản hồi &amp; khoá bấm đúp</span></p>
+      <div class="hang-chon">
+        <button type="button" data-khoa="off" aria-pressed="true"><span data-en>Silent</span><span data-vi>Im lặng</span></button>
+        <button type="button" data-khoa="on" aria-pressed="false"><span data-en>Instant busy + lock</span><span data-vi>Khoá bận tức thì</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="td-2">
+  <h2 id="td-2">
+    <span data-en>2. Mental model translator</span>
+    <span data-vi>2. Bộ dịch mô hình tư duy</span>
+  </h2>
+  <p class="phu">
+    <span data-en>Switch between how developers store data and how users picture the same action.</span>
+    <span data-vi>Đổi giữa cách lập trình viên lưu dữ liệu và cách người dùng hình dung đúng thao tác đó.</span>
+  </p>
+
+  <div class="hang-nut">
+    <button id="mh-code" type="button" aria-pressed="true">
+      <span data-en>Implementation model (Broken)</span><span data-vi>Mô hình cài đặt (Hỏng)</span>
+    </button>
+    <button id="mh-user" type="button" aria-pressed="false">
+      <span data-en>User mental model (Fixed)</span><span data-vi>Mô hình người dùng (Đã sửa)</span>
+    </button>
+    <span class="nhom-phai" id="dem-lo-mh"></span>
+  </div>
+
+  <ul class="ds-mo-hinh" id="ds-mo-hinh"></ul>
+</section>
+
+<section class="san" aria-labelledby="td-3">
+  <h2 id="td-3">
+    <span data-en>3. Mini challenge (auto-graded)</span>
+    <span data-vi>3. Thử thách nhanh (tự chấm)</span>
+  </h2>
+  <p class="phu">
+    <span data-en>Fix the button in section 1 so every check passes, then answer the 3 quick questions below and click Check.</span>
+    <span data-vi>Sửa nút ở mục 1 để mọi chỉ số đều đạt, rồi trả lời 3 câu nhanh bên dưới và bấm Chấm bài.</span>
+  </p>
+
+  <div class="cau-hoi">
+    <p style="font-weight:600;margin-bottom:var(--s1)">
+      <span data-en>Check A (2 pts): Live state of the button in Section 1</span>
+      <span data-vi>Phần A (2 điểm): Trạng thái trực tiếp của nút ở Mục 1</span>
+    </p>
+    <p class="phu" style="font-size:var(--c1);margin:0">
+      <span data-en>Requirements: text contrast &ge; 4.5:1 (WCAG 1.4.3), boundary/fill signifier &ge; 3.0:1, height &ge; 44 px, visible focus ring, and instant busy lock on.</span>
+      <span data-vi>Yêu cầu: tương phản chữ &ge; 4,5:1 (WCAG 1.4.3), dấu hiệu viền/nền &ge; 3,0:1, chiều cao &ge; 44 px, vòng focus bật và khoá bận tức thì bật.</span>
+    </p>
+    <p id="kq-a" class="nhan-xet-cau" aria-live="polite"></p>
+  </div>
+
+  <div class="cau-hoi">
+    <fieldset>
+      <legend>
+        <span data-en>Q1 (1 pt): A developer styles a &lt;span onClick&gt; to look like a solid teal button. What is still broken?</span>
+        <span data-vi>Câu 1 (1 điểm): Lập trình viên dùng &lt;span onClick&gt; rồi style nền xanh giống hệt nút. Thứ gì vẫn hỏng?</span>
+      </legend>
+      <label class="chon-radio"><input type="radio" name="q1" value="a"><span><span data-en>Nothing, as long as cursor: pointer is set.</span><span data-vi>Không hỏng gì, miễn có cursor: pointer.</span></span></label>
+      <label class="chon-radio"><input type="radio" name="q1" value="b"><span><span data-en>Keyboard and semantic affordance: Tab skips it and Enter/Space do not trigger it.</span><span data-vi>Affordance bàn phím và ngữ nghĩa: phím Tab nhảy qua và Enter/Space không kích hoạt.</span></span></label>
+      <label class="chon-radio"><input type="radio" name="q1" value="c"><span><span data-en>Only its text contrast ratio.</span><span data-vi>Chỉ hỏng mỗi độ tương phản chữ.</span></span></label>
+    </fieldset>
+    <p id="kq-q1" class="nhan-xet-cau"></p>
+  </div>
+
+  <div class="cau-hoi">
+    <fieldset>
+      <legend>
+        <span data-en>Q2 (1 pt): Saving a profile takes 2,200 ms. Which feedback fits Nielsen's response-time limits?</span>
+        <span data-vi>Câu 2 (1 điểm): Lưu hồ sơ mất 2.200 ms. Kiểu phản hồi nào khớp mốc thời gian của Nielsen?</span>
+      </legend>
+      <label class="chon-radio"><input type="radio" name="q2" value="a"><span><span data-en>Keep the button silent until the API returns so the layout stays calm.</span><span data-vi>Giữ nút im lặng tới khi API trả về để giao diện đỡ rối.</span></span></label>
+      <label class="chon-radio"><input type="radio" name="q2" value="b"><span><span data-en>Lock duplicate clicks immediately, show a busy label ("Saving..."), and announce the result via aria-live.</span><span data-vi>Khoá bấm đúp ngay, đổi nhãn bận ("Đang lưu...") và báo kết quả qua aria-live.</span></span></label>
+      <label class="chon-radio"><input type="radio" name="q2" value="c"><span><span data-en>Show a full-page modal with a 0-100% progress bar.</span><span data-vi>Hiện hộp thoại che kín màn hình kèm thanh phần trăm 0-100%.</span></span></label>
+    </fieldset>
+    <p id="kq-q2" class="nhan-xet-cau"></p>
+  </div>
+
+  <div class="cau-hoi">
+    <fieldset>
+      <legend>
+        <span data-en>Q3 (1 pt): A banner displays "ERR_409_UNIQUE_IDX on users.email". Which principle did it break?</span>
+        <span data-vi>Câu 3 (1 điểm): Thanh báo lỗi hiện "ERR_409_UNIQUE_IDX on users.email". Nó vi phạm nguyên lý nào?</span>
+      </legend>
+      <label class="chon-radio"><input type="radio" name="q3" value="a"><span><span data-en>Touch target sizing.</span><span data-vi>Kích thước vùng chạm.</span></span></label>
+      <label class="chon-radio"><input type="radio" name="q3" value="b"><span><span data-en>Mental model: the system image leaked the implementation model instead of explaining the user's next step.</span><span data-vi>Mô hình tư duy: hình ảnh hệ thống làm lộ mô hình cài đặt thay vì nói bước tiếp theo cho người dùng.</span></span></label>
+      <label class="chon-radio"><input type="radio" name="q3" value="c"><span><span data-en>False affordance on a static badge.</span><span data-vi>Dấu hiệu giả trên nhãn tĩnh.</span></span></label>
+    </fieldset>
+    <p id="kq-q3" class="nhan-xet-cau"></p>
+  </div>
+
+  <div class="hang-nut" style="margin-top:var(--s4);margin-bottom:var(--s3)">
+    <button id="nut-cham" type="button" class="chinh">
+      <span data-en>Grade my answers</span><span data-vi>Chấm bài</span>
+    </button>
+    <button id="nut-lam-lai" type="button">
+      <span data-en>Clear quiz</span><span data-vi>Xoá đáp án</span>
+    </button>
+  </div>
+  <div id="hop-diem" class="ket" hidden aria-live="polite"></div>
+</section>
+</main>
+<script>
+(() => {
+  const { $, $$, t, khiDoiTieng } = window.UX;
+
+  const state = {
+    kieu: 'chu',      // 'chu' | 'vien' | 'dac'
+    cao: 24,
+    focus: false,
+    tre: 1800,
+    khoa: false,
+    dangGui: false,
+    soGui: 0,
+    soTrung: 0,
+    soChan: 0,
+    dotGui: 0,
+    dotTrung: 0,
+    dangCho: 0,
+    mhCheDo: 'code',  // 'code' | 'user'
+    chamRoi: false,
+  };
+
+  let timers = [];
+
+  const fmt = (n, frac = 0) =>
+    n.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+      minimumFractionDigits: frac,
+      maximumFractionDigits: frac,
+    });
+
+  function parseRgb(str) {
+    const m = (str || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+    if (!m) return { r: 255, g: 255, b: 255, a: 1 };
+    return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] };
+  }
+
+  function blend(fg, bg) {
+    const a = fg.a;
+    return {
+      r: Math.round(fg.r * a + bg.r * (1 - a)),
+      g: Math.round(fg.g * a + bg.g * (1 - a)),
+      b: Math.round(fg.b * a + bg.b * (1 - a)),
+      a: 1,
+    };
+  }
+
+  function lum({ r, g, b }) {
+    const ch = (v) => {
+      const c = v / 255;
+      return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b);
+  }
+
+  function contrast(c1, c2) {
+    const l1 = lum(c1), l2 = lum(c2);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function setBadge(el, cls, text) {
+    el.className = cls;
+    el.textContent = text;
+  }
+
+  function clearPendingTimers() {
+    timers.forEach((id) => clearTimeout(id));
+    timers = [];
+    state.dangGui = false;
+    state.dangCho = 0;
+  }
+
+  function resetCounters() {
+    clearPendingTimers();
+    state.soGui = 0;
+    state.soTrung = 0;
+    state.soChan = 0;
+    state.dotGui = 0;
+    state.dotTrung = 0;
+    const st = $('#trang-thai-don');
+    st.className = 'trang-thai-mau';
+    st.textContent = '';
+  }
+
+  function getMeasured() {
+    const btn = $('#nut-dat');
+    const san = btn.closest('.san');
+    const sBg = parseRgb(getComputedStyle(san).backgroundColor);
+    const cs = getComputedStyle(btn);
+    const opRaw = parseFloat(cs.opacity);
+    const op = Number.isNaN(opRaw) ? 1 : Math.max(0, Math.min(1, opRaw));
+    const applyOp = (c) => (op < 1 ? blend({ r: c.r, g: c.g, b: c.b, a: op }, sBg) : c);
+    const bBg = applyOp(blend(parseRgb(cs.backgroundColor), sBg));
+    const bTxt = applyOp(blend(parseRgb(cs.color), blend(parseRgb(cs.backgroundColor), sBg)));
+    const bBrd = applyOp(blend(parseRgb(cs.borderTopColor), sBg));
+    const textRatio = contrast(bTxt, bBg);
+    const boundaryRatio = Math.max(contrast(bBg, sBg), contrast(bBrd, sBg));
+    const rect = btn.getBoundingClientRect();
+    return {
+      textRatio,
+      boundaryRatio,
+      w: Math.round(rect.width),
+      h: Math.round(rect.height),
+    };
+  }
+
+  function veNut() {
+    const btn = $('#nut-dat');
+    btn.className =
+      (state.kieu === 'chu' ? 'nut-xau-chu' : state.kieu === 'vien' ? 'nut-xau-vien' : 'nut-tot') +
+      (state.focus ? '' : ' nut-xau-focus') +
+      (state.khoa ? ' co-phan-hoi' : '');
+    btn.style.height = state.cao + 'px';
+    const isBusy = state.khoa && state.dangGui;
+    btn.setAttribute('aria-disabled', isBusy ? 'true' : 'false');
+    btn.setAttribute('aria-busy', isBusy ? 'true' : 'false');
+    btn.textContent =
+      isBusy
+        ? t('Placing order...', 'Đang đặt hàng...')
+        : t('Place order', 'Đặt hàng');
+
+    $('#gia-don').textContent = UX.lang === 'vi' ? fmt(1190000) + ' đ' : fmt(1190000) + ' VND';
+    $('#hien-cao').textContent = fmt(state.cao) + ' px';
+    $('#hien-tre').textContent = fmt(state.tre) + ' ms';
+    $('#thanh-cao').value = state.cao;
+    $('#thanh-tre').value = state.tre;
+
+    $$('[data-kieu]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kieu === state.kieu)));
+    $$('[data-focus]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.focus === 'on') === state.focus)));
+    $$('[data-khoa]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.khoa === 'on') === state.khoa)));
+
+    const isBroken = state.kieu === 'chu' && state.cao <= 24 && !state.focus && !state.khoa;
+    const isFixed = state.kieu === 'dac' && state.cao >= 44 && state.focus && state.khoa;
+    $('#mau-hong').setAttribute('aria-pressed', String(isBroken));
+    $('#mau-tot').setAttribute('aria-pressed', String(isFixed));
+
+    const m = getMeasured();
+    $('#so-chu').textContent = fmt(m.textRatio, 2) + ':1';
+    setBadge(
+      $('#the-chu'),
+      m.textRatio >= 4.5 ? 'the-dat' : 'the-truot',
+      m.textRatio >= 4.5 ? t('PASS', 'ĐẠT') : t('FAIL', 'TRƯỢT')
+    );
+
+    $('#so-vien').textContent = fmt(m.boundaryRatio, 2) + ':1';
+    setBadge(
+      $('#the-vien'),
+      m.boundaryRatio >= 3.0 ? 'the-dat' : 'the-canh',
+      m.boundaryRatio >= 3.0 ? t('Clear >= 3:1', 'Rõ >= 3:1') : t('Weak < 3:1', 'Mờ < 3:1')
+    );
+
+    $('#so-co').textContent = `${fmt(m.w)} × ${fmt(m.h)} px`;
+    if (m.w >= 44 && m.h >= 44) {
+      setBadge($('#the-co'), 'the-dat', t('PASS >= 44px', 'ĐẠT >= 44px'));
+    } else if (m.w >= 24 && m.h >= 24) {
+      setBadge($('#the-co'), 'the-canh', t('24px floor only', 'Chỉ qua sàn 24px'));
+    } else {
+      setBadge($('#the-co'), 'the-truot', t('FAIL < 24px', 'TRƯỢT < 24px'));
+    }
+
+    const firstMs = state.khoa ? 16 : state.tre;
+    $('#so-phan-hoi').textContent = state.khoa ? '< ' + fmt(16) + ' ms' : fmt(firstMs) + ' ms';
+    if (firstMs <= 100) {
+      setBadge($('#the-phan-hoi'), 'the-dat', t('Instant (<= 100 ms)', 'Tức thì (<= 100 ms)'));
+    } else if (firstMs <= 1000) {
+      setBadge($('#the-phan-hoi'), 'the-canh', t('Noticeable (<= 1 s)', 'Thấy trễ (<= 1 s)'));
+    } else {
+      setBadge($('#the-phan-hoi'), 'the-truot', t('Flow broken (> 1 s)', 'Đứt mạch (> 1 s)'));
+    }
+
+    $('#so-gui').textContent = `${fmt(state.soGui)} / ${fmt(state.soTrung)} / ${fmt(state.soChan)}`;
+    if (state.soTrung > 0) {
+      setBadge($('#the-gui'), 'the-truot', t('Duplicates sent', 'Đã gửi trùng'));
+    } else if (state.soChan > 0) {
+      setBadge($('#the-gui'), 'the-dat', t('Duplicates blocked', 'Đã chặn trùng'));
+    } else {
+      setBadge($('#the-gui'), 'the-dat', t('Clean', 'Sạch'));
+    }
+  }
+
+  function bamDatHang() {
+    const st = $('#trang-thai-don');
+    if (state.khoa && state.dangGui) {
+      state.soChan++;
+      veNut();
+      return;
+    }
+
+    if (state.dangCho === 0) {
+      state.dotGui = 0;
+      state.dotTrung = 0;
+    }
+    if (!state.khoa && state.dangCho > 0) {
+      state.soTrung++;
+      state.dotTrung++;
+    }
+    state.soGui++;
+    state.dotGui++;
+    state.dangCho++;
+    const reqNum = state.soGui;
+
+    if (state.khoa) {
+      state.dangGui = true;
+      st.className = 'trang-thai-mau';
+      st.textContent =
+        state.tre <= 100
+          ? ''
+          : t('Contacting payment server...', 'Đang kết nối cổng thanh toán...');
+      if (state.tre > 1000) {
+        const slowId = setTimeout(() => {
+          if (state.dangGui) {
+            st.textContent = t(
+              'Still processing (over 1 s). Duplicate clicks are locked.',
+              'Vẫn đang xử lý (quá 1 giây). Nút đã khoá để tránh đặt trùng.'
+            );
+          }
+        }, 1000);
+        timers.push(slowId);
+      }
+    } else {
+      // Silent broken mode: zero visible change until server returns
+    }
+
+    veNut();
+
+    const doneId = setTimeout(() => {
+      state.dangCho = Math.max(0, state.dangCho - 1);
+      if (state.khoa) {
+        state.dangGui = false;
+        st.className = 'trang-thai-mau tot';
+        st.textContent = t(
+          `Order #${fmt(reqNum)} confirmed in ${fmt(state.tre)} ms.`,
+          `Đơn #${fmt(reqNum)} đã xác nhận sau ${fmt(state.tre)} ms.`
+        );
+      } else if (state.dangCho === 0) {
+        st.className = state.dotTrung > 0 ? 'trang-thai-mau loi' : 'trang-thai-mau';
+        st.textContent =
+          state.dotTrung > 0
+            ? t(
+                `ERR_409_UNIQUE_IDX: ${fmt(state.dotGui)} orders sent (${fmt(state.dotTrung)} duplicates).`,
+                `ERR_409_UNIQUE_IDX: đã gửi ${fmt(state.dotGui)} đơn (${fmt(state.dotTrung)} đơn trùng).`
+              )
+            : t(
+                `Order #${fmt(reqNum)} returned after ${fmt(state.tre)} ms of silence.`,
+                `Đơn #${fmt(reqNum)} mới phản hồi sau ${fmt(state.tre)} ms im lặng.`
+              );
+      }
+      veNut();
+    }, state.tre);
+    timers.push(doneId);
+  }
+
+  // Station 2: Mental Model Translator
+  const mhItems = [
+    {
+      roleEn: 'Sign-up error',
+      roleVi: 'Lỗi đăng ký',
+      code: 'ERR_409_UNIQUE_IDX (users.email)',
+      userEn: 'That email is already registered. Sign in or reset your password.',
+      userVi: 'Email này đã có tài khoản. Bạn đăng nhập hoặc đặt lại mật khẩu nhé.',
+      whyEn: 'Users cannot act on a SQL index name; they need the plain cause and next step.',
+      whyVi: 'Người dùng không làm gì được với tên chỉ mục SQL; họ cần biết chuyện gì xảy ra và làm gì tiếp.',
+    },
+    {
+      roleEn: 'Delete action',
+      roleVi: 'Nút xoá bài',
+      code: 'Soft-delete record #8841',
+      userEn: 'Move to trash (recoverable for 30 days)',
+      userVi: 'Chuyển vào thùng rác (khôi phục được trong 30 ngày)',
+      whyEn: 'People think in trash cans and recovery windows, not database flags or internal IDs.',
+      whyVi: 'Người dùng nghĩ theo thùng rác và hạn khôi phục, không nghĩ theo cờ DB hay mã bản ghi.',
+    },
+    {
+      roleEn: 'Course status',
+      roleVi: 'Trạng thái gói học',
+      code: 'PATCH /enrollments status=2',
+      userEn: 'Pause enrollment',
+      userVi: 'Tạm dừng đăng ký',
+      whyEn: 'Magic integers like status=2 only make sense to someone reading backend code.',
+      whyVi: 'Số enum như status=2 chỉ có nghĩa với người đang mở mã nguồn backend.',
+    },
+    {
+      roleEn: 'Account action',
+      roleVi: 'Thao tác tài khoản',
+      code: 'Flush JWT session token',
+      userEn: 'Sign out',
+      userVi: 'Đăng xuất',
+      whyEn: 'Match the user goal rather than explaining how authentication storage is cleared.',
+      whyVi: 'Gọi đúng ý định của người dùng thay vì kể cơ chế xoá token bên dưới.',
+    },
+  ];
+
+  function veMoHinh() {
+    const isCode = state.mhCheDo === 'code';
+    $('#mh-code').setAttribute('aria-pressed', String(isCode));
+    $('#mh-user').setAttribute('aria-pressed', String(!isCode));
+    const badge = $('#dem-lo-mh');
+    badge.className = 'nhom-phai ' + (isCode ? 'the-truot' : 'the-dat');
+    badge.textContent = isCode
+      ? t(`Implementation leaks: ${fmt(4)} / ${fmt(4)}`, `Lỗi lộ mã nguồn: ${fmt(4)} / ${fmt(4)}`)
+      : t(`Implementation leaks: ${fmt(0)} / ${fmt(4)}`, `Lỗi lộ mã nguồn: ${fmt(0)} / ${fmt(4)}`);
+
+    const ul = $('#ds-mo-hinh');
+    ul.innerHTML = '';
+    for (const item of mhItems) {
+      const li = document.createElement('li');
+      const row = document.createElement('div');
+      row.className = 'dong-mh';
+
+      const role = document.createElement('span');
+      role.className = 'phu';
+      role.style.fontSize = 'var(--c1)';
+      role.textContent = t(item.roleEn, item.roleVi);
+
+      const sample = document.createElement('span');
+      sample.className = 'mau-ui' + (isCode ? ' xau-ma' : '');
+      sample.textContent = isCode ? item.code : t(item.userEn, item.userVi);
+
+      row.append(role, sample);
+      const why = document.createElement('p');
+      why.className = 'giai-thich-mh';
+      why.textContent = t(item.whyEn, item.whyVi);
+
+      li.append(row, why);
+      ul.append(li);
+    }
+  }
+
+  // Station 3: Auto-grader
+  function chamBai() {
+    state.chamRoi = true;
+    const m = getMeasured();
+    const missing = [];
+    if (m.textRatio < 4.5) missing.push(t('text contrast < 4.5:1', 'tương phản chữ < 4,5:1'));
+    if (m.boundaryRatio < 3.0) missing.push(t('boundary/fill signifier < 3.0:1', 'dấu hiệu viền/nền < 3,0:1'));
+    if (m.h < 44 || m.w < 44) missing.push(t('target size < 44 px', 'vùng bấm < 44 px'));
+    if (!state.focus) missing.push(t('focus ring hidden', 'đang ẩn vòng focus'));
+    if (!state.khoa) missing.push(t('instant busy lock off', 'chưa bật khoá bận tức thì'));
+
+    let diem = 0;
+    const kqA = $('#kq-a');
+    if (missing.length === 0) {
+      diem += 2;
+      kqA.className = 'nhan-xet-cau dat';
+      kqA.textContent = t('Pass (+2 pts): every signifier, size, focus, and feedback check passed.', 'Đạt (+2 điểm): mọi chỉ số dấu hiệu, kích thước, focus và phản hồi đều chuẩn.');
+    } else {
+      kqA.className = 'nhan-xet-cau sai';
+      kqA.textContent = t('Not yet (0/2): still failing: ', 'Chưa đạt (0/2): còn thiếu: ') + missing.join(', ') + '.';
+    }
+
+    const ans = { q1: 'b', q2: 'b', q3: 'b' };
+    const why = {
+      q1: [
+        'Correct (+1): semantic <button> supplies Tab focus and Enter/Space activation for free.',
+        'Đúng (+1): thẻ <button> ngữ nghĩa cho sẵn focus Tab và Enter/Space miễn phí.',
+        'Incorrect (0): visual styling alone does not add keyboard or screen-reader affordances to a <span>.',
+        'Chưa đúng (0): style giống nút không tự thêm affordance bàn phím hay trình đọc màn hình cho <span>.',
+      ],
+      q2: [
+        'Correct (+1): past 1 s, users need an immediate lock, clear busy status, and polite completion notice.',
+        'Đúng (+1): quá 1 giây cần khoá bấm đúp ngay, nhãn bận rõ và thông báo xong qua aria-live.',
+        'Incorrect (0): silence causes duplicate clicks, while a 0-100% modal is overkill for a 2.2 s save.',
+        'Chưa đúng (0): im lặng gây bấm đúp, còn hộp thoại 0-100% lại quá nặng cho tác vụ 2,2 giây.',
+      ],
+      q3: [
+        'Correct (+1): raw database index names leak the implementation model into the system image.',
+        'Đúng (+1): tên chỉ mục DB làm lộ mô hình cài đặt ra hình ảnh hệ thống.',
+        'Incorrect (0): this is a mental-model mismatch between backend error codes and user language.',
+        'Chưa đúng (0): đây là lỗi lệch mô hình tư duy giữa mã lỗi backend và ngôn ngữ người dùng.',
+      ],
+    };
+
+    for (const q of ['q1', 'q2', 'q3']) {
+      const checked = document.querySelector(`input[name="${q}"]:checked`);
+      const out = $('#kq-' + q);
+      if (checked && checked.value === ans[q]) {
+        diem += 1;
+        out.className = 'nhan-xet-cau dat';
+        out.textContent = t(why[q][0], why[q][1]);
+      } else {
+        out.className = 'nhan-xet-cau sai';
+        out.textContent = t(why[q][2], why[q][3]);
+      }
+    }
+
+    const hop = $('#hop-diem');
+    hop.hidden = false;
+    hop.className = diem === 5 ? 'ket' : diem >= 3 ? 'ket luu-y' : 'ket hong';
+    hop.textContent =
+      diem === 5
+        ? t(`Score: ${fmt(5)} / ${fmt(5)} (Passed). You spotted and fixed every Norman UX rule.`, `Điểm: ${fmt(5)} / ${fmt(5)} (Đạt). Bạn đã bắt và sửa đủ mọi nguyên lý Norman.`)
+        : t(`Score: ${fmt(diem)} / ${fmt(5)}. Adjust the failing items above and check again.`, `Điểm: ${fmt(diem)} / ${fmt(5)}. Sửa các mục chưa đạt ở trên rồi bấm chấm lại nhé.`);
+  }
+
+  // Wire events
+  $('#mau-hong').addEventListener('click', () => {
+    resetCounters();
+    state.kieu = 'chu'; state.cao = 24; state.focus = false; state.tre = 1800; state.khoa = false;
+    veNut();
+  });
+
+  $('#mau-tot').addEventListener('click', () => {
+    resetCounters();
+    state.kieu = 'dac'; state.cao = 44; state.focus = true; state.tre = 1800; state.khoa = true;
+    veNut();
+  });
+
+  $('#dat-lai-dem').addEventListener('click', () => {
+    resetCounters();
+    veNut();
+  });
+
+  $('#nut-dat').addEventListener('click', bamDatHang);
+  $('#nut-huy').addEventListener('click', () => {
+    clearPendingTimers();
+    const st = $('#trang-thai-don');
+    st.className = 'trang-thai-mau';
+    st.textContent = t('Checkout cancelled.', 'Đã huỷ thao tác đặt hàng.');
+    veNut();
+  });
+
+  $$('[data-kieu]').forEach((b) =>
+    b.addEventListener('click', () => { state.kieu = b.dataset.kieu; veNut(); })
+  );
+  $$('[data-focus]').forEach((b) =>
+    b.addEventListener('click', () => { state.focus = b.dataset.focus === 'on'; veNut(); })
+  );
+  $$('[data-khoa]').forEach((b) =>
+    b.addEventListener('click', () => { resetCounters(); state.khoa = b.dataset.khoa === 'on'; veNut(); })
+  );
+  $('#thanh-cao').addEventListener('input', (e) => { state.cao = +e.target.value; veNut(); });
+  $('#thanh-tre').addEventListener('input', (e) => { state.tre = +e.target.value; veNut(); });
+
+  $('#mh-code').addEventListener('click', () => { state.mhCheDo = 'code'; veMoHinh(); });
+  $('#mh-user').addEventListener('click', () => { state.mhCheDo = 'user'; veMoHinh(); });
+
+  $('#nut-cham').addEventListener('click', chamBai);
+  $('#nut-lam-lai').addEventListener('click', () => {
+    state.chamRoi = false;
+    $$('input[type="radio"]').forEach((r) => { r.checked = false; });
+    ['kq-a', 'kq-q1', 'kq-q2', 'kq-q3'].forEach((id) => { $('#' + id).textContent = ''; });
+    $('#hop-diem').hidden = true;
+  });
+
+  const veTatCa = () => {
+    veNut();
+    veMoHinh();
+    if (state.chamRoi) chamBai();
+  };
+
+  khiDoiTieng(veTatCa);
+  addEventListener('DOMContentLoaded', veTatCa);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', veNut);
+})();
+</script>
+</body></html>

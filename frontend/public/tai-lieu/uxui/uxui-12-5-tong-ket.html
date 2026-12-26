@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12.5 — Tổng kết và case study cho portfolio</title>
+<meta name="tieu-de-en" content="12.5 — Review and portfolio case study">
+<meta name="tieu-de-vi" content="12.5 — Tổng kết và case study cho portfolio">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.sub{margin-bottom:var(--s4)}
+.hang-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:0 0 var(--s4)}
+.luoi-chinh{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--ke)}
+.luoi-dk{display:grid;gap:var(--s3) var(--s4);grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.luoi-dk label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu);align-content:start}
+.luoi-dk .chon-o{display:flex;gap:var(--s2);align-items:center;min-height:44px;color:var(--chu);cursor:pointer;font-size:var(--c1)}
+.luoi-dk input[type=checkbox]{width:20px;height:20px;accent-color:var(--nhan);flex:0 0 auto}
+.nhom-tach{border-top:1px solid var(--ke);padding-top:var(--s4);margin-top:var(--s4)}
+.khung-ngoai{width:100%;overflow:hidden}
+.khung-mau-boc{width:100%;overflow-x:auto;padding-bottom:var(--s1)}
+.khung-mau-boc.mobile{width:390px}
+.the-mau{border:1px solid var(--ke);border-radius:8px;transition:background-color .15s,color .15s}
+.the-mau h3{margin:0 0 var(--s2);font-weight:650;line-height:1.25}
+.the-mau p{margin:0 0 var(--s3);max-width:none}
+.the-mau .dong-gia{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s2) var(--s3);padding-bottom:var(--s2);margin-bottom:var(--s3);border-bottom:1px solid currentColor;opacity:.92}
+.the-mau .truong{display:grid;gap:var(--s1);margin-bottom:var(--s3)}
+.the-mau .truong input{width:100%;min-height:44px;padding:0 var(--s3);border-radius:6px;border:1px solid;background:transparent;color:inherit;font:inherit}
+.the-mau .loi-form{font-size:14px;margin:0;min-height:20px}
+.the-mau .nut-cta{border:0;border-radius:6px;padding:0 var(--s4);font:600 15px/1 var(--font);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.the-mau .nut-cta.khong-focus:focus,.the-mau .nut-cta.khong-focus:focus-visible{outline:none}
+.the-mau .nut-cta.co-focus:focus-visible{outline:3px solid var(--card-focus,var(--nhan));outline-offset:3px}
+.bang-cong{display:grid;gap:var(--s2);grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.muc-cong{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);padding:var(--s2) 0;border-bottom:1px solid var(--ke);font-size:var(--c1)}
+.nhan-tt{font-weight:650;font-size:13px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.nhan-tt.dat{background:var(--nhan-nen);color:var(--chu)}
+.nhan-tt.truot{background:var(--canh-nen);color:var(--chu)}
+.nhan-tt.luu-y{background:var(--vang-nen);color:var(--chu)}
+.tom-tat-diem{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s2);margin-bottom:var(--s3)}
+.tom-tat-diem h2{margin:0}
+.so-lon{font-size:var(--c4);font-variant-numeric:tabular-nums;font-weight:700}
+.thanh-nhip{width:100%;height:12px;background:var(--ma);border-radius:999px;overflow:hidden;margin:var(--s2) 0 var(--s3)}
+.thanh-nhip-day{height:100%;background:var(--nhan);transition:width .15s}
+.thanh-nhip-day.qua{background:var(--canh)}
+.thanh-nhip-day.thieu{background:var(--vang)}
+.ds-bang-chung{display:grid;gap:var(--s1);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:start;margin:var(--s3) 0}
+.ds-bang-chung label{display:flex;gap:var(--s2);align-items:center;min-height:44px;cursor:pointer;font-size:var(--c1)}
+.ds-bang-chung input{width:20px;height:20px;accent-color:var(--nhan);flex:0 0 auto}
+.cau-hoi{margin:0 0 var(--s4);padding-top:var(--s3);border-top:1px solid var(--ke)}
+.cau-hoi fieldset{border:0;margin:0;padding:0;display:grid;gap:var(--s1)}
+.cau-hoi legend{font-weight:600;margin-bottom:var(--s2);padding:0}
+.cau-hoi label{display:flex;gap:var(--s2);align-items:center;min-height:44px;cursor:pointer;font-size:var(--c1);padding:var(--s1) 0}
+.cau-hoi input[type=radio]{width:18px;height:18px;accent-color:var(--nhan);flex:0 0 auto}
+.ds-cham{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s2)}
+.ds-cham li{padding:var(--s2) 0;border-bottom:1px solid var(--ke);display:flex;justify-content:space-between;gap:var(--s3);align-items:baseline;font-size:var(--c1)}
+@media (max-width:860px){
+  .luoi-chinh,.luoi-dk,.bang-cong{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body><main>
+<div class="dau"><a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-5-tong-ket"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a><button id="doi-tieng" type="button">English</button></div>
+<h1><span data-en>Capstone Review &amp; Case Study Studio</span><span data-vi>Bộ soát dự án cuối khoá &amp; dựng case study</span></h1>
+<p class="phu sub"><span data-en>Inspect six UI checks on a live checkout card, measure real contrast and reflow, pace a 3-minute interview walkthrough, and pass the final check.</span><span data-vi>Soát sáu phép kiểm giao diện trên thẻ thanh toán thật, đo tương phản và độ tràn màn hình bằng mã, canh nhịp kể phỏng vấn 3 phút và hoàn thành bài chấm tự động.</span></p>
+
+<section class="san" aria-labelledby="t1">
+  <div class="tom-tat-diem">
+    <h2 id="t1"><span data-en>1. Six UI checks</span><span data-vi>1. Sáu phép kiểm giao diện</span></h2>
+    <div class="so-lon" id="diem-cong" aria-live="polite"></div>
+  </div>
+
+  <div class="hang-nut" role="group" aria-label="Presets">
+    <button type="button" id="mau-hong"><span data-en>Broken baseline</span><span data-vi>Bản gốc hỏng</span></button>
+    <button type="button" id="mau-chuan"><span data-en>Ship-ready capstone</span><span data-vi>Bản đạt chuẩn</span></button>
+    <button type="button" id="doi-nen" aria-pressed="false"><span data-en>Preview: Light surface</span><span data-vi>Xem thử: Nền sáng</span></button>
+    <button type="button" id="doi-khung" aria-pressed="false"><span data-en>Viewport: Desktop width</span><span data-vi>Khung: Màn hình rộng</span></button>
+  </div>
+
+  <div class="khung-ngoai" id="khung-ngoai">
+    <div class="khung-mau-boc" id="khung-boc">
+      <div class="the-mau" id="the-mau">
+        <div class="dong-gia">
+          <h3 id="mau-tieu-de"><span data-en>Pro Plan Checkout</span><span data-vi>Thanh toán gói Pro</span></h3>
+          <strong class="so" id="mau-gia"></strong>
+        </div>
+        <p id="mau-mo-ta"><span data-en>Full access to every chapter, interactive lab, and capstone review checklist. Confirm your receipt email below before paying so we can send your invoice immediately.</span><span data-vi>Truy cập trọn bộ mọi chương học, trang mô phỏng tương tác và checklist cuối khoá. Xác nhận email nhận hoá đơn bên dưới trước khi thanh toán để hệ thống gửi biên lai ngay.</span></p>
+        <div class="truong">
+          <label for="o-email" id="nhan-email"><span data-en>Receipt email</span><span data-vi>Email nhận hoá đơn</span></label>
+          <input id="o-email" type="text" value="student@" aria-describedby="loi-email">
+          <p class="loi-form" id="loi-email"></p>
+        </div>
+        <button type="button" class="nut-cta" id="nut-thanh-toan"><span data-en>Complete enrollment</span><span data-vi>Hoàn tất đăng ký</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="luoi-chinh">
+    <div class="bang-cong" id="bang-cong" aria-live="polite"></div>
+
+    <div class="luoi-dk">
+      <label>
+        <span><span data-en>Accent button colour</span><span data-vi>Màu nút hành động chính</span></span>
+        <select id="chon-mau">
+          <option value="#38bdf8">#38bdf8 (sky-400)</option>
+          <option value="#22c55e">#22c55e (green-500)</option>
+          <option value="#0f6e56">#0f6e56 (teal-700)</option>
+          <option value="#1d4ed8">#1d4ed8 (blue-700)</option>
+        </select>
+      </label>
+
+      <label>
+        <span><span data-en>Secondary text tone</span><span data-vi>Độ đậm chữ phụ</span></span>
+        <select id="chon-phu">
+          <option value="yeu" data-opt-en="Weak muted (#999 / #525)" data-opt-vi="Xám nhạt (#999 / #525)">Xám nhạt (#999 / #525)</option>
+          <option value="dat" data-opt-en="AA muted (#59625d / #a5afa9)" data-opt-vi="Đạt AA (#59625d / #a5afa9)">Đạt AA (#59625d / #a5afa9)</option>
+        </select>
+      </label>
+
+      <label>
+        <span><span data-en>Line measure</span><span data-vi>Độ dài dòng chữ</span>: <strong class="so" id="gt-ch"></strong></span>
+        <input id="keo-ch" type="range" min="40" max="96" step="2" value="96">
+      </label>
+
+      <label>
+        <span><span data-en>Button height</span><span data-vi>Chiều cao nút bấm</span>: <strong class="so" id="gt-btn"></strong></span>
+        <input id="keo-btn" type="range" min="28" max="48" step="2" value="30">
+      </label>
+
+      <label class="chon-o">
+        <input id="bat-thang" type="checkbox">
+        <span><span data-en>Use 4px / 8px spacing scale</span><span data-vi>Dùng thang khoảng cách 4px / 8px</span></span>
+      </label>
+
+      <label class="chon-o">
+        <input id="bat-a11y" type="checkbox">
+        <span><span data-en>Visible focus + text error fix</span><span data-vi>Vòng focus rõ + lỗi có chữ hướng dẫn</span></span>
+      </label>
+
+      <label class="chon-o">
+        <input id="bat-reflow" type="checkbox">
+        <span><span data-en>Fluid 100% width (no 390px overflow)</span><span data-vi>Co giãn 100% (không tràn 390px)</span></span>
+      </label>
+
+      <label class="chon-o">
+        <input id="bat-h1" type="checkbox">
+        <span><span data-en>Clear h1 scale (28px / 16px = 1.75x)</span><span data-vi>Thang tiêu đề rõ (28px / 16px = 1,75x)</span></span>
+      </label>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="t2">
+  <div class="tom-tat-diem">
+    <h2 id="t2"><span data-en>2. Case study &amp; 3-minute interview pacing</span><span data-vi>2. Case study &amp; đồng hồ phỏng vấn 3 phút</span></h2>
+    <div class="so-lon" id="diem-cs" aria-live="polite"></div>
+  </div>
+
+  <div class="hang-nut" role="group" aria-label="Case study presets">
+    <button type="button" id="cs-hong"><span data-en>Weak draft (tool diary)</span><span data-vi>Bản nháp yếu (nhật ký công cụ)</span></button>
+    <button type="button" id="cs-chuan"><span data-en>Strong capstone draft</span><span data-vi>Case study cuối khoá đạt chuẩn</span></button>
+  </div>
+
+  <div class="ds-bang-chung" id="nhom-bc">
+    <label><input type="checkbox" data-bc="baseline"><span><span data-en>Problem + baseline metric</span><span data-vi>Vấn đề + chỉ số mốc gốc</span></span></label>
+    <label><input type="checkbox" data-bc="research"><span><span data-en>5-user research signal / quote</span><span data-vi>Phát hiện / trích lời từ 5 người dùng</span></span></label>
+    <label><input type="checkbox" data-bc="tradeoff"><span><span data-en>Design trade-off + iteration fix</span><span data-vi>Đánh đổi thiết kế + sửa sau test</span></span></label>
+    <label><input type="checkbox" data-bc="code"><span><span data-en>Code tokens + WCAG AA proof</span><span data-vi>Token trong mã + bằng chứng WCAG AA</span></span></label>
+    <label><input type="checkbox" data-bc="delta"><span><span data-en>Honest before/after delta</span><span data-vi>Số đo trước/sau trung thực</span></span></label>
+  </div>
+
+  <div class="luoi-dk nhom-tach">
+    <label>
+      <span><span data-en>Written case study length</span><span data-vi>Độ dài bài viết case study (từ tiếng Anh)</span>: <strong class="so" id="gt-tu-viet"></strong></span>
+      <input id="keo-tu-viet" type="range" min="250" max="1400" step="10" value="1240">
+    </label>
+    <label>
+      <span><span data-en>Spoken 3-min walkthrough length</span><span data-vi>Số từ phần kể 3 phút (từ tiếng Anh)</span>: <strong class="so" id="gt-tu-noi"></strong></span>
+      <input id="keo-tu-noi" type="range" min="220" max="700" step="10" value="630">
+    </label>
+  </div>
+
+  <div class="nhom-tach">
+    <div class="tom-tat-diem">
+      <span id="nhan-dong-ho"></span>
+      <strong class="so" id="so-dong-ho"></strong>
+    </div>
+    <div class="thanh-nhip" role="presentation"><div class="thanh-nhip-day" id="thanh-nhip-day"></div></div>
+    <div class="ket" id="phan-hoi-cs" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="t3">
+  <h2 id="t3"><span data-en>3. Final challenge: ship and defend</span><span data-vi>3. Thử thách cuối: chốt giao bài và bảo vệ trước hội đồng</span></h2>
+  <p class="phu"><span data-en>Pass all 6 UI checks in Section 1, bring the case study in Section 2 inside budget with all 5 blocks, and answer the two interview review questions below.</span><span data-vi>Hãy sửa đạt đủ 6 phép kiểm giao diện ở Mục 1, chỉnh case study ở Mục 2 đủ 5 khối trong khung thời gian, rồi chọn câu trả lời đúng cho hai tình huống phỏng vấn dưới đây.</span></p>
+
+  <div class="cau-hoi">
+    <fieldset>
+      <legend><span data-en>Question A: You ran a usability test with 5 classmates on your capstone checkout. Which result line belongs in your portfolio?</span><span data-vi>Câu A: Bạn chạy usability test với 5 bạn cùng lớp trên luồng thanh toán cuối khoá. Dòng kết quả nào nên viết trong portfolio?</span></legend>
+      <label><input type="radio" name="qa" value="a"><span><span data-en>"Increased conversion rate by 60% across all users."</span><span data-vi>"Tăng tỉ lệ chuyển đổi 60% trên toàn bộ người dùng."</span></span></label>
+      <label><input type="radio" name="qa" value="b"><span><span data-en>"5 of 5 test participants completed checkout unaided (up from 2 of 5 on baseline); median time fell from 94s to 48s."</span><span data-vi>"5/5 người test hoàn thành thanh toán không cần gợi ý (tăng từ 2/5 ở bản gốc); trung vị thời gian giảm từ 94s xuống 48s."</span></span></label>
+      <label><input type="radio" name="qa" value="c"><span><span data-en>"Everyone loved the new teal palette and cleaner spacing."</span><span data-vi>"Mọi người đều khen bảng màu xanh và khoảng cách mới nhìn sạch hơn."</span></span></label>
+    </fieldset>
+  </div>
+
+  <div class="cau-hoi">
+    <fieldset>
+      <legend><span data-en>Question B: An interviewer asks why you replaced a two-column form with one column. What is the strongest reply?</span><span data-vi>Câu B: Người phỏng vấn hỏi vì sao bạn bỏ form hai cột để chuyển về một cột. Câu trả lời nào thuyết phục nhất?</span></legend>
+      <label><input type="radio" name="qb" value="a"><span><span data-en>"Single-column forms are trending on Dribbble this year."</span><span data-vi>"Form một cột đang là xu hướng thịnh hành năm nay."</span></span></label>
+      <label><input type="radio" name="qb" value="b"><span><span data-en>"It was faster to write in Tailwind than CSS Grid."</span><span data-vi>"Viết bằng Tailwind nhanh hơn so với dàn bằng CSS Grid."</span></span></label>
+      <label><input type="radio" name="qb" value="c"><span><span data-en>"Three of five testers missed the right-column coupon field on narrow screens, and one column eliminated horizontal scroll at 390px."</span><span data-vi>"Ba trên năm người test bỏ sót ô mã giảm giá bên cột phải trên màn hẹp, và một cột giúp hết hẳn cuộn ngang ở 390px."</span></span></label>
+    </fieldset>
+  </div>
+
+  <div class="hang-nut">
+    <button type="button" class="chinh" id="nut-cham"><span data-en>Grade my review</span><span data-vi>Chấm bài</span></button>
+    <button type="button" id="nut-dat-lai"><span data-en>Reset to broken</span><span data-vi>Đặt lại bản hỏng</span></button>
+  </div>
+
+  <div class="ket" id="ket-cham" hidden aria-live="polite"></div>
+  <ul class="ds-cham" id="ds-cham" hidden></ul>
+</section>
+</main>
+<script>
+(() => {
+  const $ = UX.$;
+  const $$ = UX.$$;
+
+  const state = {
+    darkPreview: false,
+    mobilePreview: false,
+    accent: '#38bdf8',
+    mutedMode: 'yeu',
+    measureCh: 96,
+    btnHeight: 30,
+    spacingScale: false,
+    a11yFixed: false,
+    fluidWidth: false,
+    headingScale: false,
+    csWords: 1240,
+    talkWords: 630,
+    evidence: { baseline: false, research: false, tradeoff: false, code: true, delta: false }
+  };
+
+  function loc() { return UX.lang === 'vi' ? 'vi-VN' : 'en-US'; }
+  function fmt(n, d = 0) {
+    return n.toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+
+  function hexToRgb(hex) {
+    const c = hex.replace('#', '');
+    const v = parseInt(c, 16);
+    return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+  }
+  function relLum(hex) {
+    const [r, g, b] = hexToRgb(hex).map((x) => {
+      const s = x / 255;
+      return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  function contrast(fg, bg) {
+    const a = relLum(fg), b = relLum(bg);
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  }
+
+  function syncInputs() {
+    $('#chon-mau').value = state.accent;
+    $('#chon-phu').value = state.mutedMode;
+    $('#keo-ch').value = String(state.measureCh);
+    $('#keo-btn').value = String(state.btnHeight);
+    $('#bat-thang').checked = state.spacingScale;
+    $('#bat-a11y').checked = state.a11yFixed;
+    $('#bat-reflow').checked = state.fluidWidth;
+    $('#bat-h1').checked = state.headingScale;
+    $('#keo-tu-viet').value = String(state.csWords);
+    $('#keo-tu-noi').value = String(state.talkWords);
+    $$('#nhom-bc input').forEach((el) => { el.checked = !!state.evidence[el.dataset.bc]; });
+  }
+
+  function evalGates() {
+    const bg = state.darkPreview ? (state.mutedMode === 'dat' ? '#14181a' : '#000000') : (state.mutedMode === 'dat' ? '#f7f6f2' : '#ffffff');
+    const text = state.darkPreview ? '#e9ecea' : '#1d2320';
+    const muted = state.darkPreview
+      ? (state.mutedMode === 'dat' ? '#a5afa9' : '#525252')
+      : (state.mutedMode === 'dat' ? '#59625d' : '#999999');
+    const btnText = '#ffffff';
+
+    const card = $('#the-mau');
+    const frame = $('#khung-boc');
+    const outer = $('#khung-ngoai');
+    frame.classList.toggle('mobile', state.mobilePreview);
+
+    card.style.background = bg;
+    card.style.color = text;
+    card.style.setProperty('--card-focus', state.darkPreview ? '#6fd0ae' : '#1d2320');
+    card.style.padding = state.spacingScale ? '24px' : '13px 19px';
+    if (state.mobilePreview) {
+      card.style.width = state.fluidWidth ? '100%' : '460px';
+      card.style.minWidth = state.fluidWidth ? '0' : '460px';
+    } else {
+      card.style.width = '100%';
+      card.style.minWidth = state.fluidWidth ? '0' : '460px';
+    }
+
+    const h3 = $('#mau-tieu-de');
+    h3.style.fontSize = state.headingScale ? '28px' : '18px';
+    const bodyPx = state.headingScale ? 16 : 14;
+    const desc = $('#mau-mo-ta');
+    desc.style.fontSize = bodyPx + 'px';
+    desc.style.color = muted;
+    desc.style.maxWidth = state.measureCh + 'ch';
+
+    const emailLabel = $('#nhan-email');
+    emailLabel.style.color = muted;
+    const emailInput = $('#o-email');
+    const errColor = state.darkPreview ? '#f2a08a' : '#a33b1f';
+    emailInput.style.borderColor = errColor;
+
+    const errText = $('#loi-email');
+    errText.style.color = errColor;
+    errText.textContent = state.a11yFixed
+      ? UX.t('Enter a full email address such as name@domain.com.', 'Nhập đầy đủ địa chỉ email, ví dụ ten@domain.com.')
+      : '';
+
+    const btn = $('#nut-thanh-toan');
+    btn.style.background = state.accent;
+    btn.style.color = btnText;
+    btn.style.minHeight = state.btnHeight + 'px';
+    btn.style.height = state.btnHeight + 'px';
+    btn.classList.toggle('co-focus', state.a11yFixed);
+    btn.classList.toggle('khong-focus', !state.a11yFixed);
+
+    const priceEl = $('#mau-gia');
+    priceEl.textContent = UX.lang === 'vi' ? fmt(1190000) + ' đ' : fmt(1190000) + ' VND';
+
+    if (state.mobilePreview) {
+      const avail = outer.clientWidth;
+      if (avail > 0 && avail < 390) {
+        const scale = avail / 390;
+        frame.style.transform = 'scale(' + scale + ')';
+        frame.style.transformOrigin = 'top left';
+        outer.style.height = Math.ceil(frame.offsetHeight * scale) + 'px';
+      } else {
+        frame.style.transform = '';
+        frame.style.transformOrigin = '';
+        outer.style.height = '';
+      }
+    } else {
+      frame.style.transform = '';
+      frame.style.transformOrigin = '';
+      outer.style.height = '';
+    }
+
+    const btnRatio = contrast(btnText, state.accent);
+    const mutedRatio = contrast(muted, bg);
+    const measuredOverflow = Math.max(0, Math.round(frame.scrollWidth - frame.clientWidth));
+    const overflowAt390 = state.mobilePreview ? measuredOverflow : (state.fluidWidth ? 0 : Math.max(0, 460 - 390));
+    const hRatio = (state.headingScale ? 28 : 18) / bodyPx;
+    const descPx = Math.round(desc.offsetWidth);
+
+    const checks = [
+      {
+        name: UX.t('Contrast (WCAG AA >= 4.5:1)', 'Tương phản (WCAG AA >= 4,5:1)'),
+        val: UX.t('Btn ', 'Nút ') + fmt(btnRatio, 2) + ':1 · ' + UX.t('Muted ', 'Phụ ') + fmt(mutedRatio, 2) + ':1',
+        ok: btnRatio >= 4.5 && mutedRatio >= 4.5
+      },
+      {
+        name: UX.t('Line measure (45 to 75 ch)', 'Độ dài dòng (45 tới 75 ch)'),
+        val: fmt(state.measureCh) + ' ch' + (descPx > 0 ? ' (' + fmt(descPx) + ' px)' : ''),
+        ok: state.measureCh >= 45 && state.measureCh <= 75
+      },
+      {
+        name: UX.t('Touch target (>= 44 px)', 'Vùng bấm (>= 44 px)'),
+        val: fmt(state.btnHeight) + ' px',
+        ok: state.btnHeight >= 44
+      },
+      {
+        name: UX.t('4px/8px spacing & h1 scale', 'Thang 4/8px & tỉ lệ h1'),
+        val: (state.spacingScale ? '12/16/24px' : '13/19px') + ' · ' + fmt(hRatio, 2) + 'x',
+        ok: state.spacingScale && hRatio >= 1.5
+      },
+      {
+        name: UX.t('Focus ring & error guidance', 'Vòng focus & chữ báo lỗi'),
+        val: state.a11yFixed ? UX.t('Outline + fix copy', 'Viền focus + hướng dẫn') : UX.t('Hidden focus, colour-only', 'Ẩn focus, chỉ báo màu'),
+        ok: state.a11yFixed
+      },
+      {
+        name: UX.t('390px reflow (0 px overflow)', 'Reflow 390px (0 px tràn)'),
+        val: fmt(overflowAt390) + ' px',
+        ok: state.fluidWidth && overflowAt390 === 0
+      }
+    ];
+    return { checks, passed: checks.filter((g) => g.ok).length };
+  }
+
+  function evalCaseStudy() {
+    const keys = Object.keys(state.evidence);
+    const count = keys.filter((k) => state.evidence[k]).length;
+    const readSec = Math.round((state.csWords / 230) * 60);
+    const talkSec = Math.round((state.talkWords / 140) * 60);
+    const wordsOk = state.csWords >= 400 && state.csWords <= 750;
+    const talkTooShort = talkSec < 150;
+    const talkTooLong = talkSec > 180;
+    const talkOk = !talkTooShort && !talkTooLong;
+    const allEvidence = count === keys.length;
+    return { count, total: keys.length, readSec, talkSec, wordsOk, talkTooShort, talkTooLong, talkOk, allEvidence };
+  }
+
+  function render() {
+    // Update option labels in select
+    $$('#chon-phu option').forEach((opt) => {
+      opt.textContent = UX.lang === 'vi' ? opt.dataset.optVi : opt.dataset.optEn;
+    });
+
+    $('#gt-ch').textContent = fmt(state.measureCh) + ' ch';
+    $('#gt-btn').textContent = fmt(state.btnHeight) + ' px';
+
+    const darkBtn = $('#doi-nen');
+    darkBtn.setAttribute('aria-pressed', String(state.darkPreview));
+    darkBtn.textContent = state.darkPreview
+      ? UX.t('Preview: Dark surface', 'Xem thử: Nền tối')
+      : UX.t('Preview: Light surface', 'Xem thử: Nền sáng');
+
+    const vpBtn = $('#doi-khung');
+    vpBtn.setAttribute('aria-pressed', String(state.mobilePreview));
+    vpBtn.textContent = state.mobilePreview
+      ? UX.t('Viewport: 390px mobile', 'Khung: 390px di động')
+      : UX.t('Viewport: Desktop width', 'Khung: Màn hình rộng');
+
+    const { checks, passed } = evalGates();
+    $('#diem-cong').textContent = fmt(passed) + ' / ' + fmt(checks.length) + ' ' + UX.t('UI checks passed', 'phép kiểm đạt');
+
+    const board = $('#bang-cong');
+    board.innerHTML = '';
+    checks.forEach((g) => {
+      const row = document.createElement('div');
+      row.className = 'muc-cong';
+      const left = document.createElement('div');
+      const strong = document.createElement('strong');
+      strong.textContent = g.name;
+      const small = document.createElement('div');
+      small.className = 'phu so';
+      small.textContent = g.val;
+      left.append(strong, small);
+
+      const badge = document.createElement('span');
+      badge.className = 'nhan-tt ' + (g.ok ? 'dat' : 'truot');
+      badge.textContent = g.ok ? UX.t('PASS', 'Đạt') : UX.t('FAIL', 'Trượt');
+      row.append(left, badge);
+      board.append(row);
+    });
+
+    const cs = evalCaseStudy();
+    $('#gt-tu-viet').textContent = fmt(state.csWords) + ' ' + UX.t('words', 'từ') + ' (~' + fmt(cs.readSec) + 's)';
+    $('#gt-tu-noi').textContent = fmt(state.talkWords) + ' ' + UX.t('words', 'từ');
+    $('#diem-cs').textContent = fmt(cs.count) + ' / ' + fmt(cs.total) + ' ' + UX.t('evidence blocks', 'khối bằng chứng');
+
+    const mins = Math.floor(cs.talkSec / 60);
+    const secs = String(cs.talkSec % 60).padStart(2, '0');
+    $('#nhan-dong-ho').textContent = UX.t('Estimated spoken walkthrough at 140 wpm (target 2:30 to 3:00)', 'Thời lượng kể ước lượng ở nhịp 140 từ tiếng Anh/phút (khung 2:30 tới 3:00; kể tiếng Việt tự bấm giờ)');
+    $('#so-dong-ho').textContent = mins + ':' + secs + ' / 3:00';
+
+    const pct = Math.min(100, Math.round((cs.talkSec / 180) * 100));
+    const bar = $('#thanh-nhip-day');
+    bar.style.width = pct + '%';
+    bar.classList.toggle('qua', cs.talkTooLong);
+    bar.classList.toggle('thieu', cs.talkTooShort);
+
+    const fb = $('#phan-hoi-cs');
+    fb.className = 'ket' + (cs.allEvidence && cs.wordsOk && cs.talkOk ? '' : (cs.talkTooLong || cs.count < 3 ? ' hong' : ' luu-y'));
+    if (cs.allEvidence && cs.wordsOk && cs.talkOk) {
+      fb.textContent = UX.t(
+        'Ready for portfolio and screening: ~' + fmt(cs.readSec) + 's estimated silent read (~230 wpm), fits the 150 to 180s pitch window (' + fmt(180 - cs.talkSec) + 's spare), and includes all 5 evidence blocks.',
+        'Đạt chuẩn đưa vào portfolio và phỏng vấn: đọc thầm thông thường ước lượng ~' + fmt(cs.readSec) + ' giây (~230 từ tiếng Anh/phút), khớp khung kể 150 tới 180 giây (dư ' + fmt(180 - cs.talkSec) + ' giây đệm) và đủ cả 5 khối bằng chứng.'
+      );
+    } else {
+      const notes = [];
+      if (!cs.allEvidence) notes.push(UX.t('missing ' + fmt(cs.total - cs.count) + ' evidence block(s)', 'còn thiếu ' + fmt(cs.total - cs.count) + ' khối bằng chứng'));
+      if (!cs.wordsOk) notes.push(UX.t('written length outside 400 to 750 words', 'độ dài bài viết ngoài khung 400 tới 750 từ tiếng Anh'));
+      if (cs.talkTooShort) notes.push(UX.t('spoken walkthrough is too short (' + fmt(cs.talkSec) + 's; target 150 to 180s)', 'bài kể quá ngắn (' + fmt(cs.talkSec) + ' giây; cần trong khung 150 tới 180 giây)'));
+      if (cs.talkTooLong) notes.push(UX.t('spoken walkthrough exceeds 180s by ' + fmt(cs.talkSec - 180) + 's', 'bài kể vượt khung 180 giây thêm ' + fmt(cs.talkSec - 180) + ' giây'));
+      fb.textContent = UX.t('Reviewer warning: ', 'Lưu ý từ người duyệt: ') + notes.join(' · ') + '.';
+    }
+  }
+
+  function applyBroken() {
+    Object.assign(state, {
+      darkPreview: false, mobilePreview: false, accent: '#38bdf8', mutedMode: 'yeu',
+      measureCh: 96, btnHeight: 30, spacingScale: false, a11yFixed: false,
+      fluidWidth: false, headingScale: false
+    });
+    syncInputs();
+    render();
+  }
+
+  function applyFixed() {
+    Object.assign(state, {
+      accent: '#0f6e56', mutedMode: 'dat', measureCh: 64, btnHeight: 44,
+      spacingScale: true, a11yFixed: true, fluidWidth: true, headingScale: true
+    });
+    syncInputs();
+    render();
+  }
+
+  function gradeChallenge() {
+    const { passed, checks: uiChecks } = evalGates();
+    const cs = evalCaseStudy();
+    const qa = ($('input[name="qa"]:checked') || {}).value;
+    const qb = ($('input[name="qb"]:checked') || {}).value;
+
+    const checks = [
+      {
+        label: UX.t('Section 1: all 6 UI checks passing', 'Mục 1: đạt đủ 6/6 phép kiểm giao diện'),
+        ok: passed === uiChecks.length,
+        hint: UX.t('Currently ' + fmt(passed) + '/6. Fix contrast, measure, 44px button, 4/8px spacing + h1, focus/error, and fluid width.', 'Hiện đạt ' + fmt(passed) + '/6. Hãy sửa tương phản, độ dài dòng, nút 44px, thang 4/8px + h1, focus/lỗi và bề rộng co giãn.')
+      },
+      {
+        label: UX.t('Section 2: 5/5 evidence blocks, 400 to 750 words, 150 to 180s pitch', 'Mục 2: đủ 5/5 khối bằng chứng, 400 tới 750 từ tiếng Anh và kể 150 tới 180 giây'),
+        ok: cs.allEvidence && cs.wordsOk && cs.talkOk,
+        hint: UX.t('Check all 5 evidence items and tune written/spoken sliders inside target ranges.', 'Bật đủ 5 khối bằng chứng và kéo thanh số từ viết/nói vào đúng khung.')
+      },
+      {
+        label: UX.t('Question A: honest small-sample reporting', 'Câu A: báo kết quả trung thực theo cỡ mẫu nhỏ'),
+        ok: qa === 'b',
+        hint: UX.t('Report real sample counts (5 of 5) and measured task time instead of invented percentages.', 'Luôn nêu mẫu số thật (5/5) và thời gian đo thay vì phần trăm phóng đại.')
+      },
+      {
+        label: UX.t('Question B: evidence-based layout trade-off', 'Câu B: bảo vệ đánh đổi bố cục bằng bằng chứng'),
+        ok: qb === 'c',
+        hint: UX.t('Tie the layout change to observed user friction and 390px reflow.', 'Gắn lựa chọn bố cục với lỗi quan sát được từ người dùng và reflow 390px.')
+      }
+    ];
+
+    const score = checks.filter((c) => c.ok).length;
+    const box = $('#ket-cham');
+    box.hidden = false;
+    box.className = 'ket' + (score === 4 ? '' : ' hong');
+    box.textContent = score === 4
+      ? UX.t('Passed (4 / 4): your capstone audit, case study budget, and interview defense are ready to ship.', 'Đạt trọn vẹn (4 / 4): bản rà soát dự án, khung case study và cách trả lời phỏng vấn đều đã sẵn sàng.')
+      : UX.t('Score: ' + fmt(score) + ' / 4. Review the failing items below and check again.', 'Điểm: ' + fmt(score) + ' / 4. Xem các mục chưa đạt bên dưới rồi chấm lại.');
+
+    const list = $('#ds-cham');
+    list.hidden = false;
+    list.innerHTML = '';
+    checks.forEach((c) => {
+      const li = document.createElement('li');
+      const left = document.createElement('div');
+      const t = document.createElement('strong');
+      t.textContent = c.label;
+      left.append(t);
+      if (!c.ok) {
+        const h = document.createElement('div');
+        h.className = 'phu';
+        h.textContent = c.hint;
+        left.append(h);
+      }
+      const b = document.createElement('span');
+      b.className = 'nhan-tt ' + (c.ok ? 'dat' : 'truot');
+      b.textContent = c.ok ? UX.t('PASS', 'Đạt') : UX.t('FIX', 'Cần sửa');
+      li.append(left, b);
+      list.append(li);
+    });
+  }
+
+  addEventListener('DOMContentLoaded', () => {
+    $('#mau-hong').addEventListener('click', applyBroken);
+    $('#mau-chuan').addEventListener('click', applyFixed);
+    $('#doi-nen').addEventListener('click', () => { state.darkPreview = !state.darkPreview; render(); });
+    $('#doi-khung').addEventListener('click', () => { state.mobilePreview = !state.mobilePreview; render(); });
+    $('#chon-mau').addEventListener('change', (e) => { state.accent = e.target.value; render(); });
+    $('#chon-phu').addEventListener('change', (e) => { state.mutedMode = e.target.value; render(); });
+    $('#keo-ch').addEventListener('input', (e) => {
+      state.measureCh = Number(e.target.value);
+      if (state.mobilePreview && $('#khung-ngoai').clientWidth >= 600) state.mobilePreview = false;
+      render();
+    });
+    $('#keo-btn').addEventListener('input', (e) => { state.btnHeight = Number(e.target.value); render(); });
+    $('#bat-thang').addEventListener('change', (e) => { state.spacingScale = e.target.checked; render(); });
+    $('#bat-a11y').addEventListener('change', (e) => { state.a11yFixed = e.target.checked; render(); });
+    $('#bat-reflow').addEventListener('change', (e) => { state.fluidWidth = e.target.checked; render(); });
+    $('#bat-h1').addEventListener('change', (e) => { state.headingScale = e.target.checked; render(); });
+
+    $('#cs-hong').addEventListener('click', () => {
+      state.csWords = 1240; state.talkWords = 630;
+      state.evidence = { baseline: false, research: false, tradeoff: false, code: true, delta: false };
+      syncInputs(); render();
+    });
+    $('#cs-chuan').addEventListener('click', () => {
+      state.csWords = 540; state.talkWords = 390;
+      state.evidence = { baseline: true, research: true, tradeoff: true, code: true, delta: true };
+      syncInputs(); render();
+    });
+    $$('#nhom-bc input').forEach((el) => {
+      el.addEventListener('change', () => { state.evidence[el.dataset.bc] = el.checked; render(); });
+    });
+    $('#keo-tu-viet').addEventListener('input', (e) => { state.csWords = Number(e.target.value); render(); });
+    $('#keo-tu-noi').addEventListener('input', (e) => { state.talkWords = Number(e.target.value); render(); });
+
+    $('#nut-cham').addEventListener('click', gradeChallenge);
+    $('#nut-dat-lai').addEventListener('click', () => {
+      applyBroken();
+      state.csWords = 1240; state.talkWords = 630;
+      state.evidence = { baseline: false, research: false, tradeoff: false, code: true, delta: false };
+      $$('input[name="qa"], input[name="qb"]').forEach((r) => { r.checked = false; });
+      $('#ket-cham').hidden = true;
+      $('#ds-cham').hidden = true;
+      syncInputs(); render();
+    });
+
+    syncInputs();
+    addEventListener('resize', render);
+    UX.khiDoiTieng(() => {
+      render();
+      if (!$('#ket-cham').hidden) gradeChallenge();
+    });
+    render();
+  });
+})();
+</script>
+</body></html>

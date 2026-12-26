@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case Study &amp; Interview Pitch Lab</title>
+<meta name="tieu-de-en" content="Case Study &amp; Interview Pitch Lab · 11.4">
+<meta name="tieu-de-vi" content="Phòng thí nghiệm Case study &amp; Phỏng vấn · 11.4">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+main{max-width:1200px}
+.thanh-mau{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:0 0 var(--s4);padding-bottom:var(--s4);border-bottom:1px solid var(--ke)}
+.thanh-mau .nhan-nho{font-size:var(--c1);color:var(--phu);margin-right:var(--s2)}
+.ban-lam{display:grid;grid-template-columns:minmax(250px,295px) minmax(0,1fr);gap:var(--s5);align-items:start}
+@media (max-width:840px){.ban-lam{grid-template-columns:minmax(0,1fr);gap:var(--s5)}}
+.cot-dk{display:grid;gap:var(--s4);min-width:0}
+.nhom-dk{display:grid;gap:var(--s2);padding-top:var(--s4);border-top:1px solid var(--ke)}
+.nhom-dk:first-child{padding-top:0;border-top:0}
+.nhom-dk h3{margin:0;font-size:var(--c1);font-weight:650;color:var(--chu);letter-spacing:.01em}
+.nut-cot{display:grid;gap:var(--s2)}
+.nut-cot button{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;padding:var(--s2) var(--s3);font-size:var(--c1)}
+.nut-doi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.nut-doi button{padding:var(--s2) var(--s2);font-size:var(--c1);line-height:1.25}
+.truot{display:grid;gap:var(--s1)}
+.truot-dau{display:flex;justify-content:space-between;gap:var(--s2);font-size:var(--c1);color:var(--phu)}
+.cot-xem{display:grid;gap:var(--s4);min-width:0}
+.bang-diem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);padding-bottom:var(--s4);border-bottom:1px solid var(--ke)}
+@media (max-width:640px){.bang-diem{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.o-diem{display:grid;gap:2px;min-width:0}
+.o-diem .ten{font-size:var(--c1);color:var(--phu)}
+.o-diem .gia-tri{font-size:var(--c3);line-height:1.25}
+.o-diem .trang{font-size:var(--c1);font-weight:600}
+.dat{color:var(--nhan)}.hong-chu{color:var(--canh)}.luu-y-chu{color:var(--vang)}
+.xem-truoc{display:grid;gap:var(--s4);min-width:0}
+.xem-dau{display:grid;gap:var(--s1)}
+.xem-dau .meta{font-size:var(--c1);color:var(--phu)}
+.xem-dau h2{margin:0;font-size:var(--c4);line-height:1.25}
+.muc-cs{display:grid;gap:var(--s1);padding-top:var(--s3);border-top:1px solid var(--ke)}
+.muc-cs h4{margin:0;font-size:var(--c2);font-weight:650}
+.muc-cs p{margin:0;max-width:none}
+.chu-thich-cs{font-size:var(--c1);margin:0}
+.day-nhip{display:grid;gap:var(--s2);padding-top:var(--s4);border-top:1px solid var(--ke)}
+.day-nhip-dau{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2);align-items:baseline}
+.day-nhip-dau h3{margin:0;font-size:var(--c2)}
+.thanh-nhip{display:flex;gap:3px;height:14px;width:100%;border-radius:4px;overflow:hidden;background:var(--ma)}
+.nhip-p1{background:var(--ke)}.nhip-p2{background:var(--phu)}.nhip-p3{background:var(--nhan)}.nhip-p4{background:var(--chu)}
+.chu-thich-nhip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);font-size:var(--c1)}
+@media (max-width:640px){.chu-thich-nhip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chu-thich-nhip span{display:block;color:var(--phu)}
+.chu-thich-nhip strong{display:block;color:var(--chu)}
+.cau-hoi{display:grid;gap:var(--s4)}
+.nhom-ch{display:grid;gap:var(--s2);padding-top:var(--s4);border-top:1px solid var(--ke)}
+.nhom-ch:first-of-type{padding-top:0;border-top:0}
+.nhom-ch fieldset{border:0;padding:0;margin:0;display:grid;gap:0}
+.nhom-ch legend{font-weight:620;margin-bottom:var(--s2);padding:0}
+.lua-chon{display:flex;gap:var(--s3);align-items:flex-start;min-height:44px;padding:var(--s3) var(--s1);border-bottom:1px solid var(--ke);cursor:pointer;font-size:var(--c1)}
+.lua-chon:last-child{border-bottom:0}
+.lua-chon:hover{color:var(--nhan)}
+.lua-chon input{margin-top:3px;accent-color:var(--nhan);flex:0 0 auto;width:18px;height:18px}
+.hang-cham{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+.ds-cham{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s2);font-size:var(--c1)}
+.ds-cham li{display:flex;gap:var(--s2);align-items:baseline}
+.the-so{display:inline-block;padding:1px 7px;border-radius:4px;font-size:var(--c1);font-weight:600;background:var(--ma);color:var(--chu)}
+.the-so.ok{background:var(--nhan-nen);color:var(--nhan)}
+.the-so.bad{background:var(--canh-nen);color:var(--canh)}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-4-portfolio"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1><span data-en>Case Study &amp; Interview Pitch Lab</span><span data-vi>Phòng thí nghiệm Case study &amp; Phỏng vấn</span></h1>
+<p class="phu"><span data-en>Compare a broken gallery blurb against a measured 4-part case study, inspect real WCAG contrast and measured line length, and pass the 6-check interview challenge.</span><span data-vi>So sánh trang khoe ảnh hỏng với case study 4 phần có số liệu, xem chỉ số tương phản WCAG cùng số ký tự mỗi dòng đo thật, rồi vượt qua bài chấm 6 tiêu chí.</span></p>
+
+<section class="san" aria-labelledby="tieu-de-san">
+  <h2 id="tieu-de-san" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"><span data-en>Interactive Case Study Workbench</span><span data-vi>Bàn thử nghiệm Case study</span></h2>
+
+  <div class="thanh-mau" role="group" aria-label="Presets">
+    <span class="nhan-nho"><span data-en>Quick preset:</span><span data-vi>Mẫu nhanh:</span></span>
+    <button id="mau-hong" type="button" aria-pressed="false"><span data-en>Broken: Gallery dump</span><span data-vi>Hỏng: Trang khoe ảnh</span></button>
+    <button id="mau-sua" type="button" aria-pressed="true"><span data-en>Fixed: 4-part case study</span><span data-vi>Đã sửa: Case study 4 phần</span></button>
+  </div>
+
+  <div class="ban-lam">
+    <div class="cot-dk">
+      <div class="nhom-dk">
+        <h3><span data-en>1. Case study sections</span><span data-vi>1. Bốn phần của case study</span></h3>
+        <div class="nut-cot">
+          <button type="button" data-sec="problem" aria-pressed="true"><span><span data-en>Problem &amp; constraint</span><span data-vi>Vấn đề &amp; ràng buộc</span></span><span class="so" data-ind="problem">ON</span></button>
+          <button type="button" data-sec="research" aria-pressed="true"><span><span data-en>Research &amp; baseline (n=5)</span><span data-vi>Nghiên cứu &amp; mốc đầu (n=5)</span></span><span class="so" data-ind="research">ON</span></button>
+          <button type="button" data-sec="options" aria-pressed="true"><span><span data-en>Rejected option &amp; trade-off</span><span data-vi>Phương án bị loại &amp; đánh đổi</span></span><span class="so" data-ind="options">ON</span></button>
+          <button type="button" data-sec="result" aria-pressed="true"><span><span data-en>Before/after result &amp; next step</span><span data-vi>Kết quả trước/sau &amp; bước tiếp</span></span><span class="so" data-ind="result">ON</span></button>
+        </div>
+      </div>
+
+      <div class="nhom-dk">
+        <h3><span data-en>2. Evidence style</span><span data-vi>2. Kiểu trình bày số liệu</span></h3>
+        <div class="nut-doi" role="group" aria-label="Evidence style">
+          <button id="ev-vague" type="button" aria-pressed="false"><span data-en>Vague (+80%)</span><span data-vi>Chung chung (+80%)</span></button>
+          <button id="ev-real" type="button" aria-pressed="true"><span data-en>Measured (n=5)</span><span data-vi>Đo thật (n=5)</span></button>
+        </div>
+      </div>
+
+      <div class="nhom-dk">
+        <h3><span data-en>3. Readability &amp; pitch timing</span><span data-vi>3. Độ dễ đọc &amp; nhịp phỏng vấn</span></h3>
+        <label class="truot" for="sl-ch">
+          <span class="truot-dau"><span><span data-en>Line measure (max-width)</span><span data-vi>Độ rộng dòng chữ</span></span><span id="val-ch" class="so">60 ch</span></span>
+          <input id="sl-ch" type="range" min="40" max="100" step="1" value="60">
+        </label>
+        <label class="truot" for="sl-con">
+          <span class="truot-dau"><span><span data-en>Caption contrast ink</span><span data-vi>Độ đậm mực chú thích</span></span><span id="val-con" class="so">75%</span></span>
+          <input id="sl-con" type="range" min="0" max="100" step="5" value="75">
+        </label>
+        <label class="truot" for="sl-time">
+          <span class="truot-dau"><span><span data-en>Interview pitch budget</span><span data-vi>Quỹ thời gian phỏng vấn</span></span><span id="val-time" class="so">300 s</span></span>
+          <input id="sl-time" type="range" min="120" max="420" step="30" value="300">
+        </label>
+      </div>
+    </div>
+
+    <div class="cot-xem">
+      <div class="bang-diem" aria-live="polite">
+        <div class="o-diem">
+          <span class="ten"><span data-en>Story arc</span><span data-vi>Mạch truyện</span></span>
+          <span id="kpi-arc" class="gia-tri so">4/4</span>
+          <span id="st-arc" class="trang dat">Complete</span>
+        </div>
+        <div class="o-diem">
+          <span class="ten"><span data-en>Read time</span><span data-vi>Thời gian đọc</span></span>
+          <span id="kpi-read" class="gia-tri so">0 s</span>
+          <span id="st-read" class="trang dat">Abridged</span>
+        </div>
+        <div class="o-diem">
+          <span class="ten"><span data-en>Line measure</span><span data-vi>Độ rộng dòng</span></span>
+          <span id="kpi-ch" class="gia-tri so">60 ch</span>
+          <span id="st-ch" class="trang dat">Pass</span>
+        </div>
+        <div class="o-diem">
+          <span class="ten"><span data-en>Caption WCAG</span><span data-vi>Tương phản AA</span></span>
+          <span id="kpi-con" class="gia-tri so">7.11:1</span>
+          <span id="st-con" class="trang dat">AA</span>
+        </div>
+      </div>
+
+      <article id="preview" class="xem-truoc" aria-label="Live case study preview"></article>
+
+      <div class="day-nhip">
+        <div class="day-nhip-dau">
+          <h3><span data-en>Interview walkthrough pacing (15 / 20 / 40 / 25%)</span><span data-vi>Nhịp trình bày phỏng vấn (15 / 20 / 40 / 25%)</span></h3>
+          <span id="pace-summary" class="phu so"></span>
+        </div>
+        <div class="thanh-nhip" aria-hidden="true">
+          <div class="nhip-p1" style="flex:15"></div>
+          <div class="nhip-p2" style="flex:20"></div>
+          <div class="nhip-p3" style="flex:40"></div>
+          <div class="nhip-p4" style="flex:25"></div>
+        </div>
+        <div id="pace-legend" class="chu-thich-nhip"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="tieu-de-thu-thach">
+  <h2 id="tieu-de-thu-thach"><span data-en>Challenge: pass a 6-check portfolio &amp; interview review</span><span data-vi>Thử thách: vượt qua 6 tiêu chí duyệt portfolio &amp; phỏng vấn</span></h2>
+  <p class="phu"><span data-en>Configure the case study above so it is complete, honest, readable, and timed for a 3 to 5 minute interview, then answer both follow-up questions below and click Grade.</span><span data-vi>Chỉnh case study phía trên cho đủ mạch, trung thực, dễ đọc và vừa nhịp 3 đến 5 phút, rồi chọn câu trả lời cho hai câu hỏi xoáy dưới đây và bấm Chấm bài.</span></p>
+
+  <div class="cau-hoi">
+    <div class="nhom-ch">
+      <fieldset>
+        <legend><span data-en>Question 1: "This was a class project with no production traffic. How do you defend your metrics?"</span><span data-vi>Câu 1: "Đây là đồ án ở trường chưa có traffic thật. Bạn bảo vệ số liệu của mình thế nào?"</span></legend>
+        <label class="lua-chon"><input type="radio" name="q1" value="a"><span><span data-en>Claim "UX improved by 80%" based on friends saying the new colors look cleaner.</span><span data-vi>Nói "UX cải thiện 80%" vì vài người bạn khen màu mới nhìn sạch hơn.</span></span></label>
+        <label class="lua-chon"><input type="radio" name="q1" value="b"><span><span data-en>State the exact scope (n=5 classmates per round on the same task, 3/5 to 5/5 finished, median completion time 74 s to 34 s), pair it with repeatable WCAG contrast math, and name one gap still needing live traffic.</span><span data-vi>Nêu rõ phạm vi (n=5 bạn cùng lớp mỗi vòng trên cùng một nhiệm vụ, 3/5 lên 5/5 hoàn thành, trung vị thời gian xong 74 s còn 34 s), ghép cùng phép đo tương phản WCAG lặp lại được, và chỉ ra một điểm cần traffic thật để xác nhận thêm.</span></span></label>
+        <label class="lua-chon"><input type="radio" name="q1" value="c"><span><span data-en>Skip numbers altogether and read through your React component directory instead.</span><span data-vi>Bỏ hẳn phần số liệu và mở cây thư mục component React ra đọc thay thế.</span></span></label>
+      </fieldset>
+    </div>
+
+    <div class="nhom-ch">
+      <fieldset>
+        <legend><span data-en>Question 2: "You have 5 minutes to walk through this project. Where should the largest block (~2 minutes) go?"</span><span data-vi>Câu 2: "Bạn có 5 phút trình bày dự án này. Phần thời gian lớn nhất (~2 phút) nên dành cho đâu?"</span></legend>
+        <label class="lua-chon"><input type="radio" name="q2" value="a"><span><span data-en>Clicking through Login, Register, Profile, and Settings so every screen gets airtime.</span><span data-vi>Bấm lướt qua Đăng nhập, Đăng ký, Hồ sơ và Cài đặt để màn hình nào cũng được chiếu.</span></span></label>
+        <label class="lua-chon"><input type="radio" name="q2" value="b"><span><span data-en>Listing every npm library in package.json and how you installed Tailwind.</span><span data-vi>Liệt kê từng thư viện npm trong package.json và cách bạn cài Tailwind.</span></span></label>
+        <label class="lua-chon"><input type="radio" name="q2" value="c"><span><span data-en>Comparing two concrete design options, explaining why you rejected one, and naming the trade-off you accepted.</span><span data-vi>So sánh hai phương án thiết kế cụ thể, giải thích vì sao loại một phương án và thừa nhận phần đánh đổi đã chọn.</span></span></label>
+      </fieldset>
+    </div>
+
+    <div class="hang-cham">
+      <button id="btn-cham" type="button" class="chinh"><span data-en>Grade my submission</span><span data-vi>Chấm bài</span></button>
+      <button id="btn-reset" type="button"><span data-en>Load broken state to practice</span><span data-vi>Nạp trạng thái hỏng để tự sửa</span></button>
+    </div>
+
+    <div id="ket-qua" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const st = {
+    sections: { problem: true, research: true, options: true, result: true },
+    evidence: 'real',
+    measure: 60,
+    ink: 75,
+    pitchSec: 300,
+    graded: false,
+  };
+
+  const darkMq = matchMedia('(prefers-color-scheme: dark)');
+
+  function locale() {
+    return UX.lang === 'vi' ? 'vi-VN' : 'en-US';
+  }
+
+  function fmt(n, digits = 0) {
+    return n.toLocaleString(locale(), {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    });
+  }
+
+  function srgbToLinear(c) {
+    const s = c / 255;
+    return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  }
+
+  function lum(rgb) {
+    return 0.2126 * srgbToLinear(rgb[0]) + 0.7152 * srgbToLinear(rgb[1]) + 0.0722 * srgbToLinear(rgb[2]);
+  }
+
+  function contrastRatio(rgb1, rgb2) {
+    const l1 = lum(rgb1);
+    const l2 = lum(rgb2);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function lerp(a, b, t) {
+    return Math.round(a + (b - a) * t);
+  }
+
+  function captionColors() {
+    const t = st.ink / 100;
+    if (darkMq.matches) {
+      const bg = [28, 34, 37];
+      const fg = [lerp(66, 212, t), lerp(74, 220, t), lerp(78, 216, t)];
+      return { fg, bg };
+    }
+    const bg = [255, 255, 255];
+    const fg = [lerp(182, 54, t), lerp(186, 62, t), lerp(183, 58, t)];
+    return { fg, bg };
+  }
+
+  function rgbCss(rgb) {
+    return 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
+  }
+
+  function countWords(el) {
+    const parts = [];
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walk.nextNode())) {
+      const t = node.nodeValue.trim();
+      if (t) parts.push(t);
+    }
+    return parts.join(' ').split(/\s+/).filter(Boolean).length;
+  }
+
+  function measurePreviewLine(preview) {
+    const p = preview.querySelector('p:not(.chu-thich-cs)');
+    if (!p || !preview.clientWidth) return null;
+    const probe = document.createElement('span');
+    probe.textContent = '0000000000';
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;pointer-events:none';
+    p.appendChild(probe);
+    const chPx = probe.getBoundingClientRect().width / 10;
+    probe.remove();
+    if (!chPx) return null;
+    const boxCh = Math.floor(preview.clientWidth / chPx);
+    const clamped = st.measure > boxCh;
+    let chars = 0;
+    const node = p.firstChild;
+    if (node && node.nodeType === 3 && document.createRange) {
+      const txt = node.nodeValue || '';
+      const range = document.createRange();
+      let lo = 1;
+      let hi = txt.length;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        range.setStart(node, 0);
+        range.setEnd(node, mid);
+        if (range.getClientRects().length <= 1) {
+          chars = mid;
+          lo = mid + 1;
+        } else {
+          hi = mid - 1;
+        }
+      }
+    }
+    return { boxCh, clamped, chars };
+  }
+
+  function buildPreviewHtml(captionStyle, ratio) {
+    const en = UX.lang !== 'vi';
+    const anyOn = Object.values(st.sections).some(Boolean);
+    const bTime = fmt(74.0, 1);
+    const aTime = fmt(34.0, 1);
+    const bCon = fmt(2.47, 2);
+    const aCon = fmt(6.20, 2);
+    const pct = fmt(-54.1, 1);
+
+    let html = '<div class="xem-dau">';
+    if (!anyOn) {
+      html += '<span class="meta">' + (en ? 'Stack: React, TypeScript, Tailwind CSS, Node.js, Express, PostgreSQL' : 'Công nghệ: React, TypeScript, Tailwind CSS, Node.js, Express, PostgreSQL') + '</span>';
+      html += '<h2>' + (en ? 'Clinic Booking App (My Full-Stack Project)' : 'Ứng dụng đặt lịch phòng khám (Dự án Full-Stack)') + '</h2>';
+      html += '<p style="max-width:' + st.measure + 'ch">' + (en
+        ? 'I built a modern full-stack clinic booking web app with dark mode, JWT authentication, and responsive cards so students can book appointments online much faster and enjoy a clean user experience that looks great on every screen size.'
+        : 'Mình xây dựng ứng dụng web đặt lịch phòng khám full-stack hiện đại có dark mode, xác thực JWT và thẻ responsive để sinh viên đặt lịch nhanh hơn nhiều với giao diện sạch đẹp trên mọi kích thước màn hình.') + '</p>';
+      html += '<p class="chu-thich-cs" style="color:' + captionStyle + ';max-width:' + st.measure + 'ch">' + (en
+        ? 'Caption: Hero screenshot of the final app. Improved overall UX by 80%.'
+        : 'Chú thích: Ảnh chụp màn hình chính bản cuối. Cải thiện UX tổng thể 80%.') + '</p>';
+      html += '</div>';
+      return html;
+    }
+
+    html += '<span class="meta">' + (en
+      ? 'Role: Frontend Dev · Timeline: 2 weeks · Scope: Class project (no live traffic) · Abridged sample'
+      : 'Vai trò: Frontend Dev · Thời gian: 2 tuần · Phạm vi: Đồ án lớp (chưa có traffic thật) · Bản tóm lược') + '</span>';
+    html += '<h2>' + (en ? 'Reducing booking drop-off on mobile' : 'Giảm tỉ lệ bỏ dở khi đặt lịch khám trên điện thoại') + '</h2>';
+    html += '</div>';
+
+    if (st.sections.problem) {
+      html += '<div class="muc-cs"><h4>' + (en ? '1. Problem and constraint' : '1. Vấn đề và ràng buộc') + '</h4>';
+      html += '<p style="max-width:' + st.measure + 'ch">' + (en
+        ? 'Students abandoned the clinic booking form on phones because validation errors appeared only after submit and empty time slots had no indicator. Constraint: keep the existing REST API unchanged.'
+        : 'Sinh viên hay bỏ dở form đặt lịch trên điện thoại vì lỗi chỉ hiện sau khi bấm gửi và khung giờ hết chỗ không có dấu hiệu báo trước. Ràng buộc: giữ nguyên REST API cũ.') + '</p></div>';
+    }
+
+    if (st.sections.research) {
+      html += '<div class="muc-cs"><h4>' + (en ? '2. Research and baseline' : '2. Nghiên cứu và mốc đo đầu') + '</h4>';
+      html += '<p style="max-width:' + st.measure + 'ch">' + (en
+        ? 'In a silent usability test with 5 classmates on the same task ("book Tuesday afternoon dental checkup"), 2 of 5 quit after repeated slot errors. Median completion time across the 3 finishers was ' + bTime + ' s and CTA contrast measured ' + bCon + ':1 (WCAG fail).'
+        : 'Trong buổi test im lặng với 5 bạn cùng lớp trên cùng một nhiệm vụ ("đặt lịch khám răng chiều thứ Ba"), 2/5 người bỏ cuộc sau nhiều lần báo lỗi khung giờ. Trung vị thời gian hoàn thành của 3 lượt xong là ' + bTime + ' s và tương phản nút chính chỉ đạt ' + bCon + ':1 (trượt WCAG).') + '</p></div>';
+    }
+
+    if (st.sections.options) {
+      html += '<div class="muc-cs"><h4>' + (en ? '3. Options considered and trade-off' : '3. Phương án cân nhắc và đánh đổi') + '</h4>';
+      html += '<p style="max-width:' + st.measure + 'ch">' + (en
+        ? 'Option A kept one long form with inline scroll-to-error; Option B split date selection and patient details into two steps. I rejected Option A because 390px screens still hid remaining slots. Accepted trade-off: one extra tap to move to Step 2.'
+        : 'Phương án A giữ một form dài kèm cuộn tới lỗi; Phương án B tách chọn ngày giờ và nhập thông tin thành hai bước. Mình loại Phương án A vì màn 390px vẫn che khuất danh sách khung giờ còn trống. Đánh đổi chấp nhận: thêm một cú chạm để sang Bước 2.') + '</p></div>';
+    }
+
+    if (st.sections.result) {
+      html += '<div class="muc-cs"><h4>' + (en ? '4. Before/after outcome and next step' : '4. Kết quả trước/sau và bước tiếp theo') + '</h4>';
+      if (st.evidence === 'vague') {
+        html += '<p style="max-width:' + st.measure + 'ch">' + (en
+          ? 'The redesign improved UX by 80% and made the form much faster and cleaner. Everyone who tried it liked the new look.'
+          : 'Bản thiết kế mới cải thiện UX 80%, giúp form nhanh và gọn hơn hẳn. Mọi người dùng thử đều rất thích giao diện mới.') + '</p>';
+        html += '<p class="chu-thich-cs" style="color:' + captionStyle + ';max-width:' + st.measure + 'ch">' + (en
+          ? 'Caption: Summary claim without a metrics table or baseline (current caption contrast: ' + fmt(ratio, 2) + ':1).'
+          : 'Chú thích: Nhận định chung chung, thiếu bảng số liệu và mốc đo đầu (tương phản chú thích hiện tại: ' + fmt(ratio, 2) + ':1).') + '</p>';
+      } else {
+        html += '<div class="cuon"><table><thead><tr><th>' + (en ? 'Metric' : 'Chỉ số') + '</th><th>' + (en ? 'Before' : 'Trước') + '</th><th>' + (en ? 'After' : 'Sau') + '</th><th>' + (en ? 'Scope' : 'Phạm vi') + '</th></tr></thead><tbody>';
+        html += '<tr><td>' + (en ? 'Task completion' : 'Hoàn thành nhiệm vụ') + '</td><td class="so">3/5</td><td class="so">5/5</td><td>' + (en ? 'n = 5/round' : 'n = 5/vòng') + '</td></tr>';
+        html += '<tr><td>' + (en ? 'Median completion time' : 'Trung vị thời gian xong') + '</td><td class="so">' + bTime + ' s (' + (en ? '3 done' : '3 xong') + ')</td><td class="so">' + aTime + ' s (' + pct + '%)</td><td>' + (en ? 'n = 5/round' : 'n = 5/vòng') + '</td></tr>';
+        html += '<tr><td>' + (en ? 'Primary CTA contrast' : 'Tương phản nút chính') + '</td><td class="so">' + bCon + ':1</td><td class="so">' + aCon + ':1 (AA)</td><td>WCAG 2.2</td></tr>';
+        html += '<tr><td>' + (en ? 'Median form errors' : 'Trung vị số lỗi form') + '</td><td class="so">3</td><td class="so">0</td><td>' + (en ? 'n = 5/round' : 'n = 5/vòng') + '</td></tr>';
+        html += '</tbody></table></div>';
+        html += '<p style="max-width:' + st.measure + 'ch;margin-top:8px">' + (en
+          ? 'After round used 5 new classmates. Next step: validate step-1-to-step-2 drop-off once live clinic traffic is connected, and add keyboard date shortcuts.'
+          : 'Vòng đo sau dùng 5 bạn cùng lớp mới. Bước tiếp theo: theo dõi tỉ lệ bỏ dở từ bước 1 sang bước 2 khi gắn lưu lượng thật, và bổ sung phím tắt chọn ngày.') + '</p>';
+        html += '<p class="chu-thich-cs" style="color:' + captionStyle + ';max-width:' + st.measure + 'ch">' + (en
+          ? 'Caption: Before/after usability metrics table audited at 1280px and 390px (current caption contrast: ' + fmt(ratio, 2) + ':1).'
+          : 'Chú thích: Bảng số liệu khả dụng trước/sau đã kiểm ở 1280px và 390px (tương phản chú thích hiện tại: ' + fmt(ratio, 2) + ':1).') + '</p>';
+      }
+      html += '</div>';
+    } else {
+      html += '<p class="chu-thich-cs" style="color:' + captionStyle + ';max-width:' + st.measure + 'ch">' + (en
+        ? 'Caption: Missing before/after result block (current caption contrast: ' + fmt(ratio, 2) + ':1).'
+        : 'Chú thích: Đang thiếu khối kết quả trước/sau (tương phản chú thích hiện tại: ' + fmt(ratio, 2) + ':1).') + '</p>';
+    }
+
+    return html;
+  }
+
+  function render() {
+    const en = UX.lang !== 'vi';
+    const covered = Object.values(st.sections).filter(Boolean).length;
+    const { fg, bg } = captionColors();
+    const ratio = contrastRatio(fg, bg);
+
+    // Sync controls
+    UX.$$('[data-sec]').forEach((btn) => {
+      const k = btn.dataset.sec;
+      const on = st.sections[k];
+      btn.setAttribute('aria-pressed', String(on));
+      const ind = UX.$('[data-ind="' + k + '"]');
+      if (ind) ind.textContent = on ? (en ? 'ON' : 'BẬT') : (en ? 'OFF' : 'TẮT');
+    });
+
+    UX.$('#ev-vague').setAttribute('aria-pressed', String(st.evidence === 'vague'));
+    UX.$('#ev-real').setAttribute('aria-pressed', String(st.evidence === 'real'));
+
+    const isBroken = covered === 0 && st.evidence === 'vague' && st.measure > 75 && ratio < 4.5;
+    const isFixed = covered === 4 && st.evidence === 'real' && st.measure >= 45 && st.measure <= 60 && ratio >= 4.5;
+    UX.$('#mau-hong').setAttribute('aria-pressed', String(isBroken));
+    UX.$('#mau-sua').setAttribute('aria-pressed', String(isFixed));
+
+    UX.$('#sl-ch').value = String(st.measure);
+    UX.$('#sl-con').value = String(st.ink);
+    UX.$('#sl-time').value = String(st.pitchSec);
+    UX.$('#val-ch').textContent = fmt(st.measure) + ' ch';
+    UX.$('#val-con').textContent = fmt(st.ink) + '%';
+    UX.$('#val-time').textContent = fmt(st.pitchSec) + ' s';
+
+    // Render preview and count real words across text nodes (no merged blocks/cells)
+    const preview = UX.$('#preview');
+    preview.innerHTML = buildPreviewHtml(rgbCss(fg), ratio);
+    const renderedWords = countWords(preview);
+    const readSec = Math.max(5, Math.round((renderedWords / 200) * 60));
+
+    // Scorecard KPIs
+    UX.$('#kpi-arc').textContent = covered + '/4';
+    const stArc = UX.$('#st-arc');
+    stArc.textContent = covered === 4 ? (en ? 'Complete' : 'Đủ mạch') : (en ? 'Missing parts' : 'Thiếu phần');
+    stArc.className = 'trang ' + (covered === 4 ? 'dat' : 'hong-chu');
+
+    UX.$('#kpi-read').textContent = fmt(readSec) + ' s (' + fmt(renderedWords) + (en ? ' w)' : ' từ)');
+    const stRead = UX.$('#st-read');
+    const readOk = covered === 4 && readSec <= 180;
+    stRead.textContent = readOk ? (en ? 'Abridged (<=3 min)' : 'Tóm lược (<=3 phút)') : (en ? 'Incomplete' : 'Thiếu phần');
+    stRead.className = 'trang ' + (readOk ? 'dat' : 'luu-y-chu');
+
+    // Measure actual first-line character count and container clamping
+    const chOk = st.measure >= 45 && st.measure <= 60;
+    const lineInfo = measurePreviewLine(preview);
+    UX.$('#kpi-ch').textContent = lineInfo && lineInfo.chars > 0
+      ? fmt(st.measure) + ' ch (~' + fmt(lineInfo.chars) + (en ? ' c)' : ' kt)')
+      : fmt(st.measure) + ' ch';
+    const stCh = UX.$('#st-ch');
+    if (lineInfo && lineInfo.clamped) {
+      stCh.textContent = chOk
+        ? (en ? 'CSS ok (box caps ' + fmt(lineInfo.boxCh) + ' ch)' : 'CSS đạt (khung chặn ' + fmt(lineInfo.boxCh) + ' ch)')
+        : (en ? 'CSS too wide (box caps ' + fmt(lineInfo.boxCh) + ' ch)' : 'CSS quá rộng (khung chặn ' + fmt(lineInfo.boxCh) + ' ch)');
+    } else {
+      stCh.textContent = chOk
+        ? (en ? '45-60 ch ok' : 'Đạt 45-60 ch')
+        : (st.measure > 60 ? (en ? 'Too wide (>60 ch)' : 'Quá rộng (>60 ch)') : (en ? 'Too narrow (<45 ch)' : 'Quá hẹp (<45 ch)'));
+    }
+    stCh.className = 'trang ' + (chOk ? 'dat' : 'hong-chu');
+
+    UX.$('#kpi-con').textContent = fmt(ratio, 2) + ':1';
+    const conOk = ratio >= 4.5;
+    const stCon = UX.$('#st-con');
+    stCon.textContent = ratio >= 7 ? 'AAA' : (conOk ? 'AA' : (en ? 'Fail (<4.5)' : 'Trượt (<4,5)'));
+    stCon.className = 'trang ' + (conOk ? 'dat' : 'hong-chu');
+
+    // Pitch timer pacing (15% / 20% / 40% / 25%) for a 3 to 5 minute walkthrough
+    const p1 = Math.round(st.pitchSec * 0.15);
+    const p2 = Math.round(st.pitchSec * 0.20);
+    const p3 = Math.round(st.pitchSec * 0.40);
+    const p4 = st.pitchSec - p1 - p2 - p3;
+    const mins = st.pitchSec / 60;
+    const paceOk = st.pitchSec >= 180 && st.pitchSec <= 300;
+    UX.$('#pace-summary').textContent = fmt(st.pitchSec) + ' s (' + fmt(mins, 1) + (en ? ' min) · ' : ' phút) · ')
+      + (paceOk ? (en ? 'sweet spot (180-300 s)' : 'vừa nhịp (180-300 s)') : (en ? 'adjust to 180-300 s' : 'nên chỉnh 180-300 s'));
+
+    const labels = en
+      ? [['Problem (15%)', p1], ['Research (20%)', p2], ['Options & trade-offs (40%)', p3], ['Result & next (25%)', p4]]
+      : [['Vấn đề (15%)', p1], ['Nghiên cứu (20%)', p2], ['Phương án & đánh đổi (40%)', p3], ['Kết quả & tiếp theo (25%)', p4]];
+
+    UX.$('#pace-legend').innerHTML = labels.map(([name, sec]) =>
+      '<div><span>' + name + '</span><strong class="so">' + fmt(sec) + ' s</strong></div>'
+    ).join('');
+
+    if (st.graded) grade();
+  }
+
+  function grade() {
+    st.graded = true;
+    const en = UX.lang !== 'vi';
+    const covered = Object.values(st.sections).filter(Boolean).length;
+    const { fg, bg } = captionColors();
+    const ratio = contrastRatio(fg, bg);
+    const q1 = UX.$('input[name="q1"]:checked')?.value || '';
+    const q2 = UX.$('input[name="q2"]:checked')?.value || '';
+
+    const checks = [
+      {
+        ok: covered === 4,
+        en: 'All 4 case study sections are present (' + covered + '/4).',
+        vi: 'Đủ cả 4 phần mạch case study (' + covered + '/4).',
+      },
+      {
+        ok: st.evidence === 'real' && st.sections.result,
+        en: 'Result section is enabled and uses honest before/after measurements with sample size n=5 (not vague +80%).',
+        vi: 'Khối kết quả đang bật và dùng số liệu trước/sau trung thực kèm cỡ mẫu n=5 (không dùng +80% chung chung).',
+      },
+      {
+        ok: st.measure >= 45 && st.measure <= 60,
+        en: 'Body line measure is inside 45-60 ch (currently ' + fmt(st.measure) + ' ch, targeting 45-75 real chars/line).',
+        vi: 'Độ rộng dòng chữ nằm trong 45-60 ch (hiện tại ' + fmt(st.measure) + ' ch, giữ khoảng 45-75 ký tự thật/dòng).',
+      },
+      {
+        ok: ratio >= 4.5,
+        en: 'Caption contrast meets WCAG 2.2 AA >= 4.5:1 (currently ' + fmt(ratio, 2) + ':1).',
+        vi: 'Tương phản chú thích đạt WCAG 2.2 AA >= 4,5:1 (hiện tại ' + fmt(ratio, 2) + ':1).',
+      },
+      {
+        ok: st.pitchSec >= 180 && st.pitchSec <= 300,
+        en: 'Interview pitch budget is 3 to 5 minutes (180-300 s, currently ' + fmt(st.pitchSec) + ' s).',
+        vi: 'Quỹ thời gian phỏng vấn trong khoảng 3 đến 5 phút (180-300 s, hiện tại ' + fmt(st.pitchSec) + ' s).',
+      },
+      {
+        ok: q1 === 'b' && q2 === 'c',
+        en: 'Both interview follow-up questions defend honest small-sample data and focus 2 minutes on trade-offs.',
+        vi: 'Cả hai câu hỏi phỏng vấn đều bảo vệ số liệu mẫu nhỏ trung thực và dành 2 phút cho đánh đổi.',
+      },
+    ];
+
+    const score = checks.filter((c) => c.ok).length;
+    const boxClass = score === 6 ? 'ket' : (score >= 4 ? 'ket luu-y' : 'ket hong');
+    const summary = en
+      ? 'Score: ' + score + '/6. ' + (score === 6 ? 'Structure, readability, and timing pass for this abridged sample; expand to 450-600 words for your full portfolio page.' : 'Fix the failed items below and check again.')
+      : 'Điểm: ' + score + '/6. ' + (score === 6 ? 'Cấu trúc, độ dễ đọc và nhịp trình bày đều đạt ở bản tóm lược này; khi làm trang thật, hãy viết đủ 450-600 từ.' : 'Sửa các mục chưa đạt bên dưới rồi bấm Chấm bài lại.');
+
+    const items = checks.map((c) => {
+      const badge = c.ok ? (en ? 'PASS' : 'ĐẠT') : (en ? 'FIX' : 'SỬA');
+      return '<li><span class="the-so ' + (c.ok ? 'ok' : 'bad') + '">' + badge + '</span><span>' + (en ? c.en : c.vi) + '</span></li>';
+    }).join('');
+
+    UX.$('#ket-qua').innerHTML = '<div class="' + boxClass + '"><strong class="so">' + summary + '</strong><ul class="ds-cham">' + items + '</ul></div>';
+  }
+
+  function loadBroken() {
+    st.sections = { problem: false, research: false, options: false, result: false };
+    st.evidence = 'vague';
+    st.measure = 96;
+    st.ink = 15;
+    st.pitchSec = 420;
+    st.graded = false;
+    UX.$('#ket-qua').innerHTML = '';
+    render();
+  }
+
+  function loadFixed() {
+    st.sections = { problem: true, research: true, options: true, result: true };
+    st.evidence = 'real';
+    st.measure = 60;
+    st.ink = 75;
+    st.pitchSec = 300;
+    render();
+  }
+
+  addEventListener('DOMContentLoaded', () => {
+    UX.$('#mau-hong').addEventListener('click', loadBroken);
+    UX.$('#mau-sua').addEventListener('click', loadFixed);
+    UX.$('#btn-reset').addEventListener('click', () => {
+      UX.$$('input[type="radio"]').forEach((r) => { r.checked = false; });
+      loadBroken();
+    });
+
+    UX.$$('[data-sec]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.sec;
+        st.sections[k] = !st.sections[k];
+        render();
+      });
+    });
+
+    UX.$('#ev-vague').addEventListener('click', () => { st.evidence = 'vague'; render(); });
+    UX.$('#ev-real').addEventListener('click', () => { st.evidence = 'real'; render(); });
+    UX.$('#sl-ch').addEventListener('input', (e) => { st.measure = Number(e.target.value); render(); });
+    UX.$('#sl-con').addEventListener('input', (e) => { st.ink = Number(e.target.value); render(); });
+    UX.$('#sl-time').addEventListener('input', (e) => { st.pitchSec = Number(e.target.value); render(); });
+    UX.$('#btn-cham').addEventListener('click', grade);
+
+    let resizeTimer;
+    addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(render, 80);
+    });
+    darkMq.addEventListener('change', render);
+    UX.khiDoiTieng(render);
+    render();
+  });
+})();
+</script>
+</body></html>

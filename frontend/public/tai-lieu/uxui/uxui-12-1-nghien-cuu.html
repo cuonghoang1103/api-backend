@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12.1: Research workbench</title>
+<meta name="tieu-de-en" content="12.1: Research workbench: funnel, interviews and priority backlog">
+<meta name="tieu-de-vi" content="12.1: Bàn nghiên cứu: phễu, phỏng vấn và danh sách ưu tiên">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.sub{color:var(--phu);margin-bottom:var(--s4);max-width:72ch}
+.hang-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.thanh-tren{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);justify-content:space-between;align-items:start;margin-bottom:var(--s4)}
+.nhom-chon{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center}
+.o-tick{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;font-size:var(--c1);cursor:pointer;color:var(--chu)}
+.o-tick input{width:18px;height:18px;accent-color:var(--nhan);margin:0;cursor:pointer}
+.ngan{border:0;border-top:1px solid var(--ke);margin:var(--s4) 0}
+.cot-hai{display:grid;gap:var(--s6);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.chi-so-hang{display:grid;gap:var(--s3);grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:var(--s4)}
+.chi-so{padding:0}.chi-so .nhan-so{display:block;font-size:13px;color:var(--phu);margin-bottom:2px}
+.chi-so .gia-tri{font-size:var(--c3);font-variant-numeric:tabular-nums;font-weight:650}
+.chi-so .gia-tri.do{color:var(--canh)}.chi-so .gia-tri.xanh{color:var(--nhan)}
+.buoc-pheu{display:grid;gap:var(--s1);margin-bottom:var(--s3)}
+.buoc-dau{display:flex;justify-content:space-between;gap:var(--s2);font-size:var(--c1);flex-wrap:wrap}
+.buoc-meta{color:var(--phu);font-size:13px;font-variant-numeric:tabular-nums}
+.thanh-nen{height:12px;background:var(--ma);border-radius:6px;overflow:hidden}
+.thanh-do{height:100%;background:var(--nhan);border-radius:6px;transition:width .25s ease}
+.thanh-do.ro{background:var(--canh)}
+.ghi-chu-pheu{margin:var(--s3) 0 0;font-size:13px;color:var(--phu);line-height:1.5}
+.mau-form{display:grid;gap:var(--s3);padding-top:var(--s1)}
+.truong-mau{display:grid;gap:4px}
+.truong-mau label{font-size:var(--c1);font-weight:550;color:var(--chu)}
+.o-nhap-mau{width:100%;border:1px solid var(--ke);border-radius:6px;background:var(--mat);color:var(--chu);font-family:inherit;padding:0 10px}
+.o-nhap-mau.nho{height:30px;min-height:30px;font-size:13px}
+.o-nhap-mau.chuan{min-height:44px;font-size:16px}
+.goi-y-mau{font-size:13px;margin:0;line-height:1.45}
+.loi-mau{font-size:13px;margin:0;font-weight:600;line-height:1.45}
+.phan-hoi-nut{font-size:13px;margin:var(--s2) 0 0;color:var(--canh);font-weight:550;min-height:1.4em}
+.tom-tat-gia{display:flex;justify-content:space-between;gap:var(--s2);font-size:var(--c1);padding-top:var(--s2);border-top:1px solid var(--ke)}
+.nut-mau{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font:inherit;font-weight:600;border:1px solid var(--nhan);background:var(--nhan);color:var(--mat);padding:0 var(--s4)}
+.nut-mau.khoa{opacity:.42;cursor:not-allowed;min-height:34px;font-size:14px}
+.nut-mau.san-sang{min-height:44px;cursor:pointer}
+.bang-do{display:grid;gap:var(--s2);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--ke);font-size:var(--c1)}
+.dong-do{display:flex;justify-content:space-between;gap:var(--s3);align-items:baseline;flex-wrap:wrap}
+.nhan-kq{display:inline-block;padding:2px 8px;border-radius:6px;font-size:13px;font-weight:600}
+.nhan-kq.dat{background:var(--nhan-nen);color:var(--nhan)}
+.nhan-kq.rot{background:var(--canh-nen);color:var(--canh)}
+.nhan-kq.canh{background:var(--vang-nen);color:var(--vang)}
+.nhan-kq.hoan{background:var(--ma);color:var(--phu)}
+.dieu-khien-dinh{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));align-items:start;margin-bottom:var(--s3)}
+.dieu-khien-dinh label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+.khung-bieu-do{margin-top:var(--s2)}
+.chu-giai-bieu-do{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:13px;color:var(--phu);margin-bottom:var(--s2)}
+.muc-giai{display:inline-flex;align-items:center;gap:6px}
+.vach-giai{display:inline-block;width:18px;height:3px;border-radius:2px}
+.vach-giai.chinh{background:var(--nhan)}
+.vach-giai.phu{background:var(--phu)}
+.vach-giai.cao{background:var(--canh)}
+.svg-duong-cong{width:100%;height:auto;display:block;max-height:220px}
+.chon-so{min-width:68px;padding:0 var(--s2)}
+.luoi-thu-thach{display:grid;gap:var(--s2) var(--s5);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin:var(--s3) 0 var(--s4)}
+.nhom-nut-cuoi{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:end;margin-bottom:var(--s4)}
+.nhom-nut-cuoi label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu);min-width:240px}
+@media (max-width:520px){
+  .chi-so-hang{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .thanh-do{transition:none}
+}
+  /* 390px: ô lưới được co, hộp chọn không đẩy rộng trang */
+  main div, main label { min-width: 0; }
+  main select { max-width: 100%; min-width: 0; }
+</style>
+</head>
+<body><main>
+<div class="dau"><a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-1-nghien-cuu"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a><button id="doi-tieng" type="button">English</button></div>
+<h1><span data-en>12.1 Research workbench: funnel, interviews and backlog</span><span data-vi>12.1 Bàn nghiên cứu: phễu, phỏng vấn và danh sách ưu tiên</span></h1>
+<p class="sub"><span data-en>Compare the broken four-step enrollment flow against illustrative post-fix projections, inspect live WCAG contrast and 5-user usability discovery curves, then pass the sprint triage check.</span><span data-vi>So sánh luồng đăng ký bốn bước đang hỏng với kịch bản giả định sau khi sửa, xem trực tiếp phép đo tương phản WCAG cùng đường cong phát hiện lỗi 5 người, rồi qua bài chấm phân loại ưu tiên.</span></p>
+
+<section class="san" aria-labelledby="t-pheu">
+  <div class="thanh-tren">
+    <div>
+      <h2 id="t-pheu" style="margin:0 0 var(--s2)"><span data-en>1. Baseline funnel vs Step 2 audit</span><span data-vi>1. Phễu hiện tại và soi Bước 2</span></h2>
+      <div class="hang-nut" role="group" aria-label="Flow state">
+        <button type="button" id="che-do-hong" aria-pressed="true"><span data-en>Current (broken)</span><span data-vi>Hiện tại (hỏng)</span></button>
+        <button type="button" id="che-do-sua" aria-pressed="false"><span data-en>After 4 fixes (F1–F4)</span><span data-vi>Sau 4 bản sửa (F1–F4)</span></button>
+      </div>
+    </div>
+    <div class="nhom-chon" role="group" aria-label="Toggle individual fixes">
+      <label class="o-tick"><input type="checkbox" id="fix-f1"><span data-en>F1: Explain button rule</span><span data-vi>F1: Báo rõ lỗi nút gửi</span></label>
+      <label class="o-tick"><input type="checkbox" id="fix-f2"><span data-en>F2: Show VAT upfront</span><span data-vi>F2: Hiện phí VAT sớm</span></label>
+      <label class="o-tick"><input type="checkbox" id="fix-f34"><span data-en>F3+F4: Optional promo, 44px, AA</span><span data-vi>F3+F4: Mã tuỳ chọn, 44px, AA</span></label>
+    </div>
+  </div>
+  <hr class="ngan">
+  <div class="cot-hai">
+    <div>
+      <div class="chi-so-hang" id="tom-tat-pheu"></div>
+      <div id="bieu-do-pheu"></div>
+      <p class="ghi-chu-pheu"><span data-en>Note: Baseline counts are the lesson scenario; post-fix lift and time reductions are illustrative estimates, not yet measured on live users.</span><span data-vi>Lưu ý: Số nền là kịch bản của bài học; mức hồi phục và thời gian giảm sau khi sửa là số giả định để minh hoạ, chưa đo trên người dùng thật.</span></p>
+    </div>
+    <div>
+      <h3 style="margin:0 0 var(--s2)"><span data-en>Live Step 2 preview (Account &amp; details)</span><span data-vi>Xem trước Bước 2 (Thông tin tài khoản)</span></h3>
+      <div class="mau-form" id="form-mau"></div>
+      <div class="bang-do" id="so-do-ui"></div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="t-duong-cong">
+  <h2 id="t-duong-cong"><span data-en>2. Usability discovery curves (5-user model) &amp; priority matrix</span><span data-vi>2. Đường cong phát hiện lỗi (mô hình 5 người) &amp; ma trận ưu tiên</span></h2>
+  <div class="dieu-khien-dinh">
+    <label>
+      <span><span data-en>Test participants (n): </span><span data-vi>Số người thử (n): </span><strong class="so" id="gia-tri-n">5</strong></span>
+      <input type="range" id="thanh-n" min="1" max="15" step="1" value="5">
+    </label>
+    <label>
+      <span><span data-en>Per-user discovery prob. (p)</span><span data-vi>Xác suất 1 người làm lộ lỗi (p)</span></span>
+      <select id="chon-p">
+        <option value="0.31">0.31: average / phổ biến</option>
+        <option value="0.15">0.15: rarer / ít gặp hơn</option>
+        <option value="0.50">0.50: very frequent / rất hay gặp</option>
+      </select>
+    </label>
+    <div class="chi-so">
+      <span class="nhan-so"><span data-en>Discovery probability</span><span data-vi>Xác suất phát hiện</span></span>
+      <span class="gia-tri xanh" id="xac-suat-ra">84.4%</span>
+    </div>
+    <div class="chi-so">
+      <span class="nhan-so"><span data-en>Gain from user n (pp) / Total session time</span><span data-vi>Tăng thêm (điểm %) / Tổng thời gian phỏng vấn</span></span>
+      <span class="gia-tri" id="bien-loi-ra">+7.1 pp · 100 min</span>
+    </div>
+  </div>
+  <div class="khung-bieu-do">
+    <div class="chu-giai-bieu-do" id="chu-giai-duong-cong"></div>
+    <div id="bieu-do-duong-cong"></div>
+  </div>
+  <hr class="ngan">
+  <div class="thanh-tren" style="margin-bottom:var(--s2)">
+    <div>
+      <h3 style="margin:0"><span data-en>Triangulated backlog: score = (S x F) / E</span><span data-vi>Danh sách đối chiếu: điểm = (S x F) / E</span></h3>
+      <p class="phu" style="margin:4px 0 0;font-size:var(--c1)"><span data-en>Adjust Severity (1-4), Frequency (1-4), or Effort (1-3). Cutoffs: P0 &gt;= 10, P1 &gt;= 6, P2 &gt;= 3, &lt; 3 Defer.</span><span data-vi>Chỉnh Độ nghiêm trọng (1-4), Tần suất (1-4) hoặc Công sức (1-3). Ngưỡng: P0 &gt;= 10, P1 &gt;= 6, P2 &gt;= 3, &lt; 3 Hoãn.</span></p>
+    </div>
+    <button type="button" id="dat-lai-diem"><span data-en>Reset scores</span><span data-vi>Đặt lại điểm</span></button>
+  </div>
+  <div class="cuon">
+    <table>
+      <thead>
+        <tr>
+          <th><span data-en>Rank</span><span data-vi>Hạng</span></th>
+          <th><span data-en>Tier</span><span data-vi>Mức</span></th>
+          <th><span data-en>Score</span><span data-vi>Điểm</span></th>
+          <th><span data-en>Finding &amp; evidence</span><span data-vi>Phát hiện &amp; bằng chứng</span></th>
+          <th><span data-en>Sev (1-4)</span><span data-vi>Nghiêm (1-4)</span></th>
+          <th><span data-en>Freq (1-4)</span><span data-vi>Tần suất (1-4)</span></th>
+          <th><span data-en>Effort (1-3)</span><span data-vi>Công (1-3)</span></th>
+        </tr>
+      </thead>
+      <tbody id="bang-uu-tien"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="t-thu-thach">
+  <h2 id="t-thu-thach"><span data-en>3. Sprint triage challenge (auto-graded)</span><span data-vi>3. Thử thách phân loại ưu tiên (tự chấm)</span></h2>
+  <p><span data-en>You have 1 sprint (max 4 effort points) for Lesson 12.2. Based on the funnel leak, 5 interviews and default priority scores above, pick the exact 3 highest-impact issues to fix first, plus the 1 opinion-only trap to defer.</span><span data-vi>Bạn có 1 nhịp làm việc (tối đa 4 điểm công sức) cho Bài 12.2. Dựa trên phễu, 5 phỏng vấn và bảng điểm mặc định ở trên, hãy chọn đúng 3 lỗi tác động cao nhất để sửa trước, cùng 1 yêu cầu cảm tính cần hoãn lại.</span></p>
+  <p class="phu" id="dem-thu-thach" style="font-size:var(--c1);margin-bottom:var(--s2)"></p>
+  <div class="luoi-thu-thach" id="danh-sach-thu-thach"></div>
+  <div class="nhom-nut-cuoi">
+    <label>
+      <span><span data-en>Which 1 item should be marked Defer?</span><span data-vi>Mục nào nên xếp vào nhóm Hoãn?</span></span>
+      <select id="chon-hoan"></select>
+    </label>
+    <button type="button" class="chinh" id="cham-bai"><span data-en>Grade my plan</span><span data-vi>Chấm kế hoạch</span></button>
+    <button type="button" id="lam-lai"><span data-en>Reset</span><span data-vi>Làm lại</span></button>
+  </div>
+  <div id="ket-qua-cham" aria-live="polite"></div>
+</section>
+</main>
+<script>
+(() => {
+  const DEFAULTS = [
+    {
+      id: 'F1', sev: 4, freq: 4, eff: 1,
+      en: 'Continue button stays disabled with no reason',
+      vi: 'Nút Tiếp tục khoá xám không báo lý do',
+      evEn: 'Funnel S2 (-64.1%) · 4/5 interviews · H9',
+      evVi: 'Phễu S2 (-64,1%) · 4/5 phỏng vấn · H9',
+    },
+    {
+      id: 'F2', sev: 4, freq: 3, eff: 1,
+      en: 'Hidden 15% VAT/fee appears only at Step 3',
+      vi: 'Thuế VAT/phí 15% chỉ hiện bất ngờ ở Bước 3',
+      evEn: 'Funnel S3 (-36.5%) · 3/5 interviews · H1',
+      evVi: 'Phễu S3 (-36,5%) · 3/5 phỏng vấn · H1',
+    },
+    {
+      id: 'F3', sev: 2, freq: 4, eff: 1,
+      en: 'Promo code field looks required on Step 2',
+      vi: 'Ô mã giảm giá trông như bắt buộc ở Bước 2',
+      evEn: 'Funnel S2 · 4/5 interviews · H8',
+      evVi: 'Phễu S2 · 4/5 phỏng vấn · H8',
+    },
+    {
+      id: 'F4', sev: 2, freq: 3, eff: 1,
+      en: 'Low-contrast helper text & 30px inputs',
+      vi: 'Chữ gợi ý mờ & ô nhập cao 30px',
+      evEn: 'Heuristic review · WCAG 1.4.3 & 30px input (<44px rec.)',
+      evVi: 'Soi heuristic · WCAG 1.4.3 & ô 30px (thấp hơn mức khuyên dùng 44px)',
+    },
+    {
+      id: 'F5', sev: 3, freq: 3, eff: 2,
+      en: 'Back button wipes typed Step 2 fields',
+      vi: 'Bấm Quay lại xoá sạch dữ liệu Bước 2',
+      evEn: '3/5 interviews · H3',
+      evVi: '3/5 phỏng vấn · H3',
+    },
+    {
+      id: 'F6', sev: 1, freq: 1, eff: 2,
+      en: 'Swap hero banner font to rounded sans',
+      vi: 'Đổi font banner sang chữ bo tròn',
+      evEn: 'Opinion only · 0 funnel or interview proof',
+      evVi: 'Chỉ là cảm tính · 0 bằng chứng phễu/phỏng vấn',
+    },
+  ];
+
+  let issues = DEFAULTS.map((x) => ({ ...x }));
+  const state = { f1: false, f2: false, f34: false, submitTried: false, n: 5, p: 0.31, picked: new Set(), deferId: '' };
+
+  const loc = () => (UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+  const fmt = (num, dec = 0) =>
+    Number(num).toLocaleString(loc(), { minimumFractionDigits: dec, maximumFractionDigits: dec });
+
+  function hexToRgb(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function lum(hex) {
+    const [r, g, b] = hexToRgb(hex).map((v) => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  function contrast(fg, bg) {
+    const a = lum(fg), b = lum(bg);
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  }
+  const isDark = () => window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+  function computeFunnel() {
+    const s1 = 1240;
+    const s2 = 868;
+    // Illustrative post-fix recovery estimates (unmeasured until Lesson 12.4).
+    let s2Pass = 312 / 868;
+    let s2Sec = 142;
+    if (state.f1) { s2Pass += 0.24; s2Sec -= 48; }
+    if (state.f34) { s2Pass += 0.14; s2Sec -= 32; }
+    const s3 = Math.round(s2 * Math.min(0.86, s2Pass));
+
+    let s3Pass = 198 / 312;
+    let s3Sec = 54;
+    if (state.f2) { s3Pass += 0.19; s3Sec -= 16; }
+    const s4 = Math.round(s3 * Math.min(0.90, s3Pass));
+
+    return [
+      { id: 'S1', en: 'Plan & seat', vi: 'Chọn gói học', sessions: s1, sec: 38 },
+      { id: 'S2', en: 'Account & details', vi: 'Thông tin tài khoản', sessions: s2, sec: s2Sec },
+      { id: 'S3', en: 'Payment & total', vi: 'Thanh toán & tổng tiền', sessions: s3, sec: s3Sec },
+      { id: 'S4', en: 'Confirmed', vi: 'Hoàn tất đăng ký', sessions: s4, sec: 19 },
+    ];
+  }
+
+  function renderFunnelAndPreview() {
+    const allOff = !state.f1 && !state.f2 && !state.f34;
+    const allOn = state.f1 && state.f2 && state.f34;
+    UX.$('#che-do-hong').setAttribute('aria-pressed', String(allOff));
+    UX.$('#che-do-sua').setAttribute('aria-pressed', String(allOn));
+    UX.$('#fix-f1').checked = state.f1;
+    UX.$('#fix-f2').checked = state.f2;
+    UX.$('#fix-f34').checked = state.f34;
+
+    const steps = computeFunnel();
+    const start = steps[0].sessions;
+    const end = steps[steps.length - 1].sessions;
+    const completion = (end / start) * 100;
+
+    let worst = { from: 'S2', to: 'S3', dropPct: 0, lost: 0 };
+    const enriched = steps.map((st, idx) => {
+      if (idx === 0) return { ...st, dropPct: 0, lost: 0, pctStart: 100 };
+      const prev = steps[idx - 1];
+      const lost = prev.sessions - st.sessions;
+      const dropPct = (lost / prev.sessions) * 100;
+      if (dropPct > worst.dropPct) worst = { from: prev.id, to: st.id, dropPct, lost };
+      return { ...st, dropPct, lost, pctStart: (st.sessions / start) * 100 };
+    });
+
+    UX.$('#tom-tat-pheu').innerHTML = `
+      <div class="chi-so">
+        <span class="nhan-so">${UX.t('Overall completion', 'Tỉ lệ hoàn thành')}</span>
+        <span class="gia-tri ${completion >= 35 ? 'xanh' : 'do'}">${fmt(completion, 1)}%</span>
+      </div>
+      <div class="chi-so">
+        <span class="nhan-so">${UX.t('Finished / 1,240', 'Hoàn tất / 1.240')}</span>
+        <span class="gia-tri">${fmt(end)}</span>
+      </div>
+      <div class="chi-so">
+        <span class="nhan-so">${UX.t('Biggest leak', 'Rò rỉ lớn nhất')}</span>
+        <span class="gia-tri ${worst.dropPct > 45 ? 'do' : ''}">${worst.from} -> ${worst.to} (-${fmt(worst.dropPct, 1)}%)</span>
+      </div>
+    `;
+
+    UX.$('#bieu-do-pheu').innerHTML = enriched.map((st, idx) => {
+      const isLeak = idx > 0 && st.dropPct > 45;
+      const dropText = idx === 0
+        ? UX.t('Start', 'Bắt đầu')
+        : `-${fmt(st.dropPct, 1)}% (-${fmt(st.lost)})`;
+      return `
+        <div class="buoc-pheu">
+          <div class="buoc-dau">
+            <strong>${st.id} · ${UX.t(st.en, st.vi)}</strong>
+            <span class="buoc-meta">${fmt(st.sessions)} (${fmt(st.pctStart, 1)}%) · ${dropText} · ${fmt(st.sec)}s</span>
+          </div>
+          <div class="thanh-nen">
+            <div class="thanh-do ${isLeak ? 'ro' : ''}" style="width:${st.pctStart.toFixed(1)}%"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    // Compute truthful contrast ratios against the live theme surface color.
+    // F3+F4 fixes both helper and error text contrast plus 44px input height.
+    const dark = isDark();
+    const bgHex = dark ? '#1c2225' : '#ffffff';
+    const hintHex = state.f34
+      ? (dark ? '#a5afa9' : '#525a62')
+      : (dark ? '#525c61' : '#9aa0a6');
+    const errHex = state.f34
+      ? (dark ? '#f2a08a' : '#b42318')
+      : (dark ? '#a8555c' : '#e06c75');
+    const hintRatio = contrast(hintHex, bgHex);
+    const errRatio = contrast(errHex, bgHex);
+    const targetPx = state.f34 ? 44 : 30;
+    const surpriseFee = state.f2 ? 0 : (UX.lang === 'vi' ? 180000 : 18);
+
+    const inputClass = state.f34 ? 'o-nhap-mau chuan' : 'o-nhap-mau nho';
+    const promoLabel = state.f34
+      ? UX.t('Promo code (optional)', 'Mã giảm giá (không bắt buộc)')
+      : UX.t('Promo code', 'Mã giảm giá');
+    const phoneHint = UX.t('10 digits, used for seat SMS only', '10 chữ số, chỉ dùng gửi SMS xác nhận chỗ');
+    const errMsg = state.f1
+      ? UX.t('Enter a 10-digit phone number to continue.', 'Nhập đủ 10 số điện thoại để tiếp tục.')
+      : UX.t('Invalid input', 'Dữ liệu không hợp lệ');
+    const priceLabel = state.f2
+      ? UX.t('Total (incl. 15% VAT & fees)', 'Tổng cộng (đã gồm 15% thuế VAT & phí)')
+      : UX.t('Course fee (taxes and fees at next step)', 'Học phí (thuế và phí tính ở bước sau)');
+    const priceVal = UX.lang === 'vi'
+      ? (state.f2 ? `${fmt(1380000)} ₫` : `${fmt(1200000)} ₫`)
+      : (state.f2 ? `$${fmt(138)}` : `$${fmt(120)}`);
+
+    const btnHtml = state.f1
+      ? `<button type="button" id="sim-submit" class="nut-mau san-sang">${UX.t('Continue to payment', 'Tiếp tục thanh toán')}</button>`
+      : `<button type="button" id="sim-submit" class="nut-mau khoa" disabled>${UX.t('Continue', 'Tiếp tục')}</button>`;
+    const submitMsg = state.f1 && state.submitTried
+      ? UX.t('Stopped on click: phone number has 5/10 digits. Focus moved to Phone number.', 'Đã chặn khi bấm: số điện thoại mới có 5/10 số. Focus đã chuyển lên ô Số điện thoại.')
+      : '';
+
+    UX.$('#form-mau').innerHTML = `
+      <div class="truong-mau">
+        <label for="sim-phone">${UX.t('Phone number', 'Số điện thoại')}</label>
+        <input id="sim-phone" class="${inputClass}" type="text" value="09123" readonly aria-readonly="true" aria-invalid="true" aria-describedby="sim-phone-err">
+        <p class="goi-y-mau" style="color:${hintHex}">${phoneHint}</p>
+        <p id="sim-phone-err" class="loi-mau" style="color:${errHex}">${errMsg}</p>
+      </div>
+      <div class="truong-mau">
+        <label for="sim-promo">${promoLabel}</label>
+        <input id="sim-promo" class="${inputClass}" type="text" value="" placeholder="${state.f34 ? UX.t('Leave blank if none', 'Bỏ trống nếu không có') : UX.t('Enter code', 'Nhập mã')}" readonly aria-readonly="true">
+      </div>
+      <div class="tom-tat-gia">
+        <span>${priceLabel}</span>
+        <strong class="so">${priceVal}</strong>
+      </div>
+      <div>
+        ${btnHtml}
+        <p id="sim-submit-msg" class="phan-hoi-nut" aria-live="polite">${submitMsg}</p>
+      </div>
+    `;
+
+    const submitBtn = UX.$('#sim-submit');
+    if (submitBtn && state.f1) {
+      submitBtn.addEventListener('click', () => {
+        state.submitTried = true;
+        const msgEl = UX.$('#sim-submit-msg');
+        if (msgEl) {
+          msgEl.textContent = UX.t(
+            'Stopped on click: phone number has 5/10 digits. Focus moved to Phone number.',
+            'Đã chặn khi bấm: số điện thoại mới có 5/10 số. Focus đã chuyển lên ô Số điện thoại.'
+          );
+        }
+        const phoneEl = UX.$('#sim-phone');
+        if (phoneEl) phoneEl.focus();
+      });
+    }
+
+    const badge = (ok, txt) => `<span class="nhan-kq ${ok ? 'dat' : 'rot'}">${txt}</span>`;
+    const feeText = UX.lang === 'vi'
+      ? (state.f2 ? `0 ₫ (Minh bạch)` : `+${fmt(surpriseFee)} ₫ (Phí ẩn)`)
+      : (state.f2 ? `$0 (Upfront)` : `+$${fmt(surpriseFee)} (Hidden)`);
+
+    UX.$('#so-do-ui').innerHTML = `
+      <div class="dong-do">
+        <span>${UX.t('Helper contrast', 'Tương phản chữ gợi ý')} (<code>${hintHex}</code>)</span>
+        ${badge(hintRatio >= 4.5, `${fmt(hintRatio, 2)}:1 · ${hintRatio >= 4.5 ? 'AA' : UX.t('FAIL', 'RỚT')}`)}
+      </div>
+      <div class="dong-do">
+        <span>${UX.t('Error contrast', 'Tương phản chữ lỗi')} (<code>${errHex}</code>)</span>
+        ${badge(errRatio >= 4.5, `${fmt(errRatio, 2)}:1 · ${errRatio >= 4.5 ? 'AA' : UX.t('FAIL', 'RỚT')}`)}
+      </div>
+      <div class="dong-do">
+        <span>${UX.t('Input height', 'Chiều cao ô nhập')}</span>
+        ${badge(targetPx >= 44, `${fmt(targetPx)} px · ${targetPx >= 44 ? UX.t('OK >= 44px', 'Đạt >= 44px') : UX.t('PASS 2.5.8, < 44px rec.', 'Đạt 2.5.8, < 44px khuyên dùng')}`)}
+      </div>
+      <div class="dong-do">
+        <span>${UX.t('Step 3 surprise fee', 'Phí bất ngờ ở Bước 3')}</span>
+        ${badge(state.f2, feeText)}
+      </div>
+    `;
+  }
+
+  function renderCurve() {
+    const n = state.n;
+    const p = state.p;
+    const prob = (pv, k) => (1 - Math.pow(1 - pv, k)) * 100;
+    const cur = prob(p, n);
+    const prev = n === 1 ? 0 : prob(p, n - 1);
+    const marginal = cur - prev;
+    const mins = n * 20;
+
+    UX.$('#gia-tri-n').textContent = fmt(n);
+    UX.$('#xac-suat-ra').textContent = `${fmt(cur, 1)}%`;
+    UX.$('#bien-loi-ra').textContent = UX.lang === 'vi'
+      ? `+${fmt(marginal, 1)} điểm · ${fmt(mins)} phút`
+      : `+${fmt(marginal, 1)} pp · ${fmt(mins)} min`;
+
+    const sel = UX.$('#chon-p');
+    sel.options[0].textContent = UX.t('0.31: average issue (Nielsen 1993)', '0,31: lỗi phổ biến (trung bình 1993)');
+    sel.options[1].textContent = UX.t('0.15: rarer issue', '0,15: lỗi ít gặp hơn');
+    sel.options[2].textContent = UX.t('0.50: very frequent issue', '0,50: lỗi rất hay gặp');
+
+    // Draw two-curve (or three-curve when p=0.50) SVG comparing common vs rarer discovery
+    const W = 640, H = 200, padL = 44, padR = 22, padT = 16, padB = 28;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const xOf = (k) => padL + ((k - 1) / 14) * plotW;
+    const yOf = (pct) => padT + (1 - pct / 100) * plotH;
+    const pathFor = (pv) => {
+      const pts = [];
+      for (let k = 1; k <= 15; k++) pts.push(`${k === 1 ? 'M' : 'L'}${xOf(k).toFixed(1)},${yOf(prob(pv, k)).toFixed(1)}`);
+      return pts.join(' ');
+    };
+
+    const gridLines = [0, 25, 50, 75, 100].map((v) => {
+      const y = yOf(v).toFixed(1);
+      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--ke)" stroke-width="1"/>` +
+        `<text x="${padL - 8}" y="${(Number(y) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--phu)">${v}%</text>`;
+    }).join('');
+
+    const xTicks = [1, 3, 5, 8, 12, 15].map((k) => {
+      const x = xOf(k).toFixed(1);
+      return `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--phu)">n=${k}</text>`;
+    }).join('');
+
+    const xn = xOf(n).toFixed(1);
+    const y31 = yOf(prob(0.31, n)).toFixed(1);
+    const y15 = yOf(prob(0.15, n)).toFixed(1);
+    const y50 = yOf(prob(0.50, n)).toFixed(1);
+
+    const w31 = p === 0.31 ? 3 : 2;
+    const w15 = p === 0.15 ? 3 : 2;
+    const show50 = p === 0.50;
+
+    UX.$('#chu-giai-duong-cong').innerHTML = `
+      <span class="muc-giai"><span class="vach-giai chinh"></span>p = ${fmt(0.31, 2)} (${fmt(prob(0.31, n), 1)}%)</span>
+      <span class="muc-giai"><span class="vach-giai phu"></span>p = ${fmt(0.15, 2)} (${fmt(prob(0.15, n), 1)}%)</span>
+      ${show50 ? `<span class="muc-giai"><span class="vach-giai cao"></span>p = ${fmt(0.50, 2)} (${fmt(prob(0.50, n), 1)}%)</span>` : ''}
+    `;
+
+    const ariaChart = UX.t(
+      `Discovery probability curves for n=1 to 15. At n=${n}: p=0.31 reaches ${prob(0.31, n).toFixed(1)}%, p=0.15 reaches ${prob(0.15, n).toFixed(1)}%.`,
+      `Đường cong xác suất phát hiện lỗi từ n=1 đến 15. Tại n=${n}: p=0,31 đạt ${fmt(prob(0.31, n), 1)}%, p=0,15 đạt ${fmt(prob(0.15, n), 1)}%.`
+    );
+
+    UX.$('#bieu-do-duong-cong').innerHTML = `
+      <svg class="svg-duong-cong" viewBox="0 0 ${W} ${H}" role="img" aria-label="${ariaChart}" xmlns="http://www.w3.org/2000/svg">
+        ${gridLines}
+        ${xTicks}
+        <line x1="${xn}" y1="${padT}" x2="${xn}" y2="${padT + plotH}" stroke="var(--ke)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="${pathFor(0.15)}" fill="none" stroke="var(--phu)" stroke-width="${w15}" stroke-dasharray="${p === 0.15 ? 'none' : '5 4'}"/>
+        <path d="${pathFor(0.31)}" fill="none" stroke="var(--nhan)" stroke-width="${w31}"/>
+        ${show50 ? `<path d="${pathFor(0.50)}" fill="none" stroke="var(--canh)" stroke-width="3"/>` : ''}
+        <circle cx="${xn}" cy="${y15}" r="${p === 0.15 ? 5 : 4}" fill="var(--phu)"/>
+        <circle cx="${xn}" cy="${y31}" r="${p === 0.31 ? 5 : 4}" fill="var(--nhan)"/>
+        ${show50 ? `<circle cx="${xn}" cy="${y50}" r="5" fill="var(--canh)"/>` : ''}
+      </svg>
+    `;
+  }
+
+  function tierInfo(score) {
+    if (score >= 10) return { key: 'P0', cls: 'rot', en: 'P0', vi: 'P0' };
+    if (score >= 6) return { key: 'P1', cls: 'canh', en: 'P1', vi: 'P1' };
+    if (score >= 3) return { key: 'P2', cls: 'dat', en: 'P2', vi: 'P2' };
+    return { key: 'Defer', cls: 'hoan', en: 'Defer', vi: 'Hoãn' };
+  }
+
+  function makeSelect(id, field, val, max) {
+    let opts = '';
+    for (let i = 1; i <= max; i++) {
+      opts += `<option value="${i}"${i === val ? ' selected' : ''}>${i}</option>`;
+    }
+    return `<select class="chon-so" data-id="${id}" data-field="${field}" aria-label="${id} ${field}">${opts}</select>`;
+  }
+
+  function renderBacklog() {
+    const tbody = UX.$('#bang-uu-tien');
+    const active = document.activeElement;
+    const focusKey = active && tbody.contains(active) && active.matches('select[data-id][data-field]')
+      ? { id: active.dataset.id, field: active.dataset.field }
+      : null;
+
+    const sorted = issues
+      .map((x) => ({ ...x, score: (x.sev * x.freq) / x.eff }))
+      .sort((a, b) => b.score - a.score || b.sev - a.sev);
+
+    tbody.innerHTML = sorted.map((x, idx) => {
+      const t = tierInfo(x.score);
+      return `
+        <tr>
+          <td class="so">${idx + 1}</td>
+          <td><span class="nhan-kq ${t.cls}">${UX.t(t.en, t.vi)}</span></td>
+          <td class="so">${fmt(x.score, 1)}</td>
+          <td>
+            <strong>${x.id}: ${UX.t(x.en, x.vi)}</strong><br>
+            <span class="phu">${UX.t(x.evEn, x.evVi)}</span>
+          </td>
+          <td>${makeSelect(x.id, 'sev', x.sev, 4)}</td>
+          <td>${makeSelect(x.id, 'freq', x.freq, 4)}</td>
+          <td>${makeSelect(x.id, 'eff', x.eff, 3)}</td>
+        </tr>
+      `;
+    }).join('');
+
+    if (focusKey) {
+      const target = tbody.querySelector(`select[data-id="${focusKey.id}"][data-field="${focusKey.field}"]`);
+      if (target) target.focus();
+    }
+  }
+
+  function renderChallenge() {
+    const listEl = UX.$('#danh-sach-thu-thach');
+    const sel = UX.$('#chon-hoan');
+    const active = document.activeElement;
+    const focusPick = active && listEl.contains(active) && active.matches('input[data-pick]')
+      ? active.dataset.pick
+      : null;
+    const focusDefer = active === sel;
+
+    const selectedEffort = DEFAULTS
+      .filter((x) => state.picked.has(x.id))
+      .reduce((acc, x) => acc + x.eff, 0);
+
+    UX.$('#dem-thu-thach').textContent = UX.t(
+      `Selected: ${state.picked.size} / 3 issues · Effort used: ${selectedEffort} / 4 pts`,
+      `Đã chọn: ${state.picked.size} / 3 lỗi · Công sức dùng: ${selectedEffort} / 4 điểm`
+    );
+
+    listEl.innerHTML = DEFAULTS.map((x) => {
+      const checked = state.picked.has(x.id) ? ' checked' : '';
+      return `
+        <label class="o-tick">
+          <input type="checkbox" data-pick="${x.id}"${checked}>
+          <span><strong>${x.id}</strong> (${UX.t('effort', 'công')} ${x.eff}): ${UX.t(x.en, x.vi)}</span>
+        </label>
+      `;
+    }).join('');
+
+    const curVal = state.deferId;
+    sel.innerHTML = `<option value="">${UX.t('-- Choose 1 item to defer --', '-- Chọn 1 mục để hoãn --')}</option>` +
+      DEFAULTS.map((x) => `<option value="${x.id}"${curVal === x.id ? ' selected' : ''}>${x.id}: ${UX.t(x.en, x.vi)}</option>`).join('');
+
+    if (focusPick) {
+      const target = listEl.querySelector(`input[data-pick="${focusPick}"]`);
+      if (target) target.focus();
+    } else if (focusDefer) {
+      sel.focus();
+    }
+  }
+
+  function gradeChallenge() {
+    const out = UX.$('#ket-qua-cham');
+    const picks = [...state.picked].sort();
+    const effort = DEFAULTS.filter((x) => state.picked.has(x.id)).reduce((s, x) => s + x.eff, 0);
+    const errors = [];
+
+    if (picks.length !== 3) {
+      errors.push(UX.t('Pick exactly 3 issues for Sprint 1.', 'Hãy chọn đúng 3 lỗi cho nhịp làm việc 1.'));
+    }
+    if (effort > 4) {
+      errors.push(UX.t(`Effort budget exceeded (${effort} > 4 points).`, `Vượt ngân sách công sức (${effort} > 4 điểm).`));
+    }
+    if (state.picked.has('F6')) {
+      errors.push(UX.t('F6 has zero funnel or interview evidence; it belongs in Defer.', 'F6 không có bằng chứng phễu hay phỏng vấn; hãy đẩy nó sang Hoãn.'));
+    }
+    if (!state.picked.has('F1') || !state.picked.has('F2')) {
+      errors.push(UX.t('Both P0 blockers (F1 and F2) must be fixed first because they directly drive the S2 and S3 funnel leaks.', 'Cả hai lỗi P0 (F1 và F2) phải được sửa trước vì chúng trực tiếp gây rơi ở Bước 2 và Bước 3.'));
+    }
+    if (picks.length === 3 && state.picked.has('F1') && state.picked.has('F2') && !state.picked.has('F3')) {
+      errors.push(UX.t('Look at score rank #3: F3 (score 8.0, 4/5 interviews on Step 2) outranks F4 (6.0) and F5 (4.5).', 'Xem hạng 3 trong bảng điểm: F3 (8,0 điểm, 4/5 người vướng ở Bước 2) cao hơn F4 (6,0) và F5 (4,5).'));
+    }
+    if (state.deferId !== 'F6') {
+      errors.push(UX.t('Choose F6 as the Defer item: it is the only opinion-only request (score 0.5).', 'Hãy chọn F6 cho nhóm Hoãn: đó là mục duy nhất chỉ xuất phát từ cảm tính (0,5 điểm).'));
+    }
+
+    if (errors.length === 0) {
+      out.innerHTML = `<div class="ket"><strong>${UX.t('Pass (100%): Solid evidence-based sprint plan.', 'Đạt (100%): Kế hoạch ưu tiên dựa trên bằng chứng rất chuẩn.')}</strong> ${UX.t('Fixing F1 + F2 + F3 costs 3 of 4 effort points, targets both Step 2 and Step 3 leaks, and defers the unvalidated font debate (F6).', 'Sửa F1 + F2 + F3 chỉ tốn 3 trên 4 điểm công sức, đánh trúng cả rò rỉ Bước 2 lẫn Bước 3, và hoãn cuộc tranh luận đổi font thiếu bằng chứng (F6).')}</div>`;
+    } else {
+      out.innerHTML = `<div class="ket hong"><strong>${UX.t('Not yet. Check these points:', 'Chưa đạt. Xem lại các điểm sau:')}</strong><ul>${errors.map((e) => `<li>${e}</li>`).join('')}</ul></div>`;
+    }
+  }
+
+  function renderAll() {
+    renderFunnelAndPreview();
+    renderCurve();
+    renderBacklog();
+    renderChallenge();
+    if (UX.$('#ket-qua-cham').innerHTML) gradeChallenge();
+  }
+
+  addEventListener('DOMContentLoaded', () => {
+    UX.$('#che-do-hong').addEventListener('click', () => {
+      state.f1 = false; state.f2 = false; state.f34 = false; state.submitTried = false;
+      renderFunnelAndPreview();
+    });
+    UX.$('#che-do-sua').addEventListener('click', () => {
+      state.f1 = true; state.f2 = true; state.f34 = true; state.submitTried = false;
+      renderFunnelAndPreview();
+    });
+    UX.$('#fix-f1').addEventListener('change', (e) => {
+      state.f1 = e.target.checked;
+      if (!state.f1) state.submitTried = false;
+      renderFunnelAndPreview();
+    });
+    UX.$('#fix-f2').addEventListener('change', (e) => { state.f2 = e.target.checked; renderFunnelAndPreview(); });
+    UX.$('#fix-f34').addEventListener('change', (e) => { state.f34 = e.target.checked; renderFunnelAndPreview(); });
+
+    UX.$('#thanh-n').addEventListener('input', (e) => { state.n = Number(e.target.value); renderCurve(); });
+    UX.$('#chon-p').addEventListener('change', (e) => { state.p = Number(e.target.value); renderCurve(); });
+
+    UX.$('#bang-uu-tien').addEventListener('change', (e) => {
+      const el = e.target.closest('select[data-id]');
+      if (!el) return;
+      const item = issues.find((x) => x.id === el.dataset.id);
+      if (item) {
+        item[el.dataset.field] = Number(el.value);
+        renderBacklog();
+      }
+    });
+    UX.$('#dat-lai-diem').addEventListener('click', () => {
+      issues = DEFAULTS.map((x) => ({ ...x }));
+      renderBacklog();
+    });
+
+    UX.$('#danh-sach-thu-thach').addEventListener('change', (e) => {
+      const cb = e.target.closest('input[data-pick]');
+      if (!cb) return;
+      if (cb.checked) state.picked.add(cb.dataset.pick);
+      else state.picked.delete(cb.dataset.pick);
+      UX.$('#ket-qua-cham').innerHTML = '';
+      renderChallenge();
+    });
+    UX.$('#chon-hoan').addEventListener('change', (e) => {
+      state.deferId = e.target.value;
+      UX.$('#ket-qua-cham').innerHTML = '';
+    });
+    UX.$('#cham-bai').addEventListener('click', gradeChallenge);
+    UX.$('#lam-lai').addEventListener('click', () => {
+      state.picked.clear();
+      state.deferId = '';
+      UX.$('#ket-qua-cham').innerHTML = '';
+      renderChallenge();
+    });
+
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderFunnelAndPreview);
+    }
+    UX.khiDoiTieng(renderAll);
+    renderAll();
+  });
+})();
+</script>
+</body></html>

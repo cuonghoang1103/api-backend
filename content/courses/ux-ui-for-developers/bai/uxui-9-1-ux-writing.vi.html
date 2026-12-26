@@ -1,0 +1,232 @@
+<span class="eyebrow">Chương 9 · Bài 9.1</span>
+<h2>Viết chữ UX tiếng Việt: rõ, ngắn, có tính người</h2>
+<p class="lead">Học xong bài này, bạn đổi được nút mơ hồ sang động từ cụ thể, khoá app tiếng Việt vào một cặp xưng hô, bỏ thuật ngữ backend và giữ song ngữ đúng nghĩa, không vỡ bố cục. Khoảng cách chuẩn mấy mà chữ bắt người dùng đoán mò thì màn hình vẫn khó dùng.</p>
+
+<h3>Cái hộp thoại làm bạn khựng lại đoán mò</h3>
+<p>Hình dung một đồ án sinh viên viết bằng React. Bạn sửa hồ sơ, lỡ bấm Quay lại, hộp thoại hỏi: "Bạn có chắc chắn muốn huỷ bỏ thao tác huỷ chỉnh sửa không?" Dưới là hai nút <code>OK</code> và <code>Huỷ</code>. Trang sau, tiêu đề gọi <code>Quý khách</code>, gợi ý gọi <code>bạn</code>, còn khi một yêu cầu gửi lên máy chủ bị lỗi thì màn hình hiện <code>Error 403: Session token null</code>.</p>
+<p>CSS không sai, nhưng người dùng vẫn khựng lại vì phải dịch cách nghĩ của hệ thống. <strong>UX writing (viết chữ trải nghiệm người dùng)</strong> giải quyết điều đó qua <strong>microcopy (chữ vi mô)</strong> trên nút, tiêu đề, gợi ý, tab và hộp thoại. Microcopy giống biển chỉ dẫn trong toà nhà: hành lang rộng mà cửa chỉ dán "Xác nhận" thay vì "Lối ra bãi xe" thì khách vẫn đứng đoán.</p>
+
+<h3>Bước 1: đặt động từ cụ thể lên từng nút</h3>
+<p>Người dùng đọc lướt nên mỗi nút phải tự đủ nghĩa. Nhãn chung chung như <code>OK</code>, <code>Có</code>, <code>Xác nhận</code> hay <code>Gửi</code> bắt họ đọc ngược cả hộp thoại. Nhãn nút giống nhãn trên bảng cầu dao: công tắc chỉ ghi "Bật" làm bạn chần chừ, còn "Bật đèn bếp" nói rõ hành động lẫn đích đến trước khi bấm.</p>
+<ul>
+  <li><strong>Độ dài ngắn gọn:</strong> giữ nhãn tiếng Việt 2 đến 4 tiếng (đếm theo khoảng trắng), tiếng Anh 1 đến 3 từ. Ngoại lệ là nhãn quen khi ngữ cảnh rõ như <code>Lưu</code>, <code>Đóng</code>; thao tác cần nói rõ như <code>Huỷ đăng ký nhận tin</code> có thể dài hơn miễn không bị cắt chữ.</li>
+  <li><strong>Động từ + Đối tượng:</strong> viết <code>Lưu hồ sơ</code> (<code>Save profile</code>) thay <code>Gửi</code> (<code>Submit</code>), <code>Bỏ bản nháp</code> (<code>Discard draft</code>) thay <code>Đồng ý</code> (<code>OK</code>). Chỉ lược đối tượng ở nhãn quen khi ngữ cảnh rõ, như <code>Đóng</code> trên hộp thoại chỉ đọc hay <code>Lưu</code> cuối biểu mẫu.</li>
+  <li><strong>Nhãn chính khoảng 20 ký tự trở xuống:</strong> theo kinh nghiệm, mốc này giúp hai nút cạnh nhau không chật trên màn hình điện thoại hẹp.</li>
+</ul>
+<p>Ghép động từ cụ thể với CSS co giãn để nhãn tiếng Việt không bị cụt và vùng bấm cao ít nhất 44px:</p>
+<pre><code class="language-css">/* Trước: khoá chiều rộng làm cụt động từ thật */
+.btn-bad { width: 96px; height: 36px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Sau: vùng bấm 44px, chiều rộng linh hoạt, xuống dòng gọn trên màn hẹp */
+.btn-good { min-height: 44px; padding: 10px 16px; white-space: normal; line-height: 1.3; }</code></pre>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>.btn-good</code> sang <code>width: 96px</code>, <code>white-space: nowrap</code>, <code>overflow: hidden</code>, <code>text-overflow: ellipsis</code> với nhãn <code>Thanh toán gói Pro</code>. Chữ dài hơn phần còn lại trong nút 96px sau khi trừ padding (khoảng 64px) bị cắt thành dấu ba chấm dù nhãn rất gọn (hoặc chọn <strong>Chữ đã sửa</strong> ở <strong>Thanh toán</strong> rồi <strong>Khoá nút 112px</strong> trong mô phỏng). Xem xong thì bỏ <code>width: 96px</code> cùng phần cắt chữ và trả lại <code>white-space: normal</code>.</p>
+<p>Đo năm thao tác quen thuộc, động từ cụ thể giảm nhãn chung chung từ 5/5 xuống 0/5; cả năm nhãn mới tối đa 3 từ tiếng Anh hoặc 3 tiếng tiếng Việt. Với liên kết, ghi rõ đích đến thay <code>Bấm vào đây</code> giúp đáp ứng WCAG 2.2 tiêu chí 2.4.4 (Link Purpose (In Context), mức A; xem <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-3-ban-phim-screen-reader">Bài 7.3</a>). Rà chữ màn hình theo bốn bước:</p>
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Gọi tên hành động</span><span class="lz-d"><code>Động từ + Đối tượng</code> trong 2 đến 4 tiếng VI hoặc 1 đến 3 từ EN.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Khoá một giọng văn</span><span class="lz-d">Giữ một cặp xưng hô tiếng Việt cho cả app.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Cắt thuật ngữ máy</span><span class="lz-d">Đổi mã HTTP và từ DB sang kết quả người dùng hiểu.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Kiểm cả hai ngôn ngữ</span><span class="lz-d">So nghĩa Việt và Anh, thử giãn chữ ở khung 390px.</span></div>
+</div>
+
+<h3>Bước 2: chọn một giọng văn và một cặp xưng hô</h3>
+<p><strong>Voice (giọng văn)</strong> là tính cách cố định của sản phẩm, còn <strong>tone (sắc thái)</strong> đổi theo tình huống. Giống người bạn thân giữ nguyên tính cách dù chúc mừng hay báo xe xẹp lốp, sản phẩm giữ nguyên giọng văn và chỉ đổi sắc thái: vui gọn lúc xong, điềm tĩnh khi lỗi.</p>
+<p>Tiếng Anh chỉ cần <code>you</code>, còn đại từ tiếng Việt mang khoảng cách xã hội. Bạn khoá <strong>1 đại từ gọi người dùng và 1 đại từ tự xưng</strong> cho cả app trong quy ước năm dòng: đại từ gọi người dùng, đại từ tự xưng, giọng văn chung, sắc thái khi lỗi và danh sách đại từ cùng thuật ngữ cấm.</p>
+<table>
+  <thead>
+    <tr><th>Cặp xưng hô (VI)</th><th>Giọng văn</th><th>Hợp khi nào</th><th>Tránh khi nào</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>bạn</code> / <code>mình</code></td><td>Gần gũi, ngang hàng</td><td>App học tập, công cụ sinh viên</td><td>Ngân hàng, pháp lý, hoá đơn</td></tr>
+    <tr><td><code>bạn</code> / <code>chúng tôi</code></td><td>Lịch sự, rõ ràng</td><td>SaaS, thương mại điện tử, công việc</td><td>Cộng đồng nhỏ thân mật</td></tr>
+    <tr><td><code>quý khách</code> / <code>chúng tôi</code></td><td>Trang trọng</td><td>Ngân hàng, bảo hiểm, dịch vụ công</td><td>App hằng ngày cho dev, sinh viên</td></tr>
+    <tr><td><code>bạn</code> / ẩn chủ ngữ</td><td>Gọn, trực diện</td><td>Nút bấm, tab, tooltip</td><td>Màn hình chào mừng cần sự ấm áp</td></tr>
+  </tbody>
+</table>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: lệch xưng hô giữa các thành viên và bản nháp AI.</strong> Trang này gọi <code>Quý khách</code>, hộp thoại AI gọi <code>Người dùng</code>, thông báo nổi gọi <code>Bạn</code>. Bạn tìm đại từ cấm trong tệp JSON ngôn ngữ rồi khoá một cặp bằng script kiểm tra.</p></div>
+
+<h3>Bước 3: dịch ngôn ngữ máy sang ngôn ngữ người dùng</h3>
+<p>Các từ <code>entity</code>, <code>record</code>, <code>null</code>, <code>sync</code>, <code>validate</code>, <code>token</code> và mã <code>403</code> thuộc về log máy chủ, không phải màn hình. Giao diện nên giống thợ sửa xe: ghi mã cảm biến vào sổ xưởng nhưng nói với chủ xe là bình ắc quy yếu, cần sạc. Nói ngôn ngữ người dùng là heuristic số 2 của Nielsen (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-1-2-heuristics">Bài 1.2</a>).</p>
+<p>Giữ <strong>0 mã HTTP thô hay danh từ cơ sở dữ liệu</strong> trong chữ thường ngày. Câu gợi ý nên dưới <strong>15 đến 20 tiếng</strong>, còn cách viết lỗi và trạng thái rỗng ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi">Bài 9.2</a>.</p>
+<pre><code class="language-js">const USER_PRONOUNS = ['quý khách', 'anh/chị', 'người dùng', 'bạn'];
+const SELF_PRONOUNS = ['chúng tôi', 'hệ thống', 'mình'];
+const JARGON_PATTERNS = [
+  /\b(?:lỗi|error|http)\s*(?:4\d\d|5\d\d)\b/gi,
+  /\b(?:ERR_[A-Z0-9_]+|[A-Z]{2,}_[A-Z0-9_]+)\b/g,
+  /\b(?:tokens?|sessions?|null|entit(?:y|ies)|records?|sync|validate|databases?|endpoints?)\b/gi,
+];
+
+function lintCopy(messages) {
+  const raw = messages.join(' ').normalize('NFC');
+  const lower = raw.toLowerCase();
+  const userPronouns = USER_PRONOUNS.filter((p) =&gt; lower.includes(p));
+  const selfPronouns = SELF_PRONOUNS.filter((p) =&gt; lower.includes(p));
+  const jargon = [...new Set(JARGON_PATTERNS.flatMap((re) =&gt;
+    [...raw.matchAll(re)].map((m) =&gt; (re.flags.includes('i') ? m[0].toLowerCase() : m[0]))
+  ))];
+  const avgTokens = messages.length
+    ? (messages.reduce((s, m) =&gt; s + m.trim().split(/\s+/).filter(Boolean).length, 0) / messages.length).toFixed(1)
+    : '0.0';
+  return { userPronouns, selfPronouns, jargon, avgTokens };
+}</code></pre>
+<p>Chạy <code>lintCopy</code> trên bốn câu mẫu tiếng Việt trước khi sửa, hàm bắt 4 đại từ gọi người dùng, 2 đại từ tự xưng và 10 thuật ngữ kỹ thuật. Sau khi viết lại, chỉ còn 1 cặp <code>bạn</code> với <code>mình</code>, 0 thuật ngữ và độ dài trung bình giảm từ 12,0 xuống 11,5 tiếng mỗi câu.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: in thẳng <code>err.message</code> hay mã enum backend lên giao diện.</strong> Người dùng sẽ thấy <code>ERR_INVALID_JWT</code> hoặc <code>PENDING_SYNC</code>. Để rà lỗi, bật Offline trong DevTools thử lỗi mạng và dùng mock server hoặc MSW trả mã 403 hay 500. Để sửa, ánh xạ mã lỗi API sang từ điển chữ soạn sẵn kèm một câu dự phòng điềm tĩnh.</p></div>
+
+<h3>Bước 4: viết song ngữ Việt và Anh không lệch nghĩa</h3>
+<p>Ứng dụng song ngữ hay vấp hai lỗi. <strong>Lệch nghĩa (meaning drift)</strong> xảy ra khi dịch từng chữ làm đổi kết quả hứa hẹn, như biển "Đỗ tạm 15 phút" bị dịch thành "Gửi xe qua đêm". <strong>Giãn chữ (text expansion)</strong> là khi nhãn tiếng Việt tràn khung đo theo tiếng Anh, giống xếp áo khoác mùa đông vào vali đo vừa áo phông. Tách bốn cặp dễ nhầm theo hành động thật:</p>
+<table>
+  <thead>
+    <tr><th>Cặp tiếng Anh</th><th>Khác nhau thật sự</th><th>Cặp tiếng Việt rõ nghĩa</th><th>Lỗi lệch nghĩa cần tránh</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>Remove</code> và <code>Delete</code></td><td>Gỡ liên kết so với xoá mất hẳn</td><td><code>Gỡ khỏi nhóm</code> và <code>Xoá vĩnh viễn</code></td><td>Dịch cả hai thành <code>Xoá</code></td></tr>
+    <tr><td><code>Cancel</code> và <code>Close</code></td><td>Huỷ việc so với đóng khung xem</td><td><code>Huỷ thao tác</code> và <code>Đóng</code></td><td>Ghi <code>Huỷ</code> trên hộp thoại chỉ đọc</td></tr>
+    <tr><td><code>Sign in</code> và <code>Sign up</code></td><td>Tài khoản sẵn so với tạo mới</td><td><code>Đăng nhập</code> và <code>Đăng ký</code></td><td>Trộn <code>Log in</code> / <code>Sign in</code></td></tr>
+    <tr><td><code>Save</code> và <code>Apply</code></td><td>Lưu lâu dài so với lọc tạm</td><td><code>Lưu</code> và <code>Áp dụng</code></td><td>Ghi <code>Lưu</code> cho bộ lọc tìm kiếm</td></tr>
+  </tbody>
+</table>
+<p>Ghép hàng nút co giãn với chiều cao dòng thoáng cho dấu tiếng Việt (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">Bài 5.1</a>) và bộ định dạng <code>Intl</code> (<a href="/courses/react/learn?lessonSlug=rx-13-4-bao-mat-i18n">React 13.4</a>):</p>
+<pre><code class="language-css">.action-row { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.action-row button { flex: 0 1 auto; min-height: 44px; padding: 10px 16px; line-height: 1.35; }</code></pre>
+<p>Đo tám nhãn bằng <code>Intl.Segmenter</code> theo <strong>grapheme</strong> (mỗi ký tự nhìn thấy, kể cả dấu tiếng Việt), tổng độ dài tăng từ 67 lên 81 ký tự (+20,9%). Riêng <code>Save</code> giảm 25% thành <code>Lưu</code>, <code>Edit</code> nhảy +125% thành <code>Chỉnh sửa</code>, <code>Unsubscribe</code> tăng +82% thành <code>Huỷ đăng ký nhận tin</code>. <code>Intl.NumberFormat</code> và <code>Intl.DateTimeFormat</code> cũng đổi dấu phân cách số và cách viết ngày giữa <code>en-US</code> với <code>vi-VN</code>. Luôn kiểm bản dài hơn ở khung 390px.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: ghép mảnh câu dịch bằng dấu cộng trong JS.</strong> Kiểu viết <code>t('delete') + ' ' + n + ' ' + t('file')</code> làm sai trật tự từ khi đổi ngôn ngữ. Tìm dấu <code>+</code> giữa hai lệnh <code>t()</code> để rà lỗi, rồi dùng câu mẫu đầy đủ kèm <code>Intl.PluralRules</code> hoặc cú pháp số nhiều ICU như <code>"{count, plural, one {Delete # file} other {Delete # files}}"</code> (tiếng Việt chỉ dùng một dạng <code>"Xoá {count} tệp"</code>) và định dạng số bằng <code>Intl.NumberFormat</code>.</p></div>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/uxui/uxui-9-1-ux-writing.html?lang=vi" target="_blank" rel="noopener">Trang mô phỏng: Xưởng viết chữ UX tiếng Việt và song ngữ</a></span>
+    <span class="lc-sub">So chữ hỏng với chữ đã sửa, kéo chiều rộng khung và tự kiểm nhãn nút trực tiếp.</span>
+    <ul>
+      <li>Đổi <strong>Chữ hỏng</strong> và <strong>Chữ đã sửa</strong> ở ba tình huống để xem bộ đếm lỗi giảm ngay.</li>
+      <li>Thử <strong>Song song Anh + Việt</strong> hay <strong>Khoá nút 112px</strong> ở khung <strong>300px</strong> để thấy giãn và cắt chữ.</li>
+      <li>Gõ <code>OK</code> / <code>Xác nhận</code> ở ô tự kiểm nhãn nút, sửa lại rồi làm thử thách 4 câu.</li>
+    </ul>
+  </span>
+</div>
+
+<div class="callout ok">
+  <p><strong>🧪 Thực hành (30 phút): soát và viết lại chữ cho một màn hình</strong></p>
+  <p>Xong bài thực hành này, bạn có tệp chữ song ngữ sạch lỗi cho một màn hình thật, bộ kiểm báo 0 lỗi và các nút gọn trên điện thoại.</p>
+  <ol>
+    <li>Gom nhãn nút và câu chữ hiển thị (tiêu đề, gợi ý, trạng thái) của một màn hình vào <code>copy-audit.json</code>, chia nhánh <code>en</code> và <code>vi</code>, mỗi nhánh gồm hai mảng <code>buttons</code> và <code>messages</code>.</li>
+    <li>Tạo <code>audit-copy.mjs</code> từ khung sau, điền nhãn chung chung, đại từ gọi người dùng tiếng Việt và regex bắt thuật ngữ vào ba chỗ <code>___</code> rồi chạy <code>node audit-copy.mjs</code>:
+<pre><code class="language-js">import fs from 'node:fs';
+const GENERIC = new Set([___]);
+const USER_PRONOUNS = [___];
+const JARGON = [___];
+const data = JSON.parse(fs.readFileSync('copy-audit.json', 'utf8'));
+for (const lang of ['en', 'vi']) {
+  const { buttons = [], messages = [] } = data[lang] ?? {};
+  const generic = buttons.filter((b) =&gt; GENERIC.has(b.trim().normalize('NFC').toLowerCase()));
+  const raw = [...buttons, ...messages].join(' ').normalize('NFC');
+  const pronouns = lang === 'vi' ? USER_PRONOUNS.filter((p) =&gt; raw.toLowerCase().includes(p)) : [];
+  const jargon = [...new Set(JARGON.flatMap((re) =&gt; [...raw.matchAll(re)].map((m) =&gt; (re.flags.includes('i') ? m[0].toLowerCase() : m[0]))))];
+  console.log(lang.toUpperCase(), { generic: generic.length, pronouns: pronouns.length, jargon: jargon.length, details: { generic, pronouns, jargon } });
+}</code></pre></li>
+    <li>Viết lại chuỗi bị báo lỗi theo <code>Động từ + Đối tượng</code>, khoá một cặp xưng hô, bỏ thuật ngữ kỹ thuật, đối chiếu cặp Việt và Anh rồi chạy lại <code>node audit-copy.mjs</code>.</li>
+    <li>Mở DevTools ở khung điện thoại 390px cho hai ngôn ngữ rồi dán đoạn sau vào Console để đo tràn ngang, chiều cao nút và cắt chữ:
+<pre><code class="language-js">console.log({ fitsWidth: document.documentElement.scrollWidth &lt;= document.documentElement.clientWidth,
+  heights: [...document.querySelectorAll('button')].map((b) =&gt; Math.round(b.getBoundingClientRect().height)),
+  clipped: [...document.querySelectorAll('button')].filter((b) =&gt; b.scrollWidth &gt; b.clientWidth).length });</code></pre></li>
+  </ol>
+  <p><strong>Đạt khi:</strong> <code>node audit-copy.mjs</code> in <code>generic: 0</code> và <code>jargon: 0</code> ở hai ngôn ngữ, riêng <code>VI</code> in <code>pronouns: 1</code>. Ở khung 390px cho hai ngôn ngữ, mọi nút cao từ 44px trở lên, <code>clipped</code> là 0 và <code>fitsWidth</code> (<code>scrollWidth &lt;= clientWidth</code>) là <code>true</code>.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Che lời hộp thoại và chỉ nhìn nhãn nút, bạn có đoán ra bấm vào sẽ làm gì không? Đọc liền các câu tiếng Việt, bạn đang gọi người dùng bằng mấy kiểu? Có từ nào chỉ xuất hiện trong log máy chủ không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chỗ trống đầu gom nhãn mơ hồ ở hai ngôn ngữ, gồm hai kiểu đặt dấu thanh (cũ và mới). Chỗ thứ hai liệt kê các đại từ gọi người dùng hay bị trộn. Chỗ thứ ba bắt mã lỗi HTTP, hằng viết hoa có gạch dưới và danh từ cơ sở dữ liệu hay phiên đăng nhập. Khi sửa song ngữ, tách gỡ liên kết với xoá hẳn và huỷ việc với đóng khung xem.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ba dòng cho ba chỗ trống trong <code>audit-copy.mjs</code>:</p>
+<pre><code class="language-js">const GENERIC = new Set(['ok','yes','no','submit','confirm','cancel','click here','next','đồng ý','có','không','gửi','xác nhận','huỷ','hủy','bấm vào đây','tiếp']);
+const USER_PRONOUNS = ['quý khách', 'anh/chị', 'người dùng', 'bạn'];
+const JARGON = [/\b(?:lỗi|error|http)\s*(?:4\d\d|5\d\d)\b/gi, /\b(?:ERR_[A-Z0-9_]+|[A-Z]{2,}_[A-Z0-9_]+)\b/g, /\b(?:tokens?|sessions?|null|entit(?:y|ies)|records?|sync|validate|databases?|endpoints?)\b/gi];</code></pre>
+<p>Chỗ dễ nhầm nhất khi viết lại chữ: <code>Remove member</code> phải dịch là <code>Gỡ thành viên</code> chứ không phải <code>Xoá</code>, <code>Close</code> đi với <code>Đóng</code>, và cả app chỉ dùng cặp <code>bạn</code> / <code>mình</code>. Để nút không bị cắt ở khung 390px, dùng <code>flex-wrap: wrap</code> cho hàng nút và <code>min-height: 44px; white-space: normal</code> cho nút.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><p>Mẫu <code>copy-audit.json</code> và <code>audit-copy.mjs</code> chạy trực tiếp:</p>
+<pre><code class="language-json">{"en":{"buttons":["Save profile","Remove member","Close"],"messages":["Your display name is updated.","This email already has an account. Sign in or use another email."]},"vi":{"buttons":["Lưu hồ sơ","Gỡ thành viên","Đóng"],"messages":["Mình đã cập nhật tên hiển thị của bạn.","Email này đã có tài khoản. Bạn hãy đăng nhập hoặc dùng email khác."]}}</code></pre>
+<pre><code class="language-js">import fs from 'node:fs';
+const GENERIC = new Set(['ok','yes','no','submit','confirm','cancel','click here','next','đồng ý','có','không','gửi','xác nhận','huỷ','hủy','bấm vào đây','tiếp']);
+const USER_PRONOUNS = ['quý khách', 'anh/chị', 'người dùng', 'bạn'];
+const JARGON = [/\b(?:lỗi|error|http)\s*(?:4\d\d|5\d\d)\b/gi, /\b(?:ERR_[A-Z0-9_]+|[A-Z]{2,}_[A-Z0-9_]+)\b/g, /\b(?:tokens?|sessions?|null|entit(?:y|ies)|records?|sync|validate|databases?|endpoints?)\b/gi];
+const data = JSON.parse(fs.readFileSync('copy-audit.json', 'utf8'));
+for (const lang of ['en', 'vi']) {
+  const { buttons = [], messages = [] } = data[lang] ?? {};
+  const generic = buttons.filter((b) =&gt; GENERIC.has(b.trim().normalize('NFC').toLowerCase()));
+  const raw = [...buttons, ...messages].join(' ').normalize('NFC');
+  const pronouns = lang === 'vi' ? USER_PRONOUNS.filter((p) =&gt; raw.toLowerCase().includes(p)) : [];
+  const jargon = [...new Set(JARGON.flatMap((re) =&gt; [...raw.matchAll(re)].map((m) =&gt; (re.flags.includes('i') ? m[0].toLowerCase() : m[0]))))];
+  console.log(lang.toUpperCase(), { generic: generic.length, pronouns: pronouns.length, jargon: jargon.length, details: { generic, pronouns, jargon } });
+}</code></pre>
+<p>Lệnh <code>node audit-copy.mjs</code> in <code>generic: 0</code>, <code>jargon: 0</code> ở hai ngôn ngữ và <code>pronouns: 1</code> ở <code>VI</code>. Bài mẫu này chỉ có tệp JSON và script Node; phần 390px bạn cần tự đo trên màn hình của mình sau khi gắn các nhãn này vào <code>.action-row</code> ở Bước 4 và chạy đoạn Console bước 4 để kiểm nút cao từ 44px, <code>clipped: 0</code> và <code>fitsWidth: true</code>.</p></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Năm cặp nhãn nút:</p>
+<div class="out">TÌNH HUỐNG       | TRƯỚC (EN / VI)          | CHUNG | SAU (EN / VI)                 | TỪ / TIẾNG
+-----------------+--------------------------+-------+-------------------------------+-----------
+Bỏ bài chưa lưu  | OK / Đồng ý              | có    | Discard draft / Bỏ bản nháp   | 2 / 3
+Lưu hồ sơ        | Submit / Gửi             | có    | Save profile / Lưu hồ sơ      | 2 / 3
+Gỡ khỏi nhóm     | Yes / Có                 | có    | Remove member / Gỡ thành viên | 2 / 3
+Xuất hoá đơn PDF | Click here / Bấm vào đây | có    | Download PDF / Tải tệp PDF    | 2 / 3
+Huỷ gói trả phí  | Confirm / Xác nhận       | có    | End Pro plan / Huỷ gói Pro    | 3 / 3
+Tổng kết: nhãn chung chung trước 5/5, sau 0/5 · mọi nhãn mới đều tối đa 3 từ tiếng Anh hoặc 3 tiếng tiếng Việt</div>
+<p>Bốn câu mẫu tiếng Việt:</p>
+<div class="out">TRƯỚC KHI SỬA (4 câu mẫu)
+  đại từ gọi người dùng (4): quý khách, anh/chị, người dùng, bạn
+  đại từ tự xưng (2): chúng tôi, hệ thống
+  thuật ngữ kỹ thuật (10): lỗi 403, validate, record, database, session, token, null, sync, entity, endpoint
+  độ dài trung bình: 12,0 tiếng mỗi câu
+SAU KHI SỬA (4 câu mẫu)
+  đại từ gọi người dùng (1): bạn
+  đại từ tự xưng (1): mình
+  thuật ngữ kỹ thuật (0): không có
+  độ dài trung bình: 11,5 tiếng mỗi câu</div>
+<p>Độ giãn chữ và định dạng <code>Intl</code>:</p>
+<div class="out">TIẾNG ANH       | TIẾNG VIỆT            | ANH | VIỆT | CHÊNH LỆCH
+----------------+-----------------------+-----+------+-----------
+Save            | Lưu                   |   4 |    3 |       -25%
+Edit            | Chỉnh sửa             |   4 |    9 |      +125%
+Search          | Tìm kiếm              |   6 |    8 |       +33%
+Settings        | Cài đặt               |   8 |    7 |       -13%
+Sign out        | Đăng xuất             |   8 |    9 |       +13%
+Save changes    | Lưu thay đổi          |  12 |   12 |        +0%
+Delete account  | Xoá tài khoản         |  14 |   13 |        -7%
+Unsubscribe     | Huỷ đăng ký nhận tin  |  11 |   20 |       +82%
+Tổng ký tự hiển thị: tiếng Anh 67, tiếng Việt 81 (+20,9%) · nhảy mạnh nhất: Edit thành Chỉnh sửa (+125%)
+Định dạng số en-US: 1,190,000 | 16.7
+Định dạng số vi-VN: 1.190.000 | 16,7
+Định dạng ngày en-US: Apr 9, 2026
+Định dạng ngày vi-VN: 9 thg 4, 2026</div>
+</details>
+
+<h3>Đi làm: câu hỏi reviewer, designer và phỏng vấn hay hỏi</h3>
+<ul>
+  <li><strong>"Sao cần sửa nút giả trước khi designer gửi văn bản cuối?"</strong> Động từ thật làm lộ sớm lỗi tràn nút trên điện thoại và kiểm tra hai nút có thật sự làm hai việc khác nhau không trước khi review.</li>
+  <li><strong>"Vì sao thanh tab tiếng Việt vỡ bố cục dù bản tiếng Anh vừa đẹp?"</strong> Trong tám nhãn mẫu trên, độ dài thay đổi từ −25% (<code>Save</code> sang <code>Lưu</code>) đến +125% (<code>Edit</code> sang <code>Chỉnh sửa</code>). Hãy bỏ chiều rộng cố định và kiểm bản dài hơn ở khung 390px.</li>
+  <li><strong>Câu tiếng Anh dùng ngay khi góp ý PR ở chỗ làm:</strong> <code>"Can we replace 'Confirm' with 'Delete workspace' and keep one pronoun pair across this flow? I also tested the Vietnamese label at 390px so the button does not clip."</code></li>
+</ul>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">UX writing</span><span class="v">viết chữ giao diện để người dùng hiểu trạng thái và thao tác mà không phải đoán.</span></div>
+  <div class="kv"><span class="k">microcopy</span><span class="v">chữ vi mô gồm nhãn nút, gợi ý, tab, tooltip và lời nhắc hộp thoại.</span></div>
+  <div class="kv"><span class="k">voice và tone</span><span class="v">giọng văn giữ cố định cả app, còn sắc thái đổi theo tình huống người dùng.</span></div>
+  <div class="kv"><span class="k">Verb + Object</span><span class="v">nhãn Động từ + Đối tượng gọi rõ thao tác và đích đến, như Lưu hồ sơ.</span></div>
+  <div class="kv"><span class="k">meaning drift</span><span class="v">lệch nghĩa là lỗi dịch khiến một ngôn ngữ hứa hành động hay mức rủi ro khác bản kia.</span></div>
+  <div class="kv"><span class="k">text expansion</span><span class="v">giãn chữ là độ dài chuỗi tăng khi đổi ngôn ngữ, dễ làm vỡ nút khoá chiều rộng.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Dùng <code>Động từ + Đối tượng</code> thay <code>OK</code> hay <code>Gửi</code>, giữ 2 đến 4 tiếng tiếng Việt hoặc 1 đến 3 từ tiếng Anh (trừ nhãn đơn quen như <code>Lưu</code>, <code>Đóng</code>).</li>
+  <li>Khoá giao diện tiếng Việt vào một cặp xưng hô, giữ 0 mã HTTP thô hay danh từ cơ sở dữ liệu.</li>
+  <li>Đối chiếu cặp song ngữ theo hành động thật (<code>Remove</code> với <code>Delete</code>, <code>Cancel</code> với <code>Close</code>).</li>
+  <li>Dùng CSS co giãn khi tiếng Việt giãn dài (tới +125%) và định dạng số, ngày bằng <code>Intl</code>.</li>
+</ul>
+
+<p><strong>Nguồn chính thức:</strong> Material Design 3: Writing (<code>m3.material.io</code>) · Apple HIG: Writing (<code>developer.apple.com</code>) · Nielsen Norman Group: UX Writing (<code>nngroup.com</code>) · MDN Web Docs: Intl API (<code>developer.mozilla.org</code>) · W3C WCAG 2.2: 2.4.4 Link Purpose (<code>w3.org</code>).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 9.2: Thông báo lỗi, xác nhận và trạng thái rỗng</span><span class="lc-sub">Viết lỗi không đổ lỗi người dùng và hộp thoại xác nhận an toàn</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 9.3: Thiết kế form: nhãn, kiểm tra, kiểu ô nhập</span><span class="lc-sub">Nhãn luôn hiện, kiểm tra tại chỗ và bàn phím đúng kiểu</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

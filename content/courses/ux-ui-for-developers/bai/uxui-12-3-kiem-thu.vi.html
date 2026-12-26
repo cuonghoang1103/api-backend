@@ -1,0 +1,267 @@
+<span class="eyebrow">Chương 12 · Bài 12.3</span>
+<h2>Kiểm thử prototype và lặp</h2>
+<p class="lead">Học xong bài này, bạn biết chạy hai vòng kiểm thử prototype, xếp ưu tiên lỗi và kiểm chứng bản sửa CSS trước khi code ở Bài 12.4. Sửa hai màn hình mẫu chỉ mất vài phút, còn đập lại luồng React đã chạy thì tốn công hơn nhiều.</p>
+
+<h3>Màn hình thanh toán "rõ như ban ngày" mà năm người vẫn tắc</h3>
+<p>Hình dung bạn vừa xong <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-2-thiet-ke">Bài 12.2</a> và thấy luồng mua gói Pro trên Figma rất gọn. Phí nằm sau biểu tượng chữ i, ô mã giảm giá chạy khi bấm Enter, còn nút "Tiếp tục" xám mờ ở đáy trang dùng để thanh toán. Khi năm bạn cùng lớp dùng thử còn bạn im lặng, bốn người lướt qua nút mờ cao 30px. Cả năm người khựng lại lúc phí 10% hiện ở bước cuối, còn ba người gõ mã sai rồi tưởng bản mẫu treo. Bạn chỉ quá quen với màn hình mình vẽ. Thử prototype biến những lần sửa code đắt đỏ thành vài chỉnh sửa nhanh trên bản mẫu.</p>
+
+<h3>Bước 1: vòng lặp kiểm thử, sửa, rồi kiểm thử lại</h3>
+<p>Chương 10 đã dạy <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">test năm người</a>, <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-2-phan-tich">phân loại lỗi</a> và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-3-do-luong">đo chỉ số UX</a>. Ở dự án cuối khoá, mình ghép chúng thành năm bước khép kín:</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Chạy nháp (1 người)</span><span class="lz-d">Thử 15 phút với người quen để sửa liên kết cụt và đề bài khó hiểu.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Vòng 1 (5 người)</span><span class="lz-d">Mỗi người làm 3 tới 4 tác vụ trong 15 tới 20 phút, bạn ghi kết quả, thời gian và câu nói.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Phân loại và sửa</span><span class="lz-d">Chấm mức nghiêm trọng nhân tần suất để ưu tiên sửa điểm tắc lớn.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Vòng 2 (3 tới 5 người mới)</span><span class="lz-d">Người mới kiểm chứng bản sửa và soát lỗi thụt lùi.</span></div>
+<div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Chốt sang code</span><span class="lz-d">Sang Bài 12.4 khi còn 0 lỗi chặn và hoàn thành tối thiểu 80%.</span></div>
+</div>
+<p>Vì sao chia hai vòng năm người thay vì một vòng mười người? Như nấu nồi canh cho mười bạn: nếu mặn, mời cả mười người ăn một lượt thì ai cũng chỉ chê mặn. Mời năm người trước, nêm lại rồi mời năm người khác mới biết canh đã vừa miệng.</p>
+<p>Jakob Nielsen (Nielsen Norman Group, 2000) ước lượng tỉ lệ phát hiện lỗi bằng <code>1 - (1 - L)^n</code>, với <code>n</code> là số người thử và <code>L = 0,31</code> là xác suất trung bình mỗi người tìm thấy. Đây là quy tắc kinh nghiệm chứ không phải bảo chứng cho mọi sản phẩm. Hai cách dùng mười người đều cho tỉ lệ phát hiện kỳ vọng 97,6%, nhưng một vòng mười người có 0 bản sửa được kiểm chứng. Chia hai vòng giúp Vòng 1 tìm khoảng 84,4% lỗi để sửa ở giữa, rồi Vòng 2 kiểm chứng và bắt thêm khoảng 13,2% tổng số lỗi.</p>
+
+<h3>Bước 2: chuẩn bị prototype trước khi người thứ nhất ngồi vào</h3>
+<p>Chạy nháp (<code>pilot test</code>) giống thử micro với một người bạn trước buổi nói chuyện để phát hiện hỏng hóc trước khi khán giả tới. Trước lượt người thử đầu tiên, bạn chuẩn bị năm việc:</p>
+<ul>
+<li><strong>Chạy nháp 15 phút:</strong> thử với người quen để sửa liên kết cụt và câu chữ, rồi bỏ dữ liệu nháp.</li>
+<li><strong>3 tới 4 nhiệm vụ theo mục tiêu:</strong> mỗi việc 20 tới 60 giây, gồm luồng chính và nhánh phục hồi lỗi, không nhắc tên nút.</li>
+<li><strong>Không dùng Lorem Ipsum:</strong> dùng giá thật (1.190.000 đồng) và câu báo lỗi thật để lộ sớm tràn dòng tiếng Việt.</li>
+<li><strong>Tắt gợi ý vùng bấm (<code>hotspot hints</code>):</strong> tắt khung xanh nháy trong tuỳ chọn trình chiếu Figma để người dùng dựa vào giao diện thật.</li>
+<li><strong>Đưa về màn đầu sau mỗi lượt:</strong> khởi động lại prototype trước mỗi người mới.</li>
+</ul>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: bật gợi ý vùng bấm hoặc mớm lời.</strong> Khung xanh nháy khi bấm trượt hay đề bài "Bấm Tiếp tục để thanh toán" che mất lỗi thật. Bạn nhận ra khi người thử bấm mà không đọc chữ. Tắt gợi ý và đặt tình huống thật như "Xem mã SAVE20 có dùng được không rồi mua gói Pro theo tháng".</p></div>
+
+<h3>Bước 3: phân loại Vòng 1 và so sánh với Vòng 2</h3>
+<p>Phân loại lỗi (<code>triage</code>) giống phòng cấp cứu: ca khó thở xử lý ngay dù chỉ một người, vết xước nhẹ chờ sau, còn lời chê màu tường không đổi thứ tự. Sau lượt người thứ năm, bạn gom ghi chép theo nguyên nhân gốc và chấm <strong>điểm ưu tiên bằng mức nghiêm trọng nhân tần suất</strong>.</p>
+<p>Mức nghiêm trọng được chấm từ 1 tới 4, còn tần suất là số người gặp lỗi trong năm người thử. Mức 4 chặn hoàn thành tác vụ hoặc gây sai tiền, mức 3 làm khựng quá 30 giây, mức 2 gây phiền nhẹ, mức 1 là lỗi nhỏ hay liên kết chưa nối. Sửa mọi lỗi tối thiểu 9 điểm và mọi lỗi mức 4 dù chỉ 1/5 người gặp.</p>
+<pre><code class="language-js">import fs from 'node:fs';
+// test-log.json: { issuesR1: [{ id, severity, freq, desc }], round1: [{ task, runs: [{ status, sec }] }], round2: [...] }
+const { issuesR1, round1, round2 } = JSON.parse(fs.readFileSync('test-log.json', 'utf8'));
+
+const scored = issuesR1
+  .map((x) =&gt; ({ ...x, score: x.severity * x.freq,
+    action: x.severity === 4 || x.severity * x.freq &gt;= 9 ? 'Fix before R2' : 'Defer to backlog' }))
+  .sort((a, b) =&gt; b.score - a.score);
+
+const summarize = (runs) =&gt; {
+  const done = runs.filter((r) =&gt; r.status !== 'fail').length;
+  const s = runs.map((r) =&gt; r.sec).sort((a, b) =&gt; a - b);
+  const m = Math.floor(s.length / 2);
+  const med = s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  return { rate: Math.round((done / runs.length) * 100), med };
+};
+
+console.table(scored.map(({ id, severity, freq, score, action, desc }) =&gt; ({ id, severity, freq, score, action, desc })));
+console.table(round1.map((t, i) =&gt; {
+  const a = summarize(t.runs), b = summarize(round2[i].runs);
+  return { task: t.task, r1Done: `${a.rate}%`, r2Done: `${b.rate}%`, r1Med: `${a.med}s`, r2Med: `${b.med}s`, regression: b.rate &lt; a.rate || b.med &gt; a.med ? 'YES' : 'no' };
+}));</code></pre>
+<p>Với nhật ký thanh toán mẫu (bảng ở "Số đo cho người tò mò"), bốn lỗi 9 tới 20 điểm phải sửa trước Vòng 2, còn câu hỏi về liên kết Câu hỏi thường gặp chỉ 1 điểm nên để sau. Vòng 2 với năm người mới tăng tỉ lệ hoàn thành nhập mã và thanh toán từ 40% lên 100%, trung vị giảm còn 19 tới 29 giây trên cả ba tác vụ, không thụt lùi. Trên mẫu năm người, dùng <strong>trung vị (<code>median</code>)</strong> thay trung bình cộng để một lần dừng lâu không kéo lệch số đo, và luôn soát cột <code>regression</code> (thụt lùi) trên mọi tác vụ.</p>
+
+<h3>Khi nào sửa ngay, để sau, hay test thêm một vòng</h3>
+<table>
+<thead><tr><th>Quan sát thực tế</th><th>Quyết định</th><th>Ngưỡng áp dụng</th></tr></thead>
+<tbody>
+<tr><td>Lỗi chặn luồng: sót CTA (nút hành động chính), phí ẩn, ngõ cụt</td><td>Sửa trước Vòng 2</td><td>Mức 4 ở mọi tần suất, kể cả 1/5</td></tr>
+<tr><td>Ngập ngừng lặp lại quá 30 giây hoặc đi sai nhánh</td><td>Sửa trước Vòng 2</td><td>Mức 3, tối thiểu 3/5 người (9 tới 15 điểm)</td></tr>
+<tr><td>Liên kết phụ chưa nối hoặc sở thích màu cá nhân</td><td>Để sau hoặc bỏ qua</td><td>Không gây lỗi hay ngập ngừng</td></tr>
+<tr><td>Vòng 2 đạt mục tiêu, không thụt lùi</td><td>Dừng, sang Bài 12.4</td><td>Hoàn thành tối thiểu 80%, 0 lỗi mức 4</td></tr>
+<tr><td>Vòng 2 làm chậm bước khác hay lộ lỗi chặn mới</td><td>Chạy Vòng 3 gọn nhẹ</td><td>3 người mới, chạy đủ tác vụ chính</td></tr>
+</tbody>
+</table>
+
+<h3>Bước 4: bản sửa UI và CSS cụ thể, có đo đạc</h3>
+<p>Bạn quy mỗi bản sửa sau Vòng 1 thành token và CSS cho <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-4-dung-do">Bài 12.4</a>. Ôn biến CSS ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>, còn báo lỗi và form ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi">Bài 9.2</a> và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-3-form">Bài 9.3</a>.</p>
+<pre><code class="language-css">/* TRƯỚC (Vòng 1): tương phản thấp, nút cao 30px, dùng placeholder thay nhãn */
+.cta-r1 { background: #e6e8e5; color: #7a857f; height: 30px; font-size: 14px; }
+.coupon-r1::placeholder { color: #9ca3af; }
+
+/* SAU (Vòng 2): đạt AA, vùng bấm 48px, nhãn luôn hiện và báo lỗi rõ */
+.cta-r2 { background: #0f6e56; color: #ffffff; min-height: 48px; padding: 12px 20px; font-size: 16px; font-weight: 600; }
+.field-label { color: #1d2320; font-size: 14px; font-weight: 600; }
+.field-error { color: #8f2d14; background: #fbe9e2; padding: 10px 12px; border-radius: 8px; }</code></pre>
+<p>Hãy đo tương phản và chiều cao bằng công cụ hoặc mã thay vì nhẩm bằng mắt. Theo WCAG 2.1 và 2.2 SC 1.4.3 mức AA, chữ thường cần tối thiểu 4,5:1 so với nền, chữ lớn (từ 24px thường hoặc 18,66px đậm) cần tối thiểu 3:1. Về vùng bấm, WCAG 2.2 SC 2.5.8 mức AA yêu cầu tối thiểu 24x24 CSS px, còn cỡ chạm thoải mái trên điện thoại là 44x44 CSS px (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Bài 7.2</a>).</p>
+<p>Khi đo lại, nút mờ Vòng 1 chỉ đạt tương phản 3,10:1 nên trượt chuẩn AA, còn chiều cao 30px đạt SC 2.5.8 nhưng thấp hơn ngưỡng chạm thoải mái 44px. Nút chính Vòng 2 đạt tương phản 6,20:1 và cao 48px. Chữ gợi ý thay nhãn (<code>placeholder</code>) chỉ đạt 2,54:1 trên nền trắng, còn nhãn luôn hiện đạt 15,99:1 và khung báo lỗi tại chỗ đạt 6,99:1.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: mời lại năm người Vòng 1 cho Vòng 2.</strong> Như cho đúng nhóm đó đi lại mê cung cũ, họ ra nhanh nhờ nhớ sẵn lối rẽ. Đó là <strong>hiệu ứng học thuộc (<code>learning effect</code>)</strong> vì người hôm qua nhớ vị trí ô mã giảm giá và dòng thuế. Bạn nhận ra khi họ bấm thẳng mà không đọc trang. Hãy tuyển 3 tới 5 người mới chưa thấy Vòng 1.</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ thử lại một màn hình vừa sửa.</strong> Như siết ống dưới bồn rửa làm lỏng khớp kế bên, thêm bảng tách phí và khung báo lỗi làm thẻ thanh toán cao hơn. Trên điện thoại 390px, nút Thanh toán dễ trượt xuống ngoài khung nhìn. Luôn chạy đủ mọi tác vụ chính ở Vòng 2 để bắt <strong>lỗi thụt lùi (<code>regression</code>)</strong>.</p></div>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <div class="lc-body">
+    <span class="lc-title">Mô phỏng tương tác: Phòng lab kiểm thử prototype và lặp</span>
+    <span class="lc-sub">Bấm prototype thanh toán bản hỏng, bật từng bản sửa, xem số đo WCAG cùng chiều cao nút, rồi so hai vòng.</span>
+    <ul>
+      <li>Ở "Vòng 1 (bản hỏng)", bấm <strong>Chạy vòng test 5 người</strong> để xem ai trượt và chỉ số AA nào trượt.</li>
+      <li>Gõ mã sai <code>SAVE20</code> hoặc gửi email trống để thấy chỗ người dùng bị kẹt.</li>
+      <li>Bật đủ bốn bản sửa, chạy lại Vòng 2 để xác nhận đạt 100% và 0 thụt lùi, rồi làm thử thách cuối trang.</li>
+    </ul>
+    <a class="lc-cta" href="/tai-lieu/uxui/uxui-12-3-kiem-thu.html?lang=vi">Mở mô phỏng</a>
+  </div>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (khoảng 3 giờ, chia 2 tới 3 buổi): tự chạy vòng kiểm thử, sửa và kiểm chứng</strong></p>
+<p>Xong phần này, bạn có prototype từ <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-2-thiet-ke">Bài 12.2</a> sạch lỗi chặn, nhật ký hai vòng và bảng thay đổi một trang cho Bài 12.4.</p>
+<ol>
+<li>Mở prototype, tắt gợi ý vùng bấm trong Figma, chạy nháp 15 phút với một bạn để sửa liên kết cụt rồi bỏ dữ liệu nháp.</li>
+<li>Viết ba nhiệm vụ theo mục tiêu (luồng chính, phục hồi lỗi, quay lại sửa) không nhắc tên nút, test với năm người mới rồi lưu <code>status</code>, <code>sec</code> và câu nói vào <code>test-log.json</code>.</li>
+<li>Điền sáu chỗ trống ở khung script dưới, rồi đo tương phản và chiều cao nút trong Figma (chỉ dùng DevTools nếu làm mẫu HTML).</li>
+<li>Sửa các lỗi đủ điều kiện ở Vòng 1, mời 3 tới 5 người mới chạy đủ ba tác vụ để so hai vòng rồi tóm tắt thay đổi gọn một trang.</li>
+</ol>
+<pre><code class="language-js">// check-exit.mjs — điền 6 chỗ trống rồi chạy: node check-exit.mjs
+import fs from 'node:fs';
+const log = JSON.parse(fs.readFileSync('test-log.json', 'utf8'));
+const openSev4 = log.openSev4 ?? 0; // số lỗi mức 4 còn mở sau Vòng 2
+const cta = log.cta ?? { contrast: 6.2, height: 48 }; // thay bằng số đo từ Figma hoặc DevTools
+
+const mustFix = (x) =&gt; x.severity === ___ || x.severity * x.freq &gt;= ___;
+const median = (arr) =&gt; {
+  const s = [...arr].sort((a, b) =&gt; ___);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+const isReady = (openSev4, r2Rates, hasReg, cta) =&gt;
+  openSev4 === 0 &amp;&amp; !hasReg &amp;&amp; r2Rates.every((r) =&gt; r &gt;= ___) &amp;&amp; cta.contrast &gt;= ___ &amp;&amp; cta.height &gt;= ___;
+
+const rate = (runs) =&gt; Math.round((runs.filter((r) =&gt; r.status !== 'fail').length / runs.length) * 100);
+const r1Rates = log.round1.map((t) =&gt; rate(t.runs));
+const r2Rates = log.round2.map((t) =&gt; rate(t.runs));
+const r1Med = log.round1.map((t) =&gt; median(t.runs.map((r) =&gt; r.sec)));
+const r2Med = log.round2.map((t) =&gt; median(t.runs.map((r) =&gt; r.sec)));
+const hasReg = r2Med.some((t, i) =&gt; t &gt; r1Med[i] || r2Rates[i] &lt; r1Rates[i]);
+
+console.log('Sửa trước V2:', log.issuesR1.filter(mustFix).map((x) =&gt; x.id));
+console.log('Hoàn thành V2 (%):', r2Rates, 'Trung vị V2 (giây):', r2Med, 'Thụt lùi:', hasReg);
+console.log('Sẵn sàng sang Bài 12.4:', isReady(openSev4, r2Rates, hasReg, cta));</code></pre>
+<p><strong>Đạt khi:</strong> còn 0 lỗi mức 4 chưa xử lý, mỗi tác vụ Vòng 2 hoàn thành tối thiểu 80% và 0 lỗi thụt lùi thời gian trung vị. Nút chính cao tối thiểu <code>44px</code> và đạt tương phản tối thiểu <code>4,5:1</code> (trong bảng thuộc tính và bộ kiểm tương phản của Figma, hoặc DevTools nếu làm mẫu HTML), kèm bảng thay đổi một trang cho Bài 12.4.</p>
+</div>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Lỗi chặn thanh toán chỉ một người gặp có nên để sang lần sau không? Gọi hàm sắp xếp mặc định trên mảng thời gian thì điều gì xảy ra khi số bị so sánh như chuỗi chữ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hàm lọc lỗi ghép mức nghiêm trọng cao nhất với ngưỡng điểm ở bảng quyết định bằng phép hoặc. Hàm trung vị cần hàm so sánh số tăng dần trong <code>sort</code>, còn hàm chốt (<code>isReady</code>) đối chiếu ngưỡng hoàn thành ở bảng quyết định cùng chuẩn AA và cỡ chạm ở Bước 4.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ở <code>mustFix</code> điền <code>4</code> và <code>9</code>, ở <code>sort</code> điền <code>a - b</code>. Ba chỗ cuối ở <code>isReady</code> là <code>80</code>, <code>4.5</code> và <code>44</code>. Lỗi hay gặp trong mã là quên <code>a - b</code>, còn khi thử thật là quên giữ im lặng hoặc lỡ nhắc tên nút.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-js">// check-exit.mjs — chạy trực tiếp bằng: node check-exit.mjs
+import fs from 'node:fs';
+const toRuns = (arr) =&gt; arr.map(([status, sec]) =&gt; ({ status, sec }));
+const fallback = {
+  issuesR1: [
+    { id: 'I1', severity: 4, freq: 4 }, { id: 'I2', severity: 4, freq: 5 },
+    { id: 'I3', severity: 3, freq: 3 }, { id: 'I4', severity: 3, freq: 4 }, { id: 'I5', severity: 1, freq: 1 },
+  ],
+  round1: [
+    { task: 'T1', runs: toRuns([['pass', 18], ['pass', 22], ['hesitate', 31], ['pass', 19], ['pass', 24]]) },
+    { task: 'T2', runs: toRuns([['fail', 95], ['hesitate', 68], ['fail', 84], ['fail', 90], ['hesitate', 61]]) },
+    { task: 'T3', runs: toRuns([['fail', 72], ['fail', 64], ['hesitate', 58], ['pass', 41], ['fail', 77]]) },
+  ],
+  round2: [
+    { task: 'T1', runs: toRuns([['pass', 16], ['pass', 19], ['pass', 20], ['pass', 17], ['pass', 21]]) },
+    { task: 'T2', runs: toRuns([['pass', 24], ['pass', 29], ['hesitate', 34], ['pass', 26], ['pass', 28]]) },
+    { task: 'T3', runs: toRuns([['pass', 27], ['pass', 31], ['pass', 25], ['hesitate', 38], ['pass', 29]]) },
+  ],
+};
+const log = fs.existsSync('test-log.json') ? JSON.parse(fs.readFileSync('test-log.json', 'utf8')) : fallback;
+const openSev4 = log.openSev4 ?? 0;
+const cta = log.cta ?? { contrast: 6.2, height: 48 };
+
+const mustFix = (x) =&gt; x.severity === 4 || x.severity * x.freq &gt;= 9;
+const median = (arr) =&gt; {
+  const s = [...arr].sort((a, b) =&gt; a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+const isReady = (openSev4, r2Rates, hasReg, cta) =&gt;
+  openSev4 === 0 &amp;&amp; !hasReg &amp;&amp; r2Rates.every((r) =&gt; r &gt;= 80) &amp;&amp; cta.contrast &gt;= 4.5 &amp;&amp; cta.height &gt;= 44;
+
+const rate = (runs) =&gt; Math.round((runs.filter((r) =&gt; r.status !== 'fail').length / runs.length) * 100);
+const r1Rates = log.round1.map((t) =&gt; rate(t.runs));
+const r2Rates = log.round2.map((t) =&gt; rate(t.runs));
+const r1Med = log.round1.map((t) =&gt; median(t.runs.map((r) =&gt; r.sec)));
+const r2Med = log.round2.map((t) =&gt; median(t.runs.map((r) =&gt; r.sec)));
+const hasReg = r2Med.some((t, i) =&gt; t &gt; r1Med[i] || r2Rates[i] &lt; r1Rates[i]);
+
+console.log('Sửa trước V2:', log.issuesR1.filter(mustFix).map((x) =&gt; x.id));
+console.log('Hoàn thành V2 (%):', r2Rates, 'Trung vị V2 (giây):', r2Med, 'Thụt lùi:', hasReg);
+console.log('Sẵn sàng sang Bài 12.4:', isReady(openSev4, r2Rates, hasReg, cta));</code></pre><p>Chưa có <code>test-log.json</code>, mã chạy mẫu năm người Vòng 2 và in <code>true</code>. Bảng thay đổi một trang ghi bốn sửa đổi: nút chính 48px đạt tương phản 6,20:1, hiện VAT sớm, báo lỗi mã tại chỗ và thêm nút Đổi gói.</p></details>
+
+<p><strong>Thử làm sai xem sao:</strong> bạn mở mô phỏng ở Vòng 1, bỏ trống ô email rồi bấm Tiếp tục. Ô nhập chỉ đổi viền đỏ mà không có dòng giải thích nào. Bật Sửa 3 rồi bấm lại để thấy dòng báo lỗi hiện ngay bên dưới.</p>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Bảng số cho đường cong Nielsen, nhật ký thanh toán mẫu và tương phản CSS.</p>
+<div class="out">Mô hình Nielsen: P(phát hiện) = 1 - (1 - L)^n với L = 0,31
+----------------------------------------------------------
+n =  1 người :  31,0% ước tính phát hiện (thêm 31,0% từ người cuối)
+n =  3 người :  67,1% ước tính phát hiện (thêm 14,8% từ người cuối)
+n =  5 người :  84,4% ước tính phát hiện (thêm  7,0% từ người cuối)
+n =  8 người :  94,9% ước tính phát hiện (thêm  2,3% từ người cuối)
+n = 10 người :  97,6% ước tính phát hiện (thêm  1,1% từ người cuối)
+n = 15 người :  99,6% ước tính phát hiện (thêm  0,2% từ người cuối)
+
+Cùng ngân sách 10 người:
+1 vòng x 10 người : khoảng 97,6% phát hiện, 0 bản sửa được kiểm chứng
+2 vòng x  5 người : khoảng 84,4% ở Vòng 1, sửa xong rồi Vòng 2 kiểm chứng và tìm thêm khoảng 13,2% (tổng khoảng 97,6%)</div>
+<div class="out">Phân loại Vòng 1 (ưu tiên = mức nghiêm trọng x tần suất, tối đa 4 x 5 = 20)
+Mã  Mức  Gặp  Điểm  Quyết định      Vấn đề
+I2   4   5/5   20   Sửa trước V2    Bất ngờ vì VAT chỉ hiện ở bước cuối
+I1   4   4/5   16   Sửa trước V2    Bỏ sót nút Tiếp tục màu xám mờ
+I4   3   4/5   12   Sửa trước V2    Không đổi gói được nếu không bấm Quay lại
+I3   3   3/5    9   Sửa trước V2    Nhập mã sai im lặng, không báo lý do
+I5   1   1/5    1   Để sau          Hỏi liên kết Câu hỏi thường gặp có bấm được không
+
+Đối chiếu Vòng 1 (5 người) và Vòng 2 (5 người mới)
+Tác vụ                  Xong V1  Xong V2  Trung vị V1  Trung vị V2  Thụt lùi?
+T1 Chọn gói                100%     100%      22 giây      19 giây  Không
+T2 Nhập mã giảm giá         40%     100%      84 giây      28 giây  Không
+T3 Xác nhận thanh toán      40%     100%      64 giây      29 giây  Không</div>
+<div class="out">Thành phần                  Tương phản  WCAG AA (4,5:1)  Chiều cao vùng bấm
+Nút chính mờ (V1)              3,10:1  Trượt            30px (đạt 2.5.8 AA, dưới ngưỡng chạm 44px)
+Nút chính rõ (V2)              6,20:1  Đạt              48px (đạt ngưỡng chạm thoải mái)
+Chữ gợi ý thay nhãn (V1)       2,54:1  Trượt            không phải vùng bấm
+Nhãn luôn hiện (V2)           15,99:1  Đạt              không phải vùng bấm
+Khung báo lỗi tại chỗ (V2)     6,99:1  Đạt              không phải vùng bấm</div>
+</details>
+
+<h3>Hỏi đáp khi đi làm và phỏng vấn</h3>
+<ul>
+<li><strong>PM: "Bỏ Vòng 2 rồi code luôn cho kịp sprint được không?"</strong><br>Trả lời tốt: Code bản sửa chưa kiểm chứng dễ khiến phải đập lại giao diện, state và test. Vòng 2 gọn với ba người mới tốn khoảng 45 phút (15 phút mỗi người) nhưng chứng minh bản sửa ổn và không thụt lùi.</li>
+<li><strong>Sếp: "Người số 4 không thích nút xanh lá, sao giữ nguyên?"</strong><br>Trả lời tốt: Mình tách hành vi khỏi sở thích. Cả năm người thử bấm rất nhanh với tương phản 6,2:1, nên nhóm dồn sức cho lỗi gây ngập ngừng hay thất bại.</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng trong standup hoặc PR:</strong> <em>"Round 1 surfaced two Severity 4 checkout blockers (40% completion). After fixing CTA contrast, upfront VAT, and coupon errors, Round 2 with five fresh users hit 100% completion and cut median time from 64s to 29s with zero regressions, so we are ready to build."</em></p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">pilot test</span><span class="v">Chạy nháp 15 phút với người quen để sửa liên kết cụt và đề bài khó hiểu trước Vòng 1.</span></div>
+  <div class="kv"><span class="k">triage</span><span class="v">Phân loại lỗi thành sửa ngay, để sau hay bỏ qua theo tác động thật.</span></div>
+  <div class="kv"><span class="k">severity x frequency</span><span class="v">Điểm ưu tiên bằng mức nghiêm trọng (1 tới 4) nhân số người gặp.</span></div>
+  <div class="kv"><span class="k">learning effect</span><span class="v">Hiệu ứng học thuộc khi thử lại với người cũ đã nhớ luồng Vòng 1.</span></div>
+  <div class="kv"><span class="k">regression</span><span class="v">Lỗi thụt lùi khi bước vốn ổn bị chậm đi hay hỏng sau khi sửa màn hình khác.</span></div>
+  <div class="kv"><span class="k">hotspot hints</span><span class="v">Khung xanh nháy báo vùng bấm trong prototype, cần tắt khi test thật.</span></div>
+  <div class="kv"><span class="k">exit criteria</span><span class="v">Ngưỡng dừng (0 lỗi chặn, hoàn thành tối thiểu 80%, 0 lỗi thụt lùi) để chốt sang code.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Hai vòng năm người lợi hơn một vòng mười người vì bạn sửa lỗi chặn ở giữa và kiểm chứng từng bản sửa.</li>
+<li>Trước Vòng 1, bạn chạy nháp, dùng dữ liệu thật (0 Lorem Ipsum), viết đề bài theo mục tiêu và tắt gợi ý vùng bấm.</li>
+<li>Chấm <code>severity x frequency</code> để sửa mọi lỗi mức 4 cùng lỗi tối thiểu 9 điểm, bỏ qua cảm tính.</li>
+<li>Đo bản sửa CSS bằng số: tương phản WCAG AA tối thiểu 4,5:1 và chiều cao vùng bấm tối thiểu 44px (SC 2.5.8 tối thiểu 24px).</li>
+<li>Tuyển ba tới năm người mới cho Vòng 2, chạy đủ mọi tác vụ chính để bắt lỗi thụt lùi trước Bài 12.4.</li>
+</ul>
+
+<h3>Nguồn tham khảo và bài tiếp theo</h3>
+<ul>
+<li>Nielsen Norman Group (<code>nngroup.com</code>): "Why You Only Need to Test with 5 Users" và "Iterative Design"</li>
+<li>W3C (<code>w3.org</code>): WCAG 2.2 SC 1.4.3 Contrast (Minimum) và SC 2.5.8 Target Size (Minimum)</li>
+<li>Figma Help (<code>help.figma.com</code>), Apple HIG (<code>developer.apple.com</code>), Material 3 (<code>m3.material.io</code>)</li>
+</ul>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-1-usability-test">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 10.1 · Tổ chức usability test với năm người</span><span class="lc-sub">Kịch bản điều phối đầy đủ, quy tắc nói to suy nghĩ và cách giữ im lặng</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-10-2-phan-tich">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 10.2 · Phân tích kết quả và ưu tiên sửa</span><span class="lc-sub">Thang mức nghiêm trọng, cắt video bằng chứng và báo cáo một trang</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-12-4-dung-do">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 12.4 · Dựng, phát hành và đo</span><span class="lc-sub">Biến bản prototype đã kiểm chứng ở Vòng 2 thành React, Tailwind và số liệu thật</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

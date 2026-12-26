@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="chup" content="1120x640">
+  <title>Bàn đọc tuần này — Bước 1</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f1efe9;
+      --surface: #fcfbf8;
+      --surface-high: #ffffff;
+      --ink: #1e211e;
+      --muted: #545b55;
+      --accent: #195948;
+      --accent-ink: #ffffff;
+      --accent-soft: #e3efe9;
+      --track: rgba(30, 33, 30, 0.08);
+      --line: rgba(43, 38, 29, 0.08);
+      --line-strong: rgba(43, 38, 29, 0.12);
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #121518;
+      --surface: #1b2025;
+      --surface-high: #242b32;
+      --ink: #eceee9;
+      --muted: #a8b1ab;
+      --accent: #6bc7ab;
+      --accent-ink: #0e1e19;
+      --accent-soft: #1a352e;
+      --track: rgba(255, 255, 255, 0.09);
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.13);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #121518;
+        --surface: #1b2025;
+        --surface-high: #242b32;
+        --ink: #eceee9;
+        --muted: #a8b1ab;
+        --accent: #6bc7ab;
+        --accent-ink: #0e1e19;
+        --accent-soft: #1a352e;
+        --track: rgba(255, 255, 255, 0.09);
+        --line: rgba(255, 255, 255, 0.08);
+        --line-strong: rgba(255, 255, 255, 0.13);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 15px/1.55 var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .desk {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    .desk-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .desk-head h1 {
+      margin: 0 0 6px;
+      font-size: clamp(24px, 3vw, 30px);
+      line-height: 1.2;
+      font-weight: 680;
+      letter-spacing: -0.02em;
+    }
+
+    .desk-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .theme-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font: 500 14px/1 var(--font);
+      cursor: pointer;
+    }
+
+    .theme-btn:focus-visible,
+    .btn-note:focus-visible,
+    .book-title-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .shelf {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      gap: 22px;
+      margin-bottom: 32px;
+    }
+
+    .book-card {
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .book-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .book-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .book-tag {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .book-card.is-reading .book-tag {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .book-card h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      line-height: 1.35;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .book-title-link {
+      color: inherit;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+
+    .book-meta {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .book-excerpt {
+      margin: 0 0 20px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .progress-row {
+      margin-top: auto;
+      display: grid;
+      gap: 8px;
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--track);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent);
+    }
+
+    .fill-80 { width: 80%; }
+    .fill-70 { width: 70%; }
+    .fill-50 { width: 50%; }
+
+    .quick-note {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .note-title {
+      margin: 0 0 3px;
+      font-size: 15px;
+      font-weight: 620;
+    }
+
+    .note-sub {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn-note {
+      min-height: 44px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font: 600 14px/1 var(--font);
+      cursor: pointer;
+      flex: none;
+    }
+
+    /* Step 1: Resting card — tight contact layer + soft ambient layer */
+    :root {
+      --shadow-near: rgba(43, 38, 29, 0.08);
+      --shadow-far: rgba(43, 38, 29, 0.09);
+    }
+
+    .book-card {
+      border: 1px solid var(--line);
+      box-shadow:
+        0 1px 2px var(--shadow-near),
+        0 6px 16px -4px var(--shadow-far);
+    }
+  </style>
+</head>
+<body>
+  <main class="desk">
+    <header class="desk-head">
+      <div>
+        <h1>Bàn đọc tuần này</h1>
+        <p class="desk-sub">Ba cuốn đang mở · Đã đọc 384 trên 600 trang (64 %)</p>
+      </div>
+      <button type="button" class="theme-btn" id="theme-toggle">Nền tối</button>
+    </header>
+
+    <section class="shelf" aria-label="Sách đang đọc">
+      <article class="book-card" id="sach-1">
+        <div class="book-top">
+          <span class="book-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <path d="M5 3.5h10v13.5l-5-3.2-5 3.2V3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="book-tag">Đọc chậm</span>
+        </div>
+        <h2><a class="book-title-link" href="#sach-1">Nghệ thuật viết câu rõ ý</a></h2>
+        <p class="book-meta">Trần Minh Quân</p>
+        <p class="book-excerpt">Ghi chú chương 4: cắt bỏ trạng từ thừa trước khi sửa cấu trúc câu.</p>
+        <div class="progress-row">
+          <div class="progress-text">
+            <span>144 / 180 trang</span>
+            <span>80 %</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill fill-80"></div></div>
+        </div>
+      </article>
+
+      <article class="book-card is-reading" id="sach-2">
+        <div class="book-top">
+          <span class="book-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <path d="M3.5 5.2c2.2-1 4.5-1 6.5.3 2-1.3 4.3-1.3 6.5-.3v10.2c-2.2-1-4.5-1-6.5.3-2-1.3-4.3-1.3-6.5-.3V5.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M10 5.5v10.2" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </span>
+          <span class="book-tag">Đang mở</span>
+        </div>
+        <h2><a class="book-title-link" href="#sach-2">Thiết kế những vật dụng bình thường</a></h2>
+        <p class="book-meta">Lê Hoài Nam dịch</p>
+        <p class="book-excerpt">Chương 2 giải thích vì sao một tay nắm cửa tốt không cần biển hướng dẫn đẩy hay kéo, nhìn hình dáng là biết ngay cách mở.</p>
+        <div class="progress-row">
+          <div class="progress-text">
+            <span>105 / 150 trang</span>
+            <span>70 %</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill fill-70"></div></div>
+        </div>
+      </article>
+
+      <article class="book-card" id="sach-3">
+        <div class="book-top">
+          <span class="book-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <rect x="4" y="3.5" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M7 7.5h6M7 10.5h6M7 13.5h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="book-tag">Tài liệu</span>
+        </div>
+        <h2><a class="book-title-link" href="#sach-3">Sổ tay in ấn và sắp chữ</a></h2>
+        <p class="book-meta">Nguyễn Thảo Vy</p>
+        <p class="book-excerpt">Phần lưới trang và khoảng lề trong sách bỏ túi.</p>
+        <div class="progress-row">
+          <div class="progress-text">
+            <span>135 / 270 trang</span>
+            <span>50 %</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill fill-50"></div></div>
+        </div>
+      </article>
+    </section>
+
+    <aside class="quick-note" aria-label="Phiên đọc hiện tại">
+      <div>
+        <p class="note-title">Phiên đọc chiều nay · 35 phút tập trung, còn 10 phút tới mốc nghỉ</p>
+        <p class="note-sub">Trang 105 · Đánh dấu đoạn về dấu hiệu nhận biết trên đồ vật hằng ngày</p>
+      </div>
+      <button type="button" class="btn-note">Lưu ghi chú</button>
+    </aside>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById('theme-toggle');
+    const isDark = () => root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+    const syncLabel = () => { toggleBtn.textContent = isDark() ? 'Nền sáng' : 'Nền tối'; };
+    syncLabel();
+    toggleBtn.addEventListener('click', () => {
+      root.dataset.theme = isDark() ? 'light' : 'dark';
+      syncLabel();
+    });
+  </script>
+</body>
+</html>

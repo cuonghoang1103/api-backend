@@ -165,9 +165,9 @@ const EX1 = {
 </ol>
 <pre><code class="language-bash"><span class="tok-comment"># expected output (versions will differ)</span>
 $ node -v
-v20.11.1
+v22.23.3
 $ npm -v
-10.2.4</code></pre>
+10.9.9</code></pre>
 <div class="pitfall"><b>Common trap:</b> after installing, a terminal you already had open still uses the old PATH — <strong>close and reopen the terminal</strong> (or your whole editor) before running <code>node -v</code>, otherwise you get “command not found” even though Node is installed.</div>
 <div class="callout"><span class="badge">★ Tip</span> Prefer <strong>nvm</strong> (Node Version Manager) on macOS/Linux, or <strong>nvm-windows</strong>. It lets you switch Node versions per project — invaluable once you juggle several courses/projects with different Node requirements.</div>
 <div class="di-toi"><a class="link-card exphub" href="${EXPHUB}" target="_blank" rel="noopener"><span class="lc-ico">🛠️</span><span class="lc-body"><span class="lc-title">Full environment setup guide</span><span class="lc-sub">Node, VS Code, extensions — on Exp Hub.</span></span><span class="lc-cta">EXP HUB →</span></a></div>`,
@@ -191,9 +191,9 @@ $ npm -v
 </ol>
 <pre><code class="language-bash"><span class="tok-comment"># kết quả mong đợi (phiên bản có thể khác)</span>
 $ node -v
-v20.11.1
+v22.23.3
 $ npm -v
-10.2.4</code></pre>
+10.9.9</code></pre>
 <div class="pitfall"><b>Bẫy thường gặp:</b> sau khi cài, terminal đang mở sẵn vẫn dùng PATH cũ — hãy <strong>đóng và mở lại terminal</strong> (hoặc cả editor) trước khi chạy <code>node -v</code>, nếu không sẽ báo “command not found” dù Node đã cài.</div>
 <div class="callout"><span class="badge">★ Mẹo</span> Nên dùng <strong>nvm</strong> (Node Version Manager) trên macOS/Linux, hoặc <strong>nvm-windows</strong>. Nó cho phép đổi phiên bản Node theo từng dự án — cực hữu ích khi bạn làm nhiều môn/dự án cần Node khác nhau.</div>
 <div class="di-toi"><a class="link-card exphub" href="${EXPHUB}" target="_blank" rel="noopener"><span class="lc-ico">🛠️</span><span class="lc-body"><span class="lc-title">Hướng dẫn cài môi trường đầy đủ</span><span class="lc-sub">Node, VS Code, tiện ích — trên Exp Hub.</span></span><span class="lc-cta">EXP HUB →</span></a></div>`,

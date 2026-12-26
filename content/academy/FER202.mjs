@@ -30,6 +30,7 @@ import onThiFe from './fer202/onThiFe.mjs';
 import dePeFall26 from './fer202/dePeFall26.mjs';
 import chuaQuiz from './fer202/chuaQuiz.mjs';
 // Dự án xuyên suốt khoá + lab bổ sung + quiz FE tiếng Anh (21/11/2026) — xem docs/du-an-hop-dong.md
+import { boSung, thucHanh } from './fer202/thucHanh.mjs';
 import { duAn as duAnFer, mocBai, baoVeBai, moiDangKy } from './fer202/duAn.mjs';
 import labThem from './fer202/labThem.mjs';
 import quizFe1 from './fer202/quizFe1.mjs';
@@ -53,7 +54,7 @@ export default {
     documentsNote: 'Tài liệu chính: React docs (react.dev/learn) • Bootstrap 5.3 docs • MDN JavaScript. Công cụ: VS Code, Node.js LTS, npm, Git (GitHub/Bitbucket). Kèm file syllabus gốc FER202.pdf.',
   },
   duAn: duAnFer,
-  sections: [
+  sections: boSung([
     /* ══════════════════ MỤC 0 — GIỚI THIỆU & HƯỚNG DẪN HỌC ══════════════════ */
     {
       title: 'Section 0 — Introduction & Study Guide|||Mục 0 — Giới thiệu môn học & Hướng dẫn học',
@@ -3409,5 +3410,5 @@ npx create-next-app@latest my-app
       description: 'Bước cuối của dự án xuyên suốt khoá: hoàn thiện theo checklist, rubric 10 điểm, câu hội đồng hay hỏi và phòng bảo vệ AI.',
       lessons: [baoVeBai],
     },
-  ],
+  ], thucHanh),
 };

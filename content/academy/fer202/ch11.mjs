@@ -120,13 +120,13 @@ const EX26 = {
 <h2>A fake REST API with json-server</h2>
 <p class="lead"><b>Goal:</b> stand up a full REST API from a single JSON file, so your React app has a real backend to fetch from.</p>
 <ol>
-  <li>Install: <code>npm install -g json-server</code> (or as a dev dependency).</li>
+  <li>Install it in the project: <code>npm install -D json-server@0.17.4</code> for the version in the slides, or <code>npm install -D json-server</code> for the 1.0 beta. They answer differently; the table below shows how.</li>
   <li>Create <code>db.json</code>:
 <pre><code class="language-javascript">{
   "posts":  [ { "id": 1, "title": "Hello", "body": "First post" } ],
   "users":  [ { "id": 1, "name": "An" } ]
 }</code></pre></li>
-  <li>Start it: <code>json-server --watch db.json --port 3001</code>.</li>
+  <li>Start it: <code>npx json-server --watch db.json --port 3001</code>.</li>
   <li>You now have a REST API for free:
     <ul>
       <li><code>GET http://localhost:3001/posts</code> — all posts</li>
@@ -141,13 +141,13 @@ const EX26 = {
 <h2>Một REST API giả với json-server</h2>
 <p class="lead"><b>Mục tiêu:</b> dựng một REST API đầy đủ từ một file JSON, để app React có backend thật để fetch.</p>
 <ol>
-  <li>Cài: <code>npm install -g json-server</code> (hoặc làm dev dependency).</li>
+  <li>Cài vào dự án: <code>npm install -D json-server@0.17.4</code> nếu theo bản trong slide, hoặc <code>npm install -D json-server</code> để lấy bản 1.0 beta. Hai bản trả kết quả khác nhau; bảng bên dưới cho thấy khác ở đâu.</li>
   <li>Tạo <code>db.json</code>:
 <pre><code class="language-javascript">{
   "posts":  [ { "id": 1, "title": "Hello", "body": "First post" } ],
   "users":  [ { "id": 1, "name": "An" } ]
 }</code></pre></li>
-  <li>Chạy: <code>json-server --watch db.json --port 3001</code>.</li>
+  <li>Chạy: <code>npx json-server --watch db.json --port 3001</code>.</li>
   <li>Bạn có ngay một REST API miễn phí:
     <ul>
       <li><code>GET http://localhost:3001/posts</code> — tất cả post</li>
